@@ -1,0 +1,44 @@
+id = "softlight"
+kind = "shader"
+name = "Softlight"
+summary = "Lightweight, high-FPS atmospheric WGSL shader pack for Horizon 26.3 (Shader API 0.2) with 6 sky schemes, custom End aurora, reflections, shadows, and 8 tonemappers."
+description = """
+Softlight is a lightweight, high-FPS atmospheric Shader API 0.2 WGSL shader pack for Horizon 26.3, ported from the MIT/Apache-2.0 licensed Mellow Shader v3.5 by TheCMK.
+
+- **Sky & Atmosphere:** 6 color schemes (`Default`, `Vanilla Plus`, `Muted`, `Pastel`, `Cool`, `Warm`), flat and wispy clouds (with optional double cloud layers), stars, aurora borealis, after-rain rainbows, and atmospheric/border fog.
+- **Custom The End Sky:** Purple End sky with green and golden-orange horizon aurora curtains, soft void transition, and stars.
+- **Water & Puddles:** Animated normal-mapped ripples, screen-space shoreline and sky reflections, sun/moon specular highlights, depth-based water fog, and reflective rain puddles.
+- **Lighting & Shadows:** Optional real-time dynamic shadows, colored block lights, foliage subsurface scattering (SSS), LabPBR normal and specular support, and smooth 24-tap Vogel-disk IGN bloom.
+- **Color Grading & Post:** 8 tonemap operators (`Uchimura`, `ACES Film`, `Reinhard Jodie`, `ACES Fitted`, `Hejl 2015`, `Lottes`, `AgX Punchy`, `PBR Neutral`), vibrance, saturation, contrast, Purkinje effect, and AMD CAS sharpening.
+- **Wavy Blocks:** Smooth distance-faded wind animation on leaves, plants, crops, and horizontal water surfaces.
+
+**Setup Note:** Designed for Horizon Nightly (2026-11-22+) with Shader API 0.2 (`[frame]`, `[entity]`, and `[tonemap]` stages).
+
+Ported to Horizon WGSL from Mellow Shader v3.5 by TheCMK (`MIT OR Apache-2.0`, original copyright and license preserved in `LICENSE` and `README.md`). Uses an independent pack name (**Softlight**), icon, and screenshots.
+"""
+authors = ["liqttt"]
+owners = ["liqttt"]
+owner_ids = [170752801]
+license = "MIT OR Apache-2.0"
+source = "https://github.com/liqttt/softlight-shader"
+icon = "icons/softlight.png"
+screenshots = [
+  "screenshots/softlight/1.jpg",
+  "screenshots/softlight/2.jpg",
+  "screenshots/softlight/3.jpg",
+  "screenshots/softlight/4.jpg",
+  "screenshots/softlight/5.jpg",
+  "screenshots/softlight/6.jpg",
+  "screenshots/softlight/7.jpg",
+  "screenshots/softlight/8.jpg",
+]
+categories = ["atmosphere", "shadows", "vanilla-like"]
+tags = ["atmosphere", "clouds", "water", "shadows", "bloom", "tonemap", "pbr", "waving"]
+
+[[versions]]
+version = "2.3.2"
+published = "2026-12-04"
+game = "26.3"
+file = "softlight-2.3.2.hshader"
+sha256 = "3e97168d6c50800c55d02643e70d02ebe82db827cabbb67cc9fe0930da408378"
+changelog = "Softlight 2.3.2 for Horizon 26.3 (Shader API 0.2): 24-tap Vogel-disk IGN bloom, smooth radial sun/moon halos, and Solid default water texture mode."
