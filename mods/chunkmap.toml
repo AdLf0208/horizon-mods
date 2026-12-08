@@ -1,0 +1,46 @@
+id = "chunkmap"
+kind = "mod"
+name = "Chunk Map"
+summary = "Minimap, full-screen world map with cave mode, waypoints with teleport, structure finder, and chunk claiming / force-loading."
+description = """
+A map and chunk-management mod for Horizon.
+
+- Minimap (square or round, optionally rotating) with coordinates, biome, entity dots and a compass. Ctrl+M toggles it.
+- Full-screen map (M): drag to pan, wheel to zoom, chunk grid (G); explored areas are saved per world and dimension.
+- Every dimension, modded ones included. Xaero-style cave mode (V: off / auto / on); Page Up / Page Down pick the cave
+  height, Home follows you again. The Nether shows its floor, not the roof; the End's void is black.
+- Waypoints: create, rename, recolour, hide, beam on/off, delete; death points; in-world beams and labels.
+  With cheats on (or as an operator) teleport to any waypoint, across dimensions.
+- Explore area: loads and generates the area around the map view (up to 33 × 33 chunks, one at a time per player with a
+  cooldown) and marks structures (villages, temples, trial chambers…) with the game's own locate search. Generated
+  chunks stay in the save, as if you had walked there.
+- Claim chunks (C on the map) and force-load them (Shift+click). Quotas are per player: 500 claimed / 25 force-loaded
+  chunks each by default. Players change only their own claims; operators can manage everyone's. Force-loaded chunks
+  keep ticking while you are elsewhere and are kept after quitting and rejoining; an admin's /forceload is never removed.
+- Settings in `config/chunkmap-common.toml`. English and Simplified Chinese.
+
+Inspired by FTB Chunks; an independent reimplementation for Horizon, sharing no code or assets with it, and not affiliated with FTB.
+"""
+authors = ["HerculeWu"]
+owners = ["HerculeWu"]
+owner_ids = [44841149]
+license = "CC-BY-NC-SA-4.0"
+source = "https://github.com/GearBox-MC/chunkmap"
+icon = "icons/chunkmap.png"
+categories = ["utility", "management"]
+tags = ["minimap", "worldmap", "waypoints", "chunk-loading", "claims"]
+key = "RWRapkqQEYDU3Qu5u/gQXFBsuwySma44Vdip3KBIRhpd1ne9+VLbDEmO"
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-07"
+game = "26.3"
+file = "chunkmap-0.2.0.hmod"
+sha256 = "0ee607752f37366a3a23196dc88739abba8d53e420c48d02c5183ba733d266ea"
+signature = """
+untrusted comment: signature from rsign secret key
+RURapkqQEYDU3Vjj6oX4KklLMpKolR7VZUX48E83/Bnc6sqY+q2dUmr5BMamkI/kNoyQq55YswPkHZOUugIImTgH4pNbag/QRgU=
+trusted comment: timestamp:1796636286	file:chunkmap-0.2.0.hmod	prehashed
+qVky5laKpbVxpOifutvfsleJiQf0KiqyyPWflwIJ2h90DeSWZcSo9F2wcdrNUL0eb0VagE98rb+hguo+FN4dDg==
+"""
+changelog = "Security and abuse fixes from registry review: the server no longer builds a command from the client's claim packet (force-loading uses the typed chunk.set_forced call on a level the server resolves itself); claims record their owner, quotas are per player (500 claims / 25 force-loads by default), only operators may change other players' claims, claim requests are rate-limited, and the mod only releases forced chunks it added (an admin's /forceload survives); Explore is capped at 33x33 chunks per request with one request at a time and a 30 s cooldown per player; old map files are emptied only after every new region file was written. Refusals show a message (English, Simplified Chinese). Built for Nightly 2026-11-22 · f1bb66f."
