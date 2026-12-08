@@ -1,0 +1,29 @@
+id = "toastcontrol"
+kind = "mod"
+name = "Toast Control"
+summary = "Choose which toast notifications appear on Horizon, without a client patch."
+description = """
+Toast Control is a client-only WebAssembly mod. It hides advancement, recipe and tutorial toasts by default, and leaves system and now-playing toasts on. Change individual categories or block all toasts under **Mods > Toast Control > Config**.
+
+The mod only filters notifications. It does not change gameplay, inputs, advancement progress, recipe unlocks, or server behavior.
+
+Horizon’s public toast hook only handles admission of new notifications. This port does not change the layout, animation, appearance or duration of toasts, or clear toasts already queued or visible.
+
+Based on [Toast Control](https://github.com/Shadows-of-Fire/Toast-Control) by Shadows-of-Fire (Brennan Ward), under MIT. The original copyright and license notice are included in the source and package.
+"""
+authors = ["allenplay7", "Shadows-of-Fire (original mod)"]
+owners = ["allenplay7"]
+owner_ids = [94701352]
+license = "MIT"
+source = "https://gitlab.com/allenplay7/toast-control-horizon"
+icon = "icons/toastcontrol.png"
+categories = ["utility"]
+tags = ["notifications", "toasts", "quality-of-life"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-07"
+game = "26.3"
+file = "toastcontrol-0.1.0.hmod"
+sha256 = "64bd7536f0be8d2893091fdd6b5b363062c6b2e77c6c5aab1de7c2a49a821c68"
+changelog = "Initial client-only WebAssembly release with configurable toast filtering."
