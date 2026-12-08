@@ -1,0 +1,47 @@
+id = "gearbox_waila"
+kind = "mod"
+name = "GearBox WAILA"
+summary = 'Jade-style "what am I looking at" panel: names, harvest tool, block states, container contents, health, armor and effects; Shift for more.'
+description = """
+A compact "What Am I Looking At" panel at the top centre of the screen.
+
+- Blocks: icon, name and the mod they come from; whether the held tool can harvest them and which tool (and tier) is
+  right; break progress while mining. Crop growth, redstone power, repeater / comparator settings, note block note,
+  beehive honey, composter and cauldron level, and other block states. Bookshelves show their enchanting power.
+- Block entities, asked of the server only for the block you look at (within 24 blocks, loaded chunks only): furnace,
+  smoker, blast furnace and brewing stand slots and progress; chest, barrel, shulker box, hopper and other container
+  contents; spawner mob; jukebox disc; lectern page; bees in a hive; campfire food; unopened loot. Locked containers
+  keep their contents hidden; a command block's command is only shown to operators.
+- Entities: health as hearts or a number, armor, owner, villager profession and level, active effects, growing time,
+  breeding cooldown, next egg, zombie villager cure time, horse / llama jump height, speed and strength.
+- Hold Shift for more: every item of a container, and a horse's jump and speed beside the best a horse can have.
+- Optional lines, off by default: registry name, coordinates (or relative to you), distance, the block face.
+- Works on servers without the mod (client-side information only). Hidden with F1, F3 and open screens; K toggles it.
+- About 30 settings in game: Options > Mods > GearBox WAILA > Config. English and Simplified Chinese.
+
+Inspired by WAILA / Jade; an independent reimplementation for Horizon, sharing no code or assets with them, and not
+affiliated with them.
+"""
+authors = ["HerculeWu"]
+owners = ["HerculeWu"]
+owner_ids = [44841149]
+license = "CC-BY-NC-SA-4.0"
+source = "https://github.com/GearBox-MC/waila"
+icon = "icons/gearbox_waila.png"
+categories = ["utility"]
+tags = ["waila", "jade", "hwyla", "tooltip", "hud", "qol"]
+key = "RWRapkqQEYDU3Qu5u/gQXFBsuwySma44Vdip3KBIRhpd1ne9+VLbDEmO"
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-08"
+game = "26.3"
+file = "gearbox_waila-0.1.0.hmod"
+sha256 = "5548aa809ff8648ee9ee9c9bb62f1060ccf12018798d6537e2716cd6abb5dc95"
+signature = """
+untrusted comment: signature from rsign secret key
+RURapkqQEYDU3XY9kZSHD9bzeXSrTtTq2Aq8CpzMz55nUCc4G9nYID57bRuaz4zxrKSh6gnh00BLRbrx52rItS8X9ThV0Wg4Uws=
+trusted comment: timestamp:1796725417	file:gearbox_waila-0.1.0.hmod	prehashed
+vx4UYXQ6sI6P+nlyM1K6Y2IPxq/iihjMqRuHNGiZPdb+EWbW6TNrt+uN6AihtLhuJCNg8l+XoG+cbjDua7/0DQ==
+"""
+changelog = "First release. Built for Nightly 2026-11-22 · f1bb66f."
