@@ -1,25 +1,33 @@
 //! Block Log, a native server mod: a CoreProtect-style log of who placed, broke, took and said what
-//! on a dedicated server, with `/co inspect` and `/co lookup`.
+//! on a dedicated server, with `/co inspect`, `/co lookup`, `/co rollback` and `/co restore`.
 //!
 //! The hooks below hand the game's moments to `glue.rs`, which queues records for the database's
-//! writer thread (`worker.rs`, `store.rs`); `/co` is `command.rs`. Rollback comes in a later version.
+//! writer thread (`worker.rs`, `store.rs`); `/co` is `command.rs`, and a rollback's writes are
+//! `rollback.rs`. Block changes come from the engine's `block_changed_by`, which names each one's
+//! cause: a player, or `#creeper`, `#fire`, `#water`... (`causes.rs`).
 //!
-//! Changes a player didn't make (explosions, fire, fluids, pistons, mobs) wait for the engine's
-//! `block_changed_by` hook, which names a change's cause.
+//! The listeners of cancellable moments run last (`priority = i32::MIN`): the log hears only what
+//! every other mod let through, with their rewrites.
 
+mod causes;
 mod command;
 mod config;
 mod containers;
 mod format;
 mod glue;
+mod items;
 mod params;
 mod record;
+mod rollback;
 mod store;
 mod text;
 mod worker;
 
+use std::time::Duration;
+
 use mod_api::{
-    Flow, Hooks, HostSide, InteractionResult, LogicalSide, ServerHost, ServerTickPhase, WorldPhase,
+    Flow, Hooks, HostSide, InteractionResult, LevelHost, LogicalSide, Registrar,
+    RegistrationContext, ServerHost, ServerTickPhase, WorldPhase,
 };
 
 use crate::record::TextKind;
@@ -29,6 +37,11 @@ struct Mod;
 
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
+    /// Rollbacks load the chunks they write under a ticket of their own.
+    fn register(&self, r: &mut dyn Registrar, _cx: &RegistrationContext) {
+        let _ = rollback::TICKETS.set(r.register_ticket_controller("blocklog:rollback", false));
+    }
+
     fn permission_gather_nodes(&self, event: &mut mod_api::PermissionGatherNodesEvent<'_>) {
         command::gather(event.nodes);
     }
@@ -70,50 +83,66 @@ impl Hooks for Mod {
 
     fn world_lifecycle(
         &self,
-        host: &mut dyn ServerHost,
+        _host: &mut dyn ServerHost,
         event: &mut mod_api::WorldLifecycleEvent<'_>,
     ) {
         if matches!(
             event.phase,
             WorldPhase::WorldCloseFinal | WorldPhase::WorldCloseFailed
         ) {
-            glue::stop(host);
+            glue::stop();
+            rollback::reset();
         }
     }
 
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut mod_api::ServerTickEvent<'_>) {
         if matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
-            glue::track_players(host);
-            glue::confirm(host);
             command::deliver(host);
         }
     }
 
-    // ---- blocks ----
-
-    fn player_destroyed_block(
-        &self,
-        host: &mut dyn ServerHost,
-        event: &mut mod_api::PlayerDestroyedBlockEvent,
-    ) {
-        glue::destroyed(host, event.pos, event.state, event.block_entity.take());
+    /// A rollback writes a world's blocks after its level's tick.
+    fn level_tick_post(&self, host: HostSide, event: &mut mod_api::LevelTickPostEvent) {
+        let HostSide::Server(host) = host else { return };
+        let budget = glue::with(|s| s.config.tick_budget_us).unwrap_or(5000);
+        rollback::level_ticked(host, event.level, Duration::from_micros(budget));
     }
 
-    fn entity_place(
+    // ---- blocks ----
+
+    /// Every block change, with its cause: players', explosions', fire's, fluids', pistons',
+    /// mobs', the world's own, commands' and other mods'.
+    fn block_changed_by(
         &self,
-        host: &mut dyn ServerHost,
-        event: &mut mod_api::EntityPlaceEvent,
+        level: &dyn LevelHost,
+        event: &mut mod_api::BlockChangedByEvent<'_>,
+    ) {
+        glue::block_changed(
+            level,
+            event.dimension.key().id(),
+            [event.pos.x, event.pos.y, event.pos.z],
+            event.old,
+            event.new,
+            event.cause,
+            event.old_block_entity.take(),
+        );
+    }
+
+    /// A sign's text, as the other mods left it.
+    #[listener(priority = i32::MIN)]
+    fn sign_changed(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::SignChangedEvent<'_>,
     ) -> Flow {
-        if !event.cancelled
-            && let Some(player) = glue::placer_player(host, event.placer)
-        {
-            glue::placing(
-                host,
-                player,
-                [event.pos.x, event.pos.y, event.pos.z],
-                event.state,
-            );
-        }
+        glue::sign(
+            event.player,
+            event.name,
+            event.dimension,
+            event.pos,
+            event.front,
+            event.lines,
+        );
         Flow::Continue
     }
 
@@ -186,28 +215,6 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    fn bucket_empty(
-        &self,
-        host: &mut dyn ServerHost,
-        event: &mut mod_api::BucketEmptyEvent<'_>,
-    ) -> Flow {
-        if !event.cancelled {
-            glue::bucket_emptied(host, event.player, event.name, event.pos, event.fluid);
-        }
-        Flow::Continue
-    }
-
-    fn fill_bucket(
-        &self,
-        host: &mut dyn ServerHost,
-        event: &mut mod_api::FillBucketEvent<'_>,
-    ) -> Flow {
-        if !event.cancelled {
-            glue::bucket_filled(host, event.pos);
-        }
-        Flow::Continue
-    }
-
     // ---- containers ----
 
     fn player_container_open(
@@ -236,14 +243,13 @@ impl Hooks for Mod {
 
     // ---- entities ----
 
+    #[listener(priority = i32::MIN)]
     fn living_death(
         &self,
         host: &mut dyn ServerHost,
         event: &mut mod_api::LivingDeathEvent<'_>,
     ) -> Flow {
-        if !event.cancelled {
-            glue::dying(host, event.entity, event.kind, event.source.causing);
-        }
+        glue::dying(host, event.entity, event.kind, event.source.causing);
         Flow::Continue
     }
 
@@ -255,14 +261,13 @@ impl Hooks for Mod {
         glue::died(event.entity);
     }
 
+    #[listener(priority = i32::MIN)]
     fn hanging_break(
         &self,
         host: &mut dyn ServerHost,
         event: &mut mod_api::HangingBreakEvent<'_>,
     ) -> Flow {
-        if !event.cancelled
-            && let Some(player) = event.player
-        {
+        if let Some(player) = event.player {
             glue::hanging_broken(host, player, event.dimension, event.kind, event.pos);
         }
         Flow::Continue
@@ -283,30 +288,34 @@ impl Hooks for Mod {
         );
     }
 
-    fn armor_stand_manipulate(
+    /// What moved between a player's hand and an armor stand, once it has.
+    fn armor_stand_manipulated(
         &self,
         host: &mut dyn ServerHost,
-        event: &mut mod_api::ArmorStandManipulateEvent<'_>,
-    ) -> Flow {
-        if !event.cancelled {
-            glue::armor_stand(host, event.player, event.name, event.stand_id, event.slot);
-        }
-        Flow::Continue
+        event: &mut mod_api::ArmorStandManipulatedEvent<'_>,
+    ) {
+        glue::armor_stand(
+            host,
+            event.player,
+            event.stand_id,
+            event.placed,
+            event.taken,
+        );
     }
 
     // ---- chat, commands, sessions ----
 
+    #[listener(priority = i32::MIN)]
     fn server_chat(
         &self,
         host: &mut dyn ServerHost,
         event: &mut mod_api::ServerChatEvent<'_>,
     ) -> Flow {
-        if !event.cancelled {
-            glue::chat(host, event.player, event.username, event.raw_text);
-        }
+        glue::chat(host, event.player, event.username, event.raw_text);
         Flow::Continue
     }
 
+    #[listener(priority = i32::MIN)]
     fn player_command(
         &self,
         host: &mut dyn ServerHost,
@@ -324,11 +333,21 @@ impl Hooks for Mod {
         glue::session(host, event.player, event.name, TextKind::Login);
     }
 
-    fn player_logged_out(
+    /// A logout, told while the player is still in the world, where they stand.
+    fn player_leaving(
         &self,
         host: &mut dyn ServerHost,
-        event: &mut mod_api::PlayerLoggedOutEvent<'_>,
+        event: &mut mod_api::PlayerLeavingEvent<'_>,
     ) {
         glue::session(host, event.player, event.name, TextKind::Logout);
+        rollback::forget(event.player);
+    }
+
+    fn player_logged_out(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerLoggedOutEvent<'_>,
+    ) {
+        glue::left(event.player);
     }
 }

@@ -1,13 +1,17 @@
 //! What the hooks do: turn the game's moments into records, and keep the state between them (the
-//! inspectors, the open containers, the placements waiting to be confirmed). The state's lock is
-//! never held across a host call that could run another hook.
+//! inspectors, the open containers, the players' names). The state's lock is never held across a
+//! host call that could run another hook.
 
 use std::collections::{HashMap, HashSet, VecDeque};
-use std::sync::Mutex;
-use std::time::{Duration, Instant};
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
-use mod_api::{BlockState, ConfigFileError, ConfigPath, PlayerRef, ServerHost};
+use mod_api::{
+    BlockChangeCause, BlockState, Compound, ConfigFileError, ConfigPath, LevelHost, PlayerRef,
+    ServerHost, Tag,
+};
 
+use crate::causes::{self, Who};
 use crate::config::{Config, Messages};
 use crate::containers::{self, Contents};
 use crate::record::{Action, Actor, Change, Line, Place, Record, TextKind, now};
@@ -28,19 +32,6 @@ struct Opened {
     before: Contents,
 }
 
-/// What a waiting change must find in the world at the tick's end to be logged.
-enum Expect {
-    /// This block is there (a placement held).
-    Block(String),
-    /// This block is gone (a bucket took it).
-    Gone(String),
-}
-
-struct Pending {
-    change: Change,
-    expect: Expect,
-}
-
 pub struct State {
     worker: Option<Worker>,
     /// Why the log isn't running, when it isn't.
@@ -54,13 +45,12 @@ pub struct State {
     /// Each player's open menus, oldest first: a menu replacing another opens before the other
     /// closes, so each close takes the oldest. None for a menu that isn't a block's container.
     open: HashMap<u128, VecDeque<Option<Opened>>>,
-    pending: VecDeque<Pending>,
     /// Deaths with a player's blow, until `living_death_post` says they happened.
     kills: HashMap<u32, Change>,
-    /// Where each online player was last seen: a logout is told once the player has left the
-    /// server's list, so its place comes from here.
-    places: HashMap<u128, Place>,
-    ticks: u64,
+    /// The online players' names: `block_changed_by` names a player by UUID only.
+    names: HashMap<u128, String>,
+    /// Block states as text, as the log writes them (shared: most changes are read and dropped).
+    states: HashMap<BlockState, Arc<str>>,
 }
 
 static STATE: Mutex<Option<State>> = Mutex::new(None);
@@ -142,6 +132,12 @@ pub fn start(host: &mut dyn ServerHost) {
         Some(e) => eprintln!("[blocklog] not logging: {e}"),
         None => eprintln!("[blocklog] logging to {}", db.display()),
     }
+    let names = host
+        .players()
+        .server_players()
+        .into_iter()
+        .filter_map(|p| Some((p.uuid(), p.name(&*host)?)))
+        .collect();
     let old = STATE
         .lock()
         .unwrap_or_else(|e| e.into_inner())
@@ -154,10 +150,9 @@ pub fn start(host: &mut dyn ServerHost) {
             last: HashMap::new(),
             menus: HashMap::new(),
             open: HashMap::new(),
-            pending: VecDeque::new(),
             kills: HashMap::new(),
-            places: HashMap::new(),
-            ticks: 0,
+            names,
+            states: HashMap::new(),
         });
     if let Some(worker) = old.and_then(|s| s.worker) {
         worker.stop();
@@ -165,9 +160,7 @@ pub fn start(host: &mut dyn ServerHost) {
 }
 
 /// The world closed: write what is queued and stop.
-pub fn stop(host: &dyn ServerHost) {
-    // Placements still waiting for the tick's end are checked now, without the tick budget.
-    confirm_within(host, Duration::MAX, true);
+pub fn stop() {
     let state = STATE.lock().unwrap_or_else(|e| e.into_inner()).take();
     if let Some(worker) = state.and_then(|s| s.worker) {
         worker.stop();
@@ -215,10 +208,6 @@ pub fn player_place(host: &dyn ServerHost, player: PlayerRef) -> Option<Place> {
     })
 }
 
-fn acting(host: &dyn ServerHost) -> Option<PlayerRef> {
-    host.players().acting_player()
-}
-
 fn change(actor: Actor, place: Place, action: Action, material: &str) -> Change {
     Change {
         time: now(),
@@ -235,101 +224,106 @@ fn change(actor: Actor, place: Place, action: Action, material: &str) -> Change 
 
 // ---- blocks ----
 
-/// A player's break removed `state` at `pos` (and its block entity, saved for a rollback).
-pub fn destroyed(
-    host: &dyn ServerHost,
+/// A block changed: logged under its cause, as a break (to air) or a placement (of anything
+/// else, with what it replaced). A change within one block (a door opening, a crop growing)
+/// isn't a change of block.
+pub fn block_changed(
+    level: &dyn LevelHost,
+    dimension: &str,
     pos: [i32; 3],
-    state: BlockState,
-    block_entity: Option<mod_api::Compound>,
+    old: BlockState,
+    new: BlockState,
+    cause: &BlockChangeCause,
+    old_block_entity: Option<Compound>,
 ) {
-    let Some(player) = acting(host) else { return };
-    let text = state_text(host, state);
-    let data = block_entity.and_then(|c| mod_api::Tag::Compound(c).to_network_bytes().ok());
-    let place = Place {
-        world: host.dimension().to_owned(),
-        pos,
-    };
-    let actor = player_actor(host, player);
+    // This mod's own rollback writes: not changes to log.
+    if matches!(cause, BlockChangeCause::Mod { id } if id == causes::OWN_ID) {
+        return;
+    }
     with(|s| {
-        if !s.config.log_blocks {
+        let mut text = |state: BlockState| -> Option<Arc<str>> {
+            if let Some(known) = s.states.get(&state) {
+                return Some(known.clone());
+            }
+            let text: Arc<str> = level.state_string(state)?.into();
+            s.states.insert(state, text.clone());
+            Some(text)
+        };
+        let (Some(old), Some(new)) = (text(old), text(new)) else {
+            return;
+        };
+        let (old_id, new_id) = (block_id(&old), block_id(&new));
+        if old_id == new_id {
             return;
         }
-        let mut c = change(actor, place, Action::Break, block_id(&text));
-        c.state = Some(text);
+        let Some((kind, who)) = causes::describe(cause, old_id, new_id) else {
+            return;
+        };
+        if !s.config.logs(kind) {
+            return;
+        }
+        let actor = match who {
+            Who::Player(uuid) => Actor::Player {
+                uuid,
+                name: s
+                    .names
+                    .get(&uuid)
+                    .cloned()
+                    .unwrap_or_else(|| format!("{uuid:032x}")),
+            },
+            Who::Other(name) => Actor::Other(name),
+        };
+        let place = Place {
+            world: dimension.to_owned(),
+            pos,
+        };
+        let data = old_block_entity.and_then(|c| Tag::Compound(c).to_network_bytes().ok());
+        let mut c = if causes::is_air(new_id) {
+            let mut c = change(actor, place, Action::Break, old_id);
+            c.state = Some(old.to_string());
+            c
+        } else {
+            let mut c = change(actor, place, Action::Place, new_id);
+            c.state = Some(new.to_string());
+            c.old = Some(old.to_string());
+            c
+        };
         c.data = data;
         s.log(Record::Change(c));
     });
 }
 
-/// A player is about to place `state` at `pos`: logged at the tick's end if it is still there.
-pub fn placing(host: &dyn ServerHost, player: PlayerRef, pos: [i32; 3], state: BlockState) {
-    let world = host.dimension().to_owned();
-    let old = block_at(host, &world, pos);
-    let text = state_text(host, state);
-    let actor = player_actor(host, player);
+/// A player wrote `lines` on a sign: one side's text, as the other mods left it.
+pub fn sign(
+    player: u128,
+    name: &str,
+    dimension: &str,
+    pos: [i32; 3],
+    front: bool,
+    lines: &[String],
+) {
     with(|s| {
-        if !s.config.log_blocks {
+        if !s.config.log_signs {
             return;
         }
-        let mut c = change(actor, Place { world, pos }, Action::Place, block_id(&text));
-        c.old = old;
-        let expect = Expect::Block(block_id(&text).to_owned());
-        c.state = Some(text);
-        s.pending.push_back(Pending { change: c, expect });
-    });
-}
-
-/// The block a fluid places (`minecraft:water` for `minecraft:flowing_water`).
-fn fluid_block(fluid: &str) -> String {
-    let id = fluid.replace("flowing_", "");
-    if id.contains(':') {
-        id
-    } else {
-        format!("minecraft:{id}")
-    }
-}
-
-/// A player empties a bucket of `fluid` at `pos`.
-pub fn bucket_emptied(host: &dyn ServerHost, player: u128, name: &str, pos: [i32; 3], fluid: &str) {
-    let world = host.dimension().to_owned();
-    let old = block_at(host, &world, pos);
-    let block = fluid_block(fluid);
-    let actor = Actor::Player {
-        uuid: player,
-        name: name.to_owned(),
-    };
-    with(|s| {
-        if !s.config.log_blocks {
-            return;
+        let side = if front { "" } else { "(back) " };
+        let mut text: Vec<&str> = lines.iter().map(|l| l.trim()).collect();
+        while text.last() == Some(&"") {
+            text.pop();
         }
-        let mut c = change(actor, Place { world, pos }, Action::Place, &block);
-        c.old = old;
-        s.pending.push_back(Pending {
-            change: c,
-            expect: Expect::Block(block),
-        });
-    });
-}
-
-/// A player fills a bucket from `pos`.
-pub fn bucket_filled(host: &dyn ServerHost, pos: [i32; 3]) {
-    let Some(player) = acting(host) else { return };
-    let world = host.dimension().to_owned();
-    let Some(old) = block_at(host, &world, pos) else {
-        return;
-    };
-    let actor = player_actor(host, player);
-    with(|s| {
-        if !s.config.log_blocks {
-            return;
-        }
-        let block = block_id(&old).to_owned();
-        let mut c = change(actor, Place { world, pos }, Action::Break, &block);
-        c.state = Some(old);
-        s.pending.push_back(Pending {
-            change: c,
-            expect: Expect::Gone(block),
-        });
+        s.log(Record::Line(Line {
+            time: now(),
+            actor: Actor::Player {
+                uuid: player,
+                name: name.to_owned(),
+            },
+            place: Place {
+                world: dimension.to_owned(),
+                pos,
+            },
+            kind: TextKind::Sign,
+            message: format!("{side}{}", text.join(" | ")),
+        }));
     });
 }
 
@@ -470,24 +464,51 @@ fn player_by_entity(host: &dyn ServerHost, id: i32) -> Option<PlayerRef> {
         .find(|p| p.entity().id() as i32 == id)
 }
 
-/// A living entity is about to die from `causing`'s blow.
-pub fn dying(host: &dyn ServerHost, entity: u32, kind: &str, causing: i32) {
-    let Some(killer) = player_by_entity(host, causing) else {
+/// A living entity is about to die from `causing`'s blow: logged with its data, so a rollback
+/// can bring it back.
+pub fn dying(host: &mut dyn ServerHost, entity: u32, kind: &str, causing: i32) {
+    let Some(killer) = player_by_entity(&*host, causing) else {
         return;
     };
-    let Some(world) = killer.dimension(host).map(|d| d.to_string()) else {
+    if !with(|s| s.config.log_kills).unwrap_or(false) {
+        return;
+    }
+    let host_ref = &*host;
+    let Some(world) = killer.dimension(host_ref).map(|d| d.to_string()) else {
         return;
     };
-    let Some(place) = entity_place(host, entity, &world) else {
+    let Some(place) = entity_place(host_ref, entity, &world) else {
         return;
     };
-    let actor = player_actor(host, killer);
-    with(|s| {
-        if s.config.log_kills {
-            s.kills
-                .insert(entity, change(actor, place, Action::Kill, kind));
-        }
-    });
+    let actor = player_actor(host_ref, killer);
+    // A player isn't brought back by a rollback: their data (inventory included) isn't kept.
+    let data = (kind != "minecraft:player")
+        .then(|| host.entity(entity))
+        .flatten()
+        .and_then(|e| e.nbt(host))
+        .map(revivable)
+        .and_then(|c| Tag::Compound(c).to_network_bytes().ok());
+    let mut c = change(actor, place, Action::Kill, kind);
+    c.data = data;
+    with(|s| s.kills.insert(entity, c));
+}
+
+/// A dying entity's data as a living one: without the health, death and hurt timers and motion
+/// it died with, so a summon brings it back whole.
+fn revivable(mut nbt: Compound) -> Compound {
+    for key in [
+        "Health",
+        "DeathTime",
+        "HurtTime",
+        "HurtByTimestamp",
+        "Motion",
+        "Fire",
+        "FallDistance",
+        "fall_distance",
+    ] {
+        nbt.remove(&key.into());
+    }
+    nbt
 }
 
 /// The tick ended: a death `living_death_post` didn't confirm in it (a totem, a mod that
@@ -564,12 +585,16 @@ pub fn frame_changed(
     });
 }
 
-/// A player is about to swap an item with an armor stand's `slot`.
-pub fn armor_stand(host: &dyn ServerHost, player: u128, name: &str, stand: i32, slot: &str) {
+/// A player's click moved items between their hand and an armor stand: what went on is added
+/// to the stand, what came off is taken from it.
+pub fn armor_stand(
+    host: &dyn ServerHost,
+    player: u128,
+    stand: i32,
+    placed: Option<&mod_api::ItemStack>,
+    taken: Option<&mod_api::ItemStack>,
+) {
     let Ok(stand) = u32::try_from(stand) else {
-        return;
-    };
-    let Some(slot) = equipment_slot(slot) else {
         return;
     };
     let Some(p) = host.player(player) else { return };
@@ -579,51 +604,29 @@ pub fn armor_stand(host: &dyn ServerHost, player: u128, name: &str, stand: i32, 
     let Some(place) = entity_place(host, stand, &world) else {
         return;
     };
-    let id_of = |stack: Option<mod_api::ItemStack>| {
+    let kind = |stack: Option<&mod_api::ItemStack>| {
         stack
             .filter(|s| s.count() > 0)
-            .map(|s| containers::kind_of(host, &s))
+            .map(|s| (containers::kind_of(host, s), i64::from(s.count())))
     };
-    let on_stand = host
-        .entity(stand)
-        .and_then(|e| host.living(e))
-        .and_then(|l| id_of(l.equipment(host, slot)));
-    let living = host.living(p.entity());
-    let held = living
-        .and_then(|l| id_of(l.hand_item(host, mod_api::Hand::Main)))
-        .or_else(|| living.and_then(|l| id_of(l.hand_item(host, mod_api::Hand::Off))));
-    let actor = Actor::Player {
-        uuid: player,
-        name: name.to_owned(),
-    };
+    let moved = [
+        (kind(taken), Action::ContainerRemove),
+        (kind(placed), Action::ContainerAdd),
+    ];
+    let actor = player_actor(host, p);
     with(|s| {
         if !s.config.log_entities {
             return;
         }
-        for (kind, action) in [
-            (on_stand, Action::ContainerRemove),
-            (held, Action::ContainerAdd),
-        ] {
-            if let Some((item, components)) = kind {
+        for (kind, action) in moved {
+            if let Some(((item, components), count)) = kind {
                 let mut c = change(actor.clone(), place.clone(), action, &item);
+                c.amount = count;
                 c.data = (!components.is_empty()).then_some(components);
                 s.log(Record::Change(c));
             }
         }
     });
-}
-
-fn equipment_slot(slot: &str) -> Option<mod_api::EquipmentSlot> {
-    use mod_api::EquipmentSlot as E;
-    Some(match slot {
-        "mainhand" => E::MainHand,
-        "offhand" => E::OffHand,
-        "feet" => E::Feet,
-        "legs" => E::Legs,
-        "chest" => E::Chest,
-        "head" => E::Head,
-        _ => return None,
-    })
 }
 
 // ---- chat, commands, sessions ----
@@ -635,18 +638,14 @@ fn line(
     kind: TextKind,
     message: String,
 ) -> Option<Record> {
-    let place = match host.player(player).and_then(|p| player_place(host, p)) {
-        Some(place) => {
-            with(|s| s.places.insert(player, place.clone()));
-            place
-        }
-        None => with(|s| s.places.get(&player).cloned())
-            .flatten()
-            .unwrap_or(Place {
-                world: "minecraft:overworld".into(),
-                pos: [0; 3],
-            }),
-    };
+    // Every line is told while the player is in the world (a logout by `player_leaving`).
+    let place = host
+        .player(player)
+        .and_then(|p| player_place(host, p))
+        .unwrap_or(Place {
+            world: "minecraft:overworld".into(),
+            pos: [0; 3],
+        });
     Some(Record::Line(Line {
         time: now(),
         actor: Actor::Player {
@@ -688,6 +687,8 @@ pub fn session(host: &dyn ServerHost, player: u128, name: &str, kind: TextKind) 
             s.menus.remove(&player);
             s.open.remove(&player);
             s.last.remove(&Asker::Player(player));
+        } else {
+            s.names.insert(player, name.to_owned());
         }
         s.config.log_sessions
     });
@@ -697,88 +698,9 @@ pub fn session(host: &dyn ServerHost, player: u128, name: &str, kind: TextKind) 
     if let Some(record) = line(host, player, name, kind, String::new()) {
         with(|s| s.log(record));
     }
-    if kind == TextKind::Logout {
-        with(|s| s.places.remove(&player));
-    }
 }
 
-// ---- the tick's end ----
-
-/// Confirms the waiting placements and buckets, within the tick's budget.
-/// Every five seconds: where the online players are, for their logouts.
-const PLACES_EVERY: u64 = 100;
-
-/// Notes where each online player is, every `PLACES_EVERY` ticks.
-pub fn track_players(host: &dyn ServerHost) {
-    let due = with(|s| {
-        s.ticks += 1;
-        s.ticks % PLACES_EVERY == 0
-    });
-    if due != Some(true) {
-        return;
-    }
-    let seen: Vec<(u128, Place)> = host
-        .players()
-        .server_players()
-        .into_iter()
-        .filter_map(|p| Some((p.uuid(), player_place(host, p)?)))
-        .collect();
-    with(|s| s.places.extend(seen));
-}
-
-pub fn confirm(host: &dyn ServerHost) {
-    let Some(budget) = with(|s| Duration::from_micros(s.config.tick_budget_us)) else {
-        return;
-    };
-    confirm_within(host, budget, false);
-}
-
-/// Logs the waiting changes that held, for up to `budget`. `closing`: a block that can't be read
-/// any more (the world is going away) counts as held.
-fn confirm_within(host: &dyn ServerHost, budget: Duration, closing: bool) {
-    let Some(mut work) = with(|s| std::mem::take(&mut s.pending)) else {
-        return;
-    };
-    let started = Instant::now();
-    let mut done = Vec::new();
-    while let Some(mut pending) = work.pop_front() {
-        let now_there = block_at(host, &pending.change.place.world, pending.change.place.pos);
-        let id = now_there.as_deref().map(block_id);
-        let holds = match &pending.expect {
-            Expect::Block(_) if closing && id.is_none() => true,
-            Expect::Block(block) => id == Some(block.as_str()),
-            Expect::Gone(block) => id.is_some_and(|id| id != block),
-        };
-        if holds {
-            if let (Expect::Block(_), Some(state)) = (&pending.expect, now_there) {
-                // The state after the placement's own updates (stairs' shape, a fence's sides).
-                pending.change.state = Some(state);
-            }
-            done.push(Record::Change(pending.change));
-        }
-        if started.elapsed() >= budget {
-            break;
-        }
-    }
-    with(|s| {
-        for record in done {
-            s.log(record);
-        }
-        // What the budget left waits, in order, ahead of what this tick added.
-        while let Some(p) = work.pop_back() {
-            s.pending.push_front(p);
-        }
-    });
-}
-
-/// Called by `lib.rs` when a player's own `BlockState` is placed: `entity_place`'s placer.
-pub fn placer_player(
-    host: &dyn ServerHost,
-    placer: Option<mod_api::EntityRef>,
-) -> Option<PlayerRef> {
-    let placer = placer?;
-    host.players()
-        .server_players()
-        .into_iter()
-        .find(|p| p.entity() == placer)
+/// The player has left: their name isn't needed any more.
+pub fn left(player: u128) {
+    with(|s| s.names.remove(&player));
 }

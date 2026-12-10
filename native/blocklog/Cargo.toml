@@ -16,3 +16,7 @@ horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
 rusqlite = { version = "0.41", default-features = false, features = ["bundled", "cache"] }
 serde = { version = "1", features = ["derive"] }
 toml = "1.1.6"
+
+[dev-dependencies]
+# The mod API's test host (`mod_api::testing`), for the rollback's container writes.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }

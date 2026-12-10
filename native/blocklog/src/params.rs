@@ -39,6 +39,13 @@ pub struct Params {
     pub include: Vec<String>,
     pub exclude: Vec<String>,
     pub page: Option<u32>,
+    /// `#preview`: a rollback or restore shown to its caller only.
+    pub preview: bool,
+    /// `#confirm`: a rollback or restore larger than `max-rollback-rows` goes ahead.
+    pub confirm: bool,
+    /// `#items`: a rollback or restore also moves items (container changes, and the items in
+    /// block entities and killed mobs), which can make items that players already hold again.
+    pub items: bool,
 }
 
 /// Why a parameter was refused: the message key and the word at fault.
@@ -143,6 +150,10 @@ fn add_action(params: &mut Params, word: &str) -> Result<(), Refused> {
             params.texts.push(TextKind::Logout);
             &[]
         }
+        "sign" => {
+            params.texts.push(TextKind::Sign);
+            &[]
+        }
         _ => return Err(refused("bad-action", word)),
     };
     params.actions.extend_from_slice(list);
@@ -155,6 +166,18 @@ pub fn parse(words: &[&str]) -> Result<Params, Refused> {
     let mut params = Params::default();
     for &word in words {
         if word.is_empty() {
+            continue;
+        }
+        if word.eq_ignore_ascii_case("#preview") {
+            params.preview = true;
+            continue;
+        }
+        if word.eq_ignore_ascii_case("#confirm") {
+            params.confirm = true;
+            continue;
+        }
+        if word.eq_ignore_ascii_case("#items") {
+            params.items = true;
             continue;
         }
         if let Ok(page) = word.parse::<u32>() {
@@ -202,24 +225,45 @@ pub fn parse(words: &[&str]) -> Result<Params, Refused> {
     Ok(params)
 }
 
-/// The words `/co purge` takes: only `t:`, which must be at least a day (CoreProtect's rule from the
-/// console is an hour; a day here keeps a typo from wiping the log).
-pub fn parse_purge(words: &[&str]) -> Result<i64, Refused> {
-    let mut age = None;
+/// What `/co purge` deletes: rows older than `age` seconds, of `users` (all of them with none).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Purge {
+    pub age: Option<i64>,
+    pub users: Vec<String>,
+}
+
+/// The words `/co purge` takes: `t:` and `u:`, at least one. `t:` alone must be at least a day
+/// (CoreProtect's rule from the console is an hour; a day here keeps a typo from wiping the log);
+/// `u:` deletes every row of those players, of any age unless a `t:` is given too.
+pub fn parse_purge(words: &[&str]) -> Result<Purge, Refused> {
+    let mut purge = Purge {
+        age: None,
+        users: Vec::new(),
+    };
     for &word in words {
-        let Some(value) = word
-            .strip_prefix("t:")
-            .or_else(|| word.strip_prefix("time:"))
-        else {
-            return Err(refused("bad-parameter", word));
-        };
-        age = Some(parse_duration(value).ok_or_else(|| refused("bad-time", word))?);
+        let (key, value) = word
+            .split_once(':')
+            .ok_or_else(|| refused("bad-parameter", word))?;
+        match key.to_ascii_lowercase().as_str() {
+            "t" | "time" => {
+                purge.age = Some(parse_duration(value).ok_or_else(|| refused("bad-time", word))?);
+            }
+            "u" | "user" | "users" | "p" | "player" => purge.users.extend(
+                value
+                    .split(',')
+                    .filter(|v| !v.is_empty())
+                    .map(str::to_owned),
+            ),
+            _ => return Err(refused("bad-parameter", word)),
+        }
     }
-    let age = age.ok_or_else(|| refused("purge-needs-time", ""))?;
-    if age < 86_400 {
-        return Err(refused("purge-too-recent", &format!("t:{}s", age)));
+    match purge.age {
+        None if purge.users.is_empty() => Err(refused("purge-needs-time", "")),
+        Some(age) if purge.users.is_empty() && age < 86_400 => {
+            Err(refused("purge-too-recent", &format!("t:{age}s")))
+        }
+        _ => Ok(purge),
     }
-    Ok(age)
 }
 
 #[cfg(test)]
@@ -279,9 +323,21 @@ mod tests {
     }
 
     #[test]
-    fn purge_needs_a_day_or_more() {
-        assert_eq!(parse_purge(&["t:30d"]), Ok(2_592_000));
+    fn purge_needs_a_day_or_a_player() {
+        assert_eq!(parse_purge(&["t:30d"]).unwrap().age, Some(2_592_000));
         assert_eq!(parse_purge(&["t:2h"]).unwrap_err().key, "purge-too-recent");
         assert_eq!(parse_purge(&[]).unwrap_err().key, "purge-needs-time");
+        // A player's rows go whatever their age.
+        assert_eq!(
+            parse_purge(&["u:Griefer"]),
+            Ok(Purge {
+                age: None,
+                users: vec!["Griefer".into()]
+            })
+        );
+        assert_eq!(
+            parse_purge(&["u:Griefer", "t:2h"]).unwrap().age,
+            Some(7_200)
+        );
     }
 }

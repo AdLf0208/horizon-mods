@@ -24,14 +24,36 @@ pub struct Config {
     pub log_chat: bool,
     pub log_commands: bool,
     pub log_sessions: bool,
+    /// Sign text as players write it.
+    pub log_signs: bool,
+    /// Block changes that aren't a player's, by cause (`#creeper`, `#fire`, `#water`...).
+    pub log_explosions: bool,
+    pub log_fire: bool,
+    pub log_fluids: bool,
+    pub log_pistons: bool,
+    /// Mobs changing blocks: endermen, ravagers, withers, sheep, villagers farming.
+    pub log_mob_changes: bool,
+    /// Leaves decaying, trees and crops growing, ice melting, grass and vines spreading.
+    pub log_natural: bool,
+    /// `/setblock`, `/fill`, `/clone`, functions and command blocks.
+    pub log_command_changes: bool,
+    /// Other mods' writes (`#<mod id>`).
+    pub log_mod_changes: bool,
+    /// The radius a player's rollback or restore uses without `r:` or `u:`.
+    pub default_radius: i32,
+    /// The largest `r:<blocks>` a rollback or restore takes; 0 for no limit. A player's `r:#global`
+    /// and `r:#<world>` count as larger than any limit; the console's are always taken.
+    pub max_radius: i32,
+    /// The most log rows one rollback or restore takes without `#confirm`; 0 for no limit.
+    pub max_rollback_rows: usize,
     /// Results per page of a lookup and of an inspection.
     pub lines_per_page: u32,
     /// The most records the writer puts in one transaction.
     pub batch_size: usize,
     /// How long the writer gathers records before it writes them, in milliseconds.
     pub flush_ms: u64,
-    /// Time the game thread may spend each tick confirming placements and kills, in microseconds;
-    /// what is left waits for the next tick.
+    /// Time a rollback may spend each tick, in microseconds: it writes batches of chunks until
+    /// this is spent (at least one batch a tick), and the rest waits for the next tick.
     pub tick_budget_us: u64,
 }
 
@@ -48,10 +70,22 @@ impl Default for Config {
             log_chat: true,
             log_commands: true,
             log_sessions: true,
+            log_signs: true,
+            log_explosions: true,
+            log_fire: true,
+            log_fluids: true,
+            log_pistons: true,
+            log_mob_changes: true,
+            log_natural: true,
+            log_command_changes: true,
+            log_mod_changes: true,
+            default_radius: 10,
+            max_radius: 100,
+            max_rollback_rows: 100_000,
             lines_per_page: 7,
             batch_size: 1000,
             flush_ms: 500,
-            tick_budget_us: 1000,
+            tick_budget_us: 5000,
         }
     }
 }
@@ -65,7 +99,26 @@ impl Config {
         if config.batch_size == 0 {
             return Err("batch-size: expected at least 1".into());
         }
+        if config.default_radius < 0 || config.max_radius < 0 {
+            return Err("default-radius and max-radius: expected 0 or more".into());
+        }
         Ok(config)
+    }
+
+    /// Whether changes of this kind of cause are logged.
+    pub fn logs(&self, kind: crate::causes::Kind) -> bool {
+        use crate::causes::Kind;
+        match kind {
+            Kind::Player | Kind::Unknown => self.log_blocks,
+            Kind::Explosion => self.log_explosions,
+            Kind::Fire => self.log_fire,
+            Kind::Fluid => self.log_fluids,
+            Kind::Piston => self.log_pistons,
+            Kind::Entity => self.log_mob_changes,
+            Kind::Natural => self.log_natural,
+            Kind::Command => self.log_command_changes,
+            Kind::Mod => self.log_mod_changes,
+        }
     }
 
     /// What the log keeps of a command a player typed (no slash): the whole line, or only its root
@@ -94,7 +147,7 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("needs-player", "&cOnly a player can do this."),
     (
         "help",
-        "&7/co inspect &f- click blocks to see their history\n&7/co lookup u:<player> t:<time> r:<radius> a:<action> b:<blocks> e:<exclude> &f- search the log\n&7/co lookup <page> &f- another page of the last lookup\n&7/co menu [page] &f- the last lookup as a chest menu\n&7/co purge t:<time> &f- delete what is older",
+        "&7/co inspect &f- click blocks to see their history\n&7/co lookup u:<player> t:<time> r:<radius> a:<action> b:<blocks> e:<exclude> &f- search the log\n&7/co lookup <page> &f- another page of the last lookup\n&7/co menu [page] &f- the last lookup as a chest menu\n&7/co rollback u:<player> t:<time> r:<radius> a:<action> b:<blocks> e:<exclude> [#preview] [#confirm] [#items] &f- undo changes\n&7/co restore <same parameters> &f- redo what a rollback undid\n&7/co apply &f/ &7/co cancel &f- apply or cancel a preview\n&7/co undo &f- revert your last rollback or restore\n&7/co purge t:<time> u:<player> &f- delete what is older, or a player's rows",
     ),
     (
         "inspect-on",
@@ -141,6 +194,10 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ),
     ("line-chat", "&7{ago} &f- &3{user}&f: {message}"),
     ("line-command", "&7{ago} &f- &3{user}&f ran &7/{message}"),
+    (
+        "line-sign",
+        "&7{ago} &f- &3{user}&f {verb} &7\"{message}\" &7({x} {y} {z}{world})",
+    ),
     ("rolled-back", " &8(rolled back)"),
     ("ago", "{time} ago"),
     ("verb-break", "broke"),
@@ -153,9 +210,10 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("verb-command", "ran"),
     ("verb-login", "logged in"),
     ("verb-logout", "logged out"),
+    ("verb-sign", "wrote"),
     (
         "bad-action",
-        "&cUnknown action \"{word}\". Use block, +block, -block, container, +container, -container, click, kill, chat, command or session.",
+        "&cUnknown action \"{word}\". Use block, +block, -block, container, +container, -container, click, kill, chat, command, session or sign.",
     ),
     (
         "bad-radius",
@@ -178,15 +236,76 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("not-running", "&cThe block log isn't running: {error}"),
     (
         "purge-needs-time",
-        "&cGive an age: /co purge t:<time>, at least a day.",
+        "&cGive an age or a player: /co purge t:<time> (at least a day) or u:<player>.",
     ),
     (
         "purge-too-recent",
         "&cA purge must keep at least the last day.",
     ),
-    ("purge-started", "&7Purging what is older than {time}..."),
+    ("purge-started", "&7Purging the log ({time})..."),
     ("purge-done", "&aPurge done: {rows} rows deleted."),
     ("purge-failed", "&cPurge failed: {error}"),
+    ("rollback-searching", "&7Searching the log..."),
+    (
+        "rollback-needs-time",
+        "&cGive a time: /co {command} t:<time>, like t:2h.",
+    ),
+    (
+        "radius-too-big",
+        "&cThe radius can be at most {max}. r:#global and r:#<world> are for the console.",
+    ),
+    (
+        "rollback-too-many",
+        "&cThat is {rows} log rows, more than the {max} one rollback takes without confirmation. Narrow it, or add #confirm.",
+    ),
+    (
+        "rollback-busy",
+        "&cA rollback or restore is already running. Wait for it to finish.",
+    ),
+    (
+        "items-needs-permission",
+        "&cYou don't have permission to move items in a rollback (#items).",
+    ),
+    (
+        "rollback-withheld",
+        "&e{count} item stacks or container changes left out: without #items a rollback writes no items, as the ones it would put back may already be in someone's inventory.",
+    ),
+    ("rollback-none", "&7Nothing to roll back."),
+    ("restore-none", "&7Nothing to restore."),
+    (
+        "rollback-started",
+        "&7Rolling back {rows} changes: {blocks} blocks, {items} item stacks, {entities} entities...",
+    ),
+    (
+        "restore-started",
+        "&7Restoring {rows} changes: {blocks} blocks, {items} item stacks, {entities} entities...",
+    ),
+    (
+        "rollback-done",
+        "&aRollback done: {blocks} blocks, {items} items and {entities} entities in {seconds}s.{skipped}",
+    ),
+    (
+        "restore-done",
+        "&aRestore done: {blocks} blocks, {items} items and {entities} entities in {seconds}s.{skipped}",
+    ),
+    (
+        "rollback-skipped",
+        " &e{count} left out: a block that holds items now, a container no longer there or too full or too empty, a chunk that didn't load, or a state, item or entity the server doesn't know.",
+    ),
+    (
+        "preview-shown",
+        "&7Previewing {blocks} block changes, shown to you only. &f/co apply &7to apply it, &f/co cancel &7to cancel it.",
+    ),
+    (
+        "preview-needs-player",
+        "&cOnly a player in the game can preview.",
+    ),
+    ("preview-none", "&cThere is no preview to apply or cancel."),
+    ("preview-cancelled", "&7Preview cancelled."),
+    (
+        "undo-none",
+        "&cThere is no rollback or restore of yours to undo.",
+    ),
     ("menu-title", "Block Log {page}/{pages}"),
     ("menu-previous", "&ePrevious page"),
     ("menu-next", "&eNext page"),

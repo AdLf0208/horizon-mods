@@ -9,10 +9,13 @@ use mod_api::{
 use crate::format;
 use crate::glue::{self, MenuView, player_place};
 use crate::params::{self, Params, Radius};
-use crate::record::{Action, now};
-use crate::store::{Area, Entry, Filter, LookupError, Page, Row};
+use crate::record::{Action, TextKind, now};
+use crate::rollback::{self, Finished};
+use crate::store::{
+    Area, Entry, Filter, ItemTarget, LookupError, Op, Page, Plan, Row, Selection, UNDOABLE,
+};
 use crate::text;
-use crate::worker::{Answer, Asker, Shown};
+use crate::worker::{Answer, Asker, PurgeOrder, Shown};
 
 /// The permission nodes (phase 0's list) and the operator level each grants by default.
 pub const INSPECT: &str = "blocklog.inspect";
@@ -21,14 +24,16 @@ pub const LOOKUP_CHAT: &str = "blocklog.lookup.chat";
 pub const ROLLBACK: &str = "blocklog.rollback";
 pub const RESTORE: &str = "blocklog.restore";
 pub const PURGE: &str = "blocklog.purge";
-const NODES: [(&str, u8); 6] = [
+/// `#items`: a rollback or restore that moves items, which can duplicate them.
+pub const ITEMS: &str = "blocklog.rollback.items";
+const NODES: [(&str, u8); 7] = [
     (INSPECT, 3),
     (LOOKUP, 3),
     (LOOKUP_CHAT, 3),
-    // Declared now so roles can name them; `/co rollback` and `/co restore` come with the next version.
     (ROLLBACK, 3),
     (RESTORE, 3),
     (PURGE, 4),
+    (ITEMS, 4),
 ];
 
 fn node(name: &str) -> PermissionNode {
@@ -60,6 +65,10 @@ pub fn usages(commands: &mut Vec<NodeCommand>) {
         ("co lookup [params:text]", LOOKUP),
         ("co l [params:text]", LOOKUP),
         ("co menu [page:integer]", LOOKUP),
+        ("co rollback <params:text>", ROLLBACK),
+        ("co rb <params:text>", ROLLBACK),
+        ("co restore <params:text>", RESTORE),
+        ("co rs <params:text>", RESTORE),
         ("co purge <params:text>", PURGE),
     ];
     for (usage, name) in usages {
@@ -67,9 +76,10 @@ pub fn usages(commands: &mut Vec<NodeCommand>) {
     }
 }
 
-/// The help usages carry no node: `run` shows the help to a holder of any node.
+/// These usages carry no node: `run` shows the help to a holder of any node, and checks the node
+/// of the pending operation's kind (rollback or restore) for `apply`, `cancel` and `undo`.
 pub fn help_usages(commands: &mut Vec<Command>) {
-    for usage in ["co", "co help"] {
+    for usage in ["co", "co help", "co apply", "co cancel", "co undo"] {
         commands.push(Command::new(usage));
     }
 }
@@ -131,8 +141,14 @@ fn tell(host: &mut dyn ServerHost, to: Asker, line: &str) {
                 let _ = p.tell(host, text::line(line));
             }
         }
-        // The console's command has returned by now: its answer goes to the server's output.
-        Asker::Console => println!("[blocklog] {}", text::plain(line)),
+        // The console's command has returned by now: its answer goes to the server's console.
+        Asker::Console => {
+            let _ = host.messages().console_log(
+                crate::causes::OWN_ID,
+                mod_api::ConsoleLevel::Info,
+                &text::plain(line),
+            );
+        }
     }
 }
 
@@ -173,6 +189,10 @@ pub fn run(
     let needs: &[&str] = match sub {
         "inspect" | "i" => &[INSPECT],
         "lookup" | "l" | "menu" => &[LOOKUP],
+        "rollback" | "rb" => &[ROLLBACK],
+        "restore" | "rs" => &[RESTORE],
+        // What these finish is checked against the pending operation's kind.
+        "apply" | "cancel" | "undo" => &[ROLLBACK, RESTORE],
         "purge" => &[PURGE],
         // The help is for anyone who holds any of the nodes.
         "help" => &[INSPECT, LOOKUP, LOOKUP_CHAT, ROLLBACK, RESTORE, PURGE],
@@ -207,6 +227,21 @@ pub fn run(
         "inspect" | "i" => inspect(host, source),
         "lookup" | "l" => lookup(host, source, &text_argument(invocation, "params")),
         "menu" => menu(host, source, integer_argument(invocation, "page")),
+        "rollback" | "rb" => operate(
+            host,
+            source,
+            Op::Rollback,
+            &text_argument(invocation, "params"),
+        ),
+        "restore" | "rs" => operate(
+            host,
+            source,
+            Op::Restore,
+            &text_argument(invocation, "params"),
+        ),
+        "apply" => apply(host, source),
+        "cancel" => cancel(host, source),
+        "undo" => undo(host, source),
         "purge" => purge(host, source, &text_argument(invocation, "params")),
         _ => {
             for line in message("help", &[]).lines() {
@@ -322,7 +357,7 @@ fn lookup(host: &mut dyn ServerHost, source: &CommandSource, words: &str) {
             }
         }
     };
-    if !filter.texts.is_empty() && !allowed(host, source, LOOKUP_CHAT) {
+    if filter.texts.iter().any(|k| k.is_private()) && !allowed(host, source, LOOKUP_CHAT) {
         reply(host, &message("lookup-chat-needs-permission", &[]));
         return;
     }
@@ -345,7 +380,7 @@ fn ask(host: &mut dyn ServerHost, to: Asker, shown: Shown, filter: Filter, page:
             .is_ok()
     })
     .unwrap_or(false);
-    if sent && shown == Shown::Lookup {
+    if sent && matches!(shown, Shown::Lookup) {
         reply(host, &message("lookup-searching", &[]));
     }
 }
@@ -358,10 +393,13 @@ pub fn inspect_at(
     pos: [i32; 3],
     containers: bool,
 ) {
-    let actions = if containers {
-        vec![Action::ContainerAdd, Action::ContainerRemove]
+    let (actions, texts) = if containers {
+        (vec![Action::ContainerAdd, Action::ContainerRemove], vec![])
     } else {
-        vec![Action::Break, Action::Place, Action::Click, Action::Kill]
+        (
+            vec![Action::Break, Action::Place, Action::Click, Action::Kill],
+            vec![TextKind::Sign],
+        )
     };
     let filter = Filter {
         users: vec![],
@@ -375,20 +413,30 @@ pub fn inspect_at(
             max: pos,
         },
         actions,
-        texts: vec![],
+        texts,
     };
     ask(host, Asker::Player(player), Shown::Inspect(pos), filter, 1);
+}
+
+fn error_line(error: &LookupError) -> String {
+    match error {
+        LookupError::UnknownUser(user) => message("unknown-user", &[("user", user)]),
+        LookupError::Database(error) => message("database-error", &[("error", error)]),
+        LookupError::TooMany(rows) => {
+            let max = glue::with(|s| s.config.max_rollback_rows).unwrap_or(0);
+            let max = if max == 0 { HARD_MAX_ROWS } else { max as u64 };
+            message(
+                "rollback-too-many",
+                &[("rows", &rows.to_string()), ("max", &max.to_string())],
+            )
+        }
+    }
 }
 
 fn page_lines(result: &Result<Page, LookupError>, shown: Shown) -> Vec<String> {
     let page = match result {
         Ok(page) => page,
-        Err(LookupError::UnknownUser(user)) => {
-            return vec![message("unknown-user", &[("user", user)])];
-        }
-        Err(LookupError::Database(error)) => {
-            return vec![message("database-error", &[("error", error)])];
-        }
+        Err(error) => return vec![error_line(error)],
     };
     let header = match shown {
         Shown::Inspect([x, y, z]) => {
@@ -411,17 +459,21 @@ fn page_lines(result: &Result<Page, LookupError>, shown: Shown) -> Vec<String> {
 
 fn purge(host: &mut dyn ServerHost, source: &CommandSource, words: &str) {
     let words: Vec<&str> = words.split_whitespace().collect();
-    let age = match params::parse_purge(&words) {
-        Ok(age) => age,
+    let purge = match params::parse_purge(&words) {
+        Ok(purge) => purge,
         Err(refused) => {
             reply(host, &message(refused.key, &[("word", &refused.word)]));
             return;
         }
     };
     let to = asker(source);
+    let order = PurgeOrder {
+        before: purge.age.map(|age| now() - age),
+        users: purge.users,
+    };
     glue::with(|s| {
         if let Ok(w) = s.worker() {
-            w.purge(to, now() - age);
+            w.purge(to, order);
         }
     });
     let shown = words.join(" ");
@@ -597,13 +649,430 @@ pub fn deliver(host: &mut dyn ServerHost) {
             Answer::Purged { to, result } => {
                 let line = match result {
                     Ok(rows) => message("purge-done", &[("rows", &rows.to_string())]),
-                    Err(error) => message("purge-failed", &[("error", &error)]),
+                    Err(LookupError::Database(error)) => {
+                        message("purge-failed", &[("error", &error)])
+                    }
+                    Err(error) => error_line(&error),
                 };
                 tell(host, to, &line);
             }
+            Answer::Plan {
+                to,
+                op,
+                preview,
+                confirmed,
+                result,
+            } => planned(host, to, op, preview, confirmed, result),
         }
     }
     glue::tick_ended();
+    rollback::pump(host);
+    if let Some(finished) = rollback::tick(host) {
+        finish(host, finished);
+    }
+}
+
+// ---- rollback and restore ----
+
+fn op_key(op: Op, what: &str) -> String {
+    match op {
+        Op::Rollback => format!("rollback-{what}"),
+        Op::Restore => format!("restore-{what}"),
+    }
+}
+
+fn command_name(op: Op) -> &'static str {
+    match op {
+        Op::Rollback => "rollback",
+        Op::Restore => "restore",
+    }
+}
+
+/// `/co rollback` and `/co restore`: the lookup's parameters, a time required, a default
+/// radius around a player who names no one, and `#preview`.
+fn operate(host: &mut dyn ServerHost, source: &CommandSource, op: Op, words: &str) {
+    let words: Vec<&str> = words.split_whitespace().collect();
+    let params = match params::parse(&words) {
+        Ok(params) => params,
+        Err(refused) => {
+            reply(host, &message(refused.key, &[("word", &refused.word)]));
+            return;
+        }
+    };
+    if params.time.is_none() {
+        reply(
+            host,
+            &message("rollback-needs-time", &[("command", command_name(op))]),
+        );
+        return;
+    }
+    let (default_radius, max_radius) =
+        glue::with(|s| (s.config.default_radius, s.config.max_radius)).unwrap_or((10, 100));
+    let mut params = params;
+    let is_player = matches!(source, CommandSource::Player { .. });
+    // `r:#global` and `r:#<world>` are larger than any radius: only the console takes them
+    // while `max-radius` is set.
+    if radius_too_big(&params.radius, max_radius, is_player) {
+        let max = max_radius.to_string();
+        reply(host, &message("radius-too-big", &[("max", &max)]));
+        return;
+    }
+    if params.radius.is_none() && params.users.is_empty() && is_player {
+        params.radius = Some(Radius::Blocks(default_radius));
+    }
+    if params.preview && !is_player {
+        reply(host, &message("preview-needs-player", &[]));
+        return;
+    }
+    if params.items && !allowed(host, source, ITEMS) {
+        reply(host, &message("items-needs-permission", &[]));
+        return;
+    }
+    let mut filter = match filter_of(host, source, &params) {
+        Ok(filter) => filter,
+        Err(line) => {
+            reply(host, &line);
+            return;
+        }
+    };
+    filter.actions = rollback_actions(&params, &filter.actions);
+    filter.texts.clear();
+    if rollback::busy() {
+        reply(host, &message("rollback-busy", &[]));
+        return;
+    }
+    plan(
+        host,
+        asker(source),
+        op,
+        params.preview,
+        params.confirm,
+        params.items,
+        Selection::Filter(filter),
+    );
+}
+
+/// Whether `radius` is more than `max_radius` allows (0 for no limit). `r:#global` and
+/// `r:#<world>` are larger than any radius: only the console takes them.
+fn radius_too_big(radius: &Option<Radius>, max_radius: i32, is_player: bool) -> bool {
+    max_radius > 0
+        && match radius {
+            Some(Radius::Blocks(r)) => *r > max_radius,
+            Some(Radius::Global | Radius::World(_)) => is_player,
+            None => false,
+        }
+}
+
+/// The actions a rollback or restore works on: the `a:` ones that can be undone; without `a:`,
+/// blocks and containers (kills are undone only when asked for with `a:kill`).
+fn rollback_actions(params: &Params, asked: &[Action]) -> Vec<Action> {
+    let actions = if params.any_action {
+        asked
+    } else {
+        &ROLLBACK_DEFAULT
+    };
+    actions
+        .iter()
+        .copied()
+        .filter(|a| UNDOABLE.contains(a))
+        .collect()
+}
+
+/// The most rows one rollback or restore takes, even with `#confirm`.
+const HARD_MAX_ROWS: u64 = 1_000_000;
+
+/// What a rollback or restore without `a:` works on.
+const ROLLBACK_DEFAULT: [Action; 4] = [
+    Action::Break,
+    Action::Place,
+    Action::ContainerAdd,
+    Action::ContainerRemove,
+];
+
+fn plan(
+    host: &mut dyn ServerHost,
+    to: Asker,
+    op: Op,
+    preview: bool,
+    confirmed: bool,
+    with_items: bool,
+    selection: Selection,
+) {
+    // Unconfirmed: `max-rollback-rows`. Confirmed, or without a limit: a ceiling that keeps a
+    // plan's rows (held in memory, written on the server thread) within reach.
+    let max = glue::with(|s| s.config.max_rollback_rows).unwrap_or(0) as u64;
+    let limit = if confirmed || max == 0 {
+        HARD_MAX_ROWS
+    } else {
+        max
+    };
+    rollback::set_planning(true);
+    let sent = glue::with(|s| {
+        s.worker()
+            .map(|w| {
+                w.plan(
+                    to,
+                    op,
+                    preview,
+                    confirmed,
+                    with_items,
+                    Some(limit),
+                    selection,
+                )
+            })
+            .is_ok()
+    })
+    .unwrap_or(false);
+    if sent {
+        reply(host, &message("rollback-searching", &[]));
+    } else {
+        rollback::set_planning(false);
+    }
+}
+
+/// A plan came back: shown to its caller for a preview, else started.
+fn planned(
+    host: &mut dyn ServerHost,
+    to: Asker,
+    op: Op,
+    preview: bool,
+    confirmed: bool,
+    result: Result<Plan, LookupError>,
+) {
+    rollback::set_planning(false);
+    let plan = match result {
+        Ok(plan) => plan,
+        Err(error) => return tell(host, to, &error_line(&error)),
+    };
+    if plan.is_empty() {
+        return tell(host, to, &message(&op_key(op, "none"), &[]));
+    }
+    // The server thread writes (or shows) every row: a large one needs `#confirm`.
+    let max = glue::with(|s| s.config.max_rollback_rows).unwrap_or(0);
+    if !confirmed && max > 0 && plan.ids.len() > max {
+        let rows = plan.ids.len().to_string();
+        return tell(
+            host,
+            to,
+            &message(
+                "rollback-too-many",
+                &[("rows", &rows), ("max", &max.to_string())],
+            ),
+        );
+    }
+    if preview {
+        if let Asker::Player(uuid) = to {
+            // A new preview replaces the old one, whose blocks are shown as they are first.
+            let _ = rollback::end_preview(uuid);
+            let shown = rollback::preview(host, uuid, op, plan);
+            tell(
+                host,
+                to,
+                &message("preview-shown", &[("blocks", &shown.to_string())]),
+            );
+        }
+        return;
+    }
+    begin(host, to, op, plan);
+}
+
+fn begin(host: &mut dyn ServerHost, to: Asker, op: Op, plan: Plan) {
+    let withheld = plan.withheld;
+    let with_items = plan.with_items;
+    let counts = [
+        plan.ids.len(),
+        plan.blocks.len(),
+        plan.items.len(),
+        plan.entities.len(),
+    ]
+    .map(|n| n.to_string());
+    if !rollback::start(to, op, plan) {
+        return tell(host, to, &message("rollback-busy", &[]));
+    }
+    let line = message(
+        &op_key(op, "started"),
+        &[
+            ("rows", &counts[0]),
+            ("blocks", &counts[1]),
+            ("items", &counts[2]),
+            ("entities", &counts[3]),
+        ],
+    );
+    tell(host, to, &line);
+    if withheld > 0 {
+        let count = withheld.to_string();
+        tell(
+            host,
+            to,
+            &message("rollback-withheld", &[("count", &count)]),
+        );
+    }
+    // Items made by a rollback are copies of ones a player may still hold: the server's log
+    // says who made them, for the item ledger's alerts.
+    let items = if with_items {
+        "WITH items (copies of items players may hold can appear)".to_owned()
+    } else {
+        format!("without items ({withheld} left out)")
+    };
+    eprintln!(
+        "[blocklog] {op:?} started by {}: {} rows, {} blocks, {} item targets, {} entities, {items}",
+        asker_name(host, to),
+        counts[0],
+        counts[1],
+        counts[2],
+        counts[3],
+    );
+}
+
+fn asker_name(host: &dyn ServerHost, to: Asker) -> String {
+    match to {
+        Asker::Player(uuid) => host
+            .player(uuid)
+            .and_then(|p| p.name(host))
+            .unwrap_or_else(|| format!("{uuid:032x}")),
+        Asker::Console => "the console".into(),
+    }
+}
+
+/// An operation ended: its rows are marked, its caller told, and `/co undo` can revert it.
+fn finish(host: &mut dyn ServerHost, f: Finished) {
+    glue::with(|s| {
+        if let Ok(w) = s.worker() {
+            w.mark(f.ids.clone(), f.op == Op::Rollback);
+        }
+    });
+    let skipped = if f.stats.skipped > 0 {
+        message(
+            "rollback-skipped",
+            &[("count", &f.stats.skipped.to_string())],
+        )
+    } else {
+        String::new()
+    };
+    let seconds = format!("{:.1}", f.seconds);
+    let line = message(
+        &op_key(f.op, "done"),
+        &[
+            ("blocks", &f.stats.blocks.to_string()),
+            ("items", &f.stats.items.to_string()),
+            ("entities", &f.stats.entities.to_string()),
+            ("seconds", &seconds),
+            ("skipped", &skipped),
+        ],
+    );
+    tell(host, f.to, &line);
+    rollback::done(
+        f.to,
+        rollback::Done {
+            op: f.op,
+            ids: f.ids,
+            moved: f.moved,
+            with_items: f.with_items,
+        },
+    );
+}
+
+/// The node that runs `op`.
+fn node_of(op: Op) -> &'static str {
+    match op {
+        Op::Rollback => ROLLBACK,
+        Op::Restore => RESTORE,
+    }
+}
+
+fn previewer(host: &mut dyn ServerHost, source: &CommandSource) -> Option<u128> {
+    match source {
+        CommandSource::Player { player, .. } => Some(player.uuid()),
+        _ => {
+            reply(host, &message("preview-needs-player", &[]));
+            None
+        }
+    }
+}
+
+/// `/co apply`: the caller's preview, made real. The plan is worked out again from its rows, so
+/// the ones another operation has changed since the preview aren't written twice.
+fn apply(host: &mut dyn ServerHost, source: &CommandSource) {
+    let Some(uuid) = previewer(host, source) else {
+        return;
+    };
+    if rollback::busy() {
+        return reply(host, &message("rollback-busy", &[]));
+    }
+    let Some(op) = rollback::preview_op(uuid) else {
+        return reply(host, &message("preview-none", &[]));
+    };
+    if !allowed(host, source, node_of(op)) {
+        return reply(host, &message("no-permission", &[]));
+    }
+    if rollback::preview_items(uuid) && !allowed(host, source, ITEMS) {
+        return reply(host, &message("items-needs-permission", &[]));
+    }
+    if let Some((op, previewed)) = rollback::end_preview(uuid) {
+        // Already past the row cap when it was previewed.
+        plan(
+            host,
+            Asker::Player(uuid),
+            op,
+            false,
+            true,
+            previewed.with_items,
+            Selection::Ids(previewed.ids),
+        );
+    }
+}
+
+/// `/co cancel`: the caller's preview goes, and the real blocks show again.
+fn cancel(host: &mut dyn ServerHost, source: &CommandSource) {
+    let Some(uuid) = previewer(host, source) else {
+        return;
+    };
+    let key = match rollback::end_preview(uuid) {
+        Some(_) => "preview-cancelled",
+        None => "preview-none",
+    };
+    reply(host, &message(key, &[]));
+}
+
+/// `/co undo`: the caller's last rollback restored, or their last restore rolled back, with the
+/// items it really moved. The entry stays until the operation ends, so a refused or empty undo
+/// leaves it.
+fn undo(host: &mut dyn ServerHost, source: &CommandSource) {
+    let to = asker(source);
+    if rollback::busy() {
+        return reply(host, &message("rollback-busy", &[]));
+    }
+    let Some(last) = rollback::last_done(to) else {
+        return reply(host, &message("undo-none", &[]));
+    };
+    // Whoever may run an operation may take it back.
+    if !allowed(host, source, node_of(last.op)) {
+        return reply(host, &message("no-permission", &[]));
+    }
+    if last.with_items && !allowed(host, source, ITEMS) {
+        return reply(host, &message("items-needs-permission", &[]));
+    }
+    let items = last
+        .moved
+        .into_iter()
+        .map(|t| ItemTarget {
+            delta: -t.delta,
+            ..t
+        })
+        .collect();
+    let selection = Selection::Reverse {
+        ids: last.ids,
+        items,
+    };
+    plan(
+        host,
+        to,
+        last.op.opposite(),
+        false,
+        true,
+        last.with_items,
+        selection,
+    );
 }
 
 /// Whether `player` is inspecting and still holds `blocklog.inspect`; one who lost it stops.
@@ -621,6 +1090,27 @@ pub fn inspecting(host: &mut dyn ServerHost, player: u128) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_players_global_or_world_radius_is_over_the_limit_but_the_consoles_is_not() {
+        let global = Some(Radius::Global);
+        assert!(radius_too_big(&global, 100, true));
+        assert!(radius_too_big(&Some(Radius::World("w".into())), 100, true));
+        assert!(!radius_too_big(&global, 100, false));
+        assert!(!radius_too_big(&global, 0, true));
+        assert!(radius_too_big(&Some(Radius::Blocks(101)), 100, false));
+        assert!(!radius_too_big(&Some(Radius::Blocks(100)), 100, true));
+    }
+
+    #[test]
+    fn a_rollback_without_actions_leaves_kills_alone() {
+        let plain = params::parse(&["u:x", "t:1d"]).unwrap();
+        let actions = rollback_actions(&plain, &Action::ALL);
+        assert!(!actions.contains(&Action::Kill));
+        assert!(actions.contains(&Action::Break) && actions.contains(&Action::ContainerAdd));
+        let kills = params::parse(&["u:x", "t:1d", "a:kill"]).unwrap();
+        assert_eq!(rollback_actions(&kills, &kills.actions), [Action::Kill]);
+    }
 
     #[test]
     fn a_huge_radius_clamps_instead_of_wrapping() {

@@ -56,14 +56,17 @@ pub enum TextKind {
     Command = 1,
     Login = 2,
     Logout = 3,
+    /// A sign's new text, as its editor wrote it.
+    Sign = 4,
 }
 
 impl TextKind {
-    pub const ALL: [TextKind; 4] = [
+    pub const ALL: [TextKind; 5] = [
         TextKind::Chat,
         TextKind::Command,
         TextKind::Login,
         TextKind::Logout,
+        TextKind::Sign,
     ];
 
     pub fn from_code(code: i64) -> Option<Self> {
@@ -76,7 +79,13 @@ impl TextKind {
             TextKind::Command => "verb-command",
             TextKind::Login => "verb-login",
             TextKind::Logout => "verb-logout",
+            TextKind::Sign => "verb-sign",
         }
+    }
+
+    /// Chat, commands and sessions: what `blocklog.lookup.chat` gates.
+    pub fn is_private(self) -> bool {
+        !matches!(self, TextKind::Sign)
     }
 }
 
@@ -88,8 +97,7 @@ pub enum Actor {
         uuid: u128,
         name: String,
     },
-    // Built once the engine names a change's cause (`block_changed_by`): `#creeper`, `#fire`.
-    #[allow(dead_code)]
+    /// A cause that isn't a player (`causes.rs`).
     Other(String),
 }
 
@@ -125,7 +133,8 @@ pub struct Change {
     pub state: Option<String>,
     /// What a placement replaced (water, grass), as a state.
     pub old: Option<String>,
-    /// Network NBT: a broken block's block entity, or an item's components.
+    /// Network NBT: the block entity a change removed (a chest's items, a sign's text), an item's
+    /// components, or a killed entity's data.
     pub data: Option<Vec<u8>>,
 }
 

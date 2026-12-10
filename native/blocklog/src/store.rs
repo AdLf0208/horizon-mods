@@ -190,15 +190,34 @@ pub fn insert(conn: &mut Connection, ids: &mut Ids, records: &[Record]) -> rusql
     tx.commit()
 }
 
-/// Deletes every row older than `before` (Unix seconds), a chunk at a time. Returns how many.
-pub fn purge(conn: &Connection, before: i64) -> rusqlite::Result<u64> {
+/// Deletes the rows older than `before` (Unix seconds; any age with None) of `users` (by name;
+/// everyone's with none), a chunk at a time. Returns how many.
+pub fn purge(conn: &Connection, before: Option<i64>, users: &[String]) -> Result<u64, LookupError> {
+    let mut clause = Clause::new();
+    if let Some(before) = before {
+        clause.push("time < ?".into(), [Value::Integer(before)]);
+    }
+    if !users.is_empty() {
+        let mut ids = Vec::new();
+        for name in users {
+            let found = ids_of(conn, "users", "name", std::slice::from_ref(name))?;
+            if found.is_empty() {
+                return Err(LookupError::UnknownUser(name.clone()));
+            }
+            ids.extend(found);
+        }
+        clause.ids("user", false, &ids);
+    }
     let mut total = 0u64;
     for table in ["log", "text"] {
         let sql = format!(
-            "DELETE FROM {table} WHERE id IN (SELECT id FROM {table} WHERE time < ?1 LIMIT ?2)"
+            "DELETE FROM {table} WHERE id IN (SELECT id FROM {table} WHERE {} LIMIT {PURGE_CHUNK})",
+            clause.text()
         );
         loop {
-            let n = conn.prepare_cached(&sql)?.execute([before, PURGE_CHUNK])?;
+            let n = conn
+                .prepare_cached(&sql)?
+                .execute(params_from_iter(clause.values.iter()))?;
             total += n as u64;
             if (n as i64) < PURGE_CHUNK {
                 break;
@@ -275,6 +294,8 @@ pub struct Page {
 pub enum LookupError {
     UnknownUser(String),
     Database(String),
+    /// A rollback or restore over more rows than it may take: how many it found.
+    TooMany(u64),
 }
 
 impl From<rusqlite::Error> for LookupError {
@@ -307,6 +328,7 @@ fn placeholders(n: usize) -> String {
 }
 
 /// The WHERE clause of one table and its values.
+#[derive(Clone)]
 struct Clause {
     sql: Vec<String>,
     values: Vec<Value>,
@@ -339,13 +361,15 @@ impl Clause {
     }
 }
 
-/// Runs `filter` and returns page `page` (1-based) of `per_page` rows, newest first.
-pub fn lookup(
-    conn: &Connection,
-    filter: &Filter,
-    page: u32,
-    per_page: u32,
-) -> Result<Page, LookupError> {
+/// A filter's names turned into ids: the clause both tables share, and the materials asked for
+/// and left out.
+struct Resolved {
+    common: Clause,
+    included: Vec<i64>,
+    excluded: Vec<i64>,
+}
+
+fn resolve(conn: &Connection, filter: &Filter) -> Result<Resolved, LookupError> {
     let mut users = Vec::new();
     for name in &filter.users {
         let found = ids_of(conn, "users", "name", std::slice::from_ref(name))?;
@@ -395,22 +419,40 @@ pub fn lookup(
             );
         }
     }
+    Ok(Resolved {
+        common,
+        included,
+        excluded,
+    })
+}
 
+/// The `log` table's clause for `filter` and `actions`.
+fn log_clause(resolved: &Resolved, filter: &Filter, actions: &[Action]) -> Clause {
+    let mut log = resolved.common.clone();
+    let codes: Vec<i64> = actions.iter().map(|a| *a as i64).collect();
+    log.ids("action", false, &codes);
+    if !filter.include.is_empty() {
+        log.ids("material", false, &resolved.included);
+    }
+    if !resolved.excluded.is_empty() {
+        log.ids("material", true, &resolved.excluded);
+    }
+    log
+}
+
+/// Runs `filter` and returns page `page` (1-based) of `per_page` rows, newest first.
+pub fn lookup(
+    conn: &Connection,
+    filter: &Filter,
+    page: u32,
+    per_page: u32,
+) -> Result<Page, LookupError> {
+    let resolved = resolve(conn, filter)?;
+    let common = &resolved.common;
     let mut parts = Vec::new();
     let mut values = Vec::new();
     if !filter.actions.is_empty() {
-        let mut log = Clause {
-            sql: common.sql.clone(),
-            values: common.values.clone(),
-        };
-        let codes: Vec<i64> = filter.actions.iter().map(|a| *a as i64).collect();
-        log.ids("action", false, &codes);
-        if !filter.include.is_empty() {
-            log.ids("material", false, &included);
-        }
-        if !excluded.is_empty() {
-            log.ids("material", true, &excluded);
-        }
+        let log = log_clause(&resolved, filter, &filter.actions);
         parts.push(format!(
             "SELECT time, id, user, world, x, y, z, 0 AS source, action AS what, material, amount, rolled_back, NULL AS message
              FROM log WHERE {}",
@@ -492,6 +534,356 @@ pub fn lookup(
         page,
         pages,
     })
+}
+
+// ---- rollback and restore ----
+
+/// Which way an operation goes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Op {
+    /// Puts back what was there before the changes (`/co rollback`).
+    Rollback,
+    /// Makes the rolled back changes again (`/co restore`).
+    Restore,
+}
+
+impl Op {
+    pub fn opposite(self) -> Self {
+        match self {
+            Op::Rollback => Op::Restore,
+            Op::Restore => Op::Rollback,
+        }
+    }
+}
+
+/// The actions a rollback undoes.
+pub const UNDOABLE: [Action; 5] = [
+    Action::Break,
+    Action::Place,
+    Action::ContainerAdd,
+    Action::ContainerRemove,
+    Action::Kill,
+];
+
+/// The rows an operation works on: a lookup's, or the ones an earlier operation changed.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Selection {
+    Filter(Filter),
+    Ids(Vec<i64>),
+    /// The rows an earlier operation changed, for `/co undo`: its blocks and entities are worked
+    /// out from the rows again, its items are exactly `items` (what that operation really moved,
+    /// reversed), as a container may have taken less than the rows say.
+    Reverse {
+        ids: Vec<i64>,
+        items: Vec<ItemTarget>,
+    },
+}
+
+/// A block to write: its state as text and the block entity data to load into it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct BlockTarget {
+    pub world: String,
+    pub pos: [i32; 3],
+    pub state: String,
+    pub data: Option<Vec<u8>>,
+}
+
+/// Items to put into (`delta` above 0) or take out of the container at `pos`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ItemTarget {
+    pub world: String,
+    pub pos: [i32; 3],
+    pub item: String,
+    /// Network NBT of its components, empty for none.
+    pub components: Vec<u8>,
+    pub delta: i64,
+}
+
+/// A killed entity to bring back (`summon`), or one brought back to take away again.
+#[derive(Clone, Debug, PartialEq)]
+pub struct EntityTarget {
+    pub world: String,
+    pub pos: [i32; 3],
+    pub kind: String,
+    /// Network NBT as it was saved when it died.
+    pub nbt: Vec<u8>,
+    pub summon: bool,
+}
+
+/// What an operation writes, worked out from the log, and the rows it covers.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Plan {
+    /// One per position: the state the oldest change found (rollback) or the newest one left
+    /// (restore).
+    pub blocks: Vec<BlockTarget>,
+    pub items: Vec<ItemTarget>,
+    pub entities: Vec<EntityTarget>,
+    pub ids: Vec<i64>,
+    /// Whether items go back too (`#items`): container changes, and the items in block entities'
+    /// and killed mobs' data. Without it they are left out (`items.rs`).
+    pub with_items: bool,
+    /// What was left out for want of `#items`: container rows, and item stacks or loot tables
+    /// taken out of the data written back.
+    pub withheld: u64,
+}
+
+impl Plan {
+    pub fn is_empty(&self) -> bool {
+        self.ids.is_empty()
+    }
+}
+
+/// One row of the log as a plan reads it.
+struct PlanRow {
+    id: i64,
+    world: String,
+    pos: [i32; 3],
+    action: Action,
+    material: String,
+    amount: i64,
+    state: Option<String>,
+    old: Option<String>,
+    data: Option<Vec<u8>>,
+}
+
+const AIR: &str = "minecraft:air";
+
+/// The rows of `selection` that `op` works on (not yet rolled back for a rollback, rolled back
+/// for a restore), oldest first, and what writing them back means.
+pub fn plan(
+    conn: &Connection,
+    selection: &Selection,
+    op: Op,
+    with_items: bool,
+    limit: Option<u64>,
+) -> Result<Plan, LookupError> {
+    let flag = match op {
+        Op::Rollback => 0,
+        Op::Restore => 1,
+    };
+    let columns =
+        "SELECT l.id, w.name, l.x, l.y, l.z, l.action, m.name, l.amount, l.state, l.old, l.data
+         FROM ({rows}) l JOIN worlds w ON w.id = l.world JOIN materials m ON m.id = l.material
+         ORDER BY l.time, l.id";
+    let read = |r: &rusqlite::Row<'_>| -> rusqlite::Result<PlanRow> {
+        Ok(PlanRow {
+            id: r.get(0)?,
+            world: r.get(1)?,
+            pos: [r.get(2)?, r.get(3)?, r.get(4)?],
+            action: Action::from_code(r.get(5)?).unwrap_or(Action::Click),
+            material: r.get(6)?,
+            amount: r.get(7)?,
+            state: r.get(8)?,
+            old: r.get(9)?,
+            data: r.get(10)?,
+        })
+    };
+    let mut rows = Vec::new();
+    match selection {
+        Selection::Filter(filter) => {
+            let resolved = resolve(conn, filter)?;
+            let actions: Vec<Action> = filter
+                .actions
+                .iter()
+                .copied()
+                .filter(|a| UNDOABLE.contains(a))
+                .collect();
+            if actions.is_empty() {
+                return Ok(Plan::default());
+            }
+            let mut clause = log_clause(&resolved, filter, &actions);
+            clause.push("rolled_back = ?".into(), [Value::Integer(flag)]);
+            // Counted before any row is read: every row (with its block entity's data) is held
+            // in memory while the plan is made.
+            if let Some(limit) = limit {
+                let count: i64 = conn.query_row(
+                    &format!("SELECT COUNT(*) FROM log WHERE {}", clause.text()),
+                    params_from_iter(clause.values.iter()),
+                    |r| r.get(0),
+                )?;
+                let count = count.max(0) as u64;
+                if count > limit {
+                    return Err(LookupError::TooMany(count));
+                }
+            }
+            let sql = columns.replace(
+                "{rows}",
+                &format!("SELECT * FROM log WHERE {}", clause.text()),
+            );
+            let mut stmt = conn.prepare(&sql)?;
+            for row in stmt.query_map(params_from_iter(clause.values.iter()), read)? {
+                rows.push(row?);
+            }
+        }
+        Selection::Ids(ids) | Selection::Reverse { ids, .. } => {
+            // Bound parameters are capped (32766); read the ids a chunk at a time.
+            for chunk in ids.chunks(10_000) {
+                let sql = columns.replace(
+                    "{rows}",
+                    &format!(
+                        "SELECT * FROM log WHERE id IN ({}) AND rolled_back = {flag}",
+                        placeholders(chunk.len())
+                    ),
+                );
+                let mut stmt = conn.prepare(&sql)?;
+                for row in stmt.query_map(params_from_iter(chunk.iter()), read)? {
+                    rows.push(row?);
+                }
+            }
+            // Each chunk is in order; together they must be too.
+            rows.sort_by_key(|r| r.id);
+        }
+    }
+    let mut plan = plan_rows(rows, op, with_items);
+    if let Selection::Reverse { items, .. } = selection
+        && with_items
+    {
+        plan.items = items.clone();
+        sort_items(&mut plan.items);
+    }
+    Ok(plan)
+}
+
+/// What writing `rows` (oldest first) back means for `op`.
+///
+/// Without `with_items`, container rows are left out (not even marked: a later `#items` run can
+/// still take them), and item stacks are taken out of the data written back, so nothing that a
+/// player already holds is made again.
+fn plan_rows(rows: Vec<PlanRow>, op: Op, with_items: bool) -> Plan {
+    let mut plan = Plan {
+        with_items,
+        ..Plan::default()
+    };
+    let strip = |data: Option<Vec<u8>>, withheld: &mut u64| -> Option<Vec<u8>> {
+        let data = data?;
+        if with_items {
+            return Some(data);
+        }
+        match crate::items::strip_bytes(&data) {
+            Some((data, taken)) => {
+                *withheld += taken;
+                Some(data)
+            }
+            // Data that doesn't read can't be checked for items: it isn't written back.
+            None => {
+                *withheld += 1;
+                None
+            }
+        }
+    };
+    let mut blocks: HashMap<(String, [i32; 3]), usize> = HashMap::new();
+    let mut items: HashMap<(String, [i32; 3], String, Vec<u8>), i64> = HashMap::new();
+    for row in rows {
+        if row.action.is_container() && !with_items {
+            plan.withheld += 1;
+            continue;
+        }
+        plan.ids.push(row.id);
+        match row.action {
+            Action::Break | Action::Place => {
+                // A hanging entity's break has no state: there is no block to put back.
+                let Some(state) = row.state else { continue };
+                let target = match (op, row.action) {
+                    // Before a break: the block, with its block entity.
+                    (Op::Rollback, Action::Break) => (state, strip(row.data, &mut plan.withheld)),
+                    // Before a placement: what it replaced, with its block entity.
+                    (Op::Rollback, _) => (
+                        row.old.unwrap_or_else(|| AIR.into()),
+                        strip(row.data, &mut plan.withheld),
+                    ),
+                    (Op::Restore, Action::Break) => (AIR.into(), None),
+                    (Op::Restore, _) => (state, None),
+                };
+                let key = (row.world.clone(), row.pos);
+                let block = BlockTarget {
+                    world: row.world,
+                    pos: row.pos,
+                    state: target.0,
+                    data: target.1,
+                };
+                match blocks.get(&key) {
+                    // A rollback keeps the oldest change's state, a restore the newest.
+                    Some(_) if op == Op::Rollback => {}
+                    Some(&i) => plan.blocks[i] = block,
+                    None => {
+                        blocks.insert(key, plan.blocks.len());
+                        plan.blocks.push(block);
+                    }
+                }
+            }
+            Action::ContainerAdd | Action::ContainerRemove => {
+                let added = row.action == Action::ContainerAdd;
+                let delta = if added == (op == Op::Rollback) {
+                    -row.amount
+                } else {
+                    row.amount
+                };
+                let key = (
+                    row.world,
+                    row.pos,
+                    row.material,
+                    row.data.unwrap_or_default(),
+                );
+                *items.entry(key).or_default() += delta;
+            }
+            // A player isn't brought back, nor taken away by a restore.
+            Action::Kill if row.material == "minecraft:player" => {}
+            Action::Kill => {
+                // Kills logged before the entity's data was kept can't be brought back.
+                let data = if op == Op::Rollback {
+                    strip(row.data, &mut plan.withheld)
+                } else {
+                    // A restore only reads the UUID to take the mob away again.
+                    row.data
+                };
+                if let Some(nbt) = data {
+                    plan.entities.push(EntityTarget {
+                        world: row.world,
+                        pos: row.pos,
+                        kind: row.material,
+                        nbt,
+                        summon: op == Op::Rollback,
+                    });
+                }
+            }
+            Action::Click => {}
+        }
+    }
+    let mut items: Vec<ItemTarget> = items
+        .into_iter()
+        .filter(|(_, delta)| *delta != 0)
+        .map(|((world, pos, item, components), delta)| ItemTarget {
+            world,
+            pos,
+            item,
+            components,
+            delta,
+        })
+        .collect();
+    sort_items(&mut items);
+    plan.items = items;
+    plan
+}
+
+/// Takings first, so a container that is full makes room for what goes back.
+fn sort_items(items: &mut [ItemTarget]) {
+    items.sort_by(|a, b| {
+        (a.delta, &a.world, a.pos, &a.item).cmp(&(b.delta, &b.world, b.pos, &b.item))
+    });
+}
+
+/// Marks `ids` as rolled back (or not), a chunk at a time, in one transaction.
+pub fn mark(conn: &mut Connection, ids: &[i64], rolled_back: bool) -> rusqlite::Result<()> {
+    let tx = conn.transaction()?;
+    for chunk in ids.chunks(10_000) {
+        let sql = format!(
+            "UPDATE log SET rolled_back = {} WHERE id IN ({})",
+            i64::from(rolled_back),
+            placeholders(chunk.len())
+        );
+        tx.execute(&sql, params_from_iter(chunk.iter()))?;
+    }
+    tx.commit()
 }
 
 #[cfg(test)]
@@ -722,12 +1114,310 @@ mod tests {
     #[test]
     fn purge_removes_what_is_older_and_keeps_the_rest() {
         let conn = seeded();
-        assert_eq!(purge(&conn, 260).unwrap(), 3);
+        assert_eq!(purge(&conn, Some(260), &[]).unwrap(), 3);
         let mut left = everything();
         left.texts = vec![TextKind::Chat];
         assert_eq!(
             materials(&lookup(&conn, &left, 1, 10).unwrap()),
             ["minecraft:apple", "minecraft:diamond_ore"]
         );
+    }
+
+    #[test]
+    fn purge_of_a_player_takes_all_their_rows() {
+        let conn = seeded();
+        // Alex's place, break and chat line, whatever their age.
+        assert_eq!(purge(&conn, None, &["alex".into()]).unwrap(), 3);
+        let mut left = everything();
+        left.texts = vec![TextKind::Chat];
+        assert_eq!(
+            materials(&lookup(&conn, &left, 1, 10).unwrap()),
+            ["minecraft:apple", "minecraft:dirt"]
+        );
+        assert_eq!(
+            purge(&conn, None, &["Nobody".into()]),
+            Err(LookupError::UnknownUser("Nobody".into()))
+        );
+    }
+
+    fn nbt(key: &str, value: &str) -> Vec<u8> {
+        let mut c = mod_api::Compound::new();
+        c.insert(key.into(), mod_api::Tag::String(value.into()));
+        mod_api::Tag::Compound(c).to_network_bytes().unwrap()
+    }
+
+    fn block_row(
+        time: i64,
+        actor: &Actor,
+        pos: [i32; 3],
+        action: Action,
+        state: &str,
+        old: Option<&str>,
+        data: Option<Vec<u8>>,
+    ) -> Record {
+        Record::Change(Change {
+            time,
+            actor: actor.clone(),
+            place: Place {
+                world: "minecraft:overworld".into(),
+                pos,
+            },
+            action,
+            material: state.split('[').next().unwrap().into(),
+            amount: 1,
+            state: Some(state.into()),
+            old: old.map(Into::into),
+            data,
+        })
+    }
+
+    fn item_row(
+        time: i64,
+        actor: &Actor,
+        pos: [i32; 3],
+        action: Action,
+        item: &str,
+        amount: i64,
+    ) -> Record {
+        Record::Change(Change {
+            time,
+            actor: actor.clone(),
+            place: Place {
+                world: "minecraft:overworld".into(),
+                pos,
+            },
+            action,
+            material: item.into(),
+            amount,
+            state: None,
+            old: None,
+            data: None,
+        })
+    }
+
+    fn since(time: i64) -> Selection {
+        Selection::Filter(Filter {
+            since: Some(time),
+            actions: UNDOABLE.to_vec(),
+            ..everything()
+        })
+    }
+
+    #[test]
+    fn without_items_a_rollback_puts_back_an_empty_chest_and_leaves_container_rows_alone() {
+        let mut conn = db();
+        let alex = player("Alex", 1);
+        let chest = "minecraft:chest[facing=north,type=single,waterlogged=false]";
+        let at = [1, 64, 0];
+        let mut slot = mod_api::Compound::new();
+        slot.insert(
+            "id".into(),
+            mod_api::Tag::String("minecraft:diamond".into()),
+        );
+        slot.insert("count".into(), mod_api::Tag::Int(64));
+        let mut held = mod_api::Compound::new();
+        held.insert(
+            "Items".into(),
+            mod_api::Tag::List(vec![mod_api::Tag::Compound(slot)]),
+        );
+        held.insert("CustomName".into(), mod_api::Tag::String("Stash".into()));
+        let held = mod_api::Tag::Compound(held).to_network_bytes().unwrap();
+        insert(
+            &mut conn,
+            &mut Ids::default(),
+            &[
+                item_row(
+                    105,
+                    &alex,
+                    at,
+                    Action::ContainerRemove,
+                    "minecraft:gold_ingot",
+                    9,
+                ),
+                block_row(110, &alex, at, Action::Break, chest, None, Some(held)),
+            ],
+        )
+        .unwrap();
+        let plan = plan(&conn, &since(100), Op::Rollback, false, None).unwrap();
+        assert_eq!(
+            super::plan(&conn, &since(100), Op::Rollback, false, Some(1)),
+            Err(LookupError::TooMany(2))
+        );
+        // The chest comes back with its name and without the 64 diamonds Alex picked up; the 9
+        // gold ingots he took aren't put back, and their row isn't marked, for an `#items` run.
+        assert_eq!(plan.blocks.len(), 1);
+        let data = plan.blocks[0].data.as_deref().unwrap();
+        let mod_api::Tag::Compound(data) = mod_api::Tag::from_network_bytes(data, None).unwrap().0
+        else {
+            panic!("a compound");
+        };
+        assert!(!crate::items::holds(&data));
+        assert!(data.contains_key(&"CustomName".into()));
+        assert!(plan.items.is_empty());
+        assert_eq!(plan.ids.len(), 1);
+        assert_eq!(plan.withheld, 2);
+        assert!(!plan.with_items);
+    }
+
+    #[test]
+    fn an_undo_puts_back_the_items_that_really_moved() {
+        let mut conn = db();
+        let alex = player("Alex", 1);
+        let chest = [1, 64, 0];
+        insert(
+            &mut conn,
+            &mut Ids::default(),
+            &[item_row(
+                105,
+                &alex,
+                chest,
+                Action::ContainerAdd,
+                "minecraft:apple",
+                10,
+            )],
+        )
+        .unwrap();
+        let rolled = plan(&conn, &since(100), Op::Rollback, true, None).unwrap();
+        mark(&mut conn, &rolled.ids, true).unwrap();
+        // The rollback took out 4 of the 10 apples (6 were gone): the undo puts back 4.
+        let moved = ItemTarget {
+            delta: 4,
+            ..rolled.items[0].clone()
+        };
+        let undo = Selection::Reverse {
+            ids: rolled.ids.clone(),
+            items: vec![moved.clone()],
+        };
+        let undone = plan(&conn, &undo, Op::Restore, true, None).unwrap();
+        assert_eq!((undone.ids, undone.items), (rolled.ids, vec![moved]));
+    }
+
+    #[test]
+    fn a_mixed_area_rolls_back_to_before_its_changes_and_restores() {
+        let mut conn = db();
+        let alex = player("Alex", 1);
+        let creeper = Actor::Other("#creeper".into());
+        let chest = "minecraft:chest[facing=north,type=single,waterlogged=false]";
+        let sign = "minecraft:oak_sign[rotation=0,waterlogged=false]";
+        let (a, b, c, d) = ([0, 64, 0], [1, 64, 0], [2, 64, 0], [3, 64, 0]);
+        insert(
+            &mut conn,
+            &mut Ids::default(),
+            &[
+                // Before the window: Alex's own stone at A stays out of it.
+                block_row(
+                    50,
+                    &alex,
+                    d,
+                    Action::Place,
+                    "minecraft:stone",
+                    Some("minecraft:air"),
+                    None,
+                ),
+                // Alex places stone over grass at A, then breaks it.
+                block_row(
+                    100,
+                    &alex,
+                    a,
+                    Action::Place,
+                    "minecraft:stone",
+                    Some("minecraft:short_grass"),
+                    None,
+                ),
+                block_row(130, &alex, a, Action::Break, "minecraft:stone", None, None),
+                // Alex puts 5 apples in the chest at B and takes 2 diamonds out, then breaks it.
+                item_row(105, &alex, b, Action::ContainerAdd, "minecraft:apple", 5),
+                item_row(
+                    106,
+                    &alex,
+                    b,
+                    Action::ContainerRemove,
+                    "minecraft:diamond",
+                    2,
+                ),
+                block_row(
+                    110,
+                    &alex,
+                    b,
+                    Action::Break,
+                    chest,
+                    None,
+                    Some(nbt("Items", "chest")),
+                ),
+                // A creeper blows up the sign at C.
+                block_row(
+                    120,
+                    &creeper,
+                    c,
+                    Action::Break,
+                    sign,
+                    None,
+                    Some(nbt("front_text", "hello")),
+                ),
+            ],
+        )
+        .unwrap();
+
+        let rollback = plan(&conn, &since(100), Op::Rollback, true, None).unwrap();
+        let target = |pos, state: &str, data| BlockTarget {
+            world: "minecraft:overworld".into(),
+            pos,
+            state: state.into(),
+            data,
+        };
+        assert_eq!(
+            rollback.blocks,
+            [
+                // Before Alex's first change at A: the grass.
+                target(a, "minecraft:short_grass", None),
+                // The chest and the sign, with what they held.
+                target(b, chest, Some(nbt("Items", "chest"))),
+                target(c, sign, Some(nbt("front_text", "hello"))),
+            ]
+        );
+        let items: Vec<(&str, i64)> = rollback
+            .items
+            .iter()
+            .map(|t| (t.item.as_str(), t.delta))
+            .collect();
+        assert_eq!(items, [("minecraft:apple", -5), ("minecraft:diamond", 2)]);
+        assert_eq!(rollback.ids.len(), 6);
+
+        mark(&mut conn, &rollback.ids, true).unwrap();
+        // A second rollback finds nothing left to do.
+        assert!(
+            plan(&conn, &since(100), Op::Rollback, true, None)
+                .unwrap()
+                .is_empty()
+        );
+
+        let restore = plan(
+            &conn,
+            &Selection::Ids(rollback.ids.clone()),
+            Op::Restore,
+            true,
+            None,
+        )
+        .unwrap();
+        let blocks: Vec<([i32; 3], &str)> = restore
+            .blocks
+            .iter()
+            .map(|t| (t.pos, t.state.as_str()))
+            .collect();
+        // The newest change at each place: everything was broken.
+        assert_eq!(
+            blocks,
+            [
+                (a, "minecraft:air"),
+                (b, "minecraft:air"),
+                (c, "minecraft:air")
+            ]
+        );
+        let items: Vec<(&str, i64)> = restore
+            .items
+            .iter()
+            .map(|t| (t.item.as_str(), t.delta))
+            .collect();
+        assert_eq!(items, [("minecraft:diamond", -2), ("minecraft:apple", 5)]);
     }
 }

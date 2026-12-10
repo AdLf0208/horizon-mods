@@ -75,6 +75,7 @@ pub fn row(messages: &Messages, now: i64, row: &Row) -> String {
                 TextKind::Chat => "line-chat",
                 TextKind::Command => "line-command",
                 TextKind::Login | TextKind::Logout => "line-text",
+                TextKind::Sign => "line-sign",
             };
             messages.get(key, &args)
         }
