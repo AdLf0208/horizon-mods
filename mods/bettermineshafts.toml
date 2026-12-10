@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-11"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "03bfab1d6a88ab3c4572124f7812b700f97b7a8e94d5bbba25848884f23b7228"
+changelog = """Slice 14 ports the terrain-driven surface tunnel (VerticalEntrance.determineDirection:300-361): support samples the 5x5 shaft minimum and four 24-step rays (distances 2-25) via GenerationContext::base_height(WorldSurfaceWg) (gate present at structure_type.rs:267); pure determine_surface_tunnel walks tier-by-tier in upstream direction order (N,S,W,E) with the <60/sentinel/>1 guards; assemble emits PieceKind::SurfaceTunnel (5x5xchoice, floor at ceiling-4, one past the shaft wall) and the entrance saves its tunnel facing and carves the mouth; write_surface_tunnel writes shell/floor/carved interior/support stations/cobwebs/vines. Deviations recorded (generation-time choice vs upstream postProcess; length-0 emits nothing; first-free height units; no rails as upstream; shaft always built). One port defect fixed: the saved-span cap refused every real entrance box taller than 64 — loader is now kind-aware (entrance Y <= 512). Proved in game on the exact bytes: tunnel facing east parsed from /bettermineshafts last (oak_planks=219, floor_planks=81, oak_fence=18, cobweb=3), floor cell read back with ctl block; SELFTEST=11 demanding an impossible count (105 tunnels found) and CONTROL=1 both FAIL/EXIT:1; prior legs C-N green in the same run. Ladder at Horizon 11cd443: 58 unit tests pass (red-first seed sweep found 0 tunnels), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-11"
 game = "26.3"
