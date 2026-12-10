@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "aa4df3e35cc3f97293137a6203b5ce34a3fc2d6351d7f85ab42106361e7fe6a9"
+changelog = """Slice 14 adds Lua tables to the subset, unblocking table-valued APIs: LuaValue::Table over an owned ordered map (bool/number-by-ordered-bits/string keys; nil/NaN/table keys refused), value (deep-copy) semantics chosen for deterministic replay and saved-event snapshots, structural ==, #t as the contiguous prefix from [1], nested assignment in place without autovivification (nil assignment removes), deterministic `table` print, bounded at 10,000 entries. Saved events encode tables recursively (scalar shapes unchanged, decode depth <= 64); peripheral.getNames now returns a real array table (tab-string deviation closed; monitor getSize stays a tab string per upstream multi-return, recorded). Proved in game on the exact bytes: phase W prints exactly 3<TAB>2 for t[1], #t over {3,4}, nested t[1][2]=9 reads back 9, harness echo returns the table 3<TAB>2, phase V event queue stays green; SELFTEST=tables inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 149 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Rednet re-gated: tables no longer block it — remaining gap is blocked(no-rednet-surface) (rednet.* itself, computer ids, suspending receive)."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-10"
 game = "26.3"
