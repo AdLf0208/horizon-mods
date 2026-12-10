@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "cc1324eb07e28c486c9fa970f21a2b5180ba9a18fc5a53eb8457777d1241c331"
+changelog = """Adds the Distributor Module (gap 1), gauged first on the target-list save shape: the list sits beside the single Target in the same open module-entry compound (Targets <=8, Distributor {strategy,pulling}, DistNext — Template/Augments precedents), upstream defaults ROUND_ROBIN + push, targets sorted nearest-first, cursor advances before acceptance. Recorded deviations: RANDOM index mixed from tick+position (no level-RNG route in a BE tick), cursor persisted (upstream resets on recompile), plain push item model (jar mode predicate not carried). Proved in game on the exact bytes: eight stone round robin over two sneak-selected chests land near 4 / far 4 with buffer empty; a single-target Sender Mk2 beside it puts all eight in its own chest (differential); nearest_first fills the near chest 8/0; no-target keeps buffer 8; pulling distributor with Regulator 4 round robins eight out of two sources (buffer 8, sources 4/4); shaped recipe crafts in a real table; SELFTEST=distributor inverts to FAIL/EXIT:1; detector/Mk1/Mk2 legs green in the same run. Ladder at Horizon 11cd443: 114 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-10"
 game = "26.3"
