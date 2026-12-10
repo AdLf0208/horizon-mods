@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-10"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "9fb7753e17944187e63e4d139b367f3b2c9b54a416b86d4a4572b79b41fe987d"
+changelog = """Declares the still_* fluids the cooler and lavagen outputs wait on at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: still_steam and still_sheol_fire as tank-only fluids via declare_fluid (the EI/IF pattern; world forms/buckets and flowing variants recorded as a deviation), carrying cooler snow (still_steam 1000 mB default -> 3 snow_block, 200 ticks) and lavagen sheolfire (100 mB, 800 ticks). The other 15 still_* fluids stay undeclared (refinery/centrifuge-output/compat consumers only). Centrifuge fold-in done: centrifuge_can_run/install now thread fluid-tag matching. Proved in game on the exact bytes: still_steam freezes 3 snow_block for exactly 6400 FE with the tank emptied through its own handler; water against the snow recipe stays progress 0 with FE kept (fluid-match half unit-pinned, stated honestly); one sheol burn makes exactly 58,880 FE (7,680 lava + 51,200 sheol); fluid-tag legs stay green; SELFTEST_STILL and SELFTEST=1 both invert to FAIL/EXIT:1. Ladder: 172 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-10"
 game = "26.3"
