@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-10"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "40351dcf283e3a565b0b90bcc46ccbd8ee718508f32ca1c4d4c2f17ec341d463"
+changelog = """Slice 30 adds the saturation environmental module (the artefact's tenth distinct id): minecraft:saturation at amplifier 0, 0.001 RF/tick, read back from the player's own effect store in game (`effects=minecraft:saturation@0,...`, seven-slot rf=140 vs the 378 poison baseline, buffer fell 9100 FE over 65 ticks), with no-module control `effects=none`, poison restored at 378, and SELFTEST environmental11 inverting the amplifier to FAIL/EXIT:1. Also repairs the 0.2.29 selftest evidence tail (trailing FAIL + EXIT:1) so the gate reads the counterfactual. Ladder at Horizon 11cd443: 222 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-11-24"
 game = "26.3"
