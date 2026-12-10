@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-10"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "b0d4291d9153f7e1c5ae49a62fd01b1fd12c5401a922ee9058b053aa4062523e"
+changelog = """Fixes fluid-tag recipe resolution and the phase-O e2e harness at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be. Root causes measured: the arena floor ended at x=34 while phase O's fifth machine sits at x=36, so feed() fell and ctl look-at-block failed with its error swallowed on stdout; and the chiller/lavagen recipe picks used a no-tag shorthand, so a #tag recipe could never be picked. The lavagen lava recipe is now carried in tag form (#minecraft:lava, 100 mB/120 ticks — recorded widening: the vanilla tag also holds flowing_lava). Proved in game on the exact bytes: phase O crafts all 8 recipes incl. x=36 coalore, the tag-form lava burn makes exactly 7,680 FE, water against the same tag input makes 0 FE and keeps its tank, SELFTEST=1 inverts to FAIL/EXIT:1. Ladder: 169 unit tests pass, clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-11-24"
 game = "26.3"
