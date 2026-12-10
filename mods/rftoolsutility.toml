@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-10"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "20bcd8ae524a383c95c50497a0d90cdc10b302dde10f04f19d09cb19684aab8d"
+changelog = """Slice 32 adds the weakness environmental module (twelfth distinct id, thirteenth module item): minecraft:weakness at amplifier 1, 0.01 RF/tick derived from the jar (EnvironmentalControllerItem createWeaknessModule, EnvironmentalConfiguration cost/availability), trunc 62, seven-slot rf=252, non-instant at the pin. Proved in game on the exact bytes: effects=minecraft:weakness@1 first in the parsed readout, buffer fell 17136 FE = 68x252, no-module control effects=none, poison restored at 378, unknown id refused, SELFTEST environmental13 inverting the amplifier to FAIL/EXIT:1. Ladder at Horizon 11cd443: 228 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the canonical slice-31 selftest log was found 0 bytes and restored verbatim from the build-slot guard copy of the same leg (identical stream minus slot header/footer)."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-10"
 game = "26.3"
