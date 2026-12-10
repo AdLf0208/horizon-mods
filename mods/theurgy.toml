@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "52c6d6a42790500537b032b72a4c2287009e4d6756bad3d2dee4989a9c07e9d1"
+changelog = """Adds Liquefaction, the mod's first fluid: sal ammoniac declared as a world fluid, a cauldron block entity (2,000 mB solvent tank) on a lit brazier, and all 358 jar recipes generated (93 item + 265 tag, 100 ticks, 10-100 mB solvent drained per craft) producing 284 sulfurs. Measured limit recorded: the generated bucket has no item fluid handler at this pin, so the bucket click drives the tank capability directly with a hand swap (FluidUtil kept as fallback). Proved in game on the exact bytes: cold+dry and hot+dry controls keep the apple at progress 0, bucket fills the tank to 1000 mB, parsed /theurgy info reads output theurgy:alchemical_sulfur_apple x1 with solvent sal_ammoniac x990 after one apple craft; SELFTEST ends FAIL/EXIT:1; oven/distiller regressions unchanged. Ladder at Horizon 11cd443: 44 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. runtime.rs untouched."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-10"
 game = "26.3"
