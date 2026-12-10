@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "8b542ae3559afa2e78c7dec959bafd94a4565b21faf5b2d086fb55f450e2f585"
+changelog = """Adds Fermentation: the vat processes only while closed (upstream tickServer(!isOpen, hasInput) — no heat), carrying all 286 jar recipes (time 200; water 125/250/500/1000 mB and sal_ammoniac 100 mB starters; outputs x1/x2/x4/x20 over 24 ids) in a new pure src/fermentation.rs module with the vat Part/tick/clicks/readout mirroring the cauldron in our style; runtime.rs byte-identical. One measured correction to the brief: there is no heat and no open-vat processing upstream, so the controls are the vat's own open state plus the dry sneak-close refusal. Proved in game on the exact bytes: 250 ticks open/dry at progress 0, dry sneak-close refused with inputs kept (sneak now truly held across the interact — the earlier split-second tap let the vat take an item instead of toggling), water bucket fills to 1000 mB, sneak-close, parsed /theurgy info reads output alchemical_niter_metals_common x1 with solvent water x750, vat reopened and niter taken; SELFTEST ends FAIL/EXIT:1; oven/distiller/liquefaction regressions unchanged. Ladder at Horizon 11cd443: 54 unit tests pass (red-first 5 failed), clippy/fmt clean, generators --check green (86+45+358+286 recipes), check + fits green, package built twice byte-identical. Recorded absent parts (not faked): redstone auto-close/output, GeckoLib rendering."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-10"
 game = "26.3"
