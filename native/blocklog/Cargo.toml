@@ -1,0 +1,18 @@
+[package]
+name = "horizon-blocklog"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "A dedicated server's block log: who placed, broke and took what, and what they said, with lookups."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The pinned SDK, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+# SQLite compiled from its C source (`bundled`), as `horizon-mod-deps` allows native mods: no system library.
+rusqlite = { version = "0.41", default-features = false, features = ["bundled", "cache"] }
+serde = { version = "1", features = ["derive"] }
+toml = "1.1.6"
