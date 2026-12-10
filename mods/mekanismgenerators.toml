@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-11"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "9e99ddfc9997c0c83d8cc1078268dc07f1d7eef95016b5a40e5f5735e1e77b61"
+changelog = """Adds the Advanced Solar Generator with its own jar numbers (tag v1.21.1-10.7.19.85 by javap, none reused from basic solar): peak 300 FE/t, 200,000 FE buffer, production trunc(300 x brightness x average generation multiplier), sun iff >4 of 9 check cells at y+2 see sky (per-cell fluid/sky rule), emit FRONT+BOTTOM at 2x trunc(300 x average peak). One absent part recorded blocked(LevelRef::getLightBlock) — the fluid-above clause's light-opacity test is approximated by fluid-empty above (notes gaps 1-2). Proved in game on the exact bytes (three-mod launcher build): clear noon produces exactly 264 FE/t in the plains (harness recomputes from parsed peak/day) with active=true and cells 9/9; roofed twin over all nine cells and night produce 0 inactive; preloaded buffer emits down and front into a basic energy cube at exactly 528 FE/t by tick-stamped accounting (72,336 = 528x137 down; 72,864 = 528x138 front) while the cube above stays 0; SELFTEST=advanced-solar inverts to FAIL/EXIT:1; heat/solar/wind legs green in the same run. Ladder at Horizon 11cd443: 66 unit tests pass (red-first 37 errors; one f32 nine-cell-average expectation corrected on independent emulation), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-10"
 game = "26.3"
