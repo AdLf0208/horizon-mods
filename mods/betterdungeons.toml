@@ -34,9 +34,17 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dungeons"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-10"
+game = "26.3"
+file = "betterdungeons.hmod"
+sha256 = "a4db1e495303dbfd868c72b0dc98faa3d61adc1d98e29979c7240d9cfb795fb5"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and add small_nether_dungeon as the port's second own StructureType (slice 1's shape: stamped Registrar::register_structure_type, jar templates/pools carried, Java placement ported to the Rust type). Proved in game on the exact bytes: placing betterdungeons:small_nether_dungeon at 0 64 0 yields 2082 nether bricks (44+ radius scan), 57 nether brick stairs, a blaze spawner and the small_nether_dungeon common chest, with orange wool absent as in a small dungeon; the unmodded control answers there is no structure with that type and 0. SELFTEST=structure inverts to FAIL/EXIT:1; the slice-1 small dungeon regression counts are identical at the new pin. Recorded deviations: upstream enabled=false default not reproduced, spawner armour loadout not reproduced, exclusion_zone carried in JSON only, head removal writes cave_air. Ladder: 30 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-18"
 game = "26.3"
 file = "betterdungeons.hmod"
 sha256 = "f065f52799f61ba46b71738abf115d8393d4d7fdf9fa4b1124e3025a5675ce8c"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""
