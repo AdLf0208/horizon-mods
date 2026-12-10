@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "6fdf922b094aea5fc2d1b02030c4037ec256d10b52da3ea33736f33c7667bee9"
+changelog = """Adds Distillation: the distiller apparatus converts inputs to theurgy:mercury_shard over 100 heated ticks (a shard is the output, not the input). All 45 jar recipes carried from data/theurgy/recipe/distillation/*.json — 13 item recipes (bread, raw/cooked foods), 17 bulk-tag recipes (crops/flowers/saplings/seeds/dyes 3, logs 2, leaves 5, planks 8, dirt 25, stone-family 10, gravel/sand 15, wool 1) and 15 tier-tag recipes (gems/metals/etc 1->1/5/10, ores 1->5/25/50); three tier tags that resolve empty in vanilla stay inert as upstream leaves them. Pure distillation table in src/distillation.rs (generated from the jar); runtime.rs byte-identical. Proved in game on the exact bytes: cold control keeps bread 150 ticks with no shard and progress 0; coal heat then yields output theurgy:mercury_shard x1 read back from the parsed /theurgy info reply, taken by empty hand, and 25 dirt through the tag becomes one shard; SELFTEST=1 ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 33 unit tests pass (red-first 6 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-10"
 game = "26.3"
