@@ -34,12 +34,12 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-18"
+version = "0.2.4"
+published = "2026-12-10"
 game = "26.3"
 file = "bettermineshafts.hmod"
-sha256 = "bdefafb1e28582d0e369db0f3c5140b6dd45c964b2483df6fff3211da4115d12"
-changelog = "First publication in the SDK format."
+sha256 = "94805d808d3a7447605f6cfb30555c7b9c7a962a98b176c1b49b8f90332ef8b9"
+changelog = """Slice 7 adds the corridor legs' hanging supports: pure hanging_support_cells (beam stations every 7 blocks, cells strictly between the variant's leg columns) written by corridor_legs with each palette's support block (oak_fence for oak). Proved in game on the exact bytes: corridor legs at x=1024/1030 with 31 oak_fence support cells strictly between them at beam height, 0 on the leg columns, station row 5/5, one cell read back via ctl block; SELFTEST=4 demanding an impossible count and CONTROL=1 (id refused) both end FAIL/EXIT:1. Also fixes the slice-6 hollow-level evidence: the default leg now prints its PASS verdict inside the checker tail and ends PASS/EXIT:0. Ladder at Horizon 11cd443: 35 unit tests pass (red-first failed as expected), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded deviation: upstream braces hang below the floor; this port's beam sits at the vault spring line per the slice assertion (notes.md)."""
 
 [[versions]]
 version = "0.2.2"
@@ -47,4 +47,12 @@ published = "2026-11-20"
 game = "26.3"
 file = "bettermineshafts.hmod"
 sha256 = "7e27da816c58db978bdabbbbc088943831465cfff77fe1ca72d359843ce5aab7"
-changelog = "Slice 2: the stair piece family (SmallTunnelStairs) — its 5x9x5 box, the branch chain's per-segment kind roll, the stair rail shape on all four facings, and the vines/ore randomization. Two defects fixed on the way: the port's LCG used a signed shift (so nextInt went negative and the corridor chain stopped at two segments), and upstream's stairs always set an ascending-north rail whatever the piece's direction. The structure is now entered in game and the stair's rail read back at its own coordinate."
+changelog = """Slice 2: the stair piece family (SmallTunnelStairs) — its 5x9x5 box, the branch chain's per-segment kind roll, the stair rail shape on all four facings, and the vines/ore randomization. Two defects fixed on the way: the port's LCG used a signed shift (so nextInt went negative and the corridor chain stopped at two segments), and upstream's stairs always set an ascending-north rail whatever the piece's direction. The structure is now entered in game and the stair's rail read back at its own coordinate."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-18"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "bdefafb1e28582d0e369db0f3c5140b6dd45c964b2483df6fff3211da4115d12"
+changelog = """First publication in the SDK format."""
