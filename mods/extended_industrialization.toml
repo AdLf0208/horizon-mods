@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-11"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "7ac60ef8f93db24eee6b783e185540a067e8796c1f04756bf984163038a568b4"
+changelog = """Adds the brewery (steel + electric recipe machines, EI tag 1.16.5-1.21.1): blazing_essence declared tank-only, 32-bucket essence input, no fluid output. The jar holds no manager/data brewery recipes — the generated rule is the whole set (BreweryMachineRecipeType.generate: 4 EU x 100, 4 base potions + 1 reagent + 1 mB essence -> 4 brewed potions), carried for all 279 vanilla brewing rows at 26.3 via a regenerable generator. Proved in game on the exact bytes: electric tier brews 4 awkward potions from 4 water bottles + 1 nether wart + exactly 1 mB essence (parsed 10 -> 9) for exactly 400 EU with output in slot 3; steel tier pays exactly 400 mB steam for the same brew while a steam-less control runs nothing; SELFTEST=brewery inverts to FAIL/EXIT:1; composter/honey/distilled/extractor legs stay green. Ladder at Horizon 11cd443: 115 unit tests pass (red-first), clippy/fmt clean, check + fits green. Load-bearing platform find recorded (deviation 25): the pin's BE writeback rejects count > max_stack_size snapshots wholesale — vanilla potions stack to 1, so brewed stacks carry a widened max_stack_size component (recipe slots hold a full stack of 64)."""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-10"
 game = "26.3"
