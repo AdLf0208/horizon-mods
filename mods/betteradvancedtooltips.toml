@@ -16,6 +16,13 @@ icon = "icons/betteradvancedtooltips.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.1"
+published = "2026-12-10"
+game = "26.3"
+file = "betteradvancedtooltips.hmod"
+sha256 = "b36f4da6d9300dbc9849854b55822d769c2b880735f09a3d0234d32e927ae8d0"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and added the item-tag tooltip family: the Shift tooltip and /bat tags probe now list sorted, deduplicated item tags via Tags::item_tags. Proved oak_log/oak_planks per-item differentials, unknown-id silence, the unmodded control, and the inverted SELFTEST leg."""
 
 [[versions]]
 version = "0.1.0"
