@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "906dc9e312ed46d42fb10727b942d0622eee0fee565003894faa72598b7994ff"
+changelog = """Adds the Solar Generator in the existing generator shape reusing gap 4's active state: jar rates read from tag v1.21.1-10.7.19.85 first (peak 50 FE/t, buffer 96,000 FE, production trunc(50 x brightness x biome multiplier), sun = skylight and skyDarken < 4 and canSeeSky, biome peak 1 + 0.3(0.8-temp) - 0.3*downfall, x0.2 raining). Two pin behaviours probe-diagnosed and worked around: can_see_sky at the block's own cell reads false (reads the cell above, powah/EI pattern), and an Unchanged BE-tick reply discards that tick's write. Proved in game on the exact bytes: clear noon exposed with no fuel produces exactly 44 FE/t (harness recomputes from parsed day/peak via the jar formula) with active=true and 1,848 FE stored; shaded twin under a roof and the same generator at night produce 0 inactive; SELFTEST=solar inverts to FAIL/EXIT:1; heat legs green in the same run. Ladder at Horizon 11cd443: 47 unit tests pass (red-first 20 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-10"
 game = "26.3"
