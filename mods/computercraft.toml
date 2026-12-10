@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "c58d1416f2ae77b2ca09375395459a74942c96e67fc45d800b6a558834f7745a"
+changelog = """Slice 20 adds multiple assignment to the Lua subset: the whole RHS list is evaluated in order into one value vector, then targets are written in order, so `a, b = b, a` swaps old values. Arity follows Lua (missing RHS pads nil, extras are evaluated then discarded). Scope recorded honestly: locals, globals and table-index targets (dotted/bracketed/nested, mixed) supported with index keys evaluated at write time in target order (the subset's existing single-assignment timing, not Lua's pre-RHS timing); call-RHS expansion only for a named call in the last RHS slot (shared evaluate_list extracted from `local`); computed/user calls contribute their single return — multiple returns from user functions remain a gap. Mid-RHS suspension/error propagates before any write; replay re-derives the assignment identically. Proved in game on the exact bytes: swap prints exactly 2<TAB>1, fewer-RHS pads to 9<TAB>nil, extras discard to 7<TAB>8, table-index swap prints 2<TAB>1; SELFTEST=assignment inverts to FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB stay green. Ladder at Horizon 11cd443: 216 unit tests pass (red-first 7 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-11"
 game = "26.3"
