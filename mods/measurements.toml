@@ -33,9 +33,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-10"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "bb6c9738f1e5903396d5740f79023741acd87b15edecbb0bed743a76d2ef23fc"
+changelog = """Upstream config parity for the drawn box at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: the port now registers config/measurements-client.toml (lineColor/textColor/textSize/lineWidth/lineWidthMax with upstream defaults yellow/yellow/0.02/2/2), parses on load and live-reloads, and draws the configured colour/width per box plus three world-text axis labels (XYZRGB = X red, Y green, Z blue). Default appearance changes to upstream parity (yellow lines/labels replace the port-invented axis colours). Proved in game on the exact bytes with screenshots opened and compared to parsed counts: default yellow 2064/3022 px red 0; configured MAGENTA width 6 XYZRGB textSize 0.05 gives magenta 5463/7523 px, yellow ~0, red/green/blue 6/1/1 labels; SELFTEST inverting the draw ends FAIL/EXIT:1. Ladder: 45 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "measurements.hmod"
 sha256 = "adc0487e0a4ef466b181c39724c4bb94773ef5d01cf38d3dff07d0968356fd54"
-changelog = "First release"
+changelog = """First release"""
