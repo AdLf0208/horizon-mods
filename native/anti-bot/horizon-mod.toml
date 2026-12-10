@@ -1,0 +1,13 @@
+id = "anti_bot"
+name = "Anti-Bot"
+version = "0.1.0"
+description = "Turns bot floods away from a dedicated server: throttles, join checks and chat limits."
+authors = ["Horizon"]
+api = "0.2"
+side = "server"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "f3464f7cd116a414e6f7905c5c05b7dd86594de9"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

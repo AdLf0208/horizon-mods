@@ -1,0 +1,70 @@
+# Copy to config/anti_bot.toml in the dedicated server folder, then restart or run /antibot reload.
+# Everything below is the default except `enabled`.
+enabled = true
+
+[throttle] # per source address (IPv6: per /64), on accept
+enabled = true
+per_ip_burst = 10         # connections at once, server-list pings included
+per_ip_per_second = 1.0   # refill
+tracked_ips = 8192        # table size; addresses past it are not counted
+joins_per_second = 8      # logins from more addresses than this in a second start attack mode (0: never)
+attack_seconds = 60       # how long attack mode outlasts the last spike
+lockdown = false          # during attack mode, only verified players join
+lockdown_message = "The server is under attack. Only known players can join for now."
+
+[ping] # a status ping from the address before the join
+enabled = true
+mode = "attack"           # "attack" or "always"
+window_seconds = 120
+message = "Add this server to your server list, refresh the list, then join."
+
+[reconnect] # the first join is refused; the same address and name get in on the next
+enabled = true
+mode = "attack"           # "attack" or "always"
+window_seconds = 60
+message = "Join once more to get in."
+
+[names]
+enabled = true
+pattern = ""              # a regex of refused names, e.g. "(?i)^(bot|raid)"
+min_length = 1
+max_length = 16
+compare_last = 16         # attack mode: compare a name with the last 16...
+max_distance = 1          # ...digit runs counting as one character...
+similar_names = 3         # ...and refuse it when 3 are within 1 edit (0: off)
+message = "This name can't join right now."
+
+[chat]
+enabled = true
+messages = 5
+per_seconds = 5
+duplicates = 3            # the same message this often within duplicate_seconds
+duplicate_seconds = 30
+commands = 10
+commands_per_seconds = 5
+message = "Slow down."
+
+[brand] # the client names itself within this many ticks of loading the world
+enabled = true
+ticks = 100
+message = "Your client did not identify itself."
+
+[verified] # who passed: address and name skip the join checks
+enabled = true
+days = 30
+after_seconds = 60        # how long a player stays before being remembered
+max_entries = 10000
+
+[bypass]
+operators = true          # names in ops.json
+whitelist = true          # names in whitelist.json
+local = true              # loopback, private and link-local addresses (a proxy, tunnel or port forward)
+addresses = []            # e.g. ["192.168.0.0/16", "203.0.113.7"]
+
+[block] # repeat offenders, by address
+enabled = true
+strikes = 10              # offences...
+window_seconds = 60       # ...within this long...
+seconds = 600             # ...block the address this long
+ban_ip = false            # also run /ban-ip
+message = "Too many requests from your address. Try again later."
