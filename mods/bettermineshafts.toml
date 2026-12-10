@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-11"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "78124f9f5e8f180f7e51aca228f3ae24b5d769dffc21ea16348af144178b08d4"
+changelog = """Slice 13 ports the side-room dungeon (SideRoomDungeon 9x4x9), the last piece class: when a workstation room draws the workstationDungeonSpawnRate roll (0.25), SideRoom.addChildren spawns a dungeon piece four blocks below the room (minY - 4) through generateAndAddSideRoomDungeonPiece, with cave-spider spawner and loot-chest block-entity payloads; only a placed dungeon sets the room's hasDownstairs byte (additive, loads absent-as-false — old-tag test passes, no other new saved fields). All 11 PieceKind variants are now built and leg-proven. Proved in game on the exact bytes: dungeon box parsed from /bettermineshafts last (spawner=1 chest=1 ladder=3), spawner cell read back with ctl block; SELFTEST=10 demanding an impossible count (7 dungeons found) and CONTROL=1 both FAIL/EXIT:1; I4/I5/turns/supports/branch/ore legs green in the same run. Ladder at Horizon 11cd443: 53 unit tests pass (red-first sweep found no dungeon), clippy/fmt clean, check + fits green, package built twice byte-identical. The respawn agent re-ran the ladder and missing legs on the delivered bytes without source edits, and renamed one probe log so verify-sdk-package picks the ladder."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-10"
 game = "26.3"
