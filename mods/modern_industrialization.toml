@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-10"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "a1722ae69a1ed505b239616f98c85fabd316a85f8fea9f2ce4349817620e57f8"
+changelog = """Slice 10 registers the ore blocks for the nine ore->raw materials and carries their nine ore->raw macerator rows (eu 2, 3 raw out; durations antimony/tin 100, lead/nickel/uranium/platinum 200, titanium 400, iridium/tungsten 800). Correction to the brief recorded: iridium is stone-only in jar 2.5.12 (no deepslate variant), so fifteen blocks total (antimony/lead/nickel/tin/tungsten/uranium stone+deepslate; iridium/platinum/titanium stone only) plus raw_platinum/raw_titanium items; platinum/titanium have no raw->dust row in the jar — none invented (unit tests assert both absences). Macerator table 102 -> 117 rows (207 remain by the 324 denominator). Proved in game on the exact bytes: all fifteen ore blocks place and read back by id; tin_ore at 10,000 FE reads 8000/32000 FE after 40 ticks with exactly 3 raw_tin and the ore consumed; SELFTEST=material inverts to FAIL/EXIT:1; slices 1-9 regressions green. Ladder at Horizon 11cd443: 80 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Honest limits: loot drops carried but no ore block is broken in the leg (not claimed in game); no ore world generation yet."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-10"
 game = "26.3"
