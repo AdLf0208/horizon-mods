@@ -1,0 +1,14 @@
+id = "punishments"
+name = "Punishments"
+version = "0.1.0"
+description = "LiteBans-style punishments for dedicated servers: /ban, /tempban, /mute, /tempmute, /warn, /kick, ban IDs and a ban screen, history, templates with ladders (/punish), rank protection."
+authors = ["Horizon"]
+license = "LGPL-3.0-or-later"
+api = "0.2"
+side = "server"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "f3464f7cd116a414e6f7905c5c05b7dd86594de9"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
