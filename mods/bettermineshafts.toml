@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-10"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "438d752fa36f2b502405cc6dc92c79b00601aea9142d163e4452d3f7aacb2389"
+changelog = """Slice 10 ports LayeredIntersection4 (7x9x7, roll >=90) behind a breadth-first pending-segment worklist: straight/stair/turn enqueue their one successor exactly as before (identical draws with no intersection queued); an intersection enqueues straight + both sides at minY+3, and the 9-segment bound counts the run total by reserving continuation slots so BFS siblings cannot starve them. No new saved fields (proved: intersection saves only old keys and pre-0.2.7 tags still load); one upstream defect fixed — I4's hard-coded rail shapes are now derived from the piece's facings. Proved in game on the exact bytes: intersection box parsed from /bettermineshafts last (oak_planks=223, rail=7), corner cell read back, side continuation scanned (oak_planks=51, rail=3) with its rail read back; SELFTEST=7 impossible count and CONTROL=1 both FAIL/EXIT:1; prior legs green. Ladder at Horizon 11cd443: 43 unit tests pass (red-first seed sweep found no intersection with three continuations), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-10"
 game = "26.3"
