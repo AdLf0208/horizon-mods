@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "c4d521a9ceac3b2fa7d4a05d089a04c6b256f5c3273024806382abe8edc9d405"
+changelog = """Gap 4 delivers the generator's outward signals at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be. Measured surfaces all present: an `active` boolean blockstate written every tick (idle generators read active=false; hopper- and pump-burning generators with an empty fuel slot read active=true from parsed ctl block), a comparator analog output from the lava tank on the vanilla scale (0 empty, else 1 + floor(14 x lava/24000); stone reads 0), and a working menu (engine constraint recorded: menus whose slot count differs from the container are dropped, so the parent-mekanism 3-slot + furnace shape is used with menu slot 0 reachable). Coal clicked into a fresh generator through its opened menu is consumed into lava with burning true and active=true on the fresh generator. Proved in game on the exact bytes with SELFTEST=gap4 inverting to FAIL/EXIT:1 and the gap-2 pump differential green in the same run. Ladder: 35 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-10"
 game = "26.3"
