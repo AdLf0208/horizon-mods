@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-11"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "c65223bda19e40947c476e2254bb49d78861bca2ca418659d0d2349ec39e6c10"
+changelog = """Slice 13 registers the jar's 10 <mat>_gear items (aluminum, bronze, copper, gold, invar, iron, stainless_steel, steel, tin, titanium — exactly 10 in jar 2.5.12, 20 gear files total) and carries the 10 materials/<mat>/macerator/gear.json rows (eu 2, one c:gears/<mat> -> 2 <mat>_dust certain; aluminum/invar/iron/steel 200t, bronze/copper/gold/tin 100t, stainless_steel/titanium 400t) — macerator table 171 -> 181 rows (143 remain by the 324 denominator). Proved in game on the exact bytes: all 10 gears give-accepted; aluminum_gear at 10,000 FE, 60 ticks -> readout 6000/32000 FE, exactly 2 aluminum_dust, gear consumed; SELFTEST=material inverting the aluminum assertion ends FAIL/EXIT:1; slices 1-12 regressions green. Ladder at Horizon 11cd443: 86 unit tests pass (red-first; the previous agent's wrong-directory red log was replaced with a proper in-port run), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-11"
 game = "26.3"
