@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-10"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "5aee3cb3da27407da05f5dc7227600621175b9f088dfae6d0860ba3f29cabcfd"
+changelog = """Slice 31 adds the slowness environmental module (the artefact's eleventh distinct id): minecraft:slowness at amplifier 3, 0.012 RF/tick derived from the jar (EnvironmentalControllerItem createSlownessModule, EnvironmentalConfiguration cost), trunc 75, seven-slot rf=278. Proved in game on the exact bytes: effects=minecraft:slowness@3 first in the parsed readout, buffer fell 19182 FE = 69x278 over the leg, no-module control effects=none, poison restored at 378, unknown id refused, and SELFTEST environmental12 inverting the amplifier to FAIL/EXIT:1. Ladder at Horizon 11cd443: 225 unit tests pass (red-first 3 failed as expected), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-10"
 game = "26.3"
