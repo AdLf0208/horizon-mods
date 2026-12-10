@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-10"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "f1e841edbbf47428c7d5e52c23f7f786ec1b5efbcef82a1e678cc9df9842b9b5"
+changelog = """First publication at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be, incorporating voltzz900's extra-tiers contribution (PR #2 on AdLf0208/iron_furnaces, merged with authorship preserved): silver (140 ticks), allthemodium (5), vibranium (3) and unobtainium (1) furnace tiers with the jar's six upgrade recipes, four block and six item declarations, twelve recipes and material tags — speeds verified against jar Config.java, NeoForge recipe conditions dropped to the 26.3 form. The earlier screenshot-leg harness failure is fixed (floored pocket, verifiably-open screen per attempt, reopen-on-miss; the Unknown item line was the unmodded control's expected chat). Proved in game on the exact bytes: new tiers give/place/smelt with unobtainium instant and silver at cook=21/140, the netherite->unobtainium upgrade chain keeps its input, held upgrade_silver2 upgrades iron->silver and is consumed, recipe sweep 21/32 with 11 parent-material recipes SKIP-named for the absent c:ingots/silver surface; SELFTEST=tiers inverts to FAIL/EXIT:1. Ladder: 49 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-11-21"
 game = "26.3"
