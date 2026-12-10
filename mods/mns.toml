@@ -16,6 +16,13 @@ icon = "icons/mns.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.1"
+published = "2026-12-11"
+game = "26.3"
+file = "mns.hmod"
+sha256 = "defe074e5c2afdb8c07edebdfffed30856ff27b2f81acb4cb30dfe9cf0f46e80"
+changelog = """Slice 2 proves spawner/loot readback in game and fixes a real defect (0.1.0 -> 0.1.1). Defect: on 0.1.0 all 8 placed arena spawners answered "The target block is not a block entity" — at this pin horizon:spawner_mobs replaces the spawner BE NBT without an id and the loader refuses BE without id. Fix (tools/apply_patches.py patch 2): a minecraft:rule + horizon:edit merging id: minecraft:mob_spawner after every horizon:spawner_mobs in the 11 lists (red -> green, TDD). Proved in game on the exact bytes: 8/8 small_arena spawners name SpawnData mobs from the carried union (zombified_piglin 5, magma_cube 3 — weights in the processor list — plus skeleton), and the medium_house houses barrel (the previous harness searched chest-only and could never find it) rolls 8 stacks wholly inside the 24-item mns:chests/houses union; in-script unmodded control refuses all three structures; SELFTEST=structure and control legs end FAIL/EXIT:1; slice-1 legs (shrine 10, sword 79, arena stairs 190) stay green. Ladder at Horizon 11cd443: unit/clippy/fmt clean, carry VERIFY PASS, check + fits green, package built twice byte-identical."""
 
 [[versions]]
 version = "0.1.0"
