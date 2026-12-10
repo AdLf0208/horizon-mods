@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.6"
+published = "2026-12-10"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "699f15f796f4d6424c06a81348e7259bfd7cf67703ce71b88920919404b05589"
+changelog = """Adds the steel honey extractor (steam twin of slice 6's electric extractor): EIMachines steel builder passes euCost 2, capacity 16*BUCKET_VOLUME, STEEL behavior (multiplier 1) — 2 mB steam/tick over 100 paid ticks spends 200 mB steam for 200 mB honey, with 16,000 mB steam input and honey tanks, reusing slice 6's hive reading/writing and its take-level-only-when-the-output-fits fix. Jar numbers verified from tag 1.16.5-1.21.1 itself (EIMachines:310-320, SteamFluidHarvestingMachineBlockEntity locked slots, HoneyExtractorBehavior STEEL). Proved in game on the exact bytes: steam-less control facing a level-3 hive harvests nothing (steam 0, honey 0, hive still 3 after 40 ticks); harvest parses steam 200 -> 0 mB, honey tank 200 mB, hive honey_level=2, break drops the extractor x1; electric extractor, honey canning and both distilled legs stay green; SELFTEST=extractor inverts to FAIL/EXIT:1. Ladder: 99 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-12-10"
 game = "26.3"
