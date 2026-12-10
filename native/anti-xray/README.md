@@ -6,20 +6,20 @@ the authoritative blocks. Protection is off until enabled in the server configur
 
 ## Build and install
 
-This source targets Horizon engine and SDK commit `dd1509b82d4804a234fbc0da3263a5454948e9c4` from
-[Horizon PR #19063](https://github.com/horizon-rust/horizon/pull/19063), Minecraft Java 26.3 and Rust 1.99.1.
+This source targets Horizon engine and SDK commit `f3464f7cd116a414e6f7905c5c05b7dd86594de9` (main, with the permission nodes of
+[Horizon PR #17831](https://github.com/horizon-rust/horizon/pull/17831) and the staff suite's follow-ups), Minecraft Java 26.3 and Rust 1.99.1.
 Keep the engine checkout separate from this repository. Prepare game resources from your own 26.3 install or server
-jar using that checkout's [hosting guide](https://github.com/horizon-rust/horizon/blob/dd1509b82d4804a234fbc0da3263a5454948e9c4/docs/hosting.md#prepare-the-game-files).
+jar using that checkout's [hosting guide](https://github.com/horizon-rust/horizon/blob/main/docs/hosting.md#prepare-the-game-files).
 
 The Cargo project expects the SDK API sources under `.horizon/sdk/api/` in this directory. With a signed SDK for this
 build, use `cargo horizon-mod check` to fetch the pin and `cargo horizon-mod build` to create the source package.
-`HORIZON_SDK_BASE` can point to a signed mirror with the same layout. The pinned PR build has no public signed SDK
+`HORIZON_SDK_BASE` can point to a signed mirror with the same layout. The pinned build has no public signed SDK
 release. To reproduce the Linux build from its exact source:
 
 ```sh
 MOD=$(pwd) # run from horizon-mods/native/anti-xray
 ENGINE=/absolute/path/to/separate/horizon-checkout
-REV=dd1509b82d4804a234fbc0da3263a5454948e9c4
+REV=f3464f7cd116a414e6f7905c5c05b7dd86594de9
 git -C "$ENGINE" fetch origin main
 git -C "$ENGINE" switch --detach "$REV"
 rustup toolchain install 1.99.1
@@ -85,7 +85,7 @@ The server refuses logins if it could not validate or register the configuration
 | `max_block_height` | `64` | Exclusive world Y limit. Rounds down to a multiple of 16, including negative values. |
 | `update_radius` | `2` | Extra reveal distance, clamped to 0–2. At 0, newly exposed blocks still receive ordinary updates. |
 | `lava_obscures` | `false` | Treats every lava state as covering a face when enabled. Lava surfaces can expose the visual substitution. |
-| `permission_bypass` | `false` | Allows server operator level 2 or greater to receive authoritative terrain for this dimension. |
+| `permission_bypass` | `false` | Sets the default of the `anti-xray.bypass` permission node (see [Permissions](#permissions)): `true` gives it to operators of level 2 or greater, `false` to nobody. |
 
 Modes 2 and 3 require 1–256 non-air decoy entries, including duplicates. Putting a block with a block entity in
 `hidden_blocks` is a configuration error in these modes. Use `replacement_blocks` to conceal it with other decoys.
@@ -94,9 +94,10 @@ An unavailable face initially counts as covered. The engine refreshes tracked co
 states. Decoys stay stable across resends in one server run. The choice seed comes from the process, independently
 of the world generation seed.
 
-The SDK exposes operator levels. It has no Paper permission node equivalent. The mod assigns protected views for all
-enabled dimensions at login. It checks the resolved operator level after placement and refreshes its decision on
-subsequent server ticks. Until a level is known, the player stays protected. The engine resends tracked columns
+The mod assigns protected views for all enabled dimensions at login. It asks for the `anti-xray.bypass` node after
+placement and asks again on every server tick, so a role granted or revoked, or an operator level changed, mid-session
+takes effect on the next tick. Until the node is answered, the player stays protected, and a failed answer from the
+permission handler leaves the last decision as it was. The engine resends tracked columns
 following a view change. Revoking bypass cannot retract terrain the client already received. Horizon also withholds its
 additional distant-terrain LOD in protected dimensions for protected players.
 
@@ -108,6 +109,21 @@ reveals until tracking or view changes free entries. Ordinary geometric exposure
 The behavior references are Paper's public [Anti-Xray guide](https://docs.papermc.io/paper/anti-xray/) and
 [world configuration](https://docs.papermc.io/paper/reference/world-configuration/#anti-xray). The implementation uses
 Horizon's public [terrain SDK contract](https://github.com/horizon-rust/horizon/blob/dd1509b82d4804a234fbc0da3263a5454948e9c4/docs/mod-api/terrain-view.md).
+
+## Permissions
+
+One node decides who receives real terrain instead of the protected view:
+
+| Node | Default | Allows |
+| --- | --- | --- |
+| `anti-xray.bypass` | operators of level 2 or greater when `permission_bypass = true` in the configuration, otherwise nobody | Receives authoritative terrain in every protected dimension. |
+
+`permission_bypass` keeps its place in the configuration and now only sets this default; a server that never touched it
+behaves as before, with nobody bypassing. With the `permissions` mod installed, a role can grant the node whatever the
+setting says. Without it, the operator level decides. A dimension table's `permission_bypass` also only sets the
+default: it is on when any protected dimension turns it on, and a player who holds the node bypasses in all protected
+dimensions, where it used to apply to the dimensions that set it. The node is declared when the server starts, so
+changing the setting needs a restart.
 
 ## Verify
 

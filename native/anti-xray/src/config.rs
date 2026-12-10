@@ -51,7 +51,7 @@ impl Config {
         Self::parse(std::str::from_utf8(&bytes).map_err(|error| error.to_string())?)
     }
 
-    fn parse(source: &str) -> Result<Self, String> {
+    pub(crate) fn parse(source: &str) -> Result<Self, String> {
         let config: Self = toml::from_str(source).map_err(|error| error.to_string())?;
         for dimension in config.dimensions.keys() {
             if !DIMENSIONS.contains(&dimension.as_str()) {
@@ -59,6 +59,39 @@ impl Config {
             }
         }
         Ok(config)
+    }
+
+    /// Whether any protected dimension sets `permission_bypass`: the node then defaults to operators.
+    pub fn bypass_by_default(&self) -> bool {
+        DIMENSIONS
+            .iter()
+            .filter_map(|dimension| self.policy(dimension).ok())
+            .any(|policy| policy.enabled && policy.bypass)
+    }
+
+    /// A warning when the protected dimensions disagree on `permission_bypass`: the single
+    /// `anti-xray.bypass` node answers for all of them, so the setting applies everywhere.
+    pub fn bypass_disagreement(&self) -> Option<String> {
+        let protected: Vec<_> = DIMENSIONS
+            .iter()
+            .filter_map(|dimension| Some((*dimension, self.policy(dimension).ok()?)))
+            .filter(|(_, policy)| policy.enabled)
+            .collect();
+        let names = |wanted: bool| {
+            protected
+                .iter()
+                .filter(|(_, policy)| policy.bypass == wanted)
+                .map(|(dimension, _)| *dimension)
+                .collect::<Vec<_>>()
+                .join(", ")
+        };
+        let (on, off) = (names(true), names(false));
+        (!on.is_empty() && !off.is_empty()).then(|| {
+            format!(
+                "Anti-Xray: permission_bypass is true for {on} but false for {off}; the node \
+                 anti-xray.bypass applies to every protected dimension, so operators bypass in all of them"
+            )
+        })
     }
 
     pub fn policy(&self, dimension: &str) -> Result<Policy<'_>, String> {
@@ -126,5 +159,26 @@ mod tests {
         let nether = config.policy(DIMENSIONS[1]).unwrap();
         assert!(!nether.enabled);
         assert_eq!((nether.max_y, nether.radius), (-16, 0));
+    }
+
+    #[test]
+    fn dimensions_that_disagree_on_the_bypass_are_named_in_a_warning() {
+        let disagree = Config::parse(
+            "[defaults]\nenabled = true\n[dimensions.\"minecraft:the_end\"]\npermission_bypass = true\n",
+        )
+        .unwrap();
+        let warning = disagree.bypass_disagreement().unwrap();
+        assert!(warning.contains(
+            "true for minecraft:the_end but false for minecraft:overworld, minecraft:the_nether"
+        ));
+        let agree =
+            Config::parse("[defaults]\nenabled = true\npermission_bypass = true\n").unwrap();
+        assert_eq!(agree.bypass_disagreement(), None);
+        // An unprotected dimension takes no part.
+        let unprotected = Config::parse(
+            "[dimensions.\"minecraft:the_end\"]\nenabled = true\npermission_bypass = true\n",
+        )
+        .unwrap();
+        assert_eq!(unprotected.bypass_disagreement(), None);
     }
 }
