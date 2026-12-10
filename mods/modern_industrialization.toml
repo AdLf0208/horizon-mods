@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-10"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "c6c61cbde472a7cbcd5cfa313a3fee0bfc9962469c4c08b6289756490d451118"
+changelog = """Slice 8 registers the nine MI ore blocks (bauxite, deepslate bauxite, lignite coal, deepslate lignite coal, monazite, deepslate monazite, salt, deepslate salt, quartz) with block/item tags under c:ores/<mat> + aggregated c:ores, models/textures/lang/loot tables (silk-touch -> block, else fortune ore_drops), creative-tab entries, and the lignite_coal gem item the lignite loot drops (a jar item, not an invention). Nine ore -> crushed macerator rows added (eu 2x100 to 3 crushed dust; quartz 4), taking the table to 62 rows. Proved in game on the exact bytes: bauxite_ore -> 3 bauxite_crushed_dust for exactly 2000 FE (readout 8000/32000 FE after), all nine blocks placed by setblock and read back by id; slices 1-7 regressions green in the same run. Chromium/manganese ore rows stay blocked(centrifuge/chemical-reactor) — the jar registers no ore tag or row for them (unit-asserted). Honest limits recorded: eight ore rows are unit-pinned (bauxite carries the in-game proof for the generated shape), loot drops not claimed in game, no ore world generation yet. Ladder at Horizon 11cd443: unit/clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-10"
 game = "26.3"
