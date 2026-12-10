@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-10"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "5aaf8c7066d9a7012d580c3f295aa61e3dd9d0f11d8e09dacf4275769ca11bfe"
+changelog = """Slice 11 ports LayeredIntersection5 (5x10x5, roll >=60 after the turn branch) behind slice 10's pending-segment worklist: four continuations (both sides at minY and minY+5) with the same reserved-slot accounting (itself + 4 <= run total of 9), a two-floor writer with inter-floor ladder, an `intersection5 ... facing ...` readout, and no new saved fields (old-tag load proved). One upstream defect fixed rather than reproduced: I5's hard-coded rail shapes/ladder direction are now derived from the piece's facings. Proved in game on the exact bytes: intersection box parsed from /bettermineshafts last (oak_planks=60, ladder=5, rail=3) with the ladder cell read back, upper continuation scanned (oak_planks=72, rail=5) with its rail read back; SELFTEST=8 demanding an impossible count (found 4) and CONTROL=1 both FAIL/EXIT:1; I4/turns/supports/branch legs green in the same run. Ladder at Horizon 11cd443: 46 unit tests pass (red-first seed sweep found no four-continuation intersection), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-10"
 game = "26.3"
