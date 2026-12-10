@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-11"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "34737d6a3f960a21504bcc0f16e59cf4ebe8e1a6e5de71a91f505d147ed06ae6"
+changelog = """Slice 12 registers the jar's plain <mat>_plate items and carries the plate->dust macerator rows (eu 2, one c:plates/<mat> -> 1 <mat>_dust certain; durations 100t for 12 materials, 200t for aluminum/chromium/invar/iron/lead/nickel/platinum/steel, 400t for beryllium/kanthal/stainless_steel/superconductor/titanium, 800t for diamond/emerald/iridium/tungsten). Measured inventory: 31 plate items in the jar (curved/large/doped variants have no macerator row), 29 with rows; blastproof_alloy_plate and nuclear_alloy_plate have no dust item and no row — not registered (unit-asserted absent). carbon_dust registered with its plate (jar item not yet in the port). Macerator table 142 -> 171 rows (153 remain by the 324 denominator). Proved in game on the exact bytes: all 29 plates + carbon_dust give-accepted; aluminum_plate at 10,000 FE, 60 ticks -> readout 6000/32000 FE, exactly 1 aluminum_dust, plate consumed; SELFTEST=material inverting the aluminum assertion ends FAIL/EXIT:1; slices 1-11 regressions green. Ladder at Horizon 11cd443: 84 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-10"
 game = "26.3"
