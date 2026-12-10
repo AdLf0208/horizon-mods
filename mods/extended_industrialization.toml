@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-10"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "40c89c326bd5e28b13b7033837053e53e11e6fe929c669afdf354c9bd9ea426a"
+changelog = """Adds honey canning: extended_industrialization:honey declared tank-only via the same declare-plus-compound route as distilled water, the jar's two honey rows in the pure canning table (250 mB c:honey tag fill glass bottle -> honey bottle; emptying honey bottle -> glass bottle + 250 mB honey, 100 ticks/2 EU), and a honey spelling for the fluid command (canning accepts water|honey; panel/boiler refuse honey). Proved in game on the exact bytes: 1000 mB inserted, filling consumes bottle + 250 mB into honey_bottle, emptying returns glass bottle + 250 mB honey, water pair and distilled phases stay green in the same leg, SELFTEST=honey inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 84 unit tests pass (red-first E0425), clippy/fmt clean, check + fits green (compiled forwarded; e2e legs local-through-slot as in 0.1.3 because the launcher game's local paths cannot cross to the remote box)."""
+
+[[versions]]
 version = "0.1.3"
 published = "2026-12-10"
 game = "26.3"
