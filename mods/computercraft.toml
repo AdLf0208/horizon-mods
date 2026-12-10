@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "1f58b630553ea1a8f16f83ff57f498546d4f9a1d155ac447c2eb4b6dd7b27249"
+changelog = """Slice 15 adds the rednet surface over the modem network and event queue: persistent per-computer ids allocated from the per-world counter file on first powered tick and stored in each computer's saved compound (survives relaunch — sender 7, receiver 8, third 9 before and after), rednet.send delivering rednet_message events over the existing modem kinds/range scan, suspending rednet.receive on the slice-12 queue (discarding other protocols), lookup/host answered from the peer scan (no wire DNS), and broadcast reaching the third computer. Recorded blocks: timed receive/lookup blocked(no-timer), repeater/cable-graph blocked(cable-graph), Lua-visible rednet.CHANNEL_* constants not ported. Proved in game on the exact bytes: receiver prints exactly 7<TAB>hello, lookup table contains the receiver id with hostname answers, third computer silent at the unicast then prints the broadcast, isOpen flips false after close; SELFTEST=rednet inverts the payload to FAIL/EXIT:1; phases V/W stay green. Ladder at Horizon 11cd443: 162 unit tests pass (red-first 12 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-10"
 game = "26.3"
