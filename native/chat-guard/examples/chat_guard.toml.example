@@ -1,0 +1,105 @@
+# Copy to config/chat_guard.toml in the dedicated server folder, then restart or run /chatguard reload.
+# Everything below is the default: without the file the mod runs like this.
+enabled = true
+log = "logs/chat-guard.log" # one line per refused text, with its wording; "" keeps none
+
+[words]
+default_list = true # the built-in slur list (src/rules/slurs.rs)
+# Your own lists, in the same format, relative to the server's folder. "block" refuses and counts as
+# a hit, "censor" sends *** instead (and refuses where the text can't be changed), "alert" sends the
+# text and tells staff.
+lists = []
+# lists = [{ file = "config/chat_guard/words.txt", action = "censor" }]
+
+[names]
+check = true # refuse joining players whose name holds a listed word
+
+[rate] # chat and message commands: this many at once, refilled over per_seconds
+enabled = true
+messages = 5
+per_seconds = 5
+
+[similar]
+enabled = true
+threshold = 0.9 # trigram similarity that counts as the same line (1: identical)
+lines = 4       # compared with the player's last 4 lines (at most 50)...
+repeats = 2     # ...refused when 2 of them are alike (0: off)
+players = 4     # refused when this many players say the same line (0: off)
+seconds = 60    # how long a line is remembered (at most 3600)
+min_chars = 8   # shorter lines ("gg") are anyone's to repeat
+
+[caps] # chat only: sent in lower case
+enabled = true
+min_letters = 10
+max_percent = 70
+
+[flood] # chat only: a character held down is cut to this many
+enabled = true
+max_repeat = 8
+
+[ads] # IPs and domains, disguised ones too
+enabled = true
+allow = ["minecraft.net", "minecraft.wiki"] # subdomains included; IPs as written
+tlds = [
+    "com", "net", "org", "gg", "io", "xyz", "co", "dev", "de", "uk", "ru", "fr", "nl", "pl", "br",
+    "eu", "info", "biz", "online", "site", "club", "pro", "host", "space", "store", "tv", "cc",
+    "tk", "ml", "ga", "cf", "shop", "live", "app",
+]
+
+[unicode] # chat and signs lose them; message commands are refused
+enabled = true
+max_combining = 3
+bidi = true
+private_use = true # turn off if your resource pack draws chat icons with these
+
+[join]
+chat_seconds = 3   # no chat or message commands this long after joining
+links_seconds = 60 # no address, allowed ones included, this long
+
+# Each kind of hit has its own level. A level falls back to 0 once window_minutes pass without a hit
+# (time muted not counted). A threshold of 0 never happens.
+[punish.words]
+window_minutes = 10
+warn = 1
+mute = 2
+mute_minutes = 10
+kick = 0
+ban = 3
+ban_hours = 24
+alert = 2
+
+[punish.spam] # rate, repeats
+window_minutes = 2
+warn = 2
+mute = 5
+mute_minutes = 5
+kick = 0
+ban = 0
+ban_hours = 1
+alert = 5
+
+[punish.ads]
+window_minutes = 10
+warn = 1
+mute = 3
+mute_minutes = 30
+kick = 0
+ban = 0
+ban_hours = 24
+alert = 1
+
+[staff]
+# The operator level that holds the node chat-guard.bypass by default: it skips everything but the
+# words. Read at the server's start; a role (permissions mod) can grant the node to anyone.
+bypass_level = 2
+
+[commands] # the commands that carry a message, and the arguments before it
+messages = [
+    { name = "msg", skip = 1 },
+    { name = "tell", skip = 1 },
+    { name = "w", skip = 1 },
+    { name = "me", skip = 0 },
+    { name = "say", skip = 0 },
+    { name = "teammsg", skip = 0 },
+    { name = "tm", skip = 0 },
+]

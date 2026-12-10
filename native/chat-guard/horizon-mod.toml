@@ -1,0 +1,15 @@
+id = "chat_guard"
+name = "Chat Guard"
+version = "0.1.0"
+description = "Moderates a dedicated server's chat, messages, signs, books and names: slurs, spam, ads, mutes and temporary bans."
+authors = ["Horizon"]
+license = "LGPL-3.0-or-later"
+credits = "Word matcher and list ported from Horizon's chat filter (LGPL-3.0-or-later)."
+api = "0.2"
+side = "server"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "f3464f7cd116a414e6f7905c5c05b7dd86594de9"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
