@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-10"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "01953ae564135f0c4fcbfc6cc4cede7e107991ad1ef7b92cd3f0ca7fd871605a"
+changelog = """Adds the stone-brick wall pair (twelfth reinforced wall pair): securitycraft:reinforced_stone_brick_wall converting minecraft:stone_brick_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from the cube reinforced_stone_bricks). Mesh gate first: 7 jar files inventoried, zero builtin/entity, parents resolve into the carried template_reinforced_wall chain, 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 33 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-32 stay green in the same leg; SELFTEST=stone-brick-wall inverting north ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 91 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded harness flake (interact out of reach after drift) fixed by reusing phase 32's cell."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-10"
 game = "26.3"
