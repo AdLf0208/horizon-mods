@@ -16,6 +16,13 @@ icon = "icons/tectonic.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.3"
+published = "2026-12-10"
+game = "26.3"
+file = "tectonic.hmod"
+sha256 = "c0909adabfcbb2de636f3721b9e68a5582f0b46ac5e6dc44d482cccc1761d876"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be with no delivered behaviour change. Re-proved the carried feature placement, block tag and finite distinct config_noise readouts, plus the no-package control and inverted SELFTEST. Vanilla terrain replacement remains blocked because an .hmod cannot ship minecraft worldgen override files."""
 
 [[versions]]
 version = "0.1.0"
