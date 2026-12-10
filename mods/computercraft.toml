@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "36bf258f0b55dcd2aa3bd45bdaf8a662f081da18d6c481de0d84caef4dc78500"
+changelog = """Slice 19 adds repeat/until to the Lua subset under the same replay model: each pass pushes a fresh body frame (the while model) and evaluates `until` in that body scope before popping it (next pass gets a fresh frame), so body locals are visible to the condition; Break pops and exits without evaluating `until`; Return pops and propagates to the function boundary, never just the loop. The frame is popped on every path including suspension, so deterministic replay re-derives identical passes. Proved in game on the exact bytes: the repeat counter prints exactly 1|2|3; a body-local-driven until prints 1|2|3; a break on the second pass prints exactly 1 with no error line (its condition would have errored at n==2 if evaluated, proving until was skipped); third computer unchanged; SELFTEST=repeat inverts to FAIL/EXIT:1; phases V/W/X/Y/Z/AA stay green. Ladder at Horizon 11cd443: 209 unit tests pass (red-first 6 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-10"
 game = "26.3"
