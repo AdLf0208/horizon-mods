@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.21"
+published = "2026-12-10"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "bea49ee03f338e4684710cd1e65fcf5432d7fae58af390ecbd0858b9a61c4bd4"
+changelog = """Removes the generated easybreakable block table flagged on #1861 (Rule 4): the archive no longer carries a table generated from Minecraft's built-in registry. Deriving lostcities:easybreakable at data load was built and measured impossible at pin 11cd443 (destroy-speed reads answer None during data_pack_files while block enumeration works), so the tag is omitted and recorded blocked(no-block-metadata-at-data-load); tools/carry.py now bans the path so a re-carry fails. Rule 3: LICENSE line 3 restores upstream's verbatim Copyright (c) 2017 alongside the port notice, and LICENSE-NOTICE.md covers the upstream parts and palettes embedded in src/runtime.rs. Rule 7: launcher tag native-11cd443-3ba97287672c and its same-run native-mods receipt (pins, rust 1.99.1, target client) are recorded in VALIDATION.md at this tag, with the staged digest in RECEIPT.md. Proven in game on the delivered bytes: all twenty parts still author their blocks, #lostcities:notbreakable matches bedrock while #lostcities:easybreakable is refused as unknown for bedrock, dirt and glass, and the inverted EASYBREAKABLE_SELFTEST leg ends EXIT:1. 48 unit tests, clippy and fmt clean, check and fits made-for 11cd443, package gate 1/1."""
+
+[[versions]]
 version = "0.1.20"
 published = "2026-12-10"
 game = "26.3"
