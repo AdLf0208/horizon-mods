@@ -22,7 +22,7 @@ Keys: V opens the voice menu, M mutes, N deafens; rebind them in Controls. Mods 
 
 **Platforms:** tested on Windows. macOS should work but is untested. On Linux the launcher refuses it: its audio library uses ALSA there, which the game links too.
 
-Works with Simple Voice Chat 2.6.27 (compatibility version 20), Fabric and Paper. Hosting voice on a Horizon dedicated server is off in this version, until its game patch is tested again (horizon-rust/horizon#18462 is fixed).
+Works with Simple Voice Chat 2.6.27 (compatibility version 20), Fabric and Paper. Client only: it joins voice servers and hosts none.
 
 Source: https://github.com/selfmonoraque5/earshot
 
@@ -38,6 +38,14 @@ icon = "icons/earshot.png"
 categories = ["social", "utility"]
 tags = ["voice-chat", "proximity", "multiplayer", "audio", "simple-voice-chat", "plasmo-voice"]
 screenshots = ["screenshots/earshot/1.jpg", "screenshots/earshot/2.jpg", "screenshots/earshot/3.jpg", "screenshots/earshot/4.jpg", "screenshots/earshot/5.jpg", "screenshots/earshot/6.jpg"]
+
+[[versions]]
+version = "2.1.5"
+published = "2026-12-08"
+game = "26.3"
+file = "earshot-2.1.5.hmod"
+sha256 = "90e2171e560c8d511b55d2db9014997d7a607950512e7643fab5bf5f17f0fd7c"
+changelog = "The unused dedicated-server voice code is removed: the mod is client only, so it never ran. Joining Simple Voice Chat and Plasmo Voice servers is unchanged. Built for Nightly 2026-12-06 11cd443; it uses only the mod API, so it keeps working on later Nightlies where nothing it uses changed."
 
 [[versions]]
 version = "2.1.3"
