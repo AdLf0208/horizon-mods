@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-10"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "3c02c1859c5c44a08236ab58e4e60aa9f8e0547d20a45a65caa85e97f8ea1b5a"
+changelog = """Slice 9 registers the MI material ingots and their macerator rows: jar inventory found ingot.json rows for 35 materials (eu 2, 100-800t, 1 dust certain); iron/copper/gold tags hold vanilla ingots (no MI ingot items — corrections recorded: tin's ingot row is 1 certain only, 1+50% is its raw row), the other 32 ingots are MI items (tin, lead, nickel, silver, aluminum, steel, bronze, electrum, chromium, titanium, tungsten, uranium family, platinum, iridium, and siblings) — 71 items total via extended gen_materials.py (32 ingots, 31 new dusts, 8 raws, jar textures) plus 72 per-material tag files, and 40 new macerator rows (ingot->dust and raw->dust at jar eu/durations; lead also rolls raw_silver at 50%), taking the table 62 -> 102 (222 remain by the 324 denominator). Proved in game on the exact bytes: all 32 ingots give-accepted; tin_ingot at 10,000 FE reads 8000/32000 FE after 40 ticks with >=1 tin_dust and the ingot consumed; raw tin yields count 2; SELFTEST=material inverts to FAIL/EXIT:1; slices 1-8 regressions green. Ladder at Horizon 11cd443: 78 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Note: silver_ingot now exists under c:ingots/silver — the surface ironfurnaces recorded absent; its own re-gate is a separate slice."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-10"
 game = "26.3"
