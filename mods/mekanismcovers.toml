@@ -17,11 +17,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismcovers.hmod"
+sha256 = "344e872d5f586d9dc2ef0247d98fa5dd8931e4ef0decb7cdfc6ba7ec7a7d121b"
+changelog = """Mechanical re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be (0.2.4's 0a875da SDK assets answer 404, so no 0.2.4 package can be rebuilt); no behaviour change (src/data/assets untouched except pin/version sync). Re-measured the block_appearance family at this pin: `cargo horizon-mod hooks appearance` finds no hook, and get_appearance/block_appearance/visual_state/render_state are all absent from the 819-hook surface, so the cover rendering gap stays blocked(no-foreign-block-appearance) and is not claimed here. Existing families re-proved in game on the exact bytes (default PASS/EXIT:0, SELFTEST FAIL/EXIT:1, 19 unit tests, clippy/fmt clean, check + fits green), built twice byte-identical."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-11-23"
 game = "26.3"
 file = "mekanismcovers.hmod"
 sha256 = "c9d4e8705f37f5a10dc8f70bed96c35b3bb1fa4da3d77b2172ace386c33b631f"
-changelog = """
-This version applies the same rule to the other path a cover can be consumed by. A cover renamed in an anvil carries a component besides its block, and clicking it onto a transmitter used to store only the block, so the name was gone when the cover came back off. The click now refuses such a cover exactly as the crafting grid refuses a stack with components, through the same predicate, and the cover stays in hand with nothing written. Proven in game beside the plain case: a named cover clicked on a cable leaves the transmitter wearing nothing and the cover in the inventory, while a plain cover in the same session writes its block. Three harness faults the legs forced are fixed and recorded: an item given lands in the first free hotbar slot rather than the first, a spawned drop can miss its first sample, and the game's folder is the launching command's working directory, which had been writing worlds into the campaign root instead of the run's scratch directory.
+changelog = """This version applies the same rule to the other path a cover can be consumed by. A cover renamed in an anvil carries a component besides its block, and clicking it onto a transmitter used to store only the block, so the name was gone when the cover came back off. The click now refuses such a cover exactly as the crafting grid refuses a stack with components, through the same predicate, and the cover stays in hand with nothing written. Proven in game beside the plain case: a named cover clicked on a cable leaves the transmitter wearing nothing and the cover in the inventory, while a plain cover in the same session writes its block. Three harness faults the legs forced are fixed and recorded: an item given lands in the first free hotbar slot rather than the first, a spawned drop can miss its first sample, and the game's folder is the launching command's working directory, which had been writing worlds into the campaign root instead of the run's scratch directory.
 """
