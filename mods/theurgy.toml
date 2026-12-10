@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "bd0db9f5d338b363e37562e61f3071f14d132b0197ba09bfa3f06d3a4ad9c22c"
+changelog = """Adds Digestion: the digestion vat (one 10-bucket tank, open lid only — no heat upstream) carrying all 31 jar recipes (times 200/400; sal_ammoniac 10/15/50 mB on 30 recipes, water 1000 mB for purified_gold over gold ingots + alchemical salts; 15 single sized inputs and 16 upgrade pairs always +1 purified_gold) in a new pure src/digestion.rs module with the vat Part/tick/clicks/readout mirroring the fermentation vat; runtime.rs byte-identical. One test expectation corrected on evidence (4 common niters alone match the abundant downgrade). Proved in game on the exact bytes: open/dry 250 ticks at progress 0 with inputs kept, dry sneak-close refused, sal bucket fills tank to 1000 mB, closed 400 ticks yields parsed output alchemical_niter_metals_rare x1 with solvent sal_ammoniac x985 and both inputs consumed, vat reopened and rare taken; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation regressions unchanged. Ladder at Horizon 11cd443: 62 unit tests pass (red-first 5 failed), clippy/fmt clean, generators --check green, check + fits green, package built twice byte-identical. Recorded absences (not faked): redstone auto-close/output, GeckoLib rendering/tooltips, modded #c:ingots/gold members."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-10"
 game = "26.3"
