@@ -25,14 +25,6 @@ sha256 = "a96813ef8c2ec12f6d7316e2f1c69738c101a7d07a1df0fd756565a616932e5b"
 changelog = """0.1.6 answers PR #1880 items 5 and 7. Every vest transfer (save/load/take/store/restock/swap/wear/remove) is now acting-player-scoped and atomic: the vest acted on must sit in the acting player's own inventory (rechecked immediately before each write, fail-closed on an unavailable player), templates stay in the filter half separate from withdrawable storage, and `take`/`load` refuse whole — before extracting anything — when the destination cannot receive the full count, with all insert/extract/give counts checked inside a single transaction. Proven in game on these bytes: save conservation with no mint on take, load gain exactly equal to storage removal, a take of 7 into 4 headroom refused whole (inventory, vest and ground unchanged) then taken whole once room exists, store into a full vest moving 0, a two-vest acting-player differential, and an inverted SELFTEST leg exiting 1; full and tier e2e legs re-run green. Launcher build proof for this archive: `native-11cd443-ec277d8c243a built and selected`, with the same-run native-mods.json and VALIDATION.md in the tagged source tree."""
 
 [[versions]]
-version = "0.1.6"
-published = "2026-12-10"
-game = "26.3"
-file = "utilityvest.hmod"
-sha256 = "a96813ef8c2ec12f6d7316e2f1c69738c101a7d07a1df0fd756565a616932e5b"
-changelog = """0.1.6 answers PR #1880 items 5 and 7. Every vest transfer (save/load/take/store/restock/swap/wear/remove) is now acting-player-scoped and atomic: the vest acted on must sit in the acting player's own inventory (rechecked immediately before each write, fail-closed on an unavailable player), templates stay in the filter half separate from withdrawable storage, and `take`/`load` refuse whole — before extracting anything — when the destination cannot receive the full count, with all insert/extract/give counts checked inside a single transaction. Proven in game on these bytes: save conservation with no mint on take, load gain exactly equal to storage removal, a take of 7 into 4 headroom refused whole (inventory, vest and ground unchanged) then taken whole once room exists, store into a full vest moving 0, a two-vest acting-player differential, and an inverted SELFTEST leg exiting 1; full and tier e2e legs re-run green. Launcher build proof for this archive: `native-11cd443-ec277d8c243a built and selected`, with the same-run native-mods.json and VALIDATION.md in the tagged source tree."""
-
-[[versions]]
 version = "0.1.0"
 published = "2026-11-24"
 game = "26.3"
