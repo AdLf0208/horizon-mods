@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["pvp", "visuals", "hud", "viewmodel", "fullbright"]
 
 [[versions]]
+version = "0.1.1"
+published = "2026-12-10"
+game = "26.3"
+file = "crystal_visuals.hmod"
+sha256 = "e553e7c46add4d61ee6a7552acadf4ec85031cc491dd5be8a80cf0a5936e0b5f"
+changelog = "Follow-ups from #1906: toggle settings.extras.fullbright on change instead of writing renderer.fullbright every tick, fix doc comments, remove unused visual builders, default hand shader and target HUD to off, and add .gitattributes."
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-08"
 game = "26.3"
