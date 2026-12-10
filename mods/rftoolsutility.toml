@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-10"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "bc8b21039eff014c183ee9d8e5bcb284575710ac52d2fbc0751aca5926bece6b"
+changelog = """Slice 33 adds the haste+ module (first + variant): minecraft:haste at amplifier 2, 0.003 RF/tick derived from the jar (createHastePlusModule, hastePlusRFPerTick; no availability flag), trunc 18. Proved in game on the exact bytes with plain haste co-installed: the parsed effects readout carries a single minecraft:haste@2 (strongest-wins), rf=164, buffer fell 10824 FE = 66x164; removing haste+ restores plain haste@0 at baseline 378, no-module control effects=none, unknown id refused, SELFTEST environmental14 inverting the amplifier ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 231 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the canonical slice-31 selftest log was again found 0 bytes and restored verbatim from the e2e-guard copy of the same leg."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-10"
 game = "26.3"
