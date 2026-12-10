@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "a1da40dcde3d76d6c0a0a3a458c8d2822bcc2d72f4b0a5c9cff50e5e97d63f70"
+changelog = """Slice 16 adds timers, unblocking timed rednet: os.startTimer/os.cancelTimer with timer events and os.setAlarm/os.cancelAlarm, designed replay/snapshot-safe — deadlines are remaining ticks in the saved compound (src/timers.rs, pure), decremented once per powered BE tick before the resume gate, so no tick-counter persistence is needed; replay is by call order (the n-th startTimer answers the n-th started id; cancel answers true once per run). Timed rednet.receive starts its own timer first (artefact order), answers the message (timer cancelled) or timer->nil in queue order, waking on its timer id; timed lookup answers at once for a host and suspends to empty/nil with no host. Proved in game on the exact bytes: print(e, t==id) reads timer<TAB>true after due ticks; a cancelled timer never fires while its sentinel does; timed receive answers nil at timeout instead of wedging; timed lookup empty table + nil with no host, immediate host answer with one; alarm event delivered; SELFTEST=timer inverts to FAIL/EXIT:1; phases V/W/X green in-run. Ladder at Horizon 11cd443: 183 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded deviations: untimed lookup stays immediate; alarms are not retargeted by later /time set."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-10"
 game = "26.3"
