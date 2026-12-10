@@ -1,0 +1,46 @@
+id = "elitex"
+kind = "native-mod"
+name = "Elite X Quality Guns"
+summary = "47 3D firearms, Bedrock animations, ADS sights, ballistics, 3D shell ejection, VFX, 571 sounds, and 3D Gun Smith Table in one package."
+description = """
+Complete Rust port of **Elite X Quality Guns** for Horizon (Minecraft 26.3), packaged as a single all-in-one native `.hmod` with code and content together:
+
+- **47 3D firearms** with Bedrock `.geo.json` models, clean transparent inventory icons, UV textures, aligned player arms, full 3D third-person rendering, and fullbright `*_illuminated` parts
+- **Kinetic ballistics** (muzzle velocity, gravity, drag, damage falloff, piercing, headshots, armor-piercing damage split, and full-auto hit registration with cooldown bypass)
+- **Bedrock animation state machine** (draw, shoot, tactical/empty/shell-by-shell reloads, bolt action, inspect, walk/run, fire selector, smooth high-FPS iron-sight ADS)
+- **Visual effects:** 2-layer fullbright muzzle flash, 3D spinning shell casings, 3D glowing tracers, plasma rings, lightning arcs, and impact particles
+- **Interactive 3D Gun Smith Table (`elitex:elitebench`)** with 9 category tabs and 83 recipes
+- **571 synchronized `.ogg` sounds**
+
+### Installation
+Install directly from the Horizon Launcher (**Mods → Horizon → Elite X Quality Guns → Install → Build → Play**), or via **Add from GitHub** (`https://github.com/Ghost-cpu-lab/elitex-horizon`).
+
+Built and tested against **Horizon Nightly 2026-12-06** (`11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`) and `horizon-mixins` (`e59da9094f0c2fdda6c627fe9eff22dec6a906f0`).
+
+### Security & Permissions
+- `capabilities = ["registries"]` only
+- Zero `unsafe` code, zero external crate dependencies, no network/process/runtime filesystem access
+
+### Credits & Licence
+- **Rust engine, 3D renderer, animations, VFX, and Gun Smith Table (`native/`, `tools/`):** `MIT` — by **Wess2**
+- **Bundled original mod assets (*Elite X Quality Guns* — `assets/`, `data/`):** **All Rights Reserved** (`LicenseRef-All-Rights-Reserved`), owned by **Ozquerin Group / Argos Williams** ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/elite-x-quality-guns) | [Modrinth](https://modrinth.com/mod/elite-x-quality-guns) | [GitHub](https://github.com/Argoswilliams57/Elite-X-Quality-Guns))
+- **Used with permission from Ozquerin Group from curseforge and modrinth.**
+- **Written permission grant:** https://github.com/Argoswilliams57/Elite-X-Quality-Guns/issues/1#issuecomment-7597109059
+"""
+authors = ["Wess2", "Argos Williams", "Ozquerin Group"]
+owners = ["Ghost-cpu-lab"]
+owner_ids = [225311113]
+license = "MIT AND LicenseRef-All-Rights-Reserved"
+source = "https://github.com/Ghost-cpu-lab/elitex-horizon"
+icon = "icons/elitex.png"
+categories = ["equipment", "game-mechanics"]
+tags = ["guns", "weapons", "firearms", "3d", "vfx"]
+screenshots = ["screenshots/elitex/1.jpg", "screenshots/elitex/2.jpg", "screenshots/elitex/3.jpg"]
+
+[[versions]]
+version = "0.3.3"
+published = "2026-12-10"
+game = "26.3"
+file = "elitex-0.3.3.hmod"
+sha256 = "c28ff27e389e6e1d381504d0e8964d3c33d9e6a78119d80e4796e0fbf32a8123"
+changelog = "Record Ozquerin Group / Argos Williams written permission grant and required attribution in LICENSE, horizon-mod.toml, and README; add Argos Williams and Ozquerin Group to manifest authors; includes all v0.3.2 improvements (smooth continuous high-FPS ADS/jump spring dynamics, rebalanced 1.5x kinetic ballistics with per-pellet shotgun scaling, full-auto/multi-pellet cooldown bypass tag, and cleaned transparent 64x64 item icons)."
