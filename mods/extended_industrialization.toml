@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-10"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "8149751d8e1476a6751db80103f52f5a72bb229a553202ccefe3dacedbec5ec2"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and declare extended_industrialization:distilled_water (the port's second fluid, alongside steam), unlocking two behaviours: the solar panel on distilled water reads rate 480 FE/t (1.5x) and wears at half rate, and a boiler on distilled water shows no calcification where plain water calcifies. The /extended_industrialization fluid command now takes a fluid argument (water|distilled_water) with each machine refusing the wrong type; fills go through the fluid capability first with the saved-fluids compound write as fallback. Proved in game on the exact bytes: dry panel wears 50 ticks at 320 FE/t; watered panel rises 5760 -> 31200 FE wearing 27 ticks spending 53 mB distilled water; distilled bronze boiler holds calcification 0% after 40 ticks and stays 50% across the rounding edge where plain crosses to 51%; SELFTEST=distilled inverts to FAIL/EXIT:1. Ladder: 79 unit tests pass (red-first E0425), clippy/fmt clean, check + fits green. Three harness-only defects found by the game legs were fixed in tools/e2e.sh (recorded in notes.md)."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-11-22"
 game = "26.3"
