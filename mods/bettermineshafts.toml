@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-10"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "03763ba594356a622304042baed16dde8283a0fce45c5b253b970692f0d8f6d1"
+changelog = """Slice 12 adds the end-of-chain pieces: OreDeposit (5x5x4, saved oreType int with upstream cumulative thresholds 50/70/79/86/93/96/99/100, additive and backward-readable — missing loads as cobble, unknown values are typed errors) and ZombieVillagerRoom (7x5x7 with its spawner block entity). The generator now ends runs with an end piece at chainLength > 9-2 (zombie room on rand < 2, else ore deposit). Version corrected in-slice: the tree already carried 0.2.8, so this is 0.2.9. Proved in game on the exact bytes: 26 ore deposits found across placed starts with a diamond deposit scanned (diamond_ore=26, cobblestone=62) and read back by id; zombie room scanned (spawner=1, black_bed=4, barrel=1) with its spawner read back; SELFTEST=9 demanding an impossible count (41 ore + 1 zombie found) and CONTROL=1 both FAIL/EXIT:1; I4/I5/turns/supports/branch legs green in the same run. Ladder at Horizon 11cd443: 50 unit tests pass (red-first seed sweep found no end piece), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-10"
 game = "26.3"
