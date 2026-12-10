@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-10"
+game = "26.3"
+file = "utilityvest.hmod"
+sha256 = "6ee4f02a3f3ddaf689ee0513741b7c5f7f2ee5b4782859b5e2b2e733fb7fd51d"
+changelog = """Gaps 2+5 (first keybind): a registered `swap` key mapping (default V) proven in game. Measured route at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: input_key/key_mapping_pre hooks + Registrar::register_key_mapping + ClientHost::mod_key/consume_click + payload/chat senders all exist; the textbook client_tick_post+consume_click route was built first and measured dead in game for this both-side mod (zero clicks consumed across two debug runs, recorded), so the shipped route is input_key: a fresh press of the key the binding currently names sends the acting player's own `/utilityvest swap 0` chat — the proven 0.1.6 server swap, acting-player-scoped and fail-closed (a refused send mutates nothing). Proved on the exact bytes: unbound-key tap leaves the hand unchanged (control); `ctl key v tap` swaps the held diamond_pickaxe for vest slot 0's stone (parsed chat + inventory + take 0 agree); SELFTEST=keys inverting the expectation ends FAIL/EXIT:1; all 0.1.6/0.1.7 legs re-proven green. Ladder: 33 unit tests pass (two red-first rounds), clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-10"
 game = "26.3"
