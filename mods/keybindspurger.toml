@@ -1,0 +1,26 @@
+id = "keybindspurger"
+kind = "native-mod"
+name = "KeybindsPurger"
+summary = "A Horizon port of keybindspurger."
+description = """
+A port of [keybindspurger](https://github.com/ZedDevStuff/KeybindsPurger) by ZedDevStuff.
+
+Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and persisted the purge rules and selected category to config/keybindspurger/state.toml via ConfigFiles, restoring them on relaunch. Proved the post-relaunch purged state, exempt-category differential, and inverted SELFTEST leg in game.
+"""
+authors = ["ZedDevStuff, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/keybindspurger"
+icon = "icons/keybindspurger.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-10"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "177dda15e74699676a61d9aae3d8c375712603d564a78e9e5db8c3ed3bcee44f"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and persisted the purge rules and selected category to config/keybindspurger/state.toml via ConfigFiles, restoring them on relaunch. Proved the post-relaunch purged state, exempt-category differential, and inverted SELFTEST leg in game."""
