@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-10"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "430cc041f60086858524963c1d7aaeecb3f4ec02fd364fe8a0dbc5f5a20a7feb"
+changelog = """Adds the composter (bronze/steel/electric recipe machines on the CrafterComponent tick) with manure and composted_manure declared tank-only. Jar inventory corrected the brief's combined assertion into the jar's two families: the one manager data row (4 EU x 100, bone_meal + mulch + 150 mB manure -> 200 mB composted_manure, no item output — bronze ceiling 2 EU cannot run it) and the generated family (2 bone_meal from compostables by the 26.3 minecraft:compostable component chance, carried for all 122 vanilla compostables via a regenerable generator). Proved in game on the exact bytes: electric manager pays exactly 400 EU for 200 mB composted_manure out; generated recipe turns 4 pumpkin pies into 2 bone_meal in slot 2; bronze runs it for exactly 200 mB steam while steam-less bronze runs nothing; steel manager pays exactly 400 mB steam; all three blocks break into their own item and the unmodded game refuses the ids; SELFTEST=composter inverts to FAIL/EXIT:1; honey/distilled/extractor legs stay green. Ladder at Horizon 11cd443: 108 unit tests pass (red-first), clippy/fmt clean, check + fits green. Disclosure: the assets tree was accidentally deleted by a wrong-directory generator run and restored byte-identical from the delivered 0.1.6 package (generator --check green on every pre-existing plate); no delivered bytes affected beyond this slice."""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-10"
 game = "26.3"
