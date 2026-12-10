@@ -1,0 +1,36 @@
+id = "crystal_visuals"
+kind = "native-mod"
+name = "Crystal Visuals"
+summary = "Clean-room Rust PvP and visual enhancement mod: hand shaders, glass armor, viewmodel, low fire/shield, fullbright, shulker peek, and PvP HUDs."
+description = """
+Crystal Visuals is a clean-room Rust PvP and visual enhancement native mod for Horizon 26.3, combining configurable PvP HUDs, viewmodel adjustments, shulker peek tooltips, custom overlays, and 3D world visuals.
+
+- **Fullbright:** Simple on/off toggle (default `false`) enabling full lightmap brightness and camera-local light, respecting Horizon's `fullbright_held` restriction (stays off on remote servers and LAN guests).
+- **Hand Shaders & Glass Armor (Native Mixins):** First-person hand/held-item shaders (`Glass`, `Chams`, `Invert`, `Glint`) and customizable player/worn armor styles (`Glass`, `Tinted`, `Chroma`, `Force Glint`, `Hidden`).
+- **ViewModel, Low Shield & Low Fire:** Independent main-hand and off-hand translation, rotation, and scale, lowered shield offset, and lowered color-customizable first-person fire overlay.
+- **Custom Block Outline & 3D Visuals:** Adjustable `BlockRim` highlight with translucent face fill, expanding double-ring jump circles, and hit spark particles.
+- **Shulker Peek & PvP HUDs:** 3x9 shulker/bundle hover preview tooltip, 3x9 Inventory HUD, Armor Status HUD, Combat Counters HUD (Totems, Golden Apples, Ender Pearls, Arrows), and Target HUD.
+- **Settings:** Configurable under `Options > Mods > Crystal Visuals`.
+
+**Multiplayer Warning:** The master toggle (`enabled = false`) and Fullbright (`fullbright_enabled = false`) default to **off**. Visual and combat HUD features such as Fullbright, Target HUD, or Armor/Inventory overlays may be disallowed or flagged on third-party multiplayer servers. Check server rules before enabling them.
+
+This mod uses `#![deny(unsafe_code)]`, makes no network requests, and collects no telemetry. All four `[[native.mixin]]` targets are declared in `horizon-mod.toml` (`horizon_client::game::totem::Game::item_activation_geometry`, `horizon_client::game::armor_stands::Game::stack_armor_layers`, `horizon_client::game::armor_stands::Game::worn_armor_layers`, and `horizon_client::game::bossbars::Game::publish_boss_bars`).
+
+Includes clean-room Rust ports of MIT-licensed [View Model](https://github.com/I-No-oNe/View-Model) (I-No-oNe), [ShulkerBoxTooltip](https://github.com/MisterPeModder/ShulkerBoxTooltip) (MisterPeModder), and [uku's Armor HUD](https://github.com/uku3lig/armor-hud) (uku3lig), plus clean-room visual inspiration from Soup Visual (Padej_) with zero copied code or assets.
+"""
+authors = ["liqttt"]
+owners = ["liqttt"]
+owner_ids = [170752801]
+license = "MIT"
+source = "https://github.com/liqttt/crystal-visuals"
+icon = "icons/crystal_visuals.png"
+categories = ["utility"]
+tags = ["pvp", "visuals", "hud", "viewmodel", "fullbright"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-08"
+game = "26.3"
+file = "crystal_visuals.hmod"
+sha256 = "86e3ca11c3644adf5138943d497d819b966608fc0062a100bdf53ad6f214e035"
+changelog = "Horizon Nightly 11cd443 build (26.3): respects Horizon fullbright_held restriction on remote servers and LAN guests, fixes multi-byte UTF-8 truncation in Target HUD, and documents Target HUD ~800 ms out-of-sight delay."
