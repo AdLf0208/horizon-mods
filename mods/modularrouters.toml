@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-10"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "93e1e8c0d71c2d84b7e2dc8b137d5f331124c45918806acf4a4c2072f9ddf5e4"
+changelog = """Adds the Detector Module (gap 1/gap 6): measured first that a honoured emission route exists at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be under vanilla names — hook:block_signal and hook:is_signal_source with LevelRef::update_neighbors (can_emit/set_signal/emit_signal are absent from the surface). Jar-corrected semantics: the detector tests the router's buffer against its filter and emits its saved level (default 15 weak, dir=none = every face), it does not count chest items. Proved in game on the exact bytes: lamp lit on the output face with eight stone buffered, wire pair reads exactly power=15 then 14, dirt-whitelist and empty-buffer differentials leave lamps dark, strong 7 conducts through stone to read exactly 7, recipe crafts in a real table; SELFTEST=detector ends FAIL/EXIT:1. Ladder: 103 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-10"
 game = "26.3"
