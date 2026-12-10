@@ -1,0 +1,25 @@
+[package]
+name = "horizon-mod-staff-tools"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Staff tools for dedicated servers: vanish, invsee, reports, freeze, staff chat, social spy, staff mode and a staff log."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The pinned SDK, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1.1.6"
+
+[features]
+# Build against an engine with the anti-dupe ledger's mod API (Season 3 line, `horizon-antidupe`): staff mode saves the
+# inventory with each stack's identity. Turn it on in the server kit.
+ledger = []
+
+[dev-dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }

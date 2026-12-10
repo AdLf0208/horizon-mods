@@ -1,0 +1,91 @@
+//! `config/staff_tools/staff_tools.toml`. Every key has a default, so the file is optional.
+
+use serde::Deserialize;
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Config {
+    pub freeze: Freeze,
+    pub staff_mode: StaffMode,
+    pub reports: Reports,
+    pub purge: Purge,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Freeze {
+    /// The command roots a frozen player may still use.
+    pub allowed_commands: Vec<String>,
+    /// A frozen player takes no damage (they couldn't run, and would drop their inventory).
+    pub invulnerable: bool,
+}
+
+impl Default for Freeze {
+    fn default() -> Self {
+        Self {
+            allowed_commands: ["msg", "tell", "w", "r", "reply", "teammsg", "tm", "report"]
+                .map(str::to_owned)
+                .to_vec(),
+            invulnerable: true,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct StaffMode {
+    /// Entering staff mode vanishes (and leaving it appears again).
+    pub vanish: bool,
+}
+
+impl Default for StaffMode {
+    fn default() -> Self {
+        Self { vanish: true }
+    }
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Reports {
+    pub enabled: bool,
+    /// Between two reports of one player.
+    pub cooldown_seconds: i64,
+    /// Longer reasons are cut to this many characters.
+    pub max_reason: usize,
+    /// Reports the whole server takes in an hour, from all players together (0: no limit), so
+    /// many accounts can't flood `reports.log` and the staff's chat.
+    pub max_per_hour: usize,
+}
+
+impl Default for Reports {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            cooldown_seconds: 120,
+            max_reason: 200,
+            max_per_hour: 60,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Purge {
+    /// What `/staff purge <player>` runs after its own logs, each when the server has the
+    /// command's `purge`. `{player}` is the name.
+    pub commands: Vec<String>,
+}
+
+impl Default for Purge {
+    fn default() -> Self {
+        Self {
+            commands: [
+                "punishments purge {player}",
+                "co purge user:{player}",
+                "alts purge {player}",
+            ]
+            .map(str::to_owned)
+            .to_vec(),
+        }
+    }
+}

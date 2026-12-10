@@ -1,0 +1,171 @@
+//! The mod's commands: each usage behind its node and, for the built-in handler, the node's
+//! default level.
+
+use mod_api::{
+    Command, CommandArgumentValue, CommandInvocation, CommandSource, NodeCommand, ServerHost,
+};
+
+use crate::invsee::Kind;
+use crate::state::{self, Actor};
+use crate::{actions, invsee_glue, menu, modes, perm};
+
+const USAGES: &[(&str, &str)] = &[
+    ("vanish", perm::VANISH),
+    ("vanish list", perm::VANISH),
+    ("invsee <player:word>", perm::INVSEE),
+    ("endersee <player:word>", perm::ENDERSEE),
+    ("report <player:word> <reason:text>", perm::REPORT),
+    ("reports", perm::REPORTS),
+    ("reports menu", perm::REPORTS),
+    ("reports <page:integer>", perm::REPORTS),
+    ("freeze <player:word>", perm::FREEZE),
+    ("unfreeze <player:word>", perm::FREEZE),
+    ("freeze list", perm::FREEZE),
+    ("sc", perm::CHAT),
+    ("sc <message:text>", perm::CHAT),
+    ("socialspy", perm::SOCIALSPY),
+    ("staffmode", perm::MODE),
+    ("staff lastpos <player:word>", perm::LASTPOS),
+    ("staff log", perm::LOG),
+    ("staff log <player:word>", perm::LOG),
+    ("staff log <player:word> <page:integer>", perm::LOG),
+    ("staff purge <player:word>", perm::PURGE),
+];
+
+pub fn usages(commands: &mut Vec<NodeCommand>) {
+    for (usage, node) in USAGES {
+        commands.push(Command::op(usage, perm::level(node)).with_node(&perm::node(node)));
+    }
+}
+
+fn word<'a>(invocation: &'a CommandInvocation, name: &str) -> Option<&'a str> {
+    match invocation.argument(name)? {
+        CommandArgumentValue::String(s) => Some(s),
+        _ => None,
+    }
+}
+
+fn page(invocation: &CommandInvocation) -> usize {
+    match invocation.argument("page") {
+        Some(CommandArgumentValue::Integer(page)) => usize::try_from(*page).unwrap_or(1).max(1),
+        _ => 1,
+    }
+}
+
+/// The player the `player` argument names, or an answer that there is none.
+fn target(
+    host: &mut dyn ServerHost,
+    actor: &Actor,
+    invocation: &CommandInvocation,
+) -> Option<(u128, String)> {
+    let name = word(invocation, "player")?;
+    let found = state::find_player(host, name);
+    if found.is_none() {
+        actor.answer(host, "unknown-player", &[("player", name)]);
+    }
+    found
+}
+
+/// Runs the mod's command: false for another mod's.
+pub fn run(
+    host: &mut dyn ServerHost,
+    source: &CommandSource,
+    invocation: &CommandInvocation,
+) -> bool {
+    let literals: Vec<&str> = invocation.literals.iter().map(String::as_str).collect();
+    let known = USAGES.iter().any(|(usage, _)| {
+        let own: Vec<&str> = usage
+            .split(' ')
+            .filter(|w| !w.starts_with(['<', '[']))
+            .collect();
+        own == literals
+    });
+    if !known || state::with(|_| ()).is_none() {
+        return false;
+    }
+    let actor = Actor::of(host, source);
+    let actor = &actor;
+    match literals.as_slice() {
+        ["vanish"] => actions::vanish_command(host, actor, false),
+        ["vanish", "list"] => actions::vanish_command(host, actor, true),
+        [root @ ("invsee" | "endersee")] => {
+            let kind = if *root == "invsee" {
+                Kind::Player
+            } else {
+                Kind::Ender
+            };
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                invsee_glue::ask(host, actor, uuid, &name, kind);
+            }
+        }
+        ["report"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                let reason = word(invocation, "reason").unwrap_or_default();
+                actions::report(host, actor, uuid, &name, reason);
+            }
+        }
+        ["reports"] => actions::reports(host, actor, page(invocation)),
+        ["reports", "menu"] => match actor.uuid {
+            Some(uuid) => {
+                state::with(|s| s.report_menus_pending.push((uuid, 1)));
+            }
+            None => actor.answer(host, "needs-player", &[]),
+        },
+        ["freeze", "list"] => actions::freeze_list(host, actor),
+        ["freeze"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                actions::set_frozen(host, actor, uuid, &name, true);
+            }
+        }
+        ["unfreeze"] => {
+            // A frozen player who has renamed since is found by UUID or the name they had.
+            let word = word(invocation, "player").unwrap_or_default();
+            let frozen =
+                state::with(|s| s.freeze.as_ref().ok().and_then(|f| f.find(word))).flatten();
+            if let Some((uuid, name)) = frozen.or_else(|| target(host, actor, invocation)) {
+                actions::set_frozen(host, actor, uuid, &name, false);
+            }
+        }
+        ["sc"] => match word(invocation, "message") {
+            Some(text) => actions::staff_chat(host, &actor.name, text),
+            None => actions::toggle_chat(host, actor),
+        },
+        ["socialspy"] => actions::toggle_spy(host, actor),
+        ["staffmode"] => modes::toggle(host, actor),
+        ["staff", "lastpos"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                actions::last_position(host, actor, uuid, &name);
+            }
+        }
+        ["staff", "log"] => {
+            let name = word(invocation, "player");
+            let found = name.and_then(|n| state::find_player(host, n));
+            match (name, found) {
+                (None, _) => actions::staff_log(host, actor, None, page(invocation)),
+                (Some(_), Some((uuid, _))) => {
+                    actions::staff_log(host, actor, Some(uuid), page(invocation));
+                }
+                // `/staff log 2`: a page, when no player has that name.
+                (Some(n), None) => match n.parse() {
+                    Ok(n) => actions::staff_log(host, actor, None, n),
+                    Err(_) => actor.answer(host, "unknown-player", &[("player", n)]),
+                },
+            }
+        }
+        ["staff", "purge"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                actions::purge(host, actor, uuid, &name);
+            }
+        }
+        _ => {}
+    }
+    true
+}
+
+/// Opens the report menus asked for, once the asking command is over.
+pub fn open_menus(host: &mut dyn ServerHost) {
+    let pending = state::with(|s| std::mem::take(&mut s.report_menus_pending)).unwrap_or_default();
+    for (viewer, page) in pending {
+        menu::open_reports(host, viewer, page);
+    }
+}
