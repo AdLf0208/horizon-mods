@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-10"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "1be30f453db62de22e0ce10d1cdef0533241f15cfff108d36ed5e248e0b5cc6f"
+changelog = """Slice 34 adds the saturation+ module (next + variant in jar registration order): minecraft:saturation at amplifier 2, 0.003 RF/tick derived from the jar (createSaturationPlusModule, saturationPlusRFPerTick; no availability flag), trunc 18, seven-slot rf=164. Instant-at-pin re-checked: saturation registers instant:true, but the mod-API add path stores it regardless (slice-30 path), re-proved at amp 2 in game. Proved on the exact bytes with plain saturation co-installed: the parsed readout carries a single minecraft:saturation@2 (strongest-wins), buffer fell 10496 FE = 64x164; removing saturation+ restores plain saturation@0 at baseline 378; no-module control effects=none; unknown id refused; SELFTEST environmental15 inverting the amplifier ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 234 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the slice-31 selftest log was again found 0 bytes and restored verbatim from the e2e-guard copy of the same leg."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-10"
 game = "26.3"
