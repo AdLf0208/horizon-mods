@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-10"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "914df5d9de40f58dce8f17c03e0d63cfbb9768b1c96d4a2cf3348136c14f5a95"
+changelog = """Slice 9 adds mid-chain turns (SmallTunnelTurn, BetterMineshaftGenerator): one new PieceKind::Turn with TurnDirection (LEFT(0)/RIGHT(1), nextBoolean), a turn-direction field in the saved tag (backward-readable — missing loads as None, unknown is a typed error), and a `turn {i} box [...] facing {in} turn {left|right} exits {out}` readout line; roll order stairs -> turn (chain>2, successor guard chain+1<9) -> branch. One upstream defect fixed rather than reproduced: the corner rail shape is derived from entry/exit arms (all 8 combos tested) instead of upstream's hard-coded SOUTH_WEST/SOUTH_EAST. Proved in game on the exact bytes: a turn junction facing east exiting south with the curved rail read back shape=south_west, the post-turn segment scanned at the new facing (oak_planks=65, rail=5), SELFTEST=6 demanding an impossible count (found 47) and CONTROL=1 both FAIL/EXIT:1; prior supports/branch legs green. Ladder at Horizon 11cd443: 40 unit tests pass (red-first seed sweep found no turn+continuation), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded deviation: port has no end-of-chain piece, so the successor guard uses chain+1<9."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-10"
 game = "26.3"
