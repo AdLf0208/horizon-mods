@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-10"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "6a6593aa51887c848d461fd52e6b2762de4dad9e6b6fbf6573eec877408fd425"
+changelog = """Mechanical re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be (previous pin's SDK assets retired); no Rust behaviour change (runtime byte-identical, verified). This slice is the sender_module_3 cross-level re-check the notes required at the new pin: measured still blocked — LevelRef::capability refuses a parked level (capability.rs in_place guard) and cross_level/crosslevel/can_emit/set_signal/emit_signal are all absent from the 819-hook surface, so no transfer surface was invented and the Mk3 is not shipped. Existing families re-proved in game on the exact bytes (full leg phases A-Y/J/K/L PASS/EXIT:0 incl. unmodded differential; SELFTEST FAIL/EXIT:1); ladder: 97 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-11-24"
 game = "26.3"
