@@ -1,0 +1,29 @@
+id = "proton"
+kind = "shader"
+name = "Proton"
+summary = "High-performance native Horizon shader with spectral atmosphere, volumetric Nubis clouds, Contact-Hardening PCSS, LabPBR 1.3 IPBR, and RDR2/AgX grading."
+description = """
+Proton is a high-performance native WGSL shader pack built for Horizon Shader API 0.2.
+
+### Highlights
+- **Atmosphere & Sky:** 8-wavelength spectral atmosphere, volumetric Nubis clouds with full-resolution screen-space resolve, asymmetric smooth rain transitions, and a 4-tile lossless 24-bit equal-area octahedral NASA/Gaia Milky Way sky.
+- **Shadows & Lighting:** Contact-Hardening Gather-PCSS shadows, 4-channel SVGF distant screen-space shadows with bilateral upsampling, Decima cached distant terrain shadows, and half-res GTAO.
+- **Materials & Water:** LabPBR 1.3 Integrated PBR (Born & Wolf conductors, 10 block categories, auto-masked emissives), JONSWAP+TMA FFT ocean waves, caustics, and Hi-Z reflections.
+- **Post-Processing:** Silhouette-aware 18-DOP TAA, Jimenez 13-tap + 441-tap circular Gaussian-Lorentzian optical PSF bloom, perceptual HDR RCAS sharpening, SGSR 1 / FSR 1 upscaling, Kodak-style optical film halation, and selectable RDR2 Filmic / AgX Filmic / Khronos PBR Neutral grading.
+"""
+authors = ["rickbob19"]
+owners = ["riskybob19"]
+owner_ids = [284315830]
+license = "LicenseRef-Proton-Shaders"
+source = "https://github.com/riskybob19/proton-shader"
+icon = "icons/proton.png"
+categories = ["realistic", "shadows", "high"]
+tags = ["shader", "volumetric-clouds", "pbr", "pcss", "taa"]
+
+[[versions]]
+version = "2.3.14"
+published = "2026-12-10"
+game = "26.3"
+file = "proton-2.3.14.hshader"
+sha256 = "e62078c6c781e152507879164e05a9d0fd0be3284e330ea4e8485f3bc638d0d7"
+changelog = "Horizon API 0.2 release with Contact-Hardening Gather-PCSS, 4-channel SVGF distant shadows, LabPBR 1.3 IPBR, lossless 4-tile octahedral Milky Way, asymmetric smooth rain transitions with post-rain god rays, Jimenez 13-tap + 441-tap optical PSF bloom, upgraded RDR2/AgX grading, and perceptual HDR RCAS."
