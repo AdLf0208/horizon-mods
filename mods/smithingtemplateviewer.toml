@@ -1,0 +1,26 @@
+id = "smithingtemplateviewer"
+kind = "native-mod"
+name = "SmithingTemplateViewer"
+summary = "A Horizon port of smithingtemplateviewer."
+description = """
+A port of [smithingtemplateviewer](https://github.com/Buuz135/SmithingTemplateViewer) by Buuz135.
+
+Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and added the full 18-row list pane and row selector (list 18 / select 18), making the last template row and its detail label reachable directly. Proved selected=18/18 with the wild pattern in game and the inverted SELFTEST leg; the recorded panel-text overflow remains a known layout gap.
+"""
+authors = ["Buuz135, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/smithingtemplateviewer"
+icon = "icons/smithingtemplateviewer.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-10"
+game = "26.3"
+file = "smithingtemplateviewer.hmod"
+sha256 = "273ea20cbdc5d8bde6cc1cceed0985c03a75cf5970350d7db97a1125707519fe"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and added the full 18-row list pane and row selector (list 18 / select 18), making the last template row and its detail label reachable directly. Proved selected=18/18 with the wild pattern in game and the inverted SELFTEST leg; the recorded panel-text overflow remains a known layout gap."""
