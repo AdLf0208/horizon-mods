@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-10"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "8b0c882862044e7caace9938ba5b1613f9ae7419a63f8bf7b0c7c2d412434fc2"
+changelog = """Adds the electric honey extractor (fluid-harvesting framework): a BeehiveBlockEntity in the facing direction is harvested every 100 paid ticks at 4 EU/tick into a locked 32,000 mB honey-output tank (400 mB per level, 3,200 EU buffer, no item slots), read via block_property and written back with set_block_property so the hive block stays. Upstream analysis from tag 1.16.5-1.21.1; one upstream defect fixed rather than reproduced: upstream drops the honey level before measuring tank room (a full tank eats a level for nothing) — the port only takes a level when the whole 400 mB fits. Proved in game on the exact bytes: hive-less powered control makes nothing and spends nothing; a level-3 hive with exactly 4,000 FE yields honey 400/32000 mB, buffer 0, hive reads honey_level=2; loot break drops the extractor; honey-canning and both distilled legs stay green; SELFTEST=extractor inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 92 unit tests pass (red-first), clippy/fmt clean, check + fits green. (E2e leg scoped local-through-slot as in 0.1.3/0.1.4; compiles forwarded.)"""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-10"
 game = "26.3"
