@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-10"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "1f8b0d90adfaedd99f4823784beaf8abda3798bbdefbfbd21648ac007cc06d27"
+changelog = """Slice 7 registers the other six dust pairs (bauxite, chromium, lignite coal, manganese, monazite, salt — 12 items plus sulfur_dust, the lignite row's 50% by-product) with the correction recorded: the jar has no macerator crushed->dust row for chromium or manganese (their crushed dusts are centrifuge/chemical-reactor inputs), so macerator rows were added only where the jar registers them — bauxite/monazite/salt (eu 2x50, 1 certain + 1@50%) and lignite coal (eu 2x100, + sulfur@50%) — taking the table 49 -> 53 rows (271 remain vs the 324 denominator; jar holds 300 macerator JSONs). Ore->crushed rows excluded: their c:ores/<mat> tags name only unregistered MI ore blocks. Proved in game on the exact bytes: all six new crushed dusts + sulfur give-accepted, bauxite_crushed_dust -> bauxite_dust count 1 for exactly 1000 FE in the electric macerator; SELFTEST=material inverting the bauxite assertion ends FAIL/EXIT:1; slices 1-6 regressions green. Ladder at Horizon 11cd443: 73 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-10"
 game = "26.3"
