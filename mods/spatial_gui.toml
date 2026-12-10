@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["gui", "inventory", "3d", "camera"]
 
 [[versions]]
+version = "0.1.1"
+published = "2026-12-10"
+game = "26.3"
+file = "spatial_gui.hmod"
+sha256 = "b6a23d19175d4b14c90c9e3f5aa7434efedb38b825eff5ee29b1a21f6ad0082f"
+changelog = "Follow-ups from #1908: removed unused on_camera_view from src/lib.rs, updated Game::hud_into doc comment, and documented multiplayer first-person menu camera behavior in README."
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-08"
 game = "26.3"
