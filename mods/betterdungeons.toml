@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dungeons"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-11"
+game = "26.3"
+file = "betterdungeons.hmod"
+sha256 = "3875a490221eec288165d9e45227f2f47970589f9bd32cd21ed40da3811dfbf1"
+changelog = """Slice 6 ports the skeleton/zombie Java processors as own StructureTypes (cloning slices 1/3/5 shape): skeleton spawner/ruined-brick/leg processors and zombie spawner/tombstone/leg/flower-pot/stair/cubby/rot processors mapped to KIND_* runtime processors with upstream citations. One part blocked: ZombieMainStairsProcessor writes outside the piece (ISafeWorldModifier) = blocked(PieceContext::set_block outside chunk_box); marker falls back to cave air per upstream's unreachable-surface fallback. Proved in game on the exact bytes: skeleton spawner SpawnData reads minecraft:skeleton and zombie reads minecraft:zombie (pig placeholder gone in both, verbatim block-data readbacks), signature counts at/above slice-5 thresholds (stone_bricks 615, mossy_cobblestone delta +2869), unmodded control refuses both types, SELFTEST=1 inverts to FAIL/EXIT:1; slice-1 small, slice-3 nether (2082) and spider (494 cobwebs) regressions identical. The respawn agent also repaired two 0-byte death-point logs by genuine re-runs. Ladder at Horizon 11cd443: 50 unit tests pass (red-first 7 failed), clippy/fmt clean, check + fits green, local CONTENT CHECK PASS (remote fails only on known zlib-oracle drift)."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-10"
 game = "26.3"
