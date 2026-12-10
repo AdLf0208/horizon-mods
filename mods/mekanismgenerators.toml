@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "28e9e851aa2a380c1c16d8f52bcbf2e421943f8cb972433cab3d88a601682612"
+changelog = """Adds the Wind Generator in the existing generator shape (gap-4 active state reused): jar rates read from tag v1.21.1-10.7.19.85 first — min/max generation 60/480 FE/t, minY 24 / maxY dimension max, 200,000 FE buffer, f64 altitude interpolation truncated, output 0 unless fluid-empty and canSeeSky at pos+4, emit front+bottom at 960 FE/t. Two approximations recorded: NO_WIND blacklist by dimension id (blocked(LevelRef::dimension_in_tag) for the tag itself) and the 20-tick refresh cadence not reproduced (same settled values). Proved in game on the exact bytes (three-mod launcher build, harness recomputes from parsed above/miny/maxy): y=100 produces 173 FE/t with 9,169 FE stored and active=true; roofed twin at y=100 produces 0 inactive; y=315 clamps at 480 FE/t with 32,160 FE stored; heat and solar legs stay green in the same run; SELFTEST=wind inverts an expectation to FAIL/EXIT:1. Ladder at Horizon 11cd443: 56 unit tests pass (red-first 25 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-10"
 game = "26.3"
