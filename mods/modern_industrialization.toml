@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-10"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "2efe9e4f748ed610234d928acc4e2db37cae0302d6b4dab2c3e7da347795055b"
+changelog = """Slice 11 registers the jar's 25 <mat>_double_ingot items (model/texture/lang each) and carries the 25 materials/<mat>/macerator/double_ingot.json rows (eu 2, one double ingot -> 2 <mat>_dust certain; durations 100t for 11 materials, 200t for aluminum/chromium/invar/iron/lead/nickel/platinum/steel, 400t for beryllium/kanthal/stainless_steel/superconductor/titanium, 800t tungsten) — macerator table 117 -> 142 rows (182 remain by the 324 denominator; jar holds 300 macerator JSONs). Exclusion recorded: packer_double_ingot_template is the packer's probability-0 catalyst with no macerator row — not registered (unit-asserted). Proved in game on the exact bytes: all 25 double ingots give-accepted; aluminum_double_ingot at 10,000 FE, 60 ticks -> readout 6000/32000 FE, 2 aluminum_dust, input consumed; SELFTEST=material inverting the aluminum assertion ends FAIL/EXIT:1; slices 1-10 regressions green. Ladder at Horizon 11cd443: 82 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-10"
 game = "26.3"
