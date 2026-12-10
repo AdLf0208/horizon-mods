@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-11"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "367a86258b4910b3bbcace1da74adcc97c028993962dbb23d2692d774410f11b"
+changelog = """Slice 36 adds featherfalling (first BuffEModule): plain featherfalling HALVES fall damage (jar ForgeEventHandlers setDamageMultiplier(/2); only featherfallingplus cancels — brief wording corrected by the artefact). Cost 0.001 RF/tick derived from the jar (no availability flag), trunc 6, seven-slot rf=140, alone rf=12, duration 185 ticks; pin surface hook:living_fall with writable multiplier. Proved in game on the exact bytes: inside fall loses 8 health vs outside 17 (floor(17.5 x 0.5)) with featherfalling in slot 0, buffer fell 9940 FE = 71x140 over 65 ticks, effects list names the six potions and none for featherfalling, no-module control effects=none, unknown id refused, SELFTEST environmental17 inverting the halving ends FAIL/EXIT:1. A real defect in the prior attempt was root-caused and fixed: the countdown ran 2x per game tick (per-dimension server_tick dispatch, ~92-tick effective life vs 180-tick re-grant) and expired before landing — countdown now lives in the controller block-entity tick. Ladder at Horizon 11cd443: 240 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the slice-31 selftest log was again found 0 bytes after remote pulls and restored verbatim from the guard copy (identical sha256)."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-10"
 game = "26.3"
