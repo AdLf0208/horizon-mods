@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "ef75ac91a2626c18e7c37edae2806bec673a7940cc8138715237d662809228df"
+changelog = """Slice 6 registers the material chain the jar actually defines — correction recorded: there is no crushed-iron item and no MI iron_ingot in the jar (iron/copper/gold dusts smelt to the vanilla ingots), so none was invented. Six crushed-dust items registered (coal/diamond/emerald/lapis/quartz/redstone), macerator table 33 -> 49 rows (10 ore->crushed variants + 6 crushed->dust at jar EU/durations), bronze furnace 67 -> 70 rows (+ iron/copper/gold dust->ingot). Proved in game on the exact bytes: raw iron -> iron dust for exactly 2000 FE in the electric macerator, crushed coal dust -> coal dust for exactly 1000 FE, MI iron dust -> 1 minecraft:iron_ingot for exactly 400 mB in the bronze furnace; SELFTEST=material inverts to FAIL/EXIT:1; steam-pair and slices 1-4 regressions green. Ladder at Horizon 11cd443: 71 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Remaining vs the jar's table stated honestly in notes (275 rows gated on unregistered MI materials)."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-10"
 game = "26.3"
