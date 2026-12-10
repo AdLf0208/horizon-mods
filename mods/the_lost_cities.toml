@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.26"
+published = "2026-12-10"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "d11d0e53334997ebd276bd092bd1cd33bab26f08931635cb21f7d6379d6de775"
+changelog = """Slice 27 decodes street_t as the 25th city part at y=34 (256 cells re-derived from the jar part, sha 4e9e85c2...; S=160, b=96, byte-simulated window 176 = 160 + 8 x-rim + 8 z-rim, corner b). Both chars were already in the carried street palette; only part bytes were added at STREETT_BASE_Y=34, shared palette untouched. Proved in game on the exact bytes: fill-replace of smooth_stone_slab over the band reports exactly 176 blocks with a Test passed read-back at (4,34,0), vanilla control 0, STREETT_SELFTEST inverting to FAIL/EXIT:1; all 24 prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 60 unit tests pass (red-first E0425), clippy/fmt/carry clean, check + fits green, verify-package 1/1. Coverage now 25 decoded / 182 remaining of 207 jar parts."""
+
+[[versions]]
 version = "0.1.25"
 published = "2026-12-10"
 game = "26.3"
