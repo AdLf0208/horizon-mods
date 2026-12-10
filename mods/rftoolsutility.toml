@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-10"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "aea4a2661fa0bc5e21b941b14b83218ee7976c2c9ef6e0225495692539110a06"
+changelog = """Slice 35 adds the speed+ module (last remaining + variant): minecraft:speed at amplifier 2, 0.003 RF/tick derived from the jar (createSpeedPlusModule, speedPlusRFPerTick; no availability flag), trunc 18, seven-slot rf=164 with plain speed co-installed. Recipe correction vs saturation+: crafting_shaped over moduleplus_template + infused enderpearl + powered rail + plain speed module. Proved in game on the exact bytes: single minecraft:speed@2 first in the parsed effects readout (strongest-wins over co-installed plain speed), buffer fell 10660 FE = 65x164 over 65 ticks; speed+ removed restores plain speed@0 at baseline 378; no-module control effects=none; unknown id refused; SELFTEST environmental16 inverting the amplifier ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 237 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the slice-31 selftest log was again found 0 bytes after remote pulls and restored verbatim from the guard copy (identical sha256). All + potion variants are now closed."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-10"
 game = "26.3"
