@@ -1,0 +1,39 @@
+id = "gui_tween"
+kind = "native-mod"
+name = "GUI Tween for Horizon"
+summary = "Unofficial port of GUI Tween: animated inventory windows, item hover and drag motion, hotbar, chat and boss bar effects."
+description = """
+## GUI Tween for Horizon
+
+An unofficial native Rust port of [GUI Tween](https://github.com/remarxk/GUI-Tween) by remarxk (MIT, copyright 2024 GUITween) for Horizon. This port is also MIT and keeps the original copyright and attribution in its LICENSE and NOTICE files.
+
+Developed by the AI coding agents Codex, Claude Code and Antigravity, with human direction and testing.
+
+### Features
+
+- Window and container animations: slide-in and item fade on inventory, creative, chest, barrel, crafting table, furnace, anvil and villager screens.
+- Item motion: hover scale, tooltip fade, click pulse, drag sway, output slot bounce and shake.
+- Hotbar and HUD: item zoom, name entrance, attack swing, use pulse, smooth selector glide, experience pop and armor equip effects.
+- Chat and boss bars: input open and close animations, incoming message slide, boss bar show, hide and damage shake.
+- A categorized settings screen under **Options, Mods, GUI Tween, Config** with 31 easing curves and per-row reset.
+
+### Compatibility
+
+Native source package for Horizon Nightly 2026-12-06 (`11cd443`), Minecraft 26.3, Windows x64. Full visual parity with GUI Tween for Java 3.4.2 is not claimed. It works alongside Smooth Scrolling.
+"""
+authors = ["sivorytks"]
+owners = ["sivorytks"]
+owner_ids = [212354936]
+license = "MIT"
+source = "https://github.com/sivorytks/gui-tween-horizon"
+icon = "icons/gui_tween.png"
+categories = ["utility"]
+tags = ["gui", "animation", "tween", "inventory", "hotbar", "chat", "client-side", "rust"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-10"
+game = "26.3"
+file = "gui-tween-0.1.1-horizon-11cd443.hmod"
+sha256 = "36294a5afb3af704e9d020477352042780b043dc6c7b81f7e9fd4cfca9ee04fe"
+changelog = "Package for Horizon Nightly 2026-12-06 (11cd443). The close-tick hook now targets Game::hud_layers_into because hud_layers is test-only in that build. No other behavior change."
