@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.9"
+published = "2026-12-11"
+game = "26.3"
+file = "utilityvest.hmod"
+sha256 = "6d475aff239217fc9db736ddba0637da1c02b5d01dcab3c3635403a451404998"
+changelog = """Gaps 2+5 remainder: the remaining upstream keybinds on the proven 0.1.8 route (input_key + mod_key + acting player's own chat). restock (default X) implemented and proven in game — worn dirt-only vest, loose dirt 5 + stone 6, `ctl key x tap` with no harness-sent command moves dirt 5 -> 0 and leaves stone 6 -> 6 with chat `restocked 5 item(s) into the vest`; SELFTEST=restock-key inverts to FAIL/EXIT:1. save (Alt+digit 1-5, SAVE first) and load (Ctrl+digit 1-5) implemented and proven in the same leg (Alt+1 re-saves bank 1 so restock moves stone and leaves dirt 4; Ctrl+1 loads stone back 0->6) — key+number bank selection measured honestly expressible because input_key carries physical key + modifier bits. wheel blocked(radial-screen) (mouse_scrolling is gameplay hotbar scroll; radial screen unported); gui/radial blocked(radial/filter-screens). One defect found and fixed en route: worn-vest anchor in hotbar corrupting load (runtime::anchor_slot, unit-tested). Prior swap-key, atomic (0.1.6) and upgrade (0.1.7) legs re-proven green on these bytes. Ladder at Horizon 11cd443: 40 unit tests pass, clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-10"
 game = "26.3"
