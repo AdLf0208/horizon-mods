@@ -1,0 +1,135 @@
+id = "jei_hzn"
+kind = "native-mod"
+name = "Hipped´s Just Enough Items for Horizon"
+summary = "The item and recipe viewer from Java Edition, ported to Horizon: search every item, look up recipes and uses, and move ingredients into the open station."
+description = """
+**Hipped´s Just Enough Items for Horizon, written in Rust.** A native port of [JEI](https://github.com/mezz/JustEnoughItems)
+for Minecraft: Java Edition 26.3 — the item list beside every container, recipe and use lookups for every vanilla
+station, JEI's search syntax, bookmarks, hidden ingredients, an edit mode, a 20-row configuration panel, 24 key
+bindings and a plugin API for other native mods.
+
+### The item list
+
+A panel beside the open container, in the creative tab order or sorted by name or mod id, with page arrows, a
+background you pick in the configuration, and a tooltip that names the mod the item comes from (and, if the row is
+on, the item's tags). An optional empty list while the search field is empty, and a search field you can centre.
+
+- **Search** with JEI's five prefixes — `@` mod name, `$` tag, `#` tooltip text, `&` item id, `%` creative tab —
+  each of them in three modes (off, as a prefix, anywhere), so a term that does not start with the prefix is matched
+  as plain text. Phrases in quotes, `\\` to escape, `-` to exclude, `|` for alternatives, and a search history with
+  Back/Forward (Alt + Page Up / Page Down).
+- **Hiding** what you never want to see: **Ctrl + left click** hides an ingredient, **Ctrl + right click** hides
+  every variant of it, and in **edit mode** a plain click hides. Hidden ids are kept in the mod's own data file and
+  the configuration has a row that brings them all back.
+- **Bookmarks** in a bar under the inventory (optionally in front), toggled with `A` and by their own key.
+
+### Recipes and uses
+
+A left click or `R` shows the recipes for the item under the cursor, a right click or `U` its uses; Backspace goes
+back through the lookup history. Every vanilla station has its own category page:
+
+crafting (shaped, shapeless and the special recipes below) · furnace · smoker · blast furnace · campfire ·
+stonecutter · smithing (transform and trim) · anvil (repair and enchanted-book combining) · grindstone (repair and
+disenchanting) · brewing (with its steps) · composting · fuel values for all four furnaces.
+
+**The special recipes whose result the JSON does not hold** are computed in code, as JEI does: tipped arrows (45
+variants), banner patterns (16), banner duplication, dyeing, map cloning, book copying, fireworks, map extension,
+decorated pots, repair, transmute and imbue.
+
+### Transfer into the open station
+
+The `+` button on a recipe moves the ingredients into the station that is open, with Shift for as much as the
+station takes. Vanilla stations take them through the game's own quick move, checked afterwards against the target
+slot so a silent failure is reported instead of swallowed: furnace, stonecutter, anvil, brewing stand, grindstone and
+smithing table are covered, one ingredient and several. A plugin's machine takes the recipe-id path, which is the one
+that asks a mod menu's `menu_transfer` on the server.
+
+### Configuration
+
+A panel with its own search field, opened from the gear in the corner (Ctrl + click toggles cheat mode): 20 rows with
+a help line on hover, covering the overlay, cheat mode, bookmarks, bookmarks in front, mod name in tooltips, tags in
+tooltips, the search field's place, badges, "hide when not searching", the five search modes, the hidden-ingredient
+row, sorting, "reset to defaults" and close.
+
+### Keys
+
+24 bindings with JEI's own defaults, under Options > Controls:
+
+`R` recipes · `U` uses · `A` bookmark · Backspace back · Page Up/Down pages · Ctrl+Page Up/Down categories ·
+`O` (Ctrl) overlay · `F` (Ctrl) search · Ctrl + left/right mouse hide an ingredient · Alt+Page Up/Down the search
+history · left Shift pause the recipe cycle · and the unbound ones (copy recipe id, toggle cheat, toggle bookmarks,
+toggle edit mode) for you to assign.
+
+### Cheat mode
+
+Off by default. A click in the list gives the item in creative. In survival the mod asks the server with its own
+`/jei give <item> <count>` command (permission level 2), so the server hands out what it owns instead of the client
+inventing items.
+
+### Plugin API
+
+`jei::plugins::register_machine` registers a machine category for another native mod: id, title, the station's item
+and the recipe type to read. Its recipes get their own tab, their own page and transfer by recipe id. A small test
+mod and a runtime demo category ("JEI Demo Oven") come with the source.
+
+### Languages
+
+JEI's language files ship inside the package — 31 of them, including English and German.
+
+### Measured limits
+
+- `host.give` exists for creative only, which is why survival giving goes through the server command.
+- `menu_transfer` applies only to a mod's own menu type, never to a vanilla one: vanilla stations use the quick move.
+- A quick move can report success and move nothing, so the target slot is checked afterwards.
+- A menu that does not name its player slots is read as "the last 36 slots are the player's".
+- No separate bookmark overlay window, no sharing a recipe to chat, and no marking recipes in the vanilla recipe
+  book: bookmarks live in the bar under the inventory.
+
+### Build and test
+
+- `cargo test --offline`: **35 tests** — JEI's search-tokenizer cases, recipe conversion, the configuration panel,
+  sorting and the key table.
+- `cargo +stable fmt -- --check`: clean.
+- Client: every feature above exercised in game with screenshots (list, search, all stations, transfer on all six
+  vanilla stations and on a plugin machine, bookmarks, hidden ingredients, edit mode, configuration and its search,
+  the key page, cheat keys, sorting).
+- Dedicated server: started from the native build, client connected, `/jei give minecraft:diamond 5` gave five
+  diamonds.
+- Pack: installed from the zip into a fresh instance and played.
+
+### Source, licence and multiplayer
+
+The source is https://github.com/HippedPainter68/hippeds-jei, MIT. A port of mezz's JEI: his copyright notice stays
+in the package's `LICENSE`, JEI's language files and GUI sprites ship inside it under that licence, and the source
+README links the original. No Minecraft code, textures or data tables: items, recipes, tags, model data and burn
+times are read at runtime from the player's own game files.
+
+**Multiplayer:** reading is client-side only. Cheat mode is off by default, and in survival the mod only asks the
+server — nothing is given on a server that has not made the player an operator.
+"""
+authors = ["mezz", "DeportedToHell", "Horizon JEI contributors"]
+owners = ["HippedPainter68"]
+owner_ids = [250530518]
+license = "MIT"
+source = "https://github.com/HippedPainter68/hippeds-jei"
+icon = "icons/jei_hzn.png"
+screenshots = [
+    "screenshots/jei_hzn/1.png",
+    "screenshots/jei_hzn/2.png",
+    "screenshots/jei_hzn/3.png",
+    "screenshots/jei_hzn/4.png",
+    "screenshots/jei_hzn/5.png",
+    "screenshots/jei_hzn/6.png",
+    "screenshots/jei_hzn/7.png",
+    "screenshots/jei_hzn/8.png",
+]
+categories = ["utility"]
+tags = ["jei", "recipes", "items", "search", "bookmarks", "crafting", "port"]
+
+[[versions]]
+version = "0.10.12"
+published = "2026-12-10"
+game = "26.3"
+file = "jei_hzn-0.10.12.hmod"
+sha256 = "9e550bd5c10524c7acd9bf85e2f5c3ac12ee1beff398810ae0edeceeac038e6d"
+changelog = "Renamed to jei_hzn (the id jei is archived under its original author) and to Hippeds Just Enough Items for Horizon. Everything else is the 0.10.10 feature set. Builds on Nightly 2026-11-22 (2b77287) with Mixins e59da90."
