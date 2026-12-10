@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.3"
+published = "2026-12-10"
 game = "26.3"
 file = "framedblocks.hmod"
-sha256 = "c1fa1450fd3a25b8335a55bd0bec5c3c58544caa85140e7b4772fe89cdc2a225"
-changelog = "First release"
+sha256 = "e882a3b92164be1d1622779248edc750a214503a6741cc707bf5c3988ee4bf8e"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and incorporates NatzxXT's FramedBlocks offer (issue #1): the framed slab, stairs, fence and fence-gate frames (each with camo block entity, recipe and loot), shape-cut camo geometry with unit tests, and pt_br language. The offered attachment was a retired .hnmod bundle built against 9f42064; it was converted to the flat .hmod layout and the draw glue re-expressed on typed Parts (FaceSprite::quad_on). One recorded deviation: click-time refusal of model-less camo cannot be expressed (the server host cannot read client sprites at this SDK), so the frame falls back to drawing itself whenever the camo model shows nothing — same user-visible result, chest camo still stored/returned. Proved in game on the exact bytes: shape-cut gold camo per frame (parsed pixel ratios + read-opened screenshots agree), double slab drops 2, chest camo draws the frame, all four new recipes craft with ingredients consumed; SELFTEST_VANISH and SELFTEST_SHAPE both invert to FAIL/EXIT:1. Ladder: 38 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
 
 [[versions]]
 version = "0.2.2"
@@ -44,3 +44,11 @@ game = "26.3"
 file = "framedblocks.hmod"
 sha256 = "aea0763a00cc2239a3e014ef1554b8af85f3e9133c361008336b680666887983"
 changelog = """Slice 2, the camo is a block state. The block entity now stores the full state — block id plus properties — where slice 1 stored only an id and drew that block's default; `/framedblocks camo <x> <y> <z> [state]` sets and reads it and refuses anything that is not a block state. The render differential is the proof: with `minecraft:grass_block[snowy=false]` the screenshot holds 153 snow pixels and with `[snowy=true]` 20,870, so the state is what is drawn, not just what is saved. Breaking a frame drops both the frame and its camo block. This version also closes a parity hole the port had since slice 1: both carried recipes now craft in game, the frame giving four with the grid consumed and the hammer one. A local `Held::Block` variant is renamed `Held::BlockItem` because the fit scanner read it as the SDK's non-exhaustive `Block` and reported a false failure — the rules and tests are untouched. Three command-parser facts are recorded: a literal may not follow arguments at this pin, `word` cannot carry a state (`Expected whitespace to end one argument`), and a greedy optional `text` last node works."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "c1fa1450fd3a25b8335a55bd0bec5c3c58544caa85140e7b4772fe89cdc2a225"
+changelog = """First release"""
