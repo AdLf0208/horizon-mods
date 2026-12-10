@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-11"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "5614c27a2640ca8fb05975d1861bdcce61471d8f3398e8781e8c865d5fff7f14"
+changelog = """Adds the andesite wall pair (fourteenth reinforced wall pair): securitycraft:reinforced_andesite_wall converting minecraft:andesite_wall, jar-proved id (loot name/recipe result/lang; distinct from cube reinforced_andesite). Mesh gate first: 7 jar files byte-inventoried, zero builtin/entity, parents resolve into the carried template_reinforced_wall chain, 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 35 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-34 stay green in the same leg; SELFTEST=andesite-wall inverting north ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 95 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. The respawn agent re-verified the previous agent's inventory independently and re-ran the truncated red run to completion before implementing."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-10"
 game = "26.3"
