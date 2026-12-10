@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.20"
+published = "2026-12-10"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "5148ab683bc484b2f90dd7b5fac628f3c4112f6e21c35abb5f0080bf062893ea"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and decoded rails_vertical_water as the twentieth city part at y=242..247, with the merged glass palette entry. Proved exactly 85 glass cells against a vanilla-noise control of 0 and the inverted SELFTEST leg; the prior family set was re-verified in game on the new pin."""
+
+[[versions]]
 version = "0.1.13"
 published = "2026-11-24"
 game = "26.3"
