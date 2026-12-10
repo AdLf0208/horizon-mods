@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "6eb0f9753ded191b550bc63ca75c7d6af3f2d4e53235a82946933781536c65d1"
+changelog = """Adds the Refinery, the mod's fluid-output machine, at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: a controller plus nine cores and two chamber modules, one input tank and three output tanks, turning 1000 mB of lava into 4000 mB still_steam + 100 mB still_sulfuric_acid + 200 mB still_sheol_fire in 80 ticks for exactly 5,120 FE — with all seventeen of the jar's still_* fluids now declared tank-only. An empty tank makes nothing, and a craft whose outputs cannot fit whole is refused with the lava kept. Proved in game on the exact bytes (agent died on a provider error after finishing the work; orchestrator verified gates/sha from artifacts): unassembled refinery with 10,000 FE makes nothing, assembled with empty tank still makes nothing, second craft fills tanks to 8000/200/400 and a third is refused whole; SELFTEST inverts to FAIL/EXIT:1. Ladder: unit/clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-10"
 game = "26.3"
