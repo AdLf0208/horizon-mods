@@ -1,0 +1,26 @@
+id = "mss"
+kind = "native-mod"
+name = "MoogsSoaringStructures"
+summary = "A Horizon port of mss."
+description = """
+A port of [mss](https://github.com/FinnSetchell/MoogsSoaringStructures) by FinnSetchell.
+
+First publication at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: a clean-room data carry of MoogsSoaringStructures 2.2.0 (LGPL-3.0-only, rank 1 — jar mods.toml/fabric.mod.json declare LGPL-3.0 and COPYING is the plain GPLv3 text incorporated by the LGPL, with no ARR dual-licence rider for templates, verified by the orchestrator; ledger GPL-3.0-only was stale). Inventory: 35 structures (all naming the Moog library type, mapped via the pin's carry to minecraft:jigsaw + horizon:start_checks/piece_limited — no own StructureType needed, moogs_structures library not scaffolded), 28 sets, 94 pools, 22 processor lists, 131 templates, 28 loot tables, 15 tags. One family blocked: mss:arena placement returns none from piece_limited assemble at every probed site/y (carried and unit-verified, recorded blocked(piece_limited-assemble-returns-none)). Proved in game on the exact bytes: tree_1 moss_block 0->44 (exact template count), mushroom mycelium 0->323 and red_mushroom_block 106, desert_well mangrove_roots 0->111 (anchor-depth counting with before-counts proving sites empty); unknown id refused; unmodded control refuses; SELFTEST=structure inverts to FAIL/EXIT:1. Ladder: unit red->green, clippy/fmt clean, carry verify PASS, check + fits green, package built twice byte-identical.
+"""
+authors = ["FinnSetchell, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "GPL-3.0-only"
+source = "https://github.com/AdLf0208/mss"
+icon = "icons/mss.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-11"
+game = "26.3"
+file = "mss.hmod"
+sha256 = "aa9fa862e0fb8e2979a79ca45014b7c84a97d1d67ad0f847e22b2d077d3da91b"
+changelog = """First publication at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: a clean-room data carry of MoogsSoaringStructures 2.2.0 (LGPL-3.0-only, rank 1 — jar mods.toml/fabric.mod.json declare LGPL-3.0 and COPYING is the plain GPLv3 text incorporated by the LGPL, with no ARR dual-licence rider for templates, verified by the orchestrator; ledger GPL-3.0-only was stale). Inventory: 35 structures (all naming the Moog library type, mapped via the pin's carry to minecraft:jigsaw + horizon:start_checks/piece_limited — no own StructureType needed, moogs_structures library not scaffolded), 28 sets, 94 pools, 22 processor lists, 131 templates, 28 loot tables, 15 tags. One family blocked: mss:arena placement returns none from piece_limited assemble at every probed site/y (carried and unit-verified, recorded blocked(piece_limited-assemble-returns-none)). Proved in game on the exact bytes: tree_1 moss_block 0->44 (exact template count), mushroom mycelium 0->323 and red_mushroom_block 106, desert_well mangrove_roots 0->111 (anchor-depth counting with before-counts proving sites empty); unknown id refused; unmodded control refuses; SELFTEST=structure inverts to FAIL/EXIT:1. Ladder: unit red->green, clippy/fmt clean, carry verify PASS, check + fits green, package built twice byte-identical."""
