@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-10"
+game = "26.3"
+file = "utilityvest.hmod"
+sha256 = "d7ce2e73b4c994b4feec3a5391130645f543ffd5a77bf1431bca149b65b8b146"
+changelog = """Gap 4: tier upgrades now carry their contents. Upgrading a loaded vest through a real crafting table keeps its banked storage/filter halves on the upgraded stack instead of destroying them (7 banked dirt in a leather vest survive leather->iron, read back via take 0 -> took 7 from vest slot 0; empty-vest control stays slot 0 empty). Measured first: prepare_item_craft is supply-only at this pin (generated dispatch returns early when a result exists), so the carry is implemented post-take via item_crafted with the pre-take grid — storage indices kept, filter templates remapped to the upper tier's filter base, acting-player-scoped and fail-closed. Proved in game on the exact bytes with SELFTEST=upgrade inverting to FAIL/EXIT:1 and all 0.1.6 atomic legs re-proven green. Ladder at Horizon 11cd443: 31 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-10"
 game = "26.3"
