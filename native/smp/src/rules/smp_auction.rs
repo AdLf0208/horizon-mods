@@ -465,6 +465,17 @@ impl AuctionHouse {
         self.dirty = true;
     }
 
+    /// A whole stack to `uuid`'s mail: what the `/sell` menu couldn't give
+    /// back (the player had left, or had no room).
+    pub fn mail_whole(&mut self, uuid: u128, w: Whole, why: &str) {
+        let goods = Goods {
+            item: w.item,
+            count: w.count,
+            stack: Some(w.data),
+        };
+        self.post(&uuid_string(uuid), goods, why);
+    }
+
     /// A line to a player: now if they are on, else when they next are.
     fn notify(&mut self, out: &mut Vec<Out>, uuid: &str, line: String) {
         match parse_uuid(uuid) {

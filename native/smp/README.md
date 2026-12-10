@@ -29,7 +29,7 @@ header and footer).
 | `/shop` | the market as a chest menu: categories, a click buys one, a shift-click 64, a click on a stack of yours sells it, "Sell all" |
 | `/market [item]` | the moving market as a chest menu: categories, each item's price, its move over 1 h and 24 h and its volume; an item's page buys or sells 1, 16 or 64, sells all you carry, and gives its price chart as a map |
 | `/worth [item]` | an item's price, the same to buy and to sell (the one in your hand without a name) |
-| `/sell hand [count]`, `/sell <item> [count]`, `/sell all` | sells to the market: the stack in your hand, an item, or everything it buys |
+| `/sell` | an empty chest menu: click stacks of your inventory to put them in (click one in the menu to take it back). When you close it, the plain items the market buys are sold and everything else comes back to your inventory (dropped at your feet if it no longer fits; in your `/ah` mail if you left or the server stopped). `/sell` takes no arguments: `/sell all`, `/sell hand` and `/sell <item>` are gone |
 | `/buy <item> [count]` | buys from the market, only what fits in your inventory |
 | `/trade <player>` | asks a player to trade (60 s to answer) |
 | `/trade accept [player]`, `/trade deny [player]` | answers a request |
@@ -434,3 +434,10 @@ exports a standalone dedicated-server engine into `./smp-engine` (point `[engine
 prebuilt game of the commit `horizon-mod.toml` pins. It reads and changes no instance; `--instance` is the other
 route, for a client instance's build, and the two flags can't be combined. When to deploy it on the official
 server is the owners' decision.
+
+## Changes
+
+### 0.37.0
+
+- `/sell` opens a chest menu to put items in; what the market buys is sold when it closes and the rest comes back
+  (see the `/sell` row above). Other changes of 0.37.0 are added to this list.

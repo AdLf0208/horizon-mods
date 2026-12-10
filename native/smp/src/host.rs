@@ -433,6 +433,17 @@ impl<'a> Game<'a> {
         count - remaining.map_or(0, |s| s.count())
     }
 
+    /// Throws `stack` from the player, as the drop key does (`Player.drop`): None once it is in the world, else the
+    /// stack back, untouched (a player not here or dead, a toss a mod refused).
+    pub fn native_drop_stack(&mut self, uuid: u128, stack: ItemStack) -> Option<ItemStack> {
+        let Some(player) = self.pref(uuid) else {
+            return Some(stack);
+        };
+        player
+            .drop_stack(self.h, stack.clone(), true)
+            .unwrap_or(Some(stack))
+    }
+
     /// Gives the stack without dropping overflow. A matching offhand stack can fill.
     pub fn native_give_stack(&mut self, uuid: u128, stack: ItemStack) -> Option<ItemStack> {
         self.give_stack_in_order(uuid, stack, false)

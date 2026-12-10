@@ -140,7 +140,12 @@ pub struct Smp {
     /// Where each player on stood at the last second's look: written to
     /// `last` when they leave (they are off the player list by then).
     standing: std::collections::HashMap<u128, Place>,
+    /// The `/sell` menus open, and the items put in them.
+    sell_boxes: std::collections::HashMap<u128, sell::SellBox>,
 }
+
+#[path = "sell_glue.rs"]
+mod sell;
 
 static STATE: Mutex<Option<Smp>> = Mutex::new(None);
 static TICKS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
@@ -313,6 +318,7 @@ fn open(dir: PathBuf) -> Smp {
         reports,
         last,
         standing: Default::default(),
+        sell_boxes: Default::default(),
     }
 }
 
@@ -419,6 +425,7 @@ fn save(smp: &mut Smp) {
 
 /// Every file of `smp` on disk now (the world closes, another opens).
 fn save_now(smp: &mut Smp) {
+    sell::mail_open(smp);
     note_leavers(smp);
     flush_book(smp);
     save(smp);
@@ -435,9 +442,7 @@ pub fn commands(commands: &mut Vec<Command>) {
         "pay <player:word> <amount:integer>",
         "baltop [page:integer]",
         "worth [item:item]",
-        "sell hand [count:integer]",
-        "sell all",
-        "sell <item:item> [count:integer]",
+        "sell",
         "buy <item:item> [count:integer]",
         "shop",
         "market",
@@ -1183,6 +1188,8 @@ pub(crate) fn perform(
                 "Homes and warps are off: their file can't be read (see the server log).".into(),
             )],
         }
+    } else if word == "sell" {
+        sell::open(game, smp, &me, trades, line)
     } else if word == "shop" {
         open_shop(game, smp, &me)
     } else if word == "market" {
@@ -1636,6 +1643,10 @@ pub(crate) fn menu_clicked(game: &mut Game<'_>, uuid: u128, window: i32, slot: i
         tell(game, uuid, vec![refusal]);
         return;
     }
+    if sell::owns(smp, uuid, window) {
+        sell::clicked(game, smp, uuid, slot);
+        return;
+    }
     if smp
         .shop
         .views
@@ -1707,6 +1718,7 @@ fn menu_part(smp: &Smp, uuid: u128, window: i32) -> Option<Part> {
     let open = |v: Option<i32>| v == Some(window);
     if smp.shop.views.get(&uuid).is_some_and(|v| open(v.0))
         || smp.market_menus.views.get(&uuid).is_some_and(|v| open(v.0))
+        || sell::owns(smp, uuid, window)
     {
         return Some(Part::Market);
     }
@@ -1781,6 +1793,7 @@ fn switched(
                     .views
                     .keys()
                     .chain(smp.market_menus.views.keys())
+                    .chain(smp.sell_boxes.keys())
                     .copied()
                     .collect();
                 open.into_iter().for_each(|u| game.native_close_menu(u));
@@ -1866,6 +1879,10 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
     };
     let mut guard = state(dir.join(smp_store::DIR));
     let smp = guard.as_mut().expect("opened");
+    if sell::owns(smp, uuid, window) {
+        sell::closed(game, smp, uuid);
+        return;
+    }
     if smp
         .shop
         .views
@@ -2945,6 +2962,16 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         for b in bodies(&players) {
             smp.standing.insert(b.uuid, b.at);
         }
+    }
+    // A player who left with a `/sell` menu open: its items are settled (mailed, as they can't be given).
+    let gone: Vec<u128> = LEFT
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .iter()
+        .map(|l| l.0)
+        .collect();
+    for uuid in gone {
+        sell::closed(game, smp, uuid);
     }
     note_leavers(smp);
     note_spawns(smp);
