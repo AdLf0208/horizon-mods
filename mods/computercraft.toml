@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "1a2d9c81fee7de2ae04ffa93b763a272a485f8981ff2c066e7e213deda1311c6"
+changelog = """Slice 18 adds `break` to the Lua subset: block flow is now Flow { Normal, Return(Value), Break } — Break is a signal distinct from Return, unwinding only to the innermost loop (while/numeric for catch it and continue as Normal; if/do propagate either unchanged), refused with the typed error `<break> outside loop` when it escapes a function body or the chunk, so it never unwinds into a caller's loop. Replay/suspend safety: Flow is transient to one pass (suspension abandons the pass whole; no yield point exists between break and its catching loop, so replay re-derives the identical break from the AST — unit-tested past a pullEvent). Proved in game on the exact bytes: for-break prints exactly 1|2|3, while-break prints 1|2, nested break exits only the inner loop, break inside a function called from a loop is refused, third computer unchanged; SELFTEST=break inverts to FAIL/EXIT:1; phases V/W/X/Y/Z stay green. Ladder at Horizon 11cd443: 203 unit tests pass (red-first 7 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-10"
 game = "26.3"
