@@ -1,0 +1,26 @@
+id = "moreoverlays"
+kind = "native-mod"
+name = "More Overlays Updated"
+summary = "A Horizon port of moreoverlays."
+description = """
+A port of [moreoverlays](https://github.com/r8420/MoreOverlays-updated) by r8420.
+
+Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be; the mod now writes its default config/moreoverlays/config.cfg when absent and live-reloads edits without a relaunch. Proved the configured colour in the sealed lit room, the zero-pixel unmodded control, and the inverted SELFTEST leg.
+"""
+authors = ["r8420, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/moreoverlays"
+icon = "icons/moreoverlays.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-10"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "564ed023b56b5124c2976d313e7739d7d55014f008a08e127ff60920bde3cdfe"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be; the mod now writes its default config/moreoverlays/config.cfg when absent and live-reloads edits without a relaunch. Proved the configured colour in the sealed lit room, the zero-pixel unmodded control, and the inverted SELFTEST leg."""
