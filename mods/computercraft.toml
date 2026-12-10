@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "a017d78070a04b42829f802d07c3afd755c1c446d3ec5369958719932c74b6fd"
+changelog = """Slice 17 adds functions and closures to the Lua subset, replay-safe by design: a function is an owned value (cloned AST plus the defining scope chain as shared frames, so upvalue assignment is visible across calls and deterministic replay rebuilds frames/cells/ids identically); calls swap in captured frames under a fresh parameter frame (depth bound 256), restore caller scopes, and a suspension inside a function propagates as Abort::Suspend and replays. Recorded blocks: blocked(function-snapshot) — no saved-event form (encoding safety-nets to nil; rednet send/broadcast refuse function messages incl. nested; tables cannot be keyed by functions) and blocked(coroutine-yield) — suspension stays the event queue's alone. Varargs, method definitions and multiple returns from user functions are refused/not ported; live-frame capture deviation recorded. Proved in game on the exact bytes: twice(21) prints exactly 42, a closure counter prints exactly 1<TAB>2 across two calls in one run, third computer unchanged; SELFTEST=functions inverts to FAIL/EXIT:1; phases V/W/X/Y stay green. Ladder at Horizon 11cd443: 196 unit tests pass (red-first 13 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-10"
 game = "26.3"
