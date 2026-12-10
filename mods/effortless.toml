@@ -1,0 +1,41 @@
+id = "effortless"
+kind = "native-mod"
+name = "Effortless Building"
+summary = "A client-only Horizon port of Effortless Building: build modes, radial menu, mirror and array modifiers, undo."
+description = """
+An unofficial port of [Effortless Building](https://github.com/Requios/effortless-building) (LGPL, by Requios) to Horizon, from its `1.21` branch. All credit for the design, behaviour and textures goes to Requios.
+
+**Client-only:** install it in your game and use it on any server; the server needs nothing. Where you may run `/setblock` (an op, or single player with cheats) it sets blocks with commands: any reach, exact states and undo. Elsewhere it sends vanilla clicks, 2 blocks a tick, so the server's rules apply: only blocks within normal reach, your held item, and breaking in creative. Placing many blocks without looking at each may still be flagged by anticheat plugins on some servers.
+
+**Ported**
+
+- Build modes from the original's radial menu (hold **Left Alt**): Disable, Single, Line, Wall, Floor, Cube, Diagonal Line, Diagonal Wall, Slope Floor, Circle, Cylinder, Sphere, with their options (build speed, filled/hollow, cube skeleton, raised edge, circle start).
+- Second and third points follow the view along lines and planes through the first block, as in the original.
+- Quick replace modes and tile-entity protection (creative).
+- Mirror, Array and Radial Mirror modifiers with the original's settings screen (**keypad +**).
+- Undo/redo (**Ctrl+Z / Ctrl+Y**, 50 steps) of the blocks the build actually set; blocks changed since are left alone. Placement preview with appear animation, block counts in the action bar.
+
+**Not yet ported**
+
+- Preview blocks are drawn in their map colour, not with block textures.
+- Placement states are set from facing/axis/half/type properties rather than each block's own placement logic.
+- Survival power levels, reach upgrades and randomizer bags; saving modifier settings between sessions.
+
+LGPL-2.1-only; the original's licence and the textures' licence note travel inside the archive (`LICENSE`, `NOTICE.md`, `assets/effortless/textures/gui/license.txt`).
+"""
+authors = ["Requios", "gbmungunshagai-png"]
+owners = ["gbmungunshagai-png"]
+owner_ids = [280639442]
+license = "LGPL-2.1-only"
+source = "https://github.com/gbmungunshagai-png/horizon-effortless-building"
+icon = "icons/effortless.png"
+categories = ["utility"]
+tags = ["port", "building", "horizon"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-22"
+game = "26.3"
+file = "effortless.hmod"
+sha256 = "5bafa5c0bf74e6759b00cc4436ffbaadf7942628be95c3450677e7abc17f37e7"
+changelog = "First release, client-only"
