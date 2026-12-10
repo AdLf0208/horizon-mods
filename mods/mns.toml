@@ -1,0 +1,26 @@
+id = "mns"
+kind = "native-mod"
+name = "MoogsNetherStructures"
+summary = "A Horizon port of mns."
+description = """
+A port of [mns](https://github.com/FinnSetchell/MoogsNetherStructures2) by FinnSetchell.
+
+First publication at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: a clean-room data carry of MoogsNetherStructures 3.1.1 (LGPL-3.0-only, rank 1 — jar neoforge.mods.toml declares LGPLv3 and upstream carries a single root LGPL LICENSE with no asset rider, so templates/loot/tags travel under the same licence with attribution in-package). Inventory: 52 structures (all naming the Moog library type, mapped via the pin's carry to minecraft:jigsaw + horizon:start_checks/piece_limited — no own StructureType needed, moogs_structures library not scaffolded), 42 sets (advanced_random_spread x1.65 verified per set), 168 pools/307 elements, 12 processor lists, 476 templates, 34 loot tables, 5 biome tags. One upstream defect fixed: minecraft:chain -> minecraft:iron_chain in 147 templates. Recorded not-ported: when_replacing rules (preset off), vanilla_loot_swap (no-op while preset off), no_basalt/no_delta library tags, spawn_overrides; blocked(no-moogs-surface|moogs_structures:equip_armor_stand_processor) x1. Proved in game on the exact bytes: shrine gold_block 0->10, sword gilded_blackstone 0->79, small_arena deepslate_brick_stairs 0->190 (exact template counts, thresholds derived from palettes, anchor-depth scans); unmodded control refuses with 0; SELFTEST=structure inverts to FAIL/EXIT:1. Ladder: unit red->green, clippy/fmt clean, carry verify PASS (52/42/168/476/34), check + fits green, package built twice byte-identical.
+"""
+authors = ["FinnSetchell, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/mns"
+icon = "icons/mns.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-11"
+game = "26.3"
+file = "mns.hmod"
+sha256 = "e711862af6e26df680dc1cd0db6183049f4ee41973861e139bdf5447d399e97f"
+changelog = """First publication at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: a clean-room data carry of MoogsNetherStructures 3.1.1 (LGPL-3.0-only, rank 1 — jar neoforge.mods.toml declares LGPLv3 and upstream carries a single root LGPL LICENSE with no asset rider, so templates/loot/tags travel under the same licence with attribution in-package). Inventory: 52 structures (all naming the Moog library type, mapped via the pin's carry to minecraft:jigsaw + horizon:start_checks/piece_limited — no own StructureType needed, moogs_structures library not scaffolded), 42 sets (advanced_random_spread x1.65 verified per set), 168 pools/307 elements, 12 processor lists, 476 templates, 34 loot tables, 5 biome tags. One upstream defect fixed: minecraft:chain -> minecraft:iron_chain in 147 templates. Recorded not-ported: when_replacing rules (preset off), vanilla_loot_swap (no-op while preset off), no_basalt/no_delta library tags, spawn_overrides; blocked(no-moogs-surface|moogs_structures:equip_armor_stand_processor) x1. Proved in game on the exact bytes: shrine gold_block 0->10, sword gilded_blackstone 0->79, small_arena deepslate_brick_stairs 0->190 (exact template counts, thresholds derived from palettes, anchor-depth scans); unmodded control refuses with 0; SELFTEST=structure inverts to FAIL/EXIT:1. Ladder: unit red->green, clippy/fmt clean, carry verify PASS (52/42/168/476/34), check + fits green, package built twice byte-identical."""
