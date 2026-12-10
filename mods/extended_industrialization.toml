@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.9"
+published = "2026-12-11"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "60065c403924a9c17a24cc7b2c3d8e830d37ab13f859dfca14ae82d66d90077e"
+changelog = """Adds the waste collectors (bronze/steel/electric) on the fluid-harvesting framework, harvesting manure for the composter. Correction to the brief recorded: the source is not a faced block — WasteCollectorBehavior counts Animal entities in the column over the machine (capped at 1), 300 paid ticks per harvest. Jar numbers (tag 1.16.5-1.21.1, EIMachines:335-370): bronze steam euCost 1 (8k steam in / 8k manure out, 300 mB steam -> 500 mB manure), steel euCost 2 (16k/16k, 600 mB -> 1,000 mB), electric LV euCost 4 (32k manure tank, 12,000 FE -> 2,000 mB); craft/assembler recipes naming unregistered MI components not carried. Proved in game on the exact bytes: electric FE 12000 -> 0 for 2,000 mB out via capability, steel steam 600 -> 0 for 1,000 mB, bronze steam 300 -> 0 for 500 mB; source-less powered electric and steam-less steel controls spent/harvested nothing; SELFTEST=waste inverts to FAIL/EXIT:1; composter/brewery/honey/distilled/extractor legs stay green. Two defects found in game and fixed: fluiddrain/drain commands did not recognise waste collectors (glue), and a harness race where a dying control animal banked pumping ticks (leg now polls animals=0). Ladder at Horizon 11cd443: 125 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-11"
 game = "26.3"
