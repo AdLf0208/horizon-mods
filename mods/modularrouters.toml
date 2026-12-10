@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-10"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "ffaa2127d76f2a5dcff07f8681999e1fb1b28561330b65d2fd6202f289e09402"
+changelog = """Adds Extruder Module Mk2 (gap 1), gauged first on the template save shape — with the brief premise corrected against the artefact: upstream Mk2's template is nine ghost item slots on the module item (not a chest/filter rig), extends the Mk1 powered arm (config range 32/64; patchouli 24/48 is stale), and places a camouflaged template_frame per entry (non-block = spacer), retract removing only air/frame/liquid. The port stores the template as item/count compounds in the module entry (Flinger/Detector precedent) — camouflage rendering itself is not expressible at this pin (0 camouflage/model-data hits) and is recorded as a deviation; the frame reads back its camo Name via /data. Proved in game on the exact bytes: stone template places template_frame with camo {Name: minecraft:stone}, buffer 0, chest still 8, template intact after place+withdraw; dirt camo differential, no-signal air, stick-spacer skips one cell, dir=none air; SELFTEST=extruder2 inverts to FAIL/EXIT:1; detector/Mk1 legs green in the same run. Ladder at Horizon 11cd443: 107 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-10"
 game = "26.3"
