@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "f6265c814435e34206e0befb25f878676bf1c26a47e8f7dca7dcb78e57d359bf"
+changelog = """Proves far-width and RANDOM line colour in game at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be, and fixes a real defect found by the new test: RANDOM resolution used DrawBox seed low bits, which are near-constant for positive coordinates, so virtually every box resolved to GRAY (16 boxes -> only [Gray]); the seed now mixes centre/length bytes with FNV-1a + Murmur3 fmix64 avalanche. With lineWidth=2/lineWidthMax=10 and lineColor=RANDOM: near (10.5 blocks) thin light_blue 3008 px, mid (44.1) thin light_blue 490 px, far (52.1) thick light_blue 1305 px with every other saturated family 0 (far/near ratio 2.7x; a stuck width-2 far leg lands ~0.85x); preview resolves PINK. SELFTEST and FARWIDTH_SELFTEST both invert to FAIL/EXIT:1; default and configured regressions stay green. Screenshots opened and compared with parsed counts on both legs. Ladder: 46 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-10"
 game = "26.3"
