@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-10"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "5fc2ba093c65df6a84507477706e741ea1e9cfe68a58761e35e66ed8c135b546"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be (old pin refused by the launcher, EXIT:5; its SDK assets answer 404) and prove the mossy cobblestone wall pair in game: converting minecraft:mossy_cobblestone_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none] with the carried reinforcer yields securitycraft:reinforced_mossy_cobblestone_wall with all six property values copied, read back from parsed ctl block; phase-30 cobblestone wall and earlier pairs stay green in the same leg, and SELFTEST=mossy-wall inverting north ends FAIL/EXIT:1. Ladder at the pin: 87 unit tests pass, fmt/clippy clean, check + fits green, package built twice byte-identical at 0.2.21 and again at 0.2.22 (bumped only after the leg went green), launcher confirms Compiling securitycraft (1 of 1)."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-11-24"
 game = "26.3"
