@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.3"
+published = "2026-12-10"
 game = "26.3"
 file = "mekanismgenerators.hmod"
-sha256 = "93074380504c2feb932c6a1ee9ace3898bdb225bb47aa18c7147f23a13181add"
-changelog = "First release"
+sha256 = "a0b5c860f7b75802c0781fb8159c25d4c998d727cf0a8047f031d5b0f523dc9a"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and deliver gap 2: the lava tank as a real fluid capability. The generator declares one 24,000 mB `mekanismgenerators:lava` tank via Registrar::block_fluids (every face, fill+drain) synced with the saved fluids list (lava-only enforced at sync, pre-existing saves keep their int), so another mod's handler can fill it like upstream's IFluidHandler — previously pipes could neither fill nor read it. Proved in game on the exact bytes with a staged rangedpumps pump: pump absent keeps lava 0/24000 mB at 300.0 K with fuel empty; pump present rises 4650 -> 7360 mB, temp 675.5 K, producing 112 FE/t, burning true, fuel empty throughout; SELFTEST=tank inverts to FAIL/EXIT:1. Ladder: 32 unit tests pass (red-first 12 errors), clippy/fmt clean, check + fits green, package built twice byte-identical. Recipe family remains blocked(no c:ingots/osmium provider)."""
 
 [[versions]]
 version = "0.2.2"
@@ -47,3 +47,11 @@ game = "26.3"
 file = "mekanismgenerators.hmod"
 sha256 = "c68cf4f1cd3318083da0169be1d8ee192bce74cbdeca918124f0e28647192ad9"
 changelog = """Slice 2, energy output: the heat generator now pushes its buffer into the block on the face its state names, which is the half of the tick that was missing — it filled its own buffer and nothing ever left. Upstream's rule is the one carried: emit to the front face only, up to twice the production rate, taking only what that neighbour accepts, inside one transaction. Proven in game on a two-mod game with our own mekanism parent: the generator held 56,432 FE and the cube on its facing face went 15,300 to 71,888 while the generator fell to zero, the cube on the opposite face stayed at zero, the steady rate measured 12,096 FE over about a hundred ticks, and with the front cube removed the generator stored 11,984 itself. The red leg is the same scenario with the emit call removed: the buffered FE did not reach the front cube, plus nothing. One thing is recorded rather than claimed: the carried recipe stays `blocked(no c:ingots/osmium provider)` because the game rejects its tag, so it is not counted as crafted. The slice also fixed its own repin properly — the manifest bump alone leaves the old SDK in `.horizon/sdk`, which is now a documented trap."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "93074380504c2feb932c6a1ee9ace3898bdb225bb47aa18c7147f23a13181add"
+changelog = """First release"""
