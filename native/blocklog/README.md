@@ -33,7 +33,7 @@ aren't logged: the rows it undid are marked instead, and show `(rolled back)` in
 | `/co restore <parameters>` (`/co rs`) | `blocklog.restore` (3) | Make the rolled back changes those parameters find again |
 | `... #preview` | the command's node | With a rollback or restore: show its blocks to you only, changing nothing |
 | `... #confirm` | the command's node | With a rollback or restore of more than `max-rollback-rows` rows: do it anyway |
-| `... #items` | `blocklog.rollback.items` (4) | With a rollback or restore: move items too (see below: this can duplicate items) |
+| `... #items` | `blocklog.rollback.items` (nobody) | With a rollback or restore: move items too (see below: this can duplicate items) |
 | `/co apply` / `/co cancel` | the node of the preview's kind (`blocklog.rollback` or `blocklog.restore`) | Apply your preview (worked out again from its rows, so rows another operation has handled since aren't written twice), or cancel it (the real blocks show again) |
 | `/co undo` | the node of the operation it reverts | Revert your last rollback (a restore of the same rows) or restore (a rollback); items go back as far as they really moved |
 | `/co purge t:<time> u:<player>` | `blocklog.purge` (4) | Delete everything older than `<time>` (at least a day), or every row of these players (any age, or older than `t:` when it's given too) |
@@ -80,8 +80,10 @@ containers are taken: `/co rb u:Steve t:1d` doesn't summon the mobs Steve killed
   the items in them (a chest comes back empty, with its name and lock; a sign with its text), leaves container rows
   alone (not marked, so a later `#items` run can still take them), summons killed mobs without their equipment, and
   never writes over a block that holds items now (an edit would delete them). It says how many it left out.
-  `#items` (node `blocklog.rollback.items`, operator level 4) writes them all, and the server log names who ran it:
-  take the items off the griefer first, or the server gets copies.
+  `#items` (node `blocklog.rollback.items`, which no operator level holds: a role of the `permissions` mod grants it,
+  or the console runs it) writes them all, and the server log names who ran it: take the items off the griefer first,
+  or the server gets copies. The anti-dupe ledger can't tell those items from copies, which is why nobody has the node
+  by default.
 - **Blocks:** each place goes back to what was there before the oldest change found (a rollback) or to what the newest
   one left (a restore), with its block entity: with `#items`, a broken chest comes back with the items it held.
   The blocks are written in batches of 8 chunks through `edit_blocks`, after their level's tick, as many batches a tick

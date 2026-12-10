@@ -26,31 +26,43 @@ pub const RESTORE: &str = "blocklog.restore";
 pub const PURGE: &str = "blocklog.purge";
 /// `#items`: a rollback or restore that moves items, which can duplicate them.
 pub const ITEMS: &str = "blocklog.rollback.items";
-const NODES: [(&str, u8); 7] = [
-    (INSPECT, 3),
-    (LOOKUP, 3),
-    (LOOKUP_CHAT, 3),
-    (ROLLBACK, 3),
-    (RESTORE, 3),
-    (PURGE, 4),
-    (ITEMS, 4),
+/// Each node with the operator level that holds it by default; None for nobody.
+const NODES: [(&str, Option<u8>); 7] = [
+    (INSPECT, Some(3)),
+    (LOOKUP, Some(3)),
+    (LOOKUP_CHAT, Some(3)),
+    (ROLLBACK, Some(3)),
+    (RESTORE, Some(3)),
+    (PURGE, Some(4)),
+    // Items a rollback writes back are new to the anti-dupe ledger, and a duplicate when players
+    // already took them: no operator level holds it, a role must grant it.
+    (ITEMS, None),
 ];
 
 fn node(name: &str) -> PermissionNode {
     PermissionNode::new(name, PermissionValueType::Boolean)
 }
 
-fn default_level(name: &str) -> u8 {
+/// The operator level that holds `name` by default; None for a node no level holds.
+fn default_level(name: &str) -> Option<u8> {
     NODES
         .iter()
         .find(|(n, _)| *n == name)
-        .map_or(4, |(_, l)| *l)
+        .map_or(Some(4), |(_, l)| *l)
+}
+
+/// Whether operator level `level` holds `name` by default.
+fn level_holds(level: u8, name: &str) -> bool {
+    default_level(name).is_some_and(|needed| level >= needed)
 }
 
 /// Declares the nodes with their defaults.
 pub fn gather(nodes: &mut dyn PermissionNodes) {
     for (name, level) in NODES {
-        let default = NodeDefault::Level(PermissionLevel::from_level(i32::from(level)));
+        let default = match level {
+            Some(level) => NodeDefault::Level(PermissionLevel::from_level(i32::from(level))),
+            None => NodeDefault::Nobody,
+        };
         if let Err(e) = nodes.add(node(name), default) {
             eprintln!("[blocklog] could not declare {name}: {e}");
         }
@@ -72,7 +84,8 @@ pub fn usages(commands: &mut Vec<NodeCommand>) {
         ("co purge <params:text>", PURGE),
     ];
     for (usage, name) in usages {
-        commands.push(Command::op(usage, default_level(name)).with_node(&node(name)));
+        let level = default_level(name).unwrap_or(4);
+        commands.push(Command::op(usage, level).with_node(&node(name)));
     }
 }
 
@@ -92,11 +105,12 @@ pub fn allowed(host: &mut dyn ServerHost, source: &CommandSource, name: &str) ->
         CommandSource::Player { player, .. } => match player.permission_bool(host, &node(name)) {
             Ok(granted) => granted,
             Err(PermissionError::NotInitialized | PermissionError::Unregistered) => {
-                level >= default_level(name)
+                level_holds(level, name)
             }
             Err(_) => false,
         },
-        _ => level >= default_level(name),
+        // The console keeps every node at its level; a node no level holds needs level 4 here.
+        _ => level >= default_level(name).unwrap_or(4),
     }
 }
 
@@ -1090,6 +1104,41 @@ pub fn inspecting(host: &mut dyn ServerHost, player: u128) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn no_operator_level_holds_items_but_owners_keep_the_other_nodes() {
+        #[derive(Default)]
+        struct Declared(Vec<(String, NodeDefault)>);
+        impl PermissionNodes for Declared {
+            fn add(
+                &mut self,
+                node: PermissionNode,
+                default: NodeDefault,
+            ) -> Result<(), PermissionError> {
+                self.0.push((node.name, default));
+                Ok(())
+            }
+        }
+        let mut declared = Declared::default();
+        gather(&mut declared);
+        let default = |name: &str| {
+            declared
+                .0
+                .iter()
+                .find(|(n, _)| n == name)
+                .map(|(_, d)| d.clone())
+        };
+        // What a permission handler such as the `permissions` mod answers from.
+        assert_eq!(default(ITEMS), Some(NodeDefault::Nobody));
+        assert_eq!(
+            default(PURGE),
+            Some(NodeDefault::Level(PermissionLevel::from_level(4)))
+        );
+        // What decides without a permission service: an owner (level 4) is refused `#items`.
+        assert!(!level_holds(4, ITEMS));
+        assert!(level_holds(4, PURGE));
+        assert!(level_holds(3, ROLLBACK));
+    }
 
     #[test]
     fn a_players_global_or_world_radius_is_over_the_limit_but_the_consoles_is_not() {
