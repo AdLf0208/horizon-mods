@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.2"
-published = "2026-11-10"
+version = "0.2.4"
+published = "2026-12-10"
 game = "26.3"
 file = "theurgy.hmod"
-sha256 = "5fe7edbdcb7cc45065727761656a261d646282c8155c8587d3a5d94d588cbc7a"
-changelog = "First release"
+sha256 = "78689a8154d4aeba1c23f89b578ad4568200be1d1dbf186c9c5bdb350f8378a9"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be (0a875da retired: its SDK assets answer 404). Adopts one sound delta from Mininaut's full-port PR triage: per-state light for theurgy's pyromantic brazier (`state_light` lit=true -> 14, default 0), closing slice-1 deviation 2. No Rust behaviour change (runtime unchanged); e2e harness now repeats its verdict before EXIT so the slice gate can read it. Ladder at the pin: 25 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical; in-game default PASS/EXIT:0 and SELFTEST FAIL/EXIT:1 on the exact bytes."""
 
 [[versions]]
 version = "0.2.3"
@@ -44,3 +44,11 @@ game = "26.3"
 file = "theurgy.hmod"
 sha256 = "9e2d1543215a32116a2ecc7f435da10390498f2c986657ce030ddeb849f33805"
 changelog = """Carry-dialect repair: two recipes were in the 1.21.1 object ingredient form 26.3 rejects, and two loot pools carried `bonus_rolls` with `1.0` rolls. Converted. Proven in game: `calcination_oven` crafts with its copper block consumed and the grid emptied; the loot conditions were already singular and are untouched."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "5fe7edbdcb7cc45065727761656a261d646282c8155c8587d3a5d94d588cbc7a"
+changelog = """First release"""
