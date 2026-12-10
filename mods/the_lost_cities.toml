@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.22"
+published = "2026-12-10"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "5b69ef27b5b52679864a858e3d8e56575023f3008d57b5d1c734e63028e55e6d"
+changelog = """Slice 23 decodes rails_horizontal_water as the 21st city part at y=24..29 (864 non-space cells re-derived from the jar part, sha f7f9d9c2...; brief census corrected), with the merged glass palette aliased verbatim from slice 21 and the shared rail palette untouched. Proved in game on the exact bytes: fill-replace of minecraft:glass over the part band reports exactly 153 blocks (144 in-chunk + 9 rim, byte-simulated) with a Test passed read-back at (0,27,3), vanilla-noise control 0, and RAILHORZWATER_SELFTEST inverting to FAIL/EXIT:1; all twenty prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 51 unit tests pass (red-first E0425), clippy/fmt clean, carry check green, check + fits green, package built from the final tree. Coverage now 21 decoded / 186 remaining of 207 jar parts."""
+
+[[versions]]
 version = "0.1.21"
 published = "2026-12-10"
 game = "26.3"
