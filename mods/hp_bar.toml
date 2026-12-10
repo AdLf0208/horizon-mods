@@ -1,0 +1,37 @@
+id = "hp_bar"
+kind = "mod"
+name = "Health Bar"
+summary = "A simple health bar for whatever you are looking at."
+description = '''
+A WebAssembly Rust mod for Horizon (horizon-rust/horizon) that renders a custom pixel-art target health bar HUD above your crosshair when looking at living entities.
+
+Author: Tameem Zargar
+Mod ID: hp_bar
+Version: 0.1.0
+License: MIT
+Target Game / Horizon SDK: Minecraft 26.3 / Horizon SDK 11cd443 (API 0.2, WASM .hmod)
+Link: https://github.com/Tameem-Zargar/Health-Bar-For-Horizon
+
+Features:
+
+A simple health bar that shows you the health for whatever entity you are looking at, in numbers and with a bar that changes color as the entity takes damage. It also shows the name of the entity
+
+Hit feedback & damage trail: Shows a damage trail bar and a red hit-blink flash on the skull-heart when an entity takes damage.
+
+Smoothly fades out when you look away, hides automatically in menus or when the GUI is hidden (F1), and toggles on or off with a HUD keybind (\ by default, can be changed in controls).'''
+authors = ["Tameem"]
+owners = ["Tameem-Zargar"]
+owner_ids = [188186828]
+license = "MIT"
+source = "https://github.com/Tameem-Zargar/Health-Bar-For-Horizon"
+icon = "icons/hp_bar.png"
+categories = ["utility"]
+tags = ["hud", "qol", "quality", "bar"]
+screenshots = ["screenshots/hp_bar/1.png", "screenshots/hp_bar/2.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-10"
+game = "26.3"
+file = "hp_bar-0.1.0.hmod"
+sha256 = "b1ae7f8d4f9d2f23babb28e9f1ccd84fc5d554dbe3bb5ec3e448e75dcd696929"
