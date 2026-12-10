@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dungeons"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-10"
+game = "26.3"
+file = "betterdungeons.hmod"
+sha256 = "b972a24376b12ea791d0b2db1ffeb9f124f378126ee34e4cf16a480fb21c49f7"
+changelog = """Adds spider_dungeon as the third own StructureType (gap 1's last structure; hand-written Java pieces, no .nbt templates in the jar): big tunnel (length 30, chained second tunnel, slope pitch), 3+1 small tunnels with egg rooms, nest with cave-spider spawner and wool cocoon, cobweb sphere (93 candidates at 0.5 replace-only-air) plus small-tunnel cobwebs and cave-decoration rim webs. E2E threshold pinned at >=10 cobwebs from the piece-code derivation. Proved in game on the exact bytes: placing betterdungeons:spider_dungeon yields 515 cobwebs (nearest read back via ctl block), 4314 cobblestone, 7 spawners and 224 white wool; the unmodded control refuses the type with 0 cobwebs; SELFTEST=structure inverts to FAIL/EXIT:1; slice-1 small-dungeon and slice-3 nether regressions keep identical counts. Ladder at Horizon 11cd443: 41 unit tests pass (red-first 7 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-10"
 game = "26.3"
