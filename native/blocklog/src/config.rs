@@ -35,6 +35,13 @@ pub struct Config {
     pub log_mob_changes: bool,
     /// Leaves decaying, trees and crops growing, ice melting, grass and vines spreading.
     pub log_natural: bool,
+    /// Falling blocks (sand, gravel) landing: `#falling_block`. Off when this or `log-mob-changes`
+    /// is off, so a configuration written before this key logs as it did.
+    pub log_falling_blocks: bool,
+    /// Block changes the engine names no cause for (`#unknown`). On new terrain these are most of
+    /// the log (water turning into bubble columns, plants placed as chunks generate); without
+    /// them such changes can't be looked up or rolled back.
+    pub log_unknown: bool,
     /// `/setblock`, `/fill`, `/clone`, functions and command blocks.
     pub log_command_changes: bool,
     /// Other mods' writes (`#<mod id>`).
@@ -77,6 +84,8 @@ impl Default for Config {
             log_pistons: true,
             log_mob_changes: true,
             log_natural: true,
+            log_falling_blocks: true,
+            log_unknown: true,
             log_command_changes: true,
             log_mod_changes: true,
             default_radius: 10,
@@ -109,7 +118,8 @@ impl Config {
     pub fn logs(&self, kind: crate::causes::Kind) -> bool {
         use crate::causes::Kind;
         match kind {
-            Kind::Player | Kind::Unknown => self.log_blocks,
+            Kind::Player => self.log_blocks,
+            Kind::Unknown => self.log_blocks && self.log_unknown,
             Kind::Explosion => self.log_explosions,
             Kind::Fire => self.log_fire,
             Kind::Fluid => self.log_fluids,
@@ -118,6 +128,8 @@ impl Config {
             Kind::Natural => self.log_natural,
             Kind::Command => self.log_command_changes,
             Kind::Mod => self.log_mod_changes,
+            // Under `log-mob-changes` before this key, which still turns them off with it.
+            Kind::FallingBlock => self.log_mob_changes && self.log_falling_blocks,
         }
     }
 
@@ -383,6 +395,39 @@ mod tests {
         assert_eq!(config.command_text("login pw"), "login pw");
         assert!(Config::parse("lines-per-page = 0").is_err());
         assert!(Config::parse("retention = 3").is_err());
+    }
+
+    #[test]
+    fn uncaused_and_falling_block_changes_have_their_own_keys() {
+        use crate::causes::describe;
+        use mod_api::BlockChangeCause;
+        let kind = |cause: BlockChangeCause| {
+            describe(&cause, "minecraft:water", "minecraft:sand")
+                .unwrap()
+                .0
+        };
+        let unknown = kind(BlockChangeCause::Unknown);
+        let player = kind(BlockChangeCause::Player { uuid: 7 });
+        let falling = kind(BlockChangeCause::Entity {
+            kind: "minecraft:falling_block".into(),
+            uuid: 1,
+        });
+        let enderman = kind(BlockChangeCause::Entity {
+            kind: "minecraft:enderman".into(),
+            uuid: 2,
+        });
+        let on = Config::default();
+        assert!(on.logs(unknown) && on.logs(player) && on.logs(falling));
+        let off = Config::parse("log-unknown = false\nlog-falling-blocks = false").unwrap();
+        assert!(!off.logs(unknown));
+        assert!(!off.logs(falling));
+        assert!(off.logs(player), "a player's change is kept");
+        assert!(off.logs(enderman), "other mobs stay under log-mob-changes");
+        let no_mobs = Config::parse("log-mob-changes = false").unwrap();
+        assert!(
+            !no_mobs.logs(falling),
+            "an older config without mob changes stays as it was"
+        );
     }
 
     #[test]

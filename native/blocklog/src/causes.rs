@@ -20,6 +20,8 @@ pub enum Kind {
     Natural,
     Command,
     Mod,
+    /// A falling block (sand, gravel, concrete powder) landing.
+    FallingBlock,
     Unknown,
 }
 
@@ -42,6 +44,9 @@ pub fn describe(cause: &BlockChangeCause, old: &str, new: &str) -> Option<(Kind,
     let other = |kind, name: &str| Some((kind, Who::Other(format!("#{name}"))));
     match cause {
         BlockChangeCause::Player { uuid } => Some((Kind::Player, Who::Player(*uuid))),
+        BlockChangeCause::Entity { kind, .. } if short(kind) == "falling_block" => {
+            other(Kind::FallingBlock, "falling_block")
+        }
         BlockChangeCause::Entity { kind, .. } => other(Kind::Entity, short(kind)),
         BlockChangeCause::Explosion { kind, .. } => {
             other(Kind::Explosion, kind.as_deref().map_or("explosion", short))

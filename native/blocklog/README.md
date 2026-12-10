@@ -127,6 +127,9 @@ log-fluids = true
 log-pistons = true
 log-mob-changes = true      # endermen, ravagers, withers, sheep, villagers farming
 log-natural = true          # decay, growth, melting, spreading
+log-falling-blocks = true   # sand, gravel and concrete powder landing (#falling_block); off with log-mob-changes too
+log-unknown = true          # changes the engine names no cause for (#unknown): on new terrain most of the log
+                            # (bubble columns, plants as chunks generate); off, those can't be looked up or rolled back
 log-command-changes = true  # /setblock, /fill, /clone, functions, command blocks
 log-mod-changes = true      # other mods' writes
 default-radius = 10         # a rollback's radius without r: or u:
