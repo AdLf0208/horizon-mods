@@ -15,7 +15,7 @@ Settings in Mods > First Person Body > Config: on/off, arms, body offset, while 
 
 Client side only: works in single player and on any server. No network, file or process access beyond its own settings.
 
-Horizon has no hook for drawing your own player in first person, so besides the mod API this mod patches Horizon's own rendering functions (own_body_in_view, player_model_geometry, and the held-item, head-item, ear and cosmetic layers, and from 2.0.6 the player's armour layers, to leave out a worn helmet); the README lists each. They act only while your own first-person model is drawn. It works on the Horizon build it is made for.
+It uses only the mod API: the game's render_first_person_body hook draws your own model in first person, and the mod places it behind the view and leaves out the head and what is worn on it. No game patches, so it keeps working on later Nightlies where the hook stays the same.
 
 Source: https://github.com/selfmonoraque5/first-person-body
 
@@ -29,6 +29,14 @@ icon = "icons/first_person_body.png"
 categories = ["utility", "decoration"]
 tags = ["first-person", "body", "camera", "immersion", "client-side"]
 screenshots = ["screenshots/first_person_body/1.jpg", "screenshots/first_person_body/2.jpg"]
+
+[[versions]]
+version = "3.0.0"
+published = "2026-12-07"
+game = "26.3"
+file = "first_person_body-3.0.0.hmod"
+sha256 = "c6e57fb5deb9425a87ccaa62b7a68c92ac5303f8ed8098490fac12421b7017e6"
+changelog = "No more game patches: built on the mod API's render_first_person_body for Nightly 2026-12-06 11cd443, so it keeps working on later Nightlies where nothing it uses changed. It looks and works as before, with the same settings."
 
 [[versions]]
 version = "2.0.6"
