@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "587f7d0145ac67061b45dd7a2afc0df717539f1f6ed05cd57f2c850742abdbb8"
+changelog = """Slice 8 raises the branch bound to upstream's 9-segment chain: the truncating governor was MAX_BRANCH_SEGMENTS=3 (the port's SMALL_SHAFT_PIECE_CHAIN_LENGTH=9 existed unused), with MAX_PIECES=32 below the worst legitimate assembly; both now follow upstream (chain length 9, MAX_PIECES 45), and /bettermineshafts last prints every branch box in chain order. Proved in game on the exact bytes: an 8-segment contiguous branch run at one base-height band (y=-39) parsed from the readout and scanned with ctl blocks (oak_planks=623, rail=26, powered_rail=1), one rail read back with ctl block; SELFTEST=5 demands an impossible count (best same-band run 9) and CONTROL=1 refuses the id, both FAIL/EXIT:1; prior legs A-H stay green. Ladder at Horizon 11cd443: 36 unit tests pass (red-first seed sweep best=3 under the old cap), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded deviation: upstream's nine are 8 regular plus end-of-chain piece; the port's nine are branch/stair (turns/ends not yet ported)."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-10"
 game = "26.3"
