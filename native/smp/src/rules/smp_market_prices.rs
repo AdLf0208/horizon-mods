@@ -185,6 +185,12 @@ pub struct Book {
     pub last_summary: Vec<String>,
     /// The base price each item's history is quoted in (since 0.29).
     pub bases: BTreeMap<String, f64>,
+    /// Per-player UTC-day sold item counts for `market.guard.daily_items`:
+    /// uuid -> (utc_day, item_id -> count).
+    pub guard_daily: BTreeMap<String, (i64, BTreeMap<String, u32>)>,
+    /// Per-player UTC-hour market sale coin earnings for `market.guard.warn_coins_per_hour`:
+    /// uuid -> (utc_hour, coins_earned).
+    pub guard_hourly: BTreeMap<String, (i64, i64)>,
 }
 
 /// What `value` coins of a purchase cost in whole coins (rounded up; a

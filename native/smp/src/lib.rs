@@ -2,6 +2,9 @@
 //! changes the game through the mod API's `ServerHost` (`host.rs`, `glue.rs` and the `*_glue.rs` files), and the
 //! hooks below, which hand the game's moments to that glue.
 
+// A method that only calls itself aborts the whole server (a stack overflow is no panic).
+#![deny(unconditional_recursion)]
+
 pub mod host;
 mod util;
 pub(crate) use mod_api::profiling as spans;
@@ -10,8 +13,8 @@ mod casino_glue;
 mod claims_glue;
 mod command_line;
 mod glue;
-mod invsee_glue;
 pub mod nbt_codec;
+mod perm_glue;
 mod ping_glue;
 mod smp_chat;
 pub mod text;
@@ -56,6 +59,11 @@ impl Hooks for Mod {
         answer
     }
 
+    /// The SMP's permission nodes (`smp.*`).
+    fn permission_gather_nodes(&self, event: &mut mod_api::PermissionGatherNodesEvent<'_>) {
+        perm_glue::declare(event.nodes);
+    }
+
     /// The SMP's commands in every player's command tree.
     fn register_commands(
         &self,
@@ -65,29 +73,36 @@ impl Hooks for Mod {
         command_line::registered(event.commands);
     }
 
+    /// The commands a permission node decides.
+    fn register_node_commands(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::RegisterNodeCommandsEvent<'_>,
+    ) {
+        command_line::registered_nodes(event.commands);
+    }
+
     /// A command a player typed, the SMP's own when it is one.
     fn registered_player_command(
         &self,
         host: &mut dyn ServerHost,
         event: &mut mod_api::RegisteredPlayerCommandEvent<'_>,
     ) -> Flow {
-        let line = event.raw;
-        if !command_line::player_can_dispatch(line, event.permission) {
+        let (line, uuid) = (event.raw, event.player.uuid());
+        let mut holds = |may| perm_glue::has(host, uuid, may);
+        if !command_line::player_can_dispatch(line, event.permission, &mut holds) {
             return Flow::Continue;
         }
+        let may = perm_glue::grants(host, uuid);
         let mut game = Game::new(host);
-        game.acting = Some(event.player.uuid());
-        let Some(mut me) = game.player_info(event.player.uuid()) else {
+        game.acting = Some(uuid);
+        let Some(me) = game.player_info(uuid) else {
             return Flow::Continue;
         };
-        me.permission = event.permission;
         let mut ran = false;
         ping_glue::perform(&mut game, &me, line, &mut ran);
         if !ran {
-            invsee_glue::perform(&mut game, &me, line, &mut ran);
-        }
-        if !ran {
-            glue::perform(&mut game, &me, line, &mut ran);
+            glue::perform(&mut game, &me, may, line, &mut ran);
         }
         cancel(ran)
     }
@@ -123,10 +138,6 @@ impl Hooks for Mod {
             glue::tick(&mut game);
         }
         {
-            let _span = spans::guard("smp_invsee");
-            invsee_glue::tick(&mut game);
-        }
-        {
             let _span = spans::guard("smp_ping");
             ping_glue::tick(&mut game);
         }
@@ -155,19 +166,13 @@ impl Hooks for Mod {
 
     /// A click in a menu a mod opened: the SMP's, when it is one.
     fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut mod_api::MenuClickedEvent) {
-        let mut game = Game::new(host);
         let (uuid, window, slot, mode) = (event.uuid, event.window, event.slot, event.mode);
-        if !invsee_glue::menu_clicked(&mut game, uuid, window, slot, mode) {
-            glue::menu_clicked(&mut game, uuid, window, slot, mode);
-        }
+        glue::menu_clicked(&mut Game::new(host), uuid, window, slot, mode);
     }
 
     /// A menu a mod opened closed: a trade's ends, nothing moved.
     fn menu_closed(&self, host: &mut dyn ServerHost, event: &mut mod_api::MenuClosedEvent) {
-        let mut game = Game::new(host);
-        if !invsee_glue::menu_closed(&mut game, event.uuid, event.window) {
-            glue::menu_closed(&mut game, event.uuid, event.window);
-        }
+        glue::menu_closed(&mut Game::new(host), event.uuid, event.window);
     }
 
     /// A player breaks a block: kept out of the land others claimed.
@@ -377,13 +382,13 @@ impl Hooks for Mod {
         glue::spawn_news(event.player, "join");
     }
 
-    /// A player left: where they stood is kept for the operators' `/smpadmin lastpos`.
+    /// A player left: an open `/sell` menu of theirs is settled.
     fn player_logged_out(
         &self,
-        host: &mut dyn ServerHost,
+        _host: &mut dyn ServerHost,
         event: &mut mod_api::PlayerLoggedOutEvent<'_>,
     ) {
-        glue::player_left(&mut Game::new(host), event.player, event.name);
+        glue::player_left(event.player);
     }
 
     /// A player respawned: a newcomer or a player with no spawn point starts at a random spot.
@@ -434,8 +439,6 @@ pub mod smp_claims;
 pub mod smp_economy;
 #[path = "rules/smp_games.rs"]
 pub mod smp_games;
-#[path = "rules/smp_invsee.rs"]
-pub mod smp_invsee;
 #[path = "rules/smp_ledger.rs"]
 pub mod smp_ledger;
 #[path = "rules/smp_lottery.rs"]
@@ -450,6 +453,8 @@ pub mod smp_market_menu;
 pub mod smp_market_prices;
 #[path = "rules/smp_nick.rs"]
 pub mod smp_nick;
+#[path = "rules/smp_perm.rs"]
+pub mod smp_perm;
 #[path = "rules/smp_ping.rs"]
 pub mod smp_ping;
 #[path = "rules/smp_places.rs"]
@@ -460,8 +465,6 @@ pub mod smp_presence;
 pub mod smp_recipes;
 #[path = "rules/smp_report.rs"]
 pub mod smp_report;
-#[path = "rules/smp_reports.rs"]
-pub mod smp_reports;
 #[path = "rules/smp_shop.rs"]
 pub mod smp_shop;
 #[path = "rules/smp_store.rs"]
@@ -470,5 +473,3 @@ pub mod smp_store;
 pub mod smp_switch;
 #[path = "rules/smp_trade.rs"]
 pub mod smp_trade;
-#[path = "rules/smp_vanish.rs"]
-pub mod smp_vanish;

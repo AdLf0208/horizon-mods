@@ -6,13 +6,14 @@
 // the game as `game::smp_ping_glue`.
 
 use crate::{
+    command_line::Usage,
     host::{Game, NativeServerPlayer},
     smp_economy::Out,
     smp_ping::{self, Pings, Said},
     smp_store,
     text::{self, Text, TextExt},
 };
-use mod_api::{Command, SoundSource};
+use mod_api::SoundSource;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
@@ -24,9 +25,9 @@ static WHISPERED: AtomicBool = AtomicBool::new(false);
 /// The most lines kept for one tick (a flood is not worth more pings).
 const MAX: usize = 64;
 
-pub(crate) fn commands(commands: &mut Vec<Command>) {
+pub(crate) fn commands(commands: &mut Vec<Usage>) {
     for usage in ["pingsound", "pingsound on", "pingsound off"] {
-        commands.push(Command::new(usage));
+        commands.push(Usage::new(usage));
     }
 }
 

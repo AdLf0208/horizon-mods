@@ -318,7 +318,7 @@ fn apply(
                 let all = !CLEARED.swap(true, std::sync::atomic::Ordering::Relaxed);
                 let n = if all { MAX_BARS } else { bars.0.len() };
                 for i in 0..n {
-                    if all || bars.0[i].is_some() {
+                    if all || bars.0.get(i).is_some_and(Option::is_some) {
                         commands.push(format!("bossbar remove {}", bar_id(i)));
                     }
                 }

@@ -13,19 +13,6 @@ pub fn today() -> String {
     format!("{y:04}-{m:02}-{d:02}")
 }
 
-/// `YYYY-MM-DDTHH:MM:SSZ`, for a log line.
-pub fn stamp() -> String {
-    let ms = now_ms();
-    let (y, m, d) = civil(ms.div_euclid(86_400_000));
-    let secs = ms.div_euclid(1000).rem_euclid(86_400);
-    format!(
-        "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
-        secs / 3600,
-        secs % 3600 / 60,
-        secs % 60
-    )
-}
-
 /// The civil date of a day count since 1970-01-01 (Howard Hinnant's algorithm).
 fn civil(days: i64) -> (i64, i64, i64) {
     let z = days + 719_468;

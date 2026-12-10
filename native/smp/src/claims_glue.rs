@@ -4,7 +4,7 @@
 // the frames and animals a blast reaches in it. Rules in smp_claims.rs.
 // Added to the game as `game::smp_claims_glue`.
 
-use crate::{glue as smp_glue, host::Game, smp_claims::Source};
+use crate::{glue as smp_glue, host::Game, perm_glue, smp_claims::Source, smp_perm::May};
 use mod_api::{Dispensed, EntityRef, ItemStack};
 use std::collections::HashMap;
 use std::sync::Mutex;
@@ -200,7 +200,8 @@ pub(crate) fn impact(
                     .find(|p| p.entity() == e)
             })
             .map_or(Source::Mob, |p| {
-                Source::Player(p.uuid(), p.permission_level(&*game.h).unwrap_or(0))
+                let overrides = perm_glue::has(game.h, p.uuid(), May::ClaimsOverride);
+                Source::Player(p.uuid(), overrides)
             })
     };
     let hit = entity.map(|_| entity_kind);

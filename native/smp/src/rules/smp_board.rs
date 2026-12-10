@@ -349,6 +349,7 @@ pub const COMMANDS: [&str; 1] = ["sidebar"];
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
     use std::sync::atomic::{AtomicU32, Ordering};
 
@@ -361,7 +362,7 @@ mod tests {
         Player {
             uuid,
             name: format!("P{uuid}"),
-            level: 0,
+            may: Grants::NONE,
         }
     }
     fn accounts(n: u128) -> Vec<(u128, String, i64)> {

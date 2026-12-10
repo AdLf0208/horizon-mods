@@ -11,6 +11,7 @@
 // `game::smp_places`; also a module of this crate, for its tests.
 
 use super::smp_economy::{Out, Player};
+use super::smp_perm::May;
 use super::smp_store;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -839,7 +840,7 @@ impl Places {
                     "No spawn yet: an operator sets it with /setspawn.".into(),
                 )],
             },
-            ("setspawn", []) if me.level >= 3 => {
+            ("setspawn", []) if me.may.has(May::SetSpawn) => {
                 self.data.spawn = Some(body.at.clone());
                 self.changed = true;
                 vec![Out::Reply("The spawn is here now.".into())]
@@ -928,7 +929,7 @@ impl Places {
                     "No warp \"{name}\": /warps lists them."
                 ))],
             },
-            ("setwarp", [name]) if me.level >= 3 => {
+            ("setwarp", [name]) if me.may.has(May::WarpManage) => {
                 let name = name.to_ascii_lowercase();
                 if !name_ok(&name) {
                     return Some(vec![Out::Error(
@@ -939,7 +940,7 @@ impl Places {
                 self.changed = true;
                 vec![Out::Reply(format!("Warp \"{name}\" set here."))]
             }
-            ("delwarp", [name]) if me.level >= 3 => {
+            ("delwarp", [name]) if me.may.has(May::WarpManage) => {
                 if self.data.warps.remove(&name.to_ascii_lowercase()).is_some() {
                     self.changed = true;
                     vec![Out::Reply(format!("Warp \"{name}\" deleted."))]
@@ -1173,6 +1174,7 @@ impl Places {
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
     use std::sync::atomic::{AtomicU32, Ordering};
 
@@ -1204,7 +1206,7 @@ mod tests {
         Player {
             uuid,
             name: if uuid == A { "Alex" } else { "Steve" }.into(),
-            level,
+            may: Grants::at_level(level),
         }
     }
 

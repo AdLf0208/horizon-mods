@@ -1,40 +1,73 @@
-//! The command usages shown in the player's tree and their legacy permission rules.
+//! The command usages shown in the player's tree, and who may run each: a level, or a permission node.
 
 use std::sync::OnceLock;
 
-use mod_api::Command;
+use crate::perm_glue;
+use crate::smp_perm::{self, May};
+use mod_api::{Command, NodeCommand};
 
-fn usages() -> &'static [Command] {
-    static USAGES: OnceLock<Vec<Command>> = OnceLock::new();
+/// A usage, and the node that decides who may run it (None: its level, 0).
+pub struct Usage {
+    pub command: Command,
+    pub may: Option<May>,
+}
+
+impl Usage {
+    /// A usage every player may run.
+    pub fn new(usage: &str) -> Self {
+        Self {
+            command: Command::new(usage),
+            may: None,
+        }
+    }
+    /// A usage behind `may`; without a permission handler, operators of its level.
+    pub fn node(usage: &str, may: May) -> Self {
+        Self {
+            command: Command::op(usage, smp_perm::LEVEL),
+            may: Some(may),
+        }
+    }
+}
+
+fn usages() -> &'static [Usage] {
+    static USAGES: OnceLock<Vec<Usage>> = OnceLock::new();
     USAGES.get_or_init(|| {
-        let mut commands = Vec::new();
-        crate::glue::commands(&mut commands);
-        crate::invsee_glue::commands(&mut commands);
-        crate::ping_glue::commands(&mut commands);
-        commands
+        let mut usages = Vec::new();
+        crate::glue::commands(&mut usages);
+        crate::ping_glue::commands(&mut usages);
+        usages
     })
 }
 
+/// The usages every player may run (`register_commands`).
 pub fn registered(commands: &mut Vec<Command>) {
-    commands.extend_from_slice(usages());
+    let open = usages().iter().filter(|u| u.may.is_none());
+    commands.extend(open.map(|u| u.command.clone()));
+}
+
+/// The usages a node decides (`register_node_commands`).
+pub fn registered_nodes(commands: &mut Vec<NodeCommand>) {
+    commands.extend(usages().iter().filter_map(|u| {
+        let node = perm_glue::node(u.may?);
+        Some(u.command.clone().with_node(&node))
+    }));
 }
 
 /// The matching usage with the most leading literals controls permission.
 /// When the input fits no usage, an accessible root still lets SMP report
-/// its own usage error.
-pub fn player_can_dispatch(line: &str, permission: u8) -> bool {
+/// its own usage error. `holds` is asked about a node only where it decides:
+/// the engine asks its own gate after this hook, so a node is checked here.
+pub fn player_can_dispatch(line: &str, permission: u8, holds: &mut dyn FnMut(May) -> bool) -> bool {
     let words: Vec<_> = line.split(' ').collect();
     let Some(root) = words.first() else {
         return false;
     };
-    let mut allowed_root = false;
-    let mut best = None;
-    for command in usages() {
-        let usage: Vec<_> = command.usage.split_whitespace().collect();
-        if usage.first() != Some(root) {
-            continue;
-        }
-        allowed_root |= command.level <= permission;
+    let of_root = usages()
+        .iter()
+        .filter(|u| u.command.usage.split_whitespace().next() == Some(root));
+    let mut best: Option<(usize, &Usage)> = None;
+    for u in of_root.clone() {
+        let usage: Vec<_> = u.command.usage.split_whitespace().collect();
         let literals = usage
             .iter()
             .take_while(|w| !w.starts_with(['<', '[']))
@@ -48,29 +81,84 @@ pub fn player_can_dispatch(line: &str, permission: u8) -> bool {
             && usage.get(..literals) == words.get(..literals)
             && best.is_none_or(|(count, _)| literals > count)
         {
-            best = Some((literals, command.level));
+            best = Some((literals, u));
         }
     }
-    best.map_or(allowed_root, |(_, level)| level <= permission)
+    let mut allows = |u: &Usage| match u.may {
+        Some(may) => holds(may),
+        None => u.command.level <= permission,
+    };
+    match best {
+        Some((_, u)) => allows(u),
+        None => of_root.into_iter().any(allows),
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::player_can_dispatch;
+    use crate::smp_perm::{Grants, May};
+
+    fn with(line: &str, grants: Grants) -> bool {
+        player_can_dispatch(line, 0, &mut |may| grants.has(may))
+    }
 
     #[test]
-    fn legacy_player_commands_keep_smp_parsing_and_subcommand_permissions() {
-        assert!(player_can_dispatch("pay Alex 2147483648", 0));
-        assert!(player_can_dispatch("pay Alex", 0));
-        assert!(player_can_dispatch("eco stats", 0));
-        assert!(!player_can_dispatch(
-            "eco give Alex 2147483648 event prize",
-            0
-        ));
-        assert!(player_can_dispatch(
-            "eco give Alex 2147483648 event prize",
-            3
-        ));
-        assert!(!player_can_dispatch("say hello", 4));
+    fn player_commands_keep_smp_parsing_and_each_subcommand_asks_its_node() {
+        assert!(with("pay Alex 2147483648", Grants::NONE));
+        assert!(with("pay Alex", Grants::NONE));
+        assert!(with("eco stats", Grants::NONE));
+        assert!(!with("say hello", Grants::at_level(4)));
+        // A level alone opens no gated usage: the node's answer does.
+        let give = "eco give Alex 2147483648 event prize";
+        assert!(!player_can_dispatch(give, 4, &mut |_| false));
+        assert!(with(give, Grants::NONE.with(May::Eco)));
+
+        let warps = Grants::NONE.with(May::WarpManage);
+        assert!(with("setwarp base", warps) && with("delwarp base", warps));
+        assert!(!with("setspawn", warps));
+        assert!(with("setspawn", Grants::NONE.with(May::SetSpawn)));
+        // `/nick <name>` is everyone's, `/nick <player> <nick>` a node's.
+        assert!(with("nick Sunny", Grants::NONE));
+        assert!(!with("nick Steve Sunny", Grants::NONE));
+        assert!(with("nick Steve Sunny", Grants::NONE.with(May::NickOthers)));
+        let homes = Grants::NONE.with(May::AdminHomes);
+        assert!(with("smpadmin homes Steve", homes));
+        assert!(!with("smpadmin claims Steve", homes));
+        assert!(!with("ledger", homes) && !with("smp off", homes));
+        assert!(with("smp off", Grants::NONE.with(May::Switch)));
+    }
+
+    #[test]
+    fn what_staff_tools_took_is_not_the_smps() {
+        for line in [
+            "vanish",
+            "vanish list",
+            "invsee Alex",
+            "endersee Alex",
+            "report Alex grief",
+            "reports",
+        ] {
+            assert!(!with(line, Grants::at_level(4)), "{line}");
+        }
+        let mut roots = Vec::new();
+        super::registered(&mut roots);
+        let mut nodes = Vec::new();
+        super::registered_nodes(&mut nodes);
+        let usages: Vec<&str> = roots
+            .iter()
+            .chain(nodes.iter().map(|n| &n.command))
+            .map(|c| c.usage.as_str())
+            .collect();
+        for gone in [
+            "vanish",
+            "invsee",
+            "endersee",
+            "report ",
+            "reports",
+            "smpadmin lastpos",
+        ] {
+            assert!(!usages.iter().any(|u| u.starts_with(gone)), "{gone}");
+        }
     }
 }

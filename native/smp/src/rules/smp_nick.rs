@@ -1,27 +1,28 @@
 // Nicknames: `/nick <name>` shows another name for you in chat and the Tab
 // list, always as `~name` so it never passes for a real name (hovering it
-// gives your real one); `/nick off` your name again; operators of level 3
-// `/nick <player> <name|off>`; anyone `/realname <nick>`. With `ops_only`
-// (the default since SMP 0.22) only operators of level 3 pick nicknames,
-// for themselves or for a player; a player may still take off the one an
-// operator gave them, and the nicknames players picked themselves are taken
-// off when the server starts. A nickname is 3 to
+// gives your real one); `/nick off` your name again; holders of
+// `smp.nick.others` `/nick <player> <name|off>`; anyone `/realname <nick>`.
+// With `ops_only` (the default since SMP 0.22) only holders of
+// `smp.nick.bypass` pick their own; a player may still take off the one they
+// were given, and the nicknames players picked themselves are taken off when
+// the server starts. A nickname is 3 to
 // 16 letters, digits or `_`, and once read without case, `_`, digits and
 // look-alikes (0 as o, 1 and i as l...) it may not be or contain a name the
 // server knows (anyone who played here, an operator, the Team in
 // `protected`, another player's nickname) nor a word kept for the server
-// (`reserved`: server, admin, notch...); it must pass the server's chat
-// filter; one change every 10 minutes, and only after `min_playtime_minutes`
-// of play. Nicknames that break these rules are taken off when the server
+// (`reserved`: server, admin, notch...) or by the owner
+// (`blocked_words`, empty unless listed); one change every 10 minutes, and
+// only after `min_playtime_minutes` of play. Nicknames that break these rules are taken off when the server
 // starts. `/pay`, `/tpa`, `/trade`... take a nickname as well as a name. The
 // real name stays everywhere else (the log, the anticheat, the Discord
 // bridge). Kept in `nicks.json`. A change is decided
 // here and made by the glue at the next second, outside the player's
-// command, where the chat filter and the Tab list are in reach. No game
+// command, where the Tab list is in reach. No game
 // types. Added to the game as `game::smp_nick`; also a module of this crate,
 // for its tests.
 
 use super::smp_economy::{Out, Player};
+use super::smp_perm::May;
 use super::smp_store::{parse_uuid, read_json, save_json, uuid_string};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};
@@ -33,7 +34,7 @@ pub const COMMANDS: [&str; 2] = ["nick", "realname"];
 #[serde(default)]
 pub struct Config {
     pub enabled: bool,
-    /// Only operators of level 3 set nicknames (their own, or a player's).
+    /// Only holders of `smp.nick.bypass` pick their own nickname.
     pub ops_only: bool,
     /// Between two changes of one's own nickname.
     pub cooldown_seconds: i64,
@@ -45,6 +46,9 @@ pub struct Config {
     /// Words no nickname may look like (contain, from 4 letters on; be, or
     /// have as a `_` part, when shorter).
     pub reserved: Vec<String>,
+    /// Words the owner wants no nickname to read as (insults, slurs),
+    /// matched as `reserved`'s are. Empty: no list.
+    pub blocked_words: Vec<String>,
 }
 
 impl Default for Config {
@@ -86,6 +90,7 @@ impl Default for Config {
                 "microsoft",
                 "herobrine",
             ]),
+            blocked_words: Vec::new(),
         }
     }
 }
@@ -127,9 +132,6 @@ pub struct Nick {
     pub given: bool,
 }
 
-/// The level that sets nicknames with `ops_only`, and others' at any time.
-pub const OP_LEVEL: u8 = 3;
-
 /// `nicks.json`, by UUID.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -157,8 +159,6 @@ pub trait Names {
     fn find(&self, name: &str) -> Option<(u128, String)>;
     /// A player's real name.
     fn name_of(&self, uuid: u128) -> Option<String>;
-    /// A player's operator level (`ops.json`; 0 when not an operator).
-    fn level(&self, uuid: u128) -> u8;
 }
 
 pub struct Nicks {
@@ -239,6 +239,12 @@ impl Nicks {
                 ));
             }
         }
+        for word in &self.config.blocked_words {
+            let w = skeleton(word);
+            if !w.is_empty() && (looks_like(&s, &w) || parts.contains(&w)) {
+                return Some(format!("{nick} isn't allowed here."));
+            }
+        }
         // One's own name as a nickname hides nothing.
         if nick.eq_ignore_ascii_case(real) {
             return None;
@@ -267,8 +273,13 @@ impl Nicks {
 
     /// Takes off the nicknames that break today's rules (from an older
     /// version): each one's UUID, nickname and reason, for the log. With
-    /// `ops_only`, those a player who isn't an operator picked themselves.
-    pub fn purge(&mut self, names: &dyn Names) -> Vec<(u128, String, String)> {
+    /// `ops_only`, those a player without `smp.nick.bypass` (`bypasses`)
+    /// picked themselves.
+    pub fn purge(
+        &mut self,
+        names: &dyn Names,
+        bypasses: &dyn Fn(u128) -> bool,
+    ) -> Vec<(u128, String, String)> {
         let mut gone = Vec::new();
         for (uuid, nick) in self.all() {
             let real = names.name_of(uuid).unwrap_or_default();
@@ -277,7 +288,7 @@ impl Nicks {
                 .nicks
                 .get(&uuid_string(uuid))
                 .is_some_and(|n| n.given);
-            let not_op = (self.config.ops_only && names.level(uuid) < OP_LEVEL && !given)
+            let not_op = (self.config.ops_only && !given && !bypasses(uuid))
                 .then(|| "nicknames are for operators only".to_owned());
             if let Some(why) = not_op.or_else(|| self.refused(uuid, &real, &nick, names)) {
                 if let Some(n) = self.file.nicks.get_mut(&uuid_string(uuid)) {
@@ -344,7 +355,7 @@ impl Nicks {
         }
         Some(match (name, args) {
             ("nick", []) => {
-                let picks = !self.config.ops_only || me.level >= OP_LEVEL;
+                let picks = !self.config.ops_only || me.may.has(May::NickBypass);
                 vec![Out::Reply(match (self.nick_of(me.uuid), picks) {
                     (Some(n), true) => {
                         format!(
@@ -356,7 +367,9 @@ impl Nicks {
                         "/nick <name> picks a nickname (shown as ~name); /nick off takes it off."
                             .into()
                     }
-                    (None, false) => "Only operators set nicknames on this server.".into(),
+                    (None, false) => {
+                        "Setting a nickname on this server needs smp.nick.bypass.".into()
+                    }
                 })]
             }
             ("realname", [nick]) => match self
@@ -372,16 +385,16 @@ impl Nicks {
             ("realname", _) => vec![Out::Error("Usage: /realname <nickname>".into())],
             ("nick", [new])
                 if self.config.ops_only
-                    && me.level < OP_LEVEL
+                    && !me.may.has(May::NickBypass)
                     && !new.eq_ignore_ascii_case("off") =>
             {
                 vec![Out::Error(
-                    "Only operators set nicknames on this server.".into(),
+                    "Setting a nickname on this server needs smp.nick.bypass.".into(),
                 )]
             }
             ("nick", [new]) => {
                 let need = self.config.min_playtime_minutes;
-                if me.level < OP_LEVEL
+                if !me.may.has(May::NickBypass)
                     && played_seconds < need * 60
                     && !new.eq_ignore_ascii_case("off")
                 {
@@ -393,14 +406,14 @@ impl Nicks {
                     self.ask(me, me.uuid, &me.name, new, names, now, true)
                 }
             }
-            ("nick", [who, new]) if me.level >= OP_LEVEL => match names.find(who) {
+            ("nick", [who, new]) if me.may.has(May::NickOthers) => match names.find(who) {
                 Some((uuid, real)) => self.ask(me, uuid, &real, new, names, now, false),
                 None => vec![Out::Error(format!(
                     "No player named {who} has played here."
                 ))],
             },
             ("nick", [_, _]) => vec![Out::Error(
-                "Only operators of level 3 may set another player's nickname.".into(),
+                "Setting another player's nickname needs smp.nick.others.".into(),
             )],
             _ => vec![Out::Error("Usage: /nick <name>, /nick off".into())],
         })
@@ -423,7 +436,7 @@ impl Nicks {
         let off = new.eq_ignore_ascii_case("off") || new == real;
         if own && let Some(n) = self.file.nicks.get(&uuid_string(uuid)) {
             let wait = n.changed + self.config.cooldown_seconds * 1000 - now;
-            if wait > 0 && me.level < OP_LEVEL {
+            if wait > 0 && !me.may.has(May::NickBypass) {
                 return vec![Out::Error(format!(
                     "You changed your nickname recently: wait {} more minute(s).",
                     (wait + 59_999) / 60_000
@@ -454,8 +467,7 @@ impl Nicks {
         Vec::new()
     }
 
-    /// A pending change the chat filter let through: kept. Lines for the
-    /// one who asked and the player.
+    /// A pending change: kept. Lines for the one who asked and the player.
     pub fn apply(&mut self, change: &Change, real: &str, now: i64) -> Vec<Out> {
         let key = uuid_string(change.uuid);
         let entry = self.file.nicks.entry(key.clone()).or_default();
@@ -483,6 +495,7 @@ impl Nicks {
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
     use std::fs;
 
@@ -511,12 +524,9 @@ mod tests {
                 .find(|(u, _)| *u == uuid)
                 .map(|(_, n)| (*n).to_owned())
         }
-        fn level(&self, uuid: u128) -> u8 {
-            if uuid == OP { 4 } else { 0 }
-        }
     }
 
-    /// An operator in `ops.json` (for `Known::level`).
+    /// An operator.
     const OP: u128 = 9;
 
     /// Nicknames for everyone (the rules before `ops_only`).
@@ -541,7 +551,7 @@ mod tests {
         Player {
             uuid,
             name: name.into(),
-            level,
+            may: Grants::at_level(level),
         }
     }
 
@@ -816,7 +826,7 @@ mod tests {
                 },
             );
         }
-        let gone = n.purge(&known());
+        let gone = n.purge(&known(), &|_| false);
         let nicks: Vec<&str> = gone.iter().map(|g| g.1.as_str()).collect();
         assert_eq!(nicks, ["Notch", "rdbt", "ERROR"]);
         assert!(gone[0].2.contains("kept for the server"));
@@ -912,7 +922,7 @@ mod tests {
             n.command(&player(STEVE, "Steve", 0), &k, HOUR, 0, "nick Alex Bobby")
                 .unwrap(),
             [Out::Error(
-                "Only operators of level 3 may set another player's nickname.".into()
+                "Setting another player's nickname needs smp.nick.others.".into()
             )]
         );
         assert_eq!(n.command(&op, &k, 0, 0, "nick Steve Rocky").unwrap(), []);
@@ -948,11 +958,11 @@ mod tests {
         assert_eq!(
             n.command(&alex, &k, 10 * HOUR, 0, "nick Sunny").unwrap(),
             [Out::Error(
-                "Only operators set nicknames on this server.".into()
+                "Setting a nickname on this server needs smp.nick.bypass.".into()
             )]
         );
         assert!(
-            matches!(&n.command(&alex, &k, 0, 0, "nick").unwrap()[0], Out::Reply(r) if r == "Only operators set nicknames on this server.")
+            matches!(&n.command(&alex, &k, 0, 0, "nick").unwrap()[0], Out::Reply(r) if r == "Setting a nickname on this server needs smp.nick.bypass.")
         );
         // An operator's own, and one an operator gives a player.
         assert_eq!(n.command(&op, &k, 0, 0, "nick Chief").unwrap(), []);
@@ -976,7 +986,7 @@ mod tests {
         );
         n.save().unwrap();
         let mut again = Nicks::open(&dir, Config::default()).unwrap();
-        let gone = again.purge(&k);
+        let gone = again.purge(&k, &|u| u == OP);
         assert_eq!(gone.len(), 1);
         assert_eq!((gone[0].0, gone[0].1.as_str()), (ALEX, "Sunny"));
         assert_eq!(gone[0].2, "nicknames are for operators only");
@@ -991,6 +1001,71 @@ mod tests {
                 .command(&steve, &k, 0, 10_000_000, "nick off")
                 .unwrap(),
             []
+        );
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn the_owners_blocked_words_are_refused_and_taken_off_on_load() {
+        // Nothing is listed until the owner lists it.
+        let (mut n, dir) = setup("blocked-off");
+        assert_eq!(try_nick(&mut n, "Dummkopf"), "");
+        fs::remove_dir_all(dir).ok();
+        let config = Config {
+            blocked_words: vec!["dummkopf".into(), "git".into(), "42".into()],
+            ..open_to_all()
+        };
+        let (mut n, dir) = setup_with("blocked", config);
+        for bad in ["Dummkopf", "xXdumm_k0pfXx", "git", "old_G1T"] {
+            assert_eq!(try_nick(&mut n, bad), format!("{bad} isn't allowed here."));
+        }
+        // A short word counts only alone or as a part; one with no letters never does.
+        for good in ["Digits", "Sunny_2"] {
+            assert_eq!(try_nick(&mut n, good), "", "{good}");
+        }
+        n.apply(
+            &Change {
+                uuid: ALEX,
+                nick: Some("Dummkopf".into()),
+                by: ALEX,
+                own: true,
+            },
+            "Alex",
+            0,
+        );
+        let gone = n.purge(&known(), &|_| false);
+        assert_eq!(
+            (gone[0].0, gone[0].2.as_str()),
+            (ALEX, "Dummkopf isn't allowed here.")
+        );
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn a_role_grants_setting_others_and_the_bypass_apart() {
+        let (mut n, dir) = setup_with("roles", Config::default());
+        let k = known();
+        let with = |may| Player {
+            may: Grants::NONE.with(may),
+            ..player(STEVE, "Steve", 0)
+        };
+        // `smp.nick.bypass`: their own under `ops_only` with no playtime, nobody else's.
+        let bypass = with(May::NickBypass);
+        assert_eq!(n.command(&bypass, &k, 0, 0, "nick Rocky").unwrap(), []);
+        assert_eq!(
+            n.command(&bypass, &k, 0, 0, "nick Alex Bobby").unwrap(),
+            [Out::Error(
+                "Setting another player's nickname needs smp.nick.others.".into()
+            )]
+        );
+        // `smp.nick.others`: another's, not their own.
+        let others = with(May::NickOthers);
+        assert_eq!(n.command(&others, &k, 0, 0, "nick Alex Bobby").unwrap(), []);
+        assert_eq!(
+            n.command(&others, &k, HOUR, 0, "nick Sunny").unwrap(),
+            [Out::Error(
+                "Setting a nickname on this server needs smp.nick.bypass.".into()
+            )]
         );
         fs::remove_dir_all(dir).ok();
     }

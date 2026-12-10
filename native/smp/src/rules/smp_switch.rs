@@ -1,4 +1,4 @@
-// The SMP's emergency switches: an operator of level 3 turns parts of the SMP
+// The SMP's emergency switches: a holder of `smp.switch` turns parts of the SMP
 // off (`/smp off [part] [reason]`) and on again (`/smp on [part]`) while the
 // server runs, kept in `switches.json` so a restart keeps them off. A part
 // that is off takes no command and no menu click, and its timed work (daily
@@ -8,13 +8,11 @@
 // game as `game::smp_switch`; also a module of this crate, for its tests.
 
 use super::smp_economy::{Out, Player};
+use super::smp_perm::May;
 use super::smp_store;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
-
-/// The operator level that turns parts off and on.
-pub const LEVEL: u8 = 3;
 
 pub const COMMANDS: [&str; 1] = ["smp"];
 
@@ -41,12 +39,10 @@ pub enum Part {
     Presence,
     /// Nicknames.
     Nicks,
-    /// `/invsee`, `/endersee`.
-    Invsee,
 }
 
 impl Part {
-    pub const ALL: [Part; 11] = [
+    pub const ALL: [Part; 10] = [
         Part::Economy,
         Part::Market,
         Part::Auction,
@@ -57,7 +53,6 @@ impl Part {
         Part::Board,
         Part::Presence,
         Part::Nicks,
-        Part::Invsee,
     ];
 
     pub fn name(self) -> &'static str {
@@ -72,7 +67,6 @@ impl Part {
             Part::Board => "board",
             Part::Presence => "presence",
             Part::Nicks => "nicks",
-            Part::Invsee => "invsee",
         }
     }
 
@@ -95,7 +89,6 @@ impl Part {
             "sidebar" => Part::Board,
             "afk" => Part::Presence,
             "nick" | "realname" => Part::Nicks,
-            "invsee" | "endersee" => Part::Invsee,
             "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "warp" | "warps"
             | "setwarp" | "delwarp" | "tpa" | "tpaccept" | "tpdeny" | "rules" | "back"
             | "playtime" | "rtp" | "wild" => Part::Places,
@@ -182,7 +175,7 @@ impl Switches {
             return None;
         }
         let none = Changed::default();
-        if me.level < LEVEL {
+        if !me.may.has(May::Switch) {
             return Some((
                 vec![Out::Error(
                     "Only operators turn the SMP's parts off and on.".into(),
@@ -302,7 +295,6 @@ pub fn refusal(part: Part) -> Out {
             Part::Board => "The sidebar",
             Part::Presence => "AFK",
             Part::Nicks => "Nicknames",
-            Part::Invsee => "Inventory viewing",
         }
     ))
 }
@@ -317,6 +309,7 @@ fn everything(turn_off: bool) -> Vec<Part> {
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
     use std::sync::atomic::{AtomicU32, Ordering};
 
@@ -329,7 +322,7 @@ mod tests {
         Player {
             uuid: 1,
             name: "luzW".into(),
-            level: 3,
+            may: Grants::at_level(3),
         }
     }
     fn texts(out: &[Out]) -> String {
@@ -354,7 +347,6 @@ mod tests {
             &super::super::smp_board::COMMANDS,
             &super::super::smp_presence::COMMANDS,
             &super::super::smp_nick::COMMANDS,
-            &super::super::smp_invsee::COMMANDS,
         ];
         for word in glue.into_iter().chain(parts.into_iter().flatten().copied()) {
             assert!(Part::of_command(word).is_some(), "{word}");
@@ -399,7 +391,7 @@ mod tests {
             "{}",
             texts(&out)
         );
-        assert!(s.on(Part::Claims) && !s.on(Part::Economy) && !s.on(Part::Invsee));
+        assert!(s.on(Part::Claims) && !s.on(Part::Economy) && !s.on(Part::Nicks));
         s.save().unwrap();
         let (s, _) = Switches::open(&d);
         assert!(!s.on(Part::Market) && !s.on(Part::Gambling) && s.on(Part::Claims));
@@ -444,7 +436,7 @@ mod tests {
         let player = Player {
             uuid: 2,
             name: "Steve".into(),
-            level: 2,
+            may: Grants::NONE,
         };
         let (out, changed) = s.command(&player, 0, "smp off").unwrap();
         assert_eq!(changed, Changed::default());

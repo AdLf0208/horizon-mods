@@ -6,6 +6,7 @@
 // answers. Added to the game as `game::smp_economy`; also a module of this
 // crate, for its tests.
 
+use super::smp_perm::{Grants, May};
 use super::smp_store::{Audit, read_json, save_json, uuid_string};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};
@@ -112,8 +113,8 @@ const RETIRED_PARTS: [&str; 4] = ["bank", "futures", "jobs", "tax"];
 pub struct Player {
     pub uuid: u128,
     pub name: String,
-    /// Operator level, 0 to 4.
-    pub level: u8,
+    /// The permission nodes they hold.
+    pub may: Grants,
 }
 
 /// What a command answers: its feedback, red when an error, and lines to
@@ -899,7 +900,7 @@ impl Economy {
     /// cheat's gains, destroyed): operators of level 3. A gift is told to
     /// everyone, with its reason.
     fn eco(&mut self, me: &Player, args: &[&str]) -> Vec<Out> {
-        if me.level < 3 {
+        if !me.may.has(May::Eco) {
             return vec![Out::Error("Only operators of level 3 may use /eco.".into())];
         }
         const USAGE: &str =
@@ -971,6 +972,7 @@ pub fn parse_amount(s: &str) -> Option<i64> {
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
     use std::fs;
 
@@ -981,7 +983,7 @@ mod tests {
         Player {
             uuid,
             name: name.into(),
-            level,
+            may: Grants::at_level(level),
         }
     }
 

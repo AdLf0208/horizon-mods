@@ -4,11 +4,12 @@
 // block), or hit its frames, armor stands and animals. Nothing flows, burns
 // or is pushed into it from land of someone else, and explosions spare it.
 // The chunks a player may hold grow with the time they played here.
-// Operators of level 3 pass everywhere and may `/unclaim` any chunk. Kept in
+// Holders of `smp.claims.override` pass everywhere and may `/unclaim` any chunk. Kept in
 // `claims.json`, written atomically. No game types. Added to the game as
 // `game::smp_claims`; also a module of this crate, for its tests.
 
 use super::smp_economy::{Out, Player};
+use super::smp_perm::May;
 use super::smp_places::Place;
 use super::smp_store;
 use serde::{Deserialize, Serialize};
@@ -28,6 +29,10 @@ pub struct Config {
     /// Blocks around 0 0, in every dimension, where no one may claim (free
     /// for all); 0 for none. Claims already there are dropped at start.
     pub free_radius: i64,
+    /// Blocks on each side of the x and z axes, in every dimension, where no
+    /// one may claim (highways): a chunk touching |x| <= this or |z| <= this
+    /// is free; 0 for none. Claims already there are dropped at start.
+    pub free_axis_width: i64,
 }
 
 impl Default for Config {
@@ -41,6 +46,7 @@ impl Default for Config {
                 .map(|&e| format!("minecraft:{e}"))
                 .collect(),
             free_radius: 0,
+            free_axis_width: 0,
         }
     }
 }
@@ -158,8 +164,8 @@ pub struct Claims {
 /// What sent a projectile, for `Claims::impact_allowed`.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Source {
-    /// A player (UUID, operator level).
-    Player(u128, u8),
+    /// A player (UUID, whether they hold `smp.claims.override`).
+    Player(u128, bool),
     /// A mob (a skeleton's arrow, a blaze's fireball).
     Mob,
     /// Nobody (a dispenser's arrow): the block it was launched from.
@@ -222,6 +228,15 @@ impl Claims {
         r > 0 && near(cx) && near(cz)
     }
 
+    /// Whether a chunk touches a free strip along the x or z axis (any
+    /// dimension): its blocks, not its index, so chunk -1 (x -16 to -1)
+    /// touches a strip of 1.
+    fn on_free_axis(&self, cx: i32, cz: i32) -> bool {
+        let w = self.config.free_axis_width;
+        let near = |c: i32| i64::from(c) * 16 <= w && i64::from(c) * 16 + 15 >= -w;
+        w > 0 && (near(cx) || near(cz))
+    }
+
     /// Drops the claims inside the free zone (a radius set after they were
     /// made): one line each, for the log.
     pub fn clear_free_zone(&mut self) -> Vec<String> {
@@ -230,7 +245,7 @@ impl Claims {
             .iter()
             .flat_map(|(d, c)| {
                 c.iter()
-                    .filter(|((x, z), _)| self.in_free_zone(*x, *z))
+                    .filter(|((x, z), _)| self.in_free_zone(*x, *z) || self.on_free_axis(*x, *z))
                     .map(|((x, z), u)| (d.clone(), *x, *z, *u))
             })
             .collect();
@@ -365,11 +380,20 @@ impl Claims {
             return true;
         }
         match source {
-            Source::Player(u, level) => level >= 3 || u == owner || self.trusts(owner, u),
+            Source::Player(u, overrides) => overrides || u == owner || self.trusts(owner, u),
             Source::Mob => entity.is_some(),
             Source::Launched(from) => self.spread_allowed(dimension, from, at),
             Source::Unknown => false,
         }
+    }
+
+    /// Whether the block at `pos` is another's land `uuid` isn't trusted
+    /// on: only then does `smp.claims.override` matter.
+    pub fn foreign(&self, uuid: u128, dimension: &str, pos: [i32; 3]) -> bool {
+        self.config.enabled
+            && self
+                .owner(dimension, pos[0], pos[2])
+                .is_some_and(|owner| owner != uuid && !self.trusts(owner, uuid))
     }
 
     /// Whether `who` may break or use the block at `pos`. When not, the line
@@ -383,7 +407,7 @@ impl Claims {
         name_of: &dyn Fn(u128) -> String,
         now: i64,
     ) -> Result<(), Option<String>> {
-        if !self.config.enabled || who.level >= 3 {
+        if !self.config.enabled || who.may.has(May::ClaimsOverride) {
             return Ok(());
         }
         let Some(owner) = self.owner(dimension, pos[0], pos[2]) else {
@@ -504,6 +528,10 @@ impl Claims {
                     "No claims within {} blocks of 0 0: that land is free for all.",
                     self.config.free_radius
                 ))],
+                None if self.on_free_axis(cx, cz) => vec![Out::Error(format!(
+                    "No claims within {} blocks of the x and z axes: the highways are free for all.",
+                    self.config.free_axis_width
+                ))],
                 None => {
                     let (held, limit) = (self.held(me.uuid), self.limit(played));
                     if held >= limit {
@@ -527,7 +555,7 @@ impl Claims {
                 None => format!("This chunk ({blocks}) is free: /claim it."),
             })],
             ("unclaim", []) => match self.chunk_owner(here, cx, cz) {
-                Some(u) if u == me.uuid || me.level >= 3 => {
+                Some(u) if u == me.uuid || me.may.has(May::ClaimsOverride) => {
                     if let Some(chunks) = self.owners.get_mut(here) {
                         chunks.remove(&(cx, cz));
                     }
@@ -636,6 +664,7 @@ pub const COMMANDS: [&str; 5] = ["claim", "unclaim", "claims", "trust", "untrust
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
     use std::sync::atomic::{AtomicU32, Ordering};
 
@@ -659,7 +688,7 @@ mod tests {
         Player {
             uuid,
             name: if uuid == A { "Alex" } else { "Steve" }.into(),
-            level,
+            may: Grants::at_level(level),
         }
     }
     fn find(n: &str) -> Option<(u128, String)> {
@@ -744,6 +773,59 @@ mod tests {
     }
 
     #[test]
+    fn no_claims_on_the_axis_strips_and_old_ones_are_dropped() {
+        let d = dir();
+        let mut c = Claims::open(&d, Config::default()).unwrap();
+        let alex = player(A, 0);
+        let claim = |c: &mut Claims, x: f64, z: f64| {
+            c.command(&alex, &at(x, z), 1_000_000, &find, &name_of, "claim")
+                .unwrap()
+        };
+        // Made before the strips: chunk 2 300 (x 32 to 47) and chunk 300 -4 (z -64 to -49).
+        claim(&mut c, 40.0, 4808.0);
+        claim(&mut c, 4808.0, -56.0);
+        c.save().unwrap();
+        let config = Config {
+            free_axis_width: 40,
+            ..Config::default()
+        };
+        let mut c = Claims::open(&d, config).unwrap();
+        assert_eq!(c.clear_free_zone().len(), 1, "only the one touching x 32..47");
+        let ow = "minecraft:overworld";
+        assert_eq!(c.owner(ow, 40, 4808), None);
+        assert_eq!(c.owner(ow, 4808, -56), Some(A));
+        let refused = |out: Vec<Out>| matches!(&out[0], Out::Error(e) if e.contains("highways"));
+        // w = 40, not a multiple of 16: chunks 0..2 (x 0 to 47) and -3..-1 (x -48 to -1) touch it,
+        // also by their edge row alone (chunk 2's x 40, chunk -3's x -40).
+        for (x, z) in [
+            (47.0, 5000.0),
+            (-48.0, 5000.0),
+            (5000.0, 40.0),
+            (5000.0, -40.5),
+            (-3000.0, -47.0),
+        ] {
+            assert!(refused(claim(&mut c, x, z)), "{x} {z}");
+        }
+        // Just outside on each side: chunk 3 (x 48 to 63) and chunk -4 (x -64 to -49).
+        for (x, z) in [(48.0, 5000.0), (-49.0, 5000.0), (5000.0, 48.0), (5000.0, -49.0)] {
+            assert!(!refused(claim(&mut c, x, z)), "{x} {z}");
+        }
+        // Every dimension.
+        let nether = Place {
+            dimension: "minecraft:the_nether".into(),
+            ..at(8.0, 900.0)
+        };
+        let out = c
+            .command(&alex, &nether, 1_000_000, &find, &name_of, "claim")
+            .unwrap();
+        assert!(refused(out));
+        // 0 is off: the axis row itself may be claimed.
+        let mut off = Claims::open(&dir(), Config::default()).unwrap();
+        assert!(!refused(claim(&mut off, 0.0, 0.0)));
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
     fn shots_lava_and_blasts_from_outside_spare_a_claim() {
         let d = dir();
         let mut c = Claims::open(&d, Config::default()).unwrap();
@@ -754,14 +836,14 @@ mod tests {
         let (cow, zombie) = (Some("minecraft:cow"), Some("minecraft:zombie"));
         // Steve's arrow: not on Alex's blocks or cows, yes on a zombie there
         // and on anything outside; Alex's own and an operator's pass.
-        let steve = Source::Player(B, 0);
+        let steve = Source::Player(B, false);
         assert!(!c.impact_allowed(ow, [5, 64, 5], None, steve));
         assert!(!c.impact_allowed(ow, [5, 64, 5], cow, steve));
         assert!(!c.impact_allowed(ow, [5, 64, 5], Some(""), steve));
         assert!(c.impact_allowed(ow, [5, 64, 5], zombie, steve));
         assert!(c.impact_allowed(ow, [16, 64, 5], cow, steve));
-        assert!(c.impact_allowed(ow, [5, 64, 5], cow, Source::Player(A, 0)));
-        assert!(c.impact_allowed(ow, [5, 64, 5], None, Source::Player(B, 3)));
+        assert!(c.impact_allowed(ow, [5, 64, 5], cow, Source::Player(A, false)));
+        assert!(c.impact_allowed(ow, [5, 64, 5], None, Source::Player(B, true)));
         // A skeleton's arrow hurts the cow but sticks in no block; a
         // dispenser shoots in from its own land only.
         assert!(c.impact_allowed(ow, [5, 64, 5], cow, Source::Mob));
@@ -793,7 +875,7 @@ mod tests {
         // A snowball on a crystal in the claim sets it off for members only.
         let crystal = Some("minecraft:end_crystal");
         assert!(!c.impact_allowed(ow, [5, 64, 5], crystal, steve));
-        assert!(c.impact_allowed(ow, [5, 64, 5], crystal, Source::Player(A, 0)));
+        assert!(c.impact_allowed(ow, [5, 64, 5], crystal, Source::Player(A, false)));
         // Lava lights claimed blocks only 4 or more blocks from the border.
         assert!(!c.lava_may_ignite(ow, [13, 64, 8]));
         assert!(!c.lava_may_ignite(ow, [8, 64, 2]));

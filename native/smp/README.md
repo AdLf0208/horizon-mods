@@ -18,14 +18,14 @@ header and footer).
 | `/balance [player]`, `/bal` | your balance, or another player's |
 | `/pay <player> <amount>` | gives money to a player who has an account (anyone who has played since the mod was on) |
 | `/baltop [page]` | the richest players, 10 a page |
-| `/eco give <player> <amount> <reason>`, `/money give ...` | operators of level 3: makes money for a player (an event prize, a bug refund); everyone reads it with the reason, and the audit log keeps it |
-| `/eco take <player> <amount> [reason]`, `/money take ...` | operators of level 3: takes a cheat's gains out of the game, logged with the reason |
+| `/eco give <player> <amount> <reason>`, `/money give ...` | `smp.eco`: makes money for a player (an event prize, a bug refund); everyone reads it with the reason, and the audit log keeps it |
+| `/eco take <player> <amount> [reason]`, `/money take ...` | `smp.eco`: takes a cheat's gains out of the game, logged with the reason |
 | `/eco stats` | the money supply and where it sits, what the server made and destroyed today, how evenly money is spread |
 | `/ah` | the auction house: a chest menu of listings by category, cheapest a unit first; click one to buy it or bid; your listings (click to take one back) and your mail |
 | `/ah sell <price> [count]` | lists the stack in your hand (or part of it), whole (enchantments, name, contents...), at a fixed price, for `listing_hours` (48); listing is free |
 | `/ah auction <start> [hours]` | auctions the stack in your hand from a starting bid, for 1 to 24 hours (12) |
 | `/ah bid <listing> <amount>`, `/ah buy <listing>` | bids (the money is held until someone bids more or it ends), buys a fixed-price listing |
-| `/ah cancel <listing>`, `/ah claim`, `/ah search <words>`, `/ah mine`, `/ah mail` | takes back a listing nobody bid on; gives you your mail; the menu on a search, your listings, your mail |
+| `/ah cancel <listing>`, `/ah claim`, `/ah search <words>`, `/ah mine`, `/ah mail` | takes back a listing nobody bid on (`smp.admin.auction`: anyone's); gives you your mail; the menu on a search, your listings, your mail |
 | `/shop` | the market as a chest menu: categories, a click buys one, a shift-click 64, a click on a stack of yours sells it, "Sell all" |
 | `/market [item]` | the moving market as a chest menu: categories, each item's price, its move over 1 h and 24 h and its volume; an item's page buys or sells 1, 16 or 64, sells all you carry, and gives its price chart as a map |
 | `/worth [item]` | an item's price, the same to buy and to sell (the one in your hand without a name) |
@@ -40,32 +40,28 @@ header and footer).
 | `/casino`, `/casino roulette\|slots\|crash\|blackjack` | the casino's lobby menu, or a game's table (needs `gambling.enabled` and `casino.enabled`) |
 | `/casino help`, `/casino top`, `/casino stats` | every game's odds and house edge and the limits; today's biggest wins; what you bet, won and may still lose today |
 | `/coinflip accept <player>`, `/coinflip cancel`, `/coinflip list` | takes an offer (a fair coin decides, the winner gets both stakes), withdraws yours, lists those waiting that you may see: yours, those open to anyone and those named for you |
-| `/spawn` | to a safe spot within `places.spawn_radius` of the server's spawn; `/setspawn` (operators of level 3) sets it where you stand |
+| `/spawn` | to a safe spot within `places.spawn_radius` of the server's spawn; `/setspawn` (`smp.setspawn`) sets it where you stand |
 | `/home [name]`, `/sethome [name]`, `/delhome [name]`, `/homes` | your homes (`home` when unnamed): go, set or move one where you stand, delete, list |
-| `/warp <name>`, `/warps` | to a warp, the list; `/setwarp <name>`, `/delwarp <name>` for operators of level 3 |
+| `/warp <name>`, `/warps` | to a warp, the list; `/setwarp <name>`, `/delwarp <name>` for `smp.warp.manage` |
 | `/tpa <player>`, `/tpaccept [player]`, `/tpdeny [player]` | asks to go to a player (60 s to answer); answers a request |
 | `/rtp`, `/wild` | to a random safe spot 500 to 10,000 blocks from the spawn, in the Overworld only; once every 10 seconds |
 | `/rules` | the server's rules |
 | `/back` | back to where you died, or where your last teleport took you from (warmup and cooldown as any teleport) |
 | `/afk` | marks you away from the keyboard until you move, turn or run a command |
 | `/playtime [player]` | how long you (or a player who is on) have played here |
-| `/claim`, `/claim info`, `/unclaim` | claims the chunk you stand in (all its height), says whose it is, frees it (operators of level 3: anyone's) |
+| `/claim`, `/claim info`, `/unclaim` | claims the chunk you stand in (all its height), says whose it is, frees it (`smp.claims.override`: anyone's) |
 | `/claim show` | draws the border of the chunk you stand in for 10 s, for you only: green yours or a trusting owner's, red someone else's, white free |
 | `/claims` | your chunks, how many you may hold, and who you trust |
 | `/claims map` | the claimed chunks around you in the chat, 11 by 11 chunks with north up: `O` where you stand, `#` yours, `+` an owner who trusts you, `X` someone else's, `-` free |
 | `/pingsound`, `/pingsound on`, `/pingsound off` | whether you hear a ding when someone names you in chat or `/msg`s you; turns it on or off |
 | `/trust <player>`, `/untrust <player>` | lets a player (or no longer) build and use things on all your land |
-| `/nick <name>`, `/nick off`, `/nick` | operators of level 3 (with `ops_only`, the default): another name for you in chat and the Tab list, shown as `~name` (hovering it gives your real one); `/nick off` (anyone with a nickname) takes it off; `/nick` alone says how |
-| `/nick <player> <name\|off>` | operators of level 3: sets or takes off a player's nickname |
+| `/nick <name>`, `/nick off`, `/nick` | holders of `smp.nick.bypass` (with `ops_only`, the default): another name for you in chat and the Tab list, shown as `~name` (hovering it gives your real one); `/nick off` (anyone with a nickname) takes it off; `/nick` alone says how |
+| `/nick <player> <name\|off>` | `smp.nick.others`: sets or takes off a player's nickname |
 | `/realname <nick>` | who goes by that nickname |
-| `/vanish`, `/vanish list` | operators of level 3: hides you from the other players, or shows you again; who is vanished |
-| `/invsee <player>`, `/endersee <player>` | operators of level 3: the player's inventory (main, hotbar, armour, off hand) or ender chest in a chest menu, on or off the server; click one of theirs to take it, one of yours to give it; every move in `audit.log`, a summary in `staff.log` |
 | `/sidebar off`, `/sidebar on`, `/sidebar` | hides the scoreboard sidebar for you (remembered), shows it again |
-| `/smp status`, `/smp off [part\|all] [reason]`, `/smp on [part\|all]` | operators of level 3: the emergency switches (below) |
-| `/report <player> <reason>` | anyone: tells the staff about a player (a reason is needed; one report every `reports.cooldown_seconds`, 120). Operators of level 3 on read it at once; one who joins later is told how many came in the last 24 hours. Kept in `reports.log` and the server's log |
-| `/reports [page]` | operators of level 3: the reports, newest first (the last 100 kept in memory, read back from `reports.log` at the start) |
-| `/ledger [page]`, `/ledger <player> [page]`, `/ledger minted` | operators of level 3: the coin ledger (`audit.log`): the newest coin movements (who to whom, how much, why, when), one player's, or the coins the server made and destroyed in each of the last 6 hours and what made most of them. Reads the end of the file (1 MB) only when asked |
-| `/smpadmin claims <player>`, `/smpadmin homes <player>`, `/smpadmin lastpos <player>` | operators of level 3: any player's claims (each area of touching chunks: dimension, corners, chunks and size; who they trust), homes, or where they last left the game (kept in `last_positions.json` when each player leaves) and where they stand if on. The player may be offline: found by the server's names (accounts, `usercache.json`) or the name they left with. A click on a home or a position teleports there; on a claim, puts the teleport (at your height) in the chat box. Others get vanilla's unknown command |
+| `/smp status`, `/smp off [part\|all] [reason]`, `/smp on [part\|all]` | `smp.switch`: the emergency switches (below) |
+| `/ledger [page]`, `/ledger <player> [page]`, `/ledger minted` | `smp.ledger`: the coin ledger (`audit.log`): the newest coin movements (who to whom, how much, why, when), one player's, or the coins the server made and destroyed in each of the last 6 hours and what made most of them. Reads the end of the file (1 MB) only when asked |
+| `/smpadmin claims <player>`, `/smpadmin homes <player>` | `smp.admin.claims`, `smp.admin.homes`: any player's claims (each area of touching chunks: dimension, corners, chunks and size; who they trust), or homes. The player may be offline: found by the server's names (accounts, `usercache.json`) or the name they left with. A click on a home teleports there; on a claim, puts the teleport (at your height) in the chat box. Others get vanilla's unknown command |
 
 The market trades only plain items (not worn, named or enchanted), and only with players in survival or adventure
 mode. Items move first, then money, both logged; a sale the log refuses gives the items back, and a purchase checks the
@@ -108,41 +104,23 @@ A `config.json` still holding the 18 prices of versions 0.1 to 0.11, never edite
 0.12.0; edited prices are kept. Only items that stack to 64 belong in the market: a shift-click buys 64, and what
 doesn't fit falls at the player's feet for them.
 
-**/invsee and /endersee.** For operators of level 3 (luzW, bunchy7s...). The menu shows the main inventory in its
-first three rows, the hotbar in the fourth, then the armour (head to feet) and the off hand; the ender chest fills
-three rows. A click on one of the player's stacks moves it whole into the operator's inventory; a click on one of the
-operator's own moves it into the player's (main inventory or ender chest, where it fits whole). A stack moves only if
-it is still exactly what the menu showed: the game checks it and moves it, or nothing (no copy, no loss). A player who
-isn't on is read from and written to their saved file; while they log in or are dead nothing moves and the menu says
-why. The menu is read again once a second while open; nothing runs when none is open. Each move is in `audit.log`
-before it is made (`invsee_take`, `invsee_put`: operator, player, inventory, item, count; a refused one again with
-its reason); closing the menu writes one line to the server log (`[smp] staff: ...`), `staff.log`, and the chat of
-the other operators on. Needs horizon#6106 (`native_inventory`, `native_move_stack`).
-
-**Vanish.** `/vanish` takes an operator of level 3 out of the Tab list and the world of every player below level 3,
-whatever the game mode (survival and creative too), and those players don't read them joining or leaving; operators of
-level 3 or more still see them, and are told who vanished. A vanished operator reads a line above the hotbar the
-whole time (*Vanished: only operators see you*), isn't counted online (the sidebar, the Tab list's footer), doesn't hold the night up, isn't
-announced as AFK or on a first join, and can't be reached by name by those who don't see them (`/tpa`, `/trade`,
-`/coinflip`, `/playtime`). It lasts over a relog and a restart (`vanish.json`) until `/vanish` again. Needs
-horizon#7003 (`native_hide_player`).
-
-**Nicknames.** With `ops_only` (the default since 0.22) only operators of level 3 set nicknames: their own, or a
-player's with `/nick <player> <name>`; a player may take off the one given to them (`/nick off`). At each start, a
-nickname a player who isn't an operator picked themselves is taken off and logged (`for operators only`). 3 to 16 letters, digits or `_`, shown with a `~` in front (`~Rocky`) so a nickname never passes for
+**Nicknames.** With `ops_only` (the default since 0.22) only holders of `smp.nick.bypass` set their own nickname; `smp.nick.others` sets a
+player's with `/nick <player> <name>`; a player may take off the one given to them (`/nick off`). At the first tick of a world, a
+nickname a player without `smp.nick.bypass` picked themselves is taken off and logged (`for operators only`). 3 to 16 letters, digits or `_`, shown with a `~` in front (`~Rocky`) so a nickname never passes for
 a real name. Names are compared case-insensitively with `_` dropped and look-alikes folded (`0`→o, `1`/`i`→l, `3`→e,
 `4`→a, `5`→s, `7`→t, `8`→b, `9`→g). Refused: a nickname equal to, or containing (from 4 letters), the name of anyone
 who has played here (the economy's accounts and `usercache.json`), an operator (`ops.json`), the Team (`protected`)
 or another player's nickname; one that reads as a reserved word (`reserved`: server, console, admin, mod, owner,
-staff, op, horizon, kira, notch, mojang, herobrine...); one the server's chat filter refuses. A player needs
-`min_playtime_minutes` of play before their first nickname (operators don't). At each start, nicknames that break
+staff, op, horizon, kira, notch, mojang, herobrine...), or as a word the owner lists in `blocked_words` (empty by default: no list,
+matched like `reserved`). The SMP checks nicknames itself: the server's chat filter doesn't. A player needs
+`min_playtime_minutes` of play before their first nickname (holders of `smp.nick.bypass` don't). At each start, nicknames that break
 these rules are taken off, each logged (`[smp] nickname X of <uuid> taken off: why`). The change is made at the next
 second. The nickname shows in chat (messages, `/me`, `/msg`) and the Tab list, and hovering it gives the real name;
 the real name stays everywhere else: the server's log, the anticheat, selectors, the Discord bridge. `/pay`, `/tpa`,
 `/trade`, `/playtime`, `/tpaccept`, `/tpdeny` and `/eco` take a nickname (with or without `~`) wherever they take a
 player's name. The player's profile (name, UUID) never changes.
 `config.json`'s `nicks`: `enabled`, `ops_only` (true), `cooldown_seconds` (600), `min_playtime_minutes` (60), `protected` (the Team's
-names), `reserved` (the words above).
+names), `reserved` and `blocked_words` (the words above).
 
 **Moving prices** (`market.dynamic`, on by default since 0.26). Each item has one price: its base price (`items`)
 times a factor that supply and demand move as each trade happens. Every item bought raises the log of the factor by
@@ -258,12 +236,14 @@ stopped first; a chunk an operator forced already is used and left forced. `/bac
 
 **Random start.** A player who joins for the first time, with no spawn point (bed, respawn anchor or command), is sent to a random spot as `/rtp` finds one, at once: no warmup, no cooldown, and moving doesn't call it off. They are placed at the world spawn first and move when the land has loaded. Every death after that sends a player without a spawn point the SMP has seen set to a random spot, including veterans: a bed set before this feature isn't known to it, so it is overridden until the player sleeps in a bed again (or sets an anchor). Players with one it has seen are left where vanilla puts them.
 
-**Claims.** In a claimed chunk, only its owner, the players they trust and operators of level 3 break blocks or right
+**Claims.** In a claimed chunk, only its owner, the players they trust and holders of `smp.claims.override` break blocks or right
 click blocks: doors, chests, levers, buttons, placing a block, a bucket or flint on a block. Anyone else's click does
 nothing, and the action bar says whose land it is. The chunks a player may hold grow with the time played here
 (`claims.chunks`: `[hours, chunks]`, by default 10 to start, one more for every hour played, up to 200); `claims.enabled`
 turns them off. `claims.free_radius` (0, none) keeps the land within that many blocks of 0 0, in every dimension, free
-for all: no one claims a chunk that touches it, and claims already there are dropped at start (each logged). The world stays out too: no water or lava flows, no fire spreads or burns, and no piston pushes into
+for all: no one claims a chunk that touches it, and claims already there are dropped at start (each logged).
+`claims.free_axis_width` (0, none) does the same for the highways: no chunk touching |x| or |z| up to that many blocks
+is claimed, in every dimension (48 frees chunks −3 to 3, as x 48 is chunk 3's first row; 47 frees −3 to 2). The world stays out too: no water or lava flows, no fire spreads or burns, and no piston pushes into
 a claim from land that isn't its owner's (or a player's they trust), and explosions break no claimed block, whoever
 lit them (a TNT cannon, a creeper, a crystal, a bed, a wither skull), nor the claim's animals, paintings and item
 frames. Buckets are guarded where they fill or empty; nothing is placed against a claim's border from outside (a
@@ -303,7 +283,7 @@ move, a turn or a command in the minute before count, so an alt that logs in and
 restart. A player who hasn't moved, turned or run a command for `presence.afk_minutes` (5),
 or typed `/afk`, is AFK: they don't count for sleeping (vanilla's `players_sleeping_percentage`) until they move or
 get in a bed; `presence.afk_announce` tells everyone instead of only them. A player runs at most
-`presence.spam_commands` (8) of the SMP's commands in `presence.spam_seconds` (5); operators of level 3 aren't
+`presence.spam_commands` (8) of the SMP's commands in `presence.spam_seconds` (5); holders of `smp.spam.bypass` aren't
 limited. All of it is looked at once a second.
 
 **The auction house.** Players sell to players: a listing is a fixed price or a timed auction. The listed items
@@ -352,13 +332,13 @@ pool: the stake goes in, the payout comes out, never more than the pool holds), 
 
 The currency is earned in game only: it can't be bought with real money or cashed out (Mojang's usage guidelines).
 
-**Emergency switches.** An operator of level 3 turns parts of the SMP off while the server runs: `/smp off`
+**Emergency switches.** A holder of `smp.switch` turns parts of the SMP off while the server runs: `/smp off`
 (everything but land protection), `/smp off <part> [reason]`, `/smp on [part]`, `/smp status` (what is off, by whom,
 when and why). Parts: `economy` (balances, `/pay`, `/eco`, the daily
 reward), `market` (`/worth`, `/sell`, `/buy`, `/shop`, `/market`), `auction`, `trades`, `gambling` (coinflips, the
 lottery, the casino), `places` (spawn, homes, warps, `/tpa`, `/back`), `claims` (land protection and
 `/claim`: only by name, `/smp off claims`), `board` (the sidebar and the Tab list's header and footer), `presence`
-(welcomes, AFK, the commands' rate limit), `nicks`, `invsee`. A part that is off answers its commands with "... is
+(welcomes, AFK, the commands' rate limit), `nicks`. A part that is off answers its commands with "... is
 turned off for now by the server's staff", and its menus close at the next click. Turning one off ends open trades
 with nothing moved, closes the shop, market and auction menus, calls off teleports waiting, takes the
 sidebars and nicknames away. Its timed work waits (the lottery's draw, auctions ending, the daily reward); nothing held is lost: coinflips not taken still go back and a casino
@@ -376,9 +356,6 @@ folder is untouched until the mod first runs on it; it changes no block and no p
 | `economy.json` | balances by player UUID, with the name last seen; `held`: coinflip stakes and lottery tickets being decided; `pools`: the casino's pot and the auction house's bids; `ext`: other parts' state written in the same step as the money (`auction`: the listings, bids, mail and notes) |
 | `places.json` | the spawn, the warps, each player's homes, and the seconds each player has played (written once a minute) |
 | `nicks.json` | each player's nickname and when they last changed it |
-| `vanish.json` | the vanished operators by UUID, with their name |
-| `reports.log` | one JSON line per `/report`: `time`, `by`/`by_name`, `player`/`player_name`, `reason`, where each stood (`by_at`, `player_at` when on) |
-| `staff.log` | one line per `/invsee` or `/endersee` menu in which something moved: who, whose, what was taken and put |
 | `market_prices.json` | each item's price factor and history (minutes for 24 h, hours for 30 days: `[time, mid, traded, sold]`), the day's summary |
 | `web/market.json` | for the website (`/hub/market`, through Kira), written by a thread each minute prices move: `schema` 1, `generated`, `currency`, `tax_percent` (always 0, for older readers), `daily_summary` (`day`, `lines`), `items` (`id`, `name`, `category`, `price` (the one price; `buy` and `sell` repeat it on the sides the market trades, for older readers), `mid`, `base`, `change_1h`, `change_24h`, `volume_24h`, `day`: 5-minute points, `month`: hours, each `{step, t, price, volume}`). When `web.token` is set, the same thread POSTs each page of `web/` that changed (gzipped, `Authorization: Bearer <token>`) to `<web.url>/<name>`: Kira keeps the last one and serves it to the site; the server needs no inbound access and Kira no key to it |
 | `presence.json` | the players who have joined (no welcome again), and the day each last got the daily reward |
@@ -393,6 +370,37 @@ folder is untouched until the mod first runs on it; it changes no block and no p
 and when the world closes: a crash leaves the old file or the new one. If it can't be read, the economy stays off (the
 commands say so) rather than start from nothing.
 
+## Permissions
+
+Each staff action is a permission node (a Boolean) the SMP declares when the server starts. Without a permission
+handler the default decides: **operators of level 3**, as before, and the command keeps level 3 too. With
+the `permissions` mod or another handler, a role grants a node (Admin holds `smp.*`).
+
+| Node | Gates |
+|---|---|
+| `smp.eco` | `/eco`, `/money` give and take |
+| `smp.ledger` | `/ledger` |
+| `smp.switch` | `/smp`, `/smp on\|off\|status` |
+| `smp.nick.others` | `/nick <player> <nick>` |
+| `smp.nick.bypass` | the `ops_only` rule, the first nickname's playtime and the nickname cooldown |
+| `smp.admin.claims`, `smp.admin.homes` | `/smpadmin claims`, `/smpadmin homes` |
+| `smp.admin.auction` | `/ah cancel` on another player's listing |
+| `smp.setspawn` | `/setspawn` |
+| `smp.warp.manage` | `/setwarp`, `/delwarp` |
+| `smp.claims.override` | acting inside others' claims, and `/unclaim` on them |
+| `smp.spam.bypass` | no limit on how fast the SMP's commands run |
+
+## What moved to staff-tools
+
+`/vanish`, `/invsee`, `/endersee`, `/report`, `/reports` and `/smpadmin lastpos` (now `/staff lastpos`) are
+`staff_tools`' since SMP 0.38.0, so both mods can run on one server (they registered the same command names). SMP
+still hides vanished players from its own commands and counts: it asks the game who is hidden (`player_hide`), so
+it follows whichever mod hides them. The `invsee` part of `/smp off` is gone with the command.
+
+SMP's `vanish.json`, `reports.log`, `staff.log` and `last_positions.json` stay in `world/horizon-smp/`: SMP no longer
+reads or writes them, and staff-tools copies them at its first start. The `staff.log` lines (the `/invsee` and
+`/endersee` audit trail) are kept in staff-tools' log as `smp-staff` entries.
+
 ## Made on the mod API
 
 SMP is a server-side trait mod. It uses the Horizon SDK for commands, inventories, menus, the sidebar, chunk
@@ -402,10 +410,11 @@ tickets and protection hooks. The rules use the same world-side `horizon-smp/` d
 |---|---|
 | `horizon-mod.toml` | The manifest: id, version, `[native]` pins |
 | `src/lib.rs` | Server hook subscriptions, including the global dispenser hook |
-| `src/rules/smp_*.rs` | The rules, plain Rust with their own tests (no game types: a trade's stacks are a type parameter), the economy, market, shop, trades, games, lottery, places, claims, board, presence, auction, reports, market prices, menus and charts, `/invsee`, switches, vanish, and the casino (`smp_casino*.rs`) |
+| `src/rules/smp_*.rs` | The rules, plain Rust with their own tests (no game types: a trade's stacks are a type parameter), the economy, market, shop, trades, games, lottery, places, claims, board, presence, auction, market prices, menus and charts, switches, the permission nodes, and the casino (`smp_casino*.rs`) |
 | `src/host.rs` | What the old bundle's `game.native_*` helpers did, over the API's `ServerHost`: players, items and inventories, menus, tab list, chunk tickets |
-| `src/glue.rs` | The state for the open world and the edges between the game and the rules; `claims_glue.rs`, `invsee_glue.rs`, `ping_glue.rs` and `casino_glue.rs` do the same for claims, `/invsee`, chat pings and the casino's effects for a stock client (menu items, sounds, titles, fireworks, boss bars) |
+| `src/glue.rs` | The state for the open world and the edges between the game and the rules; `claims_glue.rs`, `ping_glue.rs` and `casino_glue.rs` do the same for claims, chat pings and the casino's effects for a stock client (menu items, sounds, titles, fireworks, boss bars) |
 | `src/command_line.rs` | Command-tree usages and the rules for who can run each command |
+| `src/perm_glue.rs`, `src/rules/smp_perm.rs` | The `smp.*` nodes: declared with the game, asked by UUID, and the rules' view of them |
 | `src/nbt_codec.rs` | Network NBT, for the auction house's stacks in `economy.json` (the same bytes as before) |
 | `proof.py` | A dedicated server built with the mod and two real clients, on fresh temporary data |
 | `proof_casino.py` | The casino's proof (`SMP_PROOF=casino`): both clients play every game through the menus |
@@ -440,4 +449,9 @@ server is the owners' decision.
 ### 0.37.0
 
 - `/sell` opens a chest menu to put items in; what the market buys is sold when it closes and the rest comes back
-  (see the `/sell` row above). Other changes of 0.37.0 are added to this list.
+  (see the `/sell` row above).
+
+### 0.38.0
+
+- `/vanish`, `/invsee`, `/endersee`, `/report`, `/reports` and `/smpadmin lastpos` moved to staff-tools; staff checks
+  are `smp.*` permission nodes (see Permissions); nickname messages name the node they need.

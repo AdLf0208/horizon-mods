@@ -1,108 +1,28 @@
-// Operators' lookups of any player, on the server or not: `/smpadmin claims
-// <player>` (their chunks, joined into areas, and who they trust),
-// `/smpadmin homes <player>` and `/smpadmin lastpos <player>` (where they
-// last left the game). Where each player left is kept in
-// `last_positions.json`, written when they leave. Each place is a line an
-// operator clicks to go there. No game types. Added to the game as
-// `game::smp_admin`; also a module of this crate, for its tests.
+// Staff lookups of any player, on the server or not: `/smpadmin claims
+// <player>` (their chunks, joined into areas, and who they trust) and
+// `/smpadmin homes <player>`. Each place is a line to click to go there.
+// No game types. Added to the game as `game::smp_admin`; also a module of
+// this crate, for its tests.
 
 use super::smp_claims::Claims;
 use super::smp_economy::Player;
+use super::smp_perm::May;
 use super::smp_places::{Place, Places};
-use super::smp_store;
-use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::{Path, PathBuf};
 
 pub const COMMANDS: [&str; 1] = ["smpadmin"];
 
-/// The operator level that looks players up.
-pub const LEVEL: u8 = 3;
-
-/// The usages, for the command tree (all at [`LEVEL`]).
-pub const USAGES: [&str; 4] = [
-    "smpadmin",
-    "smpadmin claims <player:word>",
-    "smpadmin homes <player:word>",
-    "smpadmin lastpos <player:word>",
+/// The usages, for the command tree, each behind its node.
+pub const USAGES: [(&str, May); 3] = [
+    ("smpadmin", May::AdminClaims),
+    ("smpadmin claims <player:word>", May::AdminClaims),
+    ("smpadmin homes <player:word>", May::AdminHomes),
 ];
-
-/// Where a player last left the game.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct LastPosition {
-    /// Their name then.
-    pub name: String,
-    pub dimension: String,
-    pub x: f64,
-    pub y: f64,
-    pub z: f64,
-    /// When (ms since 1970).
-    pub at: i64,
-}
-
-/// `last_positions.json`: by player UUID.
-pub struct LastPositions {
-    path: PathBuf,
-    data: BTreeMap<String, LastPosition>,
-    dirty: bool,
-}
-
-impl LastPositions {
-    /// `last_positions.json` in `dir`; an error when it exists but can't be
-    /// read (never replaced by an empty one).
-    pub fn open(dir: &Path) -> Result<Self, String> {
-        let path = dir.join("last_positions.json");
-        let data = smp_store::read_json(&path)?;
-        Ok(Self {
-            path,
-            data,
-            dirty: false,
-        })
-    }
-
-    pub fn save(&mut self) -> Result<(), String> {
-        if self.dirty {
-            smp_store::save_json(&self.path, &self.data)?;
-            self.dirty = false;
-        }
-        Ok(())
-    }
-
-    /// `uuid` (`name`) left the game at `at`.
-    pub fn left(&mut self, uuid: u128, name: &str, at: &Place, now: i64) {
-        self.data.insert(
-            smp_store::uuid_string(uuid),
-            LastPosition {
-                name: name.to_owned(),
-                dimension: at.dimension.clone(),
-                x: at.x,
-                y: at.y,
-                z: at.z,
-                at: now,
-            },
-        );
-        self.dirty = true;
-    }
-
-    pub fn get(&self, uuid: u128) -> Option<&LastPosition> {
-        self.data.get(&smp_store::uuid_string(uuid))
-    }
-
-    /// A player by the name they had when they last left (any case); the
-    /// one who left last when two had it.
-    pub fn find(&self, name: &str) -> Option<(u128, String)> {
-        self.data
-            .iter()
-            .filter(|(_, p)| p.name.eq_ignore_ascii_case(name))
-            .max_by_key(|(_, p)| p.at)
-            .and_then(|(k, p)| Some((smp_store::parse_uuid(k)?, p.name.clone())))
-    }
-}
 
 /// Where a click takes the operator.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Go {
-    /// Exactly there (a home, where a player stood).
+    /// Exactly there (a home).
     Exact(Place),
     /// A column whose ground isn't known (a claim): the command is put in
     /// the chat box with the operator's own height (`~`), as vanilla's
@@ -160,14 +80,11 @@ impl Line {
 pub struct Lookup<'a> {
     pub claims: Result<&'a Claims, String>,
     pub places: Result<&'a Places, String>,
-    pub last: Result<&'a LastPositions, String>,
     /// A player by name (any case): on now, then everyone the server knows
-    /// (accounts, `usercache.json`); `last_positions.json` after them.
+    /// (accounts, `usercache.json`).
     pub find: &'a dyn Fn(&str) -> Option<(u128, String)>,
     /// A UUID's name, for the trusted players.
     pub name_of: &'a dyn Fn(u128) -> String,
-    /// Where a player on now stands.
-    pub online: &'a dyn Fn(u128) -> Option<Place>,
 }
 
 /// `overworld 10 64 -5`.
@@ -184,21 +101,6 @@ fn where_text(dimension: &str, x: f64, y: f64, z: f64) -> String {
 /// `1 chunk`, `4 chunks`.
 fn count(n: usize, what: &str) -> String {
     format!("{n} {what}{}", if n == 1 { "" } else { "s" })
-}
-
-/// `3 h 05 min`, `12 min`, `2 d 4 h`, for how long ago.
-fn ago(ms: i64) -> String {
-    let s = ms.max(0) / 1000;
-    let (d, h, m) = (s / 86_400, s % 86_400 / 3600, s % 3600 / 60);
-    if d > 0 {
-        format!("{d} d {h} h")
-    } else if h > 0 {
-        format!("{h} h {m:02} min")
-    } else if m > 0 {
-        format!("{m} min")
-    } else {
-        format!("{s} s")
-    }
 }
 
 /// Chunks touching side by side, as areas: each a sorted list of chunks.
@@ -223,35 +125,40 @@ fn areas(chunks: &[(i32, i32)]) -> Vec<Vec<(i32, i32)>> {
 }
 
 /// `/smpadmin ...`; None for another command.
-pub fn command(me: &Player, look: &Lookup, now: i64, line: &str) -> Option<Vec<Line>> {
+pub fn command(me: &Player, look: &Lookup, line: &str) -> Option<Vec<Line>> {
     let words: Vec<&str> = line.split_whitespace().collect();
     if words.first() != Some(&"smpadmin") {
         return None;
     }
-    if me.level < LEVEL {
-        return Some(vec![Line::error("Only operators may use /smpadmin.")]);
+    let refused = || vec![Line::error("Only operators may use /smpadmin.")];
+    if !me.may.has(May::AdminClaims) && !me.may.has(May::AdminHomes) {
+        return Some(refused());
     }
     let usage = || {
         vec![Line::error(
-            "Usage: /smpadmin claims <player>, /smpadmin homes <player>, /smpadmin lastpos <player>",
+            "Usage: /smpadmin claims <player>, /smpadmin homes <player>",
         )]
     };
     let [what, name] = words[1..] else {
         return Some(usage());
     };
-    if !matches!(what, "claims" | "homes" | "lastpos") {
-        return Some(usage());
+    let node = match what {
+        "claims" => May::AdminClaims,
+        "homes" => May::AdminHomes,
+        _ => return Some(usage()),
+    };
+    if !me.may.has(node) {
+        return Some(refused());
     }
-    let found = (look.find)(name).or_else(|| look.last.as_ref().ok()?.find(name));
-    let Some((uuid, name)) = found else {
+    let Some((uuid, name)) = (look.find)(name) else {
         return Some(vec![Line::error(format!(
             "No player named {name} has played here."
         ))]);
     };
-    Some(match what {
-        "claims" => claims(look, uuid, &name),
-        "homes" => homes(look, uuid, &name),
-        _ => lastpos(look, uuid, &name, now),
+    Some(if node == May::AdminClaims {
+        claims(look, uuid, &name)
+    } else {
+        homes(look, uuid, &name)
     })
 }
 
@@ -333,53 +240,17 @@ fn homes(look: &Lookup, uuid: u128, name: &str) -> Vec<Line> {
     out
 }
 
-fn lastpos(look: &Lookup, uuid: u128, name: &str, now: i64) -> Vec<Line> {
-    let mut out = Vec::new();
-    if let Some(at) = (look.online)(uuid) {
-        out.push(Line::go(
-            format!(
-                "{name} is on now: {}",
-                where_text(&at.dimension, at.x, at.y, at.z)
-            ),
-            Go::Exact(at),
-        ));
-    }
-    match &look.last {
-        Err(e) => out.push(Line::error(format!("Last positions are off: {e}"))),
-        Ok(l) => match l.get(uuid) {
-            Some(p) => out.push(Line::go(
-                format!(
-                    "{name} last left {} UTC ({} ago) at {}",
-                    smp_store::utc_minute(p.at),
-                    ago(now - p.at),
-                    where_text(&p.dimension, p.x, p.y, p.z)
-                ),
-                Go::Exact(Place {
-                    dimension: p.dimension.clone(),
-                    x: p.x,
-                    y: p.y,
-                    z: p.z,
-                }),
-            )),
-            None => out.push(Line::say(format!(
-                "No logoff of {name} kept yet (kept since SMP 0.36.0)."
-            ))),
-        },
-    }
-    out
-}
-
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::super::{smp_claims, smp_places};
     use super::*;
+    use std::path::{Path, PathBuf};
     use std::sync::atomic::{AtomicU32, Ordering};
 
     const OP: u128 = 1;
     const STEVE: u128 = 2;
     const ALEX: u128 = 3;
-    /// Known only from where he last left.
-    const GONE: u128 = 4;
     const NOW: i64 = 1_793_880_000_000;
 
     fn dir() -> PathBuf {
@@ -396,7 +267,7 @@ mod tests {
         Player {
             uuid,
             name: name.into(),
-            level,
+            may: Grants::at_level(level),
         }
     }
     fn at(dimension: &str, x: f64, y: f64, z: f64) -> Place {
@@ -423,9 +294,6 @@ mod tests {
         }
         .into()
     }
-    fn nobody_on(_: u128) -> Option<Place> {
-        None
-    }
 
     /// Three homes from the start.
     fn homes3() -> smp_places::Config {
@@ -436,8 +304,8 @@ mod tests {
     }
 
     /// Steve's world: two touching chunks and one apart in the Overworld,
-    /// one in the Nether, Alex trusted, two homes; then he logs off.
-    fn steve_world(d: &Path) -> (Claims, Places, LastPositions) {
+    /// one in the Nether, Alex trusted, two homes.
+    fn steve_world(d: &Path) -> (Claims, Places) {
         let mut c = Claims::open(d, smp_claims::Config::default()).unwrap();
         let mut p = Places::open(d, homes3()).unwrap();
         let steve = player(STEVE, 0);
@@ -474,37 +342,22 @@ mod tests {
             p.command(&steve, &[me], NOW, &format!("sethome {name}"))
                 .unwrap();
         }
-        let mut l = LastPositions::open(d).unwrap();
-        l.left(
-            STEVE,
-            "Steve",
-            &at("minecraft:the_nether", 1.5, 40.0, -7.9),
-            NOW - 3_600_000,
-        );
-        l.left(
-            GONE,
-            "Notch",
-            &at("minecraft:overworld", 0.0, 64.0, 0.0),
-            NOW - 60_000,
-        );
-        (c, p, l)
+        (c, p)
     }
 
     fn run(look: &Lookup, level: u8, line: &str) -> Vec<Line> {
-        command(&player(OP, level), look, NOW, line).unwrap()
+        command(&player(OP, level), look, line).unwrap()
     }
 
     #[test]
-    fn an_operator_sees_an_offline_players_claims_homes_and_logoff() {
+    fn an_operator_sees_an_offline_players_claims_and_homes() {
         let d = dir();
-        let (c, p, l) = steve_world(&d);
+        let (c, p) = steve_world(&d);
         let look = Lookup {
             claims: Ok(&c),
             places: Ok(&p),
-            last: Ok(&l),
             find: &find,
             name_of: &name_of,
-            online: &nobody_on,
         };
         let claims = run(&look, 3, "smpadmin claims steve");
         let texts: Vec<&str> = claims.iter().map(|l| l.text.as_str()).collect();
@@ -542,144 +395,27 @@ mod tests {
             "/execute in minecraft:overworld run tp @s -200.250 70.000 3.000"
         );
 
-        let last = run(&look, 3, "smpadmin lastpos STEVE");
-        assert_eq!(last.len(), 1, "not on: only the logoff");
-        assert_eq!(
-            last[0].text,
-            format!(
-                "Steve last left {} UTC (1 h 00 min ago) at the_nether 1 40 -8",
-                smp_store::utc_minute(NOW - 3_600_000)
-            )
-        );
-        assert_eq!(
-            last[0].go.as_ref().unwrap().command(),
-            "/execute in minecraft:the_nether run tp @s 1.500 40.000 -7.900"
-        );
         // Alex has played but has nothing.
         let alex = run(&look, 3, "smpadmin claims alex");
         assert_eq!(
             alex[0].text,
             "Alex's claims: 0 chunks in 0 areas (may hold 10)."
         );
-        assert_eq!(
-            run(&look, 3, "smpadmin lastpos alex")[0].text,
-            "No logoff of Alex kept yet (kept since SMP 0.36.0)."
-        );
-        let _ = std::fs::remove_dir_all(d);
-    }
-
-    #[test]
-    fn a_player_known_only_from_their_logoff_is_found() {
-        let d = dir();
-        let (c, p, l) = steve_world(&d);
-        let look = Lookup {
-            claims: Ok(&c),
-            places: Ok(&p),
-            last: Ok(&l),
-            find: &find,
-            name_of: &name_of,
-            online: &nobody_on,
-        };
-        let out = run(&look, 4, "smpadmin lastpos notch");
-        assert!(!out[0].error, "{out:?}");
-        assert!(out[0].text.starts_with("Notch last left "), "{out:?}");
-        assert!(
-            out[0].text.ends_with("(1 min ago) at overworld 0 64 0"),
-            "{out:?}"
-        );
-        let _ = std::fs::remove_dir_all(d);
-    }
-
-    #[test]
-    fn a_player_on_now_shows_where_they_stand_too() {
-        let d = dir();
-        let (c, p, l) = steve_world(&d);
-        let here = |u: u128| (u == STEVE).then(|| at("minecraft:overworld", 7.0, 65.0, 8.0));
-        let look = Lookup {
-            claims: Ok(&c),
-            places: Ok(&p),
-            last: Ok(&l),
-            find: &find,
-            name_of: &name_of,
-            online: &here,
-        };
-        let out = run(&look, 3, "smpadmin lastpos steve");
-        assert_eq!(out[0].text, "Steve is on now: overworld 7 65 8");
-        assert!(out[1].text.starts_with("Steve last left "));
-        let _ = std::fs::remove_dir_all(d);
-    }
-
-    #[test]
-    fn logoffs_are_kept_over_a_restart() {
-        let d = dir();
-        let mut l = LastPositions::open(&d).unwrap();
-        l.left(
-            STEVE,
-            "Steve",
-            &at("minecraft:the_end", 100.0, 50.0, 0.5),
-            NOW,
-        );
-        // A later logoff replaces the first.
-        l.left(
-            STEVE,
-            "Steve",
-            &at("minecraft:overworld", -1.0, 64.0, 2.0),
-            NOW + 1,
-        );
-        l.save().unwrap();
-        assert_eq!(smp_store::flush_dir(&d), Vec::<String>::new());
-        let again = LastPositions::open(&d).unwrap();
-        assert_eq!(
-            again.get(STEVE),
-            Some(&LastPosition {
-                name: "Steve".into(),
-                dimension: "minecraft:overworld".into(),
-                x: -1.0,
-                y: 64.0,
-                z: 2.0,
-                at: NOW + 1,
-            })
-        );
-        assert_eq!(again.find("STEVE"), Some((STEVE, "Steve".into())));
-        assert_eq!(again.get(ALEX), None);
-        // So are claims and homes: the lookups read them back from disk.
-        let (mut c, mut p, _) = steve_world(&d);
-        c.save().unwrap();
-        p.save(NOW).unwrap();
-        assert_eq!(smp_store::flush_dir(&d), Vec::<String>::new());
-        let c = Claims::open(&d, smp_claims::Config::default()).unwrap();
-        let p = Places::open(&d, homes3()).unwrap();
-        let look = Lookup {
-            claims: Ok(&c),
-            places: Ok(&p),
-            last: Ok(&again),
-            find: &find,
-            name_of: &name_of,
-            online: &nobody_on,
-        };
-        assert_eq!(run(&look, 3, "smpadmin claims steve").len(), 5);
-        assert_eq!(run(&look, 3, "smpadmin homes steve").len(), 3);
         let _ = std::fs::remove_dir_all(d);
     }
 
     #[test]
     fn only_operators_look_players_up() {
         let d = dir();
-        let (c, p, l) = steve_world(&d);
+        let (c, p) = steve_world(&d);
         let look = Lookup {
             claims: Ok(&c),
             places: Ok(&p),
-            last: Ok(&l),
             find: &find,
             name_of: &name_of,
-            online: &nobody_on,
         };
         for level in [0, 2] {
-            for line in [
-                "smpadmin claims steve",
-                "smpadmin homes steve",
-                "smpadmin lastpos steve",
-            ] {
+            for line in ["smpadmin claims steve", "smpadmin homes steve"] {
                 assert_eq!(
                     run(&look, level, line),
                     [Line::error("Only operators may use /smpadmin.")],
@@ -687,23 +423,32 @@ mod tests {
                 );
             }
         }
-        assert!(command(&player(OP, 3), &look, NOW, "claims").is_none());
+        assert!(command(&player(OP, 3), &look, "claims").is_none());
+        // A role may give one lookup without the other.
+        let homes_only = Player {
+            may: Grants::NONE.with(May::AdminHomes),
+            ..player(OP, 0)
+        };
+        let ask = |line| command(&homes_only, &look, line).unwrap();
+        assert_eq!(ask("smpadmin homes steve").len(), 3);
+        assert_eq!(
+            ask("smpadmin claims steve"),
+            [Line::error("Only operators may use /smpadmin.")]
+        );
         let _ = std::fs::remove_dir_all(d);
     }
 
     #[test]
     fn an_unknown_player_or_a_wrong_usage_is_refused() {
         let d = dir();
-        let (c, p, l) = steve_world(&d);
+        let (c, p) = steve_world(&d);
         let look = Lookup {
             claims: Ok(&c),
             places: Ok(&p),
-            last: Ok(&l),
             find: &find,
             name_of: &name_of,
-            online: &nobody_on,
         };
-        for what in ["claims", "homes", "lastpos"] {
+        for what in ["claims", "homes"] {
             assert_eq!(
                 run(&look, 3, &format!("smpadmin {what} herobrine")),
                 [Line::error("No player named herobrine has played here.")]
@@ -714,6 +459,8 @@ mod tests {
             "smpadmin steve",
             "smpadmin warps steve",
             "smpadmin homes",
+            // Moved to staff-tools: SMP answers with its usage, not a position.
+            "smpadmin lastpos steve",
         ] {
             let out = run(&look, 3, line);
             assert!(

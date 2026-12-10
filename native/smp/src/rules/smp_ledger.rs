@@ -1,18 +1,16 @@
 // The coin ledger: `audit.log` (smp_economy) already holds one line for every
 // coin that moves (who, how much, why, when), appended before the change.
-// `/ledger` lets operators of `LEVEL` read it in game: the newest movements,
+// `/ledger` lets `smp.ledger`'s holders read it in game: the newest movements,
 // one player's, or what the server made and destroyed hour by hour. Only
 // the end of the file is read (`TAIL`), from the newest line back, and only
 // when an operator asks: nothing on the tick. No game types. Added to the
 // game as `game::smp_ledger`; also a module of this crate, for its tests.
 
 use super::smp_economy::{Out, Player};
+use super::smp_perm::May;
 use super::smp_store;
 use serde_json::Value;
 use std::path::Path;
-
-/// The operator level that reads the ledger.
-pub const LEVEL: u8 = 3;
 
 pub const COMMANDS: [&str; 1] = ["ledger"];
 
@@ -40,7 +38,7 @@ pub fn command(
     if words.first() != Some(&"ledger") {
         return None;
     }
-    if me.level < LEVEL {
+    if !me.may.has(May::Ledger) {
         return Some(vec![Out::Error(
             "Only operators can read the ledger.".into(),
         )]);
@@ -198,6 +196,7 @@ fn minted(
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
     use std::sync::atomic::{AtomicU32, Ordering};
 
@@ -231,7 +230,7 @@ mod tests {
         Player {
             uuid: 9,
             name: "Op".into(),
-            level: 3,
+            may: Grants::at_level(3),
         }
     }
 
@@ -293,7 +292,7 @@ mod tests {
         let player = Player {
             uuid: ALEX,
             name: "Alex".into(),
-            level: 0,
+            may: Grants::NONE,
         };
         assert_eq!(
             command(&player, &audit, &find, &name_of, &money, e.now, "ledger"),

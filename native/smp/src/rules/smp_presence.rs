@@ -7,6 +7,7 @@
 // a module of this crate, for its tests.
 
 use super::smp_economy::{Out, Player};
+use super::smp_perm::May;
 use super::smp_store;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
@@ -262,7 +263,7 @@ impl Presence {
     /// refuses it past the limit.
     pub fn allow(&mut self, me: &Player, now: i64) -> Result<(Vec<Out>, Vec<Act>), Out> {
         let (limit, window) = (self.config.spam_commands, self.config.spam_seconds * 1000);
-        if limit > 0 && me.level < 3 {
+        if limit > 0 && !me.may.has(May::SpamBypass) {
             let recent = self.recent.entry(me.uuid).or_default();
             while recent.front().is_some_and(|t| now - t >= window) {
                 recent.pop_front();
@@ -303,6 +304,7 @@ impl Presence {
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
 
     const A: u128 = 1;
@@ -320,7 +322,7 @@ mod tests {
         Player {
             uuid,
             name: "Alex".into(),
-            level: 0,
+            may: Grants::NONE,
         }
     }
 
@@ -460,7 +462,10 @@ mod tests {
         }
         assert!(p.allow(&me(A), 900).is_err());
         assert!(p.allow(&me(A), 5_000).is_ok(), "the first left the window");
-        let op = Player { level: 3, ..me(A) };
+        let op = Player {
+            may: Grants::at_level(3),
+            ..me(A)
+        };
         assert!(p.allow(&op, 5_001).is_ok());
     }
 }

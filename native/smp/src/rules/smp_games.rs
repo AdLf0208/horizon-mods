@@ -316,6 +316,7 @@ impl Games {
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
 
     const A: u128 = 1;
@@ -339,7 +340,7 @@ mod tests {
         Player {
             uuid,
             name: if uuid == A { "Alex" } else { "Steve" }.into(),
-            level: 0,
+            may: Grants::NONE,
         }
     }
     fn online(name: &str) -> Option<(u128, String)> {
@@ -449,7 +450,7 @@ mod tests {
         let bob = Player {
             uuid: 3,
             name: "Bob".into(),
-            level: 0,
+            may: Grants::NONE,
         };
         let out = g
             .command(&mut e, &bob, &online, 1, &mut || true, "coinflip list")

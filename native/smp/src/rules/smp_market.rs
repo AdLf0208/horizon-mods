@@ -24,6 +24,23 @@ use std::{collections::BTreeMap, path::PathBuf};
 /// A UTC day, in milliseconds.
 const DAY_MS: i64 = 86_400_000;
 
+/// A UTC hour, in milliseconds.
+const HOUR_MS: i64 = 3_600_000;
+
+/// Optional anti-abuse market sale limits and spike warnings (`config.json`'s `market.guard`).
+/// Leaves legacy `daily_sell_coins` / `daily_sell_items` ignored for backward compatibility.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Guard {
+    /// Max plain items a player may sell per UTC day, keyed by full item id (`minecraft:diamond`).
+    pub daily_items: BTreeMap<String, u32>,
+    /// Minimum played hours required before selling an item listed in `daily_items`.
+    pub new_player_hours: u64,
+    /// Log a warning and `market_spike` audit entry when a player's hourly market sale earnings
+    /// exceed this many coins (0 disables).
+    pub warn_coins_per_hour: i64,
+}
+
 /// What the server pays for one item (`sell`) and asks for one (`buy`); 0
 /// closes that side.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -43,6 +60,8 @@ pub struct Config {
     /// Prices that move with supply and demand (smp_market_prices); the
     /// item prices above are then the base ones.
     pub dynamic: Dynamic,
+    /// Per-item daily caps, new-player cooldown, and hourly sell-spike alerts.
+    pub guard: Guard,
 }
 
 /// The default prices: (item, buy, sell). Farm, mine and mob produce the
@@ -132,6 +151,7 @@ impl Default for Config {
                 })
                 .collect(),
             dynamic: Dynamic::default(),
+            guard: Guard::default(),
         }
     }
 }
@@ -701,7 +721,14 @@ impl Market {
     /// Sells the plain items put in the `/sell` menu, all the market buys of
     /// them: what it doesn't buy or keeps back stays in `items`, for the
     /// glue to give back. Nothing at all for an empty menu.
-    pub fn sell_box(&mut self, economy: &mut Economy, me: &Player, items: &mut Counts) -> Vec<Out> {
+    pub fn sell_box(
+        &mut self,
+        economy: &mut Economy,
+        me: &Player,
+        items: &mut Counts,
+        now: i64,
+        played: i64,
+    ) -> Vec<Out> {
         let left = items.carried();
         if left.is_empty() {
             return Vec::new();
@@ -709,16 +736,32 @@ impl Market {
         if left.iter().all(|(id, _)| self.price(id).sell <= 0) {
             return vec![Out::Error("The market buys none of these.".into())];
         }
-        self.sell(economy, me, items, &["all"])
+        self.sell_guarded(economy, me, items, &["all"], now, played)
     }
 
-    /// Sells what `args` names (`all`, `<item> [n]`), for the menus.
+    /// Sells what `args` names (`all`, `<item> [n]`), for the menus, without
+    /// playtime limits.
     pub fn sell(
         &mut self,
         economy: &mut Economy,
         me: &Player,
         bag: &mut dyn Bag,
         args: &[&str],
+    ) -> Vec<Out> {
+        let now = economy.now;
+        self.sell_guarded(economy, me, bag, args, now, i64::MAX)
+    }
+
+    /// Sells what `args` names, enforcing `config.guard` using UTC timestamp `now` (ms)
+    /// and the player's total `played` time in seconds.
+    pub fn sell_guarded(
+        &mut self,
+        economy: &mut Economy,
+        me: &Player,
+        bag: &mut dyn Bag,
+        args: &[&str],
+        now: i64,
+        played: i64,
     ) -> Vec<Out> {
         let usage = || vec![Out::Error("Nothing to sell.".into())];
         // What to sell: (item, at most how many).
@@ -754,7 +797,36 @@ impl Market {
                 out.push(Out::Error(format!("You have no plain {name}.")));
                 continue;
             }
-            let limited = carried.min(cap);
+            let who = super::smp_store::uuid_string(me.uuid);
+            let day = now.div_euclid(DAY_MS);
+            let mut limited = carried.min(cap);
+            if let Some(&daily_cap) = self.config.guard.daily_items.get(&id) {
+                let min_secs = i64::try_from(self.config.guard.new_player_hours)
+                    .unwrap_or(i64::MAX)
+                    .saturating_mul(3600);
+                if min_secs > 0 && played < min_secs {
+                    let left_h = ((min_secs - played) + 3599) / 3600;
+                    out.push(Out::Error(format!(
+                        "Play {left_h} more hour(s) before selling {name} to the market."
+                    )));
+                    continue;
+                }
+                let sold_today = self
+                    .book
+                    .guard_daily
+                    .get(&who)
+                    .filter(|(d, _)| *d == day)
+                    .and_then(|(_, items)| items.get(&id).copied())
+                    .unwrap_or(0);
+                let left_today = daily_cap.saturating_sub(sold_today);
+                if left_today == 0 {
+                    out.push(Out::Error(format!(
+                        "Daily market limit reached for {name} ({daily_cap}/day)."
+                    )));
+                    continue;
+                }
+                limited = limited.min(left_today);
+            }
             let taken = bag.take(&id, limited);
             if taken == 0 {
                 continue;
@@ -783,6 +855,55 @@ impl Market {
             match economy.adjust(&kind, me.uuid, pay, "") {
                 Ok(_) => {
                     self.moved(&id, taken, false);
+                    if self.config.guard.daily_items.contains_key(&id) {
+                        self.book.guard_daily.retain(|_, (d, _)| *d == day);
+                        let entry = self
+                            .book
+                            .guard_daily
+                            .entry(who.clone())
+                            .or_insert_with(|| (day, BTreeMap::new()));
+                        if entry.0 != day {
+                            entry.0 = day;
+                            entry.1.clear();
+                        }
+                        *entry.1.entry(id.clone()).or_insert(0) += taken;
+                        self.book_dirty = true;
+                    }
+                    let warn_hr = self.config.guard.warn_coins_per_hour;
+                    if warn_hr > 0 {
+                        let hour = now.div_euclid(HOUR_MS);
+                        self.book.guard_hourly.retain(|_, (h, _)| *h == hour);
+                        let entry = self
+                            .book
+                            .guard_hourly
+                            .entry(who.clone())
+                            .or_insert((hour, 0));
+                        let prev = if entry.0 == hour {
+                            entry.1
+                        } else {
+                            entry.0 = hour;
+                            entry.1 = 0;
+                            0
+                        };
+                        entry.1 = prev.saturating_add(pay);
+                        self.book_dirty = true;
+                        if entry.1 > warn_hr && prev <= warn_hr {
+                            self.warnings.push(format!(
+                                "market_spike: {} ({who}) earned {} in the current UTC hour (threshold {})",
+                                me.name,
+                                economy.money(entry.1),
+                                economy.money(warn_hr),
+                            ));
+                            let _ = economy.record(serde_json::json!({
+                                "kind": "market_spike",
+                                "player": &who,
+                                "name": &me.name,
+                                "hour": hour,
+                                "coins": entry.1,
+                                "threshold": warn_hr,
+                            }));
+                        }
+                    }
                     total = total.saturating_add(pay);
                     let each = each_money(economy, pay as f64 / f64::from(taken));
                     out.push(Out::Reply(format!(
@@ -1058,6 +1179,7 @@ impl WebView {
 #[cfg(test)]
 mod tests {
     use super::super::smp_economy::Config as EconomyConfig;
+    use super::super::smp_perm::Grants;
     use super::super::smp_store::{uuid_string, write_json};
     use super::*;
     use std::fs;
@@ -1117,7 +1239,7 @@ mod tests {
         let me = Player {
             uuid: ALEX,
             name: "Alex".into(),
-            level: 0,
+            may: Grants::NONE,
         };
         (e, Market::new(config), me, dir)
     }
@@ -1165,7 +1287,7 @@ mod tests {
         let sender = Player {
             uuid: 2,
             name: "Steve".into(),
-            level: 0,
+            may: Grants::NONE,
         };
         // Repeated receipts over the former cap, on the same day as sales.
         for _ in 0..2 {
@@ -1231,17 +1353,17 @@ mod tests {
             ]
             .into(),
         );
-        let out = m.sell_box(&mut e, &me, &mut items);
+        let out = m.sell_box(&mut e, &me, &mut items, 0, i64::MAX);
         assert_eq!(
             out[0],
             Out::Reply("Sold 10 iron ingot at 15 coins each: 150 coins.".into())
         );
         assert_eq!(e.balance(ALEX), 150);
         assert_eq!(items.carried(), [("minecraft:dirt".to_owned(), 5)]);
-        let out = m.sell_box(&mut e, &me, &mut items);
+        let out = m.sell_box(&mut e, &me, &mut items, 0, i64::MAX);
         assert_eq!(out, [Out::Error("The market buys none of these.".into())]);
         assert_eq!(items.carried(), [("minecraft:dirt".to_owned(), 5)]);
-        assert!(m.sell_box(&mut e, &me, &mut Counts::default()).is_empty());
+        assert!(m.sell_box(&mut e, &me, &mut Counts::default(), 0, i64::MAX).is_empty());
         // `/sell` is the menu: the command line sells nothing.
         assert!(
             m.command(&mut e, &me, true, &mut bag(&[], 0), "sell all")
@@ -1906,5 +2028,38 @@ mod tests {
         assert_eq!(volume, 60);
         assert!(day.windows(2).all(|w| w[1].as_i64() > w[0].as_i64()));
         let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn guard_enforces_daily_cap_new_player_hours_and_hourly_spike_warning() {
+        let mut config = Config::default();
+        config.dynamic.enabled = false;
+        config.guard.daily_items.insert("minecraft:diamond".into(), 128);
+        config.guard.new_player_hours = 6;
+        config.guard.warn_coins_per_hour = 20_000;
+        let (mut e, mut m, me, _dir) = setup_with("guard", config);
+        let now = 10 * DAY_MS + 1000;
+        e.now = now;
+
+        // New player (< 6h played) cannot sell capped diamonds.
+        let mut b = bag(&[("minecraft:diamond", 200)], 0);
+        let out = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now, 2 * 3600);
+        assert_eq!(b.count("minecraft:diamond"), 200);
+        assert!(out.iter().any(|o| matches!(o, Out::Error(s) if s.contains("more hour"))));
+
+        // Veteran (>= 6h played) can sell up to 128/day, leaving 72 in bag, and triggers spike warn (> 20k coins).
+        let _out = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now, 6 * 3600);
+        assert_eq!(b.count("minecraft:diamond"), 72);
+        assert_eq!(e.balance(ALEX), 25_600);
+        assert!(m.warnings.iter().any(|w| w.contains("market_spike")));
+
+        // Second attempt same day is blocked.
+        let out2 = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now + 1000, 6 * 3600);
+        assert_eq!(b.count("minecraft:diamond"), 72);
+        assert!(out2.iter().any(|o| matches!(o, Out::Error(s) if s.contains("Daily market limit"))));
+
+        // Next UTC day resets the cap.
+        let _out3 = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now + DAY_MS, 6 * 3600);
+        assert_eq!(b.count("minecraft:diamond"), 0);
     }
 }

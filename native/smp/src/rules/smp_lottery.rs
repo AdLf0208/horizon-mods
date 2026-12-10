@@ -156,6 +156,7 @@ impl Lottery {
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_perm::Grants;
     use super::*;
 
     const A: u128 = 1;
@@ -179,7 +180,7 @@ mod tests {
         Player {
             uuid,
             name: if uuid == A { "Alex" } else { "Steve" }.into(),
-            level: 0,
+            may: Grants::NONE,
         }
     }
 

@@ -9,8 +9,9 @@
 
 use crate::{
     casino_glue as smp_casino_glue,
+    command_line::Usage,
     host::{Game, MAIN, NativeServerPlayer, native_menu_inventory_slot, plain},
-    smp_admin::{self, LastPositions},
+    perm_glue, smp_admin,
     smp_auction::{self, AuctionHouse},
     smp_board::{self, Board, Line},
     smp_casino::{self, Casino},
@@ -22,23 +23,22 @@ use crate::{
     smp_market::{self, Bag, Market},
     smp_market_chart, smp_market_menu, smp_market_prices,
     smp_nick::{self, Names as _, Nicks},
+    smp_perm::{Grants, May},
     smp_places::{self, Body, Place, Places},
     smp_presence::{self, Presence},
     smp_report::{self, Report},
-    smp_reports::{self, Reports},
     smp_shop::{self, Shop},
     smp_store,
     smp_switch::{self, Part, Switches},
     smp_trade::{self, Act, Cell, Trades},
-    smp_vanish::{self, Vanish},
     text::{self, Text, TextExt},
 };
-use mod_api::{Command, ItemStack};
-use std::{path::PathBuf, sync::Mutex};
+use mod_api::ItemStack;
+use std::{collections::HashSet, path::PathBuf, sync::Mutex};
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
-pub const VERSION: &str = "0.36.1";
+pub const VERSION: &str = "0.38.0";
 
 /// `config.json` in `world/horizon-smp/`, written with its defaults the
 /// first time, and again with the keys a newer version adds (values kept).
@@ -58,8 +58,6 @@ pub struct Config {
     pub nicks: smp_nick::Config,
     pub auction: smp_auction::Config,
     pub report: smp_report::Config,
-    /// `/report`: players telling the staff about another player.
-    pub reports: smp_reports::Config,
     pub web: WebPush,
 }
 
@@ -124,22 +122,11 @@ pub struct Smp {
     /// `/claim show`: whose chunk border is drawn (level, chunk x, chunk z)
     /// until when.
     shows: std::collections::HashMap<u128, (String, i32, i32, i64)>,
-    /// `/vanish`: an error when `vanish.json` can't be read (nobody is
-    /// hidden then, and the command says so).
-    vanish: Result<Vanish, String>,
-    /// The vanished players on who were sent the subtitle: cleared and
-    /// counted for sleeping again once they show themselves or leave.
-    vanish_titled: std::collections::HashSet<u128>,
     /// The parts operators turned off (`/smp off`).
     switches: Switches,
-    /// `/report` and `/reports`.
-    reports: Reports,
-    /// Where each player last left (`/smpadmin lastpos`): an error when
-    /// `last_positions.json` can't be read (nothing is kept then).
-    last: Result<LastPositions, String>,
-    /// Where each player on stood at the last second's look: written to
-    /// `last` when they leave (they are off the player list by then).
-    standing: std::collections::HashMap<u128, Place>,
+    /// Whether the nicknames were checked against today's rules: done at
+    /// the first tick, where the permission handler can be asked.
+    nicks_checked: bool,
     /// The `/sell` menus open, and the items put in them.
     sell_boxes: std::collections::HashMap<u128, sell::SellBox>,
 }
@@ -148,6 +135,9 @@ pub struct Smp {
 mod sell;
 
 static STATE: Mutex<Option<Smp>> = Mutex::new(None);
+/// The players who left (`player_left`): an open `/sell` menu of theirs is
+/// settled at the next tick.
+static LEFT: Mutex<Vec<u128>> = Mutex::new(Vec::new());
 static TICKS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 /// Whether the next tick has work (a teleport warming up, a trade open, a
 /// command's changes to write): otherwise only one tick a second does any.
@@ -159,10 +149,6 @@ static PENDING_SLEEP: Mutex<Vec<smp_presence::Act>> = Mutex::new(Vec::new());
 static RTP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 /// The owner of the chunk tickets `/rtp` holds while it looks for land.
 const RTP_TICKET: &str = "smp:rtp";
-/// The players who left (`player_left`), with where they stood when the
-/// server still listed them, and when.
-type Left = (u128, String, Option<Place>, i64);
-static LEFT: Mutex<Vec<Left>> = Mutex::new(Vec::new());
 /// Spawn news for `Places`, from the hooks: a join, a respawn, or a spawn point set (the cause).
 static SPAWNS: Mutex<Vec<(u128, &'static str)>> = Mutex::new(Vec::new());
 /// What each `/rtp`'s reads cost the Overworld's tick, by player: reads,
@@ -221,7 +207,6 @@ fn open(dir: PathBuf) -> Smp {
         .as_ref()
         .ok()
         .map(|e| Report::open(e, config.report));
-    let reports = Reports::open(&dir, config.reports);
     let places = Places::open(&dir, config.places);
     if let Err(e) = &places {
         log::error!("[smp] homes and warps are off: {e}");
@@ -236,10 +221,6 @@ fn open(dir: PathBuf) -> Smp {
         Err(e) => log::error!("[smp] claims are off: {e}"),
     }
     let board = Board::open(&dir, config.board);
-    let vanish = Vanish::open(&dir);
-    if let Err(e) = &vanish {
-        log::error!("[smp] /vanish is off: {e}");
-    }
     if let Err(e) = &board {
         log::error!("[smp] the sidebar is off: {e}");
     }
@@ -249,22 +230,9 @@ fn open(dir: PathBuf) -> Smp {
         .map(|e| e.accounts().into_iter().map(|a| a.0).collect())
         .unwrap_or_else(|_| Vec::new());
     let presence = Presence::open(&dir, config.presence, known);
-    let mut nicks = Nicks::open(&dir, config.nicks);
+    let nicks = Nicks::open(&dir, config.nicks);
     if let Err(e) = &nicks {
         log::error!("[smp] nicknames are off: {e}");
-    }
-    // Nicknames an older version let through that today's rules refuse.
-    if let Ok(n) = &mut nicks {
-        let names = ServerNames::read(dir.parent().unwrap_or(&dir), economy.as_ref().ok());
-        for (uuid, nick, why) in n.purge(&names) {
-            let real = names
-                .name_of(uuid)
-                .unwrap_or_else(|| smp_store::uuid_string(uuid));
-            log::warn!("[smp] nickname {nick} of {real} taken off: {why}");
-        }
-        if let Err(e) = n.save() {
-            log::error!("[smp] {e}");
-        }
     }
     if let Err(e) = &presence {
         log::error!("[smp] welcomes, daily rewards and AFK are off: {e}");
@@ -279,10 +247,6 @@ fn open(dir: PathBuf) -> Smp {
             p.name(),
             p.name()
         );
-    }
-    let last = LastPositions::open(&dir);
-    if let Err(e) = &last {
-        log::error!("[smp] last positions are off: {e}");
     }
     let (casino, problem) = Casino::open(&dir, config.casino, config.gambling.enabled);
     if let Some(e) = problem {
@@ -312,12 +276,8 @@ fn open(dir: PathBuf) -> Smp {
         nicks,
         nicks_shown: Default::default(),
         shows: Default::default(),
-        vanish,
-        vanish_titled: Default::default(),
         switches,
-        reports,
-        last,
-        standing: Default::default(),
+        nicks_checked: false,
         sell_boxes: Default::default(),
     }
 }
@@ -403,18 +363,7 @@ fn save(smp: &mut Smp) {
     if let Err(err) = smp.casino.save() {
         log::error!("[smp] {err}");
     }
-    if let Ok(v) = &mut smp.vanish
-        && let Err(err) = v.save()
-    {
-        log::error!("[smp] {err}");
-    }
     if let Err(err) = smp.switches.save() {
-        log::error!("[smp] {err}");
-    }
-    smp.reports.save();
-    if let Ok(l) = &mut smp.last
-        && let Err(err) = l.save()
-    {
         log::error!("[smp] {err}");
     }
     // The files above are written by the SMP's writer thread.
@@ -426,7 +375,6 @@ fn save(smp: &mut Smp) {
 /// Every file of `smp` on disk now (the world closes, another opens).
 fn save_now(smp: &mut Smp) {
     sell::mail_open(smp);
-    note_leavers(smp);
     flush_book(smp);
     save(smp);
     for err in smp_store::flush() {
@@ -435,7 +383,7 @@ fn save_now(smp: &mut Smp) {
 }
 
 /// The commands, for every player's command tree.
-pub fn commands(commands: &mut Vec<Command>) {
+pub fn commands(commands: &mut Vec<Usage>) {
     for usage in [
         "balance [player:word]",
         "bal [player:word]",
@@ -507,46 +455,36 @@ pub fn commands(commands: &mut Vec<Command>) {
         "ah mail",
         "eco stats",
         "money stats",
-        "report <player:word> [reason:text]",
     ] {
-        commands.push(Command::new(usage));
+        commands.push(Usage::new(usage));
     }
-    for usage in [
-        "setspawn",
-        "setwarp <name:word>",
-        "delwarp <name:word>",
-        "nick <name:word> <nick:word>",
-        "vanish",
-        "vanish list",
-        "reports [page:integer]",
-        "ledger",
-        "ledger minted",
-        "ledger <player:word> [page:integer]",
-    ] {
-        commands.push(Command::op(usage, 3));
+    for (usage, may) in [
+        ("setspawn", May::SetSpawn),
+        ("setwarp <name:word>", May::WarpManage),
+        ("delwarp <name:word>", May::WarpManage),
+        ("nick <name:word> <nick:word>", May::NickOthers),
+        ("ledger", May::Ledger),
+        ("ledger minted", May::Ledger),
+        ("ledger <player:word> [page:integer]", May::Ledger),
+        ("smp", May::Switch),
+        ("smp status", May::Switch),
+        ("smp on [part:word]", May::Switch),
+        ("smp off [part:word] [reason:text]", May::Switch),
+    ]
+    .into_iter()
+    .chain(smp_admin::USAGES)
+    {
+        commands.push(Usage::node(usage, may));
     }
-    for usage in smp_admin::USAGES {
-        commands.push(Command::op(usage, smp_admin::LEVEL));
-    }
-    for usage in [
-        "smp",
-        "smp status",
-        "smp on [part:word]",
-        "smp off [part:word] [reason:text]",
-    ] {
-        commands.push(Command::op(usage, smp_switch::LEVEL));
-    }
-    // Operators make money (an event prize, a bug refund: with a reason
+    // Staff make money (an event prize, a bug refund: with a reason
     // everyone reads) and take a cheat's gains away.
     for name in ["eco", "money"] {
-        commands.push(Command::op(
-            &format!("{name} give <player:word> <amount:integer> <reason:text>"),
-            3,
-        ));
-        commands.push(Command::op(
-            &format!("{name} take <player:word> <amount:integer> [reason:text]"),
-            3,
-        ));
+        for usage in [
+            "give <player:word> <amount:integer> <reason:text>",
+            "take <player:word> <amount:integer> [reason:text]",
+        ] {
+            commands.push(Usage::node(&format!("{name} {usage}"), May::Eco));
+        }
     }
 }
 
@@ -578,10 +516,48 @@ impl Bag for GameBag<'_, '_> {
 /// written books can hold megabytes; economy.json is written whole).
 const MAX_STACK_DATA: usize = 32 * 1024;
 
+/// The anti-dupe ledger's stack identity, where the engine has it (the
+/// `ledger` feature: the Season 3 engine's `to_saved_nbt`,
+/// `from_saved_nbt` and `provenance_flagged`). Without it stacks are kept
+/// as vanilla NBT and nothing is ever quarantined; a saved
+/// `horizon:provenance` key is read past.
+trait Provenance: Sized {
+    fn saved_nbt(&self, h: &dyn mod_api::Host) -> Option<mod_api::Compound>;
+    fn from_saved(h: &dyn mod_api::Host, tag: &mod_api::Compound) -> Option<Self>;
+    fn held_in_quarantine(&self) -> bool;
+}
+
+impl Provenance for ItemStack {
+    #[cfg(feature = "ledger")]
+    fn saved_nbt(&self, h: &dyn mod_api::Host) -> Option<mod_api::Compound> {
+        ItemStack::to_saved_nbt(self, h)
+    }
+    #[cfg(not(feature = "ledger"))]
+    fn saved_nbt(&self, h: &dyn mod_api::Host) -> Option<mod_api::Compound> {
+        self.to_nbt(h)
+    }
+    #[cfg(feature = "ledger")]
+    fn from_saved(h: &dyn mod_api::Host, tag: &mod_api::Compound) -> Option<Self> {
+        ItemStack::from_saved_nbt(h, tag)
+    }
+    #[cfg(not(feature = "ledger"))]
+    fn from_saved(h: &dyn mod_api::Host, tag: &mod_api::Compound) -> Option<Self> {
+        ItemStack::from_nbt(h, tag)
+    }
+    #[cfg(feature = "ledger")]
+    fn held_in_quarantine(&self) -> bool {
+        ItemStack::provenance_flagged(self)
+    }
+    #[cfg(not(feature = "ledger"))]
+    fn held_in_quarantine(&self) -> bool {
+        false
+    }
+}
+
 /// A stack as the auction house keeps it: `ItemStack.CODEC`'s NBT (id,
 /// count, components), as the game saves it in player files, in hex.
 fn encode_stack(game: &Game<'_>, stack: &ItemStack) -> Option<String> {
-    let tag = stack.to_nbt(&*game.h)?;
+    let tag = stack.saved_nbt(&*game.h)?;
     let bytes = crate::nbt_codec::write_network(&mod_api::Tag::Compound(tag))?;
     Some(bytes.iter().map(|b| format!("{b:02x}")).collect())
 }
@@ -597,7 +573,7 @@ fn decode_stack(game: &Game<'_>, data: &str) -> Option<ItemStack> {
     let mod_api::Tag::Compound(tag) = crate::nbt_codec::read_network(&bytes)? else {
         return None;
     };
-    ItemStack::from_nbt(&*game.h, &tag)
+    ItemStack::from_saved(&*game.h, &tag)
 }
 
 fn whole_of(game: &Game<'_>, stack: &ItemStack) -> Option<smp_auction::Whole> {
@@ -611,6 +587,9 @@ fn whole_of(game: &Game<'_>, stack: &ItemStack) -> Option<smp_auction::Whole> {
 /// Why `stack` can't be listed whole, if it can't: only what comes back
 /// exactly as it went (every component read back the same) is taken.
 fn unsellable(game: &Game<'_>, stack: &ItemStack) -> Option<String> {
+    if stack.held_in_quarantine() {
+        return Some("That stack is quarantined and can't be listed.".into());
+    }
     if game.item_id(stack) == "minecraft:filled_map"
         && game.map_id(stack).is_some_and(|m| m >= CHART_MAPS)
     {
@@ -622,7 +601,11 @@ fn unsellable(game: &Game<'_>, stack: &ItemStack) -> Option<String> {
     if data.len() > 2 * MAX_STACK_DATA {
         return Some("That stack holds too much (books, contents...) to be listed.".into());
     }
-    if decode_stack(game, &data).as_ref() != Some(stack) {
+    if decode_stack(game, &data)
+        .and_then(|stack| encode_stack(game, &stack))
+        .as_deref()
+        != Some(data.as_str())
+    {
         return Some(
             "That stack can't be listed whole: some of its data wouldn't come back the same."
                 .into(),
@@ -651,6 +634,71 @@ fn fits_in(slots: &[Option<ItemStack>], stack: &ItemStack, max: u32) -> bool {
     room >= stack.count()
 }
 
+fn tracked_listing(game: &Game<'_>, stack: &ItemStack) -> bool {
+    stack
+        .saved_nbt(&*game.h)
+        .is_some_and(|tag| {
+            matches!(
+                mod_api::Tag::Compound(tag).get("horizon:provenance"),
+                Some(mod_api::Tag::LongArray(_))
+            )
+        })
+}
+
+fn check_listing_removal(
+    held: bool,
+    available: u32,
+    requested: u32,
+    tracked: impl FnOnce() -> bool,
+) -> Result<(), String> {
+    if held {
+        return Err("That stack is quarantined and can't be listed.".into());
+    }
+    if requested < available && tracked() {
+        return Err("List the whole tracked stack to keep its identity.".into());
+    }
+    Ok(())
+}
+
+fn empty_delivery_slot<T>(slots: &[Option<T>]) -> Option<usize> {
+    slots.iter().take(36).position(Option::is_none)
+}
+
+fn delivery_stack_limit(patch: Option<&mod_api::Tag>, prototype: impl FnOnce() -> Option<u32>) -> Option<u32> {
+    use mod_api::Tag;
+    if patch.is_some_and(|patch| patch.get("!minecraft:max_stack_size").is_some()) {
+        return Some(1);
+    }
+    let size = match patch.and_then(|patch| patch.get("minecraft:max_stack_size")) {
+        Some(Tag::Byte(n)) => i32::from(*n),
+        Some(Tag::Short(n)) => i32::from(*n),
+        Some(Tag::Int(n)) => *n,
+        Some(Tag::Long(n)) => *n as i32,
+        Some(Tag::Float(n)) => f32::from_bits(*n) as i32,
+        Some(Tag::Double(n)) => f64::from_bits(*n) as i32,
+        _ => return prototype(),
+    };
+    (1..=99).contains(&size).then_some(size as u32)
+}
+
+/// A tracked delivery must land intact with its identity in one empty slot.
+fn tracked_delivery_slot(game: &Game<'_>, uuid: u128, stack: &ItemStack) -> Option<usize> {
+    if game
+        .h
+        .players()
+        .acting_player()
+        .is_some_and(|actor| actor.uuid() != uuid)
+    {
+        return None;
+    }
+    let patch = stack.components().map(|patch| mod_api::Tag::Compound(patch.as_nbt().clone()));
+    let maximum = delivery_stack_limit(patch.as_ref(), || game.h.max_stack_size(stack.item()))?;
+    if stack.count() > maximum {
+        return None;
+    }
+    empty_delivery_slot(&game.native_player_stacks(uuid)?)
+}
+
 /// `native_give_stack` for the auction house: what didn't fit, encoded
 /// again (all of it when the data can't be read: it waits in the mail).
 fn give_whole_to(
@@ -662,6 +710,12 @@ fn give_whole_to(
         log::error!("[smp] auction house: a stack's data can't be read; it stays in the mail");
         return Some(w.clone());
     };
+    if tracked_listing(game, &stack) {
+        return match tracked_delivery_slot(game, uuid, &stack) {
+            Some(slot) if game.set_slot(uuid, slot, Some(stack)).is_ok() => None,
+            _ => Some(w.clone()),
+        };
+    }
     let rest = game.native_give_stack(uuid, stack)?;
     Some(whole_of(game, &rest).unwrap_or_else(|| w.clone()))
 }
@@ -678,32 +732,53 @@ impl smp_auction::Hand for GameBag<'_, '_> {
         }
         whole_of(self.0, s).map(Ok)
     }
-    fn take_held(&mut self, held: &smp_auction::Whole, count: u32) -> Option<smp_auction::Whole> {
-        let me = self.0.acting?;
-        let slot = self.0.player_ref(me)?.selected_slot(&*self.0.h)?;
-        let stacks = self.0.native_player_stacks(me)?;
-        let s = stacks.get(slot)?.as_ref()?;
+    fn take_held(
+        &mut self,
+        held: &smp_auction::Whole,
+        count: u32,
+    ) -> Result<smp_auction::Whole, String> {
+        let changed = || "Those items couldn't be taken.".to_owned();
+        let me = self.0.acting.ok_or_else(changed)?;
+        let slot = self
+            .0
+            .player_ref(me)
+            .and_then(|p| p.selected_slot(&*self.0.h))
+            .ok_or_else(changed)?;
+        let stacks = self.0.native_player_stacks(me).ok_or_else(changed)?;
+        let s = stacks
+            .get(slot)
+            .and_then(Option::as_ref)
+            .ok_or_else(changed)?;
+        check_listing_removal(s.held_in_quarantine(), s.count(), count, || {
+            tracked_listing(self.0, s)
+        })?;
         if count == 0
             || count > s.count()
             || encode_stack(self.0, s).as_deref() != Some(held.data.as_str())
         {
-            return None;
+            return Err(changed());
         }
         let mut taken = s.clone();
-        taken.set_count(count).ok()?;
-        let encoded = whole_of(self.0, &taken)?;
+        taken.set_count(count).map_err(|_| changed())?;
+        let encoded = whole_of(self.0, &taken).ok_or_else(changed)?;
         let rest = (count < s.count()).then(|| {
             let mut r = s.clone();
             let _ = r.set_count(s.count() - count);
             r
         });
-        self.0.set_slot(me, slot, rest).ok()?;
-        Some(encoded)
+        self.0.set_slot(me, slot, rest).map_err(|_| changed())?;
+        Ok(encoded)
     }
     fn fits(&mut self, w: &smp_auction::Whole) -> bool {
         let Some(stack) = decode_stack(self.0, &w.data) else {
             return false;
         };
+        if tracked_listing(self.0, &stack) {
+            return self
+                .0
+                .acting
+                .is_some_and(|uuid| tracked_delivery_slot(self.0, uuid, &stack).is_some());
+        }
         let max = self
             .0
             .max_stack_size(&self.0.item_id(&stack))
@@ -873,6 +948,7 @@ fn heads() -> bool {
 pub(crate) fn perform(
     game: &mut Game<'_>,
     player: &NativeServerPlayer,
+    may: Grants,
     line: &str,
     ran: &mut bool,
 ) {
@@ -884,9 +960,7 @@ pub(crate) fn perform(
         &smp_board::COMMANDS,
         &smp_presence::COMMANDS,
         &smp_nick::COMMANDS,
-        &smp_vanish::COMMANDS,
         &smp_switch::COMMANDS,
-        &smp_reports::COMMANDS,
         &smp_ledger::COMMANDS,
         &smp_admin::COMMANDS,
     ];
@@ -900,26 +974,21 @@ pub(crate) fn perform(
     let me = Player {
         uuid: player.uuid,
         name: player.name.clone(),
-        level: player.permission,
+        may,
     };
     // Survival and adventure: a creative player could sell what they made.
     let trades = matches!(player.game_mode, 0 | 2);
     let players = game.native_server_players();
     let now = crate::now_ms();
-    let mut guard = state(dir.join(smp_store::DIR));
-    let smp = guard.as_mut().expect("opened");
     // A vanished player is out of reach (trades, teleports, bets) of those
     // who don't see them.
-    let hidden: Vec<u128> = smp.vanish.as_ref().map_or_else(
-        |_| Vec::new(),
-        |v| {
-            players
-                .iter()
-                .filter(|p| !v.sees(me.level, p.uuid))
-                .map(|p| p.uuid)
-                .collect()
-        },
-    );
+    let hidden: Vec<u128> = players
+        .iter()
+        .filter(|p| game.native_unseen(me.uuid, p.uuid))
+        .map(|p| p.uuid)
+        .collect();
+    let mut guard = state(dir.join(smp_store::DIR));
+    let smp = guard.as_mut().expect("opened");
     let online = |name: &str| {
         players
             .iter()
@@ -1003,48 +1072,15 @@ pub(crate) fn perform(
             on.or_else(|| names.name_of(u))
                 .unwrap_or_else(|| smp_store::uuid_string(u))
         };
-        let online = |u: u128| {
-            bodies(&players)
-                .into_iter()
-                .find(|b| b.uuid == u)
-                .map(|b| b.at)
-        };
         let off = |what: &str| format!("{what} can't be read (see the server log)");
         let look = smp_admin::Lookup {
             claims: smp.claims.as_ref().map_err(|_| off("claims.json")),
             places: smp.places.as_ref().map_err(|_| off("places.json")),
-            last: smp.last.as_ref().map_err(|_| off("last_positions.json")),
             find: &find,
             name_of: &name_of,
-            online: &online,
         };
-        admin = smp_admin::command(&me, &look, now, line).unwrap_or_default();
+        admin = smp_admin::command(&me, &look, line).unwrap_or_default();
         Vec::new()
-    } else if smp_reports::COMMANDS.contains(&word) {
-        let staff: Vec<u128> = players
-            .iter()
-            .filter(|p| p.permission >= smp_reports::LEVEL)
-            .map(|p| p.uuid)
-            .collect();
-        let economy = smp.economy.as_ref().ok();
-        let find = |n: &str| {
-            let on = players.iter().find(|p| p.name.eq_ignore_ascii_case(n));
-            on.map(|p| (p.uuid, p.name.clone()))
-                .or_else(|| ServerNames::read(&dir, economy).find(n))
-        };
-        let at = |u: u128| {
-            let p = players.iter().find(|p| p.uuid == u)?;
-            let [x, y, z] = p.position.map(|v| v.floor() as i64);
-            Some(format!("{} {x} {y} {z}", p.dimension))
-        };
-        let out = smp
-            .reports
-            .command(&me, &find, &at, &staff, now, line)
-            .unwrap_or_default();
-        for l in smp.reports.logged.drain(..) {
-            log::info!("[smp] {l}");
-        }
-        out
     } else if smp_ledger::COMMANDS.contains(&word) {
         let economy = smp.economy.as_ref().ok();
         let find = |n: &str| {
@@ -1064,29 +1100,6 @@ pub(crate) fn perform(
             line,
         )
         .unwrap_or_default()
-    } else if smp_vanish::COMMANDS.contains(&word) {
-        let ops: Vec<u128> = players
-            .iter()
-            .filter(|p| p.permission >= smp_vanish::LEVEL)
-            .map(|p| p.uuid)
-            .collect();
-        match &mut smp.vanish {
-            Ok(v) => {
-                let out = v.command(&me, &ops, line).unwrap_or_default();
-                // Hidden or shown at once; the subtitle comes with the next
-                // second (commands can't run inside a player's).
-                for (uuid, hidden) in v.changes() {
-                    game.native_hide_player(uuid, hidden.then_some(smp_vanish::LEVEL));
-                }
-                if let Ok(p) = &mut smp.presence {
-                    p.quiet = v.quiet();
-                }
-                out
-            }
-            Err(_) => vec![Out::Error(
-                "/vanish is off: vanish.json can't be read (see the server log).".into(),
-            )],
-        }
     } else if smp_nick::COMMANDS.contains(&word) {
         let names = ServerNames::read(&dir, smp.economy.as_ref().ok());
         match &mut smp.nicks {
@@ -1283,21 +1296,10 @@ fn show_admin(game: &mut Game<'_>, lines: Vec<smp_admin::Line>) {
     }
 }
 
-/// A player left the game (`native_player_logged_out`): where they stood is
-/// kept for `/smpadmin lastpos`. When the server stops they are still
-/// listed, so that place is exact; otherwise it is where the last second's
-/// look saw them. Queued for the next tick (or the save as the world
-/// closes): the hook may come while the SMP's state is held.
-pub(crate) fn player_left(game: &mut Game<'_>, uuid: u128, name: &str) {
-    let listed = game
-        .native_server_players()
-        .into_iter()
-        .find(|p| p.uuid == uuid);
-    let at = listed.map(|p| bodies(&[p]).remove(0).at);
-    let now = crate::now_ms();
-    LEFT.lock()
-        .unwrap_or_else(|e| e.into_inner())
-        .push((uuid, name.to_owned(), at, now));
+/// A player left the game (`native_player_logged_out`): queued for the next
+/// tick, as the hook may come while the SMP's state is held.
+pub(crate) fn player_left(uuid: u128) {
+    LEFT.lock().unwrap_or_else(|e| e.into_inner()).push(uuid);
     BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
 }
 
@@ -1325,17 +1327,6 @@ fn note_spawns(smp: &mut Smp) {
     }
 }
 
-/// The players who left since the last look, into `last_positions.json`.
-fn note_leavers(smp: &mut Smp) {
-    let left = std::mem::take(&mut *LEFT.lock().unwrap_or_else(|e| e.into_inner()));
-    for (uuid, name, at, when) in left {
-        let stood = smp.standing.remove(&uuid);
-        if let (Ok(l), Some(at)) = (&mut smp.last, at.or(stood)) {
-            l.left(uuid, &name, &at, when);
-        }
-    }
-}
-
 /// A player breaks or right clicks the block at `pos`: canceled in a chunk
 /// claimed by someone who doesn't trust them (`native_destroy_block`,
 /// `native_right_click_block`).
@@ -1354,10 +1345,18 @@ pub(crate) fn guard(game: &mut Game<'_>, pos: [i32; 3], canceled: &mut bool) {
     let Ok(claims) = &mut smp.claims else {
         return;
     };
+    // The handler is asked only where the claim would refuse: most blocks
+    // are free land or one's own.
+    let mut may = Grants::NONE;
+    if claims.foreign(who.uuid, &who.dimension, pos)
+        && perm_glue::has(game.h, who.uuid, May::ClaimsOverride)
+    {
+        may = may.with(May::ClaimsOverride);
+    }
     let me = Player {
         uuid: who.uuid,
         name: who.name.clone(),
-        level: who.permission,
+        may,
     };
     let economy = smp.economy.as_ref().ok();
     let name_of = |u: u128| {
@@ -1574,11 +1573,8 @@ fn settle(game: &mut Game<'_>, smp: &mut Smp, uuid: u128) {
         "b": smp_store::uuid_string(b.uuid), "b_items": b_items, "b_money": b.money,
     })) {
         fail(e)
-    } else if let Err(e) = game.native_exchange_items(a.uuid, &a.offer, b.uuid, &b.offer) {
-        let _ = economy.record(serde_json::json!({ "kind": "trade_failed", "why": &e }));
-        fail(e)
     } else {
-        // The balances were checked above: only the log could refuse now.
+        // Settle net coins before moving items; refund if the item swap fails.
         let net = a.money - b.money;
         let paid = match net.signum() {
             1 => economy.transfer("trade_money", a.uuid, b.uuid, net),
@@ -1586,8 +1582,20 @@ fn settle(game: &mut Game<'_>, smp: &mut Smp, uuid: u128) {
             _ => Ok(()),
         };
         if let Err(e) = paid {
-            log::error!("[smp] a trade's money: {e}");
-        }
+            let _ = economy.record(serde_json::json!({ "kind": "trade_failed", "why": &e }));
+            fail(e)
+        } else if let Err(e) = game.native_exchange_items(a.uuid, &a.offer, b.uuid, &b.offer) {
+            let refund = match net.signum() {
+                1 => economy.transfer("trade_money_refund", b.uuid, a.uuid, net),
+                -1 => economy.transfer("trade_money_refund", a.uuid, b.uuid, -net),
+                _ => Ok(()),
+            };
+            if let Err(re) = refund {
+                log::error!("[smp] failed to refund trade money after item swap error: {re}");
+            }
+            let _ = economy.record(serde_json::json!({ "kind": "trade_failed", "why": &e }));
+            fail(e)
+        } else {
         let (_, acts) = smp.trades.end(uuid, "");
         // Ended as a success: the menus close, with their own line.
         for act in acts {
@@ -1606,8 +1614,9 @@ fn settle(game: &mut Game<'_>, smp: &mut Smp, uuid: u128) {
                 ),
             )
         };
-        show(game, vec![line(a, b), line(b, a)]);
-        return;
+            show(game, vec![line(a, b), line(b, a)]);
+            return;
+        }
     };
     // Not settled: both must confirm again.
     if let Some(t) = smp
@@ -1769,7 +1778,7 @@ fn switched(
         }
         for p in players
             .iter()
-            .filter(|p| p.permission >= smp_switch::LEVEL && p.uuid != me.uuid)
+            .filter(|p| p.uuid != me.uuid && perm_glue::has(game.h, p.uuid, May::Switch))
         {
             out.push(Out::Tell(
                 p.uuid,
@@ -1835,8 +1844,7 @@ fn switched(
                     game.native_set_nickname(uuid, None);
                 }
             }
-            // `/invsee` refuses and its open menus take no click.
-            Part::Invsee | Part::Economy | Part::Presence => {}
+            Part::Economy | Part::Presence => {}
         }
     }
     BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
@@ -1852,24 +1860,6 @@ fn line_reason(switches: &Switches, changed: &smp_switch::Changed) -> String {
         .filter(|r| !r.is_empty())
         .map(|r| format!(": {r}"))
         .unwrap_or_default()
-}
-
-/// What a command of a part turned off answers.
-pub(crate) fn refusal(part: Part) -> String {
-    match smp_switch::refusal(part) {
-        Out::Error(s) | Out::Reply(s) | Out::Tell(_, s) | Out::All(s) => s,
-    }
-}
-
-/// Whether a part of the SMP is on (`/smp off` turns them off), for the
-/// SMP's other glue (`/invsee`).
-pub(crate) fn part_on(game: &Game<'_>, part: Part) -> bool {
-    let Some(dir) = game.native_world_dir() else {
-        return true;
-    };
-    state(dir.join(smp_store::DIR))
-        .as_ref()
-        .is_none_or(|s| s.switches.on(part))
 }
 
 /// A native menu closed: a trade's ends, nothing moved.
@@ -2024,13 +2014,20 @@ impl smp_auction::Hand for MenuBag<'_, '_> {
     fn held_whole(&self) -> Option<Result<smp_auction::Whole, String>> {
         None
     }
-    fn take_held(&mut self, _held: &smp_auction::Whole, _count: u32) -> Option<smp_auction::Whole> {
-        None
+    fn take_held(
+        &mut self,
+        _held: &smp_auction::Whole,
+        _count: u32,
+    ) -> Result<smp_auction::Whole, String> {
+        Err("Those items couldn't be taken.".into())
     }
     fn fits(&mut self, w: &smp_auction::Whole) -> bool {
         let Some(stack) = decode_stack(self.game, &w.data) else {
             return false;
         };
+        if tracked_listing(self.game, &stack) {
+            return tracked_delivery_slot(self.game, self.uuid, &stack).is_some();
+        }
         let max = self
             .game
             .max_stack_size(&self.game.item_id(&stack))
@@ -2125,7 +2122,7 @@ fn shop_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32, shift
     let me = Player {
         uuid,
         name: p.name.clone(),
-        level: p.permission,
+        may: Grants::NONE,
     };
     // A click on a stack of the player's own sells it; one on the menu is
     // the shop's.
@@ -2179,15 +2176,24 @@ fn shop_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32, shift
             uuid,
             name: me.name.clone(),
         };
+        let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
+        let now = economy.now;
         out = match (sale, click) {
-            (Some((id, n)), _) => smp
-                .market
-                .sell(economy, &me, &mut bag, &[&id, &n.to_string()]),
+            (Some((id, n)), _) => smp.market.sell_guarded(
+                economy,
+                &me,
+                &mut bag,
+                &[&id, &n.to_string()],
+                now,
+                played,
+            ),
             (None, Click::Buy(id, n)) => {
                 smp.market
                     .buy(economy, &me, &mut bag, &[&id, &n.to_string()])
             }
-            _ => smp.market.sell(economy, &me, &mut bag, &["all"]),
+            _ => smp
+                .market
+                .sell_guarded(economy, &me, &mut bag, &["all"], now, played),
         };
         // The menu shows the balance.
         out.retain(|o| !matches!(o, Out::Reply(s) if s.starts_with("Balance: ")));
@@ -2434,7 +2440,7 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
     let me = Player {
         uuid,
         name: p.name.clone(),
-        level: p.permission,
+        may: Grants::NONE,
     };
     let Ok(slot) = usize::try_from(slot) else {
         return;
@@ -2471,15 +2477,23 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
                 uuid,
                 name: me.name.clone(),
             };
+            let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
             out = match trade {
                 Click::Buy(id, n) => smp
                     .market
                     .buy(economy, &me, &mut bag, &[&id, &n.to_string()]),
-                Click::Sell(id, n) => {
+                Click::Sell(id, n) => smp.market.sell_guarded(
+                    economy,
+                    &me,
+                    &mut bag,
+                    &[&id, &n.to_string()],
+                    now,
+                    played,
+                ),
+                Click::SellAll(id) => {
                     smp.market
-                        .sell(economy, &me, &mut bag, &[&id, &n.to_string()])
+                        .sell_guarded(economy, &me, &mut bag, &[&id], now, played)
                 }
-                Click::SellAll(id) => smp.market.sell(economy, &me, &mut bag, &[&id]),
                 _ => Vec::new(),
             };
             out.retain(|o| !matches!(o, Out::Reply(s) if s.starts_with("Balance: ")));
@@ -2853,7 +2867,7 @@ fn ah_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
     let me = Player {
         uuid,
         name: p.name.clone(),
-        level: p.permission,
+        may: Grants::NONE,
     };
     let now = crate::now_ms();
     let cats = smp.shop_config.categories.clone();
@@ -2957,46 +2971,24 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     };
     let now = crate::now_ms();
     let mut out = Vec::new();
-    // Where each player stands, for where they leave from (once a second).
-    if n.is_multiple_of(20) {
-        for b in bodies(&players) {
-            smp.standing.insert(b.uuid, b.at);
-        }
-    }
     // A player who left with a `/sell` menu open: its items are settled (mailed, as they can't be given).
-    let gone: Vec<u128> = LEFT
-        .lock()
-        .unwrap_or_else(|e| e.into_inner())
-        .iter()
-        .map(|l| l.0)
-        .collect();
+    let gone = std::mem::take(&mut *LEFT.lock().unwrap_or_else(|e| e.into_inner()));
     for uuid in gone {
         sell::closed(game, smp, uuid);
     }
-    note_leavers(smp);
     note_spawns(smp);
-    // `/vanish`, once a second: the game told who is hidden (after a
-    // restart), and the subtitle sent to each vanished player on.
-    let vanished = smp.vanish.as_ref().map(|v| v.quiet()).unwrap_or_default();
-    let (mut subtitles, mut unvanished) = (Vec::new(), Vec::new());
+    check_nicknames(game, smp, &dir);
+    // Players a mod hides (a staff mod's vanish) are neither announced nor
+    // counted.
+    let vanished: HashSet<u128> = players
+        .iter()
+        .filter(|p| n.is_multiple_of(20) && game.native_hidden(p.uuid))
+        .map(|p| p.uuid)
+        .collect();
     if n.is_multiple_of(20)
-        && let Ok(v) = &mut smp.vanish
+        && let Ok(p) = &mut smp.presence
     {
-        let _span = crate::spans::guard("smp_vanish");
-        for (uuid, hidden) in v.changes() {
-            game.native_hide_player(uuid, hidden.then_some(smp_vanish::LEVEL));
-        }
-        for p in &players {
-            if vanished.contains(&p.uuid) {
-                subtitles.push((p.uuid, p.name.clone()));
-            } else if smp.vanish_titled.contains(&p.uuid) {
-                unvanished.push((p.uuid, p.name.clone()));
-            }
-        }
-        smp.vanish_titled = subtitles.iter().map(|s| s.0).collect();
-        if let Ok(p) = &mut smp.presence {
-            p.quiet = vanished.clone();
-        }
+        p.quiet = vanished.clone();
     }
     // Teleports: each tick while one warms up; requests expire once a second.
     // With places off only the playtime counts.
@@ -3223,11 +3215,6 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             }
         }
     }
-    // `/report`: operators who came on hear of the last day's reports.
-    if n.is_multiple_of(20) {
-        let on: Vec<(u128, u8)> = players.iter().map(|p| (p.uuid, p.permission)).collect();
-        out.extend(smp.reports.staff_joined(&on, now));
-    }
     // `/claim show`: the border once a second, to that player only.
     let mut particles = Vec::new();
     if n.is_multiple_of(20) {
@@ -3313,12 +3300,6 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         for change in pending {
             let names = names.as_ref().expect("read above");
             let real = names.name_of(change.uuid).unwrap_or_default();
-            if let Some(nick) = &change.nick
-                && game.native_text_allowed(nick) == Some(false)
-            {
-                out.push(Out::Tell(change.by, format!("{nick} isn't allowed here.")));
-                continue;
-            }
             out.extend(nicks.apply(&change, &real, now));
             let shown = change.nick.as_ref().map(|n| format!("~{n}"));
             if game.native_set_nickname(change.uuid, shown.as_deref()) {
@@ -3363,22 +3344,13 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     save(smp);
     drop(guard);
     for a in sleeps {
-        if let smp_presence::Act::Sleep(uuid, ignored) = a {
+        // A vanished player back from AFK still doesn't hold the night up:
+        // the mod that hid them said so.
+        if let smp_presence::Act::Sleep(uuid, ignored) = a
+            && (ignored || !game.native_hidden(uuid))
+        {
             game.native_sleep_ignored(uuid, ignored);
         }
-    }
-    // A vanished player doesn't hold the night up. The reminder is on the
-    // action bar, above the hotbar, not in the middle of the screen: sent once
-    // a second, it stays up (an action bar line lasts about 3 s), so it never blinks.
-    for (uuid, name) in subtitles {
-        game.native_sleep_ignored(uuid, true);
-        let line = serde_json::json!({"text": smp_vanish::SUBTITLE, "color": "aqua"});
-        game.native_run_command(&format!("title {name} actionbar {line}"));
-    }
-    for (uuid, name) in unvanished {
-        game.native_sleep_ignored(uuid, false);
-        // An empty line takes the reminder down at once, and leaves any title alone.
-        game.native_run_command(&format!("title {name} actionbar \"\""));
     }
     for line in particles.into_iter().chain(casino) {
         game.native_run_command(&line);
@@ -3398,42 +3370,43 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     show(game, out);
 }
 
-/// One line in the SMP's audit log (`/invsee`'s moves), outside a command:
-/// an Err when the log can't be written, or the economy is off.
-pub(crate) fn audit(dir: &std::path::Path, entry: serde_json::Value) -> Result<(), String> {
-    let mut guard = state(dir.join(smp_store::DIR));
-    let smp = guard.as_mut().expect("opened");
-    match &mut smp.economy {
-        Ok(e) => e.record(entry),
-        Err(_) => Err("the audit log is off (economy.json can't be read)".into()),
+/// Takes off the nicknames an older version let through that today's rules
+/// refuse, once a world: at the first tick, where the permission handler
+/// answers for players who are not on.
+fn check_nicknames(game: &mut Game<'_>, smp: &mut Smp, dir: &std::path::Path) {
+    if std::mem::replace(&mut smp.nicks_checked, true) {
+        return;
     }
-}
-
-/// A player who has played here, by name (any case): online first, then
-/// the economy's accounts and `usercache.json`.
-pub(crate) fn find_player(game: &Game<'_>, name: &str) -> Option<(u128, String)> {
-    if let Some(p) = game
-        .native_server_players()
+    let Ok(n) = &mut smp.nicks else {
+        return;
+    };
+    // A failed answer keeps the nickname.
+    let bypass: HashSet<u128> = n
+        .all()
         .into_iter()
-        .find(|p| p.name.eq_ignore_ascii_case(name))
-    {
-        return Some((p.uuid, p.name));
+        .map(|(uuid, _)| uuid)
+        .filter(|&uuid| perm_glue::ask(game.h, uuid, May::NickBypass) != Some(false))
+        .collect();
+    let names = ServerNames::read(dir, smp.economy.as_ref().ok());
+    for (uuid, nick, why) in n.purge(&names, &|uuid| bypass.contains(&uuid)) {
+        let real = names
+            .name_of(uuid)
+            .unwrap_or_else(|| smp_store::uuid_string(uuid));
+        log::warn!("[smp] nickname {nick} of {real} taken off: {why}");
     }
-    let dir = game.native_world_dir()?;
-    let guard = state(dir.join(smp_store::DIR));
-    let economy = guard.as_ref().and_then(|s| s.economy.as_ref().ok());
-    ServerNames::read(&dir, economy).find(name)
+    if let Err(e) = n.save() {
+        log::error!("[smp] {e}");
+    }
 }
 
 /// The names a nickname may not copy: the economy's accounts, the server's
 /// `usercache.json` (everyone who has joined) and `ops.json`, beside the
 /// world's folder. Read for each `/nick` and each second with changes.
 struct ServerNames {
-    /// (UUID, real name), and whether an operator.
+    /// (UUID, real name).
     names: Vec<(u128, String)>,
+    /// The operators' names.
     ops: Vec<String>,
-    /// Operators by UUID, with their level.
-    levels: Vec<(u128, u8)>,
 }
 
 impl ServerNames {
@@ -3457,19 +3430,11 @@ impl ServerNames {
                 names.push((uuid, name.to_owned()));
             }
         }
-        let ops_file = list("ops.json");
-        let ops = ops_file
+        let ops = list("ops.json")
             .iter()
             .filter_map(|e| e["name"].as_str().map(str::to_owned))
             .collect();
-        let levels = ops_file
-            .iter()
-            .filter_map(|e| {
-                let uuid = e["uuid"].as_str().and_then(smp_store::parse_uuid)?;
-                Some((uuid, e["level"].as_u64().unwrap_or(4).min(4) as u8))
-            })
-            .collect();
-        Self { names, ops, levels }
+        Self { names, ops }
     }
 }
 
@@ -3492,12 +3457,6 @@ impl smp_nick::Names for ServerNames {
             .iter()
             .find(|(u, _)| *u == uuid)
             .map(|(_, n)| n.clone())
-    }
-    fn level(&self, uuid: u128) -> u8 {
-        self.levels
-            .iter()
-            .find(|(u, _)| *u == uuid)
-            .map_or(0, |(_, l)| *l)
     }
 }
 
@@ -3548,4 +3507,38 @@ pub fn closed() {
         save_now(smp);
     }
     *state = None;
+}
+
+#[cfg(test)]
+mod auction_provenance_tests {
+    use super::*;
+
+    #[test]
+    fn removal_refuses_holds_and_partial_tracked_listings() {
+        let err = check_listing_removal(true, 8, 8, || true).unwrap_err();
+        assert!(err.contains("quarantined"));
+        let err = check_listing_removal(false, 8, 7, || true).unwrap_err();
+        assert!(err.contains("whole tracked stack"));
+        assert_eq!(check_listing_removal(false, 8, 8, || true), Ok(()));
+        assert_eq!(check_listing_removal(false, 8, 7, || false), Ok(()));
+    }
+
+    #[test]
+    fn tracked_delivery_uses_the_component_stack_limit() {
+        use mod_api::Tag;
+        let raised = Tag::compound([("minecraft:max_stack_size", Tag::Byte(32))]);
+        let removed = Tag::compound([("!minecraft:max_stack_size", Tag::Compound(Default::default()))]);
+        assert_eq!(delivery_stack_limit(Some(&raised), || Some(16)), Some(32));
+        assert_eq!(delivery_stack_limit(Some(&removed), || Some(16)), Some(1));
+        assert_eq!(delivery_stack_limit(None, || Some(16)), Some(16));
+    }
+
+    #[test]
+    fn tracked_delivery_requires_an_empty_player_slot() {
+        let mut slots = vec![Some("matching stack"); 36];
+        slots.push(None);
+        assert_eq!(empty_delivery_slot(&slots), None);
+        slots[7] = None;
+        assert_eq!(empty_delivery_slot(&slots), Some(7));
+    }
 }
