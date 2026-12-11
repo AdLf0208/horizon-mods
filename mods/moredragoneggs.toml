@@ -24,6 +24,14 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "moredragoneggs.hmod"
+sha256 = "d61456a99fd7cfbcf1cfcd301edae5a4ec7afb44008f0bb17a5ea9e56447da3f"
+changelog = """Restores the last two 0.1.0 diagnostic warns, closing every silent-failure gap in the port. Podium: the silent podium_top early return now queues the retired no podium floor at 0,0 WARN (with the measured top position) before the kill is dropped. Head air: the glue head_spot None now returns its base so the spawn_head branch queues no air cell for the dragon head around {base} at Warn; both lines drain through console_log in the same pass. Census: podium silence at the podium_top drop points, head-air silence in the glue candidate loop; formats recovered from retired 0.1.0 lines 179 and 273. Measured first in game: on a genuine fight kill no pre-placed stone reaches the planner because the engine dragon_killed to activate_exit_portal to place_podium path rewrites every podium-side cell before the port pass (dragon.rs:3159, end.rs:937-965), so three probe attempts are kept; the head-air leg therefore rides a summoned dragon with no dragon_killed on removal (the recorded deviation), kills 1-3 keeping the genuine proofs. Proved in game on the exact bytes: MODE=head with all four candidate cells stone-verified prints the parsed WARN no air cell for the dragon head around [0, 65, 0] while the egg still lands at 66, zero heads placed, state kills 2; MODE=default chmod-rig WARN parsed with egg landing plus CONTROL zero mod lines; SELFTEST=1 ends FAIL/EXIT:1. The podium-floor line itself is unit-proved only (blocked: no deterministic surface_heights-failure trigger at this pin; zero podium lines asserted on every resolved-podium leg — stated in notes). Ladder at Horizon 11cd443: 30 unit tests pass (red-first unresolved imports), clippy/fmt clean, runtime.rs byte-identical, check + fits green, package built twice byte-identical. No 0.1.0 diagnostic remains unrestored; the summoned-dragon row stands blocked(no DragonRef fight-dragon predicate), re-checked at the next pin."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-11"
 game = "26.3"
