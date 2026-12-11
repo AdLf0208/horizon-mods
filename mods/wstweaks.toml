@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "e3ff16e399a9604c552a24f082d6370c312f1695c31ce1beb0fb37eac1d501dc"
+changelog = """Models Convert All Biomes plus All Biomes Chance (defaults false / 0.15). Gate measured present: LevelRef::brightness reads stored Block and Sky light at the mob_spawned position, raw brightness (darken 0) is max(block, sky), and the roll draws via LevelRef::with_random on the level stream (same discipline as the shard roll). Config rides the Give Bows path (register_configs/config_loading plus mtime re-read), read before the roll in mob_spawned. Jar semantics (WSTConfig.java:19-20, WSTEvents.java:27): convert on NETHER or (allBiomes and raw brightness strictly below 9 and roll strictly below chance); the dimension check is skipped when the key is on (End included), the Nether branch short-circuits all reads, and either light layer at 9 or above blocks conversion. Config parse keeps the 0.15 default on invalid values and clamps finite values. Proved in game on the exact bytes: enclosed dark box converts at chance 1.0 (OVERWORLD_DARK_CONVERTED with parsed bow equipment), stays at 0.0 (OVERWORLD_DARK_KEPT), stays with the key off, and stays bright at noon raw 15; SELFTEST inversion fires FAIL/EXIT:1; default, spawn-stage probe, alias, configkeys, deleteswords and control legs green in the same harness. Ladder at Horizon 11cd443: 19 unit tests pass (red-first 40 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-11"
 game = "26.3"
