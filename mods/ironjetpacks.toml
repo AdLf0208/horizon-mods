@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "0596535edaba2ac1bbf12d988d1f2c0cb78f929f93e1417dd627542a76470521"
+changelog = """Closes gap 3 (hover/throttle keybinds) at Horizon 11cd443: upstream defaults registered via register_key_mapping (hover toggle, throttle down/up), client input_key hook routes real key taps through mod_key/key_presses into send_chat -> run_mod_command, state lives as ironjetpacks:hover / ironjetpacks:throttle components on the worn stack, pure rules in runtime. Proved in game on the exact bytes with REAL ctl key taps (ctl can drive keys at this pin — every tap sent and answered, none claimed unsent): H tap writes hover on the chest stack, airborne hover settles at vy_min -0.2258 vs hover-off free fall -1.0248 (sampled vy lags the -0.075/tick target, so the assertion is the stated differential, recorded in notes), second tap writes hover:0b, sneak-descend -0.3939, two comma taps set throttle 0.6 (ascent vy_max 0.2296) and period taps restore 1.0; unmodded control refuses the jetpack id; SELFTEST hover inversion ends FAIL/EXIT:1; flight/tank/item-bar legs green same run. Ladder: 40 unit tests pass (red-first E0425/E0599), clippy/fmt clean, check + fits green, verify-sdk-package 1/1, package built twice byte-identical. (Respawn note: prior agent's product work verified intact; only the two legs stale against the final tree — e2e.sh mtime and fmt.log — were re-run cwd-robust.)"""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-11"
 game = "26.3"
