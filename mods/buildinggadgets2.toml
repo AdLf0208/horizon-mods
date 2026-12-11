@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-10"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "563fd8d6f1786887fe80a5216cc2d10c313d080e7efa8f0bb5d07564ae1e1f1d"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be with no behaviour change. Re-measured the strictly additive pin delta (0 removals) and re-proved the eight modes, cleanBlockState, deny tag, five recipes and four gadget plan readouts in game on the exact bytes; the existing placement, preview and RenderBlock holds remain blocked and unchanged."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-11-24"
 game = "26.3"
