@@ -200,3 +200,13 @@ protected release workflow; registry packages do not acquire invented signing ke
 Any future third-party build must run without write/signing credentials and outside any cache scope trusted
 publishers restore; only bounded, digest-checked data may cross into a separate publisher. It must never execute
 uploaded artifacts or scripts in that publisher. There is no such build job to enable in this cutover.
+
+## Sponsor
+
+<a href="https://coderabbit.link/horizon">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/horizon-rust/horizon/main/docs/media/readme/coderabbit-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/horizon-rust/horizon/main/docs/media/readme/coderabbit-light.png">
+    <img src="https://raw.githubusercontent.com/horizon-rust/horizon/main/docs/media/readme/coderabbit-light.png" alt="Code reviews by CodeRabbit" width="260">
+  </picture>
+</a>
