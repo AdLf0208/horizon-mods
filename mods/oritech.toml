@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "452940e9b0158880e9cc15b2738cb8bfff30bcaf2aca4d2b6ec0424628a52db8"
+changelog = """Adds laser-arm mining behaviour, closing slice-16 deviation 3 for mining. Surface gate — all four parts present, nothing blocked: hardness via BlockStates::destroy_speed; one-call removal+drop capture via LevelRef::destroy_block with collect; slot insertion via transaction at level_tick_post; parsed readback via the extended laser readout. Jar rules spot-checked against the retained clone: needed = (int)(1024 * hardness^0.5) (base OritechConfig.java:406, exponent :33-35), 128 FE per firing, overshoot carries. Brief correction (artefact wins): slot 0 receives minecraft:cobblestone x1, not stone — upstream rolls loot with an empty hand stack and stone is the silk-touch child in 26.3's table. Proved in game on the exact bytes (respawn adoption: predecessor implementation adopted only after re-verification, every leg re-run this session): aimed+unfuelled inert; fuelled+unaaimed only fills (1728 FE, stone intact); frozen at 2112 FE with the generator removed and no energy prime, designator-aimed mines the target — cell becomes minecraft:air, slot0 cobblestone x1, progress 26 carried, buffer falls 2112 to 832 = exactly 1280 FE (ten firings for 1254 needed); bedrock refused/inert; LA-LE drill/designator legs green in the same run; SELFTEST_MINING ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 214 unit tests pass (red logs kept), clippy/fmt clean, check + fits green, carry check 486 files 0 differ, package built twice byte-identical. Routing note: remote e2e exits 1 missing horizon-ctl (measured), so e2e ran on a local slot while test/lint/build forwarded."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-11"
 game = "26.3"
