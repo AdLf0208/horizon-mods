@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-11"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "f8303690261870135c442ef780fdc3b7e5115e9246b6670c25dfb6dd5ef71005"
+changelog = """Closes PR 1859 item 4: the generated LEAVES_BLOCKS table (14 vanilla ids baked from prepared 26.3 blockstates) is deleted and replaced with a runtime tag query. Gate measured first: Host::block_in_tag(BlockKey, tag) -> Option<bool> exists at the pin (merged tags including datapacks/content mods; None before tags load), with a working consumer precedent in mob_grinding_utils. Coverage difference stated: identical in an unmodified game (merged tag equals the same 14 vanilla leaves); mod/datapack leaves added to minecraft:leaves now decay, leaves removed from the tag no longer do — the opposite of the static table. Self-trap closed: our own content puts naturesaura:decayed_leaves in that tag, so the pure rule excludes it explicitly (upstream targets LeavesBlock instances). None (tags not yet loaded) makes the leaf branch inert while grass stays unaffected. Implementation: runtime grass_die_replacement(block, in_leaves_tag) pure rule plus lib glue querying block_in_tag with LEAVES_TAG="minecraft:leaves"; harness gained phase L and SELFTEST=leaftag, and fail() now prints its verdict after the log dump so FAIL lands in the tail check-slice scans. Proved in game on the exact bytes: Aura spot drain turns oak leaves into naturesaura:decayed_leaves while undrained leaves stay oak (area -1500000); drained stone stays minecraft:stone; SELFTEST=leaftag ends FAIL/EXIT:1; all phases A-L green in the same run. Ladder at Horizon 11cd443: 26 unit tests pass (red-first 11 signature errors), clippy/fmt clean, check + fits green (scoped local pair; remote cannot verify the signed SDK channel), verify-sdk-package 1/1, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-11-24"
 game = "26.3"
