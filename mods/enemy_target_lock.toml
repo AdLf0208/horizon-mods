@@ -1,0 +1,40 @@
+id = "enemy_target_lock"
+kind = "native-mod"
+name = "Enemy Target Lock"
+summary = "Lock onto mobs or players, adjust aim, and redirect clicks, with fail-closed multiplayer permission."
+description = """
+**Lock onto a mob, inspired by soulslike games.**
+
+- **Middle-click** to lock onto the mob or player nearest your view; again to release.
+- **Scroll** to switch targets left or right.
+- **Automatic aim adjustment** turns your real aim toward the target while locked.
+- **Left/right clicks** are redirected to the locked target instead of the crosshair ray.
+- **Smooth camera**, with a cinematic over-the-shoulder view in third person.
+- **Bows, tridents and thrown items** aim for drop and target movement.
+- **Aim assist** optionally nudges aim toward a mob under the crosshair when not locked.
+- Adjustable in-game: Options > Mods > Enemy Target Lock > Config (the master toggle is above **Target Players**).
+
+**Multiplayer:** the integrated-world owner is always allowed; LAN guests require the host's explicit **Allow LAN Friends** opt-in, off by default. Dedicated servers require `allow_lock_on = true`, also off by default. Guests disconnect when the host denies or revokes permission; clients also disconnect if a server does not support the permission handshake. Unknown or lost host permission stays disabled. [How it works](https://github.com/GoodDay360/enemy-target-lock#multiplayer-and-fair-play).
+
+![Locked onto a pillager](https://raw.githubusercontent.com/GoodDay360/enemy-target-lock/main/screenshots/1.jpg)
+
+![Cinematic third-person lock-on](https://raw.githubusercontent.com/GoodDay360/enemy-target-lock/main/screenshots/2.jpg)
+
+Native source mod: the launcher builds it for your Horizon version; it runs with your account's permissions. No Minecraft code or assets. MIT licensed."""
+authors = ["GoodDay360"]
+owners = ["GoodDay360"]
+owner_ids = [59399625]
+license = "MIT"
+source = "https://github.com/GoodDay360/enemy-target-lock"
+icon = "icons/enemy_target_lock.png"
+categories = ["utility", "game-mechanics"]
+tags = ["lock-on", "target-lock", "combat", "camera", "third-person", "aim", "bow"]
+screenshots = ["screenshots/enemy_target_lock/1.jpg", "screenshots/enemy_target_lock/2.jpg"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-11-24"
+game = "26.3"
+file = "enemy_target_lock-0.1.0.hmod"
+sha256 = "565c0a24900c80dbe224d0aaeb7023fb10481b067c8181b01e0dcf6ec651e5af"
+changelog = "Added an in-game Enemy Target Lock master toggle above Target Players. The integrated-world owner is always allowed; LAN guests still need fresh affirmative permission, and dedicated-server permission defaults off. Unsupported permission handshakes disconnect the client; connection changes clear grants, old protocol answers are ignored, revocation is immediate, and lost updates expire permission. Pinned to Horizon f1bb66f and Horizon Mixins e59da90."
