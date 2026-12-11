@@ -1,0 +1,34 @@
+id = "ench_desc"
+kind = "mod"
+name = "Enchantment Descriptions"
+summary = "Lists what each enchantment does on an enchanted book's tooltip, in 25 languages."
+description = """
+A client-side port of [Enchantment Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions) by Darkhax to Horizon, as a WebAssembly mod.
+
+- An enchanted book's tooltip lists each of its enchantments with a short description, in the language of the game: 25 locales ship in the package.
+- Enchantments from content mods get a description when the original has a line for them (Go Fish, Shields+, Grapple Mod, Hunter's Return, Better Archeology, Deeper Darker, Endless Biomes, Stalwart Dungeons, Dungeons Enchantments, Create Stuff Additions, Improved EXP).
+- One switch for the descriptions on the mod's page in Options > Mods. The file `config/ench_desc.json` holds `only_on_books`, `only_in_enchanting_table`, `prefix`, `suffix` and `style`, and an edited file is read while the game runs.
+
+It reads item tooltips and draws text in them. It changes nothing in the world and sends nothing anywhere. Some servers may disallow client mods: check their rules first.
+
+An unofficial port, not affiliated with Darkhax. Original mod: https://github.com/Darkhax-Minecraft/Enchantment-Descriptions (Darkhax, GNU Lesser General Public License 2.1 only). The port ships the original's language files and logo under that licence, keeps its copyright and licence notices in `LICENSE` and `NOTICE.md` inside the package, and is itself released under the LGPL 2.1 only.
+
+Known limits: an enchantment the enchanting table offers shows no description (no hook gives that tooltip to a mod), and an enchantment whose name is not the conventional `enchantment.<namespace>.<path>` key gets none.
+"""
+
+authors = ["Darkhax", "Xileon-exe"]
+owners = ["Xileon-exe"]
+owner_ids = [193354266]
+license = "LGPL-2.1-only"
+source = "https://github.com/Xileon-exe/enchantment-descriptions_horizon"
+icon = "icons/ench_desc.png"
+categories = ["utility"]
+tags = ["tooltip", "enchanting", "books", "translations", "port"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-10"
+game = "26.3"
+file = "enchantment_descriptions.hmod"
+sha256 = "ab43f4b1f76c8740888337e801eafa2b926521cf658069f7f342a78a7c6dcf1c"
+changelog = "First published Horizon version: descriptions for each enchantment on an enchanted book's tooltip in 25 languages, one switch in Options > Mods and a config file for the rest."
