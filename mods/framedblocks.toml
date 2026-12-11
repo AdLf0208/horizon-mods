@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "553fccf899dc522dd030b0ab8c23bbce77d4cf09dab1007ea0afafc047b34fc3"
+changelog = """Adds the camo return on explosion break, a real behaviour change at Horizon 11cd443. A camo'd frame destroyed by an explosion now returns its camo beside the frame. Gate measured first: explosion_detonate exists (hook:explosion_detonate, ServerHost, before any block is hit) and loot_drops fires for explosion loot; block_drops was rejected (explosion block_entity is none and LevelHost has no item_key), on_block_exploded is listen-only, and can_drop_from_explosion is a gate only. Upstream re-read at 4f74728e: getCamoDrops dynamic loot drop via addAdditionalDrops/dropCamo — any BE-carrying loot roll returns the camo. The player mechanism is mirrored exactly: resolve and stash by position while the BE exists (explosion_detonate), loot_drops hands it back, tick-end clears. The pure drop rule (BreakSource/break_camo_drop) is shared by both break paths. Proved in game on the exact bytes (redstone-primed TNT on bedrock, parsed ground entities via ctl entities): camo'd frame drops framed_cube 1 plus gold_block 1 with readout no block entity; uncamo'd control drops frame only, gold 0; player-break phases unchanged (4,6,7,9-14 green in the same run); main PASS/EXIT:0; SELFTEST_CAMOEXPLOSION=1 ends FAIL/EXIT:1. Harness traps recorded (summon primed_tnt refused at this pin; flint-and-steel flaked on hotbar search; redstone signal is the shipped method). Ladder: 40 unit tests pass (red-first 12 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-10"
 game = "26.3"
