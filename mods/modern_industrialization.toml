@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-11"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "8bd16a9df91ee96c81092c12d6a59cd851fd688376aac233a33121279dd8f617"
+changelog = """Slice 19 registers the jar's 32 MI nugget items and carries the 34 nugget macerator rows (eu 2, one c:nuggets nugget to 1 tiny dust certain: 200t aluminum/chromium/invar/iron/lead/nickel/platinum/steel/uranium; 100t annealed_copper/antimony/battery_alloy/bronze/copper/cupronickel/electrum/gold/silicon/silver/tin/uranium_238; 400t beryllium/kanthal/stainless_steel/superconductor/titanium; 800t he_mox/he_uranium/iridium/le_mox/le_uranium/plutonium/tungsten/uranium_235). Iron/gold verdict measured: the jar has no MI iron_nugget/gold_nugget and no c:nuggets/iron or gold tag, so those rows consume vanilla minecraft:iron_nugget/gold_nugget and are not registered (unit-asserted absent); copper follows the jar tag to MI copper_nugget alone. The 12 new tiny dusts register with their first consuming row (23 to 35 of 54; no row outputs an unregistered item). Macerator table 227 to 261 rows (243 jar files selected; 263 with the coke oven's two; 63 remain of 324). Proved in game on the exact bytes: all 32 nuggets and 12 tiny dusts give-accepted; one aluminum_nugget at 10,000 FE for 60 ticks reads 6000/32000 FE with exactly 1 aluminum_tiny_dust and the nugget consumed; SELFTEST=material inverts the AJ leg first and ends FAIL/EXIT:1; slices 1-18 regressions green including smelting V/AZ/X. Ladder at Horizon 11cd443: 98 unit tests pass (red-first 3 failed), clippy/fmt clean, generators green (furnace matches unchanged at 3 rows), check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-11"
 game = "26.3"
