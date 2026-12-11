@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "29f76c61158f0b2e7d5f1b36e4c7cc5682be557cc38aae5b89685df116450728"
+changelog = """Adds the polished blackstone brick wall pair (twenty-fourth reinforced wall pair): securitycraft:reinforced_polished_blackstone_brick_wall converting minecraft:polished_blackstone_brick_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_polished_blackstone_bricks). Mesh gate first: 7 jar files byte-inventoried (0 builtin/entity), parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/polished_blackstone_bricks), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 45 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-44 green in the same leg; SELFTEST=polished-blackstone-brick-wall inverting north ends FAIL/EXIT:1. The default leg flaked four times under load in pre-existing phases 30-31 (reach/face loss while falling, slice-25 flake shape; attempts preserved); fix is harness-only — one diagonal stone two blocks below each wall phase teleport spot (phases 30-45), stopping the fall at wall-face eye height, no assertion/state/conversion changed. Ladder at Horizon 11cd443: 115 unit tests pass (red-first 2 failed; PAIRS array resized to 24), clippy/fmt clean (one fmt join fixed en route), check + fits green from the port directory with the full-sha build, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-11"
 game = "26.3"
