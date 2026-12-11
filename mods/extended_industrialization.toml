@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.12"
+published = "2026-12-11"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "c1899e182ce7e739e88a9376ea85da8e8d0b9f94da8175d8f13a8b65a79e96fa"
+changelog = """Adds the Processing Array: four registered shapes (depths 3/5/7/9; 26/44/62/80 members; centre pipe column, glass middle-row sides, batch caps 8/16/32/64), hatch flags on casing only, machine slot as a GUI stack of machine items whose recipe type runs in batches limited by placed count clamped to shape cap, processingArrayEU 1.0 (full multiplied total). Acceptance measured from the jar: electric crafting machine blocks not in the empty-by-default blacklist — accepted here are the electric canning machine, electric composter and electric brewery (canning proven in game; composter/brewery unit-tested); bending machine and alloy smelter gated (not ported — MI items, deviation 34). Proved in game on the exact bytes: mis-shaped control formed no with 2000 FE held, input intact after 45 ticks; completed shape formed yes (shape 0, batch 1), one batch cycle spent parsed FE 2000 -> 0 filling one glass bottle from 350 mB water, product out through the container; break drops its own item; unmodded control refuses the block type; SELFTEST=processing_array ends FAIL/EXIT:1; farmer/large-furnace/waste/composter/brewery/extractor/honey/distilled legs green same run. Ladder at Horizon 11cd443: 154 unit tests pass (red-first), clippy/fmt clean, generators + dialect green, check + fits green, package built three times with the rerun byte-identical to delivered. (Respawn note: prior tree verified final on disk; only stale/missing legs — unit/clippy rerun, missing fits, proving package build, launcher build, both e2e legs — were re-run; red harness legs kept.)"""
+
+[[versions]]
 version = "0.1.11"
 published = "2026-12-11"
 game = "26.3"
