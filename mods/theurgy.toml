@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "694b7f01688aabd26a0f873e24eb80be595677fdedd3f4b61ae64b670de55474"
+changelog = """Adds the Caloric Flux Emitter (remote heat), closing the "Heat beyond the brazier" gap. Jar/surface derivation: store 1000 flux, 100 per push every 20 ticks, 120 hot ticks, book range 8 (inclusive ruling over upstream strict less-than-8, recorded), redstone-off gate, one linked target, consumers sample hotUntil. All surfaces present at Horizon 11cd443; nothing blocked. Proved in game on the exact bytes: fed emitter 8 blocks from a stone-backed oven (not under it) reads parsed heatCache 1 at progress 79/100 and completes one strata salt; redstone gate off/on proven; unfed cold control stays progress 0 with heatCache 0; retargeted emitter heats the distiller to one mercury shard; phases A-O regressions green in the same run; SELFTEST ends FAIL/EXIT:1. Ladder: 104 unit tests pass, clippy/fmt clean, all generators check green (907 content files, dialect clean on tree and package), check + fits green, package built twice byte-identical, runtime.rs untouched. Respawn note: a predecessor had landed the implementation and package but its in-game leg never passed (nine FAIL attempts); the respawn adopted the verified code/package unchanged and redid only the phase-P harness (fresh PX=240 column, loaded-chunk floor fill, enabled-pattern parser fix, redstone leg reordered to wait out the residual 120-tick hot window), the SELFTEST leg, notes and report."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-11"
 game = "26.3"
