@@ -30,9 +30,41 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "b1e5144faabf67b478e960bad30dcdfffad0ecb81efa7ff33489219e61347c3d"
+changelog = """Adds the third gear, the shovel, on the pickaxe/axe drivers unchanged. Derivation before playing: jar silentgear:shovel from shovel_head (main) + rod with the #// blueprint recipe; folds iron 250/6/14/iron and diamond 1561/8/10/diamond, identical to the vanilla 26.3 iron/diamond shovel components measured in the pin items data. Tag census: mineable/shovel has 36 blocks and intersects every incorrect_for tier tag in empty sets, so no obsidian-class gate exists on the shovel axis; the gate block is the hardest shovel block, muddy_mangrove_roots at 0.7, inside an identical 0.15 s tick-synchronised budget (diamond 3 ticks, iron 4). Dirt leg: diamond 2 ticks, iron 3. Proved in game on the exact bytes: cross-gear refusals verbatim (a pickaxe_head is not a shovel_head; an axe_head is not a shovel_head); iron shovel assembles 250/6/14 with the mineable/shovel patch; iron dirt breaks in exactly 3 ticks with drop and damage 1; iron gate times out intact (no drop, no damage); diamond shovel 1561/8/10 with max_damage 1561; diamond dirt exactly 2 ticks; diamond gate exactly 3 ticks in budget with ground drop confirmed by independent ctl entities poll and damage 1 to 2; pickaxe and axe legs green in the same run; SELFTEST=1 fails at the gate leg with EXIT:1. Eight harness findings preserved in evidence (occluded ray, budget window, burn-dig consuming the target, drop merge, reply race, phase race fixed by tick synchronisation). Ladder at Horizon 11cd443: 37 unit tests pass (red-first 2 shovel failures), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "317710a90671d4d2cfee35b90fa0fec2b02bf615c6fb77db55936cd22ae329f5"
+changelog = """Adds the second gear, the axe, on the pickaxe drivers unchanged. Jar derivation: silentgear:axe = axe_head (main) + rod + axe_blueprint; iron fold 250/6/14/iron and diamond 1561/8/10/diamond equal the vanilla 26.3 axe components measured in the pin data. The item is built from minecraft:iron_axe with the measured tool rules (incorrect_for_iron false, mineable/axe true at 6.0f — the prescribed patch); the only pickaxe-specific branching removed was the hard-coded mineable/pickaxe string in tool_patch, now gear-tagged. Gate measured before playing: pin tag data shows mineable/axe intersect incorrect_for_iron_tool is empty, so no obsidian-class gate exists on the axe axis; the gate is the hardest mineable/axe block, creaking_heart at hardness 10.0, inside the identical 44-tick budget. Proved in game on the exact bytes: iron axe assembles 250/6/14 with the mineable/axe patch and the cross-refusal (a pickaxe_head is not an axe_head); oak log breaks in exactly 10 ticks (iron) and 8 ticks (diamond) with drop and damage 1; creaking heart times out intact for iron (needs 50) and breaks for diamond in exactly 38 ticks with resin_clump 2 and damage to 2; pickaxe legs (stone 8/6, obsidian 188/timeout) green in the same run; SELFTEST=1 fails at the gate leg with EXIT:1. Ladder at Horizon 11cd443: 35 unit tests pass (red-first 2 axe failures), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "46d765c9e3d79d6c53035be6eb50c11a7306e95bd2c549fea7a9768fdc3a3723"
+changelog = """Closes gap 1's per-stack stats at Horizon 11cd443 — all four reads re-verified against the pin surface: mining speed is drivable via the now-stamped `hook:player_break_speed` (dispatch copies new_speed back into destroy progress; the event carries only the player id, so glue resolves the held stack and rescales by gear/6 — exact without efficiency, proportional with it, recorded deviation); correct-for-drops, wear and max-damage read stack patches first, and assembly now writes them all: `minecraft:tool` with vanilla's per-tier rule shape (incorrect_for_<tier>_tool false, mineable/pickaxe true), explicit `damage_per_block` 1, and folded `minecraft:max_damage`. The refusal is lifted for every structurally valid fold (diamond main 1561/8/10 + wood rod re-derived from jar part data); structural refusals unchanged; enchantment stays item-level (gap 7, disclosed). Proved in game on the exact bytes: iron re-proven at exactly 8 ticks with cobblestone + damage 1; the diamond pickaxe assembles (durability=1561, harvest_speed=8, tier=diamond), held max_damage reads 1561 with the patch speed still 6.0f — so its measured 6 ticks can only come from the hook's ×8/6 rescale — cobblestone drop, damage 1; SELFTEST inverts the tick assertion to FAIL/EXIT:1. Ladder: 33 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "02a6743dd2824f1975459368f92485882932cced2bbd3cd93019b30f3b8aafce"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical, no glue fix forced by the additive API delta — only harness fail() log ordering changed, tools/ is unpacked). First in-game run at the current pin, closing notes gap 0: on a launcher-built game the unassembled blueprint builds nothing (refusal parsed), blueprint + iron head + wood rod assembles one silentgear:pickaxe whose held component reads durability=250 harvest_speed=6 enchantment_value=14 tier=iron with max_damage 250; in survival it breaks stone in 8 ticks with its cobblestone drop and takes 1 damage, while a stick control breaks nothing in the same budget and an axe head is refused verbatim; SELFTEST=1 ends FAIL/EXIT:1. Gaps 1-8 stay recorded open and unclaimed (per-stack tool stats — only the iron combination is functional; other gear, traits/grades, compound parts + custom recipe types, salvage/repair/machines, client renderer/tint, per-stack enchantability, full content carry). Ladder at Horizon 11cd443: 29 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical, no packed Cargo.lock. Stale 0-byte fmt logs rename-preserved and disclosed; nothing hand-edited."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "silentgear.hmod"
 sha256 = "c1bc5a29aef1b16184817a66a0aace9e661ea400d243aa1e0e916eadba9d1bb7"
-changelog = "First release"
+changelog = """First release"""
