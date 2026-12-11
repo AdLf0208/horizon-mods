@@ -33,6 +33,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "tools", "armour", "equipment"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-11"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "63f1474e7cd947708c0ab68c8a33cc4080e1d751742e7144e454af40a54bddd4"
+changelog = """Stamps the documented per-material stats on all 72 items. Table derived from upstream source at tag v1.21.1-10.7.19.85 (commit a00109e4, matching the pack jar): per-material uses/speed/bonus/enchant/shield/axe/toughness/knockback-resistance (steel 500/8/3/16/448/7/-3.0/2/0; osmium 1024/4/4/14/672/8/-3.3/3/0.1; obsidian 4096/12/8/18/1680/7/-2.9/5/0.2; bronze 375/7/2/10/403; lapis 128/9/1/32/224; glowstone 384/15/2/20/381), per-kind defaults from BaseMekanismMaterial, armour durability/defence per slot, vanilla paxels at twice tier uses. Measured source wins over the wiki table recorded earlier (e.g. steel armour 220/320/300/260 per slot, not the wiki figures) — correction recorded in FINDINGS and notes. Pin verdict at 11cd443: declarations patch template components, and max_damage, tool, attribute_modifiers, enchantable and repairable are all stamped for all 72 items (sword keeps template cobweb rules: upstream sword mining is not tier-speed based; knockback resistance stamped osmium 0.1 / obsidian 0.2). Glowstone piglin neutrality is blocked (no piglin-neutrality component/tag read at this pin). Proved in game on the exact bytes: valid control refuses the ids; 72/72 census; max_damage steel pickaxe 500 vs diamond 1561, osmium 1024 vs iron 250, obsidian sword 4096, steel shield 448 vs 336, lapis helmet 110 vs golden 77; attribute modifiers steel sword 6.0, diamond axe 8.0 vs osmium axe 12.0, glowstone pickaxe 3.0; worn osmium helmet armor 4.0/toughness 3.0, obsidian knockback 0.2, lapis chestplate 4.0; break ticks glowstone 3 (speed 15) vs diamond 11, osmium 17 vs iron 13; all 0.2.1 legs green (equips, sword differential, paxel rules, recipes — lapis pickaxe now durability_left 128, unknown ids refused); SELFTEST inverts the steel expectation to the template value and ends FAIL/EXIT:1. Ladder: 9 tests pass (red-first census), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-12-11"
 game = "26.3"
