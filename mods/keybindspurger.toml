@@ -19,6 +19,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-12"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "f4965ba654b65fb0f40cb2c6452e344175c903a83dc0959b015b03b3f69110ba"
+changelog = """Movement, inventory and misc purge legs (0.1.8): three new representative status tokens jumpkey, inventorykey and screenshotkey, derived from the pin keybind defaults (keybinds.rs: key.jump = key.keyboard.space line 16, key.inventory = key.keyboard.e line 20, key.screenshot = key.keyboard.f2 line 33; key.fullbright rejected because the pin default is already key.keyboard.unknown line 89; attackkey does not cover movement because key.attack is gameplay line 10). Each category is driven through widget selection, purge-category and reset in game: movement purge leaves jumpkey unknown with attack/chat/debug untouched and reset restores space; inventory purge leaves inventorykey unknown and reset restores e; misc purge leaves screenshotkey unknown and reset restores f2; misc persistence across quit and relaunch (schema-2 config purged=[misc], still unknown after relaunch, reset restores f2). All carried legs green in the same run (multiplayer, creative, spectator, debug, gameplay, purge-all, non-vanilla, schema-2 persistence); default PASS EXIT:0, SELFTEST and CONTROL each FAIL EXIT:1 with per-leg survival blocks. Ladder at pin 11cd443: 56 unit tests pass (red-first 3 token tests failed), clippy and fmt clean, check and fits green, package built twice byte-identical. Infrastructure note: the remote cannot native-build (ALSA/udev, no sudo), so the export was built in one local slot lease and rsynced sha256-identical both sides. Vanilla Controls row record stands blocked(no-controls-row-surface)."""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-12"
 game = "26.3"
