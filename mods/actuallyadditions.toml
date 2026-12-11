@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "5a6d425a9506b512c79a56dbeef6422610879b5699f7acde41b21ad3fbc905e2"
+changelog = """Adds the Oil Generator. Jar derivation (upstream cd9d9c63 plus pack jar): buffer CustomEnergyStorage(50000, 0, OIL_GENERATOR_TRANSFER) with config default 500 FE per call; tank FluidTank(2 buckets) = 2000 mB, fill-only (drain always empty), fill predicate is a liquid_fuel recipe match; tick pays produce FE per tick even under redstone while burning, else if unpowered and a matching recipe has buffer room and at least the charge amount it spends 50 mB up front with produce = total_energy/burn_time, else zeroes; powered and idle is unchanged. Fuels per 50 mB charge: canola_oil 4000 over 100t = 40 FE/t, refined_canola_oil 9600 over 120 = 80 FE/t, crystallized_oil 28000 over 280 = 100 FE/t, empowered_oil 48000 over 400 = 120 FE/t. Comparator floor(energy/50000*15); own craft CIC/CAC/CIC with canola centre. Tank gate at the pin: every part open (mod-fluid insert into mod tanks per native_fluids and the SDK doc, ferment precedent; bucket click plus the fill command drive the same capability insert; BE tick, neighbour signal, energy buffer, parsed info readout all present). One deviation: the pin handler accepts any fluid, so upstream's recipe-only fill predicate is enforced by the tick match (barrel pattern) — water sits inert in the tank. Proved in game on the exact bytes: mid-burn canola reads 3240/50000 FE at produce 40 FE/t tank empty; refined reads 6480 at 80 FE/t; finished canola totals exactly 4000 FE and refined exactly 9600 FE with tanks drained; unseeded reads 0 FE; wrong fluid (water x50) kept at 0 FE; short charge (49 mB) kept; powered rig keeps its 50 mB and makes nothing; own craft CIC/CAC/CIC crafts with stick-centre staying empty; SELFTEST=oil-generator ends FAIL/EXIT:1; coffee/ferment/empowerer/press legs green in the same run (two earlier attempts failed on a harness craft-control pattern and a recorded reconstructor flake — clean re-runs delivered). Ladder at Horizon 11cd443: 126 unit tests pass (red-first 5 oil failures), clippy/fmt clean, recipe-keys 42 craftable 0 blocked, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-11"
 game = "26.3"
