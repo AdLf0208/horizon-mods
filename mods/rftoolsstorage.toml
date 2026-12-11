@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsstorage.hmod"
+sha256 = "106ad5bff9588967fc97208fe0de8253a91bf82ef7e9fb4ad8c1845037ad1d14"
+changelog = """RFToolsStorage 0.2.20 tablet linked-block readback (slice 20): the tablet link write path now exists. Verify-first verdicts: link read was live (tablet_link custom_data to rftoolsstorage.scanner IntArray to runtime tablet_linked_pos, unit-tested slice 18); link write was missing (no surface wrote the component) and is implemented here; far linked routing was live for owner/operator (tablet_use preferred the linked cell, scanner_open ignores distance, one rfPerRequest via scan_readout/spend_power); stale link previously fell through implicitly and is fixed as pure tablet_target plus a Stale arm returning before any scan; 0.2.19 composition unchanged (scanner_open gates owner/operator, per-cell target_open gates its box). Changes: runtime TabletTarget Linked/Nearest/Stale with tablet_target (a present link always wins, a stale link never falls back, an absent link takes the nearest), tablet_stale_line and tablet_link_line; support tablet_use resolves via tablet_target (nearest computed only when unlinked; stale refuses via tablet_tell with no scan and no screen); new /rftoolsstorage tablet <pos> command (tablet_link_readout + tablet_link_patch) behind the dispatcher may_touch gate, refusing non-scanner targets and a held non-tablet, writing the link via apply_components + set_inventory_slot. Proved in game on the exact bytes: link refusals for a chest (not a storage scanner) and for stone held (hold a tablet_scanner to link it), write answer (tablet linked to 13 102 6), far scan menu title naming the scanner with stone 64 (4900/50000 FE) where an unlinked tablet was refused (no scanner network in range), buffer 5000 to 4900, stale leg (scanner broken to stone: not a storage scanner, screen stays playing, no scan by construction); default PASS EXIT:0 with all earlier phases green, tabletlink control FAIL EXIT:1 (unknown item), SELFTEST=tabletlink FAIL EXIT:1. Ladder at pin 11cd443: 81 unit tests pass (red-first 78 passed 3 failed), clippy and fmt clean, tree check 598 API items made for 11cd443, package built twice byte-identical, fits pin green and the older pin correctly refused, verify-package 1/1. Deviation 24 records the stale-link and write-path changes."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-11"
 game = "26.3"
