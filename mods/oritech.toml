@@ -29,6 +29,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "452940e9b0158880e9cc15b2738cb8bfff30bcaf2aca4d2b6ec0424628a52db8"
+changelog = """Adds laser-arm mining behaviour, closing slice-16 deviation 3 for mining. Surface gate — all four parts present, nothing blocked: hardness via BlockStates::destroy_speed; one-call removal+drop capture via LevelRef::destroy_block with collect; slot insertion via transaction at level_tick_post; parsed readback via the extended laser readout. Jar rules spot-checked against the retained clone: needed = (int)(1024 * hardness^0.5) (base OritechConfig.java:406, exponent :33-35), 128 FE per firing, overshoot carries. Brief correction (artefact wins): slot 0 receives minecraft:cobblestone x1, not stone — upstream rolls loot with an empty hand stack and stone is the silk-touch child in 26.3's table. Proved in game on the exact bytes (respawn adoption: predecessor implementation adopted only after re-verification, every leg re-run this session): aimed+unfuelled inert; fuelled+unaaimed only fills (1728 FE, stone intact); frozen at 2112 FE with the generator removed and no energy prime, designator-aimed mines the target — cell becomes minecraft:air, slot0 cobblestone x1, progress 26 carried, buffer falls 2112 to 832 = exactly 1280 FE (ten firings for 1254 needed); bedrock refused/inert; LA-LE drill/designator legs green in the same run; SELFTEST_MINING ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 214 unit tests pass (red logs kept), clippy/fmt clean, check + fits green, carry check 486 files 0 differ, package built twice byte-identical. Routing note: remote e2e exits 1 missing horizon-ctl (measured), so e2e ran on a local slot while test/lint/build forwarded."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "cc892fe4157b5ef0659493593cc8fed41270577229c5719d74d3c3561c7fc3f3"
+changelog = """Adds the target designator item, removing slice 16's /oritech target deviation. Gate open on all four pieces at Horizon 11cd443: Hooks::component_types registration, Component value/persistence via ItemStack get/set and ItemResource::with_component, hand write-back via ItemPlace::PlayerHand::edit, and item-scoped ItemPart::use_on clicks (right_click_block passes designator clicks through) — no blocked rows, and no bio/fuel generator fallback exists in the port. Upstream semantics re-derived (tree 4069b6d plus jar): oritech:target_designator stacks to 1 (slice 16's laser_target_designator name was wrong — corrected); stored BlockPos component oritech:target_position (persistent codec upstream; three-int list here); arm click applies, any other non-air block stores (overwrite), air stores nothing, power-pole clears, hunter cycles. One brief-versus-artefact divergence followed the artefact and is recorded as deviation 1: arm-click-without-stored-pos stores the arm's position (upstream fallthrough), contrary to the brief paraphrase. Proved in game on the exact bytes: air click leaves components none; east-face drill click stores {"oritech:target_position":[36,100,18]} parsed off the stack; arm click reads back target [36, 100, 18]; generator-fed transfer completes (one raw_nickel for exactly 20,480 FE, frozen accounting) with zero /oritech target anywhere in the leg; SELFTEST_DESIGNATOR ends FAIL/EXIT:1 and SELFTEST_LASER FAIL/EXIT:1; drill/ore/refinery legs green in the same full run. Failed attempts kept and root-caused (south-face occlusion by ring core, a real client-prediction bug mirroring upstream SUCCESS, an atomic_assemble race harness fix, one ore-placement flake rerun green). Ladder: 210 unit tests pass (red-first 5 todo failures), clippy/fmt clean, check + fits green, carry check 486 files 0 differ, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-11"
 game = "26.3"
