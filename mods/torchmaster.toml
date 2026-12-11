@@ -35,7 +35,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "torchmaster.hmod"
 sha256 = "98c23932949e573de647256284a45cd7687ec97d6d9281ef7d37ba796a7e7ff6"
-changelog = """This version vetoes village sieges near a mega torch. The artefact's stamped village_siege hook is a cancellable server event fired before any zombie exists; the port cancels it with the same sixty-four-block light check as the spawn veto but without an entity filter, because a dread lamp never vetoes a siege. Proven in game by a village arena growing three zombies unaided and none with a mega torch in range across a longer observation window, with a type-filtered count and an inverted self-test ending exit one. The phantom, spawner, pearl and earlier legs stay green."""
+changelog = """
+This version vetoes village sieges near a mega torch. The artefact's stamped village_siege hook is a cancellable server event fired before any zombie exists; the port cancels it with the same sixty-four-block light check as the spawn veto but without an entity filter, because a dread lamp never vetoes a siege. Proven in game by a village arena growing three zombies unaided and none with a mega torch in range across a longer observation window, with a type-filtered count and an inverted self-test ending exit one. The phantom, spawner, pearl and earlier legs stay green.
+"""
 
 [[versions]]
 version = "0.2.6"
@@ -43,7 +45,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "torchmaster.hmod"
 sha256 = "89fe9162ee4d00238dad2745729cbf0f0a0b21dc696742219a832191312b3b19"
-changelog = """This version vetoes phantom spawns near a mega torch. The artefact's stamped player_spawn_phantoms hook is a replace contract, so the veto is a Deny result rather than an invented cancel flag; the range is the mega torch's sixty-four blocks and only monsters match. Proven in game by an insomniac player under an open sky growing four phantoms unaided and none across two spawn windows with a torch ten blocks away, with a type-filtered count and a seeded player-stats fixture so the owner's random UUID cannot break it. The inverted self-test exits one. Village sieges remain the companion family."""
+changelog = """
+This version vetoes phantom spawns near a mega torch. The artefact's stamped player_spawn_phantoms hook is a replace contract, so the veto is a Deny result rather than an invented cancel flag; the range is the mega torch's sixty-four blocks and only monsters match. Proven in game by an insomniac player under an open sky growing four phantoms unaided and none across two spawn windows with a torch ten blocks away, with a type-filtered count and a seeded player-stats fixture so the owner's random UUID cannot break it. The inverted self-test exits one. Village sieges remain the companion family.
+"""
 
 [[versions]]
 version = "0.2.5"
@@ -51,7 +55,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "torchmaster.hmod"
 sha256 = "bf05ad2348e0eb85300fdf6c81dd4d98003bdbb30e69369aee79e3574de49aa8"
-changelog = """This version vetoes spawner spawns beside a lit feral lantern. The artefact has no spawner event of its own — the interaction is the light it writes — so the port implements vanilla's light limit as a pure rule and cancels through the stamped finalize_spawn hook, with a light read at the spawn cell. The first build false-failed fits because a SpawnSource::Block variant was read as a Block constructor; the rule now gates on the stamped spawn reason instead. Proven in game by a type-filtered spawn count falling from four to zero beside a lit lantern, with all pearl, spawn, drop and flare legs green and an inverted self-test exiting one."""
+changelog = """
+This version vetoes spawner spawns beside a lit feral lantern. The artefact has no spawner event of its own — the interaction is the light it writes — so the port implements vanilla's light limit as a pure rule and cancels through the stamped finalize_spawn hook, with a light read at the spawn cell. The first build false-failed fits because a SpawnSource::Block variant was read as a Block constructor; the rule now gates on the stamped spawn reason instead. Proven in game by a type-filtered spawn count falling from four to zero beside a lit lantern, with all pearl, spawn, drop and flare legs green and an inverted self-test exiting one.
+"""
 
 [[versions]]
 version = "0.2.4"
@@ -59,7 +65,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "torchmaster.hmod"
 sha256 = "e894d0818a85c8101d13694cd49dbda94e119045eed3967869c405e3606ae3fb"
-changelog = """This version adds the frozen pearl, which clears the torchmaster's residual invisible lights in a cube around the player and wears one charge per light removed. The artefact exposed an upstream defect: its config declares 1024 durability but the item never applies wear, so the shipped pearl is unbreakable; the port implements the stated behaviour and records the deviation that wear is written through equipment because the use-item site has no break result. Proven in game by three lights going to zero with damage rising to three of 1024, while a vanilla-lit cell 160 blocks away is untouched with damage unchanged. Four prior recipe families and three loot tables stay green."""
+changelog = """
+This version adds the frozen pearl, which clears the torchmaster's residual invisible lights in a cube around the player and wears one charge per light removed. The artefact exposed an upstream defect: its config declares 1024 durability but the item never applies wear, so the shipped pearl is unbreakable; the port implements the stated behaviour and records the deviation that wear is written through equipment because the use-item site has no break result. Proven in game by three lights going to zero with damage rising to three of 1024, while a vanilla-lit cell 160 blocks away is untouched with damage unchanged. Four prior recipe families and three loot tables stay green.
+"""
 
 [[versions]]
 version = "0.2.3"
@@ -67,15 +75,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "torchmaster.hmod"
 sha256 = "51042af1bcf1d087f6c0b11b048502df53ea10a3ea70663e9c5941c17d3ce6d8"
-changelog = """This version adds the Feral Flare Lantern, which places invisible light blocks in a sphere of up to sixteen blocks every five ticks where the light is below ten. The reference's lifetime is tied to the lantern, not a timer: removing or replacing it removes its child lights. A cap off-by-one and a non-deterministic cell order were corrected while carrying the rule. Proven in game with seven lights around a placed lantern, none after it is broken, and none for a stone control; the inverted assertion fails at the seven it should not have seen."""
-
-[[versions]]
-version = "0.2.2"
-published = "2026-11-23"
-game = "26.3"
-file = "torchmaster.hmod"
-sha256 = "d6f3d1f12a8c5f46bbc6205f039c1bfedb1b2c036b202ff1522c446163fcd4db"
-changelog = """This version removes the package's one registry dependency, which the registry now refuses outright, and nothing observable is lost with it. The five log lines this port used to write went nowhere a player or a server owner could reach, so instead of replacing the logging crate the port grew a readout: a command lists every blocking light with its dimension and position, and a read or save problem is now printed beside it rather than whispered. Proven in game rather than argued: a sealed dark box spawns monsters with no light and none with a Mega Torch above it while the box's own light stays zero, a torch placed far outside the box leaves spawning untouched, and a Dread Lamp stops bats while seventy monsters keep spawning in the same box. Both carried recipes craft one and both loot tables drop one, with a vanilla control beside them. Two harness traps are recorded, including a passive-creature cap of zero that made the obvious lamp test vacuous."""
+changelog = """
+This version adds the Feral Flare Lantern, which places invisible light blocks in a sphere of up to sixteen blocks every five ticks where the light is below ten. The reference's lifetime is tied to the lantern, not a timer: removing or replacing it removes its child lights. A cap off-by-one and a non-deterministic cell order were corrected while carrying the rule. Proven in game with seven lights around a placed lantern, none after it is broken, and none for a stone control; the inverted assertion fails at the seven it should not have seen.
+"""
 
 [[versions]]
 version = "0.2.1"
@@ -83,7 +85,9 @@ published = "2026-11-21"
 game = "26.3"
 file = "torchmaster.hmod"
 sha256 = "3b9a1d5f46d1d790522b62ab528d763f7a23115e8ea802a91cf016b3d2665e86"
-changelog = """Carry-dialect repair: two recipes and two loot tables were in the 1.21.1 dialect. `megatorch` used the object ingredient form 26.3 rejects, so the mod's centrepiece could not be crafted, and both tables carried the array `"conditions"`, so the blocks dropped nothing. Converted. Proven in game: `megatorch` crafts with a diamond consumed and drops itself, while the pre-fix package failed both — `expected 1 torchmaster:megatorch, got None` and `dropped 0 of torchmaster:megatorch`."""
+changelog = """
+Carry-dialect repair: two recipes and two loot tables were in the 1.21.1 dialect. `megatorch` used the object ingredient form 26.3 rejects, so the mod's centrepiece could not be crafted, and both tables carried the array `"conditions"`, so the blocks dropped nothing. Converted. Proven in game: `megatorch` crafts with a diamond consumed and drops itself, while the pre-fix package failed both — `expected 1 torchmaster:megatorch, got None` and `dropped 0 of torchmaster:megatorch`.
+"""
 
 [[versions]]
 version = "0.2.0"
@@ -91,4 +95,6 @@ published = "2026-11-10"
 game = "26.3"
 file = "torchmaster.hmod"
 sha256 = "b06aa76f34b344b9ba3834b09ec8a6e73a6eeb39ddb01d244ec4e74793025707"
-changelog = """First release"""
+changelog = """
+First release
+"""
