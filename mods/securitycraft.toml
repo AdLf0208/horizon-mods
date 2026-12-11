@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-11"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "3d4b728ef5dd5b2e1951fe8272a36a50b4b1054a440b01e37064cb3e361990e8"
+changelog = """Adds the deepslate tile wall pair (nineteenth reinforced wall pair): securitycraft:reinforced_deepslate_tile_wall converting minecraft:deepslate_tile_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_deepslate_tiles). Mesh gate first: 7 jar files byte-inventoried (0 builtin/entity), parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/deepslate_tiles), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 40 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-39 stay green in the same leg; SELFTEST=deepslate-tile-wall inverting north ends FAIL/EXIT:1; neither leg flaked. Ladder at Horizon 11cd443: 105 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. (Respawn note: the dead agent's inventory/red/green/lint artifacts were verified fresh on disk and kept; only missing legs — build x2, check/fits, launcher (after recorded native-build lock contention), both e2e legs — were run, plus one harness header comment.)"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-11"
 game = "26.3"
