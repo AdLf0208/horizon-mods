@@ -30,9 +30,17 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "02a6743dd2824f1975459368f92485882932cced2bbd3cd93019b30f3b8aafce"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical, no glue fix forced by the additive API delta — only harness fail() log ordering changed, tools/ is unpacked). First in-game run at the current pin, closing notes gap 0: on a launcher-built game the unassembled blueprint builds nothing (refusal parsed), blueprint + iron head + wood rod assembles one silentgear:pickaxe whose held component reads durability=250 harvest_speed=6 enchantment_value=14 tier=iron with max_damage 250; in survival it breaks stone in 8 ticks with its cobblestone drop and takes 1 damage, while a stick control breaks nothing in the same budget and an axe head is refused verbatim; SELFTEST=1 ends FAIL/EXIT:1. Gaps 1-8 stay recorded open and unclaimed (per-stack tool stats — only the iron combination is functional; other gear, traits/grades, compound parts + custom recipe types, salvage/repair/machines, client renderer/tint, per-stack enchantability, full content carry). Ladder at Horizon 11cd443: 29 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical, no packed Cargo.lock. Stale 0-byte fmt logs rename-preserved and disclosed; nothing hand-edited."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "silentgear.hmod"
 sha256 = "c1bc5a29aef1b16184817a66a0aace9e661ea400d243aa1e0e916eadba9d1bb7"
-changelog = "First release"
+changelog = """First release"""
