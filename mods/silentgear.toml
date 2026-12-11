@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "f378148836f15b4b26b2fde1b9152d6668149e4a35144db5a42a0754fcab0cd0"
+changelog = """Adds the fifth gear, the sword, on its own branch. Derivation corrected two brief assumptions (artefact wins): the main-part item is silentgear:sword_blade (no sword_head exists) with blueprint recipe ##/#//; folds iron 250/6/14/iron and diamond 1561/8/10/diamond equal the diggers'. Dig-speed semantics are TEMPLATE, not material-derived: upstream GearSwordItem.createToolProperties ignores harvest speed/tier (cobweb via #silentgear:sword_high_efficient at 15.0 correct, #sword_instantly_mines MAX, #sword_efficient 1.5, damage_per_block 2); vanilla 26.3 iron/diamond swords measured identical, and no #minecraft:mineable/sword tag exists. The brief's tier-window gate leg is therefore recorded blocked(GearSwordItem.createToolProperties: fixed template rules 15/MAX/1.5, damage_per_block 2, no harvest_speed/harvest_tier read) — no tier can be faster or timeout-gated on the sword axis, and the digger patch shape was not forced. Census: every incorrect_for tier tag intersects every sword rule tag in empty sets. Implementation: iron_sword template, patch writes minecraft:max_damage only, speed_factor stays 1.0 for swords (no hook rescale), tooltip and gear_spec extended, cross-gear refusals verbatim against sword_blade. Proved in game on the exact bytes: iron sword 250/6/14 with max_damage-only patch, pumpkin breaks in exactly 20 ticks with drop and damage 0 to 2, cobweb in exactly 8 ticks with string drop and damage 2 to 4; diamond sword 1561/8/10 reads the SAME 20/8 ticks (a digger rescale would read 4/6), damage 2 per block; pickaxe/axe/shovel/hoe legs green in the same run; SELFTEST=1 inverts the diamond cobweb expectation to 6 and ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 42 unit tests pass (red-first 3 sword failures), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-11"
 game = "26.3"
