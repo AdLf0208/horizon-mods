@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "39ff99f43811520a59e0ca9c30bfc813d996ed4a5d6cb37866eccc9956332874"
+changelog = """Adds the Enderic Laser arm FE feed, the Deep Drill's only upstream input, proven in game with no /oritech energy prime: capacity 20,000 / insert 1,024 / 128 FE per firing / range 128 (OritechConfig); assembled-only firing deducts the full 128 whenever the behaviour fires; transfer is room capped at one firing into registered consumers (Atomic Forge, Deep Drill, Catalyst) via insertIgnoringLimit semantics. Pin route measured per part: arm declaration and neighbour FE from generators present (level_tick ENERGY push into the arm's declared 1,024-insert buffer); drill buffer reached NOT via capability (pin insert stops at the drill's declared 0 limit) but by writing the drill's saved energy int via merge_data at level_tick_post — upstream's insertIgnoringLimit on the same buffer. Aim state is saved state; the designator item is not ported (aim via /oritech target, recorded deviation; designator is the next slice). One brief expectation corrected by the artefact (deviation 5): upstream's provider fallback has no assembly check, so an unassembled drill's buffer DOES rise through the arm while it makes nothing — followed the artefact. Proved on the exact bytes: LA unfuelled all zeros; LB aimed at air fires nothing (generator FE kept in arm 3,648); LC unassembled buffer rises to 6,272 FE with progress 0 and no output; LD assembled generator-fed through the arm only completes one raw_nickel; LE frozen accounting exact: 51,200 = generator 9,440 + arm 20,000 + drill buffer 256 + spent 21,504 (20,480 for the nickel + 1 step of the next), node unconsumed; SELFTEST_LASER inverts the output count to FAIL/EXIT:1; drill/ore/refinery legs green same run. Ladder at Horizon 11cd443: 203 unit tests pass (red-first, incl. one pre-existing slice-15 recipe-type test defect fixed en route and recorded), clippy/fmt clean, check + fits green, package built twice byte-identical, carry check 482 files 0 differ."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-11"
 game = "26.3"
