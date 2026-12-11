@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.2"
+published = "2026-12-11"
+game = "26.3"
+file = "mns.hmod"
+sha256 = "cf96c3a949250fdbf7c005aca2b7e478f335aaa23756afa2c21964f54e44e6b2"
+changelog = """Slice 3 proves trial-spawner/vault BE readback in game and fixes a real loader defect (0.1.1 -> 0.1.2). Defect: on 0.1.1 all placed trial spawners kept the placeholder (spawn_data:{entity:{}} with no config) although the same processor lists' spawner processors ran — at this pin the trial-config registry loads only from the prepared vanilla root, never from a mod overlay, and the BE slot decode drops unresolvable string ids (live discriminator: vanilla id persisted, mns: id vanished, inline compound persisted). Fix (tools/apply_patches.py patch 3): inline all 48 trial config references (dragon + large lists) so configs fingerprint by the carried values; TDD red (`TRIAL CHECK:FAIL ... 48`) -> green. Proved in game on the exact bytes: dragon_arena trial spawners fingerprint the inline configs (normal: loot mns:spawners/dragon_arena/trial_reward_key, simultaneous_mobs 3.0f, total 10.0f; ominous: trial_reward_key_ominous, 4.0f/14.0f — 3 matches each), vaults name mns:vaults/dragon_arena/main x2 and main_ominous x1; unmodded control refuses; SELFTEST=structure and control legs FAIL/EXIT:1; slice-1/2 legs green in the same run. Ladder at Horizon 11cd443: unit/clippy/fmt clean, carry VERIFY PASS, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-11"
 game = "26.3"
