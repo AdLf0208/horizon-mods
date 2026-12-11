@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-11"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "cc8110ecbcb6ebd8e87f568841398001fbdf69fc6d2cc8b37dab4e0d82bbebd7"
+changelog = """Adds the camo return on level-side break. Gate verdicts first: direct LevelHost::item_key is absent at the pin (block_drops gets a LevelHost with no item_key/block_key; only the hidden mod_api private resolver exists and is not used), so the port primes an id-to-key cache from a ServerHost at registration with tick-end retry (rftoolsstorage precedent). block_drops firing is confirmed for all sources in pin spill.rs (player, setblock-destroy, mob, explosion, piston-generic). The discriminator is sound: BE present plus breaker none plus breaker_entity none selects level-side only — player is excluded by breaker, explosion by BE-absent, mob by breaker_entity (mob stays blocked(mob loot_drops stash)), piston stays blocked(PushReaction::Popped) — and level-side breaks are never asked loot_drops, so no double-add is possible. Change: pure BreakSource::LevelSide rule shared with the player/explosion path, Hooks::block_drops with the primed cache, version 0.2.5. Proved in game on the exact bytes (destroy source is setblock air destroy): camo'd frame drops framed_cube 1 plus gold_block 1 on the ground; uncamo'd control drops frame only; exactly one gold; player and explosion readbacks green in the same run with no double-gold anywhere; main PASS/EXIT:0; SELFTEST_LEVELBREAK=1 ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 42 unit tests pass (red-first 7 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-11"
 game = "26.3"
