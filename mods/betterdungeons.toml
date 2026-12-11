@@ -34,6 +34,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dungeons"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-11"
+game = "26.3"
+file = "betterdungeons.hmod"
+sha256 = "fabf5431510c8dbd5d475fbc987fc0b3b00ef4c593c7101d8978f448a416c4b0"
+changelog = """Slice 8 (gap 3) ports the config toggles: the jar registers one NeoForge COMMON spec with 12 generation keys; at this pin ConfigKind::Server loads before each world opens (world serverconfig/ else config/, default written when missing, 1s reload poll), so the port registers a Server config read at generation time — Common is window-client-only here. Implemented: enableHeads, enableNetherBlocks, enableOreProps, both bannerMaxCounts (section-selected, clamped 0..=8), chest min/max counts, and the nether-dungeon enabled toggle (now user-turnable; slice 3's default-on deviation retained). Blocked honestly: both drop toggles blocked(no spawner-mob drop hook; vanilla drops retained), the zombie-staircase toggle blocked(PieceContext::set_block outside chunk_box) from slice 6; removeVanillaDungeons is Fabric-only in the jar, so slice 7's always-on removal stands. All 12 keys parse/format and are named in the readout. Proved in game on the exact bytes: heads-off (file pre-written before launch) reads enableHeads=false with skull sum 0 after placing small_dungeon; default-on writes betterdungeons-server.toml (asserted on disk), reads enableHeads=true with skeleton_skull=1; unmodded control refuses. Note recorded: the literal find-block skull form reads 0 in both legs (exact-id lookup), so the per-id head sum is the load-bearing assertion. SELFTEST=1 ends FAIL/EXIT:1; slices 1/3/5/6/7 regressions identical. Ladder at Horizon 11cd443: 59 unit tests pass (red-first), clippy/fmt clean, check + fits green, local CONTENT CHECK PASS (remote fails only on known zlib drift).
+"""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-11"
 game = "26.3"
