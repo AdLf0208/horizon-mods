@@ -20,6 +20,14 @@ categories = ["decoration", "worldgen"]
 tags = ["homestead", "port"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-10"
+game = "26.3"
+file = "clutter.hmod"
+sha256 = "b9cc4c71eee498525a87d9ad58b00004b0eaaf20f8e633da875d3f97a16971fe"
+changelog = "0.2.3: silk touch checks in the loot tables use 26.3's `minecraft:tool/can_silk_touch`, so food boxes, ores, coral and the rest drop their contents or usual drop by hand and themselves only with silk touch; built for Horizon 11cd443."
+
+[[versions]]
 version = "0.2.2"
 published = "2026-11-22"
 game = "26.3"
