@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "543c4f53aa0659e68c2002b20baf3005c3d596a960a0e82f6274fb3829a81477"
+changelog = """Slice 27 adds the string library. Probe verdicts per function, with the indexing decision stated before coding: len and the length operator count bytes (existing behaviour pinned); sub, byte and reverse count Unicode chars, char takes codepoints, upper/lower use Unicode case mapping. ASCII is identical to Lua byte positions; non-ASCII deviations are pinned (len of he-acute-llo is 6, sub at 2,2 is the accented char, byte at 2 is 233, upper of sharp-s is SS). Adopted: upper, lower, len, sub, rep (size budget-checked before allocating), reverse, byte, char, and a format subset covering %s %d %i %f %x %X %o %c and %% with flags/width/precision (other conversions refused as invalid options, blocked(format-conversion)). Blocked per function: find, match, gmatch and gsub raise string.<name> is blocked(pattern-engine) in game (no pattern engine in the subset; own slice later). String method values (paren-hi dot upper and string.upper) are adopted as minted BuiltinFunction values with no snapshot form (encode nil, rednet refuses, replay re-mints), following the slice-25 iterator precedent. Not ported: colon suffix calls (parser has none), string.dump (no bytecode form), printing the bare string table stays nil like peripheral. Proved in game on the exact bytes: print(string.upper(hi), string.sub(hello, 2, 3)) prints exactly HI TAB el; the format/len/rep program prints n=00042 TAB 5 TAB abab; string.find errors blocked(pattern-engine) in game; third computer unchanged nil; phases V-AI green in the same run; SELFTEST=strings ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 294 unit tests pass (red-first 13 failed; intermediates included a real dotted_index string-base fix), clippy/fmt clean, check + fits green, package built twice byte-identical, notes edited by anchored appends only."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-11"
 game = "26.3"
