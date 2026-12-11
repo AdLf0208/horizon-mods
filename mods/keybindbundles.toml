@@ -3,6 +3,8 @@ kind = "native-mod"
 name = "KeyBind Bundles"
 summary = "A Horizon port of keybindbundles."
 description = """
+Some servers may not allow input tweaks; check a server's rules before using it in multiplayer.
+
 A port of [keybindbundles](https://github.com/MatyrobbrtMods/KeyBindBundles) by Matyrobbrt.
 
 Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and implemented triggerKeymappingOnRelease: a press arms the bookmarked mapping and the release commits it once. Also fixed the engage-path pre-held suppression found by the new tests. Proved press/release trigger counts in game and the inverted SELFTEST leg.
