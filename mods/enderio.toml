@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-11"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "eabcb41c1c47d58a9927305f907d4331ed8e5b4760c8a411d7d7612d96802733"
+changelog = """Adds item filters (gap 1 remainder): per-side extract/insert filter lists saved in the conduit BE (`extractFilter<face>`/`insertFilter<face>`), set through `/enderio filter <x> <y> <z> <side> <extract|insert> <allow|deny> <item>` (op 2; unknown side/direction/mode/item refused pre-write, mode-switch-without-clear and full-list refused, `/enderio info` prints the lists; empty list = absent filter). Upstream derivation (Team-EnderIO @ ff72695a): filters are per-node filter items (extract slot 0 / insert slot 1), both the extract filter and the destination's insert filter must accept, allow/deny lists with item-identity matching, capacities 9/18/36/36 by type, no tag matching, no redstone interaction. Deviation recorded: per-side BE lists instead of filter items (same operator-command stand-in class as `/enderio tier`). Blocked parts recorded: component-matching mode, damage-filter mode, and the filter item types themselves. Proved in game on the exact bytes: with dirt placed first, an extract allow-stone filter lands exactly 32 stone / 0 dirt and no dirt on later cycles, the mirror dirt filter moves dirt instead, an insert deny-dirt filter holds dirt at the destination, bad filter commands refused before writing; SELFTEST inverts the filtered dirt count to FAIL/EXIT:1; tier (32/64) and redstone legs green same run. Ladder at Horizon 11cd443: 37 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-11"
 game = "26.3"
