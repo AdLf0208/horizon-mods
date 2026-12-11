@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-11"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "35866d1f58a5785f9ae8da015cb70dc8ccb0e7439991ff806e28e5c080489e0a"
+changelog = """Adds the coffee_ingredient effect family: 8 jar rows carried (fermented spider eye -> invisibility 25s amp0 cap2; strength/regen/night-vision/fire-resistance/water-breathing/speed rows + milk) brewed in the coffee machine's ingredient slots 3-10, with upstream merge semantics (amplify only below cap-1, duration kept, ingredient spent only on a worked merge), cup effects written to the output stack's minecraft:custom_data in upstream shape, and drink-time application via living_add_effect (duration = 25x20 = 500 ticks, parsed 477 after elapsed). Both halves gated open first (apply_components/set_component_value writable custom_data; living_entity_use_item_finish dispatch + living_add_effect). Defect fixed en route: milk was spent + bucket returned via the recipe path while upstream leaves it inert (older MilkIngredient API consumes it) — milk now behaves per jar. Recorded deviations: nutrition not applied, malformed entries skipped, /take harness addition; milk_tagged/c:milk not carried. Proved in game on the exact bytes: eye spent from slot 3, took coffee_cup x1 (effects minecraft:invisibility 25s amp0), survival drink applies invisibility (ctl effects duration 477 amp 0); plain-cup differential carries/drinks nothing; SELFTEST=coffee-ingredient ends FAIL/EXIT:1; coffee-core + ferment legs green same run (first default run failed at drink posture — aiming at the machine routes to useItemOn; leg now aims skyward). Ladder at Horizon 11cd443: 119 unit tests pass (red-first 18 errors), clippy/fmt clean, recipe-keys green (7 craftable, 0 blocked), check + fits green, package built twice byte-identical. (Respawn note: prior rules+glue verified in tree, fmt dirty at death — only fmt/bump/package/launcher/e2e legs finished.)"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-11"
 game = "26.3"
