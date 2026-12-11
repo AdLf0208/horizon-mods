@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "a52aa57adf5c9a92508e68262ed3c0ab3c977dc7c61e5096ff6f827cf0c8aeeb"
+changelog = """Adds nickel/platinum ores and resolves the 0.2.21 sha divergence in this single publish (the 0.2.21 record stays as published; this package carries the corrected manifest text plus the ore content). Augments re-gated fresh at Horizon 11cd443 and still blocked: `augment` has 0 hits in surface.json and all SDK crates (blocked(no-augment-insertion-surface)) — a player attribute-modifier primitive exists, but the jar's station has no container/insert and installs are GUI/screen work with no artefact referent, so nothing was invented. Ores implemented (content only, no src change): 4 ore blocks with jar assets byte-for-byte, 2 configured + 3 placed features in 26.3 shape, 3 biome modifiers byte-for-byte, 26.3-shaped ore loot, raw_platinum — 26.3 worldgen feature/placed_feature/biome-modifier data loads from package data at this pin. Resource nodes stay blocked(custom-feature-type-not-registered) (jar type oritech:resource_node absent from the fixed decode set, no registration surface). Proved in game on the exact bytes: ore_nickel placed in stone wrote 33 nickel ore (0 deepslate forms, air wrote nothing), deepslate_nickel 17, deepslate platinum 2, endstone platinum 7, nickel/platinum loot gave raw nickel/platinum; SELFTEST_ORE=1 inverts to FAIL/EXIT:1; prior machine legs green same run. Recorded pin quirk: live /place feature ore writes bypass client sync (set_raw), so ctl block reads stale until relaunch while the server level is correct — harness counts server-side. Ladder at Horizon 11cd443: 182 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-11"
 game = "26.3"
