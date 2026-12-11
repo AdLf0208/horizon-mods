@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "6eed9f99617aa50576a554a2fddaeed365f5813f4a9cd6ef51ecbec6394b736e"
+changelog = """Adds the Energy Distributor module (slice 25) over slice 23's FE store/handler. Derivation corrected the brief's premise: upstream's energy distributor has NO distribution strategy (the strategy word is saved/carried but unread by this kind — only the item Distributor reads it); the split is push share = stored/targets computed once, pull share = (capacity-stored)/targets once, per target simulate then move then deduct only what moved, filter never tested, targets unsorted; base range 8/max 48, max 8 targets, valid target = energy capability through the clicked face, cost 0; buffer caps each offer at 1000 FE per Energy Upgrade on both sides. Implementation reuses the slice-23 RouterEnergy/EnergyStore and slice-21 Targets/Distributor save keys + sneak-toggle selection (energy-capability validity branch added for sneak-select); one own defect found in game (write_modules dropped the energy kind's Targets — save round-trip test red, one-arm fix). Proved in game on the exact bytes (3 Energy Upgrades/router): seeded 6000 FE splits exactly 3000/3000 over two selected receivers with the sender drained to 0/150000; unselected in-range router stays 0; target-less and module-less rigs keep 6000 with neighbours 0; pull drains both sources for exactly 12000; recipe crafts shapeless; SELFTEST=energy_distributor ends FAIL/EXIT:1; phases A-AF (player, energy-output, fluid, item-distributor, detector, extruders) green in the same full run. Ladder at Horizon 11cd443: 142 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-11"
 game = "26.3"
