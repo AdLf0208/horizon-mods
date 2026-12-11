@@ -48,7 +48,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
 sha256 = "626a18010cc73899efdad449bcc666c7af3a4992eb352a3727e463372c8b01db"
-changelog = """This version adds the pump and liquid cards plus the builder's fluid tank. The BE-fluid capability was confirmed at the pin before any code, and the artefact's whole-bucket rule was carried: one source cell becomes exactly one thousand millibuckets at three hundred FE per cell, with no partial fills. Proven in game by pumping twenty-seven water sources into twenty-seven thousand millibuckets with all cells left as air, draining them back with the liquid card, and a quarry differential collecting no fluid. Every prior selftest and control leg was re-run on the final bytes."""
+changelog = """
+This version adds the pump and liquid cards plus the builder's fluid tank. The BE-fluid capability was confirmed at the pin before any code, and the artefact's whole-bucket rule was carried: one source cell becomes exactly one thousand millibuckets at three hundred FE per cell, with no partial fills. Proven in game by pumping twenty-seven water sources into twenty-seven thousand millibuckets with all cells left as air, draining them back with the liquid card, and a quarry differential collecting no fluid. Every prior selftest and control leg was re-run on the final bytes.
+"""
 
 [[versions]]
 version = "0.2.8"
@@ -56,7 +58,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
 sha256 = "3b27c182f1ed48ffc1e1bae46342be5bf9b1849f9e9d8318954682fd3e9b81d1"
-changelog = """This version applies the already-proved filter to the quarry path as well. The artefact's two filter sites collapse to one call in this port because drops are inserted directly: a denied block stays in place with no drops rolled and costs the same fifty FE skip. Proven in game with eighteen denied stone cells and nine allowed dirt cells — the status shows nine quarried and eighteen skipped, the energy line shows 3,600 FE spent, and the chest holds only dirt; a filterless quarry on the same rig collects all twenty-seven. The earlier shaped, quarry, void, energy and chunk-load numbers stay green."""
+changelog = """
+This version applies the already-proved filter to the quarry path as well. The artefact's two filter sites collapse to one call in this port because drops are inserted directly: a denied block stays in place with no drops rolled and costs the same fifty FE skip. Proven in game with eighteen denied stone cells and nine allowed dirt cells — the status shows nine quarried and eighteen skipped, the energy line shows 3,600 FE spent, and the chest holds only dirt; a filterless quarry on the same rig collects all twenty-seven. The earlier shaped, quarry, void, energy and chunk-load numbers stay green.
+"""
 
 [[versions]]
 version = "0.2.7"
@@ -64,7 +68,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
 sha256 = "6b61c2be83f6f0a35ff2a41883eae322f018fd6fc48e5793cd6c5947f02fefdc"
-changelog = """This version adds the filter module and filtered placement, which gives the builder's previously dead 50 FE skip cost a real path. Read from the two artefacts: a tag entry matches any member of the tag, a bare entry matches the item id, a blacklist inverts the match, and a skipped cell drains the lesser of the stored energy and 50 FE. Proven in game with 27 cells, nine placed and eighteen skipped, and a parsed energy line showing exactly 900 FE spent on skips; a filterless control skips nothing and the inverted self-test exits one. The filter rides the card component and accepts one entry rather than the GUI's list, both recorded as deliberate deviations. Quarry, void, energy and chunk-load numbers stay green."""
+changelog = """
+This version adds the filter module and filtered placement, which gives the builder's previously dead 50 FE skip cost a real path. Read from the two artefacts: a tag entry matches any member of the tag, a bare entry matches the item id, a blacklist inverts the match, and a skipped cell drains the lesser of the stored energy and 50 FE. Proven in game with 27 cells, nine placed and eighteen skipped, and a parsed energy line showing exactly 900 FE spent on skips; a filterless control skips nothing and the inverted self-test exits one. The filter rides the card component and accepts one entry rather than the GUI's list, both recorded as deliberate deviations. Quarry, void, energy and chunk-load numbers stay green.
+"""
 
 [[versions]]
 version = "0.2.6"
@@ -72,7 +78,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
 sha256 = "a7161ca6521683986586859a6fe60a45ebfa79bce0f17ffa1a4c3a0761b17a92"
-changelog = """This version gives the builder an energy buffer and a per-cell cost, which the earlier slices deliberately deferred. The numbers are read from the reference bytecode: a million energy capacity, three hundred per quarried cell, five hundred per operation with a half factor for the void card, and fifty for a skipped cell, alongside the existing nine-thousand-energy quarry pass. Two conflicting jar readings were found for the void factor — a cast to zero and a weaker cost applied to the quarry figure — and the port adopts the config comment's stated meaning, proved in game. An uncharged rig stalls at zero quarried, and both the quarry and void costs are read from parsed replies."""
+changelog = """
+This version gives the builder an energy buffer and a per-cell cost, which the earlier slices deliberately deferred. The numbers are read from the reference bytecode: a million energy capacity, three hundred per quarried cell, five hundred per operation with a half factor for the void card, and fifty for a skipped cell, alongside the existing nine-thousand-energy quarry pass. Two conflicting jar readings were found for the void factor — a cast to zero and a weaker cost applied to the quarry figure — and the port adopts the config comment's stated meaning, proved in game. An uncharged rig stalls at zero quarried, and both the quarry and void costs are read from parsed replies.
+"""
 
 [[versions]]
 version = "0.2.5"
@@ -80,7 +88,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
 sha256 = "b647bc0a80cc03265d886e78cbec0617b7a63cb20f2a63f3da29bd5df31dcefc"
-changelog = """This version makes the quarry hold its chunk instead of stalling when the builder's box lies outside loaded chunks. The ticket lifecycle is read from the reference: force a chunk when a pass begins on an unloaded one, reuse it when the box stays in the same chunk, and release it when the pass finishes or the machine is removed. An upstream defect was fixed rather than copied — the shipped bytecode passes false where the ticket should be added, so the port uses the intended true. Proven on a never-visited chunk: the forced-chunk list shows the ticket during the pass, all twenty-seven cells are quarried, the corner reads the replacement block, and the list is empty afterwards; a second rig in another unvisited chunk repeats it."""
+changelog = """
+This version makes the quarry hold its chunk instead of stalling when the builder's box lies outside loaded chunks. The ticket lifecycle is read from the reference: force a chunk when a pass begins on an unloaded one, reuse it when the box stays in the same chunk, and release it when the pass finishes or the machine is removed. An upstream defect was fixed rather than copied — the shipped bytecode passes false where the ticket should be added, so the port uses the intended true. Proven on a never-visited chunk: the forced-chunk list shows the ticket during the pass, all twenty-seven cells are quarried, the corner reads the replacement block, and the list is empty afterwards; a second rig in another unvisited chunk repeats it.
+"""
 
 [[versions]]
 version = "0.2.4"
@@ -88,15 +98,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
 sha256 = "de192fadf0fd60fef23fadeb5a8db84ef4e08ae989937702838003c92447c5f6"
-changelog = """This version adds the void card, the seventh card type the jar declares and the one that removes what it scans without collecting anything. Its cost is half a normal quarry's, read from the configuration rather than guessed, and its HUD says what it is. One difference from the reference is recorded: the reference leaves the cell as air, while this port reuses the quarry's tested void path and writes the builder's replacement block, so the cell afterwards differs but nothing is collected either way. Proven against a normal quarry card on the same rig: the void card leaves a chest's total entirely unchanged across twenty-seven cells while the ordinary card gains all twenty-seven, every cell reads the configured replacement block, and the inverted assertions fail at the counts they should."""
-
-[[versions]]
-version = "0.2.3"
-published = "2026-11-23"
-game = "26.3"
-file = "rftoolsbuilder.hmod"
-sha256 = "9efbb76f1a8092a217c81410ebc58f55b0e1a9691841f43d90183e0ee66da8b9"
-changelog = """This version gives the builder the quarry card, which was the one card type with no geometry of its own: it uses the card's box and replaces what it breaks. Six of them are carried, because the jar's are not one card but six — plain, silk, fortune, and the same three in a clearing form — and the difference between them is a drop rule rather than a shape. The void list is carried too, with the jar's own seven keys and its tags, and the replacement block is authored per builder because that is where the jar keeps it. Proven on a three-by-three-by-three volume with every count read back: twenty-seven cells quarried, two voided, twenty-five cobblestone collected and no gravel or coarse dirt, the card still carrying its type and void list after being taken and put back, the replacement block written into every cell when asked, the clearing form emptying them, silk giving twenty-seven stone instead of cobble, fortune turning the gravel into flint, and a box card on the same rig collecting nothing. One defect is fixed rather than copied: a block flagged as unbreakable handed out its drops while staying in place, which the port now refuses."""
+changelog = """
+This version adds the void card, the seventh card type the jar declares and the one that removes what it scans without collecting anything. Its cost is half a normal quarry's, read from the configuration rather than guessed, and its HUD says what it is. One difference from the reference is recorded: the reference leaves the cell as air, while this port reuses the quarry's tested void path and writes the builder's replacement block, so the cell afterwards differs but nothing is collected either way. Proven against a normal quarry card on the same rig: the void card leaves a chest's total entirely unchanged across twenty-seven cells while the ordinary card gains all twenty-seven, every cell reads the configured replacement block, and the inverted assertions fail at the counts they should.
+"""
 
 [[versions]]
 version = "0.2.2"
@@ -104,7 +108,9 @@ published = "2026-11-21"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
 sha256 = "f09026b0f9f9cc91a2204f9231b07a595e62cda9f18e80ab46601ad049c5e872"
-changelog = """Slice 2, the two carried recipes, which were dead data: the builder and its shape card both used the 1.21.1 `{"item": …}` / `{"tag": …}` ingredient form, which 26.3 rejects at load, so the game logged `invalid ingredient` for every key and the grid sat full with an empty result — the mod could not be crafted at all. Both files now use bare item ids and `#tag` strings, with patterns, results and ids untouched, and the port gains a data guard that fails on the old shape. Proven in game: the shape card and the builder both craft with their ingredients consumed and the grid emptied, two wrong-ingredient controls return nothing, the game log has no `invalid ingredient` line, and a broken builder drops itself once."""
+changelog = """
+Slice 2, the two carried recipes, which were dead data: the builder and its shape card both used the 1.21.1 `{"item": …}` / `{"tag": …}` ingredient form, which 26.3 rejects at load, so the game logged `invalid ingredient` for every key and the grid sat full with an empty result — the mod could not be crafted at all. Both files now use bare item ids and `#tag` strings, with patterns, results and ids untouched, and the port gains a data guard that fails on the old shape. Proven in game: the shape card and the builder both craft with their ingredients consumed and the grid emptied, two wrong-ingredient controls return nothing, the game log has no `invalid ingredient` line, and a broken builder drops itself once.
+"""
 
 [[versions]]
 version = "0.2.1"
@@ -112,4 +118,6 @@ published = "2026-11-18"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
 sha256 = "da48b02d137e8d6cbf8df87536feb417ed7e4b02761f84b9e620cef314d627a6"
-changelog = """First publication in the SDK format."""
+changelog = """
+First publication in the SDK format.
+"""
