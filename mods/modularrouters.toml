@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "1116eeb16450acdbd3960f85e2af69313d48cc748e179289a199cf142430cfae"
+changelog = """Adds the energy store and Energy Output Module (slice 23; gauge first — no blocked(energy-buffer)): upstream per Energy Upgrade is 50,000 FE capacity + 1,000 FE/router-tick transfer, excess FE stowed separately, buffer registered as the router's energy capability, stack limit 64 in one slot only. At this pin the static buffer cannot scale, so the store is saved `energy`/`energy_excess` ints normalized per installed upgrades behind a per-BE `block_capability_before_game` handler (the powah pattern) whose capacity/rate come from the saved upgrades and whose writes merge into saved data. Ships: the saved store + readout (`energy X/Y FE`), the Energy Upgrade kind (one-slot 64 rule), and `energy_output` (offers min(stored, rate), deducts only the accepted insert). Recorded deviations: `energy_distributor` not shipped this slice (same machinery, next step); buffer-item as an FE source is a recorded deviation. Proved in game on the exact bytes: seeded pusher 6000/100000 FE empties to 0 while the receiver reads 6000/100000 after 8 operations; the identical module-less rig keeps 6000/0 (differential); both recipes craft; SELFTEST=energy ends FAIL/EXIT:1; player/distributor/detector/extruder and all prior legs green first run (recorded J3/M flakes did not fire). Ladder at Horizon 11cd443: 130 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-11"
 game = "26.3"
