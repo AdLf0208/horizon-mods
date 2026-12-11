@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.11"
+published = "2026-12-11"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "215e3c31d1a9553077067c2df23ae116c04fff9571bc5778bf52a1b76e2367f8"
+changelog = """Adds the large furnace family — four machines, not the brief's three (the jar's large_steam_macerator measured and carried too): large_steam_furnace, large_electric_furnace (cupronickel/kanthal coil tiers from the jar data map), large_steam_macerator, large_electric_macerator. Jar inventory first (tag 1.16.5-1.21.1): ShapeTemplate layers with hatch flags (ITEM/FLUID_INPUT+ITEM_OUTPUT on steam tiers, ENERGY_INPUT on electric), batching config maxima (steam 8, electric macerator 16, furnace coil tiers 16/32), the multiplied-tick rule (multiplier = inputs-present ÷ amount capped, recipeEnergy = totalEu × multiplier × 0.75, per-tick rate transformed the same way; steam base/ceiling 2 EU, electric LV 8/32). Recipes: 67 generated furnace rows regenerated from the prepared 26.3 smelting set (tag rows excluded) + the 13 plain deterministic MI macerator rows (tag and MI-material rows not carried, deviation 32); absent upstream parts recorded as deviations 31-32 (hatch blocks, steel-upgrade hatch, overclocks/catalysts/upgrades, GUI shape selection). Proved in game on the exact bytes: steam furnace mis-shaped control inert (2400 mB untouched after 45 ticks) then batch 8 smelts 8 stone for exactly 2400 mB steam -> 0; cupronickel (batch 6, 18000 FE -> 0) and kanthal (batch 8, 24,000 FE) electric tiers; electric macerator batch 16 (24,000 FE -> 0, 16 cobblestone); steam macerator batch 8 (1200 mB -> 0); products out through the container; SELFTEST=large_furnace ends FAIL/EXIT:1; farmer/waste/composter/brewery/extractor/honey/distilled legs green same run. One defect found by the first e2e leg and fixed with its round-trip unit test: the finished readout round-tripped saved state and zeroed the multiplier (batch 0 at the finished read while the run itself was exact). Ladder at Horizon 11cd443: 145 unit tests pass (red-first 73 errors), clippy/fmt clean, generators green, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.10"
 published = "2026-12-11"
 game = "26.3"
