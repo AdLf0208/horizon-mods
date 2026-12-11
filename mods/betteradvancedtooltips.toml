@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-11"
+game = "26.3"
+file = "betteradvancedtooltips.hmod"
+sha256 = "a10616f9e74ec2d677b6fec5982454f9fb5a0d2abaf5e0f3ee8dee594522dd17"
+changelog = """Adds block and fluid tag rows to the tag tooltip and /bat tags probe. Gate verdicts measured first at Horizon 11cd443: Tags::block_tags and Tags::fluid_tags are present; Host::item_block resolves item to block key on both sides, so the block piece is direct. No direct item-to-fluid key read exists (no item_fluid surface; KeysHost enumerates no fluids), so the fluid piece is implemented confirmed-only: candidate is the item id minus the _bucket suffix, and a fluid row is emitted only when fluid_bucket(candidate) equals the item; blocked(direct item->fluid key read) is recorded for non-conventional bucket names. Entity and other registries stay unlisted rather than guessed. Row formats: bare #<tag> for item tags (unchanged), block:#<tag>, fluid:#<tag>, each group sorted and deduplicated. Proved in game on the exact bytes: oak_planks shows block:#minecraft:planks; oak_log shows block:#minecraft:logs and NOT block planks; water_bucket shows fluid:#minecraft:water plus its bare item row and no block row; unknown id stays silent; fuel and component legs green in the same run; unmodded control refuses /bat on every path; SELFTEST ends FAIL/EXIT:1. Ladder: 16 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock, VALIDATION.md updated for the new digest. Environment note recorded: the shared prepared root was stale (missing block-tags.json, game crashed pre-socket) and was re-prepared at the pin with a locally built horizon-prepare; no screenshot claimed (parsed-text offscreen harness)."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-11"
 game = "26.3"
