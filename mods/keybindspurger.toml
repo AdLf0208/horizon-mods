@@ -19,6 +19,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-11"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "88e411c575e2555eee9b619decd90b95c48d6f7dfbdc264e1dc82a83ce4316e7"
+changelog = """Adds the category-selection widget row to the port's own purge screen (notes section 6 "per-category row buttons"). Gate first at Horizon 11cd443: own-screen Widgets add_button/draw/Button and mod_screen_open are present in surface.json; vanilla Controls-row symbols count zero, so blocked(no-controls-row-surface) stands and is not reopened. En route found: the category command never persisted its selection, so widget click and command now both persist to state.toml. TDD red first (5 new category widget tests failed to compile, E0599), then green 29 passed: Category::ALL, widget_label, and select_category_widget rules (selection alone never purges; unknown label selects nothing). Proved in game on the exact bytes (forwarded offscreen legs from the port dir): parsed ctl ui shows exactly one movement/gameplay/inventory/misc widget beside the four jar buttons; movement click reads category=movement with purged=-; gameplay click reads category=gameplay with purged=-; purge-all-in-category click reads purged=gameplay and category=gameplay, and a real ctl break then leaves minecraft:dirt; carried legs (widget purge-all, reset/purge, non-vanilla, persistence across relaunch seen=0 blocked=0) green in the same run; SELFTEST ends FAIL/EXIT:1; screenshot opened and agrees with parsed lines (category: gameplay header, four category buttons, four action buttons). Ladder: 29 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical, VALIDATION.md updated. Remote note: the far box lacked ALSA/udev dev files for its SDK-index dl cache at slice time (since installed system-wide by the orchestrator); the export was built locally in a slot lease, sha-identical on both sides, then rsynced over — recorded in the slice report."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-11"
 game = "26.3"
