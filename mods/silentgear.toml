@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "317710a90671d4d2cfee35b90fa0fec2b02bf615c6fb77db55936cd22ae329f5"
+changelog = """Adds the second gear, the axe, on the pickaxe drivers unchanged. Jar derivation: silentgear:axe = axe_head (main) + rod + axe_blueprint; iron fold 250/6/14/iron and diamond 1561/8/10/diamond equal the vanilla 26.3 axe components measured in the pin data. The item is built from minecraft:iron_axe with the measured tool rules (incorrect_for_iron false, mineable/axe true at 6.0f — the prescribed patch); the only pickaxe-specific branching removed was the hard-coded mineable/pickaxe string in tool_patch, now gear-tagged. Gate measured before playing: pin tag data shows mineable/axe intersect incorrect_for_iron_tool is empty, so no obsidian-class gate exists on the axe axis; the gate is the hardest mineable/axe block, creaking_heart at hardness 10.0, inside the identical 44-tick budget. Proved in game on the exact bytes: iron axe assembles 250/6/14 with the mineable/axe patch and the cross-refusal (a pickaxe_head is not an axe_head); oak log breaks in exactly 10 ticks (iron) and 8 ticks (diamond) with drop and damage 1; creaking heart times out intact for iron (needs 50) and breaks for diamond in exactly 38 ticks with resin_clump 2 and damage to 2; pickaxe legs (stone 8/6, obsidian 188/timeout) green in the same run; SELFTEST=1 fails at the gate leg with EXIT:1. Ladder at Horizon 11cd443: 35 unit tests pass (red-first 2 axe failures), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-11"
 game = "26.3"
