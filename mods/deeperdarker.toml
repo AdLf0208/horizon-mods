@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.10"
+published = "2026-12-12"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "40308c5dcb6e396bb8fe27896d181d513a8be3fd4f10682d6b86ca80b0d1db29"
+changelog = """DeeperDarker 0.1.10 lite blocks (slice 11): declared blocks now 139/149 jar blockstates. Jar inventory first: lite_block and bordered_lite_block are empty-variant cube_all blockstates registered as plain DeferredBlock<Block> with zero Lite classes in the jar, so plain vanilla blocks with no behaviour to carry; the lite item is declared (DeferredItem<Item>, item/generated model, lang Lite) on the stick template, which also retired slice 7 deviation (enriched_gloomslate_bricks loot is now the jar table transformed: cobbled plus weight-4-empty and weight-1-lite, emitted identically by both carry generators). Light emission stays blocked(no-measured-light-level): levels exist only in registration code, deepslate templates emit 0, and no override was guessed (slice-10 precedent). Pickaxe tag gains bordered_lite_block only (jar-exact; lite_block absent in jar). Recipes carried exactly 3: 2x2 lite to lite_block, shapeless lite_block to 4 lite, bordered cross (4 gloomslate + 1 lite_block); jar-derived asset bytes 0 (all assets regenerated). Proved in game on the exact bytes: slices 1-10 green in the same run; readbacks lite_block[axis=y] and bordered_lite_block[axis=y]; all 3 crafts parsed with ingredients consumed (4 lite to 1, 1 lite_block to 4 lite, bordered cross 4 gloomslate to 0 remaining); enriched gloomslate mined in survival drops cobbled_gloomslate x1 (stochastic lite pool echoed 0). Control PASS(EXIT:0 harness): unknown item deeperdarker:lite_block refused. SELFTEST FAIL EXIT:1 (lite_block asserted unchanged but count went 0 to 1). Ladder at pin 11cd443: 20/20 unit tests (red-first exit 101), clippy and fmt clean, all carry/gen/verify --check OK (gen_assets 734 files), package built twice byte-identical, check and fits green. Build-local honesty: forwarded ladder passed unit remote but failed carries (jar absent from remote sync) and PNG zlib mismatch; forwarded launcher build got past the old libxkbcommon-x11 failure and stopped at missing ALSA/libudev dev files remote; delivered ladder and launcher --rebuild therefore scoped BUILD_LOCAL=1 as slices 8-10, e2e local via slot (--offscreen renderer)."""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-11"
 game = "26.3"
