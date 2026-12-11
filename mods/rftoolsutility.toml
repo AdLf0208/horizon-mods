@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "afe46d10d6833e4a0e524ff8b17ff2f411ee534014045313507601d16a76a0e2"
+changelog = """Adds the syringe item (slice 43). Gate verdicts per piece at Horizon 11cd443: held-item entity interaction plus target mob id open (ItemPart::item_interact_mob, item_actions.rs:96-171); living test open (LivingHost::living equivalent to upstream instanceof LivingEntity); component write on the held stack open (slice-41/42 porter precedent); left-click dispatch to own player ABSENT (LAN guests only, lan_actions/interaction.rs:580), so capture rides right-click interact with the left-click arm wired upstream-shaped for guests (deviation recorded); spawner feeding open with deviation (block use replaces the GUI slot, outcome preserved, syringe unconsumed); module grid craft blocked(module-recipe-grid-craft) with the rule unit-proved. blocked(syringe-interaction-surface) was NOT taken. Jar semantics re-derived (f799314): SyringeData{mob?,level} default (None,-1); upstream capture is a left-click — new mob gives level 1, same mob +1 capped at maxMobInjections=10, percent = level*10; spawner accepts only full (>=10) syringes with a recipe; module recipes need mob at percent >=100; recipe is diagonal 2 iron + glass bottle. Proved in game on the exact bytes: fresh syringe reads none/0/0; empty-on-spawner inert; survival capture parses mob=minecraft:cow level=1 percent=10 progressing to 10/100 with the eleventh capped; spawner reads mob=minecraft:cow cost=800 needs=0.1,0.2,20 with the syringe kept; non-living click inert none/0/0; fed spawner spawned=1; unknown id refused; SELFTEST capture ends FAIL/EXIT:1; porter legs (advanced + CP0-CP5) adopted-verified green on byte-identical package sha. Harness fault found and fixed: ctl interact-entity reply hangs (capture lands server-side; probe and red attempts preserved) — the leg bounds that call with timeout 30 and asserts on the parsed readout. Headless only, no screenshot claimed. Ladder: 272 unit tests pass (red-first 6 syringe failures), clippy/fmt clean, check + fits green, package built twice byte-identical. Slice-31 selftest log restored byte-identical from its guard copy after a slot pull truncated it (disclosed in notes)."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-11"
 game = "26.3"
