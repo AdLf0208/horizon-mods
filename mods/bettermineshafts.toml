@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-11"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "5a4e1557f27e7503f3ad9de849c3d135938cf1aae75566fe72c982b1a8b47c57"
+changelog = """Slice 18 threads ConfigModule through LayoutRequest: all 23 keys consumed (minY/maxY, ores enabled + 8 weights 0..100, 10 spawn rates 0..1, zombie percent 0..100, chain length 0..1000) except disableVanillaMineshafts, recorded-not-threaded (parsed/stored/read out; blocked(no-disable-vanilla-structure-hook) unchanged). Pin surface measured, not assumed: ConfigKind::Server loads per-world before server_about_to_start (world serverconfig/ else config/, default written when missing, 1s reload poll); generation gets no Host, so settings live in a Mutex<Config> static read at generation (betterdungeons precedent used as pointer only). First launch writes bettermineshafts-server.toml with defaults; rewriting smallShaftSpawnRate = 1 and relaunching names rate 1 in both status and the placed-start snapshot (branches 41 vs default 34 at chunk 61,61). One port defect caught by the old sweeps and fixed: the first chain-bound cut let a 10th segment place — narrowed to degenerate length-0 only. Proved in game on the exact bytes: legs A-S PASS (leg S rail readback in a branch box under rate 1); SELFTEST=15 and CONTROL=1 both FAIL/EXIT:1; unit sweeps at rate 0 (zero heads) and rate 1 (both-sides heads) with default summaries byte-identical. Ladder at Horizon 11cd443: 70 unit tests pass (red-first config tests inherited verified unchanged), clippy/fmt clean, check + fits green, carry identical, package built twice byte-identical. (Respawn note: inherited red tests verified unchanged and implemented against; one stray nested junk dir removed.)"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-11"
 game = "26.3"
