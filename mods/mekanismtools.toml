@@ -33,6 +33,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "tools", "armour", "equipment"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "d7ddd2b13385fe89298bce9bb314f6a7916ea094b3ed3540907226026aef6be3"
+changelog = """Adds paxel crafting (Gap 3). Audit first: the jar carries 11 mekanismtools:paxel recipes, all shaped APS over R over R (pickaxe head row, axe+shovel handles, rod column), and the pin shaped surface is present for all 11; steel's rod ingredient is #c:ingots/iron, fixed by shipping the convention tag so the steel paxel assembles from the port's own steel tools. One residue recorded: blocked(paxel-assemble-durability-scaling) — assembled paxels take template durability for the material (steel 1000 = 2x steel pickaxe uses, per the stats table) rather than summing component damage; no shaped surface can express damage-sum assembly at this pin. Proved in game on the exact bytes: all 11 paxels craft via the screen with parsed result slot, grid empty and inputs consumed — steel durability_left/max_damage 1000, bronze 750, lapis 256, osmium 2048, glowstone 768, obsidian 8192, wood 118, stone 262, iron 500, gold 64, diamond 3122; wrong-combo differentials stay empty (mixed materials null, steel tools with sticks null); stats legs green in the same run (control refuses ids, 72/72 census, equips, tags, unknown ids refused). SELFTEST disclosure: the plain SELFTEST harness fails at the earlier stats-phase steel-pickaxe inversion (500 vs 1561) before reaching the paxel leg, so the paxel-specific 1000-to-1561 counterfactual in craft_paxel.py was not executed this slice — stated plainly, not claimed. Ladder at Horizon 11cd443: 10 unit tests pass (red-first), clippy/fmt/carry clean, check + fits green, package built twice byte-identical, verify-sdk-package 1/1. Gap 2 metals remain blocked(parent-symbol) — parent zip re-censused concurrently (still no steel/bronze/glowstone/obsidian ingots); osmium both-packages proof from 0.2.2 stands (slice changes no osmium recipe/declaration, leg not re-run)."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-11"
 game = "26.3"
