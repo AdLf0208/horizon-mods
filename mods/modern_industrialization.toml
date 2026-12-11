@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-12"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "b5eed3c8e4e00ed4735cbac8e4552ddb16610a07c5ccfc63c2032528237059a6"
+changelog = """Modern Industrialization 0.2.21 drill heads (slice 22): registers the 7 drill_head macerator rows (eu 2, outputs two certain entries 64 + 3 = 67 tiny dust of the material; durations aluminum/steel 200t, bronze/copper/gold 100t, stainless_steel/titanium 400t) plus the 7 item models/textures/lang keys; no c:drill_heads tag exists in the jar and none was invented. All outputs were already registered (slice 14). Honest counting recorded: 280 to 287 rows, 269 jar files selected; of the jar 324 macerator-type files, 55 files remain (blade 6, rotor 6, compat 16, gems/wood/terracotta/vanilla 6, mixer dyes 21) — earlier slices 44 remain mixed expanded rows with files; both measures now stated. Proved in game on the exact bytes: all 7 drill heads give-accepted; 10000 FE + 1 aluminum_drill_head over 60 ticks reads 6000 FE with 67 aluminum_tiny_dust consumed/output exactly; slices 1-21 regressions green in the same run (smelting included); SELFTEST=material (AM leg first) FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step per port AGENTS.md): 104 unit tests pass (red-first 101 passed 3 failed exit 101), clippy and fmt clean, source check made for 11cd443 (376 API items), package built twice byte-identical, fits green, verify-package 1/1, launcher native-11cd443 0.2.21."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-11"
 game = "26.3"
