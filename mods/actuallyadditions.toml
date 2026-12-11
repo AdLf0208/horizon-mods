@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "e327f691afe089c6d7dec0f5ce97333ae371d5aca475517749f130538d49bee2"
+changelog = """Adds the Coffee Machine (jar-gated first: 4000 mB fill-only water tank; brew needs empty cup + empty output + cache >=35 + water >=500 mB + 150 FE/t x 500 ticks -> coffee_cup; brewing starts only on neighbour redstone power) and fixes three defects the in-game leg measured at this pin: (1) the Empowerer starved-check pattern matched the wrong info field; (2) stand FE was read/drained under Java's `Energy` key while the declared capability amount is int `energy`, so charged stands read 0 and never progressed — key fixed with a unit test; (3) `empowered_restonia_crystal` was not carried, so finishes consumed stands and wrote nothing — item carried and finish now refuses (draining nothing) when the output cannot be created. Proved in game on the exact bytes: brewed output actuallyadditions:coffee_cup x1 with water 1000 -> 500 mB and FE 75000 -> 0, unpowered/no-water/lava/fresh controls all empty, Empowerer finished one empowered_restonia_crystal with stands emptied; SELFTEST=coffee ends FAIL/EXIT:1; prior crusher/generator/reconstructor legs green in the same run (one transient load-flake passed before/after, clean re-run delivered). Ladder at Horizon 11cd443: 110 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-11-24"
 game = "26.3"
