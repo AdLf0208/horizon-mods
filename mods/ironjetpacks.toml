@@ -32,9 +32,57 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "95d8f35caf1b3d10baf51fe6591baf681adf58783147847533e067428110911f"
+changelog = """Closes gap 6 (recipes flattened to the iron-tier chain). The 6 flattened recipes are replaced by the full upstream set re-derived from BlakeBr0 IronJetpacks 26.1 at 9afa24ab and cross-checked against the pack jar: 57 recipes — 13 craftable tiers by cell/thruster/capacitor, wood self-craft, 12 upgrades over the previous numeric tier, strap plus 4 coils (basic/elite/ultimate coil items added, upstream MIT assets byte-identical) — plus 11 c: tag files (six mod-metal tags empty vanilla-only, recorded). The creative tier has no recipes upstream (null material) and none here. Gate verdicts per piece: recipe result components present at the pin (crafting.rs citations; proved in game — a crafted cell carries ironjetpacks:jetpack_id ironjetpacks:wood); neoforge:components ingredient predicates present; any-of predecessors via neoforge:compound present; prepare_item_craft present but unusable for tier keying (no recipe/grid args) and unnecessary; modify_default_components is item-keyed only; upgrade assemble carry-over absent in content (blocked(content-assemble-carry-over) — an upgraded jetpack is fresh with the correct tier, never a wrong-tier stamp; stated deviation, not silent). No Rust change this slice. Proved in game on the exact bytes: basic coil crafted; wood chain plus self jetpack parses jetpack_id wood; wood-to-copper upgrade parses copper; iron chain plus copper-to-iron upgrade parses iron; ingredients consumed per craft (inventory delta equals pattern, grid emptied); wrong-tier-cell and wrong-centre controls crafted nothing; SELFTEST=1 inverts the wood jetpack tier and ends FAIL/EXIT:1; prior flight/tiers/hover/throttle/bar/horizontal legs green in the same run, bar screenshot opened and matched the parse. Crafted tiers stated honestly: wood/copper/iron crafted in game; stone/gold/diamond/emerald/bronze/silver/steel/electrum/invar/platinum census-only (six additionally dead vanilla-only). Ladder at Horizon 11cd443: 57 unit tests pass, clippy/fmt clean, census green (57 recipes, 11 tag files), check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "276335ab436c1c984894e3d20c727509177ff56e888e8a8f1582cb42fa2ea61a"
+changelog = """Closes gap 5 (horizontal flight): per-tier speedSide/sprintSpeed carried in the tier table (re-derived from upstream ModJetpacks all 14 tiers; iron 0.14/1.1, diamond 0.19/1.8), driven by Entity.push x/z writes from guest player_input flags (forward 1, back 2, left 4, right 8, jump 16, shift 32, sprint 64 at this pin) with yaw-relative direction, inside the same fuel gate as vertical flight. Recorded deviations: upstream's throttle-squared-on-forward quirk preserved (unit-pinned), combined sprint source, crouch-pose read. Proved in game on the exact bytes (parsed ctl state, velocity ratios — distance varies by window): no-forward control dist 0 / vz_max 0 with rise 15.3726; iron forward 64.7085 blocks vz_max 1.5388; iron sprint vz_max 1.6872 (1.10x); diamond forward vz_max 2.0861 (1.36x = 0.19/0.14); diamond sprint vz_max 3.7756 (1.81x, sprintSpeed 1.8); hover+forward 69.4669 blocks at vy_min -0.4355; SELFTEST horizontal inversion ends FAIL/EXIT:1; vertical/hover/throttle/bar/tier legs green same run. No guest flight claimed: flags decode unit-tested only (no second client). Three harness attempts kept as evidence (sprint-engagement race; cross-window distance variance — ratios now assert on vz_max). Ladder at Horizon 11cd443: 57 unit tests pass (red-first 35 errors), clippy/fmt clean, check + fits green, verify-sdk-package 1/1, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "1b19f61fd5c842215e5cf129037045fbecadb5234de2bbd36c129d87a3306752"
+changelog = """Closes gap 4 (14 tiers via jetpack_id component): table re-derived from upstream 26.1 (ModJetpacks.java) and cross-checked against jar 8.0.11 — all 14 tier ids with capacities, usages and speedVerts in runtime::TIERS. A typed string component `ironjetpacks:jetpack_id` is declared via component_types, default-stamped iron via modify_default_components (legacy stacks without the component read as iron, byte-identical legacy behaviour), and read per-stack in flight step, tank capacity and item bar; explicit unknown tier ids are refused, the creative tier flies free, and fuel clamps to the worn tier's capacity. Proved in game on the exact bytes: diamond stamped on the chest stack (component + query read back, capacity 30,000,000/30,000,000 FE), rising 27.5583 blocks (vy_max 0.8307, drained 24050 FE) vs the iron control's 12.9317 (vy_max 0.4049, drained 4920 FE) in the same window; unknown tier name refused with tier unchanged, SNBT-given bogus component refused (rise at the 1.24919 baseline); hover/throttle/bar/flight legs green on restored iron (bar screenshot opened, agrees); SELFTEST tier-speed inversion ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 46 unit tests pass (red-first 24 errors), clippy/fmt clean, check + fits green, verify-sdk-package green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "0596535edaba2ac1bbf12d988d1f2c0cb78f929f93e1417dd627542a76470521"
+changelog = """Closes gap 3 (hover/throttle keybinds) at Horizon 11cd443: upstream defaults registered via register_key_mapping (hover toggle, throttle down/up), client input_key hook routes real key taps through mod_key/key_presses into send_chat -> run_mod_command, state lives as ironjetpacks:hover / ironjetpacks:throttle components on the worn stack, pure rules in runtime. Proved in game on the exact bytes with REAL ctl key taps (ctl can drive keys at this pin — every tap sent and answered, none claimed unsent): H tap writes hover on the chest stack, airborne hover settles at vy_min -0.2258 vs hover-off free fall -1.0248 (sampled vy lags the -0.075/tick target, so the assertion is the stated differential, recorded in notes), second tap writes hover:0b, sneak-descend -0.3939, two comma taps set throttle 0.6 (ascent vy_max 0.2296) and period taps restore 1.0; unmodded control refuses the jetpack id; SELFTEST hover inversion ends FAIL/EXIT:1; flight/tank/item-bar legs green same run. Ladder: 40 unit tests pass (red-first E0425/E0599), clippy/fmt clean, check + fits green, verify-sdk-package 1/1, package built twice byte-identical. (Respawn note: prior agent's product work verified intact; only the two legs stale against the final tree — e2e.sh mtime and fmt.log — were re-run cwd-robust.)"""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "c9a2e98d16a610e9fa0e1000b13a160f6f4ea5e2dc86af981fa3d305509f541c"
+changelog = """Adds the HUD/item bar for the tank (gap 2 closed): `ItemPart::item_bar` at this pin returns width 0..=13 + rgb per drawn stack (asked each frame for worn/held/inventory alike; the game paints the 13x2 track + foreground). Rule re-derived from upstream JetpackItem and kept pure in runtime: visible above zero charge, width = round(13 - (cap-stored)*13/cap), colour = hsv(stored/cap/3, 1, 1) (red -> yellow -> green); None/zero-capacity stacks draw no bar. Proved in game on the exact bytes (--offscreen): at 400000/800000 FE the chest-slot jetpack shows a yellow segment parsed at exactly 7 GUI px (21 px at scale 3 over a 13 GUI px track) and the screenshot agrees; after a draining flight to 395440 FE the bar parses one GUI px shorter (6), screenshot agrees; unmodded control refuses the jetpack id; SELFTEST inverting the expected width ends FAIL/EXIT:1; prior flight/tank legs green same run. Ladder at Horizon 11cd443: 35 unit tests pass (red-first), clippy/fmt clean, check + fits green, verify-sdk-package 1/1, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "4dac6435d7df38d859ee9f8ed77a22d85a53ca23003d2e0d212b036803334f91"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical tree and packed, no glue fix forced — the launcher compiled the unchanged lib.rs against 11cd443 cleanly). First in-game run at this pin, closing notes gap #1: on a launcher-built game the unmodded control refuses ironjetpacks:jetpack; with a charged tank and engine on the player rises 12.7719 blocks (vy 0.24019) while no-jetpack, engine-off, key-released and empty-tank controls all rise only the 1.17676 baseline; the item tank drains on the stack (800000 -> 795080 horizon_energy, matching the /ironjetpacks fuel query) and holds while released (793880). SELFTEST=1 inverts the rise assertion to FAIL/EXIT:1. Gaps 2-7 stay recorded open and unclaimed (no HUD/item bar — charge visible only through /ironjetpacks fuel; hover/throttle keybinds unwired; one iron tier, no jetpack_id tiers; vertical flight only; recipes flattened to the iron chain; guest flight untested). Ladder at Horizon 11cd443: 29 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. (A first attempt's stale-root .hmod artefact on the remote was caught, discarded, recorded, and re-run corrected.)"""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "ironjetpacks.hmod"
 sha256 = "81da8179a2848489b97bafd2ced8a29a271fcff4f2675f9551423e8b93163b0f"
-changelog = "First release"
+changelog = """First release"""
