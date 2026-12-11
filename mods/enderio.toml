@@ -31,12 +31,28 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.6"
+published = "2026-12-11"
 game = "26.3"
 file = "enderio.hmod"
-sha256 = "d85004c41de5abca2b7e9b7e8a892449c40edf0c6a835328dc95ef165e12f3ee"
-changelog = "First release"
+sha256 = "2556cce6d5fbc8bef09cac156120e3fcd707fa7bc31bb5fd12e34a7a674dd6fc"
+changelog = """Adds dye channels (gap 1 remainder): per-side insert/extract channels saved in the conduit BE (`insert_channel`/`extract_channel`, all 16 vanilla DyeColors), default GREEN both directions, preserved across reconnect/disconnect; the ticker gates outermost on channel match (source extract channel == destination insert channel) with filters applied inside, and network ticking runs per channel. Derivation from jar/upstream (ItemConduitConnectionConfig, ItemConduitTicker, ConduitNetworkImpl): independent per-side fields, paths only between matching channels. Recorded blocked: `blocked(extractRedstoneChannel)` — the separate RED-default redstone-conduit signal colour is unobservable under this port's plain neighbour signal (gap 4); the dye-picker screen stays gap 2, with the operator `/enderio channel` command as the stand-in (unknown side/direction/colour refused pre-write). Proved in game on the exact bytes: extract red vs insert green moves 0 stone in 3 cycles (source 5, target 0 parsed); setting insert red delivers the 5 stone; green/green control moves throughout; bad channel commands refused before writing; SELFTEST inverts at the channel leg to FAIL/EXIT:1; tier/filter/redstone legs green same run. Ladder at Horizon 11cd443: 41 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green (fits via the scoped local step), package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-11"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "eabcb41c1c47d58a9927305f907d4331ed8e5b4760c8a411d7d7612d96802733"
+changelog = """Adds item filters (gap 1 remainder): per-side extract/insert filter lists saved in the conduit BE (`extractFilter<face>`/`insertFilter<face>`), set through `/enderio filter <x> <y> <z> <side> <extract|insert> <allow|deny> <item>` (op 2; unknown side/direction/mode/item refused pre-write, mode-switch-without-clear and full-list refused, `/enderio info` prints the lists; empty list = absent filter). Upstream derivation (Team-EnderIO @ ff72695a): filters are per-node filter items (extract slot 0 / insert slot 1), both the extract filter and the destination's insert filter must accept, allow/deny lists with item-identity matching, capacities 9/18/36/36 by type, no tag matching, no redstone interaction. Deviation recorded: per-side BE lists instead of filter items (same operator-command stand-in class as `/enderio tier`). Blocked parts recorded: component-matching mode, damage-filter mode, and the filter item types themselves. Proved in game on the exact bytes: with dirt placed first, an extract allow-stone filter lands exactly 32 stone / 0 dirt and no dirt on later cycles, the mirror dirt filter moves dirt instead, an insert deny-dirt filter holds dirt at the destination, bad filter commands refused before writing; SELFTEST inverts the filtered dirt count to FAIL/EXIT:1; tier (32/64) and redstone legs green same run. Ladder at Horizon 11cd443: 37 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "cc37ebc6db10975196ebda6c9f425e74f5edc2267b41d368b7844c86e59cc876"
+changelog = """Recut from retired pin 0a875da to Horizon 11cd443 (0.2.2 -> 0.2.3 repin), then the recorded gap-1 defect fix (0.2.4): the port moved SPEED = 4 items/cycle — the codec fallback for pre-8.x conduit data — while the jar's own conduit data declares transfer rates the ticker actually uses. Tier table now derived from the jar data files (`item.json` 32 @ 20 ticks, `enhanced_item.json` 64 @ 20, `ender_item.json` 64 @ 10): per-tier budget + cycle gate, tier saved in the block entity, `/enderio info` names the tier, new `/enderio tier` operator command (unknown tier refused pre-write). Fallback explicit: 4/20 only for present-but-unknown tier ids; no tier key reads as basic. Proved in game on the exact bytes at 11cd443: first cycle moves exactly 32 (basic) and exactly 64 (ender) items, fresh never_active conduit moves 0, redstone control legs re-proved, bad tier refused, control game refuses enderio:conduit; SELFTEST=1 ends FAIL/EXIT:1. Ladder: 31 unit tests pass (red-first `left: 4, right: 32`), clippy/fmt clean, check + fits green (fits via scoped local lease — remote drops the signed SDK channel), package built twice byte-identical. Recorded under Upstream defects fixed in reverse: this was a port defect (fallback leaked into modern data), now fixed."""
 
 [[versions]]
 version = "0.2.2"
@@ -45,3 +61,11 @@ game = "26.3"
 file = "enderio.hmod"
 sha256 = "50b385b1b648cfd837394b7444ac0e79e33fe1762601ddd4b579f99eaba516c0"
 changelog = """Per-side redstone control, the gap line 'the conduit screen ..., the redstone control'. The four upstream modes (never_active, active_with_signal, active_without_signal, always_active) are stored per side beside the insert/extract toggles and applied to extraction, read from the conduit's neighbour signal. A fresh conduit now extracts nothing until its control is set, which is what the jar does — slice 1 copied the toggle and ignored the gate. Proven in game: default control moves nothing for 45 ticks; active_with_signal moves a full stack only while a redstone block is above the conduit and stops when it is removed; active_without_signal is its mirror."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "d85004c41de5abca2b7e9b7e8a892449c40edf0c6a835328dc95ef165e12f3ee"
+changelog = """First release"""
