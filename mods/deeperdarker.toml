@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-11"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "7ea20391cf134929bc75da3aa8c2b47439960d10a52bd1f33db9f996609902f2"
+changelog = """Adds the bloom wood set (18 declarations: stem + stripped stem multipart on six pipe booleans — validated against the pin's prepared 26.3 facts before coding, no `sounds` field, closed-schema fields only; oak/moss/sculk/mushroom-stem templates; merged vanilla tags with the echo set preserved; self-drop loot) and its 11 carryable recipes (bloom_planks shapeless from #deeperdarker:bloom_stems, button, door, fence, fence_gate, hanging_sign, pressure_plate, sign, slab, stairs, trapdoor), with generated art at 0 jar-derived bytes (gen_assets --check green, 355 files) and axe-strip blooming_stem -> stripped_blooming_stem. Not carried, recorded: bloom_boat/bloom_chest_boat (entity registration blocked) and Farmer's Delight compat cutting recipes. Coverage now 70 declared of 150 jar blockstates (80 remaining). Proved in game on the exact bytes: bloom_planks crafts 4 from 1 stem (stem 1->0 parsed), blooming_moss_block / blooming_sculk_stone / blooming_stem pipe readbacks (all six booleans true), bloom_stairs 4 from planks 10->4, axe strip changed:true; unmodded control refuses deeperdarker:bloom_planks; SELFTEST=bloomwood inverts the planks count to FAIL/EXIT:1; portal/echo/temple/loot/sculk legs green same run. Ladder at Horizon 11cd443: 14 unit tests pass (red-first 13xE0425), clippy/fmt clean, carry/gen/verify checks green, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.3"
 published = "2026-12-11"
 game = "26.3"
