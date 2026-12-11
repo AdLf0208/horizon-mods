@@ -3,6 +3,8 @@ kind = "native-mod"
 name = "More Overlays Updated"
 summary = "A Horizon port of moreoverlays."
 description = """
+Some servers may not allow overlays; check a server's rules before using it in multiplayer.
+
 A port of [moreoverlays](https://github.com/r8420/MoreOverlays-updated) by r8420.
 
 Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be; the mod now writes its default config/moreoverlays/config.cfg when absent and live-reloads edits without a relaunch. Proved the configured colour in the sealed lit room, the zero-pixel unmodded control, and the inverted SELFTEST leg.
