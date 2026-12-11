@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "8e0a0169117d768bd8bb65cdf522d7b4a448a23306f9709e564762316568a6a1"
+changelog = """Fixes a measured dimension-change defect found while proving the session reset. Stale derivation stated before playing: End A (100,64,100) committed only, then teleport to the Nether arena without clearing and click NA (-100,1,-100) would read Distance 289.8 blocks (X 200, Y 63, Z 200) if the reset were broken. Attempt 1 measured: the server reset held (fresh Point A bar, no stale Distance) but preview cyan was 0 and finished drew 617 magenta pixels with FAIL/EXIT:1 — src/lib.rs cleared only the server session on dimension mismatch, so the client mirror completed the stale End A to NA box (centre [0.5, 33.0, 0.5]) and drew it in the Nether; vision agreed (no preview box, one magenta edge finished). TDD fix: extracted State::apply_click with test a_click_in_another_dimension_starts_both_sessions_clean (red 46 passed 1 failed with the stale centre, exit 101); the client mirror now clears on dimension change (3 lines). Proved in game on the exact bytes: with only End A committed, teleporting to the Nether without clearing and clicking NA reads fresh Point A -100 1 -100 with the stale 289.8 distance asserted absent by name; aiming NB shows cyan preview 1094 with only-A bar; clicking NB reads Distance 7.3 blocks (X 5, Y 2, Z 5) with finished cyan 1113 and labels 6/3/6; dimension asserted from ctl state at entry, read-backs, before the NA click and in the finished frame; SELFTEST=1 ends FAIL/EXIT:1 with every frame 0; all prior legs green in the same run including the Nether cyan box. Ladder at Horizon 11cd443: 47 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical. This is a genuine behaviour fix, so it publishes as 0.2.6 rather than an evidence-only note."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-10"
 game = "26.3"
