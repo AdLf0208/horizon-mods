@@ -1,0 +1,41 @@
+id = "the_bumblezone"
+kind = "native-mod"
+name = "The Bumblezone"
+summary = "A Horizon port of the_bumblezone."
+description = """
+A port of [the_bumblezone](https://github.com/TelepathicGrunt/Bumblezone) by TelepathicGrunt.
+
+The first port of The Bumblezone for Horizon 26.3. A correction was made before any code: the jar ships LGPL-3.0 for code and an All-Rights-Reserved asset licence, which beat the mods.toml MIT declaration under the campaign's licence ruling. The port therefore regenerates all of its art — a proven zero jar-derived asset bytes — ships the LGPL text and a monogram icon, and credits TelepathicGrunt. This version registers the mod's dimension, chunk generator and biome source from the jar's own values; in game the modded dimension accepts blocks and answers its ids while an unmodded control reports an unknown dimension. The nine biome definitions, seven layer families and their mob-spawner lists are carried from value contracts with zero jar-derived asset bytes. Configured features and carvers remain blocked at this pin (no configured-feature registrar, no terrain reset) and are recorded rather than faked.
+"""
+authors = ["TelepathicGrunt, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/the_bumblezone"
+icon = "icons/the_bumblezone.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.1.2"
+published = "2026-11-24"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "fd31a9a6ffc0635181405ac8104951686936d99ed3b323433a7a2c40f15a36a9"
+changelog = """This version carries the nine biomes' mob spawner lists: sixty-five entries from the jar translated into the 26.3 natural-mob-spawns overlay, with the values authored from a contract and zero jar-derived asset bytes. The decoder was measured before any data edit, so the feature is real rather than stand-in data. Proven in game by a parsed readout naming creature and monster weights for hive_pillar, while the unmodded game reports an unknown command and the inverted self-test exits one. A command-argument mismatch was found and fixed in glue — the pin delivers a free id as a string, not an id value. Configured features and carvers remain blocked at this pin."""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-11-24"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "d9b8f63c7d5438fe6b719af08efa5eb33aab87d34e1801c910e360385a046907"
+changelog = """This version carries the biome definitions and layer stack so the registered biome source answers the mod's own biomes instead of vanilla stand-ins. The artefact corrected the brief: there are nine biome files and seven layer classes, not ten and nine. A carry defect was found and fixed — empty carver objects made the world refuse to open, so the generator now emits an empty list. All nine biomes are authored from value contracts with zero jar-derived asset bytes, and the monogram icon and LGPL text remain. Proven in game by a parsed readout naming the_bumblezone:sugar_water_floor with seven layers, while an unmodded control reports an unknown command and the inverted self-test exits one."""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-11-24"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "7ce18cc9380e6a535899cedc32b3ab0a3115a7c629a8a7fdf6178a945bc9ec9c"
+changelog = """The first port of The Bumblezone for Horizon 26.3. A correction was made before any code: the jar ships LGPL-3.0 for code and an All-Rights-Reserved asset licence, which beat the mods.toml MIT declaration under the campaign's licence ruling. The port therefore regenerates all of its art — a proven zero jar-derived asset bytes — ships the LGPL text and a monogram icon, and credits TelepathicGrunt. This version registers the mod's dimension, chunk generator and biome source from the jar's own values; in game the modded dimension accepts blocks and answers its ids while an unmodded control reports an unknown dimension. The ten biome definitions and feature data remain blocked at this pin (no configured-feature registrar, no terrain reset) and are recorded rather than faked."""
