@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-11"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "4887a956d6bbf1446e54d72bd39d5552c4db5d59c41731148b8147e69cc50830"
+changelog = """Adds the Advanced Charged Porter (slice 42). Gate measured OPEN per piece: the 8-target list rides the slice-41 chargedporter_data component as a Tag::List of 8 slot compounds (legacy bodies decode as holes); cycle logic mirrors PorterTools.java:66-110; the trigger without GUI is the pin mouse_scrolling hook sending a server chat command (buildinggadgets2 shape) plus the player command porter-cycle. Jar numbers re-derived (f799314): cap 1,000,000, receive 2,000 per call shared, speedBonus 4, MAXTARGETS 8, cross-dimensional cost x1.5 (150,000), travel time divided by 4 (cross 50/4 = 12). Proved in game on the exact bytes: fresh item reads energy=0/1000000 target=none sel=-; sneak-store A lands slot0 selected, B slot1 with selection staying, duplicate A refused a slot — all parsed via the targets readout; sneak-use is inert (GUI gap, upstream-shaped); porter-cycle next/prev cycles A to B to A (disclosed: headless scroll-at did not reach the client hook, so the identical chat command the wheel sends was driven); cross-dimension leg stores C at slot2 selected, survival use spends exactly 150,000 (energy 850000), first parsed timer 7 (armed 12 unit-pinned), arrival dimension overworld position 300.5,102.0,12.5; target-less use inert with list retained; basic porter cycle refused; unknown id refused rc=1; SELFTEST_AT=arrival ends FAIL/EXIT:1; slice-41 CP0-CP5 re-run fresh green on these bytes. Ladder at Horizon 11cd443: 265 unit tests pass (red-first 5 todo failures), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. Disclosure carried: environmental17-21 legs not re-run fresh (untouched code paths), and a slice-31 selftest log found truncated to 0 B after slot pulls was restored byte-identical from the guard copy and re-verified."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-11"
 game = "26.3"
