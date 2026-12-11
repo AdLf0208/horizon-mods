@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "276335ab436c1c984894e3d20c727509177ff56e888e8a8f1582cb42fa2ea61a"
+changelog = """Closes gap 5 (horizontal flight): per-tier speedSide/sprintSpeed carried in the tier table (re-derived from upstream ModJetpacks all 14 tiers; iron 0.14/1.1, diamond 0.19/1.8), driven by Entity.push x/z writes from guest player_input flags (forward 1, back 2, left 4, right 8, jump 16, shift 32, sprint 64 at this pin) with yaw-relative direction, inside the same fuel gate as vertical flight. Recorded deviations: upstream's throttle-squared-on-forward quirk preserved (unit-pinned), combined sprint source, crouch-pose read. Proved in game on the exact bytes (parsed ctl state, velocity ratios — distance varies by window): no-forward control dist 0 / vz_max 0 with rise 15.3726; iron forward 64.7085 blocks vz_max 1.5388; iron sprint vz_max 1.6872 (1.10x); diamond forward vz_max 2.0861 (1.36x = 0.19/0.14); diamond sprint vz_max 3.7756 (1.81x, sprintSpeed 1.8); hover+forward 69.4669 blocks at vy_min -0.4355; SELFTEST horizontal inversion ends FAIL/EXIT:1; vertical/hover/throttle/bar/tier legs green same run. No guest flight claimed: flags decode unit-tested only (no second client). Three harness attempts kept as evidence (sprint-engagement race; cross-window distance variance — ratios now assert on vz_max). Ladder at Horizon 11cd443: 57 unit tests pass (red-first 35 errors), clippy/fmt clean, check + fits green, verify-sdk-package 1/1, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-11"
 game = "26.3"
