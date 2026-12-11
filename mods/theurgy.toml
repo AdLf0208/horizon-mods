@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "53f33a8b0e13f9c47bcff8fe9956ddc118413d3d0a01fc75ab29521f2aaddd00"
+changelog = """Adds the Sal Ammoniac Tank topology. Jar inventory (2165c808, upstream tag 95c01bbb): the tank theurgy:sal_ammoniac_tank is Tank(BUCKET_VOLUME*2, any fluid) = 2000 mB, no tick and no inventory; the accumulator with no fluid handler below returns before ticking (progress freezes, does not reset); canCraft requires the output below to accept the whole result else processing stops and resets; the push happens once at craft completion (fill output, spend solute, drain evaporant); bucket clicks go through the shared whole-transfer handler (sneak-empty voids). Measured jar behaviour wins over the previous port shape: the 0.2.11 in-tank conversion has no upstream fallback and is removed (recorded deviation fix). Surface measured present at the pin (block_fluids/ModFluidTanks, capability FLUIDS from below with Up face, ResourceHandler insert/capacity, no-tick Part, parsed tank readout), so no blocked rows. Proved in game on the exact bytes: tank below reads fluid theurgy:sal_ammoniac x1000 in the parsed info line, accumulator evaporant drained and crystal spent; empty bucket draws a bucket out of the tank (inventory 0 to 1); water-alone rig reads tank x100; the tankless control per jar reads crystal+water on stone frozen at progress 0/180; phases A-N regressions green; SELFTEST=1 ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 94 unit tests pass (red-first 4 failed), clippy/fmt clean, runtime.rs byte-identical, generators and dialect green, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-11"
 game = "26.3"
