@@ -15,7 +15,7 @@ Complete Rust port of **Elite X Quality Guns** for Horizon (Minecraft 26.3), pac
 ### Installation
 Install directly from the Horizon Launcher (**Mods → Horizon → Elite X Quality Guns → Install → Build → Play**), or via **Add from GitHub** (`https://github.com/Ghost-cpu-lab/elitex-horizon`).
 
-Built and tested against **Horizon Nightly 2026-12-06** (`11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`) and `horizon-mixins` (`e59da9094f0c2fdda6c627fe9eff22dec6a906f0`).
+Built and tested against **Horizon Nightly 2026-11-22** (`f1bb66f353cf67f2aa4665293fc75c8d91186fc7`) and `horizon-mixins` (`e59da9094f0c2fdda6c627fe9eff22dec6a906f0`), packaged with official `cargo-horizon-mod` (`uses.json` portable across Nightlies).
 
 ### Security & Permissions
 - `capabilities = ["registries"]` only
@@ -36,6 +36,14 @@ icon = "icons/elitex.png"
 categories = ["equipment", "game-mechanics"]
 tags = ["guns", "weapons", "firearms", "3d", "vfx"]
 screenshots = ["screenshots/elitex/1.jpg", "screenshots/elitex/2.jpg", "screenshots/elitex/3.jpg"]
+
+[[versions]]
+version = "0.3.4"
+published = "2026-12-10"
+game = "26.3"
+file = "elitex-0.3.4.hmod"
+sha256 = "636c84925d1debdab4ab0959e799fad039ea0a86658c18a7fd0a26d9c922cd02"
+changelog = "Rebuild with official cargo-horizon-mod to include the portable API compatibility table (uses.json) and target the current official Horizon Nightly (nightly-2026-11-22-f1bb66f), fixing the 'left out of this build' issue on the current Horizon Launcher while carrying forward automatically across future Nightlies."
 
 [[versions]]
 version = "0.3.3"
