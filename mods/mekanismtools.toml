@@ -33,9 +33,17 @@ categories = ["equipment", "technology"]
 tags = ["port", "tools", "armour", "equipment"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "8c7fe894f958ec72c67bfd300259d6b71e4954c6aec4242132bbf0bcd3a13ee2"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical, 393 carried files unchanged, gen_content --check green — no measured defect, no TDD fix needed). First in-game run at the current pin, closing the no-in-game-run gap: on a launcher-built game the unmodified control refuses both sampled gives with an empty inventory; modded, all 72 items give-accept (parsed census), the creative tab lists all 72, 24/24 armour pieces equip into their own slot, the steel sword out-damages a stick (6.888 hp vs 0.940 hp), the pickaxe breaks stone in 6 ticks wearing exactly 1, the paxel breaks a log in 13 ticks (pickaxe times out at 16) and dirt in 2, item tags answer, and the lapis pickaxe/helmet recipes craft with ingredients consumed against four empty controls; unknown ids refused; SELFTEST ends FAIL/EXIT:1. Known limits stay recorded (template stats — per-material numbers are the next slice's gap 1; paxels creative/give only; vanilla shields; 55 recipes need the Mekanism parent). Ladder at Horizon 11cd443: 8 tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. Disclosure: one bare-cargo build pair ran first and was discarded in favour of the recorded slot build (same sha); stale 0-byte logs rename-preserved, never hand-edited."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-09"
 game = "26.3"
 file = "mekanismtools.hmod"
 sha256 = "8819f044fc83cf273ed8439fc2f572bf4d838d500c3b956071692c698cbdf3f5"
-changelog = "First release: the slice described above."
+changelog = """First release: the slice described above."""
