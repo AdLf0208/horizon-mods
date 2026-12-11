@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.2"
+published = "2026-12-11"
+game = "26.3"
+file = "betteradvancedtooltips.hmod"
+sha256 = "1c3e07fc59bed70b3b2d9494093bf352d4834209f1820eda7cdcc98f46b95195"
+changelog = """Closes the PR 1877 review items. The packaged horizon-mod.toml, lib.rs doc and README still claimed the tag family was not ported and cited the retired pin; all three are corrected (the item-tag family has been ported since 0.1.1 via Tags::item_tags, used by the Shift tooltip branch and /bat tags, pin surface tags.rs:85). Adds VALIDATION.md tying the archive digest to Horizon 11cd4438 and Mixins e59da909 with the full fresh ladder: 12 unit tests pass, clippy and fmt clean, package built twice byte-identical with no packed Cargo.lock (0.1.1 packed one), check and fits green, verify-sdk-package 1/1. No fresh e2e is claimed for this text-only slice: the only .rs change is a comment and runtime.rs is byte-identical, so the 0.1.1 in-game legs (default PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1) are carried explicitly in VALIDATION.md. The listing description was already corrected by entry surgery."""
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-10"
 game = "26.3"
