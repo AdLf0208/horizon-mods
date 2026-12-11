@@ -18,6 +18,13 @@ icon = "icons/keybindspurger.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.2"
+published = "2026-12-11"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "10b3f923ca47e4df239c8c275f0d8a5497c5a7cbe627d00bb82d9d91d33387c2"
+changelog = """Closes the PR 1914 licence blocker and adds VALIDATION.md. Upstream verified this slice: the pack jar ships no LICENSE file (mods.toml declares MIT / ZedDevStuff); the upstream repo ZedDevStuff/KeybindsPurger default branch cloche LICENSE line 3 names Kouame Benoit Junior Augustin. The packaged LICENSE now carries that copyright line verbatim first, retaining both existing lines (ZedDevStuff original-mod line and the Rust port line). VALIDATION.md is added tying the archive digest to Horizon 11cd4438 and Mixins e59da909 with the fresh ladder: 24 unit tests pass, clippy/fmt clean, package built twice byte-identical with no packed Cargo.lock, check + fits green, verify-sdk-package 1/1. No compiled source changed (src byte-identical, verify gate confirms); the 0.1.1 in-game legs (default PASS/EXIT:0, SELFTEST FAIL/EXIT:1) are carried explicitly in VALIDATION.md and notes rather than re-run, sound because sources are byte-identical. Packaged LICENSE change is genuine bytes (unpack census: Kouame line absent in 0.1.1, present verbatim in 0.1.2), so this publishes as 0.1.2. The listing multiplayer warning was already added by entry surgery."""
 
 [[versions]]
 version = "0.1.1"
