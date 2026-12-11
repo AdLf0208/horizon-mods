@@ -1,6 +1,6 @@
 id = "oritech"
 kind = "native-mod"
-name = "oritech"
+name = "Oritech"
 summary = "A Horizon port of oritech."
 description = """
 A port of [Oritech](https://github.com/Rearth/Oritech) by Rearth for Horizon — slice 1, the **Basic Generator and the Pulverizer**.
@@ -27,6 +27,78 @@ source = "https://github.com/AdLf0208/oritech"
 icon = "icons/oritech.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "39ff99f43811520a59e0ca9c30bfc813d996ed4a5d6cb37866eccc9956332874"
+changelog = """Adds the Enderic Laser arm FE feed, the Deep Drill's only upstream input, proven in game with no /oritech energy prime: capacity 20,000 / insert 1,024 / 128 FE per firing / range 128 (OritechConfig); assembled-only firing deducts the full 128 whenever the behaviour fires; transfer is room capped at one firing into registered consumers (Atomic Forge, Deep Drill, Catalyst) via insertIgnoringLimit semantics. Pin route measured per part: arm declaration and neighbour FE from generators present (level_tick ENERGY push into the arm's declared 1,024-insert buffer); drill buffer reached NOT via capability (pin insert stops at the drill's declared 0 limit) but by writing the drill's saved energy int via merge_data at level_tick_post — upstream's insertIgnoringLimit on the same buffer. Aim state is saved state; the designator item is not ported (aim via /oritech target, recorded deviation; designator is the next slice). One brief expectation corrected by the artefact (deviation 5): upstream's provider fallback has no assembly check, so an unassembled drill's buffer DOES rise through the arm while it makes nothing — followed the artefact. Proved on the exact bytes: LA unfuelled all zeros; LB aimed at air fires nothing (generator FE kept in arm 3,648); LC unassembled buffer rises to 6,272 FE with progress 0 and no output; LD assembled generator-fed through the arm only completes one raw_nickel; LE frozen accounting exact: 51,200 = generator 9,440 + arm 20,000 + drill buffer 256 + spent 21,504 (20,480 for the nickel + 1 step of the next), node unconsumed; SELFTEST_LASER inverts the output count to FAIL/EXIT:1; drill/ore/refinery legs green same run. Ladder at Horizon 11cd443: 203 unit tests pass (red-first, incl. one pre-existing slice-15 recipe-type test defect fixed en route and recorded), clippy/fmt clean, check + fits green, package built twice byte-identical, carry check 482 files 0 differ."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "755a4a617094ef64be26c9c2eae9347d629f4fab3a60b9a1ca924cf9a36fa6a5"
+changelog = """Adds the Deep Drill over placed resource-node blocks: the 11 resource_node_* blocks carried as content, drill as a multiblock machine (26 machine cores, order-matched assembly; 1 output slot; column scan takes the first result). Jar numbers re-derived (OritechConfig/DeepDrillEntity): 20,000 FE prime + 1,024 FE/step, 20 steps to one raw_nickel from a nickel node, node block never consumed; 11 jar deepdrill recipes and the resource_nodes tag carried byte-equal (0 node loot tables in the jar). Node worldgen stays blocked(custom-feature-type-not-registered) and augments stay blocked(no-augment-insertion-surface) — drill works over placed nodes only. Proved in game on the exact bytes: all 11 node blocks give/read back; unassembled drill with 5,000 FE makes nothing; assembled unpowered drill targets the nickel node spending 0 FE; air below -> node none with FE kept; stone-covered node -> nothing; powered drill starves at progress 19 with exactly 544 FE left, +1,024 FE completes exactly 20 steps / 20,480 FE / buffer 0 / oritech:raw_nickel x1 with the node unconsumed; SELFTEST_DRILL inverts the output expectation to FAIL/EXIT:1; ore/refinery/machine legs green same run. Ladder at Horizon 11cd443: 193 unit tests pass (red-first 8 failed), clippy/fmt clean, check + fits green (scoped local pair), carry check 475 files 0 differ, package built twice byte-identical. (Respawn note: prior agent's tree/package verified final on disk; the last red run's root cause was systematic — the drill had produced the correct result while the harness expected RECIPE none after finish, contradicting the port's shared-step semantics — harness expectation fixed with comment, no machine/code change; only tools/e2e.sh changed in the respawn.)"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "a52aa57adf5c9a92508e68262ed3c0ab3c977dc7c61e5096ff6f827cf0c8aeeb"
+changelog = """Adds nickel/platinum ores and resolves the 0.2.21 sha divergence in this single publish (the 0.2.21 record stays as published; this package carries the corrected manifest text plus the ore content). Augments re-gated fresh at Horizon 11cd443 and still blocked: `augment` has 0 hits in surface.json and all SDK crates (blocked(no-augment-insertion-surface)) — a player attribute-modifier primitive exists, but the jar's station has no container/insert and installs are GUI/screen work with no artefact referent, so nothing was invented. Ores implemented (content only, no src change): 4 ore blocks with jar assets byte-for-byte, 2 configured + 3 placed features in 26.3 shape, 3 biome modifiers byte-for-byte, 26.3-shaped ore loot, raw_platinum — 26.3 worldgen feature/placed_feature/biome-modifier data loads from package data at this pin. Resource nodes stay blocked(custom-feature-type-not-registered) (jar type oritech:resource_node absent from the fixed decode set, no registration surface). Proved in game on the exact bytes: ore_nickel placed in stone wrote 33 nickel ore (0 deepslate forms, air wrote nothing), deepslate_nickel 17, deepslate platinum 2, endstone platinum 7, nickel/platinum loot gave raw nickel/platinum; SELFTEST_ORE=1 inverts to FAIL/EXIT:1; prior machine legs green same run. Recorded pin quirk: live /place feature ore writes bypass client sync (set_raw), so ctl block reads stale until relaunch while the server level is correct — harness counts server-side. Ladder at Horizon 11cd443: 182 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "6eb0f9753ded191b550bc63ca75c7d6af3f2d4e53235a82946933781536c65d1"
+changelog = """Adds the Refinery, the mod's fluid-output machine, at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: a controller plus nine cores and two chamber modules, one input tank and three output tanks, turning 1000 mB of lava into 4000 mB still_steam + 100 mB still_sulfuric_acid + 200 mB still_sheol_fire in 80 ticks for exactly 5,120 FE — with all seventeen of the jar's still_* fluids now declared tank-only. An empty tank makes nothing, and a craft whose outputs cannot fit whole is refused with the lava kept. Proved in game on the exact bytes (agent died on a provider error after finishing the work; orchestrator verified gates/sha from artifacts): unassembled refinery with 10,000 FE makes nothing, assembled with empty tank still makes nothing, second craft fills tanks to 8000/200/400 and a third is refused whole; SELFTEST inverts to FAIL/EXIT:1. Ladder: unit/clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-10"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "9fb7753e17944187e63e4d139b367f3b2c9b54a416b86d4a4572b79b41fe987d"
+changelog = """Declares the still_* fluids the cooler and lavagen outputs wait on at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: still_steam and still_sheol_fire as tank-only fluids via declare_fluid (the EI/IF pattern; world forms/buckets and flowing variants recorded as a deviation), carrying cooler snow (still_steam 1000 mB default -> 3 snow_block, 200 ticks) and lavagen sheolfire (100 mB, 800 ticks). The other 15 still_* fluids stay undeclared (refinery/centrifuge-output/compat consumers only). Centrifuge fold-in done: centrifuge_can_run/install now thread fluid-tag matching. Proved in game on the exact bytes: still_steam freezes 3 snow_block for exactly 6400 FE with the tank emptied through its own handler; water against the snow recipe stays progress 0 with FE kept (fluid-match half unit-pinned, stated honestly); one sheol burn makes exactly 58,880 FE (7,680 lava + 51,200 sheol); fluid-tag legs stay green; SELFTEST_STILL and SELFTEST=1 both invert to FAIL/EXIT:1. Ladder: 172 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-10"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "b0d4291d9153f7e1c5ae49a62fd01b1fd12c5401a922ee9058b053aa4062523e"
+changelog = """Fixes fluid-tag recipe resolution and the phase-O e2e harness at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be. Root causes measured: the arena floor ended at x=34 while phase O's fifth machine sits at x=36, so feed() fell and ctl look-at-block failed with its error swallowed on stdout; and the chiller/lavagen recipe picks used a no-tag shorthand, so a #tag recipe could never be picked. The lavagen lava recipe is now carried in tag form (#minecraft:lava, 100 mB/120 ticks — recorded widening: the vanilla tag also holds flowing_lava). Proved in game on the exact bytes: phase O crafts all 8 recipes incl. x=36 coalore, the tag-form lava burn makes exactly 7,680 FE, water against the same tag input makes 0 FE and keeps its tank, SELFTEST=1 inverts to FAIL/EXIT:1. Ladder: 169 unit tests pass, clippy/fmt clean, check + fits green."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-11-24"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "b9ff66e06ed671667cfe71b15c9ae8756527da74f13040ae034926e5f47c4b86"
+changelog = """This version adds the Atomic Forge, the last machines-shaped family whose table resolves at this pin. Its charge gate is different from every other machine in the port: instead of spending per tick, the buffer must already hold the whole recipe cost — five thousand one hundred and twenty energy for the wafer — and a single tick then drains it and performs the craft. Eight cores must be assembled first. Nineteen artefact files were read and only one carried; the other eighteen are recorded as inert because their results have no consumer here, and the wafer's downstream is gated on the plastic chain. Proven at both sides of the boundary: exactly the full cost makes one wafer and empties the buffer, one energy less leaves inputs and charge untouched for sixty ticks, and an unassembled ring makes nothing."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-11-24"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "9357dc1224c55f646d4fd075fdc993eb84632f5cc5aa19c21ad8f1beb7c2091c"
+changelog = """This version adds the Fragment Forge, which grinds ore into the raw nickel that the furnace already turns into ingots. The artefact corrected the brief's block id — there is no grinder_block; the block is fragment_forge_block and grinder is its recipe type. Every number is read from the reference: fifty thousand energy capacity, two hundred and fifty-six a tick, a one-in three-out container and a seven-core assembly; iron ore takes forty ticks and ten thousand two hundred and forty energy and produces two raw iron plus one raw nickel, which the powered furnace then smelts in a hundred ticks for three thousand two hundred. Proven on all seventeen grinder recipes with exact outputs, consumed inputs and a zero buffer, with the seven-core assembly and the differential showing no nickel when the package is absent."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-11-23"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "50b53500b9827b6454b59861817157e78732c7e2a825dc19c080673c2017e335"
+changelog = """This version removes the package's one registry dependency, which the registry now refuses outright. The seven recipe tables are read at run time from the world because a data pack can add or override them, so the parse could not move into a generator; instead the port carries its own JSON reader. It is deliberately unsentimental: a truncated document, a bad escape or absurd nesting is refused rather than trusted, accessors fall back to nothing instead of panicking, and a number keeps the digits it was written with. Proven by re-running all five carried-data sweeps and every recipe family through the new reader, with the package-less control red and the standing inverted assertion still red, plus a counterfactual that plants two defects in the reader and watches the two tests that should fail fail. One naming trap is recorded: a local type matched an SDK type by name and made the fit checker refuse the build."""
 
 [[versions]]
 version = "0.2.13"
