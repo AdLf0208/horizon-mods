@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f9775156948aca50dd5364cbcc217ab254d14a857f886eead6aa9486ee821c98"
+changelog = """Slice 28 adds the table library. Probe-first verdicts per function over slice-14 owned value tables: insert, remove, concat, pack, unpack, move and sort are mintable as minted builtin values under the table table (no snapshot form, replay re-mints); array-part semantics with holes, pack n-field nil-hole rules, unpack defaults and budgets, move overlap and sort ordering across types with an optional comparator (including suspension replay inside a comparator) were decided and pinned in the probe log. Statement-form calls on locals write back (slice-26 lesson applied). Proved in game on the exact bytes: local t = {3, 1, 2} table.sort(t) print(t[1], t[2], t[3]) prints exactly 1 TAB 2 TAB 3; an insert/remove/concat sequence prints exactly 3 TAB 1-9-2; third computer unchanged nil; phases V-AJ green in the same run; SELFTEST=tablelib ends FAIL/EXIT:1 at phase AK. Ladder at Horizon 11cd443: 306 unit tests pass (red-first 12 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. Finish note: the slice agent died twice on provider rate limits; the respawn proved delivered==tree (verify-sdk-package fresh exit 0, zip census byte-identical except generated uses.json), ran only the missing SELFTEST leg plus notes/report, and restored both e2e-default.log copies byte-exact after a forwarded attempt pull-back clobbered them with stale stubs (recorded; worth a campaign look at pull_port overwriting newer local evidence). Local BUILD_LOCAL was scoped to the one e2e lease because forwarded attempts failed pre-assertion (relative path in remote port cwd; GAME/SELFTEST env not forwarded; no cached computercraft game or jq on remote)."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-11"
 game = "26.3"
