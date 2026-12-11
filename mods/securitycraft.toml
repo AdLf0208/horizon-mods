@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-11"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "90961ff95b0e19fba02403d263a55ef1cb39f713b3e9efcd41bff4816d21c2ba"
+changelog = """Adds the granite wall pair (twenty-first reinforced wall pair): securitycraft:reinforced_granite_wall converting minecraft:granite_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_granite). Mesh gate first: 7 jar files byte-inventoried (0 builtin/entity), parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/granite), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 42 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-41 green in the same leg; SELFTEST=granite-wall inverting north ends FAIL/EXIT:1; neither leg flaked. Ladder at Horizon 11cd443: 109 unit tests pass (red-first 2 failed; PAIRS array resized 20 to 21 after an E0308, recorded), clippy/fmt clean, check + fits green (first attempts recorded: wrong-directory lease and nightly-build fits refusal, corrected), package built twice byte-identical, launcher built on retry after lock contention."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-11"
 game = "26.3"
