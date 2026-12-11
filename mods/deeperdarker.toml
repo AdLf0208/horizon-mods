@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-11"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "9913a64c35ad23e959b04e4f4ac55ecbf8bf96f95353dc5b9bcbe9c1e97e43d3"
+changelog = """Adds the sculk grime line (5 blocks): sculk_grime, sculk_grime_bricks (plural base, both cube_all), sculk_grime_brick_slab, sculk_grime_brick_stairs and sculk_grime_brick_wall — ids resolved from jar blockstate files (brick singular/plural as shipped). Recipes: 5 shaped carried (grime 2x2 grime_ball to 1; bricks 2x2 grime_brick to 1; slab 3 to 6; stairs 6 to 4; wall 6 to 6), 3 stonecutting carried (pin registers minecraft:stonecutting; prepared plain-string shape anchor), 1 smelting carried (grime_ball to grime_brick, 200 ticks, completing ball to brick to bricks); zero compatibility recipes in the jar mention a grime block. Loot: sculk_grime alternatives (silk-touch self else 2-4 grime_ball plus explosion decay) transformed; bricks/stairs/wall self-drop; slab simplified self-drop (double condition dropped, recorded). Tags: pickaxe bricks plus 3 variants, shovel sculk_grime. Behaviour verdict measured: no dedicated grime class in the jar and DDBlocks registers vanilla Block/Slab/Stair/Wall types, so no spreading or sculk-interaction behaviour attaches; base-block worldgen roles ride the standing blocked(dimension-otherside-code-job) row. Jar-derived asset bytes zero (688 generated files). Proved in game on the exact bytes: sculk_grime_brick_stairs 4 crafted via ctl screen with sculk_grime_bricks 6 to 0 and stairs 0 to 4; placed readback with facing/half/shape/waterlogged at 104 200 103; slices 1-8 legs (gleam 0 to 8, 50 chest-loot stacks) green in the same run; control refuses sculk_grime_bricks as unknown; SELFTEST=grime ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 18 unit tests pass (red-first 12 errors), clippy/fmt clean, check + fits green, package built twice byte-identical. Deviations recorded: sculk_grime hardness/sounds ride the dirt template; vanilla slabs/stairs/walls tags not carried (prior-slice precedent)."""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-11"
 game = "26.3"
