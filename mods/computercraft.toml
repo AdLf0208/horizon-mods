@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "22f05ffabacf1d5f6e7903d78afc7fbc854e50d112714a53aac9b9f837714f16"
+changelog = """Slice 26 adds metamethods. Probe verdicts per piece: a table is an owned BTreeMap value and the snapshot walks entries only (functions encode nil), so a metatable field makes attachment mintable; sharing-by-identity and true cycles stay blocked(owned-value), unit-pinned and consistent with slice 14; the __index function form is mintable via call_value_multi; the __index table form is mintable with a 100-step chain bound; __add is mintable at binary()'s one typed-error point (left operand first, then right); __call is mintable at call_value_multi; suspension inside a metamethod replays identically (transient re-mint proven); protected metatables were cheap and are adopted. Snapshot rule: data-only metatables ride a new m companion compound deterministically, while function metamethods stay blocked(function-snapshot) and transient (contains_function now walks metatables so rednet refuses them). One intermediate failure was a statement-form setmetatable(t, nil) discarding its copy under value semantics — fixed with a plain-name write-back. Proved in game on the exact bytes: print(t.x) prints exactly x, the __add leg prints exactly 7 (left metamethod), the __call leg prints exactly 42, third computer nil, phases V-AH green earlier in the run; SELFTEST=metamethods ends FAIL/EXIT:1 at phase AI. Ladder at Horizon 11cd443: 281 unit tests pass (red-first 13 failed, all attempt-to-call-nil on setmetatable), clippy/fmt clean, check + fits green, package built twice byte-identical. Harness note recorded by the agent: the shared build-slot wrapper printed a line-791 syntax error while being concurrently edited (orchestrator cache-whitelist edit) and exited 2 after releasing the slot; the scenario PASS/EXIT:0 stands and both gates read it green."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-11"
 game = "26.3"
