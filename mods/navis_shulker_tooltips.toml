@@ -1,0 +1,32 @@
+id = "navis_shulker_tooltips"
+kind = "native-mod"
+name = "Navi's Shulker Tooltips"
+summary = "See inside shulker boxes in their tooltip: a vanilla-style panel tinted in the box's colour, merged by default, Shift for the real slots."
+description = """
+See what a shulker box holds without placing it. Part of **Navi's Mods**.
+
+- **Always on, no key needed.** Hover a filled shulker box to see its contents inside the normal tooltip, drawn as a vanilla-style container panel (grey face, bevelled edges, sunken slots) tinted in the box's dye colour.
+- **Merged view** by default: identical stacks are added up and sorted largest first, so a box of 27 stacks of cobblestone reads as one icon marked `1.7k`. **Hold Shift** for the box's real 9×3 slot layout.
+- A setting shows the preview only while Shift is held instead (Alt+Shift for the slot layout), with a "Contains N stack(s)" line and key hints until then; another turns the box colour off.
+- Replaces vanilla's "64 x Oak Log … and N more…" text list.
+
+Client-side only and works on any server. It reads only the hovered stack's own `minecraft:container` component, which the server already sends. No network access, no files and no mixins: it uses the portable mod API only, and the launcher compiles it against the Horizon build you play.
+
+Original code written for Horizon (MIT). The panel style is inspired by [ShulkerBoxTooltip](https://github.com/MisterPeModder/ShulkerBoxTooltip) (MIT) by MisterPeModder; this mod copies no code, textures or text from it or any other mod, and is not affiliated with it.
+"""
+authors = ["Navitank"]
+owners = ["halocore099"]
+owner_ids = [25587727]
+license = "MIT"
+source = "https://github.com/halocore099/navis-mods/tree/main/navis_shulker_tooltips"
+icon = "icons/navis_shulker_tooltips.png"
+categories = ["utility", "storage"]
+tags = ["shulker", "tooltip", "preview", "inventory", "qol", "client-side", "navis"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "navis_shulker_tooltips-0.2.1.hmod"
+sha256 = "3fd75827dc859b089a8a10343fa404e9262d11a58f31ecd58a085ed20455aa81"
+changelog = "First listed version. A native mod on the portable mod API (no mixins, no internals), so the launcher compiles it against the build you play; tested on Nightly 2026-12-06 (11cd443)."
