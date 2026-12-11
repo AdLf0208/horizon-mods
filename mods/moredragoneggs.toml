@@ -24,9 +24,17 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "moredragoneggs.hmod"
+sha256 = "27c32a45a10039e391db55aa4549c30c70aa6788d1523b98ae8c8ed7fabc3035"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical, no Rust change forced — the respawn inspected the prior agent's repin/ladder artifacts, kept the valid ones, reran only the stale/missing legs, and finished the slice). First in-game run at this pin, closing the no-in-game-run gap: both kill paths proven in both harness modes — MODE=default: first-kill vanilla egg only (66/kills=1/0 heads), natural kill (player-sourced /damage -> Dying -> tick_death removal) places the port egg at height 67 above the stone marker with kills=2 and 0 heads, third kill after state reset places no egg (kills=1); CONTROL_GAME leg in the same log places no second-kill egg unmodded. MODE=head: fresh dragon_wall_head[facing=south] on kills 1 (/kill), 2 (natural) and 3 (/kill after reset, no egg), head cell cleared between kills. SELFTEST=1 ends FAIL/EXIT:1. Root causes found by the failing legs and recorded (sourceless /damage applies nothing at this pin — `by @s` restores the natural path; Server-config root is the game cwd config/; state file lives under cwd saves/; lantern marker not counted by the returned height, stone marker used) — all attempts preserved unedited in evidence. Ladder at Horizon 11cd443: 21 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-18"
 game = "26.3"
 file = "moredragoneggs.hmod"
 sha256 = "2438ada0a407e713683e4d377796b066954762e0ebc64acf1046d4e2e27345f3"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""
