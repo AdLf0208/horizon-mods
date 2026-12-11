@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "d5f516ea4c3a9911b85b428d3ce36fca5b3a1ce2ec1ccf7d4fc478caf820f2bc"
+changelog = """Slice 21 adds multiple return values from user functions to the Lua subset: `Flow::Return` now carries a transient value list (never snapshotted raw; consumed by the raising call), and expansion happens only in the last slot of a list context — assignment RHS, return lists, call arguments (`print(pair())`), and a table constructor's last positional field — for named and computed callees alike. Lua arity rules apply elsewhere: non-last and single-value contexts truncate to the first value, zero returns truncate to nil singly, pad assignment targets with nil, and expand to zero values in last position (one pre-existing test corrected to this rule). Suspension inside a multi-return function abandons the pass whole and replay re-derives identical values. Proved in game on the exact bytes: `local a, b = pair() print(a, b)` prints exactly 1<TAB>2, truncation prints 1, non-last `pair(), 3` prints 1<TAB>3, zero-return pads nil<TAB>nil; SELFTEST=returns ends FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB/AC green in the same run. Ladder at Horizon 11cd443: 223 unit tests pass (red-first 6 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-11"
 game = "26.3"
