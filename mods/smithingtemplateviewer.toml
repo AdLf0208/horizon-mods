@@ -16,6 +16,13 @@ icon = "icons/smithingtemplateviewer.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.3"
+published = "2026-12-11"
+game = "26.3"
+file = "smithingtemplateviewer.hmod"
+sha256 = "0cc6b466e46eb73a4a71b53010052f19084ebd7add2bc360e346bea489c8984c"
+changelog = """Reviewer fix for the #1916 review (items 4 and 7). Item 4 (Mojang data): the hardcoded VANILLA_TRIMS catalogue (18 rows) and PATTERN_DETAILS table are deleted (0 matches in src/); the viewer now reads the vanilla smithing-trim recipes at runtime via recipes_of_type("minecraft:smithing") filtered by RecipeRule::SmithingTrim, and pattern ids plus Inline/Reference values from the loaded RecipeTrimPattern, so no copied game-data table remains in the source. One sub-gap is recorded honestly: the pin's registry access carries identifiers only (no registry values, and datapack reads refuse vanilla), so Reference patterns derive their display name from the id tail and report decal=unknown — blocked(trim-pattern-registry-value); Inline pattern details are fully runtime. Item 7: VALIDATION.md is added in the #1915 shape and carried by the publisher so the receipt resolves. Proved in game on the exact bytes: recipes=18 loaded at runtime, select 18 shows the wild pattern (name=Wild, decal=unknown), next/previous/Escape behave, screenshot opened and agreeing with the parsed ctl ui (the known panel text-overflow defect is still present and recorded, not claimed fixed); SELFTEST=1 ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 13 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock."""
 
 [[versions]]
 version = "0.1.2"
