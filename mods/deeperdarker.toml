@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.6"
+published = "2026-12-11"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "104ad64f622acb7220850ecc8d63eea810fa66da722abcaa656acb3a8ee94885"
+changelog = """Adds the remaining gloomslate line (11 blocks): 8 gloomslate ores (coal, copper, gold, iron, lapis, redstone, diamond, emerald), enriched_gloomslate_bricks, gloomslate_light and gloomslate_pot. Recipes with per-recipe verdicts: 8 smelting and 8 blasting carried (pin registers both types; prepared vanilla plain-string shapes are the anchor), 1 shaped gloomslate_light (4 gloomslate + 1 sculk_gleam) carried, and 1 pot recipe recorded-not-carried: the jar file declares only the custom deeperdarker:gloomslate_pot_recipe type with no ingredient or result, and a grep over pin crates plus SDK api-source returns zero hits, so shipping it would be logged-and-skipped dead data. Enriched bricks have no top-level jar recipe. Loot: 8 ore tables transformed to the vanilla alternatives shape (silk-touch to can_silk_touch, functions to modifier; copper set_count 2-5, lapis 4-9, redstone 4-5 uniform_bonus_count); enriched/light/pot recorded as self-drops (enriched jar loot needs the undeclared lite table; pot jar loot needs a gloomslate-pot block entity this pin cannot register — deviations in notes). Jar-derived asset bytes: zero (556 generated files, reproducible check green). Proved in game on the exact bytes: furnace and blast furnace each turn 1 gloomslate_iron_ore into exactly 1 iron_ingot with the ore slot emptied; ore readback at 104 200 103; gloomslate_light crafted via the screen (gloomslate 4 to 0, sculk_gleam 1 to 0, light 0 to 1); slices 1-6 legs green in the same run; control refuses gloomslate_light as unknown; SELFTEST=oreline ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 16 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Note: the remote runner measured unable to run the launcher build (missing libxkbcommon-x11), so that step ran in a local slot lease — recorded."""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-12-11"
 game = "26.3"
