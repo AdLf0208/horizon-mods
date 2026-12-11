@@ -22,6 +22,14 @@ categories = ["food", "worldgen"]
 tags = ["homestead", "port"]
 
 [[versions]]
+version = "0.6.1"
+published = "2026-12-10"
+game = "26.3"
+file = "expandeddelight.hmod"
+sha256 = "e0f0cf2e77beca1b76e60b3bd386d6287fb3d2d82e3c282013036b3bf8aae39b"
+changelog = "0.6.1: silk touch checks in the loot tables use 26.3's `minecraft:tool/can_silk_touch`, so salt ores drop salt rock and the cinnamon log its usual drop unless broken with silk touch; built for Horizon 11cd443."
+
+[[versions]]
 version = "0.6.0"
 published = "2026-11-19"
 game = "26.3"
