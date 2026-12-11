@@ -1,0 +1,41 @@
+id = "mns"
+kind = "native-mod"
+name = "MoogsNetherStructures"
+summary = "A Horizon port of mns."
+description = """
+A port of [mns](https://github.com/FinnSetchell/MoogsNetherStructures2) by FinnSetchell.
+
+First publication at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: a clean-room data carry of MoogsNetherStructures 3.1.1 (LGPL-3.0-only, rank 1 — jar neoforge.mods.toml declares LGPLv3 and upstream carries a single root LGPL LICENSE with no asset rider, so templates/loot/tags travel under the same licence with attribution in-package). Inventory: 52 structures (all naming the Moog library type, mapped via the pin's carry to minecraft:jigsaw + horizon:start_checks/piece_limited — no own StructureType needed, moogs_structures library not scaffolded), 42 sets (advanced_random_spread x1.65 verified per set), 168 pools/307 elements, 12 processor lists, 476 templates, 34 loot tables, 5 biome tags. One upstream defect fixed: minecraft:chain -> minecraft:iron_chain in 147 templates. Recorded not-ported: when_replacing rules (preset off), vanilla_loot_swap (no-op while preset off), no_basalt/no_delta library tags, spawn_overrides; blocked(no-moogs-surface|moogs_structures:equip_armor_stand_processor) x1. Proved in game on the exact bytes: shrine gold_block 0->10, sword gilded_blackstone 0->79, small_arena deepslate_brick_stairs 0->190 (exact template counts, thresholds derived from palettes, anchor-depth scans); unmodded control refuses with 0; SELFTEST=structure inverts to FAIL/EXIT:1. Ladder: unit red->green, clippy/fmt clean, carry verify PASS (52/42/168/476/34), check + fits green, package built twice byte-identical.
+"""
+authors = ["FinnSetchell, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/mns"
+icon = "icons/mns.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-11"
+game = "26.3"
+file = "mns.hmod"
+sha256 = "cf96c3a949250fdbf7c005aca2b7e478f335aaa23756afa2c21964f54e44e6b2"
+changelog = """Slice 3 proves trial-spawner/vault BE readback in game and fixes a real loader defect (0.1.1 -> 0.1.2). Defect: on 0.1.1 all placed trial spawners kept the placeholder (spawn_data:{entity:{}} with no config) although the same processor lists' spawner processors ran — at this pin the trial-config registry loads only from the prepared vanilla root, never from a mod overlay, and the BE slot decode drops unresolvable string ids (live discriminator: vanilla id persisted, mns: id vanished, inline compound persisted). Fix (tools/apply_patches.py patch 3): inline all 48 trial config references (dragon + large lists) so configs fingerprint by the carried values; TDD red (`TRIAL CHECK:FAIL ... 48`) -> green. Proved in game on the exact bytes: dragon_arena trial spawners fingerprint the inline configs (normal: loot mns:spawners/dragon_arena/trial_reward_key, simultaneous_mobs 3.0f, total 10.0f; ominous: trial_reward_key_ominous, 4.0f/14.0f — 3 matches each), vaults name mns:vaults/dragon_arena/main x2 and main_ominous x1; unmodded control refuses; SELFTEST=structure and control legs FAIL/EXIT:1; slice-1/2 legs green in the same run. Ladder at Horizon 11cd443: unit/clippy/fmt clean, carry VERIFY PASS, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-11"
+game = "26.3"
+file = "mns.hmod"
+sha256 = "defe074e5c2afdb8c07edebdfffed30856ff27b2f81acb4cb30dfe9cf0f46e80"
+changelog = """Slice 2 proves spawner/loot readback in game and fixes a real defect (0.1.0 -> 0.1.1). Defect: on 0.1.0 all 8 placed arena spawners answered "The target block is not a block entity" — at this pin horizon:spawner_mobs replaces the spawner BE NBT without an id and the loader refuses BE without id. Fix (tools/apply_patches.py patch 2): a minecraft:rule + horizon:edit merging id: minecraft:mob_spawner after every horizon:spawner_mobs in the 11 lists (red -> green, TDD). Proved in game on the exact bytes: 8/8 small_arena spawners name SpawnData mobs from the carried union (zombified_piglin 5, magma_cube 3 — weights in the processor list — plus skeleton), and the medium_house houses barrel (the previous harness searched chest-only and could never find it) rolls 8 stacks wholly inside the 24-item mns:chests/houses union; in-script unmodded control refuses all three structures; SELFTEST=structure and control legs end FAIL/EXIT:1; slice-1 legs (shrine 10, sword 79, arena stairs 190) stay green. Ladder at Horizon 11cd443: unit/clippy/fmt clean, carry VERIFY PASS, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-11"
+game = "26.3"
+file = "mns.hmod"
+sha256 = "e711862af6e26df680dc1cd0db6183049f4ee41973861e139bdf5447d399e97f"
+changelog = """First publication at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: a clean-room data carry of MoogsNetherStructures 3.1.1 (LGPL-3.0-only, rank 1 — jar neoforge.mods.toml declares LGPLv3 and upstream carries a single root LGPL LICENSE with no asset rider, so templates/loot/tags travel under the same licence with attribution in-package). Inventory: 52 structures (all naming the Moog library type, mapped via the pin's carry to minecraft:jigsaw + horizon:start_checks/piece_limited — no own StructureType needed, moogs_structures library not scaffolded), 42 sets (advanced_random_spread x1.65 verified per set), 168 pools/307 elements, 12 processor lists, 476 templates, 34 loot tables, 5 biome tags. One upstream defect fixed: minecraft:chain -> minecraft:iron_chain in 147 templates. Recorded not-ported: when_replacing rules (preset off), vanilla_loot_swap (no-op while preset off), no_basalt/no_delta library tags, spawn_overrides; blocked(no-moogs-surface|moogs_structures:equip_armor_stand_processor) x1. Proved in game on the exact bytes: shrine gold_block 0->10, sword gilded_blackstone 0->79, small_arena deepslate_brick_stairs 0->190 (exact template counts, thresholds derived from palettes, anchor-depth scans); unmodded control refuses with 0; SELFTEST=structure inverts to FAIL/EXIT:1. Ladder: unit red->green, clippy/fmt clean, carry verify PASS (52/42/168/476/34), check + fits green, package built twice byte-identical."""
