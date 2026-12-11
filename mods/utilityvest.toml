@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.10"
+published = "2026-12-11"
+game = "26.3"
+file = "utilityvest.hmod"
+sha256 = "829c465422132ddecf188648f5a93357fb31dd488fadc8e89291fe0219dacaef"
+changelog = """Adds the filter screen (gap 5): pressing R opens a server-hosted Filters menu over the worn vest's filter banks; clicking a carried item copies one unit into a filter slot without consuming the cursor, clicking the vest is rejected and closes the menu, an empty cursor clears a filter, and closing restores the worn vest. The pure filter-click plan is unit-tested red-first (47 tests pass) and proved in game: the screen-set dirt filter restocked dirt 5 -> 0 while stone stayed 6 -> 6, then the empty-filter counterfactual moved both; SELFTEST=screen inverts the assertion and ends FAIL/EXIT:1. Radial and wheel screens remain blocked(radial-screen) because the pin has no mod-owned client screen opener. Ladder at Horizon 11cd443: clippy/fmt clean, check + fits green, package built with complete source."""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-11"
 game = "26.3"
