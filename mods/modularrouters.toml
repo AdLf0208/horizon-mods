@@ -30,6 +30,78 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "7863285344299545e68063b1e1f82f822f57aea604beda1db40556204315b87f"
+changelog = """Adds Fluid Module Mk2 (slice 26). Derivation corrected the brief premise: upstream Mk2 extends Mk1 with IRangedModule (range 12/24) and ITargetedModule with NO max-targets override, so the default is ONE target; it compiles through the same CompiledFluidModule and acts on the one getTarget() at the Mk1 doTransfer offer. There is no split/share rule and no multi-target iteration, so the brief's seeded tank draining into both cauldrons at level 3 each (which would also need 2000 mB) is not upstream behaviour and was not coded; the faithful proof replaces it. Selection sneak-click replaces the one stored target (MODULE_TARGET_LIST + FLUID_SETTINGS save keys); compile validity is same world and distSqr at most range squared. Recipes: shapeless Mk1 + prismarine shard gives 1, and 4x Mk1 + shard gives 4. Pin reuse all present (slice-24 saved tank and checked-view transfers generalised to target-pos + clicked face, slice-5 single-Target sneak-select with slice-25 fluid-capability branch); recorded deviation: selection requires a FLUIDS capability through the clicked face, narrower than upstream's non-empty test. Proved in game on the exact bytes: seeded 1000 mB drains into the sneak-selected cauldron only (water_cauldron[level=3], unselected stays cauldron); re-seeded and re-targeted, the second cauldron drains identically; a 13-block target is inert at range 12 and drains after one Range Up augment; target-less and module-less rigs keep 1000/1000 in both windows; pull fills exactly 1000 from two 500 mB sources through two Mk2 modules; both recipes craft; SELFTEST=fluid_module_2 ends FAIL/EXIT:1 (build-slot wrapper then exited 2 on its own line-791 after releasing, scenario verdict intact — recorded); phases A-AG green in the full run. Ladder at Horizon 11cd443: 144 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "6eed9f99617aa50576a554a2fddaeed365f5813f4a9cd6ef51ecbec6394b736e"
+changelog = """Adds the Energy Distributor module (slice 25) over slice 23's FE store/handler. Derivation corrected the brief's premise: upstream's energy distributor has NO distribution strategy (the strategy word is saved/carried but unread by this kind — only the item Distributor reads it); the split is push share = stored/targets computed once, pull share = (capacity-stored)/targets once, per target simulate then move then deduct only what moved, filter never tested, targets unsorted; base range 8/max 48, max 8 targets, valid target = energy capability through the clicked face, cost 0; buffer caps each offer at 1000 FE per Energy Upgrade on both sides. Implementation reuses the slice-23 RouterEnergy/EnergyStore and slice-21 Targets/Distributor save keys + sneak-toggle selection (energy-capability validity branch added for sneak-select); one own defect found in game (write_modules dropped the energy kind's Targets — save round-trip test red, one-arm fix). Proved in game on the exact bytes (3 Energy Upgrades/router): seeded 6000 FE splits exactly 3000/3000 over two selected receivers with the sender drained to 0/150000; unselected in-range router stays 0; target-less and module-less rigs keep 6000 with neighbours 0; pull drains both sources for exactly 12000; recipe crafts shapeless; SELFTEST=energy_distributor ends FAIL/EXIT:1; phases A-AF (player, energy-output, fluid, item-distributor, detector, extruders) green in the same full run. Ladder at Horizon 11cd443: 142 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "1feb02221592de868433ec90c892d0b176921a31284e35456be9b675c624212b"
+changelog = """Adds the fluid pair (slice 24; gauge first — implementable, no blocked(fluid-buffer)): upstream Fluid Upgrade stack limit is 35/slot (rate 50+10n cap 400 per router tick), and upstream has no internal tank — fluid lives in the buffer item, unreachable from the tick at this pin, so the port carries a saved 1000 mB tank (recorded deviation, stated in notes). Ships the saved per-router tank + Fluid Upgrade kind + fluid puller/pusher modules over the pin's fluid capability. Mk2, world-fluid sources and regulation recorded as gaps. Proved in game on the exact bytes: puller none 0/1000 -> minecraft:water 1000/1000 with the seeded cauldron drained to minecraft:cauldron; module-less differential rig keeps minecraft:water 500/1000 and its cauldron level unchanged; transfer-out pusher 1000 -> none 0/1000 into water_cauldron[level=3]; SELFTEST=fluid ends FAIL/EXIT:1; player/energy/distributor/detector/extruder legs green in the same full run. Ladder at Horizon 11cd443: 138 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical. (Respawn note: delivered bytes were reconciled against the tree — extraction-compare byte-identical src, no Cargo.lock packed — and only the missing/stale legs (full run, SELFTEST, fresh fmt-check, verify) were re-run; no verified leg redone.)"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "1116eeb16450acdbd3960f85e2af69313d48cc748e179289a199cf142430cfae"
+changelog = """Adds the energy store and Energy Output Module (slice 23; gauge first — no blocked(energy-buffer)): upstream per Energy Upgrade is 50,000 FE capacity + 1,000 FE/router-tick transfer, excess FE stowed separately, buffer registered as the router's energy capability, stack limit 64 in one slot only. At this pin the static buffer cannot scale, so the store is saved `energy`/`energy_excess` ints normalized per installed upgrades behind a per-BE `block_capability_before_game` handler (the powah pattern) whose capacity/rate come from the saved upgrades and whose writes merge into saved data. Ships: the saved store + readout (`energy X/Y FE`), the Energy Upgrade kind (one-slot 64 rule), and `energy_output` (offers min(stored, rate), deducts only the accepted insert). Recorded deviations: `energy_distributor` not shipped this slice (same machinery, next step); buffer-item as an FE source is a recorded deviation. Proved in game on the exact bytes: seeded pusher 6000/100000 FE empties to 0 while the receiver reads 6000/100000 after 8 operations; the identical module-less rig keeps 6000/0 (differential); both recipes craft; SELFTEST=energy ends FAIL/EXIT:1; player/distributor/detector/extruder and all prior legs green first run (recorded J3/M flakes did not fire). Ladder at Horizon 11cd443: 130 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "b834ccf1036f1b18cf5d8bb2550e1b6c1c6f7bd1d041c2d9a19ad7ab2c63ff6f"
+changelog = """Adds the Player Module (slice 22): a router with a player module resolves its owner live by UUID every operation (owner is the OWNER profile component; offline owners never run, matching upstream) and moves items between the owner's inventory sections (main/main_no_hotbar/armor/offhand/ender) and the router buffer per PlayerSettings (default TO_ROUTER, MAIN). Gauge first at Horizon 11cd443: PlayersHost::player(uuid) gives a live PlayerRef with inventory_slots/ender_chest reads and journaled set_inventory_slot writes that refuse stale/dead players. Deviations recorded: FROM_ROUTER ARMOR equip-insert has no pin answer (fail-closed no-op), the recipe uses sender_module_2 for the blocked sender_module_3, owner binds at install not sneak-use, and the single-player harness cannot prove a second online player (same resolve path). Proved in game on the exact bytes: owner TO_ROUTER moved inventory 8 -> buffer 8 and inventory 0 (parsed ctl inventory), a non-owner saved UUID left buffer 0 and inventory 8, reversed/empty buffer stayed 0, recipe crafts; SELFTEST=player ends FAIL/EXIT:1; Mk1/Mk2/distributor/detector/extruder legs green in the same run. Ladder: 121 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "cc1324eb07e28c486c9fa970f21a2b5180ba9a18fc5a53eb8457777d1241c331"
+changelog = """Adds the Distributor Module (gap 1), gauged first on the target-list save shape: the list sits beside the single Target in the same open module-entry compound (Targets <=8, Distributor {strategy,pulling}, DistNext — Template/Augments precedents), upstream defaults ROUND_ROBIN + push, targets sorted nearest-first, cursor advances before acceptance. Recorded deviations: RANDOM index mixed from tick+position (no level-RNG route in a BE tick), cursor persisted (upstream resets on recompile), plain push item model (jar mode predicate not carried). Proved in game on the exact bytes: eight stone round robin over two sneak-selected chests land near 4 / far 4 with buffer empty; a single-target Sender Mk2 beside it puts all eight in its own chest (differential); nearest_first fills the near chest 8/0; no-target keeps buffer 8; pulling distributor with Regulator 4 round robins eight out of two sources (buffer 8, sources 4/4); shaped recipe crafts in a real table; SELFTEST=distributor inverts to FAIL/EXIT:1; detector/Mk1/Mk2 legs green in the same run. Ladder at Horizon 11cd443: 114 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-10"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "ffaa2127d76f2a5dcff07f8681999e1fb1b28561330b65d2fd6202f289e09402"
+changelog = """Adds Extruder Module Mk2 (gap 1), gauged first on the template save shape — with the brief premise corrected against the artefact: upstream Mk2's template is nine ghost item slots on the module item (not a chest/filter rig), extends the Mk1 powered arm (config range 32/64; patchouli 24/48 is stale), and places a camouflaged template_frame per entry (non-block = spacer), retract removing only air/frame/liquid. The port stores the template as item/count compounds in the module entry (Flinger/Detector precedent) — camouflage rendering itself is not expressible at this pin (0 camouflage/model-data hits) and is recorded as a deviation; the frame reads back its camo Name via /data. Proved in game on the exact bytes: stone template places template_frame with camo {Name: minecraft:stone}, buffer 0, chest still 8, template intact after place+withdraw; dirt camo differential, no-signal air, stick-spacer skips one cell, dir=none air; SELFTEST=extruder2 inverts to FAIL/EXIT:1; detector/Mk1 legs green in the same run. Ladder at Horizon 11cd443: 107 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-10"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "93e1e8c0d71c2d84b7e2dc8b137d5f331124c45918806acf4a4c2072f9ddf5e4"
+changelog = """Adds the Detector Module (gap 1/gap 6): measured first that a honoured emission route exists at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be under vanilla names — hook:block_signal and hook:is_signal_source with LevelRef::update_neighbors (can_emit/set_signal/emit_signal are absent from the surface). Jar-corrected semantics: the detector tests the router's buffer against its filter and emits its saved level (default 15 weak, dir=none = every face), it does not count chest items. Proved in game on the exact bytes: lamp lit on the output face with eight stone buffered, wire pair reads exactly power=15 then 14, dirt-whitelist and empty-buffer differentials leave lamps dark, strong 7 conducts through stone to read exactly 7, recipe crafts in a real table; SELFTEST=detector ends FAIL/EXIT:1. Ladder: 103 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-10"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "6a6593aa51887c848d461fd52e6b2762de4dad9e6b6fbf6573eec877408fd425"
+changelog = """Mechanical re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be (previous pin's SDK assets retired); no Rust behaviour change (runtime byte-identical, verified). This slice is the sender_module_3 cross-level re-check the notes required at the new pin: measured still blocked — LevelRef::capability refuses a parked level (capability.rs in_place guard) and cross_level/crosslevel/can_emit/set_signal/emit_signal are all absent from the 819-hook surface, so no transfer surface was invented and the Mk3 is not shipped. Existing families re-proved in game on the exact bytes (full leg phases A-Y/J/K/L PASS/EXIT:0 incl. unmodded differential; SELFTEST FAIL/EXIT:1); ladder: 97 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-11-24"
 game = "26.3"
