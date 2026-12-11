@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-11"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "e7041d0ea2541b368a5cc852f1fcd47200398cb600c0537f104152dea11a8581"
+changelog = """Fixes finished boxes drawing in the wrong dimension (found by the dimension-reset slice's successor measurement). Stale derivation stated before playing: the same run's finished Nether frame carried cyan 1113; teleporting to the End at the same coords before any click would draw cyan at least 40 stale without the fix, and exactly 0 with it. Root cause: the client mirror completed boxes across dimensions and submit_custom_geometry drew them in whatever dimension the player stood in. Fix: ClientBoxes now carries a dimension tag, a pure draws_in filter gates submission, and submit_custom_geometry compares the tag against host.dimension() (src/lib.rs). TDD red first (47 passed 1 failed, exit 101), then green 48 passed. Proved in game on the exact bytes: in the End at the Nether box coords before any click every saturated family reads 0 (cyan 0, stale frame shows the dark End void with no box — vision opened and agrees with parsed counts); after a fresh End A click the frame is still cyan 0 with the stale box gone; dimreset (1105/1113), nether (1233/1127) and all prior legs plus the recipe leg re-proven green in the same run; SELFTEST=1 ends FAIL/EXIT:1 with every dimbox frame cyan 0. Ladder at Horizon 11cd443: 48 unit tests pass, clippy/fmt clean (forwarded), check + fits green, package built twice byte-identical. Finish note: predecessor work was verified current by timestamps (sources predate package, game, and runs) and adopted; this respawn regenerated the empty recipe-selftest log genuinely (RECIPE_SELFTEST=1 FAIL/EXIT:1), replaced a mislabeled clippy log, and finished notes/report/gates. Standing publishing item recorded by the agent: the manifest description still says "reports as text instead" — flagged for a future slice, not changed here."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-11"
 game = "26.3"
