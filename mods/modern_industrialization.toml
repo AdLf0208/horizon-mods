@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-11"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "9a601ffd6551af749f336ccac21550fcf0e3e1d73fe79acf6e38cf67828753e8"
+changelog = """Slice 21 registers the jar's 9 plain large plate items and carries the 9 large plate macerator rows (eu 2, 1 large plate to 4 dust certain: aluminum/invar/iron/steel 200t, carbon 100t, stainless_steel/titanium 400t, diamond/tungsten 800t; every dust output already registered). Exclusions recorded: blastproof_alloy_large_plate and nuclear_alloy_large_plate have no row and no dust and stay unregistered (unit-asserted). Macerator table 271 to 280 rows (282 with the coke oven's two; 44 of 324 remain). Proved in game on the exact bytes: all 9 large plates give-accepted; one aluminum_large_plate at 10,000 FE for 60 ticks reads 6000/32000 FE with exactly 4 aluminum_dust and the plate consumed; SELFTEST=material (large-plate leg first) ends FAIL/EXIT:1; slices 1-20 regressions green including smelting V/AZ/X. Ladder at Horizon 11cd443: 102 unit tests pass (red-first 3 failed), clippy/fmt clean, generators green (furnace matches unchanged at 3 rows), check + fits green, package built twice byte-identical. Respawn note: the predecessor left the implementation complete but died before package/launcher/e2e/notes (Cargo.toml still at 0.2.19 against manifest 0.2.20); the respawn re-read the jar itself, adopted only verified work, bumped Cargo.toml, and reran the full ladder and both game legs on the final tree (two launcher attempts exited 10 on another port's build lock; retry after release green)."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-11"
 game = "26.3"
