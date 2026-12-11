@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "2556cce6d5fbc8bef09cac156120e3fcd707fa7bc31bb5fd12e34a7a674dd6fc"
+changelog = """Adds dye channels (gap 1 remainder): per-side insert/extract channels saved in the conduit BE (`insert_channel`/`extract_channel`, all 16 vanilla DyeColors), default GREEN both directions, preserved across reconnect/disconnect; the ticker gates outermost on channel match (source extract channel == destination insert channel) with filters applied inside, and network ticking runs per channel. Derivation from jar/upstream (ItemConduitConnectionConfig, ItemConduitTicker, ConduitNetworkImpl): independent per-side fields, paths only between matching channels. Recorded blocked: `blocked(extractRedstoneChannel)` — the separate RED-default redstone-conduit signal colour is unobservable under this port's plain neighbour signal (gap 4); the dye-picker screen stays gap 2, with the operator `/enderio channel` command as the stand-in (unknown side/direction/colour refused pre-write). Proved in game on the exact bytes: extract red vs insert green moves 0 stone in 3 cycles (source 5, target 0 parsed); setting insert red delivers the 5 stone; green/green control moves throughout; bad channel commands refused before writing; SELFTEST inverts at the channel leg to FAIL/EXIT:1; tier/filter/redstone legs green same run. Ladder at Horizon 11cd443: 41 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green (fits via the scoped local step), package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-11"
 game = "26.3"
