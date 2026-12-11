@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-11"
+game = "26.3"
+file = "tectonic.hmod"
+sha256 = "5ea6f511b8dd0478ee2f6de5c86f3a7823c59affdac20819e2a55cb6faf0dfc6"
+changelog = """Closes PR 1840 rule 4 (copied vanilla noise/density tables). Census first, fail-capable both ways: new tools/census_vanilla.py compares every packaged worldgen file against prepared vanilla 26.3 (noise tuples, normalized density subtrees exact and id-blind structural, spline tables, reverse dependency closure). On 0.1.3 it exited 1: noise/island/erosion.json exact minecraft:erosion (orphan, omitted); noise/island/ridge.json exact minecraft:ridge (omitted, ridges.json now references minecraft:ridge; 1 direct + 14 transitive dependents rewired); noise/ocean2.json exact minecraft:surface_secondary (new census find; omitted, ocean.json now references it); terrain_spline/offset/islands.json carried vanilla overworld offset ridge splines (no named vanilla spline node exists to reference, so replaced with independently authored round-number tuning in AUTHORED_RIDGE_TABLES with occurrence asserts, shape preserved); underground_river/pillars.json rewritten as depth gate times minecraft:overworld/caves/pillars reference (behaviour change stated: vanilla pillar_rareness gate instead of the carried -0.75 offset, rarer); caves.json needed no change (already references vanilla pillars/spaghetti/entrances — brief line verdict corrected by measurement). Caveat kept: jungle_pillar noise is trimmed-equal to vanilla vegetation only, near match not flagged. Ladder at Horizon 11cd443: 14 unit tests pass, clippy/fmt clean, carry contract green (141 files, noise 32 to 29), package built twice byte-identical, pin-tool check + fits green (scoped local), verify-sdk-package 1/1, unpack census: 150 entries, 3 omitted noises absent, no vanilla spline fingerprints. Proved in game at seed 20261105: level opens clean, feature places, tag matches, all seven density readouts exactly the 0.1.3 values (continents -0.096022, erosion -0.009169, ridge 0.325439, island_a 0.033333, island_b 0.023568, temperature -0.067224, vegetation 0.051758), counts density=105/noise=29/feature=2/placed=3/tags=2, census green inside the run, PASS/EXIT:0; SELFTEST=vanillatables FAIL/EXIT:1; unmodded control FAIL/EXIT:1. No terrain claim (level_reset namespace fence from slice 4 stands); comparability is by exact readouts + feature/tag + census/counts."""
+
+[[versions]]
 version = "0.1.3"
 published = "2026-12-10"
 game = "26.3"
