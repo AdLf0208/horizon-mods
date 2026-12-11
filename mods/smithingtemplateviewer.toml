@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.6"
+published = "2026-12-11"
+game = "26.3"
+file = "smithingtemplateviewer.hmod"
+sha256 = "f8bd3633cacdc0d71a9dee133976b0c5a995e7ef0cad4026289d580208d99830"
+changelog = """Adds representative icons for the tag slots (cells 1-3 of the preview strip): base/material/result ingredient tags resolve at runtime load to a deterministic representative — first sorted concrete member of the loaded ingredient's expanded item list (the pin parser expands #tag at recipe load via item_tag_order). Resolved from the loaded 26.3 data: #minecraft:trimmable_armor (29 members) -> minecraft:chainmail_boots, #minecraft:trim_materials (11) -> minecraft:amethyst_shard; result reuses the base tag. Empty/unknown tags leave the cell empty; ctl ui labels keep printing the tag ids (recorded deviation). Proved in game on the exact bytes: select-1 parsed strip CELL0=1476 (template unchanged from 0.1.5) CELL1=792 CELL2=801 CELL3=792, STRIP_OTHER_CELLS=2385, both outside bands 0, screenshot opened agrees (bolt icon, chainmail-boots pair, purple amethyst shard); SELFTEST asserting cells 1-3 empty ends FAIL/EXIT:1; behaviour otherwise unchanged (recipes=18, decal=unknown sub-gap unchanged). Ladder at Horizon 11cd443: 24 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green, package built twice byte-identical, VALIDATION.md updated."""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-12-11"
 game = "26.3"
