@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "8a29d675ff6896bfc6c38379f7fbb0a2e18421a13440b2dd52b9db9baaf7e7aa"
+changelog = """Slice 23 adds `pcall`/`error` to the Lua subset: `pcall` catches only `Abort::Error` at the pcall call boundary (scopes/depth/vararg stack already restored by call_function), returning `true` + every value through slice-21 last-slot expansion on success and `false` + the LuaError message byte-for-byte (no `line N:` prefix — that belongs only to the uncaught display) on error; nested pcall catches innermost-first. `error(msg)` raises through the same LuaError::runtime construction every builtin uses, so uncaught behaviour is unchanged; non-string arguments raise as their tostring text (42, true, missing -> nil), extras ignored. Suspension (`Abort::Suspend`) propagates out of pcall uncatchably — the pass is abandoned whole and deterministic replay re-derives the identical call/answer; caught errors likewise replay identically (never snapshotted). Non-function pcall returns false + `attempt to call a <type> value`; program-defined pcall/error shadow the builtins. Proved in game on the exact bytes: `pcall(function() error("boom") end)` prints exactly false<TAB>boom, success prints true<TAB>2, multi-return prints true<TAB>1<TAB>2, uncaught error still stops the program with its message; SELFTEST=pcall ends FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB/AC/AD/AE green in the same run. Ladder at Horizon 11cd443: 240 unit tests pass (red-first 8 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-11"
 game = "26.3"
