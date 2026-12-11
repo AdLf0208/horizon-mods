@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "56b0800f3f9c58824f558af4281fc73018aae7cca453966487716de471c791bf"
+changelog = """Models the three blade stat config keys (Durability, Attack Damage, Attack Speed) for all three blade ids through the typed modify_default_components surface (collect/data-load hook whose event carries item + components map): Durability -> max_damage, Attack Damage/Speed -> attribute_modifiers amounts. Upstream defaults/ranges re-read from WSTConfig (4096 within 1..=65536; 11 within 1..=4096; -2 within -4096..=4096; all Requires Restart); absent/invalid/out-of-range/non-finite values keep that key's default (pure BladeStats rules, unit-proven). Values arrive via DataLoadContext::setting captured at the load boundary (game-dir horizon-mods data dir, written before launch) — the Server config_loading moment is after the startup publish, so config/wstweaks.toml cannot drive this hook; recorded honestly in notes. Delete Swords and Convert All Biomes stay unmodelled (behaviour gates, not default components). Proved in game on the exact bytes: with durability configured to 50, parsed max_damage=50 (durability_left=50) on immolation_blade, blaze_blade and lava_blade vs default-config 4096 on all three (wooden-sword control 59); attack damage/speed readback is the recorded measured limit (SelectedItem carries no attribute_modifiers — stacks save as difference from defaults — so those two keys are unit-proven and written by the same hook call, not claimed in-game); CONFIG_SELFTEST inverts to FAIL/EXIT:1, CONTROL refuses blaze_blade as unknown; recut + spawn-stage probe + alias legs green same run. Ladder at Horizon 11cd443: 14 unit tests pass (genuine RED regenerated — the inherited red log was only a --locked lock error), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-11"
 game = "26.3"
