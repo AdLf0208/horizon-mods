@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "271763f52b27ef33e73449c25578f53f170907ffaafc89771e0972c554f85c44"
+changelog = """Adds the camo return on mob break. Gate verdicts first at Horizon 11cd443: mob breaks do ask loot_drops first, then entity_block_dropped names the mob breaker_entity because this port listens to BlockDrops; the block entity is live at block_drops (the block is set to air only after drops spawn). Route A (ServerHost pre-capture in living_destroy_block) is recorded blocked(living_destroy_block by:None coverage) as the sole route: the pin only asks it for by-Some breaks, so ravager-crop and villager-harvest loot breaks (by None) never ask it, and it also fires for non-loot destroys. Route B is implemented: widening the discriminator to breaker none plus breaker_entity some plus BE present selects exactly the mob family. It is double-add-free: player names its breaker (stash owns), explosion has no BE (detonate stash owns), level-side names neither (level rule owns), and a mob break's loot_drops has no stash, so block_drops adds exactly once. The shared pure rule and the ServerHost-primed key cache are reused; no private resolver is used. TDD red first (8 errors, BreakSource::Mob missing), then green. Proved in game on the exact bytes (phase 17, mob is a summoned wither hurt once inside a bedrock enclosure; baseline probe on the 0.2.5 binary first proved frame 1 gold 0): mob-broken gold-camo'd framed_cube drops frame 1 plus gold_block 1 on the ground; uncamo'd control frame only; player, explosion and level-side legs in the same run each read exactly one gold with no double-add; main PASS/EXIT:0; SELFTEST_MOBBREAK=1 ends FAIL/EXIT:1. Phase 17 is headless parsed ground entities with no screenshot claim. Ladder: 44 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-11"
 game = "26.3"
