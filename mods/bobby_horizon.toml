@@ -1,0 +1,38 @@
+id = "bobby_horizon"
+kind = "native-mod"
+name = "Bobby Horizon"
+summary = "Keeps the chunks you have seen on a server and shows them as real chunks past the server's view distance."
+description = """
+Many servers send only a few chunks around you. **Bobby Horizon** saves the chunks a server sends on your computer, and shows the saved copy when you come near again, until the server sends the real one. Far terrain stays visible as real blocks, even on servers with a short view distance.
+
+- **Real chunks**: blocks, biomes, light, and block entities (chests, signs, beds, banners).
+- **Per server and world**: the cache is kept by server address, dimension and world seed, so the worlds behind one proxy never mix.
+- **The server always wins**: a saved chunk is replaced as soon as the server sends the real one.
+- **Light**: a few chunks load per frame, closest first; about 7 KiB per chunk on disk, in zlib-compressed region files.
+- **Settings** (Options > Mods > Bobby Horizon): turn it on (it starts **off**), the distance (2 to 64 chunks, 32 by default, never past your render distance), and deleting chunks not seen for a number of days.
+
+Works next to Horizon's own Far terrain: Bobby Horizon shows real chunks within your render distance; Far terrain draws its simplified terrain beyond it.
+
+**Multiplayer.** It only shows what a server already sent you, but some servers forbid mods that keep or extend the terrain you see, and an anticheat may flag them. Check the server's rules before you play with it.
+
+**What it does and doesn't do.** It runs on the client only and sends nothing to any server or anywhere else. It reads the chunks your client already received, and writes them only under `horizon-mod-data/bobby_horizon/` in your game folder (delete that folder to clear the cache). It opens no network connections, starts no programs and reads no other files. It doesn't show anything the server hasn't sent you before.
+
+Native source mod: install it, then build it from the launcher's Mods page and confirm the native-code warning. Each version is pinned to one Horizon Nightly, named in its changelog.
+
+Inspired by [Bobby](https://github.com/Johni0702/bobby) by Johni0702; a clean Rust reimplementation that shares no code with it. LGPL-3.0-or-later, like Bobby."""
+authors = ["zClut"]
+owners = ["zclut"]
+owner_ids = [58002673]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/zclut/bobby-horizon"
+icon = "icons/bobby_horizon.png"
+categories = ["optimization", "utility"]
+tags = ["chunks", "cache", "client-side", "view-distance", "bobby"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-10"
+game = "26.3"
+file = "bobby_horizon-0.1.1.hmod"
+sha256 = "3555539b4f4beb80ef941c573449464dce73520c237f9898868ecfd7436810f3"
+changelog = "First release, off by default: turn it on in Options > Mods > Bobby Horizon after checking the server's rules. Pinned to Nightly 2026-11-22 (f1bb66f) and Horizon Mixins e59da90; native build proof in docs/VALIDATION.md."
