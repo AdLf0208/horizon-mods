@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "1feb02221592de868433ec90c892d0b176921a31284e35456be9b675c624212b"
+changelog = """Adds the fluid pair (slice 24; gauge first — implementable, no blocked(fluid-buffer)): upstream Fluid Upgrade stack limit is 35/slot (rate 50+10n cap 400 per router tick), and upstream has no internal tank — fluid lives in the buffer item, unreachable from the tick at this pin, so the port carries a saved 1000 mB tank (recorded deviation, stated in notes). Ships the saved per-router tank + Fluid Upgrade kind + fluid puller/pusher modules over the pin's fluid capability. Mk2, world-fluid sources and regulation recorded as gaps. Proved in game on the exact bytes: puller none 0/1000 -> minecraft:water 1000/1000 with the seeded cauldron drained to minecraft:cauldron; module-less differential rig keeps minecraft:water 500/1000 and its cauldron level unchanged; transfer-out pusher 1000 -> none 0/1000 into water_cauldron[level=3]; SELFTEST=fluid ends FAIL/EXIT:1; player/energy/distributor/detector/extruder legs green in the same full run. Ladder at Horizon 11cd443: 138 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical. (Respawn note: delivered bytes were reconciled against the tree — extraction-compare byte-identical src, no Cargo.lock packed — and only the missing/stale legs (full run, SELFTEST, fresh fmt-check, verify) were re-run; no verified leg redone.)"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-11"
 game = "26.3"
