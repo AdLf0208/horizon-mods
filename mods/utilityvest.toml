@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.11"
+published = "2026-12-11"
+game = "26.3"
+file = "utilityvest.hmod"
+sha256 = "f9d7a466d9d7eb6324a0d8df69b0859e49bcba942428287c49ca6ec1082520a5"
+changelog = """Adds the inventory (storage) screen + use-item open (gap 5 remainder): standing use of a worn vest opens the "Utility Vest" storage screen over the storage half (banked stacks visible, vanilla click-moves in/out with counts conserved, vest-item placement refused as upstream mayPlace); crouch-use opens the filter screen instead — the branch reads sneaking via PlayerRef::is_secondary_use_active at this pin. Implementation reuses the 0.1.10 anchoring/close-restore discipline on the storage half (unified OpenMenus map with per-menu kind, checked transactions). Recorded deviations stay: gui-key toggle-close/crouch branch is client-side only, radial/wheel remain blocked(radial-screen). Proved in game on the exact bytes (--offscreen, parsed ctl screen/inventory): stone x6 inventory -> storage conserved (6->0 / slot x6), dirt x7 storage -> inventory conserved, vest on cursor refused by an empty storage slot, crouch-use opens Filters; SELFTEST=inventory-screen ends FAIL/EXIT:1; filter-screen/restock-key/swap-key/atomic/upgrade legs re-run fresh green on the same bytes. Ladder at Horizon 11cd443: 51 unit tests pass (red-first 42 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.10"
 published = "2026-12-11"
 game = "26.3"
