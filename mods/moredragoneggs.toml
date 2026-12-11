@@ -24,6 +24,14 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-11"
+game = "26.3"
+file = "moredragoneggs.hmod"
+sha256 = "6ea116ebfed40481394fa9d72cef9f551d08cad082461d65bd1868256f46e5eb"
+changelog = """Closes the logger gap. The gate measured one honest route: Messages::console_log (host-prefixed server console lines, World-phase) at services.rs:287-298. Broadcast was rejected (player chat, not a diagnostic), player_tell is per-player and boot precedes joins, ClientHost::send_chat is the wrong side, and the log crate is forbidden by R9. Phase fact recorded: config_loading runs in ModPhase::Config, so config lines queue and drain at server_started/level_tick_post. The 0.1.0 line shapes were recovered from the retired-format evidence (config path with spawn_head, world state, dragon kill with egg position plus a separate head line) and adapted to the host prefix and registered file name. Proved in game on the exact bytes: boot prints the config line (spawn_head=false) and world-opened line with zero kill lines pre-kill; two kills print kills=1 then kills=2 with egg at [0, 67, 0]; head mode prints the dragon head line; the unmodded control prints zero mod_id lines and spawns no second egg; SELFTEST ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 26 unit tests pass (red-first stubs did not compile), clippy/fmt clean, runtime.rs byte-identical, check + fits green, package built twice byte-identical with no packed lock."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-12-11"
 game = "26.3"
