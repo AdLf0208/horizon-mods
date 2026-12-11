@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "95d8f35caf1b3d10baf51fe6591baf681adf58783147847533e067428110911f"
+changelog = """Closes gap 6 (recipes flattened to the iron-tier chain). The 6 flattened recipes are replaced by the full upstream set re-derived from BlakeBr0 IronJetpacks 26.1 at 9afa24ab and cross-checked against the pack jar: 57 recipes — 13 craftable tiers by cell/thruster/capacitor, wood self-craft, 12 upgrades over the previous numeric tier, strap plus 4 coils (basic/elite/ultimate coil items added, upstream MIT assets byte-identical) — plus 11 c: tag files (six mod-metal tags empty vanilla-only, recorded). The creative tier has no recipes upstream (null material) and none here. Gate verdicts per piece: recipe result components present at the pin (crafting.rs citations; proved in game — a crafted cell carries ironjetpacks:jetpack_id ironjetpacks:wood); neoforge:components ingredient predicates present; any-of predecessors via neoforge:compound present; prepare_item_craft present but unusable for tier keying (no recipe/grid args) and unnecessary; modify_default_components is item-keyed only; upgrade assemble carry-over absent in content (blocked(content-assemble-carry-over) — an upgraded jetpack is fresh with the correct tier, never a wrong-tier stamp; stated deviation, not silent). No Rust change this slice. Proved in game on the exact bytes: basic coil crafted; wood chain plus self jetpack parses jetpack_id wood; wood-to-copper upgrade parses copper; iron chain plus copper-to-iron upgrade parses iron; ingredients consumed per craft (inventory delta equals pattern, grid emptied); wrong-tier-cell and wrong-centre controls crafted nothing; SELFTEST=1 inverts the wood jetpack tier and ends FAIL/EXIT:1; prior flight/tiers/hover/throttle/bar/horizontal legs green in the same run, bar screenshot opened and matched the parse. Crafted tiers stated honestly: wood/copper/iron crafted in game; stone/gold/diamond/emerald/bronze/silver/steel/electrum/invar/platinum census-only (six additionally dead vanilla-only). Ladder at Horizon 11cd443: 57 unit tests pass, clippy/fmt clean, census green (57 recipes, 11 tag files), check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-11"
 game = "26.3"
