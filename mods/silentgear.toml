@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "47ab5d4f296feb6215f90d73c18a617f1b452b87fce3ad2fb808cc5393beb9de"
+changelog = """Adds the sixth gear, the dagger, on the sword branch. Derivation before playing: jar silentgear:dagger under melee_weapon with main part silentgear:dagger_blade (no dagger_head item exists — compound-recipe name only), blueprint recipe #//, folds iron 250/6/14/iron and diamond 1561/8/10/diamond. Mining inherits GearDaggerItem extends GearSwordItem createToolProperties verbatim (cobweb 15 correct, instantly MAX, efficient 1.5, wear 2); no vanilla dagger exists in 26.3 (measured), so the dagger is declared from minecraft:iron_sword (sword precedent, re-derived); sword branch writes minecraft:max_damage only, speed_factor stays 1.0 with no hook rescale. Attack damage/speed/reach stay the iron template's — recorded deviation, same class as sword. hurtEnemy invulnerability-time override recorded blocked(Item.hurtEnemy post-hit invulnerableTime write — no stamped hook at 11cd443 names a successful weapon hit + held stack + target to cut its remaining window; living_damage_post is listen-only, entity_invulnerability_check is pre-hit bool-only, living_incoming_damage's setter covers only fresh-hit ticks pre-hit) — not implemented, no attack assertion made. Proved in game on the exact bytes: five cross-gear refusals verbatim against silentgear:dagger_blade (pickaxe/axe/shovel/hoe heads + sword_blade), dagger count 0; iron 250/6/14/iron and diamond 1561/8/10/diamond with max_damage-only patch asserted both tiers; pumpkin breaks in exactly 20 ticks with drop and +2 damage both tiers; cobweb in exactly 8 ticks with string drop and +2 damage both tiers (template equality, no rescale); pickaxe/axe/shovel/hoe/sword legs green in the same run; SELFTEST=1 inverts diamond cobweb to 6 and ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 45 unit tests pass (red-first 3 dagger failures), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-11"
 game = "26.3"
