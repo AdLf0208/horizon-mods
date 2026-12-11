@@ -1,0 +1,38 @@
+id = "visuality"
+kind = "native-mod"
+name = "Visuality"
+summary = "A port of PinkGoosik's Visuality: ore and armor sparkles, hit particles, charged creeper sparks, soul wisps and rain circles on water."
+description = """
+A client-side port of [Visuality](https://github.com/PinkGoosik/visuality) by PinkGoosik (MIT) to a Horizon native
+mod. The code is written for Horizon and follows the original's rules. The particle textures and the translations of
+the setting names come from the original. Not made or endorsed by Visuality's author.
+
+- **Sparkles** on gold, diamond and emerald ores, amethyst clusters and worn gold and diamond armor, full-bright.
+- **Hit particles**: bones, wither bones, emeralds and feathers matching the chicken's variant.
+- **Sparks** on charged creepers, **soul wisps** on soul sand and soil, also while sprinting on them.
+- **Rain circles** on water, in the biome's water colour.
+
+The original's slime blobs are switched off in its own source, so they are not ported. Switches, density and radius
+are in Options > Mods > Visuality; the hit, armor and block lists are in
+`horizon-mod-data/visuality/lists.txt`. Client only: the server needs nothing.
+
+**Build requirement.** Pinned to Horizon Nightly 2026-12-06 (`11cd443`), which has a signed Mod SDK; each new
+Nightly needs a rebuild.
+
+**Known limit.** Under a `shaders/` pack with its own terrain programs the water circles do not show."""
+authors = ["ZiQu-dev"]
+owners = ["ZiQu-dev"]
+owner_ids = [75249449]
+license = "MIT"
+source = "https://github.com/ZiQu-dev/horizon-visuality"
+icon = "icons/visuality.png"
+categories = ["decoration"]
+tags = ["particles", "effects", "visual", "port"]
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-08"
+game = "26.3"
+file = "visuality-0.1.2.hmod"
+sha256 = "644d87430aeb8948adda68001da142d1d177feb17ced704cb7e05a58a8f395d9"
+changelog = "First release for the registry, pinned to Horizon Nightly 2026-12-06 (11cd443) and horizon-mixins e59da90. The icon is the original Visuality's with a Ported to Horizon badge. Water circles are shaded by the light where they appear."
