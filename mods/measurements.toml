@@ -33,9 +33,33 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "8e0a0169117d768bd8bb65cdf522d7b4a448a23306f9709e564762316568a6a1"
+changelog = """Fixes a measured dimension-change defect found while proving the session reset. Stale derivation stated before playing: End A (100,64,100) committed only, then teleport to the Nether arena without clearing and click NA (-100,1,-100) would read Distance 289.8 blocks (X 200, Y 63, Z 200) if the reset were broken. Attempt 1 measured: the server reset held (fresh Point A bar, no stale Distance) but preview cyan was 0 and finished drew 617 magenta pixels with FAIL/EXIT:1 — src/lib.rs cleared only the server session on dimension mismatch, so the client mirror completed the stale End A to NA box (centre [0.5, 33.0, 0.5]) and drew it in the Nether; vision agreed (no preview box, one magenta edge finished). TDD fix: extracted State::apply_click with test a_click_in_another_dimension_starts_both_sessions_clean (red 46 passed 1 failed with the stale centre, exit 101); the client mirror now clears on dimension change (3 lines). Proved in game on the exact bytes: with only End A committed, teleporting to the Nether without clearing and clicking NA reads fresh Point A -100 1 -100 with the stale 289.8 distance asserted absent by name; aiming NB shows cyan preview 1094 with only-A bar; clicking NB reads Distance 7.3 blocks (X 5, Y 2, Z 5) with finished cyan 1113 and labels 6/3/6; dimension asserted from ctl state at entry, read-backs, before the NA click and in the finished frame; SELFTEST=1 ends FAIL/EXIT:1 with every frame 0; all prior legs green in the same run including the Nether cyan box. Ladder at Horizon 11cd443: 47 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical. This is a genuine behaviour fix, so it publishes as 0.2.6 rather than an evidence-only note."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "f6265c814435e34206e0befb25f878676bf1c26a47e8f7dca7dcb78e57d359bf"
+changelog = """Proves far-width and RANDOM line colour in game at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be, and fixes a real defect found by the new test: RANDOM resolution used DrawBox seed low bits, which are near-constant for positive coordinates, so virtually every box resolved to GRAY (16 boxes -> only [Gray]); the seed now mixes centre/length bytes with FNV-1a + Murmur3 fmix64 avalanche. With lineWidth=2/lineWidthMax=10 and lineColor=RANDOM: near (10.5 blocks) thin light_blue 3008 px, mid (44.1) thin light_blue 490 px, far (52.1) thick light_blue 1305 px with every other saturated family 0 (far/near ratio 2.7x; a stuck width-2 far leg lands ~0.85x); preview resolves PINK. SELFTEST and FARWIDTH_SELFTEST both invert to FAIL/EXIT:1; default and configured regressions stay green. Screenshots opened and compared with parsed counts on both legs. Ladder: 46 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-10"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "bb6c9738f1e5903396d5740f79023741acd87b15edecbb0bed743a76d2ef23fc"
+changelog = """Upstream config parity for the drawn box at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: the port now registers config/measurements-client.toml (lineColor/textColor/textSize/lineWidth/lineWidthMax with upstream defaults yellow/yellow/0.02/2/2), parses on load and live-reloads, and draws the configured colour/width per box plus three world-text axis labels (XYZRGB = X red, Y green, Z blue). Default appearance changes to upstream parity (yellow lines/labels replace the port-invented axis colours). Proved in game on the exact bytes with screenshots opened and compared to parsed counts: default yellow 2064/3022 px red 0; configured MAGENTA width 6 XYZRGB textSize 0.05 gives magenta 5463/7523 px, yellow ~0, red/green/blue 6/1/1 labels; SELFTEST inverting the draw ends FAIL/EXIT:1. Ladder: 45 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "measurements.hmod"
 sha256 = "adc0487e0a4ef466b181c39724c4bb94773ef5d01cf38d3dff07d0968356fd54"
-changelog = "First release"
+changelog = """First release"""
