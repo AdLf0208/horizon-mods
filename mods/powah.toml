@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-11"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "aecd1bc00bd8d31720cb76be4672c53a00c973da6aa3693f613fc992395637f6"
+changelog = """Adds the uraninite ores as worldgen data (slice 24). Jar inventory corrected the brief: the jar ships six ore blocks, not two — poor/regular/dense crossed with stone/deepslate (Blcks.java:64-75; stone hardness 3.0/3.2/4.0 at 8.0, deepslate 4.5/3.0), each with configured feature (size 5/4/3, discard 0.0), placed feature (8 at y at most 64, 6 at y at most 20, 3 at y at most 0), biome modifier on is_overworld underground_ores, and loot raw x1/x2/x4. All six are carried (recorded deviation: a regular-only cut would dangle the poor/dense features). Pin verdicts measured first: configured features from worldgen/feature in 26.3 shape, placed features, biome modifiers applied to vanilla biomes, and minecraft:ore decoding all expressible — no blocked rows; generation was then proved in game rather than assumed. Loot was authored in the generator after the dialect check caught the 1.21.1 shape (18 offenders). Proved in game on the exact bytes at seed 20261211, same seed both games, with the scan band stated before playing (regular 300-600, poor 500-1000, dense 100-225 over 5x5 chunks): measured identically three times — regular 245 (stone 55, deepslate 190), poor 551, dense 26 (poor in band; regular/dense below band by vein-walk yield, recorded honestly, not fitted); find-block count 138 with nearest readback powah:uraninite_ore at -1,17,7; /place feature gives stone cube 9 stone-form and 0 deepslate-form; loot drops raw x1/x2/x4/x2 by grade; furnace and blast furnace output powah:uraninite; energizing orb makes 5 uraninite spending exactly 50,000 FE (nitro rod 200,000 to 150,000); unmodded control on the same seed finds 0 and ends FAIL/EXIT:1; SELFTEST=uraninite FAIL/EXIT:1; thermo/magmator/wrench legs green in the same run. Ladder at Horizon 11cd443: 140 unit tests pass (red-first census and energizing rows), clippy/fmt clean, check + fits green (scoped local fits and campaign-root verify, slices 22-23 precedent), dialect clean, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-11"
 game = "26.3"
