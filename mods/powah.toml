@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "2ab5f4d3c190a4e2baaf230267adc53fdfb781735dd85c0db0fa3fb2ab335e35"
+changelog = """Adds the Thermo Generator ladder (slice 23): data-map gate re-derived from the jar (Powah 6.2.10, tag v6.2.10) — coolant map is one entry (#c:water -> temperature 0), heat maps are fluid #c:lava -> 1000 and blocks magma_block 800 / blazing_crystal_block 2800, combined as max(block, fluid x amount/AMOUNT_FULL); tier row is the solar passive row (generation 20/60/100/200/400/800/2000 FE/t with furnator capacity/transfer); tick rule generating = (heat/1000) x max(1, -coolant/2) x generation, produce what fits, drain 1 mB every 40 ticks, tank 4x1000 mB. Both maps are finite tables over ids already in this package/world, carried as pure tables (slice-22 generator precedent) — no blocked row. Proved in game on the exact bytes at 11cd443: starter thermo over lava exactly 20 FE/t on the replies' clocks (energy 1080 -> 2760 over dt=84 = 1680; tank 999 -> 997 mB, the two multiples of 40 strictly between the reads — endpoints kept off drain ticks after a measured boundary off-by-one, recorded); stone-below differential reads generating 0, gains nothing, tank undrained; lava bucket refused; all 7 tiers exact capacity/transfer; plate + 7 recipes craft with ingredients consumed; broken item carries buffer+tank in block_entity_data and placement restores both; SELFTEST=thermo and thermo control both FAIL/EXIT:1; Magmator (water refusal intact through the split bucket gate) and LINK/ROTATE/CONFIG legs green same run. Ladder: 140 unit tests pass (red-first 5 failed), clippy/fmt clean, check + fits green (fits via scoped local pin tool; forwarded remote tool stale, preserved), verify-sdk-package 1/1 from campaign root, dialect clean, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-11"
 game = "26.3"
