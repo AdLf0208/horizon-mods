@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "eaf9d34e64b5d6fda9b7c91bac479b0f848d9c0c4f87e8c89c47d5e46f8cefb1"
+changelog = """Adds the config log surface, closing fidelity change 5 (config reads and reloads were silent). Gate measured present at Horizon 11cd443: Messages::console_log at Warn/Info level is Hooks-callable from the config paths (World-phase queue/drain), following the moredragoneggs logger precedent re-verified for this port's config_loading plus mtime re-read timing; rejected routes (broadcast, player tell, wrong-side chat, log crate) recorded in the gate log. The port now logs config load with its key summary at boot and a re-read line when the mtime re-read picks up edits, exactly once each (no per-tick spam). Proved in game on the exact bytes: DIAG=1 game-log grep shows the boot line [wstweaks] config wstweaks.toml loaded (shard_drop_chance=0.25, give_bows=false, delete_swords=false, convert_all_biomes=true, all_biomes_chance=0.5) and after a mid-session edit plus summon the re-read line with shard_drop_chance=0.5 (logsurface re-read lines: 1, total [wstweaks] lines: 2); the package-free CONTROL leg has zero wstweaks lines; LOGSURFACE_SELFTEST inverting the re-read assertion ends FAIL/EXIT:1; allbiomes, deleteswords, configkeys and default legs green in the same harness. Ladder at Horizon 11cd443: unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical. Respawn note: the slice agent died on a provider rate limit after completing the legs and gates; the orchestrator verified the recorded evidence fresh (both strict gates exit 0, sha256 recomputed) and published from artifacts without redoing work."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-11"
 game = "26.3"
