@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-11"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "308a060dd92b044cfbbb215bed1a7a5053a3538247a5d79edd6a9d40e497995f"
+changelog = """Slice 16 removes the vanilla smelting table from the archive (CodeRabbit major on PR #1929: the 67 smelting-conversion rows were copied Minecraft recipe data, which MOD-POLICY counts as Mojang data). Verified first: the pre-fix table was 70 rows = 67 vanilla-converted + 3 jar MI dust rows. The vanilla-conversion block is stripped from tools/carry_furnace_recipes.py (generator --check now matches exactly the 3 jar dust_to_ingot rows, iron/copper/gold), and vanilla smelting recipes are read at runtime from the player's loaded game data via recipes_of_type("minecraft:smelting") and merged into the furnace lookup (session-cached; datapack /reload changes pick up on restart — recorded deviation; tag-ingredient rows still don't convert, unchanged). Source and shipped package grep clean: 0 vanilla-conversion rows, 0 `minecraft:smelting` table rows, 3 jar-material rows remain. Proved in game on the exact bytes: the bronze furnace smelts cobblestone->stone and raw iron->iron ingot from runtime-loaded rows at exactly 400 mB each, MI iron dust->ingot still works from its carried row at 400 mB; SELFTEST=material inverts to FAIL/EXIT:1; slices 1-15 regressions (incl. rod/bolt legs AF/AG) green same run. Ladder at Horizon 11cd443: 92 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. (Respawn note: the first agent died on a provider error after unit-green; artifacts were inspected and only stale/missing legs re-run — no verified work redone.)"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-11"
 game = "26.3"
