@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "16e9bf67d7848d77399cf7929106e83cfe9105c2b1aa823bd0323bbf12066a6a"
+changelog = """ComputerCraft 0.2.29 operator semantics (slice 30): floor-modulo for % (Lua 5.2 a - floor(a/b)*b, sign follows divisor; -5%3=1, 5%-3=-1, -5%-3=-2, measured identical in lua5.4 and luajit) implemented as truncating remainder adjusted by the divisor when signs differ, identical for every finite nonzero divisor; boundary divergence stated (finite dividend with infinite divisor reads the dividend per lua5.4 floatmod where the literal PUC 5.2 formula gives NaN). Integer-division operator // added under the one-number-type model as floor(a/b) adopted from Lua 5.3 (CC 5.2 runtime has no such token; nothing shipped can contain it), precedence (11,11) beside */%, left-associative, __idiv consulted left-then-right like __mod. Probe verdicts recorded before code: % has exactly two number sites (fast path and fallback), both now floor-modulo; binary() routes through arithmetic(__mod) so metamethod consultation composes unchanged; // lexer rule (slash immediately followed by slash yields one SlashSlash token) cannot collide with -- comments which are skipped before tokenising, and a / b / c still lexes as two Slash tokens. Zero divisors ride IEEE exactly as / already did (5%0=nan, 1//0=inf, -1//0=-inf, 0//0=nan); no blocked pieces. Proved in game on the exact bytes: operators program prints 1 TAB -4, zero-divisor program prints nan TAB inf, third computer unchanged nil; default PASS EXIT:0 phases A-AM green; SELFTEST=operators FAIL EXIT:1 asserting the truncating value. Ladder at pin 11cd443: 324 unit tests pass (red-first 320 passed 4 failed exit 101), clippy and fmt clean, package built twice byte-identical, check and fits green."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-11"
 game = "26.3"
