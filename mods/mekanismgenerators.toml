@@ -33,12 +33,44 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.7"
+published = "2026-12-11"
 game = "26.3"
 file = "mekanismgenerators.hmod"
-sha256 = "93074380504c2feb932c6a1ee9ace3898bdb225bb47aa18c7147f23a13181add"
-changelog = "First release"
+sha256 = "9e99ddfc9997c0c83d8cc1078268dc07f1d7eef95016b5a40e5f5735e1e77b61"
+changelog = """Adds the Advanced Solar Generator with its own jar numbers (tag v1.21.1-10.7.19.85 by javap, none reused from basic solar): peak 300 FE/t, 200,000 FE buffer, production trunc(300 x brightness x average generation multiplier), sun iff >4 of 9 check cells at y+2 see sky (per-cell fluid/sky rule), emit FRONT+BOTTOM at 2x trunc(300 x average peak). One absent part recorded blocked(LevelRef::getLightBlock) — the fluid-above clause's light-opacity test is approximated by fluid-empty above (notes gaps 1-2). Proved in game on the exact bytes (three-mod launcher build): clear noon produces exactly 264 FE/t in the plains (harness recomputes from parsed peak/day) with active=true and cells 9/9; roofed twin over all nine cells and night produce 0 inactive; preloaded buffer emits down and front into a basic energy cube at exactly 528 FE/t by tick-stamped accounting (72,336 = 528x137 down; 72,864 = 528x138 front) while the cube above stays 0; SELFTEST=advanced-solar inverts to FAIL/EXIT:1; heat/solar/wind legs green in the same run. Ladder at Horizon 11cd443: 66 unit tests pass (red-first 37 errors; one f32 nine-cell-average expectation corrected on independent emulation), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "28e9e851aa2a380c1c16d8f52bcbf2e421943f8cb972433cab3d88a601682612"
+changelog = """Adds the Wind Generator in the existing generator shape (gap-4 active state reused): jar rates read from tag v1.21.1-10.7.19.85 first — min/max generation 60/480 FE/t, minY 24 / maxY dimension max, 200,000 FE buffer, f64 altitude interpolation truncated, output 0 unless fluid-empty and canSeeSky at pos+4, emit front+bottom at 960 FE/t. Two approximations recorded: NO_WIND blacklist by dimension id (blocked(LevelRef::dimension_in_tag) for the tag itself) and the 20-tick refresh cadence not reproduced (same settled values). Proved in game on the exact bytes (three-mod launcher build, harness recomputes from parsed above/miny/maxy): y=100 produces 173 FE/t with 9,169 FE stored and active=true; roofed twin at y=100 produces 0 inactive; y=315 clamps at 480 FE/t with 32,160 FE stored; heat and solar legs stay green in the same run; SELFTEST=wind inverts an expectation to FAIL/EXIT:1. Ladder at Horizon 11cd443: 56 unit tests pass (red-first 25 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "906dc9e312ed46d42fb10727b942d0622eee0fee565003894faa72598b7994ff"
+changelog = """Adds the Solar Generator in the existing generator shape reusing gap 4's active state: jar rates read from tag v1.21.1-10.7.19.85 first (peak 50 FE/t, buffer 96,000 FE, production trunc(50 x brightness x biome multiplier), sun = skylight and skyDarken < 4 and canSeeSky, biome peak 1 + 0.3(0.8-temp) - 0.3*downfall, x0.2 raining). Two pin behaviours probe-diagnosed and worked around: can_see_sky at the block's own cell reads false (reads the cell above, powah/EI pattern), and an Unchanged BE-tick reply discards that tick's write. Proved in game on the exact bytes: clear noon exposed with no fuel produces exactly 44 FE/t (harness recomputes from parsed day/peak via the jar formula) with active=true and 1,848 FE stored; shaded twin under a roof and the same generator at night produce 0 inactive; SELFTEST=solar inverts to FAIL/EXIT:1; heat legs green in the same run. Ladder at Horizon 11cd443: 47 unit tests pass (red-first 20 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "c4d521a9ceac3b2fa7d4a05d089a04c6b256f5c3273024806382abe8edc9d405"
+changelog = """Gap 4 delivers the generator's outward signals at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be. Measured surfaces all present: an `active` boolean blockstate written every tick (idle generators read active=false; hopper- and pump-burning generators with an empty fuel slot read active=true from parsed ctl block), a comparator analog output from the lava tank on the vanilla scale (0 empty, else 1 + floor(14 x lava/24000); stone reads 0), and a working menu (engine constraint recorded: menus whose slot count differs from the container are dropped, so the parent-mekanism 3-slot + furnace shape is used with menu slot 0 reachable). Coal clicked into a fresh generator through its opened menu is consumed into lava with burning true and active=true on the fresh generator. Proved in game on the exact bytes with SELFTEST=gap4 inverting to FAIL/EXIT:1 and the gap-2 pump differential green in the same run. Ladder: 35 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "a0b5c860f7b75802c0781fb8159c25d4c998d727cf0a8047f031d5b0f523dc9a"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and deliver gap 2: the lava tank as a real fluid capability. The generator declares one 24,000 mB `mekanismgenerators:lava` tank via Registrar::block_fluids (every face, fill+drain) synced with the saved fluids list (lava-only enforced at sync, pre-existing saves keep their int), so another mod's handler can fill it like upstream's IFluidHandler — previously pipes could neither fill nor read it. Proved in game on the exact bytes with a staged rangedpumps pump: pump absent keeps lava 0/24000 mB at 300.0 K with fuel empty; pump present rises 4650 -> 7360 mB, temp 675.5 K, producing 112 FE/t, burning true, fuel empty throughout; SELFTEST=tank inverts to FAIL/EXIT:1. Ladder: 32 unit tests pass (red-first 12 errors), clippy/fmt clean, check + fits green, package built twice byte-identical. Recipe family remains blocked(no c:ingots/osmium provider)."""
 
 [[versions]]
 version = "0.2.2"
@@ -47,3 +79,11 @@ game = "26.3"
 file = "mekanismgenerators.hmod"
 sha256 = "c68cf4f1cd3318083da0169be1d8ee192bce74cbdeca918124f0e28647192ad9"
 changelog = """Slice 2, energy output: the heat generator now pushes its buffer into the block on the face its state names, which is the half of the tick that was missing — it filled its own buffer and nothing ever left. Upstream's rule is the one carried: emit to the front face only, up to twice the production rate, taking only what that neighbour accepts, inside one transaction. Proven in game on a two-mod game with our own mekanism parent: the generator held 56,432 FE and the cube on its facing face went 15,300 to 71,888 while the generator fell to zero, the cube on the opposite face stayed at zero, the steady rate measured 12,096 FE over about a hundred ticks, and with the front cube removed the generator stored 11,984 itself. The red leg is the same scenario with the emit call removed: the buffered FE did not reach the front cube, plus nothing. One thing is recorded rather than claimed: the carried recipe stays `blocked(no c:ingots/osmium provider)` because the game rejects its tag, so it is not counted as crafted. The slice also fixed its own repin properly — the manifest bump alone leaves the old SDK in `.horizon/sdk`, which is now a documented trap."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "93074380504c2feb932c6a1ee9ace3898bdb225bb47aa18c7147f23a13181add"
+changelog = """First release"""
