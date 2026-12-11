@@ -24,6 +24,14 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "moredragoneggs.hmod"
+sha256 = "736db39c6617225afa6ea256f2564a0ccf3ca40093c63854bd3f284ae156e5f5"
+changelog = """Wires the two silent-failure paths through console_log at Warn level, restoring the 0.1.0 shapes recovered from the retired-format evidence: could not place {name} at {pos} for egg and head placement, and could not write state.tsv: {error} for counter writes. Census before wiring: egg placement and head placement ignored their set_block results, the missing-state gates returned silently, and both counter writes (seed and kill) ignored write errors. Route confirmed at 11cd443: ConsoleLevel::Warn via Messages::console_log. Proved in game on the exact bytes: after chmodding the discovered horizon-mod-data/moredragoneggs directory read-only, the second kill prints the parsed WARN line could not write state.tsv: Permission denied (os error 13) while the counter stays kills 1 and the egg still lands at 67; exactly one write-warn, zero place-warns; after restoring writability the next kill logs clean; head mode shows the same line with egg at 66 and head land; control has zero mod lines; SELFTEST=1 ends FAIL/EXIT:1. The placement-failure line itself is unit-proved only (no deterministic headless trigger exists: plan reads resolve in the same pass before the write — stated in notes). Ladder at Horizon 11cd443: 28 unit tests pass (red-first unresolved helpers), clippy/fmt clean, runtime.rs byte-identical, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-11"
 game = "26.3"
