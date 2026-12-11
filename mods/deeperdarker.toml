@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.2"
+published = "2026-12-11"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "37c71ded5451785a43b3459f4d248f503ab0e42fbf2f92bdd1d006d981647a81"
+changelog = """Adds the five ancient_temple chest loot tables and the item families they roll, closing blocked(no-carried-loot-items): tables ancient_temple_{apex,basement,fountain,secret,storage} carried as data (40,265 B), rolled union measured at 52 ids (40 vanilla + 12 deeperdarker). New declarations: block echo_log plus items grime_ball, grime_brick, resonarium_upgrade_smithing_template, sculk_bone, sculk_transmitter, soul_crystal, soul_dust, warden_carapace, warden_upgrade_smithing_template (sculk_stone/crystallized_amber already declared); generated art stays 0 jar-derived bytes. One entry omitted and recorded blocked(deeperdarker:catalysis): the basement catalysis book references a recipe type this port does not carry. One load defect found and fixed in-slice: echo_log declared with `"sounds": "minecraft:wood"` crashed the client at load ("not a block") — removed and re-cut. Proved in game on the exact bytes: 6 temple chests inspected, 40 stacks rolled, every id inside the carried union (incl. sculk_bone/grime_ball parsed from ctl container); unmodded control refuses deeperdarker:soul_dust and the temple; SELFTEST=loot ends FAIL/EXIT:1 (42 stacks against the empty assertion); portal/gloomslate-recipe/temple-placement legs green same run. Ladder at Horizon 11cd443: 11 unit tests pass, clippy/fmt clean, carry/gen checks green, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-11"
 game = "26.3"
