@@ -19,6 +19,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-12"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "1f1081aae56711d1fabefcc50b4bc34b666ab39c4c26b9e002a480c6fda8afe2"
+changelog = """Proves creative/spectator/debug category purges in game (unit-proven in 0.1.6, multiplayer-only in game until now) and ships parsed per-category status tokens. Derivation from the pin engine table (keybinds.rs): spectator key.spectatorHotbar default key.mouse.middle (L38), creative key.saveToolbarActivator default key.keyboard.c (L40), debug key.debug.overlay default key.keyboard.f3 (L44) — all matching the slice pointer. Code: pure status_key_tokens() in runtime.rs used by the lib.rs status line (debugkey/creativekey/spectatorkey tokens), hence the version bump — shipped status strings change. TDD red first (3 E0425, exit 101), then green 55 passed (52 carried + 3 new token tests). Proved in game on the exact bytes (forwarded offscreen legs; export built locally in one slot lease due the measured remote native-build limit, sha-identical both sides, rsynced over — recorded): per category widget purge reads debugkey/creativekey/spectatorkey=key.keyboard.unknown with attackkey=key.mouse.left and chatkey=key.keyboard.t untouched; reset restores f3/c/middle respectively; debug purge persists across quit+relaunch (schema-2 config, seen=0 blocked=0); carried legs green (multiplayer/gameplay purges, widget purge-all real unbind, non-vanilla, persistence); SELFTEST FAIL/EXIT:1 at the survival assertion; CONTROL FAIL/EXIT:1. Screenshot opened and agrees (category: debug header, two rows of four category buttons, four action buttons). Ladder at Horizon 11cd443: clippy/fmt clean, check + fits green, package built twice byte-identical, VALIDATION.md updated."""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-11"
 game = "26.3"
