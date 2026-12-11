@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "b834ccf1036f1b18cf5d8bb2550e1b6c1c6f7bd1d041c2d9a19ad7ab2c63ff6f"
+changelog = """Adds the Player Module (slice 22): a router with a player module resolves its owner live by UUID every operation (owner is the OWNER profile component; offline owners never run, matching upstream) and moves items between the owner's inventory sections (main/main_no_hotbar/armor/offhand/ender) and the router buffer per PlayerSettings (default TO_ROUTER, MAIN). Gauge first at Horizon 11cd443: PlayersHost::player(uuid) gives a live PlayerRef with inventory_slots/ender_chest reads and journaled set_inventory_slot writes that refuse stale/dead players. Deviations recorded: FROM_ROUTER ARMOR equip-insert has no pin answer (fail-closed no-op), the recipe uses sender_module_2 for the blocked sender_module_3, owner binds at install not sneak-use, and the single-player harness cannot prove a second online player (same resolve path). Proved in game on the exact bytes: owner TO_ROUTER moved inventory 8 -> buffer 8 and inventory 0 (parsed ctl inventory), a non-owner saved UUID left buffer 0 and inventory 8, reversed/empty buffer stayed 0, recipe crafts; SELFTEST=player ends FAIL/EXIT:1; Mk1/Mk2/distributor/detector/extruder legs green in the same run. Ladder: 121 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-11"
 game = "26.3"
