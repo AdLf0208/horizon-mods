@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-11"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "ef2d2a9a90c7ab04f90c0a917fe4e999348def247dcd87ecb6a7996c68355ade"
+changelog = """Slice 19 corrects corridor-leg braces to hang below the floor and removes the port's above-floor y=5 beam (not an upstream leg feature — above-floor furniture is the rolled big/small supports, unchanged). Upstream derivation (BigTunnel.generateLegs): EDGE selects variant 1 wedges trailing successful legs on the leg column at y -1..-5; variant 2 uses the leg randomizer at y-1 full-width + rectangle and y-2 singles. Recorded normalizations (invisible in ice, stated in notes): V1 on-column wedges generalized to V2-shaped cross rows for both variants, unconditional; V2 leg-randomizer replaced by the support block; unconditional set vs air-only replaceAirOrChains (materializes in solid ground below floor, invisible there). Implemented as runtime::below_floor_brace_cells (stations z=1,8,15,22; rows y=-1/-2; strictly between leg columns: edge 2..6 -> 40/corridor, inner 3..5 -> 24) written in pieces::corridor_legs, no new saved fields/API; the y=5 hanging beam writer/rule/test deleted. Proved in game on the exact bytes: legs A-S PASS — leg H parses legs edge at [1024,1030], below-floor band between=40, onlegs=0, stationRow 5/5 at y=-53, aboveRowAtFloorPlus5=0/5, ctl block reads minecraft:oak_fence in a brace cell; SELFTEST=16 and CONTROL=1 both FAIL/EXIT:1; config/torch/minecart/tunnel legs green same run. Ladder at Horizon 11cd443: 70 unit tests pass (red-first brace sweep), clippy/fmt clean, check + fits green, package built twice byte-identical. No unbuilt family remains in this port; biome decorations and vanilla suppression stay blocked at this pin."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-11"
 game = "26.3"
