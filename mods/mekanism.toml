@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "eade8576d7cdc54d349ed2e2f1615a86311c3de962d22e8c66c2260f547e5d9b"
+changelog = """Reconciles the 0.2.20 draft and corrects the tier constants from the jar (Mekanism 1.21.1-10.7.19.85, javap-verified twice): energy cubes x4 are BASIC 4,000,000 FE at 4,000 transfer, ADVANCED 16,000,000 at 16,000, ELITE 64,000,000 at 64,000, ULTIMATE 256,000,000 at 256,000; cables x16 are BASIC 8,000, ADVANCED 128,000, ELITE 1,024,000, ULTIMATE 8,192,000. The draft numbers in the brief and notes (8,000,000 at 24,000, x2 cubes, x3 cables) contradict the jar — measured wins, recorded. Step 1 reconciliation verified on the 0.2.20 tree first (164 tests, six tier blocks added to mineable/pickaxe, fmt fixed, condensentrator bounded leg PASS at 11cd443) and not redone. Two harness-only defects fixed: the X4 tick sample spanned shell ticks (fixed with tick freeze/step plus direct data-get reads; measured semantics: cube-to-cable per tick equals the cube tier rate, a cable's own buffer leaves in one tick), and a V1 info-read lag after relaunch (fixed with a messages fallback, longer polls and a BE-readiness poll; attempt 6 passed end to end, stale logs rename-preserved). Proved in game on the 0.2.21 bytes with parsed FE: capacities exactly 16,000,000/64,000,000/256,000,000 cubes and 128,000/1,024,000/8,192,000 cables; clamp at exactly 16,000,000 and 256,000,000; advanced cube moves +16,000 per step x8 = 128,000 into the Chemical Injection Chamber (160,000 FE buffer — a smelter's 20,000 buffer cannot hold the transfer, brief wording corrected by measured StorageConfig); advanced cable moves exactly 128,000 in one tick; basic cube +4,000/step x6 and basic cable exactly 8,000 in one tick as differentials; no-cable control moves 0 FE; full e2e PASS/EXIT:0 with acid chain green, SELFTEST=cubes FAIL/EXIT:1, condensentrator both modes PASS and both selftests FAIL on these bytes. Ladder at Horizon 11cd443: 164 unit tests pass (red-first 4 tier failures), clippy/fmt clean, recipe tables green, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-11-24"
 game = "26.3"
