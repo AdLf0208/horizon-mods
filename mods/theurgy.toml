@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "d9a1863ea288be223e28dbff9bdf230c4a78b6b4af50e2c623616c38f24038c4"
+changelog = """Adds Incubation: the incubator beside a lit brazier (20-tick heat sample) converts a mercury shard + one typed salt + one sulfur into its output over 100 heated ticks — all 287 jar recipes carried (time 100, count 1, no fluid/heat/light fields in recipes; mercury is always theurgy:mercury_shard, salt one of 4 typed salts plant 153/mineral 53/strata 42/creature 39, sulfur 287 distinct items; results 99 item / 188 tag with tag-empty inert when unresolved) in a new pure src/incubation.rs module generated from the jar; runtime.rs byte-identical. Proved in game on the exact bytes: cold control 250 ticks at progress 0 with inputs kept, heated missing-mercury-vessel control at progress 0, then parsed /theurgy info reads output minecraft:slime_ball x1 with all three vessels emptied (shard + creature salt + slime sulfur, 100 heated ticks), taken by empty hand; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation/digestion regressions unchanged. One harness root cause fixed in game (phase G oven occluding the due-south take-click sightline; take now clicks from the south-east diagonal — the earlier split-second tap theorizing was wrong, instrumented capture proved occlusion). Ladder at Horizon 11cd443: 70 unit tests pass (red-first 5 failed), clippy/fmt clean, generators --check green (86+45+358+286+31+287 recipes), check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-10"
 game = "26.3"
