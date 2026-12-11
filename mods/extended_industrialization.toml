@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-11"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "f2cec4bc6916e9e5ef53c4966493338b09834823583e171f2a4bbf42565052cd"
+changelog = """Adds the tesla family (slice 16). Jar inventory first (tag 1.16.5-1.21.1): tower/receiver link rules with range and voltage-tier matching, FE rates and caps, coil and hatch semantics — artefact-corrected where the pointer guessed. Per-part pin gates: BE tick plus energy capability insert expressible following slices 11-15 precedents; network/graph state carried in saved BE state; renderer separable (server logic proved headless, no screenshot claimed). Recorded blocked parts (deviation 39): calibrator linking blocked(no writable held-stack component in use hooks); superconductor hatch blocked(ModEnergyBuffer capacity i32 overflow); lethal coil blocked(no damage-type registration). Proved in game on the exact bytes: copper tower formed; mis-shaped tower held 16000 FE; unpowered fed nothing; one cycle parsed exact — tower 16000 to 0 FE (640 drain + 15360 sent), receiver 0 to 15360 FE read back via info and Extracted 15360 FE via the capability; MV hatch link mismatching_voltage at 0 FE and far receiver link no_link at 0 FE as differentials; coil paid 20 FE drain with receiver reading its 1280 FE fair share of 2560 FE/t; all prior legs green in the same run; unmodded control Unknown block type for all 13 tesla blocks; SELFTEST=tesla ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 181 unit tests pass (red-first), clippy/fmt clean, generators check green, check + fits green, dialect clean, package built twice byte-identical. Respawn note: the predecessor completed fmt/package/launcher/e2e before dying on a provider rate limit; the respawn audited evidence freshness (all logs fresher than the sources they prove), adopted verified work, and filled only the notes ladder section, report evidence, and saved gate logs, re-running verify-package and both gates fresh."""
+
+[[versions]]
 version = "0.1.14"
 published = "2026-12-11"
 game = "26.3"
