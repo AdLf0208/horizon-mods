@@ -28,6 +28,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-11"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "786cc2066de73cf1787f05e36a94c7116fea1316f0dae9b5065694cca7ad5482"
+changelog = """Adds flight_module (BuffE family): while carried, the buff writes mayfly=true through PlayerRef::set_abilities (gate measured first — the pin honours the write-back: the stamped may_fly read flips to true in game and back to false on expiry) and clears flying on restore; a player_toggle_flight hook refuses unbuffed/non-creative flight starts. Jar numbers re-derived at f799314: cost 0.004 RF/tick, trunc 25, seven-slot rf=178, alone rf=50, duration 185 ticks; grant/expiry saves the old mayfly at first grant and restores it (instabuild stays true). Proved in game on the exact bytes: flight alone inside reads parsed may_fly=true and a survival player rises under the double-tap jump flight input (y 101.0 -> 101.797); outside after expiry reads may_fly=false and stays grounded; seven-slot buffer falls 13706 FE = 77x178 over 65 ticks; unknown id refused; SELFTEST_AT=environmental19 inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 246 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-11"
 game = "26.3"
