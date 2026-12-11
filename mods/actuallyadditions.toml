@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-11"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "ab6294226939cf058fc911041b1af929a26fb5e0f7fd253cc8e75143fbbab87e"
+changelog = """Adds the Fluid Collector and Fluid Placer. Per-part gate at Horizon 11cd443: every part open, no blocked rows — world fluid read via LevelRef::fluid_state (source/fluid), world fluid write via set_block from a BE tick (collector removes source to air, placer writes source), tank insert/drain via block_fluids declarations (collector outputs-only, placer inputs-only, 8000 mB each), bucket handlers through the declared capability with the fill command driving the same insert, redstone neighbour signal plus torch toggle, replaceable test via host block_states, evaporation dimension/tag rules, parsed info and comparator mirror. Jar derivation corrected the brief FE premise (upstream cd9d9c63 plus pack jar bd1826f1): ids actuallyadditions:fluid_collector/fluid_placer share one tile class, AATank(8 buckets) = 8000 mB, 15-tick cycle firing on the 16th tick against the facing-relative cell, exactly 1000 mB per firing (collector takes a source block whole, placer spends it placing a source, either drains a full cauldron first). There is no FE buffer upstream (tile extends TileEntityBase, implements no energy provider, getEnergyStorage null), so FE spent is exactly none and no block_energy is declared. Comparator floor(mb/8000*15). Own crafts over breaker/placer (not shipped) are not carried as dead data, Double-Crusher precedent. One deviation: replaceable test uses live block state versus upstream default state (recorded). First e2e caught a real bug (quiet ticks discarded the cycle countdown, fixed to state != before); three rig races fixed harness-only. Proved in game on the exact bytes: collector over source reads tank water x1000/8000 with source cell air; over air/flowing water stays empty with flowing cell untouched; powered collector frozen with source untouched; cauldron drained to tank 1000; placer spends tank to empty writing water[level=0] source; collector fill refused 0 mB while placer fill inserts exactly 1000 mB; SELFTEST=fluid-collector ends FAIL/EXIT:1; oil/coffee/ferment legs green in the same run. Ladder: 134 unit tests pass (red-first 6 failed), clippy/fmt clean, recipe-keys green, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-11"
 game = "26.3"
