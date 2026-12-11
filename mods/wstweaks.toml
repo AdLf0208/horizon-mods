@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "bc11e30c1bdf51e760e50b95a35460b151419af88ab8eb358bb9672ea3168ed5"
+changelog = """Models the Delete Swords config key (default true, WSTConfig.java:21 — "If stone swords and other trash are removed from wither skeleton drop tables"). Jar derivation corrected the brief's first guess: the consumer is on DEATH, not conversion (WSTEvents delSwords on LivingDropsEvent removes STONE_SWORD/BOW only when the key is on and the mob is an AbstractSkeleton; conversion equipment is the separate Give Bows branch), so the port gates the retain in loot_drops through the same config/wstweaks.toml path as Give Bows (pre-launch value in force before drops roll; invalid keeps default true). Convert All Biomes stays unmodelled, stated separately with reason (needs brightness < 9 + chance roll; conversion_target has no such inputs — a parse-only key would be dead data; it is the next slice's gate). Proved in game on the exact bytes: delete_swords=false -> converted wither skeleton drops its fresh forced bow (bow stacks 1, durability_left=384; zombie differential drops its bow too), flipped true mid-session -> 0 bow stacks (fragment + 2 bones remain); DELETE_SELFTEST inverts to FAIL/EXIT:1; recut, spawn-stage probe, alias and configkeys legs green same run. Ladder at Horizon 11cd443: 16 unit tests pass (red-first 15 errors), clippy/fmt clean, check + fits green, verify-sdk-package 1/1, package built twice byte-identical with no packed Cargo.lock."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-11"
 game = "26.3"
