@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-11"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "2771513abcea3e2ce57a1262f09ca06cf24fa7b607fd7d6b7ccb8388f250cb0b"
+changelog = """Slice 17 replaces the per-segment branch roll with upstream's per-position both-sides model: left sweep n=0..18 centred 2..=20 and right sweep n=5..23 centred 3..=21 at rate 0.07 (ConfigModule), post-hit spacing nextInt(7)+5, run placed whole before the spacing draw, per-run 9-total cap (BigTunnel/BetterMineshaftGenerator, cited). Measured distribution over seeds 0..2000: 2000/2000 starts branched, 1866/2000 straddled by branches on both sides of one segment, mean 52.3 pieces, max 78, truncated 0 (MAX_PIECES 50 -> 302 for the worst legitimate assembly); the old one-roll-per-segment model branched only 451/2000 starts (~25% class). All summary strings re-pinned to the new assemblies. Proved in game on the exact bytes: legs A-R PASS — leg R parses a corridor segment at chunk 61,61 straddled by branch heads on both sides, east head scanned (oak_planks=79, rail=2) with `ctl block` rail readback inside it; SELFTEST=14 (impossible straddle count) and CONTROL=1 both FAIL/EXIT:1; torches/minecarts/payloads/surface-tunnel/side-room/prior legs green same run (two harness defects fixed en route — leg G wave bound and leg P room-start search widened, thresholds untouched, recorded). Ladder at Horizon 11cd443: 66 unit tests pass (red-first: straddle sweep found none, yield 451/2000), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-11"
 game = "26.3"
