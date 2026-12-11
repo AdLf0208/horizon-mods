@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-11"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "c84e22199233b8e809c93b822cde393ed86fe144d43454d0fd0fc5d1706443ac"
+changelog = """Adds the dressed-stone family (26 blocks): gloomslate/cobbled/polished/brick stairs, slabs and walls plus the brick fence, cut_gloomslate, smooth_gloomslate, gloomslate_tiles and tile variants, and chiseled_gloomslate. Recipes carried: 25 shaped, 46 stonecutting and 2 smelting; the 57 Mekanism/Create compat recipes are not carried and are recorded per-recipe; 11 gloomslate-family blocks are deferred to the next slice (8 ores, enriched bricks, light, pot). Stonecutting was verified before counting: prepared 26.3 ships the plain-string form at the pin and minecraft:stonecutting registers. Every block field was pin-schema-validated before load and the main leg loaded all 26 with no crash. Jar asset bytes: zero (501 generated files); carried jar recipe data transformed. Proved in game on the exact bytes: tiles result slot shows deeperdarker:gloomslate_tiles 4 with bricks 4 to 0 consumed; polished slab crafts 0 to 6; placed slab reads back polished_gloomslate_slab[type=bottom,waterlogged=false]; slices 1-5 legs (portal, temple gleam 0 to 8, 45 loot stacks) green in the same run; control refuses deeperdarker:gloomslate_tiles as unknown; SELFTEST ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 15 tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-11"
 game = "26.3"
