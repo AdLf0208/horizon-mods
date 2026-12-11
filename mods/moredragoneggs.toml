@@ -24,9 +24,41 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "moredragoneggs.hmod"
+sha256 = "d61456a99fd7cfbcf1cfcd301edae5a4ec7afb44008f0bb17a5ea9e56447da3f"
+changelog = """Restores the last two 0.1.0 diagnostic warns, closing every silent-failure gap in the port. Podium: the silent podium_top early return now queues the retired no podium floor at 0,0 WARN (with the measured top position) before the kill is dropped. Head air: the glue head_spot None now returns its base so the spawn_head branch queues no air cell for the dragon head around {base} at Warn; both lines drain through console_log in the same pass. Census: podium silence at the podium_top drop points, head-air silence in the glue candidate loop; formats recovered from retired 0.1.0 lines 179 and 273. Measured first in game: on a genuine fight kill no pre-placed stone reaches the planner because the engine dragon_killed to activate_exit_portal to place_podium path rewrites every podium-side cell before the port pass (dragon.rs:3159, end.rs:937-965), so three probe attempts are kept; the head-air leg therefore rides a summoned dragon with no dragon_killed on removal (the recorded deviation), kills 1-3 keeping the genuine proofs. Proved in game on the exact bytes: MODE=head with all four candidate cells stone-verified prints the parsed WARN no air cell for the dragon head around [0, 65, 0] while the egg still lands at 66, zero heads placed, state kills 2; MODE=default chmod-rig WARN parsed with egg landing plus CONTROL zero mod lines; SELFTEST=1 ends FAIL/EXIT:1. The podium-floor line itself is unit-proved only (blocked: no deterministic surface_heights-failure trigger at this pin; zero podium lines asserted on every resolved-podium leg — stated in notes). Ladder at Horizon 11cd443: 30 unit tests pass (red-first unresolved imports), clippy/fmt clean, runtime.rs byte-identical, check + fits green, package built twice byte-identical. No 0.1.0 diagnostic remains unrestored; the summoned-dragon row stands blocked(no DragonRef fight-dragon predicate), re-checked at the next pin."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "moredragoneggs.hmod"
+sha256 = "736db39c6617225afa6ea256f2564a0ccf3ca40093c63854bd3f284ae156e5f5"
+changelog = """Wires the two silent-failure paths through console_log at Warn level, restoring the 0.1.0 shapes recovered from the retired-format evidence: could not place {name} at {pos} for egg and head placement, and could not write state.tsv: {error} for counter writes. Census before wiring: egg placement and head placement ignored their set_block results, the missing-state gates returned silently, and both counter writes (seed and kill) ignored write errors. Route confirmed at 11cd443: ConsoleLevel::Warn via Messages::console_log. Proved in game on the exact bytes: after chmodding the discovered horizon-mod-data/moredragoneggs directory read-only, the second kill prints the parsed WARN line could not write state.tsv: Permission denied (os error 13) while the counter stays kills 1 and the egg still lands at 67; exactly one write-warn, zero place-warns; after restoring writability the next kill logs clean; head mode shows the same line with egg at 66 and head land; control has zero mod lines; SELFTEST=1 ends FAIL/EXIT:1. The placement-failure line itself is unit-proved only (no deterministic headless trigger exists: plan reads resolve in the same pass before the write — stated in notes). Ladder at Horizon 11cd443: 28 unit tests pass (red-first unresolved helpers), clippy/fmt clean, runtime.rs byte-identical, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-11"
+game = "26.3"
+file = "moredragoneggs.hmod"
+sha256 = "6ea116ebfed40481394fa9d72cef9f551d08cad082461d65bd1868256f46e5eb"
+changelog = """Closes the logger gap. The gate measured one honest route: Messages::console_log (host-prefixed server console lines, World-phase) at services.rs:287-298. Broadcast was rejected (player chat, not a diagnostic), player_tell is per-player and boot precedes joins, ClientHost::send_chat is the wrong side, and the log crate is forbidden by R9. Phase fact recorded: config_loading runs in ModPhase::Config, so config lines queue and drain at server_started/level_tick_post. The 0.1.0 line shapes were recovered from the retired-format evidence (config path with spawn_head, world state, dragon kill with egg position plus a separate head line) and adapted to the host prefix and registered file name. Proved in game on the exact bytes: boot prints the config line (spawn_head=false) and world-opened line with zero kill lines pre-kill; two kills print kills=1 then kills=2 with egg at [0, 67, 0]; head mode prints the dragon head line; the unmodded control prints zero mod_id lines and spawns no second egg; SELFTEST ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 26 unit tests pass (red-first stubs did not compile), clippy/fmt clean, runtime.rs byte-identical, check + fits green, package built twice byte-identical with no packed lock."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "moredragoneggs.hmod"
+sha256 = "27c32a45a10039e391db55aa4549c30c70aa6788d1523b98ae8c8ed7fabc3035"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical, no Rust change forced — the respawn inspected the prior agent's repin/ladder artifacts, kept the valid ones, reran only the stale/missing legs, and finished the slice). First in-game run at this pin, closing the no-in-game-run gap: both kill paths proven in both harness modes — MODE=default: first-kill vanilla egg only (66/kills=1/0 heads), natural kill (player-sourced /damage -> Dying -> tick_death removal) places the port egg at height 67 above the stone marker with kills=2 and 0 heads, third kill after state reset places no egg (kills=1); CONTROL_GAME leg in the same log places no second-kill egg unmodded. MODE=head: fresh dragon_wall_head[facing=south] on kills 1 (/kill), 2 (natural) and 3 (/kill after reset, no egg), head cell cleared between kills. SELFTEST=1 ends FAIL/EXIT:1. Root causes found by the failing legs and recorded (sourceless /damage applies nothing at this pin — `by @s` restores the natural path; Server-config root is the game cwd config/; state file lives under cwd saves/; lantern marker not counted by the returned height, stone marker used) — all attempts preserved unedited in evidence. Ladder at Horizon 11cd443: 21 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-18"
 game = "26.3"
 file = "moredragoneggs.hmod"
 sha256 = "2438ada0a407e713683e4d377796b066954762e0ebc64acf1046d4e2e27345f3"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""
