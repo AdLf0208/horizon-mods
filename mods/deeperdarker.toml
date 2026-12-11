@@ -16,6 +16,13 @@ icon = "icons/deeperdarker.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.1"
+published = "2026-12-11"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "ead738422c7f672c86efb5f6c33b01d4f11046691641458807c4169dc84096ed"
+changelog = """Adds the ancient_temple structure data route: 46 jar NBT templates carried verbatim (162,384 B) with generated art at 0 jar-derived bytes, 9 jigsaw pools / 46 elements, the jigsaw structure + set, and the degradation processor list (1 minecraft:rule, 29 rules) with its 26.3 state-shape upgrade; the sculk_stone dependency line (23 referenced blocks declared, incl. gleam_gel/gleam_gel_block/sculk_gleam — `gleam_gel_bricks` does not exist in the jar) and its 4 proved-subset recipes ship with it. Route measured first: the pin decodes jigsaw fields (incl. expansion hack and above-bottom heights) and supports random_block_match/random_blockstate_match processors. Recorded blocked, not shipped: natural generation (blocked(dimension-otherside-code-job)), mob entities (blocked(no-entity-type-registration)), chest loot (blocked(no-carried-loot-items)), vase pot behaviour (blocked(no-ancient-vase-block-entity); processor vase rule rewritten to block match, all template vases safe=false). Proved in game on the exact bytes: `Generated structure "deeperdarker:ancient_temple"`, sculk_gleam 0 -> 8 (threshold >=5 derived from start templates, untouched by degradation), sculk tiles 0 -> 238, gloomslate recipe chain green, unmodded control refuses the structure, SELFTEST temple inversion ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 10 unit tests pass (red-first), clippy/fmt clean, carry/asset checks green, check + fits green, package built twice byte-identical."""
 
 [[versions]]
 version = "0.1.0"
