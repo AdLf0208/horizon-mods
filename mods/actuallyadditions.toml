@@ -40,6 +40,94 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "5a6d425a9506b512c79a56dbeef6422610879b5699f7acde41b21ad3fbc905e2"
+changelog = """Adds the Oil Generator. Jar derivation (upstream cd9d9c63 plus pack jar): buffer CustomEnergyStorage(50000, 0, OIL_GENERATOR_TRANSFER) with config default 500 FE per call; tank FluidTank(2 buckets) = 2000 mB, fill-only (drain always empty), fill predicate is a liquid_fuel recipe match; tick pays produce FE per tick even under redstone while burning, else if unpowered and a matching recipe has buffer room and at least the charge amount it spends 50 mB up front with produce = total_energy/burn_time, else zeroes; powered and idle is unchanged. Fuels per 50 mB charge: canola_oil 4000 over 100t = 40 FE/t, refined_canola_oil 9600 over 120 = 80 FE/t, crystallized_oil 28000 over 280 = 100 FE/t, empowered_oil 48000 over 400 = 120 FE/t. Comparator floor(energy/50000*15); own craft CIC/CAC/CIC with canola centre. Tank gate at the pin: every part open (mod-fluid insert into mod tanks per native_fluids and the SDK doc, ferment precedent; bucket click plus the fill command drive the same capability insert; BE tick, neighbour signal, energy buffer, parsed info readout all present). One deviation: the pin handler accepts any fluid, so upstream's recipe-only fill predicate is enforced by the tick match (barrel pattern) — water sits inert in the tank. Proved in game on the exact bytes: mid-burn canola reads 3240/50000 FE at produce 40 FE/t tank empty; refined reads 6480 at 80 FE/t; finished canola totals exactly 4000 FE and refined exactly 9600 FE with tanks drained; unseeded reads 0 FE; wrong fluid (water x50) kept at 0 FE; short charge (49 mB) kept; powered rig keeps its 50 mB and makes nothing; own craft CIC/CAC/CIC crafts with stick-centre staying empty; SELFTEST=oil-generator ends FAIL/EXIT:1; coffee/ferment/empowerer/press legs green in the same run (two earlier attempts failed on a harness craft-control pattern and a recorded reconstructor flake — clean re-runs delivered). Ladder at Horizon 11cd443: 126 unit tests pass (red-first 5 oil failures), clippy/fmt clean, recipe-keys 42 craftable 0 blocked, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-11"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "35866d1f58a5785f9ae8da015cb70dc8ccb0e7439991ff806e28e5c080489e0a"
+changelog = """Adds the coffee_ingredient effect family: 8 jar rows carried (fermented spider eye -> invisibility 25s amp0 cap2; strength/regen/night-vision/fire-resistance/water-breathing/speed rows + milk) brewed in the coffee machine's ingredient slots 3-10, with upstream merge semantics (amplify only below cap-1, duration kept, ingredient spent only on a worked merge), cup effects written to the output stack's minecraft:custom_data in upstream shape, and drink-time application via living_add_effect (duration = 25x20 = 500 ticks, parsed 477 after elapsed). Both halves gated open first (apply_components/set_component_value writable custom_data; living_entity_use_item_finish dispatch + living_add_effect). Defect fixed en route: milk was spent + bucket returned via the recipe path while upstream leaves it inert (older MilkIngredient API consumes it) — milk now behaves per jar. Recorded deviations: nutrition not applied, malformed entries skipped, /take harness addition; milk_tagged/c:milk not carried. Proved in game on the exact bytes: eye spent from slot 3, took coffee_cup x1 (effects minecraft:invisibility 25s amp0), survival drink applies invisibility (ctl effects duration 477 amp 0); plain-cup differential carries/drinks nothing; SELFTEST=coffee-ingredient ends FAIL/EXIT:1; coffee-core + ferment legs green same run (first default run failed at drink posture — aiming at the machine routes to useItemOn; leg now aims skyward). Ladder at Horizon 11cd443: 119 unit tests pass (red-first 18 errors), clippy/fmt clean, recipe-keys green (7 craftable, 0 blocked), check + fits green, package built twice byte-identical. (Respawn note: prior rules+glue verified in tree, fmt dirty at death — only fmt/bump/package/launcher/e2e legs finished.)"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-11"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "40549eafd7ba38ca18d9b0ddba5e0994ce1132b4c895b30176c0b83b7cdd2202"
+changelog = """Adds the Fermenting Barrel after re-gating the fluid surface at Horizon 11cd443: the successor fluid handler now takes mod fluids as well as vanilla (pin test moves a mod fluid end to end), so the barrel is implemented rather than blocked. Jar numbers re-derived: refined canola recipe 80 mB canola_oil -> 80 mB refined_canola_oil in 100 ticks, two 2000 mB tanks, no slots and no FE. Proved in game on the exact bytes: seeded input reads 80 mB canola_oil, after 100 ticks the parsed info line reads output actuallyadditions:refined_canola_oil x80mB with input spent; unseeded and wrong-fluid (water) differentials stay empty with the water unspent; SELFTEST=ferment ends FAIL/EXIT:1; coffee machine (incl. its redstone start gate), press, empowerer and all prior legs green in the same run. The fallback gate also measured open in principle: living_add_effect / ActiveEffect / AddEffect handles exist for the coffee_ingredient family (next slice). Ladder at Horizon 11cd443: 115 unit tests pass (red-first), clippy/fmt clean, recipe-key check green (37 craftable, 0 blocked), check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "e327f691afe089c6d7dec0f5ce97333ae371d5aca475517749f130538d49bee2"
+changelog = """Adds the Coffee Machine (jar-gated first: 4000 mB fill-only water tank; brew needs empty cup + empty output + cache >=35 + water >=500 mB + 150 FE/t x 500 ticks -> coffee_cup; brewing starts only on neighbour redstone power) and fixes three defects the in-game leg measured at this pin: (1) the Empowerer starved-check pattern matched the wrong info field; (2) stand FE was read/drained under Java's `Energy` key while the declared capability amount is int `energy`, so charged stands read 0 and never progressed — key fixed with a unit test; (3) `empowered_restonia_crystal` was not carried, so finishes consumed stands and wrote nothing — item carried and finish now refuses (draining nothing) when the output cannot be created. Proved in game on the exact bytes: brewed output actuallyadditions:coffee_cup x1 with water 1000 -> 500 mB and FE 75000 -> 0, unpowered/no-water/lava/fresh controls all empty, Empowerer finished one empowered_restonia_crystal with stands emptied; SELFTEST=coffee ends FAIL/EXIT:1; prior crusher/generator/reconstructor legs green in the same run (one transient load-flake passed before/after, clean re-run delivered). Ladder at Horizon 11cd443: 110 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-11-24"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "752e6132578ddf75c472c6de5570d0cc1b05f0d681dc0ed93c15e5f9c58429aa"
+changelog = """This version wires the three machines' comparator output. The artefact's formulas were carried — generator and crusher floor energy over sixty thousand times fifteen, reconstructor clamps energy over twenty thousand — through a per-world table mirrored from each machine's tick, because the stamped analog hook cannot resolve a block entity from a position. Proven in game by a powered generator reading eight and a crusher seven on a vanilla comparator, an uncharged machine and stone reading zero, and eleven counterfactual legs ending exit one. The earlier killer, disenchanting and lens legs stay green."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-11-24"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "a27b5aec081b974255f36bd06ffaebcae74ea9db054f648aa6a72a364f94bca5"
+changelog = """This version adds the disenchanting lens, the last distinct beam rule path. The artefact corrected the id to lens_of_disenchanting and set the charge at 250,000 CF plus the existing gate, with a reach of five and only the first enchantment moving from the item onto the book. The component gate proved the pin can write stored_enchantments directly. Proven in game by sharpness moving from a dropped diamond sword to a book's stored-enchantments component, the sword's list emptying and the buffer draining, while a plain-lens differential leaves both untouched at full charge. An upstream defect that stripped an already-enchanted book was fixed in the port."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-11-24"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "5812fce939c1a12b45975812e134c459f42d6cc19c76f43fd8d306af68f2c39c"
+changelog = """This version adds the killer lens's own beam: the artefact charges 2,500 CF per entity after the 1,000 CF gate and deals twenty damage through a fake-player attack, with the hit cell queried before the air check and a reach of fifteen. The brief's item id was wrong — the artefact's killer is lens_of_the_killer, while lens_of_certain_death is the plain lens — and the correct item now ships. The pin has no damage-source object, so the attack is recorded as minecraft:player_attack with a connectionless fake as the causing entity. Proven in game by an un-infused cow reaching zero health and the buffer draining to nothing while a plain-lens differential keeps its charge and a living cow. Twelve counterfactual and control legs end exit one."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-11-24"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "abafd0075c23eeb80a7f1b25b3fdea0b0587719171a591d5774a8eecd6249a57"
+changelog = """This version adds the detonator lens's beam effect, which costs two hundred and fifty thousand energy on top of the beam's thousand gate and fires a radius-ten blast. The reference passes a block-interaction mode that leaves blocks standing and only hurts and pushes entities, so the brief's crater does not exist; the port uses the real explosion hook with that exact interaction and asserts the stone stays while the blast box gains fire blocks. Proven on both sides of the cost boundary: the charged shot empties the buffer and lights the box, while the plain lens keeps its two hundred and fifty thousand and lights nothing."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-11-24"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "b360583de142d0bea5e0036396e4d9149efb9977b0216f1c95d1039c3a069838"
+changelog = """This version gives the miner lens its own beam effect, which the artefact describes as a recipe-driven block swap rather than a simple break: it draws a weighted ore-replacement recipe and writes that result's default block, for sixty thousand energy on top of the beam's thousand gate. My brief's one thousand and forty could never fire it, and the report says so; the item is given by the harness because its crafting needs crystals this package lacks. Proven on the block itself: stone becomes iron ore and the buffer empties from sixty-one thousand, while the plain lens leaves the stone and spends only the gate. A real tick bug was fixed en route — a block entity is out of the world during its own tick, so the beam reads the lens from the event's stack."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-11-24"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "63f263561061eede2b60fcd2886917004a998cc0321c302b32bfc02e6ca7b54b"
+changelog = """This version gives the lens slot something to hold and makes a lens in the beam do its own conversion. The recipe and the four conversion rows come from the jar — the brief said five rings, the artefact has four, and the artefact wins. Proved in game on the observable sequence: the crafted lens is accepted into the slot, a stick and a second lens are refused, and a dropped lens in the beam becomes a coloured lens with the energy read back as forty left after the gate and the conversion. The four behaviour lenses' own effects are deliberately out of scope: their crafting recipes need crystals this package does not carry."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-11-23"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "964b0a83c110f3eabb00a763b338246dc7860eb241c2727705a94bcf8ccd9911"
+changelog = """This version removes the package's one registry dependency, which the registry now refuses outright, without changing a single rule. The crushing and laser tables were read with a JSON library; they are now read by a reader written for this port, and the reason it stays in the runtime rather than becoming a generated table is that the table does not belong to the package: the recipes are asked of the world, so a data pack's addition or a reload changes them, and a table frozen at build time would ignore both. Numbers keep the digits they were written with, so an integer stays an integer and a float stays a float, and the glue now parses each file once instead of twice. Proven by re-running every existing leg rather than a new family: the crusher, the reconstructor, the laser, the ore tripwire and the item half all behave exactly as before, and the six carried recipes still resolve with nothing blocked. One trap is recorded: the reader's first name collided with an SDK type the fit checker knows, which no test could see."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-11-23"
 game = "26.3"
