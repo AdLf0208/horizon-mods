@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "5efbe97e79579a25c0e64e7c7ad515d3284684b840fefdb09dd885fbd5b4a583"
+changelog = """Adds Accumulation, the last process family: the sal ammoniac accumulator (one solute slot, one 10-bucket tank, no heat) with all 4 jar recipes generated from the jar (water 1000 mB alone -> sal ammoniac 100 mB; water + sal ammoniac crystal -> sal ammoniac 1000 mB; crystallized water -> water 1000 mB; crystallized lava -> lava 1000 mB; all 100 ticks) in a new pure src/accumulation.rs module; runtime.rs frozen byte-identical. The three solutes are registered items upstream, so they are registered here with carried models/textures, lang names and shapeless crafting recipes; the jar's c:gems/sal_ammoniac tag and #c:rods/wooden now resolve (which also makes one incubation tag-result live, count 111 -> 112). Recorded deviation from the brief's one-tank shape: upstream pushes the result into a Sal Ammoniac Tank below (2 buckets) and never ticks without one; this port converts inside the accumulator's own tank — the tank block + tank-below topology is the next slice. Proved in game on the exact bytes: dry control (crystal, no evaporant water) sits 180 ticks at progress 0 with the crystal kept; bucket-click fill reads back fluid minecraft:water x1000; parsed /theurgy info then reads solute empty, fluid theurgy:sal_ammoniac x1000 with the crystal spent; water alone at a second accumulator reads x100; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation/digestion/incubation/reformation regressions green in the same run. Ladder at Horizon 11cd443: 91 unit tests pass (red-first 9 accumulation failures), clippy/fmt clean, generators --check green (892 content files), check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-11"
 game = "26.3"
