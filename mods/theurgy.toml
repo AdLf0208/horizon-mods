@@ -30,12 +30,76 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.2"
-published = "2026-11-10"
+version = "0.2.12"
+published = "2026-12-11"
 game = "26.3"
 file = "theurgy.hmod"
-sha256 = "5fe7edbdcb7cc45065727761656a261d646282c8155c8587d3a5d94d588cbc7a"
-changelog = "First release"
+sha256 = "53f33a8b0e13f9c47bcff8fe9956ddc118413d3d0a01fc75ab29521f2aaddd00"
+changelog = """Adds the Sal Ammoniac Tank topology. Jar inventory (2165c808, upstream tag 95c01bbb): the tank theurgy:sal_ammoniac_tank is Tank(BUCKET_VOLUME*2, any fluid) = 2000 mB, no tick and no inventory; the accumulator with no fluid handler below returns before ticking (progress freezes, does not reset); canCraft requires the output below to accept the whole result else processing stops and resets; the push happens once at craft completion (fill output, spend solute, drain evaporant); bucket clicks go through the shared whole-transfer handler (sneak-empty voids). Measured jar behaviour wins over the previous port shape: the 0.2.11 in-tank conversion has no upstream fallback and is removed (recorded deviation fix). Surface measured present at the pin (block_fluids/ModFluidTanks, capability FLUIDS from below with Up face, ResourceHandler insert/capacity, no-tick Part, parsed tank readout), so no blocked rows. Proved in game on the exact bytes: tank below reads fluid theurgy:sal_ammoniac x1000 in the parsed info line, accumulator evaporant drained and crystal spent; empty bucket draws a bucket out of the tank (inventory 0 to 1); water-alone rig reads tank x100; the tankless control per jar reads crystal+water on stone frozen at progress 0/180; phases A-N regressions green; SELFTEST=1 ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 94 unit tests pass (red-first 4 failed), clippy/fmt clean, runtime.rs byte-identical, generators and dialect green, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "5efbe97e79579a25c0e64e7c7ad515d3284684b840fefdb09dd885fbd5b4a583"
+changelog = """Adds Accumulation, the last process family: the sal ammoniac accumulator (one solute slot, one 10-bucket tank, no heat) with all 4 jar recipes generated from the jar (water 1000 mB alone -> sal ammoniac 100 mB; water + sal ammoniac crystal -> sal ammoniac 1000 mB; crystallized water -> water 1000 mB; crystallized lava -> lava 1000 mB; all 100 ticks) in a new pure src/accumulation.rs module; runtime.rs frozen byte-identical. The three solutes are registered items upstream, so they are registered here with carried models/textures, lang names and shapeless crafting recipes; the jar's c:gems/sal_ammoniac tag and #c:rods/wooden now resolve (which also makes one incubation tag-result live, count 111 -> 112). Recorded deviation from the brief's one-tank shape: upstream pushes the result into a Sal Ammoniac Tank below (2 buckets) and never ticks without one; this port converts inside the accumulator's own tank — the tank block + tank-below topology is the next slice. Proved in game on the exact bytes: dry control (crystal, no evaporant water) sits 180 ticks at progress 0 with the crystal kept; bucket-click fill reads back fluid minecraft:water x1000; parsed /theurgy info then reads solute empty, fluid theurgy:sal_ammoniac x1000 with the crystal spent; water alone at a second accumulator reads x100; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation/digestion/incubation/reformation regressions green in the same run. Ladder at Horizon 11cd443: 91 unit tests pass (red-first 9 accumulation failures), clippy/fmt clean, generators --check green (892 content files), check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "d7a3d595519b677d25ce091a74832faf5494d604bb08df0cbaed50b3bb41cce1"
+changelog = """Adds Reformation: all 631 jar recipes (time 100, item targets/results, flux 50/100/150/200 by recipe) in a new pure src/reformation.rs module generated from the jar, with sulfuric flux emitters (1000 store, range-16 links) driving source/target/result pedestals and a mercury catalyst feeding flux into linked emitters (its 2 catalysation recipes shipped too) — the brief's "three pedestals" corrected by the jar inventory: without emitter + catalyst no flux ever exists. runtime.rs byte-identical (frozen). Proved in game on the exact bytes: dry control sits 180 ticks at progress 0/flux 0 with the source kept; catalyst converts one mercury shard and pushes (720 -> 0 dry); then parsed /theurgy info reads output theurgy:alchemical_sulfur_quartz x1 with the source consumed, target kept, emitter settled at exactly 700 flux (800 - 100), taken by empty hand; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation/digestion/incubation regressions green in the same run. Two harness defects root-caused and kept as attempt logs (flowing sal ammoniac in the target cell; a conversion-timing assertion); one assignment bug (re-picked used pedestal) found by the green run and fixed with its test. Ladder at Horizon 11cd443: 81 unit tests pass (red-first 6 failed), clippy/fmt clean, generators --check green (86+45+358+286+31+287+631 recipes), check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "d9a1863ea288be223e28dbff9bdf230c4a78b6b4af50e2c623616c38f24038c4"
+changelog = """Adds Incubation: the incubator beside a lit brazier (20-tick heat sample) converts a mercury shard + one typed salt + one sulfur into its output over 100 heated ticks — all 287 jar recipes carried (time 100, count 1, no fluid/heat/light fields in recipes; mercury is always theurgy:mercury_shard, salt one of 4 typed salts plant 153/mineral 53/strata 42/creature 39, sulfur 287 distinct items; results 99 item / 188 tag with tag-empty inert when unresolved) in a new pure src/incubation.rs module generated from the jar; runtime.rs byte-identical. Proved in game on the exact bytes: cold control 250 ticks at progress 0 with inputs kept, heated missing-mercury-vessel control at progress 0, then parsed /theurgy info reads output minecraft:slime_ball x1 with all three vessels emptied (shard + creature salt + slime sulfur, 100 heated ticks), taken by empty hand; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation/digestion regressions unchanged. One harness root cause fixed in game (phase G oven occluding the due-south take-click sightline; take now clicks from the south-east diagonal — the earlier split-second tap theorizing was wrong, instrumented capture proved occlusion). Ladder at Horizon 11cd443: 70 unit tests pass (red-first 5 failed), clippy/fmt clean, generators --check green (86+45+358+286+31+287 recipes), check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "bd0db9f5d338b363e37562e61f3071f14d132b0197ba09bfa3f06d3a4ad9c22c"
+changelog = """Adds Digestion: the digestion vat (one 10-bucket tank, open lid only — no heat upstream) carrying all 31 jar recipes (times 200/400; sal_ammoniac 10/15/50 mB on 30 recipes, water 1000 mB for purified_gold over gold ingots + alchemical salts; 15 single sized inputs and 16 upgrade pairs always +1 purified_gold) in a new pure src/digestion.rs module with the vat Part/tick/clicks/readout mirroring the fermentation vat; runtime.rs byte-identical. One test expectation corrected on evidence (4 common niters alone match the abundant downgrade). Proved in game on the exact bytes: open/dry 250 ticks at progress 0 with inputs kept, dry sneak-close refused, sal bucket fills tank to 1000 mB, closed 400 ticks yields parsed output alchemical_niter_metals_rare x1 with solvent sal_ammoniac x985 and both inputs consumed, vat reopened and rare taken; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation regressions unchanged. Ladder at Horizon 11cd443: 62 unit tests pass (red-first 5 failed), clippy/fmt clean, generators --check green, check + fits green, package built twice byte-identical. Recorded absences (not faked): redstone auto-close/output, GeckoLib rendering/tooltips, modded #c:ingots/gold members."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "8b542ae3559afa2e78c7dec959bafd94a4565b21faf5b2d086fb55f450e2f585"
+changelog = """Adds Fermentation: the vat processes only while closed (upstream tickServer(!isOpen, hasInput) — no heat), carrying all 286 jar recipes (time 200; water 125/250/500/1000 mB and sal_ammoniac 100 mB starters; outputs x1/x2/x4/x20 over 24 ids) in a new pure src/fermentation.rs module with the vat Part/tick/clicks/readout mirroring the cauldron in our style; runtime.rs byte-identical. One measured correction to the brief: there is no heat and no open-vat processing upstream, so the controls are the vat's own open state plus the dry sneak-close refusal. Proved in game on the exact bytes: 250 ticks open/dry at progress 0, dry sneak-close refused with inputs kept (sneak now truly held across the interact — the earlier split-second tap let the vat take an item instead of toggling), water bucket fills to 1000 mB, sneak-close, parsed /theurgy info reads output alchemical_niter_metals_common x1 with solvent water x750, vat reopened and niter taken; SELFTEST ends FAIL/EXIT:1; oven/distiller/liquefaction regressions unchanged. Ladder at Horizon 11cd443: 54 unit tests pass (red-first 5 failed), clippy/fmt clean, generators --check green (86+45+358+286 recipes), check + fits green, package built twice byte-identical. Recorded absent parts (not faked): redstone auto-close/output, GeckoLib rendering."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "52c6d6a42790500537b032b72a4c2287009e4d6756bad3d2dee4989a9c07e9d1"
+changelog = """Adds Liquefaction, the mod's first fluid: sal ammoniac declared as a world fluid, a cauldron block entity (2,000 mB solvent tank) on a lit brazier, and all 358 jar recipes generated (93 item + 265 tag, 100 ticks, 10-100 mB solvent drained per craft) producing 284 sulfurs. Measured limit recorded: the generated bucket has no item fluid handler at this pin, so the bucket click drives the tank capability directly with a hand swap (FluidUtil kept as fallback). Proved in game on the exact bytes: cold+dry and hot+dry controls keep the apple at progress 0, bucket fills the tank to 1000 mB, parsed /theurgy info reads output theurgy:alchemical_sulfur_apple x1 with solvent sal_ammoniac x990 after one apple craft; SELFTEST ends FAIL/EXIT:1; oven/distiller regressions unchanged. Ladder at Horizon 11cd443: 44 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. runtime.rs untouched."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "6fdf922b094aea5fc2d1b02030c4037ec256d10b52da3ea33736f33c7667bee9"
+changelog = """Adds Distillation: the distiller apparatus converts inputs to theurgy:mercury_shard over 100 heated ticks (a shard is the output, not the input). All 45 jar recipes carried from data/theurgy/recipe/distillation/*.json — 13 item recipes (bread, raw/cooked foods), 17 bulk-tag recipes (crops/flowers/saplings/seeds/dyes 3, logs 2, leaves 5, planks 8, dirt 25, stone-family 10, gravel/sand 15, wool 1) and 15 tier-tag recipes (gems/metals/etc 1->1/5/10, ores 1->5/25/50); three tier tags that resolve empty in vanilla stay inert as upstream leaves them. Pure distillation table in src/distillation.rs (generated from the jar); runtime.rs byte-identical. Proved in game on the exact bytes: cold control keeps bread 150 ticks with no shard and progress 0; coal heat then yields output theurgy:mercury_shard x1 read back from the parsed /theurgy info reply, taken by empty hand, and 25 dirt through the tag becomes one shard; SELFTEST=1 ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 33 unit tests pass (red-first 6 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "78689a8154d4aeba1c23f89b578ad4568200be1d1dbf186c9c5bdb350f8378a9"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be (0a875da retired: its SDK assets answer 404). Adopts one sound delta from Mininaut's full-port PR triage: per-state light for theurgy's pyromantic brazier (`state_light` lit=true -> 14, default 0), closing slice-1 deviation 2. No Rust behaviour change (runtime unchanged); e2e harness now repeats its verdict before EXIT so the slice gate can read it. Ladder at the pin: 25 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical; in-game default PASS/EXIT:0 and SELFTEST FAIL/EXIT:1 on the exact bytes."""
 
 [[versions]]
 version = "0.2.3"
@@ -44,3 +108,11 @@ game = "26.3"
 file = "theurgy.hmod"
 sha256 = "9e2d1543215a32116a2ecc7f435da10390498f2c986657ce030ddeb849f33805"
 changelog = """Carry-dialect repair: two recipes were in the 1.21.1 object ingredient form 26.3 rejects, and two loot pools carried `bonus_rolls` with `1.0` rolls. Converted. Proven in game: `calcination_oven` crafts with its copper block consumed and the grid emptied; the loot conditions were already singular and are untouched."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "5fe7edbdcb7cc45065727761656a261d646282c8155c8587d3a5d94d588cbc7a"
+changelog = """First release"""
