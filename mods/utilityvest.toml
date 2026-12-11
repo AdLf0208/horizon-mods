@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.12"
+published = "2026-12-11"
+game = "26.3"
+file = "utilityvest.hmod"
+sha256 = "085e96a298db6baddb461b55ed0c107632db06dc257a7a2eec2826fd70448ed3"
+changelog = """Adds menu quick-move (shift-click) in both vest menus — the last unsupported click mode at the time: the pin's menu_clicked event distinguishes shift-click via mode (ClickType id, QUICK_MOVE=1), upstream UVInventoryMenu.quickMoveStack tries destinations once each in menu order (merge-or-fill), refuses a vest source, and UVFilterMenu.quickMoveStack is EMPTY unconditionally (its clicked() default clears a filter slot). Implemented as a pure quick_move_plan branch in both menus executed as one checked transaction reusing the storage/filter plans (vest cursor refusal via mayPlace parity). Proved in game on the exact bytes (--offscreen, parsed ctl screen/inventory): shift-clicked stone x6 lands whole in the first free storage slot 301 conserved (6->0); banked dirt x7 shift-clicks back out conserved; vest shift-click refused whole; filter-menu shift-click moves nothing and shift-clicking a click-set template clears it; SELFTEST=inventory-quickmove inverts the moved-count assertion to FAIL/EXIT:1; inventory/use, filter screen, swap-key, restock-key, atomic and upgrade legs re-run fresh green on the same bytes. Package defect found and fixed in the respawn: the first build packed a probe Cargo.lock (44 entries, verify FAIL) — lock removed, rebuilt twice byte-identical at 43 entries. Ladder at Horizon 11cd443: 57 unit tests pass (red-first 48 errors), clippy/fmt clean, check + fits green, verify-sdk-package 1/1."""
+
+[[versions]]
 version = "0.1.11"
 published = "2026-12-11"
 game = "26.3"
