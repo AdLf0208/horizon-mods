@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-11"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "b639c243c6e32ee9b08e144aa2e3c1d4a7767c0f99914db7024f61e93a851e11"
+changelog = """Adds featherfallingplus_module: unlike plain featherfalling (which halves fall damage), featherfallingplus cancels the fall entirely via hook:living_fall (gate measured first: the pin honours the cancel write-back, contract=cancel, landing returns without damage). Jar numbers re-derived at f799314: cost 0.003 RF/tick, trunc 18, seven-slot rf=164, alone rf=36, duration 185 ticks; two independent jar checks mean cancel dominates plain's halving when co-installed. Proved in game on the exact bytes: featherfallingplus alone inside the area loses 0 health vs 17 lost on the outside control fall, seven-slot buffer falls 11808 FE = 72x164 over 65 ticks, plain+plus co-installed (rf=48) also loses 0, unknown id refused; SELFTEST_AT=environmental18 inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 243 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-11"
 game = "26.3"
