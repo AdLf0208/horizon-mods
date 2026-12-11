@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-11"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "07896b69e251349aa37f17f937a8ebcc27afc1c165e0fb7ef90055288f07e0be"
+changelog = """Slice 20 registers the jar's 10 plain curved plate items and carries the 10 curved plate macerator rows (eu 2, one curved plate to 1 dust certain: aluminum/steel 200t, battery_alloy/bronze/copper/gold/tin 100t, stainless_steel/titanium 400t, iridium 800t; every dust output already registered since slice 9). Exclusion recorded: blastproof_alloy_curved_plate has no row and no dust and stays unregistered. Macerator table 261 to 271 rows (273 with the coke oven's two; 53 of 324 remain). Proved in game on the exact bytes: all 10 curved plates give-accepted; one aluminum_curved_plate at 10,000 FE for 60 ticks reads 6000/32000 FE with exactly 1 aluminum_dust and the plate consumed; SELFTEST=material (curved-plate leg first) ends FAIL/EXIT:1; slices 1-19 regressions green including smelting V/AZ/X. Ladder at Horizon 11cd443: 100 unit tests pass (red-first 3 failed), clippy/fmt clean, generators green (furnace matches unchanged at 3 rows), check + fits green, package built twice byte-identical. Respawn note: the predecessor died (provider RegionError) after building the package and ladder; its default e2e leg had failed EXIT:127 because the harness invoked a bare relative tools/e2e.sh from the campaign root where it does not exist. The respawn diagnosed that verbatim from the log tail, fixed only the invocation, and re-ran the two game legs on the predecessor's verified bytes without redoing the ladder."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-11"
 game = "26.3"
