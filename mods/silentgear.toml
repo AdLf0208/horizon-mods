@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "b1e5144faabf67b478e960bad30dcdfffad0ecb81efa7ff33489219e61347c3d"
+changelog = """Adds the third gear, the shovel, on the pickaxe/axe drivers unchanged. Derivation before playing: jar silentgear:shovel from shovel_head (main) + rod with the #// blueprint recipe; folds iron 250/6/14/iron and diamond 1561/8/10/diamond, identical to the vanilla 26.3 iron/diamond shovel components measured in the pin items data. Tag census: mineable/shovel has 36 blocks and intersects every incorrect_for tier tag in empty sets, so no obsidian-class gate exists on the shovel axis; the gate block is the hardest shovel block, muddy_mangrove_roots at 0.7, inside an identical 0.15 s tick-synchronised budget (diamond 3 ticks, iron 4). Dirt leg: diamond 2 ticks, iron 3. Proved in game on the exact bytes: cross-gear refusals verbatim (a pickaxe_head is not a shovel_head; an axe_head is not a shovel_head); iron shovel assembles 250/6/14 with the mineable/shovel patch; iron dirt breaks in exactly 3 ticks with drop and damage 1; iron gate times out intact (no drop, no damage); diamond shovel 1561/8/10 with max_damage 1561; diamond dirt exactly 2 ticks; diamond gate exactly 3 ticks in budget with ground drop confirmed by independent ctl entities poll and damage 1 to 2; pickaxe and axe legs green in the same run; SELFTEST=1 fails at the gate leg with EXIT:1. Eight harness findings preserved in evidence (occluded ray, budget window, burn-dig consuming the target, drop merge, reply race, phase race fixed by tick synchronisation). Ladder at Horizon 11cd443: 37 unit tests pass (red-first 2 shovel failures), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-11"
 game = "26.3"
