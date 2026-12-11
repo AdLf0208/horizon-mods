@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-11"
+game = "26.3"
+file = "tectonic.hmod"
+sha256 = "ebf058e9e321df9777ca9097daa96540c5e3a090ad3035133d2b6b0fb8d56709"
+changelog = """Removes the remaining warn-level vanilla recompositions under a lowered census threshold (250 to 120 canonical bytes; trimmed-equal noises now flagged). Census red on 0.1.4 flagged five files, all fixed in tools/carry.py with occurrence-asserted authored rewrites: cave/noodle.json (vanilla caves/noodle fragments 139/120/120 B; authored thickness -0.025 to -0.02, ridge scales 2.666... to 2.5 twice); caves.json (vanilla final_density fragments 166/122/151/137/208 B; authored cave_layer y_scale 8 to 6, clamp -0.64 to -0.6, spaghetti roughness x0.95, pillars threshold 0.03 to 0.04); sloped_cheese.json (vanilla sloped_cheese 163 B structural + 128 B exact; authored jagged xz_scale 1500 to 1200); terrain_spline/jaggedness/islands.json (vanilla jaggedness spline fragments; authored ridges pairs 0.315/0.15 to 0.31/0.16 and 0.63/0.3 to 0.62/0.31); noise/region/heart/jungle_pillar.json trimmed-equal to minecraft:vegetation (omitted, base_terrain now references minecraft:vegetation; noise count 29 to 28). Fragments are inline subtrees of vanilla graphs with no named node to reference, so each is authored-tuned with provenance comments; a wrapper around the spaghetti sum was tried first and rejected by the census itself (it walks into wrappers), hence operand damping. Carry contract red first (24 problems), then green (140 files); lowered census green. Proved in game at seed 20261105: all seven density readouts exactly the slice-5 values (continents -0.096022, erosion -0.009169, ridge 0.325439, island_a 0.033333, island_b 0.023568, temperature -0.067224, vegetation 0.051758), feature/tag/counts as before, census green inside the run, PASS/EXIT:0; SELFTEST=vanillatables FAIL/EXIT:1; unmodded control FAIL/EXIT:1. Ladder at Horizon 11cd443: 14 unit tests pass, clippy/fmt clean, package built twice byte-identical (78,476 B), pin-tool check + fits green, verify-sdk-package 1/1, unpack census clean."""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-11"
 game = "26.3"
