@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "b20fba2bf6cebdbc5d3e4cabd94d20a1e87d1fbd0b213b1600dbdf660b26e1b2"
+changelog = """Adds the blade alias ids (notes "Still open" row closed): upstream declares blaze_blade/lava_blade as true aliases of the immolation blade (same item/components/tags/model/lang; recipes output the canonical id only). Gate measured first: a one-entry-two-ids alias is absent at this pin (`ItemFile` is deny-unknown-fields with no alias field, no addAlias/register_alias in the content crates), but distinct-id declaration (one Item per data path) and multi-key ItemPart attachment (per-key item_part, impl attaches by resolved id) are both expressible — so both ids are declared as distinct items with byte-identical declarations/components/models/lang, the Blade Part attaches to all three keys, and blade_in_hand accepts any blade key. Recorded delta: stacks keep the asked id and do not merge across the three ids (upstream aliases share one stack identity). Proved in game on the exact bytes: inventory reads fragment=1 blade=1 blaze_blade=1 lava_blade=1; blaze_blade attacking a NoAI iron golem ignites it (health 100.0 -> 96.0 -> 92.0); ALIAS_SELFTEST inverts the fire assertion to FAIL/EXIT:1; CONTROL refuses wstweaks:blaze_blade as an unknown item; recut conversion + spawn-stage probe legs green same run. Ladder at Horizon 11cd443: 10 unit tests pass (red-first census E0425), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-12-11"
 game = "26.3"
