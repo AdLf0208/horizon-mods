@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-12"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "ef75a959bedd04d469fff2687e88b9ec727f70eb6ad6198619fb24cc5c673751"
+changelog = """Adds both marked special cubes (framed bouncy cube and framed redstone block) with their generated overlay parts — the only variants where upstream generates an overlay (FBClient.java:390-391 registers FramedMarkedCubeGeometry only for these; hasGeneratedOverlay stays false for plain cube/slab per slice 0.2.6's blocked finding). Gate all expressible, no blocked rows: aux added only over a non-empty camo (FramedMarkedCubeGeometry.java:40-42), config spec default true (ClientConfig.java:203-209), aux models cube_all at scale 1.002, textures are 12 corner texels on a transparent centre; pin draw.rs quad/cube/block helpers, register_setting/setting_bool for the config, SlimeBlock/PoweredBlock templates matching upstream superclasses, and the standard camo-apply path all present. Implemented via pure marked_overlay + MARKED_OVERLAY_BOX (1.002 centre scale) plus client setting default-on; both cubes carry BE, camo, hammer, off-hand, all break returns (player/explosion/level/mob), jar recipes/loot/lang. Licence correction recorded: upstream LICENSE and the ledger say LGPL-3.0-only rank 1 (brief context said MIT — corrected in notes/report). Proved in game on the exact bytes (phase 18, screenshots opened and recounted): bouncy gold camo shows green corner ticks at every visible corner with gold centre (slime wide 6473, front-centre 0); redstone gold camo shows red ticks (6834, centre 0, gold centre-40% 64058); plain-cube and slab gold controls show 0/0 ticks; both uncamo'd marked cubes show brown lattice with 0 ticks; vision and parsed pixels agree on all six shots. SELFTEST_MARKED ends FAIL/EXIT:1; player/explosion/level/mob legs green in the same run; both new recipes crafted with ingredients consumed. One production fix found in game: occludes false on the redstone fact (BER on an occluding template rendered black at light 0). Ladder at Horizon 11cd443: 49 unit tests pass (red-first 22 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-11"
 game = "26.3"
