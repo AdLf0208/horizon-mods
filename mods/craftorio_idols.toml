@@ -1,0 +1,42 @@
+id = "craftorio_idols"
+kind = "mod"
+name = "Craftorio Idols"
+summary = "Stone idols that carry you across the world. Find them in villages and old ruins, learn them, charge them, and step from one to the next."
+description = """
+**A new take on Waystones for Horizon.**
+
+  Idols are old stone statues spread all over the world. Some stand in the middle of a village, some hide in forgotten ruins in a forest or a desert, and a few wait deep
+  underground, in the dark of the caves.
+
+  Every idol has a name and a place of its own, like "Old Mill" or "Snail's House". Find one, right-click it to learn it, and it joins your list. From then on you can travel
+  to it from any other idol. The more you explore, the more places you can come back to.
+
+  Travel is not free: an idol needs fuel. Its glowing heart shows how much is left, and when it goes dark, the idol needs to be charged again. Whoever charges it pays for
+  everyone who travels from it.
+
+  **Features**
+
+  - **Find idols everywhere**: in villages, in old ruins in the wild, and deep in caves.
+  - **48 different looks**: each idol looks like its land. A mossy cow in the plains, a fox in the savanna, a frog in the swamp, piglins in the Nether, a creeper hidden
+  underground, and more.
+  - **Easy travel**: open the menu, pick a place from the list, and you're there. Your favourite idols are on top, then the nearest ones.
+  - **A glowing heart**: it shows how much fuel the idol has left. Charge it with emeralds, and anyone can use it.
+  - **Your own idols**: craft them, place them, give them a name.
+  - **Totem of Teleportation**: bind it to an idol, and it takes you back there from anywhere.
+  - **Safe**: explosions can't break an idol."""
+authors = []
+owners = ["serhiicherepanov"]
+owner_ids = [963777]
+license = "LGPL-3.0"
+source = "https://github.com/craftorio/horizon-idols-wasm"
+icon = "icons/craftorio_idols.png"
+categories = ["decoration", "game-mechanics", "transportation"]
+tags = ["waystones"]
+screenshots = ["screenshots/craftorio_idols/1.jpg", "screenshots/craftorio_idols/2.png", "screenshots/craftorio_idols/3.png"]
+
+[[versions]]
+version = "0.4.0"
+published = "2026-12-10"
+game = "26.3"
+file = "craftorio_idols-0.4.0.hmod"
+sha256 = "ef51c18429742cfc2d8d8ff93707d4ebb8aa1952ce668886af87da850603c90b"
