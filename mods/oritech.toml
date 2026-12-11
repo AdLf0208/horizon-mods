@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "755a4a617094ef64be26c9c2eae9347d629f4fab3a60b9a1ca924cf9a36fa6a5"
+changelog = """Adds the Deep Drill over placed resource-node blocks: the 11 resource_node_* blocks carried as content, drill as a multiblock machine (26 machine cores, order-matched assembly; 1 output slot; column scan takes the first result). Jar numbers re-derived (OritechConfig/DeepDrillEntity): 20,000 FE prime + 1,024 FE/step, 20 steps to one raw_nickel from a nickel node, node block never consumed; 11 jar deepdrill recipes and the resource_nodes tag carried byte-equal (0 node loot tables in the jar). Node worldgen stays blocked(custom-feature-type-not-registered) and augments stay blocked(no-augment-insertion-surface) — drill works over placed nodes only. Proved in game on the exact bytes: all 11 node blocks give/read back; unassembled drill with 5,000 FE makes nothing; assembled unpowered drill targets the nickel node spending 0 FE; air below -> node none with FE kept; stone-covered node -> nothing; powered drill starves at progress 19 with exactly 544 FE left, +1,024 FE completes exactly 20 steps / 20,480 FE / buffer 0 / oritech:raw_nickel x1 with the node unconsumed; SELFTEST_DRILL inverts the output expectation to FAIL/EXIT:1; ore/refinery/machine legs green same run. Ladder at Horizon 11cd443: 193 unit tests pass (red-first 8 failed), clippy/fmt clean, check + fits green (scoped local pair), carry check 475 files 0 differ, package built twice byte-identical. (Respawn note: prior agent's tree/package verified final on disk; the last red run's root cause was systematic — the drill had produced the correct result while the harness expected RECIPE none after finish, contradicting the port's shared-step semantics — harness expectation fixed with comment, no machine/code change; only tools/e2e.sh changed in the respawn.)"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-11"
 game = "26.3"
