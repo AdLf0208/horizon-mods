@@ -1,0 +1,31 @@
+id = "navis_hotbar_keys"
+kind = "native-mod"
+name = "Navi's Hotbar Keys"
+summary = "See which key picks each hotbar slot, right on the slot: your real bindings, shortened to fit."
+description = """
+See which key picks each hotbar slot, right on the slot. Part of **Navi's Mods**.
+
+- Each hotbar slot shows the key its **Hotbar Slot** binding uses, as the game names it, shortened to fit: `1`, `M4` (mouse button 4), `LSH` (left Shift), `N7` (keypad 7).
+- Short names use the game's own text; longer ones a crisp 3 × 5 pixel font, so every label stays inside its slot.
+- Settings: label every slot or **only changed keys** (the ones not on 1 to 9), the **top-left or top-right** corner (the bottom corners stay free for the item count), and the label size.
+
+Client-side only and works on any server. It reads only your own key bindings and draws on the HUD, and changes nothing about gameplay or input. No network access, no files and no mixins: it uses the portable mod API only, and the launcher compiles it against the Horizon build you play.
+
+Original code and pixel font written for Horizon (MIT). The idea of labelling hotbar slots with their keys is inspired by [KeyOverlay](https://github.com/IseyitThe/KeyOverlay) by IseyitThe; this mod copies no code, textures or text from it or any other mod, and is not affiliated with it.
+"""
+authors = ["Navitank"]
+owners = ["halocore099"]
+owner_ids = [25587727]
+license = "MIT"
+source = "https://github.com/halocore099/navis-mods/tree/main/navis_hotbar_keys"
+icon = "icons/navis_hotbar_keys.png"
+categories = ["utility"]
+tags = ["hotbar", "keybinds", "hud", "qol", "client-side", "navis"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-11"
+game = "26.3"
+file = "navis_hotbar_keys-0.1.0.hmod"
+sha256 = "7d75fef9e144c846bc542b454790663b4494c590d160b4b08a6aed584c335f09"
+changelog = "First release. A native mod on the portable mod API (no mixins, no internals), so the launcher compiles it against the build you play; tested on Nightly 2026-12-06 (11cd443)."
