@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-11"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "f1de694c4308083a3a539233ee77d4ceb0503562fb89ddd0143760f9d56b7fdd"
+changelog = """Carries the moss generator with the derived cap predicate (limit_remover_below OR area + to_add <= 2 * DEFAULT_AURA), closing the generator-cap gap via its cheapest gated generator. Upstream semantics re-derived at tag 41.10 (70b93d3): 20-tick cadence, range-2 cube scanned x-outer/y/z-inner; BOTANIST_PICKAXE_CONVERSIONS (ModRecipes.java:32-45) is plain-to-mossy for cobblestone, stone bricks and both walls, and the generator walks it backwards (mossy to clean); toAdd=5000 through canGenerateRightNow (radius-35 area, allow-on-equal, generator_limit_remover below bypasses), and the chosen block converts either way — conversion sits outside the gate. recentlyConvertedMossStones is written only by the uncarried botanist pickaxe/chisel, so vacuous here. Deviations recorded: first-in-scan-order pick instead of random, id-level matching with default-state writes, limiter as a plain block (its upstream block entity is an empty renderer-only subclass). Proved in game on the exact bytes (phase M, same run as A-L): area tuned to 1995000 via /naturesaura aura 35 (7 blooms + one 55000 drain), mossy_cobblestone converts to cobblestone with area 2000000 (+5000); at cap mossy_stone_bricks still converts to stone_bricks with area unchanged 2000000; with the limiter below it converts and area gains to 2005000 past cap; SELFTEST=generator-cap ends FAIL/EXIT:1, SELFTEST=1 and unmodded control also fail as required. Ladder at Horizon 11cd443: 29 unit tests pass (red-first; cap equality/overshoot/saturation, four conversion pairs, scan order/range), clippy/fmt clean, check + fits green (scoped local pair; remote cannot verify the signed SDK channel), data_shape green, package built twice byte-identical. Evidence trap recorded: a forwarded run pull-back overwrote same-named canonical logs with stale remote copies (looked like a 0.2.5 tree); the remote tree was verified current over ssh and the slice moss-* logs are the cited evidence."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-11"
 game = "26.3"
