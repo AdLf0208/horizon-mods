@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-11"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "0779a433c821c74bb47b06b0f38f4129eb6c86da4b229e288751bcb416f52890"
+changelog = """Adds the Charged Porter (slice 41): target + charge ride the item stack itself (declared component + ITEM_ENERGY handler, slice-9 teleport_to_level write + GlobalPos receiver resolution — gate measured open on all four pieces). Jar numbers re-derived at f799314: 200,000 FE cap, teleport cost (5000 + 10*distance) * 1.5, sneak right-click on a receiver dials it. Proved in game on the exact bytes: fresh porter reads 0/none/-1; sneak-dialed target=minecraft:the_end@[203,101,12]; uncharged dialed and charged target-less controls leave the parsed position unchanged and spend nothing; charged dialed arrival at (203.5,102,12.5) with charge 200,000 -> 192,320 (7,680 = (5000+10*12)*1.5 spent); unknown id refused; SELFTEST_AT=teleport inverts the arrival to FAIL/EXIT:1. Two defects found by re-runs and fixed with red evidence kept: a harness sneak race (ctl interact --sneak clicks before the server shift flag syncs — proven key down/wait/interact/up pattern used) and a glue dim-id delivery bug (`porter-set none` arrives as `minecraft:none`, missing the clear check — both spellings now clear; the same latent shape in slice-9's dial_transmitter is recorded in notes, untouched). Ladder at Horizon 11cd443: 259 unit tests pass (red-first 5 porter tests), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure (from the slice report): environmental17-21 legs were not re-run fresh in this respawn finish (they touch no porter code and stay green under the checker); the slice-31 selftest log was intact throughout, no restore needed."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-11"
 game = "26.3"
