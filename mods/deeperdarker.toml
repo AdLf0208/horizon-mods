@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-11"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "c4fffe96c330cf9da50483471debd4947516f49e12f1ef3406bef3e8fe9e8c74"
+changelog = """Adds the echo wood set around echo_log: echo_wood, stripped variants, echo_planks + shaped variants, leaves, sapling and soil (20 blocks, 13 recipes measured from the jar; schema validated against pin facts before first load — no unvalidated `sounds` field this time, the slice-3 load crash does not recur), with generated art at 0 jar-derived bytes (gen_assets --check green, 284 files). Proved in game on the exact bytes: echo_planks crafts 4 from 1 echo_log (result slot deeperdarker:echo_planks 4, log 1->0), leaves/sapling/soil place and read back, stairs/wood/stripped-wood crafts, axe strips log->stripped; unmodded control refuses deeperdarker:echo_planks; SELFTEST inverts the planks count to FAIL/EXIT:1; portal, gloomslate/sculk recipes, temple placement and chest-loot legs green same run. Ladder at Horizon 11cd443: 13 unit tests pass, clippy/fmt clean, carry/gen/verify checks green, check + fits green, package built twice byte-identical. (Respawn note: the first agent landed the carry, package and all three game legs before dying on a provider limit; the respawn verified every artifact, re-ran only read-only checks and gates, and finished the documentation — no leg was missing or stale.)"""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-11"
 game = "26.3"
