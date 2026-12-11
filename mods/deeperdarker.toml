@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.9"
+published = "2026-12-11"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "f50bc30bf2ab8ede2bae1900ff885a13b96273dfbd20cfad477e22130c5d7384"
+changelog = """Adds the glowing vegetation set (6 blocks plus bloom_berries): glowing_flowers, glowing_grass, glowing_roots, glowing_roots_plant, glowing_vines, glowing_vines_plant. Jar inventory re-derived before playing: dedicated Bush/GrowingPlantHead/GrowingPlantBody classes measured by javap signature listing; zero jar recipes (all subtrees walked); 5 loot tables transformed, glowing_vines has none in the jar. Behaviour verdicts: light emission blocked(no-measured-light-level); worldgen roles ride the standing blocked(dimension-otherside-code-job); sculk_jaw stays blocked(no-sculk-jaw-block-entity). Tags: hoe/axe/flowers/climbable per jar; inside_step/sword_efficient recorded-not-carried. Jar-derived asset bytes zero (721 generated files, reproducible check green). Proved in game on the exact bytes: all six forms place and read back parsed (glowing_flowers[facing=north,flower_amount=1], glowing_vines[age=0,berries=false]); berry pick with berries=true delivers minecraft:glow_berries 0 to 1 (deviation recorded); growth differential — air below gives no growth at random_tick_speed 0, grown glowing_vines[age=1,berries=true] plus plant body at 1000; slices 1-9 legs green in the same run (55 loot stacks); control refuses glowing_vines as unknown; SELFTEST ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 19 unit tests pass (red-first 12 errors), clippy/fmt clean, check + fits green, package built twice byte-identical. Respawn note: predecessor carry and harness fixes (bare-id probe bug, explicit berries=true pick setup) were adopted after timestamp audit; this session re-ran only checks and gates, no cargo/launcher/e2e step."""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-11"
 game = "26.3"
