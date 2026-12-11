@@ -3,6 +3,8 @@ kind = "native-mod"
 name = "KeybindsPurger"
 summary = "A Horizon port of keybindspurger."
 description = """
+Some servers may not allow input tweaks; check a server's rules before using it in multiplayer.
+
 A port of [keybindspurger](https://github.com/ZedDevStuff/KeybindsPurger) by ZedDevStuff.
 
 Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and persisted the purge rules and selected category to config/keybindspurger/state.toml via ConfigFiles, restoring them on relaunch. Proved the post-relaunch purged state, exempt-category differential, and inverted SELFTEST leg in game.
