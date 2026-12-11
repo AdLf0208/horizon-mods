@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-11"
+game = "26.3"
+file = "smithingtemplateviewer.hmod"
+sha256 = "55f775e7cf3440c14bc7545dcf057cebab14c49f90f90879eaa67acd815b1fbe"
+changelog = """Adds item-preview icons inside the panel (the strip skipped for space in 0.1.4). Gate measured first: DrawContext::item + item_model at this pin draw a 16 px item in a slot, scissored by the existing clip discipline. Layout rule stated before coding: 16 px icon cells bottom-anchored at area_bottom-16 on a 20 px pitch in template/base/material/result order, rows fitting above the strip (paragraph pitch compacted 12 -> 10 px so two rows still fit at 240 GUI px); base/material/result are `#minecraft:` tags, not items, so their cells stay empty this slice (representative-member resolution is the next slice). Proved in game on the exact bytes: select 1 parsed strip shows the bolt template icon present (STRIP_TEMPLATE=1476 non-fill pixels, other cells 0), both outside bands stay 0, screenshot opened agrees (copper bolt icon bottom-left inside the panel, rows 1/18 + 2/18 above); viewer behaviour unchanged (recipes=18, decal=unknown sub-gap unchanged); SELFTEST asserting the strip empty ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 21 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green, package built twice byte-identical, VALIDATION.md updated."""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-11"
 game = "26.3"
