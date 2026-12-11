@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "3135c230a9b9662a5a1d058c1b78e5f1bcf13cbd73a82bce69f79cec18f39006"
+changelog = """Slice 22 adds varargs (`...`) to the Lua subset: a transient per-call pack held on the machine's vararg stack for exactly that call (never stored in a frame, encoded, or snapshotted; suspension abandons the pass whole and replay re-derives it identically). `...` expands whole only in the last explist position (return/local/assignment/call args and a trailing table field), truncates to first-or-nil elsewhere, and re-expands when forwarded (`return ...`, `f(...)`, `print(...)`); zero varargs expand to nothing and pad nil. Outside a vararg function it is a parse error (`cannot use '...' outside a vararg function`, tracked by innermost-function parser context, with a runtime refusal backing it); a parameter after `...` is refused. `g(a, ...)` binds named params first, as Lua requires. Proved in game on the exact bytes: `local a, b = f(1, 2)` prints exactly 1<TAB>2, forwarding prints 1<TAB>2, truncation 1, non-last 1<TAB>3, zero pads nil<TAB>nil, `g(a, ...)` prints 9<TAB>1<TAB>2; SELFTEST=varargs ends FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB/AC/AD green in the same run. Ladder at Horizon 11cd443: 231 unit tests pass (red-first 8 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-11"
 game = "26.3"
