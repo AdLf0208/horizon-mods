@@ -1,0 +1,49 @@
+id = "galaxy_physics"
+kind = "native-mod"
+name = "Galaxy Physics"
+summary = "Ragdoll physics for players: a dying player falls as a ragdoll that keeps simulating, and can be grabbed and dragged with the right mouse button."
+description = """Galaxy Physics gives Horizon the ragdoll physics it never had: when a player dies, the body does not simply vanish - it drops as a ragdoll, keeps simulating against the world and can be grabbed and dragged with the right mouse button.
+
+**What it does**
+
+- A dying player leaves a ragdoll. The body, the armour it wore and the items in both hands come with it.
+- The server owns the simulation and broadcasts snapshots, so every player in the world sees the same body move.
+- Ragdolls collide with the world - blocks, and water and lava, which have their own density and drag - and come to rest instead of sinking through the floor.
+- A ragdoll can be grabbed and dragged with the right mouse button (bare hand only; holding something in the main hand disables it). The server can switch the interaction off.
+- Ragdolls stay until they are removed; nothing cleans them up on its own.
+
+**How to use it**
+
+This is a native (Rust) mod. Horizon compiles it on your machine against the exact SDK build the mod pins, so you have to allow native code (Horizon asks once; the choice lives in Settings > Storage). Install it on the server and on the clients: the server simulates, the clients draw.
+
+| Command | What it does | Who |
+| --- | --- | --- |
+| `/galaxyproline ragdoll` | Spawns your own ragdoll. | anyone |
+| `/galaxyproline ragdoll info [id]` | Prints what a ragdoll is wearing and holding. | anyone |
+| `/galaxyproline ragdoll list` | Lists the ids of every ragdoll in the world. | anyone |
+| `/galaxyproline ragdoll delete [id]` | Removes a ragdoll (the nearest one when no id is given). | anyone |
+| `/galaxyproline ragdoll grab` | Grabs the ragdoll in front of you (the same as holding the right mouse button). | anyone |
+| `/galaxyproline ragdoll release` | Lets go of the ragdoll you are holding. | anyone |
+| `/galaxyproline ragdoll clear` | Removes every ragdoll in the world. | operator (level 2) |
+| `/galaxyproline ragdoll policy` | Shows whether the drag interaction is allowed. | operator (level 2) |
+| `/galaxyproline ragdoll policy allow` / `deny` | Allows or denies the drag interaction. It is allowed by default, and the setting is permanent. | operator (level 2) |
+
+**Multiplayer warning:** this mod is a visual effect, but the right-click drag is an input interaction and it is allowed by default. Some servers do not allow client-side visual or input mods. Check the server's rules before you use it on a server you do not own, and if the server does not allow it, switch the interaction off with `/galaxyproline ragdoll policy deny`.
+
+**Origin and licence:** this is the first public release of GalaxyProLine's player ragdoll physics. The physics was first written in Java for Fabric, but that work was never completed and never published, so there is no earlier public version to point to. The Horizon version is a fresh Rust implementation written from scratch - new code only, with no source code, textures, models, sounds, icons or language text taken from the earlier work - and it is published under Apache-2.0."""
+authors = ["GalaxyProLine"]
+owners = ["zrwlUP"]
+owner_ids = [200011150]
+license = "Apache-2.0"
+source = "https://github.com/zrwlUP/Galaxy_Pro_Line-Horizon_PlayerDoll_Physics"
+icon = "icons/galaxy_physics.png"
+categories = ["game-mechanics", "utility"]
+tags = ["ragdoll", "physics", "player", "death", "native", "visual"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-03"
+game = "26.3"
+file = "GalaxyProLine-HorizonPlayerDollPhysics.V0.1.hmod"
+sha256 = "2a8312ffc060911376d074d1f9312aa9de73e9d1a587d6e66c62979fec1707b0"
+changelog = "First release: player ragdoll physics for Horizon, written from scratch in Rust. Server-authoritative simulation with client-side rendering, ragdolls that keep their armour and held items, collision with the world and with fluids, and a right-click grab-and-drag interaction that the server can switch off."
