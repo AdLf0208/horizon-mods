@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.10"
+published = "2026-12-11"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "694f2a28d8bdb51c4da99ecc4abb968dffb4e3269ac19ec170c2577a33c19520"
+changelog = """Adds the Farmer family ({steam,electric}_farmer) — the port's first multiblock family. Jar inventory (tag 1.16.5-1.21.1): steam base cost 32 EU-equivalent, 2 shapes, bronze plated bricks + bronze pipe casing, 1280 mB steam per harvest cycle (1 op/40 ticks); electric 64, 4 shapes, steel casings, 320 EU per harvest cycle (unlimited harvest, 1/5 ticks); shape layers i+4 of 3x3 with a dirt disc (52/128/212/340 tiles). Implemented as pure runtime shape generation/matching (MI rotation) plus a FarmerPorts tick: formed gate -> pay EU/steam only on a forming tick -> process -> harvest with per-block loot rolls -> replant block-items. Deviations recorded (controller-as-hatch-surface + EI-namespace casings, smallest shape only with no GUI selection, tilling/hydrating/fertilizing and tree/growing-plant harvestables not ported). Proved in game on the exact bytes: electric farmer formed yes, harvested 2 sugar cane for exactly 320 EU (FE 3200 -> 0) then planted a sapling on a second cycle; steam mis-shaped control spent/banked/harvested nothing over 45 ticks, then formed and harvested for exactly 1280 mB steam -> 0; SELFTEST=farmer ends FAIL/EXIT:1; waste/composter/brewery/extractor/honey/distilled legs green in the same run. Ladder at Horizon 11cd443: 137 unit tests pass (red-first 87 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-11"
 game = "26.3"
