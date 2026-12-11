@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-11"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "4fd7444b26b0d63a5404f73006910874423e9b9d54c04d6c6f5ef56f206cdb7a"
+changelog = """Slice 15 registers the jar's 16 plain <mat>_rod items (fuel/control rods excluded and unit-asserted absent from every carried row) plus the 6 remaining pass tiny dusts, and carries the 16 rod macerator rows (eu 2, one rod -> 4 tiny dust certain; 100t bronze/cadmium/copper/gold/tin, 200t aluminum/invar/iron/steel/uranium, 400t stainless_steel/titanium, 800t he/le mox+uranium) — macerator table 191 -> 207 rows (117 remain of 324), 16 of the jar's 54 tiny dusts now registered, no row outputs an unregistered item. Proved in game on the exact bytes: all 16 rods + 6 new tiny dusts give-accepted; aluminum_rod at 10,000 FE, 60 ticks -> readout 6000/32000 FE, exactly 4 aluminum_tiny_dust, rod consumed; SELFTEST=material inverts to FAIL/EXIT:1; slices 1-14 regressions green. Ladder at Horizon 11cd443: 90 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-11"
 game = "26.3"
