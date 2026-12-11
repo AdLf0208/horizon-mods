@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-11"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "7863285344299545e68063b1e1f82f822f57aea604beda1db40556204315b87f"
+changelog = """Adds Fluid Module Mk2 (slice 26). Derivation corrected the brief premise: upstream Mk2 extends Mk1 with IRangedModule (range 12/24) and ITargetedModule with NO max-targets override, so the default is ONE target; it compiles through the same CompiledFluidModule and acts on the one getTarget() at the Mk1 doTransfer offer. There is no split/share rule and no multi-target iteration, so the brief's seeded tank draining into both cauldrons at level 3 each (which would also need 2000 mB) is not upstream behaviour and was not coded; the faithful proof replaces it. Selection sneak-click replaces the one stored target (MODULE_TARGET_LIST + FLUID_SETTINGS save keys); compile validity is same world and distSqr at most range squared. Recipes: shapeless Mk1 + prismarine shard gives 1, and 4x Mk1 + shard gives 4. Pin reuse all present (slice-24 saved tank and checked-view transfers generalised to target-pos + clicked face, slice-5 single-Target sneak-select with slice-25 fluid-capability branch); recorded deviation: selection requires a FLUIDS capability through the clicked face, narrower than upstream's non-empty test. Proved in game on the exact bytes: seeded 1000 mB drains into the sneak-selected cauldron only (water_cauldron[level=3], unselected stays cauldron); re-seeded and re-targeted, the second cauldron drains identically; a 13-block target is inert at range 12 and drains after one Range Up augment; target-less and module-less rigs keep 1000/1000 in both windows; pull fills exactly 1000 from two 500 mB sources through two Mk2 modules; both recipes craft; SELFTEST=fluid_module_2 ends FAIL/EXIT:1 (build-slot wrapper then exited 2 on its own line-791 after releasing, scenario verdict intact — recorded); phases A-AG green in the full run. Ladder at Horizon 11cd443: 144 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-11"
 game = "26.3"
