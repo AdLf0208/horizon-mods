@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-11"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "6bf585b81208bf5523ed5afb952585f688aaea76d514440a209f7c9287143e36"
+changelog = """Slice 16 adds branch wall torches: per upstream SmallTunnel.generateTorches, per local z 0..=7 a support station is skipped before any draw, otherwise one nextFloat against torchSpawnRate 0.02 places a wall torch facing EAST at [1,2,z] (<0.01) or WEST at [3,2,z] (<0.02), each only where the cell is air and the wall behind is not. Implemented as a pure branch-only cell rule (support stations excluded, no draw spent; salted precomputed stream like supports/minecarts) emitted last in write_branch behind the wall-non-air + cell-air gate, with readout `torches N`. One upstream defect fixed, not reproduced: the hard-coded world EAST/WEST facings are wrong for east/west-running branches (torches would point along the passage) — facing is derived toward the centre line from the piece frame. Proved in game on the exact bytes: legs A-Q PASS, readout torches 3 over the placed chunks, `ctl block` reads minecraft:wall_torch[facing=west] at 909 -33 971 inside the branch box with facing asserted toward the centre; SELFTEST=13 (impossible count) and CONTROL=1 both FAIL/EXIT:1; minecart/payload, surface-tunnel, side-room and prior legs green same run. Ladder at Horizon 11cd443: 64 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-11"
 game = "26.3"
