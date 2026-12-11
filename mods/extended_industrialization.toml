@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.16"
+published = "2026-12-12"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "412291bcebc33a06204b43f1e1d812a33c9fb4c5f5bba6cbb66e6424ca4cd474"
+changelog = """Large configurable chest (slice 17): the jar has no per-face routed chest; upstream is one pool of 54 standard IO slots open both ways on every face (registerItemApi ignores direction), per-slot pipe toggles and adjCap saved per slot, one output face with auto-extract toggle (EIMachines.java:394-397, LargeConfigurableChestMachineBlockEntity.java:32-70, tag 1.16.5-1.21.1). An unconfigured chest stores normally. Gate per part at 11cd443: 54-slot all-faces container, per-slot insert refusal via can_place_item, tick auto-extract push via the ITEMS capability, saved config NBT and info readout are expressible and shipped; per-face modes blocked (no per-face container admission hook), capability extract gate blocked (no can-take/extract admission hook), lock-by-item blocked (no item-id resolution in can_place_item), recorded as deviation 40. Proved in game on the exact bytes: fresh chest filled 0/54 output north extract no; insert 5 cobblestone through the west face into slot 0; extract-off control east neighbour stayed filled 0/54 over 20 ticks; closed slot 0 refused the capability insert into slot 1; all-54-closed chest inserted 0 filled 0/54; after setting output east on, the tick emptied the source into the target slot 0; extracted 5 through the west face; both chests break into their own item; unmodded control Unknown block type; default PASS EXIT:0 with tesla, chainer, beacon, array, farmer, batch, waste, composter, brewery, extractor, honey and distilled legs green in the same run; SELFTEST=chest FAIL EXIT:1. Ladder at pin 11cd443: 190 unit tests pass (was 181, red-first 63 compile errors), clippy and fmt clean, generators --check clean, check and fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-11"
 game = "26.3"
