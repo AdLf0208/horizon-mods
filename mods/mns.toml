@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-11"
+game = "26.3"
+file = "mns.hmod"
+sha256 = "e413bfe4a80dd8587093373776314706454a9442ff270a900fc9df9b116061a3"
+changelog = """Slice 6 (remaining-structure placement sweep) proves three more carried structures in game and fixes a real carry defect (0.1.2 -> 0.1.3). Defect: mega_fortress refused /place at 13 probed chunks (0 blocks) — the jar jigsaw depth 128 decodes Unsupported at this pin (depth bound 0..=20); patch 4 in apply_patches.py caps depth at 20 (betterfortresses precedent), TDD red (DEPTH CHECK:FAIL size=128) -> green. Picks measured before playing: `pillars_armored` is a processor list whose only pools live inside mega_fortress, so leg M proves mega_fortress with pillars_armored; the third leg is the measured equivalent copper_tower (single template, deterministic count). Proved on the exact bytes, anchor-aware with before=0: warped_house warped_planks 0 -> 78 exact (threshold >=39) with signature readback; copper_tower mud_bricks 0 -> 111 exact (>=55) with readback; mega_fortress red_nether_bricks 0 -> 4,885 with all 853 red triggers consumed (after = 0), derived-square spawner naming skeleton, grid spawners 11/11 inside the derived union; unmodded control refuses all three ids; SELFTEST=structure inverts the newest placement to FAIL/EXIT:1; slices 1-5 legs (incl. pillar column + trial/vault readbacks) green same run. Placed-in-game coverage now 9 of 52 structures. Ladder at Horizon 11cd443: unit/clippy/fmt clean, CHAIN/SPAWNER/TRIAL/DEPTH checks PASS, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-11"
 game = "26.3"
