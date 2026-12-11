@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-11"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "a81b8eb42979e3c4a7c3dd9d29416b0607763187057055c9185d540f8851707e"
+changelog = """Adds the sculk-stone variants and remaining sculk ores (19 blocks): sculk_stone slab/stairs/wall, cobbled/polished variants, sculk_stone_brick slab/stairs/wall, cut_sculk_stone slab/stairs, sculk_stone_tile_wall, and sculk_stone coal/emerald/lapis/redstone ores. Declared coverage now 126 of 149. Per-recipe verdicts: 15 shaped carried, 28 stonecutting carried (pin registers minecraft:stonecutting; prepared plain-string shape is the anchor), 4 smelting and 4 blasting carried, 26 Mekanism compat recipes (crushing x15, enriching x11) recorded-not-carried with zero pin-crate hits for both types. Loot: 4 ore tables transformed (silk/raw alternatives), 15 variants simplified self-drop (slab half-condition deviation recorded). Every declaration pin-schema-validated pre-load; jar-derived asset bytes zero (661 generated files, reproducible check green). Proved in game on the exact bytes: bricks 6 to 0 craft sculk_stone_brick_stairs 4 (stairs 0 to 4); furnace turns 1 sculk_stone_coal_ore into exactly 1 coal with ore consumed; placed readback sculk_stone_brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false] at 104 200 103; slices 1-7 legs (temple gleam 0 to 8, 44 loot stacks) green in the same run; control refuses sculk_stone_brick_stairs as unknown; SELFTEST ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 17 unit tests pass (red-first 11 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-11"
 game = "26.3"
