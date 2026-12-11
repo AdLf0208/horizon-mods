@@ -32,9 +32,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "4dac6435d7df38d859ee9f8ed77a22d85a53ca23003d2e0d212b036803334f91"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical tree and packed, no glue fix forced — the launcher compiled the unchanged lib.rs against 11cd443 cleanly). First in-game run at this pin, closing notes gap #1: on a launcher-built game the unmodded control refuses ironjetpacks:jetpack; with a charged tank and engine on the player rises 12.7719 blocks (vy 0.24019) while no-jetpack, engine-off, key-released and empty-tank controls all rise only the 1.17676 baseline; the item tank drains on the stack (800000 -> 795080 horizon_energy, matching the /ironjetpacks fuel query) and holds while released (793880). SELFTEST=1 inverts the rise assertion to FAIL/EXIT:1. Gaps 2-7 stay recorded open and unclaimed (no HUD/item bar — charge visible only through /ironjetpacks fuel; hover/throttle keybinds unwired; one iron tier, no jetpack_id tiers; vertical flight only; recipes flattened to the iron chain; guest flight untested). Ladder at Horizon 11cd443: 29 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. (A first attempt's stale-root .hmod artefact on the remote was caught, discarded, recorded, and re-run corrected.)"""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "ironjetpacks.hmod"
 sha256 = "81da8179a2848489b97bafd2ced8a29a271fcff4f2675f9551423e8b93163b0f"
-changelog = "First release"
+changelog = """First release"""
