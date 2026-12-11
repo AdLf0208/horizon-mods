@@ -1,0 +1,31 @@
+id = "musica"
+kind = "mod"
+name = "Show the Lyrics Horizon"
+summary = "Play your own songs in Minecraft with synced lyrics floating to the beat."
+description = """
+Show the Lyrics Horizon convierte Minecraft en tu reproductor de música. Pon tus canciones en el paquete de recursos Mi Música y el mod las reproduce mientras juegas, con la letra sincronizada en pantalla y en el mundo.
+
+• Letras sincronizadas al ritmo de cada canción
+• Listas propias: créalas en la pestaña Listas, añade canciones con + y ordénalas
+• Ajuste fino del retraso de la letra
+• Modo foto para capturar el momento
+
+Controles:
+J abre el menú · M reproduce o detiene · N siguiente · B anterior · K muestra u oculta la letra · coma y punto ajustan la letra · Y cambia de lista · O saca una foto
+
+Requiere el paquete de recursos Mi Música (MiMusica-1.13.0.zip), que trae las herramientas para añadir tus canciones y buscar sus letras."""
+authors = ["redere1234"]
+owners = ["redere1234"]
+owner_ids = [50257986]
+license = "MIT"
+source = "https://github.com/redere1234/show-the-lyrics-horizon"
+icon = "icons/musica.png"
+categories = ["social", "utility", "adventure"]
+
+[[versions]]
+version = "1.14.4"
+published = "2026-12-11"
+game = "26.3"
+file = "musica-1.14.4.hmod"
+sha256 = "e78f4454c5d993d79f2536a1ef7669fbe4bd7da4db46b40a1a5b978af709d14f"
+changelog = "Actualizado a la última versión de Horizon (Nightly 2026-12-06, build 11cd443). Sin cambios de funciones respecto a 1.14.3."
