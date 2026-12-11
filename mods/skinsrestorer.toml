@@ -11,7 +11,7 @@ SkinsRestorer lets players on a Horizon server change their skin. A stored skin 
 
 The lookup runs in the background on the server tick, so the server never waits on Mojang. Skins are stored in `config/skinsrestorer/skins.json`.
 
-This is a server-side native mod for the Horizon mod API. It is made for Nightly `8f83e5c` (2026-11-21), the first signed build with the `player_login_profile` hook and the `profiles` service from horizon-rust/horizon#18587. It is based on SkinsRestorer and licensed under GPL-3.0.
+This is a server-side native mod for the Horizon mod API. It is made for Nightly `11cd443` (2026-12-06), the first signed build with the `player_login_profile` hook and the `profiles` service from horizon-rust/horizon#18587. It is based on SkinsRestorer and licensed under GPL-3.0.
 """
 authors = ["cakePhone"]
 owners = ["cakePhone"]
@@ -21,6 +21,7 @@ source = "https://github.com/cakePhone/SkinsRestorerHorizon"
 icon = "icons/skinsrestorer.png"
 categories = ["utility", "social"]
 tags = ["skin", "skins", "cosmetic", "appearance", "profile", "textures"]
+key = "RWRHsQhWQuIBjLbOrvIQU5q/h0C4Hr/l/iqILCorlZEut4IZZqyoP41g"
 
 [[versions]]
 version = "1.0.1"
@@ -28,4 +29,22 @@ published = "2026-11-21"
 game = "26.3"
 file = "skinsrestorer-1.0.1.hmod"
 sha256 = "88b5e18161d9b98a1c31be8f3425624c16e612dd31aa22ba3dfc7f1d9b7946cc"
+signature = """
+untrusted comment: SkinsRestorer 1.0.1, signed with the project key for the registry
+RURHsQhWQuIBjDhDoGROPvMf8CIKKgf9/a0vFrk7LTAd2oSUtq3949mSQa6xjzlO90vGl2scXIElDUaCh88kxcMMbzbDYusGgQY=
+trusted comment: timestamp:1796987651	file:skinsrestorer-1.0.1.hmod	hashed
+uH/YE6EEWbOh1N6w3WYEfjmy/QkjgQK4RMSnUwoIdzynf9AO2h5m+Bq2el8Rtsx6UtOuZ2U23WuNGCEH3tdrCQ=="""
 changelog = "Built against Nightly 8f83e5c, the first signed SDK with the player_login_profile hook and the profiles service. Adds the cross-build uses table generated from that build's surface. Same /skin commands and login-time skin replacement."
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-09"
+game = "26.3"
+file = "skinsrestorer-1.0.2.hmod"
+sha256 = "be0ed73c5bb27607bc027637845bfe1b7c4f689412d675eed307b18156539c1a"
+signature = """
+untrusted comment: signature from minisign secret key
+RURHsQhWQuIBjAgj5Har+TKUsZyHjySiX7NEmVps1Ss/pqGaToBuudSeWoHZNGMSjhXkgozHp8cBA4gmU3Xil9szdrThmUqY5A0=
+trusted comment: timestamp:1796817644	file:skinsrestorer-1.0.2.hmod	hashed
+bjQoOvG6IK3ov+a5pBhxx6kkVSnT/YdkDms6JQ2fzltcJvMM1TX/3V+ojFUzcuaVBIgoBg8hFOaZkLxSgPTyBQ=="""
+changelog = "Rebuilt against Nightly 11cd443 (2026-12-06). No code changes: same /skin commands and login-time skin replacement. The package now carries the repository NOTICE and is signed with the project's minisign key."
