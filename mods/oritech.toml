@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "cc892fe4157b5ef0659493593cc8fed41270577229c5719d74d3c3561c7fc3f3"
+changelog = """Adds the target designator item, removing slice 16's /oritech target deviation. Gate open on all four pieces at Horizon 11cd443: Hooks::component_types registration, Component value/persistence via ItemStack get/set and ItemResource::with_component, hand write-back via ItemPlace::PlayerHand::edit, and item-scoped ItemPart::use_on clicks (right_click_block passes designator clicks through) — no blocked rows, and no bio/fuel generator fallback exists in the port. Upstream semantics re-derived (tree 4069b6d plus jar): oritech:target_designator stacks to 1 (slice 16's laser_target_designator name was wrong — corrected); stored BlockPos component oritech:target_position (persistent codec upstream; three-int list here); arm click applies, any other non-air block stores (overwrite), air stores nothing, power-pole clears, hunter cycles. One brief-versus-artefact divergence followed the artefact and is recorded as deviation 1: arm-click-without-stored-pos stores the arm's position (upstream fallthrough), contrary to the brief paraphrase. Proved in game on the exact bytes: air click leaves components none; east-face drill click stores {"oritech:target_position":[36,100,18]} parsed off the stack; arm click reads back target [36, 100, 18]; generator-fed transfer completes (one raw_nickel for exactly 20,480 FE, frozen accounting) with zero /oritech target anywhere in the leg; SELFTEST_DESIGNATOR ends FAIL/EXIT:1 and SELFTEST_LASER FAIL/EXIT:1; drill/ore/refinery legs green in the same full run. Failed attempts kept and root-caused (south-face occlusion by ring core, a real client-prediction bug mirroring upstream SUCCESS, an atomic_assemble race harness fix, one ore-placement flake rerun green). Ladder: 210 unit tests pass (red-first 5 todo failures), clippy/fmt clean, check + fits green, carry check 486 files 0 differ, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-11"
 game = "26.3"
