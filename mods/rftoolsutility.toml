@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-11"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "d6c3a0c5cc249b4897996b72f7153dee3c55aad7d571c2d559edbab77591f919"
+changelog = """Adds peaceful_module, completing the BuffE family (slices 36-40): while carried, hostile spawns inside the marked area are refused via the pin's mob_spawn_placement_check SpawnCheck::Fail write-back (gate measured first: the caller maps Fail to a refused spawn, spawner drops on false; classification is the port's 40-kind runtime list since the hook carries only a kind string — recorded blocked(enemy-kind-classification) for modded kinds). Upstream defect fixed, not adopted (proved from jar source at f799314): PeacefulEModule.getRfPerTick() returns REGENERATION_RFPERTICK (0.0015) instead of its declared PEACEFUL_RFPERTICK (0.001) — the port charges the declared 0.001, so seven-slot rf=140 (the defective rate would read 146) and alone rf=12. Proved in game on the exact bytes: inside zombie spawner parsed 0 zombies in 1200 ticks while a cow spawner inside still spawns 1 and the same zombie spawner outside spawns 2; buffer fell 10220 FE = 73x140 over 65 ticks; unknown id refused; SELFTEST_AT=environmental21 inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 252 unit tests pass (red-first, incl. the 0.0015-vs-0.001 cost pin), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-11"
 game = "26.3"
