@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-11"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "40549eafd7ba38ca18d9b0ddba5e0994ce1132b4c895b30176c0b83b7cdd2202"
+changelog = """Adds the Fermenting Barrel after re-gating the fluid surface at Horizon 11cd443: the successor fluid handler now takes mod fluids as well as vanilla (pin test moves a mod fluid end to end), so the barrel is implemented rather than blocked. Jar numbers re-derived: refined canola recipe 80 mB canola_oil -> 80 mB refined_canola_oil in 100 ticks, two 2000 mB tanks, no slots and no FE. Proved in game on the exact bytes: seeded input reads 80 mB canola_oil, after 100 ticks the parsed info line reads output actuallyadditions:refined_canola_oil x80mB with input spent; unseeded and wrong-fluid (water) differentials stay empty with the water unspent; SELFTEST=ferment ends FAIL/EXIT:1; coffee machine (incl. its redstone start gate), press, empowerer and all prior legs green in the same run. The fallback gate also measured open in principle: living_add_effect / ActiveEffect / AddEffect handles exist for the coffee_ingredient family (next slice). Ladder at Horizon 11cd443: 115 unit tests pass (red-first), clippy/fmt clean, recipe-key check green (37 craftable, 0 blocked), check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-11"
 game = "26.3"
