@@ -30,9 +30,49 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "e3ff16e399a9604c552a24f082d6370c312f1695c31ce1beb0fb37eac1d501dc"
+changelog = """Models Convert All Biomes plus All Biomes Chance (defaults false / 0.15). Gate measured present: LevelRef::brightness reads stored Block and Sky light at the mob_spawned position, raw brightness (darken 0) is max(block, sky), and the roll draws via LevelRef::with_random on the level stream (same discipline as the shard roll). Config rides the Give Bows path (register_configs/config_loading plus mtime re-read), read before the roll in mob_spawned. Jar semantics (WSTConfig.java:19-20, WSTEvents.java:27): convert on NETHER or (allBiomes and raw brightness strictly below 9 and roll strictly below chance); the dimension check is skipped when the key is on (End included), the Nether branch short-circuits all reads, and either light layer at 9 or above blocks conversion. Config parse keeps the 0.15 default on invalid values and clamps finite values. Proved in game on the exact bytes: enclosed dark box converts at chance 1.0 (OVERWORLD_DARK_CONVERTED with parsed bow equipment), stays at 0.0 (OVERWORLD_DARK_KEPT), stays with the key off, and stays bright at noon raw 15; SELFTEST inversion fires FAIL/EXIT:1; default, spawn-stage probe, alias, configkeys, deleteswords and control legs green in the same harness. Ladder at Horizon 11cd443: 19 unit tests pass (red-first 40 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "bc11e30c1bdf51e760e50b95a35460b151419af88ab8eb358bb9672ea3168ed5"
+changelog = """Models the Delete Swords config key (default true, WSTConfig.java:21 — "If stone swords and other trash are removed from wither skeleton drop tables"). Jar derivation corrected the brief's first guess: the consumer is on DEATH, not conversion (WSTEvents delSwords on LivingDropsEvent removes STONE_SWORD/BOW only when the key is on and the mob is an AbstractSkeleton; conversion equipment is the separate Give Bows branch), so the port gates the retain in loot_drops through the same config/wstweaks.toml path as Give Bows (pre-launch value in force before drops roll; invalid keeps default true). Convert All Biomes stays unmodelled, stated separately with reason (needs brightness < 9 + chance roll; conversion_target has no such inputs — a parse-only key would be dead data; it is the next slice's gate). Proved in game on the exact bytes: delete_swords=false -> converted wither skeleton drops its fresh forced bow (bow stacks 1, durability_left=384; zombie differential drops its bow too), flipped true mid-session -> 0 bow stacks (fragment + 2 bones remain); DELETE_SELFTEST inverts to FAIL/EXIT:1; recut, spawn-stage probe, alias and configkeys legs green same run. Ladder at Horizon 11cd443: 16 unit tests pass (red-first 15 errors), clippy/fmt clean, check + fits green, verify-sdk-package 1/1, package built twice byte-identical with no packed Cargo.lock."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "56b0800f3f9c58824f558af4281fc73018aae7cca453966487716de471c791bf"
+changelog = """Models the three blade stat config keys (Durability, Attack Damage, Attack Speed) for all three blade ids through the typed modify_default_components surface (collect/data-load hook whose event carries item + components map): Durability -> max_damage, Attack Damage/Speed -> attribute_modifiers amounts. Upstream defaults/ranges re-read from WSTConfig (4096 within 1..=65536; 11 within 1..=4096; -2 within -4096..=4096; all Requires Restart); absent/invalid/out-of-range/non-finite values keep that key's default (pure BladeStats rules, unit-proven). Values arrive via DataLoadContext::setting captured at the load boundary (game-dir horizon-mods data dir, written before launch) — the Server config_loading moment is after the startup publish, so config/wstweaks.toml cannot drive this hook; recorded honestly in notes. Delete Swords and Convert All Biomes stay unmodelled (behaviour gates, not default components). Proved in game on the exact bytes: with durability configured to 50, parsed max_damage=50 (durability_left=50) on immolation_blade, blaze_blade and lava_blade vs default-config 4096 on all three (wooden-sword control 59); attack damage/speed readback is the recorded measured limit (SelectedItem carries no attribute_modifiers — stacks save as difference from defaults — so those two keys are unit-proven and written by the same hook call, not claimed in-game); CONFIG_SELFTEST inverts to FAIL/EXIT:1, CONTROL refuses blaze_blade as unknown; recut + spawn-stage probe + alias legs green same run. Ladder at Horizon 11cd443: 14 unit tests pass (genuine RED regenerated — the inherited red log was only a --locked lock error), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "b20fba2bf6cebdbc5d3e4cabd94d20a1e87d1fbd0b213b1600dbdf660b26e1b2"
+changelog = """Adds the blade alias ids (notes "Still open" row closed): upstream declares blaze_blade/lava_blade as true aliases of the immolation blade (same item/components/tags/model/lang; recipes output the canonical id only). Gate measured first: a one-entry-two-ids alias is absent at this pin (`ItemFile` is deny-unknown-fields with no alias field, no addAlias/register_alias in the content crates), but distinct-id declaration (one Item per data path) and multi-key ItemPart attachment (per-key item_part, impl attaches by resolved id) are both expressible — so both ids are declared as distinct items with byte-identical declarations/components/models/lang, the Blade Part attaches to all three keys, and blade_in_hand accepts any blade key. Recorded delta: stacks keep the asked id and do not merge across the three ids (upstream aliases share one stack identity). Proved in game on the exact bytes: inventory reads fragment=1 blade=1 blaze_blade=1 lava_blade=1; blaze_blade attacking a NoAI iron golem ignites it (health 100.0 -> 96.0 -> 92.0); ALIAS_SELFTEST inverts the fire assertion to FAIL/EXIT:1; CONTROL refuses wstweaks:blaze_blade as an unknown item; recut conversion + spawn-stage probe legs green same run. Ladder at Horizon 11cd443: 10 unit tests pass (red-first census E0425), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "9e5cc1c7efe2766821b0faee94057ae56e3bdee8d30eb29420a91d199aeaa577"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical before/after and inside the package, sha256 47027d76… — no additive-API glue fix was forced). The e2e harness migrated off the LEGACY_HARNESS refusal onto a launcher-built game at this pin (GAME from the launcher export, config located after launch, CONTROL_GAME leg replacing the retired embedded legs; scenario and assertions verbatim). First in-game run at the current pin, all four legs proven on the exact bytes: default PASS (Nether/stray skeletons convert with a fresh bow, Overworld kept, fragment chance 1 drops on all 3 mobs and chance 0 on none, Give Bows=false leaves the stone sword, blade fire differential 100 -> 96.38 -> 92.38 vs wooden sword flat, blade kill drops a skeleton skull), SELFTEST=1 FAIL/EXIT:1, CONTROL=1 PASS (package-free game leaves skeletons unconverted), CONTROL SELFTEST FAIL/EXIT:1. Deviation re-recorded with fresh evidence: conversion still runs in mob_spawned post-add (discard + re-spawn, also converts /summon), not FinalizeSpawnEvent — that claim is not made; spawn-stage re-audit is the next slice. Ladder at Horizon 11cd443: 9 tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. One harness polarity bug (inverted control expectation) was fixed and genuinely re-run — no hand-edited logs, no stale 0-byte logs found."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "wstweaks.hmod"
 sha256 = "3e9b3e82e3ea0c7dccee62b821d37467101b95f5d0599ad546acbc18978cb98b"
-changelog = "First release"
+changelog = """First release"""
