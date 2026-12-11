@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.14"
+published = "2026-12-11"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "0632e34965c9369b04ce8f1f1cb03aec5b0dfbccb94efbf8d63ed53f74448303"
+changelog = """Adds the Machine Chainer. Jar inventory corrected the brief pointer (tag 1.16.5-1.21.1 at f028c60c): the chainer is a link machine with no cycle, inventory, tanks or buffer of its own (EIMachines.java:372-374, getInventory EMPTY). Straight line at most 64 blocks; relays pass as filler; the first non-linkable block ends the chain; a parallel or cyclic neighbouring chainer fails everything. Energy cap is cableTier maxTransfer times 3: LV 256 EU/tick gives 768 EU = 7680 FE per call, tier-matched. Items and fluids are combined handlers over linked machines upstream. Pin gate: energy-forwarding expressible (scan over block reads, BE tick, energy capability insert, slices 11-14 precedent) with deviations recorded (declared 32000 FE transit store since upstream inserts go straight through; per-call caps on all faces because a static declaration cannot key on output facing; horizontal facings only; own-package machines only; fresh scan per tick). Items/fluids aggregation stays blocked(no proxy container/tank handler registration): block_container/block_fluids declare only the block's own BE and surface.json has no proxy registration. Proved in game on the exact bytes: stone in line links 0 with the store holding 2000 FE and the target untouched; relay linked with empty store links 2 relays 1 targets [72,100,18] moving nothing; exactly one canning cycle (2000 FE) in the store forwards through the relay to the chained canning machine — chainer FE 2000 to 0, target store 0, 350 mB consumed, product minecraft:potion(minecraft:water) x1 read back via ctl info, product out through the target container; beacon/array/farmer/large-furnace/waste/composter/brewery/extractor/honey/distilled legs green in the same run; unmodded control Unknown block type for both new ids; both blocks break into their own items; SELFTEST=chainer ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 173 unit tests pass (red-first 80 errors), clippy/fmt clean, all generators check green, check + fits green, dialect clean, package built twice byte-identical."""
+
+[[versions]]
 version = "0.1.13"
 published = "2026-12-11"
 game = "26.3"
