@@ -33,6 +33,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "tools", "armour", "equipment"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-12"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "ff99b1320a7c3eb55e0786f72e91c9695bb83a9bd9695857adf0c6b93890e813"
+changelog = """Carries the banner-shield recipe faithfully — not as a shaped recipe (a shaped result cannot copy an arbitrary banner's pattern layers/base colour, so shaped would have been unfaithful), but as the pin's minecraft:crafting_special_shielddecoration special recipe, matching upstream MekBannerShieldRecipe field-for-field (matches MekBannerShieldRecipe.java:24-48, assemble :52-71): exactly one banner + one bare mek shield gives a copy of the shield carrying the banner's minecraft:banner_patterns layers and minecraft:base_color, banner consumed. Since a vanilla-shaped result names one shield id, the jar's one recipe is carried as six per-material recipes (banner_shield_<material>.json, generator-written, mirroring vanilla shield_decoration.json). Jar audit first: the jar recipe is only {"type":"mekanismtools:banner_shield","category":"misc"} (pattern lives in code, upstream tag v1.21.1-10.7.19.85 commit a00109e4); pin surface present (parse crafting.rs:1884-1892, matches :747-770 exactly-2-stacks + bare-shield guard, assemble :1019-1041); all six shield declarations present with stamped max_damage; delivered 0.2.3 zip had no banner recipe. Gap-2 re-check this slice: parent delivered bytes changed (0.2.23, sha256 5628908a..., 543 entries, loaded read-only) but all four metals (steel/bronze/refined_glowstone/refined_obsidian ingots) still absent — blocked(parent-symbol) x4 stands, no both-packages craft leg. Proved in game on the exact bytes: all six shields decorated from distinct patterned banners — parsed result id/count/max_damage (448/403/224/672/381/1680) and result components carrying each banner's pattern layer + base colour verbatim (e.g. steel cross/white on red), banner consumed, grid empty; already-decorated / stick / three-stack / shield-alone controls all null; stats/paxel/lapis legs green in the same run; default PASS/EXIT:0; SELFTEST inverts the steel pattern expectation inside the banner leg itself and ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 11 unit tests pass (red-first census), clippy/fmt/carry clean, check + fits green, package built twice byte-identical. One harness-only attempt (multi-component give SNBT) preserved as evidence."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-11"
 game = "26.3"
