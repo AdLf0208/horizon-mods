@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-11"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "c17851d9684bc6eb44334900c1732aa59a0cbad03567ca734605bf0f29062230"
+changelog = """Slice 15 adds minecart entities and general furnace/barrel payloads. Per-payload gates measured first, all present at this pin: PieceContext::entity (adapter copies the pin's vanilla mineshaft chest-minecart spawn shape verbatim) and general block_entity payloads (furnace items in the pin's encode_items shape). Upstream inventory: chest + TNT carts only (no furnace/plain), rates per centre-line z from BigTunnel/SmallTunnel; room furnaces on nextInt(2) with slot-1 coal nextInt(33), barrel on nextInt(4)==0. Implementation: pure minecart_cells_for_piece (corridor/branch only; a 0..2000 seed sweep asserts carts occur nowhere else), writers emit after rails only where this pass wrote a rail (recorded deviation: upstream asks only non-air below), room furnaces + loot barrel, readout gains `minecarts N`. Proved in game on the exact bytes: legs A-P PASS — readout minecarts 6 over the placed corridor chunks, a chest cart confirmed inside the corridor box by server bbox selector (ctl entities lists only mobs/items/orbs and ctl state carts is null at this pin — probe logs kept, deviation recorded), rail cell read back, room furnace container reads coal slot 1, barrel cell read back; SELFTEST=12 (impossible count) and CONTROL=1 both FAIL/EXIT:1; surface-tunnel/side-room/ore/zombie legs green same run. Ladder at Horizon 11cd443: 63 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-11"
 game = "26.3"
