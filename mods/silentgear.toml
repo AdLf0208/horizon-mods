@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-11"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "46d765c9e3d79d6c53035be6eb50c11a7306e95bd2c549fea7a9768fdc3a3723"
+changelog = """Closes gap 1's per-stack stats at Horizon 11cd443 — all four reads re-verified against the pin surface: mining speed is drivable via the now-stamped `hook:player_break_speed` (dispatch copies new_speed back into destroy progress; the event carries only the player id, so glue resolves the held stack and rescales by gear/6 — exact without efficiency, proportional with it, recorded deviation); correct-for-drops, wear and max-damage read stack patches first, and assembly now writes them all: `minecraft:tool` with vanilla's per-tier rule shape (incorrect_for_<tier>_tool false, mineable/pickaxe true), explicit `damage_per_block` 1, and folded `minecraft:max_damage`. The refusal is lifted for every structurally valid fold (diamond main 1561/8/10 + wood rod re-derived from jar part data); structural refusals unchanged; enchantment stays item-level (gap 7, disclosed). Proved in game on the exact bytes: iron re-proven at exactly 8 ticks with cobblestone + damage 1; the diamond pickaxe assembles (durability=1561, harvest_speed=8, tier=diamond), held max_damage reads 1561 with the patch speed still 6.0f — so its measured 6 ticks can only come from the hook's ×8/6 rescale — cobblestone drop, damage 1; SELFTEST inverts the tick assertion to FAIL/EXIT:1. Ladder: 33 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-12-11"
 game = "26.3"
