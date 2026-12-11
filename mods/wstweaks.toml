@@ -30,9 +30,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "9e5cc1c7efe2766821b0faee94057ae56e3bdee8d30eb29420a91d199aeaa577"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical before/after and inside the package, sha256 47027d76… — no additive-API glue fix was forced). The e2e harness migrated off the LEGACY_HARNESS refusal onto a launcher-built game at this pin (GAME from the launcher export, config located after launch, CONTROL_GAME leg replacing the retired embedded legs; scenario and assertions verbatim). First in-game run at the current pin, all four legs proven on the exact bytes: default PASS (Nether/stray skeletons convert with a fresh bow, Overworld kept, fragment chance 1 drops on all 3 mobs and chance 0 on none, Give Bows=false leaves the stone sword, blade fire differential 100 -> 96.38 -> 92.38 vs wooden sword flat, blade kill drops a skeleton skull), SELFTEST=1 FAIL/EXIT:1, CONTROL=1 PASS (package-free game leaves skeletons unconverted), CONTROL SELFTEST FAIL/EXIT:1. Deviation re-recorded with fresh evidence: conversion still runs in mob_spawned post-add (discard + re-spawn, also converts /summon), not FinalizeSpawnEvent — that claim is not made; spawn-stage re-audit is the next slice. Ladder at Horizon 11cd443: 9 tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. One harness polarity bug (inverted control expectation) was fixed and genuinely re-run — no hand-edited logs, no stale 0-byte logs found."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "wstweaks.hmod"
 sha256 = "3e9b3e82e3ea0c7dccee62b821d37467101b95f5d0599ad546acbc18978cb98b"
-changelog = "First release"
+changelog = """First release"""
