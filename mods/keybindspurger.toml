@@ -19,6 +19,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-11"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "4d2d3c8b7b77d2b91c7a7d7b72869c19d9386808374a8e7a23b27b95b3fcb307"
+changelog = """Implements real unbinding via set_keybind, closing the section-6 mapping-write gap. Gate measured first at Horizon 11cd443: set_keybind and all_keybinds() exist (client_input.rs:52,58); unbound is key.keyboard.unknown (engine special-cases it, client_input_reads.rs:181); vanilla modifiers are always 0 with mod-owner modifiers masked 0b0111 engine-side; reset is each registration's default_key/default_modifiers; persistence is owned by the game (set_keybind saves settings itself) while the port state.toml re-applies its plan on the restore tick. Command path executes rebinds immediately; widget presses queue and drain on the next client_tick_post; status now appends the parsed attackkey binding. Suppression hooks retained for the synthetic ctl break route (stated divergence, including purge-all unbinding the port's own open_screen). TDD red first (34 errors), then green 39 passed (29 carried + 10 new plan tests: purge-all unbinds enumerated vanilla keys, category purge unbinds only that category, reset restores defaults, persistence round-trip). Proved in game on the exact bytes (forwarded offscreen legs; export built locally in one slot lease due the measured remote native-build limit, sha-identical both sides, rsynced over — recorded in the slice): purge-all reads attackkey=key.keyboard.unknown; reset restores key.mouse.left and the break works; category purge reads unknown; non-vanilla stays bound; quit+relaunch on the same folder stays unknown with seen=0 blocked=0, break leaves dirt, reset restores and break works; SELFTEST ends FAIL/EXIT:1 at the unbound inversion; CONTROL FAIL/EXIT:1; screenshot opened and agrees with parsed status. Ladder: clippy/fmt clean, check + fits green, package built twice byte-identical, VALIDATION.md updated."""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-11"
 game = "26.3"
