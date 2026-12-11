@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "9a4509eece34d83abc651169a5f00164f1bd6e41fa5477514316bd23689ab8c6"
+changelog = """Slice 25 adds generic for to the Lua subset. Probe verdict per piece (recorded unit-level): pairs/ipairs/next were absent (next answered attempt-to-call-nil), function values are callable owned closures (slice 17), custom iterators were already callable with evaluated state/control, table order is deterministic BTreeMap key order, and suspension replay re-mints any transient pass state identically — so generic for is mintable with one new piece: a callable builtin iterator value (LuaValue::Builtin with Next/IpairsNext variants), minted only by the pairs/ipairs triples, with no snapshot form, called through call_value_multi. Semantics: the explist is evaluated left to right (last-slot call expands, so pairs(t) mints its triple), adjusted to (iterator, state, control) with nil padding/discarded extras; per iteration the iterator is called with (state, control) and a first nil answer ends the loop; loop names are scoped to one loop frame with the body in a fresh frame per pass; break exits the loop, return unwinds the function; numeric for unchanged. Proved in game on the exact bytes: the pairs program prints exactly a TAB 1, ipairs prints 1 TAB 10 / 2 TAB 20, a custom iterator prints 1 TAB v1 / 2 TAB v2, third computer unchanged nil; SELFTEST=generic-for ends FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB/AC/AD/AE/AF/AG green in the same run. Ladder at Horizon 11cd443: 266 unit tests pass (red-first 15 failed; one intermediate failure was a wrong test expectation of the agent's, print(next(t)) correctly expands to key+value — test fixed, not code), clippy/fmt clean, check + fits green, package built twice byte-identical. Notes edits were anchored appends only (headings verified once each, 2630 -> 2795 lines), per the slice-24 splice incident."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-11"
 game = "26.3"
