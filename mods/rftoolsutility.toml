@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-11"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "72964924581e14fa2e2981de865fa88f8dc0fb1cb967559e98a17a822e3ceb21"
+changelog = """Adds noteleport_module (BuffE family): while carried, the controller marks its area every tick (upstream NoTeleportAreaManager semantics: truncated block y within miny..=maxy, squared distance strictly inside radius squared, source OR target in a marked area vetoes for an affected entity) and both teleport hooks cancel on veto — ender_pearl_teleport (gate measured first: the pin honours the cancel, player and mob callers both guard teleport+damage+sound on it) and ender_entity_teleport for enderman/shulker self-teleports (implemented on the unit-tested veto rule; the mob leg is gated-but-unproven in game because random self-teleport cannot be scheduled honestly via ctl — recorded, not claimed). Jar numbers re-derived at f799314: cost 0.002 RF/tick, trunc 12, seven-slot rf=152 (correcting the brief's mis-add), alone rf=24. No per-player buff countdown: upstream's veto reads marked areas, not a carried buff (recorded deviation). Proved in game on the exact bytes: noteleport alone inside the area, a survival ender pearl leaves the player parsed-unmoved and undamaged (health 20.0 -> 20.0); the same throw outside teleports with damage (position change, health -> 15.0); seven-slot buffer falls 10640 FE = 70x152 over 65 ticks; unknown id refused; SELFTEST_AT=environmental20 inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 249 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built three times byte-identical."""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-11"
 game = "26.3"
