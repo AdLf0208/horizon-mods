@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "fdb6b555ca45c147288b9705edf4cb0b2c33ba61bda1f8c9c125c077fa4a6290"
+changelog = """Fixes the PR 1850 rule-1 server-authorization defect in the wrench LINK path (verified against current code first, review text treated as untrusted). Confirmed at the named site: LINK selection was process-wide with no player/dimension identity, and stored rod data was written via merge_data without checking the acting player at the stored destination. Pin surface measured: PlayerRef::may_use_item_at (players.rs:414, fail-closed None for stale/other-level) and permission_level (:377) exist, so the stored endpoint CAN be authorized and LINK stays enabled (no disable path needed). Fix: selection scoped to (clicking player, click dimension key); may_use_item_at must be Some(true) at BOTH clicked and stored endpoints (recorded face) immediately before merge_data; denial stores/writes/consumes nothing. Same rule-1 class at CONFIG/ROTATE clicked-endpoint writes fixed with the clicked-endpoint gate (hook preempts the vanilla check). Sibling paths audited unchanged with reasons: bucket paths (clicked endpoint only via the game fluid handler, no stored destination), rod_tick placement-search write (machine's own tick, no acting player), Queue/OUTPUTS/ITEMS/ENDER_CHANNELS (level/dimension/registry-keyed, no player-triggered stored destination). Residual deviation unchanged: WRENCH_MODE selector is dispatcher op-2 command only (per-stack mode still impossible at pin). TDD red first (150 passed, 6 LINK todo failures, exit 101), then green 156 passed. Proved in game on the exact bytes: adventure clicks refuse with rod none/orb none while the rod keeps its search orb; creative retry stores and links; an Overworld selection is invisible in the Nether (rod none/orb none) and the Overworld rod is unchanged and still stored after return; SELFTEST=wrench-authz and SELFTEST=link flip to FAIL/EXIT:1, control FAIL/EXIT:1; thermo/magmator/uraninite/reactor mains PASS/EXIT:0 (magmator+reactor each needed one rerun for first-run load flakes on untouched paths, green unchanged — recorded). Ladder: clippy/fmt clean, check + fits green, verify-sdk-package 1/1 local, dialect clean, package built twice byte-identical. Two forwarded unit runs died writing remote objects before any test ran; retry green (remote flake recorded)."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-11"
 game = "26.3"
