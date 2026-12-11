@@ -19,6 +19,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-11"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "b1950141c77e83faade8c4a46f1ee8e8b8ccc776b5edca301ad0f1be7f985e1d"
+changelog = """Packages the upstream jar's icon.png at the archive root (25,031 B, 512x512, sha256 6d2655e1...), byte-identical to the jar entry. Census first, fail-capable both ways: jar ships root icon.png with mods.toml license MIT and logoFile="icon.png"; 0.1.3 listed 9 entries with icon absent; 0.1.4 lists 10 entries with packed icon sha256 equal to the jar's. Pin convention verified before carrying: root icon.png with no manifest field (AGENT_MOD_STRUCTURE section 0; pin icon.rs/manifest.rs name the entry exactly icon.png; 18 in-tree .hmod precedents checked byte-identical with silent manifests). The icon itself is a Controls-screen picture with this mod's Purge buttons (viewed). Proved in game on the exact bytes via forwarded offscreen legs (remote Xvfb; export built locally in one slot lease due the measured remote native-build limit, sha-identical both sides, rsynced over): default PASS/EXIT:0 with purged=gameplay and category=gameplay, dirt left in place, relaunch seen=0 blocked=0; SELFTEST FAIL/EXIT:1 as the prior harness defines; CONTROL FAIL/EXIT:1 on the unmodded game. Ladder at Horizon 11cd443: 29 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock, VALIDATION.md digest updated. Also probed for the next slice: set_keybind/all_keybinds exist at this pin (client_input.rs:52,58), lifting the long-standing blocked(no-mapping-write) premise — real unbind is next."""
+
+[[versions]]
 version = "0.1.3"
 published = "2026-12-11"
 game = "26.3"
