@@ -1,0 +1,28 @@
+id = "keybindbundles"
+kind = "native-mod"
+name = "KeyBind Bundles"
+summary = "A Horizon port of keybindbundles."
+description = """
+Some servers may not allow input tweaks; check a server's rules before using it in multiplayer.
+
+A port of [keybindbundles](https://github.com/MatyrobbrtMods/KeyBindBundles) by Matyrobbrt.
+
+Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and implemented triggerKeymappingOnRelease: a press arms the bookmarked mapping and the release commits it once. Also fixed the engage-path pre-held suppression found by the new tests. Proved press/release trigger counts in game and the inverted SELFTEST leg.
+"""
+authors = ["Matyrobbrt, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/keybindbundles"
+icon = "icons/keybindbundles.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-10"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "071578b6ffb0179a9ad5fb2800f87d647cdd4e15196caee48494dcc3db810600"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and implemented triggerKeymappingOnRelease: a press arms the bookmarked mapping and the release commits it once. Also fixed the engage-path pre-held suppression found by the new tests. Proved press/release trigger counts in game and the inverted SELFTEST leg."""
