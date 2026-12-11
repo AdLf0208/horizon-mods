@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "1b19f61fd5c842215e5cf129037045fbecadb5234de2bbd36c129d87a3306752"
+changelog = """Closes gap 4 (14 tiers via jetpack_id component): table re-derived from upstream 26.1 (ModJetpacks.java) and cross-checked against jar 8.0.11 — all 14 tier ids with capacities, usages and speedVerts in runtime::TIERS. A typed string component `ironjetpacks:jetpack_id` is declared via component_types, default-stamped iron via modify_default_components (legacy stacks without the component read as iron, byte-identical legacy behaviour), and read per-stack in flight step, tank capacity and item bar; explicit unknown tier ids are refused, the creative tier flies free, and fuel clamps to the worn tier's capacity. Proved in game on the exact bytes: diamond stamped on the chest stack (component + query read back, capacity 30,000,000/30,000,000 FE), rising 27.5583 blocks (vy_max 0.8307, drained 24050 FE) vs the iron control's 12.9317 (vy_max 0.4049, drained 4920 FE) in the same window; unknown tier name refused with tier unchanged, SNBT-given bogus component refused (rise at the 1.24919 baseline); hover/throttle/bar/flight legs green on restored iron (bar screenshot opened, agrees); SELFTEST tier-speed inversion ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 46 unit tests pass (red-first 24 errors), clippy/fmt clean, check + fits green, verify-sdk-package green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-11"
 game = "26.3"
