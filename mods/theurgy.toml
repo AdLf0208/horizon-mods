@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "d7a3d595519b677d25ce091a74832faf5494d604bb08df0cbaed50b3bb41cce1"
+changelog = """Adds Reformation: all 631 jar recipes (time 100, item targets/results, flux 50/100/150/200 by recipe) in a new pure src/reformation.rs module generated from the jar, with sulfuric flux emitters (1000 store, range-16 links) driving source/target/result pedestals and a mercury catalyst feeding flux into linked emitters (its 2 catalysation recipes shipped too) — the brief's "three pedestals" corrected by the jar inventory: without emitter + catalyst no flux ever exists. runtime.rs byte-identical (frozen). Proved in game on the exact bytes: dry control sits 180 ticks at progress 0/flux 0 with the source kept; catalyst converts one mercury shard and pushes (720 -> 0 dry); then parsed /theurgy info reads output theurgy:alchemical_sulfur_quartz x1 with the source consumed, target kept, emitter settled at exactly 700 flux (800 - 100), taken by empty hand; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation/digestion/incubation regressions green in the same run. Two harness defects root-caused and kept as attempt logs (flowing sal ammoniac in the target cell; a conversion-timing assertion); one assignment bug (re-picked used pedestal) found by the green run and fixed with its test. Ladder at Horizon 11cd443: 81 unit tests pass (red-first 6 failed), clippy/fmt clean, generators --check green (86+45+358+286+31+287+631 recipes), check + fits green, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-11"
 game = "26.3"
