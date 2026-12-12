@@ -33,7 +33,9 @@ published = "2026-12-12"
 game = "26.3"
 file = "rftoolsutility.hmod"
 sha256 = "afe46d10d6833e4a0e524ff8b17ff2f411ee534014045313507601d16a76a0e2"
-changelog = """Adds the syringe item (slice 43). Gate verdicts per piece at Horizon 11cd443: held-item entity interaction plus target mob id open (ItemPart::item_interact_mob, item_actions.rs:96-171); living test open (LivingHost::living equivalent to upstream instanceof LivingEntity); component write on the held stack open (slice-41/42 porter precedent); left-click dispatch to own player ABSENT (LAN guests only, lan_actions/interaction.rs:580), so capture rides right-click interact with the left-click arm wired upstream-shaped for guests (deviation recorded); spawner feeding open with deviation (block use replaces the GUI slot, outcome preserved, syringe unconsumed); module grid craft blocked(module-recipe-grid-craft) with the rule unit-proved. blocked(syringe-interaction-surface) was NOT taken. Jar semantics re-derived (f799314): SyringeData{mob?,level} default (None,-1); upstream capture is a left-click — new mob gives level 1, same mob +1 capped at maxMobInjections=10, percent = level*10; spawner accepts only full (>=10) syringes with a recipe; module recipes need mob at percent >=100; recipe is diagonal 2 iron + glass bottle. Proved in game on the exact bytes: fresh syringe reads none/0/0; empty-on-spawner inert; survival capture parses mob=minecraft:cow level=1 percent=10 progressing to 10/100 with the eleventh capped; spawner reads mob=minecraft:cow cost=800 needs=0.1,0.2,20 with the syringe kept; non-living click inert none/0/0; fed spawner spawned=1; unknown id refused; SELFTEST capture ends FAIL/EXIT:1; porter legs (advanced + CP0-CP5) adopted-verified green on byte-identical package sha. Harness fault found and fixed: ctl interact-entity reply hangs (capture lands server-side; probe and red attempts preserved) — the leg bounds that call with timeout 30 and asserts on the parsed readout. Headless only, no screenshot claimed. Ladder: 272 unit tests pass (red-first 6 syringe failures), clippy/fmt clean, check + fits green, package built twice byte-identical. Slice-31 selftest log restored byte-identical from its guard copy after a slot pull truncated it (disclosed in notes)."""
+changelog = """
+Adds the syringe item (slice 43). Gate verdicts per piece at Horizon 11cd443: held-item entity interaction plus target mob id open (ItemPart::item_interact_mob, item_actions.rs:96-171); living test open (LivingHost::living equivalent to upstream instanceof LivingEntity); component write on the held stack open (slice-41/42 porter precedent); left-click dispatch to own player ABSENT (LAN guests only, lan_actions/interaction.rs:580), so capture rides right-click interact with the left-click arm wired upstream-shaped for guests (deviation recorded); spawner feeding open with deviation (block use replaces the GUI slot, outcome preserved, syringe unconsumed); module grid craft blocked(module-recipe-grid-craft) with the rule unit-proved. blocked(syringe-interaction-surface) was NOT taken. Jar semantics re-derived (f799314): SyringeData{mob?,level} default (None,-1); upstream capture is a left-click — new mob gives level 1, same mob +1 capped at maxMobInjections=10, percent = level*10; spawner accepts only full (>=10) syringes with a recipe; module recipes need mob at percent >=100; recipe is diagonal 2 iron + glass bottle. Proved in game on the exact bytes: fresh syringe reads none/0/0; empty-on-spawner inert; survival capture parses mob=minecraft:cow level=1 percent=10 progressing to 10/100 with the eleventh capped; spawner reads mob=minecraft:cow cost=800 needs=0.1,0.2,20 with the syringe kept; non-living click inert none/0/0; fed spawner spawned=1; unknown id refused; SELFTEST capture ends FAIL/EXIT:1; porter legs (advanced + CP0-CP5) adopted-verified green on byte-identical package sha. Harness fault found and fixed: ctl interact-entity reply hangs (capture lands server-side; probe and red attempts preserved) — the leg bounds that call with timeout 30 and asserts on the parsed readout. Headless only, no screenshot claimed. Ladder: 272 unit tests pass (red-first 6 syringe failures), clippy/fmt clean, check + fits green, package built twice byte-identical. Slice-31 selftest log restored byte-identical from its guard copy after a slot pull truncated it (disclosed in notes).
+"""
 
 [[versions]]
 version = "0.2.42"
@@ -41,7 +43,9 @@ published = "2026-12-11"
 game = "26.3"
 file = "rftoolsutility.hmod"
 sha256 = "4887a956d6bbf1446e54d72bd39d5552c4db5d59c41731148b8147e69cc50830"
-changelog = """Adds the Advanced Charged Porter (slice 42). Gate measured OPEN per piece: the 8-target list rides the slice-41 chargedporter_data component as a Tag::List of 8 slot compounds (legacy bodies decode as holes); cycle logic mirrors PorterTools.java:66-110; the trigger without GUI is the pin mouse_scrolling hook sending a server chat command (buildinggadgets2 shape) plus the player command porter-cycle. Jar numbers re-derived (f799314): cap 1,000,000, receive 2,000 per call shared, speedBonus 4, MAXTARGETS 8, cross-dimensional cost x1.5 (150,000), travel time divided by 4 (cross 50/4 = 12). Proved in game on the exact bytes: fresh item reads energy=0/1000000 target=none sel=-; sneak-store A lands slot0 selected, B slot1 with selection staying, duplicate A refused a slot — all parsed via the targets readout; sneak-use is inert (GUI gap, upstream-shaped); porter-cycle next/prev cycles A to B to A (disclosed: headless scroll-at did not reach the client hook, so the identical chat command the wheel sends was driven); cross-dimension leg stores C at slot2 selected, survival use spends exactly 150,000 (energy 850000), first parsed timer 7 (armed 12 unit-pinned), arrival dimension overworld position 300.5,102.0,12.5; target-less use inert with list retained; basic porter cycle refused; unknown id refused rc=1; SELFTEST_AT=arrival ends FAIL/EXIT:1; slice-41 CP0-CP5 re-run fresh green on these bytes. Ladder at Horizon 11cd443: 265 unit tests pass (red-first 5 todo failures), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. Disclosure carried: environmental17-21 legs not re-run fresh (untouched code paths), and a slice-31 selftest log found truncated to 0 B after slot pulls was restored byte-identical from the guard copy and re-verified."""
+changelog = """
+Adds the Advanced Charged Porter (slice 42). Gate measured OPEN per piece: the 8-target list rides the slice-41 chargedporter_data component as a Tag::List of 8 slot compounds (legacy bodies decode as holes); cycle logic mirrors PorterTools.java:66-110; the trigger without GUI is the pin mouse_scrolling hook sending a server chat command (buildinggadgets2 shape) plus the player command porter-cycle. Jar numbers re-derived (f799314): cap 1,000,000, receive 2,000 per call shared, speedBonus 4, MAXTARGETS 8, cross-dimensional cost x1.5 (150,000), travel time divided by 4 (cross 50/4 = 12). Proved in game on the exact bytes: fresh item reads energy=0/1000000 target=none sel=-; sneak-store A lands slot0 selected, B slot1 with selection staying, duplicate A refused a slot — all parsed via the targets readout; sneak-use is inert (GUI gap, upstream-shaped); porter-cycle next/prev cycles A to B to A (disclosed: headless scroll-at did not reach the client hook, so the identical chat command the wheel sends was driven); cross-dimension leg stores C at slot2 selected, survival use spends exactly 150,000 (energy 850000), first parsed timer 7 (armed 12 unit-pinned), arrival dimension overworld position 300.5,102.0,12.5; target-less use inert with list retained; basic porter cycle refused; unknown id refused rc=1; SELFTEST_AT=arrival ends FAIL/EXIT:1; slice-41 CP0-CP5 re-run fresh green on these bytes. Ladder at Horizon 11cd443: 265 unit tests pass (red-first 5 todo failures), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. Disclosure carried: environmental17-21 legs not re-run fresh (untouched code paths), and a slice-31 selftest log found truncated to 0 B after slot pulls was restored byte-identical from the guard copy and re-verified.
+"""
 
 [[versions]]
 version = "0.2.41"
@@ -49,200 +53,9 @@ published = "2026-12-11"
 game = "26.3"
 file = "rftoolsutility.hmod"
 sha256 = "0779a433c821c74bb47b06b0f38f4129eb6c86da4b229e288751bcb416f52890"
-changelog = """Adds the Charged Porter (slice 41): target + charge ride the item stack itself (declared component + ITEM_ENERGY handler, slice-9 teleport_to_level write + GlobalPos receiver resolution — gate measured open on all four pieces). Jar numbers re-derived at f799314: 200,000 FE cap, teleport cost (5000 + 10*distance) * 1.5, sneak right-click on a receiver dials it. Proved in game on the exact bytes: fresh porter reads 0/none/-1; sneak-dialed target=minecraft:the_end@[203,101,12]; uncharged dialed and charged target-less controls leave the parsed position unchanged and spend nothing; charged dialed arrival at (203.5,102,12.5) with charge 200,000 -> 192,320 (7,680 = (5000+10*12)*1.5 spent); unknown id refused; SELFTEST_AT=teleport inverts the arrival to FAIL/EXIT:1. Two defects found by re-runs and fixed with red evidence kept: a harness sneak race (ctl interact --sneak clicks before the server shift flag syncs — proven key down/wait/interact/up pattern used) and a glue dim-id delivery bug (`porter-set none` arrives as `minecraft:none`, missing the clear check — both spellings now clear; the same latent shape in slice-9's dial_transmitter is recorded in notes, untouched). Ladder at Horizon 11cd443: 259 unit tests pass (red-first 5 porter tests), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure (from the slice report): environmental17-21 legs were not re-run fresh in this respawn finish (they touch no porter code and stay green under the checker); the slice-31 selftest log was intact throughout, no restore needed."""
-
-[[versions]]
-version = "0.2.40"
-published = "2026-12-11"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "d6c3a0c5cc249b4897996b72f7153dee3c55aad7d571c2d559edbab77591f919"
-changelog = """Adds peaceful_module, completing the BuffE family (slices 36-40): while carried, hostile spawns inside the marked area are refused via the pin's mob_spawn_placement_check SpawnCheck::Fail write-back (gate measured first: the caller maps Fail to a refused spawn, spawner drops on false; classification is the port's 40-kind runtime list since the hook carries only a kind string — recorded blocked(enemy-kind-classification) for modded kinds). Upstream defect fixed, not adopted (proved from jar source at f799314): PeacefulEModule.getRfPerTick() returns REGENERATION_RFPERTICK (0.0015) instead of its declared PEACEFUL_RFPERTICK (0.001) — the port charges the declared 0.001, so seven-slot rf=140 (the defective rate would read 146) and alone rf=12. Proved in game on the exact bytes: inside zombie spawner parsed 0 zombies in 1200 ticks while a cow spawner inside still spawns 1 and the same zombie spawner outside spawns 2; buffer fell 10220 FE = 73x140 over 65 ticks; unknown id refused; SELFTEST_AT=environmental21 inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 252 unit tests pass (red-first, incl. the 0.0015-vs-0.001 cost pin), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.39"
-published = "2026-12-11"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "72964924581e14fa2e2981de865fa88f8dc0fb1cb967559e98a17a822e3ceb21"
-changelog = """Adds noteleport_module (BuffE family): while carried, the controller marks its area every tick (upstream NoTeleportAreaManager semantics: truncated block y within miny..=maxy, squared distance strictly inside radius squared, source OR target in a marked area vetoes for an affected entity) and both teleport hooks cancel on veto — ender_pearl_teleport (gate measured first: the pin honours the cancel, player and mob callers both guard teleport+damage+sound on it) and ender_entity_teleport for enderman/shulker self-teleports (implemented on the unit-tested veto rule; the mob leg is gated-but-unproven in game because random self-teleport cannot be scheduled honestly via ctl — recorded, not claimed). Jar numbers re-derived at f799314: cost 0.002 RF/tick, trunc 12, seven-slot rf=152 (correcting the brief's mis-add), alone rf=24. No per-player buff countdown: upstream's veto reads marked areas, not a carried buff (recorded deviation). Proved in game on the exact bytes: noteleport alone inside the area, a survival ender pearl leaves the player parsed-unmoved and undamaged (health 20.0 -> 20.0); the same throw outside teleports with damage (position change, health -> 15.0); seven-slot buffer falls 10640 FE = 70x152 over 65 ticks; unknown id refused; SELFTEST_AT=environmental20 inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 249 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built three times byte-identical."""
-
-[[versions]]
-version = "0.2.38"
-published = "2026-12-11"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "786cc2066de73cf1787f05e36a94c7116fea1316f0dae9b5065694cca7ad5482"
-changelog = """Adds flight_module (BuffE family): while carried, the buff writes mayfly=true through PlayerRef::set_abilities (gate measured first — the pin honours the write-back: the stamped may_fly read flips to true in game and back to false on expiry) and clears flying on restore; a player_toggle_flight hook refuses unbuffed/non-creative flight starts. Jar numbers re-derived at f799314: cost 0.004 RF/tick, trunc 25, seven-slot rf=178, alone rf=50, duration 185 ticks; grant/expiry saves the old mayfly at first grant and restores it (instabuild stays true). Proved in game on the exact bytes: flight alone inside reads parsed may_fly=true and a survival player rises under the double-tap jump flight input (y 101.0 -> 101.797); outside after expiry reads may_fly=false and stays grounded; seven-slot buffer falls 13706 FE = 77x178 over 65 ticks; unknown id refused; SELFTEST_AT=environmental19 inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 246 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical.
+changelog = """
+Adds the Charged Porter (slice 41): target + charge ride the item stack itself (declared component + ITEM_ENERGY handler, slice-9 teleport_to_level write + GlobalPos receiver resolution — gate measured open on all four pieces). Jar numbers re-derived at f799314: 200,000 FE cap, teleport cost (5000 + 10*distance) * 1.5, sneak right-click on a receiver dials it. Proved in game on the exact bytes: fresh porter reads 0/none/-1; sneak-dialed target=minecraft:the_end@[203,101,12]; uncharged dialed and charged target-less controls leave the parsed position unchanged and spend nothing; charged dialed arrival at (203.5,102,12.5) with charge 200,000 -> 192,320 (7,680 = (5000+10*12)*1.5 spent); unknown id refused; SELFTEST_AT=teleport inverts the arrival to FAIL/EXIT:1. Two defects found by re-runs and fixed with red evidence kept: a harness sneak race (ctl interact --sneak clicks before the server shift flag syncs — proven key down/wait/interact/up pattern used) and a glue dim-id delivery bug (`porter-set none` arrives as `minecraft:none`, missing the clear check — both spellings now clear; the same latent shape in slice-9's dial_transmitter is recorded in notes, untouched). Ladder at Horizon 11cd443: 259 unit tests pass (red-first 5 porter tests), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure (from the slice report): environmental17-21 legs were not re-run fresh in this respawn finish (they touch no porter code and stay green under the checker); the slice-31 selftest log was intact throughout, no restore needed.
 """
-
-[[versions]]
-version = "0.2.37"
-published = "2026-12-11"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "b639c243c6e32ee9b08e144aa2e3c1d4a7767c0f99914db7024f61e93a851e11"
-changelog = """Adds featherfallingplus_module: unlike plain featherfalling (which halves fall damage), featherfallingplus cancels the fall entirely via hook:living_fall (gate measured first: the pin honours the cancel write-back, contract=cancel, landing returns without damage). Jar numbers re-derived at f799314: cost 0.003 RF/tick, trunc 18, seven-slot rf=164, alone rf=36, duration 185 ticks; two independent jar checks mean cancel dominates plain's halving when co-installed. Proved in game on the exact bytes: featherfallingplus alone inside the area loses 0 health vs 17 lost on the outside control fall, seven-slot buffer falls 11808 FE = 72x164 over 65 ticks, plain+plus co-installed (rf=48) also loses 0, unknown id refused; SELFTEST_AT=environmental18 inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 243 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.36"
-published = "2026-12-11"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "367a86258b4910b3bbcace1da74adcc97c028993962dbb23d2692d774410f11b"
-changelog = """Slice 36 adds featherfalling (first BuffEModule): plain featherfalling HALVES fall damage (jar ForgeEventHandlers setDamageMultiplier(/2); only featherfallingplus cancels — brief wording corrected by the artefact). Cost 0.001 RF/tick derived from the jar (no availability flag), trunc 6, seven-slot rf=140, alone rf=12, duration 185 ticks; pin surface hook:living_fall with writable multiplier. Proved in game on the exact bytes: inside fall loses 8 health vs outside 17 (floor(17.5 x 0.5)) with featherfalling in slot 0, buffer fell 9940 FE = 71x140 over 65 ticks, effects list names the six potions and none for featherfalling, no-module control effects=none, unknown id refused, SELFTEST environmental17 inverting the halving ends FAIL/EXIT:1. A real defect in the prior attempt was root-caused and fixed: the countdown ran 2x per game tick (per-dimension server_tick dispatch, ~92-tick effective life vs 180-tick re-grant) and expired before landing — countdown now lives in the controller block-entity tick. Ladder at Horizon 11cd443: 240 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the slice-31 selftest log was again found 0 bytes after remote pulls and restored verbatim from the guard copy (identical sha256)."""
-
-[[versions]]
-version = "0.2.35"
-published = "2026-12-10"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "aea4a2661fa0bc5e21b941b14b83218ee7976c2c9ef6e0225495692539110a06"
-changelog = """Slice 35 adds the speed+ module (last remaining + variant): minecraft:speed at amplifier 2, 0.003 RF/tick derived from the jar (createSpeedPlusModule, speedPlusRFPerTick; no availability flag), trunc 18, seven-slot rf=164 with plain speed co-installed. Recipe correction vs saturation+: crafting_shaped over moduleplus_template + infused enderpearl + powered rail + plain speed module. Proved in game on the exact bytes: single minecraft:speed@2 first in the parsed effects readout (strongest-wins over co-installed plain speed), buffer fell 10660 FE = 65x164 over 65 ticks; speed+ removed restores plain speed@0 at baseline 378; no-module control effects=none; unknown id refused; SELFTEST environmental16 inverting the amplifier ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 237 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the slice-31 selftest log was again found 0 bytes after remote pulls and restored verbatim from the guard copy (identical sha256). All + potion variants are now closed."""
-
-[[versions]]
-version = "0.2.34"
-published = "2026-12-10"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "1be30f453db62de22e0ce10d1cdef0533241f15cfff108d36ed5e248e0b5cc6f"
-changelog = """Slice 34 adds the saturation+ module (next + variant in jar registration order): minecraft:saturation at amplifier 2, 0.003 RF/tick derived from the jar (createSaturationPlusModule, saturationPlusRFPerTick; no availability flag), trunc 18, seven-slot rf=164. Instant-at-pin re-checked: saturation registers instant:true, but the mod-API add path stores it regardless (slice-30 path), re-proved at amp 2 in game. Proved on the exact bytes with plain saturation co-installed: the parsed readout carries a single minecraft:saturation@2 (strongest-wins), buffer fell 10496 FE = 64x164; removing saturation+ restores plain saturation@0 at baseline 378; no-module control effects=none; unknown id refused; SELFTEST environmental15 inverting the amplifier ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 234 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the slice-31 selftest log was again found 0 bytes and restored verbatim from the e2e-guard copy of the same leg."""
-
-[[versions]]
-version = "0.2.33"
-published = "2026-12-10"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "bc8b21039eff014c183ee9d8e5bcb284575710ac52d2fbc0751aca5926bece6b"
-changelog = """Slice 33 adds the haste+ module (first + variant): minecraft:haste at amplifier 2, 0.003 RF/tick derived from the jar (createHastePlusModule, hastePlusRFPerTick; no availability flag), trunc 18. Proved in game on the exact bytes with plain haste co-installed: the parsed effects readout carries a single minecraft:haste@2 (strongest-wins), rf=164, buffer fell 10824 FE = 66x164; removing haste+ restores plain haste@0 at baseline 378, no-module control effects=none, unknown id refused, SELFTEST environmental14 inverting the amplifier ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 231 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the canonical slice-31 selftest log was again found 0 bytes and restored verbatim from the e2e-guard copy of the same leg."""
-
-[[versions]]
-version = "0.2.32"
-published = "2026-12-10"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "20bcd8ae524a383c95c50497a0d90cdc10b302dde10f04f19d09cb19684aab8d"
-changelog = """Slice 32 adds the weakness environmental module (twelfth distinct id, thirteenth module item): minecraft:weakness at amplifier 1, 0.01 RF/tick derived from the jar (EnvironmentalControllerItem createWeaknessModule, EnvironmentalConfiguration cost/availability), trunc 62, seven-slot rf=252, non-instant at the pin. Proved in game on the exact bytes: effects=minecraft:weakness@1 first in the parsed readout, buffer fell 17136 FE = 68x252, no-module control effects=none, poison restored at 378, unknown id refused, SELFTEST environmental13 inverting the amplifier to FAIL/EXIT:1. Ladder at Horizon 11cd443: 228 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure: the canonical slice-31 selftest log was found 0 bytes and restored verbatim from the build-slot guard copy of the same leg (identical stream minus slot header/footer)."""
-
-[[versions]]
-version = "0.2.31"
-published = "2026-12-10"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "5aee3cb3da27407da05f5dc7227600621175b9f088dfae6d0860ba3f29cabcfd"
-changelog = """Slice 31 adds the slowness environmental module (the artefact's eleventh distinct id): minecraft:slowness at amplifier 3, 0.012 RF/tick derived from the jar (EnvironmentalControllerItem createSlownessModule, EnvironmentalConfiguration cost), trunc 75, seven-slot rf=278. Proved in game on the exact bytes: effects=minecraft:slowness@3 first in the parsed readout, buffer fell 19182 FE = 69x278 over the leg, no-module control effects=none, poison restored at 378, unknown id refused, and SELFTEST environmental12 inverting the amplifier to FAIL/EXIT:1. Ladder at Horizon 11cd443: 225 unit tests pass (red-first 3 failed as expected), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.30"
-published = "2026-12-10"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "40351dcf283e3a565b0b90bcc46ccbd8ee718508f32ca1c4d4c2f17ec341d463"
-changelog = """Slice 30 adds the saturation environmental module (the artefact's tenth distinct id): minecraft:saturation at amplifier 0, 0.001 RF/tick, read back from the player's own effect store in game (`effects=minecraft:saturation@0,...`, seven-slot rf=140 vs the 378 poison baseline, buffer fell 9100 FE over 65 ticks), with no-module control `effects=none`, poison restored at 378, and SELFTEST environmental11 inverting the amplifier to FAIL/EXIT:1. Also repairs the 0.2.29 selftest evidence tail (trailing FAIL + EXIT:1) so the gate reads the counterfactual. Ladder at Horizon 11cd443: 222 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.20"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "86befcbad4ba701cc761448edea409761d05598271e387ef88d6d35a16562e57"
-changelog = """This version adds the regeneration-plus environmental module: the same potion id at amplifier two with its own per-tick cost. The artefact truncates each module's own contribution before summing, so adding a second module changes the total by more than a flat rate; the buffer deltas prove it, falling 1,170 FE with one module and 4,810 with two over the same sixty-five ticks. The stronger amplifier replaces the weaker on the same potion id and removing the module restores amplifier zero. Buff-type modules stay blocked because the pin has no player-buff store to read them; re-check that at a new pin."""
-
-[[versions]]
-version = "0.2.19"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "7a13f87dcf1804dfee0d72971a02603ad2611deb060dd3f59b71d0be20fae612"
-changelog = """This version adds the environmental controller with its first module. The effect surfaces were measured as stamped before any code — entity lookup, effect key, living effect reads and writes — so no effect command was invented. The artefact's volume and RF formulas were carried, including its default volume of three hundred and twenty-two thousand rather than a naive circle area. Proven in game by a parsed readout showing regeneration at amplifier zero with the energy falling by exactly the displayed rate over the replies' own tick window, while no-power, disabled, out-of-radius and no-module cases all read no effect. Two load-time defects found on the first run were fixed at the root."""
-
-[[versions]]
-version = "0.2.18"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "cb690fab949b3c4fb2f0353324f9687b62ea20aa4365ddb7157141d2a299d0fd"
-changelog = """This version adds the logic wire, the last expressible logic-family sibling. The block gate passed — it is a directional signal relay with no cross-block network table. The two directional conventions had to be mapped in game: the pin's signal read uses vanilla's backwards direction while the block-signal event's face is consumer-facing, so the artefact's input-side test becomes a comparison with the opposite face. Proven by a six-wire run lighting a far lamp, a broken link leaving it dark, and a lone-wire directional differential. The loop guard stops reentrant propagation. One hundred and eighteen strict e2e logs stay green."""
-
-[[versions]]
-version = "0.2.17"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "224a3fbba5a7d93c4cbef0e8b2ef73495c9a588bd036c0e7a3985ee8245b5684"
-changelog = """This version adds the redstone transmitter and receiver pair. The artefact's world-saved channel table is persisted through the pin's world-data-files surface — the same path other ports use — so a written strength survives a real relaunch; no chat-command stand-in. Read from the artefact: a fresh channel is minus one, the transmitter writes only on a changed input, and a digital receiver collapses any positive value to fifteen while an analog one preserves the exact strength. Proven in game by a fed transmitter lighting a lamp on channel one while channel two stays dark, a five-wire analog run preserving eleven, and the value still reading eleven after relaunch. The inverted self-test exits one."""
-
-[[versions]]
-version = "0.2.16"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "ea0e6171d339385206350b8111a6ad47b832bc3b806a5a03fc1c6f37aa61192e"
-changelog = """This version adds the inventory checker, the last expressible logic sibling. Read from the artefact: it reads the input-side neighbour's live item slots with no provider of ours, checks one slot every ten ticks, and drives full or no redstone strength from the count, damage mode and optional tag. Proven in game with a vanilla chest holding one stone: matcher and amount give a lit lamp at fifteen, a stack of one against an amount of two gives zero at the same slot, and a redstone-block control drives the same lamp. The tag gate is unit-tested only, as the harness has no second-tag scenario; the GUI fields are set by command as with every logic sibling. The capability was measured first and is not blocked."""
-
-[[versions]]
-version = "0.2.15"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "5d59ce3f605cf106fa2ea8359e4497727bb37f3392b3b759877c117dd90d604d"
-changelog = """This version adds the three-input logic block. Read from the artefact: the eight-cell truth table is indexed by a mask of the left, input and right signals, a cell of minus one keeps the previous output, and any other cell drives full or zero strength. The eight GUI cells are set by command, the established stand-in. Proven in game from reply game-time stamps: mask five with a one cell lights the lamp, minus one keeps both the output and the changed flag, a zero cell darkens it at the same mask, and a zero-input window changes nothing. The earlier sensor, sequencer, timer, counter and analog legs stay green. Invchecker is expressible through the neighbour item capability but costs more, so it was left for the next slice rather than assumed blocked."""
-
-[[versions]]
-version = "0.2.14"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "209077df6d5fedf5aa1d7eedb15b9b01635e73ad8036f91cf8a47c33153b057b"
-changelog = """This version adds the analog redstone computer. With the reference's identity defaults it passes the input level through; otherwise it truncates floor(input times the multiplier, plus the addend) for the equal, less and greater branches and clamps to zero through fifteen, waking neighbours only on a change. The six GUI-only fields are set by command, the established stand-in. Proven from game-time stamps: 15 at multiplier one-half truncates to seven, identity returns fifteen, and the zero-input and equal-multiplier-zero cases give zero; a negative result clamps. Digit is not carried — its tile has no redstone output at all, only a client renderer, so there is no fail-capable lamp assertion to make. The earlier sensor, sequencer, timer and counter legs stay green."""
-
-[[versions]]
-version = "0.2.13"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "b82e87029d1f98349c125339021d923dabf467a52719911e3dda20941f885e41"
-changelog = """This version adds the counter, which counts rising redstone edges and lights an output on the configured limit. The reference only writes the output inside the pulse branch, so the fifteen is a level latch that stays until the **next** rising edge clears it and resets the count; a held input is never counted twice. Proven from the replies' own game-time stamps with a limit of four: the fourth pulse lights the lamp, the next pulse clears it, and a no-pulse window leaves the output untouched. GUI-only fields are set by command, recorded as a deviation; the input is sampled from the input-side neighbour rather than the block's own emitted signal."""
-
-[[versions]]
-version = "0.2.12"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "d384c5262a6a9f4838cc2f3d26b3b1c2026c220c54bc0216d747bd457597b13f"
-changelog = """This version adds the timer, a redstone block that fires a one-tick pulse after a configured delay from each rising input edge and then repeats. The reference's countdown is read rather than assumed: the first firing is delay minus one ticks after the edge, `pauses` holds the countdown while input stays high, and the input is sampled directionally from the input-side neighbour — the same trap that gave the sequencer a phantom self-edge. Proved from the replies' own game-time stamps: an edge at tick three hundred and nine fires at three hundred and twelve for a delay of four, a six-hundred-tick delay gives a one-tick pulse, and a no-edge window stays dark."""
-
-[[versions]]
-version = "0.2.11"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "6184edc93fc748a0a1eab067bf15905d0ab25cd24ac87d402e1a418d0b671389"
-changelog = """This version adds the sequencer, a redstone block that steps a sixty-four-bit pattern on rising input edges across the reference's seven modes. Twenty-eight mode rules were written red before the implementation, and the in-game leg found a real integration defect: the input probe included the sequencer's own emitted signal, so a high output latched a phantom edge; reading the input-side neighbour directionally fixed it. Proven with lever pulses driving a lamp through successive bits, a wrap, an all-zero differential and a redstone-block control, with the sensor, analyzer and teleporter legs still green."""
-
-[[versions]]
-version = "0.2.10"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "a2b5a1427d6a2d50f09e93179cb63a9cb870bb1b6cb274a172ea7fb11803cfc3"
-changelog = """This version adds the sensor, a logic block that checks the block on its input side every ten ticks and drives a redstone signal of fifteen or zero. The dialing device was the named gap, but the artefact shows its entire behaviour is a GUI command protocol this pin cannot express and this port has no menu machinery, so the agent switched to the sibling sensor rather than inventing a destination registry. Proven with a vanilla lamp that lights only while the named block sits in front, plus a vanilla redstone-block control, a dirt differential and a restore. The earlier teleport and analyzer legs remain green, and a stability fix replaced a call absent from the older SDK build so both fit checks pass."""
-
-[[versions]]
-version = "0.2.9"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "54791b79cda99b677de4d308cf2f96483a02bb4210e3abe4559af8328b863cf5"
-changelog = """This version adds the destination analyzer, a passive block that reports whether a dialled receiver can accept a teleport. The artefact corrected two things: there is no analyzer block entity, and the block emits no redstone at all — readiness is a three-colour readout, fifteen green, seven yellow, zero red. The rule is read from the receiver: two clear blocks above it and five thousand energy, with a missing receiver reported as a warning rather than an unknown. Proven on the readout at three states — underpowered zero, charged fifteen, blocked above zero — with the inverted assertion failing at the fifteen it should not have read and the previous teleport family still green."""
-
-[[versions]]
-version = "0.2.8"
-published = "2026-11-24"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "60b0204474fda391b15947f1c44a8812ada6710dd9281fa7ed9836e98fbf317d"
-changelog = """This version adds the matter transmitter, receiver and booster — which the artefact shows are a player teleport family, not a matter transport one. The dispatch's proposed sender/receiver matter balance does not describe this mod and was not fabricated: the transmitter finds a player in its beam, spends the dialled trip's energy over time and teleports that player across dimensions, while the receiver is a destination marker and the booster an adjacency safety flag. Proven on the player rather than on a buffer: an undialed machine leaves a player in the beam, and after dialling the End the same player arrives at the destination coordinates with the readout showing the spent energy and cooldown. The unmodded game refuses the item entirely and the inverted assertion fails at the unchanged position."""
 
 [[versions]]
 version = "0.2.7"
@@ -250,7 +63,9 @@ published = "2026-11-22"
 game = "26.3"
 file = "rftoolsutility.hmod"
 sha256 = "2f4706bc8c2e35c148df11762cc2219ddca249fbefa23e625341e93c1d22adaf"
-changelog = """Slice 8, the matter beamers: a block that eats a stack of material and sends matter to a spawner it is linked to, which closes the feed half of the matter gate. The beamer reads a recipe's three material sources itself rather than trusting the recipe's older object form, and it carries the four living tags so the empty living form yields its own reduced amounts. Proven in game with parsed values across nine phases: a link to a stone block is refused, to a spawner four blocks away is made, a target twelve blocks away is refused and a beamer cannot link to itself; eight items and four thousand FE give exactly two sends, the store growing by two for the first material, two for the list form and three for the living form at its one and a half per block, with the buffer emptied; cobblestone is refused with both the items and the energy kept; no power and no redstone send nothing; and a broken beamer carries its link, its count, its energy and its contents back. Two defects in the reference are fixed rather than copied: it spends the energy before it knows the material is accepted and burns it on a refusal, and it consumes a zero-yield living item for no matter. The link is a command because no wrench exists in this port or its parent, and the twenty tick clock is the tick's own game time rather than a saved counter."""
+changelog = """
+Slice 8, the matter beamers: a block that eats a stack of material and sends matter to a spawner it is linked to, which closes the feed half of the matter gate. The beamer reads a recipe's three material sources itself rather than trusting the recipe's older object form, and it carries the four living tags so the empty living form yields its own reduced amounts. Proven in game with parsed values across nine phases: a link to a stone block is refused, to a spawner four blocks away is made, a target twelve blocks away is refused and a beamer cannot link to itself; eight items and four thousand FE give exactly two sends, the store growing by two for the first material, two for the list form and three for the living form at its one and a half per block, with the buffer emptied; cobblestone is refused with both the items and the energy kept; no power and no redstone send nothing; and a broken beamer carries its link, its count, its energy and its contents back. Two defects in the reference are fixed rather than copied: it spends the energy before it knows the material is accepted and burns it on a refusal, and it consumes a zero-yield living item for no matter. The link is a command because no wrench exists in this port or its parent, and the twenty tick clock is the tick's own game time rather than a saved counter.
+"""
 
 [[versions]]
 version = "0.2.6"
@@ -258,7 +73,9 @@ published = "2026-11-22"
 game = "26.3"
 file = "rftoolsutility.hmod"
 sha256 = "f476e13730dc1888e823c84002135ba4260f5cb4e19f4c64b48d5d5c6253bbcb"
-changelog = """Slice 7, the spawner's matter gate: a spawn now needs three matter amounts as well as its energy, and it spends each by its own amount. Our brief called for three fluid tanks and the artefact says otherwise: the reference stores three floats in the machine's own data, filled by a beamer that sends an item rather than a fluid, and there is no fluid anywhere in that module. So the port keeps the three floats, and a command writes what a beamer's send would add, which is provenance rather than an API gap — the pin can declare fluids, it is simply not what this machine does, and inventing them would have let pipes feed a spawner that upstream cannot feed. Proven in game with a three-step differential on the same machine: eight hundred FE and empty stores spawn nothing and spend nothing; stores a hair short of the recipe spawn nothing and keep both their energy and their matter; exactly enough spawns one zombie and leaves the energy at zero with all three stores emptied. A second spawn spends each store by its own amount and leaves the remainder, changing the mob clears the stores, the broken item carries them, and the unfed twin in the other dimension keeps its zeros."""
+changelog = """
+Slice 7, the spawner's matter gate: a spawn now needs three matter amounts as well as its energy, and it spends each by its own amount. Our brief called for three fluid tanks and the artefact says otherwise: the reference stores three floats in the machine's own data, filled by a beamer that sends an item rather than a fluid, and there is no fluid anywhere in that module. So the port keeps the three floats, and a command writes what a beamer's send would add, which is provenance rather than an API gap — the pin can declare fluids, it is simply not what this machine does, and inventing them would have let pipes feed a spawner that upstream cannot feed. Proven in game with a three-step differential on the same machine: eight hundred FE and empty stores spawn nothing and spend nothing; stores a hair short of the recipe spawn nothing and keep both their energy and their matter; exactly enough spawns one zombie and leaves the energy at zero with all three stores emptied. A second spawn spends each store by its own amount and leaves the remainder, changing the mob clears the stores, the broken item carries them, and the unfed twin in the other dimension keeps its zeros.
+"""
 
 [[versions]]
 version = "0.2.5"
@@ -266,7 +83,9 @@ published = "2026-11-21"
 game = "26.3"
 file = "rftoolsutility.hmod"
 sha256 = "213695fc2d98491ee0a99dfd38ceaa4bb3ee9b591d41fa7921a19d9fca2ee4fb"
-changelog = """The crafter and spawner ticks now act in the dimension the tick runs in rather than in whichever dimension happens to hold a matching block at those coordinates. With the same machine at the same position in two loaded dimensions the defect was sharper than a wrong choice: the spawner paid its energy and spawned nothing, because a level that is not in place refuses a spawn, so it silently died while the twin stood idle. Proven by placing a crafter and a spawner at identical coordinates in the End and the Overworld, feeding only the End pair, and reading both back through their own dimension: the End crafter crafts twelve planks for its three logs and the Overworld twin stays empty, the End spawner produces its zombie and spends its eight hundred while the twin stays at zero, and a selftest that expects zero there fails."""
+changelog = """
+The crafter and spawner ticks now act in the dimension the tick runs in rather than in whichever dimension happens to hold a matching block at those coordinates. With the same machine at the same position in two loaded dimensions the defect was sharper than a wrong choice: the spawner paid its energy and spawned nothing, because a level that is not in place refuses a spawn, so it silently died while the twin stood idle. Proven by placing a crafter and a spawner at identical coordinates in the End and the Overworld, feeding only the End pair, and reading both back through their own dimension: the End crafter crafts twelve planks for its three logs and the Overworld twin stays empty, the End spawner produces its zombie and spends its eight hundred while the twin stays at zero, and a selftest that expects zero there fails.
+"""
 
 [[versions]]
 version = "0.2.3"
@@ -274,7 +93,9 @@ published = "2026-11-21"
 game = "26.3"
 file = "rftoolsutility.hmod"
 sha256 = "d12c3646abde71c541adc707add6a044a934a77ce375a301d4de1a46e52c27b7"
-changelog = """Slice 4, the spawner: a machine that sets a mob and spawns it on the neighbour its facing names, at the cost the mob's own recipe declares, with the mob chosen by a data recipe rather than a menu. The jar ships seventy such recipes, not the hundred our notes guessed, and all seventy travel byte for byte, because they carry the ingredient lists in a form this port deliberately never parses. Proven in game with the counterfactual on the same machine: with no energy it spawns nothing across sixty ticks and its counter stays at zero, and with the eight hundred its zombie recipe costs it spawns exactly one zombie within five blocks and leaves nothing in the buffer; a blaze costs a thousand and sets the second spawn's offsets. An absent mob is refused with the recipe count named, and an unknown id is refused before any energy is spent. That last point is a defect this port does not reproduce: upstream consumes the energy and clears the matter amounts before it checks whether the mob exists, so a recipe for an absent entity costs everything for a spawn that never happens. This port pays only once the spawn has answered."""
+changelog = """
+Slice 4, the spawner: a machine that sets a mob and spawns it on the neighbour its facing names, at the cost the mob's own recipe declares, with the mob chosen by a data recipe rather than a menu. The jar ships seventy such recipes, not the hundred our notes guessed, and all seventy travel byte for byte, because they carry the ingredient lists in a form this port deliberately never parses. Proven in game with the counterfactual on the same machine: with no energy it spawns nothing across sixty ticks and its counter stays at zero, and with the eight hundred its zombie recipe costs it spawns exactly one zombie within five blocks and leaves nothing in the buffer; a blaze costs a thousand and sets the second spawn's offsets. An absent mob is refused with the recipe count named, and an unknown id is refused before any energy is spent. That last point is a defect this port does not reproduce: upstream consumes the energy and clears the matter amounts before it checks whether the mob exists, so a recipe for an absent entity costs everything for a spawn that never happens. This port pays only once the spawn has answered.
+"""
 
 [[versions]]
 version = "0.2.0"
@@ -282,4 +103,6 @@ published = "2026-11-10"
 game = "26.3"
 file = "rftoolsutility.hmod"
 sha256 = "7121e48f95642d568cd0561181c9cafbd4d458eb94fa4f5d0febdb1089710a5a"
-changelog = """First release"""
+changelog = """
+First release
+"""
