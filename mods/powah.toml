@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-13"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "d672f389ad8fb72e56698539b4f568e90d9832c24932a3e3b1e63a28d1d5ad69"
+changelog = """Powah 0.2.32 Lens of Ender (slice 32, finish-only respawn: prior agent died after ladder + launcher build before any e2e leg or record; adopted verified artifacts re-checked byte-identical, jar gate re-verified independently, two harness defects in tools/e2e-lensofender.sh fixed, all missing legs run; no product source changed in this respawn). BUILD_LOCAL unset compiles forwarded; scoped-local only fits, verify-sdk-package and launcher build (slices 25-31 form). Forwarded e2e tried first via build-slot e2e and failed remote (relative script path exit 127, log kept), so legs ran local via build-slot run step e2e with launcher env. Gate jar Powah-6.2.10 tag v6.2.10: item registration plain 64-stack no recipe exists expressible; install via use_item_on_block expressible; generation-without-sky expressible (runtime rule already existed, glue now reads saved has_lens_of_ender flag); removal drop via block_drops expressible with stated deviation only break route pops lens (upstream pops on any removal). Pane-to-lens acquisition gated expressible via ItemPart::item_interact_mob but deferred to next slice. Proved in game launcher native-11cd443: main PASS EXIT:0 — roofed starter panel at noon held exactly 5000 FE unfitted while open control rose +180 FE over dt=9 (20 FE/t); fitting lens (2 held to 1 inventory_change -1; second use free) read sky covered day true lens fitted and generated +100 FE over dt=5 at exactly 20 FE/t; survival break dropped panel x1 and lens x1 parsed, unfitted panel dropped no lens. SELFTEST=lens-of-ender FAIL EXIT:1 (120 FE over 6 ticks); unmodded control refuses panel id. All 8 regressions PASS EXIT:0 same bytes (crystal-blocks, charged-snowball, dry-ice, uraninite, reactor, thermo, magmator, link). Harness fixes red logs kept: open column must clear to y250; face-aimed interact refuses 1/16-slab panel so leg point-aims look-at 44.5 100.03 62. Ladder: 160 unit passed (was 157), clippy/fmt clean, package built twice byte-identical, check/fits/dialect/carry green, launcher build green."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-12"
 game = "26.3"
