@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "47096ef8f05087ab34e36563114c8d3cf7e15659549b89de06f18b0e85865927"
+changelog = """ComputerCraft 0.2.36 peripheral library remainder (slice 37, finished by adoption after provider deaths): prior probe/red/implementation/ladder/build adopted after on-disk verification (slice37-computercraft leases already released, nothing duplicated); this session ran launcher+verify, both e2e legs, a fresh ladder lease, notes and gates. Scoped BUILD_LOCAL=1 leases for launcher+verify, both e2e legs and the fresh test lease (slices 34-36 measured); BUILD_LOCAL otherwise unset. TDD red adopted (400 passed, 4 failed, TEST_EXIT:101); ladder fresh re-run: fmt clean, clippy clean, 404 passed, package built twice cmp-identical, check and fits green, launcher build and verify-package 1/1 green. Proved in game on exact bytes: default phases A-AT,G PASS EXIT:0 (AT prints peripheral names back/right, back monitor hi, write|nil|write, modem left computercraft:modem parsed); SELFTEST=peripheral-find FAIL EXIT:1 at phase AT with V-AS green before it. Gates: check-slice exit 0, e2e logs 66/66 exit 0, skills PASS."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-12"
 game = "26.3"
