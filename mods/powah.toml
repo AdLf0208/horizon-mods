@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-12"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "e5a3bd5bce1d0fbb3480df3ac693bf0884da741ee281b72520ab04ab83171a65"
+changelog = """Powah 0.2.28 uraninite block + reactor carbon/redstone proof (slices 25-28 consolidated publish): uraninite_block carried from jar Powah-6.2.10 (Blcks.java:63 Properties.metal 2.0/20.0; blockstate/models/item-def/texture/loot drops-itself/advancements x2/c:storage_blocks/uraninite/lang all carried byte-for-byte). Both recipes shapeless in jar (9 uraninite to 1 block; 1 block to 9) — brief 3x3 guess corrected. needs_iron_tool left as jar c:ores/uraninite (ores only, crystal-block precedent); raw_uraninite_block is orphan texture, not carried. Authored block declaration (2.0/20.0, iron_block sounds) via carry_slice28 (13 files). This block is the behaviour change making 0.2.28 differ from published 0.2.27 (entry-diff during slice 25 proved reactor code already shipped in 0.2.27; slices 25-27 re-proved reactors incl. carbon/redstone slot windows mirror-exact on the unpublished re-cut). Proved in game on exact bytes: 9 uraninite crafted 1 block in real table (x1 parsed, 9 consumed), hand-placed/read back, both tags pass, survival iron-pickaxe mine drops itself x1 parsed, 1 block crafted back to 9 uraninite parsed; reactor (incl carbon/redstone mirrors), thermo, magmator, link all PASS same run; SELFTEST=uraninite-block FAIL EXIT:1; unmodded control Unknown block type EXIT:1. Ladder at pin 11cd443: 156 unit tests pass, clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, dialect 0, launcher built. Compiles forwarded; scoped-local only fits + local verify + local launcher build."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-12"
 game = "26.3"
