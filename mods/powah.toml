@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-12"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "92cc2d7f6a473d326ea515018895c602472eebf9996551fc33d02b704f35d6ba"
+changelog = """Powah 0.2.31 crystal storage blocks (slice 31, finished by adoption after provider death): four remaining blocks energized_steel_block, niotic/spirited/nitro_crystal_block carried on slice-28 uraninite_block shape (registrations hardness/sounds/tool, blockstate/models/item-def/texture, loot, 9-to-1 + 1-to-9 recipes, tags) via existing generators. uraninite_from_uranium audited blocked(c:ingots/uranium): prepared 26.3 data holds only minecraft, greps for ingots/uranium and uranium both 0 lines, no row in powah data/src — no row written, no craft claimed. Proved in game on exact bytes (re-verified from logs by finisher): per block 9-to-1 craft (result count 1 parsed, inventory 1 block / 0 material), hand-place read back by ctl block own id, mineable/pickaxe tag Test passed, survival iron-pickaxe break drops itself x1, 1-to-9 back to 9 parsed. Regressions same package: charged-snowball, dry-ice, uraninite, reactor, thermo, magmator, link all PASS EXIT:0 (magmator/link logs copied sha-identical into powah-e2e suite). Default PASS EXIT:0; SELFTEST=crystal-blocks FAIL EXIT:1; control Unknown block type EXIT:1. Ladder at pin 11cd443: 157 unit tests pass, clippy/fmt clean, carry checks 22-31 all exit 0, package built twice byte-identical (adopted logs), check/fits/dialect green, verify-package 1/1 fresh at finish, launcher built. BUILD_LOCAL unset at finish (no source changed, no leg rerun)."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-12"
 game = "26.3"
