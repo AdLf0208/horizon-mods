@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-12"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "0866544f3ffa20d90f6b31b84fda4d1cfc4ccc4dab8446be1a4023166597f8a1"
+changelog = """Theurgy 0.2.14 logistics nodes + copper wire: jar derivation finds FIVE logistics blocks, not six (logistics_connector_node, logistics_item_extractor, logistics_item_inserter, logistics_fluid_extractor, logistics_fluid_inserter) plus copper_wire (WireItem, Manhattan 32). Wire = undirected graph edges; leaf sub-networks key by (capability, frequency=0); extractors move every 20 ticks, fluid at most 5000 mB simulate-then-execute, items at most 64 from first matching slot, round-robin. No node/wire recipe names a sal ammoniac ore — ores not pulled in. Surface verdict present at pin 11cd443, nothing blocked (FLUIDS/ITEMS capabilities, BE types/Parts, data/merge_data, game_time grepped first). Shipped: pure src/logistics.rs (9 tests, TDD red first, 7 failures), five declared BEs with extractor ticks, copper-wire click joining/removing with spend/refund, /theurgy info arms, carried models/recipes/loot (958 content files). Deviations recorded: connector gains a BE; leaf target = first adjacent handler not placement-facing; pending endpoint session-scoped and spent in creative; frequency/filters/wand/wire-rendering/break-refund not ported. Defect found and fixed in game: first full run wired correctly but moved nothing — tick seeded BFS from block_entity(self), empty during its own tick; seeded from tick event NBT instead (probes document it, probe4 shows whole 1000 mB crossing). Proved in game on delivered bytes: Q bucket-filled tank 160 ticks disconnected control empty, wired via connector far tank parsed sal_ammoniac x1000 source drained; R 5 stone chest-to-chest over one wire; A-P regressions green same run; default PASS EXIT:0; SELFTEST FAIL EXIT:1. Ladder at pin 11cd443: 113 unit tests pass (104+9), clippy/fmt clean, generators --check green, dialect 51 files ok tree and package, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 scoped only to unit/clippy/fmt/package/check; launcher legs unset."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-11"
 game = "26.3"
