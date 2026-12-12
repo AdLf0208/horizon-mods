@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.21"
+published = "2026-12-12"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "5d21bd141bafd58f233a3bb80a7055fa4f4579548c0afcea7788ea569cc49d31"
+changelog = """Extended Industrialization 0.1.21 tesla handheld + player receivers (slice 22): gate re-derived expressible on slice-21 routes — handheld selection rides custom_data ei_tesla_selected, trigger corrected to plain use no sneak (TeslaHandheldReceiverItem.onItemUseFirst); carrier detection via transmitter-tick fresh scan (server_players + inventory_slots + position floor), linked when carried handheld names network; player FE surface via ItemPlace::PlayerSlot (0..35/100..103/-106) + ITEM_ENERGY inserts, sequential armor->main->offhand fill (ChargeInventoryHelper) inside one unified distributeLong fair-share pass; voltage none upstream (getCableTier throws) — player targets bypass tier filter, range/dimension still apply. Only blocked part: modslot (Curios) contents blocked(no mod-slot contents surface in this package). Proved in game on exact bytes (headless parsed): selection flips parsed tower readout receivers 1; one copper cycle exact (tower 16000->0 paying 640 drain, carrier flat drill 0->15360 FE, unlinked block receiver 0); cleared-selection and out-of-range carriers flat; calibrator/lethal/steamfeeder/nanosuit/transformer/chest/tesla + all earlier legs green same run. Default PASS EXIT:0; SELFTEST=teslahandheld FAIL EXIT:1. Ladder at pin 11cd443: 219 unit tests pass (was 214; red-first 17 errors exit 101), clippy/fmt clean, generators --check green, package built twice byte-identical, check and fits green, dialect 53 files, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped fmt-apply + launcher/e2e slots; compiles forwarded unset."""
+
+[[versions]]
 version = "0.1.20"
 published = "2026-12-12"
 game = "26.3"
