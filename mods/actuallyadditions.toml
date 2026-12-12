@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-12"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "48cf9d6fb379e9901c4801d949ec348877a53c26af91a1246fad160dfca93a9e"
+changelog = """Actually Additions 0.2.26 Lava Factory Controller: gate verdicts every part open, none blocked. FE buffer via Registrar::block_energy (battery 300000 cap, 2000 in, 0 out); shape scan via LevelRef::block with offsets (plus-minus1,+1,0),(0,+1,plus-minus1) from TileEntityLavaFactoryController.java:86-102; lava write via LevelRef::set_block + block_state_id; BE tick/info/charge by proven routes in this crate; tank absent by design (upstream declares none, line 32 is the only storage); redstone/comparator base defaults false/0 absent by design. Jar derivation: ENERGY_USE=150000 (line 31), 200 qualifying ticks (lines 69-78) spend exactly 150000 FE and set lava above; anything else zeroes the counter. Own crafts not carried (crystals/coils not shipped). Predecessor implementation adopted inspect-first (complete lavafactory carrier at 0.2.26 with red exit-101 and 140-passed logs but 0.2.25 delivered bytes); semantics re-derived independently, content carry re-proved byte-identical on rerun (317 files), ladder re-run forwarded, package built/check/fitted, launcher game built, both e2e legs run; three harness-only defects fixed (fixed-wait mid-cycle race now game-time-sound, NO-INFO blob parsing, guard timeouts). Proved in game on the exact bytes: charged 150000/300000 FE (work 48/200, shape HasAir), after cycle 1: 0/300000 FE (work 0/200, HasLava), cell minecraft:lava[level=0]; after cycle 2 identical — exactly 150000 FE per cycle, twice; differentials inert (incomplete recharged to 150000 with Incomplete and air cell; underpowered 149000 FE work 0 HasAir air; lava-capped 150000 FE work 0 HasLava lava unchanged). Default leg PASS EXIT:0 with fluid-pair/oil/coffee/ferment legs green and unmodded control refusing ids; SELFTEST=lava-factory FAIL EXIT:1. Ladder at pin 11cd443: 140 unit tests pass (red-first 134 passed 4 failed exit 101), clippy and fmt clean, recipe-keys clean, package built twice byte-identical, check and fits green, verify-package 1/1. Scoped local steps stated (assemble/stamp, package+check, fits, launcher build, e2e legs; forwarded e2e fails no exported game, signing channel local) with all compiles forwarded."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-11"
 game = "26.3"
