@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.24"
+published = "2026-12-13"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "f1b1b754808bfc662ee4fbe75cdb02cc51ee5f49db94ccb24a0acfe56ff1eca4"
+changelog = """Extended Industrialization 0.1.24 EI bucket items, honey subset (gate green no blocked part): gate first logged — jar + upstream tag 1.16.5-1.21.1 EIFluids.java:44-56 each holder registers liquid block + bucket item, honey bucket tag, blazing essence isGas; MI jar has steam_bucket. Pin per part: declare_world_fluid(bucket:true) synthesises block, flowing form and <fluid>_bucket item (content.rs:706-735); pin world_fluid_tests + theurgy precedent prove it in game. Verdict all ten fluids (9 EI + steam) expressible; blazing/steam carry no-gas-form caveat. Minimal subset per brief: honey as world fluid bringing extended_industrialization:honey_bucket; generated honey fill+empty pair (1000 mB, 2 EUx100; 51 generated rows) in shared canning table; jar lang keys; deviation 44 updated (honey closed, rest expressible-deferred). Compiles/tests/package/check/fits forwarded BUILD_LOCAL unset; BUILD_LOCAL=1 scoped launcher build + e2e legs only (local launcher GAME/CTL paths, as steamtier). TDD red (2 failed exit 101 honey row None) to green 229 passed (was 227), clippy/fmt clean, generators green, package built twice identical, check/fits/dialect/verify/launcher green. Proved in game headless parsed: wrong-fluid control (1000 mB distilled + bucket) inert 2000/32000 FE in 1000 mB distilled_water bucket slot active none; fill honey 1000 mB parsed in, after run honey_bucket x1 in empty (1000 to 0 exact, 2000 to 0 FE); emptying out 1000 mB honey bucket x1. Default PASS EXIT:0 steel-tier canned and every earlier leg green same run; SELFTEST=bucket FAIL EXIT:1 assertion alive. Gates fresh check-slice exit 0 e2e logs 97/97 exit 0 skills exit 0."""
+
+[[versions]]
 version = "0.1.23"
 published = "2026-12-12"
 game = "26.3"
