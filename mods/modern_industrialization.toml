@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-12"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "e021f02749bd4a89c15814102def4f677fb1bf0ffcc6d8d044d674dfabcb1df5"
+changelog = """Modern Industrialization 0.2.22 blades (slice 23): registers the 6 blade items + 6 blade macerator rows read directly from the jar (materials/<mat>/macerator/blade.json, eu 2, 1 blade to one certain output entry of 5 tiny dust; durations aluminum 200, bronze 100, copper 100, stainless_steel 400, tin 100, titanium 400 — identical to derivation, no discrepancy). No c:blades tag exists in the jar so none declared; invar_rotary_blade has no blade row and stays out (unit-pinned); all tiny-dust outputs already registered (slice 14). Counts both measures: 287 to 293 macerator rows (295 jar rows with the coke oven two); 275 of the jar 324 macerator-type files selected, 49 files remain (rotor 6, compat 16, gems/wood/terracotta/vanilla 6, mixer dyes 21). Proved in game on the exact bytes: all 6 blades give-accepted; 10000 FE + aluminum_blade reads 6000/32000 FE (400 EU = jar eu 2 x 200t) with exactly 5 aluminum_tiny_dust and blade consumed; slices 1-22 regressions green in the same run; SELFTEST=material blade-leg-first FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step per port AGENTS.md): 106 unit tests pass (red-first 103 passed 3 failed exit 101), clippy/fmt clean, generators --check clean, source check made for 11cd443 (376 API items), package built twice byte-identical, fits green, verify-package 1/1, launcher 0.2.22."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-12"
 game = "26.3"
