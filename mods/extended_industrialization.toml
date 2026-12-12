@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.23"
+published = "2026-12-12"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "1a201c9f0fd4b6aab90f404e2757ecb4249673eb028fa37a2bf6da037ff40c00"
+changelog = """Extended Industrialization 0.1.23 steel (steam) canning tier: gate first — jar steel artefacts cited, upstream EIMachines.java:254-266 (.steel().electric(), SteamMode.BOTH, 2 in/2 out, 16+16 buckets) and MI MachineTier.STEEL (4 EU/t, 4-bucket locked steam slot, slices 8/9 derivation); pin surfaces per part all present (block_fluids, declare_fluid, BlockEntityPart, block_container), no part absent, no blocked symbol, 0.1.22 legs kept green throughout. Compiles/tests/package/check/fits forwarded BUILD_LOCAL unset; BUILD_LOCAL=1 scoped only launcher build and two e2e legs (local launcher GAME/CTL paths). TDD red first (3 steel tests exit 101, 20 missing-symbol errors) to green 227 passed (was 223), clippy/fmt clean, 5 generators green, package built twice identical, check/fits/dialect/verify 1/1/launcher build green. Proved in game headless parsed: default PASS EXIT:0 — steam-less control inert (steam 0/4000 mB, in 350 mB water, glass bottle slot, active none, steam unchanged nothing taken); filled run steam 200/4000 mB before to 0/4000 after, in empty, slot 2 = potion(water) x1 — exactly 200 mB spent for one water bottle, bottle and water consumed; canned-food leg and every earlier leg green same run. SELFTEST=steelcanning FAIL EXIT:1 (assertion alive). Two red legs kept and root-caused: harness steam-fill race (fixed filling before reinserting bottle, assertion unchanged) and pre-existing tesla handheld/calibrator same-click clear race exposed by added ticks (runtime guard widened by one tick in both; genuine later clears still work; slices 21/22 green final run; guard fix changed package bytes so build/check/launcher/e2e all re-run on final sha). Gates fresh: check-slice exit 0, e2e logs 95/95 exit 0, skills exit 0."""
+
+[[versions]]
 version = "0.1.22"
 published = "2026-12-12"
 game = "26.3"
