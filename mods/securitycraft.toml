@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f1bd4a059b55375d39ec0cc8f61d2af874a33f344a66c824c88ff1eaa1720cd2"
+changelog = """SecurityCraft 0.2.50 chiseled tuff bricks cube pair (slice 50): mesh gate first before coding — jar sha256 75ac9e73 inventoried, 4 files byte-for-byte (blockstate 81 B, block model 163 B, item model 64 B, loot 294 B), zero builtin/entity (0 hits), parent reinforced_cube_column already carried byte-identical to reinforced_block (textures minecraft:block/chiseled_tuff_bricks and _top), 26.3 minecraft:chiseled_tuff_bricks empty schema 1 state. Gate PASS no blocked symbol. Counts: 521 jar reinforced blockstates, 36 carried before, 485 remaining before, 484 after (37 pairs). TDD red 140 passed 2 failed EXIT:101 to unit 142 passed; fmt clean clippy 0 warnings; package built twice byte-identical; check/fits local BUILD_LOCAL=1 Made for 11cd443 both EXIT:0 (test/lint/build forwarded BUILD_LOCAL unset; check/fits + launcher + offscreen e2e scoped local as slice 49); verify-package 1/1; recipe-types ok; launcher native-11cd443 built. Proved in game phases 1-59 PASS EXIT:0: phase 59 vanilla chiseled tuff bricks cube before minecraft:chiseled_tuff_bricks (screen playing), after reinforcer securitycraft:reinforced_chiseled_tuff_bricks from parsed ctl block called by owner via gameplay interact; phases 58/57/56/55/54 green same leg. SELFTEST=chiseled-tuff-bricks-cube FAIL EXIT:1. No screenshot for phase 59 (parsed ctl block claim stated explicitly). Gates fresh: check-slice exit 0, e2e logs 69/69 and 161/161 exit 0, skills PASS."""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-12"
 game = "26.3"
