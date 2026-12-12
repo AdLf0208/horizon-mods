@@ -29,6 +29,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "2a4931213838eb4dc779d695d0e9b25dde218415569f2922d2501b61e84fe514"
+changelog = """Oritech 0.2.28 hunter mode + budding energize (slice 20): surface gate open on all parts, no blocked(symbol) for either. Present at 11cd443: LevelRef::entities_in scan, classification MobCategory::Monster + LivingRef::alive HOSTILE_ONLY predicate, LevelRef::line_of_sight LOS with upstream 1.5-block skip from the head (clip from inside arm cell stops on arm itself; reproduced in probe, fixed in glue, re-probed), EntityRef::hurt minecraft:lightning_bolt damage 2.0 x (1/speed) every tenth tick with firing paid every tick, LevelRef::block_random_tick, existing ADDON_BLOCKS scan now nine with hunter neutral. Blocked remainder by scope: hunter modes HOSTILE_NEUTRAL/ALL blocked(no-hunter-mode-cycle); player/creeper charging and hunter looting not ported (deviations 3-4); quarry/yield/silk/crop/combi not ported. Proved in game on exact bytes: LL hunter — generator-filled arm trimmed to exactly 12800 FE (100 firings; any 100 consecutive ticks hold exactly ten damage ticks): in-range ravager 100 -> 80.0 (fall exactly 20 = ten 2.0 hits), buffer 12800 -> 0; out-of-range ravager untouched 100.0; speed-addon damage 3.0 at 192 FE unit-pinned. LM budding — random_tick_speed 0 + empty buffer gives no bud in 100 ticks (control); primed and aimed gives 4 bud-family neighbours, budding block intact (energized not mined), buffer 11008 -> 6784 FE paid. E2E default PASS EXIT:0 whole scenario incl LL/LM and LA-LK green; SELFTEST_HUNTER FAIL EXIT:1 at LL. Failed attempts kept as evidence (LF look-at-block lag deaths hardened with stance polls; LL stuck-buffer LOS start bug fixed in glue; pre-LL selftest harness death). Ladder at pin 11cd443: 229 unit tests pass (red-first 222 passed 6 failed, glue 228/1), clippy/fmt clean, carry --check 494 files 0 differ, package built twice byte-identical, check/fits green, verify-package 1/1, coverage exit 0, launcher 0.2.28. Compiles forwarded; check/fits scoped local; e2e local slot (remote exits missing horizon-ctl)."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "162c35389346de251594d643a11fad992471fef0a6dadea99cb93d29c770b426"
+changelog = """Oritech 0.2.27 laser arm addons + redstone gate (slice 19): all surface parts present, none blocked. Speed/redstone addon blocks already shipped (slices 5/6); connected_addons now scans the arm (-1,0,0) entry (LaserArmBlockEntity.java:701-706); signal read via LevelRef::has_neighbor_signal at the addon cell and at the arm; multiplier points gated at tick (:161), transfer cap/cost (LaserArmBlockBehavior.java:82, fireAtBlocks:181-183), mining step (:50-53), needed x efficiency (:541); saved oritech.redstone flag + laser_line AddonView fed the real scan. Jar rules: energyRequiredToFire = (int)(128 * (1/speed)) (:506-508); speed addon gathers 2/3 giving 192; needed x1.2 makes stone 1504, 8 firings = 1536 FE with carry 32 (baseline 1254/1280/26); efficiency addon needed 1045 @128; ultimate 223 in the jar f32 arithmetic (reciprocal one ulp below 1.75 — brief-vs-artefact correction, measured). Redstone: serverTick gates on !redstonePowered (:161); direct push at the arm (LaserArmBlock.java:92-102) and Control Unit Addon push (RedstoneAddonBlock.java:54-64, INPUT_CONTROL default) both write the one field. Proved in game on the exact bytes: LI speed addon frozen 5696 FE to 4160 (exactly 1536 spent, slot0 cobblestone x1, target air, progress 32) vs LG unfitted 1280 in the same run; LJ direct redstone held 4160 FE + progress 32 exact for 60 ticks beside a redstone block, removal spent exactly 1536 more; LK Control Unit held 4736 FE + progress 64 exact, removal returned to baseline exactly 1280; LA-LH green in the same run; default PASS EXIT:0; SELFTEST_ARMADDON FAIL EXIT:1 (spent 1536, inverted expectation 1280). Ladder at pin 11cd443: 222 unit tests pass (red-first unit 215p/5f and glue 220p/2f), clippy and fmt clean, package built twice byte-identical, check and fits green (scoped local pair), verify-package 1/1 twice, carry --check 486 files 0 differ, launcher built with new symbols. Kept failures recorded (slot-merge expectation error; post-restart look-at-block transient retried in harness, assertions unchanged)."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-11"
 game = "26.3"
