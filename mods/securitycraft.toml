@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "6be6d2396edc34f3bbe65ec9cd4abe666afa9cee59b19e14543d354497083ccb"
+changelog = """SecurityCraft 0.2.43 sandstone wall pair (slice 44, phase 52): 31st PAIRS entry. Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar 7 files byte-for-byte with sha256s (blockstate 6a43cb6d, post 2deff516, side bd368364, side_tall 03ad11e3, inventory/item daef1218, loot 3fd6c4fb); recipes as id proof (f99ffadb, 6ab3a817); zero builtin/entity (0/7); leaves parent to carried template_reinforced_wall chain, texture minecraft:block/sandstone; cube-vs-wall: cube reinforced_sandstone present, no plural reinforced_sandstones; prepared 26.3 minecraft:sandstone_wall schema east/north/south/up/waterlogged/west, 324 states. Walk: 22 carried before, 3 remaining (sandstone, tuff_brick, tuff). Implementation: PAIRS 30->31, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries byte-for-byte from jar, e2e phase 52 reusing phase 51 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-52, parsed ctl block sandstone wall after reinforcer securitycraft:reinforced_sandstone_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=sandstone-wall FAIL EXIT:1 at phase 52. No screenshot claim for phase 52 (parsed ctl block claim stated explicitly). Ladder at pin 11cd443: 129 unit tests pass (red-first 127 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-12"
 game = "26.3"
