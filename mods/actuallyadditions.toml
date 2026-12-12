@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-12"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "039e091a6b626b0cd163da5680e0eb1a5014f169f33671f0394bf3056f041d7a"
+changelog = """Actually Additions 0.2.29 Long-Range Breaker (slice 27): gate first at pin 11cd443, all parts open except GUI blocked(no-single-player-mod-screen). Jar: blockstate 6 facings, models, block_breaker_front/side_extended textures, plain self-drop loot, craft AAA/V (breaker + void_crystal, void crystal not carried — unshipped key recorded). Upstream TileEntityLongRangeBreaker: RANGE 8, ENERGY_USE 5, buffer 10000 capacity 20/t, 9 slots. Key semantics from gate (speculation corrected): firing gated on >=40 FE stored (ENERGY_USE x RANGE), then visits cells 1..8 stepping over air/unbreakable/refused cells with no charge (does not stop), 5 FE per block actually broken. Upstream defect fixed: per-cell drops computed with no tool while fake-AIOT harvest gate promises them — port passes netherite pickaxe (slice-26 precedent); 40 FE whole-range gate kept faithful. Proved in game on exact bytes (headless parsed, no screenshot claim): charged walk 100 FE — cells 41/42/43/45/47 air, bedrock 44 standing, cobblestone x5, comparator 1, energy 75 (5x5 FE exact), breaks behind bedrock and air gap; undercharged 39 FE inert 48 ticks (energy 39), at exactly 40 FE pulse mode waits, rising edge breaks 3 stones energy 40->25; range boundary cell 8 air cell 9 stone energy 100->95. Breaker/placer/XP/lava/fluid/oil/coffee/ferment legs and unmodded control green same run. Default PASS EXIT:0; SELFTEST=long-range-breaker FAIL EXIT:1. Ladder at pin 11cd443: 164 unit tests pass (red-first 158 passed 4 todo failures exit 101), clippy/fmt clean, recipe-keys 10 recipes 44 craftable 0 blocked, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. Compiles forwarded; scoped local content stamp, fmt-fix, package/check, fits, launcher and e2e legs."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-12"
 game = "26.3"
