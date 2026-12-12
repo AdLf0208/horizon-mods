@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "4c0462e07e8c627138cae742667b717fdbe9944b0cd2f1c465a78c1fa99bf050"
+changelog = """Nature's Aura 0.2.10 oak generator: artefact-over-brief finding recorded — oak is not scan-and-consume. BlockOakGenerator.onTreeGrow (BlockGrowFeatureEvent) downgrades a fancy-oak growth within radius 10 and queues the sapling position; BlockEntityOakGenerator.tick drains the queue and generates 100000 iff the position holds a minecraft:logs block and canGenerateRightNow(100000) allows (wantsLimitRemover true). The tree is never consumed. Pin verdicts: grow hook, cap predicate, tick Part and logs-tag probe all present; sapling class test, sphere search and queue are partial (id set / deterministic scan / volatile static queue, deviations recorded); particles not ported. Ore-spawn/nether-grass stay blocked(no-carried-*). This closes the generator-cap gap row (moss 0.2.8, flower 0.2.9, oak 0.2.10). Proved in game on the exact bytes (phase O, A-O same run PASS EXIT:0): tuned area 1900000, fancy oak on attempt 4, area exactly 2000000 (+100000, sapling position reads minecraft:oak_log, tree stands); fifteen capped growths leave area 2000000 unchanged; with generator_limit_remover below, fancy attempt 28 gives area 2100000 (+100000 past cap). SELFTEST=oak-cap FAIL EXIT:1; SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unknown command/block unmodded then PASS. No screenshot claimed (offscreen parsed values). Ladder at pin 11cd443: 39 unit tests pass (was 34; red-first exit 101, 22 missing-item errors), clippy/fmt clean, package built twice byte-identical, check and fits green (scoped local only), verify-package 1/1, data_shape clean, game build tag recorded. Pull-back trap hit and repaired (canonical sdk-test.log restored, 39 re-verified)."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-12"
 game = "26.3"
