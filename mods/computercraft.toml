@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "6a38bd0bed1241c97f354d73d8251266e8548be4c8c6f2c0e97730a540f41a95"
+changelog = """ComputerCraft 0.2.31 remaining metamethods (slice 32): probe first, recorded before code (per-metamethod verdicts with empirical lua5.4/luajit measurements); __len pinned as first element (answers 42). Minted: __len + rawlen, __unm, __concat, comparisons __lt/__le/__eq under Lua 5.2 shared-metamethod rule (also unblocks table.sort — slice 28 blocked(metamethod-lt) closed), __tostring via one helper shared by tostring/print/error/string.format, rawget/rawset/rawlen, and __newindex in both forms (proxy entries-equal write-back; first-parameter adoption bridge so the canonical rawset idiom stores; assignment now atomic clone-out/write-back). Blocked by symbol: blocked(no-newindex-intermediate-index), blocked(newindex-helper-rawset). Patterns remain blocked(pattern-engine). Proved in game on exact bytes (phases A-AO, V-AN green both runs): __len prints 42; __unm prints 7; __concat prints L TAB R; __lt/__le prints true TAB true | false TAB false; __eq true TAB false; __tostring TS|TS; rawget/rawset/rawlen 30 TAB 30|3 TAB 42; __newindex table-form 9 TAB nil; function-form print(t.x) 9; table.sort __lt 1 TAB 2 TAB 3. Default PASS EXIT:0; SELFTEST=metamethods2 FAIL EXIT:1 at AO. No screenshot leg (offscreen screen readouts only). Ladder at pin 11cd443: 349 unit tests pass (red-first 339 passed 10 failed exit 101), clippy/fmt clean, package built twice byte-identical, check/fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases exactly for red, ladder, package, check/fits, verify, launcher and both e2e leases (slices 25-31 pattern)."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-12"
 game = "26.3"
