@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.13"
+published = "2026-12-12"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "a492c8fbfe7dd53f51fc19df6dfed408cb842a1c744f840bed035bd4b2847325"
+changelog = """DeeperDarker 0.1.13 gloomy_cactus + lily_flower (slice 14): 145/149 declared, jar-derived asset bytes 0 (766 generated files). Census-walked: both DeferredBlock; GloomyCactusBlock extends CactusBlock (canSurvive, shapes, no tick override); LilyFlowerBlock extends FlowerBlock waterlogged, no useItemOn + LilyFlowerItem extends ItemNameBlockItem useOn — item-side piece cannot jointly unblock ice_lily, blocked(no-lily-flower-item-use-on). Also blocked kept: blocked(no-measured-light-level), blocked(no-gloomy-cactus-placement-soil), blocked(no-lily-flower-placement-soil), blocked(no-measured-lily-flower-effect); sculk_jaw blocked(no-sculk-jaw-block-entity). Recipe census correction (slice 13 wrong): exactly 1 across namespaces — minecraft orange_dye smelting gloomy_cactus; packager refuses vanilla-namespace files so carried own-namespace orange_dye_from_gloomy_cactus and smelted in game; lily_flower 0 recipes; createaddition:plants recorded-not-carried (packager refuses third-party namespaces, measured). Growth honesty: age15 growth differential failed identically for vanilla cactus rig — growth rides pin Cactus class by citation only, not claimed proven, leg removed not weakened. Proved in game on exact bytes: gloomy_cactus age0/age15 + lily_flower waterlogged false/true parsed; furnace smelt consumes cactus -> orange_dye x1; both mining legs drops picked up counts 0->1 cells air; slices 1-13 green same run. Default PASS EXIT:0; control PASS EXIT:0 unknown items; SELFTEST FAIL EXIT:1. Ladder at pin 11cd443: unit/clippy/fmt clean, carry/gen/verifiers OK, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 scoped ladder + launcher rebuild; offscreen e2e local. GPL-3.0-only rank 1, source travels."""
+
+[[versions]]
 version = "0.1.12"
 published = "2026-12-12"
 game = "26.3"
