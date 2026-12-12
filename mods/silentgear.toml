@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "38c0a0aba42eb5d7d64d364659579fd286a27e053f2c648da44812c42a29583d"
+changelog = """SilentGear 0.2.8 helmet armour piece: helmet = helmet_plates (main) + lining (recorded deviation: lining optional upstream, command follows helmet_with_lining). Armour fold: durability = 11 x armor_durability (iron 165, diamond 363), worn rows armor/helmet plus generic armor_toughness (iron 2/0, diamond 3/8 folded from jar); template minecraft:iron_helmet; patch = max_damage + head attribute rows, no tool patch. Equip surface exists (ctl use-item to pin equip_use); worn slot-36 readback proved. Two blocked surfaces recorded: SgAttributes.MAGIC_ARMOR custom attribute registration, and pinned equip_use double-apply (equipping measured count 2, client prediction + server both swap; worn readback asserted, hand conservation not claimed). Proved in game on the exact bytes: AQ refusals verbatim (incl. mirror plates to pickaxe), AR lining refusal, AS0/AS vanilla differentials, AS iron patch rows amount 2.0/0.0 + gear component, AT worn slot-36 readback, AU diamond 363/3/8 worn readback; six gear legs green in the same run; default PASS EXIT:0; SELFTEST=1 FAIL at AS EXIT:1 (armor amount inverted). Ladder at pin 11cd443: 49 unit tests pass (was 45; red-first exit 101, 6 missing-feature errors), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 scoped only to in-port compile leases; launcher e2e legs leased unset."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-11"
 game = "26.3"
