@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-12"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "55645da7cdd37ed773a2ca68a3a5e8acabae0792cd55fe36381084317b5bc788"
+changelog = """Extended Industrialization 0.1.17 universal transformer (slice 18): artefact correction recorded — upstream is not a numeric FE-ratio converter but a pass-through voltage transformer (EIMachines.java:376-379, tag 1.16.5-1.21.1): one buffer of 200 * max(from.eu, to.eu) EU, insertable gated on the FROM cable tier, extractable on the TO tier, EU conserved; tiers manifest as capacity, step-direction face routing (step-up: output face only; else: all but output), and TO-tier neighbour acceptance; tiers are dynamic casing-slot state (default LV/LV, output north). Gate per part at 11cd443: core expressible (block/BE/tick/saved state/info/capability fill) and shipped; blocked: dynamic capacity + face split (no dynamic capacity/face routing in ModEnergyBuffer — declared at static EV/EV ceiling 16384000 FE, both ways all faces), source-tier admission (no energy insert admission hook), SV pairings (ModEnergyBuffer capacity i32 overflow); not ported: casing GUI slots/drops (MI hull items), redstone gate, item drain/charge use. Deviations 41 and FINDINGS slice 18 record the census. Proved in game on the exact bytes: 25600 FE filled through the energy capability drained exactly to the west LV receiver in LV/LV (MV hatch east + north output-face receiver at 0), and exactly to the MV hatch on the west output face in LV-to-MV step-up (east MV hatch + north LV receiver at 0); SV pairing refused; unmodded control Unknown block type; all prior legs (chest through distilled) green in the same run; default PASS EXIT:0; SELFTEST=transformer FAIL EXIT:1. Ladder at pin 11cd443: 199 unit tests pass (was 190; red-first 36 compile errors exit 101), clippy/fmt clean, generators --check clean, package built twice byte-identical, check and fits green, dialect 52 files, verify-package 1/1, launcher built. BUILD_LOCAL=1 only scoped fmt-apply + launcher/e2e slots; all compiles forwarded."""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-12"
 game = "26.3"
