@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "162c35389346de251594d643a11fad992471fef0a6dadea99cb93d29c770b426"
+changelog = """Oritech 0.2.27 laser arm addons + redstone gate (slice 19): all surface parts present, none blocked. Speed/redstone addon blocks already shipped (slices 5/6); connected_addons now scans the arm (-1,0,0) entry (LaserArmBlockEntity.java:701-706); signal read via LevelRef::has_neighbor_signal at the addon cell and at the arm; multiplier points gated at tick (:161), transfer cap/cost (LaserArmBlockBehavior.java:82, fireAtBlocks:181-183), mining step (:50-53), needed x efficiency (:541); saved oritech.redstone flag + laser_line AddonView fed the real scan. Jar rules: energyRequiredToFire = (int)(128 * (1/speed)) (:506-508); speed addon gathers 2/3 giving 192; needed x1.2 makes stone 1504, 8 firings = 1536 FE with carry 32 (baseline 1254/1280/26); efficiency addon needed 1045 @128; ultimate 223 in the jar f32 arithmetic (reciprocal one ulp below 1.75 — brief-vs-artefact correction, measured). Redstone: serverTick gates on !redstonePowered (:161); direct push at the arm (LaserArmBlock.java:92-102) and Control Unit Addon push (RedstoneAddonBlock.java:54-64, INPUT_CONTROL default) both write the one field. Proved in game on the exact bytes: LI speed addon frozen 5696 FE to 4160 (exactly 1536 spent, slot0 cobblestone x1, target air, progress 32) vs LG unfitted 1280 in the same run; LJ direct redstone held 4160 FE + progress 32 exact for 60 ticks beside a redstone block, removal spent exactly 1536 more; LK Control Unit held 4736 FE + progress 64 exact, removal returned to baseline exactly 1280; LA-LH green in the same run; default PASS EXIT:0; SELFTEST_ARMADDON FAIL EXIT:1 (spent 1536, inverted expectation 1280). Ladder at pin 11cd443: 222 unit tests pass (red-first unit 215p/5f and glue 220p/2f), clippy and fmt clean, package built twice byte-identical, check and fits green (scoped local pair), verify-package 1/1 twice, carry --check 486 files 0 differ, launcher built with new symbols. Kept failures recorded (slot-merge expectation error; post-restart look-at-block transient retried in harness, assertions unchanged)."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-11"
 game = "26.3"
