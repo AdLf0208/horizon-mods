@@ -3,6 +3,8 @@ kind = "native-mod"
 name = "Occultism"
 summary = "A Horizon port of occultism."
 description = """
+Registry icon attribution: the listing icon is Skoll's Pentacle from game-icons.net, used under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), adapted and resized for Occultism. Source: https://game-icons.net/1x1/skoll/pentacle.html
+
 Icon: Pentacle by Skoll (game-icons.net/1x1/skoll/pentacle.html), CC BY 3.0 (creativecommons.org/licenses/by/3.0), recoloured/resized for this listing.
 
 A port of [Occultism](https://github.com/klikli-dev/occultism) (MIT, by klikli-dev) for Horizon. This first slice is **spirit fire**: the block, its ignition, and the chalk colours it takes.
@@ -44,7 +46,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "b47e28b71fece1334f0c9cdca3459b725744bb19165f53c1e636da018341e3db"
-changelog = """This version adds the two smelting rows the jar can actually support here: gold and iron ingots from their dusts. The other nine of the jar's nineteen rows are recorded as blocked with the exact missing tag or result — copper and netherite dust tags, and the iesnium and silver ingots the package never declares — rather than inventing an ingredient or a use. Proven in a real furnace: each of the ten carried rows produces its declared id and count with the declared experience, the input is consumed, and a fuel-less furnace or wrong input makes nothing. The evidence-only full-id-set build that previously carried this version string was never published, so this is the first 0.2.17 release."""
+changelog = """
+This version adds the two smelting rows the jar can actually support here: gold and iron ingots from their dusts. The other nine of the jar's nineteen rows are recorded as blocked with the exact missing tag or result — copper and netherite dust tags, and the iesnium and silver ingots the package never declares — rather than inventing an ingredient or a use. Proven in a real furnace: each of the ten carried rows produces its declared id and count with the declared experience, the input is consumed, and a fuel-less furnace or wrong input makes nothing. The evidence-only full-id-set build that previously carried this version string was never published, so this is the first 0.2.17 release.
+"""
 
 [[versions]]
 version = "0.2.16"
@@ -52,7 +56,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "7ad8d4ac3c4c2baad3c55bfdf0477ec6d789475b9677a32ed8d175198b742ecc"
-changelog = """This version closes the parity gap the previous one left: every one of the thirty-two carried stonecutting recipes is now cut in a real stonecutter, not just the two raw-stone slabs sampled before. Each result id and count is read from the guarded menu and the input is consumed, across the otherstone, otherrock, polished and cobble families; vanilla stone offers no occultism result as the differential, and the inverted count assertion fails at one rather than two. No new data or Rust was needed — the only change was the harness that walks the full recipe set."""
+changelog = """
+This version closes the parity gap the previous one left: every one of the thirty-two carried stonecutting recipes is now cut in a real stonecutter, not just the two raw-stone slabs sampled before. Each result id and count is read from the guarded menu and the input is consumed, across the otherstone, otherrock, polished and cobble families; vanilla stone offers no occultism result as the differential, and the inverted count assertion fails at one rather than two. No new data or Rust was needed — the only change was the harness that walks the full recipe set.
+"""
 
 [[versions]]
 version = "0.2.15"
@@ -60,23 +66,9 @@ published = "2026-11-24"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "2327e0e0273225ba3109a792b2c2cca26844a874817988a8579acda30892b565"
-changelog = """This version carries every stonecutting recipe in the jar, which is thirty-two rather than the thirty-one in the brief — the raw-stone family was undercounted by one, and all thirty-two resolve. Each ingredient moves from the reference's object form to this build's bare-string form, checked against vanilla's own andesite slab recipe, and the recipe-key check now reads a hundred and three craftable rows with none blocked. Proven at a real stonecutter: otherstone gives two slabs with the input consumed and stairs as the differential, otherrock gives its own slabs, vanilla stone offers no occultism result, and no ingredient failed to resolve. Two harness facts are recorded for the next slice: the menu lists only non-empty slots, and a stonecutter has no block entity so its container lives in the guarded menu's slots."""
-
-[[versions]]
-version = "0.2.14"
-published = "2026-11-24"
-game = "26.3"
-file = "occultism.hmod"
-sha256 = "bfef6df24eef45495c74318b30515993e94caf608662b6f9068b799a6eeeebfc"
-changelog = """This version adds the otherstone tablet, the obtainable item that the previous version's otherworld-ashes tag unblocked. Two grids make it, mirrored versions of the same shape, and both are proved at a real table with the result read from the guarded slot rather than from a menu that could be the player's own inventory. Every ingredient is consumed and the grid is emptied in each case, a grid short of ash makes nothing, and no tag-keyed cell failed to resolve. The full sweep still passes all earlier families, and the inverted assertion fails at the count it should have produced."""
-
-[[versions]]
-version = "0.2.13"
-published = "2026-11-23"
-game = "26.3"
-file = "occultism.hmod"
-sha256 = "8dc4b0633c3ad413217ac673b085ff8f98fa880992eea8052c8c06f2d29bba09"
-changelog = """This version carries the seventeen impure-chalk recipes, which needed twenty-six ingredients the package did not have. Three things the brief assumed did not survive the jar and are worth stating: the essences and pastes are not spirit-fire results at all but ritual and possessed-drop results, the tag it named was the wrong one, and only two of the twenty-six ingredients have a source in this package today. So the slice declares all twenty-six and records where each one will come from, and the two burnt dusts get a real source by smelting the polished pair the package already carries. Every grid is proved at a real table: all seventeen craft their declared chalk with the grid emptied and every ingredient consumed, the two white grids fill their nested base through both burnt stones, the two smelting recipes run in a real furnace at two hundred ticks, a pink grid with dirt and a base with no otherworld wood make nothing, and not one tag-keyed cell failed to resolve. The next family this unblocks is the otherstone tablet, whose only missing ingredient was one of these tags."""
+changelog = """
+This version carries every stonecutting recipe in the jar, which is thirty-two rather than the thirty-one in the brief — the raw-stone family was undercounted by one, and all thirty-two resolve. Each ingredient moves from the reference's object form to this build's bare-string form, checked against vanilla's own andesite slab recipe, and the recipe-key check now reads a hundred and three craftable rows with none blocked. Proven at a real stonecutter: otherstone gives two slabs with the input consumed and stairs as the differential, otherrock gives its own slabs, vanilla stone offers no occultism result, and no ingredient failed to resolve. Two harness facts are recorded for the next slice: the menu lists only non-empty slots, and a stonecutter has no block entity so its container lives in the guarded menu's slots.
+"""
 
 [[versions]]
 version = "0.2.12"
@@ -84,7 +76,9 @@ published = "2026-11-23"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "d8c69505e24b2be9012ab6e5ad326735063fbe514bb2c82b90599a1b098aa292"
-changelog = """This version carries the six sacrificial bowls, the family's first block entity, and it holds one item at a time and gives it back. The reference is precise here and the port follows it: one slot with a limit of one, so five dirt put one in and leave four in the hand; a right-click with an empty hand returns the stored stack with its components intact, damage included; breaking a full bowl drops the bowl and spills what it held; and a plain bowl converts its stored item over spirit fire while a golden one deliberately does not. Proven in game on all of those plus the tool pair, which was measured rather than inherited — these blocks do not require a tool, so a hand break drops them and the template's own requirement had to be overridden. The game leg also found a port defect the unit tests could not: a click is dispatched once per hand, so the main hand stored the sword and the off hand's empty turn took it straight back, which is now a rule that only the main hand fills a bowl. The ritual itself stays blocked and is named, not approximated."""
+changelog = """
+This version carries the six sacrificial bowls, the family's first block entity, and it holds one item at a time and gives it back. The reference is precise here and the port follows it: one slot with a limit of one, so five dirt put one in and leave four in the hand; a right-click with an empty hand returns the stored stack with its components intact, damage included; breaking a full bowl drops the bowl and spills what it held; and a plain bowl converts its stored item over spirit fire while a golden one deliberately does not. Proven in game on all of those plus the tool pair, which was measured rather than inherited — these blocks do not require a tool, so a hand break drops them and the template's own requirement had to be overridden. The game leg also found a port defect the unit tests could not: a click is dispatched once per hand, so the main hand stored the sword and the off hand's empty turn took it straight back, which is now a rule that only the main hand fills a bowl. The ritual itself stays blocked and is named, not approximated.
+"""
 
 [[versions]]
 version = "0.2.11"
@@ -92,7 +86,8 @@ published = "2026-11-23"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "3d335fe802e7668d869bac6ab47ffacb9770b1d9b602cc7fe74805e4fe8d5998"
-changelog = """This version carries the frames and pedestals, and the brief's premise was wrong twice over, which made the slice simpler rather than harder: the frames are items with a model and no block at all, and the pedestals are plain blocks with no block entity, so nothing here needed a container or a renderer and nothing was faked to look like a machine. The frame being an item is itself asserted in game, since a block could not pass that check: a grid makes one, an item model draws it, and there is no blockstate, no loot table and no block item to find. The pedestals are proved like blocks: their grids, both of their tables, their full default state, and the tool pair those templates carry, with a plain stone's hand break as the differential. The storage controller bases are not carried and the reason is exact: they are ritual results, and their model also needs the controller this port does not have, so the row names the ritual rather than shipping an item that cannot be made.
+changelog = """
+This version carries the frames and pedestals, and the brief's premise was wrong twice over, which made the slice simpler rather than harder: the frames are items with a model and no block at all, and the pedestals are plain blocks with no block entity, so nothing here needed a container or a renderer and nothing was faked to look like a machine. The frame being an item is itself asserted in game, since a block could not pass that check: a grid makes one, an item model draws it, and there is no blockstate, no loot table and no block item to find. The pedestals are proved like blocks: their grids, both of their tables, their full default state, and the tool pair those templates carry, with a plain stone's hand break as the differential. The storage controller bases are not carried and the reason is exact: they are ritual results, and their model also needs the controller this port does not have, so the row names the ritual rather than shipping an item that cannot be made.
 """
 
 [[versions]]
@@ -101,7 +96,8 @@ published = "2026-11-23"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "b4807a007516b46c6a5b8684a2bd84f0d65a7e14d65391fd3a62d8d3deb4d978"
-changelog = """This version carries the redstone pair of the building family, two buttons and two pressure plates, plus the reverse smelt that takes each cobbled stone back to its smooth form. The behaviour is the engine's rather than ours: the blocks copy vanilla's stone button and stone pressure plate, so the press, the player scan and the release come with the template, and the game proves them as states — both plates read powered while the player stands on them and unpowered after stepping off, both buttons read pressed and then released, with the ticks recorded rather than assumed. Two corrections came from the artefact. These blocks do not need a tool, so the assertion is one drop by hand and one by pickaxe, with a plain stone's hand break for nothing as the differential, rather than the hand-zero the brief asked for. And this pin cannot express the reference's thirty-tick stone button, so the vanilla twenty ships and the leg asserts it, chosen over a wooden button that would have the right interval and the wrong feel. A third omission in the jar is fixed: its item tag lists one button while its block tag lists both.
+changelog = """
+This version carries the redstone pair of the building family, two buttons and two pressure plates, plus the reverse smelt that takes each cobbled stone back to its smooth form. The behaviour is the engine's rather than ours: the blocks copy vanilla's stone button and stone pressure plate, so the press, the player scan and the release come with the template, and the game proves them as states — both plates read powered while the player stands on them and unpowered after stepping off, both buttons read pressed and then released, with the ticks recorded rather than assumed. Two corrections came from the artefact. These blocks do not need a tool, so the assertion is one drop by hand and one by pickaxe, with a plain stone's hand break for nothing as the differential, rather than the hand-zero the brief asked for. And this pin cannot express the reference's thirty-tick stone button, so the vanilla twenty ships and the leg asserts it, chosen over a wooden button that would have the right interval and the wrong feel. A third omission in the jar is fixed: its item tag lists one button while its block tag lists both.
 """
 
 [[versions]]
@@ -110,7 +106,8 @@ published = "2026-11-23"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "8c31154f9a07a6a6d97c62a0d919127ad0a41707341d5ff71be5591d002375e8"
-changelog = """Slice 8, the cobblestone tier: the two cobbled stones and their slabs, stairs and walls, eight blocks built from six grids, plus the pair of loot tables that make the raw stones drop their cobbled forms when broken without silk touch and keep the raw stone when broken with it. That last part is the interesting one: the reference's own table for the raw stones had never been carried, so breaking an otherstone dropped itself rather than its cobble, and with it the whole tier had no source. Proving it needs both hands: a bare or pickaxe break gives the cobbled block, and a silk-touch break gives the stone back. The jar's fourth omitted slab table is also found and fixed rather than copied, and the pattern is now exact enough to state: every slab of the rock family is missing its table while every slab of the stone family has one, which the unit test now checks across all eight paths so the next omission fails a test instead of shipping. Six stonecutting shortcuts the jar ships are not carried, and the reason is corrected from last slice: the engine does read stonecutting, but the harness has no way to select a station recipe, so a carried shortcut could not be proven in game.
+changelog = """
+Slice 8, the cobblestone tier: the two cobbled stones and their slabs, stairs and walls, eight blocks built from six grids, plus the pair of loot tables that make the raw stones drop their cobbled forms when broken without silk touch and keep the raw stone when broken with it. That last part is the interesting one: the reference's own table for the raw stones had never been carried, so breaking an otherstone dropped itself rather than its cobble, and with it the whole tier had no source. Proving it needs both hands: a bare or pickaxe break gives the cobbled block, and a silk-touch break gives the stone back. The jar's fourth omitted slab table is also found and fixed rather than copied, and the pattern is now exact enough to state: every slab of the rock family is missing its table while every slab of the stone family has one, which the unit test now checks across all eight paths so the next omission fails a test instead of shipping. Six stonecutting shortcuts the jar ships are not carried, and the reason is corrected from last slice: the engine does read stonecutting, but the harness has no way to select a station recipe, so a carried shortcut could not be proven in game.
 """
 
 [[versions]]
@@ -119,7 +116,8 @@ published = "2026-11-23"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "c1faa25ad14a03c78cdea9183c48b38985997518e033f1e0d1a089f7f1e1d0e2"
-changelog = """Slice 7, the polished tier of the building family: two polished stones made by smelting the raw stones in a furnace, and their slabs, stairs and walls, eight blocks in all with their grids, smelting recipes, loot tables, models, states, textures and tags. The game leg proves the pair through a real furnace with fuel and the absence of one without, then proves every variant by its own grid, its full default state read back, a bare hand for nothing and a wooden pickaxe for one, a joining wall pair, and two from a double slab. One correction to the brief worth stating: the family is eight results, not nine, because the jar carries no ninth block. A third instance of the same reference omission is fixed rather than copied: the polished otherrock slab has no loot table in the jar while seven of its eight siblings do, so it would have dropped nothing, and this package ships the table with the double-slab branch and proves one drops. The six stonecutting shortcuts the jar also ships are not carried, because the crafting grids produce the same blocks, and that is recorded as the family's one unported half.
+changelog = """
+Slice 7, the polished tier of the building family: two polished stones made by smelting the raw stones in a furnace, and their slabs, stairs and walls, eight blocks in all with their grids, smelting recipes, loot tables, models, states, textures and tags. The game leg proves the pair through a real furnace with fuel and the absence of one without, then proves every variant by its own grid, its full default state read back, a bare hand for nothing and a wooden pickaxe for one, a joining wall pair, and two from a double slab. One correction to the brief worth stating: the family is eight results, not nine, because the jar carries no ninth block. A third instance of the same reference omission is fixed rather than copied: the polished otherrock slab has no loot table in the jar while seven of its eight siblings do, so it would have dropped nothing, and this package ships the table with the double-slab branch and proves one drops. The six stonecutting shortcuts the jar also ships are not carried, because the crafting grids produce the same blocks, and that is recorded as the family's one unported half.
 """
 
 [[versions]]
@@ -128,7 +126,8 @@ published = "2026-11-22"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "b746bfac30f361eaf4693c83cf4aec016702f3f8b3567fbb4480d84cf044ff59"
-changelog = """Slice 6, the bricks tier of the building family: twelve blocks made from the two stones the package already carries, with ten crafting recipes, two smelting recipes, twelve loot tables, their models, states, textures, tags and lang. This makes twenty-two more of the family's recipes pay off. The reference's shapes are kept exactly where they differ from the obvious guess: bricks are a two-by-two into four rather than a row, and the chiseled block is made from two brick slabs rather than from bricks, so the game leg runs a four-step chain in one opened table from twelve stones down to one chiseled block, with the intermediate outputs feeding the next recipe. The cracked pair has no crafting recipe at all, it is smelting, which the leg proves in a real furnace beside a furnace with no fuel that stays idle. Every one of the twelve blocks is placed, its default state read back, and broken both by hand for nothing and with a wooden pickaxe for one. A second instance of the same reference defect is fixed rather than copied: the otherrock brick slab has no loot table in the jar while every sibling slab has one, so it would drop nothing, and this package ships the table and proves one drops. One test of my own was wrong and is recorded as such: I counted three slabs in the chiseled recipe and the reference stacks two.
+changelog = """
+Slice 6, the bricks tier of the building family: twelve blocks made from the two stones the package already carries, with ten crafting recipes, two smelting recipes, twelve loot tables, their models, states, textures, tags and lang. This makes twenty-two more of the family's recipes pay off. The reference's shapes are kept exactly where they differ from the obvious guess: bricks are a two-by-two into four rather than a row, and the chiseled block is made from two brick slabs rather than from bricks, so the game leg runs a four-step chain in one opened table from twelve stones down to one chiseled block, with the intermediate outputs feeding the next recipe. The cracked pair has no crafting recipe at all, it is smelting, which the leg proves in a real furnace beside a furnace with no fuel that stays idle. Every one of the twelve blocks is placed, its default state read back, and broken both by hand for nothing and with a wooden pickaxe for one. A second instance of the same reference defect is fixed rather than copied: the otherrock brick slab has no loot table in the jar while every sibling slab has one, so it would drop nothing, and this package ships the table and proves one drops. One test of my own was wrong and is recorded as such: I counted three slabs in the chiseled recipe and the reference stacks two.
 """
 
 [[versions]]
@@ -137,7 +136,9 @@ published = "2026-11-22"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "7b382835c0b9b7325809c4b542d803c47c0f617865b5d51168aefd828120992c"
-changelog = """Slice 5, the first tier of the otherstone and otherrock building family: slabs, stairs and walls for both stones, six blocks with their recipes, loot tables and tags, which makes thirty-eight recipes' worth of ingredients already carried finally pay off. Proven in game with the full default state of each block read back rather than a bare id: six slabs, four stairs and six walls per stone with every ingredient consumed, three dirt making nothing, both a hand break and a wooden pickaxe break asserted because these blocks do need the tool, a double slab dropping two through the table's own branch, and the wall pair joining through the wall tag. One defect in the reference is fixed rather than copied: the otherstone rock slab has no loot table in the jar at all while every sibling table ships, so upstream it drops nothing, and this port ships the table and proves one drops with a wooden pickaxe. One assertion of my own was also wrong and is recorded as such: I required a modifier list in every table and the engine does not, so the test was corrected rather than the data."""
+changelog = """
+Slice 5, the first tier of the otherstone and otherrock building family: slabs, stairs and walls for both stones, six blocks with their recipes, loot tables and tags, which makes thirty-eight recipes' worth of ingredients already carried finally pay off. Proven in game with the full default state of each block read back rather than a bare id: six slabs, four stairs and six walls per stone with every ingredient consumed, three dirt making nothing, both a hand break and a wooden pickaxe break asserted because these blocks do need the tool, a double slab dropping two through the table's own branch, and the wall pair joining through the wall tag. One defect in the reference is fixed rather than copied: the otherstone rock slab has no loot table in the jar at all while every sibling table ships, so upstream it drops nothing, and this port ships the table and proves one drops with a wooden pickaxe. One assertion of my own was also wrong and is recorded as such: I required a modifier list in every table and the engine does not, so the test was corrected rather than the data.
+"""
 
 [[versions]]
 version = "0.2.5"
@@ -145,7 +146,9 @@ published = "2026-11-21"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "658ed0f7a8ae06c06ae6b786930ac3d4124027631b2935791e3506cdf315e4e4"
-changelog = """Slice 4, the crafting recipes that make an item obtainable for the first time: the dream essence, from datura fruit or from its seeds, now that the crop and its tags exist. Only two of the nineteen recipes whose result the package carries actually qualify, and the table of what was left out is part of the report: the impure chalks need a dust the package does not carry, and the otherstone building family has every ingredient but an unregistered result, so carrying its thirty-eight recipes would ship dead data. Proven in game in a real crafting table: the three-by-three fruit grid makes exactly one essence with the ingredients consumed, the same for seeds, and a mixed five-and-four grid also makes exactly one; nine dirt makes nothing, and the shapeless binding book crafts. This version also fixes a defect of our own, found only in the game: the crop harvest ran once per hand, so one click gave two fruit and six seeds, where the engine reaches the off hand only after the main hand fails. Only the main hand harvests now, and the run reads one fruit and three seeds. Two harness facts are recorded with it: a menu phase needs the offscreen renderer, and a death screen makes every later break answer that the screen is open, which silently cost two runs."""
+changelog = """
+Slice 4, the crafting recipes that make an item obtainable for the first time: the dream essence, from datura fruit or from its seeds, now that the crop and its tags exist. Only two of the nineteen recipes whose result the package carries actually qualify, and the table of what was left out is part of the report: the impure chalks need a dust the package does not carry, and the otherstone building family has every ingredient but an unregistered result, so carrying its thirty-eight recipes would ship dead data. Proven in game in a real crafting table: the three-by-three fruit grid makes exactly one essence with the ingredients consumed, the same for seeds, and a mixed five-and-four grid also makes exactly one; nine dirt makes nothing, and the shapeless binding book crafts. This version also fixes a defect of our own, found only in the game: the crop harvest ran once per hand, so one click gave two fruit and six seeds, where the engine reaches the off hand only after the main hand fails. Only the main hand harvests now, and the run reads one fruit and three seeds. Two harness facts are recorded with it: a menu phase needs the offscreen renderer, and a death screen makes every later break answer that the screen is open, which silently cost two runs.
+"""
 
 [[versions]]
 version = "0.2.3"
@@ -153,7 +156,9 @@ published = "2026-11-21"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "e81ce0172de24411deefb93a3479b1c043e1e57c93c04924cb726b1ff93e5949"
-changelog = """Slice 2, the datura crop and its seed source: before this the seed was creative-only, so the mod's own first step, the spirit fire loop, was unreachable in survival. A wheat-shaped crop that grows through eight ages, harvests ripe into one datura and three seeds while a young one gives a single seed, and replants itself at age zero; plus the jar's two seed modifiers on short and tall grass, two percent by hand and inverted on shears. Proven in game across four legs: the eight ages read back, a planted crop advanced from age zero to age seven under random ticks, a ripe crop dropped one fruit and three seeds while a young one dropped only a seed, and twenty-five hand breaks landed three seeds where twenty-five shear breaks dropped grass and no seed at all, which is the deterministic half of the rule. An honest gap is recorded rather than papered over: an explosion reaches the loot callback with no block at this pin, so the two percent modifier fires only on a player or mob break, and the statistical positive is reported rather than asserted because the harness cannot land hundreds of aimed breaks reliably here."""
+changelog = """
+Slice 2, the datura crop and its seed source: before this the seed was creative-only, so the mod's own first step, the spirit fire loop, was unreachable in survival. A wheat-shaped crop that grows through eight ages, harvests ripe into one datura and three seeds while a young one gives a single seed, and replants itself at age zero; plus the jar's two seed modifiers on short and tall grass, two percent by hand and inverted on shears. Proven in game across four legs: the eight ages read back, a planted crop advanced from age zero to age seven under random ticks, a ripe crop dropped one fruit and three seeds while a young one dropped only a seed, and twenty-five hand breaks landed three seeds where twenty-five shear breaks dropped grass and no seed at all, which is the deterministic half of the rule. An honest gap is recorded rather than papered over: an explosion reaches the loot callback with no block at this pin, so the two percent modifier fires only on a player or mob break, and the statistical positive is reported rather than asserted because the harness cannot land hundreds of aimed breaks reliably here.
+"""
 
 [[versions]]
 version = "0.2.2"
@@ -161,4 +166,6 @@ published = "2026-11-21"
 game = "26.3"
 file = "occultism.hmod"
 sha256 = "35714e6fd044bf52c4d2a3c63c68dabee5a3aa898525700e5ffdbfd54bdd38e2"
-changelog = """First publication, with the review repairs. Spirit fire, its datura ignition rule and the 18 chalk colours, with the jar's models, recipes and loot. `/occultism info` is now a level-2 command **with** a body re-check, and a position holding no spirit fire answers only that it is not one — the readout no longer doubles as a world probe. A spectator's click changes nothing: the hook checks the player's game mode before recolouring, lighting a fire or consuming datura, and fails closed on an unknown mode. The conversion ring is bounded and keyed per world and dimension."""
+changelog = """
+First publication, with the review repairs. Spirit fire, its datura ignition rule and the 18 chalk colours, with the jar's models, recipes and loot. `/occultism info` is now a level-2 command **with** a body re-check, and a position holding no spirit fire answers only that it is not one — the readout no longer doubles as a world probe. A spectator's click changes nothing: the hook checks the player's game mode before recolouring, lighting a fire or consuming datura, and fails closed on an unknown mode. The conversion ring is bounded and keyed per world and dimension.
+"""
