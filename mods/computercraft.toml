@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "1616e4a64b65a8e0976b2c96e43683ab02af36ca5fc87dd260ccadd9d90e6ba3"
+changelog = """ComputerCraft 0.2.33 the term library (slice 34): probe first (term-probe notes, javap -c semantics recorded before code): unclamped cursor stored 0-based, write clips at width with no wrap/newline/scroll and advances cursor by full length even off-grid, clear/clearLine/scroll never move cursor, blit refuses unequal lengths. First element pinned (term.clear, setCursorPos(1,1), write hi -> screen hi, cursor (3,1)) before minting. Minted: write, clear, clearLine, setCursorPos, getCursorPos, getSize, scroll, isColor/isColour (false, owned monochrome terminal). Blocked whole on call: colour family + blit blocked(term-colour-screen) (plain-text lines one ink, no parsed colour proof), blink blocked(term-cursor-blink), redirect/current/native blocked(term-redirect); term_resize not minted. Deviation recorded: print keeps append/wrap and ignores cursor. Proved in game on exact bytes (phase AQ, screen readouts only, no screenshot claim): clear/cursor/write screen hi; overwrite hallo cursor 3,1; scroll+clearLine two/x; size 16x10, colour flags false, blocked text wrapped as expected; third computer unchanged nil. Phases V-AP green same run, default PASS EXIT:0; SELFTEST=term FAIL EXIT:1 at AQ. Ladder at pin 11cd443: 381 unit tests pass (red-first 366 passed 15 failed exit 101), clippy/fmt clean, package built twice cmp-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases for red/ladder/package/check/fits/verify/launcher/both e2e legs."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-12"
 game = "26.3"
