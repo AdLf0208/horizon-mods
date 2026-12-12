@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-12"
+game = "26.3"
+file = "mns.hmod"
+sha256 = "bcab5b6fa31499f8c9704ad7c5c31e542c1141b7891bbc1d500cefdfb00d575a"
+changelog = """Moog's Nether Structures 0.1.4 (sweep 14): fixes jar very_small_nether_brick start pool defect (patch 5): jar structure declares start_pool mns:very_small_blackstone_start_pool selecting very_small_blackstone_1 template, while jar's own very_small_nether_brick_start_pool selecting very_small_nether_brick_1 is referenced by no structure (all siblings 1:1 naming). Patch rewires carried pool (TDD red POOL CHECK:FAIL exit 1 to green), recorded defect 6; compatible where cheap: blackstone ruin still places under mns:very_small_blackstone. Completes placement sweep: all seven very_small_* ruins proven in game (very_small_blackstone 3, _2 slab 4, _3 cracked 3, _4 1, very_small_nether_brick 3 cracked_nether_bricks after patch, _2 nether_bricks 2, _3 cracked_nether_bricks 3 — each 0-before to exact template count with two distinct polled ctl block readbacks, sites east of x=28280). Coverage 52/52 structures placed in game; arena remains blocked(piece_limited-assemble-returns-none) at this pin (not re-probed). Ladder at pin 11cd443: unit/clippy/fmt clean, CHAIN/SPAWNER/TRIAL/DEPTH/POOL CHECK PASS, VERIFY PASS structures=52 sets=42 pools=168 templates=476 loot=34, package built twice byte-identical, check and fits green. BUILD_LOCAL=1 scoped to check lease only; e2e local slot form as slices 1-13."""
+
+[[versions]]
 version = "0.1.3"
 published = "2026-12-11"
 game = "26.3"
