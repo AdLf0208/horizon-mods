@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "49c58a0ce31cfc8c72a9f84274e6fa58bde0c080b5c84945da02ca4f1d028482"
+changelog = """SilentGear 0.2.9 chestplate armour piece: chestplate_plates main part + lining (recorded deviation: lining optional upstream plates-only vs with_lining, command follows with-lining). Derivation re-derived from jar: blueprint pattern, multiplier 16 (GearTypes.java:248-252); iron fold 240 / armor 6 / toughness 0, diamond 528 / 8 / 8 (jar toughness 8 folded, vanilla is 2); template minecraft:iron_chestplate, patch rows slot chest id minecraft:armor.chestplate, no tool patch, no speed rescale. Kept blocked rows re-verified: SgAttributes.MAGIC_ARMOR custom attribute registration (no attribute-registration surface used by this port) and pinned equip_use double-apply (worn readback asserted, hand conservation not claimed). Proved in game on the exact bytes (headless parsed): AV refusals verbatim (not a chestplate_plates x2 + mirror), AW carry a lining first, AX0 vanilla iron differential (240, no gear comp/patch), AX iron durability 240/240 armor 6 toughness 0 with rows amount 6.0/0.0 slot chest, AY equip worn armor[1] slot 37 with same rows (count 2 documented pin duplication), AZ diamond 528/528 armor 8 toughness 8, vanilla diamond differential, equip worn slot 37 diamond 8.0 row; seven previous gear legs green same run. Default run 1 flaked at shovel gate R (preserved), run 2 PASS EXIT:0; SELFTEST=1 FAIL at AX EXIT:1. No screenshot taken. Ladder at pin 11cd443: 53 unit tests pass (was 49; red-first exit 101 missing CHESTPLATE/assemble_chestplate), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 only in-port compile leases; launcher legs unset."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-12"
 game = "26.3"
