@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "c238035948cda4ce0c36a9de6fbba9849e32136261ef32db741ebd245e251064"
+changelog = """Actually Additions 0.2.27 XP Solidifier (slice 25): gate-first, all core parts open, GUI button blocked(no-single-player-mod-screen). Jar inventory 15 entries (blockstate/models/textures/loot/craft; craft keys advanced_coil/empowered_diamatine_crystal_block not shipped so not carried). Upstream TileEntityXPSolidifier.java:137-190 and ItemSolidifiedExperience.java:26,33-58 (8 points/item) re-derived. Per-part verdicts: orb enumeration entities_in open; type filter kind open; value via entity NBT Value (no typed orb read) open; removal discard open; powered stop has_neighbor_signal open; slots/tick/container/info/take open by press/coffee precedents; item-use XP give_experience_points + is_shift_key_down open; comparator open; FE absent-by-design. Upstream defect fixed and recorded: slot-0 growth minting foreign stacks. Proved in game on exact bytes: 3-point orb absorbed (points 3, out empty, orbs 0); +13 gives out solidified_experience x2 comparator 1, taken x2; one use goes level 0 points 0 to level 1 points 1 (exactly 8 points, creative x2 kept); outside-box orb untouched (orbs 1 throughout); powered stops (orbs 2), after unpower out x2 (orbs 1); stick refused; 3 fed melt to out x3 taken x3. Default PASS EXIT:0; SELFTEST=xp-solidifier FAIL EXIT:1. Lava/fluid/oil/coffee/ferment legs green same run. Key harness finding: xp query points returns progress-points not total. Ladder at pin 11cd443: 150 unit tests pass (red-first 140 passed 7 failed exit 101), clippy/fmt/recipe-keys clean, package built twice byte-identical, check and fits green, verify-package 1/1. Build routing as lava-factory slice: forwarded compiles; scoped local assemble/stamp, package+check, fits, launcher, e2e legs; forwarded fmt does not sync sources back (measured, scoped local fmt-fix)."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-12"
 game = "26.3"
