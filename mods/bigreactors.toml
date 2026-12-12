@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "d139ca7b5d8779353c77323e2ab005d4e5173482b5ba6abc5c76932cffdde0d3"
+changelog = """BigReactors 0.2.8 control-rod insertion: gate first — jar sha256 recomputed; upstream tag 1.21.1-2.4.27 ReactorLogic.java:364-368 scales BOTH scaled and raw (fuel-use) intensities by (100-insertion)/100; per-fuel-rod link ReactorFuelRodEntity.java:227; set-all clamped setter MultiblockReactor.java:558-562. Pin: register_commands (integer args), run_mod_command, CommandArgumentValue::Integer, block_entity_tick all present, no blocked pin symbol. Differing per-assembly insertions blocked(ReactorFuelRodEntity._controlRod) (aggregated tick has no per-rod link), recorded. TDD red first TEST_EXIT:101 (15 compile errors, no insertion API); predicted before coding by independent transcription: 50% gives 90.291175 FE/t, fuel 3995/waste 5 after 400 t. Implementation Reactor.insertion/set_insertion/insertion_factor in runtime.rs; factor applied to scaled + raw in irradiate(); /bigreactors insertion <pos> <percent> op level 2 writes master insertion; status prints insertion N%. Ladder BUILD_LOCAL unset forwarded test/clippy/fmt/build; scoped local BUILD_LOCAL=1 + local SDK channel only check/fits: 68 tests pass, clippy/fmt clean, package built twice cmp identical, check/fits Made for 11cd443, dialect 23 files, verify-package 1/1. Proved in game --offscreen no screenshot claim, phases A-K same run PASS EXIT:0 phase J 128.7 FE/t one-simulation: 50% 90.30 FE/t over 113 ticks fuel 3996 to 3994 heat 309.4 (predicted 90.3); 100% fuel/waste frozen 3994/6 for 200 ticks stored heat radiated FE 38219 to 43297 heats 30.5/67.1 next-window rate 0.89 FE/t; 0% 126.73 FE/t over 114 ticks heat 426.1 reproduces 126.8. Counterfactuals FAIL EXIT:1: SELFTEST=insertion (90.30 vs flipped window); delivered 0.2.7 (no insertion field, 119.00 FE/t vs 85-96 window); unmodded control. Gates check-slice exit 0 e2e logs 16/16 and 15/15 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-13"
 game = "26.3"
