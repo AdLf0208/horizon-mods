@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-12"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "37ee34dc2201ccd68268dca0b8dbdd4f475a69bb8918d5255039d84f89e26521"
+changelog = """Theurgy 0.2.15 sal ammoniac ores (both, in full, no blocked parts, worldgen included): jar-first cited — DropExperienceBlock 2-5 XP, strength 3.0/4.5, correct-tool; loot alternatives (silk -> ore block; else crystal with fortune ore_drops + explosion decay); tags c:ores/sal_ammoniac, c:ores_in_ground/*, c:ores nesting, appended mineable/pickaxe + needs_stone_tool; configured size 9 / placed count 20 trapezoid -64..200 features + neoforge:add_features over #minecraft:is_overworld. Gate verdict per part: block/item/loot/tags present (shipped shape); worldgen configured/placed/biome present at 11cd443 (26.3 worldgen/feature shape + silentgems precedent), proven in generated terrain; XP has no content property, shipped via BlockPart::exp_drop (present in surface.json). One dialect correction engine-verified: object tool/can_silk_touch predicate fails closed; shipped jar inline match_tool predicate instead (checker green, silk leg proves it). Proved in game on exact bytes (same run A-R regressions): stone ore +1 crystal xp total 0->4, deepslate +1 crystal, bare hand 306 ticks drops nothing, silk-touch iron pickaxe drops ore block, find-block in fresh overworld = 1113 generated ore blocks nearest 8.4. Default PASS EXIT:0; SELFTEST FAIL EXIT:1. Ladder at pin 11cd443: 117 unit tests pass (red-first 114 passed 3 ore failures exit 101), clippy/fmt clean, generators --check green, assemble --check 984 files, dialect 53 files ok tree+package, package built twice byte-identical (lock-free build), check and fits green, verify-package 1/1. BUILD_LOCAL=1 scoped only unit/clippy/fmt/package/check; launcher e2e legs unset. Six harness-only e2e attempts kept (fluid-filled cell, void falls, missed orb poll, lost silk selection; no product defect)."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-12"
 game = "26.3"
