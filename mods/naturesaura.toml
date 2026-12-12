@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "4694084d8117c9b8cb6761f82e87b30959a3cbbf1acafad2b75704913ab58e5d"
+changelog = """Nature's Aura 0.2.13 balance drain-spot effect: re-read at tag 41.10 — threshold spot < 100000 refuses; cadence gameTime % 200 != 0 refuses; searchRadius = min(45, spot/10000) with positive spots only summed (effect spot included, sum >= spot); radius = min(80, positiveAura/5000); lowest spot there with null default (getLowestAuraDrainSpot returns null when none or lowest >= 0, so target negative-only, exactly port existing lowest_in); amount spot/50 stored with aimForZero=true (capped at debt, returns capped value) then drained without it — area conserved. appliesHere unconditional, no config read. All pieces present at pin over existing helpers; nothing blocked by this slice. Deviations recorded: 200-tick gate rides port running-tick counter (same period, arbitrary phase — 20-tick driver could miss every absolute-phase boundary); balance now runs in every level (other effects keep gates); live spot re-read; standing deterministic tie-break. Standing blocks untouched: blocked(no-public-fire-helper), blocked(no-faithful-bush-target-set), blocked(no-carried-*). Two earlier setups made balance-proof without changing asserted areas (phase J drains arena bloom below floor; phase M tunes ten blooms drained to 99500 each, same areas/cap reads). Proved in game on exact bytes (phase R, same run A-Q, offscreen parsed): baseline rich 600000 poor -50000 radius-80 area 1550000 spots 550000; poll 3 rich 600000 -> 588000 (exactly 12000 = 600000/50), poor -50000 -> -38000 (risen exactly 12000), radius-80 area conserved 1550000, 99000 control untouched. Default PASS EXIT:0; SELFTEST=effect-balance FAIL EXIT:1; SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unmodded refuses then A-R pass modded. Ladder at pin 11cd443: 52 unit tests pass (was 47; red-first exit 101, 30 errors), clippy/fmt clean, package built twice byte-identical, check and fits green (scoped local pair), verify-package 1/1, data_shape green tree and package, game build tag recorded. BUILD_LOCAL=1 scoped only to check/fits; other cargo forwarded; e2e local leased step-e2e runs. Pull-back trap handled and re-verified."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-12"
 game = "26.3"
