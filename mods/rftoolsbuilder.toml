@@ -43,6 +43,14 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "262789576e15bd43f187dd1bc424edba8246dd61bb55c39bfff41c542088f0bf"
+changelog = """RFToolsBuilder 0.2.21 charge/energy command authorization fix (slice 21, review fix; code adopted from dead predecessor after artifact verification — no rftoolsbuilder slot job running or waiting, no orphan lease — then every ladder/e2e step re-run fresh): /rftoolsbuilder charge and /energy op-gated at registration (Command::op level 2, CHARGE_DENIED) and in handlers (charge_permitted). Verified first by grep: op registrations support.rs:3304-3314, handler refusals :3503-3520, pure rule runtime.rs:1465-1478; quarry-skip inert return and /replace op-gate re-verified and left untouched. TDD red adopted (E0425 x7 TEST_EXIT:101) to green fresh 130 passed (was 129), clippy/fmt clean, recipe guard PASS, SDK check Made for 11cd443, fits pin green, verify-package 1/1, bundle game native-11cd443 built, package built twice byte-identical. Proved in game parsed: level-0 LAN guest refused /charge and /energy (Incorrect argument windows, no charged Builder at, no readout; its /status still answers), owner readout byte-identical before/after (energy 934150/1000000 FE), owner charge 934150 to 1000000 FE (inserted 65850). Package PASS EXIT:0 with all prior phases incl quarry/replace/projector green same run; SELFTEST=chargeauthz FAIL EXIT:1; unmodded control EXIT:1; chunk-load re-run PASS EXIT:0. Two earlier selftest attempts died EXIT:3 (game lost under slot load, no verdict) discarded and re-run clean. No screenshot for this chat-text leg (stated in notes). BUILD_LOCAL unset default; scoped BUILD_LOCAL=1 only horizon-mod package steps and bundle-game.sh; test/clippy/fmt forwarded, e2e local via build-slot step e2e."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-12"
 game = "26.3"
