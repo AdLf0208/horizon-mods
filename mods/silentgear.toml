@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "e01d42451e9b2aaa2e78f9b4e00673bce1befd52bd30a4092ba0282fb1dca764"
+changelog = """SilentGear 0.2.13 hammer (Gap 2 deep tool): jar-first derivation — spellings verified silentgear:hammer, silentgear:hammer_head (main), silentgear:hammer_blueprint (pattern ###/###/ / ); gear recipe hammer_head + rod part_type; compound blueprint + 6 materials counted. Brief fold corrected: 250/6/14 is pickaxe fold; hammer head own modifiers (durability MULTIPLY_BASE 1.0, harvest/enchant -0.5) fold to iron 500/3/7, diamond 3122/4/5. Material table untouched. Sword-tier-window precedent checked explicitly — does not apply: GearHammerItem extends GearPickaxeItem (GearDiggerTool), inherits folded-speed/tier tool rules. Template minecraft:iron_pickaxe, pickaxe patch shape. Area-break gate expressible and implemented: IAoeTool via player_break_speed (digger rescale x area factor) + plane capture in break_block consumed in player_destroyed_block. Deviations recorded: pile-face must hit dug block; ore STRICT similarity not modelled; widen/spoon/attack folds are existing gaps. Proved in game on exact bytes (launcher-built 0.2.13, headless parsed): refusals verbatim both ways; iron hammer 500/3/7 held patch exact; isolated stone 10 ticks (3x1.5), 3x3 wall centre 15 ticks all 9 broken damage 1->10 ground 9; mixed wall 20 ticks damage ->19; diamond 3122/4/5 isolated 8 ticks wall 12 ticks damage ->10; all eleven prior gear legs green same run; default run 2 PASS EXIT:0 (run 1 preserved pick-after-removal plane miss, fixed via break_block stash); SELFTEST=1 FAIL at BQ EXIT:1 (harvest_speed inverted to pickaxe fold 6). Ladder at pin 11cd443: 69 unit tests pass (was 65; red-first exit 101, 18 missing-feature errors), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 only in-port compile leases; launcher legs unset."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-12"
 game = "26.3"
