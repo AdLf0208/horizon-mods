@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-12"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "d8061a7e2fad7c9d718adaed0089d6d07ad51a25f6b58d791e6b86421ffe1740"
+changelog = """Modern Industrialization 0.2.28 compressor family (slice 29): bronzer/steel/electric compressors, 1 in 1 out no fluids. Census recounted from jar: 92 exact modern_industrialization:compressor files (materials 82, compat 5, vanilla_recipes 5; substring count 102 includes 10 implosion_compressor files, different machine, excluded). Registration tag 2.5.12: bronze steamBuckets 2 (2 EU/t), steel 4 (4 EU/t), electric LV 32000 FE (base 8, ceiling 32, stored 3200 EU). Per-row gate vs current package (369 registered MI items + vanilla): 83 carry / 9 blocked. Carried eu/duration: eu2 x{100x40,200x22,400x14,800x5} plus coal_block_to_diamond eu4x6000, tungsten_tiny_dust_to_ingot eu32x2400; all singletons expanded to 83 rows. Blocked: 5 compat/create (brass_sheet, cardboard, cardboard_block, pulp, belt_connector x2, one also rubber_sheet), 3 blastproof chain (blastproof_alloy_ingot/plate/curved_plate, mixed_ingot_blastproof), glass_bottle blocked(c:glass_blocks) (tag resolves nowhere, no member guessed). Steam admissibility pinned: bronze admits eu<=2 (81 rows), steel eu<=4 (82), eu-32 row starts on neither steam tier. Steam held as FE per slice 5 (real mod-fluid tank remains recorded deviation). Proved in game on exact bytes: BA electric 10000 FE -> readout 6000/32000 FE, aluminum_plate 1, ingot consumed; BB bronze full 20000/20000 FE (2000/2000 mB steam) -> 16000/20000 FE (1600/2000 mB steam), plate 1 consumed; BC steel 40000 -> 36000 FE (3600/4000 mB steam), plate 1 consumed. Slices 1-28 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 (AU inversion first per precedent). Ladder at pin 11cd443: 128 unit tests pass (was 122; red-first exit 101, 47 errors), clippy/fmt clean, all generators --check green (carry_recipes --compressor 83 rows token-normalised), package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 every step. Compat 16 stays out."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-12"
 game = "26.3"
