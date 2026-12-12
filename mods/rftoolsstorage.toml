@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsstorage.hmod"
+sha256 = "c93c0ba68259190c6e5263d71affc3600ff7170fae1a7dad67b8f95d180f0ab3"
+changelog = """RFToolsStorage 0.2.27 tablet storage list (slice 29): derivation first (upstream WidgetList = row 0 All routable sentinel + one row per found inventory rendering its block; select to contents with sentinel = starred aggregate, cell = own, free; item click sends selected pos with cell pulling alone and no routable test; double-click = message + close with highlight a commented todo stub). Pin verdicts: rows/select/scoped pull carried over slice-18 menu; labels/star-choice/scroll blocked(no list widget); double-click blocked(no double-click signal) (mode 6 needs a carried stack; ctl click-slot has no double gesture, measured in game as two selects). Landed tablet_list_click/tablet_list_row TDD (red 106 passed 2 failed TEST_EXIT:101 to green 108 passed), menu second row as list (309 sentinel, 310+ block stacks, cap 8, deviation 33), per-window selection, scoped item pulls, 0.2.26 legs kept green. Proved in game on exact bytes: main PASS EXIT:0 — tabletlist list rows 309 nether_star, 310 chest, 311 barrel parsed; sentinel contents all minecraft:stone 64 at 4900 FE (no dirt); barrel contents parsed dirt 32 at 4900 FE with item rows dirt x32; rapid clicks screen container buffer 4900; scoped pulled 32 dirt (4800/50000 FE), barrel 0, chest 64, second scanner 5800 throughout. Control FAIL EXIT:1 (unknown item storage_scanner); SELFTEST=tabletlist FAIL EXIT:1 on barrel-contents line. Package built twice cmp-identical, check/fits/verify/recipe-types/skills green. Standing blocked unchanged: tiers, dump Screen, scanner compact/cycle/visible-size, modular_storage recipe blocked(rftoolsbase:machine_frame)."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-12"
 game = "26.3"
