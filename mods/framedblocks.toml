@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-12"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "c5e375770d0c8f7f954d1773fcafcc7156a7ecb403927e060f3828aa97d748b5"
+changelog = """FramedBlocks 0.2.9 framed wrench + screwdriver (phase 20): gate correction recorded — upstream splits the tools, wrench rotates the frame (IFramedBlock.java:174-192, per-shape overrides), screwdriver rotates the camo (FramedBlockEntity.java:132-134); both shipped, brief's single-wrench shape corrected. All pin surfaces present (set_block_property, block_states definition, sneak read, use_item_on); SECONDARY envelope interaction deferred with surface present, not blocked. One extra surface measured in game: sneaking clicks never reach use_item_on unless right_click_block sets use_block=True — implemented for tool clicks on frames. Proved in game on exact bytes (offscreen): wrench turns framed_stairs facing east->south (parsed ctl block state), gold camo untouched, sneak-held click back south->east, carrier leg rotates camo with frame (oak stairs readout east->south); screwdriver cycles log camo axis x->y->z and stairs camo facing east->north (vanilla definition-order cycle — measured correction), uncamo'd frame and gold camo untouched, sneaking does not cycle. Both tool recipes crafted in grid with ingredients consumed. Phases 1-21 PASS same run EXIT:0; SELFTEST_WRENCH=1 FAIL EXIT:1. One recorded phase-19 gold-drop flake (identical binary re-ran PASS; both logs kept; breaker-read timing narrowed, no discriminator code changed). Ladder at pin 11cd443: 67 unit tests pass (red-first 42 errors exit 101), clippy -D warnings clean, fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, single launcher rebuild. BUILD_LOCAL unset via launcher-game (--rebuild first leg)."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-12"
 game = "26.3"
