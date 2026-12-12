@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.22"
+published = "2026-12-12"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "203aeaabde05f27e5f06e9f07f6053e7ca68eea4ac3f2556e2f8298aee1cb503"
+changelog = """Extended Industrialization 0.1.22 canning generated families (slice finished by adoption): prior census/ladder/package adopted on disk; wrong-cwd e2e invocation fixed by running from the port dir with launcher env exported. Compiles forwarded BUILD_LOCAL unset; BUILD_LOCAL=1 scoped only to launcher/e2e slot (local launcher GAME/CTL paths, slices 14-22 precedent); no orphan EI lease found. Census verdicts: carry 45 canned rows + 4 bucket rows; EI bucket pairs, crystallized honey and steel tier blocked per deviation 44 (steel tier is the next slice). TDD red adopted (219 passed, 4 failed); ladder 223 passed, clippy/fmt/generators/fits/dialect/verify-package green, launcher build native-11cd443 green. Proved in game on exact bytes: default PASS EXIT:0 — generated row parsed exact (wrong-container control 2 glass bottles + apple inert at 2000 FE; then 2 tin cans + 1 apple to active generated/canned_food/minecraft/apple, slot 2 = canned_food x2, inputs consumed, exactly 2000 FE spent); Tesla handheld/calibrator/lethal and all earlier legs green same run incl. unmodded control. SELFTEST FAIL EXIT:1 (assertion alive). Two red legs kept as evidence (missing-GAME invocation error; pre-existing slice-20 feeder race fixed by food-before-charge ordering in tools/e2e.sh, assertion unchanged, package bytes unaffected). Gates: check-slice exit 0, e2e logs 91/91 exit 0, skills exit 0."""
+
+[[versions]]
 version = "0.1.21"
 published = "2026-12-12"
 game = "26.3"
