@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "1652896fa6024565d0dbea52b8fa06b67620473d644db64bcae91b4257fdabee"
+changelog = """SecurityCraft 0.2.40 prismarine wall pair (slice 41, phase 49): 28th PAIRS entry. Mesh gate first, PASS no renderer: jar securitycraft-1.10.2.1.jar 7 wall files byte-for-byte with sha256s (blockstate nine-way multipart daa39336..., post/side/side_tall, inventory/item, loot bb6ec575... entry name + random_sequence securitycraft:reinforced_prismarine_wall); zero builtin/entity (0/7); leaves parent into carried template_reinforced_wall_post/side/side_tall + reinforced_wall_inventory to block/block, texture minecraft:block/prismarine, no new texture/template; prepared 26.3 model-states minecraft:prismarine_wall east/north/south/west low/none/tall, up/waterlogged bool, 324 states. Cube-vs-wall: separate cube reinforced_prismarine (singular recipe ingredient); wall id also recipe result + lang Reinforced Prismarine Wall. Family walk: 25 jar walls, 19 carried before, 6 remaining before (prismarine first in lang order). Implementation: PAIRS 27->28, WALL_PROPERTIES arm, const, ReinforcedItem + both Wall bindings, 9 content entries, harness phase 49 reusing phase 48 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-49, parsed ctl block vanilla prismarine_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none] converts after menu close to securitycraft:reinforced_prismarine_wall with all six copied; SELFTEST=prismarine-wall FAIL EXIT:1 at phase 49. No screenshot claim for this pair (parsed state claim stated explicitly). Recorded: first default attempt flaked at phase 26 out of reach, identical retry passed with no byte changes; stray truncated slot log renamed per slices 23-40. Ladder at pin 11cd443: 123 unit tests pass (red-first 121 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-12"
 game = "26.3"
