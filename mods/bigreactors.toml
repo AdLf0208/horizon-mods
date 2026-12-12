@@ -34,19 +34,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.4"
-published = "2026-11-20"
-game = "26.3"
-file = "extreme_reactors.hmod"
-sha256 = "c0168cedbb2a222886ec053ba0a4c6817956bb13ba5439eda04e9056e771c65b"
-changelog = """Slice 2 (the energizer), the bounded-tick-cost repair, and the budget fix. Adds the energizer, the fourth multiblock — its 3x3x3 to 32-cubed forms, the cell count and capacity, the controller and the four blocks, on/off with FE in and out — with four defects fixed (carried recipes named c: common tags Horizon never resolves; the blocks were missing from minecraft:mineable/pickaxe; the power tap pushed its buffer back into the reactor; two graphite_from_coalblock recipes were dead data). Structure work is bounded: scans are shared per component, invalidation is limited to the affected topology (inside the box always, the one-block ring only when a machine part sits there, another level never), and SCANS_PER_TICK = 4 is paid from a budget refilled at level_tick_post. This version closes the remaining bypass: a capability scan — an energizer tick asking an adjacent machine's capacity — was charged Budget::Once, so every such tick did an unbudgeted scan. The budget now opens at level_tick_pre and closes at level_tick_post, so in-tick capability scans come out of the same share, while clicks, commands and one-off capability calls still cost one scan and a cache hit is free in both. Proven in game: an energizer fills two adjacent reactors (9,253 -> 216,000 FE); one tick that invalidates five machines runs 4 fresh scans and the rest report not-formed; with the old policy the same scenario runs 7 (counterfactual EXIT:1); all five recover once the casings are replaced."""
-[[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.7"
+published = "2026-12-13"
 game = "26.3"
 file = "bigreactors.hmod"
-sha256 = "f0875084ff184a137d337f93af72b57c74916c57f2bf86f639c8bf5da6cf0268"
-changelog = "First release"
+sha256 = "fe5a15dae0a281617ac3b8ccde5b630372e12099b6994b09bffb287190408c0f"
+changelog = """BigReactors 0.2.7 one master per reactor (first attempt died after gate/red/implementation/phase-J harness before packaging or any e2e; this respawn re-verified gate independently, fixed its fmt block and exact-4000 tank assertion (attempt preserved), ran entire ladder/package/every leg fresh; completed 0.2.6 recut not redone). Gate jar-first: jar sha256 recomputed; upstream MultiblockReactor.java one _logic.update() per assembled machine; energizer precedent; pin claim surface already in tree (energizer master_controller); no new surface needed, GATE PASS no blocked symbol. TDD red first on 0.2.6 sources (no controllers field/master_controller/owns_tick); new runtime test two-controller reactor has one master and ticks once asserting master, single-tick rule and 126.796 FE/t one-simulation trajectory. BUILD_LOCAL unset forwarded for test/clippy/fmt/build; scoped local only for check/fits (local SDK channel). Ladder: 63 unit passed, clippy/fmt clean, package built twice cmp identical, check+fits Made for 11cd443, dialect 23/23, verify-package 1/1. Proved in game phase J two controllers energizer-sink accounting: click B both A and B on; click A both off (one control surface, one tank); 124.9 FE/t over 138 ticks (not ~253.6); fuel A 3989 to 3985, B 3988 to 3984 (~0.029 mB/t each, same tank within 1 mB). SELFTEST=master-per-reactor 125.7 FE/t vs flipped window FAIL EXIT:1. Delivered 0.2.6 counterfactual: click B switched only B; 253.5 FE/t FAIL EXIT:1. Unmodded control FAIL EXIT:1. Default full run phases A-I green PASS EXIT:0. No screenshot (--offscreen), no visual claim."""
 
 [[versions]]
 version = "0.2.5"
@@ -55,3 +48,19 @@ game = "26.3"
 file = "extreme_reactors.hmod"
 sha256 = "0f5f3698be82cf9f13d745ac0c960d0fc92a152355d80b0825aa6f3e3ac920f2"
 changelog = """The four findings of the review on this pull request, each reproduced against the delivered 0.2.4 before it was fixed. One formation record per machine: the shape is built once and shared through an Arc behind every block that answers for the machine, controllers and ports alike, so four controllers no longer hold four copies of a five-thousand-block shell, which was three hundred and eighty-one mebibytes of duplicated coordinates. Ports are visited once per machine per tick, claimed by a single master controller, and a switched-off machine visits none at all — asserted as a count of visits, not a wall time, so it cannot be satisfied by a faster machine. A port's capability access now re-derives its membership from the world instead of trusting a saved coordinate and a formed bit, so a port left outside after a machine is rebuilt smaller answers nothing; the in-game run shows the detached old port reading not formed while the new one works. And the reactor takes only the fuel its tank has room for, writing the remainder back into the slot, which the access port now shows as three ingots where the old package left it empty."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-11-20"
+game = "26.3"
+file = "extreme_reactors.hmod"
+sha256 = "c0168cedbb2a222886ec053ba0a4c6817956bb13ba5439eda04e9056e771c65b"
+changelog = """Slice 2 (the energizer), the bounded-tick-cost repair, and the budget fix. Adds the energizer, the fourth multiblock — its 3x3x3 to 32-cubed forms, the cell count and capacity, the controller and the four blocks, on/off with FE in and out — with four defects fixed (carried recipes named c: common tags Horizon never resolves; the blocks were missing from minecraft:mineable/pickaxe; the power tap pushed its buffer back into the reactor; two graphite_from_coalblock recipes were dead data). Structure work is bounded: scans are shared per component, invalidation is limited to the affected topology (inside the box always, the one-block ring only when a machine part sits there, another level never), and SCANS_PER_TICK = 4 is paid from a budget refilled at level_tick_post. This version closes the remaining bypass: a capability scan — an energizer tick asking an adjacent machine's capacity — was charged Budget::Once, so every such tick did an unbudgeted scan. The budget now opens at level_tick_pre and closes at level_tick_post, so in-tick capability scans come out of the same share, while clicks, commands and one-off capability calls still cost one scan and a cache hit is free in both. Proven in game: an energizer fills two adjacent reactors (9,253 -> 216,000 FE); one tick that invalidates five machines runs 4 fresh scans and the rest report not-formed; with the old policy the same scenario runs 7 (counterfactual EXIT:1); all five recover once the casings are replaced."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "f0875084ff184a137d337f93af72b57c74916c57f2bf86f639c8bf5da6cf0268"
+changelog = """First release"""
