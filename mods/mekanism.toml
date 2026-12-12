@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-12"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "ae0bc8ecdc68c1c93955acc03540df769553a2cdc0ac150f25f0ae6761e8c1c7"
+changelog = """Mekanism 0.2.25 control-circuit tiers (slice 25): jar inventory cited (Mekanism-1.21.1-10.7.19.85.jar). Four infusing rows, all per_tick_usage false on slice-24 infuser (200 ticks, 50 FE/t, 10000 FE, both inputs spent at finish): basic = c:ingots/osmium x1 + redstone 20 -> basic_control_circuit; infused_advanced = c:circuits/basic + redstone 60 -> advanced; infused_elite = c:circuits/advanced + diamond 120 -> elite; infused_ultimate = c:circuits/elite + refined_obsidian 240 -> ultimate. Items: item/generated models + jar textures (carry_circuits.py 8 files, --check green), lang, declarations, tab entries, c:circuits/<tier> tags under c:circuits. Shipped verdicts stand: upgrades blocked(process tick upgrade semantics), GUI install blocked(vanilla-furnace-menu-slot). Not carried recorded: three shaped ACA crafting paths in same jar folder. Row ledger: 24 rows from jar 37 metallurgic_infusing recipes, 14 skipped printed (7 BWG compat, bronze dust+ingot, enriched iron ingot+dust, netherite dust, refined-obsidian dust no 26.3 c:dusts/obsidian member, steel dust input enriched_iron not registered); of slice-24 18 skips, 4 circuit rows closed. Proved in game on exact bytes (bounded circuits leg PASS EXIT:0): at 199 ticks main reads 50/20000 FE progress 199/200 infuse redstone 20/1000 neighbour tank 0; tick 200 each tier circuit x1 FE 0 inputs empty tank empty — basic 20 redstone, advanced 60, elite 120 diamond, ultimate 240 refined obsidian (neighbour losses exact). Wrong-pair control osmium+diamond: FE still 10000 progress 0/200 neighbour still 120 — spends/draws nothing. SELFTEST=circuits FAIL EXIT:1. Infuser/factories legs PASS; full e2e PASS EXIT:0 attempt 2 (attempt 1 rename-preserved known V2 washer flake, washer untouched). Ladder at pin 11cd443: 192 unit tests pass (was 190; red-first 3 failed), clippy/fmt clean, tables exit 0 (24 rows from 37, 14 skipped, 8 carried files match jar, 46 blocks), package built twice byte-identical, check and fits green, verify-package 1/1, launcher 0.2.25. Compiles forwarded; recipe tables scoped-local (forwarded attempt failed exit 1: remote slot has no prepared 26.3 root, environment miss recorded); check/fits/launcher/e2e scoped-local BUILD_LOCAL=1."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-12"
 game = "26.3"
