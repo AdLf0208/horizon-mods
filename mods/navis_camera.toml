@@ -1,0 +1,40 @@
+id = "navis_camera"
+kind = "native-mod"
+name = "Navi's Camera"
+summary = "Zoom, third-person distance, a detachable camera, two custom perspectives, a tunable cinematic camera and movement smoothing."
+description = """
+Six camera tools for the client. Part of **Navi's Mods**.
+
+- **Zoom** (hold C): zooms in and slows the mouse to match; scroll while holding to zoom from 1.5× to 50×, eased in and out.
+- **Camera distance** (hold Left Alt and scroll): moves the third-person camera in or out, up to *Max camera distance* (8 blocks unless you raise it).
+- **Detached camera** (V): freezes the camera where it is while you keep playing. Off until you turn it on in the settings.
+- **Two custom perspectives** (F6, F7): cameras of your own around you, set by distance, height, side, turn and tilt sliders, kept out of walls. Over the shoulder and a front portrait to start.
+- **Cinematic camera** (F8): the game's smooth turning, with its own mouse sensitivity.
+- **Movement smoothing**: eases the camera's position as you move, from off to heavy.
+
+- **Settings panel** (K): a vanilla-style window with a tab per tool over the running game; the camera previews the open tab while you drag its sliders, and Peek hides the panel to look at the result.
+
+Every key can be changed under Controls and every number in the mod's settings; values set with the scroll wheel are kept there.
+
+**Multiplayer warning:** a detached camera and a far third-person camera can see around corners, and some servers don't allow that or may flag it. Both are limited by default (the detached camera is off and cameras stay within 8 blocks). Check a server's rules before turning the detached camera on or raising *Max camera distance*.
+
+Client-side only: it moves the picture and changes how fast the mouse turns; where you stand, aim and which chunks load stay the game's. No network access and no mixins: it uses the portable mod API only, and the launcher compiles it against the Horizon build you play.
+
+Original code and icon written for Horizon (MIT). The set of tools is inspired by [Camera Utils](https://github.com/henkelmax/camera-utils) by henkelmax; this mod copies no code, textures or text from it or any other mod, and is not affiliated with it.
+"""
+authors = ["Navitank"]
+owners = ["halocore099"]
+owner_ids = [25587727]
+license = "MIT"
+source = "https://github.com/halocore099/navis-mods/tree/main/navis_camera"
+icon = "icons/navis_camera.png"
+categories = ["utility"]
+tags = ["camera", "zoom", "third-person", "perspective", "cinematic", "client-side", "navis"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-11"
+game = "26.3"
+file = "navis_camera-0.1.0.hmod"
+sha256 = "5b9d30a0186d4512ba4018173cee865e46b744d147ca76d368e9d42950572ada"
+changelog = "First release: zoom, third-person distance, detached camera (off by default), two custom perspectives, cinematic camera, movement smoothing, and an in-game settings panel (K) with live preview. A native mod on the portable mod API (no mixins, no internals); tested on Nightly 2026-12-06 (11cd443)."
