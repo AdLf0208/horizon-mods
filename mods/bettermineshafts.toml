@@ -39,7 +39,9 @@ published = "2026-12-11"
 game = "26.3"
 file = "bettermineshafts.hmod"
 sha256 = "ef2d2a9a90c7ab04f90c0a917fe4e999348def247dcd87ecb6a7996c68355ade"
-changelog = """Slice 19 corrects corridor-leg braces to hang below the floor and removes the port's above-floor y=5 beam (not an upstream leg feature — above-floor furniture is the rolled big/small supports, unchanged). Upstream derivation (BigTunnel.generateLegs): EDGE selects variant 1 wedges trailing successful legs on the leg column at y -1..-5; variant 2 uses the leg randomizer at y-1 full-width + rectangle and y-2 singles. Recorded normalizations (invisible in ice, stated in notes): V1 on-column wedges generalized to V2-shaped cross rows for both variants, unconditional; V2 leg-randomizer replaced by the support block; unconditional set vs air-only replaceAirOrChains (materializes in solid ground below floor, invisible there). Implemented as runtime::below_floor_brace_cells (stations z=1,8,15,22; rows y=-1/-2; strictly between leg columns: edge 2..6 -> 40/corridor, inner 3..5 -> 24) written in pieces::corridor_legs, no new saved fields/API; the y=5 hanging beam writer/rule/test deleted. Proved in game on the exact bytes: legs A-S PASS — leg H parses legs edge at [1024,1030], below-floor band between=40, onlegs=0, stationRow 5/5 at y=-53, aboveRowAtFloorPlus5=0/5, ctl block reads minecraft:oak_fence in a brace cell; SELFTEST=16 and CONTROL=1 both FAIL/EXIT:1; config/torch/minecart/tunnel legs green same run. Ladder at Horizon 11cd443: 70 unit tests pass (red-first brace sweep), clippy/fmt clean, check + fits green, package built twice byte-identical. No unbuilt family remains in this port; biome decorations and vanilla suppression stay blocked at this pin."""
+changelog = """
+Slice 19 corrects corridor-leg braces to hang below the floor and removes the port's above-floor y=5 beam (not an upstream leg feature — above-floor furniture is the rolled big/small supports, unchanged). Upstream derivation (BigTunnel.generateLegs): EDGE selects variant 1 wedges trailing successful legs on the leg column at y -1..-5; variant 2 uses the leg randomizer at y-1 full-width + rectangle and y-2 singles. Recorded normalizations (invisible in ice, stated in notes): V1 on-column wedges generalized to V2-shaped cross rows for both variants, unconditional; V2 leg-randomizer replaced by the support block; unconditional set vs air-only replaceAirOrChains (materializes in solid ground below floor, invisible there). Implemented as runtime::below_floor_brace_cells (stations z=1,8,15,22; rows y=-1/-2; strictly between leg columns: edge 2..6 -> 40/corridor, inner 3..5 -> 24) written in pieces::corridor_legs, no new saved fields/API; the y=5 hanging beam writer/rule/test deleted. Proved in game on the exact bytes: legs A-S PASS — leg H parses legs edge at [1024,1030], below-floor band between=40, onlegs=0, stationRow 5/5 at y=-53, aboveRowAtFloorPlus5=0/5, ctl block reads minecraft:oak_fence in a brace cell; SELFTEST=16 and CONTROL=1 both FAIL/EXIT:1; config/torch/minecart/tunnel legs green same run. Ladder at Horizon 11cd443: 70 unit tests pass (red-first brace sweep), clippy/fmt clean, check + fits green, package built twice byte-identical. No unbuilt family remains in this port; biome decorations and vanilla suppression stay blocked at this pin.
+"""
 
 [[versions]]
 version = "0.2.15"
@@ -47,7 +49,9 @@ published = "2026-12-11"
 game = "26.3"
 file = "bettermineshafts.hmod"
 sha256 = "5a4e1557f27e7503f3ad9de849c3d135938cf1aae75566fe72c982b1a8b47c57"
-changelog = """Slice 18 threads ConfigModule through LayoutRequest: all 23 keys consumed (minY/maxY, ores enabled + 8 weights 0..100, 10 spawn rates 0..1, zombie percent 0..100, chain length 0..1000) except disableVanillaMineshafts, recorded-not-threaded (parsed/stored/read out; blocked(no-disable-vanilla-structure-hook) unchanged). Pin surface measured, not assumed: ConfigKind::Server loads per-world before server_about_to_start (world serverconfig/ else config/, default written when missing, 1s reload poll); generation gets no Host, so settings live in a Mutex<Config> static read at generation (betterdungeons precedent used as pointer only). First launch writes bettermineshafts-server.toml with defaults; rewriting smallShaftSpawnRate = 1 and relaunching names rate 1 in both status and the placed-start snapshot (branches 41 vs default 34 at chunk 61,61). One port defect caught by the old sweeps and fixed: the first chain-bound cut let a 10th segment place — narrowed to degenerate length-0 only. Proved in game on the exact bytes: legs A-S PASS (leg S rail readback in a branch box under rate 1); SELFTEST=15 and CONTROL=1 both FAIL/EXIT:1; unit sweeps at rate 0 (zero heads) and rate 1 (both-sides heads) with default summaries byte-identical. Ladder at Horizon 11cd443: 70 unit tests pass (red-first config tests inherited verified unchanged), clippy/fmt clean, check + fits green, carry identical, package built twice byte-identical. (Respawn note: inherited red tests verified unchanged and implemented against; one stray nested junk dir removed.)"""
+changelog = """
+Slice 18 threads ConfigModule through LayoutRequest: all 23 keys consumed (minY/maxY, ores enabled + 8 weights 0..100, 10 spawn rates 0..1, zombie percent 0..100, chain length 0..1000) except disableVanillaMineshafts, recorded-not-threaded (parsed/stored/read out; blocked(no-disable-vanilla-structure-hook) unchanged). Pin surface measured, not assumed: ConfigKind::Server loads per-world before server_about_to_start (world serverconfig/ else config/, default written when missing, 1s reload poll); generation gets no Host, so settings live in a Mutex<Config> static read at generation (betterdungeons precedent used as pointer only). First launch writes bettermineshafts-server.toml with defaults; rewriting smallShaftSpawnRate = 1 and relaunching names rate 1 in both status and the placed-start snapshot (branches 41 vs default 34 at chunk 61,61). One port defect caught by the old sweeps and fixed: the first chain-bound cut let a 10th segment place — narrowed to degenerate length-0 only. Proved in game on the exact bytes: legs A-S PASS (leg S rail readback in a branch box under rate 1); SELFTEST=15 and CONTROL=1 both FAIL/EXIT:1; unit sweeps at rate 0 (zero heads) and rate 1 (both-sides heads) with default summaries byte-identical. Ladder at Horizon 11cd443: 70 unit tests pass (red-first config tests inherited verified unchanged), clippy/fmt clean, check + fits green, carry identical, package built twice byte-identical. (Respawn note: inherited red tests verified unchanged and implemented against; one stray nested junk dir removed.)
+"""
 
 [[versions]]
 version = "0.2.14"
@@ -55,87 +59,9 @@ published = "2026-12-11"
 game = "26.3"
 file = "bettermineshafts.hmod"
 sha256 = "2771513abcea3e2ce57a1262f09ca06cf24fa7b607fd7d6b7ccb8388f250cb0b"
-changelog = """Slice 17 replaces the per-segment branch roll with upstream's per-position both-sides model: left sweep n=0..18 centred 2..=20 and right sweep n=5..23 centred 3..=21 at rate 0.07 (ConfigModule), post-hit spacing nextInt(7)+5, run placed whole before the spacing draw, per-run 9-total cap (BigTunnel/BetterMineshaftGenerator, cited). Measured distribution over seeds 0..2000: 2000/2000 starts branched, 1866/2000 straddled by branches on both sides of one segment, mean 52.3 pieces, max 78, truncated 0 (MAX_PIECES 50 -> 302 for the worst legitimate assembly); the old one-roll-per-segment model branched only 451/2000 starts (~25% class). All summary strings re-pinned to the new assemblies. Proved in game on the exact bytes: legs A-R PASS — leg R parses a corridor segment at chunk 61,61 straddled by branch heads on both sides, east head scanned (oak_planks=79, rail=2) with `ctl block` rail readback inside it; SELFTEST=14 (impossible straddle count) and CONTROL=1 both FAIL/EXIT:1; torches/minecarts/payloads/surface-tunnel/side-room/prior legs green same run (two harness defects fixed en route — leg G wave bound and leg P room-start search widened, thresholds untouched, recorded). Ladder at Horizon 11cd443: 66 unit tests pass (red-first: straddle sweep found none, yield 451/2000), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.13"
-published = "2026-12-11"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "6bf585b81208bf5523ed5afb952585f688aaea76d514440a209f7c9287143e36"
-changelog = """Slice 16 adds branch wall torches: per upstream SmallTunnel.generateTorches, per local z 0..=7 a support station is skipped before any draw, otherwise one nextFloat against torchSpawnRate 0.02 places a wall torch facing EAST at [1,2,z] (<0.01) or WEST at [3,2,z] (<0.02), each only where the cell is air and the wall behind is not. Implemented as a pure branch-only cell rule (support stations excluded, no draw spent; salted precomputed stream like supports/minecarts) emitted last in write_branch behind the wall-non-air + cell-air gate, with readout `torches N`. One upstream defect fixed, not reproduced: the hard-coded world EAST/WEST facings are wrong for east/west-running branches (torches would point along the passage) — facing is derived toward the centre line from the piece frame. Proved in game on the exact bytes: legs A-Q PASS, readout torches 3 over the placed chunks, `ctl block` reads minecraft:wall_torch[facing=west] at 909 -33 971 inside the branch box with facing asserted toward the centre; SELFTEST=13 (impossible count) and CONTROL=1 both FAIL/EXIT:1; minecart/payload, surface-tunnel, side-room and prior legs green same run. Ladder at Horizon 11cd443: 64 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.12"
-published = "2026-12-11"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "c17851d9684bc6eb44334900c1732aa59a0cbad03567ca734605bf0f29062230"
-changelog = """Slice 15 adds minecart entities and general furnace/barrel payloads. Per-payload gates measured first, all present at this pin: PieceContext::entity (adapter copies the pin's vanilla mineshaft chest-minecart spawn shape verbatim) and general block_entity payloads (furnace items in the pin's encode_items shape). Upstream inventory: chest + TNT carts only (no furnace/plain), rates per centre-line z from BigTunnel/SmallTunnel; room furnaces on nextInt(2) with slot-1 coal nextInt(33), barrel on nextInt(4)==0. Implementation: pure minecart_cells_for_piece (corridor/branch only; a 0..2000 seed sweep asserts carts occur nowhere else), writers emit after rails only where this pass wrote a rail (recorded deviation: upstream asks only non-air below), room furnaces + loot barrel, readout gains `minecarts N`. Proved in game on the exact bytes: legs A-P PASS — readout minecarts 6 over the placed corridor chunks, a chest cart confirmed inside the corridor box by server bbox selector (ctl entities lists only mobs/items/orbs and ctl state carts is null at this pin — probe logs kept, deviation recorded), rail cell read back, room furnace container reads coal slot 1, barrel cell read back; SELFTEST=12 (impossible count) and CONTROL=1 both FAIL/EXIT:1; surface-tunnel/side-room/ore/zombie legs green same run. Ladder at Horizon 11cd443: 63 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.11"
-published = "2026-12-11"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "03bfab1d6a88ab3c4572124f7812b700f97b7a8e94d5bbba25848884f23b7228"
-changelog = """Slice 14 ports the terrain-driven surface tunnel (VerticalEntrance.determineDirection:300-361): support samples the 5x5 shaft minimum and four 24-step rays (distances 2-25) via GenerationContext::base_height(WorldSurfaceWg) (gate present at structure_type.rs:267); pure determine_surface_tunnel walks tier-by-tier in upstream direction order (N,S,W,E) with the <60/sentinel/>1 guards; assemble emits PieceKind::SurfaceTunnel (5x5xchoice, floor at ceiling-4, one past the shaft wall) and the entrance saves its tunnel facing and carves the mouth; write_surface_tunnel writes shell/floor/carved interior/support stations/cobwebs/vines. Deviations recorded (generation-time choice vs upstream postProcess; length-0 emits nothing; first-free height units; no rails as upstream; shaft always built). One port defect fixed: the saved-span cap refused every real entrance box taller than 64 — loader is now kind-aware (entrance Y <= 512). Proved in game on the exact bytes: tunnel facing east parsed from /bettermineshafts last (oak_planks=219, floor_planks=81, oak_fence=18, cobweb=3), floor cell read back with ctl block; SELFTEST=11 demanding an impossible count (105 tunnels found) and CONTROL=1 both FAIL/EXIT:1; prior legs C-N green in the same run. Ladder at Horizon 11cd443: 58 unit tests pass (red-first seed sweep found 0 tunnels), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.10"
-published = "2026-12-11"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "78124f9f5e8f180f7e51aca228f3ae24b5d769dffc21ea16348af144178b08d4"
-changelog = """Slice 13 ports the side-room dungeon (SideRoomDungeon 9x4x9), the last piece class: when a workstation room draws the workstationDungeonSpawnRate roll (0.25), SideRoom.addChildren spawns a dungeon piece four blocks below the room (minY - 4) through generateAndAddSideRoomDungeonPiece, with cave-spider spawner and loot-chest block-entity payloads; only a placed dungeon sets the room's hasDownstairs byte (additive, loads absent-as-false — old-tag test passes, no other new saved fields). All 11 PieceKind variants are now built and leg-proven. Proved in game on the exact bytes: dungeon box parsed from /bettermineshafts last (spawner=1 chest=1 ladder=3), spawner cell read back with ctl block; SELFTEST=10 demanding an impossible count (7 dungeons found) and CONTROL=1 both FAIL/EXIT:1; I4/I5/turns/supports/branch/ore legs green in the same run. Ladder at Horizon 11cd443: 53 unit tests pass (red-first sweep found no dungeon), clippy/fmt clean, check + fits green, package built twice byte-identical. The respawn agent re-ran the ladder and missing legs on the delivered bytes without source edits, and renamed one probe log so verify-sdk-package picks the ladder."""
-
-[[versions]]
-version = "0.2.9"
-published = "2026-12-10"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "03763ba594356a622304042baed16dde8283a0fce45c5b253b970692f0d8f6d1"
-changelog = """Slice 12 adds the end-of-chain pieces: OreDeposit (5x5x4, saved oreType int with upstream cumulative thresholds 50/70/79/86/93/96/99/100, additive and backward-readable — missing loads as cobble, unknown values are typed errors) and ZombieVillagerRoom (7x5x7 with its spawner block entity). The generator now ends runs with an end piece at chainLength > 9-2 (zombie room on rand < 2, else ore deposit). Version corrected in-slice: the tree already carried 0.2.8, so this is 0.2.9. Proved in game on the exact bytes: 26 ore deposits found across placed starts with a diamond deposit scanned (diamond_ore=26, cobblestone=62) and read back by id; zombie room scanned (spawner=1, black_bed=4, barrel=1) with its spawner read back; SELFTEST=9 demanding an impossible count (41 ore + 1 zombie found) and CONTROL=1 both FAIL/EXIT:1; I4/I5/turns/supports/branch legs green in the same run. Ladder at Horizon 11cd443: 50 unit tests pass (red-first seed sweep found no end piece), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.8"
-published = "2026-12-10"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "5aaf8c7066d9a7012d580c3f295aa61e3dd9d0f11d8e09dacf4275769ca11bfe"
-changelog = """Slice 11 ports LayeredIntersection5 (5x10x5, roll >=60 after the turn branch) behind slice 10's pending-segment worklist: four continuations (both sides at minY and minY+5) with the same reserved-slot accounting (itself + 4 <= run total of 9), a two-floor writer with inter-floor ladder, an `intersection5 ... facing ...` readout, and no new saved fields (old-tag load proved). One upstream defect fixed rather than reproduced: I5's hard-coded rail shapes/ladder direction are now derived from the piece's facings. Proved in game on the exact bytes: intersection box parsed from /bettermineshafts last (oak_planks=60, ladder=5, rail=3) with the ladder cell read back, upper continuation scanned (oak_planks=72, rail=5) with its rail read back; SELFTEST=8 demanding an impossible count (found 4) and CONTROL=1 both FAIL/EXIT:1; I4/turns/supports/branch legs green in the same run. Ladder at Horizon 11cd443: 46 unit tests pass (red-first seed sweep found no four-continuation intersection), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.7"
-published = "2026-12-10"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "438d752fa36f2b502405cc6dc92c79b00601aea9142d163e4452d3f7aacb2389"
-changelog = """Slice 10 ports LayeredIntersection4 (7x9x7, roll >=90) behind a breadth-first pending-segment worklist: straight/stair/turn enqueue their one successor exactly as before (identical draws with no intersection queued); an intersection enqueues straight + both sides at minY+3, and the 9-segment bound counts the run total by reserving continuation slots so BFS siblings cannot starve them. No new saved fields (proved: intersection saves only old keys and pre-0.2.7 tags still load); one upstream defect fixed — I4's hard-coded rail shapes are now derived from the piece's facings. Proved in game on the exact bytes: intersection box parsed from /bettermineshafts last (oak_planks=223, rail=7), corner cell read back, side continuation scanned (oak_planks=51, rail=3) with its rail read back; SELFTEST=7 impossible count and CONTROL=1 both FAIL/EXIT:1; prior legs green. Ladder at Horizon 11cd443: 43 unit tests pass (red-first seed sweep found no intersection with three continuations), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.6"
-published = "2026-12-10"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "914df5d9de40f58dce8f17c03e0d63cfbb9768b1c96d4a2cf3348136c14f5a95"
-changelog = """Slice 9 adds mid-chain turns (SmallTunnelTurn, BetterMineshaftGenerator): one new PieceKind::Turn with TurnDirection (LEFT(0)/RIGHT(1), nextBoolean), a turn-direction field in the saved tag (backward-readable — missing loads as None, unknown is a typed error), and a `turn {i} box [...] facing {in} turn {left|right} exits {out}` readout line; roll order stairs -> turn (chain>2, successor guard chain+1<9) -> branch. One upstream defect fixed rather than reproduced: the corner rail shape is derived from entry/exit arms (all 8 combos tested) instead of upstream's hard-coded SOUTH_WEST/SOUTH_EAST. Proved in game on the exact bytes: a turn junction facing east exiting south with the curved rail read back shape=south_west, the post-turn segment scanned at the new facing (oak_planks=65, rail=5), SELFTEST=6 demanding an impossible count (found 47) and CONTROL=1 both FAIL/EXIT:1; prior supports/branch legs green. Ladder at Horizon 11cd443: 40 unit tests pass (red-first seed sweep found no turn+continuation), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded deviation: port has no end-of-chain piece, so the successor guard uses chain+1<9."""
-
-[[versions]]
-version = "0.2.5"
-published = "2026-12-10"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "587f7d0145ac67061b45dd7a2afc0df717539f1f6ed05cd57f2c850742abdbb8"
-changelog = """Slice 8 raises the branch bound to upstream's 9-segment chain: the truncating governor was MAX_BRANCH_SEGMENTS=3 (the port's SMALL_SHAFT_PIECE_CHAIN_LENGTH=9 existed unused), with MAX_PIECES=32 below the worst legitimate assembly; both now follow upstream (chain length 9, MAX_PIECES 45), and /bettermineshafts last prints every branch box in chain order. Proved in game on the exact bytes: an 8-segment contiguous branch run at one base-height band (y=-39) parsed from the readout and scanned with ctl blocks (oak_planks=623, rail=26, powered_rail=1), one rail read back with ctl block; SELFTEST=5 demands an impossible count (best same-band run 9) and CONTROL=1 refuses the id, both FAIL/EXIT:1; prior legs A-H stay green. Ladder at Horizon 11cd443: 36 unit tests pass (red-first seed sweep best=3 under the old cap), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded deviation: upstream's nine are 8 regular plus end-of-chain piece; the port's nine are branch/stair (turns/ends not yet ported)."""
-
-[[versions]]
-version = "0.2.4"
-published = "2026-12-10"
-game = "26.3"
-file = "bettermineshafts.hmod"
-sha256 = "94805d808d3a7447605f6cfb30555c7b9c7a962a98b176c1b49b8f90332ef8b9"
-changelog = """Slice 7 adds the corridor legs' hanging supports: pure hanging_support_cells (beam stations every 7 blocks, cells strictly between the variant's leg columns) written by corridor_legs with each palette's support block (oak_fence for oak). Proved in game on the exact bytes: corridor legs at x=1024/1030 with 31 oak_fence support cells strictly between them at beam height, 0 on the leg columns, station row 5/5, one cell read back via ctl block; SELFTEST=4 demanding an impossible count and CONTROL=1 (id refused) both end FAIL/EXIT:1. Also fixes the slice-6 hollow-level evidence: the default leg now prints its PASS verdict inside the checker tail and ends PASS/EXIT:0. Ladder at Horizon 11cd443: 35 unit tests pass (red-first failed as expected), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded deviation: upstream braces hang below the floor; this port's beam sits at the vault spring line per the slice assertion (notes.md)."""
+changelog = """
+Slice 17 replaces the per-segment branch roll with upstream's per-position both-sides model: left sweep n=0..18 centred 2..=20 and right sweep n=5..23 centred 3..=21 at rate 0.07 (ConfigModule), post-hit spacing nextInt(7)+5, run placed whole before the spacing draw, per-run 9-total cap (BigTunnel/BetterMineshaftGenerator, cited). Measured distribution over seeds 0..2000: 2000/2000 starts branched, 1866/2000 straddled by branches on both sides of one segment, mean 52.3 pieces, max 78, truncated 0 (MAX_PIECES 50 -> 302 for the worst legitimate assembly); the old one-roll-per-segment model branched only 451/2000 starts (~25% class). All summary strings re-pinned to the new assemblies. Proved in game on the exact bytes: legs A-R PASS — leg R parses a corridor segment at chunk 61,61 straddled by branch heads on both sides, east head scanned (oak_planks=79, rail=2) with `ctl block` rail readback inside it; SELFTEST=14 (impossible straddle count) and CONTROL=1 both FAIL/EXIT:1; torches/minecarts/payloads/surface-tunnel/side-room/prior legs green same run (two harness defects fixed en route — leg G wave bound and leg P room-start search widened, thresholds untouched, recorded). Ladder at Horizon 11cd443: 66 unit tests pass (red-first: straddle sweep found none, yield 451/2000), clippy/fmt clean, check + fits green, package built twice byte-identical.
+"""
 
 [[versions]]
 version = "0.2.2"
@@ -143,7 +69,9 @@ published = "2026-11-20"
 game = "26.3"
 file = "bettermineshafts.hmod"
 sha256 = "7e27da816c58db978bdabbbbc088943831465cfff77fe1ca72d359843ce5aab7"
-changelog = """Slice 2: the stair piece family (SmallTunnelStairs) — its 5x9x5 box, the branch chain's per-segment kind roll, the stair rail shape on all four facings, and the vines/ore randomization. Two defects fixed on the way: the port's LCG used a signed shift (so nextInt went negative and the corridor chain stopped at two segments), and upstream's stairs always set an ascending-north rail whatever the piece's direction. The structure is now entered in game and the stair's rail read back at its own coordinate."""
+changelog = """
+Slice 2: the stair piece family (SmallTunnelStairs) — its 5x9x5 box, the branch chain's per-segment kind roll, the stair rail shape on all four facings, and the vines/ore randomization. Two defects fixed on the way: the port's LCG used a signed shift (so nextInt went negative and the corridor chain stopped at two segments), and upstream's stairs always set an ascending-north rail whatever the piece's direction. The structure is now entered in game and the stair's rail read back at its own coordinate.
+"""
 
 [[versions]]
 version = "0.2.1"
@@ -151,4 +79,6 @@ published = "2026-11-18"
 game = "26.3"
 file = "bettermineshafts.hmod"
 sha256 = "bdefafb1e28582d0e369db0f3c5140b6dd45c964b2483df6fff3211da4115d12"
-changelog = """First publication in the SDK format."""
+changelog = """
+First publication in the SDK format.
+"""
