@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-13"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "e3a6865e5d5cf6ea407107998982c51d53cd68fcb3a0b46942ab2de1552c37d3"
+changelog = """Actually Additions 0.2.32 Automatic Precision Dropper: gate all core parts open (spawn_item_with_motion, has_neighbor_signal, block_property facing, BE tick/container/comparator/torch-toggle precedents); only GUI blocked(no-single-player-mod-screen). Artefact correction to brief shorthand: upstream doWork drops one item per firing (count set to 1, shrink 1), so drops exactly its first slot stack slot-emptied is the count-1 case only — followed upstream and proved both shapes. Cycle reload-5 / 6-tick period re-derived (not breaker 15); acceptor ACCEPT_TRUE (automation-fed, unlike breaker). TDD red exit 101 (181 passed 4 failed named todos) to green 187 passed, clippy/fmt clean, recipe-keys 10 recipes 44 craftable 0 blocked. Compiles forwarded BUILD_LOCAL unset (RED/unit/clippy/fmt-check/recipe-keys); scoped local BUILD_LOCAL=1 for fmt-fix, content assemble/stamp, package x2 + check, fits, launcher build, both e2e legs. Proved in game on delivered bytes: default PASS EXIT:0 — level rig drops count-1 cobblestone at faced cell (parsed ctl entities, slot emptied, comparator 0); powered rig holds x1@0 under signal, drops once unpowered; pulse rig steps dirt x3 to x2 to x1 one per rising edge (held signal inert), then dirt ahead of cobblestone behind it, then cobblestone. SELFTEST=dropper FAIL EXIT:1 (first attempt flipped condition inverted in harness; fixed and re-run). 0.2.31 vertical-digger and all earlier legs plus unmodded control green same run. No screenshot (headless ctl only, no visual claim). Package built twice byte-identical, check/fits/launcher/verify green."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-12"
 game = "26.3"
