@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "7e1739e27c32329c466990a020e9a624919f369d43fca2616763cf69a67ed10c"
+changelog = """Modern Industrialization 0.2.27 bronze + steel steam mixers (slice 28): jar-first gate, no blocked rows. Bronze/steel mixer registrations from jar block assets + tag 2.5.12 (steamBuckets 2/4 ahead of same 4/2 item, 2/2 fluid layout, MachineTier 2/2 and 4/4 EU/t); same 13 dye rows (eu 2 x 100t) spend exactly 200 mB steam per run. Steam slot modelled as FE per slice-5 precedent (20000/40000 FE); a real mod-fluid steam tank remains recorded deviation; water tank is slice 27 saved fluids store, reused. Compat 16 untouched. Proved in game on exact bytes: AX bronze 20000 FE full -> readout 18000/20000 FE (1800/2000 mB steam), 2 cyan_dye, inputs consumed; AX2 steel -> 38000/40000 FE (3800/4000 mB steam), 2 cyan_dye; AY bronze coal+water: water 50->0 mB, 1 black_dye, steam exact. Slices 1-27 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 (AU inversion fires first per precedent; AX bronze inversion after AU as briefed, deviation recorded). Ladder at pin 11cd443: 122 unit tests pass (was 117; red-first exit 101, 38 errors), clippy/fmt clean, generators --check green, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 every step."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-12"
 game = "26.3"
