@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsstorage.hmod"
+sha256 = "a86acbae74d1d936957ede44e8ddcd4c62d3520993a7e2a498b4a9e47cb2c140"
+changelog = """RFToolsStorage 0.2.23 modular storage compact (slice 24): locked predicate carried (unlocked refuses writing nothing, module-less refuses; unit-tested), lift order slot order 0..n-1 clear-at-lift, merge rule via existing first-fit insert at each lifted stack cap (mirrors ItemHandlerHelper remainder walk + GlobalStorageItemWrapper partial top-up + isSameItemSameComponents), slot cap from module info.size() (100; card slot untouched), one-transaction persistence, readout updated. Derivation correction (artefact over brief): brief predicted seed [10,64,20] -> [30,64] but upstream remainder-walk tops slot 0 to 64 first, so result is [64,30] total 94; implemented and asserted artefact result, recorded deviation 29. Proved in game on exact bytes (parsed Items lines): pre seeded [10@0,64@1,20@2,module@100] readout 94/6400 locked; unlocked reply lock the storage to compact with Items bit-identical before/after; locked compact reply compacted, post [64@0,30@1,module@100] total still 94; relaunch same Items parsed and reopened grid slots 300=stone x64, 301=x30, 302 empty, 400=module x1. Control FAIL EXIT:1 (unknown item), SELFTEST=compact FAIL EXIT:1. All earlier scanner/tablet/craft phases green same run. Ladder at pin 11cd443: 96 unit tests pass (red-first 93 passed 3 failed exit 101), clippy/fmt clean, tree check green, package built twice byte-identical, package check and fits pin green (other build correctly refused), verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL=1 local for SDK check/build/fits, launcher and e2e legs; unit/clippy/fmt forwarded. Scanner compact/cycle/visible-size remain blocked(no list widget) (slice 22); XNet out."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-12"
 game = "26.3"
