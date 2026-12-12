@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.19"
+published = "2026-12-12"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "e5a2c5d913d2741c9da9c8e90acaf3b5aece014a08017d108b6f00adc26ab6d8"
+changelog = """Extended Industrialization 0.1.19 steam chainsaw + robot auto feeder (slice 20): gate first, artefact over brief pointers — both brief pointers wrong. Steam chainsaw holds water 18000 mB + fuel items on the stack (no steam tank, no fluid-capability fill; SteamChainsawItem.java, EIItems.java:71). Robot auto feeder is ISimpleEnergyItem gadget: every 20 ticks carrier at food <=18 with >=256 EU gets one canned food eaten directly + tin can back (RobotAutoFeederItem.java, capacity 65536 EU). Per-part pin gate vs surface.json at 11cd443: core expressible (custom_data stack state, server look-ray level_fluid_state fill, item_burn_time, slice-19 hooks, inventory_tick Part, player_food/player_feed); blocked(no inventory-click transfer hook) for GUI fuel insert (harness steamfuel); nested backpack extraction, Curios shoulders and fuel crafting remainder not ported (deviation 43). Shipped deviation-42 rows stand untouched. Upstream defect fixed: tryFillWater never drains its bucket (one bucket = endless 18000 mB); port extracts the 1000 mB it fills, e2e proves emptied bucket. Proved in game on exact bytes: dry saw strips nothing/fills from no stone; water aim fills parsed 18000 mB; two coal light on first strip (x2->x1, burn 1530/1600, water 17930), second strip while burning still x1; drain window water 17715->17570 = burn 1315->1170 (145 together); bucket auto-fill empties bucket; feeder food 10->12 for exactly 2560 FE (canned 3->2, tin_can 1) with no-food/full/flat controls inert; all prior legs green same run; default PASS EXIT:0; SELFTEST=steamfeeder FAIL EXIT:1. Headless parsed claims only. Ladder at pin 11cd443: 210 unit tests pass (was 208; red-first 28 compile errors exit 101), clippy/fmt clean, generators --check clean, package built twice byte-identical, check and fits green, dialect 52 files, verify-package 1/1, launcher built. BUILD_LOCAL=1 only scoped fmt-apply + launcher/e2e slots; compiles forwarded."""
+
+[[versions]]
 version = "0.1.18"
 published = "2026-12-12"
 game = "26.3"
