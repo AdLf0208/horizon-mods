@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "9d637b75fb07310c2c7c6a7972184eb1c87616e68371ad6d15450f81193c5ea5"
+changelog = """Nature's Aura 0.2.14 spread drain-spot effect: full tag-41.10 read carried — |spot| >= 500000 and radius-25 deviation >= 1000000 moves exactly 72% in perSide = toMove/6 installments (clamped remainder) to emptiest/fullest offset 15 out, propagating original_spread_pos (packed-long codec, absent = none), fizzle at >=150, every dimension. Two load-bearing findings: (1) a lone 600000 spot does not fire (deviation 600000 < 1000000); phase S pairs it with a 400000 partner at +14 (deviation exactly 1000000). (2) Upstream defect fixed: f32 ceil gives 432001 and the unclamped loop moves 504000 (84%) of a 600000 spot; port implements intended exact total (integer ceil, clamped last installment), phase S exact-432000 assertion is the fail-capable proof; zero-move loop bounded (break + cap). Balance-proof setup: nearest negative spot 160 blocks west of S patch, outside balance radius-80 reach of rich and partner at any boundary; polls make first changed read the one-pass outcome. Proved in game on exact bytes (phase S, offscreen parsed, same run A-R): rich 600000 -> 168000, Down +144000, Up/North/South/West +72000 each, East 0, radius-25 area 2000000 conserved, 400000 control untouched. Default PASS EXIT:0; SELFTEST=effect-spread FAIL EXIT:1; SELFTEST=1 FAIL EXIT:1; CONTROL=1 unmodded refuses then PASS. Harness hygiene recorded: J/K/L/Q poll-first-change under spread fill; phase M pre-existing balance-window tune race fixed (immediate-drain + zero-and-retry, exercised once in final default). Ladder at pin 11cd443: 62 unit tests pass (was 52; red-first exit 101, 67 errors), clippy/fmt clean, package built twice byte-identical, check and fits green (scoped local), verify-package 1/1, data_shape 22 files ok. BUILD_LOCAL=1 only for check/fits; other cargo forwarded unset; e2e local leased. Canonical logs re-read/restored after forwarded runs (pull-back trap handled). Standing blocks untouched."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-12"
 game = "26.3"
