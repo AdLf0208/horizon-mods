@@ -1,6 +1,6 @@
 id = "computercraft"
 kind = "native-mod"
-name = "computercraft"
+name = "CC: Tweaked"
 summary = "A Horizon port of computercraft."
 description = """
 A port of [CC: Tweaked](https://github.com/cc-tweaked/CC-Tweaked) 1.121.0 for Horizon — the **Computer** block, with a terminal that runs a program.
@@ -27,6 +27,30 @@ source = "https://github.com/AdLf0208/cc_tweaked"
 icon = "icons/computercraft.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "16e9bf67d7848d77399cf7929106e83cfe9105c2b1aa823bd0323bbf12066a6a"
+changelog = """ComputerCraft 0.2.29 operator semantics (slice 30): floor-modulo for % (Lua 5.2 a - floor(a/b)*b, sign follows divisor; -5%3=1, 5%-3=-1, -5%-3=-2, measured identical in lua5.4 and luajit) implemented as truncating remainder adjusted by the divisor when signs differ, identical for every finite nonzero divisor; boundary divergence stated (finite dividend with infinite divisor reads the dividend per lua5.4 floatmod where the literal PUC 5.2 formula gives NaN). Integer-division operator // added under the one-number-type model as floor(a/b) adopted from Lua 5.3 (CC 5.2 runtime has no such token; nothing shipped can contain it), precedence (11,11) beside */%, left-associative, __idiv consulted left-then-right like __mod. Probe verdicts recorded before code: % has exactly two number sites (fast path and fallback), both now floor-modulo; binary() routes through arithmetic(__mod) so metamethod consultation composes unchanged; // lexer rule (slash immediately followed by slash yields one SlashSlash token) cannot collide with -- comments which are skipped before tokenising, and a / b / c still lexes as two Slash tokens. Zero divisors ride IEEE exactly as / already did (5%0=nan, 1//0=inf, -1//0=-inf, 0//0=nan); no blocked pieces. Proved in game on the exact bytes: operators program prints 1 TAB -4, zero-divisor program prints nan TAB inf, third computer unchanged nil; default PASS EXIT:0 phases A-AM green; SELFTEST=operators FAIL EXIT:1 asserting the truncating value. Ladder at pin 11cd443: 324 unit tests pass (red-first 320 passed 4 failed exit 101), clippy and fmt clean, package built twice byte-identical, check and fits green."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "322115bf7d4cefc8a378477adeaa8020abb664f03761d4f7dfbd7e4dc52d6d24"
+changelog = """Slice 29 adds the math library. Probe verdicts per function, recorded before coding: adopted floor/ceil/abs; variadic min/max with Lua's comparison loop (NaN never replaces an earlier value, a leading NaN stays); sqrt, exp, log (natural plus optional base); sin/cos/tan, asin/acos/atan, atan2, sinh/cosh/tanh, deg/rad; modf, frexp, ldexp; fmod under its own truncating-remainder definition; pi/huge as field reads (bare math table stays nil). math.random rides replay and was adopted, not blocked: generator state is a per-pass Machine field, deterministically seeded and re-seeded only by the program's own randomseed, and replay re-derives the identical sequence (unit-proven across an os.pullEvent suspension, draws 55 then 78 on both passes; stream values computed independently with xorshift64* seed 42 giving 55, 78, 43 before coding). Recorded deviation: the unseeded stream starts from a fixed seed every run. Not ported: the // token yet (next slice), 5.3 integer functions (one f64 number type). One deviation found and left unchanged this slice: the % operator is Rust truncating remainder (-5 % 3 reads -2; Lua floor-modulo reads 1) — recorded as the next slice, since math.fmod is correct under the truncating definition it names. Typed errors are callee-named; non-finite inputs ride through via a math-specific argument helper. Proved in game on the exact bytes: print(math.floor(3.7), math.max(1, 9, 4)) prints exactly 3 TAB 9; ceil/abs/min leg prints 1 TAB 9 TAB 2; seeded random leg prints 55 TAB 78; third computer unchanged nil; phases V-AK green in the same run; SELFTEST=mathlib ends FAIL/EXIT:1 at phase AL (first selftest attempt died at phase X on a pre-existing jq harness flake untouched by this slice and green in the default run; recorded leg is the rerun). Ladder at Horizon 11cd443: 320 unit tests pass (red-first 14 nil-call failures), clippy/fmt clean, check + fits green, package built twice byte-identical. BUILD_LOCAL scoped to ladder/build/check/fits/launcher/e2e leases for the env-forwarding reasons recorded in slice 28."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f9775156948aca50dd5364cbcc217ab254d14a857f886eead6aa9486ee821c98"
+changelog = """Slice 28 adds the table library. Probe-first verdicts per function over slice-14 owned value tables: insert, remove, concat, pack, unpack, move and sort are mintable as minted builtin values under the table table (no snapshot form, replay re-mints); array-part semantics with holes, pack n-field nil-hole rules, unpack defaults and budgets, move overlap and sort ordering across types with an optional comparator (including suspension replay inside a comparator) were decided and pinned in the probe log. Statement-form calls on locals write back (slice-26 lesson applied). Proved in game on the exact bytes: local t = {3, 1, 2} table.sort(t) print(t[1], t[2], t[3]) prints exactly 1 TAB 2 TAB 3; an insert/remove/concat sequence prints exactly 3 TAB 1-9-2; third computer unchanged nil; phases V-AJ green in the same run; SELFTEST=tablelib ends FAIL/EXIT:1 at phase AK. Ladder at Horizon 11cd443: 306 unit tests pass (red-first 12 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. Finish note: the slice agent died twice on provider rate limits; the respawn proved delivered==tree (verify-sdk-package fresh exit 0, zip census byte-identical except generated uses.json), ran only the missing SELFTEST leg plus notes/report, and restored both e2e-default.log copies byte-exact after a forwarded attempt pull-back clobbered them with stale stubs (recorded; worth a campaign look at pull_port overwriting newer local evidence). Local BUILD_LOCAL was scoped to the one e2e lease because forwarded attempts failed pre-assertion (relative path in remote port cwd; GAME/SELFTEST env not forwarded; no cached computercraft game or jq on remote)."""
 
 [[versions]]
 version = "0.2.26"
