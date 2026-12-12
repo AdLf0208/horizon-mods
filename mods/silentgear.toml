@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "ef4953d50e1afb08cfb26972fb52b87cf9dac01ad35fde0247342b99481aaf1a"
+changelog = """SilentGear 0.2.12 elytra armour piece (Gap 2 fifth piece, armour set now complete): worn-row key gate answered explicitly — no jar material carries armor/elytra and elytra is not GearArmorItem; GearElytraItem.buildAttributes reads folded generic armor property and writes ONE row: minecraft:armor at slot chest, id minecraft:armor.chestplate, no toughness/magic rows. Brief discrepancy resolved from jar: only elytra gear recipe is wings + silentgear:binding (not lining) — new PartType::Binding, refusal carry a silentgear:binding first. Fold derived before playing: durability 25 x generic armor_durability; worn armor folds generic armor with wings part own MULTIPLY_BASE -0.65 / ADD -3.5 giving iron 375/1.75, diamond 825/3.5. Template minecraft:elytra (chest equippable + glider from template; pin glide read is item-based). Material table extended per-material with generic armor field (lines added none replaced). Kept blocked rows stand: SgAttributes.MAGIC_ARMOR custom attribute registration (no elytra branch upstream at all) and pinned equip_use double-apply (count 2 after equip, asserted as documented pin shape; hand conservation not claimed). Armour set now complete (helmet/chestplate/leggings/boots/elytra). Proved in game on exact bytes (headless parsed): BK refusals verbatim, BL binding refusal, BM0 vanilla differential (432, no gear/patch), BM iron 375/1.75 single chest row, BN worn armor[1] slot 501 count 2, BO diamond 825/3.5 equip swap; all ten prior gear legs green same run; default run 2 PASS EXIT:0 (run 1 preserved harness assertion mismatch, product untouched); SELFTEST=1 FAIL at BM EXIT:1. Ladder at pin 11cd443: 65 unit tests pass (was 61; red-first exit 101, 3 missing-feature errors), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 only in-port compile leases; launcher legs unset."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-12"
 game = "26.3"
