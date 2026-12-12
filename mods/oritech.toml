@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "2a4931213838eb4dc779d695d0e9b25dde218415569f2922d2501b61e84fe514"
+changelog = """Oritech 0.2.28 hunter mode + budding energize (slice 20): surface gate open on all parts, no blocked(symbol) for either. Present at 11cd443: LevelRef::entities_in scan, classification MobCategory::Monster + LivingRef::alive HOSTILE_ONLY predicate, LevelRef::line_of_sight LOS with upstream 1.5-block skip from the head (clip from inside arm cell stops on arm itself; reproduced in probe, fixed in glue, re-probed), EntityRef::hurt minecraft:lightning_bolt damage 2.0 x (1/speed) every tenth tick with firing paid every tick, LevelRef::block_random_tick, existing ADDON_BLOCKS scan now nine with hunter neutral. Blocked remainder by scope: hunter modes HOSTILE_NEUTRAL/ALL blocked(no-hunter-mode-cycle); player/creeper charging and hunter looting not ported (deviations 3-4); quarry/yield/silk/crop/combi not ported. Proved in game on exact bytes: LL hunter — generator-filled arm trimmed to exactly 12800 FE (100 firings; any 100 consecutive ticks hold exactly ten damage ticks): in-range ravager 100 -> 80.0 (fall exactly 20 = ten 2.0 hits), buffer 12800 -> 0; out-of-range ravager untouched 100.0; speed-addon damage 3.0 at 192 FE unit-pinned. LM budding — random_tick_speed 0 + empty buffer gives no bud in 100 ticks (control); primed and aimed gives 4 bud-family neighbours, budding block intact (energized not mined), buffer 11008 -> 6784 FE paid. E2E default PASS EXIT:0 whole scenario incl LL/LM and LA-LK green; SELFTEST_HUNTER FAIL EXIT:1 at LL. Failed attempts kept as evidence (LF look-at-block lag deaths hardened with stance polls; LL stuck-buffer LOS start bug fixed in glue; pre-LL selftest harness death). Ladder at pin 11cd443: 229 unit tests pass (red-first 222 passed 6 failed, glue 228/1), clippy/fmt clean, carry --check 494 files 0 differ, package built twice byte-identical, check/fits green, verify-package 1/1, coverage exit 0, launcher 0.2.28. Compiles forwarded; check/fits scoped local; e2e local slot (remote exits missing horizon-ctl)."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-12"
 game = "26.3"
