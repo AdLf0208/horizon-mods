@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-12"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "5d8f978cb5e45734fa0f6e30e25a2c370e0c910627aede29a0f33a04cae7088a"
+changelog = """FramedBlocks 0.2.10 framed blueprint (slice 22, stamp subset with deviations recorded): sneak-click a frame copies block+camo onto blueprint item (minecraft:custom_data framedblocks blueprint block/camo/item); plain click stamps camo on clicked frame (copied-empty clears); sneak-use blanks it; blank blueprint leaves frames untouched. Gate re-derived at pin: copy=sneak-click (FramedBlueprintItem 87-109; block+one camo; default copy copies no facing/half/shape for shipped shapes). Upstream apply places new block + consumes materials — recorded deviation: port stamps clicked frame and consumes nothing (brief assertion shape); per-shape placement-state computation is missing work, not missing surface. Pin write surface re-derived (not inherited EI deviation-39): ItemStack::apply_components on clone + LivingRef::set_hand_item direct final equipment write — same route consume_one persists through. Same-click race found in game and fixed: item-use runs right after block hook in same sneak click and erased fresh copy; hooks straddle tick boundary; one-tick-window copy mark stands same-click clear down once. TDD red 32 errors exit 101 -> green 72 passed. Proved in game on exact bytes (phase 21, offscreen vision+parsed agree): blueprint recipe crafted x1; blank click untouched; copy count 1; stamp on empty cube none->gold_block; gold pixels in blueprint-applied.png 65007 (independent recount exact); clear click held blueprint count 1; post-clear stamps nothing. Phases 1-22 PASS EXIT:0; SELFTEST_BLUEPRINT FAIL EXIT:1. Written vs blank sheets near-identical at this size — written state proved by parsed held components + stamp chain, stated honestly. Ladder at pin 11cd443: 72 unit tests pass, clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 scoped compile/package only; game legs launcher-game BUILD_LOCAL unset --rebuild first leg offscreen."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-12"
 game = "26.3"
