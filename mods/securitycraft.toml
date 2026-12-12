@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "88878c6a9aa00d617c2ed896c1b01139bd0971cc3f93d64fe007f2c12198ac40"
+changelog = """SecurityCraft 0.2.42 red sandstone wall pair (slice 43, phase 51): 30th PAIRS entry. Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar wall id securitycraft:reinforced_red_sandstone_wall byte-exact (blockstate b196f5f1, post 3604a907, side 276606e8, side_tall 26e5099a, inventory/item 2dc3170a, loot 07f3c4fe; 7 files sha256s); loot name/random_sequence + shaped recipe result reinforced_red_sandstone to reinforced_red_sandstone_wall byte-exact; cube-vs-wall: cube is reinforced_red_sandstone (no plural); zero builtin/entity (0/7); leaf parents resolve to carried template_reinforced_wall chain, texture minecraft:block/red_sandstone; prepared 26.3 model-states minecraft:red_sandstone_wall east/north/south/up/waterlogged/west, 324 states. 21 walls carried before, 4 remaining. Implementation: PAIRS 29->30, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries byte-for-byte from jar + horizon defs, harness phase 51 reusing phase 50 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-51, parsed ctl block red sandstone wall after reinforcer securitycraft:reinforced_red_sandstone_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=red-sandstone-wall FAIL EXIT:1 at phase 51. No screenshot claim for phase 51 (parsed ctl block claim stated explicitly). Ladder at pin 11cd443: 127 unit tests pass (red-first 125 passed 2 failed exit 101), clippy/fmt clean (one fmt diff fixed in lint), package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built (after two native-build-lock retries recorded). BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-12"
 game = "26.3"
