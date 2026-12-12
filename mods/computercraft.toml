@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "6d5d099f30098c5aad6f2d1a4e9f0ef722c83cae59176b7307e2b5b935ffcd2c"
+changelog = """ComputerCraft 0.2.35 wrapped monitors + term.redirect/current (slice 36): probe first (peripheral.wrap present/absent/bad-arg, term.redirect to wrapped/custom targets incl restore via returned previous target and dispatch-time missing-method stubs, term.current minted; term.native stays blocked(term-redirect) no native-table value sentinel deviation recorded). Scope precisely: slice-34 blocked(term-redirect) moves for redirect/current only, stands for native. Routed print runs bios write over target; routed writes replay exactly once through slice-35 snapshot (verified in game). Proved in game on exact bytes (phase AS, default PASS EXIT:0 phases V-AR green same run): identities true|true|1,2; monitor exactly hi; routed answers 16,10,false; monitor ha; timer replay exactly once -> monitor haonce; nil/false term.native blocked(term-redirect) wrapped text; stub wording false Redirect object is missing method write.; back monitor empty; third computer nil. SELFTEST=monitor-redirect FAIL EXIT:1 at AS. Ladder at pin 11cd443: 400 unit tests pass (was 392; red-first 392 passed 7 failed exit 101), clippy/fmt clean, package built twice cmp-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases as slices 34-35; launcher env in parent shell, SELFTEST parent-exported."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-12"
 game = "26.3"
