@@ -43,6 +43,14 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "dec639f1d4329477b78ce0e7f03ec3a5dc12c9994b589581ee6b30934e940e7e"
+changelog = """RFToolsBuilder 0.2.19 projector formula planes (slice 19): gate verdict from jar (javap): plain formula cells have null getLastState, palette value 0 decodes client-side to SUPPORT -> COL_DEFAULT (0.5,0.3,0.5) tint 0x7F4C7F; composition ghost children would carry ghost block state; plain formulas never read ghostBlock. Colour/material agreed for plain/composition/scan; per-part: enumeration PASS, plane geometry PASS (BlockEntityDrawContext cube), offset/scale/angle PASS (existing pose), scan hologram PASS unchanged, ghost per-child blocked(ghostBlock not carried in CompositionChild) (composer GHOST slots stay empty). GuiShapeCard/spawn-protection not re-dispatched at 11cd443. Implemented pure projector_plane_cells (bounded enumeration, solid-shell cull per jar visibility, centred coordinates, scan palette ids) + submit drawing tinted texel cubes (own white tile x COL_DEFAULT); scan branch byte-identical. Proved in game on exact bytes: full suite PASS EXIT:0 with parsed projecting 27 cells, offset 4, scale 146, angle 0; SELFTEST=projector-formula FAIL EXIT:1 (expects 28); control EXIT:1; chunkload PASS. Vision: formula screenshot read — flat purple volume above projector agreeing with parsed count (orchestrator re-opened frame: purple projected volume + chat readout agree); scan screenshot stone hologram unchanged. Earlier disagreement frames diagnosed/fixed (cube texel units, offset-box UV bleeding, rig framing) and recorded. Ladder at pin 11cd443: 125 unit tests pass (red-first 7 compile errors exit 101), clippy/fmt/recipe guard clean, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 for rustfmt applies, package steps, bundle-game build + e2e legs; compiles forwarded."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-12"
 game = "26.3"
