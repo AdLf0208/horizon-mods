@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-12"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "eb477a50f0d36e2f35075af3f26eb5b33fc87699b112651a524a662f0dac673a"
+changelog = """Actually Additions 0.2.28 Auto-Breaker/Auto-Placer (slice 26): gate first, every core part open at 11cd443. Non-player break with drops exists as LevelRef::destroy_block (generated host :2344, collect mode) with LevelRef::block_drops (:2480) for room preview and BlockStates::destroy_speed for unbreakable gate. Placer rides item_block/block_state_default/set_block as default-state subset; fake-player placement half blocked(no-fake-player-creation) (no creation surface in 68 functions), recorded deviation with placer stateful-block orientation unported. No FE upstream (absent-by-design). Upstream defect fixed: TileEntityBreaker:111 computes drops with no tool, so tool-gated drops (stone to cobblestone) roll empty while its own fake-AIOT harvest check gates break; port passes netherite pickaxe as tool so promised drop is collected one — proven in game. Proved in game on exact bytes: level-mode breaker removes faced stone (cell air, inv cobblestone x1@0, taken x1, comparator 1->0); powered and west-facing breakers keep stones; pulse mode survives 40 unsignalled ticks, two rising edges break one stone each merging x2@0; placer sets fed stone in faced cell and spends it, occupied placer keeps fed dirt. Default PASS EXIT:0 with XP/lava/fluid/oil/coffee/ferment and unmodded control green same run (fluid crafts crafted in phase M); SELFTEST=breaker-placer FAIL EXIT:1. Harness defect fixed (pulse leg race vs 16-tick level cycle, toggle-first ordering). Ladder at pin 11cd443: 157 unit tests pass (was 150; red-first 150 passed 5 failed exit 101), clippy/fmt clean, recipe-keys clean (10 recipes, 44 craftable, 0 blocked — fluid-pair crafts now resolve and carried), package built twice byte-identical, check and fits green, verify-package 1/1. Compiles forwarded; scoped local assemble/package/check/fits/launcher/e2e as lava/XP slices."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-12"
 game = "26.3"
