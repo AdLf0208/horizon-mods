@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "1d7cc3142edbdcc34bceb4dfa62098ba0b69c10fd89ed14d0a83537beed66510"
+changelog = """Nature's Aura 0.2.9 flower generator: carries BlockEntityFlowerGenerator closing the generator-cap gap for this second gated generator. Upstream semantics re-derived at tag 41.10: server tick every 10 game ticks scans x -3..=3 outer, y -1..=1, z -3..=3 for minecraft:small_flowers picking one at random; diminishing rule addAmount 25000, toAdd = max(0, addAmount - curr*100) with curr = consumedRecently[state]; gate requires toAdd > 0, aura type similar to TYPE_OVERWORLD (present only in minecraft:overworld), and canGenerateRightNow(toAdd) (radius-35 area + toAdd <= 2000000 allow-on-equal, wantsLimitRemover true); after the gate other counters decrement when positive, chosen counter +5, then the flower block is removed — capped/refused/diminished consumptions still remove the flower; counters persist as consumed_recently. Block: wood, strength 2F, single-state cube_bottom_top; jar recipe needs uncarried token_joy so not carried; jar pickaxe tag and class exclude it so it was not added to the pickaxe tag. Pin surfaces all present (BE-tick Part by moss precedent, merged-tag probe block_in_tag small_flowers, block read/write + air removal, radius-35 area_aura, Overworld equality, BE-compound persistence, aura/drain commands + blooms). Deviations: first-in-scan-order pick, block-id counter keys, tag None inert, no cannot-generate particles. Debug fix root-caused from launch log: declaration sounds named a block not a sound type, corrected one value and re-carried. Proved in game on the exact bytes (phase N, same run as A-M): fresh area 1975000 then exactly 2000000 with poppy consumed generating exactly 25000; at the cap the poppy consumed but no aura generated; with the limit remover below, diminished 24000 generated past the cap to 2024000. SELFTEST=flower-cap FAIL EXIT:1; SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unknown command/block in unmodded game then all phases pass modded. Ladder at pin 11cd443: 34 unit tests pass (was 29; red-first 24 compile errors), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, data_shape clean, game build tag recorded. BUILD_LOCAL=1 scoped only to check/fits; other cargo forwarded; e2e local leased runs."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-11"
 game = "26.3"
