@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-12"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "dd760d8c3f0e66c0462cf1fab683ac0da23fd6f831a533462011a1191e4e53d0"
+changelog = """FramedBlocks 0.2.8 item-model camo preview: implemented for the cube-family frames; shaped-frame preview blocked(SpecialModelPart cut to frame shape). A framed cube, bouncy cube or redstone block item carrying a camo in its minecraft:custom_data component (framedblocks camo state) renders the camo block model in hotbar, inventory and hand — marked cubes under their slime/redstone corner ticks — gated by client setting renderItemModelsWithCamo (on by default); placing such an item puts the camo on the frame. Gate verdicts first with citations: special renderer exists (register_special_model_renderer.rs:4-78, special_model_renderers.rs:68-89, pin item_render.rs:1362-1425, proof special_parts_tests.rs:174-261 every display context); stack components readable (item_stack.rs:263-275, :334-336, :31-33; custom_data patches round-trip storage.rs:852); upstream FramedBlockItemModel.java:123-124 gated by shouldRenderItemModelsWithCamo default true ClientConfig.java:180-186, placement FramedBlockEntity.java:932-940; break-drop unchanged (plain frame + separate camo item, no component written; break-returned items preview the frame, correct per upstream); shaped cut absent (a part is one whole model, so blocked SpecialModelPart cut to frame shape; shaped items keep the frame fallback, tests pin it). Proved in game (phase 19, vision + parsed agree, phases 1-20 one run PASS EXIT:0): camoed cube hotbar cell gold=863 brown=738 slime=0 red=0; uncamoed control gold=0 brown=1610; camoed bouncy gold=837 brown=721 slime=33 red=0; break of the placed camoed item drops framed_cube x1 + minecraft:gold_block x1. Vision opened with read: camoed slot 0 solid gold cube icon + large gold held item; uncamoed brown lattice; bouncy gold icon with green tick. SELFTEST_ITEMCAMO=1 FAIL EXIT:1 (saw 863 gold). Harness defects recorded (shaded gold faces inside brown predicate at icon scale — discriminator is the uncamoed control; phase-19 clear starved phase 20, now gives first). Ladder at pin 11cd443: 56 unit tests pass (49 + 6 runtime + 1 glue; red-first 35 errors exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. Deviations: shaped preview blocked; preview draws camo block default model not stored-state properties; both settings off-paths unit-tested only."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-12"
 game = "26.3"
