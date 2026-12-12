@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.25"
+published = "2026-12-13"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a4fcf148fd95eb83ebc607f0db02bd8e67819a711f58308f7ec64022cc005bb9"
+changelog = """Extended Industrialization 0.1.25 distilled water bucket pair (remaining fluids gate green: distilled_water/manure/composted_manure/phosphoric_acid/potassium_chloride/potassium_hydroxide/npk_fertilizer all expressible via declare_world_fluid bucket:true; distilled implemented as brief minimum, other six expressible-deferred. Explicit gas-caveat decision: blazing_essence and steam excluded blocked(WorldFluid.gas) — bucket mechanically expressible but no gas form exists, inclusion would fake a flowing liquid; tanks/legs unchanged green). Landed: distilled water declare_fluid to declare_world_fluid (world_bucket_fluids = distilled_water, honey) bringing extended_industrialization:distilled_water_bucket; harness fluid command also accepts manure into electric canning machine (wrong-fluid control fluid); generated distilled fill+empty pair (1000 mB, 2 EUx100, 53 generated rows) in shared RECIPES; jar lang keys; deviation 44 reworded per-fluid. Routing per 2026-12-13 tightening: test/clippy/fmt/build/check/fits forwarded BUILD_LOCAL unset; scoped-local BUILD_LOCAL=1 only launcher build (forwarded exit 10 remote lacks ALSA/libudev dev, log kept; local exit 0) and e2e legs (forwarded exit 1 no horizon-ctl resolved remote, logs kept). TDD red forwarded exit 101 3 failed to green 230 passed (was 229), clippy/fmt clean, generators green, package built twice identical one forwarded lease, check/fits forwarded Made for 11cd443, dialect 54 files, verify-package 1/1. Proved in game headless parsed no screenshot: default PASS EXIT:0 — manure wrong-fluid control inert parsed (bucket, 1000 mB manure, 2000 FE unchanged, active none); empty bucket + parsed 1000 mB distilled water to distilled_water_bucket x1 slot 2 fluid 1000 to 0 FE to 0 bucket consumed; empties back bucket + parsed 1000 mB tank 1; honey (control now manure), steel-tier, canned-food and every earlier leg green same run incl unmodded control. SELFTEST FAIL EXIT:1 assertion alive. Gates check-slice exit 0 e2e logs 99/99 exit 0 skills exit 0."""
+
+[[versions]]
 version = "0.1.24"
 published = "2026-12-13"
 game = "26.3"
