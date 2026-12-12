@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-12"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "32e408525cb5f0974cb58465b7c94813cbdc5ea1fcdcbebb4717b9f51be86532"
+changelog = """Modern Industrialization 0.2.25 remnants (slice 26): carries the 6 remaining non-compat macerator files read directly from jar 2.5.12 (all eu 2 x 100t, one certain output): coke to 1 coke_dust, lignite_coal to 1 lignite_coal_dust, minecraft:terracotta tag to 4 brick_dust, minecraft:logs tag to 12 wood_pulp, c:dusts/lapis to 1 blue_dye, minecraft:wool tag to 4 string. No discrepancy vs brief. 26.3 prepared tag enumeration resolved from prepared item tags: terracotta 17, wool 16, logs 48 (through logs_that_burn/crimson_stems/warped_stems; oak_log first for base row id). c:dusts/lapis absent in prepared data; jar tag names this port's lapis_dust alone, so row takes it alone. wood_pulp registered via gen_materials (6 files). Counts both measures: 308 of 324 jar macerator files selected expanding to 404 macerator rows (406 jar rows with coke oven two); 84 new rows; the 16 compat files are the only remainder. Proved in game on exact bytes: all 9 remnant items give-accepted; coke at 10000 FE reads 8000/32000 FE (200 EU) with exactly 1 coke_dust consumed; lignite likewise 1 lignite_coal_dust; all 17+48+16 tag members give-accepted; oak_log to 12 wood_pulp, white_terracotta to 4 brick_dust, white_wool to 4 string, lapis_dust to 1 blue_dye, each readout 8000 FE consumed; slices 1-25 regressions green same run; SELFTEST=material coke-leg-first FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step): 112 unit tests pass (red-first 109 passed 3 failed exit 101), clippy/fmt clean, generators clean (308 files), source check made for 11cd443 (379 API items), package built twice byte-identical, fits green, verify-package 1/1, launcher 0.2.25."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-12"
 game = "26.3"
