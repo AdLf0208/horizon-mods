@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.16"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "be827f25ea4947e83346f49b677e00d7cc2ef451c4491bf2a152bf574e202add"
+changelog = """RFToolsPower 0.1.16 dimensional cell charge slot (slice 16, finished on retry by adoption): prior session had implemented 0.1.16, run the ladder and all in-game legs and written the slice-16 notes, but died before the report and canonical logs; this retry adopted verified work on the final bytes, reran the canonical ladder green and wrote the report (no rftoolspower lease was running or duplicated). Gate log: slot 2 at 30000 FE/tick, horizon:item_energy present, no card required, no blocked symbol. TDD red first (176 passed, 4 failed not yet implemented). Proved in game on exact bytes (logs adopted after byte-identical rebuilds): card-linked pair seeded to a 100000 FE pool, item 0 to 60000 FE over the 2 stepped ticks between replies (60000 = 30000 x 2, pool falls equally; at rest the item holds all 100000); stone refused server-side; PASS EXIT:0 across legs A-DJ; SELFTEST FAIL EXIT:1; control EXIT:1. Ladder rerun BUILD_LOCAL unset forwarded: 182 unit tests pass, clippy clean, fmt clean, check and fits at pin 11cd443, package built twice cmp-identical, licence tree+package PASS, verify-package 1/1. Gates: check-slice exit 0, e2e logs 8/8 and 51/51 exit 0, skills PASS."""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-12"
 game = "26.3"
