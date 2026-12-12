@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.18"
+published = "2026-12-12"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "4eb30f695150a32e6a50f1a123ea2b42f0bbb4bc573a49e7950c25141c271182"
+changelog = """Extended Industrialization 0.1.18 nano suit + electric tools (slice 19): gate-first jar inventory from tag 1.16.5-1.21.1 (EIItems.java:72-76 tools drill/chainsaw/saber caps 9830400 EU = 98304000 FE, ultimate 78643200 EU, quantum saber no capability, costs 2048 EU use / 6144 area / 8192 sweep; :77-85 nine suit pieces default 1228800 EU, gravichestplate 167772160 FE, quantum 0, defence 6/3/0.1, quantum defence map empty). Expressible and shipped: ITEM_ENERGY buffers in custom_data, player_break_speed energy-gated (0 flat / settingx10 / 1 wrong), player_destroyed_block exact cost (+ guarded 3x3 plane), block_drops flat-clears, mode enchantments, hurt_enemy, strip/flatten/shear, flat-clears-modifiers + speed/step modifiers, worn night-vision/drains via player_tick_post, armor_hurt 1024 EU drain. Blocked with symbols (deviation 42): sweep entity blocked(no custom sweep entity type registration in package) (instant-arc ported), toggles blocked(no inventory-click hook) / blocked(no client-to-server key action) (harness toolset), flight blocked(no creative-flight attribute) (abilities-driven instead), quantum extras blocked(MIRegistries attributes are MI's). Shipped blocked rows (tesla calibrator, chest per-face/lock, transformer dynamic capacity) stand unchanged. Proved in game on the exact bytes: drill charged via capability mines diamond ore for exactly 20480 FE (40960->20480, diamond out), flat drill leaves ore unbroken at speed 0, chainsaw strips for exactly 20480 FE, one hit (cow 10.0->2.0) spends exactly 20480 FE, worn charged helmet grants night_vision draining 40 FE/t (protection 6 armor), flat reads protection none flat; default PASS EXIT:0 with all prior legs green; SELFTEST=nanosuit FAIL EXIT:1. Headless, parsed ctl readouts only. Ladder at pin 11cd443: 208 unit tests pass (was 199; red-first 108 compile errors exit 101), clippy/fmt clean, generators --check clean, package built twice byte-identical, check/fits/dialect/verify green. BUILD_LOCAL=1 only scoped fmt-apply + launcher/e2e slots; compiles forwarded."""
+
+[[versions]]
 version = "0.1.17"
 published = "2026-12-12"
 game = "26.3"
