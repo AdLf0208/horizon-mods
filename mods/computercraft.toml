@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "b34d249da21646762c9cc416b226d08b0ee6d911944ea64edaf04d4614bcdd82"
+changelog = """ComputerCraft 0.2.30 os library (slice 31): probe first, recorded before code (jar bios.lua/rom/help/os.txt vs javap OSAPI/ServerComputer vs current builtins, per-function verdicts). Minted: os.version, os.computerID alias, os.pullEventRaw + pullEvent terminate rule, os.queueEvent, os.sleep/global sleep, label pair + computerLabel alias, os.clock, ingame os.time/os.day/os.epoch, os.shutdown/os.reboot. Clock-shaped reads use recorded-by-call-order samples (new src/clock.rs, slice-16 timers pattern) — a host-sampled read cannot re-derive identically on replay, so samples are recorded per pass. Blocked: fs-loadfile (run/loadAPI/unloadAPI), lua-date-format (os.date), host-clock (utc/local), lua-date-table (os.time(table)); patterns remain blocked(pattern-engine). Proved in game on the exact bytes: phase AN screens exactly true; CraftOS 1.9; osprobe label round-trip (set, read, alias after reload); true TAB true TAB true; osprobe TAB 42; rawprobe TAB 7; before|after around sleep/queue; third computer nil; shutdown shutting + powered false; reboot booting. Default PASS EXIT:0 phases V-AM green in the same run; SELFTEST=os FAIL at AN EXIT:1. No screenshot leg (screen readouts only). Ladder at pin 11cd443: 339 unit tests pass (324+15; red-first 324 passed 14 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases exactly for red, ladder, package, check/fits, verify, launcher and both e2e leases (slices 25-30 pattern)."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-12"
 game = "26.3"
