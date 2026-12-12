@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "76a32fefc3aba7b1ba026e7e9ab29f13b87e8ff5213b918fabe3f176c5b7058b"
+changelog = """Natures Aura 0.2.16 explosion effect (finished by adoption: prior spawn had not died instantly — left runtime/lib glue, derivation/red/lint/build/check-fits/launcher logs, a built package and a first e2e failing at phase L; audited, kept, gate re-verified independently, slice completed with no product code changed this session, package bytes unchanged, two harness-only defects in tools/e2e.sh fixed). Gate first: full tag-41.10 ExplosionEffect read upstream matches derivation (spot<0, radius-85 area at most -5000000, chance=140-|area|/200000 refusing unless nextInt(chance)==0 while chance>1, strength=min(|area|/5000000,5), dist=clamp(|area|/200000,25,100), DESTROY, 40-tick cadence). Pin: LevelRef::explode and surface_heights(WorldSurface) present, no part blocked. Recorded deviations: spot-column centre instead of gaussian, DESTROY-to-Block drop-decay mapping, splitmix chance coin, running-tick 40-gate. Harness fixes measured red first, no asserted value changed (phase L re-read moved before stone drain so blast cannot take phase K leaves first; phase U fills 5x5 patches in loaded chunks, control patch before drain). Proved in game: unit red exit 101 then 68 passed forwarded (BUILD_LOCAL=1 only scoped check/fits); package built twice cmp-identical, check/fits/verify 1/1 green; e2e local leased default PASS phases A-U EXIT:0 (poll 0 centre air, all 5 blast cells dirt to air parsed, area=-28000000 after blast, control spot 0 east all dirt); SELFTEST=effect-explosion FAIL EXIT:1; SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unmodded refuses command/bloom then A-U pass EXIT:0. Gates fresh: check-slice exit 0, e2e logs 9/9 and 18/18 exit 0, skills exit 0."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-12"
 game = "26.3"
