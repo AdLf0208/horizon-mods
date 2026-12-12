@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-12"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "bf57083efe877ddefa127309a116573ef136355406eb22f8bb04d78953963d0b"
+changelog = """FluxNetworks 0.2.4 custom recipe types (slice 3): gate correction load-bearing — brief route register_recipe_type + read-only serializer cannot craft at this pin (loader only files minecraft:crafting kinds into crafting list and read-only handler never matches; blocked(crafting-under-custom-type) for that route). Implemented measured crafting route: register_crafting_recipe_serializer under own namespace (upstream likewise registers only serializer ids; pocketstorage/refinedstorage/mekanismcovers precedent). Jar census: 2 shaped upgrades + 6 wipes, parked files byte-identical to jar 8/8; semantics from upstream (analysis only): shaped/shapeless wrappers; upgrade sums stored_energy and copies device_config from first carrier; wipe returns fresh stack, storages preserve energy; no config interplay. TDD: baseline 37 passed, runtime red 26 errors, to 46 passed final-byte test+clippy clean, fmt clean. Package built twice byte-identical, check/fits Made for 11cd443, verify-package 1/1, carry-check only 7 known loot DIFFs. Remote forward measured failing (cd ports/fluxnetworks No such file) so BUILD_LOCAL=1 with reason recorded. Launcher build native-11cd443 green. Proved in game: main PASS EXIT:0 (2 storage upgrades and 6 config wipes crafted with declared ids and counts, ingredients consumed, four wrong patterns left empty; transfer legs green same run 120000 FE/t, 16000000 FE conserved); unmodded control FAIL EXIT:1; SELFTEST FAIL EXIT:1. Component-carrying assemble paths unit-tested at rule/patch level; in-game component readback blocked(ctl-component-readback) recorded as gap 7."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-12"
 game = "26.3"
