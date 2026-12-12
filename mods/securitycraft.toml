@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d972e569bc7bcdfe19627eb3a10ff7b69e37eb6d01d39ec0ec28a692627936e8"
+changelog = """SecurityCraft 0.2.41 red nether brick wall pair (slice 42, phase 50): 29th PAIRS entry. Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar wall id securitycraft:reinforced_red_nether_brick_wall byte-exact in blockstate/model/loot filenames, loot name+random_sequence, recipe result, lang Reinforced Red Nether Brick Wall; distinct from plural cube reinforced_red_nether_bricks (no singular cube exists — correction to pattern assumption recorded). 7 files inventoried with sha256s; zero builtin/entity (0/7); leaves parent to carried template_reinforced_wall chain, texture minecraft:block/red_nether_bricks, no new template/texture; prepared 26.3 model-states minecraft:red_nether_brick_wall east/north/south/up/waterlogged/west, 324 states. Implementation: PAIRS 28->29, WALL_PROPERTIES arm (21st wall set), const, ReinforcedItem + Wall bindings, 9 content entries, harness phase 50 reusing phase 49 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-50, parsed ctl block red nether brick wall after reinforcer securitycraft:reinforced_red_nether_brick_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=red-nether-brick-wall FAIL EXIT:1 at phase 50. No screenshot claim for phase 50 (parsed state claim stated explicitly). Ladder at pin 11cd443: 125 unit tests pass (was 123; red-first 123 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-12"
 game = "26.3"
