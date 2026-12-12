@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "72fce33888068e49b93a61ef2c1ca02a9d3019e60692a69766a8ed81308a12b7"
+changelog = """Nature's Aura 0.2.12 nether-decay drain-spot effect: re-read at tag 41.10 — calcValues spot<0, radius-50 area<0, amount=min(300,ceil(|aura|/50000/count)) refused at <=1, dist=clamp(|aura|/50000,5,75); 20-tick cadence; no aura drained. Map: glowstone to netherrack; nylium-tag/netherrack to soul_soil; soul_soil to soul_sand (+fire branch). Present: threshold arithmetic, degrade writes, runtime minecraft:nylium tag. Fire branch blocked(no-public-fire-helper) — zero matches in 11cd443 SDK for any fire handle (game crates have it, no public mod handle). Grass-die bush branch blocked(no-faithful-bush-target-set) — BushBlock spans crops/saplings/grasses/flowers/modded subclasses, no single tag/class test at pin. Ore-spawn/nether-grass remain blocked(no-carried-*). Port defect fixed: Nether gates used minecraft:nether; pin id is minecraft:the_nether — every Nether leg was dead, both sites fixed. Proved in game on exact bytes (phase Q, same run A-P, offscreen parsed only): spot -2500000 area -1500000 count 1; glowstone at drained spot degrades through chain to terminal soul_sand (poll1 drained block minecraft:netherrack, control minecraft:glowstone untouched), 5-tick polls (spot-first chaining restructured from first fixed-45-tick honest failure at soul_sand). Default A-Q PASS EXIT:0; SELFTEST=effect-netherdecay FAIL EXIT:1; SELFTEST=1 EXIT:1; CONTROL=1 differential then PASS. Ladder at pin 11cd443: 47 unit tests pass (was 43; red-first exit 101, 33 errors), clippy/fmt clean, package built twice byte-identical, check and fits green (scoped local pair), verify-package 1/1, data_shape green tree and package, game build tag recorded. BUILD_LOCAL=1 scoped only to check/fits; other cargo forwarded; e2e local leased step-e2e runs. Pull-back trap handled (canonical logs restored/re-verified)."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-12"
 game = "26.3"
