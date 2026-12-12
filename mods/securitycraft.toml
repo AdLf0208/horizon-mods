@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "bf6c694fba0b145e7d8da26041e43dd6aa9ed16c2272c2e46c057df8045469b0"
+changelog = """SecurityCraft 0.2.49 chiseled tuff cube pair (slice 49; two prior agents died after implementation + green ladder + launcher build before e2e/notes/report — orphans verified before adopting unchanged: mesh gate re-derived from jar SHA-256 75ac9e73, four carried files byte-identical, parent reinforced_cube_column already carried byte-identical; red log re-read and every ladder step re-run fresh; no orphan code change needed). Mesh gate before coding: 4 jar files inventoried with sha256s (blockstate, block model, item model, loot), zero builtin/entity, parent chain into carried reinforced_cube_column to reinforced_block (vanilla chiseled_tuff/chiseled_tuff_top textures), 26.3 minecraft:chiseled_tuff empty schema / 1 state, no renderer needed. TDD red 138 passed 2 failed EXIT:101 to unit 140 passed; fmt+clippy clean 0 warnings; package built twice byte-identical; check+fits local BUILD_LOCAL=1 lease Made for 11cd443 both EXIT:0 (test/lint/build forwarded BUILD_LOCAL unset; check/fits + launcher + offscreen e2e scoped local); verify-package 1/1 EXIT:0; recipe-types ok; launcher native-11cd443 built. Proved in game: e2e default phases 1-58 PASS EXIT:0 — minecraft:chiseled_tuff to securitycraft:reinforced_chiseled_tuff from parsed ctl block, menu closed screen=playing, owner gameplay interact (phase-56 op-gated harness commands not used, phase 56 stays green); SELFTEST=chiseled-tuff-cube FAIL EXIT:1 at phase 58. No screenshot for phase 58 (stated explicitly). Gates fresh: check-slice exit 0, e2e logs 67/67 and 159/159 exit 0, skills PASS."""
+
+[[versions]]
 version = "0.2.48"
 published = "2026-12-12"
 game = "26.3"
