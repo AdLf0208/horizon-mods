@@ -16,6 +16,13 @@ icon = "icons/allthearcanistgear.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.2"
+published = "2026-12-12"
+game = "26.3"
+file = "allthearcanistgear.hmod"
+sha256 = "6a74c624dea064cc335928db1644a63e1f7b0f90361157e0b24919b6b0861516"
+changelog = """All the Arcanist Gear 0.1.2 build-proof recut at pin 11cd4438 (PR #1879 item 7): hunt verdict — no matching proof survives for the claimed native-0a875da-7bf7652b7eda run (no log or native-mods.json anywhere searched incl. caches/remote mirror/tags; 519a log post-dates tag, names no inputs, JSON overwritten by 0.1.1 export). Rebuilt honestly: repin-port bump patch 0.1.1->0.1.2 horizon 0a875da->11cd4438, two byte-identical builds, launcher tag native-11cd443-049cf4c3ad36; native-mods.json (nightly-2026-12-06-11cd443, horizon 11cd4438, mixins e59da909, rust 1.99.1) copied to evidence/native-mods-11cd443.json linked to archive by RECEIPT-11cd443.md — supersedes 118443ef/7bf7652b claims. Two recorded findings: (1) tree carried unrecorded Dec-09 prep (breathe_decision rule+tests, broken living_breathe glue using nonexistent event.air/max_air, never compiled) — glue removed back to byte-identical 0.1.1 packed glue, rule left unwired deviation 4 blocked(no air read oracle yet wired) with no in-game air claim; runtime differs from Nov package only by that pre-existing rule/tests, fmt whitespace, and fix (2). (2) Upstream defect fixed: ArmorEvents gates drowning on preventKinetic only, preventDrowning defined but never read upstream (verified across upstream tree) — published port used OR; one-line fix to kinetic-only proven by Dec-09 red tests now green + MODE=kineticoff e2e leg (hat hurt health 15 with kinetic off drowning flag on). Ladder: 12 unit tests pass, clippy/fmt clean, check and fits green, verify-package 1/1, launcher built. In game headless: default PASS EXIT:0, kineticoff PASS, SELFTEST FAIL EXIT:1, defence PASS, defence-selftest FAIL EXIT:1. LGPL-3.0-or-later rank 1, source in package."""
 
 [[versions]]
 version = "0.1.0"
