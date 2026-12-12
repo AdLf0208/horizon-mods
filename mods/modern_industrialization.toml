@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-12"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "bb36b34b79c77dd9156be614aa92e0f1537f27d41af49052efef1dc44106b2db"
+changelog = """Modern Industrialization 0.2.24 mixer dyes (slice 25): carries the 21 macerator-type dye rows under vanilla_recipes/mixer/dye (eu 2, 100t, one vanilla item to one certain dye entry; lilac to 2 magenta, peony to 2 pink, rose_bush to 2 red, sunflower to 2 yellow, rest 1). Artefact correction to the brief: the coal-dust black_dye row is NOT already carried — black_dye.json is mixer-type (1 coal_dust + 50 mB water to 1 black_dye), no black-dye row existed at 0.2.23, and the other 12 mixer-type dye files (34 dye JSONs total: 21 macerator, 13 mixer) stay uncarried. No new items (all inputs/outputs vanilla, all 21 give-accepted in game). Counts both measures: 299 to 320 macerator rows (322 jar rows with coke oven two); 302 of 324 macerator-type jar files selected, 22 remain (compat 16, coke/lignite gems 2, terracotta/wood_pulp 2, vanilla blue_dye1/strings 2). Proved in game on the exact bytes: ink_sac at 10000 FE reads 8000/32000 FE (200 EU) with exactly 1 black_dye and ink sac consumed; lilac likewise 8000 FE with 2 magenta_dye consumed; slices 1-24 regressions green in the same run; SELFTEST=material dye-leg-first FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step): 110 unit tests pass (red-first 107 passed 3 failed exit 101), clippy/fmt clean, generators --check clean, source check made for 11cd443, package built twice byte-identical, fits green, verify-package 1/1, launcher 0.2.24."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-12"
 game = "26.3"
