@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.47"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "039720f47d6b6c4de9f979bf61014dfb19e1aef807c898465165428d55b9e618"
+changelog = """SecurityCraft 0.2.47 reinforcer command authorisation (PR #1805 review fix, slice 48): verified first not already fixed — rinfo/rmenu/ropen/rput/rtake were Command::new level 0, handler answered all five for any player (rinfo probing oracle; ropen+rput menu-opening/item-conjuring without consuming inventory). Fix: all five registrations Command::op(...,2); handler re-checks event.source.permission() before dispatch (support::may_use_reinforcer_command, OPERATOR_LEVEL=2): below-level sources refused with message, reaching no block read/menu open/item write. Level-0 info/cinfo and reinforcer item right-click path unchanged (out of finding scope). Proved in game on exact bytes (phase 56, phases 1-55 green same leg): low-permission caller is level-0 LAN guest (lan open 0; op/deop cannot de-op integrated-server owner, measured) — guest help/list differentials show guest online, then rinfo/ropen/rput/rmenu/rtake all refused (Incorrect argument, nothing conjured); owner after: rinfo owner=set code=set, rmenu input=empty result=empty. PASS EXIT:0; SELFTEST=commandauthz FAIL EXIT:1. Honest rig note: in-game leg proves registration gate; handler predicate unit-proven; headless guest screen query times out (probe log), no screen assertion made; no screenshot phase 56 (parsed claim stated). Attempt flakes kept/retried unchanged. Ladder at pin 11cd443: 136 unit tests pass (red-first 135 passed 1 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local check/fits, launcher, offscreen e2e."""
+
+[[versions]]
 version = "0.2.46"
 published = "2026-12-12"
 game = "26.3"
