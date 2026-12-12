@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "bc974f84233fcbdc5d1af10e567e93776a3773452042e99c69edc5a340ca6194"
+changelog = """SecurityCraft 0.2.52 polished tuff stairs pair (mesh gate first PASS, ruling settled not blocked): jar securitycraft-1.10.2.1.jar sha256 75ac9e73 inventoried, new files byte-for-byte (blockstate 40 variants facing/half/shape, meshes, item model, loot), zero builtin/entity 0 hits/10 files incl parents, parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical, textures minecraft:block/polished_tuff. 26.3 schema re-derived minecraft:polished_tuff_stairs facing(4) x half(2) x shape(5) x waterlogged(2) = 80 states (same as oak stairs). Waterlogged ruling SETTLED: jar blockstate omits waterlogged (meshes do not vary by it, same omission as walls/fences whose slices copy it), slice 16 oak set followed blockstate; but artefact ReinforcedStairsBlock declares own public static final BooleanProperty WATERLOGGED, implements SimpleWaterloggedBlock, default north/bottom/straight/false. Upstream convertTo copies every property target declares, so copy all four. Applied to polished tuff stairs and corrected oak set likewise (phase 25 placed waterlogged=false default, unchanged). TDD red 143 passed 3 failed EXIT:101 (pair map None, bare-id converted state, oak waterlogged copy) to green 146 passed: 39th pair in PAIRS, CONVERTED_PROPERTIES [facing,half,shape,waterlogged], item bound ReinforcedItem, 8 content entries carried, phase 61 added, bumped 0.2.52. BUILD_LOCAL unset forwarded test/lint/build; scoped local BUILD_LOCAL=1 only check+fits, launcher, offscreen e2e (channel/launcher reason slices 49-51). Package built twice byte-identical, check+fits Made for 11cd443, verify-package 1/1, recipe-types ok, launcher built. Proved in game phases 1-61 PASS EXIT:0: placed minecraft:polished_tuff_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_polished_tuff_stairs same four properties all copied parsed ctl block owner gameplay interact; phases 60/59/58/57/56/55/54 green same leg. SELFTEST=polished-tuff-stairs FAIL EXIT:1 (expected waterlogged NOT copied). No screenshot phase 61 (stated; phase-18 disguise screenshot unchanged green). Gates fresh check-slice exit 0 e2e logs 73/73 and 165/165 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.51"
 published = "2026-12-13"
 game = "26.3"
