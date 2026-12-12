@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-12"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "91aa5ce81e9e759f12632a8dd1838cd88871a46d87afe2d24e59a98240f7c99c"
+changelog = """Mekanism 0.2.24 Metallurgic Infuser + alloy family (slice 24): jar inventory corrects slice 23 guess — infuser takes item + infuse chemical, not item+item. BASE_TICKS_REQUIRED 200, MAX_INFUSE 1000, usage 50 FE/t, storage 20000 FE, so 10000 FE per operation. Every jar row per_tick_usage false, so both inputs consumed at the finish (TwoInputCachedRecipe). Alloy family is 3 items (no basic alloy item; alloys/basic is redstone tag): infused = copper + 10 redstone, reinforced = infused + 20 diamond, atomic = reinforced + 40 refined obsidian. 37 metallurgic_infusing recipes: 20 carried (3 alloys + 17 vanilla conversions), 18 skipped with printed reasons (control circuits, bronze, enriched/steel, netherite, BWG compat). Block facing-only over element model, self-drop loot, shaped IFI/ROR/IFI over iron/furnace/redstone/osmium — all registered. Per-part gate: declared insert-only energy buffer, 3-slot furnace container, 1000-unit mekanism:chemical tank (saved chemical/amount), Part tick, info readout, saved BE state present; deviations: no infusion fill slot and no insert predicate (crystallizer/washer precedent). Shipped verdicts stand: upgrades blocked(process tick upgrade semantics), GUI install blocked(vanilla-furnace-menu-slot), pinned by unit test. Proved in game on exact bytes (bounded leg): after 199 ticks FE 50/20000 progress 199/200 infuse redstone 10/1000; tick 200 output alloy_infused x1, FE 0, input empty, tank empty, neighbour tank lost exactly 10; reinforced/atomic/dirt differentials each exactly 10000 FE with neighbour losses 20/40/10; wrong-input control (diamond + redstone) FE still 10000 progress 0/200 neighbour still 10 — spends nothing, draws nothing. SELFTEST=infuser FAIL EXIT:1. Factories/upgrades/cubes/acid bounded legs + SELFTEST flips green on 0.2.24; full e2e PASS EXIT:0 (attempt 1 rename-preserved V2 washer flake, washer untouched). Ladder at pin 11cd443: 190 unit tests pass (was 181; red-first 31 errors), clippy/fmt clean, tables exit 0 (20 rows from 37, 18 skipped), package built twice byte-identical, check and fits green, verify-package 1/1, launcher 0.2.24. Compiles forwarded; check/fits + launcher + e2e scoped-local BUILD_LOCAL=1."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-12"
 game = "26.3"
