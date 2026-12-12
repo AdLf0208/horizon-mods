@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-12"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "fd89e1fec4d905d86065cd8e11834348f4a96cd8a55eec46cf5f2c82716f43b7"
+changelog = """Powah 0.2.29 dry-ice worldgen pair (slice 29): gate green per part, no blocked(symbol). Registration Blcks.java:76 rock 2.0/8.0 authored block declaration (stone template/sounds, requires_tool), slice-24 row. Blockstate/models/item-def/texture, drop-itself loot, placed feature, biome modifier, c:ices/dry tags carried byte-for-byte. Configured feature (Features.java:54, ore size 17, both hosts) authored in pin 26.3 worldgen/feature shape. has_dry_ice jar tag [#c:icy, #forge:is_cold/overworld] (req-false, neither exists at 26.3) authored expansion to 8 vanilla freezing biomes; pickaxe membership appended. Energizing (RecipeProvider.java:1910): TWO c:ices/blue slots to 1 dry ice at 10000 FE (jar corrected brief one-ice guess), runtime row 12, c:ices/blue = minecraft:blue_ice. Proved in game on exact bytes: hunt verified frozen river, natural count 772 over 5x5 chunks (y -64..64) with find-block + ctl block readback at 1672,10,936; /place feature stone 41 vs air 0; both tags pass; survival iron-pickaxe mine drops itself x1; orb 0/10000 FE (recipe powah:dry_ice x1, inputs 2), output x1, rod 200000->190000 exactly. Harness defect found/fixed: tp-grid biome hunt found nothing at seed 20261211 (kept red log); probe showed frozen peaks 212 blocks away but no grid point in icy quart — hunt rewritten to /locate biome + /execute if biome verify, no assertion weakened. Default dry-ice main PASS EXIT:0; SELFTEST=dry-ice FAIL flipped EXIT:1; control Unknown block type EXIT:1. Regressions same package (uraninite incl block, reactor incl carbon/redstone, thermo, magmator, link) all PASS. Ladder at pin 11cd443: 156 unit tests pass, clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, dialect 0 (364 files), carry checks 29/28/25/24/23/22 all 0, launcher built. Compiles forwarded; scoped-local fits + local verify + local launcher; e2e local step-e2e."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-12"
 game = "26.3"
