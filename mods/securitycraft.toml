@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "0b66b99a0325fd88650b245c8f6fece4ef4e3a3bff77ace647007f90885a0e80"
+changelog = """SecurityCraft 0.2.51 polished tuff slab pair (slice 51): mesh gate first before coding green no blocked symbol — jar 75ac9e73 inventoried (blockstate, slab model, slab-top, item model, loot), zero builtin/entity 0 hits/10 files, parents reinforced_slab/reinforced_slab_top and double-variant reinforced_polished_tuff mesh already carried byte-identical, 26.3 minecraft:polished_tuff_slab type(bottom/double/top) x waterlogged(false/true) 6 states; ReinforcedSlabBlock pool names WATERLOGGED so copy both as oak slab. Counts 37/521 carried before, 38 carried / 483 remaining after. TDD red 142 passed 2 failed EXIT:101 (pair map None, converted state missing type=top waterlogged=true) to green 144 passed: 38th pair in single PAIRS table, slab set both ids, ReinforcedItem binding, 7 content entries, bumped 0.2.51. Build split BUILD_LOCAL unset forwarded test/lint/build remote; scoped local BUILD_LOCAL=1 only check+fits, launcher build, offscreen e2e. Package built twice byte-identical, check+fits Made for 11cd443, verify-package 1/1, recipe-types ok, launcher built. Proved in game phases 1-60 PASS EXIT:0: vanilla polished tuff slab before minecraft:polished_tuff_slab[type=top,waterlogged=true] screen playing; after reinforcer securitycraft:reinforced_polished_tuff_slab[type=top,waterlogged=true] both copied from parsed ctl block owner gameplay interact; phases 59/58/57/56/55/54 green same leg. SELFTEST=polished-tuff-slab FAIL EXIT:1 (expected waterlogged NOT copied). No screenshot phase 60 (stated; phase-18 disguise screenshot unchanged green same leg). Gates fresh check-slice exit 0 e2e logs 71/71 and 163/163 exit 0 skills PASS. Deviation recorded: uncarried double-slab set_count loot per oak-slab precedent."""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-13"
 game = "26.3"
