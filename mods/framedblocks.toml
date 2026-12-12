@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-12"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "20445b7634e1aac30a867746fc2431fc5177d5b703f832ba5fb3ef58979bef00"
+changelog = """FramedBlocks 0.2.11 camo write authorization fix (adopted-and-verified: prior agent died after code+legs landed; slot status showed no framedblocks lease/waiter at start and end, completed tree adopted never duplicated, no second bump). Fix verified against current code: readout Command level 0, write Command::op with CAMO_WRITE_LEVEL=2, handler re-checks source.permission().level() below 2 answers only an operator may write a camo (permission level 2); patch_camo refuses unless entity kind is FRAMED_CUBE. TDD red prior (11 errors UNIT_EXIT:101). Proved in game adopted legs byte-identical copies: main PASS EXIT:0 phases 1-23 — level-0 LAN guest readout parses gold, guest write gives Incorrect argument for command, owner readout still gold, chest patch gives no framed block there with no Camo tag in chest data; SELFTEST_CAMOAUTHZ FAIL EXIT:1. Vision re-checked on respawn: before brown lattice, after solid gold, state-snowy snow-topped grass — agrees with parsed counts. Fresh re-verification BUILD_LOCAL=1 via build-slot scoped compile/package (SDK in-tree; original game legs BUILD_LOCAL unset via launcher-game.sh): 75 unit passed, fmt/clippy clean, package built twice identical, check/fits/verify 1/1 green. Gates: check-slice exit 0, e2e logs 35/35 exit 0, skills PASS."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-12"
 game = "26.3"
