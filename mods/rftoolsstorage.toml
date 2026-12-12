@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsstorage.hmod"
+sha256 = "80a44bcd6a343a5f95c9a7a0a6ff800d31dbb5c10c98181cc9148175c80391b4"
+changelog = """RFToolsStorage 0.2.25 Tag scan sort (slice 27): load-bearing derivation finding — upstream defect fixed, not reproduced. GuiStorageScanner.findLargestTag (fc1b18a7): counts each tag members keeps strict maximum, but shipped break inside if (size > s) with s=-1 so first tag always wins; TagTools.getTags collects to HashSet so jar orders by arbitrary first tag. Older branch same function has no break; SortingMode.TAG tooltip says sort by most common tag. Port carries intended rule (largest = most members, strict > first maximum in pin name-sorted enumeration), recorded deviation 31 + upstream-defects section. Per-part (no blocked needed): enumeration Tags::item_tags present (pin sorts by tag name, None when unavailable never partial) -> own-id fallback (= upstream untagged branch); Tags::name present; tag size carried by composition Tags::items(tag).len() (None name/size skips tag); saved TAG now round-trips (from_saved fixed). Proved in game on exact bytes: saved sortMode=TAG; Tag scan exact pre-play order parsed (candle 3, coal 5, egg 2, iron_pickaxe 1 by enchantable/vanishing 92 not first-by-breaks_decorated_pots 37 — leg distinguishes fix — apple 4, lantern 6, oak_slab 7, storage_module0 1 at 4900/50000 FE); Name differential same rig starts apple 4800; second Tag scan restores order 4700; contents candle-before-apple buffer unchanged. Slices 1-26 legs green same run. Default PASS EXIT:0; control FAIL EXIT:1; SELFTEST=tagsort FAIL EXIT:1. Ladder at pin 11cd443: 103 unit tests pass (red-first 100 passed 3 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits pin green (other refused 9 items incl Tags::item_tags/name), verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL=1 local SDK/launcher/e2e; unit/clippy/fmt forwarded unset."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-12"
 game = "26.3"
