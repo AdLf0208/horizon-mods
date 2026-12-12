@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.6"
+published = "2026-12-12"
+game = "26.3"
+file = "tectonic.hmod"
+sha256 = "8d6a156244a8bb47bc056a45759285de24efc9e05ae624bbff4cfa7a2304af22"
+changelog = """Tectonic 0.1.6 Mojang-data fix at pin 11cd443 (PR #1840 items a-d): per-item verdicts verified against delivered 0.1.5 package by unzip — (a) noise/island erosion/ridge already gone (slice 5), ridges references minecraft:ridge; islands spline tables already authored tuning unchanged; pillars already references minecraft:overworld/caves/pillars behind depth gate; caves already authored-tuned (slice 6) — all audit-only. (b) runtime.rs hardcoded vanilla temperature/vegetation WAS remaining; fixed: no runtime reference exists at this pin (DensityFunctionType::decode gets only JSON text; no noise/child handles in SDK), dropping family would sample (0,[1.0]) fall-through = exactly 0.0, so replaced copied shapes with port-authored round tuning: temperature (-10,[1.5,0,1]) -> (-9,[1.0,0.5,1.0]) readout -0.067224 -> -0.203931; vegetation (-8,[1,1]) -> (-9,[0.5,1.0]) readout 0.051758 -> 0.113098; other five readouts unchanged. TDD red first (left (-10,[1.5,0,1]) exit 101), new test vanilla_noise_shapes_are_port_authored_not_copied green. Inherited half-carry completed: stopped overlays session carry.py 26_1 contract + e2e lanterns leg existed but data never regenerated (carry --check red 5 problems) — completing it changed exactly 2 files: lanterns minecraft:chain -> minecraft:iron_chain, depth_cutoff tectonic:invert -> minecraft:reciprocal. Proved in game on exact bytes (seed 20261105 The End offscreen ctl-text, no visual claim): default PASS EXIT:0 ice=1 iron_chain=6 all 7 readouts pinned census green in-run; SELFTEST=vanillatables FAIL EXIT:1; control FAIL EXIT:1. Ladder: 15 unit tests pass, clippy/fmt clean, census green tree and unpacked package (120-byte threshold, 140 files tree==package), package built twice byte-identical (149 entries, lock-free), check and fits green, verify-package 1/1. Entry-side items (authors Apollo credit, icon attribution, drop blocked 0.1.0 record) applied by orchestrator with this publish."""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-12-11"
 game = "26.3"
