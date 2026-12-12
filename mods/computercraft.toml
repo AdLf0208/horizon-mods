@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "01f80c74eb864f5a66c15a714f46250f28572a6f995d62b8704aa607a2afb8d0"
+changelog = """ComputerCraft 0.2.32 coroutines (slice 33): probe first recorded before code (per-form verdicts with empirical lua5.4/luajit measurements); first element pinned — first resume of yield(42) prints exactly true TAB 42. Minted: create/resume/yield/wrap/status/running as resume-log replay over slices 12/16/20 (later resumes restore first-resume snapshot and re-execute body; prefix yields answer logged args, prints suppressed). Blocked by symbol: blocked(coroutine-host-suspend) for suspend escaping a prefix segment (live-segment suspensions replay whole-pass and are carried, unit-tested); blocked(coroutine-prefix-effect) for world-mutating calls in prefix replay; blocked(coroutine-builtin-body); threads join blocked(function-snapshot). Patterns remain blocked(pattern-engine). Proved in game on exact bytes (phase AP, offscreen screen readouts only): true TAB 42; true TAB 1|true TAB 2|suspended; true TAB 7|true TAB 50|true TAB 101; wrap 1|2|3; false TAB boom|dead; false|dead; segment prints A|B|C once each. Default PASS EXIT:0 phases V-AO green; SELFTEST=coroutines FAIL EXIT:1 at AP. Ladder at pin 11cd443: 366 unit tests pass (red-first 349 passed 17 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases exactly for red, ladder, package, check/fits, verify, launcher and both e2e leases (slices 25-32 pattern)."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-12"
 game = "26.3"
