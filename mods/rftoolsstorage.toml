@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsstorage.hmod"
+sha256 = "cacc96770528823e3127ed8e8f1f409a47454db7642ec4586e282f594ae0bed9"
+changelog = """RFToolsStorage 0.2.22 scanner ordering controls (slice 23): derivation first (upstream fc1b18a7 + jar strings, clone deleted after recording). Per control: up (moveUp :619-631, clamp index<=0/>=size) carried, top (:633-644) carried, down (:646-658, clamp >=size-1) carried, bottom (:660-671) carried, remove (removeInventory :673-690; XNet guard vacuous, no crafting subset) carried, refresh lifecycle (findInventories :704-766, saved order preserved + appends; sole caller PacketGetInventoryInfo doscan) carried. No control blocked(symbol). Carried as /rftoolsstorage order <pos> <target> <up|top|down|bottom|remove> over saved inventories list; refreshes on scan/tablet-scan, star-on, select, order; tick/contents/request/give/insert follow saved order without refreshing. Deviations 26-28 recorded; slice-22 compact/cycle/visible-size verdicts stand untouched. Proved in game on exact bytes: baseline A 64 (Items[0] stone, -20 FE) -> order B top (+clamp) -> B only A untouched -> down -> A 128 -> bottom -> remove -> A 192 with removed-but-starred B untouched -> relaunch -> refresh re-append -> up -> B 128. Default PASS EXIT:0; control FAIL EXIT:1; SELFTEST=scannerorder FAIL EXIT:1; all earlier phases green same run (one harness fix: export phase resets saved list). Ladder at pin 11cd443: 92 unit tests pass (red-first 87 passed 4 failed exit 101), clippy/fmt clean, tree check 602 API items, package built twice byte-identical, fits pin green other refused, verify-package 1/1, recipe-types ok, launcher built. Scoped BUILD_LOCAL=1 local package/check/fits/launcher/e2e; unit/clippy forwarded remote."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-12"
 game = "26.3"
