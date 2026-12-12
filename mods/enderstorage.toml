@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-13"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "24b34ab292deef78e5308af7c238760a54404b9c026fe893c055edb58a6b1745"
+changelog = """EnderStorage 0.2.6 ender pouch (gate GREEN adopted, TDD red adopted 41 missing-symbol errors, implementation finished; prior compile errors fixed minimally): ladder unit 55 passed, fmt/clippy clean, package built twice byte-identical, check EXIT:0, fits 11cd443 made for EXIT:0, verify-package 1/1, dialect static EXIT:0 incl pouch recipe. Build routing BUILD_LOCAL unset/remote for unit/fmt/clippy/build/check/fits; scoped local only rustfmt edits (remote pull excludes .rs) and launcher/e2e legs (local launcher export + GAME/CTL env absent far box, measured). Fixes beyond adopted implementation: fmt applied; pouch recipe c: tags to vanilla minecraft:leather/minecraft:ender_pearl/#minecraft:wool (unresolved at 26.3); e2e aim-at-sky before pouch use (crosshair was on blue chest); persistent key shift down instead of interact --sneak (measured Some(false) at hook with --sneak, Some(true)+bind with persistent press; probes kept). Proved in game launcher native-11cd443: default PASS EXIT:0 — pouch screen diamond x5 slot 300, deposit gold x3 slot 301 then has(0,64,0) gold x3/diamond x5, blue pouch emerald x3 no diamonds, sneak-bind blue,blue,blue + bound pouch emerald x3; SELFTEST FAIL EXIT:1 (expected empty container at 4,64,0 got 5 diamonds); control PASS EXIT:0 (unknown item enderstorage:ender_pouch pouches=0) + control SELFTEST FAIL EXIT:1; dialect PASS EXIT:0 + SELFTEST FAIL EXIT:1. Vision none (no screenshot, no visual claim). Gates fresh check-slice exit 0 e2e logs 24/24 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-12"
 game = "26.3"
