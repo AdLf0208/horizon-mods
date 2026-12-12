@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-12"
+game = "26.3"
+file = "allthearcanistgear.hmod"
+sha256 = "bf8150a556908904c0291248fce189645d25b130e8c00d15839783a1f914fd49"
+changelog = """AllTheArcanistGear 0.1.3 air refill wired and proven in game: probe found the write surface at pin (entity_is_under_water, entity_air_supply, entity_max_air_supply, entity_set_air_supply in host/entities.rs; ctl state has no air field and no ctl air command exists, but /data get entity @s Air via ctl command is a working parsed oracle). Red first: in-game on unwired 0.1.2 bare submerged air 210, hat 148, FAIL EXIT:1; unit 8xE0425 exit 101. Wiring glue only (air_refill_target + player_tick_post in lib.rs) feeding unchanged runtime breathe_decision; runtime.rs byte-identical to 0.1.2; deviations 1 and 4 closed. Ladder scoped slot steps: 13 unit passed, fmt/clippy clean, package built twice byte-identical, check/fits/verify 1/1 green, launcher native-11cd443 green. Proved in game parsed air via /data get: LEG=air bare 210 to hat 300 PASS EXIT:0; MODE=kineticoff bare 211 to hat 155 PASS EXIT:0; SELFTEST=air FAIL EXIT:1 (expected 299 got 300); default/kineticoff/defence PASS EXIT:0, selftest legs FAIL EXIT:1. No vision claim (headless). Gates: check-slice exit 0, e2e logs 13/13 exit 0, skills PASS."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-12"
 game = "26.3"
