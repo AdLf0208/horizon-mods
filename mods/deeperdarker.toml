@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.11"
+published = "2026-12-12"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "47710ee6d27284704b403f62a27b21552548ff90001dd9ef90c1e4f811755cdd"
+changelog = """DeeperDarker 0.1.11 gloomy sculk + soundproof glass (slice 12): declared blocks 141/149 (was 139/149). Jar walk first: both blockstates empty-variant (gloomy_sculk cube_all; soundproof_glass cube_all + translucent render type); DDBlocks registers both DeferredBlock<Block> with no Soundproof class, so plain blocks — but a dedicated GloomySculkBlock exists (extends SculkBlock, BonemealableBlock + SculkBehaviour) with no registration signature naming it, so custom bonemeal spread blocked(no-gloomy-sculk-bonemeal-spread) and the sculk template class rides the declaration (slice-5 precedent). Loot transformed: gloomy single silk-touch pool with no else pool (equals prepared vanilla sculk anchor); soundproof survives-explosion self-drop. Correction to brief/slice-11 census: gloomy_sculk has NO crafting recipe — its only recipe-subtree hit is pneumaticcraft heat_properties compat (transforms undeclared gloomy_geyser cold), recorded-not-carried blocked(pneumaticcraft:heat_properties) (0 pin hits). Soundproof shaped cross (4 soul_dust around 1 glass to 2) carried. Tags carried (hoe += gloomy_sculk; impermeable/occludes_vibration_signals; c:glass_blocks block+item); gloomy worldgen tags ride blocked(dimension-otherside-code-job); light levels both blocked(no-measured-light-level); sculk_jaw stays blocked(no-sculk-jaw-block-entity). Assets regenerated, jar-derived bytes 0. Proved in game on the exact bytes: readbacks deeperdarker:gloomy_sculk / soundproof_glass parsed; craft result soundproof_glass x2 with soul_dust 4->0 and glass 1->0; mining gloomy break drops {} count stays 0 (no-silk), soundproof drops x1 count 0->1; slices 1-11 legs green same run, temple gleam 0->8, 34 chest stacks; default PASS EXIT:0; control PASS EXIT:0 (unknown item refused); SELFTEST=gloomglass FAIL EXIT:1. Ladder at pin 11cd443: 21/21 unit tests (red-first exit 101), clippy/fmt clean, all carry/gen/verify --check green (gen_assets 744 files), package built twice byte-identical, check and fits green, verify-package 1/1. Scoped BUILD_LOCAL=1 ladder/launcher and local offscreen e2e as slices 8-11."""
+
+[[versions]]
 version = "0.1.10"
 published = "2026-12-12"
 game = "26.3"
