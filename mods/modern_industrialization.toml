@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-12"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "fb815f914a84c0d87334dc2a0c08eb2f7efaa5b2bc50da473d6f5a6a2c45d0ff"
+changelog = """Modern Industrialization 0.2.23 rotors (slice 24): registers the 6 rotor items + 6 rotor macerator rows read directly from jar 2.5.12 (materials/<mat>/macerator/rotor.json, eu 2, 1 rotor to one certain output entry of 3 dust; durations aluminum 200, bronze 100, copper 100, stainless_steel 400, tin 100, titanium 400 — identical to derivation, no discrepancy). No c:rotors tag in jar, none declared; all 6 output dusts already registered (slice 9). Counts both measures: 293 to 299 macerator rows (301 jar rows with coke oven two; 281 jar files selected); jar holds 324 macerator-type files so 43 remain (compat 16, gems/wood/terracotta/vanilla 6, mixer dyes 21). Proved in game on the exact bytes: all 6 rotors give-accepted; aluminum_rotor at 10000 FE reads 6000/32000 FE (400 EU = eu2 x 200t at LV 8 EU/t) with exactly 3 aluminum_dust and rotor consumed; slices 1-23 regressions green in the same run (blade leg and smelting included); SELFTEST=material rotor-leg-first FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step): 108 unit tests pass (red-first 105 passed 3 failed exit 101), clippy/fmt clean, generators --check clean, source check made for 11cd443, package built twice byte-identical, fits green, verify-package 1/1, launcher 0.2.23."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-12"
 game = "26.3"
