@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "e1ba6b24370499324a23ad914fa550e50b5bf34f2a16deda51d0e043fd1cbfb1"
+changelog = """SilentGear 0.2.16 shears (eleventh? tenth tool family): part spelling silentgear:shear_blades (shears_head is only the compound recipe name; compound = blueprint + 2 materials collapsed to one word, gap 4), blueprint pattern jar-verbatim, gear recipe = shear_blades + rod. Fold re-derived from jar (fourth answer): shear_blades durability MULTIPLY_BASE -0.048 only (attack ADD 4.0/repair 1.25 not driven); folds iron 238/6/14/iron, diamond 1486/8/10/diamond. Drivers: jar GearShearsItem extends ShearsItem implements GearTool — neither digger nor sword-branch; own createToolProperties scales vanilla shears rules by folded/6 (cobweb 15, leaves 15, wool 5, vine+glow-lichen 2; default speed 1.0, wear 1), no tier rule, no mineable tag, no area (neither IAoeTool nor BreakEventHandler; single blocks). Template minecraft:shears (no iron_shears id at this pin; max_damage 238 = iron fold); patch replaces max_damage/tool with scaled speeds (26.3 shears breaking-speed tags), speed_factor 1.0. Blocked: minecraft:tool/can_shear exact minecraft:shears match_tool for silentgear:shears — shear-gated loot unreachable at this pin, asserted via non-shear alternatives. Proved in game on exact bytes: default PASS EXIT:0 (cross-refusals both ways vs sickle_blade/excavator_head verbatim, rod refusal, vanilla-shears differential max_damage 238 no gear comp, iron assembly 238/6/14 with patch rows 15.0/15.0/5.0/2.0 parsed, cobweb 8 ticks/string, wool 5 ticks/wool, glow lichen 3 ticks no drop neighbours kept, stone timeout unscaled; diamond 1486/8/10 patch 20/20/6.666667, cobweb 6/wool 4/glow 3; all fourteen prior gear legs green same run); SELFTEST=1 FAIL at CR EXIT:1 (expects plain-fold 250, actual 238). No screenshot (headless parsed assertions, stated). Ladder: 85 unit tests pass (TDD red first), clippy/fmt clean, package built twice byte-identical, check/fits/verify green. Launcher legs BUILD_LOCAL unset; in-port leases BUILD_LOCAL=1."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-12"
 game = "26.3"
