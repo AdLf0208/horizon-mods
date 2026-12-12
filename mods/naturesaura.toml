@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "db7131576582d0efc1d3c8d74803b375d3058f8f5f4fe357717339e9ff535950"
+changelog = """Nature's Aura 0.2.11 plant-boost drain-spot effect: slice-3 blocked row superseded by re-measurement at tag 41.10 (not inherited). PlantBoostEffect.calcValues: spot > 0, radius-30 area at least 1500000, amount = min(75, ceil(aura/50000/spotCount)) refused at <=1, dist = clamp(aura/150000, 5, 35). Target: BonemealableBlock not in EXCEPTIONS (grass block, moss block, glow lichen, small/big dripleaf+stem, pink petals, azalea, flowering azalea), not DoublePlant/TallGrass, valid bonemeal target via Helper.getClosestAirAboveGround below; then fullest spot in radius 25 drained exactly 3500. Overworld only. Per-piece pin verdicts nothing blocked: LevelRef::bone_meal(host,pos) is public at this pin (generated host :2748); pin grow_crop returns true exactly for a valid target (upstream drain point). Deviations recorded: pin applies isBonemealSuccess draw (sapling 45%) instead of upstream direct performBonemeal, plus growWaterPlant fallthrough and level-event 1505 instead of PLANT_BOOST packet; minimum-attempt deterministic spot-first scatter and one drain per plant per pass (precedents); configured exceptions, effect powder, isActiveHere visualization not ported. Ore-spawn/nether-grass remain blocked(no-carried-*). Proved in game on exact bytes (phase P, same run A-O, offscreen parsed readbacks, no screenshot claimed): spot 600000 radius-30 area 1600000 count 1; boosted sapling grew to oak_log after 4 charged passes of exactly 3500 (area 1596500 -> 1582500 total 14000; one charged pass fell between planting and baseline, every later poll drop an exact multiple of 3500, 45 ticks after growth charges nothing); control sapling outside radius stayed oak_sapling stage 0 with spot 0 at its position. Default PASS EXIT:0; SELFTEST=effect-plant FAIL EXIT:1; SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unknown command/block unmodded then PASS. Ladder at pin 11cd443: 43 unit tests pass (was 39; red-first 28 compile errors exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green (scoped local only), verify-package 1/1, data_shape green tree and package, game build tag recorded. Pull-back trap re-verified (canonical logs restored/re-read)."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-12"
 game = "26.3"
