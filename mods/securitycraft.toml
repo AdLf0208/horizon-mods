@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "638db067364ef7b2dbe609837a4993798e408ac9a1386038d8c48432c7c0d6ea"
+changelog = """SecurityCraft 0.2.45 tuff wall pair (slice 46, phase 54): 33rd and last PAIRS entry — reinforced wall walk complete (25/25 jar walls). Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar (75ac9e73) 7 files byte-for-byte with sha256s (blockstate f00df7b5, post eedb3620, side dc4375b6, side_tall 523dff93, inventory/item a41b636c, loot cfbf2a3a); zero builtin/entity; leaves parent to carried template_reinforced_wall chain and reinforced_wall_inventory, texture minecraft:block/tuff; id proved from jar filenames, loot name/random_sequence, shaped + stonecutting recipe results, lang Reinforced Tuff Wall; cube reinforced_tuff verified present distinct id. Prepared 26.3 minecraft:tuff_wall schema east/north/south/up/waterlogged/west, 324 states. Implementation: PAIRS 32->33, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries, e2e phase 54 reusing phase 53 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-54, parsed ctl block tuff wall after reinforcer securitycraft:reinforced_tuff_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=tuff-wall FAIL EXIT:1. No screenshot for phase 54 (stated explicitly; phase-18 disguise assertion green). Ladder at pin 11cd443: 133 unit tests pass (red-first 131 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local check/fits, launcher, offscreen e2e legs."""
+
+[[versions]]
 version = "0.2.44"
 published = "2026-12-12"
 game = "26.3"
