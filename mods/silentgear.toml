@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "96b17def82dc077593ee64b28b29543aa9be9348443eba97055f82a0a6b2f47c"
+changelog = """SilentGear 0.2.14 excavator eighth tool family: jar-verified fold (excavator_head.json durability MULTIPLY_BASE 1.0, harvest_speed -0.5, enchantment -0.5, same three modifiers as hammer head; attack ADD differs, not driven) folds iron 500/3/7, diamond 3122/4/5; material table untouched. Spellings from jar: silentgear:excavator (under shovel), part silentgear:excavator_head, recipe head+rod, compound blueprint + 5 materials (collapsed one word, gap-4 deviation as priors), blueprint pattern carried. Mining gate: GearExcavatorItem extends GearShovelItem, digger drivers, template minecraft:iron_shovel, patch = shovel shape (incorrect-tag rule + mineable/shovel at 6.0f, wear 1, max_damage folded); sword tier-window precedent explicitly does not apply. Shovel-axis area capture expressible via same IAoeTool face-axis plane route as hammer (capture in break_block, extras in player_destroyed_block, 1.5x isolated / hardest-ratio speeds), generalized only by mineable tag selection + is_area_tool gating; hammer deviations carried (pick-face capture, ore STRICT not modelled, widen gap 3). Armour-scope blocked rows (MAGIC_ARMOR, equip double-apply) stand unchanged. Proved in game on exact bytes: cross-refusals both ways vs pickaxe/shovel heads, rod refusal, vanilla iron_shovel differential (max_damage 250, no gear comp); iron assembly parsed durability=500/500 harvest_speed=3 enchantment_value=7 with held patch incorrect_for_iron + mineable/shovel; isolated dirt 4 ticks dmg 0->1; dirt wall centre 5 all air dmg 1->10 9 dirt ground; diamond 3122/4/5 isolated 3; wall 4 dmg 10; dirt-in-muddy ring 6 dmg 10->19 8 muddy ground. All twelve prior gear legs green same run. Default PASS EXIT:0 (run 1); SELFTEST FAIL EXIT:1 at BZ (run 1 flaked at pre-existing hammer BW ground count, preserved; run 2 clean inversion). Ladder at pin 11cd443: 74 unit tests pass (was 69; red-first exit 101, 12 missing-feature errors), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 in-port ladder lease; default e2e launcher BUILD_LOCAL unset."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-12"
 game = "26.3"
