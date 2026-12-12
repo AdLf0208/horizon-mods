@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-13"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "96270780e9dce7d5cea8a536fc56768a82e3abeefe25872bbe44948de1f93ff8"
+changelog = """FramedBlocks 0.2.12 camo applicator (deep tier; gate first logged): upstream clone 26.1 @ d048526f (pack jar 10.6.3 has no applicator): item holds 16 internal stacks + config, default AUTO_INCREMENT slot 0; load is GUI-only (sneak-use menu), no load click exists; apply is plain click on empty-camo frame only, camo'd frames never consult it; consumption survival extracts exactly 1 from inside, creative nothing, selection auto-advances on empty; clear is GUI take-back; off-hand placement applies. Pin verdicts: apply via proven use_item_on + hand write-back; load/clear via native chest menus (menu_clicked moves nothing itself, routed by MenuSlotBacking, proven at 11cd443 by refinedstorage); off-hand via proven placement route. Blocked parts blocked(custom applicator screen/payloads) and blocked(FrameModifier state) recorded as deviations (chest-menu whole-slot clicks, no modifiers/icon/tooltip). TDD red first 36 missing-API errors UNIT_EXIT:101 to green 84 passed (75 carried + 8 runtime + 1 glue), fmt/clippy clean. Implemented ApplicatorContent carrier in minecraft:custom_data (selected + 16 item/count slots), deposit/withdraw/apply rules (merge-then-spill, survival shrink-by-1 + AUTO_INCREMENT advance, creative no-consume), frame-click stamp with carrier write-back through hand (frame cleared again if refused), off-hand placement apply, sneak-use queues load menu, menu_clicked deposit/withdraw router with rollback. Content: applicator item, upstream recipe concrete ingredients (iron x6, framed hammer, redstone block, chest), model/texture, lang, creative tab. Build mode scoped compile/package/lint BUILD_LOCAL=1; game legs BUILD_LOCAL unset via launcher-game.sh first leg --rebuild, as camoauthz slice; slot status checked first no framedblocks lease/waiter, nothing duplicated. Proved in game phase 24 PASS EXIT:0 phases 1-24 (camoauthz phase 23 and all earlier legs green same run): recipe framedblocks:camo_applicator 1 all ingredients consumed; blank-applicator differential = none on empty cube; sneak-opened Camo Applicator menu deposit click held components slot0 count3 gold_block player gold parsed 0; apply readout = minecraft:gold_block held count2 (exactly 1 taken applicator kept); withdraw exactly 2 back player held components empty frame still gold. SELFTEST_APPLICATOR=1 FAIL EXIT:1 intended assertion. Vision opened applicator-applied.png: solid gold cube gold readout chat agreeing parsed readout and 67495 gold pixels; before.png brown frame lattice 72938 brown 0 gold parsed. Package built twice identical check/fits/verify 1/1 green. Gates check-slice exit 0 e2e logs 37/37 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-12"
 game = "26.3"
