@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-12"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "9f0fa08ecf68a71c8347599941fcf9e6724eea58ef3067b5ac6cf3ff8584eb2c"
+changelog = """Modern Industrialization 0.2.26 electric mixer (slice 27): new machine carrying all 13 mixer-type dye rows including fluid row — no blocked(fluid gap) rows. Gate verdict fluid expressible measured first: tank contents live in saved fluids list ({Fluid, Amount}) tick reads and pin fluid capability writes (native_fluids.rs); tick consumes input tanks at run start. Per-part: energy buffer reused, fluid tank declared 4x16000 mB, recipe resolution via generalised multi-input SlotsView + Fluids view, info readout gained water segment. Upstream numbers tag 2.5.12: LV 3200 EU buffer, 4 in / 2 out items, 2/2 fluids at 16 buckets. Proved in game on exact bytes: AU cyan x2 at readout 8000 FE inputs consumed; AV black_dye x1 with water 50->0 mB and coal consumed; AW magenta x3 all inputs consumed; slices 1-26 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 at AU first. Headless parsed claims. Ladder at pin 11cd443: 117 unit tests pass (was 112; red-first exit 101, 7 compile errors; magenta bench ambiguity + AW insert-order race root-caused to upstream first-match semantics, recorded), clippy/fmt clean, generators --check green (carry_recipes 308 macerator + mixer 13), package built twice byte-identical, check and fits green, verify-package 1/1, launcher 0.2.26. BUILD_LOCAL=1 every step."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-12"
 game = "26.3"
