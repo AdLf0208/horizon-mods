@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsstorage.hmod"
+sha256 = "6f005e152f040f213c2ecd2446961bff6ad1041673bba1f7dd7e3002cb0708c4"
+changelog = """RFToolsStorage 0.2.26 tablet screen interactions (slice 28): derivation first from upstream TabletItem/GuiStorageScanner (fc1b18a7) — row slots, click actions (plain/shift/right-click withdraw variants), links, FE costs cited; carried over slice-18 tablet menu. Proved in game on exact bytes: far from two linked scanners right-click tablet -> ctl screen slot300 stone x64 title (4900/50000 FE); plain click pulled 64 (4800/50000 FE), shift pulled 1 (4890), right pulled 64 (4800), poor click costs 100 have 5 nothing moved, second scanner 5800 throughout. Default PASS EXIT:0 slices 1-27 green same run; SELFTEST=tabletclick FAIL EXIT:1; control FAIL EXIT:1 unknown item. Ladder at pin 11cd443: 105 unit tests pass, clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok. BUILD_LOCAL=1 local SDK/launcher/e2e per brief then in force; finish gates fresh."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-12"
 game = "26.3"
