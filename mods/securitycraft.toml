@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "470bda7e9ca006887364b9f29cdef2e84e81455916fdebdd22564439ce656b40"
+changelog = """SecurityCraft 0.2.37 polished blackstone wall pair (slice 38, phase 46): 25th PAIRS entry. Mesh gate first: jar wall id proved byte-exact as securitycraft:reinforced_polished_blackstone_wall (blockstate/model/loot filenames, loot name/random_sequence, recipe result, lang Reinforced Polished Blackstone Wall), distinct from cubes reinforced_polished_blackstone (singular recipe ingredient) and reinforced_polished_blackstone_bricks; 7 files inventoried with sha256s; zero builtin/entity (0/7); leaf parents into carried template_reinforced_wall/reinforced_wall_inventory chain, texture minecraft:block/polished_blackstone; 26.3 schema exactly east/north/south/up/waterlogged/west, 324 states. Implementation: both ids in WALL_PROPERTIES arm, ReinforcedItem + both Wall block-part bindings, 9 content entries, phase 46 reusing phase 45 cell verbatim including the slice-37 diagonal floor. Proved in game on the exact bytes: default PASS EXIT:0 with parsed ctl block reading securitycraft:reinforced_polished_blackstone_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none], phases 30-45 green in the same leg; SELFTEST=polished-blackstone-wall FAIL EXIT:1 at phase 46. Honest interruptions recorded: first default attempt aborted by server restart pre-log; first selftest attempt flaked at pre-existing phase 11b (preserved), canonical selftest re-run to phase-46 EXIT:1. No screenshot claim for this pair (parsed state claim stated explicitly). Ladder at pin 11cd443: 117 unit tests pass (red-first 115 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset for test/lint/build forwarded; scoped local only for check/fits, launcher and offscreen e2e legs."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-12"
 game = "26.3"
