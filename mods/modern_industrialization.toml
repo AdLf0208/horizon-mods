@@ -38,7 +38,9 @@ published = "2026-12-12"
 game = "26.3"
 file = "modern_industrialization.hmod"
 sha256 = "d8061a7e2fad7c9d718adaed0089d6d07ad51a25f6b58d791e6b86421ffe1740"
-changelog = """Modern Industrialization 0.2.28 compressor family (slice 29): bronzer/steel/electric compressors, 1 in 1 out no fluids. Census recounted from jar: 92 exact modern_industrialization:compressor files (materials 82, compat 5, vanilla_recipes 5; substring count 102 includes 10 implosion_compressor files, different machine, excluded). Registration tag 2.5.12: bronze steamBuckets 2 (2 EU/t), steel 4 (4 EU/t), electric LV 32000 FE (base 8, ceiling 32, stored 3200 EU). Per-row gate vs current package (369 registered MI items + vanilla): 83 carry / 9 blocked. Carried eu/duration: eu2 x{100x40,200x22,400x14,800x5} plus coal_block_to_diamond eu4x6000, tungsten_tiny_dust_to_ingot eu32x2400; all singletons expanded to 83 rows. Blocked: 5 compat/create (brass_sheet, cardboard, cardboard_block, pulp, belt_connector x2, one also rubber_sheet), 3 blastproof chain (blastproof_alloy_ingot/plate/curved_plate, mixed_ingot_blastproof), glass_bottle blocked(c:glass_blocks) (tag resolves nowhere, no member guessed). Steam admissibility pinned: bronze admits eu<=2 (81 rows), steel eu<=4 (82), eu-32 row starts on neither steam tier. Steam held as FE per slice 5 (real mod-fluid tank remains recorded deviation). Proved in game on exact bytes: BA electric 10000 FE -> readout 6000/32000 FE, aluminum_plate 1, ingot consumed; BB bronze full 20000/20000 FE (2000/2000 mB steam) -> 16000/20000 FE (1600/2000 mB steam), plate 1 consumed; BC steel 40000 -> 36000 FE (3600/4000 mB steam), plate 1 consumed. Slices 1-28 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 (AU inversion first per precedent). Ladder at pin 11cd443: 128 unit tests pass (was 122; red-first exit 101, 47 errors), clippy/fmt clean, all generators --check green (carry_recipes --compressor 83 rows token-normalised), package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 every step. Compat 16 stays out."""
+changelog = """
+Modern Industrialization 0.2.28 compressor family (slice 29): bronzer/steel/electric compressors, 1 in 1 out no fluids. Census recounted from jar: 92 exact modern_industrialization:compressor files (materials 82, compat 5, vanilla_recipes 5; substring count 102 includes 10 implosion_compressor files, different machine, excluded). Registration tag 2.5.12: bronze steamBuckets 2 (2 EU/t), steel 4 (4 EU/t), electric LV 32000 FE (base 8, ceiling 32, stored 3200 EU). Per-row gate vs current package (369 registered MI items + vanilla): 83 carry / 9 blocked. Carried eu/duration: eu2 x{100x40,200x22,400x14,800x5} plus coal_block_to_diamond eu4x6000, tungsten_tiny_dust_to_ingot eu32x2400; all singletons expanded to 83 rows. Blocked: 5 compat/create (brass_sheet, cardboard, cardboard_block, pulp, belt_connector x2, one also rubber_sheet), 3 blastproof chain (blastproof_alloy_ingot/plate/curved_plate, mixed_ingot_blastproof), glass_bottle blocked(c:glass_blocks) (tag resolves nowhere, no member guessed). Steam admissibility pinned: bronze admits eu<=2 (81 rows), steel eu<=4 (82), eu-32 row starts on neither steam tier. Steam held as FE per slice 5 (real mod-fluid tank remains recorded deviation). Proved in game on exact bytes: BA electric 10000 FE -> readout 6000/32000 FE, aluminum_plate 1, ingot consumed; BB bronze full 20000/20000 FE (2000/2000 mB steam) -> 16000/20000 FE (1600/2000 mB steam), plate 1 consumed; BC steel 40000 -> 36000 FE (3600/4000 mB steam), plate 1 consumed. Slices 1-28 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 (AU inversion first per precedent). Ladder at pin 11cd443: 128 unit tests pass (was 122; red-first exit 101, 47 errors), clippy/fmt clean, all generators --check green (carry_recipes --compressor 83 rows token-normalised), package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 every step. Compat 16 stays out.
+"""
 
 [[versions]]
 version = "0.2.27"
@@ -46,7 +48,9 @@ published = "2026-12-12"
 game = "26.3"
 file = "modern_industrialization.hmod"
 sha256 = "7e1739e27c32329c466990a020e9a624919f369d43fca2616763cf69a67ed10c"
-changelog = """Modern Industrialization 0.2.27 bronze + steel steam mixers (slice 28): jar-first gate, no blocked rows. Bronze/steel mixer registrations from jar block assets + tag 2.5.12 (steamBuckets 2/4 ahead of same 4/2 item, 2/2 fluid layout, MachineTier 2/2 and 4/4 EU/t); same 13 dye rows (eu 2 x 100t) spend exactly 200 mB steam per run. Steam slot modelled as FE per slice-5 precedent (20000/40000 FE); a real mod-fluid steam tank remains recorded deviation; water tank is slice 27 saved fluids store, reused. Compat 16 untouched. Proved in game on exact bytes: AX bronze 20000 FE full -> readout 18000/20000 FE (1800/2000 mB steam), 2 cyan_dye, inputs consumed; AX2 steel -> 38000/40000 FE (3800/4000 mB steam), 2 cyan_dye; AY bronze coal+water: water 50->0 mB, 1 black_dye, steam exact. Slices 1-27 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 (AU inversion fires first per precedent; AX bronze inversion after AU as briefed, deviation recorded). Ladder at pin 11cd443: 122 unit tests pass (was 117; red-first exit 101, 38 errors), clippy/fmt clean, generators --check green, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 every step."""
+changelog = """
+Modern Industrialization 0.2.27 bronze + steel steam mixers (slice 28): jar-first gate, no blocked rows. Bronze/steel mixer registrations from jar block assets + tag 2.5.12 (steamBuckets 2/4 ahead of same 4/2 item, 2/2 fluid layout, MachineTier 2/2 and 4/4 EU/t); same 13 dye rows (eu 2 x 100t) spend exactly 200 mB steam per run. Steam slot modelled as FE per slice-5 precedent (20000/40000 FE); a real mod-fluid steam tank remains recorded deviation; water tank is slice 27 saved fluids store, reused. Compat 16 untouched. Proved in game on exact bytes: AX bronze 20000 FE full -> readout 18000/20000 FE (1800/2000 mB steam), 2 cyan_dye, inputs consumed; AX2 steel -> 38000/40000 FE (3800/4000 mB steam), 2 cyan_dye; AY bronze coal+water: water 50->0 mB, 1 black_dye, steam exact. Slices 1-27 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 (AU inversion fires first per precedent; AX bronze inversion after AU as briefed, deviation recorded). Ladder at pin 11cd443: 122 unit tests pass (was 117; red-first exit 101, 38 errors), clippy/fmt clean, generators --check green, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 every step.
+"""
 
 [[versions]]
 version = "0.2.26"
@@ -54,183 +58,9 @@ published = "2026-12-12"
 game = "26.3"
 file = "modern_industrialization.hmod"
 sha256 = "9f0fa08ecf68a71c8347599941fcf9e6724eea58ef3067b5ac6cf3ff8584eb2c"
-changelog = """Modern Industrialization 0.2.26 electric mixer (slice 27): new machine carrying all 13 mixer-type dye rows including fluid row — no blocked(fluid gap) rows. Gate verdict fluid expressible measured first: tank contents live in saved fluids list ({Fluid, Amount}) tick reads and pin fluid capability writes (native_fluids.rs); tick consumes input tanks at run start. Per-part: energy buffer reused, fluid tank declared 4x16000 mB, recipe resolution via generalised multi-input SlotsView + Fluids view, info readout gained water segment. Upstream numbers tag 2.5.12: LV 3200 EU buffer, 4 in / 2 out items, 2/2 fluids at 16 buckets. Proved in game on exact bytes: AU cyan x2 at readout 8000 FE inputs consumed; AV black_dye x1 with water 50->0 mB and coal consumed; AW magenta x3 all inputs consumed; slices 1-26 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 at AU first. Headless parsed claims. Ladder at pin 11cd443: 117 unit tests pass (was 112; red-first exit 101, 7 compile errors; magenta bench ambiguity + AW insert-order race root-caused to upstream first-match semantics, recorded), clippy/fmt clean, generators --check green (carry_recipes 308 macerator + mixer 13), package built twice byte-identical, check and fits green, verify-package 1/1, launcher 0.2.26. BUILD_LOCAL=1 every step."""
-
-[[versions]]
-version = "0.2.25"
-published = "2026-12-12"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "32e408525cb5f0974cb58465b7c94813cbdc5ea1fcdcbebb4717b9f51be86532"
-changelog = """Modern Industrialization 0.2.25 remnants (slice 26): carries the 6 remaining non-compat macerator files read directly from jar 2.5.12 (all eu 2 x 100t, one certain output): coke to 1 coke_dust, lignite_coal to 1 lignite_coal_dust, minecraft:terracotta tag to 4 brick_dust, minecraft:logs tag to 12 wood_pulp, c:dusts/lapis to 1 blue_dye, minecraft:wool tag to 4 string. No discrepancy vs brief. 26.3 prepared tag enumeration resolved from prepared item tags: terracotta 17, wool 16, logs 48 (through logs_that_burn/crimson_stems/warped_stems; oak_log first for base row id). c:dusts/lapis absent in prepared data; jar tag names this port's lapis_dust alone, so row takes it alone. wood_pulp registered via gen_materials (6 files). Counts both measures: 308 of 324 jar macerator files selected expanding to 404 macerator rows (406 jar rows with coke oven two); 84 new rows; the 16 compat files are the only remainder. Proved in game on exact bytes: all 9 remnant items give-accepted; coke at 10000 FE reads 8000/32000 FE (200 EU) with exactly 1 coke_dust consumed; lignite likewise 1 lignite_coal_dust; all 17+48+16 tag members give-accepted; oak_log to 12 wood_pulp, white_terracotta to 4 brick_dust, white_wool to 4 string, lapis_dust to 1 blue_dye, each readout 8000 FE consumed; slices 1-25 regressions green same run; SELFTEST=material coke-leg-first FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step): 112 unit tests pass (red-first 109 passed 3 failed exit 101), clippy/fmt clean, generators clean (308 files), source check made for 11cd443 (379 API items), package built twice byte-identical, fits green, verify-package 1/1, launcher 0.2.25."""
-
-[[versions]]
-version = "0.2.24"
-published = "2026-12-12"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "bb36b34b79c77dd9156be614aa92e0f1537f27d41af49052efef1dc44106b2db"
-changelog = """Modern Industrialization 0.2.24 mixer dyes (slice 25): carries the 21 macerator-type dye rows under vanilla_recipes/mixer/dye (eu 2, 100t, one vanilla item to one certain dye entry; lilac to 2 magenta, peony to 2 pink, rose_bush to 2 red, sunflower to 2 yellow, rest 1). Artefact correction to the brief: the coal-dust black_dye row is NOT already carried — black_dye.json is mixer-type (1 coal_dust + 50 mB water to 1 black_dye), no black-dye row existed at 0.2.23, and the other 12 mixer-type dye files (34 dye JSONs total: 21 macerator, 13 mixer) stay uncarried. No new items (all inputs/outputs vanilla, all 21 give-accepted in game). Counts both measures: 299 to 320 macerator rows (322 jar rows with coke oven two); 302 of 324 macerator-type jar files selected, 22 remain (compat 16, coke/lignite gems 2, terracotta/wood_pulp 2, vanilla blue_dye1/strings 2). Proved in game on the exact bytes: ink_sac at 10000 FE reads 8000/32000 FE (200 EU) with exactly 1 black_dye and ink sac consumed; lilac likewise 8000 FE with 2 magenta_dye consumed; slices 1-24 regressions green in the same run; SELFTEST=material dye-leg-first FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step): 110 unit tests pass (red-first 107 passed 3 failed exit 101), clippy/fmt clean, generators --check clean, source check made for 11cd443, package built twice byte-identical, fits green, verify-package 1/1, launcher 0.2.24."""
-
-[[versions]]
-version = "0.2.23"
-published = "2026-12-12"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "fb815f914a84c0d87334dc2a0c08eb2f7efaa5b2bc50da473d6f5a6a2c45d0ff"
-changelog = """Modern Industrialization 0.2.23 rotors (slice 24): registers the 6 rotor items + 6 rotor macerator rows read directly from jar 2.5.12 (materials/<mat>/macerator/rotor.json, eu 2, 1 rotor to one certain output entry of 3 dust; durations aluminum 200, bronze 100, copper 100, stainless_steel 400, tin 100, titanium 400 — identical to derivation, no discrepancy). No c:rotors tag in jar, none declared; all 6 output dusts already registered (slice 9). Counts both measures: 293 to 299 macerator rows (301 jar rows with coke oven two; 281 jar files selected); jar holds 324 macerator-type files so 43 remain (compat 16, gems/wood/terracotta/vanilla 6, mixer dyes 21). Proved in game on the exact bytes: all 6 rotors give-accepted; aluminum_rotor at 10000 FE reads 6000/32000 FE (400 EU = eu2 x 200t at LV 8 EU/t) with exactly 3 aluminum_dust and rotor consumed; slices 1-23 regressions green in the same run (blade leg and smelting included); SELFTEST=material rotor-leg-first FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step): 108 unit tests pass (red-first 105 passed 3 failed exit 101), clippy/fmt clean, generators --check clean, source check made for 11cd443, package built twice byte-identical, fits green, verify-package 1/1, launcher 0.2.23."""
-
-[[versions]]
-version = "0.2.22"
-published = "2026-12-12"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "e021f02749bd4a89c15814102def4f677fb1bf0ffcc6d8d044d674dfabcb1df5"
-changelog = """Modern Industrialization 0.2.22 blades (slice 23): registers the 6 blade items + 6 blade macerator rows read directly from the jar (materials/<mat>/macerator/blade.json, eu 2, 1 blade to one certain output entry of 5 tiny dust; durations aluminum 200, bronze 100, copper 100, stainless_steel 400, tin 100, titanium 400 — identical to derivation, no discrepancy). No c:blades tag exists in the jar so none declared; invar_rotary_blade has no blade row and stays out (unit-pinned); all tiny-dust outputs already registered (slice 14). Counts both measures: 287 to 293 macerator rows (295 jar rows with the coke oven two); 275 of the jar 324 macerator-type files selected, 49 files remain (rotor 6, compat 16, gems/wood/terracotta/vanilla 6, mixer dyes 21). Proved in game on the exact bytes: all 6 blades give-accepted; 10000 FE + aluminum_blade reads 6000/32000 FE (400 EU = jar eu 2 x 200t) with exactly 5 aluminum_tiny_dust and blade consumed; slices 1-22 regressions green in the same run; SELFTEST=material blade-leg-first FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step per port AGENTS.md): 106 unit tests pass (red-first 103 passed 3 failed exit 101), clippy/fmt clean, generators --check clean, source check made for 11cd443 (376 API items), package built twice byte-identical, fits green, verify-package 1/1, launcher 0.2.22."""
-
-[[versions]]
-version = "0.2.21"
-published = "2026-12-12"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "b5eed3c8e4e00ed4735cbac8e4552ddb16610a07c5ccfc63c2032528237059a6"
-changelog = """Modern Industrialization 0.2.21 drill heads (slice 22): registers the 7 drill_head macerator rows (eu 2, outputs two certain entries 64 + 3 = 67 tiny dust of the material; durations aluminum/steel 200t, bronze/copper/gold 100t, stainless_steel/titanium 400t) plus the 7 item models/textures/lang keys; no c:drill_heads tag exists in the jar and none was invented. All outputs were already registered (slice 14). Honest counting recorded: 280 to 287 rows, 269 jar files selected; of the jar 324 macerator-type files, 55 files remain (blade 6, rotor 6, compat 16, gems/wood/terracotta/vanilla 6, mixer dyes 21) — earlier slices 44 remain mixed expanded rows with files; both measures now stated. Proved in game on the exact bytes: all 7 drill heads give-accepted; 10000 FE + 1 aluminum_drill_head over 60 ticks reads 6000 FE with 67 aluminum_tiny_dust consumed/output exactly; slices 1-21 regressions green in the same run (smelting included); SELFTEST=material (AM leg first) FAIL EXIT:1. Ladder at pin 11cd443 (BUILD_LOCAL=1 every step per port AGENTS.md): 104 unit tests pass (red-first 101 passed 3 failed exit 101), clippy and fmt clean, source check made for 11cd443 (376 API items), package built twice byte-identical, fits green, verify-package 1/1, launcher native-11cd443 0.2.21."""
-
-[[versions]]
-version = "0.2.20"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "9a601ffd6551af749f336ccac21550fcf0e3e1d73fe79acf6e38cf67828753e8"
-changelog = """Slice 21 registers the jar's 9 plain large plate items and carries the 9 large plate macerator rows (eu 2, 1 large plate to 4 dust certain: aluminum/invar/iron/steel 200t, carbon 100t, stainless_steel/titanium 400t, diamond/tungsten 800t; every dust output already registered). Exclusions recorded: blastproof_alloy_large_plate and nuclear_alloy_large_plate have no row and no dust and stay unregistered (unit-asserted). Macerator table 271 to 280 rows (282 with the coke oven's two; 44 of 324 remain). Proved in game on the exact bytes: all 9 large plates give-accepted; one aluminum_large_plate at 10,000 FE for 60 ticks reads 6000/32000 FE with exactly 4 aluminum_dust and the plate consumed; SELFTEST=material (large-plate leg first) ends FAIL/EXIT:1; slices 1-20 regressions green including smelting V/AZ/X. Ladder at Horizon 11cd443: 102 unit tests pass (red-first 3 failed), clippy/fmt clean, generators green (furnace matches unchanged at 3 rows), check + fits green, package built twice byte-identical. Respawn note: the predecessor left the implementation complete but died before package/launcher/e2e/notes (Cargo.toml still at 0.2.19 against manifest 0.2.20); the respawn re-read the jar itself, adopted only verified work, bumped Cargo.toml, and reran the full ladder and both game legs on the final tree (two launcher attempts exited 10 on another port's build lock; retry after release green)."""
-
-[[versions]]
-version = "0.2.19"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "07896b69e251349aa37f17f937a8ebcc27afc1c165e0fb7ef90055288f07e0be"
-changelog = """Slice 20 registers the jar's 10 plain curved plate items and carries the 10 curved plate macerator rows (eu 2, one curved plate to 1 dust certain: aluminum/steel 200t, battery_alloy/bronze/copper/gold/tin 100t, stainless_steel/titanium 400t, iridium 800t; every dust output already registered since slice 9). Exclusion recorded: blastproof_alloy_curved_plate has no row and no dust and stays unregistered. Macerator table 261 to 271 rows (273 with the coke oven's two; 53 of 324 remain). Proved in game on the exact bytes: all 10 curved plates give-accepted; one aluminum_curved_plate at 10,000 FE for 60 ticks reads 6000/32000 FE with exactly 1 aluminum_dust and the plate consumed; SELFTEST=material (curved-plate leg first) ends FAIL/EXIT:1; slices 1-19 regressions green including smelting V/AZ/X. Ladder at Horizon 11cd443: 100 unit tests pass (red-first 3 failed), clippy/fmt clean, generators green (furnace matches unchanged at 3 rows), check + fits green, package built twice byte-identical. Respawn note: the predecessor died (provider RegionError) after building the package and ladder; its default e2e leg had failed EXIT:127 because the harness invoked a bare relative tools/e2e.sh from the campaign root where it does not exist. The respawn diagnosed that verbatim from the log tail, fixed only the invocation, and re-ran the two game legs on the predecessor's verified bytes without redoing the ladder."""
-
-[[versions]]
-version = "0.2.18"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "8bd16a9df91ee96c81092c12d6a59cd851fd688376aac233a33121279dd8f617"
-changelog = """Slice 19 registers the jar's 32 MI nugget items and carries the 34 nugget macerator rows (eu 2, one c:nuggets nugget to 1 tiny dust certain: 200t aluminum/chromium/invar/iron/lead/nickel/platinum/steel/uranium; 100t annealed_copper/antimony/battery_alloy/bronze/copper/cupronickel/electrum/gold/silicon/silver/tin/uranium_238; 400t beryllium/kanthal/stainless_steel/superconductor/titanium; 800t he_mox/he_uranium/iridium/le_mox/le_uranium/plutonium/tungsten/uranium_235). Iron/gold verdict measured: the jar has no MI iron_nugget/gold_nugget and no c:nuggets/iron or gold tag, so those rows consume vanilla minecraft:iron_nugget/gold_nugget and are not registered (unit-asserted absent); copper follows the jar tag to MI copper_nugget alone. The 12 new tiny dusts register with their first consuming row (23 to 35 of 54; no row outputs an unregistered item). Macerator table 227 to 261 rows (243 jar files selected; 263 with the coke oven's two; 63 remain of 324). Proved in game on the exact bytes: all 32 nuggets and 12 tiny dusts give-accepted; one aluminum_nugget at 10,000 FE for 60 ticks reads 6000/32000 FE with exactly 1 aluminum_tiny_dust and the nugget consumed; SELFTEST=material inverts the AJ leg first and ends FAIL/EXIT:1; slices 1-18 regressions green including smelting V/AZ/X. Ladder at Horizon 11cd443: 98 unit tests pass (red-first 3 failed), clippy/fmt clean, generators green (furnace matches unchanged at 3 rows), check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.17"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "c28d0c7ead25ab970939d8bf52dd4f45774e6e3b1a2971cc13595e1044008f7e"
-changelog = """Slice 18 registers the jar's 10 plain <mat>_ring items and carries the 10 ring macerator rows (eu 2, one ring -> 4 tiny dust certain; aluminum/invar/iron/steel 200t, bronze/copper/gold/tin 100t, stainless_steel/titanium 400t) — macerator table 217 -> 227 rows (97 remain of 324 against the 209-jar-file selection; 229 with the coke oven's two). All 10 tiny-dust outputs were already registered from slice 14, so no new tiny dust and no row outputs an unregistered item (23 of 54 tiny dusts registered); the 10 ring ids are all the jar's ring-like items, nothing to exclude. Proved in game on the exact bytes: all 10 rings give-accepted; aluminum_ring at 10,000 FE, 60 ticks -> readout 6000/32000 FE, exactly 4 aluminum_tiny_dust, ring consumed; SELFTEST=material inverts the aluminum assertion to FAIL/EXIT:1; slices 1-17 regressions green in the same run (incl. smelting V/AZ/X). Ladder at Horizon 11cd443: 96 unit tests pass (red-first 3 failed; one wrong-cwd attempt overwritten by the proper port-dir red), clippy/fmt clean, generators green, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.16"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "cf75276ae38138d36383b5e599ba55cdc6b9181dd00e5e280bda7ece008ffd37"
-changelog = """Slice 17 registers the jar's 10 plain <mat>_wire items (me/fine wires excluded and unit-asserted absent) plus 7 further <mat>_tiny_dust outputs, and carries the 10 wire macerator rows (eu 2, one wire -> 4 tiny dust certain; aluminum/platinum 200t, annealed_copper/copper/cupronickel/electrum/silver/tin 100t, kanthal/superconductor 400t) — macerator table 207 -> 217 rows (107 remain of 324), 23 of the jar's 54 tiny dusts now registered, no row outputs an unregistered item. Proved in game on the exact bytes: all 10 wires + 7 new tiny dusts give-accepted; aluminum_wire at 10,000 FE, 60 ticks -> readout 6000/32000 FE, exactly 4 aluminum_tiny_dust, wire consumed; SELFTEST=material inverts to FAIL/EXIT:1; slices 1-16 regressions green in the same run (incl. smelting legs V/AZ/X with vanilla rows=0 in the shipped table). Ladder at Horizon 11cd443: 94 unit tests pass (red-first), clippy/fmt clean, generators green, check + fits green, package built twice byte-identical. (Respawn note: prior agent's red + early logs predated a failing fmt-check; the respawn ran cargo fmt, then re-ran fmt-check/test/clippy on the final tree and finished build/launcher/e2e — no verified work redone blindly.)"""
-
-[[versions]]
-version = "0.2.15"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "308a060dd92b044cfbbb215bed1a7a5053a3538247a5d79edd6a9d40e497995f"
-changelog = """Slice 16 removes the vanilla smelting table from the archive (CodeRabbit major on PR #1929: the 67 smelting-conversion rows were copied Minecraft recipe data, which MOD-POLICY counts as Mojang data). Verified first: the pre-fix table was 70 rows = 67 vanilla-converted + 3 jar MI dust rows. The vanilla-conversion block is stripped from tools/carry_furnace_recipes.py (generator --check now matches exactly the 3 jar dust_to_ingot rows, iron/copper/gold), and vanilla smelting recipes are read at runtime from the player's loaded game data via recipes_of_type("minecraft:smelting") and merged into the furnace lookup (session-cached; datapack /reload changes pick up on restart — recorded deviation; tag-ingredient rows still don't convert, unchanged). Source and shipped package grep clean: 0 vanilla-conversion rows, 0 `minecraft:smelting` table rows, 3 jar-material rows remain. Proved in game on the exact bytes: the bronze furnace smelts cobblestone->stone and raw iron->iron ingot from runtime-loaded rows at exactly 400 mB each, MI iron dust->ingot still works from its carried row at 400 mB; SELFTEST=material inverts to FAIL/EXIT:1; slices 1-15 regressions (incl. rod/bolt legs AF/AG) green same run. Ladder at Horizon 11cd443: 92 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. (Respawn note: the first agent died on a provider error after unit-green; artifacts were inspected and only stale/missing legs re-run — no verified work redone.)"""
-
-[[versions]]
-version = "0.2.14"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "4fd7444b26b0d63a5404f73006910874423e9b9d54c04d6c6f5ef56f206cdb7a"
-changelog = """Slice 15 registers the jar's 16 plain <mat>_rod items (fuel/control rods excluded and unit-asserted absent from every carried row) plus the 6 remaining pass tiny dusts, and carries the 16 rod macerator rows (eu 2, one rod -> 4 tiny dust certain; 100t bronze/cadmium/copper/gold/tin, 200t aluminum/invar/iron/steel/uranium, 400t stainless_steel/titanium, 800t he/le mox+uranium) — macerator table 191 -> 207 rows (117 remain of 324), 16 of the jar's 54 tiny dusts now registered, no row outputs an unregistered item. Proved in game on the exact bytes: all 16 rods + 6 new tiny dusts give-accepted; aluminum_rod at 10,000 FE, 60 ticks -> readout 6000/32000 FE, exactly 4 aluminum_tiny_dust, rod consumed; SELFTEST=material inverts to FAIL/EXIT:1; slices 1-14 regressions green. Ladder at Horizon 11cd443: 90 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.13"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "f953076183619e15afd2a8be3fc53d39fcd29593aeac7d87a292b4a76918247d"
-changelog = """Slice 14 registers the jar's 10 <mat>_bolt items and the 10 <mat>_tiny_dust items their rows output, and carries the 10 bolt->tiny-dust macerator rows (eu 2, one bolt -> 2 tiny dust certain; aluminum/invar/iron/steel 200t, bronze/copper/gold/tin 100t, stainless_steel/titanium 400t) — macerator table 181 -> 191 rows (133 remain of 324). Measured inventory: exactly 10 bolt items in jar 2.5.12 (no c:bolts tag); the jar has 54 tiny dusts but only the 10 bolt outputs were registered (plus their c:tiny_dusts/<mat> tags), so no row outputs an unregistered item. Proved in game on the exact bytes: all 10 bolts + 10 tiny dusts give-accepted; aluminum_bolt at 10,000 FE, 60 ticks -> readout 6000/32000 FE, exactly 2 aluminum_tiny_dust, bolt consumed; SELFTEST=material inverting the aluminum assertion ends FAIL/EXIT:1; slices 1-13 regressions green. Ladder at Horizon 11cd443: 88 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.12"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "c65223bda19e40947c476e2254bb49d78861bca2ca418659d0d2349ec39e6c10"
-changelog = """Slice 13 registers the jar's 10 <mat>_gear items (aluminum, bronze, copper, gold, invar, iron, stainless_steel, steel, tin, titanium — exactly 10 in jar 2.5.12, 20 gear files total) and carries the 10 materials/<mat>/macerator/gear.json rows (eu 2, one c:gears/<mat> -> 2 <mat>_dust certain; aluminum/invar/iron/steel 200t, bronze/copper/gold/tin 100t, stainless_steel/titanium 400t) — macerator table 171 -> 181 rows (143 remain by the 324 denominator). Proved in game on the exact bytes: all 10 gears give-accepted; aluminum_gear at 10,000 FE, 60 ticks -> readout 6000/32000 FE, exactly 2 aluminum_dust, gear consumed; SELFTEST=material inverting the aluminum assertion ends FAIL/EXIT:1; slices 1-12 regressions green. Ladder at Horizon 11cd443: 86 unit tests pass (red-first; the previous agent's wrong-directory red log was replaced with a proper in-port run), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.11"
-published = "2026-12-11"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "34737d6a3f960a21504bcc0f16e59cf4ebe8e1a6e5de71a91f505d147ed06ae6"
-changelog = """Slice 12 registers the jar's plain <mat>_plate items and carries the plate->dust macerator rows (eu 2, one c:plates/<mat> -> 1 <mat>_dust certain; durations 100t for 12 materials, 200t for aluminum/chromium/invar/iron/lead/nickel/platinum/steel, 400t for beryllium/kanthal/stainless_steel/superconductor/titanium, 800t for diamond/emerald/iridium/tungsten). Measured inventory: 31 plate items in the jar (curved/large/doped variants have no macerator row), 29 with rows; blastproof_alloy_plate and nuclear_alloy_plate have no dust item and no row — not registered (unit-asserted absent). carbon_dust registered with its plate (jar item not yet in the port). Macerator table 142 -> 171 rows (153 remain by the 324 denominator). Proved in game on the exact bytes: all 29 plates + carbon_dust give-accepted; aluminum_plate at 10,000 FE, 60 ticks -> readout 6000/32000 FE, exactly 1 aluminum_dust, plate consumed; SELFTEST=material inverting the aluminum assertion ends FAIL/EXIT:1; slices 1-11 regressions green. Ladder at Horizon 11cd443: 84 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.10"
-published = "2026-12-10"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "2efe9e4f748ed610234d928acc4e2db37cae0302d6b4dab2c3e7da347795055b"
-changelog = """Slice 11 registers the jar's 25 <mat>_double_ingot items (model/texture/lang each) and carries the 25 materials/<mat>/macerator/double_ingot.json rows (eu 2, one double ingot -> 2 <mat>_dust certain; durations 100t for 11 materials, 200t for aluminum/chromium/invar/iron/lead/nickel/platinum/steel, 400t for beryllium/kanthal/stainless_steel/superconductor/titanium, 800t tungsten) — macerator table 117 -> 142 rows (182 remain by the 324 denominator; jar holds 300 macerator JSONs). Exclusion recorded: packer_double_ingot_template is the packer's probability-0 catalyst with no macerator row — not registered (unit-asserted). Proved in game on the exact bytes: all 25 double ingots give-accepted; aluminum_double_ingot at 10,000 FE, 60 ticks -> readout 6000/32000 FE, 2 aluminum_dust, input consumed; SELFTEST=material inverting the aluminum assertion ends FAIL/EXIT:1; slices 1-10 regressions green. Ladder at Horizon 11cd443: 82 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.9"
-published = "2026-12-10"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "a1722ae69a1ed505b239616f98c85fabd316a85f8fea9f2ce4349817620e57f8"
-changelog = """Slice 10 registers the ore blocks for the nine ore->raw materials and carries their nine ore->raw macerator rows (eu 2, 3 raw out; durations antimony/tin 100, lead/nickel/uranium/platinum 200, titanium 400, iridium/tungsten 800). Correction to the brief recorded: iridium is stone-only in jar 2.5.12 (no deepslate variant), so fifteen blocks total (antimony/lead/nickel/tin/tungsten/uranium stone+deepslate; iridium/platinum/titanium stone only) plus raw_platinum/raw_titanium items; platinum/titanium have no raw->dust row in the jar — none invented (unit tests assert both absences). Macerator table 102 -> 117 rows (207 remain by the 324 denominator). Proved in game on the exact bytes: all fifteen ore blocks place and read back by id; tin_ore at 10,000 FE reads 8000/32000 FE after 40 ticks with exactly 3 raw_tin and the ore consumed; SELFTEST=material inverts to FAIL/EXIT:1; slices 1-9 regressions green. Ladder at Horizon 11cd443: 80 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Honest limits: loot drops carried but no ore block is broken in the leg (not claimed in game); no ore world generation yet."""
-
-[[versions]]
-version = "0.2.8"
-published = "2026-12-10"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "3c02c1859c5c44a08236ab58e4e60aa9f8e0547d20a45a65caa85e97f8ea1b5a"
-changelog = """Slice 9 registers the MI material ingots and their macerator rows: jar inventory found ingot.json rows for 35 materials (eu 2, 100-800t, 1 dust certain); iron/copper/gold tags hold vanilla ingots (no MI ingot items — corrections recorded: tin's ingot row is 1 certain only, 1+50% is its raw row), the other 32 ingots are MI items (tin, lead, nickel, silver, aluminum, steel, bronze, electrum, chromium, titanium, tungsten, uranium family, platinum, iridium, and siblings) — 71 items total via extended gen_materials.py (32 ingots, 31 new dusts, 8 raws, jar textures) plus 72 per-material tag files, and 40 new macerator rows (ingot->dust and raw->dust at jar eu/durations; lead also rolls raw_silver at 50%), taking the table 62 -> 102 (222 remain by the 324 denominator). Proved in game on the exact bytes: all 32 ingots give-accepted; tin_ingot at 10,000 FE reads 8000/32000 FE after 40 ticks with >=1 tin_dust and the ingot consumed; raw tin yields count 2; SELFTEST=material inverts to FAIL/EXIT:1; slices 1-8 regressions green. Ladder at Horizon 11cd443: 78 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Note: silver_ingot now exists under c:ingots/silver — the surface ironfurnaces recorded absent; its own re-gate is a separate slice."""
-
-[[versions]]
-version = "0.2.7"
-published = "2026-12-10"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "c6c61cbde472a7cbcd5cfa313a3fee0bfc9962469c4c08b6289756490d451118"
-changelog = """Slice 8 registers the nine MI ore blocks (bauxite, deepslate bauxite, lignite coal, deepslate lignite coal, monazite, deepslate monazite, salt, deepslate salt, quartz) with block/item tags under c:ores/<mat> + aggregated c:ores, models/textures/lang/loot tables (silk-touch -> block, else fortune ore_drops), creative-tab entries, and the lignite_coal gem item the lignite loot drops (a jar item, not an invention). Nine ore -> crushed macerator rows added (eu 2x100 to 3 crushed dust; quartz 4), taking the table to 62 rows. Proved in game on the exact bytes: bauxite_ore -> 3 bauxite_crushed_dust for exactly 2000 FE (readout 8000/32000 FE after), all nine blocks placed by setblock and read back by id; slices 1-7 regressions green in the same run. Chromium/manganese ore rows stay blocked(centrifuge/chemical-reactor) — the jar registers no ore tag or row for them (unit-asserted). Honest limits recorded: eight ore rows are unit-pinned (bauxite carries the in-game proof for the generated shape), loot drops not claimed in game, no ore world generation yet. Ladder at Horizon 11cd443: unit/clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.6"
-published = "2026-12-10"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "1f8b0d90adfaedd99f4823784beaf8abda3798bbdefbfbd21648ac007cc06d27"
-changelog = """Slice 7 registers the other six dust pairs (bauxite, chromium, lignite coal, manganese, monazite, salt — 12 items plus sulfur_dust, the lignite row's 50% by-product) with the correction recorded: the jar has no macerator crushed->dust row for chromium or manganese (their crushed dusts are centrifuge/chemical-reactor inputs), so macerator rows were added only where the jar registers them — bauxite/monazite/salt (eu 2x50, 1 certain + 1@50%) and lignite coal (eu 2x100, + sulfur@50%) — taking the table 49 -> 53 rows (271 remain vs the 324 denominator; jar holds 300 macerator JSONs). Ore->crushed rows excluded: their c:ores/<mat> tags name only unregistered MI ore blocks. Proved in game on the exact bytes: all six new crushed dusts + sulfur give-accepted, bauxite_crushed_dust -> bauxite_dust count 1 for exactly 1000 FE in the electric macerator; SELFTEST=material inverting the bauxite assertion ends FAIL/EXIT:1; slices 1-6 regressions green. Ladder at Horizon 11cd443: 73 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.5"
-published = "2026-12-10"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "ef75ac91a2626c18e7c37edae2806bec673a7940cc8138715237d662809228df"
-changelog = """Slice 6 registers the material chain the jar actually defines — correction recorded: there is no crushed-iron item and no MI iron_ingot in the jar (iron/copper/gold dusts smelt to the vanilla ingots), so none was invented. Six crushed-dust items registered (coal/diamond/emerald/lapis/quartz/redstone), macerator table 33 -> 49 rows (10 ore->crushed variants + 6 crushed->dust at jar EU/durations), bronze furnace 67 -> 70 rows (+ iron/copper/gold dust->ingot). Proved in game on the exact bytes: raw iron -> iron dust for exactly 2000 FE in the electric macerator, crushed coal dust -> coal dust for exactly 1000 FE, MI iron dust -> 1 minecraft:iron_ingot for exactly 400 mB in the bronze furnace; SELFTEST=material inverts to FAIL/EXIT:1; steam-pair and slices 1-4 regressions green. Ladder at Horizon 11cd443: 71 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Remaining vs the jar's table stated honestly in notes (275 rows gated on unregistered MI materials)."""
-
-[[versions]]
-version = "0.2.4"
-published = "2026-12-10"
-game = "26.3"
-file = "modern_industrialization.hmod"
-sha256 = "d9d84f45c80881e61e2244e70ad2721776cf2d7dbe7a2694bba8c5bbc39f6e50"
-changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and add the steam pair: bronze_macerator and bronze_furnace on one tick shape with a locked 2-bucket (2,000 mB) steam slot, bronze tier base=max=2 EU/t, and SteamHelper rate 1 mB = 1 EU (jar tag 2.5.12 numbers). The furnace runs generated smelting conversions (67 carried rows) at cooking-time duration. Proved in game on the exact bytes: steam-less macerator inert, over-fill clamps at 2,000 mB, stone -> cobblestone at 20 FE/t for exactly 200 mB, furnace cobblestone -> stone and raw iron -> iron ingot for exactly 400 mB each, fed-empty furnace burns nothing; SELFTEST=steam inverts to FAIL/EXIT:1. Ladder: 68 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded deviations: steam stored as an insert-only 20,000 FE buffer readout in mB (fluid-tank gap), gunpowder catalyst not ported."""
+changelog = """
+Modern Industrialization 0.2.26 electric mixer (slice 27): new machine carrying all 13 mixer-type dye rows including fluid row — no blocked(fluid gap) rows. Gate verdict fluid expressible measured first: tank contents live in saved fluids list ({Fluid, Amount}) tick reads and pin fluid capability writes (native_fluids.rs); tick consumes input tanks at run start. Per-part: energy buffer reused, fluid tank declared 4x16000 mB, recipe resolution via generalised multi-input SlotsView + Fluids view, info readout gained water segment. Upstream numbers tag 2.5.12: LV 3200 EU buffer, 4 in / 2 out items, 2/2 fluids at 16 buckets. Proved in game on exact bytes: AU cyan x2 at readout 8000 FE inputs consumed; AV black_dye x1 with water 50->0 mB and coal consumed; AW magenta x3 all inputs consumed; slices 1-26 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 at AU first. Headless parsed claims. Ladder at pin 11cd443: 117 unit tests pass (was 112; red-first exit 101, 7 compile errors; magenta bench ambiguity + AW insert-order race root-caused to upstream first-match semantics, recorded), clippy/fmt clean, generators --check green (carry_recipes 308 macerator + mixer 13), package built twice byte-identical, check and fits green, verify-package 1/1, launcher 0.2.26. BUILD_LOCAL=1 every step.
+"""
 
 [[versions]]
 version = "0.2.3"
@@ -238,7 +68,9 @@ published = "2026-11-21"
 game = "26.3"
 file = "modern_industrialization.hmod"
 sha256 = "f665aa0bf7cb298fea4a2a730aaee4ae97837815a68ee2764a0d5264fa2c8691"
-changelog = """Slice 4, the energy hatches: ten blocks, five tiers each way, an input and an output, so a multiblock can finally be fed electricity through its shell instead of only through its controller. The tiers are the jar's own, thirty-two EU up to a hundred and twenty-eight million, and their buffers follow; the superconductor tier's real buffer exceeds what this pin can hold, so it is declared at the largest value a thirty-two-bit buffer can express and the difference is stated rather than hidden. Proven in game in the way that matters for a hatch: five thousand FE put into the hatch appears in the controller's buffer and leaves the hatch, a run of exactly twelve thousand makes one coke with both ending at zero, and a run of eleven thousand nine hundred and eighty stalls at nine hundred and ninety-eight of a thousand with the same recipe and no product, which is the differential that shows the energy came from the hatch rather than from nowhere. Each tier clamps at its own capacity when filled twice over, and an output hatch drains the controller back out. The shell accepts the hatch in place of a brick and refuses it in the middle ring. The item and fluid hatches from the last slice still pass, and the coke oven's own recipe list is unchanged as a regression."""
+changelog = """
+Slice 4, the energy hatches: ten blocks, five tiers each way, an input and an output, so a multiblock can finally be fed electricity through its shell instead of only through its controller. The tiers are the jar's own, thirty-two EU up to a hundred and twenty-eight million, and their buffers follow; the superconductor tier's real buffer exceeds what this pin can hold, so it is declared at the largest value a thirty-two-bit buffer can express and the difference is stated rather than hidden. Proven in game in the way that matters for a hatch: five thousand FE put into the hatch appears in the controller's buffer and leaves the hatch, a run of exactly twelve thousand makes one coke with both ending at zero, and a run of eleven thousand nine hundred and eighty stalls at nine hundred and ninety-eight of a thousand with the same recipe and no product, which is the differential that shows the energy came from the hatch rather than from nowhere. Each tier clamps at its own capacity when filled twice over, and an output hatch drains the controller back out. The shell accepts the hatch in place of a brick and refuses it in the middle ring. The item and fluid hatches from the last slice still pass, and the coke oven's own recipe list is unchanged as a regression.
+"""
 
 [[versions]]
 version = "0.2.0"
@@ -246,4 +78,6 @@ published = "2026-11-10"
 game = "26.3"
 file = "modern_industrialization.hmod"
 sha256 = "e495ddae3a5d63d81555b209a85dd5e9617267566fa3015f35397da6922f8a14"
-changelog = """First release"""
+changelog = """
+First release
+"""
