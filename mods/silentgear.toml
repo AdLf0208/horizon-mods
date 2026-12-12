@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "ed82e49c1c599d2d3947c20c2735c24090e6b1510f75184a6782f7732302484f"
+changelog = """SilentGear 0.2.11 boots armour piece (Gap 2 fourth piece): derivation from jar stated before playing — spelling verified brief name correct: part item silentgear:boot_plates (singular, silentgear_parts/boot_plates.json, blueprint + 4 main materials counted in recipe, pattern # # / # #); lining optional upstream, with-lining recipe followed (recorded deviation as prior pieces). Fold GearTypes.BOOTS multiplier 13 (GearTypes.java:260-265): iron 195 armor/boots 2 toughness 0; diamond 429 armor/boots 3 toughness 8 (jar toughness folded, vanilla is 2); per-material armor/boots iron 2, diamond 3, wood/stone/gold/leather 1, flint 0.5. Template minecraft:iron_boots slot feet id minecraft:armor.boots; patch max_damage + feet attribute rows, no tool patch, speed_factor 1.0. Kept blocked rows re-verified: SgAttributes.MAGIC_ARMOR custom attribute registration and pinned equip_use double-apply (count 2 after equip, asserted as documented pin shape; worn readback asserted, hand conservation not claimed). Proved in game on exact bytes (launcher-built 0.2.11, headless parsed): BF refusals verbatim (not a boot_plates x2 + mirror), BG carry a lining first, BH0 vanilla iron_boots differential (195, no gear comp/patch), BH iron durability 195/195 armor 2 toughness 0 held rows amount 2.0/0.0 slot feet, BI equip worn armor[3] slot 503 count 2, BJ diamond 429/3/8 rows 3.0/8.0 + vanilla differential + equip worn slot 503 count 3; all nine prior gear legs green same run; default run 2 PASS EXIT:0 (run 1 preserved shovel-gate flake EXIT:1, assertion never weakened); SELFTEST=1 FAIL at BH EXIT:1. No screenshot taken. Ladder at pin 11cd443: 61 unit tests pass (was 57; red-first exit 101, 2 missing errors BOOTS/assemble_boots), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. Material-table slip caught pre-ladder (wood duplicated, flint/leather dropped by first-match replace — fixed per-material vs jar, all prior folds green). BUILD_LOCAL=1 only in-port compile leases; launcher legs unset."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-12"
 game = "26.3"
