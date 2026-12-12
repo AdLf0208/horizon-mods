@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsstorage.hmod"
+sha256 = "9c1201d078efe593fe4fc0b79a5a7518a3e7d664ed184f6418182e7be9d38492"
+changelog = """RFToolsStorage 0.2.21 tablet hotbar cycle (slice 21): verify-first verdicts — link read/write live single-cell (slice 20), list/current missing and implemented here, cycle surface missing and implemented (/rftoolsstorage cycle, cycle prev), active resolution and slice 16/19/20 authorisation unchanged. Upstream IItemCycler.cycle citations: StorageScannerTabletItem extends TabletItem (RFToolsStorage 1.21_neo fc1b18a7:7); 6 ITabletSupport containing slots (TabletContainer.java:20), scanner containing item carries GlobalPos (StorageControlModuleItem.java:46,100-126); TabletData(stacks,current) (TabletData.java:14); cycle steps plus/minus 1 mod NUM_SLOTS, skips non-support, tries N+1, Switched item (TabletItem.java:83-100); dispatch CommandHandler.java:16,30-37. Schema decision recorded before coding: scanner kept as active mirror (0.2.20 compat), add scanners flat list + scanner_current; pre-list tablet seeds as one-cell list and migrates on first write; stale active entry still refuses, cycling off it allowed. Proved in game on the exact bytes: refusals parsed (no linked scanner to cycle; hold a tablet to cycle it); links 13 102 6 then 27 102 -7; cycle wrap to first (1/2) title minecraft:stone 64 (4900/50000 FE), rows minecraft:stone x64, other scanner buffer unchanged 6000; cycle to second (2/2) dirt 32 (5900/50000 FE), rows minecraft:dirt x32, first unchanged 4900; wrap to first (1/2) charges to 4800; cycle prev wraps back (2/2) to 5800 — upstream wraps, measured and matched. Default PASS EXIT:0; control FAIL EXIT:1 (unknown item); SELFTEST=tabletcycle FAIL EXIT:1. Two harness-only rig failures fixed in e2e.sh (clear stale cell; second scanner moved onto platform east side), no product change between. Ladder at pin 11cd443: 87 unit tests pass (red-first 81 passed 7 failed exit 101), clippy/fmt clean, tree check 599 items, package built twice byte-identical, fits pin green and other pin refused, verify-package 1/1, recipe-types ok. Scoped BUILD_LOCAL=1 local for package/check/fits/launcher/e2e; unit/clippy forwarded remote."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-12"
 game = "26.3"
