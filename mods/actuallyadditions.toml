@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-12"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "c637ba9dcfc8c6dfd97333b4fc92cded781fc746b3617c206856fde475279e62"
+changelog = """Actually Additions 0.2.31 Vertical Digger: gate first at pin 11cd443 all core parts open (BE tick, neighbor signal, destroy_block collect, block_drops, destroy_speed, block_in_tag, height min_y/height, FE buffer, slots). Key derivation: upstream walk is not one column — one cell every 5th tick over a (2*range+1)^2 shaft, top layer raster x-to-z then down, 650 FE/block (1950 ore-only), stall on unpayable/no-room, default range 2 doubled per consecutive Phantom Booster above (max 3, to 16). No pulse mode exists upstream (no isRedstoneToggle override) — a neighbour signal only freezes the walk; recorded absent-by-design. GUI blocked(no-single-player-mod-screen); harness ores command stands in for the toggle, reset button not ported. TDD red forwarded (173 passed, 6 failed todo); green ladder 181 passed, clippy/fmt clean, recipe-keys 10 recipes 44 craftable 0 blocked. Proved in game on exact bytes (launcher native-11cd443): default PASS EXIT:0 — uncharged stall at check -2,99,-2; charged to exactly 15600 FE mines top layer past bedrock centre (cobblestone x23 slot0, coal x1 slot1, taken x23, comparator 1, buffer 0, stalled -2,98,-2, layer below and plus/minus2 boundary cells standing); powered rig frozen at 650 FE, mines exactly one cell unpowered; ore-only steps over stone, breaks coal ore for exactly 1950 FE. SELFTEST=vertical-digger FAIL EXIT:1. All earlier legs ranged collector to ferment plus unmodded control green same run. No screenshot (headless, none claimed). Package built twice byte-identical, check/fits/verify green, content carry rerun byte-identical 374 files. Compiles forwarded; content/fmt-fix/package/fits/launcher/e2e scoped local BUILD_LOCAL=1. Deviations recorded: upstream no-tool drop defect fixed (netherite pickaxe passed, coal proved); ore-only admits c:ores+minecraft:ores (26.3 merged c:ores carries only mod ores, measured); cursor saved in BE compound (upstream sync-only); cadence level game-time phase; liquids left standing; Phantom Booster rule-only (block unshipped); own craft not carried (empowered_void_crystal/drills unshipped); no break carry (upstream loot copies nothing)."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-12"
 game = "26.3"
