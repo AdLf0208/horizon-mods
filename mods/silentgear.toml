@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "1e2542e6988f0aad7181d44f5ec86d565c372d304c98671ead7cd6ec9e2f8045"
+changelog = """SilentGear 0.2.10 leggings armour piece (Gap 2 third piece): jar part item is silentgear:legging_plates (singular — brief leggings_plates corrected from jar evidence silentgear_parts/legging_plates.json, compound recipe blueprint + 7 materials, both gear recipes); lining optional upstream, port follows leggings_with_lining (recorded deviation); fold GearTypes.LEGGINGS multiplier 15 (GearTypes.java:254-258) giving iron 225/5/0, diamond 495/6/8 (toughness 8 folded from jar, vanilla is 2); template minecraft:iron_leggings, patch slot legs id minecraft:armor.leggings. Kept blocked rows stand: SgAttributes.MAGIC_ARMOR custom attribute registration (no attribute-registration surface used by this port) and pinned equip_use double-apply (count 2 after equipping, asserted as documented pin shape; worn readback asserted, hand conservation not claimed). Proved in game on the exact bytes (launcher-built 0.2.10, headless parsed): BA refusals verbatim vs legging_plates, BB lining refusal, BC0 vanilla differential (225, no patch), BC iron held rows amount 5.0/0.0 slot legs max_damage 225, BD worn armor[2] slot 502 count 2, BE diamond 495/6/8 worn readback; all eight prior gear legs green same run; default PASS EXIT:0; SELFTEST=1 FAIL at BC EXIT:1 (armor amount inverted; run 1 stale-AX failure preserved/removed). Ladder at pin 11cd443: 57 unit tests pass (was 53; red-first exit 101, 2 missing-feature errors), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. First ladder run caught agent's own material-table slip (iron armor_chestplate line replaced not extended, caught by existing chestplate test 56/1), fixed and re-run green. BUILD_LOCAL=1 only in-port compile leases; launcher legs unset."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-12"
 game = "26.3"
