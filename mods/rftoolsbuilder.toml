@@ -43,6 +43,14 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-12"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "a870de8bfb7b41592c252da96476aa4984aef80ad062273d5f9a9c7f1ce7e213"
+changelog = """RFToolsBuilder 0.2.17 GUI container half (gap 7, slice 17): gate verdicts with jar inventory re-derived via javap and pin surface via surface.json/api-source. Mod-openable menu PASS (PlayerRef::open_menu/open_mod_menu stamped; route proven in game by rftoolsstorage/bibliocraft). Screen/widget draw PASS for container, FAIL for widget kinds (screen/screen_draw/DrawContext::widget_* stamped, but Widget = Button/TextField only, no Toggle/Choice/List/Slider kinds; container buttons go through screen_click to menu_button by padlock/keypad precedents). Click-slot events PASS (menu_clicked, menu_button, screen_click stamped). Offscreen ctl readback PASS (screen/ui/click-slot/click-at proven offscreen in sibling ports). GuiShapeCard/GuiChamberDetails blocked(no item-scoped screen hook at 11cd443) — screen hook is block-keyed, no textfield/choice/preview binding to a held stack. Mover/shield/scanner GUIs blocked(no WidgetList kind at 11cd443). BuilderData mode/flag widgets not drawn (modes this package does not carry, no invented controls). Measured gate finding: without data/rftoolsbuilder/horizon/menu/builder.json the menu type does not exist and open_menu returns false (probe-verified); with it the menu opens. Implemented: /rftoolsbuilder gui <pos> opens the Builder menu with card+filter slots, energy bar (data slot), Restart button (pure gui_restart rule, TDD red first 32 compile errors to 114 tests green). Also fixed a defect the new leg exposed: sync_card never persisted outside slot changes, so a menu take-out was undone next tick. Proved in game on the exact bytes (parsed): screen container, title Builder, slot 300 = card, 301 empty; restart press gives 1 placed, 26 skipped, scan complete with broken centre cell replaced; click-slot out gives no shape card, back in restores the Box readout; screenshot read by eye (986000 FE bar, card icon, Restart) agreeing with parsed reply. SELFTEST=gui FAIL EXIT:1 (showed 2 container slots, expected 3); control EXIT:1; full suite PASS EXIT:0 with protected/quarry/replace/hilight legs green. Ladder at pin 11cd443: 114 unit tests pass, clippy/fmt clean, SDK check 717 items, package built twice byte-identical, fits made-for, verify-package 1/1. BUILD_LOCAL=1 only for rustfmt apply, package steps, launcher bundle-game build and e2e legs (local bundle export; forwarding dropped GAME, measured); compiles/tests forwarded via build-slot."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-12"
 game = "26.3"
