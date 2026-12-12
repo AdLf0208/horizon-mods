@@ -22,7 +22,9 @@ published = "2026-12-10"
 game = "26.3"
 file = "the_lost_cities.hmod"
 sha256 = "d11d0e53334997ebd276bd092bd1cd33bab26f08931635cb21f7d6379d6de775"
-changelog = """Slice 27 decodes street_t as the 25th city part at y=34 (256 cells re-derived from the jar part, sha 4e9e85c2...; S=160, b=96, byte-simulated window 176 = 160 + 8 x-rim + 8 z-rim, corner b). Both chars were already in the carried street palette; only part bytes were added at STREETT_BASE_Y=34, shared palette untouched. Proved in game on the exact bytes: fill-replace of smooth_stone_slab over the band reports exactly 176 blocks with a Test passed read-back at (4,34,0), vanilla control 0, STREETT_SELFTEST inverting to FAIL/EXIT:1; all 24 prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 60 unit tests pass (red-first E0425), clippy/fmt/carry clean, check + fits green, verify-package 1/1. Coverage now 25 decoded / 182 remaining of 207 jar parts."""
+changelog = """
+Slice 27 decodes street_t as the 25th city part at y=34 (256 cells re-derived from the jar part, sha 4e9e85c2...; S=160, b=96, byte-simulated window 176 = 160 + 8 x-rim + 8 z-rim, corner b). Both chars were already in the carried street palette; only part bytes were added at STREETT_BASE_Y=34, shared palette untouched. Proved in game on the exact bytes: fill-replace of smooth_stone_slab over the band reports exactly 176 blocks with a Test passed read-back at (4,34,0), vanilla control 0, STREETT_SELFTEST inverting to FAIL/EXIT:1; all 24 prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 60 unit tests pass (red-first E0425), clippy/fmt/carry clean, check + fits green, verify-package 1/1. Coverage now 25 decoded / 182 remaining of 207 jar parts.
+"""
 
 [[versions]]
 version = "0.1.25"
@@ -30,7 +32,9 @@ published = "2026-12-10"
 game = "26.3"
 file = "the_lost_cities.hmod"
 sha256 = "e6d5df68c3d364bf263cca7c9640d907117ad9310eca8970093e4465911b9218"
-changelog = """Slice 26 decodes street_end as the 24th city part at y=33 (256 cells re-derived from the jar part, sha 9c494169...; S=96, b=160, byte-simulated window 104 = 96 + 8 x-rim + 0 z-rim). Both chars were already verbatim in the carried street palette; only the part bytes were added at STREETEND_BASE_Y=33, shared palette untouched. Proved in game on the exact bytes: fill-replace of smooth_stone_slab over the band reports exactly 104 blocks with a Test passed read-back at (0,33,4), vanilla control 0, STREETEND_SELFTEST inverting to FAIL/EXIT:1; all 23 prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 58 unit tests pass (red-first E0425), clippy/fmt/carry clean, check + fits green, verify-package 1/1. Coverage now 24 decoded / 183 remaining of 207 jar parts."""
+changelog = """
+Slice 26 decodes street_end as the 24th city part at y=33 (256 cells re-derived from the jar part, sha 9c494169...; S=96, b=160, byte-simulated window 104 = 96 + 8 x-rim + 0 z-rim). Both chars were already verbatim in the carried street palette; only the part bytes were added at STREETEND_BASE_Y=33, shared palette untouched. Proved in game on the exact bytes: fill-replace of smooth_stone_slab over the band reports exactly 104 blocks with a Test passed read-back at (0,33,4), vanilla control 0, STREETEND_SELFTEST inverting to FAIL/EXIT:1; all 23 prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 58 unit tests pass (red-first E0425), clippy/fmt/carry clean, check + fits green, verify-package 1/1. Coverage now 24 decoded / 183 remaining of 207 jar parts.
+"""
 
 [[versions]]
 version = "0.1.24"
@@ -38,28 +42,6 @@ published = "2026-12-10"
 game = "26.3"
 file = "the_lost_cities.hmod"
 sha256 = "a1f1b835be0d6e0afc305169d82c65bee88c9e3376eea2cc5f2714a4d1cdb4e3"
-changelog = """Slice 25 decodes street_bend as the 23rd city part at y=32 (256 cells re-derived from the jar part, sha a0dd1fb2...; S=128, b=128, byte-simulated window 144 = 128 + 8 x-rim + 8 z-rim). Both chars were already in the carried street palette (S -> smooth_stone_slab[type=double], b -> structure_void); only the part bytes were added, shared palette untouched. Proved in game on the exact bytes: fill-replace of smooth_stone_slab over the band reports exactly 144 blocks with a Test passed read-back at (4,32,0), vanilla control 0, STREETBEND_SELFTEST inverting to FAIL/EXIT:1; all 22 prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 56 unit tests pass (red-first E0425), clippy/fmt/carry clean, check + fits green, verify-package 1/1. Coverage now 23 decoded / 184 remaining of 207 jar parts."""
-
-[[versions]]
-version = "0.1.23"
-published = "2026-12-10"
-game = "26.3"
-file = "the_lost_cities.hmod"
-sha256 = "2964c61215fa299b9713f59ff52d1b7e3744c69aefec88457932558e863f7ed2"
-changelog = """Slice 24 decodes station_open as the 22nd city part at y=30..31 (512 cells re-derived from the jar part, sha 43a16559...; Q=112), with one new verbatim Q -> minecraft:quartz_block entry on a merged station palette (shared rail palette untouched, pinned by test). Proved in game on the exact bytes: fill-replace of quartz_block over the part band reports exactly 119 blocks (112 in-chunk + 7 rim, byte-simulated) with a Test passed read-back at (0,31,1), vanilla control 0, STATIONOPEN_SELFTEST inverting to FAIL/EXIT:1; all 21 prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 54 unit tests pass (red-first E0425), clippy/fmt/carry clean, check + fits green, verify-package 1/1. Coverage now 22 decoded / 185 remaining of 207 jar parts."""
-
-[[versions]]
-version = "0.1.22"
-published = "2026-12-10"
-game = "26.3"
-file = "the_lost_cities.hmod"
-sha256 = "5b69ef27b5b52679864a858e3d8e56575023f3008d57b5d1c734e63028e55e6d"
-changelog = """Slice 23 decodes rails_horizontal_water as the 21st city part at y=24..29 (864 non-space cells re-derived from the jar part, sha f7f9d9c2...; brief census corrected), with the merged glass palette aliased verbatim from slice 21 and the shared rail palette untouched. Proved in game on the exact bytes: fill-replace of minecraft:glass over the part band reports exactly 153 blocks (144 in-chunk + 9 rim, byte-simulated) with a Test passed read-back at (0,27,3), vanilla-noise control 0, and RAILHORZWATER_SELFTEST inverting to FAIL/EXIT:1; all twenty prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 51 unit tests pass (red-first E0425), clippy/fmt clean, carry check green, check + fits green, package built from the final tree. Coverage now 21 decoded / 186 remaining of 207 jar parts."""
-
-[[versions]]
-version = "0.1.21"
-published = "2026-12-10"
-game = "26.3"
-file = "the_lost_cities.hmod"
-sha256 = "bea49ee03f338e4684710cd1e65fcf5432d7fae58af390ecbd0858b9a61c4bd4"
-changelog = """Removes the generated easybreakable block table flagged on #1861 (Rule 4): the archive no longer carries a table generated from Minecraft's built-in registry. Deriving lostcities:easybreakable at data load was built and measured impossible at pin 11cd443 (destroy-speed reads answer None during data_pack_files while block enumeration works), so the tag is omitted and recorded blocked(no-block-metadata-at-data-load); tools/carry.py now bans the path so a re-carry fails. Rule 3: LICENSE line 3 restores upstream's verbatim Copyright (c) 2017 alongside the port notice, and LICENSE-NOTICE.md covers the upstream parts and palettes embedded in src/runtime.rs. Rule 7: launcher tag native-11cd443-3ba97287672c and its same-run native-mods receipt (pins, rust 1.99.1, target client) are recorded in VALIDATION.md at this tag, with the staged digest in RECEIPT.md. Proven in game on the delivered bytes: all twenty parts still author their blocks, #lostcities:notbreakable matches bedrock while #lostcities:easybreakable is refused as unknown for bedrock, dirt and glass, and the inverted EASYBREAKABLE_SELFTEST leg ends EXIT:1. 48 unit tests, clippy and fmt clean, check and fits made-for 11cd443, package gate 1/1."""
+changelog = """
+Slice 25 decodes street_bend as the 23rd city part at y=32 (256 cells re-derived from the jar part, sha a0dd1fb2...; S=128, b=128, byte-simulated window 144 = 128 + 8 x-rim + 8 z-rim). Both chars were already in the carried street palette (S -> smooth_stone_slab[type=double], b -> structure_void); only the part bytes were added, shared palette untouched. Proved in game on the exact bytes: fill-replace of smooth_stone_slab over the band reports exactly 144 blocks with a Test passed read-back at (4,32,0), vanilla control 0, STREETBEND_SELFTEST inverting to FAIL/EXIT:1; all 22 prior parts and both loot tables stay green. Ladder at Horizon 11cd443: 56 unit tests pass (red-first E0425), clippy/fmt/carry clean, check + fits green, verify-package 1/1. Coverage now 23 decoded / 184 remaining of 207 jar parts.
+"""
