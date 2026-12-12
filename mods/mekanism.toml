@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "a77b8938174ee5a288f9c3bfc9223ce5e2963f37f60f1f5a41cc63af5f1279b6"
+changelog = """Mekanism 0.2.27 smelting runtime conversion (PR #1829 item 4 review fix): bundled 163-row vanilla smelting TABLE removed from package; Energized Smelter + smelting factories now read vanilla smelting at runtime via Host::recipes_of_type (MI 0.2.15 precedent widened to tag expansion) — pure LoadedSmelting/SmeltingRow/merged_rows/lookup_in, kind/result/enumerability gates, authored-row precedence, first-loaded-wins, one row per candidate item preserving old 163 coverage; only jar 7 MEKANISM_ROWS ship in-package. Glue loads once per session (empty load not cached, /reload deviation recorded). Generator --check proves no vanilla row ships (package grep 0 acacia_leaves/leaf_litter/table markers). Proved in game on exact bytes: phase S coal ore -> coal x1 (10000 FE, input empty), tin dust -> ingot_tin x1; phase T sweep rows smelted 163 of 163 live-registry vs prepared oracle + jar rows 7 of 7; phase K basic smelting factory iron_ingot x3 over 30000 FE buffer. Default PASS EXIT:0; SELFTEST=smeltingruntime FAIL EXIT:1; full SELFTEST FAIL EXIT:1 (adopted byte-for-byte from e2e-guard logs after agent deaths, provenance recorded). Ladder at pin 11cd443: 196 unit tests pass (red-first exit 101 22 errors), clippy/fmt clean, generators green, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. Finish respawn fresh gates 0/0 both forms (81/81 + 26/26)."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-12"
 game = "26.3"
