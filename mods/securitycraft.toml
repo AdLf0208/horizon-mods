@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-12"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "86e0ed771bad78ad56bd7f187ced2408d7974b25b81cdfd56228cbeafeab3ea8"
+changelog = """SecurityCraft 0.2.48 polished tuff cube pair (slice 48, phase 57): 35th PAIRS entry via existing cube-pair precedent (single PAIRS table, no converted_properties arm, ReinforcedItem only). Mesh gate first PASS no renderer: jar 4 cube files byte-for-byte (blockstate e926e961, block model 343e1acc, item model 07505dce, loot 7566df96); zero builtin/entity; leaf parents reinforced_cube_all -> reinforced_block, texture minecraft:block/polished_tuff; prepared 26.3 minecraft:polished_tuff empty schema 1 state. Cube pairs now 5, total pairs 35, 486 of 521 jar blockstates remaining. Proved in game on exact bytes: default PASS EXIT:0 phases 1-57, parsed ctl block polished tuff cube after reinforcer securitycraft:reinforced_polished_tuff; SELFTEST=polished-tuff-cube FAIL EXIT:1 at phase 57. Phase-56 authz stays green same leg: harness calls reinforcer as owner via gameplay interact with carried reinforcer selected, not via op-gated harness commands — authorization cannot block conversion (stated in harness/notes/report). No screenshot phase 57 (stated). First attempts flaked at phase-26 oak-log (kept, retries unchanged to verdict). Ladder at pin 11cd443: 138 unit tests pass (red-first 136 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local check/fits, launcher, offscreen e2e."""
+
+[[versions]]
 version = "0.2.47"
 published = "2026-12-12"
 game = "26.3"
