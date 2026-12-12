@@ -36,7 +36,9 @@ published = "2026-12-12"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "638db067364ef7b2dbe609837a4993798e408ac9a1386038d8c48432c7c0d6ea"
-changelog = """SecurityCraft 0.2.45 tuff wall pair (slice 46, phase 54): 33rd and last PAIRS entry — reinforced wall walk complete (25/25 jar walls). Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar (75ac9e73) 7 files byte-for-byte with sha256s (blockstate f00df7b5, post eedb3620, side dc4375b6, side_tall 523dff93, inventory/item a41b636c, loot cfbf2a3a); zero builtin/entity; leaves parent to carried template_reinforced_wall chain and reinforced_wall_inventory, texture minecraft:block/tuff; id proved from jar filenames, loot name/random_sequence, shaped + stonecutting recipe results, lang Reinforced Tuff Wall; cube reinforced_tuff verified present distinct id. Prepared 26.3 minecraft:tuff_wall schema east/north/south/up/waterlogged/west, 324 states. Implementation: PAIRS 32->33, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries, e2e phase 54 reusing phase 53 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-54, parsed ctl block tuff wall after reinforcer securitycraft:reinforced_tuff_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=tuff-wall FAIL EXIT:1. No screenshot for phase 54 (stated explicitly; phase-18 disguise assertion green). Ladder at pin 11cd443: 133 unit tests pass (red-first 131 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local check/fits, launcher, offscreen e2e legs."""
+changelog = """
+SecurityCraft 0.2.45 tuff wall pair (slice 46, phase 54): 33rd and last PAIRS entry — reinforced wall walk complete (25/25 jar walls). Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar (75ac9e73) 7 files byte-for-byte with sha256s (blockstate f00df7b5, post eedb3620, side dc4375b6, side_tall 523dff93, inventory/item a41b636c, loot cfbf2a3a); zero builtin/entity; leaves parent to carried template_reinforced_wall chain and reinforced_wall_inventory, texture minecraft:block/tuff; id proved from jar filenames, loot name/random_sequence, shaped + stonecutting recipe results, lang Reinforced Tuff Wall; cube reinforced_tuff verified present distinct id. Prepared 26.3 minecraft:tuff_wall schema east/north/south/up/waterlogged/west, 324 states. Implementation: PAIRS 32->33, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries, e2e phase 54 reusing phase 53 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-54, parsed ctl block tuff wall after reinforcer securitycraft:reinforced_tuff_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=tuff-wall FAIL EXIT:1. No screenshot for phase 54 (stated explicitly; phase-18 disguise assertion green). Ladder at pin 11cd443: 133 unit tests pass (red-first 131 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local check/fits, launcher, offscreen e2e legs.
+"""
 
 [[versions]]
 version = "0.2.44"
@@ -44,7 +46,9 @@ published = "2026-12-12"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "8e1fb7d4c8a6476ce7c2cb577841a18f45068b35974c262c2dbe986616cbb29a"
-changelog = """SecurityCraft 0.2.44 tuff brick wall pair (slice 45, phase 53): 32nd PAIRS entry. Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar 7 files with sha256s (blockstate e28bfb06, post 3e5de1b5, side f0e8be9a, side_tall 9b96e6c3, inventory/item 0e4ca46a, loot ee311cba); zero builtin/entity; leaves parent into carried template_reinforced_wall chain and reinforced_wall_inventory, texture minecraft:block/tuff_bricks; loot name/random_sequence and recipe result cite securitycraft:reinforced_tuff_brick_wall; cube is plural reinforced_tuff_bricks (present), no singular cube. Prepared 26.3 minecraft:tuff_brick_wall schema east/north/south/up/waterlogged/west, 324 states. Implementation: PAIRS 31->32, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries, e2e phase 53 reusing phase 52 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-53, parsed ctl block tuff brick wall after reinforcer securitycraft:reinforced_tuff_brick_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=tuff-brick-wall FAIL EXIT:1. No screenshot for phase 53 (stated explicitly). Ladder at pin 11cd443: 131 unit tests pass (red-first 129 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
+changelog = """
+SecurityCraft 0.2.44 tuff brick wall pair (slice 45, phase 53): 32nd PAIRS entry. Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar 7 files with sha256s (blockstate e28bfb06, post 3e5de1b5, side f0e8be9a, side_tall 9b96e6c3, inventory/item 0e4ca46a, loot ee311cba); zero builtin/entity; leaves parent into carried template_reinforced_wall chain and reinforced_wall_inventory, texture minecraft:block/tuff_bricks; loot name/random_sequence and recipe result cite securitycraft:reinforced_tuff_brick_wall; cube is plural reinforced_tuff_bricks (present), no singular cube. Prepared 26.3 minecraft:tuff_brick_wall schema east/north/south/up/waterlogged/west, 324 states. Implementation: PAIRS 31->32, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries, e2e phase 53 reusing phase 52 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-53, parsed ctl block tuff brick wall after reinforcer securitycraft:reinforced_tuff_brick_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=tuff-brick-wall FAIL EXIT:1. No screenshot for phase 53 (stated explicitly). Ladder at pin 11cd443: 131 unit tests pass (red-first 129 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs.
+"""
 
 [[versions]]
 version = "0.2.43"
@@ -52,268 +56,8 @@ published = "2026-12-12"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "6be6d2396edc34f3bbe65ec9cd4abe666afa9cee59b19e14543d354497083ccb"
-changelog = """SecurityCraft 0.2.43 sandstone wall pair (slice 44, phase 52): 31st PAIRS entry. Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar 7 files byte-for-byte with sha256s (blockstate 6a43cb6d, post 2deff516, side bd368364, side_tall 03ad11e3, inventory/item daef1218, loot 3fd6c4fb); recipes as id proof (f99ffadb, 6ab3a817); zero builtin/entity (0/7); leaves parent to carried template_reinforced_wall chain, texture minecraft:block/sandstone; cube-vs-wall: cube reinforced_sandstone present, no plural reinforced_sandstones; prepared 26.3 minecraft:sandstone_wall schema east/north/south/up/waterlogged/west, 324 states. Walk: 22 carried before, 3 remaining (sandstone, tuff_brick, tuff). Implementation: PAIRS 30->31, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries byte-for-byte from jar, e2e phase 52 reusing phase 51 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-52, parsed ctl block sandstone wall after reinforcer securitycraft:reinforced_sandstone_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=sandstone-wall FAIL EXIT:1 at phase 52. No screenshot claim for phase 52 (parsed ctl block claim stated explicitly). Ladder at pin 11cd443: 129 unit tests pass (red-first 127 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
-
-[[versions]]
-version = "0.2.42"
-published = "2026-12-12"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "88878c6a9aa00d617c2ed896c1b01139bd0971cc3f93d64fe007f2c12198ac40"
-changelog = """SecurityCraft 0.2.42 red sandstone wall pair (slice 43, phase 51): 30th PAIRS entry. Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar wall id securitycraft:reinforced_red_sandstone_wall byte-exact (blockstate b196f5f1, post 3604a907, side 276606e8, side_tall 26e5099a, inventory/item 2dc3170a, loot 07f3c4fe; 7 files sha256s); loot name/random_sequence + shaped recipe result reinforced_red_sandstone to reinforced_red_sandstone_wall byte-exact; cube-vs-wall: cube is reinforced_red_sandstone (no plural); zero builtin/entity (0/7); leaf parents resolve to carried template_reinforced_wall chain, texture minecraft:block/red_sandstone; prepared 26.3 model-states minecraft:red_sandstone_wall east/north/south/up/waterlogged/west, 324 states. 21 walls carried before, 4 remaining. Implementation: PAIRS 29->30, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries byte-for-byte from jar + horizon defs, harness phase 51 reusing phase 50 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-51, parsed ctl block red sandstone wall after reinforcer securitycraft:reinforced_red_sandstone_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=red-sandstone-wall FAIL EXIT:1 at phase 51. No screenshot claim for phase 51 (parsed ctl block claim stated explicitly). Ladder at pin 11cd443: 127 unit tests pass (red-first 125 passed 2 failed exit 101), clippy/fmt clean (one fmt diff fixed in lint), package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built (after two native-build-lock retries recorded). BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
-
-[[versions]]
-version = "0.2.41"
-published = "2026-12-12"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "d972e569bc7bcdfe19627eb3a10ff7b69e37eb6d01d39ec0ec28a692627936e8"
-changelog = """SecurityCraft 0.2.41 red nether brick wall pair (slice 42, phase 50): 29th PAIRS entry. Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar wall id securitycraft:reinforced_red_nether_brick_wall byte-exact in blockstate/model/loot filenames, loot name+random_sequence, recipe result, lang Reinforced Red Nether Brick Wall; distinct from plural cube reinforced_red_nether_bricks (no singular cube exists — correction to pattern assumption recorded). 7 files inventoried with sha256s; zero builtin/entity (0/7); leaves parent to carried template_reinforced_wall chain, texture minecraft:block/red_nether_bricks, no new template/texture; prepared 26.3 model-states minecraft:red_nether_brick_wall east/north/south/up/waterlogged/west, 324 states. Implementation: PAIRS 28->29, WALL_PROPERTIES arm (21st wall set), const, ReinforcedItem + Wall bindings, 9 content entries, harness phase 50 reusing phase 49 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-50, parsed ctl block red nether brick wall after reinforcer securitycraft:reinforced_red_nether_brick_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=red-nether-brick-wall FAIL EXIT:1 at phase 50. No screenshot claim for phase 50 (parsed state claim stated explicitly). Ladder at pin 11cd443: 125 unit tests pass (was 123; red-first 123 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
-
-[[versions]]
-version = "0.2.40"
-published = "2026-12-12"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "1652896fa6024565d0dbea52b8fa06b67620473d644db64bcae91b4257fdabee"
-changelog = """SecurityCraft 0.2.40 prismarine wall pair (slice 41, phase 49): 28th PAIRS entry. Mesh gate first, PASS no renderer: jar securitycraft-1.10.2.1.jar 7 wall files byte-for-byte with sha256s (blockstate nine-way multipart daa39336..., post/side/side_tall, inventory/item, loot bb6ec575... entry name + random_sequence securitycraft:reinforced_prismarine_wall); zero builtin/entity (0/7); leaves parent into carried template_reinforced_wall_post/side/side_tall + reinforced_wall_inventory to block/block, texture minecraft:block/prismarine, no new texture/template; prepared 26.3 model-states minecraft:prismarine_wall east/north/south/west low/none/tall, up/waterlogged bool, 324 states. Cube-vs-wall: separate cube reinforced_prismarine (singular recipe ingredient); wall id also recipe result + lang Reinforced Prismarine Wall. Family walk: 25 jar walls, 19 carried before, 6 remaining before (prismarine first in lang order). Implementation: PAIRS 27->28, WALL_PROPERTIES arm, const, ReinforcedItem + both Wall bindings, 9 content entries, harness phase 49 reusing phase 48 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-49, parsed ctl block vanilla prismarine_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none] converts after menu close to securitycraft:reinforced_prismarine_wall with all six copied; SELFTEST=prismarine-wall FAIL EXIT:1 at phase 49. No screenshot claim for this pair (parsed state claim stated explicitly). Recorded: first default attempt flaked at phase 26 out of reach, identical retry passed with no byte changes; stray truncated slot log renamed per slices 23-40. Ladder at pin 11cd443: 123 unit tests pass (red-first 121 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
-
-[[versions]]
-version = "0.2.39"
-published = "2026-12-12"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "63e32175e2c90c8a383d2ef5b2b121029879441164a059dded36d5ac8ef464a6"
-changelog = """SecurityCraft 0.2.39 polished tuff wall pair (slice 40, phase 48): 27th PAIRS entry. Mesh gate first: jar id byte-exact securitycraft:reinforced_polished_tuff_wall (blockstate/model/loot filenames, loot name/random_sequence securitycraft:blocks/reinforced_polished_tuff_wall, recipe result from singular cube reinforced_polished_tuff, lang Reinforced Polished Tuff Wall); cube-vs-wall disambiguated (separate singular cube present with own blockstate/model/loot); 7 files with sha256s; zero builtin/entity (0/7); leaf parents resolve to carried template_reinforced_wall chain, texture minecraft:block/polished_tuff, no new texture/template; prepared 26.3 model-states minecraft:polished_tuff_wall = east/north/south/up/waterlogged/west, 324 states. Jar walk: 25 walls, 18 carried before, 7 remaining; next in lang order reinforced_prismarine_wall. Implementation: PAIRS grew to 27, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries, harness phase 48 reusing phase 47 cell verbatim. Proved in game on the exact bytes: default PASS EXIT:0 phases 1-48, parsed ctl block polished tuff wall after reinforcer securitycraft:reinforced_polished_tuff_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=polished-tuff-wall FAIL EXIT:1 at phase 48. No screenshot claim for this pair (parsed ctl block state claim stated explicitly). Ladder at pin 11cd443: 121 unit tests pass (red-first 119 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
-
-[[versions]]
-version = "0.2.38"
-published = "2026-12-12"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "88aef5cb0e9ff910cd6dbeb618f4a50d3da1c2d55a903799816b5e9c50a15ed5"
-changelog = """SecurityCraft 0.2.38 polished deepslate wall pair (slice 39, phase 47): 26th PAIRS entry. Mesh gate first: jar securitycraft-1.10.2.1.jar 7 wall files byte-for-byte with sha256s (blockstate nine-way multipart, post/side/side_tall, inventory/item, loot with entry name + random_sequence = securitycraft:reinforced_polished_deepslate_wall); recipes result-id proof (ingredient singular cube reinforced_polished_deepslate, not carried); lang Reinforced Polished Deepslate Wall vs cube Reinforced Polished Deepslate disambiguation; zero builtin/entity (0/7); all leaves parent to carried template_reinforced_wall / reinforced_wall_inventory chain, texture minecraft:block/polished_deepslate; prepared 26.3 model-states minecraft:polished_deepslate_wall = east/north/south/up/waterlogged/west, 324 states. Implementation: WALL_PROPERTIES arm, REINFORCED_POLISHED_DEEPSLATE_WALL const, ReinforcedItem + both Wall bindings, 9 content entries, harness phase 47. Proved in game on the exact bytes: default PASS EXIT:0 phases 1-47, parsed ctl block vanilla polished_deepslate_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none] converts via reinforcer (after closing menu) to securitycraft:reinforced_polished_deepslate_wall with all six properties copied; SELFTEST=polished-deepslate-wall FAIL EXIT:1 at phase 47. No screenshot claim for this pair (parsed state claim stated explicitly). Ladder at pin 11cd443: 119 unit tests pass (red-first 117 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded for test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs."""
-
-[[versions]]
-version = "0.2.37"
-published = "2026-12-12"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "470bda7e9ca006887364b9f29cdef2e84e81455916fdebdd22564439ce656b40"
-changelog = """SecurityCraft 0.2.37 polished blackstone wall pair (slice 38, phase 46): 25th PAIRS entry. Mesh gate first: jar wall id proved byte-exact as securitycraft:reinforced_polished_blackstone_wall (blockstate/model/loot filenames, loot name/random_sequence, recipe result, lang Reinforced Polished Blackstone Wall), distinct from cubes reinforced_polished_blackstone (singular recipe ingredient) and reinforced_polished_blackstone_bricks; 7 files inventoried with sha256s; zero builtin/entity (0/7); leaf parents into carried template_reinforced_wall/reinforced_wall_inventory chain, texture minecraft:block/polished_blackstone; 26.3 schema exactly east/north/south/up/waterlogged/west, 324 states. Implementation: both ids in WALL_PROPERTIES arm, ReinforcedItem + both Wall block-part bindings, 9 content entries, phase 46 reusing phase 45 cell verbatim including the slice-37 diagonal floor. Proved in game on the exact bytes: default PASS EXIT:0 with parsed ctl block reading securitycraft:reinforced_polished_blackstone_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none], phases 30-45 green in the same leg; SELFTEST=polished-blackstone-wall FAIL EXIT:1 at phase 46. Honest interruptions recorded: first default attempt aborted by server restart pre-log; first selftest attempt flaked at pre-existing phase 11b (preserved), canonical selftest re-run to phase-46 EXIT:1. No screenshot claim for this pair (parsed state claim stated explicitly). Ladder at pin 11cd443: 117 unit tests pass (red-first 115 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset for test/lint/build forwarded; scoped local only for check/fits, launcher and offscreen e2e legs."""
-
-[[versions]]
-version = "0.2.36"
-published = "2026-12-12"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "29f76c61158f0b2e7d5f1b36e4c7cc5682be557cc38aae5b89685df116450728"
-changelog = """Adds the polished blackstone brick wall pair (twenty-fourth reinforced wall pair): securitycraft:reinforced_polished_blackstone_brick_wall converting minecraft:polished_blackstone_brick_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_polished_blackstone_bricks). Mesh gate first: 7 jar files byte-inventoried (0 builtin/entity), parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/polished_blackstone_bricks), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 45 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-44 green in the same leg; SELFTEST=polished-blackstone-brick-wall inverting north ends FAIL/EXIT:1. The default leg flaked four times under load in pre-existing phases 30-31 (reach/face loss while falling, slice-25 flake shape; attempts preserved); fix is harness-only — one diagonal stone two blocks below each wall phase teleport spot (phases 30-45), stopping the fall at wall-face eye height, no assertion/state/conversion changed. Ladder at Horizon 11cd443: 115 unit tests pass (red-first 2 failed; PAIRS array resized to 24), clippy/fmt clean (one fmt join fixed en route), check + fits green from the port directory with the full-sha build, package built twice byte-identical."""
-
-[[versions]]
-version = "0.2.35"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "c2c7247b0e6506b2b1f0b837fd96a311498562748cf304b1ef91006359908391"
-changelog = """Adds the nether brick wall pair (twenty-third reinforced wall pair): securitycraft:reinforced_nether_brick_wall converting minecraft:nether_brick_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_nether_bricks). Mesh gate first: 7 jar files byte-inventoried (0 builtin/entity), parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/nether_bricks), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 44 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-43 green in the same leg; SELFTEST=nether-brick-wall inverting north ends FAIL/EXIT:1; neither leg flaked. Ladder at Horizon 11cd443: 113 unit tests pass (red-first 2 failed; PAIRS array resized to 23), clippy/fmt clean (one fmt line-join in support.rs fixed en route and re-run green), check + fits green from the port directory with the full-sha build, package built twice byte-identical. Respawn note: the predecessor left only a mesh inventory, two TDD tests and a truncated red log (cancelled mid-compile); the respawn re-hashed the 7 jar files byte-identical to that inventory, re-ran red in full, then implemented — only the tests and inventory were adopted."""
-
-[[versions]]
-version = "0.2.34"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "18e6c6d076b950bf2a08107fa1e04b1b8d4d61573eab10d332a8d28abf886c93"
-changelog = """Adds the mud brick wall pair (twenty-second reinforced wall pair): securitycraft:reinforced_mud_brick_wall converting minecraft:mud_brick_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_mud_bricks, the recipe ingredient). Mesh gate first: 7 jar files byte-inventoried (0 builtin/entity), parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/mud_bricks, post parents to template_reinforced_wall_post), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 43 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-42 green in the same leg; SELFTEST=mud-brick-wall inverting north ends FAIL/EXIT:1; neither leg flaked. Ladder at Horizon 11cd443: 111 unit tests pass (red-first 2 failed; PAIRS array resized to 22), clippy/fmt clean, check + fits green from the port directory with the full-sha build, package built twice byte-identical. Remote-runner note recorded: forwarded steps run with cwd already the port, so the harness command carries a cd fallback (first red attempt without it failed on the remote runner, corrected with no gameplay result).
-"""
-
-[[versions]]
-version = "0.2.33"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "90961ff95b0e19fba02403d263a55ef1cb39f713b3e9efcd41bff4816d21c2ba"
-changelog = """Adds the granite wall pair (twenty-first reinforced wall pair): securitycraft:reinforced_granite_wall converting minecraft:granite_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_granite). Mesh gate first: 7 jar files byte-inventoried (0 builtin/entity), parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/granite), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 42 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-41 green in the same leg; SELFTEST=granite-wall inverting north ends FAIL/EXIT:1; neither leg flaked. Ladder at Horizon 11cd443: 109 unit tests pass (red-first 2 failed; PAIRS array resized 20 to 21 after an E0308, recorded), clippy/fmt clean, check + fits green (first attempts recorded: wrong-directory lease and nightly-build fits refusal, corrected), package built twice byte-identical, launcher built on retry after lock contention.
-"""
-
-[[versions]]
-version = "0.2.32"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "046f0e446f08fd4f5b27974b05c02a061318a33469219359053896a19879a9f5"
-changelog = """Adds the diorite wall pair (twentieth reinforced wall pair): securitycraft:reinforced_diorite_wall converting minecraft:diorite_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_diorite). Mesh gate first: 7 jar files byte-inventoried (0 builtin/entity), parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/diorite), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 41 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-40 stay green in the same leg; SELFTEST=diorite-wall inverting north ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 107 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical (first launcher attempt refused on lock contention, retry succeeded — recorded).
-"""
-
-[[versions]]
-version = "0.2.31"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "3d4b728ef5dd5b2e1951fe8272a36a50b4b1054a440b01e37064cb3e361990e8"
-changelog = """Adds the deepslate tile wall pair (nineteenth reinforced wall pair): securitycraft:reinforced_deepslate_tile_wall converting minecraft:deepslate_tile_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_deepslate_tiles). Mesh gate first: 7 jar files byte-inventoried (0 builtin/entity), parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/deepslate_tiles), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 40 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-39 stay green in the same leg; SELFTEST=deepslate-tile-wall inverting north ends FAIL/EXIT:1; neither leg flaked. Ladder at Horizon 11cd443: 105 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. (Respawn note: the dead agent's inventory/red/green/lint artifacts were verified fresh on disk and kept; only missing legs — build x2, check/fits, launcher (after recorded native-build lock contention), both e2e legs — were run, plus one harness header comment.)
-"""
-
-[[versions]]
-version = "0.2.30"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "5ac3cf6b73da06c2922605aea1bcf0d4e0a7a106543ea80c7db5f54c35ac12bd"
-changelog = """Adds the deepslate brick wall pair (eighteenth reinforced wall pair): securitycraft:reinforced_deepslate_brick_wall converting minecraft:deepslate_brick_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_deepslate_bricks). Mesh gate first: 7 jar files byte-inventoried, zero builtin/entity, parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/deepslate_bricks), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 39 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-38 stay green in the same leg; SELFTEST=deepslate-brick-wall inverting north ends FAIL/EXIT:1 (one recorded phase-26 vantage flake on the first attempt, clean re-run delivered; duplicate slot log rename-preserved). Ladder at Horizon 11cd443: 103 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical.
-"""
-
-[[versions]]
-version = "0.2.29"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "be3cb682ef5642da3777f8658b4415a3bca69a17a72fd00781125c684ed6a03d"
-changelog = """Adds the cobbled deepslate wall pair (seventeenth reinforced wall pair): securitycraft:reinforced_cobbled_deepslate_wall converting minecraft:cobbled_deepslate_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_cobbled_deepslate). Mesh gate first: 7 jar files byte-inventoried, zero builtin/entity, parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/cobbled_deepslate), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 38 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-37 stay green in the same leg; SELFTEST=cobbled-deepslate-wall inverting north ends FAIL/EXIT:1 (one recorded out-of-reach flake at phase 26 on the first attempt, clean re-run delivered). Ladder at Horizon 11cd443: 101 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical.
-"""
-
-[[versions]]
-version = "0.2.28"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "8f98c4f65c01cb0dc435f4a0ca5079d12c3751f497d6267afc10e4d94e303c3b"
-changelog = """Adds the brick wall pair (sixteenth reinforced wall pair): securitycraft:reinforced_brick_wall converting minecraft:brick_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_bricks). Mesh gate first: 7 jar files byte-inventoried, zero builtin/entity, parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/bricks), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 37 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-36 stay green in the same leg; SELFTEST=brick-wall inverting north ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 99 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical.
-"""
-
-[[versions]]
-version = "0.2.27"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "d905478dac6357f7b0996bf6a8111dc38c477bcf9fb45430f6c197b01fa04d1a"
-changelog = """Adds the blackstone wall pair (fifteenth reinforced wall pair): securitycraft:reinforced_blackstone_wall converting minecraft:blackstone_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from cube reinforced_blackstone). Mesh gate first: 7 jar files byte-inventoried (securitycraft-1.10.2.1.jar), zero builtin/entity, parents resolve into the carried template_reinforced_wall chain (texture minecraft:block/blackstone), 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 36 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-35 stay green in the same leg; SELFTEST=blackstone-wall inverting north ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 97 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical.
-"""
-
-[[versions]]
-version = "0.2.26"
-published = "2026-12-11"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "5614c27a2640ca8fb05975d1861bdcce61471d8f3398e8781e8c865d5fff7f14"
-changelog = """Adds the andesite wall pair (fourteenth reinforced wall pair): securitycraft:reinforced_andesite_wall converting minecraft:andesite_wall, jar-proved id (loot name/recipe result/lang; distinct from cube reinforced_andesite). Mesh gate first: 7 jar files byte-inventoried, zero builtin/entity, parents resolve into the carried template_reinforced_wall chain, 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 35 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-34 stay green in the same leg; SELFTEST=andesite-wall inverting north ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 95 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. The respawn agent re-verified the previous agent's inventory independently and re-ran the truncated red run to completion before implementing.
-"""
-
-[[versions]]
-version = "0.2.25"
-published = "2026-12-10"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "c591c7495b24b876cc03f6ee9b0e370470303401dc3f2e68330356499c66fcd2"
-changelog = """Adds the end stone-brick wall pair (thirteenth reinforced wall pair): securitycraft:reinforced_end_stone_brick_wall converting minecraft:end_stone_brick_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from the cube reinforced_end_stone_bricks). Mesh gate first: 7 jar files byte-inventoried, zero builtin/entity, parents resolve into the carried template_reinforced_wall chain, 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 34 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-33 stay green in the same leg; SELFTEST=end-stone-brick-wall inverting north ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 93 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical.
-"""
-
-[[versions]]
-version = "0.2.24"
-published = "2026-12-10"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "01953ae564135f0c4fcbfc6cc4cede7e107991ad1ef7b92cd3f0ca7fd871605a"
-changelog = """Adds the stone-brick wall pair (twelfth reinforced wall pair): securitycraft:reinforced_stone_brick_wall converting minecraft:stone_brick_wall, jar-proved id (blockstate/model/loot/recipe/lang; distinct from the cube reinforced_stone_bricks). Mesh gate first: 7 jar files inventoried, zero builtin/entity, parents resolve into the carried template_reinforced_wall chain, 26.3 six-property schema across 324 states. Proved in game on the exact bytes: phase 33 converts the declared six-property state with the reinforcer and all six values read back from parsed ctl block; phases 30-32 stay green in the same leg; SELFTEST=stone-brick-wall inverting north ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 91 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded harness flake (interact out of reach after drift) fixed by reusing phase 32's cell.
-"""
-
-[[versions]]
-version = "0.2.23"
-published = "2026-12-10"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "544ffbabbf3068217ca37c0a5dd5682a1177b2727dd44b9dae6a8ef84f7048a2"
-changelog = """Adds the mossy stone-brick wall pair (eleventh reinforced wall pair): securitycraft:reinforced_mossy_stone_brick_wall converting minecraft:mossy_stone_brick_wall. The brief's reinforced_mossy_stone_bricks id is the jar's separate cube block; the wall's own reinforced id (blockstate/model/loot/recipe/lang-verified) is reinforced_mossy_stone_brick_wall, which is what is carried. Mesh gate first: 7 jar files inventoried, zero builtin/entity, parents resolve into the carried reinforced-wall chain, 26.3 six-property schema across 324 states. Proved in game on the exact bytes: converting the declared six-property state yields the reinforced id with all six values copied (parsed ctl block), phases 30-31 green in the same leg, SELFTEST=mossy-stone-brick inverting north to FAIL/EXIT:1. Ladder at Horizon 11cd443: 89 unit tests pass (red-first 2 failed), clippy/fmt clean, check + fits green, package built twice byte-identical.
-"""
-
-[[versions]]
-version = "0.2.22"
-published = "2026-12-10"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "5fc2ba093c65df6a84507477706e741ea1e9cfe68a58761e35e66ed8c135b546"
-changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be (old pin refused by the launcher, EXIT:5; its SDK assets answer 404) and prove the mossy cobblestone wall pair in game: converting minecraft:mossy_cobblestone_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none] with the carried reinforcer yields securitycraft:reinforced_mossy_cobblestone_wall with all six property values copied, read back from parsed ctl block; phase-30 cobblestone wall and earlier pairs stay green in the same leg, and SELFTEST=mossy-wall inverting north ends FAIL/EXIT:1. Ladder at the pin: 87 unit tests pass, fmt/clippy clean, check + fits green, package built twice byte-identical at 0.2.21 and again at 0.2.22 (bumped only after the leg went green), launcher confirms Compiling securitycraft (1 of 1).
-"""
-
-[[versions]]
-version = "0.2.15"
-published = "2026-11-24"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "6a85007bead03709ab190021a5cca7f9db0b239d288f70f10131d31eb30c35bb"
-changelog = """This version adds the universal block modifier. All 1,905 jar models were scanned first — the remover, reinforcer and carried cube models are static meshes, with no entity-renderer blocker. The artefact's inverse conversion tables copy every property the target also has, and refuse to change a block owned by a stranger. Proven in game by a reinforced iron block converting to vanilla iron while owner and code survive, the reinforcer restoring it, a plain stone block staying unchanged, and a control game refusing the tools. Owner checks and state retention are unit-pinned; the keypad chest remains blocked on its renderer.
-"""
-
-[[versions]]
-version = "0.2.14"
-published = "2026-11-24"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "fd39a05a0058ee0a3f11c6ba7c78f3523f16ccb333bd298e4092ce980cfb8a56"
-changelog = """This version adds the full keypad door, the other half of the door family now that the trapdoor proved the path. All eight models were checked as static meshes and the jar's thirty-two variants match 26.3's iron door. The artefact opens both halves for a sixty-tick signal and closes them when it elapses. Proven in game by reading both halves from open false to true and back, with a vanilla iron door opening on redstone as the no-code differential and a new inverted self-test ending exit one. The chest remains blocked on its entity renderer.
-"""
-
-[[versions]]
-version = "0.2.13"
-published = "2026-11-24"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "5f8857c08e6ab2168f8932b63512b2a39b7d7fa78c24770e8e97fc497ad74814"
-changelog = """This version adds the keypad trapdoor, chosen over the full door because it is cheaper: sixteen variants against thirty-two, a single block against a double-high pair, with the same owner/code rule. All thirty-seven door and trapdoor models in the jar were checked and none uses an entity renderer. The artefact's trapdoor activates for a sixty-tick signal then closes, and its neighbour-change handler is a no-op. Proven by a wrong code leaving the parsed open state false, the right code flipping it true, the tick closing it again, and a vanilla iron trapdoor opening on redstone with no code. The full keypad door is next.
-"""
-
-[[versions]]
-version = "0.2.12"
-published = "2026-11-24"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "c71eefcf6df34528c2fedc5d9fd86fa15915b31339f0d3712a3a2274f11351d4"
-changelog = """This version adds the passcode smoker, reusing the furnace's saved-owner/code gate and three-slot cook container with the smoking recipe kind. The artefact corrected the brief: the pack's smoking recipes are food-only, so there is no raw-iron smoking recipe; the in-game proof instead shows raw iron producing nothing (which would fail if smelting were used) and beef producing one cooked beef with the input consumed, lit true, and the result surviving a relaunch. All seven smoker models are static meshes and the chest remains blocked on its entity renderer. Sixty-one tests and twenty-two strict e2e logs are green.
-"""
-
-[[versions]]
-version = "0.2.11"
-published = "2026-11-24"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "b3271e8884e04fc0a878eaf90a171bb7d49f8a6c34f36c94993448879a7e6f67"
-changelog = """This version adds the passcode furnace. The artefact inventory passed the same gate that blocked the chest: every furnace and smoker model is a static mesh, with no builtin/entity renderer, so cooking is expressible through the pin's container and recipe surfaces. The blockstate has an open property that 26.3's furnace lacks, so that variant was trimmed and the lid angle recorded as a deviation. Proven in game with a wrong code leaving no menu, the right code opening three slots, and raw iron plus coal smelting to one iron ingot with the input consumed and lit true, surviving a relaunch; a vanilla furnace is the no-code differential and every self-test ends exit one. The chest remains blocked.
-"""
-
-[[versions]]
-version = "0.2.10"
-published = "2026-11-24"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "2829d08f2d21a71db2e47381215d0d50f3fbdaba0c18ee29b632fa20e1d41841"
-changelog = """This version adds the passcode barrel, the cheapest expressible member of the passcode family: a 27-slot container on 26.3's barrel template with no lit state or entity renderer. The artefact was inventoried first and the barrel was chosen over the chest/double/furnace variants for that reason. The owner-first rule runs the existing salted submit before open or wrong-code; deny-before-allow, the smart gate and disguise rendering are unchanged. Proven in game on a wrong/right code round trip: wrong code leaves zero container slots and the playing screen, the right code shows 27 slots with eight iron ingots surviving a relaunch, an unknown id is refused, and a vanilla barrel at the same position opens without a code. Ten inverted self-tests end exit one, including the new container check.
-"""
-
-[[versions]]
-version = "0.2.9"
-published = "2026-11-24"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "b9f614efd830c11a0e1b3416736ec841ea148ea37855cb84cc7fa208b410b880"
-changelog = """This version adds the disguise module, the fifth and last module in that family. The surface check found that this pin can read a block entity's saved state on the client, which is exactly what the disguise needs — unlike the player-held stack that blocks another port's preview. A block tint callback cannot see block entities, so the colour is drawn in the block-entity submit path using a concrete block's model. Proven on one keypad photographed before and after from the same camera: plain grey turns green-dominant, and the inverted assertion fails when it does not. The deny-before-allow order, smart-module gate and salted digest are unchanged.
-"""
-
-[[versions]]
-version = "0.2.8"
-published = "2026-11-24"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "b93884158f168af3e41b84dd700ce47befcdacecf49ea0e5a759bd744c504051"
-changelog = """This version makes the retry cooldown depend on the smart module, closing a deviation where a keypad without the module still rate-limited. The reference's rule is read rather than assumed: an incorrect passcode starts a cooldown only when the module is enabled, and the module's own option defaults to a hundred ticks; the port keeps the existing five-tries budget and consults it only when the module is installed. Proven on two keypad rigs: without the module five wrong codes followed by the right one open the door, while the same sequence with a crafted and installed smart module leaves the door closed and the keypad in cooldown. The deny-before-allow order from the previous version is unchanged.
-"""
-
-[[versions]]
-version = "0.2.7"
-published = "2026-11-24"
-game = "26.3"
-file = "securitycraft.hmod"
-sha256 = "7f1f7243129083bee719a20c14b2c232d2ed1807c4d9b539b2c28bb6aee48f7c"
-changelog = """This version adds the denylist module and the branch that refuses interaction before an allowed player could be considered. The order is the reference's and it matters: a coded keypad, an unset code still opens the set screen, then denial is tested, then allowance, then the code screen — so a player on both lists is refused. The two modules differ in their recipe centre as well as their names, and the jar's texture was carried byte for byte. Proven on the parsed readout: a denied click stays in the game with no screen, the keypad unpowered and the door closed, while a player not on the list gets the code screen; the allowlist phase and the relaunch test remain green in the same leg.
+changelog = """
+SecurityCraft 0.2.43 sandstone wall pair (slice 44, phase 52): 31st PAIRS entry. Mesh gate first PASS no renderer: jar securitycraft-1.10.2.1.jar 7 files byte-for-byte with sha256s (blockstate 6a43cb6d, post 2deff516, side bd368364, side_tall 03ad11e3, inventory/item daef1218, loot 3fd6c4fb); recipes as id proof (f99ffadb, 6ab3a817); zero builtin/entity (0/7); leaves parent to carried template_reinforced_wall chain, texture minecraft:block/sandstone; cube-vs-wall: cube reinforced_sandstone present, no plural reinforced_sandstones; prepared 26.3 minecraft:sandstone_wall schema east/north/south/up/waterlogged/west, 324 states. Walk: 22 carried before, 3 remaining (sandstone, tuff_brick, tuff). Implementation: PAIRS 30->31, WALL_PROPERTIES arm, const, ReinforcedItem + Wall bindings, 9 content entries byte-for-byte from jar, e2e phase 52 reusing phase 51 cell. Proved in game on exact bytes: default PASS EXIT:0 phases 1-52, parsed ctl block sandstone wall after reinforcer securitycraft:reinforced_sandstone_wall[east=low,north=low,south=low,up=true,waterlogged=false,west=none]; SELFTEST=sandstone-wall FAIL EXIT:1 at phase 52. No screenshot claim for phase 52 (parsed ctl block claim stated explicitly). Ladder at pin 11cd443: 129 unit tests pass (red-first 127 passed 2 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, recipe-types ok, launcher built. BUILD_LOCAL unset forwarded test/lint/build; scoped local only check/fits, launcher and offscreen e2e legs.
 """
 
 [[versions]]
@@ -322,7 +66,8 @@ published = "2026-11-22"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "eb42fd50fa0b81da38a083b2dd0c6b25847133d4aa8705469f15992b07679b91"
-changelog = """Slice 4, the owner gate on setting a code: a keypad's code can now only be set by the player who owns it, at the moment the set screen would open and again when the code is submitted, which is the reference's two checks rather than one. Proven in game with the three refusals and their reasons: a stranger's right click opens no screen at all, a stranger's submit stores nothing, and a stranger's command answers that only the owner may set the code, while the owner's submit sets it and the check reads back. A keypad with no owner matches nobody, which is recorded rather than guessed. The testing needed a harness-only command that puts a stranger's identity in front of the block, because a single-player run has only one player; that command is op-gated and exists only for the leg. This version also carries the lock file its declared dependency needs, and its own clean build compiles from the archive.
+changelog = """
+Slice 4, the owner gate on setting a code: a keypad's code can now only be set by the player who owns it, at the moment the set screen would open and again when the code is submitted, which is the reference's two checks rather than one. Proven in game with the three refusals and their reasons: a stranger's right click opens no screen at all, a stranger's submit stores nothing, and a stranger's command answers that only the owner may set the code, while the owner's submit sets it and the check reads back. A keypad with no owner matches nobody, which is recorded rather than guessed. The testing needed a harness-only command that puts a stranger's identity in front of the block, because a single-player run has only one player; that command is op-gated and exists only for the leg. This version also carries the lock file its declared dependency needs, and its own clean build compiles from the archive.
 """
 
 [[versions]]
@@ -331,7 +76,8 @@ published = "2026-11-21"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "978a23652d2580b7e0486ff0d7f819c20330593fff3ab140edde5ef1f19e7112"
-changelog = """Three review fixes. The package now ships the Cargo.lock its declared sha2 dependency needs, proven by a clean build that refuses without it and compiles from scratch with it. An installed module survives a removal that is not a loot roll: a level-side write removes the block entity without calling the removal hook, so the module list is kept while the block stands and the drop is queued from the only notice every path reaches, then spawned after the tick. And the upstream MIT copyright line is kept verbatim above this port's own. Credit: a port of SecurityCraft by Geforce, bl4ckscor3, Redstone_Dubstep and ChainmailPickaxe, https://github.com/Geforce132/SecurityCraft.
+changelog = """
+Three review fixes. The package now ships the Cargo.lock its declared sha2 dependency needs, proven by a clean build that refuses without it and compiles from scratch with it. An installed module survives a removal that is not a loot roll: a level-side write removes the block entity without calling the removal hook, so the module list is kept while the block stands and the drop is queued from the only notice every path reaches, then spawned after the tick. And the upstream MIT copyright line is kept verbatim above this port's own. Credit: a port of SecurityCraft by Geforce, bl4ckscor3, Redstone_Dubstep and ChainmailPickaxe, https://github.com/Geforce132/SecurityCraft.
 """
 
 [[versions]]
@@ -340,5 +86,6 @@ published = "2026-11-09"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "9bb21d4c189066b6b1720f8df235b3056e0d0047586b59f260a04c0aed490830"
-changelog = """First release
+changelog = """
+First release
 """
