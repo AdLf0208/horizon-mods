@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.12"
+published = "2026-12-12"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "34d5b71a994d0567f24d9c832bbed1409304523f93d56320d5f6bf8d9ca8d3db"
+changelog = """DeeperDarker 0.1.12 gloomy grass + ice lily (slice 13): declared blocks 143/149. Jar walk: both DeferredBlock<Block>; GloomyGrassBlock extends BushBlock (canSurvive/mayPlaceOn/getShape, no property fields, empty-variant cross); IceLilyBlock extends BushBlock (BooleanProperty HAS_FLOWER, useItemOn, entityInside, getStateForPlacement, mayPlaceOn; has_flower false/true variants). Recipe census 0 for either id across every recipe subtree (re-derived by verify script every run) — no craft leg, proven census instead. Loot transformed: gloomy shears-gated self-drop (no else pool); ice_lily survives-explosion self-drop. Tags: axe gains both; inside_step_sound_blocks and sword_efficient carried whole (slice-10 recorded-not-carried retired). Blocked pieces: no-measured-light-level (templates emission 0); no-gloomy-grass-placement-soil; no-ice-lily-placement-soil; no-ice-lily-use-item-on; no-ice-lily-entity-inside. sculk_jaw stays blocked(no-sculk-jaw-block-entity). ice_lily carries own has_flower boolean via pin state_properties channel (no vanilla template carries it; cave_vines_plant rejected, facts item minecraft:air). Assets regenerated, jar-derived bytes 0. Proved in game on exact bytes: readbacks gloomy_grass (no props), ice_lily[has_flower=false] default + [has_flower=true] explicit parsed; mining gloomy by hand drops {} count 0 then with minecraft:shears drops gloomy_grass x1 0->1; ice_lily iron axe drops x1 0->1; slices 1-12 legs green same run (temple gleam 0->8, 40 chest stacks); default PASS EXIT:0; control PASS EXIT:0 (unknown item refused); SELFTEST FAIL EXIT:1. Ladder at pin 11cd443: 22/22 unit tests (red-first exit 101), clippy/fmt clean, carry/gen/verify --check green (gen 756 files), package built twice byte-identical, check and fits green. Scoped BUILD_LOCAL=1 ladder + launcher --rebuild + local offscreen e2e as slices 8-12."""
+
+[[versions]]
 version = "0.1.11"
 published = "2026-12-12"
 game = "26.3"
