@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-13"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "2de8a6082aea2776ac5b5572a5ec52b1a4b72fd6e52d0ba91584315818f66288"
+changelog = """IntegratedDynamics 0.2.5 inventory reader: gate first evidence/integrateddynamics-inventoryreader/gate.log slot status first 5/5 other ports no orphan canonical integrateddynamics-e2e hashes recorded before every forwarded step unchanged after upstream tag1.21.1-1.38.2 @807508c PartTypeInventoryReader.java:19-30 exact-integer aspects count Aspects.java:439-451 slots slotsfilled clamp raw integer redstone writer vanilla reads clamp0..15 exact count stays readout pin neighbour-container read ITEMS capability level.capability(host,&ITEMS,target,side) size/amount per slot hidden container_size/container_stack backend not reachable &dyn Host correction logged after E0599 cable attach port-owned slices1-2 precedent selected count only slots/slotsfilled/booleans not ported fillratio/list/object blocked(typed-value:value-types) string/list stand not retried. Behaviour Part::InventoryReader + InventoryAspect::Count TDD red forwarded exit101 to green34 tests recompute reads faced container ITEMS capability target side toward cable info adds exact inventories east=count:N aspect command accepts count refuses others by name right-click placement item/models/textures carried jar recipe not carried variable-transformer gap recorded. Ladder forwarded FIRST test forwarded34 passed fmt forwarded-fail scoped-local fmt fmt-diffs precedent forwarded clean clippy forwarded0 buildx2 forwarded cmp-identical check forwarded0 fits forwarded f1bb66f fits launcher forwarded127 then10 ALSA/udev launcher127-10 precedent scoped-local native-11cd443-a8fa0dd55466 0.2.5 e2e forwarded127 then missing horizon-client EXIT:1 e2e-client precedent scoped-local launcher env verify-package1/1. Proved in game one run e2e-default PASS EXIT:0 A-G Q/R/S T long U empty chest count:0 differential 7 items exact cable value7 probe7 25 items exact count:25 channel/probe clamped15 cleared count:0 aspect count accepted/slots refused U2 right-click placement H-P World Reader same run e2e-selftest FAIL EXIT:1 SELFTEST=I value7 expected8 e2e-control FAIL EXIT:1 no package. Hazard struck forwarded pull reverted two pre-reconcile one-line logs remote stale138B copies restored verbatim longvalue record missing-client line FAIL quoting selftest-named file EXIT:1 no forwarded step after restore orchestrator re-check appends + sdk-test.log before future forwarded step this port. Gates check-slice exit0 e2e logs17/17 and5/5 canonical hashes identical baseline exit0 skills PASS port target cleaned deliverable kept."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-13"
 game = "26.3"
