@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-13"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "585d6f67682e944435f40f0078b2b49c0235eca6bbc51ad3686e4fd2b6f1c671"
+changelog = """FluxNetworks 0.2.6 controller block entity + config carry, gap 7 closed (slice 5): gate GREEN config-only logged controllerbe/gate.md — jar loot copies both components; upstream TileFluxController extends TileFluxDevice persists network_id. Measured correction: upstream controller handler does hold a buffer (wireless-charging demand buffer) but this slice ports no charging and declares no controller buffer so nothing to clamp (recorded deviation). All pin surfaces present per part (block_entity_type block_drops v2 placement merge command surface); no blocked symbol needed. Landed: controller declares BE (no energy buffer non-ticking part) joins network 4242 via /fluxnetworks network, survival break drops carrying device_config{network_id:4242} + block_entity_data payload (config-only no stored_energy no payload energy); placing drop reads network 4242 back from /fluxnetworks info. Untouched controller drops plain. TDD red carried-controller-red TEST_EXIT:101 (8 errors) glue-red TEST_EXIT:101 to green 58 passed (was 53) clippy/fmt clean carry-check exit0 only 7 known loot DIFFs check/fits Made for 11cd443 forwarded verify-package 1/1. Routing per step forwarded first BUILD_LOCAL unset test/clippy/fmt-check/check/fits; package builds local logged slice-4 reason (forwarded build does not pull .hmod back); e2e legs local on ~/.cache/horizon-e2e launcher export. Two disclosed harness defects fixed recorded: stale-root-copy slip caught unchanged sha (corrected double build sdk-build-correct.log) and two failed main runs break drops ejecting east off arena floor edge — CB cells moved inside floor recovery-collect retained. Proved in game probe /data get block network_id4242 id flux_controller break reply drops flux_controller1 with device_config network4242 no stored energy. Main leg PASS EXIT:0 fresh network none to network(18,100,22)=network4242 parsed to carried network=4242 stored_energy=none has_config=1 to held components device_config limit800000 network4242 to restored Flux Controller network4242 exact; BK1-BK4 + recipetypes + transfer (source -1200000 FE 10 ticks receiver +1320000 FE 11 ticks network holds16000000) green same run. Control FAIL EXIT:1 SELFTEST FAIL EXIT:1. Gates check-slice exit0 e2e logs18/18 and15/15 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-13"
 game = "26.3"
