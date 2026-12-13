@@ -155,7 +155,7 @@ impl Hooks for Mod {
             let theirs = q
                 .skip
                 .is_some_and(|name| name.eq_ignore_ascii_case(&state::name_of(host, q.to)));
-            if !theirs && perm::has(host, q.to, q.node) {
+            if !theirs && q.node.is_none_or(|node| perm::has(host, q.to, node)) {
                 tell(host, q.to, q.line);
             }
         }
@@ -297,6 +297,7 @@ impl Hooks for Mod {
         let uuid = event.player;
         if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
             modes::restock(host, uuid);
+            modes::set_flight(host, uuid, true);
         }
         // A frozen player who died is held where they respawned.
         actions::anchor(host, uuid);
@@ -352,7 +353,7 @@ impl Hooks for Mod {
                 let recipient = to.to_owned();
                 s.outbox.extend(spies.into_iter().map(|u| Queued {
                     to: u,
-                    node: perm::SOCIALSPY,
+                    node: Some(perm::SOCIALSPY),
                     skip: Some(recipient.clone()),
                     line: spy.clone(),
                 }));
@@ -369,6 +370,33 @@ impl Hooks for Mod {
         }
     }
 
+    /// A vanished player's chat line reaches only the staff who see them. Everyone else gets it
+    /// as an unsigned line: a client that doesn't know the sender rejects a signed one as a
+    /// chat validation error.
+    fn chat_recipient(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::ChatRecipientEvent<'_>,
+    ) -> Flow {
+        let (sender, recipient) = (event.sender, event.recipient);
+        if sender == recipient || state::with(|s| s.vanished(sender)) != Some(true) {
+            return Flow::Continue;
+        }
+        if perm::has(host, recipient, perm::VANISH_SEE) {
+            return Flow::Continue;
+        }
+        let line = mod_api::Text::literal(format!("<{}> {}", event.sender_name, event.message));
+        state::with(|s| {
+            s.outbox.push(Queued {
+                to: recipient,
+                node: None,
+                skip: None,
+                line,
+            });
+        });
+        Flow::Cancel
+    }
+
     /// The server list doesn't count or name vanished players.
     fn server_list_ping(
         &self,
@@ -381,13 +409,9 @@ impl Hooks for Mod {
             .iter()
             .map(|p| p.uuid())
             .collect();
-        let hidden: Vec<u128> = state::with(|s| {
-            online
-                .into_iter()
-                .filter(|u| s.vanished(*u))
-                .collect()
-        })
-        .unwrap_or_default();
+        let hidden: Vec<u128> =
+            state::with(|s| online.into_iter().filter(|u| s.vanished(*u)).collect())
+                .unwrap_or_default();
         if !hidden.is_empty() {
             let count = i32::try_from(hidden.len()).unwrap_or(i32::MAX);
             event.online = event.online.saturating_sub(count).max(0);
@@ -433,7 +457,7 @@ impl Hooks for Mod {
         state::with(|s| {
             s.outbox.extend(staff.into_iter().map(|u| Queued {
                 to: u,
-                node: perm::CHAT,
+                node: Some(perm::CHAT),
                 skip: None,
                 line: line.clone(),
             }));
@@ -527,16 +551,28 @@ impl Hooks for Mod {
             return Flow::Continue;
         };
         let uuid = event.click.player;
-        if !held(uuid) {
+        let Some((frozen, in_mode, vanished)) =
+            state::with(|s| (s.frozen(uuid), s.in_mode.contains(&uuid), s.vanished(uuid)))
+        else {
+            return Flow::Continue;
+        };
+        if !(frozen || in_mode || vanished) {
             return Flow::Continue;
         }
-        if state::with(|s| s.in_mode.contains(&uuid)) == Some(true)
-            && let Some(tool) = event.click.stack.and_then(modes::tool_of)
-        {
+        if in_mode && let Some(tool) = event.click.stack.and_then(modes::tool_of) {
             modes::use_tool(host, uuid, tool, None);
+            *event.cancellation_result = InteractionResult::Fail;
+            return Flow::Cancel;
         }
-        *event.cancellation_result = InteractionResult::Fail;
-        Flow::Cancel
+        // A frozen player's hands are off the world. Staff in staff mode or vanish look into
+        // a container without opening it: its lid and sound would tell everyone.
+        let looks =
+            !frozen && modes::peek(host, uuid, event.click.pos, event.click.hand == Hand::Main);
+        if frozen || looks {
+            *event.cancellation_result = InteractionResult::Fail;
+            return Flow::Cancel;
+        }
+        Flow::Continue
     }
 
     fn use_item_on_block(
@@ -586,7 +622,13 @@ impl Hooks for Mod {
             && let Some(tool) = event.stack.and_then(modes::tool_of)
         {
             let target = (event.kind == PLAYER)
-                .then(|| state::with(|s| s.entities.get(&event.entity).copied()).flatten())
+                .then(|| {
+                    host.players()
+                        .server_players()
+                        .iter()
+                        .find(|p| p.entity().id() as i32 == event.entity)
+                        .map(|p| p.uuid())
+                })
                 .flatten();
             modes::use_tool(host, uuid, tool, target);
         }
@@ -875,7 +917,8 @@ mod tests {
         // A nether portal they stood in.
         teleported("nether_portal", "minecraft:overworld", [40.0, 70.0, 5.0]);
         actions::pull_back(&mut host);
-        let back = "execute in minecraft:the_nether run tp 00000000-0000-0000-0000-000000000002 5 80 6";
+        let back =
+            "execute in minecraft:the_nether run tp 00000000-0000-0000-0000-000000000002 5 80 6";
         assert_eq!(host.commands.ran, [back]);
         // Nobody else is held.
         let mut event = mod_api::PlayerTeleportCauseEvent {
@@ -891,4 +934,3 @@ mod tests {
         state::set(None);
     }
 }
-

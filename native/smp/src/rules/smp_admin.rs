@@ -15,8 +15,8 @@ pub const COMMANDS: [&str; 1] = ["smpadmin"];
 /// The usages, for the command tree, each behind its node.
 pub const USAGES: [(&str, May); 3] = [
     ("smpadmin", May::AdminClaims),
-    ("smpadmin claims <player:word>", May::AdminClaims),
-    ("smpadmin homes <player:word>", May::AdminHomes),
+    ("smpadmin claims <player:player_name>", May::AdminClaims),
+    ("smpadmin homes <player:player_name>", May::AdminHomes),
 ];
 
 /// Where a click takes the operator.

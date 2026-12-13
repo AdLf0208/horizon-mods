@@ -385,9 +385,9 @@ fn save_now(smp: &mut Smp) {
 /// The commands, for every player's command tree.
 pub fn commands(commands: &mut Vec<Usage>) {
     for usage in [
-        "balance [player:word]",
-        "bal [player:word]",
-        "pay <player:word> <amount:integer>",
+        "balance [player:player_name]",
+        "bal [player:player_name]",
+        "pay <player:player_name> <amount:integer>",
         "baltop [page:integer]",
         "worth [item:item]",
         "sell",
@@ -395,13 +395,13 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "shop",
         "market",
         "market <item:item>",
-        "trade <player:word>",
-        "trade accept [player:word]",
-        "trade deny [player:word]",
+        "trade <player:player_name>",
+        "trade accept [player:player_name]",
+        "trade deny [player:player_name]",
         "trade cancel",
         "trade money <amount:integer>",
-        "coinflip <amount:integer> [player:word]",
-        "coinflip accept <player:word>",
+        "coinflip <amount:integer> [player:player_name]",
+        "coinflip accept <player:player_name>",
         "coinflip cancel",
         "coinflip list",
         "lottery",
@@ -421,22 +421,22 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "homes",
         "warp <name:word>",
         "warps",
-        "tpa <player:word>",
-        "tpaccept [player:word]",
-        "tpdeny [player:word]",
+        "tpa <player:player_name>",
+        "tpaccept [player:player_name]",
+        "tpdeny [player:player_name]",
         "rules",
         "back",
         "rtp",
         "wild",
-        "playtime [player:word]",
+        "playtime [player:player_name]",
         "claim",
         "claim info",
         "claim show",
         "unclaim",
         "claims",
         "claims map",
-        "trust <player:word>",
-        "untrust <player:word>",
+        "trust <player:player_name>",
+        "untrust <player:player_name>",
         "sidebar",
         "sidebar on",
         "sidebar off",
@@ -462,10 +462,10 @@ pub fn commands(commands: &mut Vec<Usage>) {
         ("setspawn", May::SetSpawn),
         ("setwarp <name:word>", May::WarpManage),
         ("delwarp <name:word>", May::WarpManage),
-        ("nick <name:word> <nick:word>", May::NickOthers),
+        ("nick <name:player_name> <nick:word>", May::NickOthers),
         ("ledger", May::Ledger),
         ("ledger minted", May::Ledger),
-        ("ledger <player:word> [page:integer]", May::Ledger),
+        ("ledger <player:player_name> [page:integer]", May::Ledger),
         ("smp", May::Switch),
         ("smp status", May::Switch),
         ("smp on [part:word]", May::Switch),
@@ -480,8 +480,8 @@ pub fn commands(commands: &mut Vec<Usage>) {
     // everyone reads) and take a cheat's gains away.
     for name in ["eco", "money"] {
         for usage in [
-            "give <player:word> <amount:integer> <reason:text>",
-            "take <player:word> <amount:integer> [reason:text]",
+            "give <player:player_name> <amount:integer> <reason:text>",
+            "take <player:player_name> <amount:integer> [reason:text]",
         ] {
             commands.push(Usage::node(&format!("{name} {usage}"), May::Eco));
         }
@@ -635,14 +635,12 @@ fn fits_in(slots: &[Option<ItemStack>], stack: &ItemStack, max: u32) -> bool {
 }
 
 fn tracked_listing(game: &Game<'_>, stack: &ItemStack) -> bool {
-    stack
-        .saved_nbt(&*game.h)
-        .is_some_and(|tag| {
-            matches!(
-                mod_api::Tag::Compound(tag).get("horizon:provenance"),
-                Some(mod_api::Tag::LongArray(_))
-            )
-        })
+    stack.saved_nbt(&*game.h).is_some_and(|tag| {
+        matches!(
+            mod_api::Tag::Compound(tag).get("horizon:provenance"),
+            Some(mod_api::Tag::LongArray(_))
+        )
+    })
 }
 
 fn check_listing_removal(
@@ -664,7 +662,10 @@ fn empty_delivery_slot<T>(slots: &[Option<T>]) -> Option<usize> {
     slots.iter().take(36).position(Option::is_none)
 }
 
-fn delivery_stack_limit(patch: Option<&mod_api::Tag>, prototype: impl FnOnce() -> Option<u32>) -> Option<u32> {
+fn delivery_stack_limit(
+    patch: Option<&mod_api::Tag>,
+    prototype: impl FnOnce() -> Option<u32>,
+) -> Option<u32> {
     use mod_api::Tag;
     if patch.is_some_and(|patch| patch.get("!minecraft:max_stack_size").is_some()) {
         return Some(1);
@@ -691,7 +692,9 @@ fn tracked_delivery_slot(game: &Game<'_>, uuid: u128, stack: &ItemStack) -> Opti
     {
         return None;
     }
-    let patch = stack.components().map(|patch| mod_api::Tag::Compound(patch.as_nbt().clone()));
+    let patch = stack
+        .components()
+        .map(|patch| mod_api::Tag::Compound(patch.as_nbt().clone()));
     let maximum = delivery_stack_limit(patch.as_ref(), || game.h.max_stack_size(stack.item()))?;
     if stack.count() > maximum {
         return None;
@@ -1596,24 +1599,24 @@ fn settle(game: &mut Game<'_>, smp: &mut Smp, uuid: u128) {
             let _ = economy.record(serde_json::json!({ "kind": "trade_failed", "why": &e }));
             fail(e)
         } else {
-        let (_, acts) = smp.trades.end(uuid, "");
-        // Ended as a success: the menus close, with their own line.
-        for act in acts {
-            if let Act::Close(u) = act {
-                game.native_close_menu(u);
+            let (_, acts) = smp.trades.end(uuid, "");
+            // Ended as a success: the menus close, with their own line.
+            for act in acts {
+                if let Act::Close(u) = act {
+                    game.native_close_menu(u);
+                }
             }
-        }
-        let line = |me: &smp_trade::Side<ItemStack>, them: &smp_trade::Side<ItemStack>| {
-            Out::Tell(
-                me.uuid,
-                format!(
-                    "Trade with {} done: you gave {} stack(s), got {}.",
-                    them.name,
-                    me.offer.len(),
-                    them.offer.len()
-                ),
-            )
-        };
+            let line = |me: &smp_trade::Side<ItemStack>, them: &smp_trade::Side<ItemStack>| {
+                Out::Tell(
+                    me.uuid,
+                    format!(
+                        "Trade with {} done: you gave {} stack(s), got {}.",
+                        them.name,
+                        me.offer.len(),
+                        them.offer.len()
+                    ),
+                )
+            };
             show(game, vec![line(a, b), line(b, a)]);
             return;
         }
@@ -2179,14 +2182,10 @@ fn shop_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32, shift
         let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
         let now = economy.now;
         out = match (sale, click) {
-            (Some((id, n)), _) => smp.market.sell_guarded(
-                economy,
-                &me,
-                &mut bag,
-                &[&id, &n.to_string()],
-                now,
-                played,
-            ),
+            (Some((id, n)), _) => {
+                smp.market
+                    .sell_guarded(economy, &me, &mut bag, &[&id, &n.to_string()], now, played)
+            }
             (None, Click::Buy(id, n)) => {
                 smp.market
                     .buy(economy, &me, &mut bag, &[&id, &n.to_string()])
@@ -3527,7 +3526,10 @@ mod auction_provenance_tests {
     fn tracked_delivery_uses_the_component_stack_limit() {
         use mod_api::Tag;
         let raised = Tag::compound([("minecraft:max_stack_size", Tag::Byte(32))]);
-        let removed = Tag::compound([("!minecraft:max_stack_size", Tag::Compound(Default::default()))]);
+        let removed = Tag::compound([(
+            "!minecraft:max_stack_size",
+            Tag::Compound(Default::default()),
+        )]);
         assert_eq!(delivery_stack_limit(Some(&raised), || Some(16)), Some(32));
         assert_eq!(delivery_stack_limit(Some(&removed), || Some(16)), Some(1));
         assert_eq!(delivery_stack_limit(None, || Some(16)), Some(16));

@@ -33,7 +33,19 @@ pub(crate) fn ask(host: &mut dyn ServerHost, uuid: u128, may: May) -> Option<boo
 }
 
 /// Whether the player holds the node.
+///
+/// Overriding claims counts only while the player is in creative: an operator in survival
+/// is held to the claims like anyone else.
 pub(crate) fn has(host: &mut dyn ServerHost, uuid: u128, may: May) -> bool {
+    if may == May::ClaimsOverride {
+        let creative = host
+            .player(uuid)
+            .and_then(|p| p.is_creative(&*host))
+            .unwrap_or(false);
+        if !creative {
+            return false;
+        }
+    }
     ask(host, uuid, may) == Some(true)
 }
 

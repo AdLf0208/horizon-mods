@@ -9,10 +9,10 @@ use crate::messages::{self, Messages};
 use crate::{perm, report, with};
 
 const USAGES: [(&str, &str); 3] = [
-    (perm::LOOKUP, "alts <player:word> [page:integer]"),
+    (perm::LOOKUP, "alts <player:player_name> [page:integer]"),
     // staff-tools' `/staff purge` runs this one from the console.
-    (perm::PURGE, "alts purge <player:word>"),
-    (perm::LOOKUP, "iphistory <player:word> [page:integer]"),
+    (perm::PURGE, "alts purge <player:player_name>"),
+    (perm::LOOKUP, "iphistory <player:player_name> [page:integer]"),
 ];
 
 /// Each usage behind its node and, for the built-in handler, the node's default level.

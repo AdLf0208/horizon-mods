@@ -38,15 +38,18 @@ holds over leaving, rejoining and restarts until `/unfreeze`, and an offline pla
 ## Staff mode
 
 `/staffmode` saves your inventory to disk and gives you the kit: vanish toggle, freeze (right-click a player),
-inventory (right-click a player) and random teleport. While in it you can't build, use blocks or entities, attack,
-pick up or move items, and you take no damage. A kit item you drop vanishes and comes back to its slot. It also vanishes you (`[staff_mode] vanish`).
+inventory (right-click a player) and random teleport. While in it you can fly, and you can't build, use entities, attack,
+pick up or move items, and you take no damage. Right-clicking a chest or other container shows what is in it
+without opening it (no lid, no sound), as a menu you can't take from; doors, buttons and levers still work. A kit item you drop vanishes and comes back to its slot. It also vanishes you (`[staff_mode] vanish`).
 
 `/staffmode` again gives your inventory back. So does leaving the server. After a crash it comes back at your next
 join. If the server's own save of you turns out to be from before you entered, that save is kept as it is (it
 matches the world, which rolled back too) and the mod's copy is set aside as
 `staffmode/<uuid>.<time>.bak`. Items something else gave you while in staff mode stay yours.
 
-Leaving the server doesn't end a vanish: only `/vanish` and `/staffmode` do.
+Leaving the server doesn't end a vanish: only `/vanish` and `/staffmode` do. A vanished player's chat reaches the
+players who can't see them as an unsigned line (a signed one fails validation for a player who doesn't know the
+sender), and a container they right-click is shown the same silent way.
 
 ## Known limit
 

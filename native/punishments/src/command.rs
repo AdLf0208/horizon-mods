@@ -19,30 +19,30 @@ use crate::{menu, perm, store, text};
 pub const VANILLA_ROOTS: [&str; 6] = ["kick", "ban", "ban-ip", "pardon", "pardon-ip", "banlist"];
 
 const USAGES: &[(&str, &str)] = &[
-    (perm::KICK, "kick <player:word> [reason:text]"),
-    (perm::BAN, "ban <player:word> [reason:text]"),
+    (perm::KICK, "kick <player:player_name> [reason:text]"),
+    (perm::BAN, "ban <player:player_name> [reason:text]"),
     (
         perm::BAN,
-        "tempban <player:word> <duration:word> [reason:text]",
+        "tempban <player:player_name> <duration:word> [reason:text]",
     ),
     (perm::BAN_IP, "ban-ip <target:word> [reason:text]"),
-    (perm::UNBAN, "pardon <player:word>"),
-    (perm::UNBAN, "unban <player:word> [reason:text]"),
+    (perm::UNBAN, "pardon <player:player_name>"),
+    (perm::UNBAN, "unban <player:player_name> [reason:text]"),
     (perm::UNBAN_IP, "pardon-ip <address:word>"),
     (perm::BANLIST, "banlist"),
     (perm::BANLIST, "banlist players"),
     (perm::BANLIST, "banlist ips"),
-    (perm::WARN, "warn <player:word> [reason:text]"),
-    (perm::MUTE, "mute <player:word> [reason:text]"),
+    (perm::WARN, "warn <player:player_name> [reason:text]"),
+    (perm::MUTE, "mute <player:player_name> [reason:text]"),
     (
         perm::MUTE,
-        "tempmute <player:word> <duration:word> [reason:text]",
+        "tempmute <player:player_name> <duration:word> [reason:text]",
     ),
-    (perm::UNMUTE, "unmute <player:word> [reason:text]"),
+    (perm::UNMUTE, "unmute <player:player_name> [reason:text]"),
     (perm::MUTELIST, "mutelist"),
-    (perm::HISTORY, "history <player:word> [page:integer]"),
-    (perm::PUNISH, "punish <player:word> [template:text]"),
-    (perm::PURGE, "punishments purge <player:word>"),
+    (perm::HISTORY, "history <player:player_name> [page:integer]"),
+    (perm::PUNISH, "punish <player:player_name> [template:text]"),
+    (perm::PURGE, "punishments purge <player:player_name>"),
 ];
 
 /// Each usage behind its node and, for the built-in handler, the node's default level.

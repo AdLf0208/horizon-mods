@@ -34,7 +34,8 @@ pub struct Toggles {
 /// A line queued for a staff member, sent if they still hold `node`.
 pub struct Queued {
     pub to: u128,
-    pub node: &'static str,
+    /// The node they must still hold; none for a line anyone gets.
+    pub node: Option<&'static str>,
     /// A private message's recipient, who needn't be told what they were sent.
     pub skip: Option<String>,
     pub line: Text,

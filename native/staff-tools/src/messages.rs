@@ -159,7 +159,11 @@ const DEFAULTS: &[(&str, &str)] = &[
     ("spy-on", "&aSocial spy on."),
     ("spy-off", "&eSocial spy off."),
     // Staff mode.
-    ("mode-on", "&aStaff mode on. Your inventory is saved."),
+    (
+        "mode-on",
+        "&aStaff mode on. Your inventory is saved, and you can fly.",
+    ),
+    ("peek-title", "Container (silent view)"),
     ("mode-off", "&eStaff mode off. Your inventory is back."),
     (
         "mode-restored",

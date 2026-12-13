@@ -40,13 +40,16 @@ pub fn ban(category: Category) -> &'static str {
 
 /// What the sender reads about a refused text.
 pub fn refused(place: Place, reason: Reason, warn: bool) -> String {
-    let what = match place {
-        Place::Chat | Place::Command => "That message wasn't sent",
-        Place::Sign => "That sign wasn't changed",
-        Place::Book => "That book wasn't saved",
-        Place::Anvil => "That name wasn't used",
-        Place::Name => "You can't join with this name",
-    };
     let warning = if warn { " This is a warning." } else { "" };
-    format!("{what}: {}.{warning}", why(reason))
+    let why = why(reason);
+    let mut chars = why.chars();
+    let first = chars
+        .next()
+        .map(|c| c.to_uppercase().collect::<String>())
+        .unwrap_or_default();
+    let why = format!("{first}{}", chars.as_str());
+    match place {
+        Place::Name => format!("You can't join with this name: {why}.{warning}"),
+        _ => format!("{why}.{warning}"),
+    }
 }
