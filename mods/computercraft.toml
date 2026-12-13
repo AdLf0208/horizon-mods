@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "01fb4c65eeeae56821e5ba6aaf7e81186735b12a151c86ec6195b462f0378102"
+changelog = """ComputerCraft 0.2.38 method-call colon syntax (slice 39): probe first (coloncall-probe-0.2.38.md + Lua 5.4 oracle log recorded before any test/code; Lua 5.2 3.4.10 a:b(...) = a.b(a,...) cited): pinned local s = hello 42; print(s:match(%d+)) exactly 42. Mintable: variable/paren-literal/table/index-chain/call-result/chained receivers, __index both forms, __call methods, precedence vs unary/binary and later suffixes, last-slot expansion + statement form, method definitions, table-builtin write-back lst:sort(). Blocked precisely: blocked(colon-call: library-receiver) (bare string has no value, slice 27) and blocked(colon-call: bare-args) (parenthesis-free args, as for plain calls). Bare literal receivers accepted as recorded superset (parser precedent; Lua grammar refuses them). Base evaluated once via dedicated Expr::MethodCall, oracle counting-maker shape unit-pinned. TDD red 418 passed 6 failed RED_EXIT:101 all found Colon to green ladder forwarded fmt/clippy clean 424 passed. Build coordinates forwarded-first BUILD_LOCAL unset test/ladder/package builds/check/fits all green forwarded; scoped-local only after logged forwarded failure exact step: fmt forwarded FMT_EXIT:1, launcher build forwarded exit 127 first local concurrent native-build lock exit 10 retry Compiling computercraft exit 0, e2e forwarded exit 127 parent-shell launcher env precedent. Package built twice cmp-identical check/fits/verify 1/1 green runtime byte-identical. Proved in game default PASS EXIT:0 phases V-AU green earlier same run phase AV: colon match 42, upper/chained HELLO 42 tab 2, gmatch a1|b22, method definition T!, index-chain 42, pair expansion 1 tab 2, statement form 1, third computer nil. SELFTEST=coloncall FAIL EXIT:1 expected 43 got 42 at AV V-AU green before. No screenshot leg (offscreen readouts only, no visual claim). Gates check-slice exit 0 e2e logs 70/70 exit 0 skills PASS notes anchored appends only headings once each."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-13"
 game = "26.3"
