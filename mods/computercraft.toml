@@ -29,6 +29,38 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "01fb4c65eeeae56821e5ba6aaf7e81186735b12a151c86ec6195b462f0378102"
+changelog = """ComputerCraft 0.2.38 method-call colon syntax (slice 39): probe first (coloncall-probe-0.2.38.md + Lua 5.4 oracle log recorded before any test/code; Lua 5.2 3.4.10 a:b(...) = a.b(a,...) cited): pinned local s = hello 42; print(s:match(%d+)) exactly 42. Mintable: variable/paren-literal/table/index-chain/call-result/chained receivers, __index both forms, __call methods, precedence vs unary/binary and later suffixes, last-slot expansion + statement form, method definitions, table-builtin write-back lst:sort(). Blocked precisely: blocked(colon-call: library-receiver) (bare string has no value, slice 27) and blocked(colon-call: bare-args) (parenthesis-free args, as for plain calls). Bare literal receivers accepted as recorded superset (parser precedent; Lua grammar refuses them). Base evaluated once via dedicated Expr::MethodCall, oracle counting-maker shape unit-pinned. TDD red 418 passed 6 failed RED_EXIT:101 all found Colon to green ladder forwarded fmt/clippy clean 424 passed. Build coordinates forwarded-first BUILD_LOCAL unset test/ladder/package builds/check/fits all green forwarded; scoped-local only after logged forwarded failure exact step: fmt forwarded FMT_EXIT:1, launcher build forwarded exit 127 first local concurrent native-build lock exit 10 retry Compiling computercraft exit 0, e2e forwarded exit 127 parent-shell launcher env precedent. Package built twice cmp-identical check/fits/verify 1/1 green runtime byte-identical. Proved in game default PASS EXIT:0 phases V-AU green earlier same run phase AV: colon match 42, upper/chained HELLO 42 tab 2, gmatch a1|b22, method definition T!, index-chain 42, pair expansion 1 tab 2, statement form 1, third computer nil. SELFTEST=coloncall FAIL EXIT:1 expected 43 got 42 at AV V-AU green before. No screenshot leg (offscreen readouts only, no visual claim). Gates check-slice exit 0 e2e logs 70/70 exit 0 skills PASS notes anchored appends only headings once each."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "a41efb3b5f952e1e4c9e58a799b64abd8ca3dbd4ab2fb09a2801631afb69bf89"
+changelog = """ComputerCraft 0.2.37 string pattern functions (slice 38): probe first (patterns-probe-0.2.37.md, Lua-oracle semantics per part) — all four functions mintable, none blocked: find/match (classes, sets, quantifiers, anchors, captures, backrefs, %b balanced, %f frontier, init/plain), gmatch (closure iterator; anchored ^ quirk and empty-adjacency skip pinned), gsub (string/table/function replacements, count limit). Slice-27 blocked(pattern-engine) arm replaced whole by backtracking engine in runtime.rs. TDD red 403 passed 15 failed TEST_EXIT:101 (all on absent surface) with intermediate runs honestly recorded (one real pattern_from(0) bug fixed; four test-expectation corrections) to ladder green fmt/clippy 0, 418 passed (was 404). Package built twice cmp-identical, check/fits/launcher build/verify-package all exit 0 (runtime byte-identical). Proved in game phase AU: print(string.match hello 42 %d+) prints exactly 42 parsed, captures key/val, find 3/4, gmatch a1|b22|c333, gsub hello [42] count 1, backref/balanced abc/(a(b)c); PASS EXIT:0 with V-AT green (AJ updated from slice-27 blocked leg — first default run failed exactly there proving fail-capability). SELFTEST=patterns expected 43 got 42 FAIL EXIT:1 at AU. Gates fresh check-slice exit 0 e2e logs 68/68 exit 0 skills PASS heading counts 1 each. BUILD_LOCAL scoped BUILD_LOCAL=1 on every slot lease as slices 34-37 measured (pre-tightening dispatch)."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "47096ef8f05087ab34e36563114c8d3cf7e15659549b89de06f18b0e85865927"
+changelog = """ComputerCraft 0.2.36 peripheral library remainder (slice 37, finished by adoption after provider deaths): prior probe/red/implementation/ladder/build adopted after on-disk verification (slice37-computercraft leases already released, nothing duplicated); this session ran launcher+verify, both e2e legs, a fresh ladder lease, notes and gates. Scoped BUILD_LOCAL=1 leases for launcher+verify, both e2e legs and the fresh test lease (slices 34-36 measured); BUILD_LOCAL otherwise unset. TDD red adopted (400 passed, 4 failed, TEST_EXIT:101); ladder fresh re-run: fmt clean, clippy clean, 404 passed, package built twice cmp-identical, check and fits green, launcher build and verify-package 1/1 green. Proved in game on exact bytes: default phases A-AT,G PASS EXIT:0 (AT prints peripheral names back/right, back monitor hi, write|nil|write, modem left computercraft:modem parsed); SELFTEST=peripheral-find FAIL EXIT:1 at phase AT with V-AS green before it. Gates: check-slice exit 0, e2e logs 66/66 exit 0, skills PASS."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "6d5d099f30098c5aad6f2d1a4e9f0ef722c83cae59176b7307e2b5b935ffcd2c"
+changelog = """ComputerCraft 0.2.35 wrapped monitors + term.redirect/current (slice 36): probe first (peripheral.wrap present/absent/bad-arg, term.redirect to wrapped/custom targets incl restore via returned previous target and dispatch-time missing-method stubs, term.current minted; term.native stays blocked(term-redirect) no native-table value sentinel deviation recorded). Scope precisely: slice-34 blocked(term-redirect) moves for redirect/current only, stands for native. Routed print runs bios write over target; routed writes replay exactly once through slice-35 snapshot (verified in game). Proved in game on exact bytes (phase AS, default PASS EXIT:0 phases V-AR green same run): identities true|true|1,2; monitor exactly hi; routed answers 16,10,false; monitor ha; timer replay exactly once -> monitor haonce; nil/false term.native blocked(term-redirect) wrapped text; stub wording false Redirect object is missing method write.; back monitor empty; third computer nil. SELFTEST=monitor-redirect FAIL EXIT:1 at AS. Ladder at pin 11cd443: 400 unit tests pass (was 392; red-first 392 passed 7 failed exit 101), clippy/fmt clean, package built twice cmp-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases as slices 34-35; launcher env in parent shell, SELFTEST parent-exported."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-12"
 game = "26.3"
