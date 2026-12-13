@@ -16,6 +16,13 @@ icon = "icons/ars_nouveau.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.2.1"
+published = "2026-12-13"
+game = "26.3"
+file = "ars_nouveau.hmod"
+sha256 = "05c9e184acbb04b1ef89ac388959d8d77a7e328e268fe6430589dbb060afef69"
+changelog = """Ars Nouveau 0.2.1 mycelial sourcelink (slice 2): gate deviation load-bearing — eating premise contradicted upstream: MycelialSourcelinkTile.java:31-62 eats dropped food in inflate-1 AABB every 40 ticks; no LivingEntityUseItemEvent.Finish handler feeds it (only familiar perks), sphere-15 gates only agronomic/vitalic events. Pin hook exists but deliberately not wired — per-part blocked(not-upstream) for eating/sphere-15, blocked(ars_nouveau:arcane_pedestal) for pedestal intake. Implemented upstream mechanism instead of inventing eating. Delivered mycelial sourcelink block/BE (40t intake 100t jar push inherited), formula 11xnutrition + (int)(30xmodifierx2) — bread 5/0.6 = 91 (apple62 cooked beef136 golden carrot138 stew102 unit-tested; magic-food tag members recorded not carried). TDD red first exit101 twice (second red caught pin component carrying saturation amount 6.0 not modifier — jar rose 415 before amount/(2xnutrition) conversion exactly 91 after) to green 25 tests (was 18). Licence assets-ARR all assets regenerated gen_assets.py (57 files 9967 B) provenance SHA-match vs jar jar-derived bytes 0. Ladder forwarded first BUILD_LOCAL unset per step: test/clippy/fmt/buildx2/check/fits all forwarded first (fits forwarded no scoped-local this slice migration forwarded-fits failure did not recur) verify-package 1/1 launcher built. E2E forwarded failed exact step EXIT:127 remote path missing logged scoped-local leased e2e after that logged failure. Proved in game same run PASS EXIT:0: control inert; A jar3240/fill4 exact; B 20-away inert; C casts1 spent25 golem100.0 to95.0; D inert; E pig killed; G eating bread ~4.5 blocks away jar/progress0 upstream differential; H 1 dropped bread consumed progress1 jar0 to91/10000 exact; I bread20 blocks away jar0 entity remains; F all 4 recipes craft. SELFTEST FAIL EXIT:1. Gates check-slice exit0 e2e logs7/7 exit0 skills PASS."""
 
 [[versions]]
 version = "0.2.0"
