@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-13"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "ae064c9f2ad6cb3bf8bdaf056523cf435975396a4481fcbbe7f0ad6f84d28413"
+changelog = """SilentGear 0.2.18 crossbow (twelfth tool family): derivation first (evidence/silentgear/crossbow/derivation.md) before any code — fold verified not inherited: crossbow_limbs.json ranged_damage ADD 2.0 (bow 1.0) enchantment MULTIPLY_BASE -0.45 and draw ADD 1.0 shared to iron 250/6/8 draw1.11 ranged3 diamond1561/8/6 draw0.78 ranged4. Parts crossbow_limbs + rod + cord per recipe/gear/crossbow.json blueprint silentgear:crossbow_blueprint. Drivers jar GearCrossbowItem via javap: charge round(clamp(25/draw,5,50)) iron23t diamond32t (recorded caveat upstream only calls it from DebugOverlay unwired runtime vanilla25 port drives jar formula); shot power3.15 arrow base 1.0+ranged_damage iron4.0 diamond5.0 wear1. Route decision cited: pin crossbow use/tick/release/duration all match exact id minecraft:crossbow only (crossbow.rs:261 using_item.rs:152/255 item_use.rs:136) blocked(exact-id minecraft:crossbow use/tick/release path for silentgear:crossbow); spawn_projectile_from_rotation arrows blocked thrown kinds only. Charged shot rides bow release-part route (shoot on release ending at-least-charge hold deviation recorded). Template minecraft:crossbow (465) patch max_damage-only. TDD red first 19 missing-feature errors forwarded to green 97 tests (was91) clippy/fmt clean build x2 byte-identical check/fits/verify EXIT:0 all forwarded first BUILD_LOCAL unset only scoped-local fmt-apply after logged forwarded fmt-check failure (3-hunk rustfmt diff applied by hand disposition in fmt-apply.log). Proved in game crossbow/e2e-default.log PASS EXIT:0 same run all 16 prior gear legs: DG refusals both ways verbatim counts unchanged DH cord refusal DI vanilla crossbow max_damage465 no gear component DJ iron assembly exact held max250 ranged_damage:3.0d no minecraft:tool DK stuck arrow damage4.0d wear1 arrows8 to7 DL golem100 to80 drop20 in exact [13,20] DM diamond assembly max1561 ranged_damage:4.0d DN 1.2s hold golem100 to100 damage0 sub-32-tick charge DO stuck arrow damage5.0d DP golem100 to80 drop20 in [16,25]. SELFTEST FAIL EXIT:1 at DO inverting wall damage to iron 4.0. Harness root causes preserved runs1-11 evidence: stale launcher export needing --rebuild; wall-clock ctl --hold starving charge ticks (holds now4.0s); DF golem standing on DK aim line (DG kills leftovers); known bow/shovel flakes. No assertion weakened. Gates check-slice exit0 e2e logs41/41 exit0 skills PASS after target clean."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-13"
 game = "26.3"
