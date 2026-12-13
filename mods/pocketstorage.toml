@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.6"
+published = "2026-12-13"
 game = "26.3"
 file = "pocketstorage.hmod"
-sha256 = "d79212c6e573aa6b69a784d77dc1ca0e68bdf30454ec16e32f4514a9bfea62c0"
-changelog = "First release"
+sha256 = "ae5ccf783038a9363f03d3b71ea0450423e357dd6bb9cb7adeae61aae249df34"
+changelog = """PocketStorage 0.2.6 recut at 11cd443 + PSUGui menu (old 0.2.5 at retired 0a875da 40212 B 4c9e6b33): repin gate logged first repin-gate-census slot status first 5/5 running no pocketstorage lease/waiter nothing adopted/duplicated census 0a875da->11cd443 strictly additive (hooks749->819 handles1795->1930 types1656->1834 traits219->231 functions63->68) package_format6 content_api0.2 mixins rev+patch toolchain unchanged jar licence MIT rank0 re-cited neoforge.mods.toml. Menu gate per part blocked(MenuSlotPlace::HeldItem capacity99) ITEM_ITEMS handler minecraft:container-backed capped99/item max unit counts255..1048575 custom component; blocked(menu paging beyond6 chest rows) tier-4 slots54-63 not shown reachable /psu. Shipped ServerHost::open_menu chest view + executed pickup menu_clicked + menu_set_items ItemPart::use_item opener (plain right-click upstream use->PSUGui) and /psu open. GUI textures 0 jar-derived bytes engine chest screen jar GUI textures not carried no regeneration needed. Pickup absorption gated open but not implemented this slice no scope creep. Behaviour menu title exact totals (pocketstorage:psu_1: 2 of 8 kinds 265 items) slots kinds order counts capped at item stack size (engine CountExceeded recorded deviation component exact). Clicks withdraw one stack at most upstream extract cap deposit cursor stack matching/empty slot within room player-slot pickup executed non-pickup modes move nothing gap. TDD red first 47 compile errors + Action::Open red both EXIT:101 logged then green. Routing forwarded first BUILD_LOCAL unset unit34 passed fmt -p check clean (forwarded fmt writes do not sync sources back diffs applied locally then check green) clippy0 warnings buildx2 byte-identical check native-1/11cd443 EXIT:0 fits scoped-local Made for 11cd443 after two logged forwarded FITS_EXIT:2 SDK signature remote verify-package1/1 dialect clean launcher scoped-local offscreen local-only native-11cd443 built. Proved in game 11cd443 bytes default PASS EXIT:0 phases A-H K I J one run K parsed exact title exact withdraw255->191 carried diamondx64 deposit191->255 inventory exact both ends use-item opener exact screenshot read back menu-screen.png chest screen title exact diamondx64 capped view cobblestonex10 agrees parsed JSON. Counterfactuals MENU_SELFTEST FAIL EXIT:1 K SELFTEST FAIL F NEGATIVE FAIL J control unmodded FAIL A. Harness fix fail() restates FAIL after log dump verdict in tail. Gates check-slice exit0 e2e logs8/8 and9/9 exit0 skills PASS."""
 
 [[versions]]
 version = "0.2.5"
@@ -45,3 +45,11 @@ game = "26.3"
 file = "pocketstorage.hmod"
 sha256 = "4c9e6b3330d130fc0d859bf796e6689be1857300143c0d9e4586a98a3a3a0971"
 changelog = """Slice 2, tiers 2 to 4 and the three upgrade recipes. Tiers 2, 3 and 4 are now carried — 16 by 4,095, 32 by 65,535 and 64 by 1,048,575 — and the upgrade path is authored as data, with `pocketstorage:upgrade` copying the old unit's contents onto the next tier so nothing is lost. The port's own gap note said the pin had no custom recipe type a port could register; that was stale — at this pin a mod registers a crafting kind (`CraftingRecipeKind` plus `register_crafting_recipe_serializer`) and the engine loads it into the crafting table, so the recipes are real data rather than a code special case. Proven in game: tier 1 crafts; gold around it makes a tier 2 that carries the 30 diamonds the old unit held; the same step reaches tier 3 and tier 4, whose readout is one of 64 kinds with 30 items and 1,048,575 each at most; a fourth step produces nothing; and every craft consumes its ingredients. The counterfactual flips the "the upgraded unit kept its 30 diamonds" assertion and exits 1."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "pocketstorage.hmod"
+sha256 = "d79212c6e573aa6b69a784d77dc1ca0e68bdf30454ec16e32f4514a9bfea62c0"
+changelog = """First release"""
