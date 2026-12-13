@@ -1,0 +1,22 @@
+id = "nismos_creative_flight"
+kind = "mod"
+name = "Nismo's Creative Flight"
+summary = "Toggle Survival flight with /fly and descend at a controlled speed when switching flight off in midair."
+description = "Double-tap Jump after /fly on to take off. Use /fly off in midair for a protected descent. Hold Sneak to descend faster. Flight and controlled descent resume on rejoining.\n\nMultiplayer warning: The server must install this mod to grant Survival flight. Installation enables the command for every Survival player, with no operator check. Flight permission may persist in player data. Turn it off on the ground before removing the mod. Check server rules first. Features may be disallowed or trigger anti-cheat. Dedicated servers are unverified."
+authors = ["Nismo6921"]
+owners = ["anthonykour"]
+owner_ids = [28590639]
+license = "CC-BY-NC-SA-4.0"
+source = "https://github.com/anthonykour/nismos-creative-flight"
+categories = ["utility"]
+tags = ["flight", "survival"]
+
+icon = "icons/nismos_creative_flight.png"
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-12"
+game = "26.3"
+file = "nismos_creative_flight.hmod"
+sha256 = "3d77947f53e0dbc48572dad5edede85feea3a39b9e6344bc3a1671aa998e1ad4"
+changelog = "Includes the SDK notices and GPL v3 and LGPL v3 texts."
