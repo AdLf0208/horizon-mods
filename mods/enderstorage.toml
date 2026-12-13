@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-13"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "57e9c3adcdf1c96ab0f1676e20e832db68b93b3cd8afd98ebe5cbd249466ccf5"
+changelog = """EnderStorage 0.2.10 item_storage_size config (gap 9 complete): gate first logged jar javap item_storage_size int comment 0=3x3 1=3x9 2=6x9 default1 read once at load into static storageSize sizes {9,27,54} sizes every inventory and chest/pouch container persisted size aligns on load (alignSize grow pads shrink compacts non-empty forward). Out-of-range values crash upstream raw array index port clamps to 27 recorded deviation. Pin ModContainer declared once at register vanilla generic_9x1/9x3/9x6 and server open_menu(rows) present GREEN declaration/store/pouch rows. config_loading runs after register so declare reads config/enderstorage.cfg from disk at registration. Live mid-run resize blocked(no-container-redeclaration-surface) matches upstream read-once proof flips on disk and relaunches. Implementation runtime storage_size() 0/1/2 to 9/27/54 I: spelling last-wins else27 menu_rows MAX_SLOTS Store carries declared slots with_slots/set_slots align merge over store count decode keeps indices at most53. Support declared size read at registration into DECLARED_SLOTS container/menu and all fixed-27 sites (mirrors break-emptying pouch rows/clicks/quick-move) follow it loaded store aligns on ensure_world config_loaded deliberately does not apply size. DEFAULT_CONFIG gains item_storage_size=1 bump 0.2.10 description/README updated. Routing forwarded first BUILD_LOCAL unset unit/clippy/buildx2/check/fits/fmt-check after fix; scoped-local only after logged forwarded failure exact step: fmt forwarded EXIT:1 to local cargo fmt forwarded check EXIT:0, launcher forwarded EXIT:127 script absent far box to local native-11cd443 built, e2e forwarded EXIT:127 script absent far box to local legs. TDD red EXIT:101 (16 missing symbols forwarded) to green 67 passed (63+4 new). Ladder clippy clean build x2 byte-identical check/fits Made for 11cd443 verify-package 1/1 dialect green. Proved in game PASS EXIT:0 all parsed: default control container slots27; flip =2 + relaunch fresh chest slots54 before/after deposit has copper x4 ok 54-slot menu copper slot300; flip =0 + relaunch fresh chest slots9 has lapis x2 ok 9-slot menu. Same run personalItem (diamond4->4 emerald3->2) anarchy owned pouch tank legs green floor x=34 preserved. SELFTEST FAIL EXIT:1 control PASS/FAIL pair dialect PASS/FAIL pair. Vision none headless no screenshot claim. Gates check-slice exit0 e2e logs53/53 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-13"
 game = "26.3"
