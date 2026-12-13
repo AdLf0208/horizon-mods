@@ -136,6 +136,16 @@ pub struct Rtp {
     told: bool,
 }
 
+/// A newcomer placed on terrain the generator promised before its chunk was loaded: the loaded chunk is checked
+/// once, and a spot that trees, lava or cacti spoiled is replaced by a regular start.
+#[derive(Clone, Debug, PartialEq)]
+struct Settle {
+    uuid: u128,
+    spot: Place,
+    /// When to give up waiting for the chunk (ms).
+    until: i64,
+}
+
 /// A loaded chunk's columns, as the game read them: each column's `x`,
 /// `z`, height (the first block above its ground) and its ground, feet and
 /// head blocks, as indexes into `palette`.
@@ -149,6 +159,8 @@ pub struct Ground {
 /// top block, the water surface over it if any, and the biome.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Terrain {
+    /// One above the highest solid block (`native_terrain_surface`'s `height`).
+    pub height: i32,
     pub block: String,
     pub water: Option<i32>,
     pub biome: String,
@@ -163,6 +175,10 @@ fn terrain_ok(t: &Terrain) -> bool {
 
 /// How many columns `/rtp` draws on the ring and asks the terrain about at once.
 const RTP_CANDIDATES: usize = 96;
+
+/// How many columns a join asks the terrain about, on the login path: a newcomer is placed from the first
+/// frame, so the ask is capped (no dry one means the teleport after the join searches the whole ring).
+const JOIN_CANDIDATES: usize = 24;
 
 /// Where a teleport goes.
 #[derive(Clone, Debug, PartialEq)]
@@ -185,8 +201,12 @@ pub struct Pending {
     from: Place,
     health: f32,
     due: i64,
-    /// A random start for a newcomer: no warmup, and no moving or damage calls it off.
+    /// A random start (a newcomer's join, a respawn): no warmup, no moving or damage calls it off, and it leaves
+    /// `/back` and the teleport cooldown as they were.
     welcome: bool,
+    /// Whether landing starts the `/rtp` cooldown: a player's own `/rtp` and a respawn's random start do (so
+    /// dying over and over is no free `/rtp`); a newcomer's first random start does not.
+    rtp_cooldown: bool,
 }
 
 /// A `/tpa` request: `from` asks to go to `to`.
@@ -215,11 +235,12 @@ pub struct Teleport {
 }
 
 /// The cooldown and `/back` before a teleport, and the `/rtp` cooldown
-/// when it is one.
+/// when it is one. Each is None when the teleport left it alone (a random
+/// start), Some of what it was before otherwise.
 #[derive(Clone, Debug, PartialEq)]
 struct Undo {
-    last: Option<i64>,
-    back: Option<(Place, bool)>,
+    last: Option<Option<i64>>,
+    back: Option<Option<(Place, bool)>>,
     rtp: Option<Option<i64>>,
 }
 
@@ -250,8 +271,13 @@ pub struct Places {
     data: Data,
     /// Homes, warps or the spawn changed: written at the next save.
     changed: bool,
-    /// Players placed at the world spawn who are to start at a random spot, once they are on.
-    welcome_queue: Vec<u128>,
+    /// Players placed at the world spawn who are to start at a random spot, once they are on: who, and whether
+    /// landing as a respawn's start starts the `/rtp` cooldown (a newcomer's first start does not).
+    welcome_queue: Vec<(u128, bool)>,
+    /// Newcomers placed at their random start by the game's join hook, whose chunk is not checked yet.
+    settling: Vec<Settle>,
+    /// Newcomers the join hook placed whose join has not completed (`arrived`): not marked until it does.
+    placed: HashSet<u128>,
     /// Time played changed: written once a minute.
     played_at: Option<i64>,
     pub pending: Vec<Pending>,
@@ -385,6 +411,8 @@ impl Places {
             data,
             changed: false,
             welcome_queue: Vec::new(),
+            settling: Vec::new(),
+            placed: HashSet::new(),
             played_at: None,
             pending: Vec::new(),
             requests: Vec::new(),
@@ -479,13 +507,23 @@ impl Places {
             self.changed = true;
         }
         match t.undo.last {
-            Some(at) => self.last.insert(t.uuid, at),
-            None => self.last.remove(&t.uuid),
-        };
+            Some(Some(at)) => {
+                self.last.insert(t.uuid, at);
+            }
+            Some(None) => {
+                self.last.remove(&t.uuid);
+            }
+            None => {}
+        }
         match &t.undo.back {
-            Some(b) => self.back.insert(t.uuid, b.clone()),
-            None => self.back.remove(&t.uuid),
-        };
+            Some(Some(b)) => {
+                self.back.insert(t.uuid, b.clone());
+            }
+            Some(None) => {
+                self.back.remove(&t.uuid);
+            }
+            None => {}
+        }
     }
 
     /// Whole seconds left before the player's next teleport, if any.
@@ -510,6 +548,7 @@ impl Places {
             health: me.health,
             due: now + self.config.warmup_seconds.max(0) * 1000,
             welcome: false,
+            rtp_cooldown: true,
         });
         if self.config.warmup_seconds > 0 {
             vec![Out::Reply(format!(
@@ -538,12 +577,13 @@ impl Places {
                 ))];
             }
         }
-        self.rtp_start(me, now, false)
+        self.rtp_start(me, now, false, true)
     }
 
-    /// Draws the chunks to try and starts `/rtp`'s search; `welcome` makes it a newcomer's start (no warmup, no
-    /// cooldown, nothing calls it off).
-    fn rtp_start(&mut self, me: &Body, now: i64, welcome: bool) -> Vec<Out> {
+    /// Draws the chunks to try and starts `/rtp`'s search; `welcome` makes it a random start (no warmup, nothing
+    /// calls it off, and it leaves `/back` and the teleport cooldown alone). `rtp_cooldown` is a respawn
+    /// start's: landing still starts the `/rtp` cooldown.
+    fn rtp_start(&mut self, me: &Body, now: i64, welcome: bool, rtp_cooldown: bool) -> Vec<Out> {
         let centre = match &self.data.spawn {
             Some(s) if s.dimension == OVERWORLD => (s.x, s.z),
             _ => (0.0, 0.0),
@@ -574,19 +614,132 @@ impl Places {
             health: me.health,
             due: now,
             welcome: true,
+            rtp_cooldown,
         });
         Vec::new()
     }
 
-    /// A player joined: a newcomer (never played here, no spawn point) is to start at a random spot.
-    pub fn arrived(&mut self, uuid: u128) {
+    /// Whether a joining player is a newcomer: never played here, no spawn point, not yet given a random start.
+    fn is_newcomer(&self, uuid: u128) -> bool {
         let key = smp_store::uuid_string(uuid);
-        let new = !self.data.played.contains_key(&key)
+        !self.data.played.contains_key(&key)
             && !self.data.spawn_set.contains(&key)
-            && !self.data.wild_start.contains(&key);
-        if new && self.data.wild_start.insert(key) {
+            && !self.data.wild_start.contains(&key)
+    }
+
+    /// A newcomer who is given their random start now, said once: the player is marked, so the join's own news
+    /// (`arrived`) does not start them a second time.
+    fn newcomer(&mut self, uuid: u128) -> bool {
+        if self.is_newcomer(uuid) {
+            self.mark_started(uuid);
+            return true;
+        }
+        false
+    }
+
+    fn mark_started(&mut self, uuid: u128) {
+        if self.data.wild_start.insert(smp_store::uuid_string(uuid)) {
             self.changed = true;
-            self.welcome_queue.push(uuid);
+        }
+    }
+
+    /// A player joined: a newcomer is to start at a random spot. One the join hook placed is only marked now,
+    /// once the join has completed: a join that fails after the hook leaves them a newcomer.
+    pub fn arrived(&mut self, uuid: u128) {
+        if self.placed.remove(&uuid) {
+            self.mark_started(uuid);
+        } else if self.newcomer(uuid) {
+            self.welcome_queue.push((uuid, false));
+        }
+    }
+
+    /// A player is about to be placed at a join (the game's `player_spawn_location` hook): a newcomer gets a
+    /// spot, so they never appear at the world spawn and no teleport follows. One is drawn on the ring, not in
+    /// a chunk `claimed` by another player (as `/rtp` keeps off claimed land), and `terrain` is asked about at
+    /// most `JOIN_CANDIDATES` of them; the first dry one is where they appear. None when they start where
+    /// the game puts them. Terrain the generator cannot tell leaves the start to the teleport that follows the
+    /// join. The chunk is checked once it is loaded (`settle_look`).
+    pub fn join_spot<F>(
+        &mut self,
+        uuid: u128,
+        now: i64,
+        terrain: &mut F,
+        claimed: &dyn Fn(i32, i32) -> bool,
+    ) -> Option<Place>
+    where
+        F: FnMut(&[(i32, i32)]) -> Option<Vec<Option<Terrain>>>,
+    {
+        if !self.is_newcomer(uuid) {
+            return None;
+        }
+        self.settling.retain(|s| s.uuid != uuid);
+        self.placed.remove(&uuid);
+        let centre = match &self.data.spawn {
+            Some(s) if s.dimension == OVERWORLD => (s.x, s.z),
+            _ => (0.0, 0.0),
+        };
+        let mut columns = self.rtp_columns(centre, self.border);
+        columns.retain(|&(x, z)| !claimed(x, z));
+        columns.truncate(JOIN_CANDIDATES);
+        let spot = terrain(&columns).and_then(|seen| {
+            columns.iter().zip(seen).find_map(|(&(x, z), t)| {
+                let t = t.filter(terrain_ok)?;
+                Some(Place {
+                    dimension: OVERWORLD.into(),
+                    x: f64::from(x) + 0.5,
+                    y: f64::from(t.height),
+                    z: f64::from(z) + 0.5,
+                })
+            })
+        });
+        // No spot: the teleport after the join does it (`arrived` queues it).
+        if let Some(s) = &spot {
+            self.placed.insert(uuid);
+            self.settling.push(Settle {
+                uuid,
+                spot: s.clone(),
+                until: now + self.config.rtp_search_seconds.max(0) * 1000,
+            });
+        }
+        spot
+    }
+
+    /// Reads the chunk of each newcomer the join hook placed: where trees, lava or a cactus spoiled the spot, a
+    /// regular random start follows (a teleport that touches neither `/back` nor the cooldowns). A chunk that
+    /// is not loaded is waited for, but not for ever. The ground is read from the heightmap (the first block
+    /// above the highest that stops motion, as the generator's `height` is), and sound when the placed player
+    /// stands on it or falls at most one block to it; a tree, a higher ground than promised, is not.
+    pub fn settle_look(
+        &mut self,
+        now: i64,
+        look: &mut dyn FnMut(u128, (i32, i32)) -> Option<Ground>,
+    ) {
+        for s in std::mem::take(&mut self.settling) {
+            let (x, z) = (s.spot.x.floor() as i32, s.spot.z.floor() as i32);
+            let Some(ground) = look(s.uuid, (x >> 4, z >> 4)) else {
+                if now > s.until {
+                    self.welcome_queue.push((s.uuid, false));
+                } else {
+                    self.settling.push(s);
+                }
+                continue;
+            };
+            let sound = ground.columns.iter().any(|&(cx, cz, y, [g, f, h])| {
+                let ok = |i: u16, room: bool| {
+                    ground
+                        .palette
+                        .get(usize::from(i))
+                        .is_some_and(|n| if room { room_ok(n) } else { ground_ok(n) })
+                };
+                (cx, cz) == (x, z)
+                    && (0.0..=1.0).contains(&(s.spot.y - f64::from(y)))
+                    && ok(g, false)
+                    && ok(f, true)
+                    && ok(h, true)
+            });
+            if !sound {
+                self.welcome_queue.push((s.uuid, false));
+            }
         }
     }
 
@@ -595,8 +748,16 @@ impl Places {
     pub fn respawned(&mut self, uuid: u128) {
         let key = smp_store::uuid_string(uuid);
         if !self.data.spawn_set.contains(&key) {
-            self.welcome_queue.push(uuid);
+            // A respawn's random start starts the `/rtp` cooldown: dying over and over is no free `/rtp`.
+            self.welcome_queue.push((uuid, true));
         }
+    }
+
+    /// A player died at `at` (the game's death hook): `/back` goes there. The once-a-second tick sees deaths
+    /// too, but a respawn can come before it does, and the respawn's random start must not lose the spot.
+    pub fn died(&mut self, uuid: u128, at: Place) {
+        self.dead.insert(uuid);
+        self.back.insert(uuid, (at, true));
     }
 
     /// A player's spawn point was set (a bed, an anchor, a command) or reset by a death (`cause`).
@@ -697,12 +858,22 @@ impl Places {
         })
     }
 
+    /// Whether `uuid` still waits for their random start: placed by the join hook and not checked yet, sent
+    /// after the join, or a random start on its way. The tree that spoiled a placed newcomer's spot must not
+    /// suffocate them meanwhile (the game's damage check asks).
+    pub fn waiting_start(&self, uuid: u128) -> bool {
+        self.settling.iter().any(|s| s.uuid == uuid)
+            || self.welcome_queue.iter().any(|&(u, _)| u == uuid)
+            || self.pending.iter().any(|p| p.uuid == uuid && p.welcome)
+    }
+
     /// Whether an `/rtp` waits for land: the game reads it then
     /// (`rtp_look`).
     pub fn rtp_searching(&self) -> bool {
-        self.pending
-            .iter()
-            .any(|p| matches!(&p.to, To::Random(r) if r.spot.is_none() && (!r.chunks.is_empty() || !r.candidates.is_empty())))
+        !self.settling.is_empty()
+            || self.pending.iter().any(|p| {
+                matches!(&p.to, To::Random(r) if r.spot.is_none() && (!r.chunks.is_empty() || !r.candidates.is_empty()))
+            })
     }
 
     /// Each `/rtp` still looking reads the chunk it loads: None while it
@@ -733,6 +904,12 @@ impl Places {
     pub fn rtp_wanted(&mut self, now: i64) -> BTreeSet<(i32, i32)> {
         self.release.retain(|&(_, until)| until > now);
         let mut wanted: BTreeSet<(i32, i32)> = self.release.iter().map(|&(c, _)| c).collect();
+        for s in &self.settling {
+            wanted.insert((
+                (s.spot.x.floor() as i32) >> 4,
+                (s.spot.z.floor() as i32) >> 4,
+            ));
+        }
         for p in &self.pending {
             if let To::Random(r) = &p.to
                 && let Some(&c) = r.chunks.first()
@@ -1054,13 +1231,13 @@ impl Places {
         }
         // Newcomers and respawned players on a random start: once they are on.
         let queued = std::mem::take(&mut self.welcome_queue);
-        for uuid in queued {
+        for (uuid, charge_rtp) in queued {
             match bodies.iter().find(|b| b.uuid == uuid) {
                 Some(me) if me.at.dimension == OVERWORLD && me.health > 0.0 => {
-                    self.rtp_start(me, now, true);
+                    self.rtp_start(me, now, true, charge_rtp);
                 }
                 Some(_) => {}
-                None => self.welcome_queue.push(uuid),
+                None => self.welcome_queue.push((uuid, charge_rtp)),
             }
         }
         for p in std::mem::take(&mut self.pending) {
@@ -1134,9 +1311,13 @@ impl Places {
                         let mut done = format!("Teleported to {what}.");
                         let mut undo_rtp = None;
                         if let Some((chunk, d)) = rtp {
-                            undo_rtp =
-                                Some(self.data.rtp.insert(smp_store::uuid_string(p.uuid), now));
-                            self.changed = true;
+                            // A respawn's random start costs the `/rtp` cooldown; a newcomer's first start
+                            // does not.
+                            if !p.welcome || p.rtp_cooldown {
+                                undo_rtp =
+                                    Some(self.data.rtp.insert(smp_store::uuid_string(p.uuid), now));
+                                self.changed = true;
+                            }
                             // Held a little longer: the player's own view takes it over.
                             self.release.push((chunk, now + 10_000));
                             done = format!(
@@ -1146,10 +1327,21 @@ impl Places {
                                 to.z.floor()
                             );
                         }
-                        let undo = Undo {
-                            last: self.last.insert(p.uuid, now),
-                            back: self.back.insert(p.uuid, (p.from.clone(), false)),
-                            rtp: undo_rtp,
+                        // A random start is not the player's own teleport: `/back` stays where they
+                        // died (or was), and no teleport cooldown starts. A respawn's start still records
+                        // the `/rtp` cooldown above, so its undo can put that back.
+                        let undo = if p.welcome {
+                            Undo {
+                                last: None,
+                                back: None,
+                                rtp: undo_rtp,
+                            }
+                        } else {
+                            Undo {
+                                last: Some(self.last.insert(p.uuid, now)),
+                                back: Some(self.back.insert(p.uuid, (p.from.clone(), false))),
+                                rtp: undo_rtp,
+                            }
                         };
                         go.push(Teleport {
                             uuid: p.uuid,
@@ -1653,6 +1845,217 @@ mod tests {
     }
 
     #[test]
+    fn a_random_start_after_a_death_keeps_back_at_the_death_but_starts_the_rtp_cooldown() {
+        let d = dir();
+        let mut p = Places::open(&d, Config::default()).unwrap();
+        p.rng = 7;
+        // A's death is seen by the tick; B's only by the death hook, as B respawns before the next tick.
+        let a_dead = Body {
+            health: 0.0,
+            ..body(A, 100.0)
+        };
+        p.tick(&[a_dead, body(B, 0.0)], 0);
+        p.died(B, place(200.0));
+        p.respawned(A);
+        p.respawned(B);
+        // Both back at the world spawn, then sent to a random spot each.
+        let spawn = [body(A, 0.0), body(B, 0.0)];
+        p.tick(&spawn, 1_000);
+        p.rtp_screen(&mut |_| None);
+        for _ in 0..16 {
+            p.rtp_look(&mut |_, c| grass(c));
+        }
+        let (_, go) = p.tick(&spawn, 1_050);
+        assert_eq!(go.len(), 2, "both sent to a random spot: {go:?}");
+        let there: Vec<Body> = go
+            .iter()
+            .map(|t| Body {
+                at: t.to.clone(),
+                ..body(t.uuid, 0.0)
+            })
+            .collect();
+        for (who, died_at) in [(A, 100.0), (B, 200.0)] {
+            // The respawn's start costs the /rtp cooldown (dying over and over is no free /rtp), but no
+            // teleport cooldown: /back starts at once, and goes to the death.
+            let out = p.command(&player(who, 0), &there, 1_100, "rtp").unwrap();
+            assert_eq!(
+                out,
+                vec![Out::Error("Wait 10 s before your next /rtp.".into())],
+                "/rtp: {out:?}"
+            );
+            let out = p.command(&player(who, 0), &there, 1_100, "back").unwrap();
+            assert!(matches!(&out[0], Out::Reply(_)), "/back: {out:?}");
+            let (_, back) = p.tick(&there, 4_100);
+            assert_eq!(back.len(), 1);
+            assert_eq!(back[0].to, place(died_at));
+            assert_eq!(back[0].done, "Teleported to where you died.");
+        }
+        assert_eq!(p.data.rtp.len(), 2, "both respawn starts charged: {:?}", p.data.rtp);
+        // The game failing to make a respawn start puts the /rtp cooldown back.
+        for t in &go {
+            p.call_off(t);
+        }
+        assert!(p.data.rtp.is_empty(), "charged, then undone: {:?}", p.data.rtp);
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn a_newcomer_is_placed_at_a_dry_spot_by_the_join_hook_and_is_sent_only_if_it_proves_spoiled() {
+        let d = dir();
+        let mut p = Places::open(&d, Config::default()).unwrap();
+        p.rng = 7;
+        // The hook places A on the first dry column; the join's own news then starts nothing.
+        let spot = p
+            .join_spot(A, 0, &mut |c| terrain_by_chunk(c), &|_, _| false)
+            .unwrap();
+        assert_eq!(spot.dimension, OVERWORLD);
+        assert_eq!(spot.y, 65.0);
+        assert_eq!(((spot.x.floor() as i32) >> 4) % 2, 0, "on land: {spot:?}");
+        assert!(p.waiting_start(A), "placed, chunk unchecked");
+        p.arrived(A);
+        // A second join (a veteran now) is left where the game puts them.
+        assert_eq!(
+            p.join_spot(A, 0, &mut |c| terrain_by_chunk(c), &|_, _| false),
+            None
+        );
+        let here = [Body {
+            at: spot.clone(),
+            ..body(A, 0.0)
+        }];
+        assert!(p.rtp_searching(), "the spot's chunk is to be checked");
+        assert!(
+            p.rtp_wanted(0)
+                .contains(&((spot.x.floor() as i32 >> 4), (spot.z.floor() as i32 >> 4)))
+        );
+        // Not loaded yet: nothing happens, and the player is not sent.
+        p.settle_look(1_000, &mut |_, _| None);
+        assert!(p.rtp_searching());
+        // Loaded, and sound: they stay where they were placed.
+        p.settle_look(2_000, &mut |_, c| grass(c));
+        assert!(!p.rtp_searching());
+        assert!(!p.waiting_start(A), "settled: {spot:?}");
+        p.tick(&here, 3_000);
+        p.rtp_screen(&mut |_| None);
+        let (_, go) = p.tick(&here, 4_000);
+        assert!(go.is_empty(), "no teleport: {go:?}");
+        // B's spot proves to be lava once loaded: a regular random start follows, with no `/rtp` cooldown.
+        let b = p
+            .join_spot(B, 10_000, &mut |c| terrain_by_chunk(c), &|_, _| false)
+            .unwrap();
+        p.settle_look(11_000, &mut |_, c| {
+            chunk(c, "minecraft:lava", "minecraft:air", "minecraft:air").into()
+        });
+        assert!(p.waiting_start(B), "spoiled spot being replaced");
+        let there = [Body {
+            at: b,
+            ..body(B, 0.0)
+        }];
+        p.tick(&there, 12_000);
+        p.rtp_screen(&mut |_| None);
+        for _ in 0..16 {
+            p.rtp_look(&mut |_, c| grass(c));
+        }
+        let (_, go) = p.tick(&there, 12_050);
+        assert_eq!(go.len(), 1, "sent to a sound spot: {go:?}");
+        assert!(!p.waiting_start(B), "landed");
+        assert!(p.data.rtp.is_empty(), "a newcomer's start costs no /rtp cooldown");
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn a_newcomer_whose_join_failed_is_placed_again_and_ground_a_block_lower_is_sound() {
+        let d = dir();
+        let mut p = Places::open(&d, Config::default()).unwrap();
+        p.rng = 7;
+        // The join fails after the hook (no `arrived`): the player is still a newcomer and is placed again.
+        let first = p
+            .join_spot(A, 0, &mut |c| terrain_by_chunk(c), &|_, _| false)
+            .unwrap();
+        let again = p.join_spot(A, 1_000, &mut |c| terrain_by_chunk(c), &|_, _| false);
+        assert!(again.is_some(), "still a newcomer");
+        p.arrived(A);
+        assert_eq!(
+            p.join_spot(A, 2_000, &mut |c| terrain_by_chunk(c), &|_, _| false),
+            None
+        );
+        assert!(
+            !p.welcome_queue.contains(&(A, false)),
+            "placed, so not sent: {first:?}"
+        );
+        // The loaded ground one block under the promised height is fine; one above it (a log) is not.
+        let lower = |c| {
+            let mut g = grass(c).unwrap();
+            g.columns.iter_mut().for_each(|col| col.2 = 64);
+            Some(g)
+        };
+        let higher = |c| {
+            let mut g = grass(c).unwrap();
+            g.columns.iter_mut().for_each(|col| col.2 = 66);
+            Some(g)
+        };
+        p.join_spot(B, 3_000, &mut |c| terrain_by_chunk(c), &|_, _| false)
+            .unwrap();
+        p.settle_look(4_000, &mut |_, c| lower(c));
+        assert!(!p.welcome_queue.contains(&(B, false)));
+        assert!(!p.waiting_start(B), "ground a block lower is sound");
+        p.join_spot(3, 5_000, &mut |c| terrain_by_chunk(c), &|_, _| false)
+            .unwrap();
+        p.settle_look(6_000, &mut |_, c| higher(c));
+        assert!(p.welcome_queue.contains(&(3, false)));
+        assert!(p.waiting_start(3), "higher ground spoils the spot");
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn a_newcomer_whose_terrain_is_unknown_is_sent_after_the_join_as_before() {
+        let d = dir();
+        let mut p = Places::open(&d, Config::default()).unwrap();
+        p.rng = 7;
+        assert_eq!(p.join_spot(A, 0, &mut |_| None, &|_, _| false), None);
+        p.arrived(A);
+        let here = [body(A, 0.0)];
+        p.tick(&here, 1_000);
+        p.rtp_screen(&mut |_| None);
+        for _ in 0..8 {
+            p.rtp_look(&mut |_, c| grass(c));
+        }
+        let (_, go) = p.tick(&here, 1_050);
+        assert_eq!(go.len(), 1, "sent once: {go:?}");
+        assert!(p.data.rtp.is_empty(), "a newcomer's start costs no /rtp cooldown");
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn a_newcomer_is_not_placed_on_claimed_land_and_the_join_ask_is_capped() {
+        let d = dir();
+        let mut p = Places::open(&d, Config::default()).unwrap();
+        p.rng = 7;
+        // Every dry (even) chunk claimed by another player: no spot, and the ask stayed within the cap.
+        let mut asked = 0;
+        let spot = p.join_spot(
+            A,
+            0,
+            &mut |c| {
+                asked = c.len();
+                terrain_by_chunk(c)
+            },
+            &|x, _| (x >> 4) % 2 == 0,
+        );
+        assert_eq!(spot, None);
+        assert_eq!(asked, JOIN_CANDIDATES);
+        // Claiming only the wet chunks leaves the dry land: placed there.
+        let spot = p
+            .join_spot(B, 1_000, &mut |c| terrain_by_chunk(c), &|x, _| (x >> 4) % 2 != 0)
+            .unwrap();
+        assert_eq!(
+            ((spot.x.floor() as i32) >> 4) % 2,
+            0,
+            "on unclaimed land: {spot:?}"
+        );
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
     fn a_newcomer_starts_at_a_random_spot_once_a_player_with_a_spawn_point_never() {
         let d = dir();
         let mut p = Places::open(&d, Config::default()).unwrap();
@@ -1810,6 +2213,7 @@ mod tests {
                 .map(|&(x, _)| {
                     let land = (x >> 4) % 2 == 0;
                     Some(Terrain {
+                        height: 65,
                         block: if land {
                             "minecraft:grass_block"
                         } else {
@@ -1924,6 +2328,7 @@ mod tests {
                     .iter()
                     .map(|_| {
                         Some(Terrain {
+                            height: 63,
                             block: "minecraft:sand".into(),
                             water: Some(63),
                             biome: "minecraft:ocean".into(),

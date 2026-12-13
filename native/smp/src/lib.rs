@@ -382,6 +382,30 @@ impl Hooks for Mod {
         glue::spawn_news(event.player, "join");
     }
 
+    /// A player who joined is about to be placed: a newcomer is placed at a random spot, not at the world spawn.
+    fn player_spawn_location(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerSpawnLocationEvent<'_>,
+    ) {
+        glue::place_join(
+            &mut Game::new(host),
+            event.player,
+            event.level,
+            event.position,
+        );
+    }
+
+    /// A newcomer the join hook placed, whose chunk is not checked yet (or whose spoiled spot is being
+    /// replaced): the tree that spoiled it must not suffocate them meanwhile.
+    fn entity_invulnerability_check(
+        &self,
+        _level: mod_api::LevelSide,
+        event: &mut mod_api::EntityInvulnerabilityCheckEvent<'_>,
+    ) {
+        glue::settling_hurt(event);
+    }
+
     /// A player left: an open `/sell` menu of theirs is settled.
     fn player_logged_out(
         &self,
@@ -389,6 +413,11 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerLoggedOutEvent<'_>,
     ) {
         glue::player_left(event.player);
+    }
+
+    /// A player died: `/back` goes where they died, even when they respawn before the SMP's next look.
+    fn player_died(&self, host: &mut dyn ServerHost, event: &mut mod_api::PlayerDiedEvent<'_>) {
+        glue::player_died(&Game::new(host), event.player);
     }
 
     /// A player respawned: a newcomer or a player with no spawn point starts at a random spot.

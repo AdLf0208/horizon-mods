@@ -151,9 +151,16 @@ static RTP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(f
 const RTP_TICKET: &str = "smp:rtp";
 /// Spawn news for `Places`, from the hooks: a join, a respawn, or a spawn point set (the cause).
 static SPAWNS: Mutex<Vec<(u128, &'static str)>> = Mutex::new(Vec::new());
+/// Deaths from the game's death hook, with where each player died, for `/back` (`Places::died`).
+static DEATHS: Mutex<Vec<(u128, Place)>> = Mutex::new(Vec::new());
 /// What each `/rtp`'s reads cost the Overworld's tick, by player: reads,
 /// total and longest (µs), for the line logged when they land.
 static RTP_COST: Mutex<Vec<(u128, u32, u64, u64)>> = Mutex::new(Vec::new());
+
+/// Entity ids of players still waiting for their random start (a newcomer the join hook placed, whose chunk
+/// is not checked yet, or one being sent to a sound spot after theirs spoiled): rebuilt at each tick from the
+/// players on. Suffocation does not hurt them meanwhile (`settling_hurt`).
+static SETTLING_IDS: Mutex<Vec<i32>> = Mutex::new(Vec::new());
 
 fn open(dir: PathBuf) -> Smp {
     let config_path = dir.join("config.json");
@@ -834,23 +841,7 @@ pub(crate) fn level_ticked(game: &mut Game<'_>, overworld: bool) {
     let game = &*game;
     // The columns an `/rtp` drew are asked about first, from the generator: no chunk is loaded for them, and
     // only the dry land's chunks are held.
-    places.rtp_screen(&mut |columns| {
-        let seen = game
-            .h
-            .terrain_surface(smp_places::OVERWORLD, columns)
-            .ok()?;
-        Some(
-            seen.into_iter()
-                .map(|c| {
-                    c.map(|c| smp_places::Terrain {
-                        block: c.block,
-                        water: c.water,
-                        biome: c.biome,
-                    })
-                })
-                .collect(),
-        )
-    });
+    places.rtp_screen(&mut |columns| terrain_of(game, columns));
     let mut cost = RTP_COST.lock().unwrap_or_else(|e| e.into_inner());
     places.rtp_look(&mut |uuid, (cx, cz)| {
         let started = std::time::Instant::now();
@@ -862,7 +853,108 @@ pub(crate) fn level_ticked(game: &mut Game<'_>, overworld: bool) {
         }
         ground
     });
+    places.settle_look(crate::now_ms(), &mut |uuid, chunk| {
+        read_chunk(game, claims, uuid, chunk)
+    });
     RTP.store(places.rtp_searching(), Relaxed);
+}
+
+/// What the generator makes at `columns` of the Overworld, None when the game cannot say.
+fn terrain_of(game: &Game<'_>, columns: &[(i32, i32)]) -> Option<Vec<Option<smp_places::Terrain>>> {
+    let seen = game
+        .h
+        .terrain_surface(smp_places::OVERWORLD, columns)
+        .ok()?;
+    Some(
+        seen.into_iter()
+            .map(|c| {
+                c.map(|c| smp_places::Terrain {
+                    height: c.height,
+                    block: c.block,
+                    water: c.water,
+                    biome: c.biome,
+                })
+            })
+            .collect(),
+    )
+}
+
+/// A player who joined is about to be placed (`player_spawn_location`): a newcomer starts at a random spot, so
+/// the game puts them there and they never appear at the world spawn. Nothing changes when the terrain cannot be
+/// asked: the teleport after the join does it (`spawn_news`).
+pub(crate) fn place_join(
+    game: &mut Game<'_>,
+    uuid: u128,
+    level: &mut mod_api::LevelDimension,
+    position: &mut [f64; 3],
+) {
+    let Some(dir) = game.native_world_dir() else {
+        return;
+    };
+    let mut guard = state(dir.join(smp_store::DIR));
+    let Some(smp) = guard.as_mut() else {
+        return;
+    };
+    let (Ok(places), claims) = (&mut smp.places, &smp.claims) else {
+        return;
+    };
+    places.border = world_border(game);
+    let game = &*game;
+    let now = crate::now_ms();
+    // The terrain ask runs on the login path, holding the state: capped in `join_spot`, and timed here into
+    // the same cost an `/rtp`'s reads are charged.
+    let (mut asked, mut spent, mut longest) = (0u32, 0u64, 0u64);
+    let spot = places.join_spot(
+        uuid,
+        now,
+        &mut |columns| {
+            let started = std::time::Instant::now();
+            let seen = terrain_of(game, columns);
+            let us = started.elapsed().as_micros() as u64;
+            asked += columns.len() as u32;
+            spent += us;
+            longest = longest.max(us);
+            seen
+        },
+        &|x, z| {
+            claims
+                .as_ref()
+                .ok()
+                .and_then(|c| c.owner(smp_places::OVERWORLD, x, z))
+                .is_some_and(|owner| owner != uuid)
+        },
+    );
+    if asked > 0 {
+        let mut cost = RTP_COST.lock().unwrap_or_else(|e| e.into_inner());
+        match cost.iter_mut().find(|c| c.0 == uuid) {
+            Some(c) => {
+                c.1 += asked;
+                c.2 += spent;
+                c.3 = c.3.max(longest);
+            }
+            None => cost.push((uuid, asked, spent, longest)),
+        }
+    }
+    if let Some(spot) = spot {
+        *level = mod_api::LevelDimension::Overworld;
+        *position = [spot.x, spot.y, spot.z];
+    }
+    RTP.store(places.rtp_searching(), std::sync::atomic::Ordering::Relaxed);
+    BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// A hit on an entity (`entity_invulnerability_check`): a player still waiting for their random start takes
+/// no suffocation damage from the tree they were placed inside before their chunk was checked; `/kill` and
+/// the void still do.
+pub(crate) fn settling_hurt(event: &mut mod_api::EntityInvulnerabilityCheckEvent<'_>) {
+    if event.source.damage_type == "minecraft:in_wall"
+        && SETTLING_IDS
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .contains(&event.entity)
+    {
+        event.invulnerable = true;
+    }
 }
 
 /// Chunk `(cx, cz)` of the Overworld as `/rtp` reads it, None while it isn't
@@ -1316,10 +1408,28 @@ pub(crate) fn spawn_news(uuid: u128, kind: &'static str) {
     BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
 }
 
-/// Hands the spawn news to `Places`.
+/// A player died (`player_died`, before the game respawns them): where they died, for `/back`. Read here, as the
+/// once-a-second look at the players can miss a death the respawn ends first.
+pub(crate) fn player_died(game: &Game<'_>, uuid: u128) {
+    let Some(p) = game.player_info(uuid) else {
+        return;
+    };
+    let at = bodies(std::slice::from_ref(&p)).remove(0).at;
+    DEATHS
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .push((uuid, at));
+    BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Hands the deaths and the spawn news to `Places`, deaths first: a respawn follows its death.
 fn note_spawns(smp: &mut Smp) {
+    let deaths = std::mem::take(&mut *DEATHS.lock().unwrap_or_else(|e| e.into_inner()));
     let news = std::mem::take(&mut *SPAWNS.lock().unwrap_or_else(|e| e.into_inner()));
     if let Ok(p) = &mut smp.places {
+        for (uuid, at) in deaths {
+            p.died(uuid, at);
+        }
         for (uuid, kind) in news {
             match kind {
                 "join" => p.arrived(uuid),
@@ -2962,7 +3072,10 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     };
     let mut guard = state(dir.join(smp_store::DIR));
     let smp = guard.as_mut().expect("opened");
-    let warming = smp.places.as_ref().is_ok_and(|p| !p.pending.is_empty());
+    let warming = smp
+        .places
+        .as_ref()
+        .is_ok_and(|p| !p.pending.is_empty() || p.rtp_searching());
     let players = if n.is_multiple_of(20) || warming {
         game.native_server_players()
     } else {
@@ -2976,6 +3089,17 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         sell::closed(game, smp, uuid);
     }
     note_spawns(smp);
+    // Who is still waiting for their random start, by entity id, for `settling_hurt`: refreshed while anyone
+    // waits (above) and once a second otherwise.
+    if !players.is_empty()
+        && let Ok(p) = &smp.places
+    {
+        *SETTLING_IDS.lock().unwrap_or_else(|e| e.into_inner()) = players
+            .iter()
+            .filter(|player| p.waiting_start(player.uuid))
+            .map(|player| player.entity_id)
+            .collect();
+    }
     check_nicknames(game, smp, &dir);
     // Players a mod hides (a staff mod's vanish) are neither announced nor
     // counted.
@@ -3336,7 +3460,10 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         .as_ref()
         .map(|b| b.config.title.clone())
         .unwrap_or_default();
-    let busy = smp.places.as_ref().is_ok_and(|p| !p.pending.is_empty())
+    let busy = smp
+        .places
+        .as_ref()
+        .is_ok_and(|p| !p.pending.is_empty() || p.rtp_searching())
         || !smp.trades.open.is_empty()
         || smp.casino.animating();
     BUSY.store(busy, Relaxed);
