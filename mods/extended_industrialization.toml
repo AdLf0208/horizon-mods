@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.28"
+published = "2026-12-13"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "829b76bb8ba110729f15da021bef6c94ecd53809415630056dcb14994365d35a"
+changelog = """Extended Industrialization 0.1.28 tesla interdimensional upgrade (gate overturned deviation 39): gate first logged jar semantics cited (EIItems.java:95 stacksTo-1 EPIC item; TeslaTowerUpgradeComponent.onUse copies 1 from hand into empty slot; voltage-first then interdimensional shortcut in TeslaReceiver). Per-part pin greps found every part expressible — controller ModContainer (farmers/array precedent), BlockPart::use_item_on + set_item_slot, LevelRef::block_entities enumeration. blocked(no tower upgrade-slot surface) was a port-declaration limit, not a pin limit. Remaining deferred parts recorded deviation 39: slot item-id admission blocked(no item-id resolution in can_place_item) and cross-dimension reception (own-level scan). Landed tesla_interdimensional_upgrade item + tower slot consumption (copy 1 from hand into empty slot) + interdimensional transmit shortcut. TDD red forwarded exit101 (12 feature-missing errors) to green 235 passed (was 232) clippy/fmt clean generators+casing green. Routing forwarded first per step BUILD_LOCAL unset; scoped-local only after logged forwarded failures exact steps: launcher forwarded exit10 ALSA/libudev, e2e forwarded exit1 no horizon-ctl remote. Package built twice identical check/fits/dialect/verify 1/1 green. Proved in game default PASS EXIT:0: far receiver linked reads too_far 0 FE through powered cycle without upgrade; right-click consumes upgrade inventory1 to0 tower upgrade tesla_interdimensional_upgrade x1 receivers2; upgraded cycle exact tower16000 to0 (640 drain) far and near receivers 0 to 7680 FE each. Crystallized/manure/honey/distilled/steel/canned + all earlier legs green same run. SELFTEST=teslaupgrade FAIL EXIT:1. Two measured reds kept: hand-clear set_count(0) refusal (fixed slot-clear None) and lethal-coil harness race (ticks38+40FE banked; control now asserts counter-frozen over two windows). Gates check-slice exit0 e2e logs108/108 exit0 skills PASS."""
+
+[[versions]]
 version = "0.1.27"
 published = "2026-12-13"
 game = "26.3"
