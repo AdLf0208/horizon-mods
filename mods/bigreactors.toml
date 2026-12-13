@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "744076ceb61e39d2b6a4035c56c0e7d882178a2dcd6568a250a564e27a41066d"
+changelog = """BigReactors 0.2.13 energizer charging port: gate first PASS energizerport/gate-chargingports? gate log EnergizerVariant.getChargerMaxRate EnergizerVariant.java:55-57 returns WideAmount.MAX_VALUE.doubleValue byte-identical jar-tag2.4.9 and2.4.27 no discrepancy unlike ReactorVariant reinforced5000vs25000 zero callers upstream port transfer rate also MAX_VALUE port applies saturated u32::MAX. Shell EnergizerPartType.ChargingPortFE exterior shell part MultiBlockEnergizer.java:206-208,212-221,338-375 interior refused capacity unchanged one energizer variant wrong-variant=wrong-machine reactor charging port hole master tick updateServer:312-330 distributes only while active charging active-only. Pin surfaces per part all present 0.2.12 precedents absent chargeable item shipped game blocked(no-item-energy-item-in-port) shipped increments only harness battery copy proves exact fill copy-only never shipped. TDD red sdk-test-red.log TEST_EXIT:101 13 errors to 91 passed clippy/fmt clean buildx2 byte-identical check/fits forwarded exit0 dialect43 verify-package1/1 routing BUILD_LOCAL unset forwarded first test/clippy/fmt/build/check/fits e2e scoped-local only after logged forwarded e2e EXIT:1 no GAME forwarded stated notes/report. Proved in game shipped/full A-P PASS EXIT:0 capacity683212743470724 parsed charging ports1 wrong-machine+interior refusals exact restored stone ejected harness e2e-P-harness battery0/600000 FE while off ejected600000/600000 FE energizer buffer711223->111223 FE exactly-600000 parsed counterfactuals FAIL EXIT:1 SELFTEST=energizerport real+600000 74ticks vs flipped18500 delivered0.2.12 Unknown block type bigreactors:energizerchargingportfe final-package P leg green e2e-P-final PASS EXIT:0 gates check-slice exit0 e2e logs58/58 and15/15 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-13"
 game = "26.3"
