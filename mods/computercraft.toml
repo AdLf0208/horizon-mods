@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f89b732c19e46faf220fd55d236f0e6e810a1c84684d671e1aafe882d1d11f9e"
+changelog = """ComputerCraft 0.2.45 pcall call-return alias (slice 46): probe first (pcallcallret-probe-0.2.45.md + Lua 5.4.9 oracle exit0): minted identity return, aliased-argument helper, return-of-call, plain-assignment receive, helper chain, multi-return picks, error-after-mutation, suspension replay (plus oracle-unchanged bounds wrong/swap picks equal-content distinct fresh-copy return). Blocked precisely unit-pinned unsorted table-field nested-call-arg direct-call-arg vararg-return pcall-return each blocked(pcall-table-writeback: call-return-alias: part). TDD red forwarded 463 passed 3 failed TEST_EXIT:101 (two new tests + flipped slice-45 pin) to green 466 passed first try. Mechanism slot-precise per-value return tracks (evaluate_list_tracked return_track_stack call_return_frames) registered at local/assignment doors builtin/coroutine/pcall doors clear frame no content match anywhere. Routing BUILD_LOCAL unset forwarded first red/green/ladder/buildsx2/check/fits forwarded green; scoped-local only after logged forwarded failures exact steps fmt after FMT_EXIT:1 applied inside port dir launcher after EXIT:127 e2e after missing-GAME EXIT:1 parent-shell launcher env + parent-exported SELFTEST. Proved in game candidate prints exactly 1 TAB 2 TAB 3 re-read log bytes real tabs. Phase BC multi-return pick helper chain true 1 2 3 partial mutation false x 9 1 2 blocked table-field asserted unsorted true 3 1 2 third computer nil. Default PASS EXIT:0 phases A-BC V-BB green earlier. SELFTEST=pcallcallret inverts unsorted FAIL EXIT:1 BC V-BB green same run. No screenshot offscreen only no visual claim. Gates check-slice exit0 e2e logs84/84 exit0 both rerun green after per-port target cleanup verify-package exit0. Notes anchored appends only."""
+
+[[versions]]
 version = "0.2.44"
 published = "2026-12-13"
 game = "26.3"
