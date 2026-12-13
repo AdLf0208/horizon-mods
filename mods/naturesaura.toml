@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "b0ab984c6c193f65fd3ec25a96aa902ec455248fae9ba10fcf0d59bad6bf198e"
+changelog = """Natures Aura 0.2.17 anger drain-spot effect: gate re-derived at pin 11cd443 — AngerEffect 41.10 read in full (spot<0, radius-50 area at most 0, dist=min(|area|/50000,75) refused <10, 100 ticks, each NeutralMob in inflated box targets nearest player within 25). Pin surfaces present: MobRef::set_target (traced to pin Mob.setTarget side effects, creative/spectator refused), box scan, nearest-player manual via server_players(). instanceof NeutralMob = blocked(no-neutralmob-class-test) (no public symbol) — carried as six vanilla species by entity id (pin persistent_anger list + bee; oak-sapling precedent), recorded deviation. Two readback facts probed before asserting: save key is angry_at not AngryAt, and a Who::Player target saves as offline_uuid Player (ints -1608632253,-450807400,-1786055591,-2146546415 computed independently from MD5), not joined account UUID. BUILD_LOCAL=1 only scoped local check/fits pair as explosion slice; all other cargo forwarded; e2e legs local through leased step e2e. TDD red exit 101 (29 errors) to green 72 passed (was 68), fmt/clippy clean. Proved in game phase V same run A-V: wolf inside -2500000 spot box (area -1500000 dist 30) at poll 13 angry_at ints exactly -1608632253,-450807400,-1786055591,-2146546415; control wolf 100 east spot 0 Found no elements matching angry_at; area -1500000 conserved. Default PASS EXIT:0; SELFTEST=effect-anger FAIL EXIT:1; SELFTEST=1 FAIL EXIT:1; CONTROL=1 differential then PASS EXIT:0. First V run honestly red (v4 mob UUID at poll 35 kept) — probe identified player-reference value and wolf-goal race; harness-only fix, no asserted threshold changed. Canonical logs re-read after every leg (pull-back trap checked; canonical sdk logs restored from anger-lint and re-verified). Package built check/fits Made for 11cd443 verify 1/1. Gates check-slice exit 0 e2e logs 9/9 and 20/20 exit 0 skills exit 0 data-shape tree+package exit 0."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-12"
 game = "26.3"
