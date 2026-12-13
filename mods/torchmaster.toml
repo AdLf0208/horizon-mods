@@ -1,6 +1,6 @@
 id = "torchmaster"
 kind = "native-mod"
-name = "torchmaster"
+name = "Torchmaster"
 summary = "A Horizon port of torchmaster."
 description = """
 A port of [Torchmaster](https://github.com/Xalcon/TorchMaster) for Horizon.
@@ -30,12 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.0"
-published = "2026-11-10"
+version = "0.2.10"
+published = "2026-12-12"
 game = "26.3"
 file = "torchmaster.hmod"
-sha256 = "b06aa76f34b344b9ba3834b09ec8a6e73a6eeb39ddb01d244ec4e74793025707"
-changelog = "First release"
+sha256 = "38afd9527fc500b3ed551869a01028d73fe136be81c22d7bf96c918f281aeace"
+changelog = """
+Torchmaster readout authorisation: the usages and read_lights commands are now operator-only (level 2) at registration via Command::op with a denied message, and the handler re-checks event.source.permission() server-side for both usages. A level-0 guest is refused with the parsed reply operators only, with no light count, coordinates or paths; the guest differential first proves /help and /list are answered. All six player-facing file-problem sites now report bare file names via file_problem (for example read lights.tsv: Is a directory), never a full path, socket or directory. Operator wording is unchanged. Proved in game on the exact bytes: operator readout unchanged before and after the guest left, guest refused both usages, problem trigger shows a bare file name; default PASS EXIT:0 with phases J and J10 re-run green on 0.2.10 inside the default leg, SELFTEST counterfactual FAIL EXIT:1. Ladder at pin 11cd443: 39 unit tests pass (red-first 16xE0425), clippy and fmt clean, check and fits green, package built twice byte-identical.
+"""
 
 [[versions]]
 version = "0.2.1"
@@ -43,4 +45,16 @@ published = "2026-11-21"
 game = "26.3"
 file = "torchmaster.hmod"
 sha256 = "3b9a1d5f46d1d790522b62ab528d763f7a23115e8ea802a91cf016b3d2665e86"
-changelog = """Carry-dialect repair: two recipes and two loot tables were in the 1.21.1 dialect. `megatorch` used the object ingredient form 26.3 rejects, so the mod's centrepiece could not be crafted, and both tables carried the array `"conditions"`, so the blocks dropped nothing. Converted. Proven in game: `megatorch` crafts with a diamond consumed and drops itself, while the pre-fix package failed both — `expected 1 torchmaster:megatorch, got None` and `dropped 0 of torchmaster:megatorch`."""
+changelog = """
+Carry-dialect repair: two recipes and two loot tables were in the 1.21.1 dialect. `megatorch` used the object ingredient form 26.3 rejects, so the mod's centrepiece could not be crafted, and both tables carried the array `"conditions"`, so the blocks dropped nothing. Converted. Proven in game: `megatorch` crafts with a diamond consumed and drops itself, while the pre-fix package failed both — `expected 1 torchmaster:megatorch, got None` and `dropped 0 of torchmaster:megatorch`.
+"""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-10"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "b06aa76f34b344b9ba3834b09ec8a6e73a6eeb39ddb01d244ec4e74793025707"
+changelog = """
+First release
+"""
