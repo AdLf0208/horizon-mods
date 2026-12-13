@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-13"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "5064bb4c9ad11e702305f4fb87cf5189ac96b387e8d8a23874b88e9c1c59f5c7"
+changelog = """SilentGear 0.2.17 bow (eleventh tool family): derivation first written before code (evidence/silentgear/bow/derivation.md) — three parts not head+rod (bow_limbs + rod + cord, jar recipe/gear/bow.json); fifth fold shape (enchantment MULTIPLY_BASE -0.45, draw/ranged ADD 1.0 -> iron 250/6/8 draw 1.11 ranged 2, diamond 1561/8/6 draw 0.78 ranged 3); GearBowItem extends BowItem drivers (draw delay clamp(20/draw,10,100), velocity factor, base damage = ammo 1.0 + folded ranged); minecraft:bow template max_damage-only patch. Pin verdicts: vanilla bow path exact-id only, spawn_projectile_from_rotation refuses arrows — blocked(spawn_projectile_from_rotation for minecraft:arrow — thrown kinds only) as a route; shot rides ItemPart release hook (72000-tick draw, summoned arrow with folded base damage + crit at velocity factor >= 1.0). BUILD_LOCAL=1 scoped only in-port compile leases; launcher e2e legs leased BUILD_LOCAL unset (as shears). TDD red 22 missing-feature errors (log overwritten by reused script, restored from transcript with disclosure header, green preserved) to green 91 passed (was 85). Proved in game launcher-built 0.2.17 headless parsed: cross-refusals both ways verbatim counts 0; cord refusal verbatim; iron assembly exact (held patch max_damage-only, component draw/range parsed); wall shot arrow entity data damage 3.0d inGround 1b Pos z=-4.95 wear 1 arrow -1; golem legs same 1.2 s hold iron drop 9 (100 to 91), diamond drop 11 (100 to 89); all fourteen prior gear legs green same run. SELFTEST inverts diamond drop FAIL EXIT:1 at DF. Ladder clippy/fmt clean, package built twice byte-identical, check/fits/verify green. Gates check-slice exit 0 e2e logs 39/39 exit 0 skills exit 0 after cleaning port target."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-12"
 game = "26.3"
