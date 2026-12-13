@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-13"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "2b9f9348e3fb173a477d3fff33f8b885d6bc281640ec63f8a11a472b9d1740dc"
+changelog = """EnderStorage 0.2.9 config personalItem (gap 9 remainder part): gate first logged jar javap (EnderStorageConfig, BlockEnderStorage) personalItem defaults minecraft:diamond, getPersonalItem resets unresolvable id (AIR) to diamond; readers are assign identity + detach return and anarchy break drop. Pin: registered Common config landed 0.2.8 already carries file and re-parses on disk flip. GREEN all three parts no blocked symbol — extend same registered config. Deviations recorded: upstream caches resolved stack after first use (port re-parses on reload, 0.2.8 shape) and rewrites file on reset (port falls back to diamond no rewrite/log SDK exports no logger). item_storage_size remains gap-9 remainder. Implementation runtime DEFAULT_PERSONAL_ITEM + personal_item(text) (last-wins, S: spelling accepted, malformed/minecraft:air resets diamond); support Core.personal kept by config_loaded, personal_item_id(host) resolves against game (unresolvable to diamond), personal_click give_personal_item and anarchy loot_drops push use it; DEFAULT_CONFIG gains personalItem=minecraft:diamond; bump 0.2.9 description/README updated. Routing forwarded first BUILD_LOCAL unset unit/clippy/package build x2/check/fits/fmt-check after fix; scoped-local only after logged forwarded failure exact step: fmt forwarded EXIT:1 to local cargo fmt then forwarded EXIT:0, launcher forwarded EXIT:127 script absent far box to local native-11cd443 built, e2e forwarded EXIT:127 script absent far box to local legs (control leg waited ~30 min queued then ran green). TDD red EXIT:101 forwarded to green 63 passed (62+1 personal_item test). Ladder unit 63 fmt/clippy clean build x2 identical check/fits Made for 11cd443 verify 1/1 dialect green. Proved in game launcher-built PASS EXIT:0 all parsed: config written game defaulting personalItem=minecraft:diamond (grep parsed), earlier owned legs same run assign/detach diamonds; flip personalItem=minecraft:emerald on disk (parsed config 100-tick wait) diamond click fresh chest diamonds 4->4 info white/white/white 2 slots used 2 in store no owner; emerald click emeralds 3->2 info owner bd0c967a679031449aadfcab0f758c25. Same run green sharing/isolation dye re-colour break/drop barrel/pouch/anarchyMode legs owned legs tank bug-1/bug-2 cauldron control relaunch (floor x=34 preserved). SELFTEST FAIL EXIT:1; control PASS EXIT:0 its SELFTEST FAIL EXIT:1; dialect PASS EXIT:0 its SELFTEST FAIL EXIT:1. Vision none headless no screenshot claim. Gates check-slice exit 0 e2e logs 46/46 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-13"
 game = "26.3"
