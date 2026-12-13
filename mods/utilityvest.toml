@@ -1,0 +1,29 @@
+id = "utilityvest"
+kind = "native-mod"
+name = "Utility Vest"
+summary = "A Horizon port of utilityvest."
+description = """
+Multiplayer warning: the vest carries its contents on the item stack and every /utilityvest action is executable by any player at permission level 0 with no server-side permission check; treat it as personal convenience, not secure shared storage, and restrict those commands at the proxy if your server needs to.
+
+A port of [utilityvest](https://github.com/Satherov/Utility-Vest) by Satherov.
+
+A first port of Utility Vest for Horizon 26.3. Curios has no pin surface, so the vest binds to the vanilla body equipment slot and item-container capability instead: all five tiers craft, a worn vest holds thirty-two items across its banks, a saved hotbar stack reloads, and restocking respects the filter exclusion. Proven with parsed ctl inventory and state reads, a plain-stick control that refuses the action, and an inverted self-test ending exit one. Keybinds are routed through commands and the radial GUI is deferred; the pin fits gate was re-run on the delivered bytes after the first evidence set used the moving nightly build.
+"""
+authors = ["Satherov, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/utilityvest"
+icon = "icons/utilityvest.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.1.14"
+published = "2026-12-12"
+game = "26.3"
+file = "utilityvest.hmod"
+sha256 = "21b82556fd909776bc3e450cc7f94ddbd052104b3ce4d8dc9c13a15dfba85725"
+changelog = """
+UtilityVest 0.1.14 duplication fixes (PR #1880 item 5, both defects verified present in 0.1.13 code before any edit, fixed minimally per reviewer, proven in game): Defect 1 cursor Swap extracted slot stack and inserted carried stack into slot and slot stack onto cursor without extracting carried stack from cursor — red on cached 0.1.13 game (carried stone x6 onto banked dirt x7 gave stone x6 in slot and stone x6 on cursor, stone total 12, FAIL EXIT:1); mode-2 digit SWAP already extracted both stacks and was unaffected. Defect 2 template spill: templates were real stacks in upper half of minecraft:container written without consuming sources; pin spills a destroyed item entity container. Fix: Swap arm now extracts both stacks before inserting either (same checked transaction); templates are item ids/counts in minecraft:custom_data utilityvest_filters (banks*9 entries), container registration storage-only (banks*9); save/load/restock, filter-menu display and set/clear, tier-upgrade carry rewired. Pre-0.1.14 container templates not migrated (storage preserved, filters re-saved once — stated in package header for the listing drop). TDD: unit red exit 101 before edits, green 66 passed, clippy/fmt clean. Proved in game default PASS EXIT:0: storage cursor Swap stone x6 onto dirt x7 carried dirt x7 slot stone x6 totals 7/6 exact persisted through close+take 0; filter-menu Swap stone x6 onto loose dirt x12 totals 12/6 exact; template-set filter slot dirt x1 cursor dirt x12 untouched parsed; save 1 emerald x5 source still loose parsed; destruction dump container stone x3 only templates only in custom_data, after /damage stone x3 spilled emerald x0 parsed. SELFTEST=cursor-swap|filter-swap|spill each FAIL EXIT:1. Prior legs same bytes: e2e default/CONTROL/filters PASS, inversions EXIT:1; screen/inventory/upgrade/tier/quickmove/keys/restock/atomic defaults PASS; clickmodes default PASS run 3 (two pickup-all flake logs kept, dirt conserved). Package built twice byte-identical, check/fits/verify green, launcher built. Unit/clippy remote via slots; BUILD_LOCAL=1 only fmt/package and offscreen e2e (absolute-path script cannot run remote).
+"""
