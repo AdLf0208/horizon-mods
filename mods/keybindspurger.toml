@@ -1,0 +1,51 @@
+id = "keybindspurger"
+kind = "native-mod"
+name = "KeybindsPurger"
+summary = "A Horizon port of keybindspurger."
+description = """
+Multiplayer warning: this client mod alters local key handling only and sends no packets, but server operators may disallow client-side modifications; check your server's rules before joining multiplayer with it enabled.
+
+Some servers may not allow input tweaks; check a server's rules before using it in multiplayer.
+
+A port of [keybindspurger](https://github.com/ZedDevStuff/KeybindsPurger) by ZedDevStuff.
+
+Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and persisted the purge rules and selected category to config/keybindspurger/state.toml via ConfigFiles, restoring them on relaunch. Proved the post-relaunch purged state, exempt-category differential, and inverted SELFTEST leg in game.
+"""
+authors = ["ZedDevStuff, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/keybindspurger"
+icon = "icons/keybindspurger.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.1.8"
+published = "2026-12-12"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "f4965ba654b65fb0f40cb2c6452e344175c903a83dc0959b015b03b3f69110ba"
+changelog = """
+Movement, inventory and misc purge legs (0.1.8): three new representative status tokens jumpkey, inventorykey and screenshotkey, derived from the pin keybind defaults (keybinds.rs: key.jump = key.keyboard.space line 16, key.inventory = key.keyboard.e line 20, key.screenshot = key.keyboard.f2 line 33; key.fullbright rejected because the pin default is already key.keyboard.unknown line 89; attackkey does not cover movement because key.attack is gameplay line 10). Each category is driven through widget selection, purge-category and reset in game: movement purge leaves jumpkey unknown with attack/chat/debug untouched and reset restores space; inventory purge leaves inventorykey unknown and reset restores e; misc purge leaves screenshotkey unknown and reset restores f2; misc persistence across quit and relaunch (schema-2 config purged=[misc], still unknown after relaunch, reset restores f2). All carried legs green in the same run (multiplayer, creative, spectator, debug, gameplay, purge-all, non-vanilla, schema-2 persistence); default PASS EXIT:0, SELFTEST and CONTROL each FAIL EXIT:1 with per-leg survival blocks. Ladder at pin 11cd443: 56 unit tests pass (red-first 3 token tests failed), clippy and fmt clean, check and fits green, package built twice byte-identical. Infrastructure note: the remote cannot native-build (ALSA/udev, no sudo), so the export was built in one local slot lease and rsynced sha256-identical both sides. Vanilla Controls row record stands blocked(no-controls-row-surface).
+"""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-12"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "1f1081aae56711d1fabefcc50b4bc34b666ab39c4c26b9e002a480c6fda8afe2"
+changelog = """
+Proves creative/spectator/debug category purges in game (unit-proven in 0.1.6, multiplayer-only in game until now) and ships parsed per-category status tokens. Derivation from the pin engine table (keybinds.rs): spectator key.spectatorHotbar default key.mouse.middle (L38), creative key.saveToolbarActivator default key.keyboard.c (L40), debug key.debug.overlay default key.keyboard.f3 (L44) — all matching the slice pointer. Code: pure status_key_tokens() in runtime.rs used by the lib.rs status line (debugkey/creativekey/spectatorkey tokens), hence the version bump — shipped status strings change. TDD red first (3 E0425, exit 101), then green 55 passed (52 carried + 3 new token tests). Proved in game on the exact bytes (forwarded offscreen legs; export built locally in one slot lease due the measured remote native-build limit, sha-identical both sides, rsynced over — recorded): per category widget purge reads debugkey/creativekey/spectatorkey=key.keyboard.unknown with attackkey=key.mouse.left and chatkey=key.keyboard.t untouched; reset restores f3/c/middle respectively; debug purge persists across quit+relaunch (schema-2 config, seen=0 blocked=0); carried legs green (multiplayer/gameplay purges, widget purge-all real unbind, non-vanilla, persistence); SELFTEST FAIL/EXIT:1 at the survival assertion; CONTROL FAIL/EXIT:1. Screenshot opened and agrees (category: debug header, two rows of four category buttons, four action buttons). Ladder at Horizon 11cd443: clippy/fmt clean, check + fits green, package built twice byte-identical, VALIDATION.md updated.
+"""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-11"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "ff43c69c293a9a794943c6869b57e04a7f391dcefd2e3a7a72dd8e8392a2954c"
+changelog = """
+Extends category coverage from four to all eight vanilla categories. Derivation first: the jar defines no category words (its mixins act on getKeyMappingsForCategory for every vanilla Controls entry); at Horizon 11cd443 the engine table carries 62 vanilla bindings in 8 categories (movement 7, misc 8, multiplayer 5 with key.chat default key.keyboard.t, gameplay 3, inventory 12, creative 2, spectator 2, debug 23) plus Horizon built-ins key.emote (multiplayer) and key.fullbright (misc). Measured trap: key.toggleSpectatorShaderEffects is misc in the pin table, not spectator. All eight categories are available via the pure id table; mod-owned declared categories are blocked(no-stable-mod-category-id) (SDK surfaces only a translated label) with the Misc fallback; the vanilla Controls row stays blocked(no-controls-row-surface). Misc-fold remap: chat/playerlist/command/friends/socialInteractions, both toolbar activators, both spectator mappings and all key.debug.* previously classified Misc now map to multiplayer/creative/spectator/debug respectively, and misc narrows to the pin's 8 plus key.fullbright. State migration deterministic: marker-less legacy state.toml files expand a legacy misc in purged/exempt to {misc, multiplayer, creative, spectator, debug} (exactly what it covered) while the selected category narrows to true misc; new files write category_schema = 2 and read literally (unit-pinned). TDD red first (20 E0599), then green 52 passed (39 carried + 13 new: eight-word parse, per-category classification incl. the spectator-shader trap, multiplayer purge unbinds chat+emote only, creative/spectator/debug plans, misc narrowed, multiplayer reset restores key.keyboard.t, legacy-migration cases). Proved in game on the exact bytes (forwarded offscreen legs; export built locally in one slot lease due the measured remote native-build limit, sha-identical both sides, rsynced over — recorded): fresh attackkey=key.mouse.left chatkey=key.keyboard.t; multiplayer leg in order — reset reads chatkey=key.keyboard.t, widget click multiplayer reads category=multiplayer purged=-, purge click reads purged=multiplayer chatkey=key.keyboard.unknown with attackkey untouched, reset restores chatkey=key.keyboard.t; carried legs green (widget purge-all real unbind, gameplay purge, non-vanilla, both quit+relaunch persistence legs on schema-2 config seen=0 blocked=0); SELFTEST FAIL/EXIT:1, CONTROL FAIL/EXIT:1; two harness defects caught by the game and fixed (chat already unbound by purge-all; K unbound by purge-all per the documented 0.1.5 divergence — leg resets first and opens by command). Screenshot opened and agrees (category: multiplayer header, two rows of four category buttons, four jar action buttons). Ladder: clippy/fmt clean, check + fits green, package built twice byte-identical, VALIDATION.md updated.
+"""
