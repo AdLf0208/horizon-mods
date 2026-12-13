@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-13"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "d6a999b4780cdff8648ea223ee34b2bd35dd213d127c71d0e0665901c29b8e33"
+changelog = """SilentGear 0.2.21 trident fifteenth family gap2: derivation first logged evidence/silentgear/trident/derivation.md + javap-geartridentitem.txt before code jar spellings verified gear silentgear:trident main part silentgear:trident_prongs no trident_head item blueprint silentgear:trident_blueprint gear recipe prongs+rod two-part no cord fold prongs carry no durability/harvest/enchantment modifiers plain fold iron250/6/14 diamond1561/8/10 throw-set ADDs fold beside iron draw1.1/ranged2/attack6/proj-speed1 diamond0.8/3/7/0.9 drivers GearTridentItem jar+upstream file:line throw time floor(10/draw) 9/12 velocity clamp(2.5xspeed,0,4) projectile damage attackx(1+(ranged-1)/4) 7.5/10.5 wear1 held stack becoming thrown copy route pin trident paths exact-id only trident.rs:70-73 using_item.rs:158-161,258 mod release Part TridentRelease bow route max_damage-only patch minecraft:trident. Probe first measured probe-forwarded2.log EXIT:0 presence parses data get entity drop exactly8 pickup wear exactly1 stick0 folded damage no surface pin fixes8.0 set_base_damage refuses non-arrows blocked(projectile base-damage surface for a player's trident) riptide spin likewise not driven throw lands measured fixed8. TDD red test-red.log4errors red2 driver errors to green113 passed was107 forwarded. Ladder BUILD_LOCAL unset forwarded first test/clippy/buildx2 byte-identical cmp clean/check/fits forwarded green fmt forwarded check failed first 3 diffs logged scoped-local fmt-apply lease killed waiting local queue hunks applied in-port forwarded fmt-check reverified EXIT:0 say-which report launcher legs leased verify-package1/1. Proved in game launcher0.2.21 default PASS EXIT:0 EC cross-refusals verbatim both ways counts unchanged exact EE iron assembly exact incl throw-set line patch shape asserted max_damage only EF golem100.0->92.0 drop exactly8 entity parsed carrying silentgear:trident damage1 Owner:[I;...] pickup wear exactly1 fishing-rod plate cast/reel shield DU/DV all18 prior gears green same run SELFTEST inverts EF drop FAIL dropped8 health expected0 EXIT:1 flakes preserved assertions never weakened default runs1 harness double-give2 DF bow crit collision3 shovel tick budget4 Owner must be IntArray product defect found fixed selftest run1 excavator drop-count flake. Gates post-clean check-slice exit0 e2e logs47/47 exit0 skills PASS target cleaned per-port only."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-13"
 game = "26.3"
