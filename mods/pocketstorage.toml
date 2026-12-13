@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-13"
+game = "26.3"
+file = "pocketstorage.hmod"
+sha256 = "76ea82b5cda761a499a10b9919a432494dd7c406ed534aadafad99dd6db84a15"
+changelog = """PocketStorage 0.2.9 unit UUID + advanced tooltip ID line: gate first uuid-11cd443/gate-uuid.txt slot status first 5/5 no orphan adopted none upstream @7257f80 psu_uuid persistent component PocketStorage.java:52 lazy mint getData:204-226 upgrade copy UpgradeRecipe.java:42-49 ID:<first8> after shift lines advanced PocketStorageUnit.java:80-87 pin per-part component register shipped mint-on-craft blocked(prepare_item_craft result not exposed) shipped via inventory_tick lazy mint + ensure-on-write upgrade copy-or-mint shipped global item_tooltip advanced + insert position shipped by-UUID StorageManager commands not ported legacy custom_data migration not carried deviations recorded id pocketstorage:uuid canonical string value gray without italic style type not exported mod_api root pre/capacity99/paging blocks untouched. TDD red EXIT:101 17 errors to green45 passed fmt clean clippy0 forwarded buildsx2 byte-identical check11cd443/e59da909 EXIT:0 fits made for FITS_EXIT:0 forwarded verify-package1/1 dialect clean launcher native-11cd443-a7f0c30f82f3 pocketstorage0.2.9 compiled routing BUILD_LOCAL unset forwarded FIRST unit/fmt/clippy/build/check/fits launcher+e2e scoped-local BUILD_LOCAL=1 offscreen no launcher-lock retry needed. Proved in game one scoped-local run uuid-11cd443/e2e-default PASS EXIT:0 A-H,K,L,M,N,I,J phase N parsed exact unit uuid0022f30c-2ac1-4ef8-b028-39dfb19a7f04 from ctl inventory second unit distinct drop/pickup preserved exact F3+H parsed flip false->true->false read-opened tooltip-uuid.png shows ID:0022f30c verbatim over unit after hint lines diamond advanced hover no ID vision agrees parsed/pixels651994>600392>585676 phase J crafted tier-1 minted parsed tier-2 result slot carries source uuid pre-take tiers3-4 preserved parsed exact counterfactuals UUID_SELFTEST=1 prefix flip FAIL EXIT:1 N SELFTEST/MENU/PICKUP/TOOLTIP/NEGATIVE FAIL EXIT:1 CONTROL=1 unmodded then PASS EXIT:0. Gates check-slice exit0 e2e logs29/29 and30/30 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-13"
 game = "26.3"
