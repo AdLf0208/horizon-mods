@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "f4eb6e32979b06d0ba8f19cddf75e829d405857a47e2917c27ccc2b52fc8fc24"
+changelog = """Natures Aura 0.2.19 cache-recharge effect: gate first (cacherecharge-derivation.log) CacheRecharge 41.10 semantics cited in full (spot at least 100,000; radius-20 area at least 1,500,000 with spot count; dist=clamp(area/3500,3,15); amount=ceil(area/250/count); every effect second registered 8th; carrier first equipped aura-container stack via auraPlayerInteraction stored in naturesaura:aura_data component cache max 400,000). Pin parts: threshold/box/amount present, player box scan present (entities_in + server_players), player-aura insertion/read present (inventory_slots/update_inventory_slot stack Component get/set component_types registration ironjetpacks precedent), aura_cache carry present (model/texture/recipe/declaration max_stack_size 1). Absent recorded per part: blocked(no-carried-naturesaura:aura_trove); powder inhibition config gate isActiveHere Curios-first lookup fake players not ported (no such pin surfaces). Upstream defect fixed: nearly full cache destroys aura upstream (simulate needs actual>0 spot drains full offered amount); port drains exactly what was stored unit-pinned (399,900+6,400 gives 100 moved). Build scoping per 2026-12-13 tightening BUILD_LOCAL unset forwarded first per step; forwarded check AND fits both passed Made for 11cd443 so no local pair needed/run; e2e legs local through leased step e2e. Canonical sdk/e2e logs restored/re-read after every leg (pull-back trap handled). TDD red exit 101 (30 errors missing cache API) to green 77 passed (was 74) fmt/clippy clean. Package x2 cmp-identical forwarded check/fits verify 1/1 data-shape tree+package exit 0 13 files game build native-11cd443. Proved in game phase X same run A-W: spot 600,000 (area-20 1,600,000) to 593,600; cache absent to components naturesaura:aura_data aura_amount 6400 parsed via data get entity; player 100 east spot 0 gained nothing (empty cache spot unchanged); default PASS EXIT:0 A-X. SELFTEST=effect-cacherecharge FAIL EXIT:1 (cache aura 6400 expected 0); SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unmodded refuses command/block then PASS EXIT:0. Gates check-slice exit 0 e2e logs 9/9 and 22/22 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-13"
 game = "26.3"
