@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "fe3f5d9c75b24b4bd222ba413fe317bfa5274aa82d0f81f7783aa8366819cadc"
+changelog = """NaturesAura 0.2.21 animal effect hatch branch: gate first animalhatch-derivation.log +2 probes green every hatch part AnimalEffect.java:77-104 re-read full strictly positive spot signed radius-30 area>=1500000 dist=clamp(area/150000,5,35) 200-tick cadence 200-animal cap powder gate item block position EggItem+age>=lifespan/2 (pin despawns6000 -> >=3000) consume/shrink chicken setAge(-24000) exactly2000 highest spot radius35 item. Pin surfaces present landed0.2.20 powder store (powder_active_at enabling polarity) item_entity stack/age/set_stack/discard spawn_mob+set_baby(true) (pin chicken age exactly-24000 finalize.rs:1093-1099) entity_type_is_animal. No blocked hatch. Breed blocked(no-set-in-love-handle) ore blocked(no-carried-naturesaura-ore) retrieval blocked(no-player-attack-targeting-for-general-entities) stand untouched. One honest refinement spawned age exactly-24000 pin code no readback parses exactly-24000 ageing+1/tick probe summoned-24000 reads-23995 after2 ticks phase Z asserts just-hatched band[-24000,-23900]+baby:true breathless-band precedent values verbatim log. TDD red exit101 34 errors animalhatch-red.log to green83 tests fmt/clippy/test forwarded BUILD_LOCAL unset. Routing fits forwarded exit0 this slice Made for 11cd443 no scoped-local pair needed e2e forwarded-first stayed local leased step e2e absolute paths/offscreen probe forwarded attempt127 recorded. Proved in game phase Z same run A-Y green egg Age3017 parsed count2 through powder-free200-tick boundary count2 no chicken No entity found spot600000 held animal powderx30 parsed poll1 chicken Age-23996 baby chickens1 spot598000 radius-30 area1598000 exactly2000 drained egg2->1 control egg east kept1 spot0. SELFTEST=effect-animal FAIL hatched chicken age selftest must fail -23995 expected0 EXIT:1 CONTROL=1 unmodded refuses A-Z PASS EXIT:0. Flakes recorded Z harness quote bug run1 phase V wolf-wander poll exhaustion run2 same binary passed poll13 run1 V poll now re-centres wolf setup only. Gates check-slice exit0 e2e logs9/9 and24/24 exit0 skills PASS verify-package1/1 83 passed after canonical restore."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-13"
 game = "26.3"
