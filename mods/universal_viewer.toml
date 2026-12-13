@@ -7,13 +7,13 @@ Look inside things without opening them.
 
 - **Maps on their slot**: a loaded filled map shows its own picture as its inventory icon, edge to edge (inventory, chests, hotbar). The stack count stays on top. In the Creative screen, where the engine gives no slot positions, the mod places them from the vanilla layout: maps show along the hotbar row in every tab and across the whole inventory in the inventory tab; items in other tabs' grids keep their vanilla icon.
 - **Map tooltip**: hovering a map adds its picture, inside the game's own held-map frame, to the normal tooltip, with its scale (1:1 to 1:16) and lock state. The picture can be shown at 64, 96 or 128 px (a setting; 128 by default). Every other tooltip line stays: vanilla's, a server's lore and prices, other mods'.
-- **Shulker boxes and bundles**: hold **Shift** while hovering to see the full contents as a slot grid drawn like a vanilla inventory, tinted in the box's or bundle's colour, or **Alt** to see them as a list: one row per kind of item with its total, largest first. Hold **Ctrl** to lock the preview in place and hover its items (a setting switches to press-to-toggle). All three keys can be rebound on Options > Controls.
+- **Shulker boxes and bundles**: hold **Shift** while hovering to see the full contents as a slot grid drawn like a vanilla inventory, tinted in the box's or bundle's colour, or **Alt** to see them as a list: one row per kind of item with its total, largest first. Hold **Ctrl** to lock the preview in place and hover its items, also in list view (a setting switches to press-to-toggle). All three keys can be rebound on Options > Controls.
 - **Slot marks**: a shulker box shows a fill bar under its icon, and shulker boxes and bundles show a small icon of the item they hold the most of (a setting picks both, either or none).
 - **Ender chest memory**: the contents of an ender chest are remembered while it is open, per server or world, and shown when hovering an ender chest item, marked as last opened. Kept in memory only until the game closes.
-- **Item search**: a field above the inventory and container screens outlines every slot whose item matches the typed name, or whose shulker box, bundle or remembered ender chest holds a match, and dims the rest (a setting hides it; not on the Creative screen, which has its own search).
+- **Item search**: a field above the inventory and container screens outlines every slot whose item matches the typed name, or whose shulker box, bundle or remembered ender chest holds a match (up to three levels deep, such as a bundle inside a shulker box), and dims the rest (a setting hides it; not on the Creative screen, which has its own search).
 - **Placed shulker boxes**: opening one tints the inventory panel and slots in the box's colour.
 
-**What it does and does not do.** All rendering runs on the client. One mixin (HEAD of `remote_map_item_data`) copies the map pictures a server already sends to the client, and the game's own map colour palette, so maps show on vanilla servers; it changes nothing in the game's handling of the packet. Separately, the mod registers an optional payload pair (`universal_viewer:map_request` / `universal_viewer:map_data`): when the server also runs the mod (or in singleplayer), the client may ask it for a map's picture by id, so maps sitting in a chest show at once. The server answers only for a map the player can see (in their inventory or the menu they have open, including inside shulker boxes and bundles there), at most 10 replies per second per player; clients ask at most once every 2 ticks. A server without the mod never answers. No other network access, no files written (the ender chest memory lives in memory only), no data collected. It gives no advantage over what a player could see by holding the map or opening the box.
+**What it does and does not do.** All rendering runs on the client. One mixin (HEAD of `remote_map_item_data`) copies the map pictures a server already sends to the client, and the game's own map colour palette, so maps show on vanilla servers; it changes nothing in the game's handling of the packet. Separately, the mod registers an optional payload pair (`universal_viewer:map_request` / `universal_viewer:map_data`): when the server also runs the mod (or in singleplayer), the client may ask it for a map's picture by id, so maps sitting in a chest show at once. The server answers only for a map the player can see (in their inventory or the menu they have open, including inside shulker boxes and bundles there), at most 10 replies per second per player; clients ask at most once every 2 ticks. The client keeps an answer only for a map it asked for and is still waiting on: at most 16 requests at once, each dropped after 100 ticks, and all cleared when the player leaves the server or world. A server without the mod never answers. No other network access, no files written (the ender chest memory lives in memory only), no data collected. It gives no advantage over what a player could see by holding the map or opening the box.
 
 The mod ships no Minecraft data: map colours come from the running game and the frame is the game's own `map_background` sprite.
 
@@ -28,6 +28,14 @@ icon = "icons/universal_viewer.png"
 categories = ["utility", "storage", "management"]
 tags = ["map", "tooltip", "shulker", "bundle", "preview", "client-side", "qol"]
 screenshots = ["screenshots/universal_viewer/1.png", "screenshots/universal_viewer/2.png", "screenshots/universal_viewer/3.png", "screenshots/universal_viewer/4.png", "screenshots/universal_viewer/5.png", "screenshots/universal_viewer/6.png"]
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-04"
+game = "26.3"
+file = "universal_viewer-0.2.3.hmod"
+sha256 = "8e3266d726384e3464de260d463a6269e286ffb13ca8ad5f8f874efedda9ef13"
+changelog = "Map answers from a server are kept only for maps the client asked for and still awaits: at most 16 requests at once, each dropped after 100 ticks, all cleared on leaving a server or world. Item search now looks up to three levels deep instead of one (a bundle inside a shulker box), and Alt shows the list view in a locked panel too (both from the unlisted 0.2.2)."
 
 [[versions]]
 version = "0.2.1"
