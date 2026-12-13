@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-13"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "1ea64cbd5c69afb79027245c64bd9c91ff06e8fd2494d3b5c8ece10ba8543bed"
+changelog = """SilentGear 0.2.19 shield family: derivation FIRST (shield/derivation.md before code) jar recipe shield.json = silentgear:shield_plate singular (brief shield_plates does not exist) + rod; compound = blueprint + 2 mains collapsed (gap 4). Plates fold: no modifiers at all (shield_plate.json = repair_efficiency 1.0 only). Multiplier 22.466667f = 337/15 on folded armor_durability (jar GearTypes.SHIELD/GearShieldItem.getMaxDamage javap): iron337 diamond741. GearShieldItem extends ShieldItem (jar): vanilla blocking durability-only fold harvest never read. Route decision exact-id vs mod Part generic wins cited: pin raise resolves blocks_attacks(stack) via of_stack (shield.rs:62-96 items.rs:371), duration via stack_carries_blocks_attacks (item_use.rs:148), tick generic (using_item.rs:138); 26.3 minecraft:shield template carries codec-default 90deg base-0 factor-1.0 (items.rs:413-419). So max_damage-only patch no Part no blocked for blocking proved in game. TDD red 8 missing-feature errors EXIT:101 to green 102 passed (was97) rerun green post-fmt. Ladder BUILD_LOCAL unset forwarded first test/clippyx2/fmt-check/buildx2/check/fits all EXIT:0; scoped-local once fmt-apply BUILD_LOCAL=1 step fmt-apply (failed campaign root no manifest 2 forwarded-diff hunks hand-applied forwarded fmt-check reverified EXIT:0); launcher legs leased themselves. Proved in game launcher-built 0.2.19 PASS EXIT:0: DQ elytra_wings/shield_plate refusals verbatim counts unchanged 0/1 both ways; DR rod refusal verbatim; DS vanilla shield max_damage336 no gear comp; DT iron shield 337/337 harvest_speed6 enchantment_value14 tier=iron held max_damage337 patch max_damage only; DU raise-and-block penned husk health20.0->20.0 exact wear24 (6 hits x floor(1+3.0)); DV differential same husk stick hand health20.0->8.166666984558105; all 17 prior gear legs green same run. SELFTEST FAIL DU 20.0->20.0 EXIT:1 wear24. Harness flakes preserved (DP golem wander DF bow crit collision x2 hammer ground-count old SELFTEST point) assertions never weakened. Also fixed pre-existing missing comma en_us.json after bow_blueprint (PATCHES row23). Gates after per-port target clean check-slice problems0 exit0 e2e logs43/43 exit0 skills PASS verify-package 1/1."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-13"
 game = "26.3"
