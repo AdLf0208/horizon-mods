@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "b50ad2059ae47cb936194c7c844b52ae4dea903206a50b3058b9d41b87aec6bc"
+changelog = """BigReactors 0.2.9 solid moderators: gate first logged — jar semantics upstream tag 2.4.27 moderators register by c: tag (iron 0.50/0.75/1.40/0.6 diamond 0.55/0.85/1.50/3.0 etc); irradiation walk applies each crossed cell absorption x (1-hardness), hardness /= moderation, heat-efficiency x absorbed x 10; adjacent cell conductivity enters fuel-to-reactor coefficient. Pin surfaces per part present: per-cell block read (block_at), tag membership (TagsHost::block_in_tag) but slice maps vanilla tag members by direct id; fluids stay blocked(fluid-api). Load-bearing deviation: brief literal 3x3x3 moderator arrangement cannot exist (3x3x3 interior is fuel rod alone, crossed shell cells are parts whose packet upstream discards) — proof geometry smallest one-rod arrangement with crossed moderator cells: 5x3x5 4000 mB iron in eight remaining interior cells. Air-only 126.8 FE/t is phases D/J/K same run. Recorded in gate log notes report not faked. TDD red first TEST_EXIT:101 (20 missing-symbol errors) with independent Python transcription before Rust (sanity leg reproduces 126.796188 FE/t exactly; first air pass 4-cell-vs-2-cell bug unit test caught corrected): 5x3x5 air 145.804 FE/t iron fresh 296.269 iron-after-swap window 295.367 FE/t burn 3 mB/100 t both legs. Ladder all forwarded BUILD_LOCAL unset check/fits passed forwarded no scoped local for compiles: 73 tests clippy/fmt clean build x2 cmp identical no packed lock check/fits Made for 11cd443 dialect 23 verify 1/1. E2e legs scoped local after forwarded EXIT:127 attempt (forwarded-e2e-attempt.log kept) local launcher export offscreen. Proved in game phase L parsed status no screenshot claim: default A-L PASS EXIT:0 J one-simulation ~126.8 K insertion50 90.31 to 0 125.61 heat426.1 G/H/I green; L air-only 136.83 FE/t band130-160 heats117.1/1943.1 exact vs predicted117.069/1943.424 iron swap moderators 8 to 292.50 FE/t heats216.4/401.6 vs predicted216.6/402.0 burn3mB/window both legs. Final-package L leg rerun green air139.22 iron289.83. SELFTEST=moderators real iron295.11 vs flipped air band FAIL EXIT:1. Delivered 0.2.8 counterfactual air identical137.98 after swap no moderators field heats stay air117.0/1942.8 FAIL EXIT:1 moderator assertion. Unmodded control FAIL EXIT:1 fuel rod placement. Gates check-slice exit0 e2e logs24/24 and15/15 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-13"
 game = "26.3"
