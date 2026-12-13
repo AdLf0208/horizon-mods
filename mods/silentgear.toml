@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-14"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "a5fc09ae0589eedc12dad8b53e55b6dfdc2c85f473183fb1ed832fbe0a3d8ad3"
+changelog = """SilentGear 0.2.22 arrow family derivation-first: jar spellings verified silentgear:arrow = arrow_heads (main) + rod + fletching arrow_head only compound recipe name fold heads enchantment MULTIPLY_TOTAL 0.0 no-op only part modifier feather added table accuracy1.1/speed0.9 iron durability250 stack8 ranged1.0 speed0.9508 diamond1561 stack48 ranged2.0 speed0.9 drivers jar javap + upstream file:line GearArrowItem.construct count createArrow base damage GearArrowEntity speed/accuracy/pickup GearRangedWeapon.getArrowDamage route item template-carried from minecraft:arrow empty patch bow/crossbow release Parts exact-id weapon paths extended gear-first ammo measurability probed first forwarded probe-forwarded1.log vanilla stuck arrow damage:2.0d presence/consumption parsed arrows set_base_damage-settable no folded-damage blocked needed. TDD red-first unit118 passed was113 forwarded-first BUILD_LOCAL unset test/clippy/buildx2/check/fits forwarded fmt hunks hand-applied in-port after logged forwarded fmt-check failure forwarded recheck EXIT:0 scoped-local none check/fits/verify-package EXIT:0. Proved in game default PASS EXIT:0 run6 headless no screenshot EG cross-refusals verbatim both ways trident prongs arrow heads counts unchanged missing-fletching refusal EI iron arrow held stack count8 gear component exact no max_damage/tool patch asserted EJ iron bow+iron gear arrow stuck damage:3.0d gear8->7 vanilla0 wear1 EJ2 same bow vanilla arrows also3.0d iron differential zero EK diamond gear arrow+iron bow stuck damage:4.0d +1.0 folded differential 48->47 wear+1 EL iron crossbow+diamond gear arrow5.0d 47->46 wear1 pickup stack carried summoned arrows parsed silentgear:arrow full gear component EF trident drop exactly8 pickup wear1 EA fishing-rod plate DU/DV shield all18 prior gear legs green same run SELFTEST=1 FAIL EK expects vanilla3.0d reads folded4.0d EXIT:1 harness flakes preserved runs1-5 DF crit collisions hammer ground count axe budget one grep-space fix tools only. Gates check-slice exit0 e2e49/49 exit0 skills PASS after target clean."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-13"
 game = "26.3"
