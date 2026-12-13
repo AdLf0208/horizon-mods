@@ -19,6 +19,14 @@ categories = ["decoration", "utility"]
 tags = ["animations", "third-person", "player", "client-side", "immersion"]
 
 [[versions]]
+version = "0.3.3"
+published = "2026-12-13"
+game = "26.3"
+file = "bodymotion.hmod"
+sha256 = "b3ac77d308f31099fc91c8d3647f02a2ee165e9d679a0b4300e22c5f95790e38"
+changelog = "Pinned to Nightly 2026-12-06 (11cd443) and Horizon Mixins e59da90. Settings are read without copying the item lists every frame; fewer per-frame allocations (reused pose objects, borrowed held stacks, one-pass mount lookup); dead debug code and unused constants removed; setting labels refreshed in all 14 languages. No behaviour changes to the animations themselves."
+
+[[versions]]
 version = "0.3.2"
 published = "2026-11-24"
 game = "26.3"
