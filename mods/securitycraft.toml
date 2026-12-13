@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.70"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "dfee4d792d75db859eacfcfe40417f63c0593e101435746d124642e04b25cac3"
+changelog = """SecurityCraft 0.2.70 cut copper stairs pair: mesh gate first PASS counterpart verdict vanilla (cutcopperstairs-inventory.log/gate.py jar75ac9e73f229 inventoried6 files blockstate c04aab8b straight/inner/outer/item/loot sha256s), zero builtin/entity0/10 incl parents, stair parents already carried byte-identical b4afc200/9bc1da66/a35175a7, texture minecraft:block/cut_copper. No jar-own securitycraft:cut_copper_stairs (no blockstate/lang/recipe) counterpart vanilla minecraft:cut_copper_stairs. 26.3 schema re-derived exactly facing x half x shape x waterlogged 80 states hardness3.0 no oxidation/wax property exposed/weathered/oxidized/waxed separate ids out scope. ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts56 carried before57 carried464 remaining after. TDD red forwarded BUILD_LOCAL unset180 passed2 failed exit101 pair map None bare converted id to green182 passed: PAIRS57th pair (converted_properties stairs arm both ids), ReinforcedItem binding, 8 jar content entries +26.3 item/block declarations lang/creative/pickaxe, phase79 harness, bump0.2.70. Ladder forwarded first test182 lint first run fmt-only failure support.rs line-join fixed rerun exit0 0 warnings buildx2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package1/1 recipe-types ok no local fallback needed; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 first attempt long slot wait no exit10 lock no sleep45 retry launcher reason) + offscreen e2e (renderer reason). Proved in game phase79 PASS EXIT:0 phases1-79 green incl78-54: placed minecraft:cut_copper_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_cut_copper_stairs same four properties parsed ctl block exact. SELFTEST=cut-copper-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase79 (parsed ctl block claim stated explicitly phase-18 disguise screenshot unchanged green). Tidy stale e2e-default-slot.log duplicate renamed slot-default-capture-48.log slices23-69 precedent. Gates fresh check-slice exit0 e2e logs109/109 and201/201 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
 version = "0.2.69"
 published = "2026-12-13"
 game = "26.3"
