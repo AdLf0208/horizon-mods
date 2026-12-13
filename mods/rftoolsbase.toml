@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-13"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "198a0c979c61e39217e769239a8d120898da279747b318f5693dc037df01fec6"
+changelog = """RFToolsBase 0.2.4 tool items smartwrench normal mode: gate logged toolitems-gate/gate.log slot status first 5/5 other ports no orphan rftoolsbase leases adopted none. Per item smartwrench carried jar recipe iron-ingot tag + 2 blue-dye tag ItemPart::on_item_use_first/tooltip LevelRef::set_block BlockState::with present; smartwrench_select blocked(wrench-mode-component) mode variant no jar recipe mode state Java-side; filter_module/crafting_card not ported item-container GUIs PlayerRef::open_menu/MenuPart/ItemContainerProvider present next GUI slice; tablet/tablet_filled not ported no ITabletSupport consumer this port; manual blocked(no-open-book-handle) no SDK handle Patchouli unmapped. No inert items carried unported rows. Dynamic readout stays blocked(no-neighbour-energy-read). TDD red first 4 new runtime tests failed compile forwarded exit101 before next_facing/wrench_action existed to green26 tests (was22). Routing all compile steps forwarded green test26 clippy0 fmt clean buildx3 forwarded check exit0 fits forwarded Made for 11cd443 verify-package1/1 only step=e2e scoped-local after forwarded failed exact GAME-not-carried precedent missing horizon-client target path e2e-forwarded.log. Proved in game one run A-L EXIT:0 smartwrench pattern crafts rftoolsbase:smartwrench x1 smartwrench=1 iron=0 lapis=0 grid empty. Use placed machine_infuser [202,101,0] facing north->east exact rftoolsbase:machine_infuser[facing=east] /rftoolsbase info verbatim Machine Infuser at [202,101,0]: 600/60000 FE infusing0/5 block infused0/256 shard dimensionalshardx1 target machine_infuserx1 infused256 t=1327 nonce=10 every parsed number identical before/after wrench still held count1. Stone control [200,100,0] floor still minecraft:stone machine state+numbers unchanged exact wrench still1. SELFTEST=1 moved I->L FAIL smartwrench pattern crafted x1 assertion alive EXIT:1 A-K legs green same run. Gates check-slice exit0 e2e logs10/10 and7/7 exit0 skills PASS. Package59998 B 198a0c97 80 entries built3x byte-identical CMP identical no packed Cargo.lock old0.2.3 c9a11118."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-13"
 game = "26.3"
