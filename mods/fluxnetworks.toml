@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-13"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "f84b52b11243635ef235c358cfd7edba991aecc0f35017d86a46f547e19ae6e2"
+changelog = """FluxNetworks 0.2.8 wireless slot classes (slice7): gate first GREEN curios blocked (wirelessslots/gate.md upstream SonarSonic/Flux-Networks 1.21 @ea8b6e0 WirelessType.java:7-27 ENABLE1/MAIN_HAND2/OFF_HAND4/HOT_BAR8/ARMOR16/CURIOS32 INVENTORY never activated; HOT_BAR excludes selected validator FluxControllerHandler.java:153-160; ARMOR iterates inventory.armor :161-163). Pin reads measured player.selected_slot present PlayerSlot hotbar0..9 armor100..103 off-hand-106 present curios absent blocked(no-curio-surface). Slot status first no flux job running/waiting no orphan (slot-status-start.log). Landed WirelessSlot::HotBar/Armor + wireless_player_slots (upstream order selected excluded) runtime sample/send iterate resolved slots lib send stays player_tick_post+PlayerSlot no by-UUID hand-place regression. TDD red first runtime39 errors TEST_EXIT:101 glue TEST_EXIT:101 both forwarded to final69 passed (was66) clippy clean forwarded final-test-clippy.log. Fmt routing forwarded cargo fmt --check FAILED first FMT_EXIT:1 fmt-check-forwarded.log cargo fmt direct local one run slices5/6 precedent fmt-direct.log forwarded recheck FMT_EXIT:0 all other test/clippy/check/fits forwarded first BUILD_LOCAL unset package builds local forwarded build does not pull .hmod back slice-4 reason e2e local launcher export. Package166803 B f84b52b1 135 entries built twice byte-identical sdk-build.log check exit0 fits pin exit0 Made for 11cd443 check-fits.log fits vs moved nightly f1bb66f recorded separately fits-nightly.log carry-check only7 known loot DIFFs verify-package1/1. Proved in game launcher native-11cd443 built main PASS EXIT:0 HOT_BAR slot1+220000 FE (0->220000) selected slot0+0 sourceJ lost220000 settled delta0; ARMOR slot103+220000 hotbar0/1+0 sourceJ220000 settled0; OFF_HAND slot-106+200000 armor103+0 sourceJ200000 settled0. ENABLE|HOT_BAR-only non-selected exact selected0 ENABLE|ARMOR armor exact hotbars0 OFF_HAND first observation charged exact. WC/CB/BK/recipetypes/transfer green same run. Unmodded control FAIL EXIT:1 redstone not consumed8 left SELFTEST FAIL EXIT:1 stone-base flip WS flips behind in-script. Two harness iterations notes pin refuses non-equippable armor.feet -> head slot103 armor/offhand readback equipment compound no product change attempts. Gates check-slice exit0 e2e logs28/28 and21/21 exit0 skills PASS gates.log."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-13"
 game = "26.3"
