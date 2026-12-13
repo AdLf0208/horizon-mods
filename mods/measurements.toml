@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-13"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "f040b5e187433043ff6602dd0f3d0ab9ca96b775f06b9f89f532e521c26954a6"
+changelog = """Measurements 0.2.8 description rewrite (text-only publishing slice): horizon-mod.toml version 0.2.7 to 0.2.8, description rewritten (no reports-as-text claim; verified absent) stating A/B right-click points, live box preview following crosshair from A, finished drawn box with per-axis labels, action-bar Euclidean distance + deltas, shift-click removes latest, drawn only in its own dimension (no-click return shows again; click in another dimension starts new measurement there), carried draw config in config/measurements-client.toml yellow by default, recipe gray wool / iron ingot / yellow wool. id/name/native untouched. No src change (lib.rs and runtime.rs hashes identical before/after). Ladder BUILD_LOCAL unset forwarded unit/clippy/fmt and all e2e legs; BUILD_LOCAL=1 scoped package build/check/fits only with HORIZON_SDK_BASE sdk/11cd443/channel: 48 unit passed, clippy clean, fmt clean, package built twice byte-identical, check Made for 11cd443 35992 bytes, fits Made for, verify-sdk-package exit 1 on one PRE-EXISTING item only (packed Cargo.lock 19 entries, shape shipped since 0.2.0 incl 0.2.7 already on PR #1992; neither introduced nor worsened here — orchestrator publishes on the 0.2.7 precedent, check-slice strict green). Proved unchanged behaviour CONFIGURED=2: default PASS EXIT:0 Point A 100 64 100 to Distance 5.0 blocks X5 Y0 Z0, near RANDOM light_blue box 2968px, recipe crafted parsed tape_measure x1 (3 gray wool 1 iron 2 yellow consumed grid empty swapped-cell control empty); SELFTEST=1 FAIL EXIT:1 dimpreview draw skipped every frame cyan 0 (two discarded brown held-tape pose trap attempts kept outside evidence, no assertion weakened); default config PASS EXIT:0 drawn yellow box finished yellow 2379 preview yellow 1189 recipe parsed. Vision all four copied frames opened recounts reproduce log counts exactly (2379/1189 PASS, 0/0 SELFTEST). Gates check-slice exit 0 e2e logs 96/96 exit 0 skills exit 0 (pre-existing empty recipe-selftest log regenerated genuinely FAIL EXIT:1)."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-11"
 game = "26.3"
