@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-13"
+game = "26.3"
+file = "pocketstorage.hmod"
+sha256 = "0853c7c75961701c1be8b6e51229487507b2b172d638f350d3c2c4b532dd432a"
+changelog = """PocketStorage 0.2.7 pickup absorption: gate first pickup-11cd443/gate-pickup.txt upstream Flanks255/PocketStorage @7257f80 PocketStorage.java:93-105 (stand down sneaking/own menu/pickup delay scan inventory0..35) PocketStorageUnit.java:89-109 (matching same-item+components slot absorbs capped ground stack zeroed excess voided no match vanilla). Per part pin item_picked_up present but blocked(ItemEntityRef::stack in item_picked_up for host player) pin lifts dropped items out level during own pickup pass Pre handle reads no stack integrated player. item_picked_up_post + item_picked_up_partial open (original handed over explicitly entity lent back) shipped EntityRef::discard present not needed (*remaining=None) ItemPart::tooltip present deferred pickup minimum first. Slot status first 5/5 running no pocketstorage orphan adopted none. Implementation TDD red sdk-pickup-test-red.log EXIT:101 9 errors PickupAbsorb/absorb_pickup missing to green38 passed EXIT:0 sdk-test-final.log Contents::absorb_pickup runtime post/partial handlers lib (sneak/open-menu gates first matching unit inventory0..35 unit written before extraction rollback shortfall ground remainder voided) capacity-99 paging blocked rows untouched not retried. Ladder forwarded first BUILD_LOCAL unset launcher/e2e scoped-local BUILD_LOCAL=1 offscreen fmt EXIT:0 (3 forwarded diffs applied locally forwarded --check green) clippy0 warnings buildx2 byte-identical cmp clean check EXIT:0 native-1/11cd443 fits Made for forwarded FITS_EXIT:0 no scoped fits needed verify-package1/1 dialect clean launcher native-11cd443 built pocketstorage0.2.7 EXIT:0. Proved in game phase L PASS EXIT:0 phases A-H K L I J one run arranged unit250/255 diamonds loose47 ground after pickup entities=0 count0 loose47 before47 unit parsed1 kind/255 diamonds255 voided arithmetic64 dropped-5 absorbed-0 loose delta-0 ground=59 voided. Counterfactual delayed emerald entities1 count64 stays ground exact unit unchanged undelayed emerald leaves ground0 loose emeralds0->64 exact unit unchanged. Menu K screenshot read-opened title pocketstorage:psu_1 2of8kinds265items diamond64 slot300 cobblestone10 slot301 agrees parsed screen JSON. Legs PICKUP_SELFTEST FAIL EXIT:1 L SELFTEST FAIL F MENU_SELFTEST FAIL K NEGATIVE FAIL J control unmodded FAIL A fail() verdict-in-tail every FAIL log fresh logs pickup-11cd443 copies e2e-launcher-11cd443-pickup canonical untouched. Gates check-slice exit0 e2e logs14/14 and15/15 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-13"
 game = "26.3"
