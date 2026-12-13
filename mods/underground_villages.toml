@@ -16,6 +16,13 @@ icon = "icons/underground_villages.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.1"
+published = "2026-12-12"
+game = "26.3"
+file = "underground_villages.hmod"
+sha256 = "9f2bc240c750263b4a654363d81cc26a0da4902c605e9110597cfcecb8acce90"
+changelog = """Underground Villages 0.1.1 content recut (review fix PR #1860): triage verified today on GitHub main + GitLab main + fork — entry already kind=mod MIT 0.1.0 sha 4e2ca3f3, PR #1860 head already lists same corrected entry (superseded by main); staged 0.1.0 archive already flat content .hmod (156 entries, no [native]). But baseline failed check-slice at retired 0a875da pin and two Forge-only attributes sat in small_house_1.nbt (forge:entity_gravity, forge:step_height_addition) verified present in staged bytes. Fix (TDD red first: carry exit 1 with 2 forge problems, verify 6 divergences): patch rewrite 3 converts forge:entity_gravity 0.08 -> minecraft:gravity 0.08 and forge:step_height_addition 0.0 -> minecraft:step_height 0.6 (additive to absolute); idempotent, zero forge: bytes in all 128 templates; carry OK + verify PASS (83 block ids, 9 entity kinds, 4 rewritten templates) at 11cd443 tables. Package 0.1.1 content-only 238120 B (fits exit 2 expected N/A for content), check 0.1.1 (mod, API 0.2, both) no code. Proved in game on shared 11cd443 game: default PASS EXIT:0 locate + place structure (894 cut copper stairs / 209 cyan terracotta / 58 black panes read back, 15 villagers, control chunk 0/0, unknown id refused, vanilla igloo places none of ours); NO_MOD PASS (refusal, igloo places); SELFTEST FAIL EXIT:1; NO_SET PASS; RAW PASS. First-run harness RED was 11cd443 /locate refusal wording change — assertions now accept either wording, RED logs preserved. Licence MIT rank 0 (dispatch-gate exit 6 ours-on-main Update). BUILD_LOCAL=1 local slots (remote shared cargo-horizon-mod needs GLIBC_2.44 absent there)."""
 
 [[versions]]
 version = "0.1.0"
