@@ -1,0 +1,29 @@
+id = "lootr"
+kind = "native-mod"
+name = "Lootr for Horizon"
+summary = "Give each player their own loot in structure chests, trapped chests, barrels and shulker boxes."
+description = """
+Explore a structure together without racing to open the chest first. Each player gets a separate inventory in eligible loot containers. Leave items behind and they will still be there when you return, even after a server restart.
+
+Eligible containers with a pending loot table convert after chunk load or on first open. An active hopper can reach a container before the first conversion tick. Private milestones track your first claims at 10, 25, 50 and 100 containers.
+
+**Installation** • This is the native 0.4.7 prerelease for Minecraft 26.3, Horizon 11cd443, Mod API 0.2. Use the same build and variant on clients and the server. The launcher compiles the native code locally. Install only one Lootr variant. Back up your world before upgrading or removing the mod because converted containers use Lootr block IDs.
+
+An unofficial port of [Lootr](https://github.com/LootrMinecraft/Lootr) by Noobanidus and the Lootr contributors. Chunk preparation and viewer-specific appearance adapt work from [Craftorio](https://github.com/craftorio/horizon-lootr-public-fork). The textures and icon use allenplay7's Treasurework artwork. [Credits and licences](https://github.com/allenplay7/lootr-horizon/blob/v0.4.7/NOTICE.md)
+"""
+authors = ["allenplay7", "Noobanidus and the Lootr contributors (original mod)", "Craftorio (fork contributions)"]
+owners = ["allenplay7"]
+owner_ids = [94701352]
+license = "MIT"
+source = "https://github.com/allenplay7/lootr-horizon"
+icon = "icons/lootr.png"
+categories = ["adventure", "storage"]
+tags = ["multiplayer", "loot", "chests", "port"]
+
+[[versions]]
+version = "0.4.7"
+published = "2026-12-13"
+game = "26.3"
+file = "lootr-0.4.7.hmod"
+sha256 = "107da4bf62e3be1c2e5c7a66324addb76fd94a1507919dea4af86e92d689e04d"
+changelog = "Adds private first-claim statistics and advancement milestones at 10, 25, 50 and 100 containers. Prerelease tested with two players, restarts and a v0.4.6 save upgrade."
