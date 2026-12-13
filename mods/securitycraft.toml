@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.72"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "fa161e162fee4694b61c77e82c782045b6f23e72b50313eee8ec8db7caeb41ea"
+changelog = """SecurityCraft 0.2.72 dark prismarine stairs pair: mesh gate first PASS (darkprismarinestairs-inventory.log jar75ac9e735f229 5193371B 6 jar files byte-for-byte blockstateca6d0fae straight91fd1306 inner26ee5943 outer50a9f24f item3f91ec54 lootb31f6c58), zero builtin/entity0/10 incl parents leaf parents already carried byte-identical textures minecraft:block/dark_prismarine counterpart verdict re-derived vanilla minecraft:dark_prismarine_stairs no jar-own securitycraft:dark_prismarine_stairs (no blockstate/model/lang/recipe) 26.3 schema re-derived facing x half x shape x waterlogged exactly4 keys 80 states vanilla hardness1.5/requires tool ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled counts58 carried before59 carried462 remaining after. TDD red forwarded BUILD_LOCAL unset184 passed2 failed exit101 darkprismarinestairs-red.log to green186 passed: 59th PAIRS entry stairs property arm both ids ReinforcedItem binding 8 content entries (6 jar byte-for-byte +26.3 item def + block decl hardness1.5) lang/creative/pickaxe phase81 harness bump0.2.72. Ladder forwarded first test186 lint fmt+clippy exit0 0 warnings (one fmt fix new spots) buildx2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package1/1 recipe-types ok no local fallback needed slices53-71 incl no-local-fallback70-71 scoped local BUILD_LOCAL=1 only launcher (native-11cd443-2f81d57803d2 built first attempt no exit10 lock retry launcher reason) + offscreen e2e (renderer reason). Proved in game phase81 default PASS EXIT:0 phases1-81 green incl80-54: placed minecraft:dark_prismarine_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_dark_prismarine_stairs same four properties parsed ctl block exact. SELFTEST=dark-prismarine-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase81 (parsed ctl block claim stated explicitly). Tidy stale duplicate capture renamed slot-default-capture-50.log recorded canonical logs untouched. Gates fresh check-slice exit0 e2e logs113/113 and205/205 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
 version = "0.2.71"
 published = "2026-12-13"
 game = "26.3"
