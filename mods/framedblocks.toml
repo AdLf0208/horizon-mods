@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-13"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "72f7c5cc68d83dbab60c5fff14d9de79b10f646fa0fc4564cbae3ea683f44206"
+changelog = """FramedBlocks 0.2.14 framed slope panel (deep tier): gate green slopepanel/gate.log upstream FramedSlopePanelBlock.java:25-35 (facing+rotation+front alt_slope inert), SlopePanelShapes.java:22-25 UP_BACK two boxes :70-82 front +z.5 / Z-rotations :48-61 facing index; FramedSlopePanelGeometry.java:43-57 true diagonal to stepped deviation; jar recipe 3 slopes to 6 panels. Pin declared state_properties mod_content.rs:1496-1569 tuple shapes content.rs:242-255 (32 tuples) proven BE carrier + draw_camo_cut. DOWN/RIGHT/LEFT plain-rotation derivations unit-only; standing blocked(SpecialModelPart cut to frame shape) for item preview. Implemented FRAMED_SLOPE_PANEL in FRAMES (9) disjoint panel boxes (front/up/down/right/left Y-turned) wrench PRIMARY arm full content set (block fact models loot recipe tag tab en/pt lang) version 0.2.14. TDD red first 8x E0425 UNIT_EXIT:101 to green 95 passed (89+6) fmt/clippy clean forwarded. Slot status first no framedblocks lease/waiter existed nothing adopted/duplicated. Routes test/lint/first build forwarded first BUILD_LOCAL unset; forwarded check/fits failed logged exact step (target artefact not synced remote CHECK_EXIT:1/FITS_EXIT:2) so check/fits + second build scoped BUILD_LOCAL=1 byte-identical; game legs BUILD_LOCAL unset via launcher-game main --rebuild. Ladder build x2 byte-identical check/fits EXIT:0 verify-package 1/1. Proved in game phase 26 main PASS EXIT:0 phases 1-26 same run incl slope/applicator/camoauthz: recipe grid result framed_slope_panel 6; exact state framed_slope_panel[alt_slope=false,facing=south,front=false,rotation=up]; BE read none; survival click gold 3 to 2 parsed; readout = minecraft:gold_block (item minecraft:gold_block) parsed exact; east profile panel high-upper2301 low-upper0 low-lower0 wide17150 in panel-panel.png vs slope high-upper2260 low-upper654 low-lower2989 wide28248 in panel-slope.png; break drops framed_slope_panel1 + gold_block1. Vision read-opened screens: panel L-profile (tall gold wall left one tread empty north half); slope control full 4-step staircase. Independent recount reproduces 2301/0/0 and 2260/654/2989 exactly vision agrees no discrepancy. SELFTEST_PANEL=1 FAIL EXIT:1 low-lower0 vs high2301. Gates check-slice exit0 e2e logs45/45 and39/39 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-13"
 game = "26.3"
