@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "39bf9a6ed8bca5875d0fc1e8db075ffde599b5416067ffd10e997c6930ecea8e"
+changelog = """ComputerCraft 0.2.40 library tables as values (slice 41): probe first (libvalues-probe-0.2.40.md sha 65218a6a + stock Lua 5.4.9 oracle exit 0) pinned verbatim local s=string print(s.upper(hi)) exactly HI and print(string.upper(hi)) still exactly HI. Mint: bare read store+dot call field values enumeration (13/7/28/20/9) unknown-field nil shadowing for string/table/math/os/peripheral (existing builtins + math pi/huge; new Os*/Peripheral* variants routed through invoke_multi). Colon call on library mint — table passes as self, field builtin refuses it; discharges slice-39 blocked(colon-call: library-receiver). Field assignment on bare library mint by materialisation into globals frame per pass. Mutation through stored alias blocked(libvalues: alias-mutation) (slice-13 owned-copy rule unit-pinned). Stock-only extra fields stay absent; bare term/coroutine/rednet stay nil (next slice). TDD red forwarded 430 passed 6 failed RED_EXIT:101 to green 436 passed (430+6) intermediate compile E0308 let-else restructured + one wording fix. Build coordinates forwarded first BUILD_LOCAL unset red/green tests final ladder both package builds cmp-identical check/fits green forwarded; scoped-local only after logged forwarded failure exact step: fmt (forwarded FMT_EXIT:1), launcher build (forwarded LAUNCHER_BUILD_EXIT:127 remote cwd), e2e both legs (forwarded EXIT:1 missing GAME launcher env + SELFTEST exported parent shell). Package built twice cmp-identical forwarded check/fits Made for 11cd443 verify-package 1/1 runtime byte-identical. Proved in game default PASS EXIT:0 phases A-AX G phase AX verbatim: stored string library upper HI named string library upper HI bare string library read table stored math floor/max 3/9 stored table sort 1/2/3 stored os version CraftOS 1.9 stored peripheral getType computercraft:monitor string enumeration count 13 library colon self refusal false/true third computer nil. Phases V-AW green earlier same run. SELFTEST=libvalues FAIL EXIT:1 expected HO got HI at AX V-AW green before. No screenshot leg (offscreen readouts only no visual claim). Gates check-slice exit0 e2e logs74/74 exit0 skills PASS notes anchored appends only."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-13"
 game = "26.3"
