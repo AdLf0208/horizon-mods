@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.63"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "59f51f342f90c43415241a7f4b1560852ba1f21616174da7a3612066bcacfa7e"
+changelog = """SecurityCraft 0.2.63 blackstone stairs pair: mesh gate first PASS no blocked symbol (blackstonestairs-inventory.log jar 75ac9e73 inventoried 6 files blockstate 69f99cac 40 variants straight/inner/outer/item/loot), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, textures blackstone_top+blackstone no new texture/template; 26.3 minecraft:blackstone_stairs facing x half x shape x waterlogged 80 states re-derived model-states.json; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 49 carried before 50 carried 471 remaining after. TDD red forwarded BUILD_LOCAL unset 166 passed 2 failed exit101 (pair map None converted bare id) to green 168 passed: 50th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries byte-for-byte + block declaration hardness1.5 inherited vanilla + 26.3 item definition lang/creative-tab/pickaxe, phase72 harness, bump 0.2.63. Ladder forwarded first test/lint/buildx2/check+fits all green CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason); lint first fmt --check failed only blackstone const one-line applied rerun green recorded. Proved in game phase72 PASS EXIT:0 phases1-72 green incl 71-54: placed minecraft:blackstone_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu (not op-gated phase56 harness commands which stay green) converted asserted securitycraft:reinforced_blackstone_stairs same four properties parsed ctl block exact JSON changed true screen container then playing after. SELFTEST=blackstone-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase72 (parsed ctl block claim stated; phase-18 screenshot unchanged green). Tidy stale truncated e2e-default-slot.log (sha 40019c04 identical capture-40) renamed slot-default-capture-41.log canonical verdicts untouched no slot timeout. Gates fresh check-slice exit0 e2e logs95/95 and187/187 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
 version = "0.2.62"
 published = "2026-12-13"
 game = "26.3"
