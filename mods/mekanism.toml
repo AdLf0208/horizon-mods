@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-13"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "a84821ab5e84fd7b5730cab50b4d589d2bac19ffc91fc92639e7a7243fa944d8"
+changelog = """Mekanism 0.2.29 energy tablet (gate first logged slice29-gate: jar tablet ItemEnergized capacity 1000000 FE 5000 FE/call both ways GearConfig via javap; pin horizon:item_energy present per part register/read-write/charge/discharge via stock ItemComponentEnergy; no orphan mekanism leases at slot check). Shipped mekanism:energy_tablet answering ITEM_ENERGY over mekanism:energy int component; machine energy slot now declared container input (root-caused spill defect: exchange spilled charged tablet to input slot — probe preserved); /mekanism tablet read|charge|discharge; tablet recipe 1/1 and all three energy-cube tier recipes unblocked (cabletiers census now 6/6 0 blocked). Routing forwarded first per step BUILD_LOCAL unset unit/clippy/fmt/tables/builds forwarded; check/fits launcher build e2e scoped-local only after logged forwarded failures (slice29-check-forwarded.log slice29-launcher-build-forwarded.log forwarded e2e no-GAME failure). TDD red first to green unit 199 passed (was 196) clippy/fmt clean recipe tables green forwarded package built twice byte-identical check+fits exit 0 at 11cd443 verify-package 1/1. Proved in game: charge ask 10000 moved exactly 5000 (cube saved energy 20000 to 15000 tablet parsed 0 to 5000/1000000); discharge 5000 into smelter (buffer 0 to 5000 from saved data) second discharge 0; stone control moves nothing; advanced cube crafted real table ingredients consumed result counted wrong-grid empty. SELFTEST=energy-tablet FAIL EXIT:1. Cable-tier + tiercrafting/circuits/infuser/factories legs all PASS EXIT:0 same bytes. Gates check-slice exit 0 e2e logs 96/96 and 41/41 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-13"
 game = "26.3"
