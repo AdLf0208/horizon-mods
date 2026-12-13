@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.62"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "0549f74661b92a0f7d30681f8663bc730f52629a410e6fff455edaad58336f28"
+changelog = """SecurityCraft 0.2.62 birch stairs pair: mesh gate first PASS no blocked symbol (birchstairs-inventory.log jar 75ac9e73 inventoried blockstate c2917cbe 40 variants straight/inner/outer/item/loot), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, texture minecraft:block/birch_planks; 26.3 minecraft:birch_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 48 carried before 49 carried 472 remaining after. TDD red forwarded BUILD_LOCAL unset 164 passed 2 failed cargo exit101 to green 166 passed: 49th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries, phase71 harness, bump 0.2.62. Ladder forwarded first: unit166 passed lint exit0 0 warnings (after one rustfmt single-line fix birch arm rerun green recorded), build x2 byte-identical, check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443, verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase71 PASS EXIT:0 phases1-71 green incl 70-54: placed minecraft:birch_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing after closing menu owner gameplay interact converted asserted securitycraft:reinforced_birch_stairs same four properties all copied parsed ctl block. SELFTEST=birch-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase71 (parsed ctl block claim stated explicitly). Tidy stale e2e-default-slot.log renamed slot-default-capture-40.log precedent canonical verdict logs untouched. Gates fresh check-slice exit0 e2e logs93/93 and185/185 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
 version = "0.2.61"
 published = "2026-12-13"
 game = "26.3"
