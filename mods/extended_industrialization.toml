@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.30"
+published = "2026-12-13"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "e40a9f46f0d70dcb819699b1890740e418cc58252c177e41ca4b7c7cb2131fa9"
+changelog = """ExtendedIndustrialization 0.1.30 tesla hatch replace-swap (deviation39 expressible part): gate first logged hatchswap-0.1.30/gate.log jar-first TeslaReceiverHatchBlockEntity.tryReplaceHatch:248-307 tag1.16.5-1.21.1 @f028c60c jar cd64b296518e new BE loads old saved data buffer clamped new capacity MI EnergyComponent saved key always restored TeslaReceiverComponent old item drops face neighbour survival main-hand offhand selection overwrites key. Two measured corrections brief-vs-jar empty-offhand no_link holds only unlinked hatch (leg B starts unlinked artefact won) dispatch neither block part nor item part reached held BlockItem click at pin probes stripped after diagnosis swap runs Hooks::use_item_on_block UsePhase::ItemBeforeBlock laserbridges route clicking hatch side face. Cross-dimension not retried parked-write blocks stand deviations40-43 unchanged. TDD RED exit101 sdk-test-red.log feature-missing to GREEN237 passed was236 +a_hatch_swap_carries_buffer_and_link_and_takes_the_offhand_key clippy/fmt clean forwarded generators66/122/279/46/67 green buildsx2 identical forwarded LADDER:builds-identical check exit0 fits Made for 11cd443 dialect54 verify-package1/1 rerun after notes launcher scoped-local exit0 native-11cd443-bda890124bbc routing BUILD_LOCAL unset forwarded FIRST unit/clippy/fmt/generators/buildx2/check/fits forwarded scoped-local only after logged forwarded failures launcher EXIT:10 ALSA/libudev launcher-build-forwarded.log e2e EXIT:1 no horizon-ctl remote forwarded-e2e-attempt.log exactly those steps. Proved in game parsed readouts same run electrum tower formed shape1 drain2560 transfer61440 copper-linked LV hatch12345 FE swapped hand MV electrum-selected calibrator offhand -> mv link success transmitter204,100,20 exactly12345/768000 FE overwrite proven carry-only would read mismatching_voltage unlinked LV hatch swapped selection-free -> no_link exactly6789 FE inert one powered cycle tower64000->0 paying2560 drain swapped hatch+61440=73785 exact default PASS EXIT:0 offhandlink+teslaupgrade+crystallized/manure/honey/distilled/steel/canned+all earlier legs green SELFTEST=hatchswap FAIL EXIT:1 headless no screenshot. Gates check-slice exit0 e2e logs119/119 exit0 skills PASS gates.log."""
+
+[[versions]]
 version = "0.1.29"
 published = "2026-12-13"
 game = "26.3"
