@@ -23,12 +23,12 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.3"
+published = "2026-12-13"
 game = "26.3"
 file = "toolbelt.hmod"
-sha256 = "966749f4998da4cc37eaaca0ccef6784bcf6e50ff5160e02ee6fc458f8242079"
-changelog = "First release"
+sha256 = "d4439eb1265c94d4a50bf31b4b6faf7fe523cf31127e876c68bc41f85b46d6e0"
+changelog = """ToolBelt 0.2.3 recut at 11cd443 + launcher e2e click paths: repin gate first logged repin-11cd443/gate-repin.txt slot status first 5/5 running queue waiting no toolbelt orphan adopted none duplicated. Actual delivered old pin 0a875da91dbb manifest+uses.json made_for brief 0b14f8a predecessor SDK dir for 0.2.0/0.2.1 census both old surfaces vs 11cd4438f756 330/331 uses entries same hash 0 changed 1 assoc projection Component::Value identical trait hash f8ba799e additive 749->819 hooks. All used surfaces present 11cd443 same ids anvil_update right_click_block ItemPart::use_item component_types server_tick menu_clicked/closed register_commands run_mod_command Command::op ItemPart diff only +get_equip_sound click paths pin ctl docs block ctl interact->right_click_block air ctl use-item->ItemPart::use_item sneak held ctl key shift down parsed ctl state sneaking no blocked symbol part recut pin-identity+version only. repin-port.sh --bump patch dry-run diff pin+version only applied Cargo.toml bumped0.2.3 src/runtime.rs byte-identical 5ae7bad62085f1019132f07d9c534032e20dd054a9dc3cad02806bff1987dfbf before/after/in-package no Rust source changed. Package new0.2.3 48360B d4439eb1265c94d4 35 entries no packed Cargo.lock uses.json333 entries made_for11cd4438f756 buildx2 byte-identical old0.2.2 48303B 1eb80603 retired0a875da. Ladder BUILD_LOCAL unset forwarded first buildx2 unit20 passed clippy0 fmt check0.2.3 native-1/11cd443/e59da90 HORIZON_SDK_BASE channel verify-package1/1 scoped-local only after logged forwarded failures exact steps fits forwarded exit2 signature mismatch remote download scoped-local fits only Made for FITS_EXIT:0 launcher build forwarded exit127 relative path then exit10 remote lacks ALSA/udev scoped-local build only native-11cd443-e4260a52c026 toolbelt0.2.3 compiled new pin e2e step offscreen forwarded exit127 then exit1 no CTL/GAME remote scoped-local e2e only. Proved in game launcher-built delivered bytes fresh EXIT logs default PASS EXIT:0 e2e-launcher-11cd443.log copy toolbelt-e2e bundle container-bearing refusal regression fresh belt stays exactly toolbelt:belt size=2 slots=0/2 contents=[] bundle stays inventory shulker leg green right_click_block insert chest click off-hand axe exactly slots=1/2 contents=[0:minecraft:iron_axe(1)] off-hand none screen playing block still chest empty-hand differential opens chest container right_click_block menu-open+menu refresh menu slot300=axe /toolbelt put while open menu refreshes slot301=pickaxe screen stays container readout exactly [0:iron_axe(1),1:iron_pickaxe(1)] sneak extract use_item air exactly slots=1/2 contents=[1:iron_pickaxe(1)] via right_click_block exactly slots=0/2 contents=[] sneaking parsed true/false each prior legs green help/put/take stone+capacity refusals menu click-to-take full-inventory safety craft_check.py both recipes craft/consume iron-less control empty anvil_check.py 2->9 jar costs3,5,8,12,15,20,30 leather+nine-slot controls CONTROL_GAME leg no belt/command unmodded SELFTEST FAIL EXIT:1 e2e-selftest-11cd443.log. Red-first record run1 failed new harness ctl select0 invalid red1-launcher.log harness-only fix run2 failed only anvil step5->6 take-out under load after result/cost/components asserted red2-launcher.log rerun green no product code changed either no screenshot no visual claim parsed ctl assertions+differentials only. Gates check-slice exit0 e2e logs11/11 and7/7 exit0 skills PASS notes updated pin11cd443 Skills line recut+behaviour sections coverage rows 0.2.3 changelog Next slice slice file filled registry untouched."""
 
 [[versions]]
 version = "0.2.2"
@@ -37,3 +37,11 @@ game = "26.3"
 file = "toolbelt.hmod"
 sha256 = "1eb8060368a9f676606d19672b42367aae220502ea62c81e8209f32ac89aa20b"
 changelog = """Slice 2, the pouch and the anvil upgrade: the pouch item and its recipe, and the forge-anvil path that grows a belt from two slots to nine. The upgrade costs are the jar's own — 3, 5, 8, 12, 15, 20 and 30 experience levels — and a belt at nine slots refuses a tenth pouch. The sewing-kit upgrades stay out because `neoforge:mod_loaded sewingkit` is not in the registry, and the config family is still a gap, so the port behaves as upstream's AUTO default. Proven in game: the belt and pouch recipes craft with their ingredients consumed, a wrong pattern crafts nothing, the anvil returns a belt at the next size with the cost taken from the player's level (2 to 3 for 3 levels; 8 to 9 for 30) and the pouch count falling, and a nine-slot belt with a pouch returns no result and consumes nothing. This version also fixes a `uses` record: a local `CommandArgumentValue::Item` match was recorded as building the SDK `Item` field by field, which made `fits` against another build refuse the package; the match now lives in a small macro the scan does not expand, so `type:Item` records `built: none` and `0b14f8a fits`."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "966749f4998da4cc37eaaca0ccef6784bcf6e50ff5160e02ee6fc458f8242079"
+changelog = """First release"""
