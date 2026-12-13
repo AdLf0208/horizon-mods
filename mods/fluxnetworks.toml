@@ -31,12 +31,20 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.4"
+published = "2026-12-12"
 game = "26.3"
 file = "fluxnetworks.hmod"
-sha256 = "9e4c845c1931599da64e82ae678a51ada7f715ef458057feb88b63b578c65d06"
-changelog = "First release"
+sha256 = "bf57083efe877ddefa127309a116573ef136355406eb22f8bb04d78953963d0b"
+changelog = """FluxNetworks 0.2.4 custom recipe types (slice 3): gate correction load-bearing — brief route register_recipe_type + read-only serializer cannot craft at this pin (loader only files minecraft:crafting kinds into crafting list and read-only handler never matches; blocked(crafting-under-custom-type) for that route). Implemented measured crafting route: register_crafting_recipe_serializer under own namespace (upstream likewise registers only serializer ids; pocketstorage/refinedstorage/mekanismcovers precedent). Jar census: 2 shaped upgrades + 6 wipes, parked files byte-identical to jar 8/8; semantics from upstream (analysis only): shaped/shapeless wrappers; upgrade sums stored_energy and copies device_config from first carrier; wipe returns fresh stack, storages preserve energy; no config interplay. TDD: baseline 37 passed, runtime red 26 errors, to 46 passed final-byte test+clippy clean, fmt clean. Package built twice byte-identical, check/fits Made for 11cd443, verify-package 1/1, carry-check only 7 known loot DIFFs. Remote forward measured failing (cd ports/fluxnetworks No such file) so BUILD_LOCAL=1 with reason recorded. Launcher build native-11cd443 green. Proved in game: main PASS EXIT:0 (2 storage upgrades and 6 config wipes crafted with declared ids and counts, ingredients consumed, four wrong patterns left empty; transfer legs green same run 120000 FE/t, 16000000 FE conserved); unmodded control FAIL EXIT:1; SELFTEST FAIL EXIT:1. Component-carrying assemble paths unit-tested at rule/patch level; in-game component readback blocked(ctl-component-readback) recorded as gap 7."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-12"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "466356cea54596368b5b406ec51b96c7e4544b02942ef6e4f2cddbf9a429057d"
+changelog = """FluxNetworks 0.2.3 recut to pin 11cd443 (old tech port wave, finish-verified after provider death): adopted prior session ladder/package/in-game legs from repin evidence, verified control verdict from full log (unmodded game: Unknown item flux_plug + Unknown block type, stone differential 8 left by design, bedrock press leaves 8 redstone -> FAIL redstone not consumed EXIT:1 — genuine counterfactual at first mod-dependent assertion, no socket/harness death). Dry-run repin diff pin+version only, runtime.rs byte-identical tree/package (8cbbdb78), 127 entries no packed lock. Proved in game on recut bytes (prior legs): flux device transfer legs PASS EXIT:0 parsed, SELFTEST FAIL EXIT:1, control FAIL EXIT:1 as above. Fresh gates at finish: check-slice 0, check-e2e-logs 0 both forms (7/7 + 6/6), check-skills PASS, verify-package 1/1. Disclosed blemish: carry-check.log has no EXIT line (notes CARRY_EXIT:0 rests on prior transcript; gates do not depend on it). Prior ladder used BUILD_LOCAL=1 per then-current port AGENTS; finish gates BUILD_LOCAL unset (no cargo step in finish scope)."""
 
 [[versions]]
 version = "0.2.2"
@@ -45,3 +53,11 @@ game = "26.3"
 file = "fluxnetworks.hmod"
 sha256 = "a6d7c93ecf4b9db2dcd81669bae99dc1194889a71ccbf79b24b94bd58e5f38b4"
 changelog = """Slice 2, the flux-dust source. Every one of the seven carried recipes — flux_core, flux_block, plug, point, controller, storage and configurator — required `fluxnetworks:flux_dust`, and nothing produced it, so the mod's entire content was unreachable in survival. The mechanic is now carried from the jar's own handler: click obsidian with redstone in the gap, over bedrock or a flux block two below, and each redstone becomes a dust (capped at 512), with the upstream chance deciding cobblestone versus the obsidian sliding down. Proven in game: all seven recipes craft with their declared id and count, their ingredients consumed, and two wrong patterns left empty; eight redstone make eight dust and the obsidian is consumed; a stone base refuses and keeps the redstone; 576 redstone leave 512 dust and one 64 stack; and flux_core consumes four of the dust the mechanic had just made."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "9e4c845c1931599da64e82ae678a51ada7f715ef458057feb88b63b578c65d06"
+changelog = """First release"""
