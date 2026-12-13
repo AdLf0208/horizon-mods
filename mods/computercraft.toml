@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f22e82382c7c32ee8b8bf14068f7510a2c756ed36705aa74d8b0b8b32c7dbe9c"
+changelog = """ComputerCraft 0.2.42 Lua 5.2 goto and labels (slice 43): probe first (goto-probe-0.2.42.md sha d1d30c07 + Lua 5.4.9 oracle exit 0 two passes): minted forward/backward jumps, out-of-block/loop jumps, end-of-block labels (with/without semicolon chunk end continue idiom), function-internal jumps, jumping over scopes that ended, backward-over-local (stale entry dropped), goto-out-of-repeat skipping until, suspension replay both sides. Refusals minted in Lua wording: no visible label (undefined/into nested/sibling/across function), duplicate label, jumps-into-a-local-scope naming the local under measured active-set rule (equal-count different-locals names b). No shape left blocked(goto: part) — oracle refusals minted as syntax errors. TDD red forwarded 442 passed 13 failed TEST_EXIT:101 to green 455 passed intermediate focused-green + ladder corrections (fmt scoped-local after forwarded FMT_EXIT:1 precedent clean forwarded ladder after). Build coordinates forwarded first BUILD_LOCAL unset red/green tests final ladder both package builds cmp-identical check/fits forwarded Made for 11cd443 verify-package 1/1 runtime byte-identical; scoped-local only after logged forwarded failure exact step: fmt (forwarded FMT_EXIT:1), launcher build (forwarded LAUNCHER_BUILD_EXIT:127 remote cwd clean local Compiling computercraft 0.2.42), e2e both legs (forwarded EXIT:1 missing-GAME launcher env + SELFTEST exported parent shell). Proved in game default PASS EXIT:0 phases A-AZ G phase AZ verbatim: forward goto skip ok, backward goto loop 3, end-of-block label continue idiom 1|3|done, function-label ok, out-of-loop ok, third computer nil. Phases V-AY green earlier same run. One recorded phase-G yaw flake earlier attempt (AZ already green) clean rerun. SELFTEST=goto FAIL EXIT:1 expected bad got ok at AZ V-AY green before. No screenshot leg (offscreen readouts only no visual claim). Gates check-slice exit0 e2e logs78/78 exit0 skills PASS both gates rerun green after cleaning only this port target. Notes anchored appends only."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-13"
 game = "26.3"
