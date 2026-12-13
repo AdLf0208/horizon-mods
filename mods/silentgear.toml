@@ -30,6 +30,30 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-13"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "5064bb4c9ad11e702305f4fb87cf5189ac96b387e8d8a23874b88e9c1c59f5c7"
+changelog = """SilentGear 0.2.17 bow (eleventh tool family): derivation first written before code (evidence/silentgear/bow/derivation.md) — three parts not head+rod (bow_limbs + rod + cord, jar recipe/gear/bow.json); fifth fold shape (enchantment MULTIPLY_BASE -0.45, draw/ranged ADD 1.0 -> iron 250/6/8 draw 1.11 ranged 2, diamond 1561/8/6 draw 0.78 ranged 3); GearBowItem extends BowItem drivers (draw delay clamp(20/draw,10,100), velocity factor, base damage = ammo 1.0 + folded ranged); minecraft:bow template max_damage-only patch. Pin verdicts: vanilla bow path exact-id only, spawn_projectile_from_rotation refuses arrows — blocked(spawn_projectile_from_rotation for minecraft:arrow — thrown kinds only) as a route; shot rides ItemPart release hook (72000-tick draw, summoned arrow with folded base damage + crit at velocity factor >= 1.0). BUILD_LOCAL=1 scoped only in-port compile leases; launcher e2e legs leased BUILD_LOCAL unset (as shears). TDD red 22 missing-feature errors (log overwritten by reused script, restored from transcript with disclosure header, green preserved) to green 91 passed (was 85). Proved in game launcher-built 0.2.17 headless parsed: cross-refusals both ways verbatim counts 0; cord refusal verbatim; iron assembly exact (held patch max_damage-only, component draw/range parsed); wall shot arrow entity data damage 3.0d inGround 1b Pos z=-4.95 wear 1 arrow -1; golem legs same 1.2 s hold iron drop 9 (100 to 91), diamond drop 11 (100 to 89); all fourteen prior gear legs green same run. SELFTEST inverts diamond drop FAIL EXIT:1 at DF. Ladder clippy/fmt clean, package built twice byte-identical, check/fits/verify green. Gates check-slice exit 0 e2e logs 39/39 exit 0 skills exit 0 after cleaning port target."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "e1ba6b24370499324a23ad914fa550e50b5bf34f2a16deda51d0e043fd1cbfb1"
+changelog = """SilentGear 0.2.16 shears (eleventh? tenth tool family): part spelling silentgear:shear_blades (shears_head is only the compound recipe name; compound = blueprint + 2 materials collapsed to one word, gap 4), blueprint pattern jar-verbatim, gear recipe = shear_blades + rod. Fold re-derived from jar (fourth answer): shear_blades durability MULTIPLY_BASE -0.048 only (attack ADD 4.0/repair 1.25 not driven); folds iron 238/6/14/iron, diamond 1486/8/10/diamond. Drivers: jar GearShearsItem extends ShearsItem implements GearTool — neither digger nor sword-branch; own createToolProperties scales vanilla shears rules by folded/6 (cobweb 15, leaves 15, wool 5, vine+glow-lichen 2; default speed 1.0, wear 1), no tier rule, no mineable tag, no area (neither IAoeTool nor BreakEventHandler; single blocks). Template minecraft:shears (no iron_shears id at this pin; max_damage 238 = iron fold); patch replaces max_damage/tool with scaled speeds (26.3 shears breaking-speed tags), speed_factor 1.0. Blocked: minecraft:tool/can_shear exact minecraft:shears match_tool for silentgear:shears — shear-gated loot unreachable at this pin, asserted via non-shear alternatives. Proved in game on exact bytes: default PASS EXIT:0 (cross-refusals both ways vs sickle_blade/excavator_head verbatim, rod refusal, vanilla-shears differential max_damage 238 no gear comp, iron assembly 238/6/14 with patch rows 15.0/15.0/5.0/2.0 parsed, cobweb 8 ticks/string, wool 5 ticks/wool, glow lichen 3 ticks no drop neighbours kept, stone timeout unscaled; diamond 1486/8/10 patch 20/20/6.666667, cobweb 6/wool 4/glow 3; all fourteen prior gear legs green same run); SELFTEST=1 FAIL at CR EXIT:1 (expects plain-fold 250, actual 238). No screenshot (headless parsed assertions, stated). Ladder: 85 unit tests pass (TDD red first), clippy/fmt clean, package built twice byte-identical, check/fits/verify green. Launcher legs BUILD_LOCAL unset; in-port leases BUILD_LOCAL=1."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-12"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "88b8c1ee295a2cba1d43211f40e25a300e4b02048f0a278b4c527e85929cd260"
+changelog = """SilentGear 0.2.15 sickle ninth tool family: jar-derived (part silentgear:sickle_blade, compound recipe 3 materials collapsed per precedent); fold is plain 250/6/14 iron, 1561/8/10 diamond — jar blade carries no fold modifiers (javap + part JSON verified, not inherited from excavator 500/3/7); digger tag is mod own #silentgear:mineable/sickle (jar tag minus mod-own wild plants); not IAoeTool — GearSickleItem implements BreakEventHandler only, implemented as horizontal +-4 same-block plant plane in player_destroyed_block; template minecraft:iron_hoe (26.3 has no sickle template, deviation stated); right-click area harvest recorded blocked(loot-table sampling for an arbitrary block state from an item use hook). Proved in game on exact bytes: cross-refusals both ways vs excavator/shovel heads verbatim, rod refusal, vanilla iron_hoe differential (max_damage 250 no gear comp), held patch rows parsed (#silentgear:mineable/sickle, patch speed 6.0f), isolated glow lichen ticks 1 + wear 1 both tiers (no drop, 26.3 tool/can_shear gate asserted empty), off-tag stone timeout intact, 9-plant row all air 9 wear. All thirteen prior gear legs green same run. Default PASS EXIT:0; SELFTEST=1 FAIL EXIT:1 at CI as designed. Ladder at pin 11cd443: 80 unit tests pass (was 74; red-first 13 missing-feature errors), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 scoped in-port compile leases only; launcher e2e legs BUILD_LOCAL unset."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-12"
 game = "26.3"
