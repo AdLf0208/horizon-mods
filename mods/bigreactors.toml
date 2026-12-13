@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "7af265ca79f2639a80481536e746f2515b0a0692a3202ffe569ec5504bf6ff72"
+changelog = """BigReactors 0.2.12 charging ports: gate jar+pin chargingports/gate-chargingports.log PASS both parts same-variant shell parts Content.java:258-259/309-310 ChargingPortFE handler create(system,this,1,1) validators exterior-any/interior-moderator-only parts count includes ports capacities unchanged216000/810000. Rate discrepancy recorded brief/2.4.27=250/25000 FE/t jar-tag2.4.9 reinforced=5000 (reactor line follows2.4.27 as0.2.10 extraction already does). Two upstream defects fixed variant charger rate zero callers upstream dead MAX_VALUE cap port applies250/25000 per-port cap; ZeroCore deducts offered-not-accepted transfer port spends only actual insert. Pin horizon:item_energy + ItemPlace::BlockEntity + container/BE surfaces present absent chargeable item shipped-only game (upstream ships no FE item) blocked(no-item-energy-item-in-port) for shipped-binary increments only proven harness copy (tools/make_harness_battery.py harness-battery.diff one registration + battery item shipped package neither). Build locality BUILD_LOCAL unset forwarded FIRST test/clippy/fmt/buildx2/check/fits forwarded exit0 e2e scoped-local BUILD_LOCAL=1 only after logged forwarded attempt failed e2e step forwarded-e2e-attempt.log remote reaches script no GAME forwarded EXIT:1. TDD red TEST_EXIT:101 26 errors to 87 passed clippy0 fmt clean buildx2 byte-identical check/fits forwarded Made for 11cd443 dialect41 verify-package1/1. Proved in game phase O parsed shipped both shells formed capacities216000/810000 parsed charging ports1 wrong-variant refused not formed (shell has hole) + restore both variants stone no energy buffer untouched then right-click ejected output. Harness native-11cd443 basic +26500 FE 106 ticks =250x106 exact reinforced +275000 FE 11 ticks=25000x11 exact full battery ejected exactly600000/600000 FE. Counterfactuals FAIL EXIT:1 SELFTEST=chargingports real+26500 vs flipped2650000 delivered0.2.11 Unknown block type bigreactors:basic_reactorchargingportfe. Default full PASS EXIT:0 phases A-O same run J126.7 K124.54 L295.05 M158.46 N114.70/158.46 final-package O leg green attempts recorded pos-pattern click-through-shell 400k overflow lapisx2 craft fix. Gates check-slice exit0 e2e logs47/47 and15/15 exit0 skills PASS gates.log evidence chargingports/ slice report notes section clones deleted target cleaned."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-13"
 game = "26.3"
