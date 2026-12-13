@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-13"
+game = "26.3"
+file = "ars_nouveau.hmod"
+sha256 = "e9a07bfcbe7f2df9fbaae3293367131bba8f6655785be2731aa7bbb2190acaf5"
+changelog = """ArsNouveau 0.2.2 volcanic sourcelink (slice 3): gate verdict burn-time first logged gate-volcanic.log upstream VolcanicSourcelinkTile.java:27-87 @d2d1401c push 100t first then every 20 ticks consume first positively-valued item entity in inflate-1 AABB that fits whole then return max one per pass. Value burnTime/12 per fuel coal1600->133 charcoal133 oak log300->25 stick100->8 blaze rod2400->200 lava bucket20000->1666 bread0. Pin surface FOUND Host::item_burn_time (cooking_fuel burn_time provider-resolved coal measured exactly1600 in game). No part blocked missing symbol. blocked(ars_nouveau:blazing_log) for +100/+50/=2000 branches (items not carried); blocked(ars_nouveau:arcane_pedestal) unchanged. Upstream defect fixed not reproduced getSourceValue progress side-effect double-counts (value call + canConsumeEntireItem call) port credits +1 once recorded FINDINGS section9. TDD red first forwarded exit101 (15 missing-symbol errors sdk-test-red-volcanic.log) green forwarded 29 passed (was25) clippy forwarded 0 warnings fmt FMT-CLEAN after one exact hunk. Licence assets-ARR every new asset regenerated gen_assets.py 65 files 11548 B SHA256 every generated file vs all jar entries jar-derived asset bytes0 (provenance-volcanic.log) --check exit0. Package 62185 B e9a07bfc 74 entries built forwarded x2 byte-identical port root verify-package 1/1 check forwarded PASS fits forwarded Made for 11cd443 exit0 no scoped-local check/fits launcher game exit0 native-11cd443 mod0.2.2. Routing BUILD_LOCAL unset forwarded FIRST test/lint/fmt/build/check/fits all forwarded-pass; step e2e forwarded failed exact step EXIT:127 remote path precedent scoped-local leased e2e step e2e only as briefed. Proved in game e2e-volcanic PASS EXIT:0 same run all prior legs: J one dropped coal beside volcanic link consumed progress=1 jar0->133 exactly (1600/12) parsed; L bread beside jar still133 progress still1 bread remains (volcanic ignores food differential vs mycelial H=91); K coal20 blocks away progress0 jar0 coal remains. Mycelial+source-loop A-F green same run all 5 recipes craft (lava bucket leaves bucket remainder centre slot asserted). SELFTEST=1 FAIL EXIT:1. Debugging honesty three full J failures kept e2e-volcanic-fail*.log probes1-7 isolated two harness facts no product defect BEs2+chunks from player do not tick headless summoned items buoy upward out of box (coal y101.5->110.6) fixed harness-side (player beside station Motion:[0,0,0] gravity-drop floor probe7 jar exactly133) instrumentation removed package restored byte-identical. Gates check-slice exit0 e2e logs12/12 exit0 skills PASS pin named notes Skills line."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-12-13"
 game = "26.3"
