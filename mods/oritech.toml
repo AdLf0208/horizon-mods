@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-13"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "335d9143fa83aa386a755dc28b5bec50e896900b67bf6d03821af789272cf3b8"
+changelog = """Oritech 0.2.33 combi loot data preservation slice25 deviation4 closed: gate first combiloot-gate.log all three parts present none blocked symbol drops route Hooks::block_drops+event.drops present minecraft:block_entity_data route also present rftoolsutility precedent chosen spelling direct oritech:addon_data set jar loot entry oritech:nbt_block_loot_function brief parses addon_data inventory break-time read LevelHost::block_entity_data(entity) holds saved compound through event existing shrunk_from_saved decode reused (+new combi_tally_from_saved distinguishing absent-tag plain combis) item naming read-only LevelHost resolved cached COMBI_ITEM from register pickup survival proven game. Slot forms test/lint/build forwarded BUILD_LOCAL unset check+fits scoped-local pair BUILD_LOCAL=1 step check HORIZON_SDK_BASE sdk/11cd443/channel port dir exit0x2 Made for 11cd443 both e2e legs local BUILD_LOCAL=1 step e2e slice22/23/24 form. TDD unit red258 passed1 failed combiloot-test-red.log to green259 passed fmt+clippy exit0 carry543 files0 differ buildx2 identical verify-package exit0 launcher oritech0.2.33 native-11cd443-1c2df9041229 symbols liboritech.so. Proved in game e2e-combiloot-default PASS EXIT:0 LT spliced Speed combi clicked pulverizer broken hand survival+iron pickaxe iron_block template correct tool fist drops nothing measured default1 picked up carrying parsed oritech:addon_data speed0.6666667f efficiency1.2f recovered stack fresh pulverizer bone exactly67 ticks/3886 FE plain combi broken same way dropped exactly one component-free stack LT/LU+LS+LR+generic legs green same run SELFTEST_LOOT=1 FAIL speed0.6666667 expected1.0 EXIT:1 e2e-combiloot-selftest.log failed attempts kept default2-8 LS/LF stance flakes load leftover machine_core_2 (36,101,18) occluding reuse raycast rig now clears volume. Gates check-slice exit0 e2e logs75/75 exit0 coverage exit0 skills PASS combi loot preservation tested LW slice22 deviation4 closed still standing scan-stop beside-addon slice24 dev1 extender traversal non-splicer23dev3 splicer GUI button23dev1 blocked(no-hunter-mode-cycle) blocked(no-bonemeal-validity-query) node worldgen/augment blocked."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-13"
 game = "26.3"
