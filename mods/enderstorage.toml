@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-13"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "b03189b4ef78da384b06d962902e742c5b3d6e9488bdd741a2699ace2c59f74e"
+changelog = """EnderStorage 0.2.7 owned (personal) frequencies (gate GREEN logged first): jar javap semantics — Frequency record equality includes owner UUID, so owned vs public same-colours are distinct stores; assign = personal-item (minecraft:diamond default) click on unowned block (consumes 1), sneak-detach returns it, pouch bind copies chest frequency whole at default anarchyMode=false. Pin parts GREEN (right_click_block + acting uuid, is_secondary_use_active, component/store codecs, tick switch). Blocked per part: blocked(selection-subhit-region) (whole-block diamond gesture instead) and blocked(no-config-surface) (anarchy parts). Deviation: ownerName not stored (uuid identity only). Implementation Frequency.owner Option<u128> in both store keys; public text unchanged, owned appends @<32hex uuid> through component/BE/store codecs; personal_action matrix; diamond assign/detach on chest+tank (consume/return diamond); dye/freq recolours preserve owner; info prints owner. TDD red EXIT:101 (16 missing-symbol errors forwarded) to green 59 passed. Routing forwarded BUILD_LOCAL unset unit/clippy/buildx2/check/fits; scoped-local only after logged forwarded failure exact step: fmt forwarded EXIT:1 style then local fmt forwarded EXIT:0, launcher forwarded EXIT:127, e2e forwarded EXIT:1 missing far-box horizon-ctl. Package built twice byte-identical, check/fits/verify 1/1/dialect green. Proved in game launcher native-11cd443 default PASS EXIT:0 all parsed: assign diamonds 4 to 3, info owner 92e6929a00c0362a9283a73e1513fe86; divergence owned chest iron x7 diamond x0 public chest iron x0 diamond x5; pouch component white,white,white@uuid owned pouch screen iron x7 slot300 public pouch same colours diamond x5 gold x3 no iron; tanks second owned tank owner+water 4000mB public tank no owner 3000mB tanks.dat owned line; detach diamonds 1 to 2 returned info colours-only pouch rebound component exactly white,white,white lists public store no iron; pouch + all earlier legs green same run. SELFTEST FAIL EXIT:1; unmodded control PASS EXIT:0 unknown item ender_pouch pouches=0 + control SELFTEST FAIL EXIT:1; dialect PASS + SELFTEST FAIL. Vision none (no screenshot claim). Gates check-slice exit 0 e2e logs 31/31 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-13"
 game = "26.3"
