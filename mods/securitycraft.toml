@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.73"
+published = "2026-12-14"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "ec352a47e46887cc6c96880343a05b6fad9d6c71638159bd80e0878c5dcbd311"
+changelog = """SecurityCraft 0.2.73 deepslate brick stairs pair slice73: mesh gate FIRST PASS deepslatebrickstairs-inventory.log jar75ac9e73c60caf58df7069f167dbacc00a640e1418207dff654f56a5fdb5f229 5193371B blockstatea5669d0f straight3e7a8df3 inner4423383c outer a4ceb307 item87969bc0 loot197ef595 zero builtin/entity0 hits10 files incl parents leaf parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical textures minecraft:block/deepslate_bricks no jar-own securitycraft:deepslate_brick_stairs (no blockstate/lang/recipe) vanilla minecraft:deepslate_brick_stairs 26.3 schema re-derived facing x half x shape x waterlogged exactly4 keys80 states hardness3.5 ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four counts59 carried before60 carried461 remaining after. TDD red186 passed2 failed exit101 deepslatebrickstairs-red.log to green188 passed fmt+clippy exit0 0 warnings 60th PAIRS entry stairs property arm both ids ReinforcedItem binding 8 content entries lang/creative/pickaxe phase82 harness bump0.2.73. Ladder forwarded FIRST BUILD_LOCAL unset honoured no local fallback needed test/lint/buildx2/check+fits all forwarded exit0 check0.2.73 native-11cd443 fits11cd443 made for CHECK_EXIT:0 FITS_EXIT:0 scoped local BUILD_LOCAL=1 only launcher (native-11cd443-806f2b048236 built EXIT0 first attempt no exit10/sleep45 retry launcher/channel reason) + offscreen e2e (offscreen-renderer reason) verify-package1/1 check-recipe-types ok. Proved in game phase82 PASS EXIT:0 phases81-54 earlier green same leg: vanilla deepslate brick stairs before minecraft:deepslate_brick_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing menu closed convert owner gameplay interact after deepslate brick stairs after reinforcer securitycraft:reinforced_deepslate_brick_stairs same four properties parsed ctl block exact SELFTEST=deepslate-brick-stairs FAIL EXIT:1 phase82 expected waterlogged NOT copied no screenshot this pair stated explicitly phase18 disguise screenshot unchanged green. Tidy first default attempt failed relative launcher-path invocation error package not loaded EXIT:1 rerun absolute-path PASS overwrote launcher/selftest exceeded shell timeout waited in-turn last EXIT no duplicate stale e2e-default-slot.log renamed slot-default-capture-51.log. Gates fresh check-slice exit0 e2e logs115/115 and207/207 exit0 skills PASS registry entry toml versions NOT edited slice."""
+
+[[versions]]
 version = "0.2.72"
 published = "2026-12-13"
 game = "26.3"
