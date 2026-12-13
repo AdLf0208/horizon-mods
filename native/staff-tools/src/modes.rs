@@ -369,10 +369,16 @@ pub fn restock(host: &mut dyn ServerHost, uuid: u128) {
 
 /// A right click with a kit item, on a player or on nothing in particular.
 pub fn use_tool(host: &mut dyn ServerHost, uuid: u128, tool: Tool, target: Option<u128>) {
-    // One click on a block or in the air; a click on a player is answered once, with them.
-    if matches!(tool, Tool::Freeze | Tool::Invsee) && target.is_none() {
-        return;
-    }
+    // The game doesn't tell the mods of a click on another player (`entity_interact` never
+    // names one), so who the freeze and inventory items aim at is found from where the player
+    // looks.
+    let target = match (tool, target) {
+        (Tool::Freeze | Tool::Invsee, None) => match looked_at(host, uuid) {
+            Some(found) => Some(found),
+            None => return,
+        },
+        (_, target) => target,
+    };
     let fresh = state::with(|s| {
         let now = s.ticks;
         let before = s.kit_used.insert(uuid, now);
@@ -409,6 +415,55 @@ pub fn use_tool(host: &mut dyn ServerHost, uuid: u128, tool: Tool, target: Optio
         (Tool::Teleport, _) => random_teleport(host, &actor, uuid),
         _ => {}
     }
+}
+
+/// How far a kit item reaches for a player.
+const REACH: f64 = 5.0;
+
+/// The nearest other player in `uuid`'s line of sight within [`REACH`]: their eye along the
+/// look direction against each player's box.
+fn looked_at(host: &mut dyn ServerHost, uuid: u128) -> Option<u128> {
+    let me = host.player(uuid)?;
+    let [x, y, z] = me.entity().position(host)?;
+    let [yaw, pitch] = me.entity().rotation(host)?;
+    let level = me.dimension(host).map(|d| d.to_string());
+    let (yaw, pitch) = (f64::from(yaw).to_radians(), f64::from(pitch).to_radians());
+    let origin = [x, y + 1.62, z];
+    let dir = [
+        -yaw.sin() * pitch.cos(),
+        -pitch.sin(),
+        yaw.cos() * pitch.cos(),
+    ];
+    let mut best: Option<(f64, u128)> = None;
+    for other in host.players().server_players() {
+        if other.uuid() == uuid || other.dimension(host).map(|d| d.to_string()) != level {
+            continue;
+        }
+        let Some([px, py, pz]) = other.entity().position(host) else {
+            continue;
+        };
+        let min = [px - 0.4, py - 0.1, pz - 0.4];
+        let max = [px + 0.4, py + 1.9, pz + 0.4];
+        let (mut near, mut far) = (0.0_f64, REACH);
+        for axis in 0..3 {
+            if dir[axis].abs() < 1e-9 {
+                if origin[axis] < min[axis] || origin[axis] > max[axis] {
+                    far = -1.0;
+                }
+                continue;
+            }
+            let (a, b) = (
+                (min[axis] - origin[axis]) / dir[axis],
+                (max[axis] - origin[axis]) / dir[axis],
+            );
+            near = near.max(a.min(b));
+            far = far.min(a.max(b));
+        }
+        if near <= far && best.is_none_or(|(t, _)| near < t) {
+            best = Some((near, other.uuid()));
+        }
+    }
+    best.map(|(_, found)| found)
 }
 
 fn random_teleport(host: &mut dyn ServerHost, actor: &Actor, uuid: u128) {

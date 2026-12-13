@@ -40,7 +40,10 @@ pub const PER_PAGE: usize = 45;
 const SALES: usize = 100;
 
 const BACK: usize = 45;
-const MINE: usize = 46;
+/// The list page's bottom bar: the category filter and the sort first.
+const CATEGORY: usize = 45;
+const SORT: usize = 46;
+const MINE: usize = 52;
 const PREV: usize = 47;
 const BALANCE: usize = 48;
 const HELP: usize = 49;
@@ -50,6 +53,7 @@ const CLOSE: usize = 53;
 const CONFIRM: usize = 20;
 const PREVIEW: usize = 22;
 const CANCEL: usize = 24;
+const ADMIN_CANCEL: usize = 31;
 const CLAIM_ALL: usize = 49;
 /// The home page's category buttons (the first is "All").
 const CATEGORY_SLOTS: [usize; 21] = [
@@ -264,14 +268,64 @@ pub enum Filter {
     Search(String),
 }
 
+/// How a list page orders its listings.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Sort {
+    /// The lowest price for a unit first.
+    Cheapest,
+    Expensive,
+    Newest,
+    Oldest,
+    /// In an order that holds while the page is open: the seed it was shuffled with.
+    Random(u64),
+}
+
+impl Sort {
+    /// The names of the orders, in the order the sort button goes through them.
+    pub const NAMES: [&'static str; 5] =
+        ["Cheapest", "Most expensive", "Newest", "Oldest", "Random"];
+
+    fn index(self) -> usize {
+        match self {
+            Sort::Cheapest => 0,
+            Sort::Expensive => 1,
+            Sort::Newest => 2,
+            Sort::Oldest => 3,
+            Sort::Random(_) => 4,
+        }
+    }
+
+    fn at(index: usize, seed: u64) -> Self {
+        match index % 5 {
+            0 => Sort::Cheapest,
+            1 => Sort::Expensive,
+            2 => Sort::Newest,
+            3 => Sort::Oldest,
+            _ => Sort::Random(seed),
+        }
+    }
+
+    /// The next order (`back`: the one before), the random one shuffled with `seed`.
+    pub fn step(self, back: bool, seed: u64) -> Self {
+        let i = self.index();
+        Self::at(if back { i + 4 } else { i + 1 }, seed)
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum Page {
-    Home,
-    List(Filter, usize),
+    List(Filter, Sort, usize),
     Mine,
     Mail,
     /// A listing about to be bought or bid on, and the page to go back to.
     Confirm(u64, Box<Page>),
+}
+
+impl Page {
+    /// What `/ah` opens on: every listing, the cheapest first.
+    pub fn home() -> Page {
+        Page::List(Filter::All, Sort::Cheapest, 0)
+    }
 }
 
 /// One slot of the menu.
@@ -279,8 +333,10 @@ pub enum Page {
 pub enum Cell {
     Empty,
     Filler,
-    /// Icon, name, listings in it.
-    Category(String, String, usize),
+    /// The category filter: the icon of the one shown, every category's name, and which one it is.
+    CategoryFilter(String, Vec<String>, usize),
+    /// The sort: the order now.
+    SortBy(Sort),
     Listing(u64),
     /// A parcel of the player's mail, by index.
     Parcel(usize),
@@ -295,6 +351,8 @@ pub enum Cell {
     /// Buy or bid on this listing.
     Confirm(u64),
     Cancel,
+    /// Staff only: end the listing whatever it holds.
+    AdminCancel(u64),
     ClaimAll,
 }
 
@@ -308,6 +366,8 @@ pub enum Click {
     Buy(u64),
     Bid(u64),
     Withdraw(u64),
+    /// Staff ends a listing, a bid on it refunded.
+    AdminCancel(u64),
     Claim(usize),
     ClaimAll,
 }
@@ -319,7 +379,14 @@ pub enum Reply {
     Open(Page),
 }
 
-pub const HELP_TEXT: &str = "Click a listing to buy or bid · /ah sell <price> [count] · /ah auction <start> [hours] · /ah claim";
+/// The help button's lore, a line each.
+pub const HELP_LINES: [&str; 5] = [
+    "Click a listing to buy or bid",
+    "/ah sell <price> [count]",
+    "/ah auction <start> [hours]",
+    "/ah search <words>",
+    "/ah claim",
+];
 
 pub struct AuctionHouse {
     pub config: Config,
@@ -351,6 +418,16 @@ fn span(ms: i64) -> String {
     } else {
         format!("{m}m")
     }
+}
+
+/// A listing's place in a shuffle: a mix of the shuffle's seed and its id.
+fn shuffle_key(seed: u64, id: u64) -> u64 {
+    let mut x = seed ^ id.wrapping_mul(0x9E37_79B9_7F4A_7C15);
+    x ^= x >> 30;
+    x = x.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    x ^= x >> 27;
+    x = x.wrapping_mul(0x94D0_49BB_1331_11EB);
+    x ^ (x >> 31)
 }
 
 /// `price * percent / 100`, without overflow.
@@ -579,11 +656,12 @@ impl AuctionHouse {
             );
         }
         match words[1..] {
-            [] => Some(Reply::Open(Page::Home)),
+            [] => Some(Reply::Open(Page::home())),
             ["mine"] => Some(Reply::Open(Page::Mine)),
             ["mail"] => Some(Reply::Open(Page::Mail)),
             ["search", ref q @ ..] if !q.is_empty() => Some(Reply::Open(Page::List(
                 Filter::Search(q.join(" ").to_ascii_lowercase()),
+                Sort::Cheapest,
                 0,
             ))),
             ["sell", price] => out(self.list(economy, me, bag, played, price, None, None, now)),
@@ -625,6 +703,14 @@ impl AuctionHouse {
                 Err(_) => err("Usage: /ah buy <listing>"),
             },
             ["cancel", id] => match id.parse::<u64>() {
+                Ok(id)
+                    if me.may.has(May::AdminAuction)
+                        && self
+                            .listing(id)
+                            .is_some_and(|l| l.seller != uuid_string(me.uuid)) =>
+                {
+                    out(self.admin_cancel(economy, me, id))
+                }
                 Ok(id) => {
                     let mut o = self.withdraw(me, id);
                     if !matches!(o.first(), Some(Out::Error(_))) {
@@ -813,7 +899,8 @@ impl AuctionHouse {
         if given == 0 {
             self.data.listings.insert(i, l.clone());
             if let Err(e) = economy.from_pool("ah_hold_refund", POOL, me.uuid, l.price, "") {
-                self.problems.push(format!("auction house sale #{id} refund: {e}"));
+                self.problems
+                    .push(format!("auction house sale #{id} refund: {e}"));
             }
             return err("The items couldn't be given: nothing was bought.".into());
         }
@@ -952,6 +1039,44 @@ impl AuctionHouse {
         vec![Out::Reply(format!("Took #{id} ({}) back.", Self::what(&l)))]
     }
 
+    /// Staff (`smp.admin.auction`) ends a listing whatever it holds: the items go to the
+    /// seller's mail, and a bid is paid back to the bidder.
+    pub fn admin_cancel(&mut self, economy: &mut Economy, me: &Player, id: u64) -> Vec<Out> {
+        if !me.may.has(May::AdminAuction) {
+            return vec![Out::Error("You may not cancel others' listings.".into())];
+        }
+        let Some(i) = self.data.listings.iter().position(|l| l.id == id) else {
+            return vec![Out::Error(format!("No listing #{id}."))];
+        };
+        let l = self.data.listings.remove(i);
+        let mut out = Vec::new();
+        if let Some(b) = &l.bid
+            && let Some(bidder) = parse_uuid(&b.uuid)
+        {
+            if let Err(e) = economy.from_pool("ah_bid_refund", POOL, bidder, b.amount, "") {
+                self.problems.push(format!("auction #{id} refund: {e}"));
+            }
+            let line = format!(
+                "#{id} ({}) was cancelled by staff: your bid of {} is back.",
+                Self::what(&l),
+                economy.money(b.amount)
+            );
+            self.notify(&mut out, &b.uuid.clone(), line);
+        }
+        self.post(&l.seller, Goods::of(&l), "cancelled by staff");
+        let line = format!(
+            "#{id} ({}) was cancelled by staff: the items are in your mail (/ah claim).",
+            Self::what(&l)
+        );
+        self.notify(&mut out, &l.seller.clone(), line);
+        out.insert(
+            0,
+            Out::Reply(format!("Cancelled #{id} ({}).", Self::what(&l))),
+        );
+        self.dirty = true;
+        out
+    }
+
     /// Gives `uuid` their mail (one parcel, or all of it), as much as fits;
     /// the rest stays.
     pub fn claim(&mut self, uuid: u128, bag: &mut dyn Hand, only: Option<usize>) -> Vec<Out> {
@@ -1080,8 +1205,14 @@ impl AuctionHouse {
         out
     }
 
-    /// The listings a filter shows, cheapest a unit first.
-    pub fn filtered(&self, filter: &Filter, cats: &[Category], now: i64) -> Vec<&Listing> {
+    /// The listings a filter shows, in the order `sort` gives.
+    pub fn filtered(
+        &self,
+        filter: &Filter,
+        sort: Sort,
+        cats: &[Category],
+        now: i64,
+    ) -> Vec<&Listing> {
         let mut v: Vec<&Listing> = self
             .data
             .listings
@@ -1095,28 +1226,38 @@ impl AuctionHouse {
                 }
             })
             .collect();
-        v.sort_by(|a, b| {
-            let (pa, pb) = (i128::from(a.amount()), i128::from(b.amount()));
-            (pa * i128::from(b.count))
-                .cmp(&(pb * i128::from(a.count)))
-                .then(a.id.cmp(&b.id))
+        // The price of a unit, compared without dividing.
+        let by_unit = |a: &Listing, b: &Listing| {
+            (i128::from(a.amount()) * i128::from(b.count))
+                .cmp(&(i128::from(b.amount()) * i128::from(a.count)))
+        };
+        v.sort_by(|a, b| match sort {
+            Sort::Cheapest => by_unit(a, b).then(a.id.cmp(&b.id)),
+            Sort::Expensive => by_unit(b, a).then(a.id.cmp(&b.id)),
+            Sort::Newest => b.created.cmp(&a.created).then(b.id.cmp(&a.id)),
+            Sort::Oldest => a.created.cmp(&b.created).then(a.id.cmp(&b.id)),
+            Sort::Random(seed) => shuffle_key(seed, a.id).cmp(&shuffle_key(seed, b.id)),
         });
         v
     }
 
-    /// The categories as the home page shows them: the shop's, then "Other".
+    /// The filters the category button goes through: all listings, the shop's categories, "Other".
     fn categories(cats: &[Category]) -> Vec<(String, String)> {
-        let mut v: Vec<(String, String)> = cats
-            .iter()
-            .map(|c| (c.icon.clone(), c.name.clone()))
-            .collect();
+        let mut v = vec![(
+            "minecraft:nether_star".to_owned(),
+            "All listings".to_owned(),
+        )];
+        v.extend(cats.iter().map(|c| (c.icon.clone(), c.name.clone())));
         v.push(("minecraft:chest".into(), "Other".into()));
         v
     }
 
     /// The page `uuid` sees, as cells.
     pub fn layout(&self, uuid: u128, cats: &[Category], now: i64) -> Vec<Cell> {
-        let page = self.views.get(&uuid).map_or(Page::Home, |v| v.1.clone());
+        let page = self
+            .views
+            .get(&uuid)
+            .map_or_else(Page::home, |v| v.1.clone());
         let mut cells = vec![Cell::Empty; SIZE];
         for c in &mut cells[PER_PAGE..] {
             *c = Cell::Filler;
@@ -1125,26 +1266,21 @@ impl AuctionHouse {
         cells[CLOSE] = Cell::Close;
         let mine = uuid_string(uuid);
         match &page {
-            Page::Home => {
-                let live: Vec<&Listing> =
-                    self.data.listings.iter().filter(|l| l.ends > now).collect();
-                let mut slots = CATEGORY_SLOTS.iter();
-                if let Some(s) = slots.next() {
-                    cells[*s] = Cell::Category(
-                        "minecraft:nether_star".into(),
-                        "All listings".into(),
-                        live.len(),
-                    );
+            Page::List(filter, sort, p) => {
+                let list = self.filtered(filter, *sort, cats, now);
+                for (slot, l) in list.iter().skip(p * PER_PAGE).take(PER_PAGE).enumerate() {
+                    cells[slot] = Cell::Listing(l.id);
                 }
-                for (i, (icon, name)) in Self::categories(cats).into_iter().enumerate() {
-                    let n = live
-                        .iter()
-                        .filter(|l| category_of(&l.item, cats) == i)
-                        .count();
-                    if let Some(s) = slots.next() {
-                        cells[*s] = Cell::Category(icon, name, n);
-                    }
-                }
+                let shown = Self::categories(cats);
+                let current = match filter {
+                    Filter::All => 0,
+                    Filter::Category(c) => c + 1,
+                    Filter::Search(_) => 0,
+                };
+                let icon = shown.get(current).map(|c| c.0.clone()).unwrap_or_default();
+                let names = shown.into_iter().map(|c| c.1).collect();
+                cells[CATEGORY] = Cell::CategoryFilter(icon, names, current);
+                cells[SORT] = Cell::SortBy(*sort);
                 cells[HELP] = Cell::Help;
                 cells[MINE] = Cell::Mine(
                     self.data
@@ -1154,14 +1290,6 @@ impl AuctionHouse {
                         .count(),
                 );
                 cells[MAIL] = Cell::Mail(self.mail_of(uuid).len());
-            }
-            Page::List(filter, p) => {
-                let list = self.filtered(filter, cats, now);
-                for (slot, l) in list.iter().skip(p * PER_PAGE).take(PER_PAGE).enumerate() {
-                    cells[slot] = Cell::Listing(l.id);
-                }
-                cells[BACK] = Cell::Back;
-                cells[HELP] = Cell::Help;
                 if *p > 0 {
                     cells[PREV] = Cell::Prev;
                 }
@@ -1195,6 +1323,7 @@ impl AuctionHouse {
                     cells[CONFIRM] = Cell::Confirm(*id);
                     cells[PREVIEW] = Cell::Listing(*id);
                     cells[CANCEL] = Cell::Cancel;
+                    cells[ADMIN_CANCEL] = Cell::AdminCancel(*id);
                 }
                 cells[BACK] = Cell::Back;
             }
@@ -1219,7 +1348,14 @@ impl AuctionHouse {
     /// What a click on `slot` of `uuid`'s menu means; a new page is kept.
     /// The slot is read as it was last drawn: a listing that moved since
     /// (one sold, ended or was listed before it) is still the one clicked.
-    pub fn click(&mut self, uuid: u128, cats: &[Category], slot: usize, now: i64) -> Click {
+    pub fn click(
+        &mut self,
+        uuid: u128,
+        cats: &[Category],
+        slot: usize,
+        right: bool,
+        now: i64,
+    ) -> Click {
         let cells = match self.shown.get(&uuid) {
             Some(c) => c.clone(),
             None => self.layout(uuid, cats, now),
@@ -1230,7 +1366,7 @@ impl AuctionHouse {
         let page = view.1.clone();
         let back = |p: &Page| match p {
             Page::Confirm(_, back) => (**back).clone(),
-            _ => Page::Home,
+            _ => Page::home(),
         };
         let show = |view: &mut (Option<i32>, Page), p: Page| {
             view.1 = p;
@@ -1239,25 +1375,32 @@ impl AuctionHouse {
         match (cells.get(slot), &page) {
             (Some(Cell::Close), _) => Click::Close,
             (Some(Cell::Back | Cell::Cancel), p) => show(view, back(p)),
-            (Some(Cell::Category(..)), _) => {
-                let i = CATEGORY_SLOTS.iter().position(|s| *s == slot).unwrap_or(0);
-                let filter = if i == 0 {
+            (Some(Cell::CategoryFilter(_, names, current)), Page::List(_, sort, _)) => {
+                // Round the categories: the next, or the one before on a right click.
+                let n = names.len().max(1);
+                let next = if right { current + n - 1 } else { current + 1 } % n;
+                let filter = if next == 0 {
                     Filter::All
                 } else {
-                    Filter::Category(i - 1)
+                    Filter::Category(next - 1)
                 };
-                show(view, Page::List(filter, 0))
+                show(view, Page::List(filter, *sort, 0))
+            }
+            (Some(Cell::SortBy(sort)), Page::List(filter, _, _)) => {
+                let seed = (now as u64) ^ uuid as u64;
+                show(view, Page::List(filter.clone(), sort.step(right, seed), 0))
             }
             (Some(Cell::Mine(_)), _) => show(view, Page::Mine),
             (Some(Cell::Mail(_)), _) => show(view, Page::Mail),
-            (Some(Cell::Prev), Page::List(f, p)) => {
-                show(view, Page::List(f.clone(), p.saturating_sub(1)))
+            (Some(Cell::Prev), Page::List(f, s, p)) => {
+                show(view, Page::List(f.clone(), *s, p.saturating_sub(1)))
             }
-            (Some(Cell::Next), Page::List(f, p)) => show(view, Page::List(f.clone(), p + 1)),
+            (Some(Cell::Next), Page::List(f, s, p)) => show(view, Page::List(f.clone(), *s, p + 1)),
             (Some(Cell::Listing(id)), Page::Mine) => Click::Withdraw(*id),
             (Some(Cell::Listing(id)), Page::List(..)) => {
                 show(view, Page::Confirm(*id, Box::new(page.clone())))
             }
+            (Some(Cell::AdminCancel(id)), Page::Confirm(..)) => Click::AdminCancel(*id),
             (Some(Cell::Confirm(id)), _) => match self.listing(*id) {
                 Some(l) if l.auction => Click::Bid(*id),
                 Some(_) => Click::Buy(*id),
@@ -1907,20 +2050,20 @@ mod tests {
         }
         let cats = super::super::smp_shop::Config::default().categories;
         let all: Vec<u64> = ah
-            .filtered(&Filter::All, &cats, T0)
+            .filtered(&Filter::All, Sort::Cheapest, &cats, T0)
             .iter()
             .map(|l| l.id)
             .collect();
         assert_eq!(all, [4, 2, 3, 1], "0.5, 1, 120, 150 each");
         let mining = cats.iter().position(|c| c.name == "Mining").unwrap();
         let ids: Vec<u64> = ah
-            .filtered(&Filter::Category(mining), &cats, T0)
+            .filtered(&Filter::Category(mining), Sort::Cheapest, &cats, T0)
             .iter()
             .map(|l| l.id)
             .collect();
         assert_eq!(ids, [3, 1]);
         let ids: Vec<u64> = ah
-            .filtered(&Filter::Search("log".into()), &cats, T0)
+            .filtered(&Filter::Search("log".into()), Sort::Cheapest, &cats, T0)
             .iter()
             .map(|l| l.id)
             .collect();
@@ -1930,16 +2073,17 @@ mod tests {
             cats.iter().position(|c| c.name == "Tools").unwrap()
         );
         assert_eq!(category_of("minecraft:music_disc_cat", &cats), cats.len());
-        // Home → All → a listing → confirm → buy.
-        ah.views.insert(STEVE, (Some(1), Page::Home));
-        assert_eq!(ah.click(STEVE, &cats, 10, T0), Click::Redraw);
-        assert!(matches!(ah.views[&STEVE].1, Page::List(Filter::All, 0)));
+        // The list opens on every listing: a listing → confirm → buy.
+        ah.views.insert(STEVE, (Some(1), Page::home()));
         assert_eq!(ah.layout(STEVE, &cats, T0)[0], Cell::Listing(4));
-        assert_eq!(ah.click(STEVE, &cats, 0, T0), Click::Redraw);
-        assert_eq!(ah.click(STEVE, &cats, CONFIRM, T0), Click::Buy(4));
-        assert_eq!(ah.click(STEVE, &cats, CANCEL, T0), Click::Redraw);
+        assert_eq!(ah.click(STEVE, &cats, 0, false, T0), Click::Redraw);
+        assert_eq!(ah.click(STEVE, &cats, CONFIRM, false, T0), Click::Buy(4));
+        assert_eq!(ah.click(STEVE, &cats, CANCEL, false, T0), Click::Redraw);
         assert!(
-            matches!(ah.views[&STEVE].1, Page::List(Filter::All, 0)),
+            matches!(
+                ah.views[&STEVE].1,
+                Page::List(Filter::All, Sort::Cheapest, 0)
+            ),
             "cancel goes back to the list"
         );
         let money = |n: i64| format!("{n} coins");
@@ -1947,6 +2091,121 @@ mod tests {
         assert!(
             ah.label(l, T0, &money)
                 .starts_with("#4 32 Oak Log · 16 coins (0.50 each) · Alex · 2d 0h left")
+        );
+    }
+
+    #[test]
+    fn the_list_sorts_by_price_age_or_a_shuffle_and_the_buttons_go_round() {
+        let (mut e, mut ah, _dir) = setup("sorts");
+        let alex = p(ALEX, "Alex");
+        let cats = super::super::smp_shop::Config::default().categories;
+        for (n, (item, price, at)) in [
+            ("diamond", 300, T0),
+            ("wheat", 64, T0 + 1000),
+            ("oak_log", 16, T0 + 2000),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            run(
+                &mut ah,
+                &mut e,
+                &alex,
+                &mut holding(item, if n == 0 { 2 } else { 64 }),
+                at,
+                &format!("ah sell {price}"),
+            );
+        }
+        let ids = |ah: &AuctionHouse, sort| -> Vec<u64> {
+            ah.filtered(&Filter::All, sort, &cats, T0 + 3000)
+                .iter()
+                .map(|l| l.id)
+                .collect()
+        };
+        // 150, 1 and 0.25 coins each; listed #1, #2, #3 in that order.
+        assert_eq!(ids(&ah, Sort::Cheapest), [3, 2, 1]);
+        assert_eq!(ids(&ah, Sort::Expensive), [1, 2, 3]);
+        assert_eq!(ids(&ah, Sort::Newest), [3, 2, 1]);
+        assert_eq!(ids(&ah, Sort::Oldest), [1, 2, 3]);
+        let shuffled = ids(&ah, Sort::Random(7));
+        assert_eq!(
+            shuffled,
+            ids(&ah, Sort::Random(7)),
+            "a seed keeps its order"
+        );
+        let mut sorted = shuffled.clone();
+        sorted.sort();
+        assert_eq!(sorted, [1, 2, 3]);
+        // The bottom bar: the sort goes round, a right click goes back.
+        ah.views.insert(STEVE, (Some(1), Page::home()));
+        ah.draw(STEVE, &cats, T0 + 3000);
+        assert_eq!(ah.click(STEVE, &cats, SORT, false, T0), Click::Redraw);
+        assert!(matches!(
+            ah.views[&STEVE].1,
+            Page::List(Filter::All, Sort::Expensive, 0)
+        ));
+        ah.draw(STEVE, &cats, T0 + 3000);
+        assert_eq!(ah.click(STEVE, &cats, SORT, true, T0), Click::Redraw);
+        assert!(matches!(
+            ah.views[&STEVE].1,
+            Page::List(Filter::All, Sort::Cheapest, 0)
+        ));
+        ah.draw(STEVE, &cats, T0 + 3000);
+        assert_eq!(ah.click(STEVE, &cats, SORT, true, T0), Click::Redraw);
+        assert!(matches!(
+            ah.views[&STEVE].1,
+            Page::List(Filter::All, Sort::Random(_), 0)
+        ));
+        // The category goes round every category, "Other" last, then back to all.
+        ah.views.insert(STEVE, (Some(1), Page::home()));
+        ah.draw(STEVE, &cats, T0 + 3000);
+        assert_eq!(ah.click(STEVE, &cats, CATEGORY, false, T0), Click::Redraw);
+        assert!(matches!(
+            ah.views[&STEVE].1,
+            Page::List(Filter::Category(0), _, 0)
+        ));
+        ah.draw(STEVE, &cats, T0 + 3000);
+        assert_eq!(ah.click(STEVE, &cats, CATEGORY, true, T0), Click::Redraw);
+        assert!(matches!(ah.views[&STEVE].1, Page::List(Filter::All, _, 0)));
+        ah.draw(STEVE, &cats, T0 + 3000);
+        assert_eq!(ah.click(STEVE, &cats, CATEGORY, true, T0), Click::Redraw);
+        assert!(
+            matches!(ah.views[&STEVE].1, Page::List(Filter::Category(c), _, 0) if c == cats.len())
+        );
+    }
+
+    #[test]
+    fn staff_cancel_a_listing_with_a_bid_and_the_bidder_is_paid_back() {
+        let (mut e, mut ah, _dir) = setup("staff");
+        let start = e.balance(STEVE);
+        let (alex, steve) = (p(ALEX, "Alex"), p(STEVE, "Steve"));
+        run(
+            &mut ah,
+            &mut e,
+            &alex,
+            &mut holding("diamond", 1),
+            T0,
+            "ah auction 100 1",
+        );
+        ah.bid(&mut e, &steve, 1, Some(300), T0);
+        assert_eq!(e.balance(STEVE), start - 300);
+        // A player may not; staff may.
+        assert_eq!(
+            ah.admin_cancel(&mut e, &steve, 1),
+            [Out::Error("You may not cancel others' listings.".into())]
+        );
+        let staff = Player {
+            may: Grants::NONE.with(May::AdminAuction),
+            ..p(99, "Staff")
+        };
+        let out = ah.admin_cancel(&mut e, &staff, 1);
+        assert!(matches!(&out[0], Out::Reply(s) if s.starts_with("Cancelled #1")));
+        assert_eq!(e.balance(STEVE), start, "the bid is back");
+        assert!(ah.listing(1).is_none());
+        assert_eq!(
+            ah.mail_of(ALEX).len(),
+            1,
+            "the diamond waits in the seller's mail"
         );
     }
 
@@ -1968,8 +2227,7 @@ mod tests {
         sell(&mut ah, &mut e, "diamond", 1, "100");
         sell(&mut ah, &mut e, "wheat", 64, "640");
         // Steve's menu shows the wheat (#2, 10 each), then the diamond (#1).
-        ah.views
-            .insert(STEVE, (Some(1), Page::List(Filter::All, 0)));
+        ah.views.insert(STEVE, (Some(1), Page::home()));
         let drawn = ah.draw(STEVE, &cats, T0);
         assert_eq!(drawn[..2], [Cell::Listing(2), Cell::Listing(1)]);
         // Before he clicks, Alex lists cheaper oak logs (#3): they sort
@@ -1977,29 +2235,27 @@ mod tests {
         sell(&mut ah, &mut e, "oak_log", 64, "1");
         assert_eq!(ah.layout(STEVE, &cats, T0)[0], Cell::Listing(3));
         // Steve clicks the wheat he sees in slot 0: the wheat is what he buys.
-        assert_eq!(ah.click(STEVE, &cats, 0, T0), Click::Redraw);
+        assert_eq!(ah.click(STEVE, &cats, 0, false, T0), Click::Redraw);
         assert!(matches!(ah.views[&STEVE].1, Page::Confirm(2, _)));
         ah.draw(STEVE, &cats, T0);
-        assert_eq!(ah.click(STEVE, &cats, CONFIRM, T0), Click::Buy(2));
+        assert_eq!(ah.click(STEVE, &cats, CONFIRM, false, T0), Click::Buy(2));
         // Back on the list; a listing sold meanwhile no longer shifts the
         // diamond under his cursor onto something else.
-        ah.views
-            .insert(STEVE, (Some(1), Page::List(Filter::All, 0)));
+        ah.views.insert(STEVE, (Some(1), Page::home()));
         assert_eq!(
             ah.draw(STEVE, &cats, T0)[..3],
             [Cell::Listing(3), Cell::Listing(2), Cell::Listing(1)]
         );
         ah.withdraw(&alex, 2);
-        assert_eq!(ah.click(STEVE, &cats, 2, T0), Click::Redraw);
+        assert_eq!(ah.click(STEVE, &cats, 2, false, T0), Click::Redraw);
         assert!(matches!(ah.views[&STEVE].1, Page::Confirm(1, _)));
         // A listing that went before the click: no purchase, nothing else.
-        ah.views
-            .insert(STEVE, (Some(1), Page::List(Filter::All, 0)));
+        ah.views.insert(STEVE, (Some(1), Page::home()));
         ah.draw(STEVE, &cats, T0);
         ah.withdraw(&alex, 3);
-        assert_eq!(ah.click(STEVE, &cats, 0, T0), Click::Redraw);
+        assert_eq!(ah.click(STEVE, &cats, 0, false, T0), Click::Redraw);
         ah.draw(STEVE, &cats, T0);
-        assert_eq!(ah.click(STEVE, &cats, CONFIRM, T0), Click::Nothing);
+        assert_eq!(ah.click(STEVE, &cats, CONFIRM, false, T0), Click::Nothing);
     }
 
     #[test]

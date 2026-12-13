@@ -174,7 +174,9 @@ fn apply(
                 game.native_tell(uuid, Text::literal(s).with_color(text::GOLD));
             }
             Fx::Out(Out::All(s)) => game.native_broadcast(Text::literal(s).with_color(text::GOLD)),
-            Fx::Out(Out::Reply(s) | Out::Error(s)) => log::info!("[smp] casino: {s}"),
+            Fx::Out(Out::Reply(s) | Out::Error(s) | Out::Click(s, _)) => {
+                log::info!("[smp] casino: {s}")
+            }
             Fx::Sound {
                 to,
                 sound,
