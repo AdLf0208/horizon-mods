@@ -1,0 +1,33 @@
+id = "cobblemon"
+kind = "native-mod"
+name = "Cobblemon"
+summary = "Pokémon in Minecraft: catch, battle, evolve and trade them. A native Rust port of Cobblemon 1.8.4."
+description = """
+**Cobblemon 1.8.4, ported to Horizon as a native Rust mod.** Pokémon spawn in the world; you catch them with Poké Balls, keep a party and a PC, battle wild Pokémon, trainers and other players, and watch them evolve.
+
+- **Catch** with the full set of Poké Balls, crafted from Apricorns.
+- **Battle** with turn-based battles and the real move set.
+- **Grow** your Pokémon: levels, evolutions, natures, EVs and IVs, shinies.
+- **Build** with berries, Apricorn trees, fossils and revival machines, healing machines, PCs, cooking pots and more.
+
+Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning. The launcher compiles it against the Horizon build it is pinned to, named in each version's changelog. It runs with your account's permissions.
+
+**Network:** the pause menu has a *Report bug* button. Only when the player presses *Send* does it upload the game log to mclo.gs (the launcher's own share-log path), and it opens this mod's GitHub issues page. Nothing is sent otherwise.
+
+Port of [Cobblemon](https://gitlab.com/cable-mc/cobblemon) by The Cobblemon Team. Code and data are under its MPL 2.0 licence. Cobblemon's models, textures, animations and sounds come from [cobblemon-assets](https://gitlab.com/cable-mc/cobblemon-assets) under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/); the package ships that licence with the credits and the list of changes (sounds re-encoded smaller, textures re-saved losslessly). Unofficial and non-commercial, not made or endorsed by The Cobblemon Team. Port by Jean Vitor and MNS Tech. 24 languages."""
+authors = ["The Cobblemon Team", "Jean Vitor", "MNS Tech"]
+owners = ["mnstechbr"]
+owner_ids = [293702222]
+license = "MPL-2.0 AND CC-BY-NC-3.0"
+source = "https://github.com/mnstechbr/cobblemon-horizon"
+icon = "icons/cobblemon.png"
+categories = ["adventure", "mobs"]
+tags = ["pokemon", "cobblemon", "creatures", "battles", "port"]
+
+[[versions]]
+version = "1.8.4-horizon.3"
+published = "2026-12-10"
+game = "26.3"
+file = "cobblemon.hmod"
+sha256 = "f51ee8a18e57329d44fc523d47238a2296f10621005a035fa5fcf8e7ed0db472"
+changelog = "First release on Horizon. Code under MPL 2.0, Cobblemon art under CC BY-NC 3.0 (LICENSE-ASSETS in the package). Self-contained: Cobblemon's sounds ship inside the package, nothing else is downloaded. Battle move animations and effects, safe Pokémon placement, Pokémon light. Pinned to Nightly 2026-12-06 (11cd443)."
