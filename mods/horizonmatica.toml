@@ -30,7 +30,7 @@ Usage: put schematics into `schematics/` next to `options.txt` of your instance 
 
 ⚠️ On other people's servers, automatic placing may break the rules or trip anti-cheat. The printer is off until you turn it on (`K` or `/hm printer on`). The *air place* options of the printer and easy place (off by default) are noticed by anti-cheat plugins such as Grim.
 
-**Version:** Horizonmatica is a `.hmod` on Horizon's mod API. The overlay, the printer and easy place also use game internals, so it is pinned to one Horizon build (currently Nightly 2026-11-20, `0a875da`). A new Nightly needs a new release.
+**Version:** Horizonmatica is a `.hmod` on Horizon's mod API. The overlay, the printer and easy place also use game internals, so it is pinned to one Horizon build (currently Nightly 2026-12-06, `11cd443`). A new Nightly needs a new release.
 
 ## Credits
 The idea, the way it's used, the file format and the behaviour come from **[Litematica](https://github.com/maruohon/litematica)** by masa (maruohon), maintained by **[Sakura-Ryoko](https://github.com/sakura-ryoko/litematica)**, and from **[Litematica Printer](https://github.com/aleksilassila/litematica-printer)** by aleksilassila. Horizonmatica is not an official project of these authors, isn't made or endorsed by them, and contains none of their code. Only the file format and the behaviour are re-created. If you like it, go and support the originals.
@@ -46,6 +46,33 @@ icon = "icons/horizonmatica.png"
 categories = ["utility"]
 tags = ["schematics", "litematica", "building", "printer", "material-list", "port"]
 key = "RWS+BRoCJslNCFapck3cbG2VFQcjlr1MUH5m3+CWA8zhJecoBoja7X94"
+
+[[versions]]
+version = "0.5.5"
+published = "2026-12-12"
+game = "26.3"
+file = "horizonmatica-0.5.5.hmod"
+sha256 = "3005e04f80ef0666cdb95fa55d531611c8aba46f0c960caab5dc21badf99eaa2"
+signature = """
+untrusted comment: signature from minisign secret key
+RUS+BRoCJslNCOI9htkKoEJXtDvMu5Cycuwl6mqSPrqFe65ekChHhZZ6ELC2oCk7TP+taE6laPvGB4DitP7oZe56BsEv6eO11Qw=
+trusted comment: timestamp:1797096152	file:dist/horizonmatica-0.5.5.hmod	hashed
+M9uLIJphH/tsKpZkwahYvKbq5vRVejLJdHueqFrT7Jll2i51rhug9Vmvnxgf84QNfbcNoiPQIKUQM8xIQggbDQ==
+"""
+changelog = """
+### Fixed
+- The printer builds blocks that take several clicks: double slabs, candles, sea pickles, snow layers, turtle eggs, pink petals, wildflowers, leaf litter, glow lichen, sculk veins, resin clumps and vines. It can start them in an empty spot and finish a partly built one, click by click; each click is checked against the game's own placement first. A block that more of its item can't fix, such as petals facing the wrong way, is left alone. Thanks to Fenrur for the fix (0.5.4).
+
+### Changed
+- Loading a schematic has no fixed size limit any more (it was 8 GiB unpacked): a file is unpacked as long as the system has memory for it, and if it runs out the load stops with "not enough memory to load …" while the game keeps running. Before loading, the mod warns in chat when a file likely needs more memory than the computer has; loading the same file again within a minute loads it anyway (0.5.3).
+- A gzip file's stated size is only trusted as far as the file could really unpack to (0.5.3).
+- The material list counts vines one per face, like glow lichen (0.5.4).
+- Built for Horizon Nightly 2026-12-06 (11cd443) (0.5.5).
+
+These include the review follow-ups from #1588 (0.5.3).
+
+Built for Horizon Nightly 2026-12-06 (11cd443).
+"""
 
 [[versions]]
 version = "0.5.2"
