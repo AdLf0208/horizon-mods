@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-13"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "e28993e2c76aec8c81b999a4ba4502cb534bf00e52769f80ce1075b3a29a9d01"
+changelog = """IndustrialForgoing 0.2.26 Furnace Mycelial Generator (slice 27): gate first logged at ce2852db — furnace first in IMycelialGeneratorType.TYPES, SLOT-only (inputs [SLOT], predicate getBurnTime(SMELTING) > 0, Pair.of(burnTime, 80), shrink 1 keeping crafting remainder, slot size 64) — no fuel-fluid declared-keys check no tank declared (stated not gap). Pin per part: Host::item_burn_time (items.rs:36), Host::item_crafting_remainder (block_states.rs:44), BE/energy/container/Part/tick/carry/commands all present. No blocked symbol. TDD red pure 462 passed 11 failed todo, glue/census/carried 461 passed 17 failed to green unit 478 passed clippy 0 warnings build x2 BUILD2-CMP-IDENTICAL check 0.2.26 + fits Made for 11cd443 (full hash; short-hash and nightly spellings refused forwarded first logs kept) verify-package 1/1 verify_content 581 files OK + selftests. Routing BUILD_LOCAL unset forwarded first per step; scoped-local fmt apply only (forwarded fmt --check failed applied scoped-local forwarded check clean FMT-CLEAN exactly slice-26 bar). Proved in game phase DY default PASS EXIT:0 DW+DX+all earlier legs green same run: Furnace Generator 80/100000 FE progress1599/1600 rate80 FE/t facing west input coal; items count1 Slot0 coal to coal2->1 buffer0->80 FE bar=burn-1 exact; 444: 5000 FE progress0/0 rate80 stone x3 saved non-fuel untouched; 448: 5000 FE input empty rate80 empty untouched. Recipe crafted phase K mycelial_furnace x1 all consumed. Fail-capable SELFTEST=furnace FAIL EXIT:1 at DY (80 expected81); SELFTEST=mycelial FAIL EXIT:1 at DX shared token fires DX first DY carries same inversion. fail() ordering preserved. One phase-C flake kept green rerun unchanged. Gates check-slice exit0 e2e logs18/18 and107/107 exit0 skills PASS. Deviations 109 (burn>0 predicate enforced at burn start vs upstream literal count>0 canStart) and 110 (no neighbour FE push) in notes."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-13"
 game = "26.3"
