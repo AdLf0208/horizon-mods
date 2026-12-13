@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.66"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "40f5c5d0c1814fe6ed9feeeccff86818064216c466951db5dd102c339ae9f413"
+changelog = """SecurityCraft 0.2.66 cobbled deepslate stairs pair: mesh gate first PASS no blocked symbol (cobbleddeepslatestairs-inventory.log 6 jar files byte-for-byte blockstate b4be0eba90362 straight/inner/outer/item/loot jar 75ac9e73f229), zero builtin/entity 0/10 files incl parents, leaf parents already carried byte-identical b4afc200/9bc1da66/a35175a7, texture minecraft:block/cobbled_deepslate; 26.3 minecraft:cobbled_deepslate_stairs facing x half x shape x waterlogged 80 states re-derived hardness3.5; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 52 carried before 53 carried 468 remaining after. TDD red forwarded BUILD_LOCAL unset 172 passed 2 failed exit101 to green 174 passed: PAIRS 52->53 (converted_properties stairs arm), ReinforcedItem binding, 8 content entries, phase75 harness, bump 0.2.66. Ladder forwarded first test174 lint fmt+clippy exit0 0 warnings after one rustfmt one-line fix build x2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (first attempt exit10 machine-wide launcher lock retried in-turn native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase75 PASS EXIT:0 phases74-54 green same run: placed minecraft:cobbled_deepslate_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_cobbled_deepslate_stairs same four properties parsed ctl block exact. SELFTEST=cobbled-deepslate-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase75 (parsed ctl block claim stated explicitly phase-18 disguise screenshot leg unchanged green). Tidy stale duplicate capture renamed slot-default-capture-44.log slices23-65 precedent. Gates fresh check-slice exit0 e2e logs101/101 and193/193 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
 version = "0.2.65"
 published = "2026-12-13"
 game = "26.3"
