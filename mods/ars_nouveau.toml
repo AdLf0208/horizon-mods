@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-13"
+game = "26.3"
+file = "ars_nouveau.hmod"
+sha256 = "eb9d08df5178e9797b520969f713375605ef7fd0f8f7eb8a73da9147388acc1e"
+changelog = """Adds the vitalic sourcelink (the fifth and last sourcelink) and its recipe (gold, amethyst stand-in and a glistering melon slice). Every 60 ticks it ages each baby mob beside it by 500 ticks toward adult and credits 10 source a baby; a breeding beside it credits 600 and a death beside it 200 (sphere 15, first accepting link), with the usual push to a source jar every 100 ticks. No behaviour change to the 0.2.3 source loop; standard brewed potions still drain for the 75 base only (blocked(Host::potion_effects))."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-13"
 game = "26.3"
