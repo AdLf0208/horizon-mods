@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-13"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "d785b9787571060a08dbde0570625d0565cddbfd64628ab17b63380fe15fd317"
+changelog = """Mekanism 0.2.32 factories energy-slot drain slice32: slot check first no mekanism lease running/waiting/orphaned (5/5 other ports) adopted nothing. Gate first logged slice32-gate-verdict.log jar TileEntityFactory.getInitialInventory adds EnergyInventorySlot last after addSlots item factories interleave input/output per process (energy index2xprocesses=6 basic) gas factories chemical slot before it (2xprocesses+1 upstream) onUpdateServer fills once per tick fillContainerOrConvert min(buffer needed,5000,held) before every process spends. Basic Smelting parallel re-derived 3x200tx50FE/t=30000 FE against30000 buffer brief 3x10000 confirmed. Pin surfaces per part FactoryPart/GasFactoryPart tablet ITEM_ENERGY payload slot read/write saved energy buffer own tank+neighbour peek PRESENT no blocked symbol port keeps inputs-first slots appends energy2xprocesses both Parts. Landed runtime any-process gates factory_items_can_work gas_factory_items_can_work gas_factory_can_work TDD red first EXIT:101 forwarded drain_energy_slot_at both factory Parts before process/gas-pull container energy slot all tiers tablet commands resolving factory slot bump0.2.32. Routing forwarded first unit205 passed was203 clippy/fmt/recipe-tables green forwarded buildsx2 byte-identical scoped-local only after logged forwarded failures exact steps check/fits (no-synced-target) launcher (remote cwd) e2e (no exported game) precedents. Proved in game 0.2.32 bytes e2e-slice32-energyfactory PASS EXIT:0 tablet parsed30000->0 cubes removed/read back air no cable 3 ingots out saved buffer0 empty tablet second set makes nothing parsed SELFTEST=energy-slot-factory FAIL EXIT:1 energyslotgas+smelter+tablet-command+cable-tier+tiercrafting+circuits+infuser+factories legs all PASS EXIT:0. Gates check-slice exit0 e2e logs123/123 and68/68 exit0 skills PASS verify-package1/1."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-13"
 game = "26.3"
