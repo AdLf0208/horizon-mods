@@ -36,12 +36,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.3"
+published = "2026-12-13"
 game = "26.3"
 file = "integrateddynamics.hmod"
-sha256 = "d1c04daf2f8e20bc4726f903d9ec60752173e00f24ba4ae9367561b3441e2153"
-changelog = "First release"
+sha256 = "3f618cb5a6b641c3a2477833ecedba738efa6e6b5010919db6f517e74b6a28ed"
+changelog = """IntegratedDynamics 0.2.3 recut at 11cd443 + Variable Store minimum: repin gate logged first repin-11cd443/gate-census.log 0a875da->11cd443 strictly additive hooks749->819 handles1795->1930 types1656->1834 traits219->231 functions63->68 0 removals package_format6 content_api0.2 mixins rev+patch toolchain unchanged. Typed-value SDK surface at 11cd443 absent (only unrelated doc hits) port-owned minimum variablestore block (BE holding one exact typed value) + variable card item (click creates integer:0) + runtime::TypedValue (integer/boolean exact redstone level clamped) fed existing cable channel. Rest recorded precisely blocked(typed-value: logic-programmer|materializer|proxy|delay|variable-transformer|variable-store-slots|value-types). Slot status checked first no orphan integrateddynamics leases slots other ports nothing duplicated. Package old0.2.2 46457B cad631ca new0.2.3 55382B 3f618cb5 59 entries. TDD red first recut0.2.3 bytes sdk-test-red.log E0433 TypedValue x14 exit101 to green28/28 tests sdk-test-forwarded.log clippy0 forwarded fmt clean forwarded buildsx2 byte-identical check exit0 forwarded fits Made for 11cd443 (different-build legs 0a875da/0b14f8a unavailable error no SDK release build starting exit2 recorded notes) verify-package1/1 launcher native-build integrateddynamics0.2.3. Routing BUILD_LOCAL unset forwarded per step scoped-local only after logged forwarded failure exact steps test (env -C exit125) fmt (forwarded --check diffs) build (remote SDK404) fits (remote SDK download exit2) launcher (remote path127) e2e (remote missing horizon-client EXIT:1) each named report+notes. Proved in game fresh EXIT-terminated e2e-default PASS EXIT:0 Q card->integer:0 integer:7 exact read-back cable value7 probe7 lamp lit R 42 exact/clamp15 boolean true/false exact -5 exact S both refusals A-G redstone+H-P World Reader six aspects green same run e2e-selftest FAIL EXIT:1 SELFTEST=T integer:7 vs expected8 e2e-control FAIL EXIT:1 no package. Gates check-slice exit0 e2e logs11/11 and5/5 exit0 (two pre-reconcile one-line logs gained true EXIT:1+FAIL restatement exited1 before EXIT trap canonical integrateddynamics-e2e untouched strict-green) skills PASS port target cache cleaned deliverable kept port."""
 
 [[versions]]
 version = "0.2.2"
@@ -50,3 +50,11 @@ game = "26.3"
 file = "integrateddynamics.hmod"
 sha256 = "cad631ca4d603c163bd13d2bcbb8618f85170979942202206ed06ddcac4b9262"
 changelog = """Slice 2, the World Reader (`integrateddynamics:part_world_reader`). It is the same cable-block-entity-holds-parts shape slice 1 established, and it reads world state only the server can answer: light, weather and the day cycle. Six of the mod's 14 World aspects are carried — the ones whose value fits a redstone channel exactly (a boolean becomes 15/0, light 0..15); the other eight need the typed value layer and stay not ported. A placed part defaults to `light`, and the operator command `/integrateddynamics aspect <pos> <face> <aspect>` selects another. This version also repairs the fit gate: the local `Parts` type was renamed `PartSlots`, so `fits` no longer records an SDK literal at a local site and `0b14f8a fits` is true again. Proven in game: a cable carrying a world reader answers with its aspect's redstone level, and the control game without the package refuses the block."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "d1c04daf2f8e20bc4726f903d9ec60752173e00f24ba4ae9367561b3441e2153"
+changelog = """First release"""
