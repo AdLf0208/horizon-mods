@@ -1,0 +1,36 @@
+id = "refined_storage_horizon"
+kind = "mod"
+name = "Refined Storage Horizon"
+summary = "Your whole base in one network: store items and fluids on disks, find them from one grid and autocraft anything you need"
+description = """
+Refined Storage Horizon trae Refined Storage 2 a Horizon. 
+
+Conecta un Controlador, cables y discos, y saca cualquier ítem o fluido desde una sola rejilla.
+
+• Discos de ítems (1k a 64k) y de fluidos (64k a 4096k), más versiones creativas
+• Rejillas de almacenamiento, fabricación, patrones y fluidos, portátil e inalámbrica
+• Autofabricación con patrones, gestor y monitor
+• Importador, exportador, constructor, destructor y almacenamiento externo
+• Red inalámbrica, relays, seguridad por jugador y mejoras
+• Energía propia del Controlador (32 000 FE), compatible con otros mods de energía
+
+Para Horizon Nightly 2026-11-22. Por Dinorap."""
+authors = ["redere1234"]
+owners = ["redere1234"]
+owner_ids = [50257986]
+license = "MIT"
+source = "https://github.com/redere1234/refined-storage-horizon"
+icon = "icons/refined_storage_horizon.png"
+categories = ["storage", "technology", "utility"]
+
+[[versions]]
+version = "2.1.0"
+published = "2026-12-12"
+game = "26.3"
+file = "refined_storage_horizon-2.1.0.hmod"
+sha256 = "ae5381f0d0ed1fb31f2cbd781ba2e36d682e6f189a3de59cc366ff5f1cde84dc"
+changelog = """
+2.1.0
+Nuevo nombre: Refined Storage Horizon, id refined_storage_horizon (antes ayudantes_isla). Los mundos con la versión anterior pierden los bloques del mod.
+
+Para Horizon Nightly 2026-11-22 (f1bb66f)."""
