@@ -32,6 +32,20 @@ tags = ["minimap", "worldmap", "waypoints", "chunk-loading", "claims"]
 key = "RWRapkqQEYDU3Qu5u/gQXFBsuwySma44Vdip3KBIRhpd1ne9+VLbDEmO"
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-13"
+game = "26.3"
+file = "chunkmap-0.2.1.hmod"
+sha256 = "8669fce9856fbd98164b9adca622d4bf95fba82d5f50d975a74e2d48e16c74f8"
+signature = """
+untrusted comment: signature from rsign secret key
+RURapkqQEYDU3UNgmhK8J68ffwTReadx8RmajGM6mGtSktYPYPWfWUPrYmzD+g7BQEGin6T8xq7hFY+kcVvvkbZ7nHCiwsVRnA0=
+trusted comment: timestamp:1797163004	file:chunkmap-0.2.1.hmod	prehashed
+9uSX9F1RJLiYajRgWcnB2MsoOlyhdymBt96G9iA5nh8YxHLc4iyiNn5AwuFn7KWu/iBGyVZZK4qqHtbE7QhNCg==
+"""
+changelog = "Rebuilt for Nightly 2026-12-06 · 11cd443: 0.2.0 no longer loads there (Backend::level_datapack_read changed). No change in behaviour."
+
+[[versions]]
 version = "0.2.0"
 published = "2026-12-07"
 game = "26.3"
