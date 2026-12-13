@@ -44,3 +44,9 @@ date = "2026-11-24"
 id = "living_hands"
 reason = "Discontinued by its author, who no longer maintains it."
 date = "2026-12-08"
+
+[[revoked]]
+id = "framedblocks"
+sha256 = "aea0763a00cc2239a3e014ef1554b8af85f3e9133c361008336b680666887983"
+reason = "The 0.2.2 /framedblocks camo write command runs without an operator or frame-block check, letting any survival player overwrite block entities or duplicate items on multiplayer servers. 0.2.1 stays installable."
+date = "2026-12-13"
