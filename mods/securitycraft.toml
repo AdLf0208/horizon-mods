@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.65"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "01ae219b2058f7ed762683e82a7322166021f0687c51397474fc25e51adfa579"
+changelog = """SecurityCraft 0.2.65 cherry stairs pair: mesh gate first PASS no blocked symbol (cherrystairs-inventory.log jar securitycraft-1.10.2.1 75ac9e73 5193371B inventoried 6 files blockstate59fd150d 40 variants straight/inner/outer/item/loot), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, texture minecraft:block/cherry_planks; 26.3 minecraft:cherry_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 51 carried before 52 carried 469 remaining after. TDD red forwarded BUILD_LOCAL unset 170 passed 2 failed exit101 to green 172 passed: 52nd PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries, phase74 harness, bump 0.2.65. Ladder forwarded first test172 lint fmt+clippy exit0 0 warnings build x2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package 1/1 tests172 rerun after notes edit recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase74 PASS EXIT:0 phases73-54 green same leg: placed minecraft:cherry_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_cherry_stairs same four properties parsed ctl block exact JSON changed true. SELFTEST=cherry-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase74 (parsed ctl block claim stated explicitly). Tidy stale truncated e2e-default-slot.log renamed slot-default-capture-43.log canonical logs untouched both e2e legs in-turn last EXIT. Gates fresh check-slice exit0 e2e logs99/99 and191/191 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
 version = "0.2.64"
 published = "2026-12-13"
 game = "26.3"
