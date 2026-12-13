@@ -29,6 +29,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "c1504274c6aea95cf104293e5ffe366b1e5a1c56cb6834fd29b551667e727f1d"
+changelog = """Oritech 0.2.30 combi addon (slice 22): gate first — jar combi semantics cited (CombiAddonEntity stored tally ShrunkAddonData codec, placement from stack component, laser assignment of area/yield/crop/silk together). Per-part pin surfaces vs slice-21 four counters: content carry present (combi only texture is the _on.png carry exception), addon scan present, stored-data component present, entity storage present, counters present; absent parts are scope not pin gaps (Addon Splicer production, generic-machine base tally, loot data preservation recorded as deviations, none blocked). Upstream defect fixed: jar combi branch assigns areaSize = quarryCount losing reset base 1 (one spliced Quarry Addon gives no area); port maps count through same 1+count rule, unit-pinned and proved in game. Proved in game on exact 0.2.30 bytes parsed: default PASS EXIT:0 whole scenario incl LR — combi silk lone stone to air slot0 minecraft:stone x1 progress 26 buffer 5000 to 3720 exactly 1280 FE (same as plain silk same run; silk bool wins over yield count 1); combi quarry 4/4 patch cells air slots stone x2/x1/x1 progress 104 exactly 5120 FE (defect-fixed area); combi crop immature wheat held (1254 to 1280 FE progress 0 exact 60 ticks), mature mined exactly 128 FE. SELFTEST_COMBI=1 FAIL EXIT:1 at LR. No screenshot (offscreen headless parsed assertions stated). Ladder: unit red 238 passed 5 failed to green 245 passed, fmt/clippy clean, carry 529 files 0 differ, package built twice byte-identical, check/fits/verify green, launcher build green. Slot compiles BUILD_LOCAL unset forwarded; check/fits scoped-local pair; e2e local slot BUILD_LOCAL=1. Failed harness-flake attempts kept as evidence (store-click, look-at stance lag, stale do_mob_spawning gamerule id fixed to spawn_monsters/advance_time at this pin)."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "86d4d19fc3db92c002da7b17465f2167f2f943647a776065fba00adc724fbbb3"
+changelog = """Oritech 0.2.29 special laser-arm addons (slice 21): gate per addon — silk touch present (finishBlockBreaking silk branch -> netherite pickaxe + silk_touch 1 destroyer path; pin destroy_block tool stack + enchantments component, actuallyadditions precedent); yield fortune present (fortune min(yield,3) tool, reachable level 1 single slot, cap unit-pinned); quarry area present in glue terms (areaSize starts 1 +1/quarry, scan queue half-open cube nearest-first saved pendingPositions, queue builds from designator aim); crop filter partial (age readable via block_property; general isValidBonemealTarget has no host query -> blocked(no-bonemeal-validity-query) for age-less bonemealables; age-bearing crops carried as table; refusal unpaid before every branch). Standing blocks stand: hunter HOSTILE_NEUTRAL/ALL blocked(no-hunter-mode-cycle); player/creeper charging + hunter looting not ported. Proved in game on exact bytes (parsed, no screenshot claim): LN silk stone -> air slot0 minecraft:stone x1 (not cobblestone) progress 26 buffer 5000->3720 exactly 1280 FE; LO yield fitted 12 diamonds from 9 ore vs unfitted exactly 9; LP quarry all 4 patch cells air cobblestone x2/x1/x1 progress 104 buffer 5120->0 exactly; LQ crop immature wheat held (1280 FE progress 0 exact 60 ticks), mature mined exactly 128 FE slot0 wheat x1 progress 128, unfitted immature mined primed 128 FE. LA-LK + LL/LM green same run. Default PASS EXIT:0; SELFTEST_SILK FAIL EXIT:1 at LN; SELFTEST_YIELD FAIL EXIT:1 at LO. Ladder at pin 11cd443: 238 unit tests pass (red-first runtime 229/7 + glue compile), clippy/fmt clean, carry --check 522 files 0 differ, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. Compiles forwarded; scoped-local check/fits pair; e2e local slot BUILD_LOCAL=1."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-12"
 game = "26.3"
