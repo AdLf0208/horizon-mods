@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.26"
+published = "2026-12-13"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "26b4784eff13c3f4db83ab965962b7b3c9d33d7fe250624b4fe2756e3df8e04e"
+changelog = """Extended Industrialization 0.1.26 manure/acid bucket fluids (all six non-gas deferred fluids): gate first logged per-fluid re-verified at pin 11cd443 jar re-read — manure, composted_manure, phosphoric_acid, potassium_chloride, potassium_hydroxide, npk_fertilizer all expressible via declare_world_fluid (bucket defaults true; pin brings liquid block + flowing form + bucket item). blazing_essence/steam stay blocked(WorldFluid.gas) — re-grepped WorldFluid fields tick_delay/drop_off/slope_find_distance/source_conversion/bucket, no gas token anywhere. All six implemented; manure is in-game-proved pair, other five pairs identical generated shape unit-tested. Landed: manure/composted switch to world fluids; four acid/fertilizer declared (world_bucket_fluids = 8 non-gas, declared_fluids +4 blazing last); harness fluid command accepts acid names and canning whitelist accepts every declared bucket fluid; six generated fill+empty pairs 1000 mB 2 EUx100 (65 generated rows was 53); jar lang keys six blocks/buckets; deviation 44 closed for non-gas rows. Routing 2026-12-13 tightening exemplified: BUILD_LOCAL unset forwarded first per step unit/red/green clippy fmt generators package build x2 identical check fits dialect verify 1/1; scoped-local only launcher (forwarded exit 10 remote lacks ALSA/libudev dev log kept to local exit 0) and e2e legs (forwarded exit 1 no horizon-ctl remote logs kept to local). TDD red forwarded exit 101 3 failed (manure fill None, no manure row, world list still distilled+honey; first red iteration test-side static borrow fixed before recorded run) to green 231 passed (was 230) clippy/fmt clean generators green. In-game red caught real harness defect: first default failed honey leg — new blazing-essence wrong-fluid control refused by canning fluid whitelist (water/honey/distilled/manure only); fix whitelist accepts every declared bucket fluid (upstream tank generic), unit/clippy rerun green package rebuilt, red log kept FAIL EXIT:1. Proved final default PASS EXIT:0 headless parsed: manure 999 mB control inert (2000/32000 FE in 999 mB manure bucket slot active none); 1 empty bucket + 1000 mB fills manure_bucket x1 (1000 to 0 mB 2000 to 0 FE exact); empties back bucket + out 1000 mB manure. Honey+distilled legs green (wrong-fluid controls now blazing_essence inert), steel-tier canned-food every earlier leg green incl unmodded control. SELFTEST FAIL EXIT:1 assertion alive. Gates check-slice exit 0 e2e logs 102/102 exit 0 skills exit 0."""
+
+[[versions]]
 version = "0.1.25"
 published = "2026-12-13"
 game = "26.3"
