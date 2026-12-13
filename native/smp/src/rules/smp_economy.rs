@@ -126,6 +126,8 @@ pub enum Out {
     Tell(u128, String),
     /// A line to every player (and the server's log).
     All(String),
+    /// A line that runs a command when clicked: its text and the command (`/home base`).
+    Click(String, String),
 }
 
 pub struct Economy {

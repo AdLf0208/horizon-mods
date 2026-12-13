@@ -1029,16 +1029,22 @@ impl Places {
                     .flat_map(|h| h.keys())
                     .map(String::as_str)
                     .collect();
-                vec![Out::Reply(format!(
-                    "Your homes ({} of {}): {}",
-                    names.len(),
-                    self.home_limit(me.uuid),
-                    if names.is_empty() {
-                        "none yet, /sethome [name]".into()
-                    } else {
-                        names.join(", ")
-                    }
-                ))]
+                let limit = self.home_limit(me.uuid);
+                if names.is_empty() {
+                    return Some(vec![Out::Reply(format!(
+                        "Your homes (0 of {limit}): none yet, /sethome [name]"
+                    ))]);
+                }
+                let mut out = vec![Out::Reply(format!(
+                    "Your homes ({} of {limit}), click one to go there:",
+                    names.len()
+                ))];
+                out.extend(
+                    names
+                        .iter()
+                        .map(|name| Out::Click(format!(" - {name}"), format!("/home {name}"))),
+                );
+                out
             }
             ("home", rest) | ("sethome", rest) | ("delhome", rest) if rest.len() <= 1 => {
                 let name = rest
@@ -1488,6 +1494,15 @@ mod tests {
         assert!(
             matches!(&out[0], Out::Error(s) if s.contains("2 of 2")),
             "{out:?}"
+        );
+        // /homes: one clickable line a home.
+        let out = p.command(&player(A, 0), &here, 0, "homes").unwrap();
+        assert_eq!(
+            out[1..],
+            [
+                Out::Click(" - home".into(), "/home home".into()),
+                Out::Click(" - two".into(), "/home two".into()),
+            ]
         );
         // Moving a home is always allowed.
         let out = p.command(&player(A, 0), &here, 0, "sethome home").unwrap();

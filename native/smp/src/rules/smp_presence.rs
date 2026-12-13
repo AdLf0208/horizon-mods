@@ -1,7 +1,7 @@
 // Who is on, and how: a welcome for a player's first join (a line to
 // everyone, the welcome and the rules to the newcomer), a reward once a day
 // for being on, AFK players (no move, no turn and no command for
-// `afk_minutes`, or `/afk`) left out of the sleep count, and a limit on how
+// `afk_minutes`) left out of the sleep count, and a limit on how
 // fast one player runs the SMP's commands. Looked at once a second, never
 // per tick. No game types. Added to the game as `game::smp_presence`; also
 // a module of this crate, for its tests.
@@ -12,8 +12,6 @@ use super::smp_store;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
-
-pub const COMMANDS: [&str; 1] = ["afk"];
 
 /// `config.json`'s `presence` section.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -30,7 +28,7 @@ pub struct Config {
     /// that only logs in gets nothing.
     pub reward_after_minutes: i64,
     /// Minutes without a move, a turn or a command before a player is AFK;
-    /// 0: only `/afk`.
+    /// 0: never.
     pub afk_minutes: i64,
     /// Whether everyone hears that a player is AFK (else only them).
     pub afk_announce: bool,
@@ -287,19 +285,6 @@ impl Presence {
         };
         Ok((out, acts))
     }
-
-    /// `/afk`: AFK until the player moves, turns or runs a command.
-    pub fn command(&mut self, me: &Player, line: &str) -> Option<(Vec<Out>, Vec<Act>)> {
-        if line.trim() != "afk" {
-            return None;
-        }
-        let mut acts = Vec::new();
-        if !self.afk.insert(me.uuid) {
-            return Some((vec![Out::Reply("You are already AFK.".into())], acts));
-        }
-        let out = self.away(me.uuid, &me.name, &mut acts);
-        Some((vec![out], acts))
-    }
 }
 
 #[cfg(test)]
@@ -443,14 +428,15 @@ mod tests {
         assert!(acts.is_empty(), "once");
         let (_, acts) = p.tick(&[seen(A, 1.0)], "d", 302_000, &[]);
         assert_eq!(acts, vec![Act::Sleep(A, false)]);
-        // /afk, then a command.
-        let (_, acts) = p.command(&me(A), "afk").unwrap();
+        // A command, after AFK again.
+        let (_, acts) = p.tick(&[seen(A, 1.0)], "d", 603_000, &[]);
         assert_eq!(acts, vec![Act::Sleep(A, true)]);
-        let (_, acts) = p.allow(&me(A), 303_000).unwrap();
+        let (_, acts) = p.allow(&me(A), 604_000).unwrap();
         assert_eq!(acts, vec![Act::Sleep(A, false)]);
         // Leaving while AFK counts them again.
-        p.command(&me(A), "afk");
-        let (_, acts) = p.tick(&[], "d", 304_000, &[]);
+        let (_, acts) = p.tick(&[seen(A, 1.0)], "d", 905_000, &[]);
+        assert_eq!(acts, vec![Act::Sleep(A, true)]);
+        let (_, acts) = p.tick(&[], "d", 906_000, &[]);
         assert_eq!(acts, vec![Act::Sleep(A, false)]);
     }
 

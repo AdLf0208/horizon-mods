@@ -54,6 +54,10 @@ pub struct Dynamic {
     pub max_player_impact_percent: f64,
     /// How far the price may move within one minute (either way).
     pub max_minute_move_percent: f64,
+    /// How far the market's prices sit either side of the mid price, in percent: it asks the mid
+    /// plus this to sell and pays the mid minus this to buy. 20 makes what it asks 50% more than
+    /// what it pays.
+    pub spread_percent: f64,
     /// Items that move the price 1%, by item (else from its price: dear
     /// items move faster).
     pub depth: BTreeMap<String, f64>,
@@ -72,6 +76,7 @@ impl Default for Dynamic {
             max_trade_impact_percent: 2.0,
             max_player_impact_percent: 2.0,
             max_minute_move_percent: 5.0,
+            spread_percent: 20.0,
             depth: BTreeMap::new(),
             news_percent: 30.0,
             news_min_volume: 64,
@@ -105,6 +110,7 @@ impl Dynamic {
             50.0,
             d.max_minute_move_percent,
         );
+        self.spread_percent = ok(self.spread_percent, 0.0, 90.0, d.spread_percent);
         self.depth.retain(|_, v| v.is_finite() && *v > 0.0);
     }
 }
@@ -223,6 +229,12 @@ pub fn base_mid(buy: i64, sell: i64) -> f64 {
     }
 }
 
+/// What a purchase (`buy`) or a sale is worth against the mid price: the spread on its side.
+fn side(config: &Dynamic, buy: bool) -> f64 {
+    let spread = config.spread_percent / 100.0;
+    if buy { 1.0 + spread } else { 1.0 - spread }
+}
+
 impl Book {
     fn track(&mut self, id: &str) -> &mut Track {
         self.items.entry(id.to_owned()).or_insert_with(|| Track {
@@ -258,11 +270,13 @@ impl Book {
         } else {
             (s0 - delta).max(config.min_factor.ln().min(s0))
         };
-        if delta <= 0.0 || s1 == s0 {
-            return mid * s0.exp();
-        }
-        mid / delta * (s1.exp() - s0.exp()).abs()
-            + (1.0 - (s1 - s0).abs() / delta).max(0.0) * mid * s1.exp()
+        let value = if delta <= 0.0 || s1 == s0 {
+            mid * s0.exp()
+        } else {
+            mid / delta * (s1.exp() - s0.exp()).abs()
+                + (1.0 - (s1 - s0).abs() / delta).max(0.0) * mid * s1.exp()
+        };
+        value * side(config, buy)
     }
 
     /// Items that move `id` (based at `mid`) by 1%.
@@ -282,9 +296,9 @@ impl Book {
     /// What `n` of `id` (based at `mid`, each moving the log factor by
     /// `delta`) are worth bought (`buy`) or sold now: the area under the
     /// price as the trade moves it, exactly, so the same items sold back
-    /// retrace it. At a bound the price stops and the rest goes at it; past
-    /// this minute's band the rest isn't traded. The value, the log factor
-    /// after, and how many of the `n` go.
+    /// retrace it, each side against the mid by the spread. At a bound the price stops and the
+    /// rest goes at it: every one of the `n` trades. The value, the log factor after, and how
+    /// many of the `n` go (all).
     pub fn fill(
         &self,
         config: &Dynamic,
@@ -295,32 +309,23 @@ impl Book {
         buy: bool,
     ) -> (f64, f64, u32) {
         let s0 = self.factor(id).ln();
-        let open = self.items.get(id).map_or(0.0, |t| t.open);
-        let band = config.max_minute_move_percent / 100.0;
         let sign = if buy { 1.0 } else { -1.0 };
-        // How far this minute still lets it go, and where the bound is.
-        let edge = sign * (open + sign * band - s0);
+        let spread = side(config, buy);
+        // How far the price may still go: to its bound. Trading never stops short of it, and
+        // the minute's drift back is all that moves it against the trader.
         let bound = if buy {
             config.max_factor.ln() - s0
         } else {
             s0 - config.min_factor.ln()
         };
         if delta <= 0.0 {
-            return (f64::from(n) * mid * s0.exp(), s0, n);
+            return (f64::from(n) * mid * s0.exp() * spread, s0, n);
         }
-        let mut done = n;
-        if edge < bound {
-            // The band comes first: as many as fit in it.
-            let fit = (edge.max(0.0) / delta + 1e-9).floor();
-            if fit < f64::from(n) {
-                done = fit as u32;
-            }
-        }
-        let reach = (f64::from(done) * delta).min(bound.max(0.0));
+        let reach = (f64::from(n) * delta).min(bound.max(0.0));
         let s1 = s0 + sign * reach;
         let curve = mid / delta * (s1.exp() - s0.exp()).abs();
-        let flat = (f64::from(done) - reach / delta).max(0.0) * mid * s1.exp();
-        (curve + flat, s1, done)
+        let flat = (f64::from(n) - reach / delta).max(0.0) * mid * s1.exp();
+        ((curve + flat) * spread, s1, n)
     }
 
     /// A trade of `n` of `id` (based at `mid`, `delta` a unit) now: its
@@ -611,6 +616,14 @@ mod tests {
 
     const T0: i64 = 1_800_000_000_000;
 
+    /// The curve alone: no spread between buying and selling.
+    fn flat() -> Dynamic {
+        Dynamic {
+            spread_percent: 0.0,
+            ..Dynamic::default()
+        }
+    }
+
     fn mids() -> BTreeMap<String, f64> {
         [("minecraft:diamond", 250.0), ("minecraft:wheat", 2.0)]
             .iter()
@@ -634,14 +647,14 @@ mod tests {
     /// Buys or sells `n` diamonds (as many as the minute allows): the coins
     /// paid (negative) or received, and how many.
     fn deal(b: &mut Book, n: u32, buy: bool) -> (i64, u32) {
-        let done = b.fill(&Dynamic::default(), D, 250.0, delta(), n, buy).2;
-        let v = b.trade(&Dynamic::default(), D, &[], 250.0, delta(), n, buy);
+        let done = b.fill(&flat(), D, 250.0, delta(), n, buy).2;
+        let v = b.trade(&flat(), D, &[], 250.0, delta(), n, buy);
         (if buy { -to_pay(v) } else { to_get(v) }, done)
     }
 
     #[test]
     fn purchases_raise_and_sales_lower_the_price_at_once_along_one_curve() {
-        let c = Dynamic::default();
+        let c = flat();
         let mut b = book();
         let q = b.quote(&c, D, 250.0, delta());
         // One price; one diamond moves it 0.5%, so one costs and brings the
@@ -662,9 +675,9 @@ mod tests {
     }
 
     #[test]
-    fn a_round_trip_earns_nothing_for_1_64_and_past_the_band() {
-        // 1, 64, and 2,000 (far past the minute's 5% band: only what fits
-        // goes, and the same count comes back).
+    fn a_round_trip_earns_nothing_for_1_64_and_past_the_bound() {
+        // 1, 64, and 2,000 (far past the floor and the ceiling: every one trades, and the same
+        // count comes back).
         for n in [1u32, 64, 2000] {
             for first_buy in [true, false] {
                 let mut b = book();
@@ -721,29 +734,30 @@ mod tests {
     }
 
     #[test]
-    fn a_minute_moves_the_price_at_most_five_percent_and_the_rest_waits() {
-        let c = Dynamic::default();
+    fn trading_never_stops_for_a_minute_and_the_price_keeps_moving() {
+        let c = flat();
         let mut b = book();
-        // 0.5% a diamond: 10 fit in the minute's 5%, the other 630 wait.
+        // 0.5% a diamond: 640 sold at once reach the floor, and all of them trade.
         let (v, s1, done) = b.fill(&c, D, 250.0, delta(), 640, false);
-        assert_eq!(done, 10);
-        assert!((s1 + 0.05).abs() < 1e-9, "{s1}");
-        let curve = 250.0 / delta() * (1.0 - (-0.05f64).exp());
-        assert!((v - curve).abs() < 1e-6, "{v}");
+        assert_eq!(done, 640);
+        assert!((s1 - c.min_factor.ln()).abs() < 1e-9, "{s1}");
+        assert!(v > 0.0);
         b.trade(&c, D, &[], 250.0, delta(), 640, false);
-        assert_eq!(
-            b.fill(&c, D, 250.0, delta(), 5, false).2,
-            0,
-            "no more this minute"
-        );
-        assert!(
-            b.fill(&c, D, 250.0, delta(), 5, true).2 == 5,
-            "buying back is fine"
-        );
-        // The next minute's band starts where this one ended (drift aside).
-        b.tick(&c, &mids(), T0 + MINUTE_MS);
-        b.trade(&c, D, &[], 250.0, delta(), 640, false);
-        assert!(b.factor(D) < (-0.099f64).exp());
+        // Selling more goes on at the floor, and buying back is fine.
+        assert_eq!(b.fill(&c, D, 250.0, delta(), 5, false).2, 5);
+        assert_eq!(b.fill(&c, D, 250.0, delta(), 5, true).2, 5);
+        // Ten sold in one go move the price on the curve, whatever the minute has seen.
+        let mut b = book();
+        b.trade(&c, D, &[], 250.0, delta(), 10, false);
+        b.trade(&c, D, &[], 250.0, delta(), 10, false);
+        assert!((b.factor(D) - (-0.1f64).exp()).abs() < 1e-9);
+    }
+
+    #[test]
+    fn the_market_asks_half_as_much_again_as_it_pays() {
+        let q = book().quote(&Dynamic::default(), D, 250.0, delta());
+        let ratio = q.buy as f64 / q.sell as f64;
+        assert!((1.45..1.55).contains(&ratio), "{} {}", q.buy, q.sell);
     }
 
     #[test]

@@ -1363,7 +1363,10 @@ mod tests {
         let out = m.sell_box(&mut e, &me, &mut items, 0, i64::MAX);
         assert_eq!(out, [Out::Error("The market buys none of these.".into())]);
         assert_eq!(items.carried(), [("minecraft:dirt".to_owned(), 5)]);
-        assert!(m.sell_box(&mut e, &me, &mut Counts::default(), 0, i64::MAX).is_empty());
+        assert!(
+            m.sell_box(&mut e, &me, &mut Counts::default(), 0, i64::MAX)
+                .is_empty()
+        );
         // `/sell` is the menu: the command line sells nothing.
         assert!(
             m.command(&mut e, &me, true, &mut bag(&[], 0), "sell all")
@@ -1628,8 +1631,10 @@ mod tests {
 
     #[test]
     fn a_block_of_nine_is_nine_ingots_on_the_curve_and_crafting_never_pays() {
-        // An op adds iron blocks at nine ingots' price: one family.
+        // An op adds iron blocks at nine ingots' price: one family. (No spread: it would
+        // widen the gap between the two ways round, which is checked on the curve.)
         let mut c = moving();
+        c.dynamic.spread_percent = 0.0;
         c.items.insert(
             "minecraft:iron_block".into(),
             Price {
@@ -1878,19 +1883,19 @@ mod tests {
         e.now = t0;
         e.adjust("test_funds", me.uuid, 10_000, "").unwrap();
         let mut b = bag(&[("minecraft:diamond", 3)], 64 * 36);
-        // One price, 200; three diamonds move it 1.5% as they go.
+        // One price, 200, paid at 20% under it; three diamonds move it 1.5% as they go.
         let out = m.sell(&mut e, &me, &mut b, &["diamond"]);
         assert_eq!(
             out[0],
-            Out::Reply("Sold 3 diamond at 198 coins each: 595 coins.".into())
+            Out::Reply("Sold 3 diamond at 159 coins each: 476 coins.".into())
         );
-        assert_eq!(e.balance(me.uuid), 10_000 + 595, "no tax taken");
+        assert_eq!(e.balance(me.uuid), 10_000 + 476, "no tax taken");
         let out = m.buy(&mut e, &me, &mut b, &["iron_ingot", "10"]);
         assert_eq!(
             out[0],
-            Out::Reply("Bought 10 iron ingot at 15 coins each: 151 coins.".into())
+            Out::Reply("Bought 10 iron ingot at 18 coins each: 181 coins.".into())
         );
-        assert_eq!(e.balance(me.uuid), 10_000 + 595 - 151);
+        assert_eq!(e.balance(me.uuid), 10_000 + 476 - 181);
         // Old files can still contain a purchase within the former 24 h
         // window. Preserve the moving price history and ignore that receipt.
         let mut old_book = serde_json::to_value(&m.book).unwrap();
@@ -1903,10 +1908,10 @@ mod tests {
         let out = m.sell(&mut e, &me, &mut b, &["iron_ingot"]);
         assert_eq!(
             out[0],
-            Out::Reply("Sold 10 iron ingot at 15 coins each: 150 coins.".into())
+            Out::Reply("Sold 10 iron ingot at 12 coins each: 120 coins.".into())
         );
         assert_eq!(b.count("minecraft:iron_ingot"), 0);
-        assert_eq!(e.balance(me.uuid), 10_000 + 595 - 151 + 150);
+        assert_eq!(e.balance(me.uuid), 10_000 + 476 - 181 + 120);
         fs::remove_dir_all(dir).ok();
     }
 
@@ -2034,7 +2039,10 @@ mod tests {
     fn guard_enforces_daily_cap_new_player_hours_and_hourly_spike_warning() {
         let mut config = Config::default();
         config.dynamic.enabled = false;
-        config.guard.daily_items.insert("minecraft:diamond".into(), 128);
+        config
+            .guard
+            .daily_items
+            .insert("minecraft:diamond".into(), 128);
         config.guard.new_player_hours = 6;
         config.guard.warn_coins_per_hour = 20_000;
         let (mut e, mut m, me, _dir) = setup_with("guard", config);
@@ -2045,7 +2053,10 @@ mod tests {
         let mut b = bag(&[("minecraft:diamond", 200)], 0);
         let out = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now, 2 * 3600);
         assert_eq!(b.count("minecraft:diamond"), 200);
-        assert!(out.iter().any(|o| matches!(o, Out::Error(s) if s.contains("more hour"))));
+        assert!(
+            out.iter()
+                .any(|o| matches!(o, Out::Error(s) if s.contains("more hour")))
+        );
 
         // Veteran (>= 6h played) can sell up to 128/day, leaving 72 in bag, and triggers spike warn (> 20k coins).
         let _out = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now, 6 * 3600);
@@ -2056,7 +2067,10 @@ mod tests {
         // Second attempt same day is blocked.
         let out2 = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now + 1000, 6 * 3600);
         assert_eq!(b.count("minecraft:diamond"), 72);
-        assert!(out2.iter().any(|o| matches!(o, Out::Error(s) if s.contains("Daily market limit"))));
+        assert!(
+            out2.iter()
+                .any(|o| matches!(o, Out::Error(s) if s.contains("Daily market limit")))
+        );
 
         // Next UTC day resets the cap.
         let _out3 = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now + DAY_MS, 6 * 3600);

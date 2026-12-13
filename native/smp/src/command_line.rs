@@ -39,6 +39,14 @@ fn usages() -> &'static [Usage] {
     })
 }
 
+/// Whether the usage's command word is one of `words`.
+pub fn is_one_of(usage: &str, words: &[&str]) -> bool {
+    usage
+        .split(' ')
+        .next()
+        .is_some_and(|word| words.contains(&word))
+}
+
 /// The usages every player may run (`register_commands`).
 pub fn registered(commands: &mut Vec<Command>) {
     let open = usages().iter().filter(|u| u.may.is_none());

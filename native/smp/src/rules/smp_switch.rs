@@ -87,7 +87,6 @@ impl Part {
             "coinflip" | "lottery" | "casino" => Part::Gambling,
             "claim" | "unclaim" | "claims" | "trust" | "untrust" => Part::Claims,
             "sidebar" => Part::Board,
-            "afk" => Part::Presence,
             "nick" | "realname" => Part::Nicks,
             "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "warp" | "warps"
             | "setwarp" | "delwarp" | "tpa" | "tpaccept" | "tpdeny" | "rules" | "back"
@@ -328,7 +327,11 @@ mod tests {
     fn texts(out: &[Out]) -> String {
         out.iter()
             .map(|o| match o {
-                Out::Reply(s) | Out::Error(s) | Out::Tell(_, s) | Out::All(s) => s.as_str(),
+                Out::Reply(s)
+                | Out::Error(s)
+                | Out::Tell(_, s)
+                | Out::All(s)
+                | Out::Click(s, _) => s.as_str(),
             })
             .collect::<Vec<_>>()
             .join("\n")
@@ -345,7 +348,6 @@ mod tests {
             &super::super::smp_places::COMMANDS[..],
             &super::super::smp_claims::COMMANDS,
             &super::super::smp_board::COMMANDS,
-            &super::super::smp_presence::COMMANDS,
             &super::super::smp_nick::COMMANDS,
         ];
         for word in glue.into_iter().chain(parts.into_iter().flatten().copied()) {
