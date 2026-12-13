@@ -17,6 +17,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-12"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "1a5038a2232e19460c1f436c6ffdb77af7959df3e010695501893e2c31a3bba7"
+changelog = """DeeperDarker 0.1.15 sculk jaw declaration piece (slice 16, gate-first rewalk): the last undeclared blockstate sculk_jaw is carried as a declaration piece (minecraft:sculk template + own biting/can_bite booleans, silk-gated loot, hoe tag, generated art; 149/149 declared). Census: blockstate biting false/true, silk-only loot, hoe-last tag, ore feature state biting=false can_bite=true, javap SculkJawBlock extends BaseEntityBlock + BE stealXP/storedXP, 0 recipes in every namespace. Behaviour pieces stay blocked per piece on derivation (exact amount/delay/conditions live in unread bytecode bodies; BE/tick/step/entity-inside/XP pin symbols exist in surface.json but amounts and conditions were not derived — machine-checked verdicts blocked(no-sculk-jaw-block-entity), -tick, -step-on, -entity-inside, -xp-steal, -on-remove, -collision-shape, blocked(no-measured-light-level); ore_sculk_jaw worldgen rides blocked(dimension-otherside-code-job)). XP-steal differential therefore not claimed. Proved in game on exact bytes: main PASS EXIT:0 (slices 1-15 green same run; readbacks biting=false can_bite=false / biting=true can_bite=true / biting=false can_bite=true parsed; break drops empty parsed count 0 cell air); control PASS EXIT:0 (unknown item deeperdarker:sculk_jaw); SELFTEST FAIL EXIT:1. No screenshot claim (no rendered output). Ladder at pin 11cd443: 25/25 unit tests (TDD red first EXIT:101), clippy/fmt clean, carry/generators green with 0 jar-derived bytes, package built twice byte-identical, check and fits green, verify-package green. Scoped BUILD_LOCAL=1 + launcher rebuild for package/e2e legs; offscreen e2e local."""
+
+[[versions]]
+version = "0.1.14"
+published = "2026-12-12"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "0c95183517fb3936abf8b8faa0658086c94c0e2eb3b7f23d8c7194106dd6b3be"
+changelog = """DeeperDarker 0.1.14 remaining blocks (slice 15): gloomy_geyser, infested_sculk, porous_sculk_gleam carried (all minecraft:sculk template; porous + own gel_level enum 0-6 via state_properties), 3 transformed loot tables, hoe gains the three, generated art 793 files 0 jar-derived bytes. Declared 148/149; sculk_jaw stays blocked(no-sculk-jaw-block-entity) whole-block (BaseEntityBlock + XP-stealing BE census-confirmed, not declared). Census corrections: porous_sculk_gleam is NOT plain (gel_level + randomTick/useItemOn/analog — each piece blocked); recipe census across every namespace (389 files) = 0 crafting recipes for the three, gloomy_geyser one hit is pneumaticcraft compat recorded-not-carried blocked(pneumaticcraft:heat_properties) 0 pin hits re-derived. Infested loot transforms verbatim: silk-gated pool naming minecraft:sculk, no else pool. Blocked pieces: no-geyser-animate-tick, no-geyser-step-on, no-infested-sculk-step-on, no-infested-sculk-spawn-after-break, no-porous-sculk-gleam-random-tick/use-item-on/analog-output, no-measured-light-level. Proved in game on exact bytes: bare readbacks gloomy_geyser/infested_sculk, porous gel_level 0/6/3 parsed; mining geyser+infested drops {} count 0 (sculk unchanged), porous drops x1 count 0->1; slices 1-15 green same run. Default PASS EXIT:0; control PASS EXIT:0 unknown items; SELFTEST FAIL EXIT:1. Ladder at pin 11cd443: 24 unit tests pass (was 23; red-first exit 101, 8 E0425), clippy/fmt clean, carry/gen/verifiers OK (793 files), package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 scoped ladder + launcher rebuild; offscreen e2e local. GPL-3.0-only rank 1, source travels."""
+
+[[versions]]
 version = "0.1.13"
 published = "2026-12-12"
 game = "26.3"
