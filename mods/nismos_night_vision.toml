@@ -1,0 +1,22 @@
+id = "nismos_night_vision"
+kind = "mod"
+name = "Nismo's Night Vision"
+summary = "Toggle your own night vision with /nv and keep the setting when you reconnect."
+description = "Use /nv, /nv on or /nv off. The effect is hidden and renewed while enabled. Ordinary potion effects take priority. Other mods with identical hidden effect flags may be indistinguishable.\n\nMultiplayer warning: Night vision starts off for new players. The host must install the mod and the player must opt in with /nv. A saved preference can re-enable it on reconnect. Check server rules first. Features may be disallowed or trigger anti-cheat. Dedicated servers are unverified."
+authors = ["Nismo6921"]
+owners = ["anthonykour"]
+owner_ids = [28590639]
+license = "CC-BY-NC-SA-4.0"
+source = "https://github.com/anthonykour/nismos-night-vision"
+categories = ["utility"]
+tags = ["night-vision", "visibility"]
+
+icon = "icons/nismos_night_vision.png"
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-12"
+game = "26.3"
+file = "nismos_night_vision.hmod"
+sha256 = "ed230fa56d79a8fd582ce459e1c41e126d30063b79479e8225808d22106b22c0"
+changelog = "Includes the SDK notices and GPL v3 and LGPL v3 texts."
