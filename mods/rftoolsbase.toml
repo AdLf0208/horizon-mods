@@ -32,12 +32,28 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.5"
+published = "2026-12-13"
 game = "26.3"
 file = "rftoolsbase.hmod"
-sha256 = "965003c8970f103385f2c8303fbfc72d0f0a3663beddc91e16c8535d1b9429de"
-changelog = "First release"
+sha256 = "e1a4ffacf401c86498065c1cf72bdaf49db3110173977eb8af082415f0cd6f6c"
+changelog = """RFToolsBase 0.2.5 filter_module finish-only adoption complete: adopted inspected not redone filtermodule-gate/gate.log runtime filter rules+5tests FilterItem glue sneak-capture chest plain-use read view rftoolsbase:filter component filter content phase M skeleton 0.2.5 bump no production fix needed adopted code passed once harness correct. Redone/fixed full ladder fresh e2e legs adopted logs were 0.2.4-era phase M never run five harness defects each red log kept e2e-red-*.log chest clicks west face 14/16-high shape defeats up aim chest z=-13 inside arena floor z=-16 player fell past plain chest read empty-handed container slots parse300+ title Text array plain-use/control teleport beside targets control reuses measured empty slot open_table one retry SELFTEST run1 flaked L table open two stale packed doc lines README count lib.rs 14 tests CONTENT.md slice-4 fixed pre-ladder hence sha differs adopted on-disk ede32f0a 67441B. Ladder forwarded test31 passed was26 clippy0 fmt clean buildx2 CMP identical check exit0 fits forwarded failed twice GitHub403 remotely scoped-local after logged failure Made for 11cd443 verify-package1/1 e2e forwarded failed exact GAME-not-carried precedent e2e-forwarded.log scoped-local launcher native-11cd443-a74a819fe84a PASS A-M EXIT:0. Proved in game craft filter_modulex1 hopper/iron/paper/redstone all0 chest before parsed diamondx3 emeraldx5 diamondx2 slots300-302 capture title parsed exact Mode:Whitelist(2entries) slots [{300,diamond,1},{301,emerald,1}] capture line exact Filter captured Mode:Whitelist: minecraft:diamond x5, minecraft:emerald x5 component held stack parsed merged counts plain use reopens title/slots exact chest unchanged exact empty-hand sneak control Chest screen not filter view stored filter+chest parsed unchanged exact L smartwrench same run green north->east numbers exact stone control vision filter-screen.png opened read titled container diamond slot0 emerald slot1 matching parsed SELFTEST=1 FAIL filter_module pattern crafted x1 assertion alive EXIT:1. Gates check-slice exit0 e2e logs19/19 and7/7 exit0 skills PASS fresh logs notes filter section coverage changelog0.2.5 blocked rows stand no-neighbour-energy-read wrench-mode-component no-open-book-handle tablet editable GUI/tags/NBT/block-capture recorded gaps not faked. Final package67438B e1a4ffac 86 entries runtime in package=tree."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-13"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "198a0c979c61e39217e769239a8d120898da279747b318f5693dc037df01fec6"
+changelog = """RFToolsBase 0.2.4 tool items smartwrench normal mode: gate logged toolitems-gate/gate.log slot status first 5/5 other ports no orphan rftoolsbase leases adopted none. Per item smartwrench carried jar recipe iron-ingot tag + 2 blue-dye tag ItemPart::on_item_use_first/tooltip LevelRef::set_block BlockState::with present; smartwrench_select blocked(wrench-mode-component) mode variant no jar recipe mode state Java-side; filter_module/crafting_card not ported item-container GUIs PlayerRef::open_menu/MenuPart/ItemContainerProvider present next GUI slice; tablet/tablet_filled not ported no ITabletSupport consumer this port; manual blocked(no-open-book-handle) no SDK handle Patchouli unmapped. No inert items carried unported rows. Dynamic readout stays blocked(no-neighbour-energy-read). TDD red first 4 new runtime tests failed compile forwarded exit101 before next_facing/wrench_action existed to green26 tests (was22). Routing all compile steps forwarded green test26 clippy0 fmt clean buildx3 forwarded check exit0 fits forwarded Made for 11cd443 verify-package1/1 only step=e2e scoped-local after forwarded failed exact GAME-not-carried precedent missing horizon-client target path e2e-forwarded.log. Proved in game one run A-L EXIT:0 smartwrench pattern crafts rftoolsbase:smartwrench x1 smartwrench=1 iron=0 lapis=0 grid empty. Use placed machine_infuser [202,101,0] facing north->east exact rftoolsbase:machine_infuser[facing=east] /rftoolsbase info verbatim Machine Infuser at [202,101,0]: 600/60000 FE infusing0/5 block infused0/256 shard dimensionalshardx1 target machine_infuserx1 infused256 t=1327 nonce=10 every parsed number identical before/after wrench still held count1. Stone control [200,100,0] floor still minecraft:stone machine state+numbers unchanged exact wrench still1. SELFTEST=1 moved I->L FAIL smartwrench pattern crafted x1 assertion alive EXIT:1 A-K legs green same run. Gates check-slice exit0 e2e logs10/10 and7/7 exit0 skills PASS. Package59998 B 198a0c97 80 entries built3x byte-identical CMP identical no packed Cargo.lock old0.2.3 c9a11118."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-13"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "c9a11118746e4e8a93953c67ca09a86f29cf1f0d8c71c6059dc5a449101fbf0a"
+changelog = """RFToolsBase 0.2.3 recut at 11cd443 + gap-12 family: repin gate first logged repin-gate.log census 0a875da->11cd443 hooks749->819 handles1795->1930 types1656->1834 traits219->231 functions63->68 0 removals package_format6 content_api0.2 mixins e59da909 unchanged old uses.json 0 hash-changed licence MIT rank0 jar re-cited dispatch-gate exit0 Update only no orphan leases start (5/5 busy 9 waiting adopted none). Behaviour per part information_screen panel/recipe/loot carried; dynamic readout blocked(no-neighbour-energy-read) no SDK handle reads neighbour energy buffer at 11cd443 no powercell surface this port; infused_diamond/infused_enderpearl carried plain items jar wins brief +component wording no component exists jar items e2e asserts parsed components field empty. Package old0.2.2 40089 B 4e09f4f8 new0.2.3 54639 B c9a11118 74 entries built twice byte-identical runtime.rs unchanged c5293218 no Rust source change. Routing BUILD_LOCAL unset forwarded first scoped-local only after logged forwarded failures exact steps build (remote SDK fetch404) fits (remote no SDK release 11cd443) e2e (launcher GAME env not carried remotely). Ladder final test/clippy/fmt/check/build forwarded green 22 passed clippy0 fmt clean check exit0 fits Made for 11cd443 verify-package1/1. Proved in game one run A-K delivered bytes fresh logs red first recut-only I crafts empty correct grid e2e-recutonly-red.log EXIT:1 green PASS EXIT:0 A-G infuser legs unbroken 600/301/482 FE H machine_frame recipe crafts x1 stone-centre control empty I/J infused items craft x1 from 8 shards+diamond/pearl ingredients consumed parsed entry count1 item components empty K screen crafts x1 placed reads back information_screen facing=west neighbour air. SELFTEST=1 inverts I FAIL EXIT:1. Gates check-slice exit0 e2e logs7/7 and7/7 exit0 skills PASS."""
 
 [[versions]]
 version = "0.2.2"
@@ -46,3 +62,11 @@ game = "26.3"
 file = "rftoolsbase.hmod"
 sha256 = "4e09f4f800aafaa4f6cc511a2b2781bf1c297484941668d67d9dbe3d831fed20"
 changelog = """A repin rather than a new family, and it buys something no single port could: the RFTools family can now be built into one game. This port was pinned to an older build of the engine, and a game refuses two packages that disagree, so a sibling port could not craft its own recipe in the same world as this one. Moved to the campaign pin, rebuilt twice byte-identically, and the whole ladder re-run. The proof is the thing it unblocks: a three-package game carrying this port, the storage port and the power port, in which the storage scanner is crafted from a real machine frame in a real crafting table with the frame consumed, a stone in the frame's cell crafts nothing, and the coal generator is likewise crafted from its own frame, with the result taken out of the slot and the inventory asserted for every ingredient. A run against the unmodified game fails at the first give, as it must, and an inverted assertion fails too. Two harness facts came out of it: a give lands on the next tick, and the launcher reuses a build when the manifest is unchanged, so the version bump is what forces the recompile."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "965003c8970f103385f2c8303fbfc72d0f0a3663beddc91e16c8535d1b9429de"
+changelog = """First release"""
