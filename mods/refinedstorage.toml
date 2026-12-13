@@ -42,26 +42,6 @@ Refined Storage 0.2.23 command authorisation fix (PR #1666 item 1): verified cur
 """
 
 [[versions]]
-version = "0.2.15"
-published = "2026-11-24"
-game = "26.3"
-file = "refinedstorage.hmod"
-sha256 = "78574d1a0ebe985e9bc7e4879821cac31d9fbff1882cbf5fb68052408d55785b"
-changelog = """
-This version adds the interface, which exports a chosen resource from the network into an adjacent container. The artefact corrected three things in the brief: the interface exposes nine slots rather than one, it has no facing at all because its block state carries only active, and it costs four energy a tick — six belongs to the external storage block. All six sides are exposed with a nine-entry filter, and the export is capped at sixty-four of a resource per work tick. Proven on the stock itself: an unconfigured interface passes nothing, one with diamond in its filter empties the disk in a single work tick and the hopper reads five, breaking the interface leaves the hopper empty and the disk still holds five, and replacing it unconfigured keeps it at zero.
-"""
-
-[[versions]]
-version = "0.2.14"
-published = "2026-11-24"
-game = "26.3"
-file = "refinedstorage.hmod"
-sha256 = "7ace892b5e26622be1b89a8df071283119a59a9a8d135ca1bbfc062ab7a7341a"
-changelog = """
-This version adds the external storage block, which makes a chest beside the network look like part of the network's storage. Eight stones in an empty chest now appear as eight items in one resource beside the single disk; five gold deposited through the grid lands in that chest and withdraws back out of it; removing the block takes the chest's remaining three out of the network view while the disk stays empty, and facing the block at air does the same. One thing the readout makes visible is that the node costs six energy a tick alongside the grid's ten and the drive's fourteen, which is why the total reads thirty a tick. Every earlier recipe still crafts, and the inverted assertion fails at the old no-external-storage answer.
-"""
-
-[[versions]]
 version = "0.2.6"
 published = "2026-11-21"
 game = "26.3"
