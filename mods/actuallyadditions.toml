@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-13"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "90b6c7f21a8b007d4b2e4b40ee54ece161948761579bc2223d17dde517c62886"
+changelog = """ActuallyAdditions 0.2.34 Feeder (TileEntityFeeder/BlockFeeder at cd9d9c63): gate first per part (gate-feeder-0.2.34.log) - entities_in open; age/love via entity NBT open; feed via merge_nbt InLove:600 + event18 open. Absent upstream by design: no FE buffer no redstone gate in TileEntityFeeder. Blocked per part: blocked(no-animal-is-food-surface), blocked(no-animal-class-enumeration), typed blocked(no-set-in-love-surface), GUI blocked(no-single-player-mod-screen) - landed minimal wheat-fed-cow subset inside those blocks. Artefact correction load-bearing: brief parsed-health-rise premise wrong upstream feedAnimal sets love+hearts does not heal; proved instead exactly one cow InLove 0->551 (600-elapsed) wheat x4->x3 exact all parsed healths unchanged summoned 4 HP out-of-box cow InLove0. Single rig animals1 crowded rig animals30 comparator15. SELFTEST=feeder FAIL EXIT:1 (block_in substitution fails same-run). All 0.2.33-and-earlier legs + control green same default PASS EXIT:0. Ladder BUILD_LOCAL unset forwarded first per step: RED 196/6 todo to GREEN 204 tests clippy0 recipe-keys0 package x2+check fits forwarded green. Scoped-local only after logged forwarded failures exact steps: fmt-fix (forwarded fmt exit1), launcher build (forwarded exit10 missing ALSA/udev headers local native-11cd443 built), e2e legs launcher game raised E2E_IDLE_TIMEOUT=2400 exported after two guard-kills full-box load probe proved coffee sequence fine isolation. Gates check-slice exit0 check-e2e both forms 33/33 and51/51 exit0 skills PASS verify-package 1/1."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-13"
 game = "26.3"
