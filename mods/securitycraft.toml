@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.53"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "a72fedc5df98da8d219d66589d9c1e7bfca3b0230e9e24b8156a861332f369dd"
+changelog = """SecurityCraft 0.2.53 tuff brick slab pair: mesh gate first PASS no blocked symbol — jar inventoried sha256s (blockstate, slab, slab-top, double cube mesh, item, loot), zero builtin/entity 0 hits 11 files incl parents, parents reinforced_slab/reinforced_slab_top already carried byte-identical; double variant names reinforced_tuff_bricks cube mesh (parent reinforced_cube_all carried) — that mesh file carried with this slab, cube pair itself not carried; 26.3 minecraft:tuff_brick_slab type(bottom/double/top) x waterlogged(false/true) 6 states; ReinforcedSlabBlock re-derived WATERLOGGED/SLAB_TYPE/SimpleWaterloggedBlock so copy type+waterlogged (slice-52 ruling). TDD red 146 passed 2 failed EXIT:101 forwarded to green 148 passed: fortieth pair in single PAIRS table, slab arm in converted_properties, ReinforcedItem binding, 8 content entries, phase 62 harness, bump 0.2.53. Ladder per 2026-12-13 tightening forwarded first: unit 148 passed, fmt+clippy clean (first lint one fmt join fixed rerun green), build x2 byte-identical, check+fits FORWARDED both exit 0 Made for 11cd443, verify-package 1/1, recipe-types ok; scoped local BUILD_LOCAL=1 only launcher + offscreen e2e (launcher/channel + offscreen-renderer reasons slices 49-52), launcher built. Proved in game phase 62 PASS EXIT:0 phases 1-62 green same run incl 61-54: vanilla tuff brick slab before minecraft:tuff_brick_slab[type=top,waterlogged=true] screen playing; after reinforcer securitycraft:reinforced_tuff_brick_slab[type=top,waterlogged=true] both copied parsed ctl block owner gameplay interact. SELFTEST=tuff-brick-slab FAIL EXIT:1 (expected waterlogged NOT copied). No screenshot phase 62 stated (parsed ctl block claim). Gates fresh check-slice exit 0 e2e logs 75/75 and 167/167 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.52"
 published = "2026-12-13"
 game = "26.3"
