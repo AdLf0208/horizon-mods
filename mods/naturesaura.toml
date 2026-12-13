@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "79a21ae7ffc0347fbfd9fd737abd9dccb2920db86210413072d02fed40cccadd"
+changelog = """NaturesAura 0.2.20 effect powder placement+inhibition retrieval blocked: gate refreshed animal slice blocked(no-plain-entity-type-registration) was grep miss - at pin 11cd443 general entity types exist end to end (declare_general_entity tick dispatch no motion EntityPartState saved with row summon). One quirk general records refuse summon compound without UUID (mob loads generate one) port mints one. Landed TDD red first exit101 to 80 passed: effect_powder item + effect_powder_data {effect} component whole-stack use_on placement (count=range hit+1y) inhibitor general-entity carrier tick-synced per-level store (Holder::Level upsert by uuid) plant-boost inhibition per plant cache-recharge inhibition per player. Upstream defect fixed effect-less/unknown-effect placement crashes upstream (null colour unbox) port refuses. Blocked retrieval by hitting carrier blocked(no-player-attack-targeting-for-general-entities) (local crosshair/targeting lists exclude general rows agent attack mobs-only guest path empty kind). attack_entity retrieval (exact stack drop+discard+cancel) implemented for when pin targets general rows; phase Y asserts swing no-op in game. Proved in game phase Y A-Y green same run: held stack parsed effect_powder_data effect plant_boost count30 west sapling under powder stayed oak_sapling spot exactly600000 while equal sapling 100 east grew oak_log drained586000 (4x3500); swing broke sacrificial stone dropped nothing. SELFTEST=effect-powder FAIL is oak_sapling expected oak_log EXIT:1; CONTROL=1 unmodded refuses then A-Y PASS EXIT:0. Routing BUILD_LOCAL unset forwarded first test/build/check forwarded passed; fits forwarded exit2 (channel env not forwarded) scoped local pair Made for 11cd443; e2e forwarded-first stayed local leased (absolute paths offscreen). Load flakes (phase W race x2 step-out hardening phase V once phase Y creative-break once) recorded notes canonical logs restored re-read. Gates check-slice exit0 e2e logs9/9 and23/23 exit0 skills PASS verify-package 1/1."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-13"
 game = "26.3"
