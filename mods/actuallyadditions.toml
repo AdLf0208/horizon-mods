@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-13"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "d8cfae9ceb28032bdaa6c1b9061add0d4e809f3482ac3b038bba9b46998e7370"
+changelog = """Actually Additions 0.2.33 Farmer (slice 31): gate first no code before it — minimal wheat subset expressible, every core part open at pin 11cd443 (FE buffer 100000/1000/0, block_drops(None) = upstream empty-tool roll, remove_block single-roll harvest preview room-check remove insert no second loot roll, set_block planting/tilling, has_neighbor_signal, compass cycle via BE data). Blocked: blocked(no-single-player-mod-screen) GUI, blocked(no-foreign-farmer-behavior-registration); cactus/reed/melon-pumpkin/nether-wart not ported. Slot check first 5/5 busy no orphan AA lease adopted or duplicated. Builds forwarded compiles BUILD_LOCAL unset (red/unit/clippy/fmt-check/recipe-keys); scoped local BUILD_LOCAL=1 fmt-fix, content assemble, package x2+check, fits, launcher, e2e as slices 26-30. TDD red forwarded 187 passed 7 todo failed exit 101 to green 196 passed, clippy/fmt clean, recipe-keys 10 recipes 44 craftable 0 blocked. Package built twice byte-identical, check/fits Made for 11cd443, launcher built, verify-package 1/1. Proved in game launcher native-11cd443 default PASS EXIT:0 all 0.2.32-and-earlier legs green same run: charged farmer wheat x1@6 energy 950 to 350 (250 harvest + 350 replant same visit), centre wheat[age=0], seeds x8 fed + x3 rolled - 1 planted = x10@0 parsed; immature age=3 and out-of-area age=7 standing; uncharged rig holds 0 FE seeds x8@0 intact centre age=7 standing; till rig dirt to farmland read back seeds x4 to x3 exactly 700 to 0 FE; powered rig frozen 600 FE under signal unpowered harvests once 600 to 350 cell left air below 700 plant gate; compass click area 9x9 to 1x1 read back walk harvests only x=53 centre 950 to 350 x=57 standing. SELFTEST=farmer FAIL EXIT:1 flipped harvest assertion. No screenshot claim beyond headless parsed (report states). Gates check-slice exit 0 e2e logs 31/31 and 49/49 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-13"
 game = "26.3"
