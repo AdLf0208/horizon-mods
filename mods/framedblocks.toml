@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-13"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "74aac882b7b5dc5c7654c318af4a772fc7a232aba105b032d89195498cd9c52c"
+changelog = """FramedBlocks 0.2.16 framed panel (deep tier): gate GREEN framedpanel/gate.log upstream 26.1 @d048526f jar10.6.3 FBContent.java:185 BLOCK_FRAMED_PANEL FramedPanelBlock adds ONLY FACING_HOR (FramedProperties.java:11); shape CommonShapes.PANEL (CommonShapes.java:25-28 Block.box(0,0,0,16,16,8) NORTH facing-only turns :89-95); camo cut TemplateSpecs.panel() (TemplateSpecs.java:89-95 slab model X-R270+facing turn FBClient.java:290); wrench PRIMARY facing-turn+carrier (IFramedBlock.java:174-192). Jar recipes panel F/F/F to6 extended panel PS to1. Pin declared facing (stone 4 states) single-prop shapes (4x1 box) shared BE carrier+frame_boxes cut wrench arm vanilla shaped recipes all present. Blocked only standing item preview blocked(SpecialModelPart cut to frame shape). Not ported double-panel placement replacement (FBContent.java:186) rotate_shape waterlogging fractional occlusion target-facing placement. Slot status first no lease/waiter nothing adopted. Routes test/lint/first build forwarded first BUILD_LOCAL unset; forwarded check/fits failed logged exact step target artefact not synced remote CHECK_EXIT:1/FITS_EXIT:2 then check/fits+second build scoped BUILD_LOCAL=1 byte-identical; game legs BUILD_LOCAL unset launcher-game first --rebuild. TDD red forwarded 8x FRAMED_PANEL not found UNIT_EXIT:101 to green 105 passed (101+4) fmt/clippy clean. Proved in game phase28 main PASS EXIT:0 phases1-28 same run: framed panel grid result framed_panel6 (3 cubes consumed parsed baseline asserted); state framed_panel[facing=south]; BE read none; gold click survival 3->2 exact; readout gold_block exact; east profile panel high-upper1157 low-upper0 low-lower0 wide12013 framedpanel-panel.png vs cube control high1157 low967 low0 wide21886 framedpanel-cube.png; break drops framed_panel1+gold1; extended panel grid PS result framed_extended_slope_panel1 both ingredients consumed parsed gate P7 unblocked. Extendedpanel27+slopepanel26+slope25+applicator24+camoauthz23+earlier green same run. Vision read-opened (thin gold slab empty north floor vs full gold cube) independent recount reproduces 1157/0/0=12013 and1157/967/0=21886 exactly vision agrees. SELFTEST_FRAMEDPANEL=1 FAIL EXIT:1 low-lower0 high1157. Two harness flakes fixed/recorded phase27 ground-item region box east shots clear item entities cube low-lower derivation printed-only dim front face. Ladder buildx2 byte-identical check/fits EXIT:0 verify-package1/1 routes stated. Gates check-slice exit0 e2e logs52/52 and42/42 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-13"
 game = "26.3"
