@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-13"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "4b82a8f038b3608a0057814153a81bd85724de2a9aec2839595634bd32564d7d"
+changelog = """EnderStorage 0.2.8 dye pads gate + config anarchyMode (gate first logged): dye pads blocked(dye-pad-subhit-region) — jar geometry recoverable (SELECTION_BUTTON cuboid + chest/tank buttonT transforms indices 1-3) and BlockHit.point exists at pin, but upstream subHit is CCL RayTracer.retrace first-hit over IndexedVoxelShapes (pads only lid-closed) — no retrace/subHit at pin, point lands on this port barrel/cauldron template shape. Next-band cycle unchanged. Config gap 9 GREEN for anarchyMode via register_configs Common + config_loading/config_reloading (bhc/bwncr precedent); both anarchy parts implemented; personalItem/item_storage_size recorded gap-9 remainder. TDD red EXIT:101 (15 missing symbols forwarded) to green 62 passed (59+3). Routing forwarded first per step BUILD_LOCAL unset unit/clippy/buildx2/check/fits/fmt-checks; scoped-local only after logged forwarded failures exact step: fmt EXIT:1 style x2 to local cargo fmt, launcher EXIT:127, e2e EXIT:127 far-box. Ladder unit 62 fmt/clippy clean build x2 byte-identical check/fits Made for 11cd443 verify 1/1 dialect green. Proved in game launcher native-11cd443 PASS EXIT:0 all parsed: game wrote config/enderstorage.cfg defaulting anarchyMode=false; pouch bind before flip kept exactly white,white,white@00000000000000000000000000000001; after on-disk flip true bind read exactly frequency white,white,white while chest kept owner in info; breaking owned chest break reply drops:{ender_chest:1,diamond:1} ground reads chest plain=1 chest owned=0 diamonds=1. Owned-frequencies + pouch + all earlier legs green same run. SELFTEST FAIL EXIT:1, control PASS/FAIL pair, dialect PASS/FAIL pair. First run floorfail (drop fell past x=24 floor edge) harness defect diagnosed floor extended x=34 rerun green, red log kept. Vision none (no screenshot claim). Gates check-slice exit 0 e2e logs 39/39 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-13"
 game = "26.3"
