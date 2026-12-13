@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.56"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "071b24bdbd6a68ace18c4d747b97cbace263a3ec2332f1fd2585c9f75c426f93"
+changelog = """SecurityCraft 0.2.56 tuff slab pair: mesh gate first PASS no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate, slab mesh, slab-top, double mesh reinforced_tuff already carried byte-identical slice 47 parent reinforced_cube_all to reinforced_block carried, item model, loot), zero builtin/entity 0 hits/10 files incl parents reinforced_slab/reinforced_slab_top carried byte-identical; 26.3 minecraft:tuff_slab type(bottom/double/top) x waterlogged(false/true) 6 states re-derived; artefact ReinforcedSlabBlock declares WATERLOGGED+SLAB_TYPE/SimpleWaterloggedBlock so copy both (settled ruling). No renderer. TDD red forwarded 152 passed 2 failed EXIT:101 to green 154 passed: 43rd pair in single PAIRS table + slab property arm + ReinforcedItem binding, 7 new content entries (double mesh already carried), bump 0.2.56. Ladder forwarded first BUILD_LOCAL unset: unit 154 passed fmt+clippy clean (first lint fmt joins fixed rerun green), build x2 byte-identical, check+fits forwarded both EXIT:0 Made for 11cd443, verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase 65 PASS EXIT:0 phases 1-65 green same run incl 64-54: placed minecraft:tuff_slab[type=top,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_tuff_slab[type=top,waterlogged=true] both copied parsed ctl block owner gameplay interact. SELFTEST=tuff-slab FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 65 (parsed ctl block claim stated). Gates fresh check-slice exit 0 e2e logs 81/81 and 173/173 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.55"
 published = "2026-12-13"
 game = "26.3"
