@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-13"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "896614ba5d57733105ad7c7a4ad7e7c32012d131e716f307383d1501964e7313"
+changelog = """ActuallyAdditions 0.2.36 Player Interface minimal bound-to-online subset: gate logged gate-playerinterface-0.2.36.log placement binds placer UUID+name only while unbound (BlockPlayerInterface:48-60) getPlayer same-level player+range no own inventory fronts bound player inv 30000/50/0 FE buffer charging count-1 items binding saved world never broken item. Pin surfaces open hook:on_block_placed_by (rftoolsutility precedent writes BE in-hook) online_players+uuid() lookup ENTITY_ITEMS player-inventory insert_any (toolbelt/refinedstorage precedents) ItemPlace::PlayerSlot+ITEM_ENERGY charging. Blocked per part proxy presentation/extract blocked(no-player-interface-proxy-provider) booster doubling blocked(no-phantom-booster) GUI blocked(no-single-player-mod-screen) in-game charge proof blocked(no-energy-item-shipped). Upstream defect fixed upstream compares squared distance bare range (~5.66 effective vs declared32) sibling phantom face squares both sides port squares both unit-tested boundary. TDD RED forwarded209 passed3 failed sdk-test-red-playerinterface.log to GREEN214 passed forwarded clippy/fmt/recipe-keys exit0. Routing unit/clippy/fmt-check/recipe-keys packagex2+check fits all forwarded green BUILD_LOCAL unset scoped-local only after logged forwarded failures fmt-fix (forwarded check exit1) launcher (forwarded exit127 path slice33 ALSA/udev exit10 precedent) e2e legs (forwarded probe exit1 no exported game remote) E2E_IDLE_TIMEOUT2400 E2E_LEG_TIMEOUT10800 exported centre-coord rule centre PIZ used. Proved in game launcher native-11cd443 delivered bytes placed bound Player69782 away40blocks feed-after-teleport slot holds coalx4 away player coal unchangedx4 hopper drainedx0 on return player coalx4->x8 parsed slot empty interface spent exactly held four unbound rig holdsx4 player unchanged SELFTEST=player-interface FAIL EXIT:1 item-interface/feeder/farmer/dropper/digger/collector/breaker-placer/XP/lava/fluid/oil/coffee/ferment+unmodded control green same default PASS EXIT:0 headless ctl only no visual claim. Gates check-slice exit0 e2e logs37/37 and55/55 exit0 skills PASS verify-package1/1 content carry byte-identical rerun429 files buildsx2 byte-identical delivered verified disk no Cargo.lock."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-13"
 game = "26.3"
