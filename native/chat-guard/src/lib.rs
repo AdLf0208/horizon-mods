@@ -292,7 +292,10 @@ struct ChatGuard {
 /// opening (a pipe would block the open) and again on the opened file, and the read itself stops
 /// past the limit, whatever the file did in between.
 fn read_list(path: &std::path::Path) -> Result<String, String> {
-    if !std::fs::metadata(path).map_err(|e| e.to_string())?.is_file() {
+    if !std::fs::metadata(path)
+        .map_err(|e| e.to_string())?
+        .is_file()
+    {
         return Err("not a regular file".to_owned());
     }
     let file = std::fs::File::open(path).map_err(|e| e.to_string())?;
@@ -516,7 +519,11 @@ impl ChatGuard {
                 })
                 .flatten();
             if let Some(error) = failed {
-                console(host, ConsoleLevel::Warn, &format!("cannot write the log: {error}"));
+                console(
+                    host,
+                    ConsoleLevel::Warn,
+                    &format!("cannot write the log: {error}"),
+                );
             }
         };
         // Asked once a hit, and only when it leads to a mute or a ban.
@@ -530,7 +537,8 @@ impl ChatGuard {
             // A command's success says it was handled, not that a ban was made: the live ban
             // list says whether one holds.
             if punishments {
-                let command = escalate::run(host, &escalate::ban_line(name, at, until, reason_text));
+                let command =
+                    escalate::run(host, &escalate::ban_line(name, at, until, reason_text));
                 let holds = escalate::ban_holds(host.ban_entry(player).as_ref(), until);
                 match escalate::ban_result(command, holds) {
                     Ok(()) => {
@@ -1045,7 +1053,9 @@ impl Hooks for ChatGuard {
 
     fn register_commands(&self, _: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         event.commands.push(Command::new("ignore [player:player]"));
-        event.commands.push(Command::new("unignore <player:word>"));
+        event
+            .commands
+            .push(Command::new("unignore <player:player_name>"));
     }
 
     fn run_mod_command(
@@ -1145,7 +1155,10 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("chat-guard-list-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("big.txt");
-        std::fs::File::create(&path).unwrap().set_len(LIST_MAX + 1).unwrap();
+        std::fs::File::create(&path)
+            .unwrap()
+            .set_len(LIST_MAX + 1)
+            .unwrap();
         assert!(read_list(&path).is_err());
         std::fs::write(&path, "word\n").unwrap();
         assert_eq!(read_list(&path).unwrap(), "word\n");
@@ -1192,7 +1205,11 @@ mod tests {
         });
         let (lists, warnings) = load_lists(&dir, &settings);
         assert!(warnings.is_empty(), "{warnings:?}");
-        assert_eq!(lists.words(), 2, "the carried list, in place of the built-in one");
+        assert_eq!(
+            lists.words(),
+            2,
+            "the carried list, in place of the built-in one"
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

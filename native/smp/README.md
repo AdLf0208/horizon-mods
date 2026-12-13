@@ -236,7 +236,7 @@ stopped first; a chunk an operator forced already is used and left forced. `/bac
 
 **Random start.** A player who joins for the first time, with no spawn point (bed, respawn anchor or command), is sent to a random spot as `/rtp` finds one, at once: no warmup, no cooldown, and moving doesn't call it off. They are placed at the world spawn first and move when the land has loaded. Every death after that sends a player without a spawn point the SMP has seen set to a random spot, including veterans: a bed set before this feature isn't known to it, so it is overridden until the player sleeps in a bed again (or sets an anchor). Players with one it has seen are left where vanilla puts them.
 
-**Claims.** In a claimed chunk, only its owner, the players they trust and holders of `smp.claims.override` break blocks or right
+**Claims.** In a claimed chunk, only its owner, the players they trust and holders of `smp.claims.override` (only while in creative) break blocks or right
 click blocks: doors, chests, levers, buttons, placing a block, a bucket or flint on a block. Anyone else's click does
 nothing, and the action bar says whose land it is. The chunks a player may hold grow with the time played here
 (`claims.chunks`: `[hours, chunks]`, by default 10 to start, one more for every hour played, up to 200); `claims.enabled`
@@ -387,7 +387,7 @@ the `permissions` mod or another handler, a role grants a node (Admin holds `smp
 | `smp.admin.auction` | `/ah cancel` on another player's listing |
 | `smp.setspawn` | `/setspawn` |
 | `smp.warp.manage` | `/setwarp`, `/delwarp` |
-| `smp.claims.override` | acting inside others' claims, and `/unclaim` on them |
+| `smp.claims.override` | acting inside others' claims, and `/unclaim` on them; only while in creative |
 | `smp.spam.bypass` | no limit on how fast the SMP's commands run |
 
 ## What moved to staff-tools

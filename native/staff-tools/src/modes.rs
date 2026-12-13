@@ -1,7 +1,7 @@
 //! Staff mode in the game: the inventory behind `staffmode.rs`, `/staffmode`, the kit's right
 //! clicks, and handing back what a held player threw.
 
-use mod_api::{Compound, HostTransaction, ItemStack, PlayerRef, ServerHost, Tag};
+use mod_api::{Compound, HostTransaction, ItemStack, PlayerRef, ServerHost, Tag, Text};
 
 use crate::invsee::Kind;
 use crate::staffmode::{Bag, Joined, MARK, SLOTS, Tool};
@@ -184,6 +184,51 @@ pub fn tool_of(stack: &ItemStack) -> Option<Tool> {
     }
 }
 
+/// Lets staff mode's player fly (`on`), or puts back the flight their game mode gives.
+pub fn set_flight(host: &mut dyn ServerHost, uuid: u128, on: bool) {
+    let Some(player) = host.player(uuid) else {
+        return;
+    };
+    let Some(mut abilities) = player.abilities(host) else {
+        return;
+    };
+    let by_mode =
+        player.is_creative(host).unwrap_or(false) || player.is_spectator(host).unwrap_or(false);
+    abilities.may_fly = on || by_mode;
+    if !abilities.may_fly {
+        abilities.flying = false;
+    }
+    player.set_abilities(host, abilities);
+}
+
+/// A container block at `pos` shown as a read-only menu, so that opening it moves no lid and
+/// plays no sound. False when nothing there is a container. `show` false only asks.
+pub fn peek(host: &mut dyn ServerHost, viewer: u128, pos: [i32; 3], show: bool) -> bool {
+    let Some(level) = host.player(viewer).and_then(|p| p.level(host)) else {
+        return false;
+    };
+    let Some(items) = level.capability(host, &mod_api::ITEMS, pos, None) else {
+        return false;
+    };
+    let size = items.size(host);
+    if !(1..=54).contains(&size) {
+        return false;
+    }
+    if show {
+        let mut shown: Vec<Option<ItemStack>> = (0..size)
+            .map(|slot| {
+                let resource = items.resource(host, slot)?;
+                resource.to_stack(items.amount(host, slot))
+            })
+            .collect();
+        let rows = size.div_ceil(9);
+        shown.resize(rows * 9, None);
+        let title = Text::literal(state::plain("peek-title", &[]));
+        menu::open(host, viewer, rows as u8, title, shown);
+    }
+    true
+}
+
 fn enter(host: &mut dyn ServerHost, actor: &Actor, uuid: u128) {
     // A mount's inventory isn't covered by `container_click`: off it, and any menu closed.
     actions::hold(host, uuid);
@@ -198,6 +243,7 @@ fn enter(host: &mut dyn ServerHost, actor: &Actor, uuid: u128) {
         return actor.answer(host, "mode-failed", &[("error", &error)]);
     }
     state::with(|s| s.in_mode.insert(uuid));
+    set_flight(host, uuid, true);
     if vanish {
         actions::set_vanish(host, actor, uuid, &actor.name, true);
     }
@@ -220,6 +266,7 @@ pub fn leave(host: &mut dyn ServerHost, actor: &Actor, uuid: u128, appear: bool)
     let saved = modes.leave(uuid, &mut HostBag { host, uuid });
     match saved {
         Ok(saved) => {
+            set_flight(host, uuid, false);
             if appear && saved.vanished {
                 actions::set_vanish(host, actor, uuid, &actor.name, false);
             }
@@ -269,6 +316,7 @@ pub fn restore(host: &mut dyn ServerHost, uuid: u128) {
     match modes.join(uuid, &mut HostBag { host, uuid }) {
         Ok(Joined::Nothing) => {}
         Ok(Joined::Restored) => {
+            set_flight(host, uuid, false);
             tell(host, uuid, message("mode-restored", &[]));
             let _ = record(&actor, "staffmode-restore", None, "after a restart");
         }
