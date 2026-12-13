@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "2f96d65c98538163821985f6b779184c7cd28357f5c2c5a8e2f49c2cbb5f6be2"
+changelog = """ComputerCraft 0.2.41 remaining bare library names as values (slice 42): probe first (libvalues2-probe-0.2.41.md sha 5302e265 + Lua 5.4.9 oracle exit 0; term/rednet modelled with CC field names CC answers pinned slices 34/15/21 from slice 41) whole proven subset implemented no shape left blocked(libvalues2). Mint: term bare/store/dot/field over existing Term* builtins (29 fields incl both colour spellings redirect/current/native refusing on call as dotted reads do); coroutine 6 fields stored-table c.resume(co) write-back through slice-33 resolved_callee intercept (unit-pinned two resumes answer 42 then 7 not 42 twice); rednet mint new variants nine Rednet* builtins routed invoke_multi dotted-read door channel constants 65535/65533/65500 numbers stored receive suspends/replays identically unit-pinned. Colon calls pass table as self refused by first-argument checks (term:getSize answers no-argument reads ignore self). Calling table itself attempt-to-call-a-table. Enumeration 29/6/12 shadowing/materialisation follow slice 41. Alias mutation stays blocked(libvalues: alias-mutation) slice-13 owned-copy rule probe proves no new aliasing unit-pinned. TDD red forwarded 430 passed 6 failed RED_EXIT:101 to green 442 passed (436+6) intermediate compile E0308 let-else restructured + library-table call wording fix. Build coordinates forwarded first BUILD_LOCAL unset red/green tests final ladder both package builds cmp-identical check/fits green forwarded; scoped-local only after logged forwarded failure exact step: fmt (forwarded FMT_EXIT:1 slice-41 precedent clean forwarded ladder after), launcher build (forwarded LAUNCHER_BUILD_EXIT:127 remote cwd), e2e both legs (forwarded EXIT:1 missing GAME launcher env + SELFTEST exported parent shell). Package built twice cmp-identical forwarded check/fits Made for 11cd443 verify-package 1/1 runtime byte-identical. Proved in game default PASS EXIT:0 phases A-AX G phase AX verbatim (real TAB): stored term size 16/10 named term size 16/10 stored term write hi bare term/coroutine/rednet reads table|table|table stored coroutine resumes true/42|true/7|suspended rednet constant 65535 term enumeration 29 stored rednet receiver print 7/stored stored rednet sender send+constant true|65535. Phases V-AW green earlier same run. SELFTEST=libvalues2 FAIL EXIT:1 inverts first element expected 16/11 got 16/10 at AY V-AW green before. No screenshot leg (offscreen readouts only no visual claim). Gates check-slice exit0 e2e logs76/76 exit0 skills PASS notes anchored appends only."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-13"
 game = "26.3"
