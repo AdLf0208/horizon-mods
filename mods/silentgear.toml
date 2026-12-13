@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-13"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "c598aeb3a9b8da722981ae2c862c4bee6ab996c9f688398829e9c5347ab4c909"
+changelog = """SilentGear 0.2.20 fishing rod fourteenth family gap2: derivation first jar-verified logged before code three parts fishing_reel_and_hook (main)+rod+cord reel part fold modifiers durability MULTIPLY_BASE-0.5 enchantment-0.75 never inherited plain DURABILITY stat no multiplier iron125/6/4 diamond781/8/3. GearFishingRodItem extends FishingRodItem javap vanilla cast/retrieve luck/lure enchantments only folded harvest never read max_damage-only patch. Route template-carried pin is_rod template-aware fishing.rs:536-547 dispatch use_hand.rs:501 shield pattern no mod Part bow/crossbow exact-id pattern rejected citations. Key measured finding probes1-10 preserved cast works vanilla rod unmodded likewise but integrated mode local hook server-resident .fishing projectiles entities execute-if never surface it presence parsed oak pressure-plate field 0->2->0 cast/reel stick0. Ground-reel wear alternates0/2 recorded blocked(exact wear delta for resting ground-hook reel) pre-bite water reel wear asserted exactly0 bite impossible before~100 ticks catch blocked(deterministic catch surface bite timing+fishing loot RNG). TDD red first8 errors to green107 passed was102. Ladder forwarded first test/clippyx2/build/check/fits green scoped-local fmt-apply inside port once after logged forwarded failure forwarded fmt-check EXIT:0 builds byte-identical check/fits/verify1/1. Proved in game launcher-built0.2.20 one run cross-refusals both ways exact counts unchanged cord refusal verbatim vanilla differential max_damage64 iron assembly parsed exact125 max_damage-only patch asserted no minecraft:tool/attribute_modifiers 4 inputs consumed DU/DV shield reproven exact20.0->20.0 wear24 stick->8.166667938232422 all18 prior gears green PASS EXIT:0 SELFTEST inverts plate presence EA FAIL EXIT:1 DU now unconditional known flakes preserved axe budget DF crit golem wander. Gates post-clean check-slice exit0 e2e logs45/45 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-13"
 game = "26.3"
