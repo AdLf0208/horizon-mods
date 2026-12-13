@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.18"
+published = "2026-12-13"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "00390120b1bc17d03395156ae032753fb1331457cb014fccf83fc71d2ad26158"
+changelog = """RFToolsPower 0.1.18 dimcell recipes two-package (slice 18): gate first logged — jar dimensionalcell_simple RdR/qFq/RdR (4 redstone_block 2 diamond 2 quartz centre rftoolsbase:machine_frame to rftoolspower:dimensionalcell_simple x1); port JSON semantically identical normalised compare all three cells match. Parent package machine_frame present (11 hits) infused_diamond 0 hits so advanced stays blocked(rftoolsbase:infused_diamond-absent) re-verified. Measured load route: shipped parent .hmod as --dev-mod gives Unknown item rftoolsbase:machine_frame (retired [native] pin refused); scratch content copy (assets+data [native] stripped from copy only) registers frame — used in every launch. TDD red 186 passed 4 failed not yet implemented dimcell_recipe to green 192 passed: dimcell_recipe/dimcell_recipe_crafts pure specs + support tests tying them to carried JSONs; bump 0.1.18. Ladder forwarded first per step BUILD_LOCAL unset test/clippy/fmt/buildx2 cmp-identical/check/fits green forwarded; scoped-local exceptions stated: canonical test/clippy/fmt logs (remote sync excludes .hmod stale PACKAGE lines) and e2e legs (forwarded failed exact slice-17 steps set CTL= EXIT:1 and path-doubling 127 logged forwarded-*.log). Verify-package 1/1 licence tree+package PASS. Proved in game two-package native-11cd443 headless no visual claim: DM PASS simple pattern result slot dimensionalcell_simple x1 inventory all ingredients exactly 0 left normal pattern likewise dimensionalcell x1; DN PASS stone-centre pattern result empty parsed differential advanced pattern diamond substitutes empty. Full run PASS EXIT:0 A-DL+DM/DN DI/DJ/DK/DL green same run focused leg PASS too. SELFTEST=dimcell-recipes FAIL naming observed dimensionalcell_simple EXIT:1; control EXIT:1 no generator item. Gates check-slice exit0 e2e logs16/16 and59/59 exit0 skills PASS."""
+
+[[versions]]
 version = "0.1.17"
 published = "2026-12-13"
 game = "26.3"
