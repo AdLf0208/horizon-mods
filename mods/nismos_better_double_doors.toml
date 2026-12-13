@@ -1,0 +1,22 @@
+id = "nismos_better_double_doors"
+kind = "mod"
+name = "Nismo's Better Double Doors"
+summary = "Opt in to paired wooden doors with /doubledoors on. Sneak-click to use one door."
+description = "Place two matching vanilla wooden doors side by side with the same facing and opposite hinges. Powered doors, copper doors and iron doors are excluded. The partner changes only after the first door changes.\n\nMultiplayer warning: Pairing starts OFF. An operator (level 2+) can enable it for the world with /doubledoors on. The setting persists across restarts. Sneak to operate one door. A partner door can change without a separate claim or lock check. Test protections before multiplayer use. Check server rules first. Features may be disallowed or trigger anti-cheat. Dedicated servers are unverified."
+authors = ["Nismo6921"]
+owners = ["anthonykour"]
+owner_ids = [28590639]
+license = "CC-BY-NC-SA-4.0"
+source = "https://github.com/anthonykour/nismos-better-double-doors"
+categories = ["utility"]
+tags = ["doors", "building"]
+
+icon = "icons/nismos_better_double_doors.png"
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-12"
+game = "26.3"
+file = "nismos_better_double_doors.hmod"
+sha256 = "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0"
+changelog = "Pairing now defaults to off with per-world operator controls. Includes the SDK notices and GPL v3 and LGPL v3 texts."
