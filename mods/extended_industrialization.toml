@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.29"
+published = "2026-12-13"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "40647a68d50afc7fca8bbbdddbf4faeae97429b37d4d4df7135c8c8286ce701d"
+changelog = """Extended Industrialization 0.1.29 offhand placement link (deviation 39 deferred part carried): gate first logged offhandlink-0.1.29/gate.log — jar TeslaCalibratorItem.java:36-57 (tag 1.16.5-1.21.1 @f028c60c jar sha cd64b296) global EntityPlaceEvent: player places a TeslaReceiver-family BE while offhand stack carries selected network (component presence no item-id check), receiver takes key at placement. Pin per part: ItemPart::on_block_placed_by (keyed by placed stack item), offhand read via slice-21 route, merge_data link write — every part expressible implemented not blocked. Landed pure tesla_offhand_link rule + ReceiverPlacedItem placed-by Part on receiver and each declared hatch item. TDD red forwarded exit101 (7x tesla_offhand_link not found) to green 236 tests (was235) clippy/fmt clean generators+casing exit0 build x2 identical check/fits exit0 dialect54 verify-package 1/1 x2. Routing BUILD_LOCAL unset forwarded first per step; scoped-local only after logged forwarded failures exact steps: launcher build forwarded exit10 ALSA/libudev then local native-11cd443 built, e2e legs forwarded exit1 no horizon-ctl remote then local. Proved in game parsed headless default PASS EXIT:0 tesla-upgrade + crystallized/manure/honey/distilled/steel/canned + all earlier legs green same run: control receiver hand-placed empty offhand first readout no_link still no_link at 0 FE under tower power; linked selected calibrator swapped into offhand parsed receiver hand-placed first readout link success transmitter 90,100,20 tower receivers3 one cycle parsed exact receiver0 to5120 FE tower16000 to0. SELFTEST=teslaoffhand FAIL EXIT:1. Three measured red legs kept (gravel cell refused by ctl place; offhand calibrator unselectable; swap-back semantics). Gates check-slice exit0 e2e logs113/113 exit0 skills exit0. Deviations 40-43 unchanged; deviation39 updated placement link carried hatch replace-swap stays deferred."""
+
+[[versions]]
 version = "0.1.28"
 published = "2026-12-13"
 game = "26.3"
