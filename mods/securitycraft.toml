@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.54"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "7322efe4284cfda735a494970663ba0a17b38eaa025ad0756d06bce8f0a70fdf"
+changelog = """SecurityCraft 0.2.54 tuff brick stairs pair: mesh gate first GREEN no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate 40 variants, straight/inner/outer meshes, item model, loot), zero builtin/entity 0 hits/10 files incl parents, parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical, 26.3 minecraft:tuff_brick_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock declares WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock (settled slice 52 copy all four). TDD red forwarded 148 passed 2 failed EXIT:101 to green 150 passed: 41st PAIRS entry, converted_properties tuff-brick-stairs arm to existing CONVERTED_PROPERTIES, item bound ReinforcedItem, 8 content entries carried byte-for-byte + lang/creative/pickaxe, phase 63 harness, bump 0.2.54. Ladder forwarded first BUILD_LOCAL unset: test 150 passed, lint exit 0 (first run one fmt join in support.rs fixed rerun green), build x2 byte-identical, check+fits FORWARDED both exit 0 Made for 11cd443; scoped local BUILD_LOCAL=1 only launcher (Compiling securitycraft 1 of 1 built EXIT:0 launcher/channel reason) + offscreen e2e (renderer reason); verify-package 1/1 recipe-types ok. Proved in game phase 63 phases 62-54 green same run PASS EXIT:0: placed minecraft:tuff_brick_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_tuff_brick_stairs same four properties all copied parsed ctl block owner gameplay interact. SELFTEST=tuff-brick-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 63 (stated; phase-18 disguise screenshot green same leg). Gates fresh check-slice exit 0 e2e logs 77/77 and 169/169 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.53"
 published = "2026-12-13"
 game = "26.3"
