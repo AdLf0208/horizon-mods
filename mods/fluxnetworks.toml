@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-13"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "f6ac7e5814ce794255a8bdd5d002b95bb574c1305d7913f5cb842ab5912a5c31"
+changelog = """FluxNetworks 0.2.5 gap 7 break keeps energy/settings (slice 4): gate first logged — jar copies both components on six lock tables (not flux_block); pin block_drops v2 + block_entity_data + placement merge + ctl .held.components all present per part. Slot check at start no flux job no orphan adopted/duplicated. Defect found and fixed in-slice: carry had written bare names into minecraft:mineable/pickaxe + needs_iron_tool tags so every requires_tool device dropped nothing (probe drops empty); fixed generator + both tag files to full fluxnetworks: ids; probe then drops herculean x1 with components on ground entity. TDD PatternCell behavioural red exit101 carry/clamp compile-red to final 53 tests passed (was 46) clippy/fmt clean carry-check clean (7 known loot DIFFs) check/fits Made for 11cd443 verify-package 1/1. Package built twice cmp-identical. Routing per relay: queued first test ran under already-issued local lease; fresh cargo steps forwarded BUILD_LOCAL unset (remote AdLf-PC in logs); two package builds local because forwarded builds land in remote target and do not pull .hmod back (measured); e2e local on launcher export. Proved in game launcher native-11cd443 all in one run PASS EXIT:0: BK1 held components device_config limit120000 network4242 priority37 stored_energy 1234567L to successor restored 1234567/16000000 FE network4242 limit120000 priority -999963 exact; BK2 empty basic parsed plain no components successor 0 FE network none; BK3 wipe parsed energy7654321 network none has_config0 successor 7654321 FE network none; BK4 upgrade six carried basics parsed 600000/55 successor 600000 FE network55 limit20000 (copied basic config upstream-faithful; measured correction pattern consumes six storages not eight). BREAKKEEP line + full PASS EXIT:0 recipetypes+transfer (-720000/+720000 FE holds16000000) green same run. Control FAIL EXIT:1 SELFTEST FAIL EXIT:1. Gates check-slice exit0 e2e logs13/13 and12/12 exit0 skills PASS. PatternCell::satisfied_by one-line fix folded in. Controller stays blocked(no-controller-block-entity) no BE declared."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-12"
 game = "26.3"
