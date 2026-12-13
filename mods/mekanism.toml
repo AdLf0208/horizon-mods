@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-13"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "ccf368a0644aeecef8bba82eb9bc6ce931841efc45cf0b2d670575244bf93bbf"
+changelog = """Mekanism 0.2.30 machine energy slot drains tablet (slice 30): gate first logged slice30-gate-verdict.log + javap — jar TileEntityElectricMachine.onUpdateServer calls energySlot.fillContainerOrConvert() every tick before processing; draw = min(buffer needed, 5000/call, held); full buffer preserves tablet; empty tablet moves 0 operation holds; cable insertion only shrinks needed. Pin per part: tablet ITEM_ENERGY PRESENT (slice 29), slot 1 container input PRESENT (slice 29), own-BE place during own tick ABSENT (placeholder), tick-payload slot component read/write PRESENT, buffer via saved energy PRESENT — landed via payload route on MachinePart. Recorded deviation: drain gated on machine_can_work (upstream tops up even idle), single tablets only, gas/infuser/factory/fluid Parts unchanged. Slot status checked first no mekanism lease running/orphaned adopted nothing owned tree alone. TDD red forwarded slice30-unit-red.log 15 errors EXIT:101 to green 201 unit passed (was 199) clippy/fmt clean recipe tables green forwarded package built twice byte-identical. Routing forwarded first BUILD_LOCAL unset unit/clippy/fmt/tables/builds forwarded; scoped-local only after logged forwarded failures exact steps: check/fits (slice30-check-forwarded.log to local exit0 Made for 11cd443), launcher build (slice30-launcher-build-forwarded.log to local native-11cd443 mekanism 0.2.30), e2e legs (slice30-e2e-energyslot-forwarded.log to local legs). Proved in game e2e-slice30-energyslot PASS EXIT:0: tablet parsed 10000/1000000 before (charging cube removed block air no cube/cable), ore smelted iron_ingot x1, tablet parsed 0/1000000 after exactly operation 10000 FE saved buffer 0; idle charged tablet still 10000 after 60 ticks; empty tablet ore untouched parsed buffer 0 over 230 ticks. SELFTEST=energy-slot FAIL EXIT:1. Same bytes tablet-command/cabletiers/tiercrafting/circuits/infuser/factories legs all PASS EXIT:0 logs byte-identical both evidence dirs. No screenshot (offscreen parsed replies only no visual claim). Gates check-slice exit0 e2e logs104/104 and49/49 exit0 skills PASS verify-package 1/1."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-13"
 game = "26.3"
