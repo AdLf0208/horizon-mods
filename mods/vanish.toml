@@ -1,0 +1,43 @@
+id = "vanish"
+kind = "native-mod"
+name = "Vanish"
+summary = "Staff vanish: hides a player from the Tab list, world, chat, /list and server list; staff above the level still see them."
+description = """
+Vanish is a server-side staff vanish for Horizon dedicated servers. `/vanish` hides the player from everyone below a configured permission level:
+
+- the Tab list and the world (like a spectator),
+- the joining and leaving lines,
+- public chat, `/me` and `/say`,
+- `/list` and `/who`,
+- `/msg` and `/tell` aimed at them, and their own whispers to players below the level,
+- the server-list online count and hover names,
+- command tab completion,
+- the night's sleep count.
+
+Staff at or above the level still see them. The vanish survives a restart; the first rejoin is pre-hidden. English and Lithuanian ship built in; other languages are external `.lang` files. `/vanish player <name>` is level 4; the toggle is level 3.
+
+Limits without the optional engine patch: death messages, advancement announcements and scoreboard entries still name a vanished player; the locator bar is handled by turning the whole bar off while someone is vanished (`hide_locator_bar = true`, the default on an unpatched engine). The engine patch that closes those per viewer is in the source repository and is not part of this package.
+
+This is a native source package: Horizon builds it against the pinned SDK and it runs unsandboxed with the server's permissions. The exact-SDK build record, native build and test record are in BUILD.md in the source repository.
+"""
+authors = ["Vincas94"]
+owners = ["Vincas94"]
+owner_ids = [76835423]
+license = "MIT"
+source = "https://github.com/Vincas94/vanish"
+icon = "icons/vanish.png"
+categories = ["management", "utility"]
+tags = ["vanish", "staff", "moderation", "admin", "server", "invisibility", "i18n"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-13"
+game = "26.3"
+file = "vanish.hmod"
+sha256 = "92675d3fa17cbd213fad6ff5590564258924f0946d5dd8f6c058d8f6b2f53287"
+changelog = """
+First release: `/vanish`, `on`, `off`, `status`, `list` and `player`; Tab list and world hide, join/leave, chat/`/me`/`/say`, `/list`/`/who`, `/msg` both ways, server-list count and sample, tab completion, sleep count, restart persistence and pre-hidden rejoin; English/Lithuanian and external language files; configurable hide/command levels; locator-bar workaround for unpatched engines.
+
+Exact-SDK build record: https://github.com/Vincas94/vanish/blob/vanish-0.1.0/BUILD.md
+Security review: https://github.com/Vincas94/vanish/blob/vanish-0.1.0/SECURITY.md
+"""
