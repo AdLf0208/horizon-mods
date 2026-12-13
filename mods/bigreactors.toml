@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "de2c11019b35ea065a8d176d462a0520b68e5ebd0086ab96c352c605fafffa38"
+changelog = """BigReactors 0.2.10 reinforced reactor variant: gate PASS no blocked symbol logged — ReactorVariant.java:44-57 30000 FE/part efficiency1.0 extraction50000000/t; config defaults gated first maxReactorSize32 maxReactorHeight48 to Reinforced 32x48x32 Basic 5x5x5. Pin surfaces per part (content registration block_container block_energy block-entity parts controller receive face) all present at 11cd443. TDD red first TEST_EXIT:101 missing ReactorVariant/try_new_variant/check_shape_variant to green 77 passed. Ladder BUILD_LOCAL unset forwarded first per step: test77 clippy/fmt clean build x2 cmp-identical check/fits forwarded green sdk-check-fits-forwarded.log no scoped local compiles dialect31 verify1/1. E2e locality forwarded e2e attempted first failed GAME not forwarded EXIT:1 logged scoped BUILD_LOCAL=1 e2e legs only thereafter. Proved in game phase M --offscreen native-11cd443 no screenshot claim: reinforced 3x3x3 at 4000 mB parsed capacity810000 (30000x27x1.0) variant reinforced tap/50000000 steady158.47 FE/t over114 ticks vs predicted158.495235 (independent transcription pinned before coding) heats426.2/2084.5 vs predicted426.3003/2084.8012 burn3mB/window (3988/12). Basic unchanged same run J126.7 one-simulation K insertion-0 126.72. Full default A-M PASS EXIT:0 17ids 15blocks eleven recipes 15+1 loot L iron295.09 K90.30 G/H/I/F green. Counterfactuals each FAIL EXIT:1: SELFTEST=reinforced real158.47 vs flipped basic band; delivered0.2.9 preserved game Unknown block type reinforced_reactorcasing fuel-rod place fails. Gates check-slice exit0 e2e logs29/29 and15/15 exit0 skills PASS. Deviations recorded notes (reader-filter mixed-shell refusal 47-block unformed reach four steel-gated recipes not carried controller/tap carried and crafted)."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-13"
 game = "26.3"
