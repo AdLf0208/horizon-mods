@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.71"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d4d19ad7a00c32a1cfba525c8774e04d1e7bc305049d541f728b30458f9f4b3a"
+changelog = """SecurityCraft 0.2.71 dark oak stairs pair: mesh gate first PASS (darkoakstairs-inventory.log gate.py jar securitycraft-1.10.2.1 75ac9e73f229 5193371B 6 jar files byte-for-byte blockstate737d8c4d straight5356968f inner e57f25a3 outer99351d5d item783aab5b loot9535f924), zero builtin/entity0/10 incl parents leaf parents already carried byte-identical counterpart verdict vanilla minecraft:dark_oak_stairs no jar-own securitycraft:dark_oak_stairs (no blockstate/model/lang/recipe) 26.3 schema re-derived facing x half x shape x waterlogged exactly4 keys 80 states vanilla hardness2.0 ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four 58 carried after463 remaining. TDD red forwarded BUILD_LOCAL unset182 passed2 failed exit101 darkoakstairs-red.log to green184 passed: 58th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries (6 jar byte-for-byte +26.3 item def + block decl hardness2.0), lang/creative/pickaxe, phase80 harness, bump0.2.71. Ladder forwarded first test184 lint fmt+clippy exit0 0 warnings buildx2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package1/1 rerun after notes recipe-types ok no local fallback needed; scoped local BUILD_LOCAL=1 only launcher (native-11cd443-bb46d0c59687 built EXIT:0 first attempt long slot wait no exit10 lock no retry needed launcher reason) + offscreen e2e (renderer reason). Proved in game phase80 PASS EXIT:0 phases1-80 green incl79-54: placed minecraft:dark_oak_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_dark_oak_stairs same four properties parsed ctl block exact. SELFTEST=dark-oak-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase80 (parsed ctl block claim stated explicitly). Tidy stale duplicate capture renamed slot-default-capture-49.log slices23-70 precedent. Gates fresh check-slice exit0 e2e logs111/111 and203/203 exit0 skills PASS. Registry entry toml NOT edited by slice."""
+
+[[versions]]
 version = "0.2.70"
 published = "2026-12-13"
 game = "26.3"
