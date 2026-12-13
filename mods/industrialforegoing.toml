@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-13"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "a66a8688a75e2224d7fc41ba95533b3e3bcffcc94eab652aa1bd922a02a41633"
+changelog = """IndustrialForgoing 0.2.27 Ender Mycelial Generator (slice 28): gate first at ce2852db re-gated not inherited log gate-ender-slice28.log — EnderGeneratorType sixth in TYPES inputs [SLOT] only no fuel-fluid declared-keys check no tank declared (stated not gap); predicate exact item identity (ENDER_PEARL or ENDER_EYE); calculate eye Pair.of(160x20,80)=3200t@80 pearl Pair.of(80x20,40)=1600t@40; shrink(1) no crafting-remainder branch upstream (eye leaves nothing behind); empty Pair.of(0,80); slot64; recipe BBB/BCB/RMR pearls/eye/advanced frame/redstone. Pin SLOT-only surfaces per part all present no blocked symbol: item identity via Host::item_key + ItemKey equality (first glue draft reached hidden KeysBackend::item_key_id compiler refused corrected to port precedent), item_crafting_remainder present but unused by tier (stated), shrink BE type block_energy block_container four-way/tick Parts item carry commands. TDD red pure 480 passed 13 failed todo glue/census/carried 487 passed 11 failed to green 498 passed (478+15 pure+4 glue+1 carried-content) clippy 0 warnings build x2 BUILD2-CMP-IDENTICAL check 0.2.27 Made for 11cd443 fits full hash (no short/nightly needed) verify-package 1/1 verify_content 591 files OK+selftests launcher built. Routing BUILD_LOCAL unset forwarded first per step; scoped-local exactly two steps each after logged forwarded failure: (1) fmt apply forwarded fmt --check failed new code applied BUILD_LOCAL=1 forwarded --check then clean FMT-CLEAN; (2) e2e game legs forwarded e2e failed CTL unset far box legs scoped-local under local slot leases via launcher routes slices 26/27 forms. Proved in game phase DZ PASS EXIT:0 DW DX DY K-ender craft green same run: Ender Generator 40/100000 FE progress1599/1600 rate40 facing west input ender_pearl; items count1 Slot0 pearl; one operation pearl2->1 buffer0->40 FE progress1599/1600; stone non-fuel buffer/slot untouched fallback80; empty buffer/slot untouched fallback80. Recipe crafted phase K mycelial_ender x1 from five pearls eye advanced frame two redstone all consumed. Eye row 3200t@80 unit-pinned brief pearl minimum is what DZ asserts in game. Counterfactual SELFTEST=ender FAIL EXIT:1 buffer raises 40 expected41 verdict directly above EXIT:1 fail() ordering preserved untouched. Two pre-existing flakes kept named logs rerun unchanged: plant-fertilizer natural crop growth default attempt1 phase-C condensation race selftest attempt1. Gates check-slice exit0 e2e logs23/23 and107/107 exit0 skills PASS. Deviations 111 (predicate enforced at burn start) 112 (no neighbour FE push) recorded notes."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-13"
 game = "26.3"
