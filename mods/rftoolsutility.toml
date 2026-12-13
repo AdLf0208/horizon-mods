@@ -38,26 +38,6 @@ Adds the syringe item (slice 43). Gate verdicts per piece at Horizon 11cd443: he
 """
 
 [[versions]]
-version = "0.2.42"
-published = "2026-12-11"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "4887a956d6bbf1446e54d72bd39d5552c4db5d59c41731148b8147e69cc50830"
-changelog = """
-Adds the Advanced Charged Porter (slice 42). Gate measured OPEN per piece: the 8-target list rides the slice-41 chargedporter_data component as a Tag::List of 8 slot compounds (legacy bodies decode as holes); cycle logic mirrors PorterTools.java:66-110; the trigger without GUI is the pin mouse_scrolling hook sending a server chat command (buildinggadgets2 shape) plus the player command porter-cycle. Jar numbers re-derived (f799314): cap 1,000,000, receive 2,000 per call shared, speedBonus 4, MAXTARGETS 8, cross-dimensional cost x1.5 (150,000), travel time divided by 4 (cross 50/4 = 12). Proved in game on the exact bytes: fresh item reads energy=0/1000000 target=none sel=-; sneak-store A lands slot0 selected, B slot1 with selection staying, duplicate A refused a slot — all parsed via the targets readout; sneak-use is inert (GUI gap, upstream-shaped); porter-cycle next/prev cycles A to B to A (disclosed: headless scroll-at did not reach the client hook, so the identical chat command the wheel sends was driven); cross-dimension leg stores C at slot2 selected, survival use spends exactly 150,000 (energy 850000), first parsed timer 7 (armed 12 unit-pinned), arrival dimension overworld position 300.5,102.0,12.5; target-less use inert with list retained; basic porter cycle refused; unknown id refused rc=1; SELFTEST_AT=arrival ends FAIL/EXIT:1; slice-41 CP0-CP5 re-run fresh green on these bytes. Ladder at Horizon 11cd443: 265 unit tests pass (red-first 5 todo failures), clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. Disclosure carried: environmental17-21 legs not re-run fresh (untouched code paths), and a slice-31 selftest log found truncated to 0 B after slot pulls was restored byte-identical from the guard copy and re-verified.
-"""
-
-[[versions]]
-version = "0.2.41"
-published = "2026-12-11"
-game = "26.3"
-file = "rftoolsutility.hmod"
-sha256 = "0779a433c821c74bb47b06b0f38f4129eb6c86da4b229e288751bcb416f52890"
-changelog = """
-Adds the Charged Porter (slice 41): target + charge ride the item stack itself (declared component + ITEM_ENERGY handler, slice-9 teleport_to_level write + GlobalPos receiver resolution — gate measured open on all four pieces). Jar numbers re-derived at f799314: 200,000 FE cap, teleport cost (5000 + 10*distance) * 1.5, sneak right-click on a receiver dials it. Proved in game on the exact bytes: fresh porter reads 0/none/-1; sneak-dialed target=minecraft:the_end@[203,101,12]; uncharged dialed and charged target-less controls leave the parsed position unchanged and spend nothing; charged dialed arrival at (203.5,102,12.5) with charge 200,000 -> 192,320 (7,680 = (5000+10*12)*1.5 spent); unknown id refused; SELFTEST_AT=teleport inverts the arrival to FAIL/EXIT:1. Two defects found by re-runs and fixed with red evidence kept: a harness sneak race (ctl interact --sneak clicks before the server shift flag syncs — proven key down/wait/interact/up pattern used) and a glue dim-id delivery bug (`porter-set none` arrives as `minecraft:none`, missing the clear check — both spellings now clear; the same latent shape in slice-9's dial_transmitter is recorded in notes, untouched). Ladder at Horizon 11cd443: 259 unit tests pass (red-first 5 porter tests), clippy/fmt clean, check + fits green, package built twice byte-identical. Disclosure (from the slice report): environmental17-21 legs were not re-run fresh in this respawn finish (they touch no porter code and stay green under the checker); the slice-31 selftest log was intact throughout, no restore needed.
-"""
-
-[[versions]]
 version = "0.2.7"
 published = "2026-11-22"
 game = "26.3"
