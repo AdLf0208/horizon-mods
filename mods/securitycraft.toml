@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.67"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d7a28f7e2cd8a2e79c6bd2a6ab0ad7dc06300f00f12a3520a41e00db1fb4ed45"
+changelog = """SecurityCraft 0.2.67 cobblestone stairs pair: mesh gate first PASS no blocked symbol (cobblestonestairs-inventory.log + gate.py jar 75ac9e73 inventoried 6 files blockstate162204be 40 variants straight/inner/outer/item/loot sha256s), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, texture minecraft:block/cobblestone; 26.3 minecraft:cobblestone_stairs facing x half x shape x waterlogged 80 states re-derived hardness2.0; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 53 carried before 54 carried 467 remaining after. TDD red forwarded BUILD_LOCAL unset 174 passed 2 failed exit101 pair None bare converted state to green 176 passed: 54th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 jar content entries byte-for-byte + 26.3 item/horizon-block hardness2.0 lang/creative/pickaxe, phase76 harness, bump 0.2.67. Ladder forwarded first test176 lint exit0 0 warnings first run build x2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package 1/1 rerun after notes recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 long local slot wait in-turn no exit10 this slice no sleep45 retry launcher reason) + offscreen e2e (renderer reason). Proved in game phase76 PASS EXIT:0 phases1-76 green incl 75-54: placed minecraft:cobblestone_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_cobblestone_stairs same four properties parsed ctl block exact. SELFTEST=cobblestone-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase76 (parsed ctl block claim stated explicitly phase-18 disguise screenshot unchanged green). Tidy stale e2e-default-slot.log renamed slot-default-capture-45.log slices23-66 precedent. Gates fresh check-slice exit0 e2e logs103/103 and195/195 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
 version = "0.2.66"
 published = "2026-12-13"
 game = "26.3"
