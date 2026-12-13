@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.64"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "6b56b9d2e5b979d2e232bd842e61530d8f07bd1c575b9062641bc2cf9fa5f759"
+changelog = """SecurityCraft 0.2.64 brick stairs pair: mesh gate first PASS no blocked symbol (brickstairs-inventory.log jar 75ac9e73 inventoried blockstate/straight/inner/outer/item/loot sha256s 40 variants), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, texture minecraft:block/bricks; 26.3 minecraft:brick_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 50 carried before 51 carried 470 remaining after. TDD red forwarded BUILD_LOCAL unset 168 passed 2 failed exit101 to green 170 passed: 51st PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries jar bytes byte-for-byte, phase73 harness, bump 0.2.64. Ladder forwarded first test170 lint exit0 after rustfmt one-line fix recorded build x2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built launcher reason) + offscreen e2e (renderer reason). Proved in game phase73 PASS EXIT:0 phases1-73 green incl 72-54: placed minecraft:brick_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_brick_stairs same four properties parsed ctl block exact. SELFTEST=brick-stairs FAIL EXIT:1 expected waterlogged NOT copied (slot call tool-timeout completed background notification no second copy recorded). No screenshot phase73 (parsed ctl block claim stated explicitly). Tidy stale e2e-default-slot.log renamed slot-default-capture-42.log precedent. Gates fresh check-slice exit0 e2e logs97/97 and189/189 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
 version = "0.2.63"
 published = "2026-12-13"
 game = "26.3"
