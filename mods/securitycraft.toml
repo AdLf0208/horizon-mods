@@ -31,13 +31,20 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.55"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d0d2a41e2d88c6019309dd627d35e56b23d75b232879d36e8957c66744bb76aa"
+changelog = """SecurityCraft 0.2.55 tuff bricks cube pair: mesh gate first PASS — jar sha256 75ac9e73 inventoried (blockstate 72 B, cube model 101 B already carried byte-identical from slab slice 53, item model, loot), zero builtin/entity 0 hits/6 files, parent reinforced_cube_all to reinforced_block both carried byte-identical, 26.3 minecraft:tuff_bricks empty schema 1 state [{}]. Counts 41/521 carried before 480 remaining, 42 carried 479 remaining after. TDD red forwarded 150 passed 2 failed EXIT:101 to green 152 passed: PAIRS 41 to 42 reinforced_tuff_bricks to minecraft:tuff_bricks, no new property arm (propertyless), ReinforcedItem binding, 5 new content entries (blockstate item model 26.3 item def block decl hardness 1.5 loot) + lang/creative/pickaxe, phase 64 harness, bump 0.2.55. Ladder forwarded first BUILD_LOCAL unset test/lint/build/check/fits: unit 152 passed, fmt+clippy clean, build x2 byte-identical, check+fits FORWARDED both exit 0 Made for 11cd443, verify-package 1/1, recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (Compiling securitycraft 1 of 1 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase 64 PASS EXIT:0 phases 1-64 green same run incl 63-54: vanilla tuff bricks cube before minecraft:tuff_bricks screen playing, reinforcer converted parsed ctl block securitycraft:reinforced_tuff_bricks changed true owner gameplay interact. SELFTEST=tuff-bricks-cube FAIL EXIT:1 expected NOT convert. No screenshot phase 64 (parsed ctl block claim stated). Gates fresh check-slice exit 0 e2e logs 79/79 and 171/171 exit 0 skills PASS."""
+
+[[versions]]
 version = "0.2.54"
 published = "2026-12-13"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "7322efe4284cfda735a494970663ba0a17b38eaa025ad0756d06bce8f0a70fdf"
-changelog = """
-SecurityCraft 0.2.54 tuff brick stairs pair: mesh gate first GREEN no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate 40 variants, straight/inner/outer meshes, item model, loot), zero builtin/entity 0 hits/10 files incl parents, parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical, 26.3 minecraft:tuff_brick_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock declares WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock (settled slice 52 copy all four). TDD red forwarded 148 passed 2 failed EXIT:101 to green 150 passed: 41st PAIRS entry, converted_properties tuff-brick-stairs arm to existing CONVERTED_PROPERTIES, item bound ReinforcedItem, 8 content entries carried byte-for-byte + lang/creative/pickaxe, phase 63 harness, bump 0.2.54. Ladder forwarded first BUILD_LOCAL unset: test 150 passed, lint exit 0 (first run one fmt join in support.rs fixed rerun green), build x2 byte-identical, check+fits FORWARDED both exit 0 Made for 11cd443; scoped local BUILD_LOCAL=1 only launcher (Compiling securitycraft 1 of 1 built EXIT:0 launcher/channel reason) + offscreen e2e (renderer reason); verify-package 1/1 recipe-types ok. Proved in game phase 63 phases 62-54 green same run PASS EXIT:0: placed minecraft:tuff_brick_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_tuff_brick_stairs same four properties all copied parsed ctl block owner gameplay interact. SELFTEST=tuff-brick-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 63 (stated; phase-18 disguise screenshot green same leg). Gates fresh check-slice exit 0 e2e logs 77/77 and 169/169 exit 0 skills PASS.
+changelog = """SecurityCraft 0.2.54 tuff brick stairs pair: mesh gate first GREEN no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate 40 variants, straight/inner/outer meshes, item model, loot), zero builtin/entity 0 hits/10 files incl parents, parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical, 26.3 minecraft:tuff_brick_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock declares WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock (settled slice 52 copy all four). TDD red forwarded 148 passed 2 failed EXIT:101 to green 150 passed: 41st PAIRS entry, converted_properties tuff-brick-stairs arm to existing CONVERTED_PROPERTIES, item bound ReinforcedItem, 8 content entries carried byte-for-byte + lang/creative/pickaxe, phase 63 harness, bump 0.2.54. Ladder forwarded first BUILD_LOCAL unset: test 150 passed, lint exit 0 (first run one fmt join in support.rs fixed rerun green), build x2 byte-identical, check+fits FORWARDED both exit 0 Made for 11cd443; scoped local BUILD_LOCAL=1 only launcher (Compiling securitycraft 1 of 1 built EXIT:0 launcher/channel reason) + offscreen e2e (renderer reason); verify-package 1/1 recipe-types ok. Proved in game phase 63 phases 62-54 green same run PASS EXIT:0: placed minecraft:tuff_brick_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_tuff_brick_stairs same four properties all copied parsed ctl block owner gameplay interact. SELFTEST=tuff-brick-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 63 (stated; phase-18 disguise screenshot green same leg). Gates fresh check-slice exit 0 e2e logs 77/77 and 169/169 exit 0 skills PASS.
 """
 
 [[versions]]
@@ -46,8 +53,7 @@ published = "2026-11-22"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "eb42fd50fa0b81da38a083b2dd0c6b25847133d4aa8705469f15992b07679b91"
-changelog = """
-Slice 4, the owner gate on setting a code: a keypad's code can now only be set by the player who owns it, at the moment the set screen would open and again when the code is submitted, which is the reference's two checks rather than one. Proven in game with the three refusals and their reasons: a stranger's right click opens no screen at all, a stranger's submit stores nothing, and a stranger's command answers that only the owner may set the code, while the owner's submit sets it and the check reads back. A keypad with no owner matches nobody, which is recorded rather than guessed. The testing needed a harness-only command that puts a stranger's identity in front of the block, because a single-player run has only one player; that command is op-gated and exists only for the leg. This version also carries the lock file its declared dependency needs, and its own clean build compiles from the archive.
+changelog = """Slice 4, the owner gate on setting a code: a keypad's code can now only be set by the player who owns it, at the moment the set screen would open and again when the code is submitted, which is the reference's two checks rather than one. Proven in game with the three refusals and their reasons: a stranger's right click opens no screen at all, a stranger's submit stores nothing, and a stranger's command answers that only the owner may set the code, while the owner's submit sets it and the check reads back. A keypad with no owner matches nobody, which is recorded rather than guessed. The testing needed a harness-only command that puts a stranger's identity in front of the block, because a single-player run has only one player; that command is op-gated and exists only for the leg. This version also carries the lock file its declared dependency needs, and its own clean build compiles from the archive.
 """
 
 [[versions]]
@@ -56,8 +62,7 @@ published = "2026-11-21"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "978a23652d2580b7e0486ff0d7f819c20330593fff3ab140edde5ef1f19e7112"
-changelog = """
-Three review fixes. The package now ships the Cargo.lock its declared sha2 dependency needs, proven by a clean build that refuses without it and compiles from scratch with it. An installed module survives a removal that is not a loot roll: a level-side write removes the block entity without calling the removal hook, so the module list is kept while the block stands and the drop is queued from the only notice every path reaches, then spawned after the tick. And the upstream MIT copyright line is kept verbatim above this port's own. Credit: a port of SecurityCraft by Geforce, bl4ckscor3, Redstone_Dubstep and ChainmailPickaxe, https://github.com/Geforce132/SecurityCraft.
+changelog = """Three review fixes. The package now ships the Cargo.lock its declared sha2 dependency needs, proven by a clean build that refuses without it and compiles from scratch with it. An installed module survives a removal that is not a loot roll: a level-side write removes the block entity without calling the removal hook, so the module list is kept while the block stands and the drop is queued from the only notice every path reaches, then spawned after the tick. And the upstream MIT copyright line is kept verbatim above this port's own. Credit: a port of SecurityCraft by Geforce, bl4ckscor3, Redstone_Dubstep and ChainmailPickaxe, https://github.com/Geforce132/SecurityCraft.
 """
 
 [[versions]]
@@ -66,6 +71,5 @@ published = "2026-11-09"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "9bb21d4c189066b6b1720f8df235b3056e0d0047586b59f260a04c0aed490830"
-changelog = """
-First release
+changelog = """First release
 """
