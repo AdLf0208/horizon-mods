@@ -23,6 +23,14 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-14"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "4a905746176496f75173cee5c17727ddc0a746818ec7c676645de60658316e83"
+changelog = """ToolBelt 0.2.4 radial-menu keybind helper path (tooltip fallback not taken): gate first logged toolbelt-radialtooltip/gate-grep.txt slot status first 5/5 other ports no orphan adopted duplicated. Client-server action helper PRESENT 11cd443 Registrar::register_key_mapping + Hooks::input_key (fires control-socket keys) + ClientHost::mod_key + ClientHost::send_chat -> server run_mod_command proven in-tree utilityvest radial swap same route ironjetpacks ctl key h tap leg. Typed/raw payload surface also present add_typed_payload/send_payload_to_server/IPayloadHandler used by 0 ports not needed unused. ItemPart::tooltip surface present hook:tooltip fallback recorded not taken. Implemented bump0.2.4 registered swap keybind swap default R label key.toolbelt.open press while playing sends /toolbelt swap as player chat level-0 command trades main-hand stack belt slot0 under pure swap_decision rule allowed stack exchanges both ways incl empty-hand extract plain/refused stack swaps nothing help5->6 usages full radial menu remains not ported. TDD red first23 compile errors TEST_EXIT:101 unit-red.log green23 passed (17 runtime+6 glue rerun post-fmt) clippy CLIPPY_EXIT:0 fmt FMT_EXIT:0 buildx2 forwarded byte-identical cmp51448B sha4a905746... 35 entries no packed Cargo.lock uses.json363 entries made_for11cd4438 (new hook:input_key Hooks::input_key register_key_mapping mod_key playing send_chat) check forwarded CHECK_EXIT:0 0.2.4 native-1/11cd443/e59da909 fits scoped-local11cd443 made for FITS_EXIT:0 recut precedent forwarded exit2 signature mismatch launcher scoped-local native-11cd443-c78a5f48885c toolbelt0.2.4 compiled one retry shared-cache native build running recut precedent forwarded127 path/10 ALSA e2e scoped-local recut precedents forwarded127 then1 no CTL/GAME offscreen legs. Proved in game e2e-launcher-0.2.4.log PASS EXIT:0 swap gesture parsed both directions held iron_pickaxe + ctl key r tap -> held iron_axe readout exactly contents=[0:minecraft:iron_pickaxe(1)] reverse restores [0:minecraft:iron_axe(1)] plain differential held stone64+gesture held still stone readout byte-identical count64 all prior recut legs green same run bundle refusal both click paths chest not opened empty-hand differential opens it menu-open+in-menu refresh both sneak extracts exact full-inventory safety craft both recipes anvil2->9 CONTROL_GAME SELFTEST=1 inverts swap leg FAIL + EXIT:1 last EXIT line e2e-selftest-0.2.4.log no screenshot helper path no visual claim. Gates check-slice exit0 e2e forms13/13 and9/9 exit0 skills PASS verify-package1/1 (23 tests sha matches)."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-13"
 game = "26.3"
