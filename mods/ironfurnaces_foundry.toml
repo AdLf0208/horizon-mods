@@ -1,0 +1,29 @@
+id = "ironfurnaces_foundry"
+kind = "native-mod"
+name = "Iron Furnaces: Foundry Edition"
+summary = "Upgrade furnaces into electric factories, generate power from fuel and heat furnaces wirelessly."
+description = """
+Foundry Edition adds 13 furnace tiers, six augments, electric factories with automatic input splitting, generators and a wireless heat transmitter. Configure sides for automation and use speed, fuel, smoking or blasting augments to change how a furnace works. Some high-tier crafting ingredients depend on other mods.
+
+**Choose one Iron Furnaces port per instance.** Foundry has its own project ID but retains the ironfurnaces block and item names. It conflicts with the other Iron Furnaces port. Use a fresh world for this prerelease. Migration from earlier builds and other ports is unverified. Keep backups and use a separate configuration file, ironfurnaces_foundry.json.
+
+This native build targets Minecraft 26.3, Horizon f1bb66f and Mod API 0.2. The launcher compiles it locally. Use matching builds on both sides. The pinned SDK has no Windows dedicated-server export.
+
+Unofficial Rust port of [Iron Furnaces](https://github.com/astryxion/Iron-Furnaces) by Astryxion, pizzatime and XenoMustache. The original art and adapted resources retain their Apache-2.0 notices. [Attribution and changes](https://github.com/allenplay7/iron-furnaces-horizon/blob/a4f7f64fb1fb83bf5651259679ccc3cd2f361621/MODIFICATIONS.md)
+"""
+authors = ["allenplay7", "Astryxion", "pizzatime", "XenoMustache"]
+owners = ["allenplay7"]
+owner_ids = [94701352]
+license = "Apache-2.0"
+source = "https://github.com/allenplay7/iron-furnaces-horizon"
+icon = "icons/ironfurnaces_foundry.png"
+categories = ["technology"]
+tags = ["smelting", "automation", "furnaces", "energy", "port"]
+
+[[versions]]
+version = "0.3.3"
+published = "2026-12-13"
+game = "26.3"
+file = "ironfurnaces_foundry-0.3.3.hmod"
+sha256 = "b396d519fbdb179133b48d03af39038ffae31bb91588469bae9327ac75719ad0"
+changelog = "First Foundry Edition prerelease with a distinct project ID, a separate configuration file and a conflict declaration for the original ironfurnaces ID."
