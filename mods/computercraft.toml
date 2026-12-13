@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "0b980a988c1c13b6b5463ba09d6b2dc577316df4ddf2f9c804fa0cb7966558bc"
+changelog = """ComputerCraft 0.2.39 parenthesis-free call arguments (slice 40): probe first (Lua 5.4.9 oracle exit 0, probe callsugar-probe-0.2.39.md sha b0f70791) pinned verbatim print(s:match %d+) exactly 42 and print(t:m{x=9}) exactly 9. Minted: plain string sugar (named/local/dotted/computed/paren/call-result callees; single double long-bracket empty escaped spellings), plain table sugar, colon string and table sugar, precedence/chaining/last-slot expansion/statement form/generic-for, all ambiguity readings (newline/space/semicolon/block/return/table-field/parens), once-evaluation, suspension replay. Stays refused (oracle load errors pinned): number argument f 42, argument-less colon s:match. Recorded superset: bare-literal callee sugar ("hi" "x"), same postfix family as slice 39. TDD red 424 passed 6 failed RED_EXIT:101 to green 430 passed (intermediate: own test #{x=1} expectation wrong border 0 test shape alone fixed; first forwarded ladder FMT_EXIT:1 + clippy single_element_loop in edited slice-39 test, fmt scoped-local that exact step loop rewritten without allow, clean forwarded ladder fmt/clippy/430). Build coordinates forwarded-first BUILD_LOCAL unset red/green leases ladder leases package builds check/fits all green forwarded; scoped-local only after logged forwarded failure exact step: fmt after FMT_EXIT:1, launcher after forwarded exit 127 (first local concurrent native-build lock exit 10 retry clean), e2e after forwarded EXIT:1 missing-GAME parent-shell launcher env SELFTEST exported parent shell (one scoped attempt wrong path tools/e2e.sh EXIT:127 retried correctly; default leg waited ~1h head of slot queue then ran). Package built twice cmp-identical forwarded check/fits Made for 11cd443 verify-package exit 0 runtime byte-identical. Proved in game default PASS EXIT:0 phases V-AV green earlier same run phase AW verbatim: sugar colon match 42, sugar colon table 9, plain named sugar hi, plain sugar table 9, suffix chained after sugar 2, sugar statement form 1, third computer nil. SELFTEST=callsugar FAIL EXIT:1 expected 43 got 42 at AW V-AV green before. No screenshot leg (offscreen readouts only no visual claim). Gates check-slice exit 0 e2e logs 72/72 exit 0 skills PASS notes anchored appends only headings once each."""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-13"
 game = "26.3"
