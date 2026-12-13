@@ -1,0 +1,40 @@
+id = "login_guard"
+kind = "native-mod"
+name = "Login Guard"
+summary = "Server-side login and registration gate with Argon2id passwords, limbo hold, interaction locks, and English/Lithuanian messages."
+description = """
+Login Guard is a server-side login and registration gate for Horizon dedicated servers. Players who join must authenticate before they can play: until they do, they are held in a sealed limbo box, frozen, invulnerable, and unable to chat, run commands, open containers, break or place blocks, attack entities, or pick up items. Passwords are stored only as salted Argon2id hashes in the world's `horizon-mod-data/login_guard/accounts.tsv`.
+
+- `/register <password> <password>` creates an account on first join; no registration code is required by default.
+- `/login <password>` releases the player from limbo and restores their position, game mode, and inventory state.
+- `/logout` and `/changepassword <old> <new>` are available to authenticated players.
+- Operators get `/auth reset|unregister|register|code|setcode|list|reload|lang`.
+- Failed attempts are rate-limited per address and locked out per account; the state is fail-closed if the account file cannot be read.
+- English and Lithuanian ship built in. Any other language can be added without rebuilding by copying `en.lang`, translating the values, and selecting the code with `/auth lang <code>`; the files live in `config/login_guard/lang/`.
+
+Configuration is in `config/login_guard.toml`: registration code on/off, language, minimum password length, attempt and lockout limits, login timeout, reminder interval, and the limbo coordinates. The default is open registration with no code.
+
+This is a native source package: Horizon Launcher builds it against the pinned SDK. Native code runs unsandboxed with the server's permissions. Login Guard protects account names on offline-mode servers, but it is not a replacement for Mojang authentication.
+
+The exact-SDK build record (the pinned SDK identity, the launcher's `native-mods.json`, the `cargo horizon-mod build` and `check` output, and every source file hash in the package) is in the source repository: [BUILD.md](https://github.com/Vincas94/login-guard/blob/4f88f55823d8322ebd1b6bee0112e22d26bf2b1c/BUILD.md).
+"""
+authors = ["Vincas94"]
+owners = ["Vincas94"]
+owner_ids = [76835423]
+license = "MIT"
+source = "https://github.com/Vincas94/login-guard"
+icon = "icons/login_guard.png"
+categories = ["management", "utility"]
+tags = ["login", "authentication", "password", "security", "server", "offline-mode", "i18n"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-12"
+game = "26.3"
+file = "login_guard.hmod"
+sha256 = "34b10b862c485afef6c017be66c83ed3d5a1525898f9721e918bbc3589914dda"
+changelog = """
+First release: Argon2id accounts, a limbo login hold, interaction and command gates, `/login`, `/register`, `/logout` and `/changepassword`, operator `/auth` tools, English and Lithuanian with external `.lang` files, and open registration with no code by default.
+
+Exact-SDK build record: [BUILD.md](https://github.com/Vincas94/login-guard/blob/4f88f55823d8322ebd1b6bee0112e22d26bf2b1c/BUILD.md) (pinned Horizon and Mixins, launcher `native-mods.json`, build and check output, source file hashes).
+"""
