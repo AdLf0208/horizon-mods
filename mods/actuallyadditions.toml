@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-13"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "c57230543999b475e2ab01863421d6310718a63de27b569af76d952806e46aeb"
+changelog = """ActuallyAdditions 0.2.35 Item Interface pair: gate verdicts gate-iteminterface-0.2.35.log artefact correction upstream interface holds no inventory binds no position fronts exactly one adjacent Laser Relay Item exposes that network inventories proxy slots (TileEntityItemInterface.java:49-112,245-268). Per part BE tick/container open remote slot access open (LevelRef::capability ITEMS answers vanilla chests Modern Dynamics/EnderIO precedents) binding open stand-in (exactly-one inventory-neighbour scan) laser relay network blocked(no-laser-relay-network-surface) (no relay ships network mod laser API) proxy slot presentation blocked(no-item-interface-proxy-provider) (provider surface exists forwarding handler unverified) whitelist/priority blocked with network hopping collect open collector route hopping pull/push surfaces open deferred no FE/redstone upstream. Minimal subset shipped exactly-one binding + one pass-through slot forwarded bound chest tick + hopping collect. TDD RED forwarded 204 passed/3 failed exit101 sdk-test-red-iteminterface.log to GREEN209 passed clippy0 fmt0 recipe-keys0 (46 craftable +2 both own crafts carried #c:chests/wooden declared 26.3 single minecraft:chest). Routing forwarded first unit/clippy/fmt-check/recipe-keys packagex2+check fits all green forwarded scoped local only after logged forwarded failures fmt-fix (forwarded fmt-check exit1 exit127 path + exit126 chmod reissues) launcher (forwarded exit10 ALSA/udev first local exit10 contended launcher lock reissue green) e2e legs (launcher abs paths E2E_IDLE_TIMEOUT2400/E2E_LEG_TIMEOUT10800 exported full-box load). Proved in game launcher native-11cd443 built default PASS EXIT:0 earlier legs+unmodded control green same run bound seeded chest coalx2->fedx4->x6 parsed slot empty bound1,100,-110 unbound holdsx4 two-chest holdsx4 exactly-one both chestsx0 hopping dropped coalx3->chestx3 parsed entity gone slot empty SELFTEST=item-interface FAIL EXIT:1 flipped slot-holds-x4. Harness root cause raw dump summon z $IIZ.5=-110.5 north cell item resting floor below collect box fixed centre -109.5 three prior attempts failed there two probes proved collect green independently. Gates check-slice exit0 e2e logs35/35 and53/53 exit0 skills PASS verify-package1/1 content reproducible422 files byte-identical rerun buildsx2 byte-identical delivered verified disk no Cargo.lock."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-13"
 game = "26.3"
