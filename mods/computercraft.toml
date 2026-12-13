@@ -29,6 +29,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f89b732c19e46faf220fd55d236f0e6e810a1c84684d671e1aafe882d1d11f9e"
+changelog = """ComputerCraft 0.2.45 pcall call-return alias (slice 46): probe first (pcallcallret-probe-0.2.45.md + Lua 5.4.9 oracle exit0): minted identity return, aliased-argument helper, return-of-call, plain-assignment receive, helper chain, multi-return picks, error-after-mutation, suspension replay (plus oracle-unchanged bounds wrong/swap picks equal-content distinct fresh-copy return). Blocked precisely unit-pinned unsorted table-field nested-call-arg direct-call-arg vararg-return pcall-return each blocked(pcall-table-writeback: call-return-alias: part). TDD red forwarded 463 passed 3 failed TEST_EXIT:101 (two new tests + flipped slice-45 pin) to green 466 passed first try. Mechanism slot-precise per-value return tracks (evaluate_list_tracked return_track_stack call_return_frames) registered at local/assignment doors builtin/coroutine/pcall doors clear frame no content match anywhere. Routing BUILD_LOCAL unset forwarded first red/green/ladder/buildsx2/check/fits forwarded green; scoped-local only after logged forwarded failures exact steps fmt after FMT_EXIT:1 applied inside port dir launcher after EXIT:127 e2e after missing-GAME EXIT:1 parent-shell launcher env + parent-exported SELFTEST. Proved in game candidate prints exactly 1 TAB 2 TAB 3 re-read log bytes real tabs. Phase BC multi-return pick helper chain true 1 2 3 partial mutation false x 9 1 2 blocked table-field asserted unsorted true 3 1 2 third computer nil. Default PASS EXIT:0 phases A-BC V-BB green earlier. SELFTEST=pcallcallret inverts unsorted FAIL EXIT:1 BC V-BB green same run. No screenshot offscreen only no visual claim. Gates check-slice exit0 e2e logs84/84 exit0 both rerun green after per-port target cleanup verify-package exit0. Notes anchored appends only."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "4166531aab12df6cb22e4ca9d725f5a010c7bc4ba51cb25b60fa8a9531f3c727"
+changelog = """ComputerCraft 0.2.44 pcall intermediate-local + helper-param writeback (slice 45): probe first 19 shapes vs stock Lua 5.4.9 oracle (script sha 56bdecab log 909f23f7 exit0 probe md 0d2daabd). Minted candidate alias chain assign-alias helper (1/2-level helper-local 2nd-parameter) alias-then-helper (1 2 9) partial errors nested alias suspension replay rebind timings at oracle readings (slice-44 rebind deviation FIXED) unrelated helper args (incl equal-content slot-precise pending registration). Blocked call-return alias (local y=id(x)) pinned unsorted. Implementation tracked-slot registry. TDD red forwarded 458 passed 5 failed TEST_EXIT:101 to green 463 passed TEST_EXIT:0 first try. Routing forwarded first BUILD_LOCAL unset red/green tests both ladders both package builds check/fits; scoped-local only after logged forwarded failures exact steps: fmt (forwarded FMT_EXIT:1 scoped fmt 0 first scoped attempt campaign root corrected into port), launcher (forwarded EXIT:127 remote cwd scoped-local clean after one cache-contention retry), e2e (forwarded EXIT:1 missing GAME scoped-local parent-shell launcher env first scoped 127 wrapper cwd rerun port dir). Ladder fmt0 clippy0 463 tests builds x2 cmp-identical CHECK/FITS exit0 verify-package fresh exit0 runtime byte-identical. Proved in game phase BB default PASS EXIT:0 candidate re-read byte-exact real tabs: pcall intermediate-local sort 1 TAB 2 TAB 3; helper-parameter sort write-back true TAB 1 TAB 2 TAB 3; intermediate-local partial mutation before error false TAB x TAB 9 TAB 1 TAB 2; parameter rebind left unadopted true TAB 3 TAB 1 TAB 2. SELFTEST=pcallalias BA green then FAIL EXIT:1 at BB both evidence copies. Phases V-BA green both runs. No screenshot leg no visual claim. Gates check-slice exit0 e2e logs82/82 exit0 skills PASS both gates rerun exit0 after per-port target cleanup. Notes anchored appends only."""
+
+[[versions]]
 version = "0.2.43"
 published = "2026-12-13"
 game = "26.3"
