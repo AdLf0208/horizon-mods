@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "0ab118c06c15be9d8df3a29577beb011acfd519f8180c7085f62cfacf2490a2b"
+changelog = """BigReactors 0.2.11 reactor glass blocks: gate first PASS both blocks gate-glass.log — Content.java:234-235,267-268 registers glass as ReactorPartType.Glass. Capacity counts glass like casing (MultiblockReactor.java:834-838 getPartsCount over all connected parts) 27 parts 216000/810000 unchanged. Exterior-only (isBlockGoodForInterior:1090-1105 admits only moderators inside); assembly base Casing-only (validateFuelAssembly:1440); wrong-variant refused by isPartCompatible:714-719. No absent pin symbol per part. TDD red TEST_EXIT:101 (18 errors no Part::Glass) to 82 tests pass (glass panel capacity/steady at predicted 126.796188 and 158.495235 FE/t, interior refusal, assembly-base refusal, glue variant mapping) clippy/fmt clean build x2 byte-identical check/fits forwarded exit0 (no scoped local needed) dialect37 verify-package 1/1. Routing forwarded first unit/clippy/fmt/build/check/fits; scoped-local e2e legs only after forwarded e2e attempt failed e2e step GAME not forwarded EXIT:1 logged forwarded-e2e-attempt.log. Proved in game default full PASS EXIT:0 J/K/L/M/N green one run (K insertion0 back 126.73 FE/t L iron302.64 M reinforced158.46). Phase N parsed exact: basic glass panel formed capacity216000 heats426.2/2084.x steady114.70-121.07 FE/t widened110-134 band (status-gap bias recorded attempts; unit pins126.796188); reinforced glass capacity810000 steady158.47 FE/t; wrong-variant glass not formed (shell has a hole in it); interior glass not formed (inside must be air fuel rods control rods or moderator blocks); both restores re-form. Counterfactuals each FAIL EXIT:1: SELFTEST=glass (119.99 vs flipped band), unmodded control, delivered 0.2.10 (Unknown block type bigreactors:basic_reactorglass). Final-package N leg reran green shipped bytes. Gates check-slice exit0 e2e logs38/38 and15/15 exit0 skills PASS gates.log."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-13"
 game = "26.3"
