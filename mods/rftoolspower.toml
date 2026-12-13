@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.19"
+published = "2026-12-13"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "385ee7ddbe80ce52da42237653186b0f98bfecdb629e633b0e14f445f76d3c52"
+changelog = """RFToolsPower 0.1.19 coal generator recipe two-package (slice19): gate generator-recipe-gate.log jar coalgenerator = cTc/cFc/cTc 6x #minecraft:coals 2x minecraft:redstone_torch centre rftoolsbase:machine_frame -> rftoolspower:coalgenerator x1 port JSON matches normalised. Parent package machine_frame present (6 entries); infused_enderpearl #c:ender_pearls #c:rods/blaze all 0 hits blocked(rftoolsbase:infused_enderpearl-absent) blocked(#c:ender_pearls-absent) blocked(#c:rods/blaze-absent) per part pinned runtime constants. Sole ownership ports/rftoolspower/** evidence report only; ports/rftoolsbase/** READ-ONLY scratch content copy [native] stripped copy-only slice-18 route shipped parent .hmod refused Unknown item. TDD red forwarded first 193 passed 3 failed red-generator-recipe.log todo stubs to green 196 passed sdk-test.log pure generator_recipe()/generator_recipe_crafts() runtime + support test tying spec to carried JSON. Ladder BUILD_LOCAL unset forwarded FIRST build x2 forwarded cmp-identical check/fits green (fits step does not forward attempted forwarded127 logged campaign-relative local slot used); canonical test/clippy/fmt scoped-local because remote sync excludes *.hmod (stale PACKAGE lines clippy forwarded also127 twice); e2e scoped-local after forwarded failure exact slice-17/18 step set CTL EXIT:1 logged one port-relative attempt path-doubled127 renamed out of leg pattern. Canonical logs rerun after legs evidence sync had restored stale176-test canonicals now name delivered bytes verify-package1/1 licence PASS tree+package. Proved in game two-mod native-11cd443 parent content second --dev-mod headless no visual claim: DO PASS result slot parses rftoolspower:coalgenerator parked x1 ingredients 6coal2torches1frame consumed exactly0; DP PASS phase M stone pattern result empty parsed differential; full PASS EXIT:0 A-DL+DM/DN+DO/DP one run DI-DL green same run relative counts preserved. SELFTEST=generator-recipe FAIL EXIT:1 naming observed coalgenerator control FAIL EXIT:1. Gates check-slice exit0 e2e logs20/20 and63/63 exit0 skills PASS."""
+
+[[versions]]
 version = "0.1.18"
 published = "2026-12-13"
 game = "26.3"
