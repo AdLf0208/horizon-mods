@@ -30,6 +30,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-13"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "e28993e2c76aec8c81b999a4ba4502cb534bf00e52769f80ce1075b3a29a9d01"
+changelog = """IndustrialForgoing 0.2.26 Furnace Mycelial Generator (slice 27): gate first logged at ce2852db — furnace first in IMycelialGeneratorType.TYPES, SLOT-only (inputs [SLOT], predicate getBurnTime(SMELTING) > 0, Pair.of(burnTime, 80), shrink 1 keeping crafting remainder, slot size 64) — no fuel-fluid declared-keys check no tank declared (stated not gap). Pin per part: Host::item_burn_time (items.rs:36), Host::item_crafting_remainder (block_states.rs:44), BE/energy/container/Part/tick/carry/commands all present. No blocked symbol. TDD red pure 462 passed 11 failed todo, glue/census/carried 461 passed 17 failed to green unit 478 passed clippy 0 warnings build x2 BUILD2-CMP-IDENTICAL check 0.2.26 + fits Made for 11cd443 (full hash; short-hash and nightly spellings refused forwarded first logs kept) verify-package 1/1 verify_content 581 files OK + selftests. Routing BUILD_LOCAL unset forwarded first per step; scoped-local fmt apply only (forwarded fmt --check failed applied scoped-local forwarded check clean FMT-CLEAN exactly slice-26 bar). Proved in game phase DY default PASS EXIT:0 DW+DX+all earlier legs green same run: Furnace Generator 80/100000 FE progress1599/1600 rate80 FE/t facing west input coal; items count1 Slot0 coal to coal2->1 buffer0->80 FE bar=burn-1 exact; 444: 5000 FE progress0/0 rate80 stone x3 saved non-fuel untouched; 448: 5000 FE input empty rate80 empty untouched. Recipe crafted phase K mycelial_furnace x1 all consumed. Fail-capable SELFTEST=furnace FAIL EXIT:1 at DY (80 expected81); SELFTEST=mycelial FAIL EXIT:1 at DX shared token fires DX first DY carries same inversion. fail() ordering preserved. One phase-C flake kept green rerun unchanged. Gates check-slice exit0 e2e logs18/18 and107/107 exit0 skills PASS. Deviations 109 (burn>0 predicate enforced at burn start vs upstream literal count>0 canStart) and 110 (no neighbour FE push) in notes."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-13"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "1c09a35d4e9ab74778389a5820e0a11e1305fc18ca96adf519b7c729a2364fa9"
+changelog = """IndustrialForgoing 0.2.25 Magma Mycelial Generator (slice 26, gap 9 first tier): gate first at ce2852db fields-not-comments logged — brief premise corrected by artefact: no mycelial_generator block (sixteen tiers mycelial_<type>; that name only shared model) and no mycelial Config fields (MachineGeneratorConfig empty). Numbers are Tile fields (capacity/extract 100000, tank 8000 mB FILL, bar 0/100, initial rate 10) and Magma type fields (lava at least 250 mB, drain 250, Pair.of(2x250,50) plain / 100 with redstone, fallback 80, slot size 64), plus Titanium counting-down generator tick. Declared-keys first: minecraft:lava declared vanilla (slice-10 evidence) PASS. Meat declared slice5; slimey milk not declared here (deviation 108). Pin surfaces per part at 11cd443 (BE type block_energy block_fluids block_container four-way Part tick item carry commands) all present no blocked symbol. TDD red first pure 2 passed 11 failed glue 0/7 census 1 failed all not yet implemented/missing declaration logs kept. Ladder BUILD_LOCAL unset forwarded first per step: unit 460 passed clippy 0 warnings fmt clean after one named scoped-local retry fmt step only (forwarded fmt --check failed new code applied scoped-local forwarded --check clean) package x2 BUILD2-CMP-IDENTICAL check Made for 11cd443 fits verify 1/1 launcher built. Proved in game phase DX PASS EXIT:0 DW fermentation and all earlier legs green same run: Magma Generator 50/100000 FE lava 750/8000 mB progress 499/500 rate 50 FE/t facing west input empty; fluids Amount750 lava; one operation lava 1000 to 750 mB buffer 0 to 50 FE progress 499/500; with redstone lava 750 to 500 buffer 0 to 100 FE dust consumed; empty input buffer/tank untouched fallback rate 80 FE/t (5000 FE lava0 progress0/0). Counterfactual SELFTEST FAIL EXIT:1 buffer raises 50 expected 51 verdict in tail audit fail() ordering preserved. Two harness-only defects fixed root logs kept: lava-bucket crafting remainder in craft_recipe.py pre-existing phase-C flake x2. Gates check-slice exit0 e2e logs14/14 and107/107 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-11-24"
 game = "26.3"
