@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-14"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "d2d0d8af3724f11ab08d710c0fbbaeb6ba0d9c88c9f6c53a56c983c5e18abc9b"
+changelog = """IntegratedDynamics 0.2.8 Coal Generator slice8 finish-only adoption: package84776B d2d0d8af 91 entries at adoption on-disk .hmod still0.2.7 bytes26dc0d53 76413B manifests0.2.8 rebuilt not trusted publishable yes no publishing registry untouched. Gate verdict adopted re-verified EXPRESSIBLE evidence/integrateddynamics-coalgenerator/gate.log upstream BlockEntityCoalGenerator stores0 FE pushes20 FE/tick 1 load tick per fuel1600 ticks/coal pin block_energy buffer answers amount per side through ENERGY census cable46656+generator1 unchanged encoding deviation FE accumulates declared32000 FE buffer20x1600 instead upstream push. Adopted gate log0.2.8 manifest bump runtime+glue+content implementation TDD red forwarded exit101 predecessor scoped-local fmt redone final bytes unit forwarded47 passed sdk-test-forwarded3.log env-C form failed125 forwarded first slice-6 precedent clippy forwarded exit0/0 warnings fmt forwarded --check clean buildx2 forwarded byte-identical cmp check forwarded exit0 0.2.8 sha above fits forwarded f1bb66f fits sdk-fits-forwarded3.log with HORIZON_SDK_BASE override forwarded+local both exit2 no SDK release logged launcher forwarded exit10 remote ALSA/udev launcher127-10 precedent scoped-local built native-11cd443-4314efd59d46 verify-package1/1 new e2e X/X2 legs none existed adoption notes slice-8 section/coverage/changelog hazard baseline updated 47-test canonical sdk-test.log8b4556a7 backup+baseline updated forwarding BUILD_LOCAL unset forwarded first every step scoped-local only logged launcher build e2e predecessor fmt hazard backup/restore/hash-check+both gates rerun after every forwarded pull pull reverted canonical sdk-test.log restored before baseline update no orphan lease slot status checked first+last. Proved in game scoped-local launcher env after forwarded e2e missing horizon-client EXIT:1 e2e-default.log PASS+EXIT:0 unfuelled amount:0 differential probe0 lamp dark fuel parsed fuel1 mid-burn energy900 burning45/1600 =20x45 one coal exact amount:32000 channel/probe15 lamp lit stable after ticks fuel refusals leave32000 X2 right-click coal fuel1 -> energy660 burning33/1600 legs A-G/Q/R/S/T/U/U2/V/V2/W/W2/H-P all green same run e2e-selftest.log FAIL+EXIT:1 SELFTEST=C X generated exact exact stored energy32000 expected32020 e2e-control.log FAIL+EXIT:1 no /integrateddynamics info reply no screenshots headless no visual claim. Gates fresh final restore check-slice exit0 e2e26/26+5/5 exit0 skills PASS verify-package exit0 string/list remain blocked(typed-value: value-types) untouched port target cleaned deliverable kept."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-14"
 game = "26.3"
