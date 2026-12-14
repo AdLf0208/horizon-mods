@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-14"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "bc54826f88df60c933d5b84d141c1f929e084c1f1c7b3ca6bfe7faf63bcda263"
+changelog = """Mekanism 0.2.36 Chemical Oxidizer energy slot slice36 finish-only adoption: adopted re-verified gate GREEN slice36-gate-verdict.log 100ticksx200 FE/t=20000 FE re-derived gas at finish only no per-tick lockstep payload route no blocked symbol TDD red forwarded EXIT:101 code oxidizing_can_work gated drain_energy_slot_at container.1 container+energy_slot_at branch 212 tests forwarded green clippy/fmt after hand-applied wraps/recipes forwarded green package buildsx3 identical check/fits forwarded exit0 launcher forwarded EXIT:127 cwd scoped-local exit0 native-11cd443-10dfd0f409ac oxidizer+dissolution+crystallizer+washer+factory+gas+smelter bounded legs PASS mirrored mekanism-e2e redone tablet leg only predecessor EXIT:126 0644 script invoked directly preserved e2e-slice36-energytablet-attempt1.log.stale forwarded-first EXIT:127 remote path slice36-e2e-energytablet-forwarded.log scoped-local via bash wrapper PASS EXIT:0 plus notes slice36 FINDINGS item9 narrowed to three fresh gates no code/package bytes changed. Proved in game oxidizer PASS EXIT:0 tablet parsed20000->0 SO2 100/10000 parsed empty tablet makes nothing SELFTEST=energy-slot-oxidizer FAIL EXIT:1 dissolution/crystal/washer/factory/gas/smelter/tablet all PASS EXIT:0 same bytes. Gates fresh check-slice exit0 e2e163/163+108/108 exit0 after rename-preserving reappeared no-EXIT e2e-attempt-idle-timeout.log sha f60a195c as .stale-noexit14 verify-package1/1 skills PASS package385859B bc54826f 0.2.36 re-measured not0.2.35 2512c3b2 slot status first no orphan lease/shell respawn."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-14"
 game = "26.3"
