@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "a39c7ec4422b23f5f9c7fae9b53809cb4597dea09af058109c20e950a4289554"
+changelog = """RFToolsBase 0.2.13 GUI filter tag toggle @7ec3f5b: standing rows re-measured all stand (no-neighbour-energy-read, no-open-book-handle, no-smartwrench-selector-block). Gate upstream GuiFilterModule231-245 sneak branch FilterModuleInventory74-76 addTag set FilterModuleData14; pin sneak via is_secondary_use_active and tags via Tags item_tags+name present/proven; port form tags join unified items as #tag count1 deviation recorded; leg item redstone in exactly one item tag minecraft:trim_materials. Measured correction: key-shift with screen open never set server flag (round1 FAIL kept e2e-round1.log); pin carries click type in mode (containers843 QUICK_MOVE1 menu1072) so tag branch = sneaking OR mode1 driven by click-slot shift. Exact parsed A-U PASS EXIT:0 M/Q/R/S/T unchanged same run: fresh sneak-empty inert exact; sneak-click redstone appends {count:1,id:#minecraft:trim_materials} mode unchanged title Mode: Whitelist (3 entries) line Filter entry added: #minecraft:trim_materials renders no stack; plain click appends redstone x4 differential exact title4; sneak-empty inert. Vision tag screenshot read-opened agreeing parsed. SELFTEST_S3=1 FAIL GUI sneak tag click added #minecraft:trim_materials + EXIT:1. Package89469B a39c7ec4 96 entries builds byte-identical verify1/1 52 tests gates check-slice0 e2e76 strict0 skills PASS changelog backslash0 compiles forwarded launcher override scoped-local logged queue-checked."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-15"
 game = "26.3"
