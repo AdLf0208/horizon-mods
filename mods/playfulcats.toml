@@ -1,0 +1,28 @@
+id = "playfulcats"
+kind = "native-mod"
+name = "PlayfulCats Port"
+summary = "Cats and kittens play together, groom one another, and play with dropped wool."
+description = """
+A native Horizon port of [PlayfulCats by javaminer_](https://www.curseforge.com/minecraft/mc-mods/playfulcats-mod). No All The Vibes install is required. Use stock Horizon 26.3, engine `8f83e5c85ae3b9a117f742e8d91170c5c9080a06`.
+
+Original concept, cat and kitten animations, and listing artwork: **javaminer_**. Independently written Horizon Rust implementation: **All The Vibes port contributors**. The Rust code is MIT. The original and derived animation assets remain All Rights Reserved, used with permission. See the [license notice](https://github.com/TustMeImLying/playfulcats-horizon/blob/main/THIRD-PARTY-NOTICES.md) and [the original author's permission](https://github.com/TustMeImLying/playfulcats-horizon/blob/main/docs/upstream-permission.png).
+
+[Watch javaminer_'s original showcase](https://www.youtube.com/watch?v=NzXnSob6oB4). The credited gallery image is from the original showcase, not the Horizon build.
+"""
+authors = ["javaminer_", "All The Vibes port contributors"]
+owners = ["TustMeImLying"]
+owner_ids = [3452615]
+license = "MIT AND LicenseRef-All-Rights-Reserved"
+source = "https://github.com/TustMeImLying/playfulcats-horizon"
+categories = ["mobs"]
+tags = ["cats", "animals", "animations"]
+icon = "icons/playfulcats.png"
+screenshots = ["screenshots/playfulcats/original-showcase.jpg"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-14"
+game = "26.3"
+file = "playfulcats-1.0.1.hmod"
+sha256 = "62dcff4dff0ba4dad05a913770171e48735081ecc8e83a5cfec12d5424e57e08"
+changelog = "First catalog release candidate. Cat and kitten play, grooming, and dropped-wool interactions."
