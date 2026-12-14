@@ -3,6 +3,9 @@ kind = "mod"
 name = "Totem Counter"
 summary = "Counts the totems each player has popped on their nametag, and the totems you carry."
 description = """
+https://github.com/Xileon-exe/Totem-Counter_horizon
+Original mod: https://github.com/uku3lig/totemcounter
+
 A client-side HUD for totems, ported from [TotemCounter](https://github.com/uku3lig/totemcounter) by uku (uku3lig) to Horizon as a WebAssembly mod.
 
 - A pop count is appended to each player's nametag. A pop is counted from the totem sound that player plays on your client, so nothing is needed on the server.
@@ -24,6 +27,14 @@ source = "https://github.com/Xileon-exe/Totem-Counter_horizon"
 icon = "icons/totemcounter.png"
 categories = ["utility"]
 tags = ["hud", "totem", "nametag", "pvp", "counter", "port"]
+
+[[versions]]
+version = "1.1.5"
+published = "2026-12-14"
+game = "26.3"
+file = "totem_counter.hmod"
+sha256 = "c7a78116536a9f16d019b364814af0f5dfa638a0b7cf18f643ab0d81b1c226c0"
+changelog = "Rebuilt for Horizon Nightly 2026-12-13 (`7ec3f5b`), the build installed and loaded in the game; the settings and the behaviour are unchanged since 1.1.4."
 
 [[versions]]
 version = "1.1.4"
