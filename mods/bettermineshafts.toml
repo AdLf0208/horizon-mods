@@ -34,13 +34,20 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "mineshafts"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-14"
+game = "26.3"
+file = "bettermineshafts.hmod"
+sha256 = "91b4a2f80edd7b4e7ff3dedf9c1231f5eac6c859e2d960ec9845f2428746b818"
+changelog = """BetterMineshafts 0.2.17 faithful variant geometry fallback (both blocked axes re-measured absent at 11cd443): gate biomeregates/gate.log biome axis blocked(no-biome-or-feature-placement) PieceContext structure_type.rs:286-323 SDK traits[115] 13 methods no biome read no configured-feature placement There is no Host here :8-15 LevelRef::level_biome_at/set/find_closest/generate_tree host/levels.rs:124/1722/39/1701 Host-only unreachable during generation GenerationContext::noise_biome :274 opaque BiomeId :231-236 hidden constructor no name/tag resolution boolean-only column_has_valid_biome:277 BiomeModifiersRegistrar biome-wide table build VanillaStages.features/register_density_function_type inapplicable no placement API invented. Suppression blocked(no-disable-vanilla-structure-hook) 819 hooks only structure_grow listen-only + block_grow_feature sapling cancel no start veto no horizon:disables consumer any pin crate docs/modpacks.md:765 structure-set data replacement unconditional=config-blind vanilla-id redefinition refused config key recorded-not-threaded. Fallback slice-19 notes gate expressible no new API faithful variant geometry 0.2.17 variant-1 adjusted-support wedges each generated leg column lava-scan condition variant-2 leg-randomizer station cells runtime::edge_leg_braces/inner_leg_braces replace slice19 normalized cross rows deviations retained recorded notes. TDD red exit101 variant-red.log green71 passed0 failed clippy/fmt clean one type_complexity first attempt fixed ladder BUILD_LOCAL unset forwarded first forwarded failures logged exact steps launcher-build exit127x2 e2e missing horizon-client EXIT:1 scoped local only those steps buildx2 cmp identical check/fits exit0 CHECK_EXIT:0 carry_proof PASS verify-package1/1. Proved in game default A-T PASS E2E EXIT:0 legH onlegs96 between0 wedge1031-53 1024 -> minecraft:oak_fence[east=true,north=true,south=true,...] legT iceCells166 1030-53 1024 -> minecraft:packed_ice SELFTEST=17 FAIL E2E EXIT:1 legT164vs100000 first attempt died legQ pre-existing torch flake kept variant-selftest17-attempt1.log CONTROL=1 FAIL E2E EXIT:1 no screenshot parsed block-state claim stated notes. Gates check-slice exit0 e2e44/44+54/54 exit0 skills PASS registry untouched."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-11"
 game = "26.3"
 file = "bettermineshafts.hmod"
 sha256 = "ef2d2a9a90c7ab04f90c0a917fe4e999348def247dcd87ecb6a7996c68355ade"
-changelog = """
-Slice 19 corrects corridor-leg braces to hang below the floor and removes the port's above-floor y=5 beam (not an upstream leg feature — above-floor furniture is the rolled big/small supports, unchanged). Upstream derivation (BigTunnel.generateLegs): EDGE selects variant 1 wedges trailing successful legs on the leg column at y -1..-5; variant 2 uses the leg randomizer at y-1 full-width + rectangle and y-2 singles. Recorded normalizations (invisible in ice, stated in notes): V1 on-column wedges generalized to V2-shaped cross rows for both variants, unconditional; V2 leg-randomizer replaced by the support block; unconditional set vs air-only replaceAirOrChains (materializes in solid ground below floor, invisible there). Implemented as runtime::below_floor_brace_cells (stations z=1,8,15,22; rows y=-1/-2; strictly between leg columns: edge 2..6 -> 40/corridor, inner 3..5 -> 24) written in pieces::corridor_legs, no new saved fields/API; the y=5 hanging beam writer/rule/test deleted. Proved in game on the exact bytes: legs A-S PASS — leg H parses legs edge at [1024,1030], below-floor band between=40, onlegs=0, stationRow 5/5 at y=-53, aboveRowAtFloorPlus5=0/5, ctl block reads minecraft:oak_fence in a brace cell; SELFTEST=16 and CONTROL=1 both FAIL/EXIT:1; config/torch/minecart/tunnel legs green same run. Ladder at Horizon 11cd443: 70 unit tests pass (red-first brace sweep), clippy/fmt clean, check + fits green, package built twice byte-identical. No unbuilt family remains in this port; biome decorations and vanilla suppression stay blocked at this pin.
+changelog = """Slice 19 corrects corridor-leg braces to hang below the floor and removes the port's above-floor y=5 beam (not an upstream leg feature — above-floor furniture is the rolled big/small supports, unchanged). Upstream derivation (BigTunnel.generateLegs): EDGE selects variant 1 wedges trailing successful legs on the leg column at y -1..-5; variant 2 uses the leg randomizer at y-1 full-width + rectangle and y-2 singles. Recorded normalizations (invisible in ice, stated in notes): V1 on-column wedges generalized to V2-shaped cross rows for both variants, unconditional; V2 leg-randomizer replaced by the support block; unconditional set vs air-only replaceAirOrChains (materializes in solid ground below floor, invisible there). Implemented as runtime::below_floor_brace_cells (stations z=1,8,15,22; rows y=-1/-2; strictly between leg columns: edge 2..6 -> 40/corridor, inner 3..5 -> 24) written in pieces::corridor_legs, no new saved fields/API; the y=5 hanging beam writer/rule/test deleted. Proved in game on the exact bytes: legs A-S PASS — leg H parses legs edge at [1024,1030], below-floor band between=40, onlegs=0, stationRow 5/5 at y=-53, aboveRowAtFloorPlus5=0/5, ctl block reads minecraft:oak_fence in a brace cell; SELFTEST=16 and CONTROL=1 both FAIL/EXIT:1; config/torch/minecart/tunnel legs green same run. Ladder at Horizon 11cd443: 70 unit tests pass (red-first brace sweep), clippy/fmt clean, check + fits green, package built twice byte-identical. No unbuilt family remains in this port; biome decorations and vanilla suppression stay blocked at this pin.
 """
 
 [[versions]]
@@ -49,8 +56,7 @@ published = "2026-11-20"
 game = "26.3"
 file = "bettermineshafts.hmod"
 sha256 = "7e27da816c58db978bdabbbbc088943831465cfff77fe1ca72d359843ce5aab7"
-changelog = """
-Slice 2: the stair piece family (SmallTunnelStairs) — its 5x9x5 box, the branch chain's per-segment kind roll, the stair rail shape on all four facings, and the vines/ore randomization. Two defects fixed on the way: the port's LCG used a signed shift (so nextInt went negative and the corridor chain stopped at two segments), and upstream's stairs always set an ascending-north rail whatever the piece's direction. The structure is now entered in game and the stair's rail read back at its own coordinate.
+changelog = """Slice 2: the stair piece family (SmallTunnelStairs) — its 5x9x5 box, the branch chain's per-segment kind roll, the stair rail shape on all four facings, and the vines/ore randomization. Two defects fixed on the way: the port's LCG used a signed shift (so nextInt went negative and the corridor chain stopped at two segments), and upstream's stairs always set an ascending-north rail whatever the piece's direction. The structure is now entered in game and the stair's rail read back at its own coordinate.
 """
 
 [[versions]]
@@ -59,6 +65,5 @@ published = "2026-11-18"
 game = "26.3"
 file = "bettermineshafts.hmod"
 sha256 = "bdefafb1e28582d0e369db0f3c5140b6dd45c964b2483df6fff3211da4115d12"
-changelog = """
-First publication in the SDK format.
+changelog = """First publication in the SDK format.
 """
