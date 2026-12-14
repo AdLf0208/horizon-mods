@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-14"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "28fbc8352fd3a0f2111a921f24dee1c772565d12d47e2b6e504f93c35864698a"
+changelog = """RFToolsBase 0.2.6 crafting_card GUI store landed: gate first logged craftingcard-gate jar recipe re-verified pC/rp paperx2 redstone crafting table resultx8 patchouli/lang semantics holds recipe stores ingredients+end result pin surfaces per part all present PlayerRef::open_station hook:station_closing LevelRef::recipe_for Host::menu_keys ItemPlace::PlayerSlot edit ItemPart::use_item/tooltip blocked rows stand no-neighbour-energy-read wrench-mode-component no-open-book-handle tablet. TDD red forwarded101 green33 passed clippy clean local slot runner does not forward clippy fmt forwarded clean after applying diff buildx2 forwarded byte-identical check forwarded exit0 fits forwarded failed no SDK release build starting11cd443 logged scoped-local11cd443 made for e2e forwarded failed GAME-not-carried missing horizon-client logged scoped-local launcher native-11cd443-eef4eec13961 verify-package1/1. Proved in game one run A-N PASS EXIT:0 craftx8 pattern -> rftoolsbase:crafting_card x8 paper/redstone/crafting_table consumed exact0 store machine_frame grid filled card GUI result parsed rftoolsbase:machine_frame x1 on close parsed component exact grid:[iron,lapis,iron,gold,empty,gold,iron,lapis,iron] recipe/result machine_frame result_count1 store line exact ingredients returned exact resources unconsumed storing controls fresh empty-card open+close stores nothing entry unchanged stone-filled grid result empty stores nothing keeps stored recipe reopen+empty close unchanged L smartwrench rotate north->east numbers exact stone control M filter craft/capture/title/component exact chest unchanged empty-hand control green same run A-K vision screenshot read-opened Crafting GUI ili/gg/ili grid machine-frame result cardx8 selected agrees parsed exactly SELFTEST=1 inverts N FAIL crafting_card pattern crafted x8 assertion alive EXIT:1 deviations vanilla station GUI instead upstream card container no JEI transfer/ghost stacks only valid-recipe grids store upstream also saves invalid no grid prefill reopen x8 stack shares one recipe. Gates check-slice exit0 e2e26/26 and7/7 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-13"
 game = "26.3"
