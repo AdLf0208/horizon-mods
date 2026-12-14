@@ -23,6 +23,14 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-14"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "d2672b3926e3181910c90563f27c5dd626aa86dadb90c616e31af0637e1d368c"
+changelog = """ToolBelt 0.2.5 tooltip belt lines landed: gate first logged toolbelt-tooltiprow/gate-grep.txt slot status first 5/5 other ports no orphan adopted ItemPart::tooltip PRESENT11cd443 method:ItemPart::tooltip fn tooltip(&self,&dyn ClientHost,&mut TooltipEvent) client hook:tooltip TooltipEvent{stack,lines:&mut Vec<(Text,u32)>} component read reuses belt_size() toolbelt:belt_size clamp2..=9 lang text.toolbelt.tooltip Upgrades: %s (%s slots) carried en_us upstream args (size-2,size) gigaherz/ToolBelt jar commit behaviour only 0.2.5 verified unused main (0.2.1/0.2.2 owners AdLf0208). TDD red 6 compile errors TEST_EXIT:101 unit-red.log forwarded green24 passed (18 runtime+6 glue) clippy CLIPPY_EXIT:0 fmt clean post-fmt rerun24 buildx2 byte-identical52440B uses379 check forwarded CHECK_EXIT:0 verify-package1/1 routing BUILD_LOCAL unset forwarded FIRST fits forwarded FITS_EXIT:2 no SDK release remote scoped-local fits only signature-mismatch precedent radialtooltip launcher forwarded exit10 remote lacks ALSA/udev scoped-local native-11cd443-d7e4f77762ae e2e forwarded E2E_EXIT:1 no exported game remote e2e-forwarded-attempt.txt scoped-local offscreen radialtooltip precedent. Proved in game offscreen same run default PASS EXIT:0 all prior recut legs green radial swap R-key both directions plain-stack differential tooltip leg parsed info exact toolbelt:belt size=9 slots=1/9 contents=[0:minecraft:iron_pickaxe(1)] before hovering read-opened screenshots belt frame verbatim Tool Belt / Upgrades: 7 (9 slots) matching parsed size-9 component plain iron pickaxe frame only Iron Pickaxe + vanilla attribute lines no belt line plain diamond Diamond only cropped pixel counts belt60940>diamond42196 SELFTEST inverts tooltip leg belt64544 vs diamond45418 FAIL: SELFTEST: EXIT:1 no vision/parsed disagreement harness fixes notes screen/ui parse retries cropped pixel region Resistance effect End dragon killed survival fixture one intermediate run. Gates check-slice exit0 e2e13/13+2/2+9/9 exit0 skills PASS package52440B d2672b39 35 entries registry untouched."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-14"
 game = "26.3"
