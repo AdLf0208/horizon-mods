@@ -1,0 +1,43 @@
+id = "inventory_dynamics"
+kind = "native-mod"
+name = "Inventory Dynamics"
+summary = "Held items swing on the cursor and shed particles of their kind in inventory screens."
+description = """
+## Inventory Dynamics
+
+![Held items swinging and shedding particles](https://raw.githubusercontent.com/sivorytks/inventory-dynamics-horizon/main/docs/media/inventory-dynamics.gif)
+
+Lively inventory screens for Horizon. This is an original mod inspired by LopyMine's Inventory Interactions and Inventory Particles, written from watching how they behave. It contains none of their code or assets and is not affiliated with their author.
+
+Written by AI coding agents (Claude Code and Antigravity), with human direction and testing.
+
+### Features
+
+- The stack on the cursor hangs and swings as you move it.
+- Items shed particles of their kind while held and where stacks land or leave slots, using the game's own textures.
+- Shift-clicked stacks fly to their new slot.
+- Settings screen (Ctrl+O) with physics, spawning and an item blacklist or whitelist, in English and Russian.
+
+### Compatibility
+
+Client only. Native source package for Horizon Nightly 2026-12-06 (`11cd443`), Minecraft 26.3, Windows x64.
+
+Thanks to Nexus for the suggestion.
+"""
+authors = ["sivorytks"]
+owners = ["sivorytks"]
+owner_ids = [212354936]
+license = "MIT"
+source = "https://github.com/sivorytks/inventory-dynamics-horizon"
+icon = "icons/inventory_dynamics.png"
+categories = ["utility"]
+tags = ["inventory", "particles", "animation", "gui", "client-side", "rust"]
+screenshots = ["screenshots/inventory_dynamics/1.png"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-14"
+game = "26.3"
+file = "inventory_dynamics.hmod"
+sha256 = "1a682067d3fe712d32fb32b635f907190eba39311d7ee1939f23e9cb507169cd"
+changelog = "First release: swinging held stack, item particles, shift-click flights and an in-game settings screen."
