@@ -24,6 +24,23 @@ icon = "icons/refined_storage_horizon.png"
 categories = ["storage", "technology", "utility"]
 
 [[versions]]
+version = "2.1.7"
+published = "2026-12-14"
+game = "26.3"
+file = "refined_storage_horizon-2.1.7.hmod"
+sha256 = "f33a4605f41ea423ce5a89c513324e56714af92d710f1d95251a119863f2ccdd"
+changelog = """
+hift-click into grids fixed: shift-clicking a stack in your inventory with a Grid, Crafting Grid, Pattern Grid, Portable Grid or Wireless Grid open stores the whole stack in the network again. Whatever doesn't fit stays in the slot. (Broken since 2.1.4, when the grids' input slot was hidden.)
+
+Fluid Grid: shift-clicking a water or lava bucket stores 1000 mB and gives back the empty bucket, only if the whole bucket fits.
+
+Inactive grids (no power, wireless out of range) and players without the Insert permission don't move anything, like in RS 2.
+Which file?
+
+refined_storage_horizon-2.1.7.hmod → Horizon Nightly 2026-12-13 (7ec3f5b). SHA-256: f33a4605f41ea423ce5a89c513324e56714af92d710f1d95251a119863f2ccdd
+Found a bug or something that differs from Java Refined Storage? Open an issue."""
+
+[[versions]]
 version = "2.1.1"
 published = "2026-12-13"
 game = "26.3"
