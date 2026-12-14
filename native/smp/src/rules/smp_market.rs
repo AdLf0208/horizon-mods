@@ -243,7 +243,7 @@ pub fn validate(config: &mut Config) -> Vec<String> {
     // Chains of recipes at the base prices. Items made of one another share
     // one factor (`families`), so their prices keep these ratios as they
     // move: no chain can open later.
-    let loops = super::smp_recipes::loops(&config.items, &super::smp_recipes::chains());
+    let loops = super::smp_recipes::loops(&config.items, &super::smp_recipes::recipes());
     for l in loops {
         closed.push(format!(
             "{}: crafted from the market's items for {:.2}, sells for {}; the market won't buy it",
@@ -370,8 +370,15 @@ pub struct Market {
     family: BTreeMap<String, Vec<String>>,
 }
 
-/// The market's items made of one another (by `smp_recipes::chains`), in
-/// groups of two or more: they share one moving factor.
+/// The market's items made of one another, in groups of two or more: they
+/// share one moving factor. Linked by every vanilla conversion out of a
+/// single kind of ingredient (`smp_recipes::recipes`): compression pairs,
+/// smelting, stonecutting and single-material crafts (a minecart out of
+/// iron ingots, a copper door out of copper). Recipes out of several kinds
+/// (a diamond pickaxe) do not link: the market's own `validate` still
+/// closes any sell side they would make profitable at base prices, and
+/// linking through them would merge most of the price list into one
+/// factor through sticks and planks.
 pub fn families(items: &BTreeMap<String, Price>) -> Vec<Vec<String>> {
     let mut group: BTreeMap<String, usize> = items
         .keys()
@@ -380,7 +387,10 @@ pub fn families(items: &BTreeMap<String, Price>) -> Vec<Vec<String>> {
         .map(|(i, k)| (k, i))
         .collect();
     let root = |g: &BTreeMap<String, usize>, id: &str| g.get(id).copied();
-    for r in super::smp_recipes::chains() {
+    for r in super::smp_recipes::recipes() {
+        if r.inputs.len() != 1 {
+            continue;
+        }
         for (choices, _) in &r.inputs {
             for c in choices {
                 if let (Some(a), Some(b)) = (root(&group, &r.result), root(&group, c))

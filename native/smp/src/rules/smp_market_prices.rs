@@ -397,9 +397,17 @@ impl Book {
 
     pub fn link(&mut self, families: &[Vec<String>]) {
         for f in families {
+            // The family's lowest factor: joining a family never raises
+            // a price, so nobody can buy a dumped member cheap before a
+            // deploy and sell it dear after it. A member with no history
+            // counts at 1, the factor it prices at now.
             let Some((factor, open)) = f
                 .iter()
-                .find_map(|id| self.items.get(id).map(|t| (t.factor, t.open)))
+                .map(|id| match self.items.get(id) {
+                    Some(t) if t.factor > 0.0 => (t.factor, t.open),
+                    _ => (1.0, 0.0),
+                })
+                .min_by(|a, b| a.0.total_cmp(&b.0))
             else {
                 continue;
             };
@@ -777,6 +785,24 @@ mod tests {
         b.tick(&c, &mids(), T0 + 600 * MINUTE_MS + 6 * HOUR_MS);
         let f = b.factor("minecraft:diamond");
         assert!((f.ln() - top.ln() / 2.0).abs() < 1e-6, "{f}");
+    }
+
+    #[test]
+    fn linking_a_family_never_raises_a_price() {
+        // The family takes its lowest member's factor: re-linking at a
+        // deploy must not let anyone buy a dumped member at a third of
+        // base and sell it at base the moment the new families apply.
+        let mut b = book();
+        b.track(D).factor = 0.33;
+        b.track("minecraft:wheat").factor = 1.0;
+        b.link(&[vec![D.to_string(), "minecraft:wheat".to_string()]]);
+        assert_eq!(b.factor(D), 0.33);
+        assert_eq!(b.factor("minecraft:wheat"), 0.33);
+        // A member with no history joins at the family's low, not at 1.
+        let mut b = book();
+        b.track(D).factor = 0.5;
+        b.link(&[vec![D.to_string(), "minecraft:stone".to_string()]]);
+        assert_eq!(b.factor("minecraft:stone"), 0.5);
     }
 
     #[test]

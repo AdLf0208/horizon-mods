@@ -508,6 +508,8 @@ pub mod smp_places;
 pub mod smp_presence;
 #[path = "rules/smp_recipes.rs"]
 pub mod smp_recipes;
+#[path = "rules/smp_recipes_data.rs"]
+pub mod smp_recipes_data;
 #[path = "rules/smp_report.rs"]
 pub mod smp_report;
 #[path = "rules/smp_shop.rs"]
