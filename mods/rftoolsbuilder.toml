@@ -43,6 +43,14 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-14"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "0f134f7a1709ec02f86defecd65a42f05f4795f32fd4e36a0d7a209088a4c672"
+changelog = """RFToolsBuilder 0.2.23 projector grayscale toggle: gate PASS jar-cited grayscale/gate-grayscale.log ProjectorTileEntity.grayscale defaults false saved key grayscale GRAYON/GRAYOFF opcodes set idempotently+refresh ShapeRenderer.renderPlaneImmediate greys lum=0.21R+0.72G+0.07B f32 plane path only pin surface PASS palette-0 planes slice-19 cube tint map-colour stays blocked(MapColor id-to-RGB table) untouched next-pin only card screen/spawn protection not re-dispatched. Landed pure projector_grey_colour/projector_tint/projector_plane_tint COL_DEFAULT->0.356 tint0x5A5A5A saved toggle jar key default off /rftoolsbuilder projector grayon|grayoff grey tint submit scan/ghost block-model cells unchanged jar-consistent. TDD red forwarded15 compile errors TEST_EXIT:101 green137 passed was132 clippy0 fmt0 recipe guard PASS buildx2 byte-identical183990B check/fits/verify-package exit0 forwarding BUILD_LOCAL unset forwarded FIRST test/clippy/fmt/check/build/file-check/fits all green forwarded remote now has subcommand scoped-local only bundle-game.sh forwarded attempt logged failing no control game remotely one rustfmt apply e2e legs run --step e2e slot status first no orphan lease two harness defects fixed without weakening assertions setblock-readback race under load player-anchor tp recorded notes. Proved in game package leg PASS EXIT:0 Projector grayscale on status still projecting27 cells offset4 scale146 angle0 pixels purple63848->1890 grey74379 bbox grayoff restores vision e2e-projector-grey.png read-opened grey volume same-run off-frame purple COL_DEFAULT vision agrees parsed27 no discrepancy SELFTEST=grayscale FAIL purple planes did not survive grayon1890of63848 EXIT:1 control EXIT:1 chunkload PASS EXIT:0 scan27/ghost45/chargegate/quarry/void/replace green same run gates check-slice exit0 e2e6/6-form1+39/39 exit0 skills PASS."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-13"
 game = "26.3"
