@@ -1,6 +1,6 @@
 id = "framedblocks"
 kind = "native-mod"
-name = "framedblocks"
+name = "FramedBlocks"
 summary = "A Horizon port of framedblocks."
 description = """
 A port of [Framed Blocks](https://github.com/XFactHD/FramedBlocks) (LGPL-3.0-only, by XFactHD) for Horizon. This first slice is the **full-cube frame** and its camouflage.
@@ -30,17 +30,43 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "2e747067f7cdd0b75cfe505ea32424c2e49e884e3670b7e4464317aaf96f3df6"
+changelog = """FramedBlocks 0.2.23 framed half pillar slice35 redispatch after slab corner shipped: gate re-verification already-green audit spot-checked evidence/framedblocks/halfpillar/gate.log confirmed upstream d048526f FBContent.java:279 FRAMED_HALF_PILLAR FramedHalfPillarBlock.java:37-40 FACING only six-direction HalfPillarShapes.java:17-22 boxes placement opposite-face PlacementStateBuilder.java:169-173 wrench cycles FACING both modes carrier None no notify override IFramedBlock.java:568-570 default FALSE jar shapeless1 slab corner->1 half pillar and back only absent part was slab-corner ingredient now shipped0.2.22 present FRAMES recipe/block/assets tree+package 0.2.23 verified unused before bump BUILD_LOCAL unset forwarded FIRST every step slot status first0/5 running0 waiting no lease/waiter/process no orphan adopted provider-outage e2e waiter gone. TDD red forwarded22 not-found errors UNIT_EXIT:101 red.log green135 passed unit.log fmt-first-round diffs new imports only applied clippy clean lint.log lint2.log buildx2 forwarded byte-identical check forwarded exit0 fits forwarded FAILED logged exact step FITS_EXIT:2 GitHub releases API403 remote runner check-fits.log scoped BUILD_LOCAL=1 fits only step11cd443 made for check-fits-scoped.log post-slice precedent not slab-corner forwarded-pass there verify-package1/1 verify.log. Proved in game main phases1-35 one run PASS EXIT:0 e2e-main.log shapeless craft both directions ingredient consumed parsed exact state facing=south gold3->2 readout exact wrench south->west->south->west readout unchanged carrier None placements east->west up->down consumed parsed east profile half3061/2988 wide8923 vs corner control2518/0 wide8065 break drops half pillar+gold Vision read-opened both screenshots squat centred gold east face vs tall quarter column agrees parsed counts independent recount exact screens/pixel-counts.log no discrepancy SELFTEST_HALFPILLAR=1 FAIL EXIT:1 e2e-selftest.log incidents harness only no production byte changed after first build first main attempt refused launcher .build.lock held another port live native-build blocked lock file until released reran wide-total assertion direction inverted measured values8923>8065 vision agreeing corrected explanation harness/notes. Gates check-slice exit0 e2e82/82+46/46 exit0 skills PASS package156702B 2e747067 delivered port root port target cleaned landed report replaced audit report slice-framedblocks-halfpillar.md audit gate section kept cited halfpillar/gate.log+notes audit section notes0.2.23 section coverage rows."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "39def07c116f698cecd00459ee572ef6c8b859ba564d83a5dc97500caaf4468a"
+changelog = """FramedBlocks 0.2.22 framed slab corner slice34: gate slabcorner/gate.log registration FBContent.java:184 class FramedSlabCornerBlock.java:24 state FACING_HOR+TOP :31-34 FramedProperties.java:11,16 defaults north/false :27 item source facing=SOUTH :74-76 SlabCornerShapes.java:19-27 quarter boxes (0,0,0,8,8,8)/(0,8,0,8,16,8) source NORTH same rotation helper corner pillar CommonShapes.java:36-39 camo cut TemplateSpecs.java:36 placement PlacementStateBuilder.java:201-221,262-287 quadrant+top rule SDK OnBlockPlacedByEvent carries face+click ported pure slab_corner_placement+glue wrench :51-56,69-71 PRIMARY Y-turn carrier DEFAULT SECONDARY cycles TOP carrier FALSE game only PRIMARY reachable standing global wrench-mode deviation SECONDARY rule gated+unit-tested slab_corner_wrench_secondary jar recipe shaped FF/FF4x framed_slab->8 framed_slab_corner.json FramedRecipeProvider.java:214-219 mesh jar blockstate {""->framed_cube} zero builtin/entity parents only new mesh plain-elements SE-bottom box corner-pillar pattern slot status first 5/5 running23 waiting no lease/waiter nothing adopted BUILD_LOCAL unset throughout every step forwarded first passed forwarded no scoped step used fits forwarded passed11cd443 made for post-slice FITS_EXIT:2 precedent did not recur. TDD red forwarded19 not-found errors UNIT_EXIT:101 green131 passed126+5 clippy/fmt clean forwarded buildx2 forwarded byte-identical152534B sha39def07c delivered port root check+fits forwarded exit0 verify-package1/1. Proved in game phases1-34 one run PASS EXIT:0 craft framed_slab_corner8 4slabs consumed parsed exact state [facing=south,top=true] gold3->2 parsed readout exact wrench south->west->south sneak->west parsed readout gold throughout quadrant placements parsed exact up-SE->south,false east north-upper->north,true east profile corner up-south4971/up-north0/wide8065 vs slab top control5047/4948/21877 break drops corner1+gold1 Vision read-opened gold only south upper quarter slabcorner-corner.png full-depth gold slabcorner-slabctrl.png agrees parsed counts independent recount exact no discrepancy SELFTEST_SLABCORNER=1 FAIL EXIT:1 identical counts post33/blueprint32/pillar phases green same run. Gates check-slice exit0 e2e79/79+46/46 exit0 skills PASS deviations SECONDARY toggle deferred structural rotate/mirror waterlogging blocked(SpecialModelPart cut to frame shape) preview unblocked half pillar ingredient now shipped."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "9a3c25186da95016b8ffb27b2f670a7b0d9872faff1aa0511b7420915039c2af"
+changelog = """FramedBlocks 0.2.21 framed post slice33: gate GREEN post/gate.log same-class VERIFIED common/FBContent.java:282 BLOCK_FRAMED_POST registerBlock(FramedPillarBlock::new,BlockType.FRAMED_POST) identical constructor FRAMED_PILLAR :278 upstream26.1 d048526f AXIS property FramedPillarBlock.java:37-40 ONLY AXIS placement clicked face :43-49 wrench state.cycle(AXIS) both spins :52-55 no BE notification camo never carrier-rotates reused pillar_axis_for_face + pillar wrench arm verbatim Box BlockType.java:181 PillarShapes.POST PillarShapes.java:16,21-32 thickness4 min6/max10 X[0,6,6,16,10,10] Y[6,0,6,10,16,10] Z[6,6,0,10,10,16] 256texels3 vs pillar1024 Camo cut TemplateSpecs.java:380-384 Recipe jar-verbatim SHAPELESS artefact supersedes dispatch shaped wording framed_post.json shapeless1x framedblocks:framed_fence ->1x post reverse framed_fence_from_post carried/proved fence already ships Mesh plain elements no parent element[6,0,6]-[10,16,10] texture framedblocks:block/framed_block already carried blockstate {""->framed_cube} jar verbatim item model parented own block model zero builtin/entity all parents already carried no blocked symbol slot status first 5/5 running21 waiting no orphan lease adopted/duplicated. TDD red forwarded BUILD_LOCAL unset 4 post tests10 FRAMED_POST not-found UNIT_EXIT:101 red.log green126 passed122+4 fmt/clippy -D warnings exit0 after first-round fmt diffs lint2.log buildx2 forwarded byte-identical147684B package/package2.log root copy=build output check forwarded CHECK_EXIT:0 0.2.21 root bytes fits forwarded FAILED logged exact step no SDK release build starting11cd443 FITS_EXIT:2 scoped BUILD_LOCAL=1 only fits 11cd443 made for FITS_EXIT:0 check-fits-scoped.log verify-package1/1. Proved in game phases1-33 one run e2e-main.log PASS EXIT:0 phase33 both shapeless directions craft1-for-1 ingredients consumed parsed framed_post[axis=y] exact readout =none gold click3->2 consumed readout =minecraft:gold_block(item minecraft:gold_block) wrench y->z->x->y camo readout unchanged placement east->axis=x parsed east profile post334/334 wide2384 vs pillar control1126/1104 wide6372 break drops framed_post1+gold1 parsed Vision both kept shots read post/screens/post-post.png post-pillarctrl.png narrow centred gold column vs roughly twice-wide pillar gold readout chat recount screens/pixel-counts.log reproduces334/334/2384+1126/1104/6372 exactly agrees no discrepancy SELFTEST_POST=1 FAIL EXIT:1 counts identical blueprint-consume phase32+pillar1-31 green same run gates check-slice exit0 e2e76/76+46/46 exit0 skills PASS."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "7f7c289c2444e408b992f5008a18915d19b35822a426c758b01c7bac29ba7b98"
+changelog = """FramedBlocks 0.2.20 Blueprint Apply consume review fix (PR #1946 item5): gate GREEN no entry-drop fallback needed from slice gate blueprintconsume/gate.log upstream FramedBlueprintItem.java:137-184 refusal missing materials creative instabuild exempt :145 :195-236 consume-after-success survival-only camo material :252/:275-300 empty-drop skip :279-281 bug site src/lib.rs:967-977 no consume/count decrement false comment re-grepped src/runtime.rs:1355-1358 brief :1102-1103 was 0.2.16 pin surfaces all present inventory_slots/set_inventory_slot take_count_from_inventory lib.rs:1546 is_creative applicator write+clear rollback. Fix pure blueprint_consume rule 3 tests + glue survival stamp counts camo item main inventory refuses untouched none held else stamps then takes exactly1 rollback-clear take failure creative/no-item free false comment corrected bump verified unused 0.2.20 exact-SDK receipt check-fits-scoped.log framedblocks0.2.20 native-mod native-1/11cd4438/e59da909 for26.3 CHECK_EXIT:0 FITS11cd443 made for FITS_EXIT:0. TDD red first blueprint duplication reproduced unit122 passed fmt/clippy clean buildx2 identical forwarded check CHECK_EXIT:0 forwarded-first BUILD_LOCAL unset fits scoped only after logged forwarded FITS_EXIT:2 exact-step failure verify-package1/1. Proved in game main EXIT:0 phases1-32 phase21 stamp3->2 phase32 survival -1 parsed4->3 refusal parsed emerald0 held readout =none frame unchanged creative consumes0 parsed screenshot read solid gold cube hotbar3 vision agrees65007px SELFTEST_BLUEPRINT_CONSUME=1 FAIL EXIT:1 pillar+doublepanel+framedpanel+extended+slopepanel+slope+applicator+camoauthz legs green same run gates check-slice exit0 e2e73/73 and46/46 exit0 skills PASS retained 0.2.10 unguarded camo-write item also addressed by surgery dropping pre-fix versions orchestrator step.
+"""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "framedblocks.hmod"
 sha256 = "c1fa1450fd3a25b8335a55bd0bec5c3c58544caa85140e7b4772fe89cdc2a225"
-changelog = "First release"
-
-[[versions]]
-version = "0.2.2"
-published = "2026-11-21"
-game = "26.3"
-file = "framedblocks.hmod"
-sha256 = "aea0763a00cc2239a3e014ef1554b8af85f3e9133c361008336b680666887983"
-changelog = """Slice 2, the camo is a block state. The block entity now stores the full state — block id plus properties — where slice 1 stored only an id and drew that block's default; `/framedblocks camo <x> <y> <z> [state]` sets and reads it and refuses anything that is not a block state. The render differential is the proof: with `minecraft:grass_block[snowy=false]` the screenshot holds 153 snow pixels and with `[snowy=true]` 20,870, so the state is what is drawn, not just what is saved. Breaking a frame drops both the frame and its camo block. This version also closes a parity hole the port had since slice 1: both carried recipes now craft in game, the frame giving four with the grid consumed and the hammer one. A local `Held::Block` variant is renamed `Held::BlockItem` because the fit scanner read it as the SDK's non-exhaustive `Block` and reported a false failure — the rules and tests are untouched. Three command-parser facts are recorded: a literal may not follow arguments at this pin, `word` cannot carry a state (`Expected whitespace to end one argument`), and a greedy optional `text` last node works."""
+changelog = """First release
+"""
