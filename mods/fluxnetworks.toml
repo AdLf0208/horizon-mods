@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-14"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "9fac56146871e06e68b25e327e9df92c992aa68d82f1388816601c030f86d773"
+changelog = """FluxNetworks 0.2.13 enableChunkLoading gate landed: gate first evidence chunkloading/gate.md enableChunkLoading default true FluxConfig.java:214-217 static copied Server.load():270 devices all TileFluxDevice except storages !isStorage() TileFluxDevice.java:358-359 upstream load timing per-device GUI forced_loading flag via NeoForge ticket fluxnetworks:device FluxChunkLoading.java:11 validation removes all tickets when off :13-38 setRemoved() releases synchronously :112-125 pin per part register_ticket_controller + ChunkRef::set_mod_forced + validate_tickets all present chunk_load/chunk_unload listen notices only slot status first no flux job/orphan. Implementation ticket controller device validates=true level-pass reconcile queued members joined plug/point/controller hold storages never validate_tickets upstream shape [general] enableChunkLoading registered config mid-run reload deviation joining substitutes per-device GUI toggle no GUI port release lands one pass after cause. TDD red forwarded14 errors TEST_EXIT:101 red-test.log final92 passed was88 TEST_CLIPPY_EXIT:0 forwarded formatted bytes clippy --locked failed remote-lockfile CLIPPY_LOCKED_EXIT:101 rerun unlocked clean slice-11 precedent fmt forwarded --check FMT_EXIT:1 fmt-check-forwarded.log direct-local cargo fmt fmt-direct.log only after failure slices5-11 forwarded recheck FMT_EXIT:0 carry only7 known loot DIFFs CARRY_EXIT:0 check exit0 fits pin11cd443 made for exit0 forwarded HORIZON_SDK_BASE fits floating nightly exits2 no SDK fits-nightly.log verify-package1/1 package local lease slice-4 no-pullback built twice byte-identical BUILD2_EXIT:0 CMP_OK184907B launcher local native-11cd443-231717432c83 fluxnetworks0.2.13 routing BUILD_LOCAL unset forwarded first test/clippy/fmt-check/check/fits package/launcher/e2e local. Proved in game main PASS EXIT:0 control FAIL EXIT:1 redstone not consumed 8 left SELFTEST FAIL EXIT:1 slice-2 flip first CH1/CH2/CH3 inverted-loaded flips behind verbatim joined plug from far Flux Plug402,100,0 0/800000 FE comparator0 network88 limit800000 FE/t priority0 far transfer source-8880000 FE74 ticks receiver+8880000 FE74 ticks off-rig plug far No Flux Networks device there after mid-run false reload both plug+source read exactly No Flux Networks device there restoring true plug loaded exact EC+FR/IB+BL+WP/WS/WC/CB/BK green same run harness attempt1 saturated rig setup travel source0/receiver16000000 exact held nothing measure point joins arena attempt2 WP1 chat-window flake attempt3 PASS. Gates check-slice exit0 e2e44/44+36/36 exit0 skills PASS slice-11 declared-buffer blocked rows stand unchanged not retried."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-13"
 game = "26.3"
