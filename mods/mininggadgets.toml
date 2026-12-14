@@ -32,9 +32,17 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "f6e6239449f891092c33d7752efcae597afce3710073d86913e397fee606e8ab"
+changelog = """MiningGadgets 0.2.2 recut 0b14f8a->7ec3f5b full re-proof @7ec3f5b MIT native-mod: repin audit gate.log before edits all347 frozen uses present-identical capability3 handle103 hook23 macro2 method27 part5 trait19 type165 0 hash-diff 0 missing at 0b14f8a/11cd443/7ec3f5b census hooks749-819-854 traits215-231-244 handles1765-1930-2031 functions63-68-70 types1647-1834-1934 behaviours2-3-3 package_format6/content0.2 unchanged; enumerated breaking subset touched none (0 uses hits 0 src grep entity_inside/living_breathe/server_list_ping/scaffolding_collision/attachment_direction/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp/Datapack); registry main owners AdLf0208 kind native-mod MIT only0.2.1 sha5d541f77 frozen =0.2.2 unused; before0.2.1 135765B 5d541f77 163 entries after0.2.2 135767B f6e62394 163 entries uses made_for7ec3f5b 347 no Cargo.lock rebuilt x2 forwarded byte-identical cmp clean; flips horizon-mod+Cargo version0.2.2 [native]horizon7ec3f5b harness PIN_BIN horizon-7ec3f5b .horizon/sdk restaged sdk/7ec3f5b src untouched runtime ffdd0f07 gadget c06d3bb4 lib e62e2642 no glue deviation no behaviour change; ladder unit35 forwarded clippy0 fmt0 buildx2 identical check native-1/7ec3f5b/e59da909 fits full-hash made-for verify first forwarded EXIT:2 relative-path form logged corrected forwarded1/1 local1/1; launcher forwarded EXIT:7 twice fresh Nightly-not-7ec3f5b gap scoped-local pinbuilt override native-7ec3f5b-2156d01acd2f EXIT:0; in-game default PASS EXIT:0 e2e-pass.log copied evidence/mininggadgets-e2e/e2e-recut-7ec3f5b.log exact Mining Gadget10000/1000000FE per-block200 range1of1 upgrades empty A202,101,0->air cobblestone1 buffer9800 B chest still buffer9800 C bedrock9800 D3x3 cobble9 buffer8200 E stone300F dirt0F G obsidian->air9800 cooldown-legal27tick second click203,101,-3 stone untouched after cooldown9600 H command_block10000 ->air9800 survival control items none[]; SELFTEST FAIL buffer9800 expected9700 EXIT:1; gates check-slice0 e2e7+5 strict0 skills PASS no visual headless; brief Step0 retired-pin conflict disclosed superseded Context+AGENTS 7ec3f5b used throughout."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "mininggadgets.hmod"
 sha256 = "5d541f77e7bcfbb2e895b70a96cf17232f67a4da8d1c78bf8629badbc62a907d"
-changelog = "First release"
+changelog = """First release"""
