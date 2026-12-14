@@ -33,9 +33,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-14"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "b042ffc970ab5442822ea013fad3cdda10fbb6c5b971311851c2ed249ed607ec"
+changelog = """Solcarrot 0.2.2 recut 0b14f8acfd97fa2c750e42795249dcc981178ca4 -> 7ec3f5b46c2cd06bff377e8080bffef3e7edff19: slot status no orphan lease queue5/5 17 waiting compiles forwarded bare PATH. Audit logged first evidence/solcarrot-recut7ec3f5b/audit.log frozen33424B 96c60590 manifest sha before1cd177e1 after82fea202 per-surface frozen uses.json222 vs7ec surface recursive id+hash capability1 handle52 hook19 macro1 method25 part2 trait15 type107 222/222 present identical0 missing0 changed 0b14f8a->11cd443 strictly additive 11cd443->7ec3f5b zero removals breaking subset used nowhere sdk breaking intersect used trait Host/ServerHost/ClientHost type Command cumulative since f1bb66f already11cd443 no used signature changed registry main verified sole0.2.1 frozen sha owners AdLf0208 0.2.2 unused. Adaptations product none runtime byte-identical526cbcc2 lib/config/store unchanged only manifest pin flip+version0.2.2 Cargo harness-only tools/e2e.sh CONTROL/SELFTEST legs exact sync/guest-refusal assertions parsed milestone CONFIG_DIR corrected measured XDG_CONFIG_HOME/solcarrot.conf first MODE control old path rightly failed kept launcher released0.2.109 refuses calls exit10 forwarded logged game pin-checkout horizon-launcher forwarded link failed remote scoped-local succeeded native-7ec3f5b-20b21268672d record solcarrot0.2.2 left_out[] edited-index shortcuts refused safety indexes restored. Package before0.2.1@0b14f8a after0.2.2 33471B b042ffc9 10 entries uses224 buildx2 identical. Ladder unit21 TEST0 clippy0 fmt0 buildx2 0 check0 native-1/7ec3f5b/e59da909 fits full-hash0 made for verify1/1 forwarded e2e far-side EXIT1 no remote export scoped-local legs. E2E evidence/solcarrot/repin-7ec3f5b default PASS EXIT:0 released-early not counted 4foods20 Next milestone5 (1 to go) 5th24 10/5 re-eat/sixth24 10/4 potion ignored clear0/20 restart24 count5 sync exact Food list synced LAN guest exact You may only check your own food list CONTROL config PASS hearts0 attempt1 wrong-path kept CONTROL nopackage PASS exact Unknown or incomplete command five foods keep20 attempt1 weak kept SELFTEST FAIL EXIT:1 control-selftest FAIL EXIT:1 no screenshot headless. Gates skills0 e2e solcarrot9 strict0 recut7ec3f5b logs0 canonical repin-7ec disclosed check-slice0 LGPL rank1 Update ours."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "solcarrot.hmod"
 sha256 = "96c605904a0b40bad0b4b5f9a1b7384512a6ac85cce315d4f5732ecd90ca7ab6"
-changelog = "First release"
+changelog = """First release"""
