@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-14"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "cd61d2dbdec71784ec26bed3d809691530d3fe4b37168d8590334f96b92d4d0a"
+changelog = """XNet 0.2.5 energy channel transport landed gate GREEN source surface named no blocked: gate energytransport/gate.log upstream EnergyChannelSettings.tick:84-86 pays controllerOperationRFT=2 FE once per energy tick before distribution controller pays1 FE/enabled-channel/tick TileEntityController:290-300 rates default maxRfRateNormal10000 FE/tick Config.java:104-106 EnergyChannelSettings:288-296 conservation :135,157-168,192 source NAMED fluxnetworks basic_flux_storage declares extract max_extract20000/call all faces ports/fluxnetworks/src/lib.rs:144-157 set exact via /fluxnetworks energy lib.rs:3030-3046 parsed readout /fluxnetworks info lib.rs:1093-1107 sink second storage flux cycle inert no plug plan_cycle runtime.rs:185-243 pin transport move_energy + ENERGY handler sdk energy_capability.rs:12-24,84-104 own controller extract refusal re-verified receive-only max_extract:0 xnet lib.rs:49-58 nothing invented deviation upstream push-into-connector-buffer ConnectorTileEntity:263-294,355 port pulls capability extract rftoolsbase/fluxnetworks read-only shas logged per run rftoolsbase9512263f fluxnetworks65bfdad0 slot status first 5/5 no orphan lease TDD red forwarded27 compile errors exit101 green32 passed bump0.2.5 verified unused check exit0 fits11cd443 made for all forwarded verify-package1/1 launcher native-11cd443-f3a30e488d46 e2e scoped-local only after logged forwarded EXIT:1 exact e2e step e2e-forwarded.log remote no GAME energychannel precedent verbatim. Proved in game two-native merged export xnet0.2.5+fluxnetworks0.2.15 PASS EXIT:0 same run incl G251-drop controller craft blue place H0 extractor on charged controller sink0 FE buffer still100000 frozen source80800/sink19200 at198 paid ticks window150 FE ->50 paid ticks source lost5000=sink gained5000 buffer0 only1+2 costs drain250 sink stops24450 capability recharge resumes exactly+250 SELFTEST=energychannel FAIL naming moved5000 FE EXIT:1 CONTROL EXIT:1 gates check-slice exit0 e2e5/5+17/17 exit0 skills PASS package77338B cd61d2db 54 entries no packed lock headless no screenshot fluid/logic channels stay gap."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-14"
 game = "26.3"
