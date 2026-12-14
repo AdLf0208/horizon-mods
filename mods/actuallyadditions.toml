@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-14"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "90a3354e157ae8ad405e79df1986853b79b721328fabb3f4e3826e48bdc18062"
+changelog = """ActuallyAdditions 0.2.38 Phantom Liquiface minimal bound-tank fill-share subset: gate derived first gate-liquiface-0.2.38.log TileEntityPhantomLiquiface.java:69-71 share total Integer.MAX_VALUE :79-81 all six sides share rule TileEntityBase.java:182-185 total/sides remainder whole via WorldUtil.java:139-142 simulate->fill->drain filled exact conservation R2 direction gated open neighbour source fills bound tank at source-total/6 R1 drain-from-bound + face proxy presentation stay blocked(no-phantom-proxy-provider) same-pin re-measure not retried redstoneface blocked(no-bound-block-signal-read) stands pin FLUIDS bound reach proven LevelRef::capability(&FLUIDS,bound,side) + move_resources. TDD red forwarded exit101 liquiface_share_amount missing green221 passed forwarded clippy/fmt-check/recipe-keys48 craftable +1 liquiface craft forwarded green fmt hunks forwarded diff applied recheck forwarded exit0 recipe-keys forwarded green package522524B built twice byte-identical check+fits forwarded exit0 verify-package1/1 launcher scoped-local after forwarded exit10 ALSA native-11cd443-0ed4d8f638fc e2e scoped-local leased forwarded-first precedents. Proved in game launcher-built default PASS EXIT:0 unbound hold source x1000 bound tank empty bound share source x1000->empty bound empty->minecraft:water x1000 parsed exact both ends comparator wire power1 far rig out-of-range16 booster range32 crossing whole all prior legs phantomface included green same run SELFTEST=liquiface FAIL EXIT:1 harness facts measured south pass stance occludes y=101 face look-at-block rc=1 leg passes east probe-proven comparator+wire at y=101 each need support stone. Gates check-slice exit0 e2e41/41+59/59 exit0 skills PASS verify-package1/1 package522524B 90a3354e 485 entries check+fits forwarded exit0."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-14"
 game = "26.3"
