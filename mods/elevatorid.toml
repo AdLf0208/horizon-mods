@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.3"
+published = "2026-12-14"
 game = "26.3"
 file = "elevatorid.hmod"
-sha256 = "3d3ef0d422981c94de59939ce4ab824eba1d8c530ff80a7429f913cf814ea71a"
-changelog = "First release"
+sha256 = "8719affaaef4af344180f96f6ea2f7d5ff1350d706e0d0ac69c14e57c6c579c1"
+changelog = """ElevatorID 0.2.3 recut at 11cd443 + arrival velocity: repin gate FIRST repin-gate.log slot status first BUILD_LOCAL unset 5/5+6 waiting no orphan lease census 0a875da->11cd443 hooks749->819 handles1795->1930 types1656->1834 traits219->231 functions63->68 0 removals all indexed 0.2.2 uses.json present identical hashes PlayerRef::set_velocity(host,[f64;3])->bool present identical signature/hash EntityRef::velocity read present teleport-sound LevelRef::play_sound carried elevatorid:teleport oracle ctl state .player.velocity[0..2] source-measured+probe probe /data Motion does NOT set player client motion server Motion [0,0,0] harness manufactures steady walking motion vx0.1532167942 blocks/tick repeatable1e-9. TDD red recut forwarded20 passed3 failed not yet implemented EXIT:101 green23 passed forwarded runtime.rs untouched ee6aa4ed in tree+package arrival_velocity=[vx,0,vz] non-finite axis->0 glue captures velocity before teleport_to then player.set_velocity + play_sound SoundSource::Blocks1.0,1.0 target upstream TeleportPacket.java:88/:93. Ladder forwarded FIRST test/clippy/fmt/buildx2 byte-identical/check scoped-local only after logged forwarded failure exact step build remote SDK404 first recut fits nightly channel absent remotely local --build11cd443 made for launcher remote path127 local Compiling elevatorid1of1 e2e GAME export absent remotely probe leg local runner glibc rule. Proved in game e2e-launcher.log PASS EXIT:0 travel/colour/obstruction/arrival-look/16 recipes/control differential green velocity exact capture vx0.15321679421027024 vz0.0 arrival vx0.08365135562366775 vz0.0 rest x0.8963939881791302 z0.5 slide oracle dropped motion rests exactly0.5 reproduced byte-identically two PASS runs e2e-selftest-velocity.log FAIL EXIT:1 inverted westward band e2e-selftest/selftest-look FAIL EXIT:1 own assertions design measurements runs1-7+probe jump-up capture client jump boost0.398 from0.1532 walk sneak-down leg frictionx0.594/tick w-held-past-arrival contamination rest1.226 release-first fix sound played every ride NOT assertible via ctl muted leg no readout recorded honestly. Gates check-slice exit0 e2e7/7 and4/4 exit0 verify-package1/1 skills PASS old0.2.2 f17dcbc7 139378B197entries superseded."""
 
 [[versions]]
 version = "0.2.2"
@@ -44,3 +44,11 @@ game = "26.3"
 file = "elevatorid.hmod"
 sha256 = "f17dcbc7f3f4df8aec1392fef3cb40af93bff7d4ba1e80df8317ea3a7048de0e"
 changelog = """Slice 2, the arrival view: the `facing` and `directional` states and the landing rule. A plain elevator keeps the player's yaw and pitch; a directional one turns them to the block's face and levels the pitch, which is upstream's own rule and was previously always passed through from the jump. Proven in game on the same block with only `directional` flipped: a plain ride lands at yaw 33 and pitch 40, and a directional ride at yaw 270 and pitch 0. This version also closes the parity rule's sharpest hole in the port: 32 recipe files had shipped and not one had ever been crafted, and a new phase crafts all 16 — the shaped white and the fifteen shapeless redyes — asserting each output and that its ingredients were consumed, with eight wool and no pearl as the control. Four harness facts are recorded: `ctl click-slot`/`screen`/`ui` need `--offscreen` and hang headless, `ctl state` puts the view under `.player.yaw`/`.pitch`, `ctl block` puts the state at `.state` and needs a tick after `setblock`, and a forwarded run can overwrite a fresh log with the far box's copy."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "3d3ef0d422981c94de59939ce4ab824eba1d8c530ff80a7429f913cf814ea71a"
+changelog = """First release"""
