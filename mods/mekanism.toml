@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-14"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "2512c3b23403f88447d60a79d8d1417bac44748861822788b1831420c711f84c"
+changelog = """Mekanism 0.2.35 Chemical Dissolution Chamber energy-slot drain slice35: gate first logged slice35-gate logs jar TileEntityChemicalDissolutionChamber extends TileEntityProgressMachine BASE_TICKS_REQUIRED100 MAX_CHEMICAL10000 container [fillOrConvert gasInputSlot(8,65) input(28,36) drain output(152,55) energy(152,14)] index3 onUpdateServer super->energySlot.fillContainerOrConvert()->gas fill->drain->cache FE re-derived UsageConfig.chemicalDissolutionChamber=400L StorageConfig160000L,1 100ticksx400=40000 FE/operation acid per-tick per_tick_usage can-work acid check acid_per_tick x ticks remaining one whole operation spend progress0 lockstep thereafter pin surfaces all PRESENT payload route ITEM_ENERGY tick-payload slot component saved energy int own acid/output tanks neighbour peek no blocked symbol. Landed runtime::dissolving_can_work TDD red forwarded EXIT:101 first drain_energy_slot_at DissolutionPart appended container.1 behind own/neighbour can-work dissolution_container declares energy slot /mekanism tablet resolves dissolution chambers FINDINGS item9 narrowed5->4 bump0.2.35. Ladder forwarded green unit210 passed was209 clippy fmt recipe tables buildx2 identical check fits-at-pin11cd443 made for verify-package1/1 scoped-local only after logged forwarded EXIT:127 launcher cwd e2e remote path slices30-34 precedents. Proved in game 0.2.35 bytes tablet parsed40000/1000000 cube removed readback minecraft:air no cable acid inserted1000 sulfuric_acid1000/10000 ore in final0/160000 FE progress0/100 acid900/10000 output dirty_iron1000/10000 tablet0/1000000 exactly-40000 empty tablet beside refilled chamber acid/ore untouched parsed1000/10000 iron_orex1 buffer0 SELFTEST=energy-slot-dissolution FAIL EXIT:1 crystallizer washer factory gas smelter tablet bounded legs PASS EXIT:0 same bytes no screenshot offscreen parsed no visual claim. Gates check-slice exit0 e2e154/154 and99/99 exit0 stale Nov-21 log rename-preserved .stale-noexit12 skills PASS."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-14"
 game = "26.3"
