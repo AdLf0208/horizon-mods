@@ -30,6 +30,19 @@ tags = ["pbr", "shadows", "reflections", "volumetric", "atmosphere", "water", "a
 screenshots = ["screenshots/zenith/1.jpg", "screenshots/zenith/2.jpg", "screenshots/zenith/3.jpg", "screenshots/zenith/4.jpg", "screenshots/zenith/5.jpg", "screenshots/zenith/6.jpg", "screenshots/zenith/7.jpg"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-14"
+game = "26.3"
+file = "zenith-0.2.3.hshader"
+sha256 = "f8cceb239192537f099afa6d12dcb8508a920a7622551fbc6e17f6ee784b4588"
+changelog = """
+Zenith 0.2.3 (cumulative update since 0.2.0):
+- Anti-aliasing & 100%/200% anti-shimmer: replaced experimental SMAA with Temporal Anti-Aliasing (5-tap Catmull-Rom + YCoCg variance clipping, bilateral solid-cliff fallback, 1-px ridge stabilization), selective distant FXAA ridge damping, and FidelityFX CAS with proper 200% resolution-scale box downsampling; pulled snow/sand glint, procedural relief, and GTAO cutoffs and stabilized shadow bias
+- Lighting, shadows & materials: calibrated defaults (Cinematic mood, Volumetric Light 0.6, Atmospheric Fog 0.1), sharper PCSS penumbra, vivid stained-glass shadows, balanced daylight key-to-fill and foliage SSS, restrained matte/wet surface reflections, solid-depth GTAO & contact shadows without hover-wireframe bleed, and translucent slime/honey refraction
+- Water & underwater: 6-component domain-warped distant waves, visible underwater sun and moon crepuscular rays, cellular rain ripples, and cleaner shoreline foam
+- Nether performance & atmosphere: removed lava and magma blocks from CPU BlockLight splatting (~5x lower CPU p95 frame time, smooth 60 FPS), upgraded incandescent lava crust/veins, 3-axis cavern relief and lava-sea underglow, seamless 3D volcanic sky, analytical depth veil, and 960x540 atmospheric haze with floating embers"""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-24"
 game = "26.3"
