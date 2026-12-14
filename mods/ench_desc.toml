@@ -16,7 +16,7 @@ An unofficial port, not affiliated with Darkhax. Original mod: https://github.co
 Known limits: an enchantment the enchanting table offers shows no description (no hook gives that tooltip to a mod), and an enchantment whose name is not the conventional `enchantment.<namespace>.<path>` key gets none.
 """
 
-authors = ["Darkhax", "Xileon-exe"]
+authors = ["Xileon-exe", "Darkhax"]
 owners = ["Xileon-exe"]
 owner_ids = [193354266]
 license = "LGPL-2.1-only"
@@ -24,6 +24,14 @@ source = "https://github.com/Xileon-exe/enchantment-descriptions_horizon"
 icon = "icons/ench_desc.png"
 categories = ["utility"]
 tags = ["tooltip", "enchanting", "books", "translations", "port"]
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-13"
+game = "26.3"
+file = "enchantment_descriptions.hmod"
+sha256 = "eb9b891263a3c374324e924bac1d0e0e34bf44790a1618725d7fc43b33d3ca14"
+changelog = "Ships the `enchdesc.activate.message` key in every language file and builds against the game's own SDK 11cd443, so the package needs no prepared checkout. Descriptions, switch and config file unchanged."
 
 [[versions]]
 version = "1.0.0"
