@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-14"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "d1bee106a739a2abf8f9fc2d47e33a6f8c477ad3f8ab8acfe16ad81d74ab5324"
+changelog = """IntegratedDynamics 0.2.6 fluid reader slice: gate logged first fluidreader/gate.log chosen FLUID upstream PartTypeFluidReader.java:19-34 14 aspects amount Aspects.java:320-323 activatable tank0 0 when empty/absent reads Capabilities.FluidHandler.BLOCK part side AspectReadBuilders.java:222-226 pin FLUIDS answers per-side tank amounts ITEMS route + vanilla water cauldron exact thirds333/666/1000mB provable same game energy deferred no PartTypeEnergyReader upstream energy is Machine Reader aspects Aspects.java:639-642 pin ENERGY capability exists answers only mod BE declared buffer package has no energy store to face needs Energy Battery gap6 first string/list + inventory slots/slotsfilled stand untouched. Load correction measured notes/gate first0.2.6 e2e crashed TooManyStates six part values x six faces x status=93312 > pin cap65536 dropped cosmetic cable status blockstate46656 states writer keeps inactive model status stays info full ladder+all e2e legs reran final bytes. Ladder forwarded FIRST BUILD_LOCAL unset test38 passed forwarded sdk-test-forwarded2.log redx28 exit101 first env-C form exit125 test precedent fmt forwarded-check clean after scoped-local fmt fmt-diffs clippy forwarded0 warnings buildx2 forwarded identical cmp clean check forwarded exit0 fits forwarded exit2x2 scoped-local f1bb66f fits fits2 launcher forwarded127->10 scoped-local exit0 launcher127-10 one retry past concurrent native-build lock verify-package1/1. Proved in game 0.2.6 bytes launcher game forwarded e2e=e2e-client precedent then scoped-local default PASS EXIT:0 V empty cauldron fluids east=amount:0 channel/probe0 lamp dark differential level1 exact amount:333 channel/probe15 lamp lit level3 exact amount:1000 probe15 emptied back0 aspects east=amount aspect amount accepted totalamount refused by name V2 right-click west=fluid_reader A-G Q/R/S T U/U2 H-P all green same run SELFTEST=F FAIL EXIT:1 V(level1 exact) exact fluid amount333 expected334 Control FAIL EXIT:1 no /integrateddynamics info reply. Hazard struck repeatedly handled every forwarded pull reverted two pre-reconcile one-line logs + sdk-test.log restored verbatim slice backups after each pull hash-check11/11 OK both e2e gates rerun exit0 before next forwarded step restore-hazard.sh slice evidence repeats final canonical integrateddynamics-e2e untouched5 ok hashes clean check-slice exit0 e2e20/20+5/5 exit0 skills PASS target cache cleaned registry untouched old0.2.5 2de8a608 61544B superseded."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-13"
 game = "26.3"
