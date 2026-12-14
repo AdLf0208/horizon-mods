@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-14"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "f54505354281257c8b53a7d386a7dc270643628dc0a2ab3f38fe8fc485db1ba6"
+changelog = """IndustrialForgoing 0.2.37 Culinary Mycelial Generator slice38: gate first fields re-gated ce2852db gate-culinary-slice38.log clone /tmp/opencode/if-culinary deleted verified gone CulinaryGeneratorType SLOT-only computed predicate effective minecraft:food presence stack.getFoodProperties(null)!=null pair computed Pair.of(nutrition*160,(int)(saturation*80)) fallback Pair.of(0,80) no remainder branch no onTick override no tank declared-keys check N/A cooked beef (8,12.8) ->1280 ticks @1024 FE/t recipe BBB/BCB/RMR (#c:crops cooked beef simple frame) carried via declared parent c:crops tag deviation140 enforced-predicate deviation138 bypassed non-food untouched fallback vs upstream literal shrink Pair.of(0,0) like133/135 deviation139 no neighbour push Slimey untouched108 no blocked symbol. TDD red forwarded2 passed16 failed sdk-test-red-slice38.log green711 passed687+18 pure+5 glue+1 carried clippy forwarded0 warnings verify_content691 files OK verify-package1/1 ladder forwarded BUILD_LOCAL unset no locked fmt forwarded check failed logged scoped-local apply exact step forwarded FMT-CLEAN buildx2 forwarded BUILD2-CMP-IDENTICAL742179B sha f5450535 check+fits full hash green launcher exit0 so carries mycelial_culinary x7 forwarded e2e failed e2e step far box EXIT:127 logged scoped-local game legs slices26-37 precedents. Proved in game phase FJ e2e-slice38-default.log PASS EXIT:0 FI/FH/FG/FF/EE..DW all green same run FI/FH neighbours reverified intact insertion Culinary Generator584,101,0 1024/100000 FE progress1279/1280 rate1024 facing west input minecraft:cooked_beef one operation cooked_beef2->1 buffer0->1024 FE progress1279/1280 non-fuel slot buffer/slot untouched fallback80 empty slot untouched fallback80 phaseK crafts mycelial_culinaryx1 5 wheat cooked beef simple frame redstone one earlier default attempt kept e2e-slice38-default-flake-launcher.log another session rebuilt launcher exports mid-run horizon-ctl momentarily missing environmental canonical leg rerun unchanged bytes counterfactual SELFTEST=culinary FAIL is1024 expected1025 directly above EXIT:1 fail ordering phase-O info delegation preserved untouched. Gates check-slice exit0 e2e78/78+107/107 exit0 skills PASS deviations138 enforced predicate139 no neighbour push140 c:crops parent tag declared gap9 narrowed three tiers."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-14"
 game = "26.3"
