@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "39def07c116f698cecd00459ee572ef6c8b859ba564d83a5dc97500caaf4468a"
+changelog = """FramedBlocks 0.2.22 framed slab corner slice34: gate slabcorner/gate.log registration FBContent.java:184 class FramedSlabCornerBlock.java:24 state FACING_HOR+TOP :31-34 FramedProperties.java:11,16 defaults north/false :27 item source facing=SOUTH :74-76 SlabCornerShapes.java:19-27 quarter boxes (0,0,0,8,8,8)/(0,8,0,8,16,8) source NORTH same rotation helper corner pillar CommonShapes.java:36-39 camo cut TemplateSpecs.java:36 placement PlacementStateBuilder.java:201-221,262-287 quadrant+top rule SDK OnBlockPlacedByEvent carries face+click ported pure slab_corner_placement+glue wrench :51-56,69-71 PRIMARY Y-turn carrier DEFAULT SECONDARY cycles TOP carrier FALSE game only PRIMARY reachable standing global wrench-mode deviation SECONDARY rule gated+unit-tested slab_corner_wrench_secondary jar recipe shaped FF/FF4x framed_slab->8 framed_slab_corner.json FramedRecipeProvider.java:214-219 mesh jar blockstate {""->framed_cube} zero builtin/entity parents only new mesh plain-elements SE-bottom box corner-pillar pattern slot status first 5/5 running23 waiting no lease/waiter nothing adopted BUILD_LOCAL unset throughout every step forwarded first passed forwarded no scoped step used fits forwarded passed11cd443 made for post-slice FITS_EXIT:2 precedent did not recur. TDD red forwarded19 not-found errors UNIT_EXIT:101 green131 passed126+5 clippy/fmt clean forwarded buildx2 forwarded byte-identical152534B sha39def07c delivered port root check+fits forwarded exit0 verify-package1/1. Proved in game phases1-34 one run PASS EXIT:0 craft framed_slab_corner8 4slabs consumed parsed exact state [facing=south,top=true] gold3->2 parsed readout exact wrench south->west->south sneak->west parsed readout gold throughout quadrant placements parsed exact up-SE->south,false east north-upper->north,true east profile corner up-south4971/up-north0/wide8065 vs slab top control5047/4948/21877 break drops corner1+gold1 Vision read-opened gold only south upper quarter slabcorner-corner.png full-depth gold slabcorner-slabctrl.png agrees parsed counts independent recount exact no discrepancy SELFTEST_SLABCORNER=1 FAIL EXIT:1 identical counts post33/blueprint32/pillar phases green same run. Gates check-slice exit0 e2e79/79+46/46 exit0 skills PASS deviations SECONDARY toggle deferred structural rotate/mirror waterlogging blocked(SpecialModelPart cut to frame shape) preview unblocked half pillar ingredient now shipped."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-14"
 game = "26.3"
