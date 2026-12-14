@@ -1,11 +1,14 @@
 id = "ench_desc"
 kind = "mod"
 name = "Enchantment Descriptions"
-summary = "Lists what each enchantment does on an enchanted book's tooltip, in 25 languages."
+summary = "Lists what each enchantment does on an enchanted book's tooltip, in 27 languages."
 description = """
+https://github.com/Xileon-exe/enchantment-descriptions_horizon
+Original mod: https://github.com/Darkhax-Minecraft/Enchantment-Descriptions
+
 A client-side port of [Enchantment Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions) by Darkhax to Horizon, as a WebAssembly mod.
 
-- An enchanted book's tooltip lists each of its enchantments with a short description, in the language of the game: 25 locales ship in the package.
+- An enchanted book's tooltip lists each of its enchantments with a short description, in the language of the game: 27 locales ship in the package.
 - Enchantments from content mods get a description when the original has a line for them (Go Fish, Shields+, Grapple Mod, Hunter's Return, Better Archeology, Deeper Darker, Endless Biomes, Stalwart Dungeons, Dungeons Enchantments, Create Stuff Additions, Improved EXP).
 - One switch for the descriptions on the mod's page in Options > Mods. The file `config/ench_desc.json` holds `only_on_books`, `only_in_enchanting_table`, `prefix`, `suffix` and `style`, and an edited file is read while the game runs.
 
@@ -26,6 +29,14 @@ categories = ["utility"]
 tags = ["tooltip", "enchanting", "books", "translations", "port"]
 
 [[versions]]
+version = "1.0.3"
+published = "2026-12-14"
+game = "26.3"
+file = "enchantment_descriptions.hmod"
+sha256 = "a3af83db08b92b29afae26012e553eac55a38a2357f716701db0a0259064db28"
+changelog = "Rebuilt for Horizon Nightly 2026-12-13 (`7ec3f5b`), the build installed and loaded in the game; the descriptions, the switch, the config file and the 27 language files are unchanged since 1.0.2."
+
+[[versions]]
 version = "1.0.2"
 published = "2026-12-13"
 game = "26.3"
@@ -39,4 +50,4 @@ published = "2026-12-10"
 game = "26.3"
 file = "enchantment_descriptions.hmod"
 sha256 = "ab43f4b1f76c8740888337e801eafa2b926521cf658069f7f342a78a7c6dcf1c"
-changelog = "First published Horizon version: descriptions for each enchantment on an enchanted book's tooltip in 25 languages, one switch in Options > Mods and a config file for the rest."
+changelog = "First published Horizon version: descriptions for each enchantment on an enchanted book's tooltip in 27 languages, one switch in Options > Mods and a config file for the rest."
