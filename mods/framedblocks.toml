@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "7f7c289c2444e408b992f5008a18915d19b35822a426c758b01c7bac29ba7b98"
+changelog = """FramedBlocks 0.2.20 Blueprint Apply consume review fix (PR #1946 item5): gate GREEN no entry-drop fallback needed from slice gate blueprintconsume/gate.log upstream FramedBlueprintItem.java:137-184 refusal missing materials creative instabuild exempt :145 :195-236 consume-after-success survival-only camo material :252/:275-300 empty-drop skip :279-281 bug site src/lib.rs:967-977 no consume/count decrement false comment re-grepped src/runtime.rs:1355-1358 brief :1102-1103 was 0.2.16 pin surfaces all present inventory_slots/set_inventory_slot take_count_from_inventory lib.rs:1546 is_creative applicator write+clear rollback. Fix pure blueprint_consume rule 3 tests + glue survival stamp counts camo item main inventory refuses untouched none held else stamps then takes exactly1 rollback-clear take failure creative/no-item free false comment corrected bump verified unused 0.2.20 exact-SDK receipt check-fits-scoped.log framedblocks0.2.20 native-mod native-1/11cd4438/e59da909 for26.3 CHECK_EXIT:0 FITS11cd443 made for FITS_EXIT:0. TDD red first blueprint duplication reproduced unit122 passed fmt/clippy clean buildx2 identical forwarded check CHECK_EXIT:0 forwarded-first BUILD_LOCAL unset fits scoped only after logged forwarded FITS_EXIT:2 exact-step failure verify-package1/1. Proved in game main EXIT:0 phases1-32 phase21 stamp3->2 phase32 survival -1 parsed4->3 refusal parsed emerald0 held readout =none frame unchanged creative consumes0 parsed screenshot read solid gold cube hotbar3 vision agrees65007px SELFTEST_BLUEPRINT_CONSUME=1 FAIL EXIT:1 pillar+doublepanel+framedpanel+extended+slopepanel+slope+applicator+camoauthz legs green same run gates check-slice exit0 e2e73/73 and46/46 exit0 skills PASS retained 0.2.10 unguarded camo-write item also addressed by surgery dropping pre-fix versions orchestrator step."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-14"
 game = "26.3"
