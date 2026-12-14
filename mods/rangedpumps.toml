@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-14"
+game = "26.3"
+file = "rangedpumps.hmod"
+sha256 = "2a2386468bab5d5598603dd5eeee912adf7e27bf0447912ac5210857629786ed"
+changelog = """RangedPumps 0.2.3 FE energy gating (notes gap1) at 7ec3f5b: queue-check first local5/5 15-18 waiting all compile forwarded BUILD_LOCAL unset bare PATH no orphan leases blocked in-turn every EXIT. Gate first evidence/rangedpumps/fegate/gate-fe.log EXIT:0 upstream clone13da16f read then deleted ServerConfig29-35 capacity32000 per-move0 per-drain100 useEnergy define TRUE corrects notes gap1 false recorded PumpBlockEntity79-92 drains only WORKING :158 drain cost100 :182 move cost0 :233-234 ENERGY state DONE>REDSTONE>ENERGY>FULL>WORKING :298-312 insert-only buffer RangedPumps55-60 energy capability pin Registrar::block_energy+ModEnergyBuffer default_capabilities46 containers241-251 BE int energy native_energy12-16. Named source pair pump declared insert-only buffer cap32000 insert32000 extract0 all faces upstream parity combined-game neighbours named sibling precedent powah furnator/cell charginggadgets station two-package build NOT proven one native mod per launcher export left-out refusal no precedent single-package pair buffer charged measured setter data merge block energy:N probe0.2.2 BE gains energy1000 readout /rangedpumps info no invented block/command. TDD red forwarded sdk-test-red.log missing PumpState::Energy/energy_after_drain/ENERGY_CAPACITY green18 forwarded 15 prior incl scan-termination pins +3FE tests runtime sha81d6b6ed->5c7737ef recorded glue buffer declaration energy read/write scan/drain gated energy>0 100FE/drain clamped fluid push every tick info energy segment 0.2.3 verified unused main only0.2.1 0.2.2 retained PR. Package28528B 2a238646 buildx2 forwarded identical check298 items Made for7ec3f5b fits full-hash verify1/1. In game forwarded launcher EXIT7 logged scoped-local override lease game native-7ec3f5b-3d5c6a2dcb07 exact parsed A stone+water1000mB+energy400FE merged500-100 B water_cauldron energy400 C/D/E controls empty C state energy F range0of3 G done@1024 H unpowered source stays water tank0 energy0 state energy I 50FE->stone+1000mB energy0 clamped PASS EXIT:0 SELFTEST FAIL400 FE left of500 EXIT:1 CONTROL FAIL unknown item pump EXIT:1 legs repin-7ec3f5b/e2e{,-selftest,-control}+rangedpumps-e2e copies 0.2.2 legs preserved labelled recaps appended originals intact. Gates check-slice0 e2e14/9 strict0 skills PASS verify1/1 version0.2.3."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-14"
 game = "26.3"
