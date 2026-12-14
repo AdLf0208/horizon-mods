@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "2e747067f7cdd0b75cfe505ea32424c2e49e884e3670b7e4464317aaf96f3df6"
+changelog = """FramedBlocks 0.2.23 framed half pillar slice35 redispatch after slab corner shipped: gate re-verification already-green audit spot-checked evidence/framedblocks/halfpillar/gate.log confirmed upstream d048526f FBContent.java:279 FRAMED_HALF_PILLAR FramedHalfPillarBlock.java:37-40 FACING only six-direction HalfPillarShapes.java:17-22 boxes placement opposite-face PlacementStateBuilder.java:169-173 wrench cycles FACING both modes carrier None no notify override IFramedBlock.java:568-570 default FALSE jar shapeless1 slab corner->1 half pillar and back only absent part was slab-corner ingredient now shipped0.2.22 present FRAMES recipe/block/assets tree+package 0.2.23 verified unused before bump BUILD_LOCAL unset forwarded FIRST every step slot status first0/5 running0 waiting no lease/waiter/process no orphan adopted provider-outage e2e waiter gone. TDD red forwarded22 not-found errors UNIT_EXIT:101 red.log green135 passed unit.log fmt-first-round diffs new imports only applied clippy clean lint.log lint2.log buildx2 forwarded byte-identical check forwarded exit0 fits forwarded FAILED logged exact step FITS_EXIT:2 GitHub releases API403 remote runner check-fits.log scoped BUILD_LOCAL=1 fits only step11cd443 made for check-fits-scoped.log post-slice precedent not slab-corner forwarded-pass there verify-package1/1 verify.log. Proved in game main phases1-35 one run PASS EXIT:0 e2e-main.log shapeless craft both directions ingredient consumed parsed exact state facing=south gold3->2 readout exact wrench south->west->south->west readout unchanged carrier None placements east->west up->down consumed parsed east profile half3061/2988 wide8923 vs corner control2518/0 wide8065 break drops half pillar+gold Vision read-opened both screenshots squat centred gold east face vs tall quarter column agrees parsed counts independent recount exact screens/pixel-counts.log no discrepancy SELFTEST_HALFPILLAR=1 FAIL EXIT:1 e2e-selftest.log incidents harness only no production byte changed after first build first main attempt refused launcher .build.lock held another port live native-build blocked lock file until released reran wide-total assertion direction inverted measured values8923>8065 vision agreeing corrected explanation harness/notes. Gates check-slice exit0 e2e82/82+46/46 exit0 skills PASS package156702B 2e747067 delivered port root port target cleaned landed report replaced audit report slice-framedblocks-halfpillar.md audit gate section kept cited halfpillar/gate.log+notes audit section notes0.2.23 section coverage rows."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-14"
 game = "26.3"
