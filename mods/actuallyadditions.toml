@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-14"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "5ca5f39e0ad53faf1b63aa37c645553399380bf6edead1c545e6305d46c6f01f"
+changelog = """ActuallyAdditions 0.2.37 Phantom Itemface bound-chest minimal subset: gate logged gate-phantomface-0.2.37.log base range16 squared-both-sides TileEntityPhantomface:169 booster doubling cap3 contiguous above :43-55 itemface any-facing handler requirement binding via Phantom Connector measured correction ItemPart::use_on never fires consuming block chest at this pin any route probe store rides Hooks::right_click_block pre-hook + ItemPlace::edit into custom_data ax/ay/az/adim face pass fires face-click/use_on blocked/deferred blocked(no-phantom-proxy-provider) extract blocked(no-bound-block-signal-read) redstoneface blocked(no-single-player-mod-screen) liquiface/energyface/placer/breaker deferred. TDD red forwarded214 passed3 failed sdk-test-red-phantomface.log EXIT:101 green forwarded219 passed sdk-test-0.2.37.log clippy -D warnings exit0 fmt-check forwarded exit0 recipe-keys47 craftable exit0 packagex2 forwarded byte-identical check exit0 fits exit0 11cd443 made for launcher forwarded exit10 ALSA precedent scoped-local native-11cd443-2961dd7fab81 exit0. Proved in game default PASS EXIT:0 bound face bound4,100,-130 chest coal x2->x6 parsed slot empty hopperx0 comparator wire1 unbound holds x4 chestx0 wire0 far face20 blocks holds out-of-range range16 booster above -> range32 chest coalx4 SELFTEST=phantomface FAIL EXIT:1 all prior legs player/item-interface feeder/farmer/dropper/digger/collector/breaker-placer/XP/lava/fluid/oil/coffee/ferment+control green same run no screenshot headless ctl only wait-fix booster setblock read race attempts kept. Gates verify-package1/1 e2e39/39 and57/57 exit0 check-slice exit0 skills PASS content carry reproducible449 files."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-13"
 game = "26.3"
