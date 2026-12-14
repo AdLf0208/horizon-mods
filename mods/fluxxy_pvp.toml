@@ -32,6 +32,19 @@ categories = ["utility"]
 tags = ["pvp", "hud", "fire", "hunger", "saturation", "elytra", "armor", "counter"]
 
 [[versions]]
+version = "1.0.3"
+published = "2026-12-14"
+game = "26.3"
+file = "fluxxy_pvp-1.0.3.hmod"
+sha256 = "53113c78e712d3b2e2e3676b0b48bb7e275fa2611dbbf3e41a0ac9293cd6a143"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIuf1Km3Wi6uUdSJaG0ihB3N+ydZE4Abpqk3Gg1+bpO/GDQ25ItGYrpqCqsEtR+TbP7ZwObh5JZqeYBNNi0/FhA8=
+trusted comment: timestamp:1797264904	file:fluxxy_pvp-1.0.3.hmod	hashed
+z41Op0e1BaNNqRtVMeDS44qwzbztR+6lgHlBPUx7UVossWhCVJ0H817o6rJ38qT4i3IdigniMDhDmd6+I3lNCg=="""
+changelog = "Rebuilt for Horizon's 2026-12-13 Nightly (7ec3f5b), which refused 1.0.2 (it imported ClientHost::clipboard_text). No other change."
+
+[[versions]]
 version = "1.0.2"
 published = "2026-12-10"
 game = "26.3"
