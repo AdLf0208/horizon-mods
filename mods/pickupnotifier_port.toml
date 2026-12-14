@@ -1,0 +1,46 @@
+id = "pickupnotifier_port"
+kind = "mod"
+name = "Pick Up Notifier (unofficial port)"
+summary = "Unofficial port of Pick Up Notifier: the items, arrows and experience you pick up, listed at the edge of the screen."
+description = """
+## Pick Up Notifier (unofficial port)
+
+An unofficial port of [Pick Up Notifier](https://modrinth.com/mod/pick-up-notifier) by Fuzs ([source](https://github.com/Fuzss/pickupnotifier), MPL-2.0) to Horizon, as a sandboxed WebAssembly mod. This port is also MPL-2.0. It is not affiliated with Pick Up Notifier or its author, and uses none of the original's assets: the icon and translations are new.
+
+Developed with the AI coding agent Claude Code, with human direction.
+
+### Features
+
+- A row for each pickup with the icon, name in its rarity colour and amount; repeated pickups merge; old rows slide out and fade.
+- A settings window with four tabs, sliders and descriptions: **Options, Mods, Pick Up Notifier, Config, Settings**. Text colour is picked from the sixteen chat colours. The window needs a mouse.
+- Four screen corners, offsets, size, maximum height, three backgrounds, and a list of items never to show.
+- English and Russian.
+
+### Where pickups come from
+
+In singleplayer, LAN worlds and servers with the mod, items, arrows and experience are exact. On any other server, items are guessed from what your inventory gains while no screen is open; this is inexact, shows no arrows or experience, and can be turned off.
+
+### Multiplayer
+
+This is a HUD that only shows information. Some servers restrict HUD mods: check the server's rules first.
+
+### Compatibility
+
+Checked on Horizon Nightly 2026-12-06 (`11cd443`), Minecraft 26.3, Windows x64. Removing a sandboxed mod makes Horizon warn about missing mods when a world is opened; this mod adds no blocks or items.
+"""
+authors = ["sivorytks"]
+owners = ["sivorytks"]
+owner_ids = [212354936]
+license = "MPL-2.0"
+source = "https://github.com/sivorytks/pickupnotifier-horizon"
+icon = "icons/pickupnotifier_port.png"
+categories = ["utility"]
+tags = ["port", "hud", "pickup", "items", "notifications", "client-side"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-14"
+game = "26.3"
+file = "pickupnotifier_port-0.1.1.hmod"
+sha256 = "f523b5d713149ba8e3802091ab5ab8f1ec4a7c79a66e1c19c6bdd058c366e8dc"
+changelog = "First release."
