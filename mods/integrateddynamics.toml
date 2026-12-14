@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-14"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "26dc0d5320a19312ea3336bb7b3b0709c0743e7522196f7c0d0facacb02b9505"
+changelog = """IntegratedDynamics 0.2.7 Energy Battery + Machine Reader energy aspect slice7: gate logged first energybattery/gate.log upstream battery BlockEntityEnergyBattery.java:33-35 persisted int energy/capacity default capacity1000000 BlockEnergyBatteryConfig.java:37 receive bounded only room :132-142 extract capped per call max(capacity/2000,2000) :123-129 ->2000 config:40/:43 can receive/extract all sides :93-100 neighbour-drain ticker :171-181 not carried upstream Machine Reader energy INTEGER_ENERGYSTORED Aspects.java:639-642 property amount stored FE or0 capacity:643-647 over Capabilities.EnergyStorage.BLOCK part side EnergyHelpers.java:37-38 Aspects.java:597 family PartTypeMachineReader.java:19-47 carried amount only pin Registrar::block_energy default_capabilities.rs:40 + ModEnergyBuffer containers.rs:241-251 amount stored BE int energy containers.rs:236-237 backend native_energy.rs:12-19,41-60 per-side read ENERGY capability energy_capability.rs:27-35 FLUIDS route census before e2e cap65536 block_definitions.rs:39-40 cable6^6=46656 today 7th part value=7^6=117649 load crash Machine Reader BE-encoded machine_<face> byte overlaid none faces jar models carried no cable model recorded deviation battery block1 state charge operator battery command capability insert parsed capacity-clamped. TDD red forwarded exit101 x30 green43 tests forwarded final sources fmt forwarded clean5 diffs applied scoped-local fmt exit0 clippy forwarded0 warnings buildx2 byte-identical check exit0 fits forwarded succeeded f1bb66f fits no scoped-local needed launcher forwarded127->10 scoped-local exit0 0.2.7 native build e2e forwarded failed missing-client EXIT:1 client-route precedent scoped-local legs default PASS+EXIT:0 W exact amount:0 empty differential amount:500000 charged+probe15 capacity clamp1000000 aspect accepted/capacity refused battery refusals W2 right-click west=machine_reader A-G/Q/R/S/T/U/U2/V/V2/H-P green same run selftest SELFTEST=E FAIL battery holds500000 expected500001 EXIT:1 control FAIL EXIT:1 hazard protocol every forwarded pull hashes OK each time canonical sdk-test.log now43-test log baseline+backup updated restore-hazard.sh slice evidence gates fresh check-slice exit0 e2e23/23+5/5 exit0 verify-package1/1 skills PASS package76413B 26dc0d53 84 entries version0.2.7 verified unused."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-14"
 game = "26.3"
