@@ -23,6 +23,14 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-15"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "ec3b227eb6e0b221fca6182241866a59b81ac70f8a2b6640f67f7848f20cee41"
+changelog = """Toolbelt 0.2.9 server config family (whitelist/blacklist/allowAllNonStackableItems/anvilUpgrading) @7ec3f5b: wearing re-gate first same pin verdicts stand blocked(no worn-belt equip/client-readback surface at7ec3f5b) tick/renderer blocked radial-from-worn blocked no registrar PlaceProvider/ModItem storage-only client readback main-only no wearing code. Gate correction per key upstream allowAllNonStackableItems default true ConfigData266 flag&&maxStackSize==1 can never admit stone stone enters only whitelist254 brief proof implemented through that route deviation recorded evidence/toolbelt-serverconfig/gate-grep.txt pin surface PRESENT register_configs/ModConfig::new(Server)+loading/reloading rangedpumps precedent landed scope whitelist blacklist allowAllNonStackableItems anvilUpgrading one server file common-key deviation noted sewing-kit stays blocked(sewingkit not in registry). Exact parsed e2e-launcher-0.2.9.log PASS EXIT:0 game-written defaults [] [] true auto refuse stone byte-identical count64 rewritten+relaunch whitelist stone put slots1/2 contents[0:stone(1)] count64->63 flag-off axe refused byte-identical count1 blacklisted pickaxe refused byte-identical count1 precedence unit-proven conjunctive in game anvil belt+pouch result none SELFTEST FAIL whitelisted stone entered belt observed readout contents[0:stone(1)] config check alive EXIT:1 same run dyed0xB02E26 radial pick/cycle/insert swap recipes anvil2->9x2 tooltip control green vision read-opened radial-open/dyed-belt agrees config leg parsed-only no screenshot claim. Package71835B ec3b227e version0.2.9 verified unused unit39 clippy/fmt0 buildx2 identical check/fits full7ec3f5b0 verify0 check-slice0 e2e13 strict0 skills PASS compiles forwarded launcher/e2e scoped-local Tier L logged forwarded failures."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-14"
 game = "26.3"
