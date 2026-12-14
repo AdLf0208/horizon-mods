@@ -19,6 +19,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-14"
+game = "26.3"
+file = "repurposed_structures.hmod"
+sha256 = "60e62d564d21bfb419eeb8ecf033ac3a5992d9754cce76fafabf702739adc61f"
+changelog = """Repurposed Structures 0.1.3 ruins_nether carried: slot status first 5/5 running20 waiting no lease notes slice list ended slice3 0.1.2 just published PR#2112 0.1.3 unused tree. Gate logged first gate-ruinsnether.log file+line jar worldgen/structure/ruins_nether.json:2 generic_nether_jigsaw_structure :5 ledge_spot_offset=-1 :9 LOWEST_LAND set :9-13 advanced spread salt1933599015/36/3 pools start_pool.json:7,16,25,34,43 + side_pool template jigsaw target processor ruins/nether_randomize.json:244 minecraft:rule 18x random_block_match 18x always_true +11x pillar_processor :247...:411 ten self-referencing list :268 etc closure rule+pillar only no Java-only processor kind stays mod pin re-derived processor.rs:795 rule rule_test.rs:150,162 predicates processor.rs:846 horizon:pillar -> pillars.rs:195-209,313 nested/inline decode port-pack processors.rs:225 self-list precedent already carry inliner Ledge zero ledge_spot_offset decoders at pin data form horizon:piece_limited.ledge_offset_y piece_limited.rs:15,170 consumed :583 Repurposed lowest-land port-pack worldgen.rs:677,1371 gate GREEN explicit carry mapping not blocked(ledge_spot_offset) census chiseled_polished_blackstone large_1..5=78,61,114,34,32 threshold>=32. Carry TDD red first verify.py extended red EXIT:1 verify-ruinsnether-red.log missing family only carry.py extended family+ledge mapping verify caught real defect large_1..3 hold one minecraft:chain palette entry 26.3 iron_chain fixed deterministic NBT string splice carry --check reproducible x2 verify PASS45 structures11 sets240 pools95 processors481 templates34 loot74 biome tags270 blocks manifests0.1.3 key mapped horizon:piece_limited.ledge_offset_y=-1 land_search=lowest_land package1232037B 1058 entries60e62d56 build/check forwarded BUILD_LOCAL-unset exit0 fits forwarded n/a marker exit2 content-only. Proved in game tools/e2e-ruinsnether.sh forwarded-first runner kept legs local offscreen guard scoped-local exception ruins precedent runner-ruinsnether.log e2e-ruinsnether-pass.log PASS EXIT:0 unknown id refused exact parsed There is no structure with type repurposed_structures:ruins_nether_nope fresh-site Generated structure +1220 chiseled_polished_blackstone >=32 bounded prior leg ruins_land_cold +37 stone_brick_stairs >=2 disclosed first attempt failed only ctl-JSON quote escaping assertion fixed parsed-chat exact equality rerun e2e-ruinsnether-selftest.log FAIL EXIT:1 purpur inversion nocontent FAIL EXIT:1 There is no structure with type repurposed_structures:ruins_nether gates check-e2e16/16 exit0 check-slice exit0 verify-package1/1."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-14"
 game = "26.3"
