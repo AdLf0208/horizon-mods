@@ -1,0 +1,47 @@
+id = "betterclouds"
+kind = "native-mod"
+name = "Better Clouds (Unofficial)"
+summary = "Soft volumetric clouds in the vanilla style, with their own settings screen."
+description = """
+## Better Clouds (Unofficial)
+
+![Volumetric clouds under a midday sun](https://raw.githubusercontent.com/sivorytks/better-clouds-horizon/main/docs/media/clouds.png)
+
+An unofficial port of [Better Clouds](https://modrinth.com/mod/better-clouds) by Qendolin and orangishcat. It is not affiliated with or endorsed by them; report problems with this port [here](https://github.com/sivorytks/better-clouds-horizon/issues).
+
+Written by AI coding agents, with human direction and testing. Started with [Hopper](https://usehopper.dev).
+
+### Features
+
+- Clouds made of small cubes that drift with the wind and fade out in the distance.
+- Colours for day, sunset, night, sunrise, rain and thunder, with halos around the sun and moon.
+- Its own settings screen with live changes, presets and a colour picker, in English and Russian (Options > Mods > Config).
+
+### Known limitations
+
+- Seen from below the clouds, glass and water look wrong: the pinned build only lets a mod draw after translucent blocks.
+- With an Iris shader pack the mod steps aside and the pack's own clouds show.
+
+### Compatibility
+
+Client only. Native source package for Horizon Nightly 2026-12-06 (`11cd443`), Minecraft 26.3, tested on Windows x64.
+
+Code under MPL-2.0; the files from the original under `assets/` are CC BY-SA 4.0.
+"""
+authors = ["sivorytks"]
+owners = ["sivorytks"]
+owner_ids = [212354936]
+license = "MPL-2.0"
+source = "https://github.com/sivorytks/better-clouds-horizon"
+icon = "icons/betterclouds.png"
+categories = ["decoration"]
+tags = ["port", "clouds", "sky", "client-side", "rust"]
+screenshots = ["screenshots/betterclouds/1.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-14"
+game = "26.3"
+file = "betterclouds.hmod"
+sha256 = "7fa77fcf782d88beb4ff936f126ccb5d3adc8b90cd74a9264f5bd8574741937b"
+changelog = "First release: volumetric cube clouds, day and weather colours, sun and moon halos, settings screen."
