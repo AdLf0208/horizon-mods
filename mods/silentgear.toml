@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-15"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "0cd38e2ef2821101792dfa20b69226afe1072cc726fc8112ed7d0b14e540fb01"
+changelog = """SilentGear 0.2.26 ancient XP finish-only @7ec3f5b: adopted re-verified gate GearEvents248-258 block/225-236 mob (int)(base x0.25 xlevel) pin hook block_drops.experience+living_experience_drop TDD red136 green clippy/fmt/buildx2/check/fits/verify EXIT:0 default PASS; redone SELFTEST only (stopped run never reached EW; intermediate run lacking SELFTEST=1 flaked DP preserved) forwarded attempt logged EXIT:10 calls refusal then pinbuilt-override leg prior legs green FAIL SELFTEST inverted ancient XP comparison ancient459 not below control424 EXIT:1 at EW naming observed; default parsed EW control iron396 ancient stone478 over120 lapis breaks expectations420 vs480 EX zombie iron5 exact stone6 exact ES7/20 ET20 exact EU54/40 EQ/ER/EN/EO/EP/EF-EL green same run; package196712B 0cd38e2e unchanged no rebuild; gates check-slice0 e2e59/59 strict0 skills PASS report var/migration/slice-silentgear-ancientxp.md MIT rank0 publishable yes Tier R compiles forwarded launcher override scoped-local logged."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-14"
 game = "26.3"
