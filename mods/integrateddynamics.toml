@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6cb138a752f584c46f30ae527f5a2cb0900a2073cc917fe6a5c88035ca10c600"
+changelog = """IntegratedDynamics 0.2.12 Fluid Reader remaining aspects (totalamount capacity totalcapacity tanks full empty nonempty applicable fillratio) @7ec3f5b: gate explicit pin fluid handler DOES expose capacity beside amount capacity(index,&resource) resource-relative empty tank reads capacity0 recorded scope/deviations gate log+notes no blocked. TDD red forwarded first fluid aspect pure rules fail incl edges green51 tests clippy/fmt0 buildx2 identical check0 fits-pin0 verify0 forwarded hazard protocol pulls held. Fresh default PASS EXIT:0 legs A-P same run empty differential empty:15/applicable:15/nonempty:0/full:0/tanks:1/fillratio:0 level1 amount:333 capacity:1000 totalcapacity:1000 fillratio:0.333 channel5 level3 amount:1000 full:15 fillratio:1 all parsed exact SELFTEST=G FAIL exact fluid fillratio0.333 expected0.334 EXIT:1 control FAIL EXIT:1 gates check-e2e46 strict0 check-slice0 skills PASS package88956B 6cb138a7 version0.2.12 MIT rank0 publishable yes launcher override scoped-local logged forwarded attempts per step queue-checked placement rule."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-15"
 game = "26.3"
