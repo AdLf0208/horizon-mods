@@ -31,9 +31,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-14"
+game = "26.3"
+file = "rangedpumps.hmod"
+sha256 = "e1e874b32b9d1a1c0bed18f46308b87b535a4a4e1b420f854b724b238a956478"
+changelog = """RangedPumps 0.2.2 recut 0b14f8acfd97fa2c750e42795249dcc981178ca4 -> 7ec3f5b46c2cd06bff377e8080bffef3e7edff19 + in-game proof at new pin: audit first repin-7ec3f5b/repin-audit.log 291 frozen uses.json entries id+hash vs expanded surfaces sanity vs0b14f8a 291 present-identical0/0 vs11cd443 291/0/0 vs7ec3f5b 291/0/0 zero removals every section both hops breaking subset none touched zero uses hits indirect Block scaffolding_collision gain Block::new hash identical verdict runtime carry-over no glue runtime.rs sha81d6b6ed unchanged. Artifact determination single deliverable rangedpumps.hmod registry main owner AdLf0208 only0.2.1 identical sha no open MR notes .hnmod retired history 0.2.2 verified unused. Manifests flip recorded horizon-mod.toml ffef9924->4a68b92b Cargo87786689->962fa9f1 .horizon/sdk restaged only other edit tools/e2e.sh CTL horizon-7ec3f5b header0.2.2. Ladder forwarded BUILD_LOCAL unset15 tests incl scan-termination pins preserved clippy0 fmt0 buildx2 forwarded identical check291 items Made for7ec3f5b fits forwarded made-for verify-sdk-package1/1 runtime identical. E2E initially blocked launcher-calls: forwarded launcher EXIT7 remote no7ec nightly forwarded e2e EXIT1 no exported game scoped-local EXIT10 calls.json unknown asset kind (launcher binary Dec10 predates Kind::Calls pin sdk.rs:157). Proof follow-up with pin-built launcher (horizon-7ec3f5b checkout build installed ports/_shared/bin/launcher-pinbuilt-7ec3f5b): queue5/5 15 waiting forwarded launcher retry EXIT7 fresh scoped-local combined lease HORIZON_LAUNCHER_OVERRIDE pinbuilt log line x2 release bypassed game native-7ec3f5b-5bb6c7037bcc rangedpumps0.2.2 exported. Legs parsed A source202,100,0->stone tank water1000mB B cauldron203,102,0->water_cauldron tank0 C pump204 air working tank0 D stair206 still oak_stairs tank0 E source210 still water tank0 F working range0of3 scan210 empty0/32000 G pump212 bottom done range1025of1024 ticking PASS EXIT:0 SELFTEST FAIL pump drained stone assertion alive EXIT:1 CONTROL no-package unknown item rangedpumps:pump EXIT:1 verdict recaps appended FAIL lines intact logs copied recut dir sha unchanged27451B e1e874b3 before/after no code changes. Gates check-slice0 e2e7+6 strict0 verify1/1 package27451B version0.2.2 Update ours main."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "rangedpumps.hmod"
 sha256 = "d777c4d644e871003362a3deb4f673319abd0583c2a6ae1647416924233145a7"
-changelog = "First release"
+changelog = """First release"""
