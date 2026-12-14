@@ -1,0 +1,60 @@
+id = "fog_control"
+kind = "native-mod"
+name = "Simple Fog Control"
+summary = "Per-dimension fog begin and end as a percentage of view distance, plus rain, water and far-terrain fog density. No mixins."
+description = """A port of [SimpleFogControl](https://github.com/Draradech/SimpleFogControl) by Manuel Kasten (MIT), rewritten in Rust for Horizon on Minecraft 26.3. The original patches three vanilla fog classes; this port does the same work in Horizon's `render_fog` hook, so it changes no game code and needs no mixin — which also makes it buildable into Horizon Pocket Edition on iOS.
+
+Every begin and end is a percentage of the view distance, as in the original. It is a client-side render tweak: it changes no world state, no gameplay and nothing another player sees; the fog it replaces is vanilla's own for the frame.
+
+## Multiplayer
+
+**Check the server's rules before using this on a server you do not run.** Some servers disallow client mods or visibility changes, and anticheat or moderation tooling may treat a changed view distance or cleared fog as a cheat, even though this one alters nothing but the fog drawn on your own screen: it sends no packets, changes no movement, reach or aim, and reveals nothing the game had not already sent you. On a server that forbids it, turn it off rather than argue the point.
+
+| Setting | Default | What it does |
+|---|---|---|
+| Overworld fog | on | Controls the overworld and any other dimension that isn't the Nether or the End |
+| Overworld: fog begin / end (%) | 70 / 130 | Where the terrain fog starts and ends |
+| Overworld: far fog density (%) | 0 | When above 0, the fog end is replaced by the distance that puts this much fog across the far-terrain range |
+| Rain fog | on | Vanilla's rain fog replaced by these values, eased in and out |
+| Rain: fog begin / begin indoors / end (%) | 0 / 25 / 110 | The rain values; indoors counts as under a roof |
+| Rain: far fog density (%) | 0 | As above, for the rain end |
+| Rain: fog apply speed | 1 | How fast the rain fog fades in and out, per tick |
+| Nether fog | on | The Nether's own begin and end |
+| Nether: fog begin / end (%) | 5 / 80 | Closer than the overworld, as the original has it |
+| End fog | on | The End's own begin and end |
+| End: fog begin / end (%) | 70 / 130 | |
+| Water fog | on | Fog while the camera is in water |
+| Water: fog begin / end (%) | -20 / 90 | The begin is negative, as the original's is: the fog starts behind the camera |
+| Water: fog end in swamps (%) | 60 | Used where the game's own water fog is the murky one |
+
+## Where it differs from the original
+
+- **No `waterVision` multiplier.** The original scales the water fog end by the player's water vision (0.25 at least). The mod API doesn't offer that number to a client mod, so conduit power and water breathing don't clear the water fog further here; the vanilla fog they produce is replaced.
+- **Swamps are recognised from the fog.** The original reads the world's `water_fog_end_distance` attribute (swamp: 60, elsewhere 96) and compares it with 90. A client mod can't read that attribute, so the port makes the same comparison on the water fog end the game computed for the frame: below 90 counts as a swamp.
+- **Far terrain density replaces the "voxy" setting.** The original's `*EndVoxy` options exist for the Voxy mod's far chunks. Horizon has far terrain of its own, so the same density formula is applied to the frame's view distance.
+- **Lava and powder snow are left alone**, as the original leaves them; blindness and darkness fog stay vanilla too.
+- **No mod menu.** The settings live in Horizon's own Options > Mods page, and are saved by the game.
+
+The fog is applied per frame from the values the game computed, so another mod that also changes fog later in the frame wins. The rain and indoor factors ease over real time, not per frame, so the fade looks the same at any frame rate. A fog the game would reject (a NaN, or an end not past its begin) is repaired before it is returned, because a rejected request shows vanilla fog with nothing said.
+
+## Credits and licence
+
+Port by ez-ok, after [SimpleFogControl](https://github.com/Draradech/SimpleFogControl) by Manuel Kasten. MIT licensed; the upstream copyright notice is kept verbatim in `LICENSE`, and the package's `horizon-mod.toml` declares `license = "MIT"`.
+
+Built and tested against Horizon Nightly 2026-12-06 (`11cd4438`). Native code runs with the player's permissions; the source is in the linked repository, and this page's file is made from it."""
+authors = ["ez-ok"]
+owners = ["ez-ok"]
+owner_ids = [130765794]
+license = "MIT"
+source = "https://github.com/ez-ok/fog-control-horizon"
+icon = "icons/fog_control.png"
+categories = ["utility"]
+tags = ["fog", "render", "client", "port", "rust"]
+
+[[versions]]
+version = "2.0.1"
+published = "2026-12-13"
+game = "26.3"
+file = "fog_control-2.0.1.hmod"
+sha256 = "6fe335c518c1c0881cccb8db2bc093e944fb829b1636dbc7e199d1d86e3288e5"
+changelog = "Re-pinned to Horizon Nightly 2026-12-06 (11cd4438), the registry's current engine revision; the manifest's authors now say ez-ok. Settings, defaults and code are unchanged from 2.0.0."
