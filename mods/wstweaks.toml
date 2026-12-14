@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-14"
+game = "26.3"
+file = "wstweaks.hmod"
+sha256 = "4eba28af30446abc4e73d2c19bc41be454ea1357e4310f31f8a5ddc53c23314e"
+changelog = """WStweaks 0.2.8 blade fireworks labelling: gate first logged bladefireworks-11cd443/gate.log+upstream.log slot status first no orphan lease upstream 1962c69 ImmolationBladeItem.java:23-24 sets health1 then target.hurt(new DamageSource(holder(DamageTypes.FIREWORKS)),150) plain source no causing/direct only blade beheading hit labelled WSTLootModifier.java:34,36,39 fireworks (or blade-in-hand) kill guarantees wither/skeleton skull SDK11cd443 EntityRef::hurt(host,damage_type,amount,direct,causing) present generated host:1226 vocab entity_hurt game entity_hurt->hurt_target loot damage_source read present already shipped kill_mob present unlabelled gap weapon_item resolves nothing direct==0 no-mark discriminator gate green no blocked symbol. TDD RED runtime test failed compile 8 errors TEST_EXIT=101 GREEN runtime FIREWORKS BLADE_BEHEAD_DAMAGE=150.0 BladeHit::lethal_damage suite23 passed was22 glue Blade::hurt_enemy health1 entity.hurt(host,minecraft:fireworks,150.0,None,None) fallback marked kill_mob only when not Some(true) shove rolls drawn after hit upstream. Ladder forwarded FIRST BUILD_LOCAL unset fmt0 clippy0 test23 buildx2 byte-identical check0 fits0 11cd443 made for verify-package1/1 forwarded failures exact steps launcher forwarded exit127 launcher-build-forwarded.log e2e forwarded exit127 e2e-bladefireworks-forwarded.log scoped-local only those steps buildproof precedents headless no screenshot visual claim parsed ctl only. Proved in game same0.2.8 bytes BLADEFIREWORKS=1 PASS EXIT:0 ordinary death skeleton_skull stacks0 blade kill exactly1 parsed count1 skeleton_skull inventory skull0 no-mark diagnostic mark temporarily removed launcher rebuilt PASS EXIT:0 exactly1 only fireworks loot rule added it mark restored byte-for-byte src cmp-clean vs package BLADEFIREWORKS_SELFTEST=1 FAIL EXIT:1 DID-drop branch default PASS EXIT:0 conversions fragments1->2 stacks/0->0 alias fire curves exact-1 skull strengthened spawn-stage probe SELFTEST FAIL+EXIT:1 LOGSURFACE PASS selftest FAIL ALLBIOMES DELETESWORDS CONFIGKEYS PASS CONTROL PASS honest intermittent one early selftest read0 skulls dead skeleton bone/arrow grounded failed either-way branch rerun same bytes exactly1 recorded suspected player pickup during wait mini leg steps away after swing prints inventory skull0 recorded runs harness-only package unchanged pre-fix PASS kept e2e-bladefireworks-rerun1.log. Gates check-slice exit0 e2e73/73 exit0 VALIDATION+notes updated digest pins ladder leg table."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-13"
 game = "26.3"
