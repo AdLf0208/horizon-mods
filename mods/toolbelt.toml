@@ -23,6 +23,14 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-14"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "33082c2e829324fd2d25d8467f9bf20c9fa684ccee75be3fa79df07f23046018"
+changelog = """ToolBelt 0.2.6 full radial menu screen finish-only adoption: gate GREEN no blocked symbol adopted predecessor logged census radialmenu/gate-grep.txt upstream ToolBelt radial semantics R-down open gated allowed hand + found belt radii30/60 items at45 sector angles ((i/n)+0.25)*2PI+PI mouse-release pick click-outside/Escape cancel pin11cd443 client surface present ScreensClientHost::{mod_screen_open,mod_screen,mod_screen_close} screen_render_post+DrawContext screen_mouse_button_pressed_pre screen_closing client_tick_post 0.2.4 input_key+send_chat generalised level-0 /toolbelt pick <slot> wearing/Curios untouched. Adopted gate runtime geometry/pick rules+tests first glue open/render/mouse-pick/cancel server pick e2e leg14 manifests0.2.6 predecessor TDD red redone re-verification (1) launcher game rebuilt current sources predecessor probe/e2e ran stale binary wheel never opened slot-0 tap failed kept superseded-e2e-launcher-0.2.6-stalebinary.log (2) R-release tap rerouted screen_key_released_pre + client_tick_post bound-key poll input_key releases do not arrive while mod screen open probe-proved TDD red unit-red3.log TEST_EXIT:101 green (3) sector icons1px->16px item_stack size GUI pixels (4) full ladder rerun fresh final sources unit30 passed TEST_EXIT:0 sdk-test5.log clippy CLIPPY_EXIT:0 sdk-clippy3.log fmt package-scoped clean FMT_EXIT:0 sdk-fmt3.log buildx2 forwarded byte-identical BUILD_EXIT:0 sdk-build4/5.log check forwarded CHECK_EXIT:0 sdk-check2.log fits forwarded FITS_EXIT:2 no SDK release scoped-local11cd443 made for FITS_EXIT:0 sdk-fits-local2.log verify-package1/1 verify-sdk-package2.log launcher forwarded exit10 ALSA/udev launcher-build-forwarded2.log scoped-local LAUNCHER_EXIT:0 launcher-build-local3.log e2e forwarded E2E_EXIT:1 no-exported-game e2e-forwarded-attempt.txt scoped-local default PASS EXIT:0 e2e-launcher-0.2.6.log. Proved in game pick slot1 from screen held parses minecraft:iron_axe exact readout [0:iron_pickaxe,1:iron_pickaxe] slot0 kept plain-stackable pick swaps nothing Escape cancels swap both directions+tooltip+recipes/anvil+all prior recut legs green same run SELFTEST FAIL EXIT:1 e2e-selftest-0.2.6.log screenshots read-opened agreeing radial-open.png pickaxe tile0 axe tile1 hub tooltip-belt.png Upgrades:7 (9 slots) tooltip-pickaxe.png no belt line tooltip-diamond.png name only. Gates check-slice exit0 e2e13/13+2/2+9/9 exit0 skills PASS slot status first/last no orphan lease package59871B 33082c2e 35 entries."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-14"
 game = "26.3"
