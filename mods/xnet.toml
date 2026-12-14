@@ -29,12 +29,20 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.4"
+published = "2026-12-14"
 game = "26.3"
 file = "xnet.hmod"
-sha256 = "f0522c24886eef6fe18f3288b288fecf582be08815a41ef5f3e0719b8e6d341d"
-changelog = "First release"
+sha256 = "136c6d485e4b4810c455a506219feba92cd558c27c2a74b718504748924e9b26"
+changelog = """XNet 0.2.4 energy channel buffer slice: gate citations gate.log jar analysed commit559b1d9 Config.java:75-80 capacity100000/receive1000 :125-133 controllerRFT0 channel1 FE/tick operation2 FE brief :141-147 antenna ranges at that commit corrected values identical TileEntityController.java:290-300 pays per enabled channel before tick :316-326 short buffer consumes nothing :134 receive-only storage saved NBT energy :417,444 ChannelInfo.java:84-87,100-102 enabled=non-none type ItemChannelSettings.java:304-316 2 FE per candidate attempt spent even refusal pin ModEnergyBuffer containers.rs:233-251 Registrar::block_energy + default ENERGY energy_capability.rs:12-35 engine store native_energy.rs:12-89 fluxnetworks precedent lib.rs:1622 verdict minimal subset expressible fluid/logic/energy channel transport stays gap parent rftoolsbase read-only sha9512263f 0.2.7 logged per run machine_frame present slot status first no orphan lease BUILD_LOCAL unset forwarded FIRST e2e scoped-local only after logged forwarded failure exact e2e step EXIT:1 e2e-forwarded.log. TDD red forwarded23 passed4 failed red-test.log green27 passed clippy0 fmt0 buildx2 byte-identical check xnet0.2.4 73852 bytes fits11cd443 made for all forwarded verify-package1/1 launcher native-11cd443-f3a30e488d46. Proved in game one PASS run e2e-energy.log EXIT:0 charged600 FE stored exact buffer587->336 FE over209 ticks21 paid operations drop251=209x1+21x2 EXACT destination22 stone drained0 (50 ops source14 kept) 50 unpowered ticks buffer/ops/source/destination unchanged recharge500 FE (500 FE stored) destination50->55 buffer435 controller craft+blue place legs green same run buffer persists D relaunch SELFTEST=energy FAIL observed buffer drop246 FE over206 ticks20 operations jar formula demands246 EXIT:1 CONTROL connector-not-registered EXIT:1 two harness races found/fixed game preserved e2e-energy-fail.log selftest-flake1.log port formula exact both. Gates check-slice exit0 e2e14/14 exit0 skills PASS package73852B 136c6d48 54 entries no packed lock own target cleaned617MB headless no screenshot 0.2.4 verified unused."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-14"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "2b6da41cf0b3082c7ddbeb5d53effed458957b082512ff71df119e0f6560c6f7"
+changelog = """XNet 0.2.3 recut at Horizon 11cd443 + controller recipe crafts (finish-only adoption after spawn deaths): adopted after re-verification repin gate evidence/xnet-recut-controller/repin-gate-respawn.log controller+blue-place OPEN additive census TDD red evidence/xnet/repin-11cd443/red-test.log 19 passed4 failed predecessor tools/e2e.sh craft_check.py content runtime recipe rules blue block links c:ingots/iron redone fresh forwarded-first BUILD_LOCAL unset unit TEST_EXIT:0 23 passed recut-test.log clippy CLIPPY_EXIT:0 fmt FMT_EXIT:0 after fixing one new-test hunk first forwarded FMT_EXIT:1 buildx2 byte-identical BUILD1/2_EXIT:0 cmp clean CHECK_EXIT:0 FITS_EXIT:0 xnet0.2.3 11cd443 made for verify-package1/1 launcher native-11cd443-aeaabcf9060f e2e legs scoped-local after logged forwarded failure exact step e2e EXIT:127 remote cwd lacks script cannot render offscreen slot status first no orphan lease none duplicated. Discrepancies artifacts win delivered xnet.hmod was still 0.2.2 @0a875da no 0.2.3 package existed rebuilt parent moved mid-slice gate read rftoolsbase0.2.6 28fbc835 every in-game leg loaded 0.2.7 9512263f 78162B sha logged per run machine_frame present both first PASS run failed blue place FAIL cannot place xnet:connector_blue EXIT:1 preserved root cause pin source chorus_plant template survival requires supports_chorus_plant end-stone family below harness fixed end-stone supports deviation recorded blocked(no content-block survival override for content blocks at 11cd443). Proved in game one run A-F+P+E green controller craft two-package parent content second --dev-mod count1 item xnet:controller slot200 rftoolsbase:machine_frame every other ingredient consumed0 stone/stick centres null blue place placed xnet:connector_blue + netcable_blue plain paper minecraft:air PASS EXIT:0 e2e-recut.log SELFTEST=controller FAIL controller crafted xnet:controller x1 inverted check demanded nothing EXIT:1 rerun once after reducing fail() dump80->8 lines verdict in check-slice tail window CONTROL FAIL connector1,100,0 did not register minecraft:air EXIT:1. Gates check-slice exit0 e2e5/5 and10/10 exit0 skills PASS energy/fluid/logic channels + controller RF cost remain gap1 not ported."""
 
 [[versions]]
 version = "0.2.2"
@@ -43,3 +51,11 @@ game = "26.3"
 file = "xnet.hmod"
 sha256 = "305e8976a5982ae8ea17deae0267f85befb0f737bf1da7eebe52e439289dfb67"
 changelog = """Slice 2, the item channel's amount and destination policy: `SINGLE`/`STACK`/`COUNT` with `extractAmount`, the stock-keeping `count` on either end, and `PRIORITY`/`ROUNDROBIN` destinations — the rules upstream's `tickItemHandler` and `fetchItem` already carry, now saved per connector and surviving a relaunch. Three carried artefacts were dead and are fixed: the recipes were in the 1.21.1 `{"item": …}` form the pin rejects, so every one logged `invalid ingredient` and crafted nothing; the cable and connector loot tables dropped a block id that has no item, so breaking one gave nothing usable; and the recipes' `c:` tags were declared by no mod, so the four tags are carried with their vanilla members. Proven in game: stack mode moves 20 of 20 in one operation where single moves 1; a count of 16 moves 160 in 100 ticks; `stock 5` fills the target to 5 and `keep 5` leaves 5 at the source; round robin sends 10 east and 10 south where priority sends 0 and 20; an unknown mode is refused with the readout unchanged; and the settings survive a relaunch and keep moving items."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "f0522c24886eef6fe18f3288b288fecf582be08815a41ef5f3e0719b8e6d341d"
+changelog = """First release"""
