@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-14"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "32f6b726b2f94be689c97e5f51889a4ccebed3fec81016a6c19026d401e99073"
+changelog = """ComputerCraft 0.2.51 nested-call-arg pcall-argument MINTED slice52: probe first pcallnestedarg-probe-0.2.51.md aa43a886 + stock Lua5.4.9 oracle exit0 pcallnestedarg-oracle logs 26 shapes S1-S26 double/triple nest helper return helper receiving multi-return picks tracked-first truncation-first-fresh tracked-second-value fresh/equal/rebind bounds error persistence non-last computed callee status-first nested pcall plain-assignment aliased argument chunk-level varargs suspensionx4 verdict mint arg_tracks[1] slice-48 tracked evaluation already names outer track one call arm registering inner parameter in those tracks + verbatim shift slice-51 field-arm shape tracked-second-value status-first chunk-level stay copy-local bounds call-index vararg-return direct-call-arg:pcall-argument field-argument:tracked-root three table-field parts untouched. TDD red forwarded477 passed2 failed TEST_EXIT:101 red-0.2.51-pcallnestedarg.log green479 passed TEST_EXIT:0 first try ladder forwarded fmt0 clippy -D warnings0 479 passed buildx2 forwarded BUILD1/2_EXIT:0 CMP_IDENTICAL check/fits forwarded HORIZON_SDK_BASE pin channel CHECK_EXIT:0 FITS_EXIT:0 launcher forwarded failures logged127 path +10 ALSA/udev scoped-local Compiling computercraft computercraft0.2.51 LAUNCHER_BUILD_EXIT:0 e2e forwarded missing-GAME EXIT:1 logged scoped-local legs port dir parent-shell launcher env/exported SELFTEST verify-package exit0 1/1. Proved in game default PASS EXIT:0 phaseBI candidate re-read log bytes real tabs b' the pcall nested-call-argument sort: 1<TAB>2<TAB>3' phases V-BH green same run first post-clause attempt untouched phase-G yaw flake after BI green identical-bytes rerun passed named notes SELFTEST FAIL expected[3<TAB>2<TAB>1] got[1<TAB>2<TAB>3] EXIT:1 BI V-BH green gates after cleaning only computercraft target check-slice CHECK_SLICE_EXIT:0 e2e96/96 CHECK_E2E_EXIT:0 skills PASS runtime f2af7c9c package322380B 32f6b726 186 entries no packed lock 0.2.51 verified unused before bump slot status first no orphan leases."""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-14"
 game = "26.3"
