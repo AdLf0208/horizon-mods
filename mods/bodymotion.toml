@@ -47,6 +47,14 @@ categories = ["decoration", "utility", "adventure"]
 tags = ["animations", "third-person", "player", "client-side", "immersion"]
 
 [[versions]]
+version = "0.3.4"
+published = "2026-12-14"
+game = "26.3"
+file = "bodymotion.hmod"
+sha256 = "e68fde7326a444448eb9726dfc0a319c84e59b6c13ef5802710e8b961e06dc9a"
+changelog = "Rebuilt for Nightly 2026-12-13 (7ec3f5b) and Horizon Mixins e59da90: registry dependencies repinned to the new SDK (serde_json 1.0.157, itoa 1.0.19) and the settings-screen item icon adapted to the new ItemStack provenance field. No behaviour changes."
+
+[[versions]]
 version = "0.3.3"
 published = "2026-12-13"
 game = "26.3"
