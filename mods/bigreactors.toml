@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "da8c0ca4a28b28b0ad3732b4d6e4a47b50452441d580a0a12743ab6a14af487c"
+changelog = """BigReactors 0.2.14 energizer status display: gate first PASS gate-energizerstatus.log jar/upstream tags2.4.9 df6d68c=jar tag and2.4.27 f6cc6514 identical this part clones cited then deleted Content.java:470-471 registers energizerstatus EnergizerPartType.StatusDisplay item:726 same id BE:1219-1220 EnergizerStatusDisplayEntity.java:24-30 empty AbstractEnergizerEntity no tick/container/capability/readout isPartCompatible MultiBlockEnergizer.java:205-208 frame/interior refusal AbstractEnergizerEntity.java:90-104 cells-only interior:358-375 capacity unchanged:240-257 upstream carries no blockstate/model/recipe/tab entry no readout code EnergizerModelBuilder falls back casing pin11cd443 surfaces per part beacon template idle BE part shell scan status path+machine_at membership present 0.2.12/13 precedents nothing blocked. TDD red first8 compile errors TEST_EXIT:101 sdk-test-red.log forwarded to 94 passed clippy/fmt clean forwarded sdk-test-clippy-fmt.log buildsx2 byte-identical sdk-build-final.log check+fits forwarded exit0 sdk-check-fits-final.log dialect44 verify-package1/1 routing BUILD_LOCAL unset forwarded first test/clippy/fmt/build/check/fits e2e scoped-local BUILD_LOCAL=1 only after logged forwarded e2e attempt failed e2e step forwarded-e2e-attempt.log GAME not forwarded EXIT:1. Proved in game phase Q offscreen no screenshot/visual claim formed shell capacity parsed683212743470724 unchanged status displays1 display reads exactly0/683212743470724 FE active false before charge frozen after tap-cut+switch-off exactly controller22360 FE full run18178 FE Q-only17798 FE final-package capacity/active exact all legs wrong-machine reactor charging port not formed (shell has hole) interior display not formed (interior must be filled with energy cells) each restoring SELFTEST=energizerstatus FAIL EXIT:1 real17418 vs flipped0 delivered0.2.13 counterfactual Unknown block type bigreactors:energizerstatus FAIL EXIT:1 phases A-Q green same run e2e-default PASS EXIT:0 harness battery untouched not shipped slice needs none. Gates check-slice exit0 e2e logs64/64 and15/15 exit0 skills PASS gates.log."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-13"
 game = "26.3"
