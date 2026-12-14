@@ -1,21 +1,49 @@
 id = "bodymotion"
 kind = "native-mod"
 name = "Body Motion"
-summary = """Smoother and more expressive third-person animations: eating, drinking, climbing, riding, maps, lanterns, petting and more, with a custom settings screen."""
+summary = "Improvements and missing third-person animations for eating, climbing, riding, swimming, falling and more, plus 3D maps, lanterns, petting and hugging."
 description = """
-Body Motion brings your character to life in third person with smooth, expressive animations for everyday actions.
+Body Motion is a client-side animation mod for Horizon. It replaces the stiff, generic third-person poses with smooth, readable motion for almost everything a player does — and it changes no gameplay: no new items, no hitbox or reach changes, nothing sent to servers.
 
-What it does: • Eating, drinking, climbing, riding boats and horses, crawling, falling, burning, freezing, sleeping and elytra gliding all get natural poses. • Maps and lanterns render as real 3D models in your hands instead of flat icons, including filled maps in both hands. • Crouch next to a wolf or cat and your hand reaches out and follows the animal as it moves. • A crossbow aim limit and a configurable body rotation lock. • Sprinting, swimming and item swapping get their own animation set.
+## Everyday actions
 
-What's new: • Custom settings screen with tabs for Animations, Hold Up Items and Lanterns, with toggles, sliders, choices and item search. • 3D maps in both hands and 3D lanterns. • Petting that follows the animal with smooth aim. • Vanilla-friendly: a spear in use stays vanilla, and eating/drinking poses trigger only for real food and drink.
-"""
+- **Eating and drinking**: the hand lifts to the mouth, with chewing and a natural lowering back down.
+- **Climbing**: alternating arm reaches on ladders, with sliders for arm swing, reach and speed, and an optional turn to face the ladder.
+- **Rowing and riding**: boat paddling, horse riding with leg poses and a rear for the horse, and the rider's arms and legs following the mount's step.
+- **Swimming, sprinting and item swapping**: each gets its own motion instead of the vanilla arm swing.
+- **Falling**: a slow flail that builds with the length of the fall, so a short drop is calm and a long one is not.
+- **Crawling, sleeping, burning and freezing**: poses for each, with shivering in powder snow and a proper crawl posture.
+- **Elytra**: small tweaks while gliding, so the body reads as flying rather than standing.
+
+## Hands full of things
+
+- **Maps in the world**: a filled map renders as a real 3D board in your hands, two-handed when both arms are free and one-handed while another action claims an arm.
+- **Lanterns**: a real 3D lantern with a two-axis pendulum swing.
+- **Hold Up Items**: chosen items raise into view with configurable offset and camera shift; modes for everything, only chosen items, nothing, or everything but chosen. Optionally only your own item shows.
+- **Two-handed items**: off-hand items join the main hand where it makes sense, the off-hand item hides while you draw a bow, and a crossbow aim limit keeps the pose readable.
+- **First person**: a first-person crossbow pose and a body rotation lock that works in first and third person.
+
+## Animals and friends
+
+- **Petting**: crouch next to a wolf or cat and your hand reaches out and follows the animal as it moves, with smooth aim.
+- **Hugging**: look at another player and hold the middle mouse button; your model opens its arms wide. It is local and does not affect anyone else.
+
+## Make it yours
+
+Everything has its own switch. **Options → Mods → Body Motion** has three tabs — Settings, Hold Up Items and Lanterns — with toggles, sliders, choices and a searchable item list. Smooth animation blending can be tuned or turned off, the body rotation lock has off, fixed and smooth modes with adjustable angles, and the Hold Up Items and Lanterns lists decide which items the mod reacts to.
+
+## Good to know
+
+- **Client-side only**: it is a rendering mod. Other players see the animations only if they install it too.
+- **Works in singleplayer and on servers**, with nothing to install on the server.
+- **MIT licensed**, with the source on GitHub."""
 authors = ["romaeboj"]
 owners = ["Dbdbdndbbsbs"]
 owner_ids = [97656496]
 license = "MIT"
 source = "https://github.com/Dbdbdndbbsbs/BodyMotion"
 icon = "icons/bodymotion.png"
-categories = ["decoration", "utility"]
+categories = ["decoration", "utility", "adventure"]
 tags = ["animations", "third-person", "player", "client-side", "immersion"]
 
 [[versions]]
