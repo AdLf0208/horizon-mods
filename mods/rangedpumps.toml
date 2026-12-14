@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-14"
+game = "26.3"
+file = "rangedpumps.hmod"
+sha256 = "9cde43c8afbbb1a658f2fc2345d300cdec039dc15fcaef811546ccc39e4421fc"
+changelog = """RangedPumps 0.2.5 server config surface gaps3-4 @7ec3f5b: queue-check first local5/5 12-18 waiting compiles forwarded bare PATH no orphans blocked in-turn every EXIT. Gate first evidence/rangedpumps/configgate/gate-config.log upstream clone13da16f read deleted ServerConfig24-35 range64 0..1024 speed8 0..1024 tank32000mB energyCapacity32000 per-move0 per-drain100 useEnergy true RangedPumps47 SERVER registration BE tick getSpeed85-86 getRange173/229 energy132/158/182 pin measured register_configs+Config::new(id,Server,defaults)->config/<id>-server.toml config_loading/reloading hand text back sibling bhc precedent end-to-end shared Arc<Mutex<ServerConfig>> scope landed range+speed only fresh-pump default maximum from config per-pump /range remains recorded deviation speed0=every tick deferred useEnergy fill-to-full readback timing tank/energy/replace constants already upstream defaults. TDD red forwarded missing ServerConfig/parse_config/format_config/move_period green24 forwarded 20 prior FE/redstone/scan pins +4 config tests runtime ca4557da->e49c182b recorded glue bhc shared-state pattern 0.2.5 verified unused main only0.2.1. Package31225B 9cde43c8 buildx2 forwarded identical check337 items Made for7ec3f5b fits full-hash verify1/1. In game forwarded launcher EXIT7 logged scoped-local override lease native-7ec3f5b-d6bb0f20c9ec two launches one run exact K0 defaults no pre-existing file range0of64 scan232,99,0 speed-8 cadence descended harness found game-written config/rangedpumps-server.toml scratch rewrote range3 speed64 relaunched same world K1 range0of3 scan236,101,0 configured maximum exact speed-64 first column PASS EXIT:0 legs A-J green SELFTEST_CONFIG1 FAIL naming observed '3' EXIT:1 SELFTEST/SELFTEST_REDSTONE/CONTROL FAIL EXIT:1 as before legs repin-7ec3f5b/e2e* 0.2.4 preserved e2e-0.2.4 labelled recaps originals intact gates check-slice0 e2e34/18 strict0 skills PASS verify1/1 version0.2.5 gaps3-4 partially resolved scope stated."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-14"
 game = "26.3"
