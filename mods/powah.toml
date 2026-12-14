@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-14"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "6c3bf896332ba0236ea2913e51fdddf82f4c7ecaca8648cf57b7add00eba0792"
+changelog = """Powah 0.2.37 binding-card tooltip slice37: gate green all parts no blocked symbol BindingCardItem.appendHoverText:82-90 unbound adds info.powah.click.to.bind (Right click to bind. dark gray) bound adds info.lollipop.owner (Owner: %s gray) with ChatFormatting.YELLOW + boundPlayer.name() stored name no self/other branch one class serves both cards Itms.java:42-45 flag never read pin ItemPart::tooltip exists client collect TooltipEvent{stack,lines} ctl no tooltip-text reply pocketstorage hover route parsed ctl ui bounds + screenshots + box differential + vision licence LGPL-3.0-only rank1 jar re-read. Shipped runtime::card_tooltip + both keys TDD red165/1 green166 passed shared append_card_tooltip on CardPart+DimCardPart typed read raw-patch decode fallback slice-35 trap info.lollipop.owner key carried port lang package824911B 6c3bf896 builds byte-identical. Ladder BUILD_LOCAL unset forwarded first scoped-local only after logged exact-step failures fits FITS_EXIT:2 forwarded pin-local11cd443 made for e2e forwarded EXIT:127 local launcher env unit/clippy/fmt/check *_EXIT:0 verify-sdk1/1 dialect+21 carry checks exit0 launcher native-11cd443-8cd9a09afd8d. Proved in game main PASS EXIT:0 all six hover frames read-opened agreeing other-plain/dim Owner: TooltipOther unbound plain/dim Right click to bind. self-bound Owner: Player30403 exact operator UUID ints diamond name only boxes124492-130911 vs111070 diamond SELFTEST=card-tooltip FAIL EXIT:1 first run inverted flip wording fixed rerun control unmodded EXIT:1 regressions boundlook/nobinding/bindingcarddim/panelens/lensofender/crystalblocks/chargedsnowball/dryice/uraninite/reactor/thermo/magmator/link all PASS EXIT:0 same package one parallel batch socket-collided rerun sequentially recorded notes. Gates check-slice exit0 e2e196/196 and245/245 exit0 skills PASS fresh both forms."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-13"
 game = "26.3"
