@@ -30,6 +30,18 @@ tags = ["pbr", "shadows", "reflections", "volumetric", "atmosphere", "water", "a
 screenshots = ["screenshots/zenith/1.jpg", "screenshots/zenith/2.jpg", "screenshots/zenith/3.jpg", "screenshots/zenith/4.jpg", "screenshots/zenith/5.jpg", "screenshots/zenith/6.jpg", "screenshots/zenith/7.jpg"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-14"
+game = "26.3"
+file = "zenith-0.2.4.hshader"
+sha256 = "441c028d422bfbbe9af990010e683ba2c11db41e35f939393579bce117571f7d"
+changelog = """
+Zenith 0.2.4:
+- Rain puddle whitelist & matte materials: restricted rain puddles to hard impermeable stone, masonry, concrete, metals, gems, glass/ice, and obsidian (`MAT_ID_HARD_STONE = 60`), keeping damp raw stone outside puddles naturally matte; expanded `matte_organic` to cover mushroom blocks, wart blocks, pumpkins/melons, bamboo, wooden doors/trapdoors/utility blocks, gravel, sandstone, concrete powder, and unglazed terracotta so organic and untagged blocks stay matte without mirror puddles
+- Perceptual GGX roughness & grazing glare fix: fixed double-squared GGX `roughness` output (`sqrt(aa_alpha)`) and added energy-conserving grazing specular gating for matte dielectrics so grass, logs, soil, and mushrooms no longer wash gray
+- Wet color & overcast rain sky: replaced flat gray wet darkening with chroma-preserving porous deepening, tamed rainstorm direct-sun glare, lifted daytime overcast diffuse fill, and attenuated overcast rain sky sun disc"""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-14"
 game = "26.3"
