@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-14"
+game = "26.3"
+file = "rangedpumps.hmod"
+sha256 = "cd8820e502a30a8cb65e0c749061f0132608e3d3301e0cbfe82c8e6a328837af"
+changelog = """RangedPumps 0.2.4 redstone pause gap2 @7ec3f5b: queue-check first local5/5 15-18 waiting compiles forwarded bare PATH no orphans blocked in-turn every EXIT. Gate first evidence/rangedpumps/redgate/gate-redstone.log upstream clone13da16f read deleted PumpBlockEntity231 level.hasNeighborSignal->REDSTONE priority DONE>REDSTONE>ENERGY>FULL>WORKING :228-241 tick drains only WORKING :87 no redstone config toggle exists corrects older gap note pin exact counterpart LevelRef::has_neighbor_signal host,pos->bool game impl SignalGetter mod_api_host750-753 sibling precedent level.has_neighbor_signal(&*host,pos) harness route measured before coding redgate/probe-signal-route.log adjacent redstone_block lamp lit false->true setblock air->false expressible no block. TDD red forwarded 5-arg PumpState::of/missing Redstone green20 forwarded FE+scan-termination pins intact +2 redstone priority tests runtime5c7737ef->ca4557da recorded glue tick reads neighbour signal freezes scan/drain present fluid push still runs upstream parity info/redstone label Not working due to redstone signal 0.2.4 verified unused main only0.2.1 0.2.2/0.2.3 retained chain. Package28769B cd8820e5 buildx2 forwarded identical check300 items Made for7ec3f5b fits full-hash verify1/1. In game forwarded launcher EXIT7 logged scoped-local override lease native-7ec3f5b-c2c496b8bd54 phase J exact signalled FE-charged500 pump source218,100,0 still water tank0mB energy500 untouched state redstone signal removed stone water1000mB energy400 legs A-I+A-G green PASS EXIT:0 SELFTEST_REDSTONE1 FAIL expected working observed redstone EXIT:1 SELFTEST1 FAIL FE flip400/500 CONTROL FAIL unknown item pump logs repin-7ec3f5b/e2e{,-selftest,-control,-selftest-redstone} 0.2.3 preserved e2e-0.2.3 labelled recaps appended originals intact gates check-slice0 e2e23/13 strict0 skills PASS verify1/1 version0.2.4."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-14"
 game = "26.3"
