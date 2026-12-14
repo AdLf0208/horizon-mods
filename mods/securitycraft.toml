@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.2.75"
+published = "2026-12-14"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "7b7a5f1e769d66d46cf051e1e2fd1d141ca1198e6e63fd5b3f7eea8a6530ccc9"
+changelog = """SecurityCraft 0.2.75 diorite stairs pair slice75 62nd conversion pair: mesh gate FIRST PASS jar75ac9e73f229 5193371B blockstate73b6bc70 straight356cb342 inner7916e4e8 outer636ff954 itema6942b20 loot8e3c4c1f zero builtin/entity10 files parents already carried byte-identical counterpart verdict vanilla minecraft:diorite_stairs no jar-own securitycraft:diorite_stairs 26.3 schema facingxhalfxshapexwaterlogged 80 states hardness1.5 artefact ReinforcedStairsBlock WATERLOGGED re-derived copy all four. TDD red190 passed2 failed exit101 dioritestaairs-red.log green192 passed0 failed. Ladder unit forwarded test result ok192 passed0 failed EXIT:0 lint forwarded fmt --check+clippy -D warnings EXIT:0 0 warnings buildx2 forwarded byte-identical EXIT:0/0 check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 0.2.75 native-mod native-1/11cd443/e59da909 for26.3 11cd443 made for verify-package1/1 recipe-types securitycraft ok EXIT:0 launcher scoped local BUILD_LOCAL=1 absolute Compiling securitycraft1of1 native-11cd443-75d107637891 built EXIT:0 no exit-10 retry needed. In game phases1-84 same run vanilla diorite stairs before minecraft:diorite_stairs / minecraft:diorite_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen before conversion playing diorite stairs after reinforcer securitycraft:reinforced_diorite_stairs same four properties parsed ctl block PASS-diorite-stairs EXIT:0 SELFTEST FAIL expected waterlogged NOT copied EXIT:1 no screenshot phase84 parsed ctl block claim stated notes. Gates fresh check-slice SLICE_GATE:0 e2e115/115 E2E_GATE:0 securitycraft-e2e211/211 E2E_DIR_GATE:0 skills PASS stale duplicate e2e-default-slot.log renamed slot-default-capture-53.log slices23-74 precedent recorded notes package319990B 7b7a5f1e 670 entries no packed Cargo.lock supersedes0.2.74 015b9459 317142B662 registry entry untouched."""
+
+[[versions]]
 version = "0.2.74"
 published = "2026-12-14"
 game = "26.3"
