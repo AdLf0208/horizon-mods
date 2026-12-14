@@ -30,9 +30,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-14"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "3bea12874b69f7f87bf290aad5f30c56d3fb5690447cdf9406277366d5c5190a"
+changelog = """Repeatable Trial Vaults 0.2.1 recut at 11cd443 + first in-game run (gap1 closed): gate first repin-gate.log slot status first no orphan lease none duplicated census old147 entries all same-hash11cd443 block_part parts/blocks.rs:53 item_part_tag parts/items.rs:101 BlockEntityRef::data/merge_data mod_api_generated_host.rs:50,87 SuccessServer item/types.rs:879 carried tag/lang intact no blocked symbol at gate. Deviation glue only tooltip Part attached by tag item_part_tag(repeatable_trial_vaults:can_reset_trial_vaults) instead per-key+runtime id filter gap3 route pack-added tag keys now get line runtime untouched src/runtime.rs byte-identical4a70b0a8. Ladder forwarded first BUILD_LOCAL unset unit15 passed clippy0 warnings fmt clean buildx2 identical check exit0 native-1/11cd443/e59da909 fits exit0 verify-package1/1 all forwarded launcher forwarded FAILED exit10 remote lacks ALSA/libudev logged scoped-local only native-11cd443-1ff502954631 e2e forwarded FAILED no launcher CTL/GAME remotely EXIT:1 logged scoped-local only package13735B 3bea1287 10 entries no packed Cargo.lock removed before build R10 uses.json143 entries made_for11cd443 incl handle:Registrar::item_part_tag supersedes0.2.0 369653ec 16048B @0b14f8a. Proved in game EMBEDDED=0 launcher-built default EXIT:0 CONTROL_GAME unmodded second key click inert keys7->7 stays inactive loot1 (8->7) rewarded list parsed exact before stick control inert reset keys7->6 exact no loot state exact minecraft:vault[facing=north,ominous=false,vault_state=active] loot2 (6->5) save/reopen loot3 (4->3 loot23->33) Counterfactual EXIT:0 Negative EXIT:1 Selftest EXIT:1 reset leg inverted assertion blocked(no-live-be-data-get-readback) data get block rewarded_players returned pre-reset list twice+after save while live vault reactivated/consumed/re-looted both strings quoted transcript clear asserted exact state/key/loot readbacks red runs1-4 evidence Swing gap4 blocked(no-swing-readback-in-ctl-state) parsed reply+key delta prove SuccessServer answer no swing field ctl state reset-swing.png read back no isolable swing frame no visual claim Tooltip gaps3+5 blocked(no-ctl-hover-over-slot) tag attach delivered bytes tooltip-inventory.png read back inventory open8 keys present no tooltip box without hover no visual claim. Gates check-e2e7/7 exit0 check-slice exit0 skills PASS fresh."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "repeatable_trial_vaults.hmod"
 sha256 = "369653ec25879ba3d38dc4ce7cda2c785b72ecd3f2c2b7bd20d35b57c34cc079"
-changelog = "First release"
+changelog = """First release"""
