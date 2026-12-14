@@ -23,6 +23,14 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-15"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "b3ef1b3bb18c806327fceb42d85cc57822d65ce499d485a5d079fc84c7224d2f"
+changelog = """Toolbelt 0.2.10 occupied-only radial display @7ec3f5b: wearing re-gate first same pin verdicts stand blocked(no worn-belt equip/client-readback surface at7ec3f5b) curio/accessor0 ids mod_slot_will_change owner-called only PlaceProvider storage-only client readback main-only tick/renderer blocked(no worn-belt source) no wearing code. Gate upstream RadialMenuScreen229-236,264 visibility slot iff occupied||displayEmptySlots insert iff hand non-empty&&!allVisible displayEmptySlots client key default false ConfigData189-192 pin surfaces present client config registration ctl ui labels sector geometry client hand read GREEN. Evidence default PASS EXIT:0 offscreen size-9 belt tools@0,2+tool hand ctl ui labels exactly0,2,+ pick/cycle trades exact each way insert lands slot1 occupied untouched readout slots3/9[0:axe,1:pickaxe,2:shovel] empty hand labels exactly0,1,2 insert hidden Escape closes /toolbelt insert inert held empty readout byte-identical displayEmptySlots=true relaunch labels exactly0,1 size-2 belt slot0 only SELFTEST FAIL displayEmptySlots=true showed widgets0,1 flipped expectation0,+ fails as must visibility check alive EXIT:1 vision read-opened radial-insert tiles0/2/+ radial-emptyhand0/1/2 no+ radial-displayempty tile0 icon tile1 empty no+ agree parsed labels same run dyed0xB02E26 radial pick swap cycle recipes anvil2->9 tooltip server config control green. Package73331B b3ef1b3b version0.2.10 verified unused unit41 clippy/fmt0 buildx2 identical check/fits full7ec3f5b0 verify0 gates check-slice0 e2e13 strict0 skills PASS compiles forwarded launcher/e2e scoped-local Tier L logged forwarded failures queue-checked every lease."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-15"
 game = "26.3"
