@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "ec50f25decb3a095eca1d0493594353dbe3413f50144cd93614597376bfb2535"
+changelog = """RFToolsUtility 0.2.50 screen_hitblock @7ec3f5b MIT rank0 hosted run49608941509 SUCCESS route github/full released0.2.110 (TDD red293passed4failed stubs -> 301passed): gate ScreenHitTileEntity12-41 dx/dy/dz ScreenHitBlock55-79,87-94,103-114 client attack forwards fractional hit use forwards offset pin block/BE OPEN ctl attack left_click_block OPEN chisel precedent dig cancelled upstream unbreakable forwarded resolution OPEN fractional location blocked(fractional-hit-location) event pos/face/state only no hit location wholesale not taken. Landed hitblock block+BE dx/dy/dz+hits hitblock-link/hitblock commands dig-cancel forwarding screen BE lasthit readout item carry. Evidence HB2 hitblock-link linked[203,101,16] dx0 dy0 dz-2 HB3 screen lasthit=[203,101,18]@[-1,0,0] count2 hitblock hits3 HB1 unlinked counted locally no lasthit screen HB4 not-a-screen + No hitblock there refusals PASS EXIT0 CC/SC/PB/MC green SELFTEST_AT=hitblock FAIL naming lasthit EXIT1 five other inversions EXIT1 headless 0PNGs parsed only no fallback failures kept. Package401872B ec50f25d 518entries gates slice0 e2e55strict0 verify1of1 skills PASS cleanup hosted-only none report slice-rftoolsutility-hitblock.md publishable yes Update appended retained #2344 state checked OPEN title0.2.49 manual gh."""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-15"
 game = "26.3"
