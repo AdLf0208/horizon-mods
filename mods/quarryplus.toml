@@ -39,9 +39,17 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "fd2933a71289ee077459d32675493f6e0d9a779d475728ef34726d4a0369c859"
+changelog = """QuarryPlus 0.2.2 recut 0b14f8a->7ec3f5b @7ec3f5b LGPL native-mod: audit logged before edits census all319 frozen uses identical 0b14f8a/11cd443/7ec3f5b 0 missing/changed either hop; breaking subset untouched entity_inside/living_breathe/server_list_ping/scaffolding_collision/attachment_direction (Block via .id/.item/.properties only)/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp.Rotate/Datapack none used; registry owners AdLf0208 only0.2.1 0.2.2 unused Update; legs derived notes+e2e.sh stated gate log setupx4 A B/C/D controls SELFTEST CONTROL_GAME no screenshot headless; before34457B d94a7808 after34479B fd2933a7 23 entries built x2 forwarded identical flip manifest version+pin stale .horizon/sdk refetched PIN_BIN horizon-7ec3f5b uses320 (+handle BlockStates::block_entity_type) src untouched; ladder test forwarded-alone EXIT:101 SDK absent logged retry after materialising build25 passed fmt clean clippy-D clean check0 fits made-for verify1/1 all forwarded; launcher forwarded EXIT:127 relative + EXIT:7 Nightly-not-7ec scoped-local pinbuilt override native quarryplus0.2.2 killed no-lease waiter PIPE_DONE143 named identical rerun forwarded e2e EXPORT_BUILD_EXIT:7 licensing local; in-game PASS EXIT:0 A Quarry1/10000FE mined27of27 done inventory cobblestonex27 cube air container27 B0/10000 mined0of27 stone inv0 C1000/10000 mined0of27 done D963/10000 mined1of27 inside air outside stone inv1; SELFTEST FAIL expected inventory empty got mined27... EXIT:1 CONTROL_GAME FAIL Unknown block quarryplus:quarry x4 expected mined0of27 got empty EXIT:1; gates check-slice0 e2e10/10 strict0 skills PASS harness fail() repeats FAIL after log dump (was outside tail-12 window) both fail legs rerun identical bytes assertions unchanged disclosed notes; report var/migration/slice-quarryplus-recut7ec3f5b.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-09"
 game = "26.3"
 file = "quarryplus.hmod"
 sha256 = "d94a780871a921bceed2c8116456bbd5e7d414a17bf564523b68a6b8ad64e7ff"
-changelog = "First release: slice 1 of the port, with the full licence and corresponding source in the port repository"
+changelog = """First release: slice 1 of the port, with the full licence and corresponding source in the port repository"""
