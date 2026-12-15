@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "43a18a01f0cdd6484d37f819356f34e76d53139b484374099d2f491cbd8da9cc"
+changelog = """RFToolsBase 0.2.24 brewing stand capture @7ec3f5b GH-primary hosted runs49563560860 RED (E0599 FilterTarget::BrewingStand missing) -> 49567561068 SUCCESS route=github full: standing blocked(no-neighbour-energy-read/no-open-book-handle0/no-smartwrench-selector-block0) re-measured stand gate FilterModuleItem62-82 any-inventory brewing Items slots0-4 landed read consumes BrewTime/Fuel scalars not item slots not read stated verdict EXPRESSIBLE landed table +brewing stand Capture. Evidence ladder+e2e PASS SELFTEST_S14 inverted success stand before glass_bottle3+gunpowder2 exact sneak ok:true component items bottle3 gunpowder2 Whitelist title2entries line exact unchanged reopen A-AF PASS EXIT0 SELFTEST FAIL sneak stand captured bottle3+gunpowder2 EXIT1 screenshots template exported e2e-shots-49567561068 mirror shots-49567561068 manifest 17 PNGs read-opened AF bottle+gunpowder Whitelist(2entries) matches parsed no contradiction tag icon-less pre-existing verdict+sha256 text screenshots-verdict.txt PNGs deleted locally after. Package93863B 43a18a01 96entries local identical verify1of1 70tests gates slice0 e2e122strict0 skills0 backslash0 cleanup PNGs2.6M clone1.4M red120K deleted AGENTS pointer line3 untouched publishable yes Update appended retained #2334 manual gh (main head0.2.21 at gate, 0.2.22/23 ride #2334)."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-15"
 game = "26.3"
