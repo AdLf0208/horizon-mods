@@ -1,0 +1,53 @@
+id = "horizon_ultimine"
+kind = "native-mod"
+name = "Horizon Ultimine"
+summary = "Mine multiple blocks at once with six mining modes, configurable limits and block outlines."
+description = """
+Horizon Ultimine is a native mining utility inspired by FTB Ultimine.
+
+## Features
+
+- Six mining modes: Shapeless, Small Tunnel, Small Square, Large Square, Escape Tunnel and Mining Tunnel.
+- Block outlines and selected block counter.
+- Configurable mining limit from 1 to 512 blocks.
+- Optimized mining in batches.
+- Concentrated item drops and experience.
+- Fortune and Silk Touch support.
+- Tool durability and hunger consumption.
+- Persistent settings and configurable activation key.
+
+## Controls
+
+- Hold the Ultimine activation key while mining.
+- Hold Shift and the activation key, then scroll to change modes.
+- Press F8 to configure the mining limit.
+
+## Multiplayer warning
+
+This mod changes mining behavior. Some servers may prohibit its use, and anti-cheat systems may flag it. Always check the server rules and obtain permission before using this mod in multiplayer. Multiplayer compatibility has not yet been verified.
+
+Independent project inspired by FTB Ultimine.
+"""
+authors = ["MibG1"]
+owners = ["MibG1"]
+owner_ids = [127111627]
+license = "MIT"
+source = "https://github.com/MibG1/horizon-ultimine"
+icon = "icons/horizon_ultimine.png"
+key = "RWRwQ1lmJuj7xIca28Zgq4f1oDUNVkn5x6DXZir/nFGjHsBPvcA+DbjE"
+categories = ["utility"]
+tags = ["mining", "ultimine", "vein-mining", "quality-of-life"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-15"
+game = "26.3"
+file = "Horizon-Ultimine-1.0.0.hmod"
+sha256 = "20f2453bc676ca4fcdc2c739d7eed99146d7ed4c526edcfa088fcfe39c3c6d01"
+signature = """
+untrusted comment: signature from minisign secret key
+RURwQ1lmJuj7xC8ItJk2IVBOMFSyQXCXI+NeIiUB+5gXil8pqzdhqNBldou4ZBl/0+vjXq7RStwPJYBb4igXgo/+8kSXVIIFBQs=
+trusted comment: timestamp:1797355459	file:Horizon-Ultimine-1.0.0.hmod	hashed
+frDs0x6qsVliVI1Xo0k521ehHKcCwFWrNFL/6hneHSMjHGGe69KrEZlEmj+jEjue4wNI4lfoxIhh+53dZdPbDw==
+"""
+changelog = "Initial release with six mining modes, configurable limits and optimized mining. Built for Horizon 7ec3f5b and Mixins e59da90."
