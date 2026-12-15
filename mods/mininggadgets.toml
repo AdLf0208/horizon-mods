@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "568c8b781feadd9d73a0f7d1adba6343353a6173c999707b98e6bb1ae20b2b81"
+changelog = """MiningGadgets 0.2.3 battery upgrade capacity @7ec3f5b: gate upstream v1.18.8 37b5fcc8 clone deleted after tier0 1000000 UpgradeBatteryLevels15 Config66-67 tier1 battery_1/upgrade_battery_1 2000000 :16 Config100-101 tier2 5000000 :17 tier3 10000000 :18 creative INT_MAX :19 items Registration92-95 names Upgrade44-47; apply ModificationTableCommands57-67 sets capacity tier power updatedMaxEnergy replace EnergyStorageItemstack28-35 min-clamped lines35-36+UpgradeTools188-190 refuse second battery by base name no stacking extract restores tier0; port surfaces command route/pure derivation/EnergyHandler clamps exist expressible; TDD red forwarded36/3 failed 35 intact GREEN39 unit clippy0 fmt clean (one test-format fix rechecked) buildx2 forwarded identical136759B 568c8b78 check0.2.3 native-1/7ec3f5b fits made-for verify forwarded1/1+local1/1; impl runtime capacity tiers1-4 bar_damage_for missing-share scaled fixed1000000 range wired energy_of/apply_energy clamps Sight+tooltip denominators GadgetEnergy capacity/insert/extract bar refresh set_energy clamp+(energy,capacity) reply creative fill-on-install NOT implemented recorded gap scope tiers1-4 rule+wiring proof tier1+control+refusal+clear; launcher forwarded EXIT:7 fresh scoped-local override native-7ec3f5b-fd73164c999a EXIT:0 forwarded e2e attempts EXIT:1 far-side export kept; in-game PASS EXIT:0 no-battery capacity1000000 reply Mining Gadget upgrades: battery_1, per block200, range1of1 denominator capacity2000000FE exact not1000000 buffer1500000FE at2000000 refusal The gadget already has battery_2 denominator unchanged2000000 clear buffer10000 capacity1000000 A-H green9800/chest/bedrock8200-9cobble/300/0/cooldown9800-9800-9600/command10000 stone9800 control items none; SELFTEST FAIL capacity denominator2000000 expected1000000 EXIT:1; gates check-slice0 e2e11+7 strict0 skills PASS Tier G skipped no repo brief report var/migration/slice-mininggadgets-batteryupgrade.md MIT publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-15"
 game = "26.3"
