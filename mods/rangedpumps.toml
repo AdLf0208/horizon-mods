@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "rangedpumps.hmod"
+sha256 = "9d8d501cb765aef7a0735938ecd66909ac70e40f876ad8bf7d81e19a22f2b3a2"
+changelog = """RangedPumps 0.2.7 useEnergy completion @7ec3f5b released0.2.110-no-override: gate ServerConfig35 useEnergy default true PumpBlockEntity83 tick fill before drain gate131-142 fill-to-full every tick disabled158 drain100 182 move0 landed config route0.2.5 BE energy int info segment0.3 cadence derived before measuring fill-at-tick-start buffer[31900,32000] draining/refilling exactly32000 pre-drain settled. TDD red forwarded green29 ServerConfig.use_energy default true both spellings parse pure energy_at_tick_start fill rule tick-start fill disabled runtime246fc8c3->8d1f4f46 also landed gauge cube-box geometry gauge_box supersedes scaled-block panel scale-y proved not vary height. Exact native-7ec3f5b-36c82b5897c7 released0.2.110 primary EXIT:0 no override forwarded EXIT:7 logged phaseM pre-drain buffer exactly32000FE no charge ever merged stacked sources99..96 stone tank4000mB 24 rapid samples min32000 max32000 inside[31900,32000] drain-window lease read31900 exact true-mode control phaseA merged500 drain400FE exact distinct A-L green gauge empty0 half420 full2625 stone0 vision shots agree PASS EXIT:0 SELFTEST_USEENERGY FAIL observed32000 EXIT:1 SELFTEST/REDSTONE/CONFIG/RENDER/CONTROL FAIL EXIT:1. Package33284B 9d8d501c buildx2 identical 364 API items made-for fits made-for verify1/1 gates check-slice0 e2e93+31 strict0 skills PASS legs repin-7ec3f5b/e2e*.log rangedpumps-e2e/e2e-useenergy*.log report var/migration/slice-rangedpumps-useenergy.md gate useenergy-gate/gate-useenergy.log publishable YES Tier L compiles forwarded."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-15"
 game = "26.3"
