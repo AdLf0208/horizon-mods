@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "114ed7e9fe5f5b89be6c6d71b3c2894a05ce60e195d9f20b1075cb067974c25c"
+changelog = """RFToolsUtility 0.2.46 force-teleport by probe @7ec3f5b MIT rank0 hosted run49549535782 SUCCESS released0.2.110 direct (gh-slice absent at gate manual template, landed mid-flight, build-slot stub77 recorded stayed hosted): gate licence0 dispatch0 PorterTools43-59 probe-in-hand44-48 crossdim x+.5,y+1,z+.5:55 same-dim y+1.5:57 trigger GUI double-click CMD_FORCE_TELEPORT landed ProbeData/probe_click runtime1175/1185 PB3 dest the_end@203,101,12 ok pin deferred teleport OPEN porter queue teleport_to_level trigger OPEN GUI-less command current-dim OPEN blocked not taken 0.2.46 unused registry main 0.2.45/#2311 untouched. Landed runtime force_teleport Ok-snapshot only warn deviation recorded upstream valid-only list /rftoolsutility probe-teleport main->offhand held probe porter queue [f64;3] targets harness PB6-PB11 receiver GUI not ported TDD red hosted49532620889 277passed5failed todo GREEN283. Proof final ed6ddce ladder packagex2 check fits unit283 native direct PB9 fired dim the_end target203.5,102,12.5 arrived the_end203.5,102,12.5 from overworld PB6/7/11 inert no-probe/no-destination/not-ready unchanged PB10 same-dim fired203.5,102.5,12.5 settled receiver PASS EXIT0 PB0-5 green SELFTEST_AT=probe FAIL EXIT1 SELFTEST_AT=teleport FAIL naming203.5,102,12.5 EXIT1 no fallback earlier fmt/PB9 failures kept logs mirrored slice record. Package370683B 114ed7e9 482entries gates slice0 e2e47strict0 verify1of1 skills PASS cleanup hosted-only none created publishable yes Update (append retained #2311 if open else fresh manual gh)."""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-15"
 game = "26.3"
