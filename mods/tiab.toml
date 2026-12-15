@@ -28,12 +28,12 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "time", "acceleration"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.4"
+published = "2026-12-15"
 game = "26.3"
 file = "tiab.hmod"
-sha256 = "af9399a5e6d02184bb1bd15646de114d253ffc33006ab365ddb2fe119f49f8d1"
-changelog = "First release"
+sha256 = "7058d8a788309365ddce9d8a2a7a0672a728594e08d0f52a829417c469d589a5"
+changelog = """Tiab 0.2.4 phase-B race fix + forced recut @7ec3f5b released0.2.110: gate harness race proved locally hosted pair t309 stored60 total60 -> t321 stored20 total80 only reachable remove-zeroed+one boundary re-store broken remove reads >=60; cites old e2e324-327 unbounded info176-197 accrual lib72,81 upstream TiabMod119-123 TiabItem49-57 b8bb6d6 source-map463 remove runtime92-100 lib224-240 upstream TiabCommand60,83,85,88-91 local repro scratch ctl wait21 a_T280 stored60 total60 -> b0_T316 stored20 total100 FAIL total+40 exact2 boundaries stored20 re-accrual only gate-localize.log. Fix e2e.sh phaseB src untouched pre-remove bpre stored>0 assert total-delta==ACCRUED exactly (t-1)/20 count + stored<=ACCRUED remove took >=bpre subsumes exact-zero; still fails broken remove live scratch no-op80(t242)->80(t246) ACCRUED0 FAIL; fail() reprints verdict tail gate PIN_BIN horizon-7ec3f5b. Bump verdict yes brief unchanged-proof impossible old-pin build failed both placements forwarded+scoped 0a875da no signed SDK 404 check-slice INCOMPLETE recut quarryplus precedent manifest7ec3f5b version0.2.4 unused verified GitLab only0.2.1/0.2.3 product bytes unchanged runtime identical before33762B c5fcfe58 after33767B 7058d8a7 buildx2 identical. Evidence final released native-7ec3f5b-37b399e19b87 default1 PASS stored80(t272 total80)->0(t276 total80) 0 re-stored 204ticks stored0->200 exact default2 PASS stored80(t440)->0(t445 total100) 20 re-stored 204 exact SELFTEST FAIL campfire timer212 expected213 EXIT:1 phaseB green same run no screenshots parsed-only. Gates pipeline run3 OVERALL PASS unit28 clippy/fmt/buildx2/check/fits remote check-slice ok e2e6/6 strict0 skills PASS verify1/1 report var/migration/slice-tiab-phaseb.md publishable yes Tier R compiles forwarded e2e local Tier L one built_tag race attempt2 recovered."""
 
 [[versions]]
 version = "0.2.3"
@@ -42,3 +42,11 @@ game = "26.3"
 file = "tiab.hmod"
 sha256 = "c5fcfe581c7bc0b0dc1e6bbefa4b2470d3588dcd6c7284d76a033ec50d5f1ab6"
 changelog = """Slice 2, the campfire family: campfires and soul campfires are now accelerated targets beside the furnace family. A lit campfire's four cooking timers advance by the game ticks plus the delivered ticks, an unlit one cools two ticks a tick, and a timer stops at its cooking time; the click acceptance, the tick check and the readout all name the family now, so a click on a chest is no longer claimed. Proven in game: over 105 game ticks the accelerated campfire's timer advanced 210 against the control's 134, the accelerated potato finished and dropped while the control was still cooking at 406, and the bottle recipe crafts with both controls empty. This version also corrects an over-tight assertion in the existing furnace leg: a cook that starts exactly at its cooking time completes and discards the increment it added, so the fast-forward can lose up to one tick per completed cook — measured as 59 of 60 sampled intervals exact and one short by exactly one — and the legs now bound by rate times cooks instead of demanding exactness. That is the honest shape, and it replaced an assertion that would have failed intermittently."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "af9399a5e6d02184bb1bd15646de114d253ffc33006ab365ddb2fe119f49f8d1"
+changelog = """First release"""
