@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "ad26f3c3a42d6d9247eb0fda53fbc329bc2cc27446895ded8f45aea402cad13f"
+changelog = """MiningGadgets 0.2.7 Light Placer + minerslight together @7ec3f5b released0.2.110-no-override: gate Upgrade.LIGHT_PLACER light_placer Registration.LIGHT_PLACER ()->0 Upgrade33 item upgrade_light_placer Registration84 cost re-derived UPGRADECOST_LIGHT default100 Config96-97 per placed block charged at placement per-block0 priced port trigger MiningGadget504-521 after mining loop each use tick cell=aimed+face dir shifted right miningRange/2 cw player facing vertical faces ccw side otherwise places iff max brightness<=7 cell air energy strictly>cost drains cost MinersLight19-45 no collision strength0 lightLevel14 replaceable INVISIBLE render minerslight block+item Registration55/71 excluded laser targets MiningCollect98 verdict same-surface lands this slice content declaration vanilla minecraft:light template level14 invisible/empty-collision matching upstream assemble script extended section7 + folding 0.2.1 tool component reruns byte-identical outside new files. TDD red forwarded54/3failed53 intact GREEN57 pure light_cell/light_places/light_placer_active/LIGHT_COST100 attempt_light_place fire after loop (+targets-empty) fresh brightness/air reads spend-before-write candidate minerslight as air never target one placement per shot pulse occupied stops repeats. Package148039B ad26f3c3 167 entries built x2 forwarded identical before145592B d1d2c62e. Ladder unit57 clippy0 fmt buildx2 check0 decl validated167 fits made-for verify forwarded+local1/1 launcher build forwarded released EXIT:7 scoped-local released attempt1 EXIT:10 shared-instance race DT tag scan MG compiled retry EXIT:0 native-7ec3f5b-e2c3030b7d5b export override never e2e forwarded EXIT:1 far-side export kept local released. Proof PASS EXIT:0 inactive light cell air buffer9800(200 exact) install reply Mining Gadget upgrades: light_placer, per block200, range1of1 active cell mininggadgets:minerslight buffer9700(200 break+100 light exact) aimed stone breaks normally occupied second cell kept buffer9800 break only no second charge L/K/J/I/A-H/control none green SELFTEST FAIL light placer cell minerslight expected air EXIT:1. Gates check-slice0 e2e28+15 strict0 skills PASS verify1/1 notes deviations5/9 updated evidence ports/_shared/evidence/mininggadgets/lightplacer/ report var/migration/slice-mininggadgets-lightplacer.md MIT publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-15"
 game = "26.3"
