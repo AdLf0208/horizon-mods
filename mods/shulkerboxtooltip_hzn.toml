@@ -1,0 +1,38 @@
+id = "shulkerboxtooltip_hzn"
+kind = "mod"
+name = "Shulker Box Tooltip"
+summary = "Shows what a shulker box, a bundle or another container holds inside its tooltip, as the original does."
+description = """
+https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon
+Original mod: https://github.com/MisterPeModder/ShulkerBoxTooltip
+
+A Horizon port of [Shulker Box Tooltip](https://github.com/MisterPeModder/ShulkerBoxTooltip) by MisterPeModder, as a WebAssembly mod.
+
+- Hover a shulker box, a bundle, a chest, a barrel, a furnace, a hopper or any item with a `minecraft:container` component and its contents appear in the tooltip, with the original's window, colours and key hints.
+- **Compact preview** while the preview key is held: every distinct item, counts merged, largest stacks first, large counts shortened (`1.2k`, `1M`). **Full preview** shows the whole container grid.
+- Key hints in the tooltip: Shift for the contents, Alt+Shift for the full contents, Ctrl to lock. The window takes the item's dye colour, and the vanilla bundle look is one of the themes.
+- The **Tooltip type** setting decides who draws the tooltip: **Vanilla** keeps the game's tooltip and its preview and adds nothing, **Mod** draws only this mod's lines. A saved value of the old **None** option reads as **Vanilla**.
+- Fifteen settings and 35 window colours, every one with the original's default. They are on the mod's page in Options > Mods, and on the mod's own screen, which opens in a world on F8; that key is a normal binding in Options > Controls.
+- Seventeen language files ship in the package.
+
+It reads item stacks the client already has and draws in tooltips. It changes nothing in the world and sends nothing anywhere. Some servers may disallow client mods: check their rules first.
+
+An unofficial port, not affiliated with MisterPeModder. Original mod: https://github.com/MisterPeModder/ShulkerBoxTooltip (MIT). The port keeps the original's MIT licence text and copyright notice, ships the original's window texture and language files under that licence, and credits the original in `LICENSE`, `NOTICE.md` and `README.md` inside the package. The behaviour the platform cannot reproduce (model-data and entity previews, the ender chest preview and its server half) is listed in the repository's `PARITY.md`.
+"""
+
+authors = ["Xileon-exe", "MisterPeModder"]
+owners = ["Xileon-exe"]
+owner_ids = [193354266]
+license = "MIT"
+source = "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon"
+icon = "icons/shulkerboxtooltip_hzn.png"
+categories = ["utility", "storage"]
+tags = ["shulker", "tooltip", "preview", "inventory", "qol", "port"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-14"
+game = "26.3"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "7a9b20f61e291267ad562458eec6b3d04c702a9974442015afce97966af03122"
+changelog = "First stable release, built for Horizon Nightly 2026-12-13 (`7ec3f5b`). The Tooltip type setting is obeyed: Vanilla keeps the game's tooltip and preview, Mod draws only this mod's lines, and the old None value is gone. The game's own preview image no longer stays over the mod's window. Seventeen language files. The tooltip behaviour is the one 0.2.2 shipped. The package id is shulkerboxtooltip_hzn: shulkerboxtooltip is an archived id of another project, so this port is listed under its own id."
