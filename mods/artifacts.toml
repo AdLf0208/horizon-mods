@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "632878efe1207bb5e66ec0b5a324bb1fdbd2dd7645d20588b969247ca10b3624"
+changelog = """Artifacts 0.2.4 everlasting-food damage+cooldown @7ec3f5b MIT rank0 hosted run49667673792 SUCCESS route github/full released0.2.110 (RED49661262281 unit101 12xE0425 missing rules baseline26; intermediates49662694800 survival-drain never started->creative eat, 49663901953 clippy Host import, 49666218152 fmt kept): gate ModItems131-147 verbatim both foods durability(config) damageWhenConsumed(config.enabled,damageWhenConsumed) useCooldown(config.cooldown) INFINITE_CONSUMABLE configs defineCooldown15 damage1 super64*5=max320 landed0.2.3 max_damage320/max_stack1 vanilla-food-only consumed+wore-nothing per-part DAMAGE PRESENT Hooks::living_entity_use_item_finish event.result replaceable + ItemStack::set_damage bhc/theurgy precedent COOLDOWN PRESENT PlayerRef::set_item_cooldown(host,group,300)+item_cooldown_group pin use-path skips cooldown items theurgy precedent tooltip blocked(no ctl tooltip readback) distinct display-vs-gameplay stated merge #2410 OPEN-at-gate merged by publish main0.2.3 0.2.4 unused. Landed runtime rules 320/damage1/15s300ticks/cooldown-edge + finish-hook glue player-only both foods proves steak game. Evidence unit27 fmt/clippy/native0 ate eternal_steak held damage1/320 SELFTEST=0 components damage1 count1 durability_left319 max320 second immediate held1/320 15s-cooldown refuses cooking furnace200t smoker100t campfire600t worn4.0->5.2 green PASS EXIT0 SELFTEST FAIL damage asserted absent observed1/320 EXIT1 no e2e-shots headless. Package30911B 632878ef rm Cargo.lock x2 identical deployed root version0.2.4 check/fits0 gates slice0 e2e9strict0 verify1of1 skills PASS cleanup tmp30911 target32K deleted report var/migration/slice-artifacts-next12.md publishable yes Update fresh manual gh (#2410 merged checked; main head0.2.3)."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
