@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-15"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "19ca4ea253f6915cb4e8c79c13a2d1de647c34dceefbbc90b1e381eae44eafdd"
+changelog = """ElevatorID 0.2.12 pitch-reset switches @7ec3f5b hosted runs49647326638+49651287986 SUCCESS route github/full released0.2.110 (red49642468898 E0063 missing Switches fields; intermediate49643810586 e2e PASS ladder fmt-only, 49646151547 ladder44 clippy assertions_on_constants + loot flake EXIT1 kept): gate camo stands blocked(trait:BlockPart no shape override) mobSpawn blocked(no deterministic census) same-pin grep notes2424/2483 2425/2484 no reproof; resetPitchNormal expressible default false Config46-48 consumer TeleportPacket75-77 pin EntityRef::rotation mod_api_generated_host596 set teleport_to1313 persist slice14/15 pattern; resetPitchDirectional expressible default true Config50-52 same surfaces neither blocked landed config keys use_xp/xp_amount/same_color/range/precision/activation cited. Landed Switches reset_pitch_normal=false reset_pitch_directional=true pure arrival_with GUI slots13/14 clock-off/spyglass-on config persisted landing_look gated per kind runtime untouched ee6aa4ed tree==package bump0.2.12 unused gh registry no0.2.12 PR#2382 checked at gate. Evidence 44tests fmt/clippy0 e2e PASS EXIT0 pitch normal-off y67 yaw33 pitch40 normal-on pitch0 directional-on yaw270 pitch0 directional-off pitch40 post-restart slots13/14 spyglass+clock SELFTEST=pitch run49651287986 FAIL expected pitch40 resetPitchNormal-on observed0.0 EXIT1 manual-template inverted step test-branch commit37c1bff push-triggered API403 backoff sparse recorded configvalues/persist/facing/XP green screenshots both runs exported read-opened arrow present true/back absent false/gone agrees pixel verdicts+sha shots-verdict texts PNGs deleted. Package189129B 19ca4ea2 261entries x2 identical check/fits0 verify1of1 gates slice0 e2e64strict0 skills PASS cleanup clones4.2M tmps PNG dirs target692K deleted report var/migration/slice-elevatorid-next10.md publishable yes Update fresh manual gh (#2382 MERGED checked at publish; main head0.2.11)."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-15"
 game = "26.3"
