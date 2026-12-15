@@ -24,6 +24,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "enchanting", "machines", "utility"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "bdf8df5967d4558bada37effcb5d8f0697ac34299fb22ac4a6e4dd04aeaaa536"
+changelog = """DisEnchantingTable 0.2.5 remaining baked knobs @7ec3f5b hosted run49570181133 SUCCESS released0.2.110 native-build direct (RED49549364715 37passed1failed new knob test only -> ladder EXIT0x3 38passed): resets_repair_cost EXPRESSIBLE upstream DisEnchantingMenu96-97/AutomaticDisEnchantingProcess26-28 sets REPAIR_COST0 landed reader lone baked-constant strip_patch threaded live settings through finish; requires_experience EXPRESSIBLE DisEnchantingStrategy53-56 runtime::charge already honoured live settings parser-only; uses_points EXPRESSIBLE DisEnchantingMenu119-122 points-vs-levels deferred take carries Charge executes/refunds by console name in priced units (automatic+levels included) manual levels unchanged. Evidence levels charge level9->7 xp135->91 book sharpness3 uses_points=false cost2 live reload; points control cost2 xp133 level8 exactly2 points; free take cost0 xp0 level0 book produced requires_experience=false at 0xp; resets true repair_cost {} removal marker cleared false repair_cost7 kept both data get readbacks; automatic same run charge30 xp135->105 far table intact PASS E2E EXIT0; SELFTEST FAIL expected points charge2 xp135->133 observed level drop9->7 xp135->91 EXIT1 in-workflow inverted. No visual claim offscreen parsed only no screenshots. Package63538B bdf8df59 built x2 identical hosted proved check/fits0 gates slice0 e2e30strict0 verify1of1 skills PASS cleanup export274M native1006Mx2 target480K clones deleted remote unreachable recorded report var/migration/slice-disenchanting_table-knobs.md publishable yes Update fresh manual gh (#2328 merged checked, 0.2.4 not duplicated; 0.2.5 verified unused)."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-15"
 game = "26.3"
