@@ -23,6 +23,14 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-15"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "81ab7891fdd49c8005a0537ef259a6aafc3859dc7ac08b1d212464109910bc95"
+changelog = """Toolbelt 0.2.11 releaseToSwap @7ec3f5b: wearing re-gate verdicts stand blocked(no worn-belt equip/client-readback surface at7ec3f5b) curio/accessor0 owner-called slot hook only storage-only providers main-only readback tick/renderer blocked(no worn-belt source) no wearing code; gate upstream releaseToSwap client default false ConfigData177-180 tick->clickItem hovered RadialMenuScreen164-172 GenericRadialMenu110-125 pin surfaces present all three release routes+hover read+persisted client config GREEN. Exact default PASS EXIT:0 offscreen written releaseToSwap=false disk rewritten true+relaunch hover slot2 anchor(252,142) radial-release-hover.png read-opened slot-2 tile hover shade let go held iron_shovel readout [0:iron_pickaxe(1),2:iron_axe(1)] exact hub release inert held/readout byte-identical hub frame no highlighted tile empty-hand release slot2 extracts axe exact default false slot-0 tap existing swap leg both directions SELFTEST FAIL letting go over slot2 traded it observed held iron_shovel release check alive EXIT:1 same run dyed radial pick/cycle/insert occupied display configs recipes anvil tooltip control green. Package74716B 81ab7891 version0.2.11 verified unused unit42 clippy/fmt/buildx2/check/fits/verify0 gates check-slice0 e2e13 strict0 skills PASS report var/migration/slice-toolbelt-releasetoswap.md publishable yes #2201 not duplicated Tier L offscreen legs local-guarded compiles forwarded."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-15"
 game = "26.3"
