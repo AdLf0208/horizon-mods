@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.36"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "4027bfc3d74e3a32eea5dd39a4714f8d6d6b5c46fa57ead5eda896595a133471"
+changelog = """ExtendedIndustrialization 0.1.36 kill advancement slice37 @7ec3f5b: adopted pre-pause gate EXPRESSIBLE + STOPPED resume re-verified upstream/pin; redone RED forwarded exit101 full impl ladder in-game notes/report; gate award LethalTeslaCoilComponent133-142 hurt->!isAlive->online placer->KILLED_BY_LETHAL_TESLA_COIL.trigger(owner,entity) trigger id extended_industrialization:killed_by_lethal_tesla_coil EICriterionTriggers19 entity-predicate53-38,61-64 only advancement kill-wither type minecraft:wither pin PlayerRef::trigger_criterion+conditions native_criteria59-85,183-197 criteria11-22; two in-game defects fixed same-tick death health None-or-zero (just-killed reads living) + parentless shown root needs background (kill-wither parentless stone; MI/EI parent trees not carried); exact default PASS EXIT:0 fresh placer recorded fake Tesla<uuid> killcrit none cow dies5x40FE cow killcrit mismatch parsed exact placer20.0 wither2HP Applied298.0 killed wither killcrit passed parsed exact completion chat identical red-floor2 leg setblock differential killcrit none player hurt11.0 fakeplayer/smalllists/arraybatch/mojangtables/tesla legs green; SELFTEST FAIL wither kill fired criterion on placer it passed (killcrit passed) assertion alive EXIT:1; package486646B 4027bfc3 buildx2 identical check/fits/dialect/verify0 unit244; gates check-slice0 e2e148 strict0 skills PASS report var/migration/slice-extended_industrialization-killadvancement.md publishable yes Tier ? compiles forwarded launcher scoped-local after logged forwarded exit7/missing-ctl queue-checked name tier in brief."""
+
+[[versions]]
 version = "0.1.35"
 published = "2026-12-14"
 game = "26.3"
