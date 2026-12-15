@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "8e4cdf852dc69a138832f5679e48d57449a9c8d844732e6f24b86876b6d04c35"
+changelog = """Oritech 0.2.40 furnace+chiller extender traversal slice32 @7ec3f5b released0.2.110 native-7ec3f5b-868f4a2da5c6 forwarded EXIT:7 logged no override: gate LANDABLE both furnace slot(0,-1,0) below controller floor PoweredFurnace194-198 single-core average quality chiller slot(0,0,-2) core north no addon-stat override no fluid switch constants re-derived furnace through tally processing_ticks(200,1/3)=67 energy_usage(32,2.0)=58 total3886 vs alone100/3200 chiller134x58=7772 vs alone200/6400 each machine own recipe/rate/divisor pinned formulas never copied. Evidence unit red275/2 GREEN277 fmt/clippy carry543/0 forwarded check/fits verify0 default PASS EXIT:0 first attempt OC1 67/3886 speed+extender OC2 100/3200 OC3 134/7772 tank1000to0 OC4 200/6400 tank emptied NB/MA/LZ/LY/LX/LW/LT/LU/LS/LR green same run SELFTEST FAIL EXIT:1 ENERGY10000 expected9872. Package514929B 8e4cdf85 byte-identicalx2 no Cargo.lock gates slice0 e2e98strict0 skills PASS report var/migration/slice-oritech-furnaceextender.md publishable yes 0.2.40 unused verified main head0.2.13 TierL/R forwarded-first logs kept."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-15"
 game = "26.3"
