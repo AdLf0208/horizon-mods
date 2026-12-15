@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a2463730350167b7f9cdc675470c99df772171fda70625c0d8e7bfa5780a3c2c"
+changelog = """BotanyPots 0.2.4 tool slot effects @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update hosted run49618816325 SUCCESS route github/full GHcore99 Circle29631/30000 released0.2.110 (red49609734402 exactly3new FAILED 27baseline; green-attempt49617510755 iron_hoe not-inventory component-syntax give fixed give+enchant held): gate coverage row quoted tool slot effects damage/enchantments/growth-yield not ported slot holds item changes nothing upstream Helpers81-90 required=floor(cropTime/(global1+soil+efficiency+pot)) Helpers140-144 efficiency highest increase_pot_growth x0.05 Gameplay20 +botanypots:growth attribute tag=[efficiency] BlockEntity118 hurtAndBreak1/self-harvest unless negate_harvest_damage idle_hands yield Helpers92-102 VANILLA IRON HOE NO EFFECT BY ITSELF landed subset EfficiencyV 1200->960 +damage landed slot2 runtime30 TOOL_SLOT inert 15-slot menu declared tick never read items[2] pin present menu click-slot302 tick read enchantments component info required readback damage write blocked(botanypots:growth attribute-modifier read on BE slot stacks) blocked(botanypots:idle_hands enchantment not registered) 0.2.4 unused registry main. Evidence unit30 clippy/fmt/native/package0 required growth no tool1200 EfficiencyV iron hoe slot2:960 after self-harvest slot2 enchantments efficiency5 damage1 count1 Slot2b PASS EXIT0 guest lines whisper/list/refusal preserved SELFTEST FAIL tool pot still needs1200 observed960 EXIT1 no e2e-shots parsed text boundary tolerance30..50/40 unchanged not loosened PORT script-relative intact. Package64596B a2463730 x2 identical deployed root 48entries version0.2.4 check0 verify1of1(30tests) gates slice0 e2e15+11strict0 skills PASS cleanup target64K Cargo.lock clone11M tmp deleted report var/migration/slice-botanypots-toolslot.md publishable yes (LGPL source travels) Update fresh manual gh (no open PR checked; main head0.2.3)."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
