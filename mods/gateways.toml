@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "89bb14c1102fd8b50bcdaccf27b680d2e95ab807c29ece7faef8f516fd67732f"
+changelog = """Gateways 0.2.3 persistence across reload @7ec3f5b released0.2.110: gate upstream73aa0726 GatewayEntity392-407 addAdditionalSaveData wave/gate/wave_entities UUIDs/active/ticks_active/summoner/queued_stacks/lives/nearby_player_timer 409-437 readback removes unbound 81,160,419-422,606-608 unresolved re-resolve load; pin hook world_saved+WorldCloseFinal lazy first level_tick_post new epoch (WorldPhase no open-complete world/types1379) ConfigServerHost::world_data_files per-save atomic content/config_files18 entity_by_uuid host/entities84 expressible no blocked; format upstream field set minus uncarried lives plus position/dimension/age header gateways-save1 corrupt/partial/unknown-version refuses whole unknown gate/wave/queued skips finished never snapshot. TDD red forwarded EXIT:101 green35 (28 intact +7 persistence incl corrupt/partial/unknown-version) clippy/fmt clean buildx2 identical41161B 89bb14c1 (early pair rustfmt wrapping discarded rebuilt formatted) check0 fits explicit-pin made-for verify1/1; launcher forwarded EXIT:7 logged scoped-local released0.2.110 native-7ec3f5b-270411a3aaad no override needed forwarded e2e EXIT:1 logged scoped-local legs; in-game PASS EXIT:0 control Unknown item gate_pearl/Unknown recipe recipe Unlocked1 pearls2 183t0zombies222t5 hay0->0 pay0->16 still16@60t wave2 spiders5 list command-open5/5 hay before save16 ctl save ok quit relaunch same world the_end zombies5 spiders5 no new click hay16->32 exact fresh world250t zombies0 hay0; SELFTEST FAIL restored gateway paid16 after relaunch EXIT:1 control FAIL cannot give pearl EXIT:1 one failed attempt kept snapshot UUIDs empty outside tick restored paid before baseline fixed record UUIDs spawn/resolve + baseline before save assertions unchanged; gates check-slice0 e2e6/6 strict0 skills PASS report var/migration/slice-gateways-persistence.md registry only0.2.1 main 0.2.2 via #2230 not duplicated 0.2.3 unused publishable yes MIT Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-15"
 game = "26.3"
