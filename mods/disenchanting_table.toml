@@ -24,6 +24,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "enchanting", "machines", "utility"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "e85d23bbe8c4a60bcc18386d01715c2461d7a6ed11a68da3c64915b564b62cc9"
+changelog = """DisenchantingTable 0.2.4 automatic mode @7ec3f5b Unlicense hosted run49543161995 green (ladder37tests, e2e automatic charge30 xp135->105, far-table output none ready=true, PASS E2E EXIT0, SELFTEST FAIL expected empty observed enchanted_book sharpness3 produced no click xp135->105 EXIT1, logs mirrored automaticmode/gh-49543161995): gate derivation + double-charge root cause (two eligible tables T4/T6 both legitimately firing same tick; harness fix + pending-dedupe + console-refund hardening kept, claim machinery removed recorded) config surface from slice serverconfig (Settings-honouring paths). Deviations: menu variant automatic mode, sound/particles, remaining baked knobs (resets_repair_cost/requires_experience/uses_points) not ported. Package62881B e85d23bb 24entries manifest0.2.4@7ec3f5b gates slice0 plain0 e2e26strict0 skills PASS verify1of1 tests37 runtime6173d2f1 verify report var/migration/slice-disenchanting_table-automaticmode.md publishable yes Update (0.2.3 #2222 merged fresh manual gh branch)."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
