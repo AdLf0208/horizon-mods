@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "cc794054d39fc89beb399a794bc379bfff8b75d2dfc7e7a96b2f28642bf1c42d"
+changelog = """ElevatorID 0.2.8 GUI fidelity four absolute facing slots @7ec3f5b hosted run49554162297 green released0.2.110 direct (red49548075376 31passed5failed todo rules): gate FacingControllerWrapper diamond rotated by facing FacingButton SetFacingPacket87 absolute ElevatorScreen70,98 active iff facing!=button no cycle anywhere slice10 cycle removed-with-proof pin slice10 menu write set_block_property facing + ctl block readback no new surface. Landed four absolute slots replace cycle menu slots compass arrow red_dye barrier green_dye blue_dye barrier stick per-slot readbacks north/west/east exact hide-arrow flips XP level1->0 green inverted SELFTEST=gui FAIL facing=north expected-east xp/loot/sound/arrow/1 each FAIL required screenshots runner-local logs-only vision pre-fmt local leg read-opened hosted counts arrow414/108 gui153/273 corroborate. Package183565B cc794054 261entries x2 identical check/fits0 verify1of1 36tests slice0 e2e37strict0 skills PASS cleanup clones1.8M+1.7M+1.7M natives absent remote unreachable recorded camo blocked(trait:BlockPart no shape override) mobSpawn blocked(no deterministic census) stand report var/migration/slice-elevatorid-guifidelity.md publishable yes Update (append retained #2327 if open else fresh manual gh)."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-15"
 game = "26.3"
