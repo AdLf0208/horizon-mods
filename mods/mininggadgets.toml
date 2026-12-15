@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "9b7998eaca8982c596711b8dd247c482fbaf0c978614d57a3943ea9e5a172e64"
+changelog = """MiningGadgets 0.2.8 Modification Table command-backed subset MIT rank0 @7ec3f5b released0.2.110 no override anywhere: gate ModificationTable30-70 facingNORTH strength2 useWithoutItem opens BE menu onRemove drops BE handler2slots slot0 gadget-only Tile23 Handler17-20 container slot0+player Container57-62 shift-click card insertButton+shrink127-136 screen packets same commands Insert Commands19-73 empty/duplicate refused silk/fortune mutual-disable new card51-52 Extract75-114 exact-name card back or dropped pin block declaration minerslight menu surfaces present MenusRegistrar/MenuPart/open_menu(BlockEntityRef)/menu_clicked/button/quick_move machines+client deferred next surfaces mapped fallback table commands same pure rules. Landed TDD red57/4failed GREEN61 pure apply_insert/apply_extract shared upgrade silk/fortune alignment fix table insert consumes upgrade_name any slot extract give_stack block lever template facing no BE 24-variant blockstate jar facing-only refuse root fixed game shapes lever4facings jar model/textures hand loot singular condition recipe creative assemble single source rerun identical. Package155419B 9b7998ea 179entries x2 identical before148039B ad26f3c3 unit61 clippy0 fmt buildx2 check0 fits0 verify1of1(61line). Launcher build forwarded10 SDKgap then shared-instance racesx2 local released native-7ec3f5b-a4a5f02d50e7 final bytes e2e forwarded far-side PASS through silk/fortune before stale ensure-export loot assert SELFTEST forwarded FAIL exact local final legs cleanup local275M+tag734M remote275M deleted. Proof default PASS EXIT:0 placed modificationtable exact installed magnet msg card1to0 info perblock225 upgrades magnet extracted msg card back1 upgrades empty cross-route upgrade magnet same list second extract count2 silk/fortune info perblock230 fortune_1 silk(off) loot air ground modificationtable1@200FE M/L/K/J/I/A-H/control green no screenshot no GUI claimed SELFTEST FAIL EXIT:1 extract1 expected0. Gates slice0 plain0 e2e32+15strict0 skills0 verify1of1 report var/migration/slice-mininggadgets-modtable.md publishable yes Update after0.2.7 TierG skipped brief GH read-only cleanup done."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-15"
 game = "26.3"
