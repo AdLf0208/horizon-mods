@@ -32,6 +32,46 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "914844d8b647cca9017da271dbb85d883433d335235b6cc2bafe35b97c55d08f"
+changelog = """MiningGadgets 0.2.13 laser beam (client-half subset) @7ec3f5b hosted run49598193609 SUCCESS route github/full (6 failed runs root-caused depth occlusion ThroughWalls, end-on invisible crossed quads, threshold/crop false positives chat/hearts/stone discriminating band+threshold beam330 vs control0): per-part beam expressible submit_custom_geometry LANDED; held-use expressible on_use_tick/use_duration deferred pulse-model redesign; sound deferred surface exists harness audio off unprovable; particles deferred no traced spawn surface; FP deferred hand_drawn exists; ghost deferred blocked held-use redesign not missing symbol. Evidence ladder72 (reds69/1,70/2) e2e PASS EXIT0 beam_pixels330 aimed vs0 stone-held control trace held/hit/endpoint break200FE buffer9800 V/U/T/N/M/L/K/J/I/A-H+control green SELFTEST FAIL beam pixels330 expected0 EXIT1 screenshots read-opened agree beam.png b404f885 red beam white core muzzle->stone, beamcontrol42f6bdff same aim no beam PNGs1.6M deleted hashes recorded claim only on agreement. Package173856B 914844d8 181entries gates slice0 e2e61strict0 skills PASS cleanup target887M+PNGs report var/migration/slice-mininggadgets-clienthalf.md publishable yes Update appended retained #2342 state checked OPEN title0.2.12 manual gh (registry main only0.2.1)."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "5a14b5aeae42acb0ff8abc60f88de62a94a4c0a4e238601fd48da268a0c4e5fc"
+changelog = """MiningGadgets 0.2.12 settings controls subset @7ec3f5b hosted run49581275246 SUCCESS route github/full GHcore88 (TDD red 66/3, 4 failed runs L lava race x3 inactive assert now water+charge lava echoed, west-seal aim block): gate upstream settings semantics cited open route Size cycle toggle packets silk/fortune side-disable; standalone held-item settings screen blocked(screen_click block_entity scope) no item-scoped screen part pin, controls bound table screen stated deviation; beam-range slider size-mode visuals precision volume freeze-delay no port components not bound. Landed settings controls table screen: evidence ladder69 e2e PASS EXIT0 Size press quoted info exact range3of3 upgrades size_1 at10000FE no range/upgrade command sent in leg, 3x3 shot 9air 9cobblestone buffer8200, wrap range1of3, fortune square upgrades size_1, fortune_1 (off) per-block200, U/T/N/M/L/K/J/I/A-H+control green same run, SELFTEST FAIL buffer8200 expected8100 EXIT1. Screenshots exported read-opened deleted protocol: settings.png dc61002d toggle row+Size button, filterscreen 5ed61a04, modtablemenu bc4be8f3 agree parsed asserts PNGs removed752K manifest kept. Package170065B 5a14b5ae 181entries gates slice0 e2e54strict0 skills PASS cleanup target795M+PNGs details slice-mininggadgets-settings.md publishable yes Update appended retained #2342 if open else fresh manual gh (state checked OPEN head0.2.11 title at publish; registry main only0.2.1, 0.2.12 unused)."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "a73db521c39824895514692e6e6c486e0df6c369047fdb29df2630fe5b7907c3"
+changelog = """MiningGadgets 0.2.11 filter screen on modification table @7ec3f5b MIT rank0 hosted run49570907341 SUCCESS route github full (red 64passed3failed; 4 failed runs root-caused pickup refusal/occupied-ghost guard/harness give-order/matcher key-cache): gate upstream FilterScreen51-61 GhostSlot17-38 PacketGhostSlot21-27 MiningSettingScreen91-100 binding 31-slot BE container synced gadget component tick deviations real slots consume placed item pickup allowed refusal measured blocks planning runs49565541523/49566725696 Clear button instead empty-carried ghost click no settings screen. Landed filter screen bound mininggadgets:filters component ghost slots exact. Evidence ladder67 e2e PASS EXIT0 31 container slots ghost301 cobblestone component readback filters:cobblestone mode blacklist void ground0/inventory0 @210FE(9790) screen-clear empty blacklist drops restored ground1@210 T/N/M/L/K/J/I/A-H control green SELFTEST FAIL screen void0 expected1 EXIT1 screenshots same run read-opened filterscreen.png cobble ghost slot1 gadget centred Clear/Extract/Mode row + modtablemenu.png emptied after clear agree parsed sha fe4847f6/5df5fa19 recorded PNGs deleted never committed. Package168109B a73db521 181entries gates slice0 e2e50strict0 skills PASS cleanup target886M PNGs516K texture sweep clone deleted report var/migration/slice-mininggadgets-filterscreens.md publishable yes Update appended retained #2342 if open else fresh manual gh (#2342 state checked at publish)."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "34a76319d53cec46e35f0718a18163b8dba0137afca3a0b0fc907111925ef44f"
+changelog = """MiningGadgets 0.2.10 screen extract button @7ec3f5b MIT rank0 hosted run49561636265 success first dispatch gh-slice (red under stubs 63passed/2failed baseline menu insert intact): gate upstream card-icon click -> ExtractUpgradePayload -> extractButton exact-name removal ModificationTableScreen145-174 PacketExtractUpgrade21-30 Commands77-112 pin screen_draw/screen_click/menu_button ironfurnaces precedent ctl click-at panel origin+centre(88,60). Landed screen button routes proven pure apply_extract card to inventory exact gadget stays slot0 info updates extract take-out + table extract command equivalence N proves. Evidence menu slot300 mininggadget shift-click consumed count0 extract click-at213,97 ok:true screen container card back1 slot300 gadget info perblock200 upgrades empty PASS EXIT0 phases N/M/L/K/J/I/A-H control green SELFTEST FAIL button extract1 expected0 EXIT1 screenshot protocol downloaded read-opened Modification Table panel gadget centred dark Extract button inventory stone only agrees parsed sha b0ed2ecea98c... PNG deleted locally never committed mirror binary-refusal manual gh run download fallback stated. Package164746B 34a76319 181entries x2 identical check/fits0 verify1of1 gates slice0 e2e46strict0 skills PASS cleanup target794M+clone2.6M+PNG280K deleted report var/migration/slice-mininggadgets-mgextract.md publishable yes Update (0.2.9 #2342 state checked at publish manual gh)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "40ddbae462065aafebbaa00954fe85893d1fca40847e282c37996a803566375d"
+changelog = """MiningGadgets 0.2.9 Modification Table menu landed @7ec3f5b MIT rank0 hosted run49557196968 success (10 runs root-caused kept): gate surfaces mapped modtable gate log BE item-handler slot0 MenusRegistrar/MenuPart open_menu(BlockEntityRef) menu_clicked/button/quick_move screen part landed block entity + one-slot container barrel template content menu-type declaration horizon/menu/modificationtable.json slots1 necessary engine filters otherwise click part engine opens menu slot0 gadget-only procedural one-slot screen shift-click insert menu_quick_move proven pure apply_insert card consumed one-card stacks air placeholder set_count0 refused extract take-out + proven table extract command screen extract button next slice stated. Evidence ladder63unit fmt/clippy buildx2 identical check/fits0 verify1of1 e2e PASS EXIT0 SELFTEST FAIL menu extract1 expected0 EXIT1 phasesT/N/M/L/K/J/I/A-H control green screenshot same run read-opened Modification Table panel gadget centred inventory stone only card consumed agrees parsed (pre-export local/hosted frame per report) cleanup target794M+clone2.2M deleted branch retained gates slice0 e2e44+15strict0 skills PASS report var/migration/slice-mininggadgets-modtablemenu.md publishable yes Update (0.2.8 #2307 state checked at publish manual gh)."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-15"
 game = "26.3"
