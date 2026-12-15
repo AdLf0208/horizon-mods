@@ -130,9 +130,13 @@ impl Hooks for Mod {
     /// A player's chat line: queued for the SMP's pings, read at the tick's end.
     fn server_chat(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::ServerChatEvent<'_>,
     ) -> Flow {
+        // A line typed for the market's search is that and nothing else.
+        if glue::search_heard(&mut Game::new(host), event.player, event.raw_text) {
+            return Flow::Cancel;
+        }
         smp_chat::heard(event.player, event.raw_text);
         Flow::Continue
     }
