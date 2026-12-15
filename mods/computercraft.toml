@@ -29,6 +29,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.59"
+published = "2026-12-15"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "14f50e507ef426f5c36b6910cc9bff376f3b48539ba77d2a956169982b18f4b2"
+changelog = """ComputerCraft 0.2.59 return-frame extension BR @7ec3f5b CCPL rank1 GH-primary route github full run49569720311 SUCCESS released0.2.110 direct (red49565792631 493passed2BRfailed): design inventory three slot-track frames return_track_stack/call_return_frames/last_call_return_tracks Vec<Vec<usize>> FieldProvenances exists constructor_field_tracks Local only literal_index_path name-rooted inline shift remap bounded subset parallel provenance stacks mirroring three frames no existing type changes snapshot tracked Return constructor returns only Index-arm publication call bases literal keys shift remap extracted remap_track_list both named-table field returns deferred bound unit-pinned. Landed provenance frames + constructor snapshot + Index publication + adoption Index targets BR tests suspension debug adoption Index gap fixed red49565792631->495passed fmt/clippy0 package portable0 native Compiling EXIT0 BR true123 helper-return true123 insert true3124 persistence false123 fresh/computed bounds true312 PASS EXIT0 BM/BN/BO/BQ green SELFTEST FAIL pcall call-index sort expected true312 got123 EXIT1 BR logs mirrored run-49569720311 local buildx2 cmp check/fits0 manifest trimmed65467 uses limit cleanup debug1.6G+horizon-mod328K deleted remote unreachable recorded gates slice0 e2e113strict0 verify1of1 skills PASS package335320B 14f50e50 report var/migration/slice-computercraft-returnframes.md design returnframes-design-0.2.59.md publishable yes Update appended retained #2323 if open else fresh manual gh checked at publish."""
+
+[[versions]]
+version = "0.2.58"
+published = "2026-12-15"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "8624d52f60dfd186f4cd1046e50e02cfecc607e4898eefbbcfb7ed0eac7b1cb5"
+changelog = """ComputerCraft 0.2.58 pick-into-locals BQ @7ec3f5b CCPL rank1 GH-primary gh-slice runs49558306661 BQ green phaseG flake kept -> retry49560724628 SUCCESS released0.2.110 direct: gate licence0 dispatch0 oracle S1-S13 stock Lua both assignment doors evaluated explist provenance registered only Call/MethodCall/Index never Expr::Vararg picked locals never joined BN S17 verdict mint both doors add Vararg origin alignment safe non-last ... trackless flawed S10 two-targets/one-return corrected S11 predeclared recorded probe. Landed Expr::Vararg origin Local+Assign doors BN/BO pick bounds flipped unit+e2e BQ tests suspension replay TDD red hosted489passed4failed GREEN493 fmt/clippy0 package portable0 native Compiling EXIT0 BQ pick true123 plain pick true123 insert true3124 persistence false123 bounds fresh/rebound true312 PASS EXIT0 BM/BN/BO green SELFTEST FAIL pcall pick sort expected true312 got123 EXIT1 BQ logs mirrored run-49560724628 local buildx2 cmp check/fits0 manifest trimmed65145 uses limit. Package333778B 8624d52f gates slice0 e2e111strict0 verify1of1 skills PASS cleanup debug1.6G+horizon-mod328K deleted remote unreachable recorded report var/migration/slice-computercraft-pcallpicklocals.md publishable yes Update appended retained #2323 if open manifest checked at publish manual gh."""
+
+[[versions]]
 version = "0.2.57"
 published = "2026-12-15"
 game = "26.3"
