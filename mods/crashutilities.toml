@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "commands"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "crashutilities.hmod"
+sha256 = "92084f4893733d8ca443435ad0041e3f65cb8cdddfad014417936b012feb1030"
+changelog = """CrashUtilities 0.2.4 faithful cu chunks bylocation<loc> @7ec3f5b released0.2.110-no-override: gate LoadedChunksCommand22-33 scope WorldUtils42-56 classification LoadedChunkData49-113 byLocation header/lines125-139 byTicket141-146 measured pin native_level_refs390,470 FULL FullChunkStatus::Full33 honest BLOCK_TICKING32 honest ENTITY_TICKING<=31 honest INACCESSIBLE>33 honest PRIMED holder-only absent loaded_chunks accepted header-only PARTIALLYGENERATED protos not exposed status() accepted header-only substitute stays alongside byTicket NOT implemented separately gated plain counts out of scope stated registry0.2.4 unused. TDD red forwarded exit101 green41 (39+2 faithful word parse/filter/exclusion header-exact/header-only) glue live enumeration server tick player.level->loaded_chunks->full_status word map one joined tell. Package38984B 92084f48 buildx2 identical before37582B e6eb3eec ladder unit41 clippy0 fmt check0 fits made-for verify1/1 launcher forwarded EXIT:7 local released0.2.110 succeeded no override native-7ec3f5b-0d637b57cbe0. In-game default PASS EXIT:0 Chunks with LocationType ENTITY_TICKING census689 player0,0 present FULL census112 0,0 absent substitute legs exact End841/0,0/500,500 absent Nether hop100,100 back-End isolation entitydata/find/remove callitemclear tp unstuck CONTROL silent both forms COUNTERFACTUAL PASS0 SELFTEST FAIL expected FULL observed ENTITY_TICKING EXIT:1. Gates skills PASS e2e both dirs0 check-slice0 verify1/1 report var/migration/slice-crashutilities-chunksfaithful.md gate evidence/crashutilities-chunksfaithful/gate.log MIT publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
