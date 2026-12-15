@@ -26,6 +26,30 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "decoration"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "fb37d4f0b7b3d126a27174762e7ed40f459c2dec8ec0e06e71fd5120b7d06fce"
+changelog = """YungsExtras 0.2.9 computed desert families @7ec3f5b hosted run49617777954 FULL GREEN route github/full GHcore93 Circle remaining29859/30000 released native EXIT0 (red49588266599 E0425; 3 attempts ruins place harness rig one-box clear36941>32768 fill limit terrain placer innocent; computed exact sole failure cubby draw coincidence green+1+unlit=template fixed one-retry guard): gate per-family DesertSmallRuins ID20 fixed no rng corner(-2,0,-2)39 SAND43 solid46-56 centred at surface59 chance1000 GiantTorch ID20 solid46-56 above59 chance700 Chillzone ID20 corner(-1,0,-2)39 solid46-56 above59 chance1000 census ruins[4,5,4]14/base2 chests2 LootTable BE torch[4,7,4]36/4 campfire BE empty chillzone[3,4,4]19/4 chest1 BE no markers EXPRESSIBLE full chest-loot BE deviation blocked(FeatureContext::block_entity) only blocked() now EMPTY all11 families place. Landed three no-field registrations fixed template placer gen_computed8/8 3flat+3placed+modifier 48tests hosted. Evidence computed PASS ruins body12 chests2 torch body32 base4 chillzone body15 base4 chest1 markers0 foreign0 control FAIL element desert/misc/desert_ruins_0 registry EXIT1 SELFTEST FAIL false claim held ruins body12 EXIT1 obelisk40/16 wells72sus2 ogre25 church212 doublearch22 cubby48 pillar29 arch15 decoration-1142,73,-540:22/0/12 /place honest headless no shots fallbacks stubs none used. Package140499B fb37d4f0 217entries hosted==local verify1of1 gates slice0 e2e136+77strict0 skills PASS cleanup clone3.0M target1.8G .horizon24M upstream1.5M tmp deleted report var/migration/slice-yungsextras-computeddesert.md publishable yes Update appended retained #2352 state checked OPEN title0.2.8 manual gh (body rewrite at publish)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "6a61fd86024ba1c16b8a93803c60eb411a2dba36e22694fa50c4b7311a4506b9"
+changelog = """YungsExtras 0.2.8 desert obelisk @7ec3f5b hosted run49582699141 FULL GREEN released native-build EXIT0 route github full GHcore86 Circle29859/30000 (red49578830961 fmt, red2 49580196879 test101 E0425 kept; ladder route circle noted single workflow full governs): gate DesertObeliskFeature no processor extends AbstractNbtFeature18 walk y>2:32-34 corner offset(-2,0,-2):37 SAND41 SOLID surface44-54 centred surfacePos.above57 census 4 templates56/56/56/41 base16/16/16/12 entities0 chances700 rare3000 deltas sand tag obelisk_checks_ok corner_y=surface+1 EXPRESSIBLE full nothing blocked. Landed seventh registration location-only gen_obelisk10/10 4flat+4placed+modifier blocked()now3 44tests hosted (40+4 wells intact). Evidence obelisk PASS EXIT0 Placed yungsextras:desert/obelisks/desert_obelisk at24,80,8 body40 base16 gray0 light_gray0 foreign0 control FAIL element registry minecraft:worldgen/feature EXIT1 SELFTEST FAIL false claim held observed body40 EXIT1 wells72 sus2 ogre25 church212 doublearch22 cubby48 pillar29 arch15 decoration-1121,67,-470:10/0/6 same run /place honest headless no shots pixel text stated fallbacks stubs kept none used. Package135597B 6a61fd86 209entries hosted==local verify1of1 gates slice0 e2e99+74strict0 skills PASS cleanup clone2.9M target1.8G .horizon32M upstream1.5M deleted report var/migration/slice-yungsextras-desertobelisk.md publishable yes Update appended retained #2352 state checked OPEN at publish manual gh."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "d324461d3504e86d6c25ba4fc85870fca08a3ca2e2e1cbeb74a480d0d71df6f6"
+changelog = """YungsExtras 0.2.7 desert wells @7ec3f5b hosted run49574271662 FULL GREEN released native-build EXIT0 manual template (gh-slice present at gate, grid/probe diagnostics kept): gate DesertWellFeature walk47-49 y>7 SAND-tag55 deep checks i1..7 centre+4 diagonals58-69 centred 6-below72 DesertWellProcessor brown cap nextInt3+2:29 roll<.1:32 ensure>=2:42-48 yellow cap51 roll<.4:53 BE loot62-67 rarity1200 census 9 templates sm/md/lg x well/dry/wishing brown6-18 yellow wishing only entities0 deltas well_surface sand tag block_in_tag+__private::tag_key well_deep_clear corner_y=surface-6 well processor expressible subset loot BE blocked(FeatureContext::block_entity) deviation. Landed sixth registration location+radius schema gen_wells20/20 9flat+9placed+modifier blocked()now4 40tests hosted. Evidence wells PASS EXIT0 72footprint brown0 yellow0 suspicious2 sand23 foreign0 origin base y70 sandstone8 top birch_slab1 6-below proven control FAIL element desert/wells/desert_well_sm registry SELFTEST FAIL sus2 EXIT1 ogre/church/doublearch/cubby/pillar/arch/decoration green same run four failed attempts wells-leg suspicious=1 sand-shelf gravity collapse silent set refusals counted anyway fixed placer success-counted+sand fallback+ensure retries rig gravity-free shelf deep-box census. Package129956B d324461d 179entries hosted==local cmp x2 Cargo.lock excluded verify1of1 gates slice0 e2e79+71strict0 skills PASS cleanup clone2.7M target2.0G upstream deleted hosted-only report var/migration/slice-yungsextras-desertwells.md publishable yes Update appended retained #2337 if open else fresh manual gh checked at publish."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-15"
 game = "26.3"
