@@ -30,6 +30,30 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-15"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "db3e5e51975d3e85fc0747693162763cab79920e7865f29630f5d3a2e2c99ca9"
+changelog = """ElevatorID 0.2.10 config-file persistence @7ec3f5b hosted run49583644207 SUCCESS route github/full released0.2.110 direct (red49581300498 38passed2failed): gate short re-gates unchanged pin camo stands blocked(trait:BlockPart no shape override) mobSpawn blocked(no deterministic census) grep cites only; upstream switches NeoForge server-config Config3,7-9,54-60 + block states; pin complete register_configs Server kind config_loading text config_files().write write-back log evidence/elevatorid-configfile/configfile-gate.log. Landed config persistence GUI switches across restarts: evidence ladder40 pre-restart [directional=true,facing=west,show_arrow=false] amount cycle emerald->iron->gold relaunch same world blockstate identical post-restart menu slots7/8 experience_bottle+gold_nugget use-XP ON amount5 restored elevatorid-server.toml SELFTEST=persist FAIL EXIT1 naming slots gui/xp/xpamt/loot/sound/arrow/1 inversions FAIL facing/XP green screenshots exported read-opened glyph present294/269px absent117/153px agrees PNGs deleted hashes recorded. Package186266B db3e5e51 261entries buildx2 identical direct slot-removed recorded check/fits0 verify1of1(40tests) slice0 e2e54strict0 skills PASS cleanup clone1.8M+PNGs deleted remote No-route recorded report var/migration/slice-elevatorid-configfile.md publishable yes Update appended retained #2338 state checked OPEN title0.2.9 manual gh."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-15"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "45cb0b96a635b05e9242bc58c081fcb6cd42ed81297b3da7cf678f4c77a945c9"
+changelog = """ElevatorID 0.2.9 XP amount cycle @7ec3f5b hosted run49569823946 SUCCESS released0.2.110 direct route github (red49560511987 ladder36/2failed todo; first green xpamt died flaky velocity pre-XP rerun proves at assert): gate correction upstream has NO amount slot (Config58-60 server int default1 not levels charged TeleportPacket52-63 ElevatorScreen widgets directional/hide-arrow/facing/reset-camo only) landed slice-11 GUI-encoding deviation global slots7/8 defaults off/1 upstream defaults runtime-global stated gate+notes. Evidence ladder38 e2e seed(level1,progress0,amount1) cycle gold_nugget1->5 emerald5->10 iron_nugget10->1 wrap gold select5 amount5 ride(level0,progress2,amount5) refusal amount5 SELFTEST=xpamt FAIL expected progress6 read(level0,progress2,amount5) EXIT1 gui/xp/loot/sound/arrow/1 inversions each FAIL facing/XP green screenshots exported read-opened glyph present414/272px absent0px agrees PNGs deleted hashes recorded. Package184300B 45cb0b96 261entries buildx2 identical direct calls slots removed recorded check/fits0 verify1of1(38tests) slice0 e2e45strict0 skills PASS cleanup clones1.9M+1.8M+1.8M deleted remote unreachable recorded camo blocked(trait:BlockPart no shape override) mobSpawn blocked(no deterministic census) stand report var/migration/slice-elevatorid-xpamount.md publishable yes Update (#2338 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "cc794054d39fc89beb399a794bc379bfff8b75d2dfc7e7a96b2f28642bf1c42d"
+changelog = """ElevatorID 0.2.8 GUI fidelity four absolute facing slots @7ec3f5b hosted run49554162297 green released0.2.110 direct (red49548075376 31passed5failed todo rules): gate FacingControllerWrapper diamond rotated by facing FacingButton SetFacingPacket87 absolute ElevatorScreen70,98 active iff facing!=button no cycle anywhere slice10 cycle removed-with-proof pin slice10 menu write set_block_property facing + ctl block readback no new surface. Landed four absolute slots replace cycle menu slots compass arrow red_dye barrier green_dye blue_dye barrier stick per-slot readbacks north/west/east exact hide-arrow flips XP level1->0 green inverted SELFTEST=gui FAIL facing=north expected-east xp/loot/sound/arrow/1 each FAIL required screenshots runner-local logs-only vision pre-fmt local leg read-opened hosted counts arrow414/108 gui153/273 corroborate. Package183565B cc794054 261entries x2 identical check/fits0 verify1of1 36tests slice0 e2e37strict0 skills PASS cleanup clones1.8M+1.7M+1.7M natives absent remote unreachable recorded camo blocked(trait:BlockPart no shape override) mobSpawn blocked(no deterministic census) stand report var/migration/slice-elevatorid-guifidelity.md publishable yes Update (append retained #2327 if open else fresh manual gh)."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-15"
 game = "26.3"
