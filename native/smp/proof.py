@@ -1227,6 +1227,48 @@ def claims_alone(ctl, resources, out):
         time.sleep(1.5)
         r["border_control"] = block(x0 - 1, y + 1, z0 + 4)
         assert "oak_planks" in r["border_control"], r
+        # 1b. Aimed at no block (deep water from the shore, steep down, so the crosshair pick misses the
+        # pool floor beyond reach and only the item packet goes): a lily pad and a boat Steve aims at the
+        # claim's water land nowhere, at free water they land.
+        for xx in range(x0 + 12, x0 + 16):
+            for zz in range(z0 + 3, z0 + 6):
+                for yy in (y - 3, y - 2, y - 1):
+                    server.console(f"setblock {xx} {yy} {zz} minecraft:water")
+        for xx in range(x0 - 6, x0 - 2):
+            for zz in range(z0 + 3, z0 + 6):
+                for yy in (y - 3, y - 2, y - 1):
+                    server.console(f"setblock {xx} {yy} {zz} minecraft:water")
+        server.console("give Steve minecraft:lily_pad 2")
+        server.console("give Steve minecraft:oak_boat 2")
+        time.sleep(2)
+        server.console(f"tp Steve {x0 + 11.5} {y} {z0 + 4.5}")
+        time.sleep(2)
+        steve.run("select", "minecraft:lily_pad")
+        steve.run("look-at", x0 + 13.5, y - 1, z0 + 4.5)
+        steve.run("use-item")
+        time.sleep(1.5)
+        steve.run("select", "minecraft:oak_boat")
+        steve.run("use-item")
+        time.sleep(1.5)
+        boats_in_claim = [e for e in steve.run("entities", 16, "oak_boat")["entities"]
+                          if x0 <= e["pos"][0] < x0 + 16]
+        lilies_in_claim = [block(xx, y, z0 + 4) for xx in range(x0 + 12, x0 + 16)]
+        r["air_aim"] = [lilies_in_claim, boats_in_claim]
+        assert all("lily_pad" not in b for b in lilies_in_claim) and not boats_in_claim, r
+        server.console(f"tp Steve {x0 - 7.5} {y} {z0 + 4.5}")
+        time.sleep(2)
+        steve.run("select", "minecraft:lily_pad")
+        steve.run("look-at", x0 - 4.5, y - 1, z0 + 4.5)
+        steve.run("use-item")
+        time.sleep(1.5)
+        steve.run("select", "minecraft:oak_boat")
+        steve.run("use-item")
+        time.sleep(1.5)
+        boats_outside = [e for e in steve.run("entities", 16, "oak_boat")["entities"]
+                         if abs(e["pos"][0] - (x0 - 4.5)) < 4]
+        lilies_outside = [block(xx, y, z0 + 4) for xx in range(x0 - 6, x0 - 2)]
+        r["air_aim_control"] = [lilies_outside, boats_outside]
+        assert any("lily_pad" in b for b in lilies_outside) and boats_outside, r
         # 2. Dispensers outside: water into the claim fails, water away from it pours; an arrow from 3 blocks out
         # spares a cow in the claim, one fired outside hurts a cow there.
         water = '{Items:[{Slot:0b,id:"minecraft:water_bucket",count:1}]}'

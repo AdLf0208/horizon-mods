@@ -267,6 +267,31 @@ impl Claims {
         self.owners.get(dimension)?.get(&(cx, cz)).copied()
     }
 
+    /// Whether any dimension claims the chunk holding (`x`, `z`): for
+    /// hooks that name no dimension (farmland trampling).
+    pub fn claimed_anywhere(&self, x: i32, z: i32) -> bool {
+        self.config.enabled
+            && self
+                .owners
+                .values()
+                .any(|c| c.contains_key(&(x >> 4, z >> 4)))
+    }
+
+    /// Whether something joining at (`x`, `z`) from one of `who` (a UUID
+    /// and whether it holds `smp.claims.override`) is kept out: only when
+    /// the chunk is someone's and none of `who` may build there. Nobody
+    /// aiming it (a dispenser, a summon) is never kept out here.
+    pub fn join_blocked(&self, dimension: &str, x: i32, z: i32, who: &[(u128, bool)]) -> bool {
+        if !self.config.enabled || who.is_empty() {
+            return false;
+        }
+        let Some(owner) = self.owner(dimension, x, z) else {
+            return false;
+        };
+        !who.iter()
+            .any(|&(u, overrides)| overrides || u == owner || self.trusts(owner, u))
+    }
+
     /// Whether the world may change the block at `to` from `from` (a fluid,
     /// fire, a piston): yes, unless `to` is claimed by someone other than
     /// `from`'s owner or a player they trust.
@@ -1163,6 +1188,81 @@ mod tests {
                 "-----------",
             ]
         );
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn a_claimed_chunk_keeps_its_farmland_in_any_dimension() {
+        let d = dir();
+        let mut c = Claims::open(&d, Config::default()).unwrap();
+        // Alex holds chunk 0 0 in the Overworld and chunk 1 0 in the Nether.
+        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, "claim")
+            .unwrap();
+        let nether = Place {
+            dimension: "minecraft:the_nether".into(),
+            ..at(24.0, 8.0)
+        };
+        c.command(&player(A, 0), &nether, 0, &find, &name_of, "claim")
+            .unwrap();
+        // Trampling checks no dimension: both chunks count, free land and
+        // the End (no claim at those coordinates) do not.
+        assert!(c.claimed_anywhere(3, 3));
+        assert!(c.claimed_anywhere(20, 3));
+        assert!(!c.claimed_anywhere(40, 3));
+        assert!(!c.claimed_anywhere(3, -20));
+        // Negative coordinates name their own chunk.
+        assert!(!c.claimed_anywhere(-1, 3));
+        c.config.enabled = false;
+        assert!(!c.claimed_anywhere(3, 3));
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn a_boat_aimed_into_a_claim_by_a_stranger_never_joins() {
+        let d = dir();
+        let mut c = Claims::open(&d, Config::default()).unwrap();
+        // Alex holds chunk 0 0 (x 0 to 15, z 0 to 15).
+        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, "claim")
+            .unwrap();
+        let ow = "minecraft:overworld";
+        let steve = [(B, false)];
+        let alex = [(A, false)];
+        let mut operator = steve;
+        operator[0].1 = true;
+        // A boat aimed by Steve alone is kept out of Alex's chunk; his own
+        // aim, an operator's and free land are let in, and so is a boat
+        // nobody aimed.
+        assert!(c.join_blocked(ow, 5, 5, &steve));
+        assert!(!c.join_blocked(ow, 5, 5, &alex));
+        assert!(!c.join_blocked(ow, 5, 5, &operator));
+        assert!(!c.join_blocked(ow, 20, 5, &steve));
+        assert!(!c.join_blocked(ow, 5, 5, &[]));
+        assert!(!c.join_blocked("minecraft:the_nether", 5, 5, &steve));
+        // A second aimer who may build there lets it in.
+        assert!(!c.join_blocked(ow, 5, 5, &[(B, false), (A, false)]));
+        // Trusted, Steve's boat joins; untrusted again, it does not.
+        c.command(
+            &player(A, 0),
+            &at(8.0, 8.0),
+            0,
+            &find,
+            &name_of,
+            "trust steve",
+        )
+        .unwrap();
+        assert!(!c.join_blocked(ow, 5, 5, &steve));
+        c.command(
+            &player(A, 0),
+            &at(8.0, 8.0),
+            0,
+            &find,
+            &name_of,
+            "untrust steve",
+        )
+        .unwrap();
+        assert!(c.join_blocked(ow, 5, 5, &steve));
+        c.config.enabled = false;
+        assert!(!c.join_blocked(ow, 5, 5, &steve));
         let _ = std::fs::remove_dir_all(d);
     }
 

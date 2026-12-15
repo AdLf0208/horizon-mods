@@ -249,8 +249,8 @@ for all: no one claims a chunk that touches it, and claims already there are dro
 is claimed, in every dimension (48 frees chunks −3 to 3, as x 48 is chunk 3's first row; 47 frees −3 to 2). The world stays out too: no water or lava flows, no fire spreads or burns, and no piston pushes into
 a claim from land that isn't its owner's (or a player's they trust), and explosions break no claimed block, whoever
 lit them (a TNT cannon, a creeper, a crystal, a bed, a wither skull), nor the claim's animals, paintings and item
-frames. Buckets are guarded where they fill or empty; nothing is placed against a claim's border from outside (a
-block, fire, a spawn egg, an armour stand); a dispenser does nothing to the block in front of it in another's
+frames, and farmland in a claim is never trampled to dirt, whoever falls on it. Buckets are guarded where they fill or empty; nothing is placed against a claim's border from outside (a
+block, fire, a spawn egg, an armour stand, a boat, a lily pad); a dispenser does nothing to the block in front of it in another's
 claim; lava outside a claim lights none of its blocks (lava 4 or more blocks inside still lights its owner's). A
 projectile of someone not trusted (an arrow, a trident, a snowball, a pearl, a potion, a fire charge) does nothing in
 a claim but to monsters and players: no button pressed, target lit, chorus or pot broken, TNT lit, crystal set off,
@@ -260,7 +260,7 @@ shears, dyes, buckets, a frame's or a stand's items) does nothing for others (`c
 ids; monsters and players aren't in it; villagers and wandering traders still trade; end crystals are always guarded,
 even when a world's list predates them). Not guarded yet, for want of a
 Horizon hook: wind charges bursting outside a claim (they open doors inside), armour stands and vehicles in a blast,
-farmland trampled, a wither's or an enderman's own block changes. The server's `spawn-protection` (vanilla's) guards
+a wither's or an enderman's own block changes. The server's `spawn-protection` (vanilla's) guards
 the spawn.
 
 **Chat pings.** A chat line that names an online player (a whole word, any case: `alex`, `@Alex`) plays the

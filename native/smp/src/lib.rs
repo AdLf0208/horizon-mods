@@ -280,6 +280,61 @@ impl Hooks for Mod {
         cancel(claimed && !event.cancelled)
     }
 
+    /// A block is about to be placed (a player's BlockItem, a lily pad on
+    /// water, a mob's carried block): nothing is written in land its
+    /// placer may not build on. This hook also sees placements whose
+    /// click arrived as a bare item use, which no block hook is told of.
+    fn entity_place(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::EntityPlaceEvent,
+    ) -> Flow {
+        let mut positions = vec![[event.pos.x, event.pos.y, event.pos.z]];
+        if let mod_api::Placement::Multi(blocks) = &event.placement {
+            positions.extend(blocks.iter().map(|b| [b.pos.x, b.pos.y, b.pos.z]));
+        }
+        let mut game = Game::new(host);
+        let mut claimed = event.cancelled;
+        claims_glue::entity_place(&mut game, event.placer, &positions, &mut claimed);
+        cancel(claimed && !event.cancelled)
+    }
+
+    /// A player uses an item without aiming at a block: a boat or a spawn
+    /// egg placed by its own aim is remembered for this tick, so what it
+    /// brings in can be refused in a claim its placer may not build on
+    /// (`entity_join_level`).
+    fn right_click_item(
+        &self,
+        host: HostSide,
+        event: &mut mod_api::RightClickItemEvent<'_>,
+    ) -> Flow {
+        let HostSide::Server(host) = host else {
+            return Flow::Continue;
+        };
+        let game = Game::new(host);
+        let id = game.item_id(event.click.stack);
+        claims_glue::aim_clicked(
+            &glue::dimension_id(event.click.dimension),
+            event.click.player,
+            event.click.pos,
+            id.as_str(),
+        );
+        Flow::Continue
+    }
+
+    /// Farmland is about to be trampled to dirt: never in a claimed chunk,
+    /// whoever falls on it (the hook names no dimension, so any
+    /// dimension's claim at those coordinates keeps it).
+    fn farmland_trample(
+        &self,
+        _context: &dyn mod_api::LoopContext,
+        event: &mut mod_api::FarmlandTrampleEvent,
+    ) -> Flow {
+        let mut cancel_it = event.cancelled;
+        claims_glue::trample(event.pos, &mut cancel_it);
+        cancel(cancel_it && !event.cancelled)
+    }
+
     /// A player uses an entity: a claim's animals, frames and stands keep to its members.
     fn entity_interact(
         &self,
@@ -356,13 +411,31 @@ impl Hooks for Mod {
         claims_glue::spare(&game, event.dimension, event.entities);
     }
 
-    /// An entity joins the level: where a projectile left from.
+    /// An entity joins the level: where a projectile left from, and a boat
+    /// aimed into land its placer may not build on never joins it.
     fn entity_join_level(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::EntityJoinLevelEvent<'_>,
     ) -> Flow {
         claims_glue::joined(event.entity, event.kind, event.pos, event.loaded_from_disk);
+        if !event.cancelled
+            && (claims_glue::boat_join(
+                host,
+                event.dimension,
+                event.kind,
+                event.pos,
+                event.loaded_from_disk,
+            ) || claims_glue::egg_join(
+                host,
+                event.dimension,
+                event.kind,
+                event.pos,
+                event.loaded_from_disk,
+            ))
+        {
+            return Flow::Cancel;
+        }
         Flow::Continue
     }
 
