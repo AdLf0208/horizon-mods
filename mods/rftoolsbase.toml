@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "9fd1007aba08114ad96a7389cdc3a9cd1653a90697ad2b48c03257846b349e69"
+changelog = """RFToolsBase 0.2.16 GUI filter mod toggle last choice flag @7ec3f5b offscreen: standing rows re-measured stand (blocked no-neighbour-energy-read, no-open-book-handle 0 names, no-smartwrench-selector-block 0 names); gate mod GuiFilterModule91-94 Off dont-match On index1 only-mod-must-match initial data100-103 default false updateSettings261-271 preservation; routing Native26 mode/25 damage/24 components landed new Native23 screen323 mod routed before remove (24+ entries shadow remove stated cap); form mod:1b present-only-when-on absent=false key order components,damage,items,mod,mode toggle-back byte-exact title unchanged lines Filter mod mode match/ignore. Exact A-X PASS EXIT:0 offscreen M/Q/R/S/T/U/V/W unchanged: fresh mod-slot click inert; toggle-on {items:[diamond5,#trimx1,redstone4],mod:1b,mode Whitelist} exact entries/mode/damage/components/title unchanged line Filter mod mode: match; damage+components round-trips both flags exact back; plain emerald add keeps mod:1b exact; toggle-back drops exactly flag line ignore. Screenshot read-opened 3-entry title diamond/redstone rendered tag blank mod line chat agrees parsed. SELFTEST_S6 FAIL GUI mod toggle flipped mod-match observed mod:1b EXIT:1. Package91566B 9fd1007a 96 entries builds identical verify1/1 61 tests gates check-slice0 e2e88 strict0 skills PASS changelog backslash0 compiles forwarded launcher override scoped-local logged queue-checked Tier L."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-15"
 game = "26.3"
