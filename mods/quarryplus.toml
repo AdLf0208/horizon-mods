@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "3bfa5fb15a26c1e20eca7f748fdeecc03dccbcda7ad830bb25f840c29f7619ba"
+changelog = """QuarryPlus 0.2.4 authentic linkage @7ec3f5b released0.2.110 no override: gate upstream v21.1.165 42d30e43 clone deleted placement-only adoption QuarryBlock103-150 facing108 opposite/CCW/CW110-116 assumeY125 setArea+drops+remove143-145 linkage only after marker right-click NormalMarkerEntity51-115 Normal Link remove/drops229-239 transaction verdict surface present block_entity_set_item_slot+transaction_current actuallyadditions precedent deliberately unused first-tick adoption refunds tick mutable items existing store_drop on_block_placed_by exists /setblock bypasses first-tick route one-tick delay one-shot adopted flag placement-only semantics facing readable block_state_string no blocked. Landed pure Facing/adoption_offsets/adoptable_link north=S/W/E cells north cell never adopts tick fresh BE->facing-cell master->existing link scan->bounds->consume markers destroy_block no-drop->refund destroyed-count markers->write area+adopted=1 /quarryplus link stays fallback ignores flag no consume after adoption No Marker there PhaseE wrong-facing differential SELFTEST flip A->F. TDD red forwarded EXIT:101 green32 (28+4 adoption edges?) fmt/clippy clean buildx2 identical43112B 3bfa5fb1 check/fits full-pin verify1/1 all forwarded before40988B 821c56f0 bump0.2.4 unused verified retained MR #2265 untouched. Launcher forwarded EXIT:7 EXPORT_BUILD_EXIT:7 logged local released build no override. In-game final A-F PASS EXIT:0 E mined0of72 no adoption->link->36/36 F no link command former markers(38,100,-2)(42,100,-2)(38,100,2)(42,100,2)->air each info(37,100,-2) Quarry668/10000FE mined36of36 done inventory markerx4 cobblestonex36 outside stone intact one named rerun first F filled stone after placement tick skipped air targets done adoption/refund worked harness order fixed assertions unchanged SELFTEST FAIL F inventory holds4 markers expected0 flip observed container marker4 EXIT:1 CONTROL FAIL unknown-id EXIT:1 craft probe PASS same bytes. Gates check-slice0 e2e10/10 strict0 skills PASS notes deviations updated report var/migration/slice-quarryplus-authenticlinkage.md LGPL publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
