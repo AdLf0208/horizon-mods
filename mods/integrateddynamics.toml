@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "2bf97148158f2de50fc885ec6a891900c903a64233f77325df150cfb815841cc"
+changelog = """IntegratedDynamics 0.2.17 typed-value transformer minimum (gap8) @7ec3f5b hosted run49562987180 SUCCESS released0.2.110 direct (first49557792424 e2e PASS fmt-only red fixed; pos-extraction bug found from its log fixed): gate per-part programmer GUI blocked(no-screen-surface) entry already landed slice3 variable command transformer slot items blocked(no-part-variable-slot) operator application EXPRESSIBLE landed store precedents. Landed /integrateddynamics transform <src> <dst> <op> increment/decrement/not between Variable Stores. Evidence AB source integer:7 -> destination integer:8 reply+readback refusal operator not cannot applied integer:7 boolean:true->false unknown operator (increment|decrement|not) A-AA green SELFTEST=1 inverted EXIT1 headless no vision. Package manifest0.2.17 local archive rebuilt by publisher for release (hosted-only slice, none created locally by agent) gates e2e63strict0 slice0 report var/migration/slice-integrateddynamics-typedvalues.md publishable yes Update (0.2.16 #2332 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-15"
 game = "26.3"
