@@ -29,6 +29,14 @@ categories = ["technology", "utility"]
 tags = ["port", "energy", "charging", "machines"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "charginggadgets.hmod"
+sha256 = "c8730ea902c7c38a02b5a15cea5a50b41bf6d8ee62a82b7d510e7c6e6ab1287d"
+changelog = """ChargingGadgets 0.2.4 per-slot menu insert rules @7ec3f5b released0.2.110 override never needed: gate ChargingStationTile30-32 FUEL0/CHARGE1 ChargingStationContainer49-50 slots RestrictedSlot.mayPlace123-131 CHARGE capability-only125 FUEL burnTime!=0 128 ChargerItemHandler27-38 FUEL bucket always28 burnTime<=0 refused31 CHARGE no-capability/occupied34; rule slot0 bucket-or-fuel slot1 station-item-only others engine answer occupancy automation recorded not ported; pin MenuPart::menu_slot_rules+registrar.menu_part present disenchanting-proven event.slot backing index container Main/Player distinguished probe-verified ctl offscreen+interact+screen container+click-slot machine>=300 container-direct not used harness headless->offscreen parsed JSON only no visual; honest investigation early coal refusals accepted-and-consumed-by-burn within tick panic probe removed lent-host burn1600 fuel component present harness corrected carried-empty+exact buffer generated347 vanilla fuel list tried removed unnecessary. TDD forwarded red27/3failed slot_accepts stub green30 pure runtime::slot_accepts+StationMenuPart glue burn_time or cooking_fuel presence bucket id station identity menu_part registration bump0.2.4 unused verified. Package54023B c8730ea9 32 entries built identicalx2 forwarded before52351B ba8db84c. Ladder test30 clippy0 fmt buildx2 check/fits0 verify forwarded EXIT:2 local1/1 launcher forwarded EXIT:127 released0.2.110 local EXIT:0 no override game native-7ec3f5b-2fc155274e26 left_out=[] e2e forwarded EXIT:127 proof released game. In-game menu path PASS EXIT:0 dirt->charge refused info empty dirt1 unmoved buffer0 stone->fuel refused fuel empty buffer0after20t bucket->fuel accepted+taken back coal->fuel accepted burns buffer20000FE fuel empty A-I unchanged break-FE500000 readback SELFTEST_INSERT FAIL station holds20000 expected19375 EXIT:1 after refusals same run. Gates check-slice0 e2e19/19 strict0 skills PASS notes deviation4 closed menu path changelog0.2.4 report var/migration/slice-charginggadgets-insert-rules.md MIT publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
