@@ -23,6 +23,14 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-15"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "d4f5460dc10fd30bb70c5023dde8864e11d90b55abe68600e3b46f073ff05d92"
+changelog = """Toolbelt 0.2.12 allowClickOutsideBounds @7ec3f5b released0.2.110-no-override: wearing re-gate stand blocked(no worn-belt equip/client-readback surface at7ec3f5b) curio/accessor0 owner-called slot hook storage-only main-only tick/renderer blocked(no worn-belt source) no wearing code; gate correction upstream outside-bounds extends selection beyond outer radius only GenericRadialMenu452 hub interior never selects implemented/proven parsed distance-80 point slot2 ray not inside hub radius as briefed recorded gate log. Exact default PASS EXIT:0 offscreen released0.2.110 local native-7ec3f5b-47a5e3b07922 forwarded exit7 logged no override default outside press(282,168 hub213,108 anchor252,142) cancels byte-identical held iron_shovel readout[0:pickaxe,2:axe] radial-outside-default.png no highlight key on same point hovers slot2 radial-outside-hover.png read-opened hover shade press trades exact held iron_axe readout[0:pickaxe,2:shovel] hub-centre inert SELFTEST FAIL outside press traded slot2 observed held iron_axe outside-bounds check alive EXIT:1 same-run dyed radial pick/cycle/insert occupied releaseToSwap swap recipes anvil tooltip serverconfig control green. Package75382B d4f5460d version0.2.12 verified unused unit43 clippy/fmt/buildx2/check/fits/verify0 gates check-slice0 e2e13 strict0 skills PASS report var/migration/slice-toolbelt-clickoutsidebounds.md publishable yes #2201/#2243 not duplicated Tier L offscreen compiles forwarded."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-15"
 game = "26.3"
