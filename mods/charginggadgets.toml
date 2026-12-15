@@ -29,6 +29,14 @@ categories = ["technology", "utility"]
 tags = ["port", "energy", "charging", "machines"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "charginggadgets.hmod"
+sha256 = "67a1bbdd54f208bb0846305d13f363885257b4179882d2f683d27e60fe0ce372"
+changelog = """ChargingGadgets 0.2.6 multi-item charge slot pool @7ec3f5b released0.2.110 no override: gate ChargingStationTile91-93 ticker charges any-count stack chargeItem98-106 capability stack receive min(stored,2500) debit accepted one component pool per stack occupancy ChargerItemHandler34 automation only menu mayPlace124-125 no occupancy menu merge upstream only path counted charge stack; landed tick already rewrote whole slot stack count-preserving only count!=1 guards stack_charge/charged blocked pure charge_step count-agnostic split primitives present unneeded pool move slot-preserving upstream-exact frozen0.2.5 2b3ca101 re-measured 0.2.6 unused verified. TDD red forwarded32/1failed stack_pool stub GREEN33 pure runtime::stack_pool+guard removal pool read/write any positive count exact debit existing hand-back capability /item counted stacks unchanged unclaimed bump0.2.6. Package52994B 67a1bbdd 31 entries built identicalx2 forwarded before52757B 2b3ca101 ladder test33 clippy0 fmt buildx2 check/fits0 verify forwarded EXIT:2 local1/1 launcher forwarded EXIT:127 released0.2.110 local EXIT:0 no override native-7ec3f5b-c1733611d0eb left_out=[] e2e forwarded EXIT:127 both proof offscreen local released. In-game legL menu path PASS EXIT:0 two singles menu-merged screen count2 station10000FE parsed info after tick charging_station x2 10000/1000000FE station0FE total conserved10000 exact no FE created stone x2 differential seated block-container setup every insertion now refuses stone charge minecraft:stone x2 no buffer station10000 after40t A-K+CONTROL unchanged K charged red10035 empty0 on-disk charged png selftest-multi preserved gui-charged-selftest-multi.png counterfactual SELFTEST_MULTI FAIL charge slot item holds10000FE expected9375 EXIT:1 kept attempts whole-stack pickup leg-I drop container merge exit insert rules diagnosed. Gates check-slice0 e2e31/31 strict0 skills PASS notes deviation5 closed report var/migration/slice-charginggadgets-multiitemcharge.md MIT publishable yes Tier R compiles forwarded e2e offscreen local."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-15"
 game = "26.3"
