@@ -26,9 +26,17 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "decoration"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "27d5287576f9675f1905ee568e23a9f8a9007403a969102241164b7d9ff0eb01"
+changelog = """YungsExtras 0.2.1 recut 0b14f8a->7ec3f5b @7ec3f5b LGPL native-mod: repin audit first repin-audit.log EXIT:0 gate-recut.log legs before running queue5/5 9-17 waiting no orphan Tier R forwarded compiles; census hooks749-819-854 traits215-231-244 handles1765-1930-2031 types1647-1834-1934 functions63-68-70 behaviours2-3-3 0 removals both hops; all7 frozen uses present-identical all pins breaking subset none touched Block hashes identical; new at7ec3f5b only trait FeatureType Registrar::register_feature_type untouched out of scope; registry owners AdLf0208 kind native-mod only0.2.0 28da290a 0.2.1 unused; runtime carry-over no glue src lib/runtime byte-identical flip version0.2.0->0.2.1 pin7ec3f5b both manifests SDK restaged; before70404B 28da290a after70404B 27d52875 99 entries rebuilt identical x2 forwarded; ladder unit11 clippy0 fmt clean check native-1/7ec3f5b EXIT:0 fits made-for verify1/1 launcher forwarded EXIT:127 scoped-local pinbuilt override native-7ec3f5b-583e67d29f25 EXIT:0; in-game every leg first attempt no flakes headless no visual e2e.sh PASS EXIT:0 62/62 templates arch body stone-brick only 0 gray_stained_glass leg cracked/mossy well_lg by hand251 blocks its feature0 Cant find element desert_well_sm control FAIL1 chillzone placed nothing SELFTEST FAIL1 vanilla left empty COUNTERFACTUAL PASS0; e2e-feature-blocks PASS Placed swamp_arch_0 at16,80,0 body15 0 non-brick 0 marker top chiseled leg6/0 counterfactual vanilla0 SELFTEST FAIL control FAIL Cant find swamp_arch_0; e2e-decoration PASS pregen7845 chunks r800 swamp[-748,66,-610] arch at-1127,67,-487 find-block crown12 body0 markers6 leg CONTROL PASS unmodded0/0/0 SELFTEST FAIL1; gates check-slice0 e2e11+23 strict0 skills PASS report var/migration/slice-yungsextras-recut7ec3f5b.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-18"
 game = "26.3"
 file = "yungsextras.hmod"
 sha256 = "28da290a7bff9efe572e46dc89394b8f178f027842f29a0f29ebdc9160f83b5f"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""
