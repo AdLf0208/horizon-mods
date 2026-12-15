@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "821c56f023430f8211419e83c3217f85d7855431a83cdaf14165d84bbff36af5"
+changelog = """QuarryPlus 0.2.3 frames/markers minimal subset @7ec3f5b released0.2.110 no override: gate v21.1.165 42d30e43 clone deleted NormalMarkerBlock37-59 marker instabreak/light7/no-collision facing=clicked NormalMarkerEntity51-115 tryConnect X/Z/corner/Y range default256 QuarryConfigLoader117 :218-225 bounds min/max QuarryBlock110-145 placement adoption+assumeY+marker consume/refund Area45-63,140-145 assumeY/interior/span<2 empty marker recipe glg/lrl/gl (#c:dusts/glowstone,#c:gems/lapis,redstone_torch) pin surfaces present no blocked; landed normal marker only block/item/tags/recipe/loot/lang/creative flexible/chunk NOT ported tag marker-only pure marker_bounds >=3 corners interior shrink assumeY dig bottom frame minY vs upstream DigMinY recorded /quarryplus link<master> glue nearest +-X/+-Z within256+corner adopt neighbour deviations no marker BE/consumption/refund on-demand linkage placement facing unreadable gap6 neighbour-scan adoption glue single-layer frame-block construction not ported both recipes rewritten 26.3 string-ingredient (1.21 object malformed) + five c: tags declared vanilla members gap8 closed. TDD red forwarded EXIT:101 green28 (25+3 marker edges) fmt/clippy clean buildx2 identical40988B 821c56f0 39 entries check/fits full-pin verify1/1 all forwarded before34479B fd2933a7. Launcher released0.2.110 primary forwarded EXIT:7 Nightly gap + e2e EXPORT_BUILD_EXIT:7 logged local released build succeeded no override. In-game PASS EXIT:0 markers(30,100,-2)(34,100,-2)(30,100,2)(34,100,2)->quarryplus:marker link Quarry linked to 4 markers: 36 blocks info(29,100,-2) Quarry668/10000FE mined36of36 done inventory cobblestonex36 inside air outside35 stone marker present A-D exact craft probe PASS both recipes unlock markerx1 consuming3glowstone4lapis1torch quarryx1 consuming3iron1obsidian2pickaxes1dropper1redstoneblock1marker grid empty SELFTEST FAIL zero invalid-ingredient EXIT:1 CONTROL_GAME FAIL unknown-id EXIT:1. Gates check-slice0 e2e10/10 strict0 skills PASS notes gap1/gap8 updated report var/migration/slice-quarryplus-framesmarkers.md LGPL publishable yes 0.2.2 retained MR untouched Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-15"
 game = "26.3"
