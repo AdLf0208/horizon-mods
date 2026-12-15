@@ -40,6 +40,14 @@ tags = ["voice-chat", "proximity", "multiplayer", "audio", "simple-voice-chat", 
 screenshots = ["screenshots/earshot/1.jpg", "screenshots/earshot/2.jpg", "screenshots/earshot/3.jpg", "screenshots/earshot/4.jpg", "screenshots/earshot/5.jpg", "screenshots/earshot/6.jpg"]
 
 [[versions]]
+version = "2.1.6"
+published = "2026-12-15"
+game = "26.3"
+file = "earshot-2.1.6.hmod"
+sha256 = "61eabd6dec25fa7ccc8c950fdf62d4fdc4cc089df765ef9c6c73dcbe70bcd0d0"
+changelog = "Builds again on Nightly 2026-12-13 7ec3f5b with launcher 0.2.110, which compiles mods against a prebuilt game: Earshot now uses rsa 0.10, md-5 0.11 and getrandom 0.4, matching the game's crate versions. Voice chat, encryption and Plasmo Voice work as before. It uses only the mod API, so it keeps working on later Nightlies where nothing it uses changed."
+
+[[versions]]
 version = "2.1.5"
 published = "2026-12-08"
 game = "26.3"
