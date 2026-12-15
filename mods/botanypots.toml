@@ -40,17 +40,25 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "df7ee8b49f744122cb70a3f00b8c82e373fe89dad19eecb7614fb5cf76c9abb8"
+changelog = """BotanyPots 0.2.3 recut 0b14f8a->7ec3f5b + guestpoll harness carried @7ec3f5b released0.2.110: audit gate-recut.log first 386 frozen uses present-identical 11cd443+7ec3f5b 0 missing/changed breaking subset none touched 0 grep hits entity_inside/living_breathe/server_list_ping/scaffolding_collision/attachment_direction/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp.Rotate/Datapack no Block literal no blocked; registry owners AdLf0208 kind native-mod 0.2.2 frozen sha 0.2.3 unused; flip repin-port --apply --bump patch + Cargo bump + README pin x2 recorded src byte-identical tools/e2e.sh sha07438422 identical before/after guestpoll verbatim; before62403B f76388af @0b14f8a after62518B df7ee8b4 @7ec3f5b 48 entries rebuild x2 identical scoped-local landing disclosed pipeline compared synced root; ladder forwarded unit27 clippy-D fmt PASS remote check PASS fits 7ec3f5b made-for full hash verify1/1; launcher forwarded e2e EXPORT_BUILD_EXIT:7 Nightly gap scoped-local released0.2.110 primary all legs override unset BUILD_EXIT:0 no screenshot harness none; in-game default PASS EXIT:0 incl guestpoll /help answer whisper botanyguestpoll owner receipt owner /list naming Guest refusal no readout phase-14 overflow flake 1st attempt named identical rerun PASS SELFTEST FAIL storage holds1 wheat check alive EXIT:1 CONTROL_GAME FAIL cannot give terracotta_botany_pot EXIT:1; gates check-slice0 repin-7ec3f5b form e2e11+11 strict0 skills PASS verify1/1 changelog0 backslashes report var/migration/slice-botanypots-recut7ec3f5b.md LGPL-2.1 rank1 publishable yes Tier R compiles forwarded. Publish carries fixed tools/e2e.sh guestpoll harness to repo main = Tier G reprobe trigger."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-11-20"
 game = "26.3"
 file = "botanypots.hmod"
 sha256 = "f76388afda5f28434323247b9e95d237de925de741cc806f6d8a78839e7f23f9"
 changelog = """Repair, slice 2, and the operator gate. 0.2.0 could not load: it carried 131 crop, soil, interaction and fertilizer recipe files whose serializers do not exist at this pin, so Horizon refused the pack and the game exited (those files are dropped: 168 content files down to 37). Slice 2 adds the hopper pot: 15 slots, self-harvest on the tick with no click, and the storage pushed into the container below, with the harvest's overflow no longer destroyed. `/botanypots info` was level 0, so any player could read any pot's soil, seed and growth at coordinates of their choosing, and a non-pot position echoed that block's id; it is now `Command::op(…, 2)` with a body re-check, and a position holding no pot answers only that it is not a botany pot. Proven in game: an operator reads the pot, a non-pot position answers `not a botany pot`, and a level-0 LAN guest is refused `/botanypots info` while `/help` and `/list` answer that same guest — so the refusal is the gate, not guest commands being switched off."""
+
 [[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "botanypots.hmod"
 sha256 = "18218cafb9ad6fc5d2c5de49c93311efef4cb912c1e68bc20a4a287f9556e515"
-changelog = "First release: slice 1 of the port, with the full licence and corresponding source in the port repository"
-
+changelog = """First release: slice 1 of the port, with the full licence and corresponding source in the port repository"""
