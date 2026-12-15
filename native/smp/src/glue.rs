@@ -2296,7 +2296,25 @@ fn shop_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
                     g.button(&icon, &format!("{name} ({n} items)"), "yellow")
                 }
                 C::Item(id, price) => {
-                    g.button(&id, &smp_shop::item_label(&id, price, &money), "white")
+                    // The live quote, not the configured base price (the
+                    // layout's copy), so a 1-coin item whose one-item
+                    // quote rounds to 0 takes the "under a coin" label.
+                    // The base price only stands in for an item the
+                    // market does not trade at all: a sell-only item
+                    // whose quote rounds to 0 must still take the live
+                    // quote (both sides 0), not its stale base price.
+                    let base = smp.market.base(&id);
+                    let live = smp.market.price(&id);
+                    let shown = if base.buy > 0 || base.sell > 0 {
+                        live
+                    } else {
+                        price
+                    };
+                    g.button(
+                        &id,
+                        &smp_shop::item_label(&id, shown, base.sell > 0, &money),
+                        "white",
+                    )
                 }
                 C::Back => g.button("minecraft:arrow", "Back", "white"),
                 C::Prev => g.button("minecraft:arrow", "Previous page", "white"),
@@ -2455,6 +2473,10 @@ fn price_lines(smp: &Smp, id: &str, now: i64) -> Vec<(String, &'static str)> {
         },
         match price.sell > 0 {
             true => (format!("Sell: {} each", money(price.sell)), "gold"),
+            false if smp.market.base(id).sell > 0 => (
+                "Sell: under a coin each on its own (stacks pool)".to_owned(),
+                "gold",
+            ),
             false => ("Sell: the market doesn't buy it".to_owned(), "gray"),
         },
     ];
@@ -2505,13 +2527,15 @@ fn market_items(g: &Game<'_>, smp: &Smp, uuid: u128, now: i64) -> Vec<Option<Ite
                     b
                 }
                 C::Sell(id, n) => {
-                    let gets = smp.market.value(&id, n, false).0;
+                    // Only the fewest items paying the stack's whole
+                    // payout sell (the rest are handed back straight away).
+                    let (gets, done) = smp.market.value(&id, n, false);
                     let mut b = g.button(
                         "minecraft:red_concrete",
-                        &format!("Sell {n} for {}", money(gets)),
+                        &format!("Sell {done} for {}", money(gets)),
                         "red",
                     );
-                    let _ = b.set_count(n.max(1));
+                    let _ = b.set_count(done.max(1));
                     b
                 }
                 C::SellAll(id) => g.button(

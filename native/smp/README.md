@@ -70,7 +70,7 @@ money and the room before anything moves.
 - One price per item, to buy and to sell (since 0.29): a config that still has two (`buy` 400, `sell` 100) gets
   their geometric mean (200) at load, logged ("one price now"); `buy` or `sell` 0 still closes that side. A trade
   of N items is priced along the curve it moves the price on (below), so buying N and selling them back gives back
-  exactly what was paid (less whole-coin rounding): a round trip never earns (tested for 1, 64 and past the minute's band, and
+  exactly what was paid (less whole-coin rounding; below the buy floor the way back is priced at the floor and loses the drop): a round trip never earns (tested for 1, 64 and past the minute's band, and
   over thousands of random trades with the drift in between).
 - No chain of recipes turns what the market sells into something it buys for more: the cheapest way to get each item
   from the market (bought, or crafted, smelted, cut or smithed from bought items, through any number of recipes,
@@ -134,12 +134,11 @@ times a factor that supply and demand move as each trade happens. Every item bou
 sold; `depth` overrides it per item). A trade of N is
 worth the area under that curve (`price / step × (e^(N × step) - 1)`), rounded up to whole coins when buying and down
 when selling: with no spread, one diamond at 200 costs 201 and sells for 199, and a sale walks back the
-exact path of the purchase. Trading never stops: every item bought or sold trades, and the price keeps moving until it
-reaches the floor or the ceiling. The market asks `spread_percent` (20) over the mid price and pays that much under it, so
-what it asks is 50% more than what it pays. The factor goes back to 1 with a half-life of `half_life_hours` (6) and stays within `min_factor` (0.2)
+exact path of the purchase. Trading never stops: every item bought trades, and a sale takes the fewest items that pay its payout, handing back any trailing items that add no whole coin to it (the market is saturated; no trailing item adding no whole coin is ever taken, and a stack paying under a coin in all does not sell at all, so even 1-coin items sell in stacks that pool to a payout), and the price keeps moving until it reaches the floor or the ceiling. The market asks `spread_percent` (20) over the mid price and pays that much under it, so
+what it asks is 50% more than what it pays. Buys are priced at the factor floored at `buy_min_factor` (1.0: a dumped item is still asked at its base price, never at the flooded sell price; it stays above what a sale brings, so a round trip still loses). The factor goes back to 1 with a half-life of `half_life_hours` (6) and stays within `min_factor` (0.2, down to 0.01)
 and `max_factor` (1.6), where the rest of a trade goes at that price. With no daily sale caps (since 0.33), the floor
 is what bounds a farm: selling one item without end takes its price down to a fifth of its base, where it stays while
-the selling goes on; a config with the old floor (0.6) gets 0.2 when it loads. There is no tax on trades (an older config's
+the selling goes on (trailing items that add no whole coin are kept and handed back, above); a config with the old floor (0.6) gets 0.2 when it loads. There is no tax on trades (an older config's
 `tax_percent` is ignored): the receipt is the price ("Sold 3 diamond at 159 coins each: 476 coins."). Market purchases can be sold back immediately;
 the former `round_trip_hours` setting and saved purchase receipts are ignored. (`max_trade_impact_percent` and
 `max_player_impact_percent` are no longer used: the curve and the

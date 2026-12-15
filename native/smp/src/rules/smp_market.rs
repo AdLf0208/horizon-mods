@@ -561,7 +561,9 @@ impl Market {
 
     /// What `n` of `id` are worth now, bought (`buy`) or sold, in whole
     /// coins: along the price as the trade moves it (fixed prices: n times
-    /// the price); and how many of them this minute's band lets go.
+    /// the price); and how many of them go — all of a buy, and of a sell
+    /// only the fewest paying the whole batch's payout (the rest stay
+    /// with the seller, see `Book::fill`).
     pub fn value(&self, id: &str, n: u32, buy: bool) -> (i64, u32) {
         let b = self.base(id);
         let mid = base_mid(b.buy, b.sell);
@@ -765,10 +767,25 @@ impl Market {
             (false, true) => "to sell (the market doesn't sell it)",
             (false, false) => return vec![Out::Reply(format!("The market doesn't trade {name}."))],
         };
-        let mut out = vec![Out::Reply(format!(
-            "{name}: {} each, {ways}.",
-            each_money(economy, self.each(&id))
-        ))];
+        // With moving prices, show what one actually costs and brings now
+        // (the ask is floored at `buy_min_factor`, the mid is neither), not
+        // the mid price either way.
+        let first = if self.config.dynamic.enabled {
+            let mut sides = Vec::new();
+            if p.buy > 0 {
+                sides.push(format!("{} to buy", economy.money(p.buy)));
+            }
+            if p.sell > 0 {
+                sides.push(format!("{} to sell", economy.money(p.sell)));
+            }
+            format!("{name}: {}.", sides.join(", "))
+        } else {
+            format!(
+                "{name}: {} each, {ways}.",
+                each_money(economy, self.each(&id))
+            )
+        };
+        let mut out = vec![Out::Reply(first)];
         if self.config.dynamic.enabled {
             out.push(Out::Reply(format!(
                 "Moves: {}; traded in 24 h: {}. Chart: /market {}",
@@ -795,7 +812,7 @@ impl Market {
         if left.is_empty() {
             return Vec::new();
         }
-        if left.iter().all(|(id, _)| self.price(id).sell <= 0) {
+        if left.iter().all(|(id, _)| self.base(id).sell <= 0) {
             return vec![Out::Error("The market buys none of these.".into())];
         }
         self.sell_guarded(economy, me, items, &["all"], now, played)
@@ -831,7 +848,7 @@ impl Market {
             ["all"] => bag
                 .carried()
                 .into_iter()
-                .filter(|(id, _)| self.price(id).sell > 0)
+                .filter(|(id, _)| self.base(id).sell > 0)
                 .collect(),
             [item] => vec![(item_id(item), u32::MAX)],
             [item, n] => match parse_count(n) {
@@ -896,11 +913,18 @@ impl Market {
             let (pay, done) = self.value(&id, taken, false);
             if done < taken {
                 bag.give(&id, taken - done);
-                out.push(Out::Reply(format!(
-                    "{} {name} kept: its price moved {}% this minute, as far as it may; sell them in a minute.",
-                    taken - done,
-                    self.config.dynamic.max_minute_move_percent
-                )));
+                let msg = if done == 0 {
+                    format!(
+                        "{diff} {name} kept: under a coin in all at this price, so none sell; sell more at once, or when the price recovers.",
+                        diff = taken - done
+                    )
+                } else {
+                    format!(
+                        "{diff} {name} kept: the market is saturated — they add no whole coin to the payout at this price; sell them when the price recovers.",
+                        diff = taken - done
+                    )
+                };
+                out.push(Out::Reply(msg));
             }
             let taken = done;
             if taken == 0 {
@@ -1208,10 +1232,11 @@ impl WebView {
                     "name": title_name(id),
                     "category": category,
                     "price": cents(q.mid),
-                    // The same one price, on the sides the market trades
-                    // (for readers of the older buy/sell pair).
-                    "buy": (base.buy > 0).then_some(cents(q.mid)),
-                    "sell": (base.sell > 0).then_some(cents(q.mid)),
+                    // What one costs to buy and brings to sell now (the
+                    // floored ask and the plain bid), on the sides the
+                    // market trades.
+                    "buy": (base.buy > 0).then_some(cents(q.buy as f64)),
+                    "sell": (base.sell > 0).then_some(cents(q.sell as f64)),
                     "mid": cents(q.mid),
                     "base": cents(base_mid(base.buy, base.sell)),
                     "change_1h": change(60),
@@ -1707,13 +1732,26 @@ mod tests {
             );
             // Sold back a minute at a time, as the band allows.
             let (mut held, mut now) = (held, t0 + 2000 * MINUTE_MS);
-            while held > 0 && m.base(&id).sell > 0 {
+            let mid = base_mid(m.base(&id).buy, m.base(&id).sell);
+            let mut steps = 0;
+            while held > 0 && m.base(&id).sell > 0 && steps < 100_000 {
+                steps += 1;
                 let (v, n) = m.value(&id, held as u32, false);
                 coins += v;
                 held -= i64::from(n);
                 m.moved(&id, n, false);
                 now += MINUTE_MS;
                 m.tick(now);
+                if n == 0
+                    && m.book.factor(&id) <= 1.0
+                    && mid * (1.0 - c.dynamic.spread_percent / 100.0) < 1.0
+                {
+                    // The held remainder pays 0 coins in all at this
+                    // price, and drift toward 1 cannot lift a single
+                    // base-1 item to a coin: leave it held (the coins
+                    // invariant below is what is checked).
+                    break;
+                }
             }
             assert!(coins <= 0, "{id}: the players made {coins}");
         }
@@ -1834,7 +1872,9 @@ mod tests {
     fn selling_ten_thousand_of_any_item_drives_its_price_to_the_floor() {
         // No daily cap: an AFK farm sells 10,000 of one item, a minute at a
         // time as the band allows. The price falls to a fifth of its base
-        // and the farm gets far less than 10,000 at the base price.
+        // and the farm gets far less than 10,000 at the base price; a
+        // trailing handful adding no whole coin is handed back each
+        // minute and sells as the price drifts back.
         let c = moving();
         let ids: Vec<String> = c
             .items
@@ -1854,14 +1894,21 @@ mod tests {
             e.now = now;
             m.tick(now);
             let mut minutes = 0;
-            while b.count(&id) > 0 && minutes < 600 {
+            // The cap is long: the dump itself reaches the floor, but a
+            // trailing handful may pay 0 coins in all there and only sell
+            // minutes later once drift lifts its payout to a coin, by
+            // when the factor has drifted back up some (hence `lowest`).
+            let mut lowest = f64::MAX;
+            while b.count(&id) > 0 && minutes < 6_000 {
                 m.sell(&mut e, &me, &mut b, &[&id]);
                 minutes += 1;
                 now += MINUTE_MS;
                 e.now = now;
                 m.tick(now);
+                lowest = lowest.min(m.book.factor(&id));
             }
-            // A few left worth less than a coin at the floor: kept.
+            // All but a trailing handful (handed back while they add no
+            // whole coin) sell, down at the floor.
             assert!(b.count(&id) < 5, "{id}: {} unsold", b.count(&id));
             let got = e.balance(ALEX);
             let at_base = 10_000 * base;
@@ -1869,8 +1916,10 @@ mod tests {
                 got * 2 < at_base,
                 "{id}: 10,000 sold for {got}, {at_base} at the base price"
             );
-            let f = m.book.factor(&id);
-            assert!(f < c.dynamic.min_factor * 1.01, "{id}: factor {f}");
+            assert!(
+                lowest < c.dynamic.min_factor * 1.01,
+                "{id}: factor {lowest}"
+            );
             if std::env::var_os("SMP_MARKET_REPORT").is_some() {
                 eprintln!("{id}: 10,000 sold for {got} ({at_base} at the base) in {minutes} min");
             }
@@ -2107,9 +2156,15 @@ mod tests {
         assert_eq!(d["category"], "Mining");
         assert_eq!(d["volume_24h"], 60);
         assert!(d["change_1h"].as_f64().unwrap() > 0.0, "{d}");
-        // One price: what buying and selling both use.
-        assert_eq!(d["buy"], d["price"]);
-        assert_eq!(d["sell"], d["price"]);
+        // The ask and bid around the mid price, spread included.
+        assert!(
+            d["buy"].as_f64().unwrap() > d["price"].as_f64().unwrap() * 1.15,
+            "{d}"
+        );
+        assert!(
+            d["sell"].as_f64().unwrap() < d["price"].as_f64().unwrap() * 0.85,
+            "{d}"
+        );
         assert!(d["price"].as_f64().unwrap() > 200.0, "{d}");
         // 60 minute points in 12 five-minute ones (13 when the first hour
         // doesn't start on a 5-minute mark), volumes kept.
@@ -2166,5 +2221,136 @@ mod tests {
         // Next UTC day resets the cap.
         let _out3 = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now + DAY_MS, 6 * 3600);
         assert_eq!(b.count("minecraft:diamond"), 0);
+    }
+
+    #[test]
+    fn selling_a_large_stack_keeps_only_the_items_adding_nothing() {
+        // With the sell floor at 1%, a deep iron stack (base 15) has a
+        // trailing tail adding no whole coin: exactly those stay put, and
+        // the payout is the whole stack's.
+        let mut c = moving();
+        c.dynamic.min_factor = 0.01;
+        let (mut e, mut m, me, dir) = setup_with("marginal", c);
+        let id = "minecraft:iron_ingot";
+        // A stack size with a trailing tail (quote only, nothing moves).
+        let (count, pay, k) = (8_000..=20_000u32)
+            .step_by(37)
+            .find_map(|n| {
+                let (pay, k) = m.value(id, n, false);
+                (pay > 0 && k < n).then_some((n, pay, k))
+            })
+            .expect("a stack with trailing items");
+        let mut b = bag(&[(id, count)], u32::MAX);
+        let out = m.sell(&mut e, &me, &mut b, &[id]);
+        assert_eq!(e.balance(ALEX), pay);
+        assert_eq!(b.count(id), count - k, "{out:?}");
+        assert!(
+            out.iter().any(
+                |o| matches!(o, Out::Reply(r) if r.starts_with(&format!("Sold {k} iron ingot")))
+            ),
+            "{out:?}"
+        );
+        assert!(
+            out.iter().any(
+                |o| matches!(o, Out::Reply(r) if r.contains("kept") && r.contains("saturated"))
+            ),
+            "{out:?}"
+        );
+        // Deeply saturated: melon slice flooded to the 1% floor pays
+        // 0 coins for a whole stack of 64, so all of it is refused.
+        m.moved("minecraft:melon_slice", 100_000, false);
+        assert!((m.book.factor("minecraft:melon_slice") - 0.01).abs() < 1e-9);
+        let before = e.balance(ALEX);
+        let mut b = bag(&[("minecraft:melon_slice", 64)], u32::MAX);
+        let out = m.sell(&mut e, &me, &mut b, &["melon_slice"]);
+        assert_eq!(e.balance(ALEX), before);
+        assert_eq!(b.count("minecraft:melon_slice"), 64);
+        assert!(
+            out.iter()
+                .any(|o| matches!(o, Out::Reply(r) if r.starts_with("64 melon slice kept"))),
+            "{out:?}"
+        );
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn pooling_fractions_still_sells_a_stack_but_never_a_losing_item() {
+        // Melon slice: base 1, so one brings 0.8 coins — alone it pays
+        // 0 coins and is returned; in a stack the fractions pool to the
+        // stack's full payout, and only the fewest items reaching it go.
+        let (mut e, mut m, me, dir) = setup_with("cheap", moving());
+        let mut b = bag(&[("minecraft:melon_slice", 1)], u32::MAX);
+        let out = m.sell(&mut e, &me, &mut b, &["melon_slice"]);
+        assert_eq!(e.balance(ALEX), 0);
+        assert_eq!(b.count("minecraft:melon_slice"), 1);
+        assert!(
+            out.iter().any(
+                |o| matches!(o, Out::Reply(r) if r.contains("kept") && r.contains("under a coin in all"))
+            ),
+            "{out:?}"
+        );
+        let (pay, k) = m.value("minecraft:melon_slice", 10, false);
+        assert!(pay > 0 && (1..=10).contains(&k), "{pay} {k}");
+        let mut b = bag(&[("minecraft:melon_slice", 10)], u32::MAX);
+        m.sell(&mut e, &me, &mut b, &["melon_slice"]);
+        assert_eq!(e.balance(ALEX), pay);
+        assert_eq!(b.count("minecraft:melon_slice"), 10 - k);
+        // Sell-only rotten flesh (also base 1) sells the same way in a
+        // stack of 64, for the stack's full payout.
+        let (pay, k) = m.value("minecraft:rotten_flesh", 64, false);
+        assert!(pay > 0 && (1..=64).contains(&k), "{pay} {k}");
+        let before = e.balance(ALEX);
+        let mut b = bag(&[("minecraft:rotten_flesh", 64)], u32::MAX);
+        m.sell(&mut e, &me, &mut b, &["rotten_flesh"]);
+        assert_eq!(e.balance(ALEX), before + pay);
+        assert_eq!(b.count("minecraft:rotten_flesh"), 64 - k);
+        // Sell-all includes them (their one-item quote rounds to 0, but
+        // the stack pools): the same payout as selling them by name.
+        let (pay, k) = m.value("minecraft:melon_slice", 10, false);
+        let before = e.balance(ALEX);
+        let mut b = bag(&[("minecraft:melon_slice", 10)], u32::MAX);
+        m.sell(&mut e, &me, &mut b, &["all"]);
+        assert_eq!(e.balance(ALEX), before + pay);
+        assert_eq!(b.count("minecraft:melon_slice"), 10 - k);
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn a_dumped_price_is_still_dear_to_buy() {
+        let mut c = moving();
+        c.dynamic.min_factor = 0.05;
+        let (mut e, mut m, me, dir) = setup_with("dumped", c);
+        let t0 = 1_800_000_000_000i64;
+        e.now = t0;
+        m.tick(t0);
+        // Another player floods diamond to the 5% sell floor.
+        m.moved("minecraft:diamond", 100_000, false);
+        assert!((m.book.factor("minecraft:diamond") - 0.05).abs() < 1e-9);
+        let p = m.price("minecraft:diamond");
+        // Sold for a twentieth of base (under the spread), but bought at
+        // the buy floor: the base price plus the spread, 240.
+        assert!(p.sell <= 10, "{p:?}");
+        assert!(p.buy >= 240, "{p:?}");
+        // `/worth` shows the floored ask and the plain bid, not the mid.
+        let worth = m
+            .command(&mut e, &me, false, &mut bag(&[], 0), "worth diamond")
+            .unwrap();
+        assert!(
+            matches!(&worth[0], Out::Reply(r) if r.starts_with("diamond: 240 coins to buy,")),
+            "{worth:?}"
+        );
+        e.adjust("test_funds", me.uuid, 1_000_000, "").unwrap();
+        let mut b = bag(&[], 64 * 36);
+        let out = m.buy(&mut e, &me, &mut b, &["diamond", "10"]);
+        assert_eq!(
+            out[0],
+            Out::Reply("Bought 10 diamond at 240 coins each: 2,400 coins.".into()),
+            "{out:?}"
+        );
+        assert_eq!(e.balance(ALEX), 1_000_000 - 2_400);
+        // The purchase still pushes the factor up its curve from the floor.
+        let want = 0.05 * (10.0 * 0.005f64).exp();
+        assert!((m.book.factor("minecraft:diamond") - want).abs() < 1e-6);
+        fs::remove_dir_all(dir).ok();
     }
 }
