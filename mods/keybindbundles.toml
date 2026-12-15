@@ -20,6 +20,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.6"
+published = "2026-12-15"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "39cb38e8459d9ff18bc93044546b4f34c61438162dee03a110e68e7f2229287d"
+changelog = """KeybindBundles 0.1.6 counter-clockwise move @7ec3f5b MIT rank0 hosted run49597071323 SUCCESS route github/full GHcore96: gate upstream shift+right CCW157-167 quoted landed move_entry(CounterClockwise) runtime499/558 Direction42 press(outcome) lib784/809 hooks carried event.modifiers press discarded prediction synthetic shift reads0 (no ModifiersChanged synth ctl) EMPIRICALLY WRONG modifiers delivered readback mechanism not over-claimed clip blocked(no-cursor-confinement-api) re-quoted merge main0.1.2 PR#2357=0.1.5 untouched 0.1.6 unused. Landed TDD red6 errors101 direction_for_modifiers bit1 shift->CCW + generalized move_bookmarked_in_active(direction) press threaded modifiers + status mods= readback 38tests bump0.1.6 one swap-vs-rotation expectation corrected. Evidence unit38 clippy/fmt0 status after shift+Move mods=1 wedge=2 notice=moved key.jump plain differential mods=0 wedge=0 removes dispatched key.sprint add/strict/remove/clip green PASS EXIT0 SELFTEST FAIL shift+Move wedge2 not clockwise wedge1 CCW alive EXIT1 shots read-opened counts agree mods visible hashes manifest PNGs deleted. Gates slice0 e2e11strict0 verify1of1 cleanup target1.9G deleted report var/migration/slice-keybindbundles-ccwmove.md publishable yes Update appended retained #2357 state checked OPEN title0.1.5 manual gh."""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-12-15"
 game = "26.3"
