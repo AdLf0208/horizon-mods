@@ -27,9 +27,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "bwncr.hmod"
+sha256 = "adfcda9d5b04160be1526a7dbb6d4b05e512da7918f72363edfa3a058bde8986"
+changelog = """bwncr 0.2.2 recut 0b14f8a->11cd443(not built)->7ec3f5b @7ec3f5b MIT native-mod: repin audit logged before edits hooks749-819-854 handles1765-1930-2031 types1647-1834-1934 traits215-231-244 functions63-68-70 0 removals all164 uses present identical hashes at7ec3f5b used hooks play_sound/command/register_configs/config_loading+reloading/register_commands/run_mod_command/register_client_commands hash-identical all pins; breaking subset zero hits entity_inside/living_breathe/server_list_ping/scaffolding_collision/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp/Datapack; surface.source breaking intersects trait Host/ServerHost/ClientHost unchanged + type Command denied field None via Command::new/op constructors used not breaking; registry GitLab owners AdLf0208 sole0.2.1 sha216ccb50 0.2.2 unused Update; before0.2.1 23766B 216ccb50 after0.2.2 23764B adfcda9d 12 entries rebuilt identical x2 forwarded cmp clean manifest flips only version/pin/README/e2e SHARED/stale .horizon/sdk zero glue runtime byte-identical src untouched; ladder test22 passed (after logged bare forwarded EXIT:101 SDK-materialising invocation) clippy0 fmt clean buildx2 check0 fits full-hash0 verify local1/1 (forwarded attempt logged); launcher forwarded EXIT:127 then fresh EXIT:7 remote Nightly!=7ec3f5b scoped-local pinbuilt override EXIT:0; in-game e2e-pass PASS EXIT:0 native-7ec3f5b-3775573b6c55 defaults silenceWither=on custom=0 debug=off all five rule families SILENCE correct names incl prefixed/upper wither death cow ALLOW custom +=(now1)->SILENCE(silenceUs)->-=(now0)->ALLOW config silenceWither=true silenceUs empty-string entry listen feed played entity.cow.ambient LAN guest isolation host pig ambient host-heard guest-line pig-free control Unknown or incomplete command no bwncr:; NEGATIVE=1 SELFTEST=1 FAIL EXIT:1; audible-half disclosed decision+feed proven sound=None unit-tested headless no visual; gates check-slice0 e2e10/10 strict0 skills PASS report var/migration/slice-bwncr-recut7ec3f5b.md Tier R compiles forwarded launcher scoped-local empty-string list rendered in prose changelog by agent Tier G n/a."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "bwncr.hmod"
 sha256 = "216ccb50e043f1ee354915c46777c52ed4ef75d0f7a7a56b0fcc7acaeda1217b"
-changelog = "First release"
+changelog = """First release"""
