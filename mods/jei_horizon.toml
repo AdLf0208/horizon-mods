@@ -1,0 +1,37 @@
+id = "jei_horizon"
+kind = "mod"
+name = "Jei"
+summary = "JEI from Java, ported to Horizon: search every item, see how to craft it and what it is used for, and fill the crafting grid in one click."
+description = """
+Just Enough Items, the classic item and recipe viewer from Java Edition, ported to Horizon. Every item in the game sits in a list next to your inventory, so you never have to alt-tab to a wiki again.
+
+Features
+• Search by name, @mod, $tooltip or #tag, with autocomplete
+• R shows how to craft an item, U shows what it is used for
+• A adds an item to your bookmarks, with a recipe preview
+• Move a recipe's ingredients into the crafting grid in one click, or drag them into slots
+• Cheat mode: left click for a stack, right click for one, middle click for a stack
+• Recipe pages for crafting, furnaces, stonecutter, smithing, fuel, composting, anvil, info and Item Tags
+• 40+ languages
+
+Runs on Horizon Nightly 2026-12-13.
+
+Multiplayer: install it on both the client and the server. Cheat mode only gives items to operators (level 2, like /give) or players in creative; the server checks this and refuses in chat otherwise. Some servers may not allow item viewer mods, so check the server's rules.
+
+The goal is full parity with the original JEI. If you find a bug, something missing, or anything that works differently, please report it in Issues on the repo.
+
+Original JEI by mezz (MIT)."""
+authors = ["redere1234"]
+owners = ["redere1234"]
+owner_ids = [50257986]
+license = "MIT"
+source = "https://github.com/redere1234/jei-horizon"
+icon = "icons/jei_horizon.png"
+categories = ["optimization", "library", "management"]
+
+[[versions]]
+version = "0.4.8"
+published = "2026-12-14"
+game = "26.3"
+file = "jei_horizon-0.4.8.hmod"
+sha256 = "87ba6230419df36c9b01796faa5272aab28c999b88f8c47e32a1b1ed5a94d633"
