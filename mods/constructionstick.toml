@@ -37,6 +37,14 @@ sha256 = "c26a23f8d2883533e7e7ad17cf115df05960d484b91a8ee1d209997bd593e175"
 changelog = "First release"
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "a0c8d8bf6abdaad8d3364c7d3ba50f5154afa7944a7eaa2ac2893aa5427142bc"
+changelog = """ConstructionStick 0.2.6 recut + entity obstruction/spawn protection @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49666674136 SUCCESS route github/full GHcore99 Circle29631/30000 released0.2.110 (run1 49665081386 harness string expected-air vs minecraft:air behavior correct cow air/3placed/61stone fixed package bytes unaffected): gate no Next-slice heading notes tail912 scoped coverage row quoted canSurvive/entity obstruction/getStateForPlacement/spawn-protection blocked(gap) 0.2.0 list per-part entity obstruction EXPRESSIBLE LevelRef::entities_in EntityRef::bounding_box/classification/known_uuid EntityTypeKey::id spawn EXPRESSIBLE PlayerRef::may_interact getStateForPlacement blocked(no-placement-state-query) block_transform tool-only canSurvive query blocked(no-can-survive-query) hook:can_survive surface7792 own-blocks only licence0 dispatch0 precheck3 manifest0.2.5@0a875da retired delivered94435B 73c1fd3e=registry main0.2.5 merge only #1994 MERGED no open main owners AdLf0208 head0.2.5 0.2.6 unused repo AdLf0208/construction_sticks exists main-only Tier G resume-check none. Recut repin-port.sh --bump patch --apply 0.2.6@7ec3f5b46c baseline18 intact new pin TDD red E0425 obstructing_entity x4 landed pure runtime::obstructing_entity strict box overlap actor/non-living never + glue LevelWorld::obstructed mob-or-player lively actor excluded UUID wired can_place may_interact!=Some(false) may_write e2e phase7 SELFTEST=obstruct. Evidence unit20 fmt/clippy0 cows before1 cow cell minecraft:air plane stone3 cows1 air kept fill around PASS EXIT0 phases1-6 green SELFTEST FAIL click placed3 expected4 EXIT1 no e2e-shots text only. Package96455B a0c8d8bf x2 identical deployed root version0.2.6 check/fits0 gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target888M tmps deleted report var/migration/slice-constructionstick-topup.md publishable yes Update fresh manual gh (no open PR checked; main head0.2.5)."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-11-21"
 game = "26.3"
