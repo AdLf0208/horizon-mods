@@ -28,6 +28,38 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "ec50f25decb3a095eca1d0493594353dbe3413f50144cd93614597376bfb2535"
+changelog = """RFToolsUtility 0.2.50 screen_hitblock @7ec3f5b MIT rank0 hosted run49608941509 SUCCESS route github/full released0.2.110 (TDD red293passed4failed stubs -> 301passed): gate ScreenHitTileEntity12-41 dx/dy/dz ScreenHitBlock55-79,87-94,103-114 client attack forwards fractional hit use forwards offset pin block/BE OPEN ctl attack left_click_block OPEN chisel precedent dig cancelled upstream unbreakable forwarded resolution OPEN fractional location blocked(fractional-hit-location) event pos/face/state only no hit location wholesale not taken. Landed hitblock block+BE dx/dy/dz+hits hitblock-link/hitblock commands dig-cancel forwarding screen BE lasthit readout item carry. Evidence HB2 hitblock-link linked[203,101,16] dx0 dy0 dz-2 HB3 screen lasthit=[203,101,18]@[-1,0,0] count2 hitblock hits3 HB1 unlinked counted locally no lasthit screen HB4 not-a-screen + No hitblock there refusals PASS EXIT0 CC/SC/PB/MC green SELFTEST_AT=hitblock FAIL naming lasthit EXIT1 five other inversions EXIT1 headless 0PNGs parsed only no fallback failures kept. Package401872B ec50f25d 518entries gates slice0 e2e55strict0 verify1of1 skills PASS cleanup hosted-only none report slice-rftoolsutility-hitblock.md publishable yes Update appended retained #2344 state checked OPEN title0.2.49 manual gh."""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "908f38c02d50c06053816ef233035e964ea89317f694ee3e0c8a093a9d496dbe"
+changelog = """RFToolsUtility 0.2.49 screen_controller @7ec3f5b MIT rank0 hosted run49583801847 SUCCESS released0.2.110 route github full (TDD red 293passed4failed stubs): gate licence0 dispatch0 ScreenControllerTileEntity38,60-88,91-130,137-180 60000buffer 1000/tick persisted screens xyz 20-tick pass scan radius32 ScreenConfiguration75-77 textRFPerTick default0 drain exact zero no cost invented pin block/BE OPEN energy OPEN cross-BE read OPEN link persistence OPEN drain tick OPEN scan-all/infusing not ported explicit link beamer precedent blocked(screen-controller-surface) not taken. Landed controller block 60000/1000 energy persisted screen list 20-tick power pass writing screen powered flag screen-link/screen-controller commands energy charge branch item carry. Evidence unit298 pkg x2 check fits hosted CC1 screen-link linked[203,101,16] screens1 charge energy5000/60000 CC2 >=3 passes energy still5000 fall textcost0x20 screen modules1 powered=true[0]=text HelloScreen CC3 detach powered=false screens0 energy unchanged CC4 not-a-screen+no-controller refusals exact PASS EXIT0 SC/PB/MC green SELFTEST_AT=controller FAIL naming powered/energy EXIT1 probe/teleport/craft/screen inversions EXIT1 harness headless no PNGs 0 download parsed only stated no fallback failures kept. Package398396B 908f38c0 516entries gates slice0 e2e53strict0 verify1of1 skills PASS cleanup hosted-only none report slice-rftoolsutility-screencontroller.md publishable yes Update appended retained #2344 state checked OPEN title0.2.48 at publish manual gh."""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "0d0249e8c134c11ebde328b54668c9b97c79d805eb6f54dcac57f3b671cab5f1"
+changelog = """RFToolsUtility 0.2.48 screens smallest subset @7ec3f5b MIT rank0 hosted run49572639358 SUCCESS released0.2.110 direct route github full (red hosted 4 screen tests todo FAILED 288 baseline intact): gate licence0 dispatch0 ScreenTileEntity54,62-80 ScreenContainer20-25 11slots TextScreenModule18-20 TextModuleItem89-101 ScreenController38-53 ScreenHitBlock55-75 pin block OPEN parsed text state OPEN BE+harness commands module registry OPEN one kind flush face rendering blocked(screen-face-text-render) world text billboard name-tag host/draw645 screen_draw menu screens controller/hitblock/tablet recorded gaps wholesale not taken. Landed screen block carried jar content BE 11-slot parsed module state item-carry on break text_module item carried /rftoolsutility screen readout + screen-set write unknown kind/slot>=11 refused by name nothing changed. Evidence unit293 pkg buildx2 check fits hosted SC0 screen[203,101,16] modules0 SC1 write+readback[0]=text HelloScreen colorffffff alignleft largefalse nonces102/103 SC2 refused unknown module clock unchanged SC3 refused slot11 outside 11 slots PASS EXIT0 PB/MC green SELFTEST_AT=screen FAIL naming readout EXIT1 probe/teleport/craft inversions EXIT1 harness headless no PNGs nothing to read-open/delete parsed only stated no fallback fmt/compile failures kept. Package391996B 0d0249e8 508entries gates slice0 e2e51strict0 verify1of1 skills PASS cleanup hosted-only none created report in slice record publishable yes Update (#2344 state checked at publish manual gh append/fresh; 0.2.47 bytes 00060642 untouched in record history)."""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "000606429926f800ecce4de226de53af94a22ec2dcd05e22ce542665fa901884"
+changelog = """RFToolsUtility 0.2.47 module-recipe-grid-craft slice47 @7ec3f5b MIT rank0 hosted run49562928013 SUCCESS released0.2.110 direct gh-slice dispatch/watch-bg/await (red283passed4failed stub): gate slice43 row quoted blocked(module-recipe-grid-craft) serializer inert module_template not carried no headless drive licence0 dispatch0 upstream SyringeBasedRecipe62-80 pattern+mob level>=100 Serializer18-24 jar16recipes 3x3 syringe idx1 one tag cell pin kind OPEN host-free component read assemble OPEN registration-resolved keys refinedstorage pattern foreign-key risk realized drive OPEN harness command LevelRef::recipe_for percent OPEN blindness tag cell blocked(tag-cell-expansion-in-matches) wholesale not taken. Landed kind decode/matches/assemble 15 item-key recipes both templates carried /rftoolsutility module-craft <result> consuming1/cell engine foreign keys only when registry names them (absent-item crashed load run49560227721 quoted). Evidence ladder pkgx2 check fits unit288 native direct MC1 crafted regeneration_modulex1 mob witch percent100 module1 golden0 template0 syringe0 MC2 inert syringe-low percent50 syringe still50 MC3 inert syringe-mob cow MC4 inert no-recipe PB0-PB11 green PASS EXIT0 SELFTEST_AT=craft FAIL naming counts EXIT1 probe/teleport inversions EXIT1 no fallback fmt/compile/crash failures kept headless parsed only. Package384656B 00060642 494entries gates slice0 e2e49strict0 verify1of1 skills PASS cleanup hosted-only none created report in slice record publishable yes Update (0.2.46 #2336 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
 version = "0.2.46"
 published = "2026-12-15"
 game = "26.3"
