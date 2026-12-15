@@ -28,6 +28,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "time", "acceleration"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "a18220aa521222ef770ec24dcbd33746acc54472ceed85e2bca1ec0b4e98b661"
+changelog = """TimeInABottle 0.2.6 accelerator persistence @7ec3f5b hosted run49579442637 SUCCESS released0.2.110 direct gh-slice route github/full (TDD red49554181875 5new FAILED 32 baseline intact -> green37 fmt/clippy0): gate licence0 dispatch0 ours-on-main; surfaces Holder::{Level,Chunk} attachments138-146 AttachmentType plain364 codec=saved form store host.attachments() mod_state18 Hooks::level_save exists; proven powah ENDER_CHANNELS powah.rs1738 get_existing/set Holder::Level1813/1822 survives relaunch; landed loss RUNNING Mutex<Vec<Running>> glue49 in-memory only never written; upstream FINDINGS66 {position,timeRate,remainingTime} entity NBT; verdict expressible per part per-level codec attachment every mutation resumed once per level handle. Landed runtime snapshot/restore drop exhausted/dead clamp rate MAX_RATE, glue codec tiab:accelerators powah-shaped malformed=decode error, ensure_loaded level_tick_post/right_click_block, persist_level after click+tick mutations. Evidence phases A-I green phaseB remove window stored80 t250->0 t254 0 re-stored; phaseJ before quit remaining560 t6331 -> ctl quit -> relaunch same world -> after restart remaining407->340 over67ticks dropped67 control furnace acc=none both PASS EXIT0; inversions SELFTEST1 campfire210exp211 EXIT1, SELFTEST3 leaves air exp oak_leaves EXIT1, SELFTEST4 after restart326 exp fresh600 EXIT1; no screenshots parsed-state no visual claim no fallback; failed attempts codec sig/PORT/clonewrap/st3 flake/fmt/clippy kept. Publisher correction: agent report claimed PR#2335 OPEN + sha528e7894 38037B in-workflow; state re-check found #2335 MERGED 14:45Z and local archive stale 0.2.5 (35328B 9219fb4b, version inside 0.2.5, no ensure_loaded). Orchestrator publisher-built locally x2 identical a18220aa 38108B version0.2.6 ensure_loaded present deployed root gates slice0 after deploy. check-e2e strict 12ok (pre-deploy logs for same sources), check-slice0, skills0. Publishable yes Update fresh manual gh (main head0.2.5 checked)."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-15"
 game = "26.3"
