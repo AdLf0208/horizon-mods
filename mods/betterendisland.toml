@@ -19,9 +19,17 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "structures"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-15"
+game = "26.3"
+file = "betterendisland.hmod"
+sha256 = "7a95873b3e286b8c45cca8e12f3747d392b03935ee2c2cf71e8efeac95f1d34c"
+changelog = """BetterEndIsland 0.2.1 recut content-only @7ec3f5b: audit log before edits pin field established content/horizon-mod.toml no [native] pin content-only compatibility.json named1d63e0a delivered0.2.0 built/re-proven0b14f8a uses.json absent no src/Cargo; per-surface 7ec3f5b package_format6/content0.2 unchanged both retired pins manifest fields present capability:registries present templates/tag present proven game hooks/handles/types/traits/functions/macros/parts/behaviours none used; breaking subset not touched grep-verified zero code; newly present unused register_feature_type/FeaturesRegistrar/FeatureType next-slice re-gate not assumed reach vanilla End dispatch; registry main owners AdLf0208 kind mod only0.2.0=frozen sha 0.2.1 verified unused; before0.2.0 216203B 93c7105f after0.2.1 216203B 7a95873b 47 entries built x2 forwarded identical adaptations version bump compatibility pin flip incl moved game/mods.rs hash e2e shared-binary defaults11cd443->7ec3f5b README zero bytes changed 46 carried files carry-check same manifest hash; check forwarded EXIT:0 no code content only fits EXIT:2 fits doesnt apply n/a unit/clippy/fmt n/a no Rust; in-game headless no visual L1 default PASS EXIT:0 dragon_immune24 gateway tag exactly4 spawn_platform290 obsidian121 bricks116 wall45 stairs8 0 outside tower_initial3794 bricks2909 obsidian343 wall207 stairs154 slab115 gray65 bell1 attachment=ceiling,facing=south,powered=false pillar_initial_1182 61 purple placeholders gateway36 bedrock2 unknown refused There is no template with ID betterendisland:not_a_template box unchanged; L2 control PASS no --dev-mod spawn refused box empty; L3 SELFTEST FAIL obsidian121 expected999 EXIT:1; L4 CONTROL_FAIL FAIL probe unknown template without package EXIT:1; gates e2e7/7 strict0 skills PASS verify1/1 check-slice EXIT:1 structural hardcodes port-root [native] manifest content-only in content/ by design disclosed not fabricated; Tier R compiles forwarded e2e shared-binary guard scoped-local pinbuilt env inert report var/migration/slice-betterendisland-recut7ec3f5b.md LGPL rank1 publishable yes."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-18"
 game = "26.3"
 file = "betterendisland.hmod"
 sha256 = "93c7105f41889c4a392ea9ec0b035a484e46cb5fa3f736c7409f21cba315cdcf"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""
