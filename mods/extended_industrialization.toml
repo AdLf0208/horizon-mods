@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.40"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "7c937121e68e2dae1f66bcbcaeb01e113e7f6620f460c08f5ae9cb588c021ee9"
+changelog = """ExtendedIndustrialization 0.1.40 nano quantum subset @7ec3f5b hosted run49654971884 SUCCESS route github/full released0.2.110 direct no fallback (RED49643357653 unit101 E0425 new pure rules): gate sweep EXPRESSIBLE declare_general_entity+LevelRef::spawn_entity General new vs11cd443 upstream NanoSaberSweepEntity70,164-219 spawn ElectricToolItem876-895 DEFERRED minimal subset first general-entity spawn campaign next slice; inventory-click toggles surface item_stacked_on_other Electric469-481 present blocked(no headless inventory-click proof route); speed toggle artefact Alt+wheel packet not key EIClient78-95 surface mouse_scrolling+payloads blocked(no gameplay-scroll ctl route); creative-flight blocked(no creative-flight attribute in 26.3 registry) attributes.json verified may_fly tick carried; quantum LANDED MI ids refused registrar foreign namespace EI declares extended_industrialization:quantum_armor +1/piece living_incoming_damage rolls pieces/4 count cached tick MIArmorEffects40-58; infinite damage LANDED EI infinite_damage attribute quantum saber only that modifier hit+sweep Integer.MAX_VALUE MI201-206 Electric889-890; held-exchange short blocked(held-stack energy insert does not persist in use_item_on) slice41 drain-yes/charge-no slot Ok1500FE held0 no reprobe; player-lock/per-face/fake-sword short recheck stands. Evidence unit251 (249+2 quantum incl off-state) fmt/clippy0 e2e PASS suitless fall20.0->11.0 full quantum stayed20.0 nano saber golem100->85 quantum saber one-shot hit health_before100 after0 sweep0 transformer legs6400 held/east-only green SELFTEST=1 EXIT1 harness SELFTEST=quantum guards fall-cancel no e2e-shots headless. Package497539B 7c937121 x2 identical deployed root version0.1.40 check/fits0 gates slice0 e2e185strict0 verify1of1 skills PASS cleanup target488K .horizon59M deleted report var/migration/slice-extended_industrialization-next10.md publishable yes Update fresh manual gh (#2381 merged checked; main head0.1.39)."""
+
+[[versions]]
 version = "0.1.39"
 published = "2026-12-15"
 game = "26.3"
