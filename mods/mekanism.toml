@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "b235785396f2db8c5493a7c722cf1e08fea12ec3235f8cb543b5b1db7504636e"
+changelog = """Mekanism 0.2.40 speed/energy upgrades fluid/chemical slice40 @7ec3f5b released0.2.110: per-Part gate jar javap slice40-gate-verdict.log formulas slice22-verified Crystallizer200tx400 160000 ProgressMachine LANDS opsPerTick provably1 1speed149t@712FE/t 1energy buffer213363 Oxidizer100tx200 80000 ProgressMachine LANDS 1speed74t@356FE/t buffer106681 Washer RecipeMachine-direct requiredTicks1 blocked(process_wash_tick upgrade semantics) Dissolution ProgressMachine+injectUsage blocked(process_dissolve_tick) acid/tick+randomized Infuser RecipeMachine ticks1 blocked(process_infuse_tick) Separator FixedUsageEnergyContainer blocked(process_separate_tick) updateEnergyPerTick resets base Condensentrator RecipeMachine ticks1 blocked(process_condensentrate_tick); Washer-first presumption corrected artefact recorded deviation proof ran two composing Parts. Exact frozen tick-stepping crystallizer A148t progress148 FE712 tick149 crystal_iron FE0(149x712of106088) plain B149 progress149 FE20400 finishes200 Oxidizer D73 progress73 FE356 tick74 SO2 100 FE0 plain E100 FE0 energy denominators0/213363 0/106681 segments installs consumed hand parsed SELFTEST=upgrades-fluid FAIL progress0 FE0of106088@tick149 EXIT:1 launcher released0.2.110 native-7ec3f5b-7f2d71c37d2e forwarded EXIT:7 logged no override bounded11 legs PASS EXIT:0 on0.2.40. Package390457B b2357853 unit217 clippy/fmt/tables forwarded check0 fits made-for verify1/1 gates check-slice0 e2e154+173 strict0 skills PASS report var/migration/slice-mekanism-fluidupgrades.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-15"
 game = "26.3"
