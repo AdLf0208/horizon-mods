@@ -32,6 +32,62 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "b1ff3e35184dde7cc1d6372c52d4ff423c37c2468d5b3ae6d1e6ab22e5075f61"
+changelog = """RFToolsBase 0.2.17 GUI expand-to-tags @7ec3f5b offscreen released0.2.110: standing rows stand (blocked no-neighbour-energy-read, no-open-book-handle0, no-smartwrench-selector-block0); gate Expand76 expandToTags131-149 early return no tags canExpand180-182 stack only addTag set; route sneak/shift-click entry display slot same QUICK_MOVE/secondary-use phaseU splitting generic Native arm plain remove as S toggles23-26 first Player-backing disjoint menus restore cursor measured; Tags::item_tags alphabetical pin source flags/mode clone-and-mutate diamond4 tags prepared trim present 3 append. Exact A-Y PASS EXIT:0 offscreen fresh sneak-expand inert shift-click diamond component [#trimx1,redstonex4,emeraldx5,#beacon_payment_items,#diamond_tool_materials,#repairs_diamond_armor] exact diamond gone deduped title Mode: Whitelist (6 entries) line Filter entry expanded: minecraft:diamond -> tags exact plain click same slot removes first as S tag-entry expand inert M/Q/R/S/T/U/V/W/X unchanged screenshot read-opened 6-entry title diamond gone tag blank expand line chat agrees SELFTEST_S7 FAIL GUI expand click replaced diamond observed EXIT:1. Launcher per leg forwarded build exit7 e2e EXIT:127 far-side local released0.2.110 primary native-7ec3f5b-f9c74bc4f6fc built0 no override both e2e legs released game. Package92623B b1ff3e35 96 entries builds identical verify1/1 63 tests gates check-slice0 e2e92 strict0 skills PASS changelog backslash0 report in session brief-slice-rftoolsbase-expandtotags.md publishable yes Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "9fd1007aba08114ad96a7389cdc3a9cd1653a90697ad2b48c03257846b349e69"
+changelog = """RFToolsBase 0.2.16 GUI filter mod toggle last choice flag @7ec3f5b offscreen: standing rows re-measured stand (blocked no-neighbour-energy-read, no-open-book-handle 0 names, no-smartwrench-selector-block 0 names); gate mod GuiFilterModule91-94 Off dont-match On index1 only-mod-must-match initial data100-103 default false updateSettings261-271 preservation; routing Native26 mode/25 damage/24 components landed new Native23 screen323 mod routed before remove (24+ entries shadow remove stated cap); form mod:1b present-only-when-on absent=false key order components,damage,items,mod,mode toggle-back byte-exact title unchanged lines Filter mod mode match/ignore. Exact A-X PASS EXIT:0 offscreen M/Q/R/S/T/U/V/W unchanged: fresh mod-slot click inert; toggle-on {items:[diamond5,#trimx1,redstone4],mod:1b,mode Whitelist} exact entries/mode/damage/components/title unchanged line Filter mod mode: match; damage+components round-trips both flags exact back; plain emerald add keeps mod:1b exact; toggle-back drops exactly flag line ignore. Screenshot read-opened 3-entry title diamond/redstone rendered tag blank mod line chat agrees parsed. SELFTEST_S6 FAIL GUI mod toggle flipped mod-match observed mod:1b EXIT:1. Package91566B 9fd1007a 96 entries builds identical verify1/1 61 tests gates check-slice0 e2e88 strict0 skills PASS changelog backslash0 compiles forwarded launcher override scoped-local logged queue-checked Tier L."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "ad2b31e641405c520ab12b80a2eccc2ae39615fc17497e0f7dd2609ae670e6aa"
+changelog = """RFToolsBase 0.2.15 GUI filter components toggle @7ec3f5b offscreen: standing rows re-measured all stand (blocked no-neighbour-energy-read, no-open-book-handle 0 names, no-smartwrench-selector-block 0 names); gate components GuiFilterModule87-90 Off=ignore On index1 must-match initial data100-103 default false updateSettings261-271 preservation; routing Native26 mode 25 damage new Native24 screen324 components routed before remove (25+ entries shadow remove at24 stated cap) mod deferred Native23 named surface present no missing symbol; form components:1b only when on absent=false BTreeMap order components/damage/items/mode toggle-back byte-exact. Exact A-W PASS EXIT:0 offscreen M/Q/R/S/T/U/V unchanged: fresh click inert; toggle-on {components:1b,items unchanged,mode Whitelist} exact title unchanged line Filter component mode: match; damage round-trip both flags exact and back; entry remove keeps components:1b exact; toggle-back drops exactly flag line ...: ignore. Screenshot read-opened 4-entry title entries rendered tag blank component line chat agrees parsed. SELFTEST_S5=1 FAIL GUI components toggle flipped components-match observed components:1b EXIT:1. Package91016B ad2b31e6 96 entries builds identical verify1/1 58 tests gates check-slice0 e2e84 strict0 skills PASS changelog backslash0 compiles forwarded launcher override scoped-local logged queue-checked Tier L."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "918b32c587886f24717fcab261bce8ce61003694ededc58b665b7d1bd502bb59"
+changelog = """RFToolsBase 0.2.14 GUI filter damage-ignore toggle @7ec3f5b offscreen: standing rows re-measured all stand (no-neighbour-energy-read no-open-book-handle no-smartwrench-selector-block); gate per flag damage GuiFilterModule83-86 Off=ignore On index1=must-match components87-90 mod91-94 initials data100-103 all default false updateSettings261-271 preserves stacks/tags/other choices; routing Native26 mode landed Native0..25 remove landed new Native25 screen325 damage toggle routed before remove (26+ entries shadow remove there stated cap); components/mod surface-present deferred Native24 named future slot not blocked; NBT damage:1b only when on absent=false toggle-back byte-exact. Exact A-V PASS EXIT:0 offscreen M/Q/R/S/T/U unchanged: fresh damage-slot click inert; toggle-on component damage:1b items[diamond5,emerald5,#trimx1,redstone4] mode Whitelist exact title unchanged (4 entries) line Filter damage mode: match; toggle-back exact pre-toggle entry no damage key line ...: ignore; screenshot read-opened 4-entry title entries rendered tag blank damage line chat agrees parsed; SELFTEST_S4=1 FAIL GUI damage toggle flipped damage-match observed damage:1b EXIT:1. Package90418B 918b32c5 96 entries builds identical verify1/1 55 tests gates check-slice0 e2e80 strict0 skills PASS changelog backslash0 compiles forwarded launcher override scoped-local logged queue-checked Tier L."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "a39c7ec4422b23f5f9c7fae9b53809cb4597dea09af058109c20e950a4289554"
+changelog = """RFToolsBase 0.2.13 GUI filter tag toggle @7ec3f5b: standing rows re-measured all stand (no-neighbour-energy-read, no-open-book-handle, no-smartwrench-selector-block). Gate upstream GuiFilterModule231-245 sneak branch FilterModuleInventory74-76 addTag set FilterModuleData14; pin sneak via is_secondary_use_active and tags via Tags item_tags+name present/proven; port form tags join unified items as #tag count1 deviation recorded; leg item redstone in exactly one item tag minecraft:trim_materials. Measured correction: key-shift with screen open never set server flag (round1 FAIL kept e2e-round1.log); pin carries click type in mode (containers843 QUICK_MOVE1 menu1072) so tag branch = sneaking OR mode1 driven by click-slot shift. Exact parsed A-U PASS EXIT:0 M/Q/R/S/T unchanged same run: fresh sneak-empty inert exact; sneak-click redstone appends {count:1,id:#minecraft:trim_materials} mode unchanged title Mode: Whitelist (3 entries) line Filter entry added: #minecraft:trim_materials renders no stack; plain click appends redstone x4 differential exact title4; sneak-empty inert. Vision tag screenshot read-opened agreeing parsed. SELFTEST_S3=1 FAIL GUI sneak tag click added #minecraft:trim_materials + EXIT:1. Package89469B a39c7ec4 96 entries builds byte-identical verify1/1 52 tests gates check-slice0 e2e76 strict0 skills PASS changelog backslash0 compiles forwarded launcher override scoped-local logged queue-checked."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "0d52f80042a0b05784036315264291f2b3208d497140b732691921aa6024b70d"
+changelog = """RFToolsBase 0.2.12 Filter Module GUI entry-add click @7ec3f5b: gate standing rows re-measured stand no-neighbour-energy-read/no-open-book-handle/no-smartwrench-selector-block upstream GuiFilterModule231-245 slotClicked FilterModuleInventory47-56 addStack FilterModuleContainer38-48 routed Player backing0..35 bound module slot excluded ADD framedblocks-proven lib1752,1784 Native26 toggle Native0..25 remove unchanged empty player slot no-op deviation upstream forces count1/no-duplicates port merges clicked count capture model as briefed cursor semantics measured emeraldx5 slot0 before/after native menu moved nothing copy semantics hold. Evidence e2e-final.log A-T PASS EXIT:0 M/Q/R/S unchanged same run fresh empty-player-slot click inert exact bare entry Mode: Whitelist (0 entries) after S removal diamond only (1 entry) singular emerald player-slot click component diamondx5+emeraldx5 Whitelist exact title Mode: Whitelist (2 entries) line Filter entry added: minecraft:emerald x5 clicked stack unconsumed empty-slot click inert exact vision add screenshot read-opened title both entries emerald still inventory add line agreeing parsed SELFTEST_S2=1 FAIL SELFTEST GUI entry-add click merged minecraft:emerald x5 observed diamondx5+emeraldx5 EXIT:1. Package88484B 0d52f800 builds byte-identical verify1/1 96 entries version0.2.12 stale-lock intermediate discarded lock removed builds redone identical gates check-slice0 e2e71 strict0 both forms skills PASS changelog backslash0 queue-checked compiles forwarded launcher override scoped-local logged 0.2.11 #2204 not duplicated."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "5d59eba0da1d4f1989a03c061e91c9abc806116127dcbd466db57aad38482c2b"
+changelog = """RFToolsBase 0.2.11 Filter Module GUI entry editing remove (add deferred) finish-only adoption: adopted re-read gate verdicts TDD red101 green48 fmt clean gate standing rows no-neighbour-energy-read/no-open-book-handle/no-smartwrench-selector-block re-measured stand upstream GuiFilterModule75,153-165,176-178,231-245 FilterModuleContainer38-48 routed Native26 mode toggle unchanged Native0..25 index<entry count REMOVE empty display no-op ADD surface present MenuRef::slot+Player backing deferred cursor semantics unproven scope deferral not blocked title deviation brief (1 entries) vs established singular (1 entry) artifact wins recorded gate/notes. Redone resume clippy forwarded lint step one pre-existing nonminimal_bool wrench toggle fixed is_err behaviour identical buildsx2 check/fits verify launcher game e2e S-leg new harness code SELFTEST_S notes report queue first4/5 running0 waiting no orphan compiles forwarded bare PATH. Evidence e2e-final.log A-S PASS EXIT:0 M/Q/R unchanged same run fresh entry-slot click bare entry Mode: Whitelist (0 entries) exact emerald slot301 click component items diamond5 Whitelist exact title Mode: Whitelist (1 entry) line Filter entry removed: minecraft:emerald one-slot view second click inert exact chest recapture restores exact M entry Q vision remove screenshot read-opened title diamond only remove line agreeing parsed SELFTEST_S1 FAIL GUI entry-remove click removed minecraft:emerald observed diamond-only entry EXIT:1 harness exact form SELFTEST=1 already fails at R. Package87637B 5d59eba0 stale-lock90295B intermediate discarded lock removed builds redone byte-identical verify1/1 96 entries version0.2.11 gates check-slice0 e2e67 strict0 both forms skills PASS changelog backslash0 queue-checked compiles forwarded launcher override scoped-local logged. Title singular artifact wins over brief plural."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-14"
 game = "26.3"
