@@ -29,6 +29,14 @@ categories = ["technology", "utility"]
 tags = ["port", "energy", "charging", "machines"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "charginggadgets.hmod"
+sha256 = "ba8db84c2e5782d12bb96530dfa3157aeb43910d1298f345cafdf87791497299"
+changelog = """ChargingGadgets 0.2.3 breaking station keeps FE @7ec3f5b: gate upstream5f6d7b63 ChargingStationBlock61 getDrops :62 BLOCK_ENTITY param :64 loot :70 first station-item drop set CGDataComponents.ENERGY tile.energyStorage.getEnergyStored CGDataComponents16 persistent Integer charginggadgets:energy ChargingStationItem45/49 updateCustomBlockEntityTag receiveEnergy :78 onRemove spills slots carried=FE int only; pin Hooks::block_drops present global no BlockPart variant args dimension/pos/state/breaker/breaker_entity/block_entity/tool/drops/experience/cancelled LevelHost::block_entity_data reads saved BE LevelHost::state_block ItemStack::apply_components vanilla placement merges minecraft:block_entity_data by declared type id rftoolsutility route survival harness proven gamemode survival+ctl break+collect+Inventory data line+place carried; constraint payload {id,energy} only whole-compound would restore counter>0 over spilled empty slot phantom FE; TDD forwarded red25/2failed drop_patch stub green27 passed glue station::drop_patch BE-data {id,energy} clamped + custom_data same FE empty at0 + Hooks::block_drops first station-item only findFirst runtime untouched; package52351B ba8db84c 32 entries built identical x2 forwarded before50338B c3aaf401; ladder clippy0 warnings fmt clean check0 fits made-for verify forwarded EXIT:2 local1/1 launcher forwarded EXIT:127 override native-7ec3f5b-c6653ea2d8da left_out=[] e2e forwarded EXIT:127 both legs; in-game PASS EXIT:0 fresh control z=-12 exactly0FE energy500000/1000000 survival iron-pickaxe break air drop Slot1b id charging_station block_entity_data {id,energy:500000} custom_data {horizon_energy:500000} re-placed info500000/1000000 burning0/0 A-H unchanged coal20000 conservation60000 F+187500/-18750075t H999000; SELFTEST_BREAK=1 FAIL station holds500000 expected499375 EXIT:1 after A-H+readback; first attempt failed outside arena floor z16/20>z14 kept named rerun positions fixed; gates check-slice0 e2e12/12 strict0 skills PASS notes deviation1 closed report var/migration/slice-charginggadgets-breakkeepsfe.md MIT publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-15"
 game = "26.3"
