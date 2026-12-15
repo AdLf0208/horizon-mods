@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-15"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "eeb20a9228fb422a621fad8692ff9ad633e5e78d18beb3fda32418d1e350d438"
+changelog = """RFToolsBase 0.2.23 modded capture furnace family @7ec3f5b GH-primary hosted runs49551745656 RED (E0599 FilterTarget::Furnace missing) -> 49553839549 SUCCESS: standing verdicts re-measured stand blocked(no-neighbour-energy-read) blocked(no-open-book-handle)0 blocked(no-smartwrench-selector-block)0 gate FilterModuleItem62-82 any-inventory pin registries furnace EXPRESSIBLE landed vanilla Items 3-slot shape landed read brewing/crafter deferred shape present campfire deferred Slot-less beacon/lectern/jukebox blocked(shape payment/book/record single no Items) table chest/barrel/shulker/hopper/dispenser/dropper/furnace Capture air NoEffect else AddBlock. Evidence furnace before cobble8+dirt3 exact sneak ok:true first component items cobble8 dirt3 Whitelist title2entries line exact unchanged reopen A-AE PASS SELFTEST_S13 FAIL sneak furnace captured cobble8+dirt3 EXIT1 vision tradeoff hosted text-only no PNG claim jq capture sites fixed try/match runs49534596097/49542642085 died EXIT3 before fix. Package93714B eeb20a92 96entries local identical verify1of1 69tests gates slice0 e2e120strict0 skills0 backslash0 cleanup clones1.6M+1.4M deleted AGENTS pointer line3 verified untouched publishable yes Update (0.2.22 #2334 state checked at publish manual gh)."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-15"
 game = "26.3"
