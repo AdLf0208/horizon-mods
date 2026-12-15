@@ -23,6 +23,14 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-15"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "863b88754111ceda9de94b94560504899eee4ab50420e4851d3858e35906f7ee"
+changelog = """Toolbelt 0.2.13 clipMouseToCircle selection half @7ec3f5b released0.2.110: wearing verdicts stand blocked(no worn-belt equip/client-readback surface at7ec3f5b) tick/renderer blocked(no worn-belt source) no wearing code; gate upstream clip=selection OR+OS-pointer warp GenericRadialMenu452,461-496 pin census no pointer-write surface warp0 ids grab different model warp half blocked(mod_screen_pointer_warp) selection half landed deviation recorded clip_point warp geometry unit-pinned. Exact default PASS EXIT:0 offscreen released0.2.110 native-7ec3f5b-52a80adb23e6 forwarded exit7 first local export raced concurrent exit10 retry green key on relaunch belt[0:pickaxe,2:shovel] labels0,2,+ beyond-radius(282,168) radial-clip-hover.png read-opened slot-2 tile hover-bright outside ring press held iron_shovel readout[0:pickaxe(1),2:axe(1)] exact default off same point unselected byte-identical outside-default leg same run SELFTEST FAIL beyond-radius press with clip traded slot2 observed held iron_shovel clip check alive EXIT:1 same-run dyed radial pick/cycle/insert occupied releaseToSwap outside-bounds swap recipes anvil tooltip serverconfig control green. Package76055B 863b8875 version0.2.13 verified unused unit44 clippy/fmt/buildx2/check/fits/verify0 gates check-slice0 e2e13 strict0 skills PASS report var/migration/slice-toolbelt-clipmousetocircle.md publishable yes #2201/#2243/#2258 not duplicated Tier L offscreen compiles forwarded."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-15"
 game = "26.3"
