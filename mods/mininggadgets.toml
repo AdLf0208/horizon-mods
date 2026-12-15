@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "29c7df8fa5358ea84d607c2bb6f24492061b45a269007ec34ec67d22d7164250"
+changelog = """MiningGadgets 0.2.4 magnet upgrade @7ec3f5b: gate upstream v1.18.8 37b5fcc8 clone deleted Upgrade.MAGNET Upgrade.java:31 item upgrade_magnet Registration:80 cost re-derived base200 Config68-69 + upgradeMagnet25 Config76-77 =225/block port already charged225 routing only; mechanics RenderBlockTileEntity457 getDrops player tempTool :461 magnetMode :464-472 magnet player.addItem false popResource ground else ground :476-484 exp to player magnet mode full inventory remainder ground; pin Hooks::block_drops breaker UUID+tool+mutable drops+experience inside level write writes nothing deferred queue at Hooks::server_tick rftoolsutility precedent PlayerRef::give_stack /give semantics overflow thrown=upstream full-edge give_experience_points offline spawn_item expressible; TDD red forwarded40/2failed 39 intact GREEN42 unit runtime magnet_active on_block_drops drains only gadget tool keys captured at register magnet active drain_magnet server_tick gives stacks/exp overflow thrown offline spawn back pos/dimension drains once in order deviations <=1tick delay overflow at feet vs block pickup veto unused silk/fortune+creative-fill gaps unchanged; package140375B 29c7df8f 163 entries built x2 forwarded identical before136759B 568c8b78; ladder clippy0 fmt clean check0.2.4 native-1/7ec3f5b fits made-for verify forwarded1/1+local1/1 launcher forwarded EXIT:7 scoped-local pinbuilt override native-7ec3f5b-35eb23f71a0a (AGENTS moved 0.2.110 mid-slice brief-prescribed override used) forwarded e2e EXIT:1 both kept; in-game PASS EXIT:0 inactive ground1 inventory0 buffer10000->9800 delta200 install reply Mining Gadget upgrades: magnet, per block225, range1of1 magnet break ground0 inventory cobblestone+1 buffer10000->9775 delta225 exact battery I + A-H + control items none green; SELFTEST FAIL magnet:1 cobblestone inventory expected0 EXIT:1; gates check-slice0 e2e15+9 strict0 skills PASS Tier G skipped brief names no workflow report var/migration/slice-mininggadgets-magnet.md MIT publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
