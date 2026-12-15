@@ -24,6 +24,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "enchanting", "machines", "utility"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "8662dca1ffd9814bcdd06e82b58c283d0cc46f725708ca4eea13cc98e03cdc57"
+changelog = """DisenchantingTable 0.2.3 server config experience_cost @7ec3f5b: gate upstream22b228f DisEnchantingTableServer10-17 six-knob defaults cost25 file config/disenchanting_table-server.toml21-30 missing copied unparsed32-53 parse-all cost62 no default toIntExact throws read once startup DisEnchantingTable12 no live reload; pin register_configs+Config::new(Server) disenchanting_table-server.toml mod_configs12-19 game237-265 config_loading text hand-over20-33 config_reloading mtime poll1/s34-45 readout cost= live cell proven crashutilities; automatic DEFERRED upstream BE tick nearest player<=16 saved per-BE progress DisEnchantingTableBlockEntity117-141 + menu swap90 second family not contiguous. Exact native-7ec3f5b-818edbec88d4 left_out=[] default cost25 xp135 level9 ready=true click output sharpness3 cost25 xp110 charge25 control Unknown item/block; config leg harness found game/config/disenchanting_table-server.toml experience_cost=25 rewrote30 readout cost30 xp135 click output enchanted_book sharpness3 cost30 xp105 charge30 exact; SELFTEST FAIL expected25 under cost30 observed30 xp135->105 EXIT:1 empty/unenchanted/no-book/0xp+vanilla station green PASS EXIT:0. Ladder TDD red E0425 forwarded green32 (26 intact) clippy/fmt/check/fits forwarded launcher forwarded127 pinbuilt override verify local1/1 (forwarded EXIT:1 stale-remote pull-back repaired re-verified). Package58243B 8662dca1 24 entries gates check-slice0 e2e10/10 strict0 skills PASS deviations live reload vs startup-only parser default/clamp vs throw subset file other five knobs baked report var/migration/slice-disenchanting_table-serverconfig.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-15"
 game = "26.3"
