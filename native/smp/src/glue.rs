@@ -1351,9 +1351,9 @@ pub(crate) fn perform(
                 }
                 save_shows(&smp.dir, &smp.shows);
                 vec![Out::Reply(if on {
-                    "Chunk borders on: green banners are yours, red someone else's, white free. /claim show turns them off."
+                    "Claim walls on: green is yours, red someone else's, white the chunk you stand in. /claim show turns them off."
                 } else {
-                    "Chunk borders off."
+                    "Claim walls off."
                 }
                 .into())]
             }
@@ -1505,6 +1505,7 @@ fn show_admin(game: &mut Game<'_>, lines: Vec<smp_admin::Line>) {
 /// A player left the game (`native_player_logged_out`): queued for the next
 /// tick, as the hook may come while the SMP's state is held.
 pub(crate) fn player_left(uuid: u128) {
+    border_glue::forget(uuid);
     LEFT.lock().unwrap_or_else(|e| e.into_inner()).push(uuid);
     BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
 }
@@ -3527,7 +3528,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             }
         }
     }
-    // `/claim show`: the border of the chunk they stand in, for the players who turned it on.
+    // `/claim show`: the walls between the claims around the players who turned it on.
     let mut borders = Vec::new();
     if n.is_multiple_of(10) && smp.switches.on(Part::Claims) {
         for uuid in &smp.shows {
@@ -3538,12 +3539,14 @@ pub(crate) fn tick(game: &mut Game<'_>) {
                 (p.position[0].floor() as i32) >> 4,
                 (p.position[2].floor() as i32) >> 4,
             );
-            let relation = smp
-                .claims
-                .as_ref()
-                .ok()
-                .and_then(|c| c.relation(&p.dimension, cx * 16, cz * 16, *uuid));
-            borders.push((*uuid, cx, cz, p.position[1].floor() as i32, relation));
+            let claims = smp.claims.as_ref().ok();
+            let holder = |x: i32, z: i32| {
+                let claims = claims?;
+                let owner = claims.owner(&p.dimension, x * 16, z * 16)?;
+                let mine = claims.relation(&p.dimension, x * 16, z * 16, *uuid)?;
+                Some((owner, mine))
+            };
+            borders.push((*uuid, border_glue::walls(holder, cx, cz)));
         }
     }
     // The sidebars and the Tab list, once a second, sent only where they
@@ -3657,8 +3660,8 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             game.native_sleep_ignored(uuid, ignored);
         }
     }
-    for (uuid, cx, cz, y, relation) in borders {
-        border_glue::update(game.h, uuid, cx, cz, y, relation, now);
+    for (uuid, walls) in borders {
+        border_glue::update(game.h, uuid, &walls, now);
     }
     for line in casino {
         game.native_run_command(&line);

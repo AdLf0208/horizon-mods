@@ -534,6 +534,7 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerRespawnedEvent<'_>,
     ) {
         glue::spawn_news(event.player, "respawn");
+        border_glue::respawned(event.player);
     }
 
     /// A spawn point is set (a bed, an anchor, a command) or reset: a player with one never starts at a random
