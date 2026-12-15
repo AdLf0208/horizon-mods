@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "28a58b2ddace91f2d4c1b9ea764411d822fb6245d572aa7aa1a5e795e6712a36"
+changelog = """IntegratedDynamics 0.2.18 Machine Reader booleans @7ec3f5b hosted run49577608599 SUCCESS route github/full 57tests: applicable/caninsert/canextract via capability presence + aborted-transaction simulate probes (correcting slice10 verdict in gate log); isreceiver blocked(no-canReceive-read), isprovider blocked(no-canExtract-read) amount-independent flags pin handler does not expose, both stay refused by name. Evidence W leg: applicable:15, empty caninsert:15/canextract:0, full caninsert:0/canextract:15 parsed exact; isreceiver refused; legs A-AB green same run; SELFTEST=1 inverted EXIT:1 at caninsert channel. No screenshots exported (headless parsed legs stated). Package: agent left local archive 0.2.17 stale; orchestrator built 0.2.18 publisher-side cargo horizon-mod build x2 byte-identical 28a58b2d 113356B version inside verified, deployed port root, check-slice strict 0 after deploy. Gates fresh: check-e2e-logs strict 65ok0, check-slice0. Publishable yes Update appended retained #2332 (state checked OPEN head0.2.17 title at publish; main head0.2.15). Report var/migration/slice-integrateddynamics-readerbooleans.md."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-15"
 game = "26.3"
