@@ -39,6 +39,22 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "9a14391c5f95af31f022bd03f77eaa5cba8caac52c0a722f666e993183560a91"
+changelog = """QuarryPlus 0.2.8 enchantment coefficients (gap3) LGPL @7ec3f5b hosted run49555001412 SUCCESS released0.2.110 direct (agent summary misquoted DigMinY run49546084057; orchestrator verified evidence repin-7ec3f5b/e2e-default.log capacity60000 lines + run list head49a4794c success): gate PowerMap108-133 cost trunc(hardness x effCoeff^eff/(1+unb) x25 x fortCoeff^fort x silkCoeff^silk) eff1.379729661461215 fort1.5874010519681996 silk4.0 capacityx(1+efficiency) QuarryEntity224-227 levels BE component debit-time586-611 fake pickaxe enchanted586 stone plain37 eff5=187 unb3=9 fort3=150 silk150 pin set_components AA precedent capacity internal no blocked. Landed pure break_cost_enchanted/capacity_for saturating /quarryplus enchant storing BE NBT levels0..255 deviation upstream component-on-item transfer not ported capacity clamp/info/energy-command insert domain stays10000 recorded enchanted destroy tool custom marker omitted recorded silk drop proven. Package51182B 9a14391c before49451B3a76717e tests41 (38+3) fmt/clippy buildx2 check/fits verify1of1 hosted identical sha. Proof capacity/60000FE debits37/187/9/150/150 info lines silk container stone x1 SELFTEST FAIL expected9963/60000 got9813/60000 EXIT1 F/G/H exact CONTROL FAIL craft PASS one rerun reset-window drain named no screenshots headless gates slice0 e2e11strict0 skills PASS cleanup debug404K horizon-mod52K clone deleted AGENTS pointer untouched report in slice record publishable yes Update appended retained #2330 manual gh."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "3a76717e75ecb4f41227fe4a28c396e957705dfab4a9617b9131cb46e6e24dba"
+changelog = """QuarryPlus 0.2.7 DigMinY floor + serpentine LGPL @7ec3f5b hosted run49546084057 fully green (run49531257788 e2e green ladder fmt fail fixed): gate DigMinY minBuildHeight+1 stop exact minY QuarryEntity480-493 start minY-1 digFromMaxY false serpentine Area247-289 landed top-down bounded frame_cells(dig) wrong below frame pin dimension_type().min_y present host/levels631 verdict floor exact bounded deviation removed placement digs marker/command bounded recorded gh-slice absent gate manual template. Landed placement_bounds(pos,facing,floor) floor..frameMinY-1 frame bounds NBT frame_cells(frame) serpentine Area::target closed form all digs F/G/A-E intact E pre-link total now13203. Package49451B 3a76717e before48466B9475e2c5 tests38 (37+1) fmt/clippy buildx2 hosted identical check/fits verify1of1. Proof default PASS EXIT0 H total T=243 info (min_y+1=-63 layers-61..-63x81) census0->92 1380FE FE identity stall232/243@36FE serpentine cells57,-63,4 air 57,-63,2 stone finish243/243@9593 container243 below-floor(60,-64,6) stone intact TEST FAIL placement total243 expected324 flip EXIT1 CONTROL FAIL craft PASS no screenshots headless gates slice0 e2e11strict0 skills PASS cleanup debug404K horizon-mod52K clone deleted AGENTS pointer verified untouched report in slice record publishable yes Update appended retained #2309 branch manual gh."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-15"
 game = "26.3"
