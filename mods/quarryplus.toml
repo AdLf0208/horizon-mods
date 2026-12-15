@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "709974c2d1c1af9e80e3b3bd298181013305711878f2664d0b34a2132b89746d"
+changelog = """QuarryPlus 0.2.5 frame construction @7ec3f5b released0.2.110: gate upstream v21.1.165 15FE/block PowerMap121-124 WAITING-MAKE_FRAME-dig one cell/tick existing-frame free non-air broken first cell set Area147-245 bottom/top full perimeters middle corners only frame strength0.5/no-loot/pipe+damming pin declaration/tick set_block/block_state_id/FE all present. Landed quarryplus:frame content upstream multipart/models/texture pipe/damming default false no loot/recipe construction owed tick-adopted areas frame_pending /area+/link framed A-E intact all-or-nothing FE gate insufficient builds none sufficient places all pending one tick skip quarry/existing overwrite others debits exactly 15xplaced digs next tick pacing deviation recorded total FE+frame-before-dig preserved pipe/damming/chain-break not ported. Package 47575B 709974c2 46 entries before0.2.4 3bfa5fb1 TDD red forwarded EXIT:101 GREEN35 fmt/clippy buildx2 check/fits verify forwarded. E2E final bytes released primary placement correction applied forwarded EXPORT_BUILD_EXIT:0 NIGHTLY_REMOTE_OK SDK_CHANNEL_OK craft+control forwarded far-side default/selftest local same bytes logged failures default A-G PASS EXIT:0 F final FE8/10000 (660 frame+1332 dig) G census0 at FE0 feed660 census44 0/10000 mined0of36 then feed2000 mined36of36 668/10000 cobble36 marker4 SELFTEST FAIL frame census44 expected0 EXIT:1 CONTROL FAIL forwarded EXIT:1 craft PASS forwarded EXIT:0. Gates check-slice0 e2e11strict0 skills PASS report var/migration/slice-quarryplus-frameconstruction.md publishable yes LGPL Update."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-15"
 game = "26.3"
