@@ -20,6 +20,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-15"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "d5fc1afacb889d38970cec815cb997adb4a67b515dde1678b62f8029a18620af"
+changelog = """KeybindBundles 0.1.5 remove/move gestures @7ec3f5b MIT rank0 hosted run49594478204 SUCCESS first dispatch route github/full GHcore98: gate upstream143-171 left+shift deletes hovered bookmark==element setBookmark(-1) right swaps clockwise wrap shift+right counter-clockwise wrap landed pure remove_entry runtime483 saturating clamp move_entry499 bookmark follows entry recorded deviation Direction42 pin shift/right synthetic routes exist ctl but Widgets::mouse_pressed Ignored non-left Outcome::Pressed no modifiers literal gestures blocked(Widgets::mouse_pressed-non-left-outcome) carried route Remove/Move buttons bookmarked entry clip blocked(no-cursor-confinement-api) re-quoted merge re-checked #2357 OPEN main0.1.2 0.1.5 unused. Landed TDD red5xE0599 101 remove_bookmarked_from_active/move_bookmarked_clockwise_in_active + buttons 37tests bump0.1.5. Evidence unit37 clippy/fmt0 notice=removed key.sprint entries4->3 clamp wedge0 re-add notice=moved key.jump wedge0->1 notice=removed key.jump trigger dispatched key.sprint boundary last removal entries2 no panic add/strict/wedge/clip green PASS EXIT0 SELFTEST FAIL screen remove shrank4->3 EXIT1 shots read-opened counts agree hashes manifest PNGs deleted. Gates slice0 e2e9strict0 verify1of1 cleanup target1.9G+clone deleted report var/migration/slice-keybindbundles-gestures.md publishable yes Update appended retained #2357 state checked OPEN title0.1.4 manual gh."""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-15"
 game = "26.3"
