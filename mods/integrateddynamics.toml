@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6fd9ffd5b97f9a3d1b1206ccf620327a15e62fc319fdcb53348fb29f650144ff"
+changelog = """IntegratedDynamics 0.2.19 mechanical squeezer+drying basin @7ec3f5b hosted run49598941384 SUCCESS route github/full 59tests: landed Mechanical Squeezer + Mechanical Drying Basin declared100000FE buffers receive-only 80FE/tick x15ticks squeezer drains5000->3800FE squeezing one log into1000mB resin +2 guaranteed chunks mech basin drains resin->crystalized block same3800FE remainder chance outputs/lit states/tankOut recorded not carried menril tree stays blocked(worldgen/tree-growth). Evidence AC lines exact energy3800 resin1000 input0 output2 basin output integrateddynamics:crystalized_menril_block1 legs A-AB green SELFTEST=1 inverted EXIT1 no screenshots headless parsed. Package duty done agent-side cargo horizon-mod build x2 identical deployed root 125373B 6fd9ffd5 version-inside0.2.19 verify-sdk0 gates slice0 e2e67strict0 cleanup none created report var/migration/slice-integrateddynamics-squeezers.md publishable yes Update appended retained #2332 state checked OPEN title0.2.18 manual gh."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-15"
 game = "26.3"
