@@ -97,6 +97,8 @@ pub struct Smp {
     shop: Shop,
     /// The `/market` menus open.
     market_menus: smp_market_menu::Menus,
+    /// The `/rtp` menus open: the window of each player's.
+    rtp_menus: std::collections::HashMap<u128, i32>,
     /// When `web/market.json` was last written (ms).
     market_web: i64,
     /// Where the web pages are sent.
@@ -271,6 +273,7 @@ fn open(dir: PathBuf) -> Smp {
         shop_config: config.shop,
         shop: Shop::default(),
         market_menus: Default::default(),
+        rtp_menus: Default::default(),
         market_web: 0,
         web: config.web.clone(),
         trades: Trades::default(),
@@ -461,7 +464,11 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "rules",
         "back",
         "rtp",
+        "rtp near",
+        "rtp spread",
         "wild",
+        "wild near",
+        "wild spread",
         "playtime [player:player_name]",
         "claim",
         "claim info",
@@ -1329,6 +1336,11 @@ pub(crate) fn perform(
                 "Claims are off: their file can't be read (see the server log).".into(),
             )],
         }
+    } else if matches!(word, "rtp" | "wild")
+        && line.split_whitespace().nth(1).is_none()
+        && smp.places.is_ok()
+    {
+        open_rtp(game, smp, &me, &players)
     } else if smp_places::COMMANDS.contains(&word) {
         match &mut smp.places {
             Ok(p) => {
@@ -1831,6 +1843,30 @@ pub(crate) fn menu_clicked(
         sell::clicked(game, smp, uuid, slot);
         return;
     }
+    if smp.rtp_menus.get(&uuid) == Some(&window) {
+        let area = match usize::try_from(slot) {
+            Ok(RTP_NEAR) => "near",
+            Ok(RTP_SPREAD) => "spread",
+            _ => return,
+        };
+        smp.rtp_menus.remove(&uuid);
+        drop(guard);
+        game.native_close_menu(uuid);
+        if let Some(player) = game
+            .native_server_players()
+            .into_iter()
+            .find(|p| p.uuid == uuid)
+        {
+            perform(
+                game,
+                &player,
+                Grants::NONE,
+                &format!("rtp {area}"),
+                &mut false,
+            );
+        }
+        return;
+    }
     if smp
         .shop
         .views
@@ -1905,6 +1941,9 @@ fn menu_part(smp: &Smp, uuid: u128, window: i32) -> Option<Part> {
         || sell::owns(smp, uuid, window)
     {
         return Some(Part::Market);
+    }
+    if smp.rtp_menus.get(&uuid) == Some(&window) {
+        return Some(Part::Places);
     }
     if smp
         .auction
@@ -1998,6 +2037,9 @@ fn switched(
             // (`menu_clicked` closes it at the next click).
             Part::Gambling => {}
             Part::Places => {
+                for (uuid, _) in smp.rtp_menus.drain() {
+                    game.native_close_menu(uuid);
+                }
                 if let Ok(p) = &mut smp.places {
                     for t in std::mem::take(&mut p.pending) {
                         out.push(Out::Tell(
@@ -2054,6 +2096,10 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
     let smp = guard.as_mut().expect("opened");
     if sell::owns(smp, uuid, window) {
         sell::closed(game, smp, uuid);
+        return;
+    }
+    if smp.rtp_menus.get(&uuid) == Some(&window) {
+        smp.rtp_menus.remove(&uuid);
         return;
     }
     if smp
@@ -2647,6 +2693,60 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
     let items = market_items(game, smp, uuid, now);
     game.native_set_menu_items(uuid, items);
     tell(game, uuid, out);
+}
+
+/// The `/rtp` menu's slots: near the spawn, spread out.
+const RTP_NEAR: usize = 11;
+const RTP_SPREAD: usize = 15;
+
+/// `/rtp` and `/wild` without an argument: the menu to choose where to go.
+fn open_rtp(
+    game: &mut Game<'_>,
+    smp: &mut Smp,
+    me: &Player,
+    players: &[NativeServerPlayer],
+) -> Vec<Out> {
+    let Ok(places) = &smp.places else {
+        return Vec::new();
+    };
+    if !players
+        .iter()
+        .any(|p| p.uuid == me.uuid && p.dimension == smp_places::OVERWORLD)
+    {
+        return vec![Out::Error("/rtp only works in the Overworld.".into())];
+    }
+    let cfg = &places.config;
+    let pane = || Some(game.button("minecraft:gray_stained_glass_pane", " ", "gray"));
+    let mut items: Vec<Option<ItemStack>> = (0..27).map(|_| pane()).collect();
+    items[RTP_NEAR] = Some(game.with_lore(
+        game.button("minecraft:oak_sapling", "Near the spawn", "green"),
+        &[(
+            format!("Within {} blocks of the spawn.", cfg.rtp_near_distance),
+            "gray",
+        )],
+    ));
+    items[RTP_SPREAD] = Some(game.with_lore(
+        game.button("minecraft:compass", "Spread out", "aqua"),
+        &[
+            (
+                format!(
+                    "{} to {} blocks from the spawn.",
+                    cfg.rtp_min_distance, cfg.rtp_max_distance
+                ),
+                "gray",
+            ),
+            ("The default: /rtp spread".into(), "dark_gray"),
+        ],
+    ));
+    match game.native_open_menu(me.uuid, 3, Text::literal("Random teleport"), items) {
+        Some(w) => {
+            smp.rtp_menus.insert(me.uuid, w);
+            Vec::new()
+        }
+        None => vec![Out::Error(
+            "The menu couldn't open: try /rtp spread.".into(),
+        )],
+    }
 }
 
 /// Which chart a map id is: the item and the span.
