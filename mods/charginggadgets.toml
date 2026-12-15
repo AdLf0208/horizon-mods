@@ -29,6 +29,14 @@ categories = ["technology", "utility"]
 tags = ["port", "energy", "charging", "machines"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "charginggadgets.hmod"
+sha256 = "2b3ca10105fa42f066c5ffaadeb4f752c9568b6fc798d021a4e4df6f1c71c447"
+changelog = """ChargingGadgets 0.2.5 GUI texture+bars procedural @7ec3f5b released0.2.110 no override jar-derived GUI bytes0: gate ChargingStationScreen18 texture charging_station.png :50 bg176x166 burn52-56 remaining=counter*13/maxBurn src(176,13-rem)14w@(left+66,top+39-rem) energy58-62 remaining=energy*70/maxPower src(176,84-rem)16w@(left+8,top+78-rem) title(55,8):67 hover33-39; pin DrawContext::sprite atlas blit + ::fill present fills campaign-proven gauge route sprite unused any port fills chosen own_background leaves panel+slot frames screen_draw offscreen proven insert-rules PIL available; assets licence-gate MIT exit0 permissive considered shipped GUI procedural pre-existing undrawn jar png2680B deleted colours sampled gate panelC6C6C6 FEFF0000 burnFFB600 frame8B8B8B no new jar bytes entries32->31. TDD forwarded red30/2failed green32 pure energy_bar_height/burn_bar_height truncating clamped screen_draw procedural panel/frames/troughs/fills upstream geometry 1px baseline omitted recorded upstream-positioned labels attempt1 engine-title overlap kept evidence bump0.2.5 unused verified. Package52757B 2b3ca101 31 entries built identicalx2 forwarded before54023B c8730ea9. Ladder test32 clippy0 fmt buildx2 check/fits0 verify forwarded EXIT:2 local1/1 launcher forwarded EXIT:127 released0.2.110 local EXIT:0 no override native-7ec3f5b-320aa5423755 left_out=[] e2e forwarded EXIT:127 both proof offscreen local released. In-game legK PASS EXIT:0 rig FE1000000 counter12/32 charged pixels FE red10035 burn amber630 panel237562 empty FE0 burn0 panel237562 vision both PNGs read-opened charged grey panel title clear full-height red FE bar amber foot dark burn trough two grey slot frames empty dark troughs station item charge slot agrees counts A-J unchanged counterfactual SELFTEST-GUI FAIL charged FE10035 expected0 EXIT:1 screenshots evidence on-disk charged png selftest preserved gui-charged-selftest.png counts per log. Gates check-slice0 e2e24/24 strict0 skills PASS notes deviation3 closed remainders CONTENT.md updated report var/migration/slice-charginggadgets-guitexture.md MIT publishable yes Tier R/L compiles forwarded e2e offscreen local."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-15"
 game = "26.3"
