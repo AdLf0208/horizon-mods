@@ -245,7 +245,10 @@ nothing, and the action bar says whose land it is. The chunks a player may hold 
 turns them off. `claims.free_radius` (0, none) keeps the land within that many blocks of 0 0, in every dimension, free
 for all: no one claims a chunk that touches it, and claims already there are dropped at start (each logged).
 `claims.free_axis_width` (0, none) does the same for the highways: no chunk touching |x| or |z| up to that many blocks
-is claimed, in every dimension (48 frees chunks −3 to 3, as x 48 is chunk 3's first row; 47 frees −3 to 2). The world stays out too: no water or lava flows, no fire spreads or burns, and no piston pushes into
+is claimed, in every dimension (48 frees chunks −3 to 3, as x 48 is chunk 3's first row; 47 frees −3 to 2).
+`claims.no_new_claims_radius` (0, none) refuses new claims touching that many blocks of 0 0 in
+`claims.no_new_claims_dimensions` (default `["minecraft:overworld"]`) without dropping existing claims at start;
+`/unclaim` on your own chunk inside that ring asks you to run `/unclaim` again within 15 seconds to confirm. The world stays out too: no water or lava flows, no fire spreads or burns, and no piston pushes into
 a claim from land that isn't its owner's (or a player's they trust), and explosions break no claimed block, whoever
 lit them (a TNT cannon, a creeper, a crystal, a bed, a wither skull), nor the claim's animals, paintings and item
 frames, and farmland in a claim is never trampled to dirt, whoever falls on it. Buckets are guarded where they fill or empty; nothing is placed against a claim's border from outside (a

@@ -1378,7 +1378,7 @@ pub(crate) fn perform(
         };
         match (&mut smp.claims, at) {
             (Ok(c), Some(at)) => c
-                .command(&me, &at, played, &find, &name_of, line)
+                .command(&me, &at, played, &find, &name_of, now, line)
                 .unwrap_or_default(),
             (Ok(_), None) => vec![Out::Error("You are not in the world.".into())],
             (Err(_), _) => vec![Out::Error(
