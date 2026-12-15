@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "commands"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "crashutilities.hmod"
+sha256 = "0b4d2ee2459f2df9220a2dc3feafd5aad918e70fa43c6e605133988ab40d4a6d"
+changelog = """CrashUtilities 0.2.5 cu chunks byticket<tic> @7ec3f5b released0.2.110-no-override: gate LoadedChunkData94-109 classification incl no_ticket 141-146 match-only header/silence WorldUtils42-56 scope measured pin ticket_levels715-747 native_level_refs480-501 tests2456-2518 player_simulation->player honest portal/dragon/forced/mod ids identity honest no mapped kinds->no_ticket honest bucket player_loading/viewed unmapped never matches ender_pearl never visited/start/post_teleport/unknown not observable silence; substitute+bylocation stay byTicket implemented plain counts out of scope stated registry0.2.5 unused. TDD red forwarded exit101 green44 (41+3 ticket parse/mapping/filter-no_ticket/silence) glue tick-deferred pending player.level->loaded_chunks->tickets() mapped words tickets()==None skipped not no_ticket. Package40451B 0b4d2ee2 buildx2 identical before38984B 92084f48 ladder unit44 clippy0 fmt check0 fits made-for verify1/1 launcher forwarded EXIT:7 local released0.2.110 no override native-7ec3f5b-969f1dd6479b. In-game default PASS EXIT:0 Chunks with player Ticket exact census65 player0,0 present byticket qqnonsense silent distinct header-only substitute exact faithful ENTITY_TICKING census690 incl0,0 FULL112 excl entitydata/find/remove callitemclear tp unstuck CONTROL silent all three forms COUNTERFACTUAL PASS0 SELFTEST FAIL expected silence observed header Chunks with player Ticket EXIT:1. Gates skills PASS e2e both dirs0 check-slice0 verify1/1 report var/migration/slice-crashutilities-chunksbyticket.md gate evidence/crashutilities-chunksbyticket/gate.log MIT publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-15"
 game = "26.3"
