@@ -23,6 +23,24 @@ icon = "icons/musica.png"
 categories = ["social", "utility", "adventure"]
 
 [[versions]]
+version = "1.16.0"
+published = "2026-12-15"
+game = "26.3"
+file = "musica-1.16.0.hmod"
+sha256 = "28a563fa5696af78ece8e5f92f58052fb5e0cb14f4715c47f1ecccff8a4d0cfb"
+changelog = """
+Follows your game language, English by default: the menu, now-playing box, messages and key names are in English, and switch to Spanish when Minecraft is set to Spanish (Spain or Mexico).
+Keys tab (⌨) in the menu: click a key and press the new one. Esc cancels, Shift/Ctrl/Alt combos work, it warns when another action already uses that key, and "Reset keys" puts them all back.
+Sparks and menu themes are back as settings (Options → Mods and the menu). Sparks are off by default and show on songs with a rhythm file; the theme defaults to purple, as before, with six more to choose from.
+The , / . lyric adjustment is saved per song between sessions. If you later save the offset in PREPARAR, the saved adjustment is dropped so it never counts twice. The message now shows the full number to type into PREPARAR.
+Songs with no name and no lyrics show as "Song N"; new unnamed playlists are "My list N".
+Resource pack: use MiMusica-1.16.0.zip from the repository (updated LEEME.txt; your songs don't change).
+
+Which file?
+
+musica-1.16.0.hmod → Horizon Nightly 2026-12-13 (7ec3f5b). SHA-256: 28a563fa5696af78ece8e5f92f58052fb5e0cb14f4715c47f1ecccff8a4d0cfb"""
+
+[[versions]]
 version = "1.14.4"
 published = "2026-12-11"
 game = "26.3"
