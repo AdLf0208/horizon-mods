@@ -127,6 +127,9 @@ pub struct Smp {
     /// Whether the nicknames were checked against today's rules: done at
     /// the first tick, where the permission handler can be asked.
     nicks_checked: bool,
+    /// Number of recipes loaded from the host when the market was validated
+    /// (excluding the built-in container-emptying rules).
+    host_recipes_loaded: usize,
     /// The `/sell` menus open, and the items put in them.
     sell_boxes: std::collections::HashMap<u128, sell::SellBox>,
 }
@@ -162,7 +165,7 @@ static RTP_COST: Mutex<Vec<(u128, u32, u64, u64)>> = Mutex::new(Vec::new());
 /// players on. Suffocation does not hurt them meanwhile (`settling_hurt`).
 static SETTLING_IDS: Mutex<Vec<i32>> = Mutex::new(Vec::new());
 
-fn open(dir: PathBuf) -> Smp {
+fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
     let config_path = dir.join("config.json");
     let (config, write) = match smp_store::read_json::<Option<serde_json::Value>>(&config_path) {
         // No file yet: the defaults, written for the owner to edit.
@@ -198,7 +201,18 @@ fn open(dir: PathBuf) -> Smp {
         log::error!("[smp] {e}");
     }
     log::info!("[smp] {NAME} {VERSION} on {}", dir.display());
-    let (market, problems) = Market::open(&dir, config.market);
+    let (recipes, host_recipes_loaded) = crate::recipes_glue::load(host);
+    if host_recipes_loaded == 0 {
+        log::warn!(
+            "[smp] host returned no recipes at startup; market loop validation saw only container-emptying rules"
+        );
+    } else {
+        log::info!(
+            "[smp] loaded {host_recipes_loaded} recipes from host for market guards ({} unique conversions)",
+            recipes.len()
+        );
+    }
+    let (market, problems) = Market::open(&dir, config.market, &recipes);
     for p in problems {
         log::warn!("[smp] {p}");
     }
@@ -286,24 +300,66 @@ fn open(dir: PathBuf) -> Smp {
         shows,
         switches,
         nicks_checked: false,
+        host_recipes_loaded,
         sell_boxes: Default::default(),
     }
 }
 
 /// The SMP's state, opened for the world in `dir` on first use (the files
 /// of another world it held are written first).
-fn state(dir: PathBuf) -> std::sync::MutexGuard<'static, Option<Smp>> {
+fn state(dir: PathBuf, host: &dyn mod_api::Host) -> std::sync::MutexGuard<'static, Option<Smp>> {
     let mut state = STATE.lock().unwrap_or_else(|e| e.into_inner());
     if state.as_ref().is_none_or(|s| s.dir != dir) {
         if let Some(old) = state.as_mut() {
             save_now(old);
         }
-        *state = Some(open(dir));
+        *state = Some(open(dir, host));
     }
     if let Some(Ok(e)) = state.as_mut().map(|s| &mut s.economy) {
         e.now = crate::now_ms();
     }
     state
+}
+
+/// The server finished opening its world: ensure SMP is initialized and that
+/// the market's recipe guards ran against populated host recipes.
+pub(crate) fn server_started(game: &mut Game<'_>) {
+    let Some(dir) = game.native_world_dir() else {
+        return;
+    };
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
+    if let Some(smp) = guard.as_mut()
+        && smp.host_recipes_loaded == 0
+    {
+        refresh_market_recipes(smp, &*game.h);
+    }
+}
+
+/// Server data tables loaded or reloaded (`/reload`): re-run the market's
+/// recipe guards against the host's active recipe table (including world
+/// data packs, even if an earlier hook opened SMP before data tables bound).
+pub(crate) fn recipes_reloaded(host: &dyn mod_api::Host) {
+    let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
+    let Some(smp) = guard.as_mut() else {
+        return;
+    };
+    refresh_market_recipes(smp, host);
+}
+
+fn refresh_market_recipes(smp: &mut Smp, host: &dyn mod_api::Host) {
+    let (recipes, host_count) = crate::recipes_glue::load(host);
+    if host_count == 0 {
+        log::warn!("[smp] host returned no recipes on reload; keeping existing market guards");
+        return;
+    }
+    log::info!(
+        "[smp] reloaded {host_count} recipes from host for market guards ({} unique conversions)",
+        recipes.len()
+    );
+    for p in smp.market.apply_recipes(&recipes) {
+        log::warn!("[smp] {p}");
+    }
+    smp.host_recipes_loaded = host_count;
 }
 
 /// The players who keep their chunk border drawn (`claim_borders.json`).
@@ -857,7 +913,7 @@ pub(crate) fn level_ticked(game: &mut Game<'_>, overworld: bool) {
     let Some(dir) = game.native_world_dir() else {
         return;
     };
-    let mut guard = state(dir.join(smp_store::DIR));
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
     let Some(smp) = guard.as_mut() else {
         return;
     };
@@ -917,7 +973,7 @@ pub(crate) fn place_join(
     let Some(dir) = game.native_world_dir() else {
         return;
     };
-    let mut guard = state(dir.join(smp_store::DIR));
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
     let Some(smp) = guard.as_mut() else {
         return;
     };
@@ -1079,7 +1135,7 @@ pub(crate) fn disabled_words(host: &mut dyn mod_api::ServerHost) -> Vec<&'static
     let Some(dir) = game.native_world_dir() else {
         return Vec::new();
     };
-    let guard = state(dir.join(smp_store::DIR));
+    let guard = state(dir.join(smp_store::DIR), &*game.h);
     let Some(smp) = guard.as_ref() else {
         return Vec::new();
     };
@@ -1146,7 +1202,7 @@ pub(crate) fn perform(
         .filter(|p| game.native_unseen(me.uuid, p.uuid))
         .map(|p| p.uuid)
         .collect();
-    let mut guard = state(dir.join(smp_store::DIR));
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
     let smp = guard.as_mut().expect("opened");
     let online = |name: &str| {
         players
@@ -1505,7 +1561,7 @@ pub(crate) fn guard(game: &mut Game<'_>, pos: [i32; 3], canceled: &mut bool) {
     let (Some(who), Some(dir)) = (game.native_acting_player(), game.native_world_dir()) else {
         return;
     };
-    let mut guard = state(dir.join(smp_store::DIR));
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
     let smp = guard.as_mut().expect("opened");
     if !smp.switches.on(Part::Claims) {
         return;
@@ -1817,7 +1873,7 @@ pub(crate) fn menu_clicked(
     let Some(dir) = game.native_world_dir() else {
         return;
     };
-    let mut guard = state(dir.join(smp_store::DIR));
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
     let smp = guard.as_mut().expect("opened");
     // A menu of a part turned off since it opened: closed, nothing done.
     if let Some(part) = menu_part(smp, uuid, window).filter(|&p| !smp.switches.on(p)) {
@@ -2050,7 +2106,7 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
     let Some(dir) = game.native_world_dir() else {
         return;
     };
-    let mut guard = state(dir.join(smp_store::DIR));
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
     let smp = guard.as_mut().expect("opened");
     if sell::owns(smp, uuid, window) {
         sell::closed(game, smp, uuid);
@@ -3179,7 +3235,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     let Some(dir) = game.native_world_dir() else {
         return;
     };
-    let mut guard = state(dir.join(smp_store::DIR));
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
     let smp = guard.as_mut().expect("opened");
     let warming = smp
         .places

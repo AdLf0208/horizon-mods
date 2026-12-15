@@ -73,15 +73,18 @@ money and the room before anything moves.
   exactly what was paid (less whole-coin rounding): a round trip never earns (tested for 1, 64 and past the minute's band, and
   over thousands of random trades with the drift in between).
 - No chain of recipes turns what the market sells into something it buys for more: the cheapest way to get each item
-  from the market (bought, or crafted, smelted, cut from bought items, through any number of recipes, counting what a
-  recipe leaves behind — a cake's returned buckets) is worked out over every vanilla recipe, and an item the market
-  would buy for more than that cost isn't bought. The full recipe graph is embedded (`gen_recipes.py` generates it
-  from the game's recipe data), so this holds for any price list a server runs; the tests also walk the game's own
-  recipe files when they are at hand (`SMP_VANILLA_DATA=<.local/horizon-client/26.3/data/minecraft> cargo test`).
+  from the market (bought, or crafted, smelted, cut or smithed from bought items, through any number of recipes,
+  counting what a recipe leaves behind — a cake's returned buckets) is worked out at runtime over every active
+  recipe the server loads (vanilla, content mods and data packs, via `host.recipe_types()` / `host.recipes_of_type()`),
+  plus container-emptying mechanics, and an item the market would buy for more than that cost isn't bought. The guards
+  re-run on `/reload` as well (a sell side closed by a recipe stays closed until restart if that recipe is later
+  removed). Unit tests run on small synthetic recipes, and also walk local recipe files when pointed
+  at them (`SMP_VANILLA_DATA="/path/to/data/minecraft" cargo test`, replacing the path with your local data folder).
 - Items a single-ingredient conversion links (an ingot and its block, wheat and hay, ingots and the minecart or
-  trapdoor made of them...) share one moving price, the block moving it as its 9 ingots do, so crafting never beats
+  trapdoor made of them, including priced items connected through an unpriced single-input intermediate such as
+  brick → bricks → brick slab) share one moving price, the block moving it as its 9 ingots do, so crafting never beats
   the market however prices move; recipes out of several ingredients (a pickaxe) don't link, but the check above
-  still closes any sell side they would make profitable at base prices. The vanilla-recipe test checks every item
+  still closes any sell side they would make profitable at base prices. The drift test checks every item
   at the worst drift (what makes it at 0.2 times its price, it at 1.6) too.
 - There are no daily coin or per-item limits on market sales, or daily limits on `/pay` receipts.
   The former `daily_sell_coins` and `daily_sell_items` settings and `market.json` counts are ignored,

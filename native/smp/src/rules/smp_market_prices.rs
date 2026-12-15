@@ -798,11 +798,25 @@ mod tests {
         b.link(&[vec![D.to_string(), "minecraft:wheat".to_string()]]);
         assert_eq!(b.factor(D), 0.33);
         assert_eq!(b.factor("minecraft:wheat"), 0.33);
+        // Reversed member order: lowest factor wins regardless of position.
+        let mut b = book();
+        b.track("minecraft:wheat").factor = 1.0;
+        b.track(D).factor = 0.33;
+        b.link(&[vec!["minecraft:wheat".to_string(), D.to_string()]]);
+        assert_eq!(b.factor("minecraft:wheat"), 0.33);
+        assert_eq!(b.factor(D), 0.33);
         // A member with no history joins at the family's low, not at 1.
         let mut b = book();
         b.track(D).factor = 0.5;
         b.link(&[vec![D.to_string(), "minecraft:stone".to_string()]]);
         assert_eq!(b.factor("minecraft:stone"), 0.5);
+        // An untracked member (current factor 1.0) pulls down an elevated one
+        // so joining a family never raises the untracked member above 1.0.
+        let mut b = book();
+        b.track(D).factor = 1.5;
+        b.link(&[vec![D.to_string(), "minecraft:stone".to_string()]]);
+        assert_eq!(b.factor(D), 1.0);
+        assert_eq!(b.factor("minecraft:stone"), 1.0);
     }
 
     #[test]

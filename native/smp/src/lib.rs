@@ -17,6 +17,7 @@ mod glue;
 pub mod nbt_codec;
 mod perm_glue;
 mod ping_glue;
+mod recipes_glue;
 mod smp_chat;
 pub mod text;
 
@@ -158,6 +159,23 @@ impl Hooks for Mod {
         let HostSide::Server(host) = host else { return };
         let overworld = host.level(smp_places::OVERWORLD) == Some(event.level);
         glue::level_ticked(&mut Game::new(host), overworld);
+    }
+
+    /// The world opened and is ready for ticks: open the SMP eagerly and make
+    /// sure the market's recipe guards ran against the host's live recipes.
+    fn server_started(&self, host: &mut dyn ServerHost, _event: &mut mod_api::ServerStartedEvent) {
+        glue::server_started(&mut Game::new(host));
+    }
+
+    /// Server data tables loaded or reloaded (`/reload`): re-run the market's
+    /// recipe guards against the updated recipe table.
+    fn tags_updated(&self, host: HostSide, event: &mut mod_api::TagsUpdatedEvent) {
+        let HostSide::Server(host) = host else {
+            return;
+        };
+        if matches!(event.cause, mod_api::TagsUpdateCause::ServerDataLoad { .. }) {
+            glue::recipes_reloaded(&*host);
+        }
     }
 
     /// The world closing: the SMP writes its files and lets its state go.
@@ -508,8 +526,6 @@ pub mod smp_places;
 pub mod smp_presence;
 #[path = "rules/smp_recipes.rs"]
 pub mod smp_recipes;
-#[path = "rules/smp_recipes_data.rs"]
-pub mod smp_recipes_data;
 #[path = "rules/smp_report.rs"]
 pub mod smp_report;
 #[path = "rules/smp_shop.rs"]
