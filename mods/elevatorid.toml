@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "ca3f61650c6b66d15d27066f0a7ec9489d43e8695f72a7ff920c9f144441a679"
+changelog = """ElevatorID 0.2.7 XP subset @7ec3f5b (mobSpawn+camo stand blocked): camo re-gate hash unchanged trait:BlockPart85 no shape/collision provider update_shape state-choice only stands blocked(trait:BlockPart no shape override at 7ec3f5b). Gate XP Config54-60 default off1point TeleportPacket52-63 afford progress>=cost OR level>0 creative exempt refusal returns pin writes level+progress only set_experience_levels/points measured drain implementation mobSpawn permit-only ElevatorBlockBase49,102-108 pin placement-check force-allow no deterministic census blocked(no deterministic spawn census route) not shipped. Evidence local PASS EXIT0 seed xp0(level1) GUI slot4 stack->bottle survival ride y->67 sound+1 level0 borrow emptied refuses y64 sound+0 level0 (refusal feedback not captured tick context stated) velocity0.1532167942105397 arrival0.08365135562366775 rest0.8963939881791302 hosted run49531943918 released0.2.110 direct ladder+e2e green default PASS arrow414/108 gui gone0/back273 xp reads SELFTEST FAIL EXIT1 inverted gui/xp/loot/sound/arrow nonzero mode logs not in upload stated no screenshots XP parsed. Package183279B ca3f6165 261entries 36tests verify1of1 slice0 e2e30strict0 skills PASS cleanup local274M+4native~1007Mea deleted remote unreachable recorded report var/migration/slice-elevatorid-xpmobspawn.md publishable yes Update (slots removed mid-slice local PASS pre-removal hosted carried inverted legs).")"""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-15"
 game = "26.3"
