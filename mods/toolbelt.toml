@@ -23,6 +23,30 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-15"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "b3ef1b3bb18c806327fceb42d85cc57822d65ce499d485a5d079fc84c7224d2f"
+changelog = """Toolbelt 0.2.10 occupied-only radial display @7ec3f5b: wearing re-gate first same pin verdicts stand blocked(no worn-belt equip/client-readback surface at7ec3f5b) curio/accessor0 ids mod_slot_will_change owner-called only PlaceProvider storage-only client readback main-only tick/renderer blocked(no worn-belt source) no wearing code. Gate upstream RadialMenuScreen229-236,264 visibility slot iff occupied||displayEmptySlots insert iff hand non-empty&&!allVisible displayEmptySlots client key default false ConfigData189-192 pin surfaces present client config registration ctl ui labels sector geometry client hand read GREEN. Evidence default PASS EXIT:0 offscreen size-9 belt tools@0,2+tool hand ctl ui labels exactly0,2,+ pick/cycle trades exact each way insert lands slot1 occupied untouched readout slots3/9[0:axe,1:pickaxe,2:shovel] empty hand labels exactly0,1,2 insert hidden Escape closes /toolbelt insert inert held empty readout byte-identical displayEmptySlots=true relaunch labels exactly0,1 size-2 belt slot0 only SELFTEST FAIL displayEmptySlots=true showed widgets0,1 flipped expectation0,+ fails as must visibility check alive EXIT:1 vision read-opened radial-insert tiles0/2/+ radial-emptyhand0/1/2 no+ radial-displayempty tile0 icon tile1 empty no+ agree parsed labels same run dyed0xB02E26 radial pick swap cycle recipes anvil2->9 tooltip server config control green. Package73331B b3ef1b3b version0.2.10 verified unused unit41 clippy/fmt0 buildx2 identical check/fits full7ec3f5b0 verify0 gates check-slice0 e2e13 strict0 skills PASS compiles forwarded launcher/e2e scoped-local Tier L logged forwarded failures queue-checked every lease."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-15"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "ec3b227eb6e0b221fca6182241866a59b81ac70f8a2b6640f67f7848f20cee41"
+changelog = """Toolbelt 0.2.9 server config family (whitelist/blacklist/allowAllNonStackableItems/anvilUpgrading) @7ec3f5b: wearing re-gate first same pin verdicts stand blocked(no worn-belt equip/client-readback surface at7ec3f5b) tick/renderer blocked radial-from-worn blocked no registrar PlaceProvider/ModItem storage-only client readback main-only no wearing code. Gate correction per key upstream allowAllNonStackableItems default true ConfigData266 flag&&maxStackSize==1 can never admit stone stone enters only whitelist254 brief proof implemented through that route deviation recorded evidence/toolbelt-serverconfig/gate-grep.txt pin surface PRESENT register_configs/ModConfig::new(Server)+loading/reloading rangedpumps precedent landed scope whitelist blacklist allowAllNonStackableItems anvilUpgrading one server file common-key deviation noted sewing-kit stays blocked(sewingkit not in registry). Exact parsed e2e-launcher-0.2.9.log PASS EXIT:0 game-written defaults [] [] true auto refuse stone byte-identical count64 rewritten+relaunch whitelist stone put slots1/2 contents[0:stone(1)] count64->63 flag-off axe refused byte-identical count1 blacklisted pickaxe refused byte-identical count1 precedence unit-proven conjunctive in game anvil belt+pouch result none SELFTEST FAIL whitelisted stone entered belt observed readout contents[0:stone(1)] config check alive EXIT:1 same run dyed0xB02E26 radial pick/cycle/insert swap recipes anvil2->9x2 tooltip control green vision read-opened radial-open/dyed-belt agrees config leg parsed-only no screenshot claim. Package71835B ec3b227e version0.2.9 verified unused unit39 clippy/fmt0 buildx2 identical check/fits full7ec3f5b0 verify0 check-slice0 e2e13 strict0 skills PASS compiles forwarded launcher/e2e scoped-local Tier L logged forwarded failures."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-14"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "8679187ee460d60673a18993482332f726c18e5842fb961117505e5ee12394c3"
+changelog = """Toolbelt 0.2.8 radial remainder Insert(-1)+cycle keys @7ec3f5b finish-only adoption: adopted re-verified artifacts gate GREEN census deviations Insert always-shown last actor cycle direct-exchange comma=prev/period=next wearing re-gate all four rows still blocked7ec no slot registrar PlaceProvider/ModItem storage-only client readback main-only TDD red unit-red TEST101. Redone/finished implementation full ladder launcher e2e legs notes report package unchanged since builds harness-only fixes after. Harness root causes assertions unchanged cycle_with_key echoed screen lines stdout captured as held stack echoes stderr second anvil fresh_anvil no face visible interact raycasts view turned mouse legs anvil_check look-at-block retries open3x station assertion unchanged attempts1-4 kept evidence. Exact parsed e2e-launcher-0.2.8.log PASS EXIT:0 setup size-9 belt[0:pickaxe,2:shovel] slot1 empty cycle next wrap2->0 held iron_pickaxe readout contents[0:iron_shovel,2:iron_axe] skip0->2 held iron_axe prev2->0 held iron_shovel prev wrap0->2 held iron_pickaxe Insert held none readout slots3/9 contents[0:axe,1:pickaxe,2:shovel] first empty occupied untouched empty-hand insert held none readout byte-identical SELFTEST FAIL empty-hand insert left hand empty observed none insert check alive EXIT:1 same run dyed dyed_color11546150=0xB02E26 exact180 vs99 red px radial-open pick swap both ways recipes anvil2->9 tooltip green vision read-opened radial-open pickaxe/axe/+tiles+hub radial-insert +tile+swap chat tooltip-belt Upgrades7(9slots) dyed-belt red icon+Dyed all agree parsed. Gates unit37 TEST0 clippy/fmt0 buildx2 identical check0 fits made-for0 verify1/1 check-slice0 e2e13+7 strict0 skills PASS compiles forwarded launcher/e2e scoped-local Tier L logged forwarded failures127/7 missing CTL package68638B 8679187e version0.2.8 supersedes0.2.7 f88d21ed wearing rows stand blocked sewing-kit blocked(sewingkit not in registry)."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-14"
 game = "26.3"
