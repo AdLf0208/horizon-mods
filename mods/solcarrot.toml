@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "e03f076bef02e326a942e6df6acfae0b7fe08857c8aec7c7474b3d481f9cdeb5"
+changelog = """Solcarrot 0.2.4 food book item+recipe+readout @7ec3f5b: gate item EXPRESSIBLE content on vanilla minecraft:book template+lang deviation vanilla texture jar custom not carried; recipe EXPRESSIBLE shapeless measured jar {item:...} ingredients malformed at26.3 dropped attempt2 kept plain strings register advancement not carried; bespoke screen blocked(custom_screen_registrar); readout menu EXPRESSIBLE right_click_item+host.open_menu chest menu; parse ctl screen --offscreen .title[].text+slots300+ headless screen/ui timeout mod menu open attempt1 guard124 kept parsed-only no screenshot. Exact: title Food Book: 5 unique foods tasted, next milestone at10 (5 to go); slots exact5 apple,baked_potato,bread,carrot,cooked_beef matching /foodlist size5+progress before open; craft book alone->null, book+carrot->{count1,item solcarrot:food_book,slot200}, inventory after taking {solcarrot:food_book:1} ingredients consumed -> PASS EXIT:0; SELFTEST FAIL expected counted4 observed slot_count5 title... EXIT:1; senior legs filter/reset configreload default MODE=control PASS EXIT:0 attempt3 harness rm race after CRAFT PASS fixed harness rerun green failures kept named notes. Ladder TDD red E0425 forwarded green26 tests clippy0 fmt clean buildx2 identical check/fits full-pin/verify1/1 launcher forwarded exit7 pinbuilt override native-7ec3f5b-cbffb3e142e2 one shared-cache race exit10 retried green e2e forwarded per leg EXIT:1 logged proof scoped-local queue3/5 0 waiting no orphan. Package37897B e03f076b 13 entries gates e2e29 strict0 check-slice0 skills PASS report var/migration/slice-solcarrot-foodbook.md gate evidence/solcarrot-foodbook/gate.log publishable yes Tier ? compiles forwarded."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
