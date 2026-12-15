@@ -26,6 +26,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "decoration"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "3c70220651db5f35c1042012043c9c33b5e9dc59d8f021567fcf5ad88adb241a"
+changelog = """YungsExtras 0.2.3 swamp_cubby via registered FeatureType+candle branch @7ec3f5b released0.2.110: gate SwampCubbyFeature29-50 walk corner-2,0,-1:34 4-corner checks centred SwampFeatureProcessor56-63 candles nextInt(4)+1:57 lit nextFloat<.1:58 colours75-76 [CANDLE,WHITE,GRAY,LIGHT_GRAY,BROWN,GREEN,PURPLE,BLACK] cobblestone no processor branch passthrough; landed PillarPlacer shape reused second registration pin candle keys block_key candles/lit state_with draws RandomSource generated tables shipped .nbt nothing absent rng_initializer absent dropped deviation. TDD red EXIT:101 green22 unit clippy0 fmt clean generators18/18+8/8+23/23+199/199 check/fits0 verify1/1 launcher forwarded EXIT:127 released0.2.110 primary EXIT:0 no override native-7ec3f5b-fefcdcecd700. Landed generalized placer+candle branch count->lit->colour draw order 8 flat+8 placed rarity2000+modifier blocked() now8. Package88869B 3c702206 125 entries built identicalx2 forwarded before79782B 3d5c9d54 0.2.3 unused API. In-game cubby PASS EXIT:0 Placed swamp/cubbies/swamp_cubby_0 at16,80,0 parsed48 body 0gray 0light-gray cobblestone6 candle_colours2(brown1 purple1) foreign0 green markers0 base12 stone-brick0gray control FAIL Cant find element swamp_cubby_0 minecraft:worldgen/feature EXIT:1 SELFTEST FAIL naming census48 cobble6 candles2 marker0 EXIT:1 pillar PASS29/0/0 base12 arch PASS15/0/0 leg6 decoration PASS-1127,67,-487 12body0markers6leg /place honestly stated. Gates check-slice0 e2e29+37 strict0 skills PASS report var/migration/slice-yungsextras-swampcubby.md gate evidence/yungsextras/swampcubby/gate.log LGPL publishable yes Tier R/L compiles forwarded proofs local."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-15"
 game = "26.3"
