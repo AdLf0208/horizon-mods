@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "1b2bfa7e947d31f41d9a18b81f23210ddf24f88a76b3ac6206255cce30365e7b"
+changelog = """ElevatorID 0.2.6 Options GUI subset @7ec3f5b: camo re-gate first surface hash unchanged trait BlockPart 85 methods shape-named only item_after_vertical_collision/rail_valid_shape/update_shape state choice Option<BlockState> cannot supply collision boxes blocked(trait:BlockPart no shape override at7ec3f5b) stands no camo; gate upstream ElevatorScreen/Set*Packet/ElevatorBlock GUI subset landed. Evidence PASS ctl screen title Elevator Options slots compass/arrow/yellow_dye/barrier hide-arrow click parsed show_arrow=false menu refreshes barrier screenshot gui-arrow-gone.png dark_pixels4 vision plain top flip-back show_arrow=true gui-arrow-back.png374 vision east glyph agrees velocity0.1532167942105397 arrival0.041579390755938035 rest0.7128211044015124 sound+1/+1/+0 16/16 recipes 16/16 loot unknown-id refused SELFTEST=gui/loot/sound/arrow each FAIL EXIT:1 own assertions root cause superseded window menu_closed dropped live binding window-checked removal fix bare block ids minecraft: also fixed. Package179374B 1b2bfa7e 261 entries 31 tests forwarded verify1/1 launcher forwarded EXIT:7 pinbuilt override --pin-isolated EXIT:0 native-7ec3f5b-329dbe72481e gates check-slice0 e2e27+4 strict0 skills PASS report var/migration/slice-elevatorid-optionsgui.md publishable yes Tier L offscreen compiles forwarded."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-15"
 game = "26.3"
