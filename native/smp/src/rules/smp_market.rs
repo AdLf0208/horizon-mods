@@ -297,6 +297,24 @@ pub fn valid_id(id: &str) -> bool {
     ok(ns, "") && ok(path, "/")
 }
 
+/// One item's simulated sale inside a `/sell` box preview.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PreviewLine {
+    pub id: String,
+    pub sold: u32,
+    pub total: u32,
+    pub pay: i64,
+    /// True when the effective unit payout is below 25% of the item's base sell price.
+    pub low_price: bool,
+}
+
+/// Read-only simulation of `Market::sell_box` for the `/sell` menu's live payout preview.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct BoxPreview {
+    pub total: i64,
+    pub lines: Vec<PreviewLine>,
+}
+
 /// The acting player's items, lent by the game for one command.
 pub trait Bag {
     /// The main hand: item id, count, plain.
@@ -795,6 +813,118 @@ impl Market {
             )));
         }
         out
+    }
+
+    /// Read-only simulation of `sell_box` without playtime or daily-limit guards: computes the exact
+    /// curve-integrated payout across a multi-item / shared-family batch without mutating market prices.
+    pub fn preview_box(&self, items: &Counts) -> BoxPreview {
+        self.preview_box_guarded(items, None, 0, i64::MAX)
+    }
+
+    /// Read-only simulation of `sell_box` for `uuid` at `now` (ms) with `played` seconds, matching
+    /// `sell_box`'s exact curve-integrated payout and guard limits without mutating market prices.
+    pub fn preview_box_for(&self, items: &Counts, uuid: u128, now: i64, played: i64) -> BoxPreview {
+        self.preview_box_guarded(items, Some(uuid), now, played)
+    }
+
+    fn preview_box_guarded(
+        &self,
+        items: &Counts,
+        who: Option<u128>,
+        now: i64,
+        played: i64,
+    ) -> BoxPreview {
+        let wanted: Vec<(String, u32)> = items
+            .carried()
+            .into_iter()
+            .filter(|(id, _)| self.base(id).sell > 0)
+            .collect();
+        if wanted.is_empty() {
+            return BoxPreview::default();
+        }
+        // Lightweight scratch book holding only the current factors of the involved items and their families.
+        let mut scratch = Book::default();
+        if self.config.dynamic.enabled {
+            for (id, _) in &wanted {
+                if let Some(t) = self.book.items.get(id) {
+                    scratch.items.entry(id.clone()).or_default().factor = t.factor;
+                }
+                if let Some(fam) = self.family.get(id) {
+                    for other in fam {
+                        if let Some(t) = self.book.items.get(other) {
+                            scratch.items.entry(other.clone()).or_default().factor = t.factor;
+                        }
+                    }
+                }
+            }
+        }
+        let who_str = who.map(super::smp_store::uuid_string);
+        let day = now.div_euclid(DAY_MS);
+        let mut total = 0i64;
+        let mut lines = Vec::new();
+        for (id, carried) in wanted {
+            let base = self.base(&id);
+            let mid = base_mid(base.buy, base.sell);
+            let delta = self.unit_move(&id);
+            let each = if self.config.dynamic.enabled {
+                scratch.quote(&self.config.dynamic, &id, mid, delta).mid
+            } else {
+                mid
+            }
+            .max(0.01);
+            let cap = (MAX_AMOUNT as f64 / each).min(f64::from(u32::MAX)) as u32;
+            let mut limited = carried.min(cap);
+            if let (Some(who_s), Some(&daily_cap)) =
+                (&who_str, self.config.guard.daily_items.get(&id))
+            {
+                let min_secs = i64::try_from(self.config.guard.new_player_hours)
+                    .unwrap_or(i64::MAX)
+                    .saturating_mul(3600);
+                if min_secs > 0 && played < min_secs {
+                    continue;
+                }
+                let sold_today = self
+                    .book
+                    .guard_daily
+                    .get(who_s)
+                    .filter(|(d, _)| *d == day)
+                    .and_then(|(_, items)| items.get(&id).copied())
+                    .unwrap_or(0);
+                let left_today = daily_cap.saturating_sub(sold_today);
+                if left_today == 0 {
+                    continue;
+                }
+                limited = limited.min(left_today);
+            }
+            if limited == 0 {
+                continue;
+            }
+            let (pay, done) = if !self.config.dynamic.enabled {
+                ((mid as i64).saturating_mul(i64::from(limited)), limited)
+            } else {
+                let (v, _, done) =
+                    scratch.fill(&self.config.dynamic, &id, mid, delta, limited, false);
+                (to_get(v), done)
+            };
+            if done == 0 || pay <= 0 {
+                continue;
+            }
+            if self.config.dynamic.enabled {
+                let family = self.family.get(&id).cloned().unwrap_or_default();
+                scratch.trade(&self.config.dynamic, &id, &family, mid, delta, done, false);
+            }
+            total = total.saturating_add(pay);
+            let eff_each = pay as f64 / f64::from(done);
+            let low_price = base.sell > 0 && eff_each < (base.sell as f64) * 0.25;
+            lines.push(PreviewLine {
+                id,
+                sold: done,
+                total: carried,
+                pay,
+                low_price,
+            });
+        }
+        BoxPreview { total, lines }
     }
 
     /// Sells the plain items put in the `/sell` menu, all the market buys of
@@ -2351,6 +2481,112 @@ mod tests {
         // The purchase still pushes the factor up its curve from the floor.
         let want = 0.05 * (10.0 * 0.005f64).exp();
         assert!((m.book.factor("minecraft:diamond") - want).abs() < 1e-6);
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn preview_box_matches_sell_box_across_multi_item_and_shared_family_without_mutating() {
+        use super::super::smp_recipes::Recipe;
+        let mut c = moving();
+        c.items.insert(
+            "minecraft:diamond_block".into(),
+            Price {
+                buy: 1800,
+                sell: 1800,
+            },
+        );
+        let recipes = vec![
+            Recipe {
+                result: "minecraft:diamond_block".into(),
+                count: 1,
+                inputs: vec![(vec!["minecraft:diamond".into()], 9)],
+            },
+            Recipe {
+                result: "minecraft:diamond".into(),
+                count: 9,
+                inputs: vec![(vec!["minecraft:diamond_block".into()], 1)],
+            },
+        ];
+        let dir =
+            std::env::temp_dir().join(format!("smp-market-preview-box-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let mut e = Economy::open(&dir, Default::default()).unwrap();
+        e.seen(ALEX, "Alex");
+        let mut m = Market::new(c, &recipes);
+        let me = Player {
+            uuid: ALEX,
+            name: "Alex".into(),
+            may: super::super::smp_perm::Grants::NONE,
+        };
+
+        let mut counts = Counts::default();
+        counts.0.insert("minecraft:diamond".into(), 64);
+        counts.0.insert("minecraft:diamond_block".into(), 8);
+        counts.0.insert("minecraft:iron_ingot".into(), 128);
+        counts.0.insert("minecraft:bread".into(), 32); // buy-only, not bought
+
+        let book_before = m.book.clone();
+        let preview = m.preview_box(&counts);
+        assert_eq!(
+            m.book, book_before,
+            "preview_box must not mutate market prices or state"
+        );
+        assert_eq!(preview.lines.len(), 3, "bread is buy-only and excluded");
+        assert!(preview.total > 0);
+        // Shared-family check: previewing diamond + diamond_block together must pay strictly less
+        // than summing independent value() calls, because selling diamond moves the family factor.
+        let indep = m.value("minecraft:diamond", 64, false).0
+            + m.value("minecraft:diamond_block", 8, false).0
+            + m.value("minecraft:iron_ingot", 128, false).0;
+        assert!(
+            preview.total < indep,
+            "shared family must depress subsequent family member payout: {} vs {}",
+            preview.total,
+            indep
+        );
+
+        let bal_before = e.balance(ALEX);
+        m.sell_box(&mut e, &me, &mut counts, 0, i64::MAX);
+        assert_eq!(
+            e.balance(ALEX) - bal_before,
+            preview.total,
+            "preview_box total must match sell_box exact coin payout"
+        );
+        assert_eq!(
+            counts.count("minecraft:bread"),
+            32,
+            "unsellable items stay in counts"
+        );
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn preview_box_flags_low_market_price_below_25_percent_of_base() {
+        let mut c = moving();
+        c.dynamic.min_factor = 0.05;
+        let (_e, mut m, _me, dir) = setup_with("preview-low", c);
+        // Crash diamond to the 5% floor (effective sell ~4% of base < 25%).
+        m.moved("minecraft:diamond", 100_000, false);
+        let mut counts = Counts::default();
+        counts.0.insert("minecraft:diamond".into(), 16);
+        counts.0.insert("minecraft:iron_ingot".into(), 16);
+        let preview = m.preview_box(&counts);
+        let diamond = preview
+            .lines
+            .iter()
+            .find(|l| l.id == "minecraft:diamond")
+            .expect("diamond line");
+        let iron = preview
+            .lines
+            .iter()
+            .find(|l| l.id == "minecraft:iron_ingot")
+            .expect("iron line");
+        assert!(
+            diamond.low_price,
+            "crashed diamond must be flagged low_price"
+        );
+        assert!(!iron.low_price, "normal iron must not be flagged low_price");
         fs::remove_dir_all(dir).ok();
     }
 }

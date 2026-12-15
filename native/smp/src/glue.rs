@@ -2154,6 +2154,22 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
     show(game, out);
 }
 
+/// Plain items of `item` in `uuid`'s main inventory; 0 while any non-plain stack of `item` is
+/// carried (matching `MenuBag::count`, since `clear` could take a named or damaged stack).
+fn menu_bag_count(g: &Game<'_>, uuid: u128, item: &str) -> u32 {
+    let stacks: Vec<Option<ItemStack>> = g
+        .native_player_stacks(uuid)
+        .unwrap_or_default()
+        .into_iter()
+        .take(MAIN)
+        .collect();
+    let of = || stacks.iter().flatten().filter(|s| g.item_id(s) == item);
+    if of().any(|s| !plain(s)) {
+        return 0;
+    }
+    of().map(|s| s.count()).sum()
+}
+
 /// A player's items outside their command (a click in a menu): read from
 /// their inventory, moved by the console's `clear` and `give`, each move
 /// measured on the inventory before and after.
@@ -2201,17 +2217,7 @@ impl Bag for MenuBag<'_, '_> {
     /// The plain ones; none while a named or worn one is carried, which
     /// `clear` could take in their place.
     fn count(&mut self, item: &str) -> u32 {
-        let stacks = self.stacks();
-        let of = || {
-            stacks
-                .iter()
-                .flatten()
-                .filter(|s| self.game.item_id(s) == item)
-        };
-        if of().any(|s| !plain(s)) {
-            return 0;
-        }
-        of().map(|s| s.count()).sum()
+        menu_bag_count(self.game, self.uuid, item)
     }
     fn take(&mut self, item: &str, count: u32) -> u32 {
         if !smp_market::valid_id(item) || count == 0 {
@@ -2485,6 +2491,47 @@ fn price_lines(smp: &Smp, id: &str, now: i64) -> Vec<(String, &'static str)> {
     lines
 }
 
+/// Title and lore for the `/market` item page's 1-click `Sell all` button.
+fn sell_all_button(
+    market: &smp_market::Market,
+    economy: Option<&Economy>,
+    id: &str,
+    have: u32,
+) -> (String, Vec<(String, &'static str)>) {
+    let money = |n: i64| economy.map_or_else(|| n.to_string(), |e| e.money(n));
+    if have == 0 {
+        return (
+            format!(
+                "Sell all your {} (none carried)",
+                smp_market::title_name(id)
+            ),
+            Vec::new(),
+        );
+    }
+    let (gets, done) = market.value(id, have, false);
+    if done == 0 || gets <= 0 {
+        return (
+            format!("Sell all ({have} carried — {})", money(0)),
+            vec![("Under a coin at this price; none would sell".into(), "gray")],
+        );
+    }
+    let title = format!("Sell all {done} for {}", money(gets));
+    let mut lore = Vec::new();
+    let avg = gets as f64 / f64::from(done);
+    let avg_str = economy.map_or_else(|| format!("{avg:.2}"), |e| smp_market::each_money(e, avg));
+    if done > 1 {
+        lore.push((format!("avg ~{avg_str}/ea"), "gray"));
+    }
+    if done < have {
+        lore.push((format!("{} kept (adds no whole coin)", have - done), "gray"));
+    }
+    let base_sell = market.base(id).sell;
+    if base_sell > 0 && avg < (base_sell as f64) * 0.25 {
+        lore.push((format!("⚠ Low market price ({avg_str}/ea)"), "yellow"));
+    }
+    (title, lore)
+}
+
 /// The `/market` menu's cells as items.
 fn market_items(g: &Game<'_>, smp: &Smp, uuid: u128, now: i64) -> Vec<Option<ItemStack>> {
     use smp_market_menu::{Cell as C, Chart};
@@ -2538,11 +2585,16 @@ fn market_items(g: &Game<'_>, smp: &Smp, uuid: u128, now: i64) -> Vec<Option<Ite
                     let _ = b.set_count(done.max(1));
                     b
                 }
-                C::SellAll(id) => g.button(
-                    "minecraft:hopper",
-                    &format!("Sell all your {}", name(&id)),
-                    "red",
-                ),
+                C::SellAll(id) => {
+                    let have = menu_bag_count(g, uuid, &id);
+                    let (title, lore) = sell_all_button(&smp.market, economy, &id, have);
+                    let b = g.button("minecraft:hopper", &title, "red");
+                    if lore.is_empty() {
+                        b
+                    } else {
+                        g.with_lore(b, &lore)
+                    }
+                }
                 C::Chart(id, chart) => {
                     let span = if chart == Chart::Day {
                         "24 hours"
@@ -2822,6 +2874,7 @@ fn market_minute(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlay
         let items = market_items(game, smp, uuid, now);
         game.native_set_menu_items(uuid, items);
     }
+    sell::refresh_open(game, smp);
     // Charts carried (any slot): a scan of the players on, once a minute.
     {
         let mut pictures: std::collections::HashMap<i32, Vec<u8>> =
@@ -3849,5 +3902,41 @@ mod auction_provenance_tests {
         assert_eq!(empty_delivery_slot(&slots), None);
         slots[7] = None;
         assert_eq!(empty_delivery_slot(&slots), Some(7));
+    }
+
+    #[test]
+    fn sell_all_button_shows_curve_integrated_count_and_payout() {
+        let dir =
+            std::env::temp_dir().join(format!("smp-glue-sell-all-btn-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let economy = Economy::open(&dir, Default::default()).unwrap();
+        let mut cfg = smp_market::Config::default();
+        cfg.dynamic.enabled = true;
+        cfg.dynamic.min_factor = 0.05;
+        let market = smp_market::Market::new(cfg, &[]);
+
+        // Nothing carried.
+        let (title, lore) = sell_all_button(&market, Some(&economy), "minecraft:diamond", 0);
+        assert_eq!(title, "Sell all your Diamond (none carried)");
+        assert!(lore.is_empty());
+
+        // Carrying 64 diamonds: exact curve-integrated payout and average unit price.
+        let (gets, done) = market.value("minecraft:diamond", 64, false);
+        assert_eq!(done, 64);
+        let (title, lore) = sell_all_button(&market, Some(&economy), "minecraft:diamond", 64);
+        assert_eq!(title, format!("Sell all 64 for {}", economy.money(gets)));
+        let avg = smp_market::each_money(&economy, gets as f64 / 64.0);
+        assert!(
+            lore.iter().any(|(l, _)| l == &format!("avg ~{avg}/ea")),
+            "expected avg lore, got {lore:?}"
+        );
+
+        // Carrying 1 melon slice at base 1 (0.8 coins -> 0 whole coins).
+        let (title, lore) = sell_all_button(&market, Some(&economy), "minecraft:melon_slice", 1);
+        assert_eq!(title, "Sell all (1 carried — 0 coins)");
+        assert!(!lore.is_empty());
+
+        std::fs::remove_dir_all(dir).ok();
     }
 }
