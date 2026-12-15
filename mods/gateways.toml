@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "96af7b562bb1e97454da05b2e9c83ed230f8055eaf6549ef7575a7927793be51"
+changelog = """Gateways 0.2.4 second definition basic/blaze @7ec3f5b released0.2.110 no override: gate jar basic/blaze only basic def all plain gateways:standard (slime Size NBT+finalize_spawn:false, enderman w5 named NBT mob excluded) basic/blaze.json small no rules/failures defaults waves1-5 blazes3/4/5/6/7 setup100/150/200/280/340 max800/800/800/1000/1200 modifiers w2 max_healthx1.15 armor+2 attackx1.15 apothic-projx1.15 kb+0.05 speedx1.05 w3 x1.20/+3/x1.20/x1.20/+0.15/x1.10 w4 x1.25/+5/x1.30/x1.30/+0.15/x1.15 w5 x1.35/+5/x1.50/x1.50/+0.20/x1.15 rewards entity_loot10/15/20/25 w5 experience500 completion rolls75 recipe ###/#A#/### #=c:rods/blaze A=c:ender_pearls B=minecraft:nether_bricks upstream Reward168-205 temp-entity hurt-kill rolls 313-326 experience pin LivingRef::add_attribute_modifier ModifierLifetime::Permanent PRESENT roll_loot PRESENT rolls killed_by_player empty measured upstream temp-hurt via EntityRef::hurt award_experience PRESENT blocked apothic_attributes:projectile_damage unregistered refused no-op all minecraft: modifiers apply. TDD red EXIT:101 green39 (35+4 definition rules) clippy/fmt clean buildx2 identical46596B 96af7b56 19 entries incl blaze recipe+2 c: tags check0 fits explicit-pin made-for verify1/1 all forwarded registry only0.2.1 main 0.2.4 unused. Launcher released0.2.110 primary every leg native-7ec3f5b-a9df859fb739 forwarded build EXIT:7 logged offscreen screens (headless screens dont open measured six probes) no override. In-game craft slot200 {custom_data gateway gateways:basic/blaze count1 gate_pearl} ingredients rods5->0 pearl1->0 bricks3->0 pearls0->1 command-open ok wave1 blazes3 exact rods0->7 (10 rolls) wave2 blazes4 exact first blaze health23.0 (x1.15) rods7->12 (15 rolls) emerald+persistence 180t0zombies220t5 hay0->16 still16 spiders5 list both gateways relaunch hay12->28 +16 no click fresh0/0 SELFTEST FAIL naming observed count3 EXIT:1 control FAIL Unknown item EXIT:1 defects fixed headless screens roll_loot empty fresh-temp hurt refusal per-tick re-hurt 26.3 attribute rename generic. dropped all logged evidence. Gates check-slice0 e2e6/6 strict0 skills PASS waves3-5/completion unit-pinned not yet driven stated coverage report var/migration/slice-gateways-seconddefinition.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
