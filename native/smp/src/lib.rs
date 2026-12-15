@@ -134,6 +134,10 @@ impl Hooks for Mod {
         _host: &mut dyn ServerHost,
         event: &mut mod_api::ServerChatEvent<'_>,
     ) -> Flow {
+        // A player whose chat goes to their team: the line is theirs alone, no ping and no public line.
+        if glue::team_chat_heard(event.player, event.raw_text) {
+            return Flow::Cancel;
+        }
         smp_chat::heard(event.player, event.raw_text);
         Flow::Continue
     }
@@ -253,7 +257,13 @@ impl Hooks for Mod {
         event: &mut mod_api::AttackEntityEvent<'_>,
     ) -> Flow {
         let mut canceled = event.cancelled;
-        glue::attack(&mut Game::new(host), event.kind, event.pos, &mut canceled);
+        glue::attack(
+            &mut Game::new(host),
+            event.kind,
+            event.entity,
+            event.pos,
+            &mut canceled,
+        );
         cancel(canceled && !event.cancelled)
     }
 
@@ -607,5 +617,7 @@ pub mod smp_shop;
 pub mod smp_store;
 #[path = "rules/smp_switch.rs"]
 pub mod smp_switch;
+#[path = "rules/smp_teams.rs"]
+pub mod smp_teams;
 #[path = "rules/smp_trade.rs"]
 pub mod smp_trade;

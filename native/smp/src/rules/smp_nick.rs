@@ -175,6 +175,35 @@ pub fn valid(nick: &str) -> bool {
     (3..=16).contains(&nick.len()) && nick.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
 }
 
+/// Why `name` fails the word rules alone, or None: its form (3 to 16 letters, digits or `_`), the words kept
+/// for the server (`reserved`) and the owner's `blocked_words`, each read through the look-alike folding.
+/// Nicknames and team names (`smp_teams`) both pass it; `what` names the thing in the messages.
+pub fn word_refused(config: &Config, what: &str, name: &str) -> Option<String> {
+    if !valid(name) {
+        return Some(format!("A {what} is 3 to 16 letters, digits or _."));
+    }
+    let s = skeleton(name);
+    if s.len() < 3 {
+        return Some(format!("A {what} needs at least 3 letters."));
+    }
+    let parts: Vec<String> = name.split('_').map(skeleton).collect();
+    for word in &config.reserved {
+        let w = skeleton(word);
+        if looks_like(&s, &w) || parts.contains(&w) {
+            return Some(format!(
+                "{name} reads as \"{word}\": that word is kept for the server."
+            ));
+        }
+    }
+    for word in &config.blocked_words {
+        let w = skeleton(word);
+        if !w.is_empty() && (looks_like(&s, &w) || parts.contains(&w)) {
+            return Some(format!("{name} isn't allowed here."));
+        }
+    }
+    None
+}
+
 impl Nicks {
     /// The nicknames kept in `dir` (`world/horizon-smp/`); an error when
     /// `nicks.json` can't be read (nicknames are off then).
@@ -223,28 +252,10 @@ impl Nicks {
     /// None: its form, then the server's words, then every name the server
     /// knows and the other nicknames. One's own name never counts.
     pub fn refused(&self, uuid: u128, real: &str, nick: &str, names: &dyn Names) -> Option<String> {
-        if !valid(nick) {
-            return Some("A nickname is 3 to 16 letters, digits or _.".into());
+        if let Some(why) = word_refused(&self.config, "nickname", nick) {
+            return Some(why);
         }
         let s = skeleton(nick);
-        if s.len() < 3 {
-            return Some("A nickname needs at least 3 letters.".into());
-        }
-        let parts: Vec<String> = nick.split('_').map(skeleton).collect();
-        for word in &self.config.reserved {
-            let w = skeleton(word);
-            if looks_like(&s, &w) || parts.contains(&w) {
-                return Some(format!(
-                    "{nick} reads as \"{word}\": that word is kept for the server."
-                ));
-            }
-        }
-        for word in &self.config.blocked_words {
-            let w = skeleton(word);
-            if !w.is_empty() && (looks_like(&s, &w) || parts.contains(&w)) {
-                return Some(format!("{nick} isn't allowed here."));
-            }
-        }
         // One's own name as a nickname hides nothing.
         if nick.eq_ignore_ascii_case(real) {
             return None;

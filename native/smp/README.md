@@ -54,6 +54,16 @@ header and footer).
 | `/claims map` | the claimed chunks around you in the chat, 11 by 11 chunks with north up: `O` where you stand, `#` yours, `+` an owner who trusts you, `X` someone else's, `-` free |
 | `/pingsound`, `/pingsound on`, `/pingsound off` | whether you hear a ding when someone names you in chat or `/msg`s you; turns it on or off |
 | `/trust <player>`, `/untrust <player>` | lets a player (or no longer) build and use things on all your land |
+| `/claim trust-team true\|false` | whether everyone in your team may build and use things on all your land (off by default) |
+| `/team create <name>`, `/team rename <name>` | founds a team and makes you its owner (free; you are in no other); renames yours (owner) |
+| `/team invite <player>`, `/team accept [team]`, `/team deny [team]` | the owner asks a player on (60 s, a clickable chat line like `/tpa`); the invitee answers |
+| `/team leave`, `/team kick <player>`, `/team transfer <player>`, `/team disband` | leave (the owner can't until they transfer or disband); the owner removes a member (offline ones too), hands the team over, or removes it with its homes and claim trust (asks to confirm within 15 s) |
+| `/team info [team]`, `/team list` | members (online or offline), owner, homes and pvp setting of a team; every team |
+| `/team pvp on\|off` | owner: whether teammates' melee hits hurt each other (off by default); applies at once, the team is told |
+| `/team chat <message>`, `/tc`, `/tc <message>` | one message to your team; `/tc` switches your chat between your team and everyone |
+| `/team home [name]`, `/team homes`, `/team sethome <name>`, `/team delhome <name>` | the team's homes: go (warmup, cooldown and `/back` as `/home`), list (click one, "used of cap"), set one where you stand (any member), delete one (the owner any; a member those they set) |
+| `/teamspy` | `smp.teams.spy`: turns on or off reading every team's chat, shown `[TeamSpy] <team> name: message` (remembered) |
+| `/smpadmin team <name> [transfer <player>\|disband]` | `smp.admin.teams`: shows a team, hands it to a member or disbands it, for when its owner is gone for good |
 | `/nick <name>`, `/nick off`, `/nick` | holders of `smp.nick.bypass` (with `ops_only`, the default): another name for you in chat and the Tab list, shown as `~name` (hovering it gives your real one); `/nick off` (anyone with a nickname) takes it off; `/nick` alone says how |
 | `/nick <player> <name\|off>` | `smp.nick.others`: sets or takes off a player's nickname |
 | `/realname <nick>` | who goes by that nickname |
@@ -265,6 +275,37 @@ Horizon hook: wind charges bursting outside a claim (they open doors inside), ar
 a wither's or an enderman's own block changes. The server's `spawn-protection` (vanilla's) guards
 the spawn.
 
+**Teams.** `/team create <name>` founds a team for free. A player is in at most one; a team has one owner, any number
+of members, a `pvp` flag and homes. A name is 3 to 16 letters, digits or `_`, unique among teams (any case), and passes
+the nickname filter's word rules (`nicks.reserved`, `nicks.blocked_words`, look-alikes read as their letters). It
+shows in team commands and team chat only, never in public chat or the Tab list. The owner invites a player who is on
+(`/team invite`): a chat line with **[Accept]** and **[Deny]**, valid for `invite_seconds`. Leaving or being kicked ends
+the player's team claim trust and use of the team's homes at once; the homes they set stay with the team. The owner
+can't leave: `/team transfer <player>` first, or `/team disband`, which asks to be run again within 15 seconds.
+Team homes: the team holds `homes_per_member` times its members (2 by default); a home remembers who set it, and only
+that member or the owner moves or deletes it. When a member leaves and the team holds more homes than its cap, they
+stay, `/team sethome` is refused for a new name until it is back under, and `/team homes` shows "5 of 4". `/team home`
+needs `places` on, like `/home`.
+
+*Claim trust.* `/claim trust-team true` (the claim owner's choice, off by default) makes all of the owner's land open
+to every member of their team, as if they were each `/trust`ed: a second lookup beside `/trust`, rebuilt whenever
+someone joins, leaves, is kicked, flips the switch or a team disbands. `/claims map` shows `+` for teammates.
+*Friendly fire.* While a team's pvp is off a player's melee hit on a teammate is cancelled; arrows, potions and the
+like still hurt. `/team pvp on|off` applies on the next hit. *Team chat.* Goes to the members and to staff with
+`/teamspy` on (`[TeamSpy] <team> name: message`), is written to the server log, and passes the server's word list
+(`[chat_filter]`) like any chat: a line it holds back is not delivered, and its sender is told. `/smp off teams` and
+`/smp on teams` suspend and restore it all (commands, team trust and the friendly-fire block). `config.json`'s `teams`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | teams on or off |
+| `invite_seconds` | `60` | how long an invitation lasts |
+| `max_members` | `0` | most members a team has (0: no cap) |
+| `homes_per_member` | `2` | the team's home cap is this times its members |
+
+Not part of teams: tags in chat or the Tab list, coloured name tags (vanilla scoreboard teams), a team bank,
+team-owned land, and blocking friendly fire from arrows and potions.
+
 **Chat pings.** A chat line that names an online player (a whole word, any case: `alex`, `@Alex`) plays the
 experience orb pickup sound to that player alone, and so does a `/msg`, `/tell` or `/w` to them; never the sender, at
 most once each 3 s per player. `/pingsound off` turns it off for oneself (`pings.json`), `/pingsound on` back.
@@ -343,7 +384,7 @@ when and why). Parts: `economy` (balances, `/pay`, `/eco`, the daily
 reward), `market` (`/worth`, `/sell`, `/buy`, `/shop`, `/market`), `auction`, `trades`, `gambling` (coinflips, the
 lottery, the casino), `places` (spawn, homes, warps, `/tpa`, `/back`), `claims` (land protection and
 `/claim`: only by name, `/smp off claims`), `board` (the sidebar and the Tab list's header and footer), `presence`
-(welcomes, AFK, the commands' rate limit), `nicks`. A part that is off answers its commands with "... is
+(welcomes, AFK, the commands' rate limit), `nicks`, `teams`. A part that is off answers its commands with "... is
 turned off for now by the server's staff", and its menus close at the next click. Turning one off ends open trades
 with nothing moved, closes the shop, market and auction menus, calls off teleports waiting, takes the
 sidebars and nicknames away. Its timed work waits (the lottery's draw, auctions ending, the daily reward); nothing held is lost: coinflips not taken still go back and a casino
@@ -368,6 +409,7 @@ folder is untouched until the mod first runs on it; it changes no block and no p
 | `switches.json` | the parts operators turned off (`/smp off`): by whom, when and why |
 | `casino.json` | the day's ledger: each player's bets, wins and rounds today (the daily loss cap), the day's biggest wins, each game's totals, the pot's last sweep |
 | `pings.json` | the players who turned chat pings off (`/pingsound off`) |
+| `teams.json` | each team (owner, members, pvp, homes with who set them), the claim owners who trust their team, and the staff who spy on team chat |
 | `claims.json` | each claimed chunk (`<dimension> <chunk x> <chunk z>`) with its owner, and whom each owner trusts |
 | `audit.log` | one JSON line per change, written before the change: `time` (ms), `kind` (`open`, `pay`, `grant`, `ah_listing_fee`...), `amount`, `from`/`to` with their balance before, `by` for an operator, `to_pool`/`from_pool` with `pool_before` and `reason` for a pool's movement, `flow` (`minted` or `burned`) for money the server made or destroyed (a market sale or purchase, the daily reward, `/eco give` and `take`); a trade's line (`trade`: both players, their items and money) comes before its swap, `trade_failed` after one that didn't go through |
 
@@ -394,6 +436,8 @@ the `permissions` mod or another handler, a role grants a node (Admin holds `smp
 | `smp.warp.manage` | `/setwarp`, `/delwarp` |
 | `smp.claims.override` | acting inside others' claims, and `/unclaim` on them; only while in creative |
 | `smp.spam.bypass` | no limit on how fast the SMP's commands run |
+| `smp.teams.spy` | `/teamspy` |
+| `smp.admin.teams` | `/smpadmin team` |
 
 ## What moved to staff-tools
 
@@ -460,3 +504,10 @@ server is the owners' decision.
 
 - `/vanish`, `/invsee`, `/endersee`, `/report`, `/reports` and `/smpadmin lastpos` moved to staff-tools; staff checks
   are `smp.*` permission nodes (see Permissions); nickname messages name the node they need.
+
+### 0.39.0
+
+- Teams: `/team` (create, rename, invite, accept, deny, leave, kick, transfer, disband, info, list, pvp, chat, home,
+  homes, sethome, delhome), `/tc`, `/teamspy`, `/smpadmin team`, and `/claim trust-team true|false` (see Teams above).
+  New permission nodes `smp.teams.spy` and `smp.admin.teams`, new switch part `teams`, new file `teams.json`, new
+  `config.json` section `teams`. No mod API change.

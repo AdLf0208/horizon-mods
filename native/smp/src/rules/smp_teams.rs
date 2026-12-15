@@ -1,0 +1,1317 @@
+// Teams: `/team create <name>` founds one (free), whose owner invites players (`/team invite`, 60 s to
+// `/team accept`), and a player is in at most one. A team has one owner, any number of members (`max_members`, 0:
+// no cap), a `pvp` flag (off by default: a player's melee hit on a teammate is cancelled) and named homes, each
+// remembering who set it; the team may hold `homes_per_member` times its members' number. Names are 3 to 16
+// letters, digits or `_`, unique among teams, and pass the nickname filter's word rules (`smp_nick::word_refused`).
+// They show in team commands and team chat only: never in public chat or the Tab list.
+//
+// Teams reach the rest of the SMP through three small answers, all single lookups: `trust_pairs` (the claims'
+// second trust set: the owners who switched `/claim trust-team true`, each with their team's members),
+// `friendly_fire_blocked` (the attack hook) and `chat` (team chat goes to the members and to the staff who
+// turned `/teamspy` on). A `/team home` is a teleport the glue starts through the places, with their warmup,
+// cooldown and `/back`.
+//
+// Kept in `teams.json`. No game types. Added to the game as `game::smp_teams`; also a module of this crate, for
+// its tests.
+
+use super::smp_economy::{Out, Player};
+use super::smp_perm::May;
+use super::smp_places::{self, Body, Place};
+use super::smp_store;
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::path::{Path, PathBuf};
+
+/// The teams' commands.
+pub const COMMANDS: [&str; 3] = ["team", "tc", "teamspy"];
+
+/// How long (ms) a `/team disband` waits for its confirmation.
+const DISBAND_CONFIRM_MS: i64 = 15_000;
+
+/// Teams listed by `/team list` before it says how many more there are.
+const LIST_LINES: usize = 50;
+
+/// `config.json`'s `teams`.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Config {
+    /// Teams on or off.
+    pub enabled: bool,
+    /// How long an invitation waits for its answer.
+    pub invite_seconds: i64,
+    /// The most members a team has (0: no cap).
+    pub max_members: usize,
+    /// A team may hold this many homes for each of its members.
+    pub homes_per_member: usize,
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            invite_seconds: 60,
+            max_members: 0,
+            homes_per_member: 2,
+        }
+    }
+}
+
+/// A team's home: where, and who set it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct Home {
+    place: Place,
+    by: String,
+}
+
+/// A team. The owner is also among the members.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+struct Team {
+    name: String,
+    owner: String,
+    members: BTreeSet<String>,
+    pvp: bool,
+    homes: BTreeMap<String, Home>,
+}
+
+/// `teams.json`.
+#[derive(Default, Serialize, Deserialize)]
+#[serde(default)]
+struct Data {
+    /// Teams by their name in lowercase.
+    teams: BTreeMap<String, Team>,
+    /// The claim owners who trust their team (`/claim trust-team true`), by UUID.
+    trust_team: BTreeSet<String>,
+    /// The staff who read every team's chat (`/teamspy`), by UUID.
+    spies: BTreeSet<String>,
+}
+
+/// An invitation: `from` asks `to` into the team `team` (its key).
+struct Invite {
+    team: String,
+    from: u128,
+    to: u128,
+    at: i64,
+}
+
+/// What the glue does for a command, past the lines it answers.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Act {
+    /// A teleport to a team home, through the places.
+    Go { place: Place, what: String },
+    /// An invitation for `to`, with the buttons to answer it.
+    Invite {
+        to: u128,
+        from: String,
+        team: String,
+        seconds: i64,
+    },
+    /// One message to the sender's team.
+    Chat(String),
+}
+
+/// A team chat message: who sends it to whom.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Said {
+    pub team: String,
+    pub from: u128,
+    pub text: String,
+    /// The team's members (the sender among them).
+    pub members: Vec<u128>,
+    /// The staff who turned `/teamspy` on: the glue keeps those who still hold the node and aren't members.
+    pub spies: Vec<u128>,
+}
+
+/// What a command asks of the server.
+pub struct Ctx<'a> {
+    /// The players on, `me` among them.
+    pub bodies: &'a [Body],
+    /// A player known by name (on or not).
+    pub find: &'a dyn Fn(&str) -> Option<(u128, String)>,
+    /// A player's name from their UUID.
+    pub name_of: &'a dyn Fn(u128) -> String,
+    /// Why a team name fails the word rules, or None.
+    pub refused: &'a dyn Fn(&str) -> Option<String>,
+    /// Milliseconds since the epoch.
+    pub now: i64,
+}
+
+pub struct Teams {
+    pub config: Config,
+    path: PathBuf,
+    data: Data,
+    changed: bool,
+    /// Each member's team (its key).
+    of: HashMap<u128, String>,
+    invites: Vec<Invite>,
+    /// The owners who asked to disband, and when (ms).
+    disbanding: HashMap<u128, i64>,
+    /// The players whose chat goes to their team.
+    chatting: HashSet<u128>,
+    /// The team trust may have changed: the claims take it again.
+    trust_changed: bool,
+}
+
+fn key(name: &str) -> String {
+    name.to_ascii_lowercase()
+}
+
+fn id(uuid: u128) -> String {
+    smp_store::uuid_string(uuid)
+}
+
+fn tell(uuid: u128, line: impl Into<String>) -> Out {
+    Out::Tell(uuid, line.into())
+}
+
+/// Whether a line is one of the teams' own: `/team`, `/tc`, `/teamspy`, `/smpadmin team` and
+/// `/claim trust-team`.
+pub fn handles(line: &str) -> bool {
+    let mut words = line.split_whitespace();
+    match (words.next(), words.next()) {
+        (Some(first), _) if COMMANDS.contains(&first) => true,
+        (Some("smpadmin"), Some("team")) | (Some("claim"), Some("trust-team")) => true,
+        _ => false,
+    }
+}
+
+/// The message a team chat line shows its members.
+pub fn chat_line(name: &str, text: &str) -> String {
+    format!("[Team] {name}: {text}")
+}
+
+/// The message a team chat line shows the staff who spy.
+pub fn spy_line(team: &str, name: &str, text: &str) -> String {
+    format!("[TeamSpy] {team} {name}: {text}")
+}
+
+impl Teams {
+    /// `teams.json` in `dir`; an error when it exists but can't be read (never replaced by an empty one).
+    pub fn open(dir: &Path, config: Config) -> Result<Self, String> {
+        let path = dir.join("teams.json");
+        let data: Data = smp_store::read_json(&path)?;
+        let mut of = HashMap::new();
+        for (k, team) in &data.teams {
+            for m in &team.members {
+                match smp_store::parse_uuid(m) {
+                    Some(u) if of.insert(u, k.clone()).is_none() => {}
+                    _ => return Err(format!("{}: a bad member `{m}` of `{k}`", path.display())),
+                }
+            }
+        }
+        Ok(Self {
+            config,
+            path,
+            data,
+            changed: false,
+            of,
+            invites: Vec::new(),
+            disbanding: HashMap::new(),
+            chatting: HashSet::new(),
+            trust_changed: true,
+        })
+    }
+
+    /// Writes `teams.json` when something changed.
+    pub fn save(&mut self) -> Result<(), String> {
+        if self.changed {
+            smp_store::save_json(&self.path, &self.data)?;
+            self.changed = false;
+        }
+        Ok(())
+    }
+
+    fn touch(&mut self) {
+        self.changed = true;
+        self.trust_changed = true;
+    }
+
+    /// Whether the team trust may have changed since the last call.
+    pub fn take_trust_changed(&mut self) -> bool {
+        std::mem::take(&mut self.trust_changed)
+    }
+
+    /// The (owner, trusted) pairs the claims add to `/trust`: each owner who switched
+    /// `/claim trust-team true`, with every other member of their team.
+    pub fn trust_pairs(&self) -> HashSet<(u128, u128)> {
+        let mut pairs = HashSet::new();
+        for owner in self
+            .data
+            .trust_team
+            .iter()
+            .filter_map(|o| smp_store::parse_uuid(o))
+        {
+            let Some(team) = self.of.get(&owner).and_then(|k| self.data.teams.get(k)) else {
+                continue;
+            };
+            pairs.extend(
+                team.members
+                    .iter()
+                    .filter_map(|m| smp_store::parse_uuid(m))
+                    .filter(|&m| m != owner)
+                    .map(|m| (owner, m)),
+            );
+        }
+        pairs
+    }
+
+    /// Whether `a` hitting `b` is cancelled: teammates, their team's pvp off.
+    pub fn friendly_fire_blocked(&self, a: u128, b: u128) -> bool {
+        a != b
+            && match (self.of.get(&a), self.of.get(&b)) {
+                (Some(x), Some(y)) if x == y => self.data.teams.get(x).is_some_and(|t| !t.pvp),
+                _ => false,
+            }
+    }
+
+    /// The team of a player: its name.
+    pub fn team_of(&self, uuid: u128) -> Option<&str> {
+        let team = self.data.teams.get(self.of.get(&uuid)?)?;
+        Some(team.name.as_str())
+    }
+
+    /// Whether the player's chat goes to their team.
+    pub fn chatting(&self, uuid: u128) -> bool {
+        self.chatting.contains(&uuid) && self.of.contains_key(&uuid)
+    }
+
+    /// A player left the game: their chat mode ends and the invitations to and from them lapse.
+    pub fn forget(&mut self, uuid: u128) {
+        self.chatting.remove(&uuid);
+        self.disbanding.remove(&uuid);
+        self.invites.retain(|i| i.to != uuid && i.from != uuid);
+    }
+
+    /// Whether a player holds the spy switch.
+    pub fn spying(&self, uuid: u128) -> bool {
+        self.data.spies.contains(&id(uuid))
+    }
+
+    /// One message from `from` to their team, or None when they are in none.
+    pub fn chat(&self, from: u128, text: &str) -> Option<Said> {
+        let team = self.data.teams.get(self.of.get(&from)?)?;
+        let uuids = |set: &BTreeSet<String>| -> Vec<u128> {
+            set.iter()
+                .filter_map(|m| smp_store::parse_uuid(m))
+                .collect()
+        };
+        Some(Said {
+            team: team.name.clone(),
+            from,
+            text: text.to_owned(),
+            members: uuids(&team.members),
+            spies: uuids(&self.data.spies),
+        })
+    }
+
+    /// The homes a team may hold now.
+    fn home_cap(&self, team: &Team) -> usize {
+        self.config
+            .homes_per_member
+            .saturating_mul(team.members.len())
+    }
+
+    /// Each tick: invitations nobody answered expire.
+    pub fn tick(&mut self, now: i64) -> Vec<Out> {
+        let wait = self.config.invite_seconds * 1000;
+        let mut out = Vec::new();
+        let teams = &self.data.teams;
+        self.invites.retain(|i| {
+            let keep = now - i.at < wait;
+            if !keep && let Some(t) = teams.get(&i.team) {
+                out.push(tell(
+                    i.from,
+                    format!("Your invitation to join {} expired.", t.name),
+                ));
+            }
+            keep
+        });
+        self.disbanding
+            .retain(|_, at| now - *at < DISBAND_CONFIRM_MS);
+        out
+    }
+
+    /// Lines to every member of a team but `except`.
+    fn tell_team(&self, k: &str, except: u128, line: &str) -> Vec<Out> {
+        self.data
+            .teams
+            .get(k)
+            .into_iter()
+            .flat_map(|t| &t.members)
+            .filter_map(|m| smp_store::parse_uuid(m))
+            .filter(|&m| m != except)
+            .map(|m| tell(m, line))
+            .collect()
+    }
+
+    /// A team's name as `ctx` names its members, for the lines of `/team info`.
+    fn info(&self, team: &Team, ctx: &Ctx) -> Vec<Out> {
+        let online = |u: u128| ctx.bodies.iter().any(|b| b.uuid == u);
+        let members: Vec<String> = team
+            .members
+            .iter()
+            .filter_map(|m| smp_store::parse_uuid(m))
+            .map(|u| {
+                let name = (ctx.name_of)(u);
+                if online(u) {
+                    format!("{name} (online)")
+                } else {
+                    name
+                }
+            })
+            .collect();
+        let owner =
+            smp_store::parse_uuid(&team.owner).map_or_else(String::new, |u| (ctx.name_of)(u));
+        let homes: Vec<&str> = team.homes.keys().map(String::as_str).collect();
+        vec![
+            Out::Reply(format!(
+                "Team {} (PvP between members: {})",
+                team.name,
+                if team.pvp { "on" } else { "off" }
+            )),
+            Out::Reply(format!("Owner: {owner}")),
+            Out::Reply(format!(
+                "Members ({}): {}",
+                members.len(),
+                members.join(", ")
+            )),
+            Out::Reply(if homes.is_empty() {
+                format!("Homes (0 of {}): none", self.home_cap(team))
+            } else {
+                format!(
+                    "Homes ({} of {}): {}",
+                    homes.len(),
+                    self.home_cap(team),
+                    homes.join(", ")
+                )
+            }),
+        ]
+    }
+
+    /// Takes a team away: its members' places in it, its invitations and chat modes.
+    fn remove_team(&mut self, k: &str) -> Option<Team> {
+        let team = self.data.teams.remove(k)?;
+        for m in team.members.iter().filter_map(|m| smp_store::parse_uuid(m)) {
+            self.of.remove(&m);
+            self.chatting.remove(&m);
+        }
+        self.invites.retain(|i| i.team != k);
+        self.touch();
+        Some(team)
+    }
+
+    /// Takes a member out of a team (`leave`, `kick`): their chat mode ends. Their homes stay.
+    fn remove_member(&mut self, k: &str, uuid: u128) {
+        if let Some(t) = self.data.teams.get_mut(k) {
+            t.members.remove(&id(uuid));
+        }
+        self.of.remove(&uuid);
+        self.chatting.remove(&uuid);
+        self.touch();
+    }
+
+    /// Why `name` can't be the name of a team (`except`: the team that holds it now), or None.
+    fn name_refused(&self, name: &str, except: Option<&str>, ctx: &Ctx) -> Option<String> {
+        if let Some(why) = (ctx.refused)(name) {
+            return Some(why);
+        }
+        let k = key(name);
+        (self.data.teams.contains_key(&k) && except != Some(k.as_str()))
+            .then(|| format!("A team called {name} exists already."))
+    }
+
+    /// The teams' commands; None for another command. `/smpadmin team` and `/claim trust-team` are here too.
+    pub fn command(&mut self, me: &Player, ctx: &Ctx, line: &str) -> Option<(Vec<Out>, Vec<Act>)> {
+        if !handles(line) {
+            return None;
+        }
+        let words: Vec<&str> = line.split_whitespace().collect();
+        let mut acts = Vec::new();
+        let out = match (words[0], &words[1..]) {
+            ("smpadmin", rest) => self.admin(me, ctx, &rest[1..]),
+            _ if !self.config.enabled => vec![Out::Error("Teams are off on this server.".into())],
+            ("claim", [_, rest @ ..]) => self.claim_trust(me, rest),
+            ("teamspy", []) => self.spy(me),
+            ("tc", []) => self.toggle_chat(me),
+            ("tc", text) => self.send(me, &text.join(" "), &mut acts),
+            ("team", rest) => self.team(me, ctx, rest, &mut acts),
+            _ => vec![Out::Error("Usage: /teamspy".into())],
+        };
+        Some((out, acts))
+    }
+
+    fn send(&self, me: &Player, text: &str, acts: &mut Vec<Act>) -> Vec<Out> {
+        if !self.of.contains_key(&me.uuid) {
+            return vec![Out::Error(
+                "You are in no team: /team create <name>.".into(),
+            )];
+        }
+        if text.trim().is_empty() {
+            return vec![Out::Error("Usage: /team chat <message>".into())];
+        }
+        acts.push(Act::Chat(text.trim().to_owned()));
+        Vec::new()
+    }
+
+    fn toggle_chat(&mut self, me: &Player) -> Vec<Out> {
+        let Some(name) = self.team_of(me.uuid).map(str::to_owned) else {
+            return vec![Out::Error(
+                "You are in no team: /team create <name>.".into(),
+            )];
+        };
+        if self.chatting.remove(&me.uuid) {
+            vec![Out::Reply("Your chat is public again.".into())]
+        } else {
+            self.chatting.insert(me.uuid);
+            vec![Out::Reply(format!(
+                "Your chat goes to {name} only. /tc again switches it back."
+            ))]
+        }
+    }
+
+    fn spy(&mut self, me: &Player) -> Vec<Out> {
+        if !me.may.has(May::TeamSpy) {
+            return vec![Out::Error("Only staff may read other teams' chat.".into())];
+        }
+        self.changed = true;
+        if self.data.spies.remove(&id(me.uuid)) {
+            vec![Out::Reply("You no longer read every team's chat.".into())]
+        } else {
+            self.data.spies.insert(id(me.uuid));
+            vec![Out::Reply(
+                "You read every team's chat now ([TeamSpy] <team> name: message). /teamspy turns it off.".into(),
+            )]
+        }
+    }
+
+    /// `/claim trust-team true|false`: whether a claim owner's land trusts their team.
+    fn claim_trust(&mut self, me: &Player, rest: &[&str]) -> Vec<Out> {
+        let on = match rest {
+            ["true"] => true,
+            ["false"] => false,
+            _ => return vec![Out::Error("Usage: /claim trust-team true|false".into())],
+        };
+        let was = self.data.trust_team.contains(&id(me.uuid));
+        if on != was {
+            if on {
+                self.data.trust_team.insert(id(me.uuid));
+            } else {
+                self.data.trust_team.remove(&id(me.uuid));
+            }
+            self.touch();
+        }
+        vec![Out::Reply(match (on, self.team_of(me.uuid)) {
+            (true, Some(t)) => format!("Everyone in {t} may build on all your land now."),
+            (true, None) => {
+                "Set: once you are in a team, its members may build on all your land.".into()
+            }
+            (false, _) => "Your team no longer builds on your land by being in it.".into(),
+        })]
+    }
+
+    /// `/smpadmin team <name> [transfer <player>|disband]`.
+    fn admin(&mut self, me: &Player, ctx: &Ctx, rest: &[&str]) -> Vec<Out> {
+        if !me.may.has(May::AdminTeams) {
+            return vec![Out::Error("Only operators may use /smpadmin team.".into())];
+        }
+        let usage = || {
+            vec![Out::Error(
+                "Usage: /smpadmin team <name> [transfer <player>|disband]".into(),
+            )]
+        };
+        let Some(&name) = rest.first() else {
+            return usage();
+        };
+        let k = key(name);
+        let Some(team) = self.data.teams.get(&k).cloned() else {
+            return vec![Out::Error(format!("No team called {name}."))];
+        };
+        match &rest[1..] {
+            [] => self.info(&team, ctx),
+            ["disband"] => {
+                self.remove_team(&k);
+                let mut out = vec![Out::Reply(format!("Team {} is disbanded.", team.name))];
+                out.extend(
+                    team.members
+                        .iter()
+                        .filter_map(|m| smp_store::parse_uuid(m))
+                        .map(|m| {
+                            tell(
+                                m,
+                                format!("Team {} was disbanded by the server's staff.", team.name),
+                            )
+                        }),
+                );
+                out
+            }
+            ["transfer", who] => {
+                let Some(new) = self.member_named(&team, ctx, who) else {
+                    return vec![Out::Error(format!("{who} is not in {}.", team.name))];
+                };
+                let new_name = (ctx.name_of)(new);
+                if let Some(t) = self.data.teams.get_mut(&k) {
+                    t.owner = id(new);
+                }
+                self.touch();
+                let mut out = vec![Out::Reply(format!("{new_name} owns {} now.", team.name))];
+                out.extend(self.tell_team(
+                    &k,
+                    me.uuid,
+                    &format!(
+                        "The server's staff made {new_name} the owner of {}.",
+                        team.name
+                    ),
+                ));
+                out
+            }
+            _ => usage(),
+        }
+    }
+
+    /// The member of `team` named `name` (any case), by the names `ctx` gives.
+    fn member_named(&self, team: &Team, ctx: &Ctx, name: &str) -> Option<u128> {
+        team.members
+            .iter()
+            .filter_map(|m| smp_store::parse_uuid(m))
+            .find(|&u| (ctx.name_of)(u).eq_ignore_ascii_case(name))
+    }
+
+    fn team(&mut self, me: &Player, ctx: &Ctx, rest: &[&str], acts: &mut Vec<Act>) -> Vec<Out> {
+        let mine = self.of.get(&me.uuid).cloned();
+        let none = || {
+            vec![Out::Error(
+                "You are in no team: /team create <name>.".into(),
+            )]
+        };
+        let owner_only = || vec![Out::Error("Only the team's owner may do that.".into())];
+        let (sub, args) = match rest.split_first() {
+            Some((sub, args)) => (*sub, args),
+            None => ("help", &[][..]),
+        };
+        let owns = |s: &Self| {
+            mine.as_ref()
+                .and_then(|k| s.data.teams.get(k))
+                .is_some_and(|t| t.owner == id(me.uuid))
+        };
+        match (sub, args) {
+            ("create", [name]) => {
+                if let Some(t) = self.team_of(me.uuid) {
+                    return vec![Out::Error(format!("You are in {t} already: /team leave first."))];
+                }
+                if let Some(why) = self.name_refused(name, None, ctx) {
+                    return vec![Out::Error(why)];
+                }
+                let team = Team {
+                    name: (*name).to_owned(),
+                    owner: id(me.uuid),
+                    members: BTreeSet::from([id(me.uuid)]),
+                    ..Team::default()
+                };
+                self.data.teams.insert(key(name), team);
+                self.of.insert(me.uuid, key(name));
+                self.touch();
+                vec![Out::Reply(format!(
+                    "Team {name} founded. /team invite <player> brings others in."
+                ))]
+            }
+            ("rename", [name]) => {
+                let Some(k) = mine.clone() else { return none() };
+                if !owns(self) {
+                    return owner_only();
+                }
+                let old = self.data.teams[&k].name.clone();
+                if old == *name {
+                    return vec![Out::Error(format!("It is called {old} already."))];
+                }
+                if let Some(why) = self.name_refused(name, Some(&k), ctx) {
+                    return vec![Out::Error(why)];
+                }
+                let new = key(name);
+                if let Some(mut team) = self.data.teams.remove(&k) {
+                    team.name = (*name).to_owned();
+                    self.data.teams.insert(new.clone(), team);
+                }
+                for v in self.of.values_mut().filter(|v| **v == k) {
+                    v.clone_from(&new);
+                }
+                for i in self.invites.iter_mut().filter(|i| i.team == k) {
+                    i.team.clone_from(&new);
+                }
+                self.touch();
+                let mut out = vec![Out::Reply(format!("{old} is called {name} now."))];
+                out.extend(self.tell_team(&new, me.uuid, &format!("{} renamed the team: {old} is now {name}.", me.name)));
+                out
+            }
+            ("invite", [who]) => {
+                let Some(k) = mine.clone() else { return none() };
+                if !owns(self) {
+                    return owner_only();
+                }
+                let Some(target) = ctx.bodies.iter().find(|b| b.name.eq_ignore_ascii_case(who)) else {
+                    return vec![Out::Error(format!("{who} is not on."))];
+                };
+                if target.uuid == me.uuid {
+                    return vec![Out::Error("That's you.".into())];
+                }
+                let team = &self.data.teams[&k];
+                if self.of.get(&target.uuid) == Some(&k) {
+                    return vec![Out::Error(format!("{} is in {} already.", target.name, team.name))];
+                }
+                if let Some(other) = self.team_of(target.uuid) {
+                    return vec![Out::Error(format!("{} is in {other} already.", target.name))];
+                }
+                if self.config.max_members > 0 && team.members.len() >= self.config.max_members {
+                    return vec![Out::Error(format!(
+                        "{} has {} members: that is all it may have.",
+                        team.name,
+                        team.members.len()
+                    ))];
+                }
+                let name = team.name.clone();
+                self.invites.retain(|i| !(i.team == k && i.to == target.uuid));
+                self.invites.push(Invite { team: k, from: me.uuid, to: target.uuid, at: ctx.now });
+                acts.push(Act::Invite {
+                    to: target.uuid,
+                    from: me.name.clone(),
+                    team: name,
+                    seconds: self.config.invite_seconds,
+                });
+                vec![Out::Reply(format!(
+                    "Invited {} ({} s to answer).",
+                    target.name, self.config.invite_seconds
+                ))]
+            }
+            ("accept" | "deny", rest) if rest.len() <= 1 => {
+                let wait = self.config.invite_seconds * 1000;
+                let found = self.invites.iter().rposition(|i| {
+                    i.to == me.uuid
+                        && ctx.now - i.at < wait
+                        && rest.first().is_none_or(|n| {
+                            self.data.teams.get(&i.team).is_some_and(|t| t.name.eq_ignore_ascii_case(n))
+                        })
+                });
+                let Some(at) = found else {
+                    return vec![Out::Error("No team invitation to answer.".into())];
+                };
+                let invite = self.invites.remove(at);
+                let Some(team) = self.data.teams.get(&invite.team).cloned() else {
+                    return vec![Out::Error("That team is gone.".into())];
+                };
+                if sub == "deny" {
+                    return vec![
+                        Out::Reply(format!("You turned down the invitation to {}.", team.name)),
+                        tell(invite.from, format!("{} turned down your invitation to {}.", me.name, team.name)),
+                    ];
+                }
+                if let Some(t) = self.team_of(me.uuid).map(str::to_owned) {
+                    self.invites.insert(at, invite);
+                    return vec![Out::Error(format!("You are in {t} already: /team leave first."))];
+                }
+                if self.config.max_members > 0 && team.members.len() >= self.config.max_members {
+                    return vec![Out::Error(format!("{} is full.", team.name))];
+                }
+                if let Some(t) = self.data.teams.get_mut(&invite.team) {
+                    t.members.insert(id(me.uuid));
+                }
+                self.of.insert(me.uuid, invite.team.clone());
+                self.invites.retain(|i| i.to != me.uuid);
+                self.touch();
+                let mut out = vec![Out::Reply(format!("You joined {}.", team.name))];
+                out.extend(self.tell_team(&invite.team, me.uuid, &format!("{} joined the team.", me.name)));
+                out
+            }
+            ("leave", []) => {
+                let Some(k) = mine.clone() else { return none() };
+                if owns(self) {
+                    return vec![Out::Error(
+                        "You own the team: /team transfer <player> first, or /team disband.".into(),
+                    )];
+                }
+                let name = self.data.teams[&k].name.clone();
+                self.remove_member(&k, me.uuid);
+                let mut out = vec![Out::Reply(format!("You left {name}."))];
+                out.extend(self.tell_team(&k, me.uuid, &format!("{} left the team.", me.name)));
+                out
+            }
+            ("kick", [who]) => {
+                let Some(k) = mine.clone() else { return none() };
+                if !owns(self) {
+                    return owner_only();
+                }
+                let team = self.data.teams[&k].clone();
+                let Some(target) = self.member_named(&team, ctx, who) else {
+                    return vec![Out::Error(format!("{who} is not in {}.", team.name))];
+                };
+                if target == me.uuid {
+                    return vec![Out::Error("That's you: /team transfer or /team disband.".into())];
+                }
+                let name = (ctx.name_of)(target);
+                self.remove_member(&k, target);
+                let mut out = vec![
+                    Out::Reply(format!("{name} is out of {}.", team.name)),
+                    tell(target, format!("You were removed from {}.", team.name)),
+                ];
+                out.extend(self.tell_team(&k, me.uuid, &format!("{name} was removed from the team.")));
+                out
+            }
+            ("transfer", [who]) => {
+                let Some(k) = mine.clone() else { return none() };
+                if !owns(self) {
+                    return owner_only();
+                }
+                let team = self.data.teams[&k].clone();
+                let Some(target) = self.member_named(&team, ctx, who) else {
+                    return vec![Out::Error(format!("{who} is not in {}.", team.name))];
+                };
+                if target == me.uuid {
+                    return vec![Out::Error("That's you.".into())];
+                }
+                let name = (ctx.name_of)(target);
+                if let Some(t) = self.data.teams.get_mut(&k) {
+                    t.owner = id(target);
+                }
+                self.touch();
+                let mut out = vec![Out::Reply(format!("{name} owns {} now.", team.name))];
+                out.extend(self.tell_team(&k, me.uuid, &format!("{} made {name} the owner of the team.", me.name)));
+                out
+            }
+            ("disband", rest) if rest.is_empty() || rest == ["confirm"] => {
+                let Some(k) = mine.clone() else { return none() };
+                if !owns(self) {
+                    return owner_only();
+                }
+                let team = self.data.teams[&k].clone();
+                let confirmed = rest == ["confirm"]
+                    && self.disbanding.get(&me.uuid).is_some_and(|at| ctx.now - at < DISBAND_CONFIRM_MS);
+                if !confirmed {
+                    self.disbanding.insert(me.uuid, ctx.now);
+                    return vec![
+                        Out::Reply(format!(
+                            "Disbanding {} removes the team, its {} homes and its claim trust.",
+                            team.name,
+                            team.homes.len()
+                        )),
+                        Out::Click(
+                            "Click here, or run /team disband confirm within 15 seconds, to disband it.".into(),
+                            "/team disband confirm".into(),
+                        ),
+                    ];
+                }
+                self.disbanding.remove(&me.uuid);
+                self.remove_team(&k);
+                let mut out = vec![Out::Reply(format!("Team {} is disbanded.", team.name))];
+                out.extend(
+                    team.members
+                        .iter()
+                        .filter_map(|m| smp_store::parse_uuid(m))
+                        .filter(|&m| m != me.uuid)
+                        .map(|m| tell(m, format!("{} disbanded {}.", me.name, team.name))),
+                );
+                out
+            }
+            ("info", rest) if rest.len() <= 1 => {
+                let team = match rest.first() {
+                    Some(name) => self.data.teams.get(&key(name)),
+                    None => mine.as_ref().and_then(|k| self.data.teams.get(k)),
+                };
+                match (team, rest.first()) {
+                    (Some(team), _) => self.info(team, ctx),
+                    (None, Some(name)) => vec![Out::Error(format!("No team called {name}."))],
+                    (None, None) => none(),
+                }
+            }
+            ("list", []) => {
+                if self.data.teams.is_empty() {
+                    return vec![Out::Reply("No teams yet: /team create <name>.".into())];
+                }
+                let mut out = vec![Out::Reply(format!("Teams ({}):", self.data.teams.len()))];
+                for team in self.data.teams.values().take(LIST_LINES) {
+                    let owner = smp_store::parse_uuid(&team.owner).map_or_else(String::new, |u| (ctx.name_of)(u));
+                    out.push(Out::Reply(format!(
+                        " - {} (owner {owner}, {} members)",
+                        team.name,
+                        team.members.len()
+                    )));
+                }
+                if let Some(more) = self.data.teams.len().checked_sub(LIST_LINES).filter(|&m| m > 0) {
+                    out.push(Out::Reply(format!("... and {more} more.")));
+                }
+                out
+            }
+            ("pvp", [setting @ ("on" | "off")]) => {
+                let Some(k) = mine.clone() else { return none() };
+                if !owns(self) {
+                    return owner_only();
+                }
+                let on = *setting == "on";
+                let team = self.data.teams.get_mut(&k).expect("a team that is mine");
+                if team.pvp == on {
+                    return vec![Out::Error(format!("PvP between members is {setting} already."))];
+                }
+                team.pvp = on;
+                self.changed = true;
+                let mut out = vec![Out::Reply(format!("PvP between members is {setting} now."))];
+                out.extend(self.tell_team(&k, me.uuid, &format!("{} turned PvP between members {setting}.", me.name)));
+                out
+            }
+            ("chat", text) => self.send(me, &text.join(" "), acts),
+            ("homes", []) => {
+                let Some(team) = mine.as_ref().and_then(|k| self.data.teams.get(k)) else {
+                    return none();
+                };
+                let cap = self.home_cap(team);
+                if team.homes.is_empty() {
+                    return vec![Out::Reply(format!(
+                        "Team homes (0 of {cap}): none yet, /team sethome <name>"
+                    ))];
+                }
+                let mut out = vec![Out::Reply(format!(
+                    "Team homes ({} of {cap}), click one to go there:",
+                    team.homes.len()
+                ))];
+                out.extend(team.homes.iter().map(|(name, h)| {
+                    let by = smp_store::parse_uuid(&h.by).map_or_else(String::new, |u| (ctx.name_of)(u));
+                    Out::Click(format!(" - {name} (set by {by})"), format!("/team home {name}"))
+                }));
+                out
+            }
+            ("home", rest) if rest.len() <= 1 => {
+                let Some(team) = mine.as_ref().and_then(|k| self.data.teams.get(k)) else {
+                    return none();
+                };
+                let name = rest.first().map_or("home".to_owned(), |n| n.to_ascii_lowercase());
+                match team.homes.get(&name) {
+                    Some(h) => {
+                        acts.push(Act::Go {
+                            place: h.place.clone(),
+                            what: format!("team home \"{name}\""),
+                        });
+                        Vec::new()
+                    }
+                    None => vec![Out::Error(format!(
+                        "No team home \"{name}\": /team homes lists them."
+                    ))],
+                }
+            }
+            ("sethome", [name]) => {
+                let Some(k) = mine.clone() else { return none() };
+                let name = name.to_ascii_lowercase();
+                if !smp_places::name_ok(&name) {
+                    return vec![Out::Error("A home's name: up to 16 of a-z, 0-9, _ and -.".into())];
+                }
+                let Some(body) = ctx.bodies.iter().find(|b| b.uuid == me.uuid) else {
+                    return vec![Out::Error("You are not in the world.".into())];
+                };
+                let team = &self.data.teams[&k];
+                let cap = self.home_cap(team);
+                match team.homes.get(&name) {
+                    Some(h) if h.by != id(me.uuid) && team.owner != id(me.uuid) => {
+                        let by = smp_store::parse_uuid(&h.by).map_or_else(String::new, |u| (ctx.name_of)(u));
+                        return vec![Out::Error(format!(
+                            "\"{name}\" was set by {by}: only they or the team's owner move it."
+                        ))];
+                    }
+                    None if team.homes.len() >= cap => {
+                        return vec![Out::Error(format!(
+                            "The team has {} of {cap} homes: /team delhome one first (more members, more homes).",
+                            team.homes.len()
+                        ))];
+                    }
+                    _ => {}
+                }
+                if let Some(t) = self.data.teams.get_mut(&k) {
+                    t.homes.insert(name.clone(), Home { place: body.at.clone(), by: id(me.uuid) });
+                }
+                self.changed = true;
+                vec![Out::Reply(format!("Team home \"{name}\" set here."))]
+            }
+            ("delhome", [name]) => {
+                let Some(k) = mine.clone() else { return none() };
+                let name = name.to_ascii_lowercase();
+                let is_owner = owns(self);
+                let Some(h) = self.data.teams[&k].homes.get(&name) else {
+                    return vec![Out::Error(format!("No team home \"{name}\"."))];
+                };
+                if !is_owner && h.by != id(me.uuid) {
+                    return vec![Out::Error(
+                        "Only the team's owner, or whoever set a home, deletes it.".into(),
+                    )];
+                }
+                if let Some(t) = self.data.teams.get_mut(&k) {
+                    t.homes.remove(&name);
+                }
+                self.changed = true;
+                vec![Out::Reply(format!("Team home \"{name}\" deleted."))]
+            }
+            _ => vec![Out::Error(
+                "Usage: /team create|rename|invite|accept|deny|leave|kick|transfer|disband|info|list|pvp|chat|home|homes|sethome|delhome; /tc"
+                    .into(),
+            )],
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::smp_perm::Grants;
+    use super::*;
+
+    const ALEX: u128 = 1;
+    const STEVE: u128 = 2;
+    const KIM: u128 = 3;
+    const STAFF: u128 = 9;
+
+    fn name(u: u128) -> String {
+        match u {
+            ALEX => "Alex",
+            STEVE => "Steve",
+            KIM => "Kim",
+            _ => "Staff",
+        }
+        .into()
+    }
+
+    fn player(u: u128) -> Player {
+        let may = if u == STAFF {
+            Grants::NONE.with(May::TeamSpy).with(May::AdminTeams)
+        } else {
+            Grants::NONE
+        };
+        Player {
+            uuid: u,
+            name: name(u),
+            may,
+        }
+    }
+
+    fn body(u: u128) -> Body {
+        Body {
+            uuid: u,
+            name: name(u),
+            at: Place {
+                dimension: "minecraft:overworld".into(),
+                x: u as f64,
+                y: 64.0,
+                z: 0.0,
+            },
+            health: 20.0,
+        }
+    }
+
+    /// Runs `line` for `who` with everyone on, at `now` ms; "boom" is a name the word rules refuse.
+    fn run(t: &mut Teams, who: u128, now: i64, line: &str) -> (Vec<Out>, Vec<Act>) {
+        let bodies: Vec<Body> = [ALEX, STEVE, KIM, STAFF].into_iter().map(body).collect();
+        let find = |n: &str| {
+            [ALEX, STEVE, KIM]
+                .into_iter()
+                .find(|&u| name(u).eq_ignore_ascii_case(n))
+                .map(|u| (u, name(u)))
+        };
+        let refused = |n: &str| {
+            (n.eq_ignore_ascii_case("boom")).then(|| "boom isn't allowed here.".to_owned())
+        };
+        let ctx = Ctx {
+            bodies: &bodies,
+            find: &find,
+            name_of: &name,
+            refused: &refused,
+            now,
+        };
+        t.command(&player(who), &ctx, line).expect("a team command")
+    }
+
+    fn say(t: &mut Teams, who: u128, now: i64, line: &str) -> String {
+        let (out, _) = run(t, who, now, line);
+        out.iter()
+            .filter_map(|o| match o {
+                Out::Reply(s) | Out::Error(s) | Out::Click(s, _) | Out::All(s) => Some(s.as_str()),
+                Out::Tell(..) => None,
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+
+    fn told(out: &[Out], to: u128) -> String {
+        out.iter()
+            .filter_map(|o| match o {
+                Out::Tell(u, s) if *u == to => Some(s.as_str()),
+                _ => None,
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+
+    fn open() -> Teams {
+        use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+        static N: AtomicUsize = AtomicUsize::new(0);
+        let n = N.fetch_add(1, Relaxed);
+        let dir = std::env::temp_dir().join(format!("smp-teams-{}-{n}", std::process::id()));
+        Teams::open(&dir, Config::default()).expect("no file yet")
+    }
+
+    /// Alex owns "Reds" with Steve in it.
+    fn reds() -> Teams {
+        let mut t = open();
+        assert!(say(&mut t, ALEX, 0, "team create Reds").contains("founded"));
+        run(&mut t, ALEX, 0, "team invite Steve");
+        assert!(say(&mut t, STEVE, 1, "team accept").contains("joined"));
+        t
+    }
+
+    #[test]
+    fn a_name_passes_the_word_rules_is_unique_and_may_change_case_on_rename() {
+        let mut t = open();
+        assert!(say(&mut t, ALEX, 0, "team create boom").contains("isn't allowed"));
+        assert!(say(&mut t, ALEX, 0, "team create Reds").contains("founded"));
+        assert!(say(&mut t, STEVE, 0, "team create REDS").contains("exists already"));
+        assert!(say(&mut t, STEVE, 0, "team create Blues").contains("founded"));
+        // Not another team's name, whatever its case.
+        assert!(say(&mut t, ALEX, 0, "team rename bLuEs").contains("exists already"));
+        assert!(say(&mut t, ALEX, 0, "team rename boom").contains("isn't allowed"));
+        // Its own name in another case is allowed, and the team is found by it.
+        assert!(say(&mut t, ALEX, 0, "team rename rEdS").contains("is called rEdS now"));
+        assert_eq!(t.team_of(ALEX), Some("rEdS"));
+        assert!(say(&mut t, STEVE, 0, "team info reds").contains("Team rEdS"));
+    }
+
+    #[test]
+    fn a_player_is_in_at_most_one_team() {
+        let mut t = reds();
+        assert!(say(&mut t, STEVE, 2, "team create Blues").contains("in Reds already"));
+        assert!(say(&mut t, KIM, 2, "team create Blues").contains("founded"));
+        // Neither can be invited while in a team.
+        assert!(say(&mut t, ALEX, 3, "team invite Kim").contains("in Blues already"));
+        assert!(say(&mut t, KIM, 3, "team invite Steve").contains("in Reds already"));
+        assert!(say(&mut t, STEVE, 4, "team accept").contains("No team invitation"));
+        assert_eq!(t.team_of(STEVE), Some("Reds"));
+    }
+
+    #[test]
+    fn an_invitation_expires_after_its_seconds() {
+        let mut t = open();
+        run(&mut t, ALEX, 0, "team create Reds");
+        let (out, acts) = run(&mut t, ALEX, 0, "team invite Steve");
+        assert!(
+            matches!(
+                &acts[..],
+                [Act::Invite {
+                    to: STEVE,
+                    seconds: 60,
+                    ..
+                }]
+            ),
+            "{out:?}"
+        );
+        // Still open at 59.9 s, gone at 60 s.
+        assert!(say(&mut t, STEVE, 59_999, "team deny").contains("turned down"));
+        run(&mut t, ALEX, 0, "team invite Steve");
+        let expired = t.tick(60_000);
+        assert!(told(&expired, ALEX).contains("expired"));
+        assert!(say(&mut t, STEVE, 60_000, "team accept").contains("No team invitation"));
+        // Even before the tick took it away, an old invitation can't be accepted.
+        run(&mut t, ALEX, 100_000, "team invite Steve");
+        assert!(say(&mut t, STEVE, 160_000, "team accept").contains("No team invitation"));
+    }
+
+    #[test]
+    fn the_owner_cannot_leave_until_they_transfer() {
+        let mut t = reds();
+        assert!(say(&mut t, ALEX, 2, "team leave").contains("You own the team"));
+        assert!(say(&mut t, STEVE, 2, "team transfer Alex").contains("Only the team's owner"));
+        assert!(say(&mut t, ALEX, 2, "team transfer Kim").contains("not in Reds"));
+        assert!(say(&mut t, ALEX, 2, "team transfer Steve").contains("Steve owns Reds"));
+        assert!(say(&mut t, ALEX, 3, "team leave").contains("You left Reds"));
+        assert_eq!(t.team_of(ALEX), None);
+        assert!(say(&mut t, STEVE, 3, "team kick Alex").contains("not in Reds"));
+    }
+
+    #[test]
+    fn the_homes_cap_is_per_member_and_over_it_homes_stay_but_none_are_added() {
+        let mut t = reds();
+        // Two members, two homes each: four.
+        for n in ["a", "b", "c", "d"] {
+            assert!(
+                say(&mut t, ALEX, 2, &format!("team sethome {n}")).contains("set here"),
+                "{n}"
+            );
+        }
+        assert!(say(&mut t, ALEX, 2, "team sethome e").contains("4 of 4 homes"));
+        // Moving one that exists adds none.
+        assert!(say(&mut t, ALEX, 2, "team sethome a").contains("set here"));
+        // Steve leaves: two members' worth drops to one's, and the four homes stay.
+        say(&mut t, STEVE, 3, "team leave");
+        let homes = say(&mut t, ALEX, 3, "team homes");
+        assert!(homes.contains("4 of 2"), "{homes}");
+        assert!(say(&mut t, ALEX, 3, "team sethome e").contains("4 of 2 homes"));
+        assert!(say(&mut t, ALEX, 3, "team delhome a").contains("deleted"));
+        assert!(say(&mut t, ALEX, 3, "team sethome e").contains("3 of 2 homes"));
+        say(&mut t, ALEX, 3, "team delhome b");
+        say(&mut t, ALEX, 3, "team delhome c");
+        // Back under the cap (1 of 2): setting works again.
+        assert!(say(&mut t, ALEX, 3, "team sethome e").contains("set here"));
+    }
+
+    #[test]
+    fn a_member_deletes_only_their_homes_and_the_owner_any() {
+        let mut t = reds();
+        say(&mut t, ALEX, 2, "team sethome base");
+        say(&mut t, STEVE, 2, "team sethome farm");
+        assert!(say(&mut t, STEVE, 3, "team delhome base").contains("Only the team's owner"));
+        assert!(
+            say(&mut t, STEVE, 3, "team sethome base").contains("only they or the team's owner")
+        );
+        assert!(say(&mut t, STEVE, 3, "team delhome farm").contains("deleted"));
+        say(&mut t, STEVE, 3, "team sethome farm");
+        assert!(say(&mut t, ALEX, 3, "team delhome farm").contains("deleted"));
+        assert!(say(&mut t, ALEX, 3, "team delhome base").contains("deleted"));
+        // A home goes where it was set, as a teleport for the glue.
+        say(&mut t, STEVE, 4, "team sethome spot");
+        let (_, acts) = run(&mut t, ALEX, 4, "team home spot");
+        assert!(matches!(&acts[..], [Act::Go { place, .. }] if place.x == STEVE as f64));
+    }
+
+    #[test]
+    fn team_claim_trust_follows_the_switch_and_ends_on_a_kick_or_disband() {
+        let mut t = reds();
+        assert!(t.trust_pairs().is_empty(), "off by default");
+        // Steve's land trusts Alex; Alex's own switch is off.
+        assert!(
+            say(&mut t, STEVE, 2, "claim trust-team true").contains("may build on all your land")
+        );
+        assert_eq!(t.trust_pairs(), HashSet::from([(STEVE, ALEX)]));
+        assert!(t.take_trust_changed());
+        // A new member is covered, a kicked one is not.
+        run(&mut t, ALEX, 3, "team invite Kim");
+        say(&mut t, KIM, 3, "team accept");
+        assert_eq!(
+            t.trust_pairs(),
+            HashSet::from([(STEVE, ALEX), (STEVE, KIM)])
+        );
+        say(&mut t, ALEX, 4, "team kick Kim");
+        assert_eq!(t.trust_pairs(), HashSet::from([(STEVE, ALEX)]));
+        // The owner flips it off, then on again; leaving the team ends it as well.
+        say(&mut t, STEVE, 5, "claim trust-team false");
+        assert!(t.trust_pairs().is_empty());
+        say(&mut t, STEVE, 5, "claim trust-team true");
+        say(&mut t, ALEX, 6, "team transfer Steve");
+        say(&mut t, ALEX, 6, "team leave");
+        assert!(t.trust_pairs().is_empty());
+        say(&mut t, STEVE, 7, "team disband");
+        say(&mut t, STEVE, 7, "team disband confirm");
+        assert!(t.trust_pairs().is_empty() && t.team_of(STEVE).is_none());
+        // The switch is remembered for a new team.
+        say(&mut t, STEVE, 8, "team create Greens");
+        run(&mut t, STEVE, 8, "team invite Kim");
+        say(&mut t, KIM, 8, "team accept");
+        assert_eq!(t.trust_pairs(), HashSet::from([(STEVE, KIM)]));
+    }
+
+    #[test]
+    fn disbanding_asks_for_a_confirmation_that_lapses() {
+        let mut t = reds();
+        say(&mut t, ALEX, 2, "team sethome base");
+        assert!(
+            say(&mut t, ALEX, 3, "team disband confirm").contains("1 homes"),
+            "no confirm without the ask"
+        );
+        assert!(t.team_of(ALEX).is_some());
+        t.tick(3 + 15_000);
+        assert!(say(&mut t, ALEX, 3 + 15_000, "team disband confirm").contains("1 homes"));
+        assert!(t.team_of(ALEX).is_some());
+        let (out, _) = run(&mut t, ALEX, 20_000, "team disband confirm");
+        assert!(told(&out, STEVE).contains("disbanded Reds"));
+        assert_eq!((t.team_of(ALEX), t.team_of(STEVE)), (None, None));
+        // Its name is free again.
+        assert!(say(&mut t, KIM, 21_000, "team create Reds").contains("founded"));
+    }
+
+    #[test]
+    fn melee_between_teammates_is_cancelled_only_while_pvp_is_off_and_the_change_is_at_once() {
+        let mut t = reds();
+        assert!(t.friendly_fire_blocked(ALEX, STEVE) && t.friendly_fire_blocked(STEVE, ALEX));
+        // Not teammates: another team's player, no team, or oneself.
+        assert!(!t.friendly_fire_blocked(ALEX, KIM));
+        say(&mut t, KIM, 2, "team create Blues");
+        assert!(!t.friendly_fire_blocked(ALEX, KIM));
+        assert!(say(&mut t, STEVE, 2, "team pvp on").contains("Only the team's owner"));
+        let (out, _) = run(&mut t, ALEX, 2, "team pvp on");
+        assert!(told(&out, STEVE).contains("PvP between members on"));
+        assert!(!t.friendly_fire_blocked(ALEX, STEVE));
+        say(&mut t, ALEX, 3, "team pvp off");
+        assert!(t.friendly_fire_blocked(ALEX, STEVE));
+    }
+
+    #[test]
+    fn team_chat_reaches_members_and_the_staff_who_spy() {
+        let mut t = reds();
+        say(&mut t, KIM, 2, "team create Blues");
+        assert_eq!(t.chat(KIM, "hi").map(|s| s.members), Some(vec![KIM]));
+        assert!(t.chat(STAFF, "hi").is_none(), "no team, no chat");
+        let said = t.chat(ALEX, "dig here").expect("in a team");
+        assert_eq!(
+            (said.team.as_str(), said.members.clone()),
+            ("Reds", vec![ALEX, STEVE])
+        );
+        assert!(said.spies.is_empty());
+        assert!(say(&mut t, ALEX, 3, "teamspy").contains("Only staff"));
+        assert!(say(&mut t, STAFF, 3, "teamspy").contains("read every team's chat"));
+        assert_eq!(t.chat(ALEX, "x").map(|s| s.spies), Some(vec![STAFF]));
+        // Kim's chat is not Reds': members of another team are in neither list.
+        let kim = t.chat(KIM, "x").expect("in a team");
+        assert!(!kim.members.contains(&ALEX) && !kim.spies.contains(&ALEX));
+        assert!(say(&mut t, STAFF, 4, "teamspy").contains("no longer"));
+        assert!(t.chat(ALEX, "x").is_some_and(|s| s.spies.is_empty()));
+        assert_eq!(chat_line("Alex", "hi"), "[Team] Alex: hi");
+        assert_eq!(spy_line("Reds", "Alex", "hi"), "[TeamSpy] Reds Alex: hi");
+    }
+
+    #[test]
+    fn tc_switches_the_chat_and_sends_one_message_without_switching() {
+        let mut t = reds();
+        assert!(!t.chatting(ALEX));
+        let (_, acts) = run(&mut t, ALEX, 2, "tc meet at base");
+        assert_eq!(acts, vec![Act::Chat("meet at base".into())]);
+        assert!(!t.chatting(ALEX));
+        assert!(say(&mut t, ALEX, 2, "tc").contains("goes to Reds only"));
+        assert!(t.chatting(ALEX));
+        // A kick ends it.
+        say(&mut t, STEVE, 2, "tc");
+        say(&mut t, ALEX, 3, "team kick Steve");
+        assert!(!t.chatting(STEVE));
+        assert!(say(&mut t, ALEX, 4, "tc").contains("public again"));
+        assert!(say(&mut t, KIM, 4, "tc").contains("no team"));
+    }
+
+    #[test]
+    fn what_a_member_sets_stays_with_the_team_and_the_team_survives_a_restart() {
+        let mut t = reds();
+        say(&mut t, STEVE, 2, "team sethome farm");
+        say(&mut t, ALEX, 2, "team pvp on");
+        say(&mut t, STEVE, 3, "team leave");
+        assert!(say(&mut t, ALEX, 3, "team info").contains("farm"));
+        t.save().expect("saved");
+        smp_store::flush();
+        let again =
+            Teams::open(t.path.parent().expect("a folder"), Config::default()).expect("read back");
+        assert_eq!(again.team_of(ALEX), Some("Reds"));
+        assert_eq!(again.team_of(STEVE), None);
+        assert!(!again.friendly_fire_blocked(ALEX, STEVE));
+    }
+
+    #[test]
+    fn the_member_cap_and_the_staff_commands() {
+        let mut t = reds();
+        t.config.max_members = 2;
+        assert!(say(&mut t, ALEX, 2, "team invite Kim").contains("all it may have"));
+        t.config.max_members = 0;
+        assert!(say(&mut t, ALEX, 2, "smpadmin team Reds").contains("Only operators"));
+        assert!(say(&mut t, STAFF, 2, "smpadmin team Reds").contains("Members (2)"));
+        assert!(
+            say(&mut t, STAFF, 2, "smpadmin team Reds transfer Steve").contains("Steve owns Reds")
+        );
+        assert!(say(&mut t, STEVE, 2, "team kick Alex").contains("Alex is out of Reds"));
+        assert!(say(&mut t, STAFF, 2, "smpadmin team Reds disband").contains("disbanded"));
+        assert_eq!(t.team_of(STEVE), None);
+        assert!(say(&mut t, STAFF, 2, "smpadmin team Reds").contains("No team called"));
+    }
+}

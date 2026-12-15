@@ -31,6 +31,7 @@ use crate::{
     smp_shop::{self, Shop},
     smp_store,
     smp_switch::{self, Part, Switches},
+    smp_teams::{self, Teams},
     smp_trade::{self, Act, Cell, Trades},
     text::{self, Text, TextExt},
 };
@@ -39,7 +40,7 @@ use std::{collections::HashSet, path::PathBuf, sync::Mutex};
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
-pub const VERSION: &str = "0.38.0";
+pub const VERSION: &str = "0.39.0";
 
 /// `config.json` in `world/horizon-smp/`, written with its defaults the
 /// first time, and again with the keys a newer version adds (values kept).
@@ -57,6 +58,7 @@ pub struct Config {
     pub board: smp_board::Config,
     pub presence: smp_presence::Config,
     pub nicks: smp_nick::Config,
+    pub teams: smp_teams::Config,
     pub auction: smp_auction::Config,
     pub report: smp_report::Config,
     pub web: WebPush,
@@ -118,6 +120,12 @@ pub struct Smp {
     presence: Result<Presence, String>,
     /// An error when `nicks.json` can't be read: nicknames are off then.
     nicks: Result<Nicks, String>,
+    /// An error when `teams.json` can't be read: teams are off then.
+    teams: Result<Teams, String>,
+    /// The word rules a team's name passes (`config.json`'s `nicks`: its reserved and blocked words).
+    name_rules: smp_nick::Config,
+    /// Whether the claims were given the teams' trust: it is off while teams are.
+    team_trust_on: bool,
     /// The players on whose nickname the game shows (this run).
     nicks_shown: std::collections::HashSet<u128>,
     /// `/claim show`: the players who have their chunk border drawn, until they toggle it off.
@@ -136,6 +144,8 @@ pub struct Smp {
 
 #[path = "sell_glue.rs"]
 mod sell;
+#[path = "teams_glue.rs"]
+mod teams;
 
 static STATE: Mutex<Option<Smp>> = Mutex::new(None);
 /// The players who left (`player_left`): an open `/sell` menu of theirs is
@@ -251,7 +261,12 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
         .map(|e| e.accounts().into_iter().map(|a| a.0).collect())
         .unwrap_or_else(|_| Vec::new());
     let presence = Presence::open(&dir, config.presence, known);
+    let name_rules = config.nicks.clone();
     let nicks = Nicks::open(&dir, config.nicks);
+    let teams = Teams::open(&dir, config.teams);
+    if let Err(e) = &teams {
+        log::error!("[smp] teams are off: {e}");
+    }
     if let Err(e) = &nicks {
         log::error!("[smp] nicknames are off: {e}");
     }
@@ -296,6 +311,9 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
         board,
         presence,
         nicks,
+        teams,
+        name_rules,
+        team_trust_on: false,
         nicks_shown: Default::default(),
         shows,
         switches,
@@ -450,6 +468,11 @@ fn save(smp: &mut Smp) {
     {
         log::error!("[smp] {err}");
     }
+    if let Ok(t) = &mut smp.teams
+        && let Err(err) = t.save()
+    {
+        log::error!("[smp] {err}");
+    }
     if let Err(err) = smp.casino.save() {
         log::error!("[smp] {err}");
     }
@@ -565,6 +588,7 @@ pub fn commands(commands: &mut Vec<Usage>) {
     {
         commands.push(Usage::node(usage, may));
     }
+    teams::usages(commands);
     // Staff make money (an event prize, a bug refund: with a reason
     // everyone reads) and take a cheat's gains away.
     for name in ["eco", "money"] {
@@ -1124,12 +1148,12 @@ fn heads() -> bool {
 /// The command words that do nothing in this world: a part an operator switched off (`/smp off`),
 /// or one `config.json` leaves off (gambling is off until the owner turns it on).
 pub(crate) fn disabled_words(host: &mut dyn mod_api::ServerHost) -> Vec<&'static str> {
-    const WORDS: [&str; 39] = [
+    const WORDS: [&str; 42] = [
         "balance", "bal", "pay", "baltop", "eco", "money", "worth", "sell", "buy", "shop",
         "market", "ah", "trade", "coinflip", "lottery", "casino", "claim", "unclaim", "claims",
         "trust", "untrust", "sidebar", "nick", "realname", "spawn", "setspawn", "home", "sethome",
         "delhome", "homes", "warp", "warps", "setwarp", "delwarp", "tpa", "tpaccept", "tpdeny",
-        "rules", "back",
+        "rules", "back", "team", "tc", "teamspy",
     ];
     let game = Game::new(host);
     let Some(dir) = game.native_world_dir() else {
@@ -1154,6 +1178,9 @@ pub(crate) fn disabled_words(host: &mut dyn mod_api::ServerHost) -> Vec<&'static
                     "worth" | "sell" | "buy" | "shop" | "market" => !market,
                     "ah" => !auction,
                     "claim" | "unclaim" | "claims" | "trust" | "untrust" => !claims,
+                    "team" | "tc" | "teamspy" => {
+                        !smp.teams.as_ref().is_ok_and(|t| t.config.enabled)
+                    }
                     _ => false,
                 }
         })
@@ -1178,6 +1205,7 @@ pub(crate) fn perform(
         &smp_switch::COMMANDS,
         &smp_ledger::COMMANDS,
         &smp_admin::COMMANDS,
+        &smp_teams::COMMANDS,
     ];
     if !ours.iter().any(|c| c.contains(&word)) {
         return;
@@ -1274,7 +1302,9 @@ pub(crate) fn perform(
         });
     let line = resolved.as_deref().unwrap_or(line);
     let mut admin = Vec::new();
-    let out = if smp_admin::COMMANDS.contains(&word) {
+    let out = if smp_teams::handles(line) {
+        teams::command(game, smp, &me, &players, &hidden, now, line)
+    } else if smp_admin::COMMANDS.contains(&word) {
         let economy = smp.economy.as_ref().ok();
         let names = ServerNames::read(&dir, economy);
         let find = |n: &str| {
@@ -1597,11 +1627,22 @@ pub(crate) fn guard(game: &mut Game<'_>, pos: [i32; 3], canceled: &mut bool) {
         }
     }
 }
-/// A player hits the entity of type `kind` at `pos`: canceled when claims
-/// protect that type and the chunk is claimed by someone who doesn't trust
+/// A player hits the entity `entity` of type `kind` at `pos`: canceled between teammates (their team's pvp off),
+/// or when claims protect that type and the chunk is claimed by someone who doesn't trust
 /// them (`native_attack_entity`).
-pub(crate) fn attack(game: &mut Game<'_>, kind: &str, pos: [f64; 3], canceled: &mut bool) {
+pub(crate) fn attack(
+    game: &mut Game<'_>,
+    kind: &str,
+    entity: i32,
+    pos: [f64; 3],
+    canceled: &mut bool,
+) {
     if *canceled || !true {
+        return;
+    }
+    // A teammate is spared while their team's pvp is off.
+    if kind == "minecraft:player" {
+        teams::friendly_fire(game, entity, canceled);
         return;
     }
     let protected = STATE
@@ -1614,6 +1655,11 @@ pub(crate) fn attack(game: &mut Game<'_>, kind: &str, pos: [f64; 3], canceled: &
     if protected {
         guard(game, pos.map(|v| v.floor() as i32), canceled);
     }
+}
+
+/// A player's chat line: taken for their team when their chat goes there (`server_chat`).
+pub(crate) fn team_chat_heard(uuid: u128, text: &str) -> bool {
+    teams::chat_heard(uuid, text)
 }
 
 /// The world's dimension id, as players' places name it.
@@ -2083,9 +2129,11 @@ fn switched(
                     game.native_set_nickname(uuid, None);
                 }
             }
-            Part::Economy | Part::Presence => {}
+            Part::Economy | Part::Presence | Part::Teams => {}
         }
     }
+    // Team claim trust and friendly-fire follow the switch (the chat box too: `refresh_commands` above).
+    teams::sync_trust(smp);
     BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
     out
 }
@@ -3276,6 +3324,9 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     let gone = std::mem::take(&mut *LEFT.lock().unwrap_or_else(|e| e.into_inner()));
     for uuid in gone {
         sell::closed(game, smp, uuid);
+        if let Ok(t) = &mut smp.teams {
+            t.forget(uuid);
+        }
     }
     note_spawns(smp);
     // Who is still waiting for their random start, by entity id, for `settling_hurt`: refreshed while anyone
@@ -3290,6 +3341,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             .collect();
     }
     check_nicknames(game, smp, &dir);
+    out.extend(teams::tick(game, smp, n.is_multiple_of(20), now));
     // Players a mod hides (a staff mod's vanish) are neither announced nor
     // counted.
     let vanished: HashSet<u128> = players

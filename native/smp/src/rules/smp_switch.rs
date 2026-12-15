@@ -39,10 +39,12 @@ pub enum Part {
     Presence,
     /// Nicknames.
     Nicks,
+    /// `/team`, `/tc`, `/teamspy`: teams, their chat, homes and trust.
+    Teams,
 }
 
 impl Part {
-    pub const ALL: [Part; 10] = [
+    pub const ALL: [Part; 11] = [
         Part::Economy,
         Part::Market,
         Part::Auction,
@@ -53,6 +55,7 @@ impl Part {
         Part::Board,
         Part::Presence,
         Part::Nicks,
+        Part::Teams,
     ];
 
     pub fn name(self) -> &'static str {
@@ -67,6 +70,7 @@ impl Part {
             Part::Board => "board",
             Part::Presence => "presence",
             Part::Nicks => "nicks",
+            Part::Teams => "teams",
         }
     }
 
@@ -88,6 +92,7 @@ impl Part {
             "claim" | "unclaim" | "claims" | "trust" | "untrust" => Part::Claims,
             "sidebar" => Part::Board,
             "nick" | "realname" => Part::Nicks,
+            "team" | "tc" | "teamspy" => Part::Teams,
             "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "warp" | "warps"
             | "setwarp" | "delwarp" | "tpa" | "tpaccept" | "tpdeny" | "rules" | "back"
             | "playtime" | "rtp" | "wild" => Part::Places,
@@ -294,6 +299,7 @@ pub fn refusal(part: Part) -> Out {
             Part::Board => "The sidebar",
             Part::Presence => "AFK",
             Part::Nicks => "Nicknames",
+            Part::Teams => "Teams",
         }
     ))
 }

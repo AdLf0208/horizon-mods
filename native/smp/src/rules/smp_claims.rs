@@ -147,6 +147,9 @@ pub struct Claims {
     /// `data.trust` as (owner, trusted) pairs: asked on every flow across a
     /// border between two claims, so a lookup allocates nothing.
     trusted: HashSet<(u128, u128)>,
+    /// The (owner, trusted) pairs the teams add (`/claim trust-team`), set by `set_team_trust`: asked beside
+    /// `trusted`, so a lookup still allocates nothing.
+    team_trusted: HashSet<(u128, u128)>,
     /// When each player was last told a chunk isn't theirs.
     told: HashMap<u128, i64>,
     /// Pending `/unclaim` confirmation for a grandfathered chunk in the
@@ -210,6 +213,7 @@ impl Claims {
             changed: false,
             owners,
             trusted,
+            team_trusted: HashSet::new(),
             told: HashMap::new(),
             pending_unclaim: HashMap::new(),
         })
@@ -358,7 +362,12 @@ impl Claims {
     }
 
     fn trusts(&self, owner: u128, who: u128) -> bool {
-        self.trusted.contains(&(owner, who))
+        self.trusted.contains(&(owner, who)) || self.team_trusted.contains(&(owner, who))
+    }
+
+    /// Replaces the pairs the teams trust (empty: none, as while teams are off).
+    pub fn set_team_trust(&mut self, pairs: HashSet<(u128, u128)>) {
+        self.team_trusted = pairs;
     }
 
     /// Whether any claim lies within `r` blocks (x and z) of `at`: four
@@ -779,6 +788,24 @@ mod tests {
         assert_eq!(c.relation(ow, 3, 3, A), Some(true));
         assert_eq!(c.relation(ow, 3, 3, B), Some(false));
         assert_eq!(c.relation(ow, 20, 3, B), None);
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn what_the_teams_trust_opens_the_land_beside_trust_and_is_taken_back() {
+        let d = dir();
+        let mut c = Claims::open(&d, Config::default()).unwrap();
+        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, 0, "claim")
+            .unwrap();
+        let ow = "minecraft:overworld";
+        assert_eq!(c.relation(ow, 3, 3, B), Some(false));
+        c.set_team_trust(HashSet::from([(A, B)]));
+        assert_eq!(c.relation(ow, 3, 3, B), Some(true));
+        assert!(!c.foreign(B, ow, [3, 64, 3]));
+        // One way: Steve's land would not open to Alex.
+        assert!(!c.foreign(A, ow, [3, 64, 3]));
+        c.set_team_trust(HashSet::new());
+        assert_eq!(c.relation(ow, 3, 3, B), Some(false));
         let _ = std::fs::remove_dir_all(d);
     }
 
