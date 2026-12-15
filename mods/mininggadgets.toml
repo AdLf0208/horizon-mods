@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "d1d2c62e6e6b5a264f0072aa4116975a9245b96e8213b3fdae5f5befa4cb96a6"
+changelog = """MiningGadgets 0.2.6 Freezing upgrade landed @7ec3f5b released0.2.110-no-override: gate Upgrade.FREEZING freezing Registration.FREEZING ()->0 Upgrade32 item upgrade_freezing Registration85 cost re-derived UPGRADECOST_FREEZE default100 Config98-99 per converted neighbour cell not per block freezing per-block0 shot total200+100/cell mechanics break completion RenderBlockTileEntity.setDurability183-186 freeze still lava->obsidian still water->packed ice flowing->cobblestone waterlogged clear only replaceBlockWithAlternative220-246 charge-before-write frosted ice never produced brief assumption corrected particles unported client half; pin LevelRef::set_block+host.block_state_id actuallyadditions precedent BlockState::with waterlogged FluidState::is_source candidate read+capability charge expressible 0.2.6 unused verified. TDD red forwarded51/2failed50 intact GREEN53 runtime freeze_outcome/freezing_active/FREEZE_COST100 fire neighbour outcomes snapshot before destroy engine ticks fluids synchronously break neighbour updates measured applied only successful break charging before each write stopping empty buffer upstream negative-energy tail corrected deviations snapshot ordering flowing->cobblestone unit-proven only placed flowing drains before snapshot source no lateral flow harness waits both measured logs kept. Package145592B d1d2c62e 163 entries built x2 forwarded identical final bytes snapshot refactor before143444B 58575c60. Ladder unit53 clippy0 fmt buildx2 check0 fits made-for verify forwarded+local1/1 launcher build forwarded released EXIT:7 x2 scope-local released EXIT:0x2 native-7ec3f5b-cedda736e885 final c5f210979952 override never e2e forwarded EXIT:1 far-side export kept local released exports harness flakes fixed harness only flowed east/west isolation pickup-reach step-aside fast-fire reads assertions never weakened. In-game PASS EXIT:0 inactive water neighbour minecraft:water lava minecraft:lava untouched buffer9800 install reply freezing per block200 range1of1 active water packed_ice lava obsidian buffer9600 (200+100+100 exact) K filters/void J magnet I battery A-H control none green SELFTEST FAIL water neighbour packed_ice expected water EXIT:1. Gates check-slice0 e2e24+13 strict0 skills PASS verify1/1 notes deviation5 landed freezing evidence ports/_shared/evidence/mininggadgets/freezing/ report var/migration/slice-mininggadgets-freezing.md MIT publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-15"
 game = "26.3"
