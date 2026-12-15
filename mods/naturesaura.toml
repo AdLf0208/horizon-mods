@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-15"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "2fd6b30a8280125b5df3b42e4d65bbebb9f7fc9f032ced0bb39d45f003fb20a3"
+changelog = """NaturesAura 0.2.27 nether-grass bonemeal spread @7ec3f5b released0.2.110-no-override: gate upstream BlockNetherGrass40-47 validity above-is-air success always true 50-84 128-attempt walk attempt0 deterministic above source placement only air over dirt tag nether grass never converted; pin BlockPart bonemeal methods surface60381/60277/60578 LevelRef::bone_meal collision_boxes level-random copy/store-back consumption growth39-84 survival-1 creative none refusal kept no blocked. Exact AF default A-AF PASS EXIT:0 same-run AE decay poll1 netherrack held bone meal16->16 covered refused nothing spread ->15 open use1 grass_block above source(-4200,121,40)+neighbour-above(-4199,121,40) after use1 window <=3 uses 20-tick settle both nether grass unchanged SELFTEST=block-nethergrass-bonemeal FAIL is grass_block expected air EXIT:1 CONTROL unmodded refusals PASS EXIT:0 held16->16->15 again launcher forwarded released EXIT:7 fresh scoped-local released0.2.110 EXIT:0 native-7ec3f5b-405081cce020 override not used any leg. Ladder TDD red101 green101 passed clippy/fmt clean data_shape0 tree+package buildx2 cmp-identical check/fits 7ec3f5b-made-for verify1/1 gates check-slice0 e2e13+30 strict0 skills PASS package156728B 2fd6b30a 148 entries version0.2.27 verified unused report var/migration/slice-naturesaura-nethergrassbonemeal.md gate nbonemeal-gate.log publishable yes 0.2.26/#2239 untouched Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-15"
 game = "26.3"
