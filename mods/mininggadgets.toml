@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "58575c605a766078b8841c80de4b801fed12c7c4cc3bce35ec4accadb959a595"
+changelog = """MiningGadgets 0.2.5 filter surface + void routing landed together @7ec3f5b released0.2.110 no override anywhere: gate matcher RenderBlockTileEntity66-89 empty filters true first drop any passing allow whole empty drops false gate setBlockAllowed523-557 called MiningGadget478; storage 30-slot ghost itemstack_handler MiningProperties.getFiltersAsList203-211 MGDataComponents21 whitelist bool default true MGDataComponents35 MiningProperties137-141 write path settings/filter screens port harness commands; precedence void outer459 magnet inside461 disallowed no drops no exp; costs 200 base Config68-69 + void10 Config78-79 =210 +magnet25=235; pin matches same_item && same_components vs ItemStack::of(key) host-free string->key only Host ItemsHost::item_key command-time session cache + next-tick wanted resolution :text greedy carry colons 0.2.5 unused verified. TDD red forwarded44/6failed42 intact GREEN50 unit pure block_allowed/drop_route void precedence filter codec mininggadgets:filters list+filter_whitelist byte absent=true commands filter list|add|remove|clear|whitelist exact replies void branch ahead magnet on_block_drops drain+zero exp deviations plain-stack filters only cache-miss window after load screens unported behind harness commands. Package143444B 58575c60 163 entries built x2 forwarded identical before140375B 29c7df8f. Ladder clippy0 fmt clean hunks local (forwarded fmt no pull-back) check0 fits made-for verify forwarded+local1/1 launcher forwarded released EXIT:7 Nightly gap scoped-local released attempt1 EXIT:10 shared-instance race concurrent DT build built-tag scan MG compiled did7ccc7b retry EXIT:0 e2e forwarded EXIT:1 far-side export kept local legs released export override never used. In-game PASS EXIT:0 filters empty mode whitelist upgrades void_junk per block210 range1of1 inert-void break ground1 buffer9790 empty-allow proven filter added cobblestone (1 filters, whitelist) mode blacklist (1 filters) filters cobblestone mode blacklist voided break air ground0 inventory0 buffer9790 precedence upgrades void_junk,magnet per block235 still voided9765 cleared (0 filters, blacklist) re-allow magnet ground0 inventory1 9765 J magnet I battery A-H control none green exp-void stone none unit-covered SELFTEST FAIL void0 cobble ground expected1 EXIT:1. Gates check-slice0 e2e19+11 strict0 skills PASS notes deviation5 void landed deviation3 remainder screens changelog0.2.5 report var/migration/slice-mininggadgets-filtersurface.md MIT publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-15"
 game = "26.3"
