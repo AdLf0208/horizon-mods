@@ -36,6 +36,38 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6fd9ffd5b97f9a3d1b1206ccf620327a15e62fc319fdcb53348fb29f650144ff"
+changelog = """IntegratedDynamics 0.2.19 mechanical squeezer+drying basin @7ec3f5b hosted run49598941384 SUCCESS route github/full 59tests: landed Mechanical Squeezer + Mechanical Drying Basin declared100000FE buffers receive-only 80FE/tick x15ticks squeezer drains5000->3800FE squeezing one log into1000mB resin +2 guaranteed chunks mech basin drains resin->crystalized block same3800FE remainder chance outputs/lit states/tankOut recorded not carried menril tree stays blocked(worldgen/tree-growth). Evidence AC lines exact energy3800 resin1000 input0 output2 basin output integrateddynamics:crystalized_menril_block1 legs A-AB green SELFTEST=1 inverted EXIT1 no screenshots headless parsed. Package duty done agent-side cargo horizon-mod build x2 identical deployed root 125373B 6fd9ffd5 version-inside0.2.19 verify-sdk0 gates slice0 e2e67strict0 cleanup none created report var/migration/slice-integrateddynamics-squeezers.md publishable yes Update appended retained #2332 state checked OPEN title0.2.18 manual gh."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "28a58b2ddace91f2d4c1b9ea764411d822fb6245d572aa7aa1a5e795e6712a36"
+changelog = """IntegratedDynamics 0.2.18 Machine Reader booleans @7ec3f5b hosted run49577608599 SUCCESS route github/full 57tests: applicable/caninsert/canextract via capability presence + aborted-transaction simulate probes (correcting slice10 verdict in gate log); isreceiver blocked(no-canReceive-read), isprovider blocked(no-canExtract-read) amount-independent flags pin handler does not expose, both stay refused by name. Evidence W leg: applicable:15, empty caninsert:15/canextract:0, full caninsert:0/canextract:15 parsed exact; isreceiver refused; legs A-AB green same run; SELFTEST=1 inverted EXIT:1 at caninsert channel. No screenshots exported (headless parsed legs stated). Package: agent left local archive 0.2.17 stale; orchestrator built 0.2.18 publisher-side cargo horizon-mod build x2 byte-identical 28a58b2d 113356B version inside verified, deployed port root, check-slice strict 0 after deploy. Gates fresh: check-e2e-logs strict 65ok0, check-slice0. Publishable yes Update appended retained #2332 (state checked OPEN head0.2.17 title at publish; main head0.2.15). Report var/migration/slice-integrateddynamics-readerbooleans.md."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "2bf97148158f2de50fc885ec6a891900c903a64233f77325df150cfb815841cc"
+changelog = """IntegratedDynamics 0.2.17 typed-value transformer minimum (gap8) @7ec3f5b hosted run49562987180 SUCCESS released0.2.110 direct (first49557792424 e2e PASS fmt-only red fixed; pos-extraction bug found from its log fixed): gate per-part programmer GUI blocked(no-screen-surface) entry already landed slice3 variable command transformer slot items blocked(no-part-variable-slot) operator application EXPRESSIBLE landed store precedents. Landed /integrateddynamics transform <src> <dst> <op> increment/decrement/not between Variable Stores. Evidence AB source integer:7 -> destination integer:8 reply+readback refusal operator not cannot applied integer:7 boolean:true->false unknown operator (increment|decrement|not) A-AA green SELFTEST=1 inverted EXIT1 headless no vision. Package manifest0.2.17 local archive rebuilt by publisher for release (hosted-only slice, none created locally by agent) gates e2e63strict0 slice0 report var/migration/slice-integrateddynamics-typedvalues.md publishable yes Update (0.2.16 #2332 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "2d35d45378b2519a2a5021838bd450dd617983faadb36744a41df8b044220da8"
+changelog = """IntegratedDynamics 0.2.16 Drying Basin minimum (menril chain closes, gap6) @7ec3f5b hosted runs49542917746 (e2e PASS ladder fmt red fixed) -> 49546439670 SUCCESS released0.2.110 direct ladder55tests: gate recipe+ticker cites 1000mB resin -> 1 crystalized menril block 150ticks inverse of squeeze-fill declared-tank slice15 form. Landed declared1000mB tank drained by recipe over150ticks into crystalized block. Evidence AA exact: empty amount0 differential dry reply menril_resin1000 Fluid Reader amount1000 mid-dry progress88 drained output crystalized_menril_block1 tank amount0 refusal exact Z squeeze + A-Y green SELFTEST=1 EXIT1 TDD red dispatch rate-limit-blocked recorded tests preceded implementation. Package manifest0.2.16 gates e2e61strict0 slice0 artefact none local hosted-only report var/migration/slice-integrateddynamics-dryingbasin.md publishable yes Update (0.2.15 #2320 publisher appends; local root archive rebuilt 0.2.16 for release asset)."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-15"
 game = "26.3"
