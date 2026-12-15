@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-15"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "a8da9104a9a03c29ac26e2cd84bb35f311e42d99ebcbe4f03a1bfa5b54b80522"
+changelog = """SilentGear 0.2.27 material expansion @7ec3f5b forwarded ladder: derivation first 132 jar files 115 distinct material ids 105 missing carried set derivation order self-contained plain fold enum tier gated instance invar640/7/13/iron adamantL2 lead260/4/15/iron aquaticL2 nickel380/7/12/iron adamantL1 refined_iron512/7/15/iron stellarL1 barrier1337/5/5/wood adamantL5+holyL5 definition-filtered off tools runtime MATERIALS10to15 trait defs+instances rod MULTIPLY_TOTAL modifiers no glue deferred amethyst blaze_gold/crimson_steel/azure/quartz glowstone prismarine phantom_membrane copper parent-inheriting variants reasons. Family verdicts wielder_effect+self_repair surfaces present inventory_tick+add_effect deferred proof-design instances now exist item_magnet blocked(no carried instance blaze_gold) attribute blocked(no instance) extra_damage blocked(attack_entity damage write-back no damage field) no curios reprobe. Proof default PASS EXIT:0 assembly durability640/640 harvest7 enchant13 tieriron traits malleable3 adamant2 flexible2 unknown material unobtanium refused stone broken folded speed fastest dig exactly7 ticks ceil45/7 cobble drop obsidian burn intact unworn ES15 ET20 EU57 EW416vs458 EX5/6 exact SELFTEST FAIL EY fastest7 EXIT:1 harness fresh-world EY own launch fastest-of-4 warmed-world +5 deterministic finding. Placement correction selftest re-issued forwarded two fresh exact-tick failures licensed scoped-local finish recorded. Package198138B a8da9104 x2 identical 140tests clippy fmt check fits verify0 e2e61strict0 slice0 skills0 report var/migration/slice-silentgear-materialexpansion.md publishable yes."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-15"
 game = "26.3"
