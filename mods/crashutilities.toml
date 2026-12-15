@@ -29,9 +29,17 @@ categories = ["utility"]
 tags = ["port", "commands"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "crashutilities.hmod"
+sha256 = "b5ed713c9abd050b1a18c1ddb66fc9a90cbde5f05c2162bdba932019184ad556"
+changelog = """CrashUtilities 0.2.2 recut 0b14f8a->7ec3f5b @7ec3f5b MIT native-mod server-only/logic: repin audit logged first uses273 (capability1 handle56 hook33 macro1 method26 part4 trait12 type140) all present-identical 0b14f8a/11cd443/7ec3f5b 0 missing 0 changed; breaking intersect trait Host/ServerHost/ClientHost type Block/Command additive only (scaffolding_collision/attachment_direction/Command.denied none set/read/constructed); enumerated subset untouched entity_inside/living_breathe/server_list_ping/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp/Datapack used=False; no blocked; registry main sole0.2.1 frozen sha owners AdLf0208 MIT/native-mod 0.2.2 unused Update; adaptations product none runtime byte-identical777239b6 lib/nbt unchanged manifest pin flip+0.2.2 .horizon/sdk restaged harness CTL folder horizon-11cd443->7ec3f5b; launcher forwarded EXIT:7 logged pinbuilt override native-7ec3f5b-c7788df3efc7 crashutilities0.2.2; before33996B bf9b6ca6 after34110B b5ed713c 9 entries uses277 buildx2 forwarded identical cmp clean; ladder unit33 clippy0 warnings fmt0 check native-1/7ec3f5b fits made-for verify1/1; in-game default PASS EXIT:0 entitydata sheep+Flossy find Flossy find-miss No entities matching Nobody remove Removed1Entities sheep0/cow1/items5 callitemclear 5 Item Entities Limit1 ITEMCLEAR IN2SECONDS 5 Items cleared End0 cow1 tp nowhere Unknown dimension nowhere still0.5 64.0 0.5 the_end tp landed the_nether10.0 70.0 10.0 controls3 unstuck10 72 10 player10.5 72.0 10.5 CONTROL no-package5->5; COUNTERFACTUAL PASS EXIT:0 items5/cow1/sheep1 after cu help; SELFTEST FAIL 0 End items remain expected5 EXIT:1; gates skills PASS e2e4 strict0 check-slice0 headless no vision no flakes Tier R compiles forwarded launcher override scoped-local per exact steps."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-18"
 game = "26.3"
 file = "crashutilities.hmod"
 sha256 = "bf9b6ca6faaac51aeac4860ec0f6d2fd47150e1dbb8dd6468a845c068f8ed858"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""
