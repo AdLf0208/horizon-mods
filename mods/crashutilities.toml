@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "commands"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "crashutilities.hmod"
+sha256 = "e6eb3eecc5d9b0e8e2235e5768b37b4824fd394a53ee8fb9bf4ec72c70bb3ca5"
+changelog = """CrashUtilities 0.2.3 cu chunks bylocation @7ec3f5b: gate LoadedChunksCommand22-33 chunks[dim]/byLocation<loc>/byTicket<tic> scope named-dim else all WorldUtils42-56 location PRIMED/full-status/FULL|PARTIALLYGENERATED ticket names LoadedChunkData49-113 byLocation reply Chunks with LocationType<word>+clickable ChunkPos HashSet order NO distance ordering125-139 byTicket141-146; pin chunk_load(dimension,chunk:[i32;2],new)+chunk_unload present exit blocked(chunk_load) no status/ticket events spawn chunks load before server_started table must not reset there; deviation dispatch substitute no-arg cu chunks bylocation invocation-dimension nearest-first cap64 count header tracked-table+tick-deferred reply status filter/plain counts/byTicket NOT implemented (byTicket separately gated live loaded_chunks/full_status/tickets=form next slice). TDD red forwarded exit101 green39 (33+6 chunk parse/prune/reset/order/floor/format) second red/green joined chunks_reply burst diagnosis harness ctl messages newest-first HELP11 lines pushed first out newest-10 window now30. Package37582B e6eb3eec buildx2 identical before34110B b5ed713c ladder unit39 clippy0 fmt check0 fits made-for verify1/1 launcher forwarded EXIT:7 override local native-7ec3f5b-569672f18059 one counterfactual waiter starved~100min rotation. In-game default PASS EXIT:0 End header Chunks in minecraft:the_end:841 loaded showing nearest64 first0,0 then-1,0 0,-1 500,500 absent Nether first0,0 after100-chunk hop player1600.3 first100,100 0,0 absent latest back End first0,0 100,100 absent entitydata/find/remove callitemclear5->0 tp refusal unmoved tp10.0 70.0 10.0 unstuck10 72 10 CONTROL5->5 no Chunks-in reply COUNTERFACTUAL PASS EXIT:0 SELFTEST FAIL expected999,999 observed0,0 header841 EXIT:1 headless no vision attempts1-5 kept assertions never weakened. Gates skills PASS e2e both dirs0 check-slice0 verify1/1 report var/migration/slice-crashutilities-chunksbylocation.md gate evidence/crashutilities-chunksbylocation/gate.log MIT publishable yes Tier R compiles forwarded launcher override scoped-local logged."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-15"
 game = "26.3"
