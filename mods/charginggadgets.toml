@@ -29,9 +29,17 @@ categories = ["technology", "utility"]
 tags = ["port", "energy", "charging", "machines"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "charginggadgets.hmod"
+sha256 = "c3aaf401567eea761ead79fabc6fa14ebda6c3f1a357f373d808caff54e49a17"
+changelog = """ChargingGadgets 0.2.2 recut 0b14f8a->7ec3f5b @7ec3f5b MIT native-mod: repin audit logged before edits sections hooks749-819-854 traits215-231-244 handles1765-1930-2031 functions63-68-70 types1647-1834-1934 0 removals both jumps; frozen uses379/379 present identical hash at7ec3f5b 0 missing/changed traits identical additions only; enumerated breaking subset none touched (entity_inside/living_breathe/server_list_ping/attachment_direction/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp/Datapack uses_hit=False) indirect Block.scaffolding_collision via content Block hash identical; registry owners AdLf0208 only0.2.1 0.2.2 unused; adaptations manifest flip e2e CTL11cd443->7ec3f5b .horizon/sdk reseeded after forwarded test EXIT:101s harness FAIL re-echo src untouched; before0.2.1 50340B c7786f07 after0.2.2 50338B c3aaf401 32 entries rebuilt identical x2 forwarded cmp clean (build x3 same sha); ladder unit25 forwarded after2 logged EXIT:101 SDK-absent+seeding clippy0 fmt clean check native-1/7ec3f5b fits made-for verify forwarded EXIT:2 then local1/1; launcher forwarded EXIT:127 scoped-local override native-7ec3f5b-dc2a9e3a7814 mods[charginggadgets0.2.2] left_out=[]; in-game default PASS EXIT:0 CONTROL plain item0->0 air no reply A0/1000000 B dirt kept0FE/40t C item0FE buffer1 D1000000/1000000 station999000 E coal20000FE counter0/0 E2 station0+item60000=60000 F76t item35000->225000(+190000) station965000->775000(-190000) G stone no-buffer station10000 H held999000/1000000 placed block999000FE; counterfactual SELFTEST FAIL station holds20000FE expected19375 EXIT:1; gates check-slice0 e2e7/7 strict0 skills PASS report var/migration/slice-charginggadgets-recut7ec3f5b.md Tier R compiles forwarded launcher scoped-local logged queue-checked."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "charginggadgets.hmod"
 sha256 = "c7786f07cc38cde0c20a9bddc87a184a689d1f516ec441a588b320cf83d13b52"
-changelog = "First release"
+changelog = """First release"""
