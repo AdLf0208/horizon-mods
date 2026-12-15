@@ -3116,10 +3116,8 @@ fn ah_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, admin: bool) -> Vec<Option<
                     )
                 }
                 C::Help => {
-                    let lines: Vec<(String, &str)> = smp_auction::HELP_LINES
-                        .iter()
-                        .map(|l| ((*l).to_owned(), "gray"))
-                        .collect();
+                    let lines: Vec<(String, &str)> =
+                        a.help_lines().into_iter().map(|l| (l, "gray")).collect();
                     g.with_lore(g.button("minecraft:book", "Auction house", "white"), &lines)
                 }
                 C::Close => g.button("minecraft:barrier", "Close", "red"),

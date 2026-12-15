@@ -1,6 +1,7 @@
 // The auction house (`/ah`): players sell to players. A listing is a fixed
 // price or a timed auction; listing is free, and a sale pays the seller the
-// whole price. Listed items leave the seller's inventory at once; what
+// price less any configured `sale_tax_percent` (0 by default, burned as
+// `auction_tax`). Listed items leave the seller's inventory at once; what
 // doesn't sell (and what an auction's winner gets) waits in the player's mail
 // (`/ah claim`, or the menu's mail page). Bids are held in the `auction`
 // pool until the auction ends or someone bids more. A bid in the last
@@ -32,6 +33,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// The pool bids wait in.
 pub const POOL: &str = "auction";
+/// Maximum configurable completed-sale tax percent (clamped in use).
+pub const MAX_SALE_TAX_PERCENT: i64 = 50;
 /// Rows of the menu and its slots; listing slots a page.
 pub const ROWS: u8 = 6;
 pub const SIZE: usize = 54;
@@ -79,6 +82,10 @@ pub struct Config {
     pub bid_step_percent: i64,
     /// A bid this close to the end pushes the end back to this much.
     pub snipe_seconds: i64,
+    /// Optional percentage fee on completed sales (0 = off, clamped to `0..=50`,
+    /// integer floor, burned out of the economy; listing stays free).
+    #[serde(default)]
+    pub sale_tax_percent: i64,
 }
 
 impl Default for Config {
@@ -93,6 +100,7 @@ impl Default for Config {
             auction_hours_max: 24,
             bid_step_percent: 5,
             snipe_seconds: 60,
+            sale_tax_percent: 0,
         }
     }
 }
@@ -601,17 +609,49 @@ impl AuctionHouse {
         format!("{} {}", l.count, item_name(&l.item))
     }
 
-    /// Pays the seller `price` (from the buyer, or from the bids' pool).
+    /// Effective completed-sale tax percentage, clamped to `0..=50`.
+    pub fn sale_tax_percent(&self) -> i64 {
+        self.config.sale_tax_percent.clamp(0, MAX_SALE_TAX_PERCENT)
+    }
+
+    /// Completed-sale tax for `price` (exact integer floor).
+    pub fn sale_tax(&self, price: i64) -> i64 {
+        let pct = self.sale_tax_percent();
+        if pct <= 0 || price <= 0 {
+            return 0;
+        }
+        percent(price, pct)
+    }
+
+    /// The help button's lore, appending the sale fee note when `sale_tax_percent > 0`.
+    pub fn help_lines(&self) -> Vec<String> {
+        let mut lines: Vec<String> = HELP_LINES.iter().map(|l| (*l).to_owned()).collect();
+        let pct = self.sale_tax_percent();
+        if pct > 0 {
+            lines.push(format!(
+                "{pct}% sale fee on completed sales (listing is free)"
+            ));
+        }
+        lines
+    }
+
+    /// Pays the seller `price - fee` from the bids' pool and burns `fee` when > 0.
     fn pay_seller(
         economy: &mut Economy,
-        from: Result<u128, ()>,
+        id: u64,
         seller: u128,
         price: i64,
+        fee: i64,
     ) -> Result<(), String> {
-        match from {
-            Ok(buyer) => economy.transfer("ah_sale", buyer, seller, price),
-            Err(()) => economy.from_pool("ah_sale", POOL, seller, price, ""),
+        let fee = fee.clamp(0, price.max(0));
+        let seller_net = price - fee;
+        if seller_net > 0 {
+            economy.from_pool("ah_sale", POOL, seller, seller_net, "")?;
         }
+        if fee > 0 {
+            economy.burn_pool("auction_tax", POOL, fee, &format!("listing #{id}"))?;
+        }
+        Ok(())
     }
 
     /// How many listings a player may have at once after `played` seconds
@@ -815,13 +855,43 @@ impl AuctionHouse {
             created: now,
             ends,
         };
+        let pct = self.sale_tax_percent();
         let line = match hours {
+            None if pct > 0 => {
+                let fee = self.sale_tax(price);
+                let net = price - fee;
+                if fee > 0 {
+                    format!(
+                        "Listed #{id}: {} for {} ({:.2} each), {}h ({pct}% sale fee: -{}, you receive {} when sold).",
+                        Self::what(&l),
+                        economy.money(price),
+                        price as f64 / f64::from(l.count.max(1)),
+                        self.config.listing_hours,
+                        economy.money(fee),
+                        economy.money(net),
+                    )
+                } else {
+                    format!(
+                        "Listed #{id}: {} for {} ({:.2} each), {}h ({pct}% sale fee: you receive {} when sold).",
+                        Self::what(&l),
+                        economy.money(price),
+                        price as f64 / f64::from(l.count.max(1)),
+                        self.config.listing_hours,
+                        economy.money(net),
+                    )
+                }
+            }
             None => format!(
                 "Listed #{id}: {} for {} ({:.2} each), {}h.",
                 Self::what(&l),
                 economy.money(price),
                 price as f64 / f64::from(l.count.max(1)),
                 self.config.listing_hours
+            ),
+            Some(h) if pct > 0 => format!(
+                "Auction #{id}: {} from {}, ends in {h}h ({pct}% sale fee on final winning bid).",
+                Self::what(&l),
+                economy.money(price)
             ),
             Some(h) => format!(
                 "Auction #{id}: {} from {}, ends in {h}h.",
@@ -907,7 +977,9 @@ impl AuctionHouse {
         if let Some(rest) = rest {
             self.post(&uuid_string(me.uuid), rest, "bought");
         }
-        if let Err(e) = Self::pay_seller(economy, Err(()), seller, l.price) {
+        let fee = self.sale_tax(l.price);
+        let seller_net = l.price - fee;
+        if let Err(e) = Self::pay_seller(economy, id, seller, l.price, fee) {
             self.problems.push(format!("auction house sale #{id}: {e}"));
         }
         self.record_sale(&l, l.price, now);
@@ -922,12 +994,23 @@ impl AuctionHouse {
                 ""
             }
         ))];
-        let line = format!(
-            "{} bought your {} for {}.",
-            me.name,
-            Self::what(&l),
-            economy.money(l.price)
-        );
+        let line = if fee > 0 {
+            format!(
+                "{} bought your {} for {} (-{} fee, +{}).",
+                me.name,
+                Self::what(&l),
+                economy.money(l.price),
+                economy.money(fee),
+                economy.money(seller_net)
+            )
+        } else {
+            format!(
+                "{} bought your {} for {}.",
+                me.name,
+                Self::what(&l),
+                economy.money(l.price)
+            )
+        };
         self.notify(&mut out, &l.seller, line);
         out
     }
@@ -1180,7 +1263,9 @@ impl AuctionHouse {
                 continue;
             };
             let seller = parse_uuid(&l.seller).unwrap_or_default();
-            if let Err(e) = Self::pay_seller(economy, Err(()), seller, b.amount) {
+            let fee = self.sale_tax(b.amount);
+            let seller_net = b.amount - fee;
+            if let Err(e) = Self::pay_seller(economy, l.id, seller, b.amount, fee) {
                 self.problems
                     .push(format!("auction #{} payment: {e}", l.id));
             }
@@ -1193,13 +1278,25 @@ impl AuctionHouse {
                 economy.money(b.amount)
             );
             self.notify(&mut out, &b.uuid, line);
-            let line = format!(
-                "Auction #{} ({}) sold to {} for {}.",
-                l.id,
-                Self::what(&l),
-                b.name,
-                economy.money(b.amount)
-            );
+            let line = if fee > 0 {
+                format!(
+                    "Auction #{} ({}) sold to {} for {} (-{} fee, +{}).",
+                    l.id,
+                    Self::what(&l),
+                    b.name,
+                    economy.money(b.amount),
+                    economy.money(fee),
+                    economy.money(seller_net)
+                )
+            } else {
+                format!(
+                    "Auction #{} ({}) sold to {} for {}.",
+                    l.id,
+                    Self::what(&l),
+                    b.name,
+                    economy.money(b.amount)
+                )
+            };
             self.notify(&mut out, &l.seller.clone(), line);
         }
         out
@@ -2443,5 +2540,285 @@ mod tests {
             (3, 64)
         );
         assert!(s.wholes.is_empty());
+    }
+
+    fn audit_lines(dir: &std::path::Path) -> Vec<serde_json::Value> {
+        fs::read_to_string(dir.join("audit.log"))
+            .unwrap()
+            .lines()
+            .map(|l| serde_json::from_str(l).unwrap())
+            .collect()
+    }
+
+    #[test]
+    fn default_sale_tax_zero_preserves_legacy_payout_and_messages() {
+        // Older config.json without `sale_tax_percent` deserializes with 0%.
+        let cfg: Config = serde_json::from_str(r#"{"enabled": true}"#).unwrap();
+        assert_eq!(cfg.sale_tax_percent, 0);
+
+        let (mut e, mut ah, dir) = setup("tax-default");
+        assert_eq!(ah.sale_tax_percent(), 0);
+        assert_eq!(ah.sale_tax(4500), 0);
+        assert_eq!(
+            ah.help_lines(),
+            HELP_LINES
+                .iter()
+                .map(|l| (*l).to_owned())
+                .collect::<Vec<_>>()
+        );
+
+        let mut alex = holding("diamond", 10);
+        let listed = run(
+            &mut ah,
+            &mut e,
+            &p(ALEX, "Alex"),
+            &mut alex,
+            T0,
+            "ah sell 1000",
+        );
+        assert_eq!(
+            listed,
+            [Out::Reply(
+                "Listed #1: 10 diamond for 1,000 coins (100.00 each), 48h.".into()
+            )]
+        );
+        ah.online = [ALEX, STEVE].into();
+        let mut steve = empty();
+        let bought = ah.buy(&mut e, &p(STEVE, "Steve"), &mut steve, 1, T0 + 1);
+        assert_eq!(
+            (e.balance(ALEX), e.balance(STEVE), e.pool(POOL)),
+            (2000, 0, 0)
+        );
+        assert_eq!(total(&e), 3000);
+        assert!(bought.contains(&Out::Tell(
+            ALEX,
+            "Steve bought your 10 diamond for 1,000 coins.".into()
+        )));
+        assert!(
+            !audit_lines(&dir)
+                .iter()
+                .any(|entry| entry["kind"].as_str() == Some("auction_tax"))
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn sale_tax_three_percent_on_fixed_price_and_below_threshold() {
+        let (mut e, mut ah, dir) = setup("tax-fixed");
+        ah.config.sale_tax_percent = 3;
+        e.adjust("sell", STEVE, 5_000, "").unwrap(); // Steve has 6,000
+        let supply_before = total(&e);
+
+        let help = ah.help_lines();
+        assert_eq!(help.len(), HELP_LINES.len() + 1);
+        assert_eq!(
+            help.last().unwrap(),
+            "3% sale fee on completed sales (listing is free)"
+        );
+
+        // 4,500 at 3%: fee = 135, seller receives 4,365.
+        let mut alex = holding("diamond", 10);
+        let listed = run(
+            &mut ah,
+            &mut e,
+            &p(ALEX, "Alex"),
+            &mut alex,
+            T0,
+            "ah sell 4500",
+        );
+        assert_eq!(
+            listed,
+            [Out::Reply(
+                "Listed #1: 10 diamond for 4,500 coins (450.00 each), 48h (3% sale fee: -135 coins, you receive 4,365 coins when sold)."
+                    .into()
+            )]
+        );
+        assert_eq!(e.balance(ALEX), 1000, "listing is free");
+
+        ah.online = [ALEX, STEVE].into();
+        let mut steve = empty();
+        let bought = ah.buy(&mut e, &p(STEVE, "Steve"), &mut steve, 1, T0 + 1);
+        assert_eq!(
+            bought[0],
+            Out::Reply("Bought 10 diamond from Alex for 4,500 coins.".into())
+        );
+        assert!(bought.contains(&Out::Tell(
+            ALEX,
+            "Steve bought your 10 diamond for 4,500 coins (-135 coins fee, +4,365 coins).".into()
+        )));
+        assert_eq!(e.balance(STEVE), 6000 - 4500);
+        assert_eq!(e.balance(ALEX), 1000 + 4365);
+        assert_eq!(e.pool(POOL), 0);
+        assert_eq!(total(&e), supply_before - 135);
+        assert_eq!(e.flows().burned["auction_tax"], 135);
+
+        let tax_entries: Vec<_> = audit_lines(&dir)
+            .into_iter()
+            .filter(|entry| entry["kind"].as_str() == Some("auction_tax"))
+            .collect();
+        assert_eq!(tax_entries.len(), 1);
+        assert_eq!(tax_entries[0]["amount"].as_i64(), Some(135));
+        assert_eq!(tax_entries[0]["flow"].as_str(), Some("burned"));
+        assert_eq!(tax_entries[0]["from_pool"].as_str(), Some(POOL));
+
+        // 33 at 3%: floor(99 / 100) == 0, seller receives all 33 and no tax is burned.
+        let supply_mid = total(&e);
+        let mut dirt = holding("dirt", 1);
+        let listed_small = run(
+            &mut ah,
+            &mut e,
+            &p(ALEX, "Alex"),
+            &mut dirt,
+            T0 + 2,
+            "ah sell 33",
+        );
+        assert_eq!(
+            listed_small,
+            [Out::Reply(
+                "Listed #2: 1 dirt for 33 coins (33.00 each), 48h (3% sale fee: you receive 33 coins when sold)."
+                    .into()
+            )]
+        );
+        let bought_small = ah.buy(&mut e, &p(STEVE, "Steve"), &mut steve, 2, T0 + 3);
+        assert!(bought_small.contains(&Out::Tell(
+            ALEX,
+            "Steve bought your 1 dirt for 33 coins.".into()
+        )));
+        assert_eq!(e.balance(STEVE), 6000 - 4500 - 33);
+        assert_eq!(e.balance(ALEX), 1000 + 4365 + 33);
+        assert_eq!(e.pool(POOL), 0);
+        assert_eq!(total(&e), supply_mid);
+        let tax_count = audit_lines(&dir)
+            .iter()
+            .filter(|entry| entry["kind"].as_str() == Some("auction_tax"))
+            .count();
+        assert_eq!(tax_count, 1, "zero-fee sale writes no auction_tax entry");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn sale_tax_three_percent_on_timed_auction_win_and_offline_note() {
+        let (mut e, mut ah, dir) = setup("tax-auction");
+        ah.config.sale_tax_percent = 3;
+        let supply_before = total(&e);
+
+        let mut alex = holding("emerald", 3);
+        let listed = run(
+            &mut ah,
+            &mut e,
+            &p(ALEX, "Alex"),
+            &mut alex,
+            T0,
+            "ah auction 1000 2",
+        );
+        assert_eq!(
+            listed,
+            [Out::Reply(
+                "Auction #1: 3 emerald from 1,000 coins, ends in 2h (3% sale fee on final winning bid)."
+                    .into()
+            )]
+        );
+        assert_eq!(e.balance(ALEX), 1000, "listing an auction is free");
+
+        // Alex goes offline; Steve bids 1,000 and wins when the auction ends.
+        ah.online = [STEVE].into();
+        let bid_out = ah.bid(&mut e, &p(STEVE, "Steve"), 1, Some(1000), T0 + 1);
+        assert!(matches!(&bid_out[0], Out::Reply(_)), "{bid_out:?}");
+        assert_eq!((e.balance(STEVE), e.pool(POOL)), (0, 1000));
+
+        let end = T0 + 2 * 3_600_000;
+        let settled = ah.tick(&mut e, &[STEVE], end);
+        assert!(
+            settled.contains(&Out::Tell(
+                STEVE,
+                "You won #1 (3 emerald) for 1,000 coins: the items are in your mail (/ah claim)."
+                    .into()
+            ))
+        );
+        assert_eq!(e.pool(POOL), 0, "escrow pool drains to 0");
+        assert_eq!(e.balance(ALEX), 1000 + 970, "seller gets 1,000 - 30");
+        assert_eq!(e.balance(STEVE), 0);
+        assert_eq!(total(&e), supply_before - 30);
+        assert_eq!(e.flows().burned["auction_tax"], 30);
+
+        let tax_entries: Vec<_> = audit_lines(&dir)
+            .into_iter()
+            .filter(|entry| entry["kind"].as_str() == Some("auction_tax"))
+            .collect();
+        assert_eq!(tax_entries.len(), 1);
+        assert_eq!(tax_entries[0]["amount"].as_i64(), Some(30));
+        assert_eq!(tax_entries[0]["flow"].as_str(), Some("burned"));
+        assert_eq!(tax_entries[0]["from_pool"].as_str(), Some(POOL));
+
+        // Alex joins later and receives the offline sale note with gross, fee, and net.
+        let join = ah.tick(&mut e, &[ALEX], end + 1_000);
+        assert_eq!(
+            join,
+            [Out::Tell(
+                ALEX,
+                "Auction #1 (3 emerald) sold to Steve for 1,000 coins (-30 coins fee, +970 coins)."
+                    .into()
+            )]
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn sale_tax_clamps_out_of_range_config_values() {
+        // Negative values clamp to 0%.
+        let (mut e, mut ah, dir_neg) = setup("tax-clamp-neg");
+        ah.config.sale_tax_percent = -5;
+        assert_eq!(ah.sale_tax_percent(), 0);
+        assert_eq!(ah.sale_tax(1000), 0);
+        assert_eq!(ah.help_lines().len(), HELP_LINES.len());
+        let mut alex = holding("diamond", 1);
+        run(
+            &mut ah,
+            &mut e,
+            &p(ALEX, "Alex"),
+            &mut alex,
+            T0,
+            "ah sell 1000",
+        );
+        let mut steve = empty();
+        ah.buy(&mut e, &p(STEVE, "Steve"), &mut steve, 1, T0 + 1);
+        assert_eq!(
+            (e.balance(ALEX), e.balance(STEVE), e.pool(POOL)),
+            (2000, 0, 0)
+        );
+        assert!(
+            !audit_lines(&dir_neg)
+                .iter()
+                .any(|entry| entry["kind"].as_str() == Some("auction_tax"))
+        );
+        let _ = fs::remove_dir_all(&dir_neg);
+
+        // Values above 50% clamp to 50%.
+        let (mut e, mut ah, dir_hi) = setup("tax-clamp-hi");
+        ah.config.sale_tax_percent = 90;
+        assert_eq!(ah.sale_tax_percent(), 50);
+        assert_eq!(ah.sale_tax(1000), 500);
+        assert_eq!(
+            ah.help_lines().last().unwrap(),
+            "50% sale fee on completed sales (listing is free)"
+        );
+        let mut alex = holding("diamond", 1);
+        run(
+            &mut ah,
+            &mut e,
+            &p(ALEX, "Alex"),
+            &mut alex,
+            T0,
+            "ah sell 1000",
+        );
+        let mut steve = empty();
+        ah.buy(&mut e, &p(STEVE, "Steve"), &mut steve, 1, T0 + 1);
+        assert_eq!(
+            (e.balance(ALEX), e.balance(STEVE), e.pool(POOL)),
+            (1500, 0, 0)
+        );
+        assert_eq!(total(&e), 2500);
+        assert_eq!(e.flows().burned["auction_tax"], 500);
+        let _ = fs::remove_dir_all(&dir_hi);
     }
 }
