@@ -33,6 +33,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "tools", "armour", "equipment"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "453d6867abc95a769eefe6cf0a62c3c1e8c5f07efd3df78c32d29c91b362e937"
+changelog = """MekanismTools 0.2.6 advancements+translations carry @7ec3f5b MIT rank0 hosted run49546187644 success released0.2.110 direct native-626a0744739c: gate licence0 dispatch0 re-gates unchanged Gap2x4 parent0.2.41 8b8df362 blocked(parent-symbol mekanism:ingot_<metal>) shield pose blocked(held_use_pose flag stack.item==minecraft:shield frame_geometry426) plate blocked(no shield plate texture route) jar inventory 6advancements inventory_changed any-of parents mekanism:materials x3 mekanism:root x1 mekanismtools:alternate_armor x2 no rewards 80lang 8969keys en/fr/ja/zh complete800 others184-185 vs carried en_us only. Landed generator all6 advancements verbatim pin parses missing parents tree-only + 79 plain-path-valid lang verbatim ry_UA.json empty uppercase refused packer check_path skipped census-recorded TDD red hosted49542381330 12passed/1failed GREEN13 0.2.6 unused registry main. Evidence gh-slice run49546187644 @d2e385d no execute-if-advancement revoke-probe parsed: advancement PASS alternate_armor+paxel ungranted empty grant on criterion SELFTEST FAIL alternate_armor granted expected observed not granted Couldnt revoke EXIT1 trim240 shield blocking PASS default72/72 EXIT0 no screenshot hosted text. Package383068B 453d6867 743entries x2 local identical check/fits0 verify1of1(13tests) slice0 e2e20strict0 cleanup target376K deleted clone auto-removed report var/migration/slice-mekanismtools-advancements.md publishable yes Update (0.2.5 #2304 merged fresh manual gh branch)."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-15"
 game = "26.3"
