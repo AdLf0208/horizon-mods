@@ -24,9 +24,25 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "enchanting", "machines", "utility"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "8662dca1ffd9814bcdd06e82b58c283d0cc46f725708ca4eea13cc98e03cdc57"
+changelog = """DisenchantingTable 0.2.3 server config experience_cost @7ec3f5b: gate upstream22b228f DisEnchantingTableServer10-17 six-knob defaults cost25 file config/disenchanting_table-server.toml21-30 missing copied unparsed32-53 parse-all cost62 no default toIntExact throws read once startup DisEnchantingTable12 no live reload; pin register_configs+Config::new(Server) disenchanting_table-server.toml mod_configs12-19 game237-265 config_loading text hand-over20-33 config_reloading mtime poll1/s34-45 readout cost= live cell proven crashutilities; automatic DEFERRED upstream BE tick nearest player<=16 saved per-BE progress DisEnchantingTableBlockEntity117-141 + menu swap90 second family not contiguous. Exact native-7ec3f5b-818edbec88d4 left_out=[] default cost25 xp135 level9 ready=true click output sharpness3 cost25 xp110 charge25 control Unknown item/block; config leg harness found game/config/disenchanting_table-server.toml experience_cost=25 rewrote30 readout cost30 xp135 click output enchanted_book sharpness3 cost30 xp105 charge30 exact; SELFTEST FAIL expected25 under cost30 observed30 xp135->105 EXIT:1 empty/unenchanted/no-book/0xp+vanilla station green PASS EXIT:0. Ladder TDD red E0425 forwarded green32 (26 intact) clippy/fmt/check/fits forwarded launcher forwarded127 pinbuilt override verify local1/1 (forwarded EXIT:1 stale-remote pull-back repaired re-verified). Package58243B 8662dca1 24 entries gates check-slice0 e2e10/10 strict0 skills PASS deviations live reload vs startup-only parser default/clamp vs throw subset file other five knobs baked report var/migration/slice-disenchanting_table-serverconfig.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "8c19145c6a1e16b9ee7c19222520dae243ea8a584fecbbbc5af26ce9e09e4a41"
+changelog = """DisenchantingTable 0.2.2 recut 0b14f8a->7ec3f5b @7ec3f5b Unlicense native-mod: repin audit logged before edits crosses two retired pins census hooks749->854 traits215->244 handles1765->2031 types1647->1934 0 removals; frozen uses365: 230 top-level identical-hash +135 member identical-hash at7ec3f5b changed parents additive only (traits gain methods 0 removed/signature; Command +unused denied; RegistrationContext fields identical); enumerated breaking subset none used (entity_inside/living_breathe/server_list_ping/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp.Rotate/Datapack* 0 uses 0 src) indirect Block.scaffolding_collision/attachment_direction new fields neither used Block::new identical; registry GitLab main owners AdLf0208 kind native-mod versions[0.2.1] 0.2.2 unused Update; adaptations none src runtime carry-over manifest flips+e2e CTL pin flip only; before0.2.1 55345B 7ff3de30 after0.2.2 55397B 8c19145c 24 entries rebuilt identical x2 forwarded cmp clean; ladder unit26 forwarded (one retry after SDK materialisation per placement rule; killed local waiter re-issued forwarded) clippy0 fmt clean buildx2 check native-1/7ec3f5b fits made-for all forwarded bare PATH verify1/1 local; launcher forwarded exit127 logged pinbuilt override native-7ec3f5b-93da526f696b EXIT:0; in-game native-7ec3f5b-93da526f696b left_out=[] control Unknown item/block disenchanting_table air info Unknown or incomplete command; empty input/output none ready=false loaded input_ench sharpness:3 book ready=true cost25 xp135 level9 click input none book none output enchanted_book sharpness:3 xp135->110 exact taken via menu1 held; controls unenchanted refused no-book nothing lost 0xp nothing lost/charged vanilla station ours unchanged; PASS E2E EXIT:0 SELFTEST FAIL sword stripped check alive EXIT:1 no flakes/assertions weakened; gates check-slice0 e2e8/8 strict0 skills PASS Tier G skipped brief names no probe Tier R compiles forwarded report var/migration/slice-disenchanting_table-recut7ec3f5b.md."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "disenchanting_table.hmod"
 sha256 = "7ff3de30ee854f79d9ddbd501d3f68dacac0ac6219684b470c094340ed2e9323"
-changelog = "First release"
+changelog = """First release"""
