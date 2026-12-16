@@ -633,6 +633,7 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "warp <name:word>",
         "warps",
         "tpa <player:player_name>",
+        "tpahere <player:player_name>",
         "tpaccept [player:player_name]",
         "tpdeny [player:player_name]",
         "rules",
@@ -1888,12 +1889,12 @@ fn heads() -> bool {
 /// The command words that do nothing in this world: a part an operator switched off (`/smp off`),
 /// or one `config.json` leaves off (gambling is off until the owner turns it on).
 pub(crate) fn disabled_words(host: &mut dyn mod_api::ServerHost) -> Vec<&'static str> {
-    const WORDS: [&str; 39] = [
+    const WORDS: [&str; 40] = [
         "balance", "bal", "pay", "baltop", "eco", "money", "worth", "sell", "buy", "shop",
         "market", "ah", "trade", "coinflip", "lottery", "casino", "claim", "unclaim", "claims",
         "trust", "untrust", "sidebar", "nick", "realname", "spawn", "setspawn", "home", "sethome",
-        "delhome", "homes", "warp", "warps", "setwarp", "delwarp", "tpa", "tpaccept", "tpdeny",
-        "rules", "back",
+        "delhome", "homes", "warp", "warps", "setwarp", "delwarp", "tpa", "tpahere", "tpaccept",
+        "tpdeny", "rules", "back",
     ];
     let game = Game::new(host);
     let Some(dir) = game.native_world_dir() else {
@@ -2010,7 +2011,7 @@ pub(crate) fn perform(
     // A nickname where a command names a player: the player's name.
     let names_a_player = matches!(
         word,
-        "pay" | "tpa" | "trade" | "playtime" | "tpaccept" | "tpdeny" | "eco" | "money"
+        "pay" | "tpa" | "tpahere" | "trade" | "playtime" | "tpaccept" | "tpdeny" | "eco" | "money"
     );
     let resolved = smp
         .nicks
