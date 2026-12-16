@@ -5,7 +5,7 @@
 //! `staff-tools.lag` (op level 3 by default).
 
 use std::collections::{BTreeMap, HashMap, HashSet};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use mod_api::text::TextClick;
 use mod_api::{
@@ -34,10 +34,16 @@ const TICKS_PER_SECOND: u32 = 20;
 /// Zero-overhead fast paths for `level_tick_post` and `server_tick` when idle.
 static SCAN_PENDING: AtomicBool = AtomicBool::new(false);
 static PROFILE_ACTIVE: AtomicBool = AtomicBool::new(false);
+/// Set once we observe more `level_tick_post` passes per global tick than dimensions exist
+/// (i.e. `[regions] enabled = true`), so `/hotchunks` collects and merges every region's chunks.
+static MULTI_REGION: AtomicBool = AtomicBool::new(false);
+static LEVEL_TICKS_THIS_TICK: AtomicU32 = AtomicU32::new(0);
 
 pub fn reset_atomics() {
     SCAN_PENDING.store(false, Ordering::Relaxed);
     PROFILE_ACTIVE.store(false, Ordering::Relaxed);
+    MULTI_REGION.store(false, Ordering::Relaxed);
+    LEVEL_TICKS_THIS_TICK.store(0, Ordering::Relaxed);
 }
 
 /// What `/hotchunks` ranks chunks by.
@@ -684,15 +690,30 @@ pub struct LagState {
     profiler: Option<TrackedProfile>,
 }
 
+enum ScanData {
+    Entities {
+        buckets: HashMap<ChunkKey, EntityChunkStats>,
+        totals: EntityTotals,
+        seen_entity_chunks: HashSet<ChunkKey>,
+    },
+    BlockEntities {
+        buckets: HashMap<ChunkKey, BlockChunkStats>,
+        total_be: u64,
+        total_hoppers: u64,
+        tile_budget: usize,
+        seen_be_chunks: HashSet<ChunkKey>,
+    },
+}
+
 struct PendingScan {
     requester_uuid: Option<u128>,
     filter: ChunkFilter,
     health: TickSummary,
-    total_chunks: usize,
-    buckets: HashMap<ChunkKey, EntityChunkStats>,
-    totals: EntityTotals,
+    seen_loaded_chunks: HashSet<ChunkKey>,
+    data: ScanData,
     truncated: bool,
     pending_dims: BTreeMap<String, bool>,
+    multi_region: bool,
     ticks_waited: u8,
 }
 
@@ -977,6 +998,105 @@ fn deliver_async(host: &mut dyn ServerHost, requester_uuid: Option<u128>, lines:
     }
 }
 
+fn is_multi_region_active(host: &dyn ServerHost) -> bool {
+    if MULTI_REGION.load(Ordering::Relaxed) {
+        return true;
+    }
+    let mut saw_local = false;
+    let mut saw_far = false;
+    for p in host.players().server_players() {
+        if state::is_local_player(host, p) {
+            saw_local = true;
+        } else {
+            saw_far = true;
+        }
+        if saw_local && saw_far {
+            MULTI_REGION.store(true, Ordering::Relaxed);
+            return true;
+        }
+    }
+    false
+}
+
+fn record_loaded_chunks(
+    host: &dyn ServerHost,
+    level: LevelRef,
+    dim: &str,
+    seen_loaded: &mut HashSet<ChunkKey>,
+) -> Option<Vec<[i32; 2]>> {
+    let loaded = level.loaded_chunks(host)?;
+    let coords: Vec<[i32; 2]> = loaded.iter().map(|c| c.pos()).collect();
+    for &[cx, cz] in &coords {
+        seen_loaded.insert(ChunkKey::new(dim, cx, cz));
+    }
+    Some(coords)
+}
+
+struct BlockScanAcc<'a> {
+    tile_budget: &'a mut usize,
+    buckets: &'a mut HashMap<ChunkKey, BlockChunkStats>,
+    total_be: &'a mut u64,
+    total_hoppers: &'a mut u64,
+    seen_be_chunks: &'a mut HashSet<ChunkKey>,
+}
+
+fn scan_level_block_entities(
+    host: &dyn ServerHost,
+    level: LevelRef,
+    dim: &str,
+    chunk_coords: &[[i32; 2]],
+    players: &[PlayerLoc],
+    acc: &mut BlockScanAcc<'_>,
+) -> bool {
+    let new_coords: Vec<[i32; 2]> = chunk_coords
+        .iter()
+        .copied()
+        .filter(|&[cx, cz]| !acc.seen_be_chunks.contains(&ChunkKey::new(dim, cx, cz)))
+        .collect();
+    if new_coords.is_empty() {
+        return false;
+    }
+    if *acc.tile_budget == 0 {
+        return true;
+    }
+    let (min_y, height) = level.height(host).unwrap_or((-64, 384));
+    let max_y = min_y.saturating_add(height);
+    let dim_players: Vec<[f64; 3]> = players
+        .iter()
+        .filter(|p| p.dimension == dim)
+        .map(|p| p.pos)
+        .collect();
+    let (tiles, dim_truncated) = plan_be_tiles(&new_coords, &dim_players, *acc.tile_budget);
+    *acc.tile_budget = acc.tile_budget.saturating_sub(tiles.len());
+    let mut newly_scanned_chunks = HashSet::new();
+    for &[cx, cz] in &new_coords {
+        let tile = (cx.div_euclid(8), cz.div_euclid(8));
+        if tiles.contains(&tile) {
+            newly_scanned_chunks.insert(ChunkKey::new(dim, cx, cz));
+        }
+    }
+    for (tx, tz) in tiles {
+        let min = [tx * 128, min_y, tz * 128];
+        let max = [tx * 128 + 128, max_y, tz * 128 + 128];
+        let Some(found) = level.block_entities(host, min, max) else {
+            continue;
+        };
+        for be in found {
+            let key = ChunkKey::new(dim, be.pos[0].div_euclid(16), be.pos[2].div_euclid(16));
+            if acc.seen_be_chunks.contains(&key) {
+                continue;
+            }
+            *acc.total_be += 1;
+            if short_id(&be.id) == "hopper" {
+                *acc.total_hoppers += 1;
+            }
+            acc.buckets.entry(key).or_default().record(&be.id, be.pos);
+        }
+    }
+    acc.seen_be_chunks.extend(newly_scanned_chunks);
+    dim_truncated
+}
+
 /// `/hotchunks [filter]` and `/staff lag [chunks [filter]]`.
 pub fn hotchunks(
     host: &mut dyn ServerHost,
@@ -996,37 +1116,49 @@ pub fn hotchunks(
     };
     let health = tick_summary(host);
     let levels = host.levels().list_levels();
+    let multi_region = is_multi_region_active(host);
 
     if filter.is_block_entities() {
         let players = snapshot_players(host, actor.uuid);
-        run_block_entity_scan(host, actor, health, &players, &levels, filter);
+        run_block_entity_scan(host, actor, health, &players, &levels, filter, multi_region);
         return;
     }
 
-    let mut total_chunks = 0usize;
+    let mut seen_loaded_chunks = HashSet::new();
     let mut buckets = HashMap::new();
     let mut totals = EntityTotals::default();
+    let mut seen_entity_chunks = HashSet::new();
     let mut truncated = false;
     let mut pending_dims = BTreeMap::new();
 
     for level in levels {
         let dim = level_dim_id(host, level);
-        if let Some(chunks) = level.loaded_chunks(host) {
-            total_chunks += chunks.len();
-        }
+        let _ = record_loaded_chunks(host, level, &dim, &mut seen_loaded_chunks);
         if let Some(entities) = level.all_entities(host) {
-            truncated |= scan_level_entities(host, &dim, &entities, &mut buckets, &mut totals);
+            let mut local_buckets = HashMap::new();
+            let mut local_totals = EntityTotals::default();
+            truncated |=
+                scan_level_entities(host, &dim, &entities, &mut local_buckets, &mut local_totals);
+            merge_entity_buckets(
+                local_buckets,
+                &mut buckets,
+                &mut totals,
+                &mut seen_entity_chunks,
+            );
+            if multi_region {
+                pending_dims.insert(dim, true);
+            }
         } else {
             pending_dims.insert(dim, false);
         }
     }
 
-    if pending_dims.is_empty() {
+    if !multi_region && pending_dims.is_empty() {
         let players = snapshot_players(host, actor.uuid);
         let lines = format_entity_report(
             ScanMeta {
                 health,
-                total_chunks,
+                total_chunks: seen_loaded_chunks.len(),
                 truncated,
                 skipped_dims: 0,
             },
@@ -1039,10 +1171,10 @@ pub fn hotchunks(
         return;
     }
 
-    // One or more loaded dimensions are currently parked: capture them during the next tick's
-    // `level_tick_post` passes (50ms) and deliver the merged multi-dimension report at tick end.
+    // One or more dimensions are parked, or regions are active: collect all remaining regions
+    // across `level_tick_post` and deliver the merged report at tick end.
     // Never overwrite an already-accepted deferred scan.
-    let pending_count = pending_dims.len();
+    let pending_count = pending_dims.len().max(1);
     let accepted = state::with(|s| {
         if s.lag.pending_scan.is_some() {
             return false;
@@ -1051,11 +1183,15 @@ pub fn hotchunks(
             requester_uuid: actor.uuid,
             filter,
             health,
-            total_chunks,
-            buckets,
-            totals,
+            seen_loaded_chunks,
+            data: ScanData::Entities {
+                buckets,
+                totals,
+                seen_entity_chunks,
+            },
             truncated,
             pending_dims,
+            multi_region,
             ticks_waited: 0,
         });
         true
@@ -1074,6 +1210,24 @@ pub fn hotchunks(
     }
 }
 
+fn merge_entity_buckets(
+    local_buckets: HashMap<ChunkKey, EntityChunkStats>,
+    into: &mut HashMap<ChunkKey, EntityChunkStats>,
+    totals: &mut EntityTotals,
+    seen_entity_chunks: &mut HashSet<ChunkKey>,
+) {
+    for (key, stats) in local_buckets {
+        if !seen_entity_chunks.insert(key.clone()) {
+            continue;
+        }
+        totals.total += u64::from(stats.total);
+        totals.items += u64::from(stats.items);
+        totals.mobs += u64::from(stats.mobs());
+        totals.vehicles += u64::from(stats.vehicles);
+        into.insert(key, stats);
+    }
+}
+
 fn run_block_entity_scan(
     host: &mut dyn ServerHost,
     actor: &Actor,
@@ -1081,86 +1235,173 @@ fn run_block_entity_scan(
     players: &[PlayerLoc],
     levels: &[LevelRef],
     filter: ChunkFilter,
+    multi_region: bool,
 ) {
-    let mut total_chunks = 0usize;
+    let mut seen_loaded_chunks = HashSet::new();
     let mut total_be = 0u64;
     let mut total_hoppers = 0u64;
     let mut truncated = false;
     let mut buckets: HashMap<ChunkKey, BlockChunkStats> = HashMap::new();
+    let mut seen_be_chunks = HashSet::new();
     let mut tile_budget = MAX_BE_TILES;
+    let mut pending_dims = BTreeMap::new();
 
     for &level in levels {
         let dim = level_dim_id(host, level);
-        let Some(loaded) = level.loaded_chunks(host) else {
+        let Some(chunk_coords) = record_loaded_chunks(host, level, &dim, &mut seen_loaded_chunks)
+        else {
+            pending_dims.insert(dim, false);
             continue;
         };
-        total_chunks += loaded.len();
-        if loaded.is_empty() || tile_budget == 0 {
-            if !loaded.is_empty() {
-                truncated = true;
-            }
-            continue;
-        }
-        let (min_y, height) = level.height(host).unwrap_or((-64, 384));
-        let max_y = min_y.saturating_add(height);
-        let chunk_coords: Vec<[i32; 2]> = loaded.iter().map(|c| c.pos()).collect();
-        let dim_players: Vec<[f64; 3]> = players
-            .iter()
-            .filter(|p| p.dimension == dim)
-            .map(|p| p.pos)
-            .collect();
-        let (tiles, dim_truncated) = plan_be_tiles(&chunk_coords, &dim_players, tile_budget);
-        truncated |= dim_truncated;
-        tile_budget = tile_budget.saturating_sub(tiles.len());
-
-        for (tx, tz) in tiles {
-            let min = [tx * 128, min_y, tz * 128];
-            let max = [tx * 128 + 128, max_y, tz * 128 + 128];
-            let Some(found) = level.block_entities(host, min, max) else {
-                continue;
-            };
-            for be in found {
-                total_be += 1;
-                if short_id(&be.id) == "hopper" {
-                    total_hoppers += 1;
-                }
-                let key = ChunkKey::new(&dim, be.pos[0].div_euclid(16), be.pos[2].div_euclid(16));
-                buckets.entry(key).or_default().record(&be.id, be.pos);
-            }
+        let mut acc = BlockScanAcc {
+            tile_budget: &mut tile_budget,
+            buckets: &mut buckets,
+            total_be: &mut total_be,
+            total_hoppers: &mut total_hoppers,
+            seen_be_chunks: &mut seen_be_chunks,
+        };
+        truncated |= scan_level_block_entities(host, level, &dim, &chunk_coords, players, &mut acc);
+        if multi_region {
+            pending_dims.insert(dim, true);
         }
     }
 
-    let lines = format_block_report(
-        ScanMeta {
+    if !multi_region && pending_dims.is_empty() {
+        let lines = format_block_report(
+            ScanMeta {
+                health,
+                total_chunks: seen_loaded_chunks.len(),
+                truncated,
+                skipped_dims: 0,
+            },
+            total_be,
+            total_hoppers,
+            &buckets,
+            players,
+            filter,
+        );
+        deliver_sync(host, actor, &lines);
+        return;
+    }
+
+    let pending_count = pending_dims.len().max(1);
+    let accepted = state::with(|s| {
+        if s.lag.pending_scan.is_some() {
+            return false;
+        }
+        s.lag.pending_scan = Some(PendingScan {
+            requester_uuid: actor.uuid,
+            filter,
             health,
-            total_chunks,
+            seen_loaded_chunks,
+            data: ScanData::BlockEntities {
+                buckets,
+                total_be,
+                total_hoppers,
+                tile_budget,
+                seen_be_chunks,
+            },
             truncated,
-            skipped_dims: 0,
-        },
-        total_be,
-        total_hoppers,
-        &buckets,
-        players,
-        filter,
-    );
-    deliver_sync(host, actor, &lines);
+            pending_dims,
+            multi_region,
+            ticks_waited: 0,
+        });
+        true
+    })
+    .unwrap_or(false);
+    if !accepted {
+        return actor.answer(host, "lag-scan-busy", &[]);
+    }
+    SCAN_PENDING.store(true, Ordering::Release);
+    if actor.uuid.is_none() {
+        actor.answer(
+            host,
+            "lag-scanning",
+            &[("dims", &pending_count.to_string())],
+        );
+    }
 }
 
-/// Captures entities of any parked dimension while that level is in-place during `level_tick_post`.
+/// Captures chunks/entities/block-entities of every ticking region and dimension during
+/// `level_tick_post`, merging disjoint chunks across regions without overwriting or double-counting.
 pub fn on_level_tick_post(host: &mut dyn ServerHost, level: LevelRef) {
+    if !MULTI_REGION.load(Ordering::Relaxed) {
+        LEVEL_TICKS_THIS_TICK.fetch_add(1, Ordering::Relaxed);
+    }
     if !SCAN_PENDING.load(Ordering::Acquire) {
         return;
     }
     let dim = level_dim_id(host, level);
-    let needed = state::with(|s| {
-        s.lag
-            .pending_scan
-            .as_ref()
-            .is_some_and(|scan| scan.pending_dims.get(&dim) == Some(&false))
-    });
-    if needed != Some(true) {
+    let scan_info = state::with(|s| {
+        let scan = s.lag.pending_scan.as_ref()?;
+        let is_be = matches!(scan.data, ScanData::BlockEntities { .. });
+        let requester_uuid = scan.requester_uuid;
+        let (tile_budget, seen_be) = match &scan.data {
+            ScanData::BlockEntities {
+                tile_budget,
+                seen_be_chunks,
+                ..
+            } => (*tile_budget, seen_be_chunks.clone()),
+            ScanData::Entities { .. } => (0, HashSet::new()),
+        };
+        Some((is_be, requester_uuid, tile_budget, seen_be))
+    })
+    .flatten();
+    let Some((is_be, requester_uuid, mut tile_budget, mut seen_be_snapshot)) = scan_info else {
+        return;
+    };
+
+    let mut local_loaded = HashSet::new();
+    let chunk_coords = record_loaded_chunks(host, level, &dim, &mut local_loaded);
+
+    if is_be {
+        let Some(chunk_coords) = chunk_coords else {
+            return;
+        };
+        let players = snapshot_players(host, requester_uuid);
+        let mut local_buckets = HashMap::new();
+        let mut local_be = 0u64;
+        let mut local_hoppers = 0u64;
+        let before_budget = tile_budget;
+        let mut acc = BlockScanAcc {
+            tile_budget: &mut tile_budget,
+            buckets: &mut local_buckets,
+            total_be: &mut local_be,
+            total_hoppers: &mut local_hoppers,
+            seen_be_chunks: &mut seen_be_snapshot,
+        };
+        let local_truncated =
+            scan_level_block_entities(host, level, &dim, &chunk_coords, &players, &mut acc);
+        let tiles_used = before_budget.saturating_sub(tile_budget);
+        state::with(|s| {
+            if let Some(scan) = s.lag.pending_scan.as_mut() {
+                scan.pending_dims.insert(dim, true);
+                scan.seen_loaded_chunks.extend(local_loaded);
+                scan.truncated |= local_truncated;
+                if let ScanData::BlockEntities {
+                    buckets,
+                    total_be,
+                    total_hoppers,
+                    tile_budget: shared_budget,
+                    seen_be_chunks,
+                } = &mut scan.data
+                {
+                    *shared_budget = shared_budget.saturating_sub(tiles_used);
+                    for (key, stats) in local_buckets {
+                        if !seen_be_chunks.insert(key.clone()) {
+                            continue;
+                        }
+                        *total_be += u64::from(stats.total);
+                        *total_hoppers += u64::from(stats.hoppers);
+                        buckets.insert(key, stats);
+                    }
+                    seen_be_chunks.extend(seen_be_snapshot);
+                }
+            }
+        });
         return;
     }
+
     let Some(entities) = level.all_entities(host) else {
         return;
     };
@@ -1170,17 +1411,17 @@ pub fn on_level_tick_post(host: &mut dyn ServerHost, level: LevelRef) {
         scan_level_entities(host, &dim, &entities, &mut local_buckets, &mut local_totals);
 
     state::with(|s| {
-        if let Some(scan) = s.lag.pending_scan.as_mut()
-            && scan.pending_dims.get(&dim) == Some(&false)
-        {
+        if let Some(scan) = s.lag.pending_scan.as_mut() {
             scan.pending_dims.insert(dim, true);
+            scan.seen_loaded_chunks.extend(local_loaded);
             scan.truncated |= local_truncated;
-            scan.totals.total += local_totals.total;
-            scan.totals.items += local_totals.items;
-            scan.totals.mobs += local_totals.mobs;
-            scan.totals.vehicles += local_totals.vehicles;
-            for (k, v) in local_buckets {
-                scan.buckets.insert(k, v);
+            if let ScanData::Entities {
+                buckets,
+                totals,
+                seen_entity_chunks,
+            } = &mut scan.data
+            {
+                merge_entity_buckets(local_buckets, buckets, totals, seen_entity_chunks);
             }
         }
     });
@@ -1333,17 +1574,24 @@ fn deliver_finished_profile_if_ready(host: &mut dyn ServerHost) {
     }
 }
 
-/// Completes deferred multi-dimension scans and auto-delivers finished profiler sessions.
+/// Completes deferred multi-dimension/multi-region scans and auto-delivers finished profiler sessions.
 pub fn tick(host: &mut dyn ServerHost, ticks: u64) {
+    if !MULTI_REGION.load(Ordering::Relaxed) {
+        let level_passes = LEVEL_TICKS_THIS_TICK.swap(0, Ordering::Relaxed);
+        let dims = host.levels().list_levels().len() as u32;
+        if dims > 0 && level_passes > dims {
+            MULTI_REGION.store(true, Ordering::Relaxed);
+        }
+    }
     if SCAN_PENDING.load(Ordering::Acquire) {
         let ready = state::with(|s| {
             let scan = s.lag.pending_scan.as_mut()?;
             scan.ticks_waited = scan.ticks_waited.saturating_add(1);
             let all_done = scan.pending_dims.values().all(|&done| done);
-            // Complete immediately when all parked dimensions have responded; otherwise wait
-            // through the end of the next server tick (ticks_waited == 2) so dimensions that
-            // had already ticked in the command's tick get their next `level_tick_post` pass.
-            if all_done || scan.ticks_waited >= 2 {
+            // In single-region mode, complete immediately when all parked dimensions have
+            // responded; otherwise wait through the end of the next server tick (ticks_waited == 2)
+            // so parked dimensions or sibling regions get their next `level_tick_post` pass.
+            if (!scan.multi_region && all_done) || scan.ticks_waited >= 2 {
                 s.lag.pending_scan.take()
             } else {
                 None
@@ -1356,18 +1604,30 @@ pub fn tick(host: &mut dyn ServerHost, ticks: u64) {
             // Re-snapshot visible players at delivery time so staff who vanished between
             // request and delivery are not leaked to viewers without `staff-tools.vanish.see`.
             let players = snapshot_players(host, scan.requester_uuid);
-            let lines = format_entity_report(
-                ScanMeta {
-                    health: scan.health,
-                    total_chunks: scan.total_chunks,
-                    truncated: scan.truncated,
-                    skipped_dims: skipped,
-                },
-                scan.totals,
-                &scan.buckets,
-                &players,
-                scan.filter,
-            );
+            let meta = ScanMeta {
+                health: scan.health,
+                total_chunks: scan.seen_loaded_chunks.len(),
+                truncated: scan.truncated,
+                skipped_dims: skipped,
+            };
+            let lines = match scan.data {
+                ScanData::Entities {
+                    buckets, totals, ..
+                } => format_entity_report(meta, totals, &buckets, &players, scan.filter),
+                ScanData::BlockEntities {
+                    buckets,
+                    total_be,
+                    total_hoppers,
+                    ..
+                } => format_block_report(
+                    meta,
+                    total_be,
+                    total_hoppers,
+                    &buckets,
+                    &players,
+                    scan.filter,
+                ),
+            };
             deliver_async(host, scan.requester_uuid, &lines);
         }
     }
@@ -2328,6 +2588,15 @@ mod tests {
             let p = self.players.get(&player.uuid())?;
             mod_api::Identifier::parse(p.dim).ok()
         }
+        fn player_inventory_slots(
+            &self,
+            _player: PlayerRef,
+        ) -> Option<Vec<(u32, mod_api::ItemStack)>> {
+            None
+        }
+        fn player_abilities(&self, _player: PlayerRef) -> Option<mod_api::PlayerAbilities> {
+            None
+        }
     }
     impl PlayersClientBackend for MockLagHost {}
     mod_api::impl_backend_areas!(MockLagHost, except(entities, keys, levels, players));
@@ -2800,6 +3069,135 @@ mod tests {
         let lines: Vec<String> = host.players[&3].told.iter().map(text_plain).collect();
         assert!(
             lines.iter().any(|l| l.contains("[1 idle dim]")),
+            "{lines:?}"
+        );
+        state::set(None);
+    }
+
+    #[test]
+    fn multi_region_hotchunks_merges_same_dimension_without_overwrite_or_double_count() {
+        let _serial = serial();
+        init_state("lag-multiregion");
+        let ow = MockLagHost::level_ref("minecraft:overworld");
+
+        // Region A holds chunk (0, 0) with 6 cows.
+        let mut region_a = MockLagHost::new();
+        region_a.levels_svc.refs = vec![ow];
+        region_a.dims.insert(
+            "minecraft:overworld",
+            MockDim {
+                in_place: true,
+                chunks: vec![[0, 0]],
+                ..MockDim::default()
+            },
+        );
+        let admin = region_a.add_player(3, 12, "Admin", "minecraft:overworld", [4.0, 64.0, 4.0], 3);
+        let _far = region_a.add_player(
+            4,
+            13,
+            "Farmer",
+            "minecraft:overworld",
+            [1604.0, 64.0, 4.0],
+            0,
+        );
+        for i in 0..6 {
+            region_a.add_entity(
+                "minecraft:overworld",
+                MockEntity {
+                    id: 100 + i,
+                    kind: "minecraft:cow".into(),
+                    pos: [4.0, 64.0, 4.0],
+                    category: MobCategory::Creature,
+                    is_enemy: false,
+                    is_animal: true,
+                },
+            );
+        }
+
+        // Region B holds chunk (100, 0) in the SAME overworld dimension with 20 items.
+        let mut region_b = MockLagHost::new();
+        region_b.levels_svc.refs = vec![ow];
+        region_b.dims.insert(
+            "minecraft:overworld",
+            MockDim {
+                in_place: true,
+                chunks: vec![[100, 0]],
+                ..MockDim::default()
+            },
+        );
+        region_b.add_player(3, 12, "Admin", "minecraft:overworld", [4.0, 64.0, 4.0], 3);
+        region_b.add_player(
+            4,
+            13,
+            "Farmer",
+            "minecraft:overworld",
+            [1604.0, 64.0, 4.0],
+            0,
+        );
+        for i in 0..20 {
+            region_b.add_entity(
+                "minecraft:overworld",
+                MockEntity {
+                    id: 200 + i,
+                    kind: "minecraft:item".into(),
+                    pos: [1604.0, 64.0, 4.0],
+                    category: MobCategory::Misc,
+                    is_enemy: false,
+                    is_animal: false,
+                },
+            );
+        }
+
+        // Two regions ticking the single overworld dimension auto-detects multi-region mode.
+        on_level_tick_post(&mut region_a, ow);
+        on_level_tick_post(&mut region_b, ow);
+        tick(&mut region_a, 1);
+        assert!(MULTI_REGION.load(Ordering::Relaxed));
+
+        // Admin runs `/hotchunks` inside Region A.
+        let src = CommandSource::Player {
+            player: admin,
+            permission: PermissionLevel::Admins,
+        };
+        assert!(command::run(
+            &mut region_a,
+            &src,
+            &invocation(&["hotchunks"], vec![])
+        ));
+        assert!(SCAN_PENDING.load(Ordering::Relaxed));
+
+        // Both regions tick; Region A even ticks twice during the 2-tick window!
+        on_level_tick_post(&mut region_a, ow);
+        on_level_tick_post(&mut region_b, ow);
+        tick(&mut region_a, 2);
+        assert!(
+            SCAN_PENDING.load(Ordering::Relaxed),
+            "multi-region waits 2 ticks"
+        );
+        on_level_tick_post(&mut region_a, ow);
+        tick(&mut region_a, 3);
+        assert!(!SCAN_PENDING.load(Ordering::Relaxed));
+
+        let lines: Vec<String> = region_a.players[&3].told.iter().map(text_plain).collect();
+        // Header must show exact merged totals: 2 chunks, 26 ent (20 items, 6 mobs) — no double count!
+        assert!(
+            lines.iter().any(|l| l.contains("2 chunks")
+                && l.contains("26 ent")
+                && l.contains("20 items")
+                && l.contains("6 mobs")),
+            "expected merged 2 chunks / 26 ent (20 items, 6 mobs), got {lines:?}"
+        );
+        // #1 is Region B's chunk (100,0) with 20 items; #2 is Region A's chunk (0,0) with 6 cows.
+        assert!(
+            lines
+                .iter()
+                .any(|l| l.contains("#1") && l.contains("100,0") && l.contains("20 ent")),
+            "{lines:?}"
+        );
+        assert!(
+            lines
+                .iter()
+                .any(|l| l.contains("#2") && l.contains("0,0") && l.contains("6 ent")),
             "{lines:?}"
         );
         state::set(None);

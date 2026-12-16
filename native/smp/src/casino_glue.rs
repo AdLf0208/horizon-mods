@@ -66,6 +66,30 @@ fn items(
 
 /// Opens (again) the player's casino menu on its view: a new window, titled
 /// for the game. False when it couldn't open.
+pub(crate) fn open_menu(
+    game: &mut Game<'_>,
+    casino: &mut Casino,
+    economy: &Economy,
+    uuid: u128,
+    now: i64,
+) -> bool {
+    open(game, casino, economy, uuid, now)
+}
+
+/// Updates the items of a player's open casino menu in their owning region.
+pub(crate) fn show_menu(
+    game: &mut Game<'_>,
+    casino: &Casino,
+    economy: &Economy,
+    uuid: u128,
+    now: i64,
+) {
+    if casino.seats.get(&uuid).is_some_and(|s| s.window.is_some()) {
+        let items = items(game, casino, economy, uuid, now);
+        game.native_set_menu_items(uuid, items);
+    }
+}
+
 fn open(game: &mut Game<'_>, casino: &mut Casino, economy: &Economy, uuid: u128, now: i64) -> bool {
     let Some(view) = casino.seats.get(&uuid).map(|s| s.view) else {
         return false;
@@ -126,36 +150,40 @@ pub(crate) fn clicked(
     let now = crate::now_ms();
     economy.now = now;
     let fx = casino.click(economy, uuid, slot, shift, now);
-    apply(game, casino, economy, fx, now)
+    apply(game, casino, economy, fx, now, None)
 }
 
 /// The casino's share of the server's tick: frames, rounds that end, the
-/// pot's float (once). The console commands, for after the lock.
+/// pot's float (once). Returns console commands (for after the lock) and any
+/// far-player menu ops (`(uuid, reopen)`) to run in each player's owning region.
 pub(crate) fn tick(
     game: &mut Game<'_>,
     casino: &mut Casino,
     economy: &mut Economy,
     now: i64,
     online: Option<&[u128]>,
-) -> Vec<String> {
+) -> (Vec<String>, Vec<(u128, bool)>) {
     let mut fx = casino.tick(economy, now);
     // Once a second: crash bets of players who left.
     if let Some(online) = online {
         fx.extend(casino.gone(economy, online, now));
     }
     if fx.is_empty() {
-        return Vec::new();
+        return (Vec::new(), Vec::new());
     }
-    apply(game, casino, economy, fx, now)
+    let mut far_menus = Vec::new();
+    let commands = apply(game, casino, economy, fx, now, Some(&mut far_menus));
+    (commands, far_menus)
 }
 
-/// Carries out `fx`: menus and lines now, console commands returned.
+/// Carries out `fx`: local menus and lines now, far menus queued, console commands returned.
 fn apply(
     game: &mut Game<'_>,
     casino: &mut Casino,
     economy: &Economy,
     fx: Vec<Fx>,
     now: i64,
+    mut far_menus: Option<&mut Vec<(u128, bool)>>,
 ) -> Vec<String> {
     let mut commands = Vec::new();
     let mut players: Option<Vec<NativeServerPlayer>> = None;
@@ -254,13 +282,21 @@ fn apply(
                     && casino.seats.get(&uuid).is_some_and(|s| s.window.is_some())
                 {
                     shown.push(uuid);
-                    let items = items(game, casino, economy, uuid, now);
-                    game.native_set_menu_items(uuid, items);
+                    if game.is_local_player(uuid) {
+                        let items = items(game, casino, economy, uuid, now);
+                        game.native_set_menu_items(uuid, items);
+                    } else if let Some(far) = far_menus.as_deref_mut() {
+                        far.push((uuid, false));
+                    }
                 }
             }
             Fx::Open(uuid) => {
                 shown.push(uuid);
-                open(game, casino, economy, uuid, now);
+                if game.is_local_player(uuid) {
+                    open(game, casino, economy, uuid, now);
+                } else if let Some(far) = far_menus.as_deref_mut() {
+                    far.push((uuid, true));
+                }
             }
             Fx::Boss {
                 text: line,

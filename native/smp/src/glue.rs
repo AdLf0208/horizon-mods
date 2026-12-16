@@ -33,9 +33,14 @@ use crate::{
     smp_switch::{self, Part, Switches},
     smp_trade::{self, Act, Cell, Trades},
     text::{self, Text, TextExt},
+    trade_escrow::{EscrowSide, EscrowStep, MailOut, TradeEscrow},
 };
 use mod_api::ItemStack;
-use std::{collections::HashSet, path::PathBuf, sync::Mutex};
+use std::{
+    collections::{HashMap, HashSet},
+    path::PathBuf,
+    sync::Mutex,
+};
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
@@ -132,7 +137,82 @@ pub struct Smp {
     host_recipes_loaded: usize,
     /// The `/sell` menus open, and the items put in them.
     sell_boxes: std::collections::HashMap<u128, sell::SellBox>,
+    /// Per-region work queues drained by each player's / chunk's owning region in `level_tick_post`.
+    region: RegionQueue,
 }
+
+/// Cross-region work queued for players/chunks owned by another region thread.
+#[derive(Default)]
+struct RegionQueue {
+    /// Trade menus waiting to open or refresh in each player's owning region.
+    trade_shows: HashSet<u128>,
+    /// Native menus waiting to close in each player's owning region (trade end, `/smp off`).
+    menu_closes: HashSet<u128>,
+    /// Open `/market` menus waiting to refresh in each player's owning region after a market minute.
+    market_refreshes: HashSet<u128>,
+    /// Incremented every market minute so each region refreshes carried chart maps once per minute.
+    market_chart_epoch: u64,
+    market_chart_now: i64,
+    player_chart_epoch: HashMap<u128, u64>,
+    /// Casino menus waiting to update (`false`) or open (`true`) in each player's owning region.
+    casino_menus: HashMap<u128, bool>,
+    /// `/claim show` border updates waiting to render in each player's owning region.
+    borders: HashMap<u128, (i32, i32, i32, Option<bool>, i64)>,
+    /// `/claim show` border clears waiting to run in each player's owning region.
+    border_clears: HashSet<u128>,
+    /// `/sell` returns waiting to be handed/dropped in each player's owning region.
+    sell_returns: HashMap<u128, Vec<smp_auction::Whole>>,
+    /// Active two-phase cross-region `/trade` escrows.
+    trade_escrows: Vec<TradeEscrow<ItemStack>>,
+    next_escrow_id: u64,
+    /// Last global tick on which each searching `/rtp` player advanced a chunk read (gates to <= 1 per 4 ticks).
+    rtp_last_read_tick: HashMap<u128, u64>,
+}
+
+impl RegionQueue {
+    fn in_trade_escrow(&self, uuid: u128) -> bool {
+        self.trade_escrows.iter().any(|e| e.involves(uuid))
+    }
+
+    fn has_pending_work(&self, has_open_trades: bool) -> bool {
+        has_open_trades
+            || !self.trade_shows.is_empty()
+            || !self.menu_closes.is_empty()
+            || !self.market_refreshes.is_empty()
+            || !self.casino_menus.is_empty()
+            || !self.borders.is_empty()
+            || !self.border_clears.is_empty()
+            || !self.sell_returns.is_empty()
+            || !self.trade_escrows.is_empty()
+            || self.market_chart_epoch > 0
+    }
+}
+
+impl Smp {
+    pub(super) fn in_trade(&self, uuid: u128) -> bool {
+        self.trades.trade_of(uuid).is_some() || self.region.in_trade_escrow(uuid)
+    }
+
+    pub(super) fn queue_sell_return(&mut self, uuid: u128, wholes: Vec<smp_auction::Whole>) {
+        self.region
+            .sell_returns
+            .entry(uuid)
+            .or_default()
+            .extend(wholes);
+        REGION_WORK.store(true, std::sync::atomic::Ordering::Release);
+        BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    fn sync_region_work(&self) {
+        REGION_WORK.store(
+            self.region.has_pending_work(!self.trades.open.is_empty()),
+            std::sync::atomic::Ordering::Release,
+        );
+    }
+}
+
+/// Fast-path atomic indicating `level_tick_post` has region-local player work to inspect.
+static REGION_WORK: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 #[path = "sell_glue.rs"]
 mod sell;
@@ -302,6 +382,7 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
         nicks_checked: false,
         host_recipes_loaded,
         sell_boxes: Default::default(),
+        region: RegionQueue::default(),
     }
 }
 
@@ -465,10 +546,47 @@ fn save(smp: &mut Smp) {
 /// Every file of `smp` on disk now (the world closes, another opens).
 fn save_now(smp: &mut Smp) {
     sell::mail_open(smp);
+    flush_region_escrows_to_mail(smp);
     flush_book(smp);
     save(smp);
     for err in smp_store::flush() {
         log::error!("[smp] {err}");
+    }
+}
+
+/// Flushes every held cross-region trade escrow and queued `/sell` return to `/ah claim` mail
+/// before world shutdown so no item can ever be lost or duplicated.
+fn flush_region_escrows_to_mail(smp: &mut Smp) {
+    let escrows = std::mem::take(&mut smp.region.trade_escrows);
+    for escrow in escrows {
+        for m in escrow.flush_to_mail() {
+            mail_escrow_out(smp, m);
+        }
+    }
+    let returns = std::mem::take(&mut smp.region.sell_returns);
+    for (uuid, wholes) in returns {
+        sell::mail_wholes(smp, uuid, wholes);
+    }
+}
+
+fn mail_escrow_out(smp: &mut Smp, mail: MailOut) {
+    match &mut smp.auction {
+        Some(a) => {
+            for w in mail.wholes {
+                a.mail_whole(mail.uuid, w, mail.why);
+            }
+        }
+        None => {
+            for w in mail.wholes {
+                log::error!(
+                    "[smp] {} lost {} {} of {}: no auction house to mail them to",
+                    mail.why,
+                    w.count,
+                    w.item,
+                    smp_store::uuid_string(mail.uuid)
+                );
+            }
+        }
     }
 }
 
@@ -897,43 +1015,684 @@ fn world_border(game: &Game<'_>) -> Option<smp_places::Bounds> {
     game.h.level(smp_places::OVERWORLD)?.world_border(&*game.h)
 }
 
-/// After a level's tick: in the Overworld, each `/rtp` that waits reads the
-/// chunk it loads (the game reads only the level it ticks), five times a
-/// second. Columns in another player's claim are never a spot.
-pub(crate) fn level_ticked(game: &mut Game<'_>, overworld: bool) {
-    use std::sync::atomic::Ordering::Relaxed;
-    if !overworld || !RTP.load(Relaxed) || !TICKS.load(Relaxed).is_multiple_of(4) {
+/// After a level's tick: in the Overworld, `/rtp` reads only chunks loaded in *this* region
+/// (gated to <= 1 advance per 4 global ticks per player, outside `STATE`); in every dimension,
+/// queued per-player region work (trades, escrow steps, borders, market/casino menus, sell returns)
+/// runs for players held locally by this region.
+pub(crate) fn level_ticked(game: &mut Game<'_>, level: mod_api::LevelRef, overworld: bool) {
+    use std::sync::atomic::Ordering::{Acquire, Relaxed};
+    let rtp_active = overworld && RTP.load(Relaxed);
+    let region_work = REGION_WORK.load(Acquire);
+    if !rtp_active && !region_work {
         return;
     }
     let Some(dir) = game.native_world_dir() else {
         return;
     };
-    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
+    let smp_dir = dir.join(smp_store::DIR);
+    if rtp_active {
+        rtp_level_tick(game, &smp_dir);
+    }
+    if region_work {
+        process_region_work(game, &smp_dir, Some(level));
+    }
+}
+
+/// Checks whether player `uuid` is eligible to advance their `/rtp` chunk read on `global_tick`
+/// (strictly at most once per 4 global ticks across all regions).
+fn rtp_cadence_due(last_read: Option<u64>, global_tick: u64) -> bool {
+    last_read.is_none_or(|prev| global_tick >= prev.saturating_add(4))
+}
+
+/// Reads locally-loaded Overworld chunks for `/rtp` and newcomer settling without holding `STATE`
+/// across `read_columns`, preventing non-owning regions from wasting calls or advancing N×/tick.
+fn rtp_level_tick(game: &mut Game<'_>, smp_dir: &std::path::Path) {
+    use std::sync::atomic::Ordering::Relaxed;
+    let global_tick = TICKS.load(Relaxed);
+    let (rtp_candidates, settle_candidates) = {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        let Some(smp) = guard.as_mut() else {
+            return;
+        };
+        let Ok(places) = &smp.places else {
+            return;
+        };
+        let claims = &smp.claims;
+        let is_claimed_by_other = |uuid: u128, (cx, cz): (i32, i32)| {
+            claims
+                .as_ref()
+                .ok()
+                .and_then(|c| c.owner(smp_places::OVERWORLD, cx * 16, cz * 16))
+                .is_some_and(|owner| owner != uuid)
+        };
+        let rtp: Vec<(u128, (i32, i32), bool)> = places
+            .rtp_needed_chunks()
+            .into_iter()
+            .filter(|(uuid, _)| {
+                rtp_cadence_due(
+                    smp.region.rtp_last_read_tick.get(uuid).copied(),
+                    global_tick,
+                )
+            })
+            .map(|(uuid, c)| (uuid, c, is_claimed_by_other(uuid, c)))
+            .collect();
+        let settle: Vec<(u128, (i32, i32), bool)> = places
+            .settle_needed_chunks()
+            .into_iter()
+            .map(|(uuid, c)| (uuid, c, is_claimed_by_other(uuid, c)))
+            .collect();
+        (rtp, settle)
+    };
+    if rtp_candidates.is_empty() && settle_candidates.is_empty() {
+        return;
+    }
+    let mut rtp_grounds: HashMap<(u128, (i32, i32)), smp_places::Ground> = HashMap::new();
+    let mut rtp_read_uuids = Vec::new();
+    for (uuid, chunk, claimed_by_other) in rtp_candidates {
+        if !game.is_chunk_loaded(smp_places::OVERWORLD, chunk) {
+            continue;
+        }
+        let started = std::time::Instant::now();
+        let ground = read_chunk_unlocked(game, chunk, claimed_by_other);
+        let us = started.elapsed().as_micros() as u64;
+        if let Some(ground) = ground {
+            let mut cost = RTP_COST.lock().unwrap_or_else(|e| e.into_inner());
+            match cost.iter_mut().find(|c| c.0 == uuid) {
+                Some(c) => *c = (uuid, c.1 + 1, c.2 + us, c.3.max(us)),
+                None => cost.push((uuid, 1, us, us)),
+            }
+            rtp_grounds.insert((uuid, chunk), ground);
+            rtp_read_uuids.push(uuid);
+        }
+    }
+    let mut settle_grounds: HashMap<(u128, (i32, i32)), smp_places::Ground> = HashMap::new();
+    for (uuid, chunk, claimed_by_other) in settle_candidates {
+        if !game.is_chunk_loaded(smp_places::OVERWORLD, chunk) {
+            continue;
+        }
+        if let Some(ground) = read_chunk_unlocked(game, chunk, claimed_by_other) {
+            settle_grounds.insert((uuid, chunk), ground);
+        }
+    }
+    if rtp_grounds.is_empty() && settle_grounds.is_empty() {
+        return;
+    }
+    let mut guard = state(smp_dir.to_path_buf(), &*game.h);
     let Some(smp) = guard.as_mut() else {
         return;
     };
-    let (Ok(places), claims) = (&mut smp.places, &smp.claims) else {
-        return;
-    };
-    let game = &*game;
-    // The columns an `/rtp` drew are asked about first, from the generator: no chunk is loaded for them, and
-    // only the dry land's chunks are held.
-    places.rtp_screen(&mut |columns| terrain_of(game, columns));
-    let mut cost = RTP_COST.lock().unwrap_or_else(|e| e.into_inner());
-    places.rtp_look(&mut |uuid, (cx, cz)| {
-        let started = std::time::Instant::now();
-        let ground = read_chunk(game, claims, uuid, (cx, cz));
-        let us = started.elapsed().as_micros() as u64;
-        match cost.iter_mut().find(|c| c.0 == uuid) {
-            Some(c) => *c = (uuid, c.1 + 1, c.2 + us, c.3.max(us)),
-            None => cost.push((uuid, 1, us, us)),
+    if let Ok(places) = &mut smp.places {
+        if !rtp_grounds.is_empty() {
+            places.rtp_look(&mut |uuid, c| rtp_grounds.remove(&(uuid, c)));
+            for uuid in rtp_read_uuids {
+                smp.region.rtp_last_read_tick.insert(uuid, global_tick);
+            }
         }
-        ground
-    });
-    places.settle_look(crate::now_ms(), &mut |uuid, chunk| {
-        read_chunk(game, claims, uuid, chunk)
-    });
-    RTP.store(places.rtp_searching(), Relaxed);
+        if !settle_grounds.is_empty() {
+            places.settle_look_loaded(&mut |uuid, c| settle_grounds.remove(&(uuid, c)));
+        }
+        RTP.store(places.rtp_searching(), Relaxed);
+    }
+}
+
+/// Runs all queued per-player region work for players local to `(game, level)` without holding
+/// `STATE` across host inventory/menu/block operations.
+fn process_region_work(
+    game: &mut Game<'_>,
+    smp_dir: &std::path::Path,
+    level: Option<mod_api::LevelRef>,
+) {
+    let now = crate::now_ms();
+    // 1. Queued native menu closes (outside lock).
+    let closes = {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        let Some(smp) = guard.as_mut() else {
+            return;
+        };
+        let local: Vec<u128> = smp
+            .region
+            .menu_closes
+            .iter()
+            .copied()
+            .filter(|&u| game.is_local_in_level(u, level))
+            .collect();
+        for u in &local {
+            smp.region.menu_closes.remove(u);
+        }
+        local
+    };
+    for u in closes {
+        game.native_close_menu(u);
+    }
+
+    // 2. Refresh open trade offers for players local to this region (read inventory outside lock).
+    let trade_sides = {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        let Some(smp) = guard.as_mut() else {
+            return;
+        };
+        smp.trades
+            .open
+            .iter()
+            .flat_map(|t| t.sides.iter().map(|s| (s.uuid, s.name.clone())))
+            .collect::<Vec<_>>()
+    };
+    let mut trade_snapshots = Vec::new();
+    for (uuid, name) in trade_sides {
+        if game.is_local_in_level(uuid, level)
+            && let Some(stacks) = game.native_player_stacks(uuid)
+        {
+            trade_snapshots.push((uuid, name, stacks));
+        }
+    }
+    if !trade_snapshots.is_empty() {
+        let mut out = Vec::new();
+        {
+            let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+            if let Some(smp) = guard.as_mut() {
+                for (uuid, name, stacks) in trade_snapshots {
+                    if smp.trades.refresh(uuid, &stacks) {
+                        let other = smp
+                            .trades
+                            .trade_of(uuid)
+                            .and_then(|t| t.sides.iter().find(|s| s.uuid != uuid).map(|s| s.uuid));
+                        smp.region.trade_shows.insert(uuid);
+                        if let Some(o) = other {
+                            smp.region.trade_shows.insert(o);
+                            out.push(Out::Tell(o, format!("{name}'s offer changed.")));
+                        }
+                        out.push(Out::Tell(
+                            uuid,
+                            "A stack you offered changed: it left your offer.".into(),
+                        ));
+                    }
+                }
+            }
+        }
+        show(game, out);
+    }
+
+    // 3. Advance cross-region trade escrows (TakeA -> TakeB -> atomic coin commit -> Deliver/Refund)
+    // strictly outside the `STATE` lock using per-side `in_flight_*` guards.
+    process_trade_escrows(game, smp_dir, level);
+
+    // 4. Open or update queued trade menus for local players (outside lock).
+    let trade_menu_ops = {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        let Some(smp) = guard.as_mut() else {
+            return;
+        };
+        let local: Vec<u128> = smp
+            .region
+            .trade_shows
+            .iter()
+            .copied()
+            .filter(|&u| game.is_local_in_level(u, level))
+            .collect();
+        let mut ops = Vec::new();
+        for uuid in local {
+            smp.region.trade_shows.remove(&uuid);
+            if let Some(t) = smp.trades.trade_of(uuid) {
+                let me = t.side_of(uuid).expect("found");
+                let existing_window = t.sides[me].window;
+                let title = Text::literal(format!("Trade with {}", t.sides[1 - me].name));
+                let items = menu_items(game, smp, uuid);
+                ops.push((uuid, existing_window, title, items));
+            }
+        }
+        ops
+    };
+    for (uuid, existing_window, title, items) in trade_menu_ops {
+        if existing_window.is_some() {
+            game.native_set_menu_items(uuid, items);
+        } else if let Some(window) = game.native_open_menu(uuid, smp_trade::ROWS, title, items) {
+            let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+            if let Some(smp) = guard.as_mut()
+                && let Some(t) = smp
+                    .trades
+                    .open
+                    .iter_mut()
+                    .find(|t| t.side_of(uuid).is_some())
+            {
+                let me = t.side_of(uuid).expect("found");
+                t.sides[me].window = Some(window);
+            }
+        }
+    }
+
+    // 5. Refresh queued open `/market` menus for local players.
+    let market_ops = {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        let Some(smp) = guard.as_mut() else {
+            return;
+        };
+        let local: Vec<u128> = smp
+            .region
+            .market_refreshes
+            .iter()
+            .copied()
+            .filter(|&u| game.is_local_in_level(u, level))
+            .collect();
+        let mut ops = Vec::new();
+        for uuid in local {
+            smp.region.market_refreshes.remove(&uuid);
+            if smp
+                .market_menus
+                .views
+                .get(&uuid)
+                .is_some_and(|v| v.0.is_some())
+            {
+                ops.push((uuid, market_items(game, smp, uuid, now)));
+            }
+        }
+        ops
+    };
+    for (uuid, items) in market_ops {
+        game.native_set_menu_items(uuid, items);
+    }
+
+    // 6. Refresh carried market chart maps for local players once per market minute.
+    let chart_info = {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        let Some(smp) = guard.as_mut() else {
+            return;
+        };
+        (smp.region.market_chart_epoch, smp.region.market_chart_now)
+    };
+    if chart_info.0 > 0 {
+        let local_players: Vec<u128> = game
+            .h
+            .players()
+            .server_players()
+            .into_iter()
+            .map(|p| p.uuid())
+            .filter(|&u| game.is_local_in_level(u, level))
+            .collect();
+        let mut need_maps = Vec::new();
+        if !local_players.is_empty() {
+            let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+            if let Some(smp) = guard.as_mut() {
+                for u in local_players {
+                    if smp.region.player_chart_epoch.get(&u) != Some(&chart_info.0) {
+                        smp.region.player_chart_epoch.insert(u, chart_info.0);
+                        need_maps.push(u);
+                    }
+                }
+            }
+        }
+        let mut player_maps: Vec<(u128, Vec<i32>)> = Vec::new();
+        for u in need_maps {
+            if let Some(stacks) = game.native_player_stacks(u) {
+                let maps: Vec<i32> = stacks
+                    .iter()
+                    .flatten()
+                    .filter(|s| game.item_id(s) == "minecraft:filled_map")
+                    .filter_map(|s| game.map_id(s))
+                    .filter(|m| *m >= CHART_MAPS)
+                    .collect();
+                if !maps.is_empty() {
+                    player_maps.push((u, maps));
+                }
+            }
+        }
+        if !player_maps.is_empty() {
+            let rendered: Vec<(u128, i32, Vec<u8>)> = {
+                let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+                let Some(smp) = guard.as_mut() else {
+                    return;
+                };
+                let mut cache: HashMap<i32, Vec<u8>> = HashMap::new();
+                let mut out = Vec::new();
+                for (u, maps) in player_maps {
+                    for m in maps {
+                        let Some((id, chart)) = chart_of(smp, m) else {
+                            continue;
+                        };
+                        let pic = cache
+                            .entry(m)
+                            .or_insert_with(|| chart_picture(smp, &id, chart, chart_info.1));
+                        out.push((u, m, pic.clone()));
+                    }
+                }
+                out
+            };
+            for (u, m, pic) in rendered {
+                game.native_send_map(u, m, &pic);
+            }
+        }
+    }
+
+    // 7. Update queued `/casino` menus for local players.
+    let casino_ops = {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        let Some(smp) = guard.as_mut() else {
+            return;
+        };
+        let local: Vec<u128> = smp
+            .region
+            .casino_menus
+            .keys()
+            .copied()
+            .filter(|&u| game.is_local_in_level(u, level))
+            .collect();
+        let mut ops = Vec::new();
+        for u in local {
+            if let Some(reopen) = smp.region.casino_menus.remove(&u) {
+                ops.push((u, reopen));
+            }
+        }
+        ops
+    };
+    if !casino_ops.is_empty() {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        if let Some(smp) = guard.as_mut()
+            && let Ok(e) = &smp.economy
+        {
+            for (u, reopen) in casino_ops {
+                if reopen {
+                    smp_casino_glue::open_menu(game, &mut smp.casino, e, u, now);
+                } else {
+                    smp_casino_glue::show_menu(game, &smp.casino, e, u, now);
+                }
+            }
+        }
+    }
+
+    // 8. Deliver queued `/sell` item returns locally (give -> drop -> mail fallback).
+    let sell_ops = {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        let Some(smp) = guard.as_mut() else {
+            return;
+        };
+        let local: Vec<u128> = smp
+            .region
+            .sell_returns
+            .keys()
+            .copied()
+            .filter(|&u| game.is_local_in_level(u, level))
+            .collect();
+        let mut ops = Vec::new();
+        for u in local {
+            if let Some(wholes) = smp.region.sell_returns.remove(&u) {
+                ops.push((u, wholes));
+            }
+        }
+        ops
+    };
+    for (uuid, wholes) in sell_ops {
+        let (to_mail, out) = sell::deliver_queued(game, uuid, wholes);
+        if !to_mail.is_empty() {
+            let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+            if let Some(smp) = guard.as_mut() {
+                sell::mail_wholes(smp, uuid, to_mail);
+            }
+        }
+        tell(game, uuid, out);
+    }
+
+    // 9. Render and clear `/claim show` borders locally in each player's owning region (outside lock).
+    let (border_clears, border_updates) = {
+        let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+        let Some(smp) = guard.as_mut() else {
+            return;
+        };
+        let clears: Vec<u128> = smp
+            .region
+            .border_clears
+            .iter()
+            .copied()
+            .filter(|&u| game.is_local_in_level(u, level))
+            .collect();
+        for u in &clears {
+            smp.region.border_clears.remove(u);
+        }
+        let updates_uuids: Vec<u128> = smp
+            .region
+            .borders
+            .keys()
+            .copied()
+            .filter(|&u| game.is_local_in_level(u, level))
+            .collect();
+        let mut updates = Vec::new();
+        for u in updates_uuids {
+            if let Some(entry) = smp.region.borders.remove(&u) {
+                updates.push((u, entry));
+            }
+        }
+        smp.sync_region_work();
+        (clears, updates)
+    };
+    for u in border_clears {
+        border_glue::clear(game.h, u);
+    }
+    for (u, (cx, cz, y, relation, at)) in border_updates {
+        border_glue::update(game.h, u, cx, cz, y, relation, at);
+    }
+}
+
+/// Runs all locally-eligible steps of active cross-region `TradeEscrow`s outside `STATE`.
+fn process_trade_escrows(
+    game: &mut Game<'_>,
+    smp_dir: &std::path::Path,
+    level: Option<mod_api::LevelRef>,
+) {
+    loop {
+        let claimed = {
+            let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+            let Some(smp) = guard.as_mut() else {
+                return;
+            };
+            let mut found = None;
+            for escrow in &mut smp.region.trade_escrows {
+                if let Some(step) = escrow.claim_step(|u| game.is_local_in_level(u, level)) {
+                    found = Some((escrow.id, step, escrow.a.clone(), escrow.b.clone()));
+                    break;
+                }
+            }
+            found
+        };
+        let Some((id, step, a, b)) = claimed else {
+            return;
+        };
+        match step {
+            EscrowStep::TakeA => {
+                let b_stacks: Vec<ItemStack> = b.offer.iter().map(|(_, s)| s.clone()).collect();
+                let res = game.native_take_trade_offer(a.uuid, &a.offer, &b_stacks, &a.name);
+                let out = {
+                    let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+                    let Some(smp) = guard.as_mut() else {
+                        return;
+                    };
+                    let mut out = Vec::new();
+                    if let Some(idx) = smp.region.trade_escrows.iter().position(|e| e.id == id)
+                        && let Err(why) = smp.region.trade_escrows[idx].finish_take_a(res)
+                    {
+                        let e = smp.region.trade_escrows.remove(idx);
+                        out.push(Out::Tell(
+                            e.a.uuid,
+                            format!("The trade didn't go through: {why}."),
+                        ));
+                        out.push(Out::Tell(
+                            e.b.uuid,
+                            format!("The trade didn't go through: {why}."),
+                        ));
+                    }
+                    smp.sync_region_work();
+                    out
+                };
+                show(game, out);
+            }
+            EscrowStep::TakeB => {
+                let a_stacks: Vec<ItemStack> = a.offer.iter().map(|(_, s)| s.clone()).collect();
+                let res = game.native_take_trade_offer(b.uuid, &b.offer, &a_stacks, &b.name);
+                let stacks_json = |side: &EscrowSide<ItemStack>| -> serde_json::Value {
+                    side.offer
+                        .iter()
+                        .map(|(_, s)| serde_json::json!({ "item": game.item_id(s), "count": s.count(), "plain": plain(s) }))
+                        .collect()
+                };
+                let (a_items, b_items) = (stacks_json(&a), stacks_json(&b));
+                let out = {
+                    let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+                    let Some(smp) = guard.as_mut() else {
+                        return;
+                    };
+                    let mut out = Vec::new();
+                    if let Some(idx) = smp.region.trade_escrows.iter().position(|e| e.id == id) {
+                        let economy = &mut smp.economy;
+                        let escrow = &mut smp.region.trade_escrows[idx];
+                        let committed = escrow.finish_take_b(res, || {
+                            let Ok(e) = economy else {
+                                return Err("the economy is off".into());
+                            };
+                            if e.balance(a.uuid) < a.money || e.balance(b.uuid) < b.money {
+                                return Err("one of you no longer has the money offered".into());
+                            }
+                            e.record(serde_json::json!({
+                                "kind": "trade",
+                                "a": smp_store::uuid_string(a.uuid), "a_items": a_items, "a_money": a.money,
+                                "b": smp_store::uuid_string(b.uuid), "b_items": b_items, "b_money": b.money,
+                            }))?;
+                            let net = a.money - b.money;
+                            let paid = match net.signum() {
+                                1 => e.transfer("trade_money", a.uuid, b.uuid, net),
+                                -1 => e.transfer("trade_money", b.uuid, a.uuid, -net),
+                                _ => Ok(()),
+                            };
+                            if let Err(err) = paid {
+                                let _ = e.record(serde_json::json!({ "kind": "trade_failed", "why": &err }));
+                                return Err(err);
+                            }
+                            Ok(())
+                        });
+                        if committed.is_ok() {
+                            out.push(Out::Tell(
+                                a.uuid,
+                                format!(
+                                    "Trade with {} done: you gave {} stack(s), got {}.",
+                                    b.name,
+                                    a.offer.len(),
+                                    b.offer.len()
+                                ),
+                            ));
+                            out.push(Out::Tell(
+                                b.uuid,
+                                format!(
+                                    "Trade with {} done: you gave {} stack(s), got {}.",
+                                    a.name,
+                                    b.offer.len(),
+                                    a.offer.len()
+                                ),
+                            ));
+                        } else if let Err(why) = &committed
+                            && let Ok(e) = economy
+                        {
+                            let _ =
+                                e.record(serde_json::json!({ "kind": "trade_failed", "why": why }));
+                        }
+                    }
+                    smp.sync_region_work();
+                    out
+                };
+                show(game, out);
+            }
+            EscrowStep::DeliverToA | EscrowStep::DeliverToB => {
+                let to_a = step == EscrowStep::DeliverToA;
+                let (recipient, wholes) = if to_a {
+                    (a.uuid, b.offer_wholes)
+                } else {
+                    (b.uuid, a.offer_wholes)
+                };
+                let mut leftovers = Vec::new();
+                for w in &wholes {
+                    if let Some(rest) = give_whole_to(game, recipient, w) {
+                        leftovers.push(rest);
+                    }
+                }
+                let out = {
+                    let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+                    let Some(smp) = guard.as_mut() else {
+                        return;
+                    };
+                    let mut out = Vec::new();
+                    if !leftovers.is_empty() {
+                        mail_escrow_out(
+                            smp,
+                            MailOut {
+                                uuid: recipient,
+                                wholes: leftovers,
+                                why: "trade delivery",
+                            },
+                        );
+                        out.push(Out::Tell(
+                            recipient,
+                            "Some traded items didn't fit in your inventory: claim them with /ah claim."
+                                .into(),
+                        ));
+                    }
+                    if let Some(idx) = smp.region.trade_escrows.iter().position(|e| e.id == id)
+                        && smp.region.trade_escrows[idx].finish_deliver(to_a)
+                    {
+                        smp.region.trade_escrows.remove(idx);
+                    }
+                    smp.sync_region_work();
+                    out
+                };
+                show(game, out);
+            }
+            EscrowStep::RefundA | EscrowStep::RefundB => {
+                let to_a = step == EscrowStep::RefundA;
+                let (recipient, wholes) = if to_a {
+                    (a.uuid, a.offer_wholes)
+                } else {
+                    (b.uuid, b.offer_wholes)
+                };
+                let mut leftovers = Vec::new();
+                for w in &wholes {
+                    if let Some(rest) = give_whole_to(game, recipient, w) {
+                        leftovers.push(rest);
+                    }
+                }
+                let out = {
+                    let mut guard = state(smp_dir.to_path_buf(), &*game.h);
+                    let Some(smp) = guard.as_mut() else {
+                        return;
+                    };
+                    let mut out = Vec::new();
+                    if !leftovers.is_empty() {
+                        mail_escrow_out(
+                            smp,
+                            MailOut {
+                                uuid: recipient,
+                                wholes: leftovers,
+                                why: "trade refund",
+                            },
+                        );
+                        out.push(Out::Tell(
+                            recipient,
+                            "Your refunded trade items wait in your mail (/ah claim).".into(),
+                        ));
+                    }
+                    if let Some(idx) = smp.region.trade_escrows.iter().position(|e| e.id == id)
+                        && let Some(why) = smp.region.trade_escrows[idx].finish_refund(to_a)
+                    {
+                        let e = smp.region.trade_escrows.remove(idx);
+                        out.push(Out::Tell(
+                            e.a.uuid,
+                            format!("The trade didn't go through: {why}."),
+                        ));
+                        out.push(Out::Tell(
+                            e.b.uuid,
+                            format!("The trade didn't go through: {why}."),
+                        ));
+                    }
+                    smp.sync_region_work();
+                    out
+                };
+                show(game, out);
+            }
+        }
+    }
 }
 
 /// What the generator makes at `columns` of the Overworld, None when the game cannot say.
@@ -1035,12 +1794,11 @@ pub(crate) fn settling_hurt(event: &mut mod_api::EntityInvulnerabilityCheckEvent
 }
 
 /// Chunk `(cx, cz)` of the Overworld as `/rtp` reads it, None while it isn't
-/// loaded; no columns when another player claimed it.
-fn read_chunk(
+/// loaded; no columns when another player claimed it. Safe to call without holding `STATE`.
+fn read_chunk_unlocked(
     game: &Game<'_>,
-    claims: &Result<Claims, String>,
-    uuid: u128,
     (cx, cz): (i32, i32),
+    claimed_by_other: bool,
 ) -> Option<smp_places::Ground> {
     let columns: Vec<(i32, i32)> = (0..256)
         .map(|i| (cx * 16 + i / 16, cz * 16 + i % 16))
@@ -1066,12 +1824,7 @@ fn read_chunk(
         palette,
         columns: Vec::new(),
     };
-    let claimed = claims
-        .as_ref()
-        .ok()
-        .and_then(|c| c.owner(smp_places::OVERWORLD, cx * 16, cz * 16))
-        .is_some_and(|owner| owner != uuid);
-    if !claimed {
+    if !claimed_by_other {
         for (i, (&(x, z), base)) in columns.iter().zip(&read.bases).enumerate() {
             let b = &read.blocks[i * 3..i * 3 + 3];
             ground
@@ -1433,6 +2186,13 @@ pub(crate) fn perform(
                     .or_else(|| e.command(&me, &on, line))
                     .or_else(|| smp.market.command(e, &me, trades, &mut bag, line))
                     .or_else(|| {
+                        if line.split_whitespace().next() == Some("trade")
+                            && smp.region.in_trade_escrow(me.uuid)
+                        {
+                            return Some(vec![Out::Error(
+                                "Your trade is still completing; please wait a moment.".into(),
+                            )]);
+                        }
                         let (out, a) = smp.trades.command(e, &me, trades, &online, now, line)?;
                         acts = a;
                         Some(out)
@@ -1725,36 +2485,55 @@ fn menu_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
         .collect()
 }
 
-/// Carries out what the trade rules ask.
+/// Carries out what the trade rules ask, routing far-player menu opens/refreshes/closes
+/// into each player's owning region via `smp.region`.
 fn act(game: &mut Game<'_>, smp: &mut Smp, acts: Vec<Act>) {
     for a in acts {
         match a {
             Act::Show(uuid) => {
-                let items = menu_items(game, smp, uuid);
-                let Some(t) = smp
-                    .trades
-                    .open
-                    .iter_mut()
-                    .find(|t| t.side_of(uuid).is_some())
-                else {
+                if !game.is_local_player(uuid) {
+                    smp.region.trade_shows.insert(uuid);
+                    smp.sync_region_work();
+                    BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
                     continue;
-                };
-                let me = t.side_of(uuid).expect("found");
-                if t.sides[me].window.is_some() {
-                    game.native_set_menu_items(uuid, items);
+                }
+                show_trade_menu_local(game, smp, uuid);
+            }
+            Act::Close(uuid) => {
+                if game.is_local_player(uuid) {
+                    game.native_close_menu(uuid);
                 } else {
-                    let title = Text::literal(format!("Trade with {}", t.sides[1 - me].name));
-                    t.sides[me].window = game.native_open_menu(uuid, smp_trade::ROWS, title, items);
+                    smp.region.menu_closes.insert(uuid);
+                    smp.sync_region_work();
                 }
             }
-            Act::Close(uuid) => game.native_close_menu(uuid),
             Act::Settle(uuid) => settle(game, smp, uuid),
         }
     }
 }
 
-/// Both confirmed: the trade is logged, then both offers swap in one step
-/// with the money, or nothing moves and both are told why.
+fn show_trade_menu_local(game: &mut Game<'_>, smp: &mut Smp, uuid: u128) {
+    let items = menu_items(game, smp, uuid);
+    let Some(t) = smp
+        .trades
+        .open
+        .iter_mut()
+        .find(|t| t.side_of(uuid).is_some())
+    else {
+        return;
+    };
+    let me = t.side_of(uuid).expect("found");
+    if t.sides[me].window.is_some() {
+        game.native_set_menu_items(uuid, items);
+    } else {
+        let title = Text::literal(format!("Trade with {}", t.sides[1 - me].name));
+        t.sides[me].window = game.native_open_menu(uuid, smp_trade::ROWS, title, items);
+    }
+}
+
+/// Both confirmed: if both players are local to this game, swaps both offers in one transaction
+/// (fast path); if either player is in another region, starts a dupe-proof two-phase `TradeEscrow`
+/// executing TakeA -> TakeB -> atomic coin commit -> Deliver/Refund in each player's owning region.
 fn settle(game: &mut Game<'_>, smp: &mut Smp, uuid: u128) {
     let Some(t) = smp.trades.trade_of(uuid).cloned() else {
         return;
@@ -1764,16 +2543,96 @@ fn settle(game: &mut Game<'_>, smp: &mut Smp, uuid: u128) {
     let may = |u: u128| {
         players
             .iter()
-            .any(|p| p.uuid == u && matches!(p.game_mode, 0 | 2))
+            .any(|p| p.uuid == u && p.health > 0.0 && matches!(p.game_mode, 0 | 2))
     };
-    let Ok(economy) = &mut smp.economy else {
+    if smp.economy.is_err() {
         return;
-    };
+    }
     let fail = |why: String| -> Vec<Out> {
         t.sides
             .iter()
             .map(|s| Out::Tell(s.uuid, format!("The trade didn't go through: {why}.")))
             .collect()
+    };
+    let both_local = game.is_local_player(a.uuid) && game.is_local_player(b.uuid);
+    if !both_local {
+        let out = if !may(a.uuid) || !may(b.uuid) {
+            fail("both must be here, in survival or adventure mode".into())
+        } else if smp.region.in_trade_escrow(a.uuid) || smp.region.in_trade_escrow(b.uuid) {
+            fail("a trade is already completing".into())
+        } else if smp
+            .economy
+            .as_ref()
+            .is_ok_and(|e| e.balance(a.uuid) < a.money || e.balance(b.uuid) < b.money)
+        {
+            fail("one of you no longer has the money offered".into())
+        } else {
+            let encode_side = |offer: &[(usize, ItemStack)]| -> Option<Vec<smp_auction::Whole>> {
+                offer
+                    .iter()
+                    .map(|(_, s)| {
+                        let w = whole_of(game, s)?;
+                        (decode_stack(game, &w.data).as_ref() == Some(s)).then_some(w)
+                    })
+                    .collect()
+            };
+            match (encode_side(&a.offer), encode_side(&b.offer)) {
+                (Some(a_wholes), Some(b_wholes)) => {
+                    // Remove the open trade so neither side can click/modify while escrow runs.
+                    let (_, close_acts) = smp.trades.end(uuid, "");
+                    for act_item in close_acts {
+                        if let Act::Close(u) = act_item {
+                            if game.is_local_player(u) {
+                                game.native_close_menu(u);
+                            } else {
+                                smp.region.menu_closes.insert(u);
+                            }
+                        }
+                    }
+                    smp.region.next_escrow_id = smp.region.next_escrow_id.wrapping_add(1);
+                    let id = smp.region.next_escrow_id;
+                    smp.region.trade_escrows.push(TradeEscrow::new(
+                        id,
+                        EscrowSide {
+                            uuid: a.uuid,
+                            name: a.name.clone(),
+                            offer: a.offer.clone(),
+                            offer_wholes: a_wholes,
+                            money: a.money,
+                        },
+                        EscrowSide {
+                            uuid: b.uuid,
+                            name: b.name.clone(),
+                            offer: b.offer.clone(),
+                            offer_wholes: b_wholes,
+                            money: b.money,
+                        },
+                    ));
+                    smp.sync_region_work();
+                    BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
+                    return;
+                }
+                _ => fail(
+                    "an offered item couldn't be encoded safely for cross-region transfer".into(),
+                ),
+            }
+        };
+        if let Some(t) = smp
+            .trades
+            .open
+            .iter_mut()
+            .find(|t| t.side_of(uuid).is_some())
+        {
+            for s in &mut t.sides {
+                s.confirmed = false;
+            }
+        }
+        act(game, smp, vec![Act::Show(a.uuid), Act::Show(b.uuid)]);
+        show(game, out);
+        return;
+    }
+    let Ok(economy) = &mut smp.economy else {
+        return;
     };
     let stacks = |g: &Game<'_>, side: &smp_trade::Side<ItemStack>| -> serde_json::Value {
         side.offer
@@ -2035,7 +2894,14 @@ fn switched(
                     .chain(smp.sell_boxes.keys())
                     .copied()
                     .collect();
-                open.into_iter().for_each(|u| game.native_close_menu(u));
+                for u in open {
+                    if game.is_local_player(u) {
+                        game.native_close_menu(u);
+                    } else {
+                        smp.region.menu_closes.insert(u);
+                    }
+                }
+                smp.sync_region_work();
             }
             Part::Auction => {
                 let open: Vec<u128> = smp
@@ -2043,7 +2909,14 @@ fn switched(
                     .as_ref()
                     .map(|a| a.views.keys().copied().collect())
                     .unwrap_or_default();
-                open.into_iter().for_each(|u| game.native_close_menu(u));
+                for u in open {
+                    if game.is_local_player(u) {
+                        game.native_close_menu(u);
+                    } else {
+                        smp.region.menu_closes.insert(u);
+                    }
+                }
+                smp.sync_region_work();
             }
             // A round under way still ends and is paid when its menu closes
             // (`menu_clicked` closes it at the next click).
@@ -2060,8 +2933,13 @@ fn switched(
             }
             Part::Claims => {
                 for uuid in smp.shows.iter().copied().collect::<Vec<_>>() {
-                    border_glue::clear(game.h, uuid);
+                    if game.is_local_player(uuid) {
+                        border_glue::clear(game.h, uuid);
+                    } else {
+                        smp.region.border_clears.insert(uuid);
+                    }
                 }
+                smp.sync_region_work();
             }
             Part::Board => {
                 if let Ok(b) = &mut smp.board {
@@ -2733,7 +3611,7 @@ fn open_market(game: &mut Game<'_>, smp: &mut Smp, me: &Player, line: &str, now:
     if !smp.market.config.enabled {
         return vec![Out::Error("The market is closed.".into())];
     }
-    if smp.trades.trade_of(me.uuid).is_some() {
+    if smp.in_trade(me.uuid) {
         return vec![Out::Error("Finish or cancel your trade first.".into())];
     }
     let page = match line.split_whitespace().nth(1) {
@@ -2933,7 +3811,8 @@ fn give_chart(
 }
 
 /// Once a minute when prices moved: open `/market` menus show the new
-/// prices, carried charts are drawn again, and the web page is written.
+/// prices (queued for far players' regions), carried charts are flagged for each region's
+/// refresh, and the web page is written.
 fn market_minute(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlayer], now: i64) {
     let open: Vec<u128> = smp
         .market_menus
@@ -2943,15 +3822,27 @@ fn market_minute(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlay
         .map(|v| *v.0)
         .collect();
     for uuid in open {
-        let items = market_items(game, smp, uuid, now);
-        game.native_set_menu_items(uuid, items);
+        if game.is_local_player(uuid) {
+            let items = market_items(game, smp, uuid, now);
+            game.native_set_menu_items(uuid, items);
+        } else {
+            smp.region.market_refreshes.insert(uuid);
+        }
     }
     sell::refresh_open(game, smp);
-    // Charts carried (any slot): a scan of the players on, once a minute.
+    smp.region.market_chart_epoch = smp.region.market_chart_epoch.wrapping_add(1).max(1);
+    smp.region.market_chart_now = now;
+    let chart_epoch = smp.region.market_chart_epoch;
+    // Charts carried by local players (single-threaded servers / players on global host);
+    // far players' carried charts refresh in their owning region's `level_tick_post`.
     {
         let mut pictures: std::collections::HashMap<i32, Vec<u8>> =
             std::collections::HashMap::new();
         for p in players {
+            if !game.is_local_player(p.uuid) {
+                continue;
+            }
+            smp.region.player_chart_epoch.insert(p.uuid, chart_epoch);
             let Some(stacks) = game.native_player_stacks(p.uuid) else {
                 continue;
             };
@@ -2973,6 +3864,7 @@ fn market_minute(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlay
             }
         }
     }
+    smp.sync_region_work();
     let currency = smp
         .economy
         .as_ref()
@@ -3087,7 +3979,7 @@ fn ah_command(
 
 /// The auction house's menu opens on `page`.
 fn open_ah(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, page: smp_auction::Page) -> Vec<Out> {
-    if smp.trades.trade_of(uuid).is_some() {
+    if smp.in_trade(uuid) {
         return vec![Out::Error("Finish or cancel your trade first.".into())];
     }
     let Some(a) = &mut smp.auction else {
@@ -3388,7 +4280,12 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         .places
         .as_ref()
         .is_ok_and(|p| !p.pending.is_empty() || p.rtp_searching());
-    let players = if n.is_multiple_of(20) || warming {
+    let need_players = n.is_multiple_of(20)
+        || warming
+        || (n.is_multiple_of(10) && !smp.shows.is_empty())
+        || !smp.trades.open.is_empty()
+        || !smp.region.trade_escrows.is_empty();
+    let players = if need_players {
         game.native_server_players()
     } else {
         Vec::new()
@@ -3479,6 +4376,10 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             }
             out.push(Out::Tell(t.uuid, t.done.clone()));
         }
+        // Screen newly drawn `/rtp` columns once globally (generator-only, region-safe) and expire
+        // settling newcomers globally so non-owning regions never double-screen or false-expire.
+        p.rtp_screen(&mut |columns| terrain_of(game, columns));
+        p.settle_expire(now);
         // `/rtp`'s chunks: held loaded while it looks (a ticket, which never
         // waits for the chunk), let go after.
         let legacy = p.force(now, &mut |(x, z), hold| {
@@ -3488,6 +4389,10 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             game.native_run_command(&line);
         }
         RTP.store(p.rtp_searching(), Relaxed);
+        let active_rtp: HashSet<u128> = p.rtp_needed_chunks().into_iter().map(|(u, _)| u).collect();
+        smp.region
+            .rtp_last_read_tick
+            .retain(|u, _| active_rtp.contains(u));
     }
     if let Ok(e) = &mut smp.economy
         && n.is_multiple_of(20)
@@ -3567,8 +4472,9 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             }
         }
     }
-    // Each trade's offers against the inventories now: a player gone or
-    // dead ends it; a stack that changed leaves its offer.
+    // Each trade's presence checked via the shared roster (never inventory readability, which
+    // refuses for far players in other regions). Local players also refresh offers here as a
+    // single-threaded fallback; far players refresh offers in their own region's `level_tick_post`.
     let sides: Vec<(u128, String)> = smp
         .trades
         .open
@@ -3576,28 +4482,96 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         .flat_map(|t| t.sides.iter().map(|s| (s.uuid, s.name.clone())))
         .collect();
     for (uuid, name) in sides {
-        match game.native_player_stacks(uuid) {
-            None => {
-                let (o, acts) = smp.trades.end(uuid, &format!("{name} is gone"));
-                out.extend(o);
-                act(game, smp, acts);
+        let alive_here = players
+            .iter()
+            .find(|p| p.uuid == uuid)
+            .is_some_and(|p| p.health > 0.0);
+        if !alive_here {
+            let (o, acts) = smp.trades.end(uuid, &format!("{name} is gone"));
+            out.extend(o);
+            act(game, smp, acts);
+            continue;
+        }
+        if game.is_local_player(uuid)
+            && let Some(stacks) = game.native_player_stacks(uuid)
+            && smp.trades.refresh(uuid, &stacks)
+        {
+            let other = smp
+                .trades
+                .trade_of(uuid)
+                .and_then(|t| t.sides.iter().find(|s| s.uuid != uuid).map(|s| s.uuid));
+            act(game, smp, vec![Act::Show(uuid)]);
+            if let Some(o) = other {
+                act(game, smp, vec![Act::Show(o)]);
+                out.push(Out::Tell(o, format!("{name}'s offer changed.")));
             }
-            Some(stacks) if smp.trades.refresh(uuid, &stacks) => {
-                let other = smp
-                    .trades
-                    .trade_of(uuid)
-                    .and_then(|t| t.sides.iter().find(|s| s.uuid != uuid).map(|s| s.uuid));
-                act(game, smp, vec![Act::Show(uuid)]);
-                if let Some(o) = other {
-                    act(game, smp, vec![Act::Show(o)]);
-                    out.push(Out::Tell(o, format!("{name}'s offer changed.")));
+            out.push(Out::Tell(
+                uuid,
+                "A stack you offered changed: it left your offer.".into(),
+            ));
+        }
+    }
+    // Cross-region trade escrows: handle disconnects and timeouts cleanly with mail fallback.
+    if !smp.region.trade_escrows.is_empty() {
+        let mut escrows = std::mem::take(&mut smp.region.trade_escrows);
+        let mut keep = Vec::new();
+        for mut escrow in escrows.drain(..) {
+            let (remove, abort_why, mailed) =
+                escrow.tick_global(|u| players.iter().any(|p| p.uuid == u));
+            for m in mailed {
+                let recipient = m.uuid;
+                let why = m.why;
+                mail_escrow_out(smp, m);
+                if players.iter().any(|p| p.uuid == recipient) {
+                    out.push(Out::Tell(
+                        recipient,
+                        format!("Your {why} items wait in your mail (/ah claim)."),
+                    ));
                 }
+            }
+            if let Some(why) = abort_why {
                 out.push(Out::Tell(
-                    uuid,
-                    "A stack you offered changed: it left your offer.".into(),
+                    escrow.a.uuid,
+                    format!("The trade didn't go through: {why}."),
+                ));
+                out.push(Out::Tell(
+                    escrow.b.uuid,
+                    format!("The trade didn't go through: {why}."),
                 ));
             }
-            Some(_) => {}
+            if !remove {
+                keep.push(escrow);
+            }
+        }
+        smp.region.trade_escrows = keep;
+    }
+    // Once a second: prune offline players from region queues and mail any offline `/sell` returns.
+    if n.is_multiple_of(20) {
+        let online_set: HashSet<u128> = players.iter().map(|p| p.uuid).collect();
+        smp.region.trade_shows.retain(|u| online_set.contains(u));
+        smp.region.menu_closes.retain(|u| online_set.contains(u));
+        smp.region
+            .market_refreshes
+            .retain(|u| online_set.contains(u));
+        smp.region
+            .casino_menus
+            .retain(|u, _| online_set.contains(u));
+        smp.region.borders.retain(|u, _| online_set.contains(u));
+        smp.region.border_clears.retain(|u| online_set.contains(u));
+        smp.region
+            .player_chart_epoch
+            .retain(|u, _| online_set.contains(u));
+        let offline_sells: Vec<u128> = smp
+            .region
+            .sell_returns
+            .keys()
+            .copied()
+            .filter(|u| !online_set.contains(u))
+            .collect();
+        for u in offline_sells {
+            if let Some(wholes) = smp.region.sell_returns.remove(&u) {
+                sell::mail_wholes(smp, u, wholes);
+            }
         }
     }
     // Welcomes, daily rewards and AFK, once a second.
@@ -3650,11 +4624,11 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             }
         }
     }
-    // `/claim show`: the border of the chunk they stand in, for the players who turned it on.
+    // `/claim show`: render locally for players on this host; queue for far players' owning regions.
     let mut borders = Vec::new();
     if n.is_multiple_of(10) && smp.switches.on(Part::Claims) {
-        for uuid in &smp.shows {
-            let Some(p) = players.iter().find(|p| p.uuid == *uuid) else {
+        for &uuid in &smp.shows {
+            let Some(p) = players.iter().find(|p| p.uuid == uuid) else {
                 continue;
             };
             let (cx, cz) = (
@@ -3665,8 +4639,13 @@ pub(crate) fn tick(game: &mut Game<'_>) {
                 .claims
                 .as_ref()
                 .ok()
-                .and_then(|c| c.relation(&p.dimension, cx * 16, cz * 16, *uuid));
-            borders.push((*uuid, cx, cz, p.position[1].floor() as i32, relation));
+                .and_then(|c| c.relation(&p.dimension, cx * 16, cz * 16, uuid));
+            let y = p.position[1].floor() as i32;
+            if game.is_local_player(uuid) {
+                borders.push((uuid, cx, cz, y, relation));
+            } else {
+                smp.region.borders.insert(uuid, (cx, cz, y, relation, now));
+            }
         }
     }
     // The sidebars and the Tab list, once a second, sent only where they
@@ -3754,7 +4733,15 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         e.now = now;
         let on: Vec<u128> = players.iter().map(|p| p.uuid).collect();
         let online = (n.is_multiple_of(20)).then_some(&on[..]);
-        casino = smp_casino_glue::tick(game, &mut smp.casino, e, now, online);
+        let (cmds, far_menus) = smp_casino_glue::tick(game, &mut smp.casino, e, now, online);
+        casino = cmds;
+        for (u, reopen) in far_menus {
+            smp.region
+                .casino_menus
+                .entry(u)
+                .and_modify(|v| *v |= reopen)
+                .or_insert(reopen);
+        }
     }
     let _ = casino_span;
     let title = smp
@@ -3767,8 +4754,11 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         .as_ref()
         .is_ok_and(|p| !p.pending.is_empty() || p.rtp_searching())
         || !smp.trades.open.is_empty()
+        || !smp.region.trade_escrows.is_empty()
+        || !smp.region.sell_returns.is_empty()
         || smp.casino.animating();
     BUSY.store(busy, Relaxed);
+    smp.sync_region_work();
     save(smp);
     drop(guard);
     for a in sleeps {
@@ -3799,6 +4789,10 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         }
     }
     show(game, out);
+    // Single-threaded fallback for any region work whose player is local to the global host.
+    if REGION_WORK.load(std::sync::atomic::Ordering::Acquire) {
+        process_region_work(game, &dir.join(smp_store::DIR), None);
+    }
 }
 
 /// Takes off the nicknames an older version let through that today's rules
@@ -3933,6 +4927,7 @@ fn flush_book(smp: &mut Smp) {
 
 /// The world closed: its files are written and its state let go.
 pub fn closed() {
+    REGION_WORK.store(false, std::sync::atomic::Ordering::Relaxed);
     let mut state = STATE.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(smp) = state.as_mut() {
         save_now(smp);
@@ -4059,5 +5054,198 @@ mod auction_provenance_tests {
             Some("The market only takes plain items (not worn, named or enchanted).")
         );
         assert_eq!(shop_stack_rejection(true, false), None);
+    }
+
+    #[test]
+    fn rtp_cadence_caps_per_player_advances_to_once_per_four_global_ticks() {
+        // First read is always eligible; subsequent reads within the same 4-tick window are gated
+        // even if N regions fire level_tick_post on the same global tick.
+        assert!(rtp_cadence_due(None, 0));
+        assert!(rtp_cadence_due(None, 7));
+        assert!(!rtp_cadence_due(Some(4), 4));
+        assert!(!rtp_cadence_due(Some(4), 5));
+        assert!(!rtp_cadence_due(Some(4), 7));
+        assert!(rtp_cadence_due(Some(4), 8));
+        assert!(rtp_cadence_due(Some(4), 100));
+    }
+
+    #[test]
+    fn rtp_level_tick_skips_unowned_chunks_and_advances_once_per_four_ticks() {
+        use mod_api::__private::game::{BackendMutRefOf, BackendRefOf};
+        use mod_api::__private::parts_installation::{block_key, block_key_slot};
+        use mod_api::prelude::{
+            ConfigServerHost, EntitiesHost, KeysBackend, LevelsBackend, RecipesHost,
+            WorldEditServerHost,
+        };
+        use mod_api::{
+            Backend, BackendMut, BackendMutRef, BackendRef, BlockKey, BlockState, BlockStateRecord,
+            ColumnBlocks, DimensionKey, Host, LevelRef, ServerHost, WorldEpoch,
+        };
+        use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+
+        struct RtpRegionHost {
+            dir: PathBuf,
+            level: LevelRef,
+            loaded: HashSet<(i32, i32)>,
+            read_calls: AtomicUsize,
+        }
+
+        impl Host for RtpRegionHost {
+            fn backend(&self) -> Option<BackendRef<'_>> {
+                Some(BackendRef::of(self))
+            }
+        }
+        impl EntitiesHost for RtpRegionHost {
+            fn level(&self, dimension: &str) -> Option<LevelRef> {
+                (dimension == smp_places::OVERWORLD).then_some(self.level)
+            }
+        }
+        impl RecipesHost for RtpRegionHost {
+            fn recipe_types(&self) -> std::sync::Arc<[String]> {
+                std::sync::Arc::from([])
+            }
+        }
+        mod_api::impl_host_areas!(RtpRegionHost, except(entities, recipes));
+
+        impl ServerHost for RtpRegionHost {
+            fn backend_mut(&mut self) -> Option<BackendMutRef<'_>> {
+                Some(BackendMutRef::of(self))
+            }
+        }
+        impl ConfigServerHost for RtpRegionHost {
+            fn world_dir(&self) -> Option<PathBuf> {
+                Some(self.dir.clone())
+            }
+        }
+        impl WorldEditServerHost for RtpRegionHost {
+            fn read_columns(
+                &self,
+                _dimension: &str,
+                columns: &[(i32, i32)],
+                _heightmap: mod_api::Heightmap,
+                _span: (u32, u32),
+            ) -> Result<ColumnBlocks, String> {
+                self.read_calls.fetch_add(1, Relaxed);
+                // Return all lava so rtp_look rejects the chunk and advances to the next candidate.
+                let lava = BlockState::from(BlockStateRecord::new(block_key(1), 0));
+                let air = BlockState::from(BlockStateRecord::new(block_key(2), 0));
+                let mut blocks = Vec::with_capacity(columns.len() * 3);
+                for _ in 0..columns.len() {
+                    blocks.extend_from_slice(&[0u16, 1, 1]);
+                }
+                Ok(ColumnBlocks {
+                    palette: vec![lava, air],
+                    bases: vec![Some(64); columns.len()],
+                    blocks,
+                    tints: vec![0; columns.len() * 3],
+                })
+            }
+        }
+        mod_api::impl_server_host_areas!(RtpRegionHost, except(config, world_edit));
+
+        impl Backend for RtpRegionHost {}
+        impl KeysBackend for RtpRegionHost {
+            fn block_key_id(&self, key: BlockKey) -> String {
+                match block_key_slot(key) {
+                    1 => "minecraft:lava".into(),
+                    2 => "minecraft:air".into(),
+                    _ => "minecraft:grass_block".into(),
+                }
+            }
+        }
+        impl LevelsBackend for RtpRegionHost {
+            fn level_chunk_ref(&self, level: LevelRef, pos: [i32; 2]) -> Option<mod_api::ChunkRef> {
+                (level == self.level).then(|| mod_api::ChunkRef::new(level, pos))
+            }
+            fn chunk_loaded(&self, chunk: mod_api::ChunkRef) -> bool {
+                chunk.level() == self.level
+                    && self.loaded.contains(&(chunk.pos()[0], chunk.pos()[1]))
+            }
+        }
+        mod_api::impl_backend_areas!(RtpRegionHost, except(keys, levels));
+        impl BackendMut for RtpRegionHost {}
+        mod_api::impl_backend_mut_areas!(RtpRegionHost);
+
+        let dir = std::env::temp_dir().join(format!("smp-rtp-region-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let smp_dir = dir.join(smp_store::DIR);
+        let ow = LevelRef::new(WorldEpoch::new(1), DimensionKey::OVERWORLD);
+
+        let mut reg_empty = RtpRegionHost {
+            dir: dir.clone(),
+            level: ow,
+            loaded: HashSet::new(),
+            read_calls: AtomicUsize::new(0),
+        };
+        let uuid = 99u128;
+        let me = Player {
+            uuid,
+            name: "Explorer".into(),
+            may: Grants::NONE,
+        };
+        let body = Body {
+            uuid,
+            name: "Explorer".into(),
+            at: Place {
+                dimension: smp_places::OVERWORLD.into(),
+                x: 0.0,
+                y: 64.0,
+                z: 0.0,
+            },
+            health: 20.0,
+        };
+        // Seed an `/rtp` search with screened candidate chunks.
+        let (first_chunk, second_chunk) = {
+            let mut guard = state(smp_dir.clone(), &reg_empty);
+            let smp = guard.as_mut().unwrap();
+            let places = smp.places.as_mut().unwrap();
+            places.config.cooldown_seconds = 0;
+            places.config.rtp_attempts = 4;
+            let _ = places.command(&me, &[body], 1_000, "rtp");
+            places.rtp_screen(&mut |_| None);
+            let candidates = places.rtp_candidate_chunks(uuid);
+            assert!(candidates.len() >= 2);
+            let (c0, c1) = (candidates[0], candidates[1]);
+            RTP.store(true, Relaxed);
+            (c0, c1)
+        };
+
+        TICKS.store(100, Relaxed);
+
+        // 1. Non-owning region ticks: chunk is NOT loaded here -> 0 read_columns calls!
+        rtp_level_tick(&mut Game::new(&mut reg_empty), &smp_dir);
+        assert_eq!(reg_empty.read_calls.load(Relaxed), 0);
+
+        // 2. Owning region for first_chunk ticks at global tick 100 -> reads once, advances to second_chunk.
+        let mut reg_a = RtpRegionHost {
+            dir: dir.clone(),
+            level: ow,
+            loaded: [first_chunk].into_iter().collect(),
+            read_calls: AtomicUsize::new(0),
+        };
+        rtp_level_tick(&mut Game::new(&mut reg_a), &smp_dir);
+        assert_eq!(reg_a.read_calls.load(Relaxed), 1);
+
+        // 3. Owning region for second_chunk ticks on the SAME global tick 100 -> gated by 4-tick cadence!
+        let mut reg_b = RtpRegionHost {
+            dir: dir.clone(),
+            level: ow,
+            loaded: [second_chunk].into_iter().collect(),
+            read_calls: AtomicUsize::new(0),
+        };
+        rtp_level_tick(&mut Game::new(&mut reg_b), &smp_dir);
+        assert_eq!(
+            reg_b.read_calls.load(Relaxed),
+            0,
+            "second region must not advance the same player's /rtp in the same 4-tick window"
+        );
+
+        // 4. Advance global tick to 104 -> now Region B is allowed to read second_chunk!
+        TICKS.store(104, Relaxed);
+        rtp_level_tick(&mut Game::new(&mut reg_b), &smp_dir);
+        assert_eq!(reg_b.read_calls.load(Relaxed), 1);
+
+        closed();
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

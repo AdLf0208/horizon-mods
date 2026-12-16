@@ -152,9 +152,75 @@ impl Hooks for Mod {
     }
 
     fn level_tick_post(&self, host: HostSide<'_>, event: &mut mod_api::LevelTickPostEvent) {
-        if let HostSide::Server(host) = host {
-            lag::on_level_tick_post(host, event.level);
-            invrestore::tick_region(host);
+        let HostSide::Server(host) = host else {
+            return;
+        };
+        let level = event.level;
+        lag::on_level_tick_post(host, level);
+        invrestore::tick_region(host);
+        command::open_menus_in_level(host, level);
+        invsee_glue::level_ticked(host, level);
+        // Drain restock_due for staff members local to this region and level.
+        let restock_candidates =
+            state::with(|s| std::mem::take(&mut s.restock_due)).unwrap_or_default();
+        if !restock_candidates.is_empty() {
+            let mut keep = Vec::new();
+            for uuid in restock_candidates {
+                if let Some(player) = host.player(uuid)
+                    && state::is_local_player(host, player)
+                    && player.level(host) == Some(level)
+                {
+                    if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
+                        modes::restock(host, uuid);
+                    }
+                } else {
+                    keep.push(uuid);
+                }
+            }
+            if !keep.is_empty() {
+                state::with(|s| s.restock_due.extend(keep));
+            }
+        }
+        // Per-second region-local housekeeping: lost-power flight/mode cleanup, staff-mode
+        // restore retries, and vanish fire/air protection run in each player's owning region.
+        let Some(epoch) = state::with(|s| s.second_epoch) else {
+            return;
+        };
+        let local_players: Vec<mod_api::PlayerRef> = host
+            .players()
+            .server_players()
+            .into_iter()
+            .filter(|&p| state::is_local_player(host, p) && p.level(host) == Some(level))
+            .collect();
+        for player in local_players {
+            let uuid = player.uuid();
+            let todo = state::with(|s| {
+                if s.player_second.get(&uuid) == Some(&epoch) {
+                    return None;
+                }
+                s.player_second.insert(uuid, epoch);
+                Some((s.restores.contains(&uuid), s.vanished(uuid)))
+            })
+            .flatten();
+            let Some((needs_restore, vanished)) = todo else {
+                continue;
+            };
+            actions::drop_lost_powers(host, uuid);
+            if needs_restore {
+                modes::restore(host, uuid);
+            }
+            if vanished {
+                let entity = player.entity();
+                if entity.fire_ticks(host).is_some_and(|t| t > 0) {
+                    entity.clear_fire(host);
+                }
+                if let (Some(air), Some(max)) =
+                    (entity.air_supply(host), entity.max_air_supply(host))
+                    && air < max
+                {
+                    entity.set_air_supply(host, max);
+                }
+            }
         }
     }
 
@@ -162,15 +228,13 @@ impl Hooks for Mod {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
-        let Some((ticks, second, lines, back, restores)) = state::with(|s| {
+        let Some((ticks, second, lines)) = state::with(|s| {
             s.ticks += 1;
-            (
-                s.ticks,
-                s.ticks % 20 == 0,
-                std::mem::take(&mut s.outbox),
-                std::mem::take(&mut s.restock_due),
-                s.restores.iter().copied().collect::<Vec<_>>(),
-            )
+            let second = s.ticks % 20 == 0;
+            if second {
+                s.second_epoch = s.second_epoch.wrapping_add(1);
+            }
+            (s.ticks, second, std::mem::take(&mut s.outbox))
         }) else {
             return;
         };
@@ -182,9 +246,24 @@ impl Hooks for Mod {
                 tell(host, q.to, q.line);
             }
         }
-        for uuid in back {
-            if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
-                modes::restock(host, uuid);
+        // Fallback for restocks local to the global host (single-threaded servers) and prune offline.
+        let restock_candidates =
+            state::with(|s| std::mem::take(&mut s.restock_due)).unwrap_or_default();
+        if !restock_candidates.is_empty() {
+            let mut keep = Vec::new();
+            for uuid in restock_candidates {
+                match host.player(uuid) {
+                    None => {}
+                    Some(p) if state::is_local_player(host, p) => {
+                        if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
+                            modes::restock(host, uuid);
+                        }
+                    }
+                    Some(_) => keep.push(uuid),
+                }
+            }
+            if !keep.is_empty() {
+                state::with(|s| s.restock_due.extend(keep));
             }
         }
         command::open_menus(host);
@@ -195,10 +274,23 @@ impl Hooks for Mod {
             return;
         }
         invrestore::expire_pending(host);
+        // Single-threaded fallback for restores local to the global host (far players stay queued
+        // for their owning region's `level_tick_post`), plus prune offline restores.
+        let restores =
+            state::with(|s| s.restores.iter().copied().collect::<Vec<_>>()).unwrap_or_default();
         for uuid in restores {
-            modes::restore(host, uuid);
+            match host.player(uuid) {
+                None => {
+                    state::with(|s| s.restores.remove(&uuid));
+                }
+                Some(p) if state::is_local_player(host, p) => modes::restore(host, uuid),
+                Some(_) => {}
+            }
         }
-        // The reminders on the action bar, which fades after three seconds.
+        // Action-bar reminders forward across regions via the shared roster.
+        // For players local to the global host (single-threaded servers / tests without
+        // `level_tick_post`), also run the per-second housekeeping once per epoch.
+        let epoch = state::with(|s| s.second_epoch).unwrap_or(0);
         let online: Vec<u128> = host
             .players()
             .server_players()
@@ -206,30 +298,42 @@ impl Hooks for Mod {
             .map(|p| p.uuid())
             .collect();
         for uuid in online {
-            actions::drop_lost_powers(host, uuid);
-            let (vanished, key) = state::with(|s| {
-                let vanished = s.vanished(uuid);
-                let key = if s.frozen(uuid) {
-                    Some("frozen-bar")
-                } else {
-                    vanished.then_some("vanish-subtitle")
-                };
-                (vanished, key)
-            })
-            .unwrap_or((false, None));
             if let Some(player) = host.player(uuid) {
-                if vanished {
-                    let entity = player.entity();
-                    if entity.fire_ticks(host).is_some_and(|t| t > 0) {
-                        entity.clear_fire(host);
-                    }
-                    if let (Some(air), Some(max)) =
-                        (entity.air_supply(host), entity.max_air_supply(host))
-                        && air < max
-                    {
-                        entity.set_air_supply(host, max);
+                if state::is_local_player(host, player) {
+                    let todo = state::with(|s| {
+                        if s.player_second.get(&uuid) == Some(&epoch) {
+                            return None;
+                        }
+                        s.player_second.insert(uuid, epoch);
+                        Some(s.vanished(uuid))
+                    })
+                    .flatten();
+                    if let Some(vanished) = todo {
+                        actions::drop_lost_powers(host, uuid);
+                        if vanished {
+                            let entity = player.entity();
+                            if entity.fire_ticks(host).is_some_and(|t| t > 0) {
+                                entity.clear_fire(host);
+                            }
+                            if let (Some(air), Some(max)) =
+                                (entity.air_supply(host), entity.max_air_supply(host))
+                                && air < max
+                            {
+                                entity.set_air_supply(host, max);
+                            }
+                        }
                     }
                 }
+                let key = state::with(|s| {
+                    if s.frozen(uuid) {
+                        Some("frozen-bar")
+                    } else if s.vanished(uuid) {
+                        Some("vanish-subtitle")
+                    } else {
+                        None
+                    }
+                })
+                .flatten();
                 if let Some(key) = key {
                     let _ = player.action_bar(host, message(key, &[]));
                 }
@@ -325,6 +429,8 @@ impl Hooks for Mod {
             s.entities.retain(|_, u| *u != uuid);
             s.in_mode.remove(&uuid);
             s.restores.remove(&uuid);
+            s.restock_due.remove(&uuid);
+            s.player_second.remove(&uuid);
             s.kit_used.remove(&uuid);
             s.report_menus.remove(&uuid);
             s.anchors.remove(&uuid);

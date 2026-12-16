@@ -219,10 +219,52 @@ pub fn run(
     true
 }
 
-/// Opens the report menus asked for, once the asking command is over.
+/// Opens queued report menus for players local to `(host, level)` once the asking command is over.
+pub fn open_menus_in_level(host: &mut dyn ServerHost, level: mod_api::LevelRef) {
+    let pending = state::with(|s| std::mem::take(&mut s.report_menus_pending)).unwrap_or_default();
+    if pending.is_empty() {
+        return;
+    }
+    let mut ready = Vec::new();
+    let mut keep = Vec::new();
+    for (viewer, page) in pending {
+        if let Some(player) = host.player(viewer)
+            && state::is_local_player(host, player)
+            && player.level(host) == Some(level)
+        {
+            ready.push((viewer, page));
+        } else {
+            keep.push((viewer, page));
+        }
+    }
+    if !keep.is_empty() {
+        state::with(|s| s.report_menus_pending.extend(keep));
+    }
+    for (viewer, page) in ready {
+        menu::open_reports(host, viewer, page);
+    }
+}
+
+/// Drops queued report menus for players who disconnected before their region opened them,
+/// and opens any for viewers local to the global host (single-threaded fallback).
 pub fn open_menus(host: &mut dyn ServerHost) {
     let pending = state::with(|s| std::mem::take(&mut s.report_menus_pending)).unwrap_or_default();
+    if pending.is_empty() {
+        return;
+    }
+    let mut ready = Vec::new();
+    let mut keep = Vec::new();
     for (viewer, page) in pending {
+        match host.player(viewer) {
+            None => {}
+            Some(player) if state::is_local_player(host, player) => ready.push((viewer, page)),
+            Some(_) => keep.push((viewer, page)),
+        }
+    }
+    if !keep.is_empty() {
+        state::with(|s| s.report_menus_pending.extend(keep));
+    }
+    for (viewer, page) in ready {
         menu::open_reports(host, viewer, page);
     }
 }

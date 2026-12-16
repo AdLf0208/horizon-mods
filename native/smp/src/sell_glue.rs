@@ -59,6 +59,9 @@ pub(super) trait SellHost {
     fn tell_out(&mut self, uuid: u128, out: Vec<Out>);
     fn button(&self, item: &str, name: &str, color: &str) -> ItemStack;
     fn with_lore(&self, stack: ItemStack, lines: &[(String, &str)]) -> ItemStack;
+    fn is_local_player(&self, _uuid: u128) -> bool {
+        true
+    }
 }
 
 impl SellHost for Game<'_> {
@@ -93,6 +96,9 @@ impl SellHost for Game<'_> {
     }
     fn drop_stack(&mut self, uuid: u128, stack: ItemStack) -> Option<ItemStack> {
         self.native_drop_stack(uuid, stack)
+    }
+    fn is_local_player(&self, uuid: u128) -> bool {
+        Game::is_local_player(self, uuid)
     }
     fn item_id(&self, stack: &ItemStack) -> String {
         Game::item_id(self, stack)
@@ -287,7 +293,7 @@ pub(super) fn open(
             "The market trades only with players in survival or adventure mode.".into(),
         )];
     }
-    if smp.trades.trade_of(me.uuid).is_some() {
+    if smp.in_trade(me.uuid) {
         return vec![Out::Error("Finish or cancel your trade first.".into())];
     }
     // A menu still open is settled first, as its closing would: the new one replaces it before that closing is heard.
@@ -463,6 +469,14 @@ fn finish(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
             }
         }
     }
+    // If the player is online in another region, route item returns to their owning region so
+    // they get direct hand/drop delivery (with automatic mail fallback if they leave or fill up).
+    if player.is_some() && !game.is_local_player(uuid) && !back.is_empty() {
+        let wholes: Vec<Whole> = back.into_iter().map(|(_, w)| w).collect();
+        smp.queue_sell_return(uuid, wholes);
+        game.tell_out(uuid, out);
+        return;
+    }
     give_back(game, smp, uuid, back, &mut out);
     if player.is_some() {
         game.tell_out(uuid, out);
@@ -511,6 +525,64 @@ fn give_back(
         out.push(Out::Error(format!(
             "{mailed} items couldn't be given back: they wait in your mail (/ah claim)."
         )));
+    }
+}
+
+/// Delivers queued cross-region `/sell` returns locally in `uuid`'s owning region.
+pub(super) fn deliver_queued(
+    game: &mut Game<'_>,
+    uuid: u128,
+    wholes: Vec<Whole>,
+) -> (Vec<Whole>, Vec<Out>) {
+    let mut to_mail = Vec::new();
+    let mut out = Vec::new();
+    let (mut given, mut thrown, mut mailed) = (0u32, 0u32, 0u32);
+    for whole in wholes {
+        let Some(stack) = decode_stack(game, &whole.data) else {
+            mailed += whole.count;
+            to_mail.push(whole);
+            continue;
+        };
+        let count = stack.count();
+        let Some(rest) = game.native_give_stack(uuid, stack) else {
+            given += count;
+            continue;
+        };
+        given += count - rest.count();
+        let Some(whole) = rest_whole(game, whole, &rest, count) else {
+            continue;
+        };
+        let left = rest.count();
+        let Some(rest) = game.native_drop_stack(uuid, rest) else {
+            thrown += left;
+            continue;
+        };
+        let Some(whole) = rest_whole(game, whole, &rest, left) else {
+            continue;
+        };
+        mailed += rest.count();
+        to_mail.push(whole);
+    }
+    if given > 0 {
+        out.push(Out::Reply(format!("{given} items given back.")));
+    }
+    if thrown > 0 {
+        out.push(Out::Error(format!(
+            "{thrown} items didn't fit in your inventory: they were dropped at your feet."
+        )));
+    }
+    if mailed > 0 {
+        out.push(Out::Error(format!(
+            "{mailed} items couldn't be given back: they wait in your mail (/ah claim)."
+        )));
+    }
+    (to_mail, out)
+}
+
+/// Mails queued `/sell` returns when a player disconnected or the world closed.
+pub(super) fn mail_wholes(smp: &mut Smp, uuid: u128, wholes: Vec<Whole>) {
+    for w in wholes {
+        mail(smp, uuid, w);
     }
 }
 
@@ -792,6 +864,7 @@ mod tests {
                 nicks_checked: false,
                 host_recipes_loaded: 0,
                 sell_boxes: Default::default(),
+                region: Default::default(),
             };
             (smp, dir)
         }
