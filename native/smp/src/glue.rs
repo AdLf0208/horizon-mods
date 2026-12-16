@@ -4238,8 +4238,8 @@ static SEARCHING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool:
 /// A player's chat line: their search of the market if they clicked it
 /// (the line is then theirs alone, and the results open).
 pub(crate) fn search_heard(game: &mut Game<'_>, uuid: u128, text: &str) -> bool {
-    use std::sync::atomic::Ordering::Relaxed;
-    if !SEARCHING.load(Relaxed) {
+    use std::sync::atomic::Ordering::{Acquire, Release};
+    if !SEARCHING.load(Acquire) {
         return false;
     }
     let Some(dir) = game.native_world_dir() else {
@@ -4250,13 +4250,18 @@ pub(crate) fn search_heard(game: &mut Game<'_>, uuid: u128, text: &str) -> bool 
     let now = crate::now_ms();
     let theirs = smp.market_menus.take_search(uuid, now);
     if !smp.market_menus.any_searching(now) {
-        SEARCHING.store(false, Relaxed);
+        SEARCHING.store(false, Release);
     }
     if !theirs {
         return false;
     }
     let out = if !smp.market.config.enabled || !smp.switches.on(Part::Market) {
         vec![Out::Error("The market is closed.".into())]
+    } else if smp.in_trade(uuid) || smp.sell_boxes.contains_key(&uuid) {
+        // Opening the market would close their `/sell` box (selling what's in it) or the trade.
+        vec![Out::Error(
+            "Search cancelled: finish your trade or /sell first.".into(),
+        )]
     } else if text.trim().eq_ignore_ascii_case("cancel") {
         smp.market_menus.opened(uuid);
         show_market(game, smp, uuid, smp_market_menu::Page::Main, now)
@@ -4302,7 +4307,7 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
         Click::Show => {}
         Click::Search => {
             smp.market_menus.start_search(uuid, now);
-            SEARCHING.store(true, std::sync::atomic::Ordering::Relaxed);
+            SEARCHING.store(true, std::sync::atomic::Ordering::Release);
             smp.market_menus.views.remove(&uuid);
             game.native_close_menu(uuid);
             let how =

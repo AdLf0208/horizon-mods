@@ -473,7 +473,7 @@ server is the owners' decision.
 - `/vanish`, `/invsee`, `/endersee`, `/report`, `/reports` and `/smpadmin lastpos` moved to staff-tools; staff checks
   are `smp.*` permission nodes (see Permissions); nickname messages name the node they need.
 
-### 0.39.0
+### 0.38.17
 
 - `/market` lists can be filtered (all, buyable, sellable) and sorted (default, A-Z, Z-A, lowest and highest price),
   and searched by typing in chat after clicking the search button.
