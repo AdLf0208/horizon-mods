@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "e0dac71602e4452c56468a113dd4a2a4dc220119bc8cd88662a6a3f2e410a488"
+changelog = """PneumaticCraft 0.2.4 slice 5 overpressure explosion @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.3: pure overpressure rule (6 tests), check both ticks after dispersion before leak (prev_air saved), blast via LevelRef::explode + remove_block, harness ceiling raised to 2x critical. Hosted Circle run c1e6164e success ROUTE_DECISION backend=circle kind=full (spend-Circle-first): 49 passed (44+5), fmt/clippy/native x2/check/fits green, e2e PASS EXIT:0 phase K PCE overpressure at [309,101,12] blast=ok removed=true tube 8 bar and machine 26 bar exploded controls 4 bar and 19 bar survived, inverted SELFTEST FAIL 8 bar tube exploded as expected EXIT:1; red Circle a5fb7d25 44 passed 5 failed EXIT:101; package 243,605 B sha e0dac716 x2 cmp-identical check/fits 0; gates slice strict 0 e2e 6/6 strict skills PASS. No screenshots headless no visual claim."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
