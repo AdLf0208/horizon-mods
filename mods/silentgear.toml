@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-16"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "6f0cf6cc8c92487e71594a1220fab665313262ef2b3499b15b166ec7ca2d25bf"
+changelog = """SilentGear 0.2.30 self-repair stellar renewal fix @7ec3f5b GPL-3.0-or-later content/deep hosted GREEN49769258304 + SELFTEST-at-FA49778873450: root cause pin EntityRef::tick_count refuses players native_entity_state answers mobs/item entities/orbs/minecarts only own test asserts player.tick_count None so renewal %20 due gate never fired no activation ~820 due rolls 5 FA waits P<1e-7 under intended gate. Fixed reading game_time%20 level write-back matches ticked stack by item/components/damage. Same pin fact makes 0.2.28 wielder effect %10 cadence inert for players recorded for that family next touch code untouched. 0.2.29 build superseded before publication kept version sequence honest rather than silently changing bytes. FA green damage after157 polls 2 expected exactly2 worn3-1 stellar repair EX iron5 ancient6 exact. SELFTEST-at-FA gated FA_ONLY failure EXIT1 refined-iron pickaxe damage2 expected exactly3. Flake decision redispatch NO tolerance change: 42 mirrored FAIL logs ~20 legs dig-tick25 ranged8 EX5 EZ/shield2 other2 every class green counterexample; only harness changes non-tolerance FA polls 10-tick steps at most one due roll exact -1 assert unchanged + FA_ONLY switch. Package204409B 6f0cf6cc8c92 x2 identical check/fits0 verify1of1 148 unit tests clippy clean. Gates slice0 e2e68strict0 skills PASS. Cleanup target2.4G tmp3.4M removed. Note publish tree stale 0.2.0 publish-ready needed by publish.py route - manual registry flow used instead."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-15"
 game = "26.3"
