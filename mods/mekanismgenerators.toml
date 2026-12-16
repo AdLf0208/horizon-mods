@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "5002450779a78026218519b6448ddce0cf3b084d1431b2d36e5d7849de323a22"
+changelog = """MekanismGenerators 0.2.10 bio generator @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.9 no recut: jar rules upstream v1.21.1-10.7.19.85 bioGeneration 350 FE/t tank 24,000 mB buffer 160,000 FE 200 mB per c:fuels/bio item (1800 block) 1 mB burned a tick front emit 700 FE/t active light 13 comparator floor(15*tank/24000); runtime pure rule + 8 tests red first 44 errors, bio_generator glue + 4 tests shared signal.rs 81 tests pass clippy/fmt0; carried composite block model two textures blockstate facing x open x active item model/definition lang loot jar recipe pickaxe tag creative tab light 13. Circle route workflow 6f1efac3 ladder green e2e failed on tag fixture recorded -> GH run 49841852602 success branch 2ff8b54: native-7ec3f5b-117c3e677797 e2e PASS EXIT:0 inverted SELFTEST=bio EXIT:1 the bio generator made 38500 FE at 350 FE/t as it should; in-game producing 350 FE/t tick-stamped 38500 FE = 350 x 110 ticks comparator 3 at 4,993 mB non-tagged never converts full buffer 0 no tank burn active idle/burning correct. Notes: fuel tag from harness world datapack no mod ships fuel item/no tag declared; tank saved int no fluid capability yet; no energy slot/GUI/particles/hum. Package 130,465 B sha 50024507 x2 check/fits0; gates slice strict0 e2e12/12 strict skills PASS. Next gas-burning generator fed by bioethanol int SELFTEST=gas."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-16"
 game = "26.3"
