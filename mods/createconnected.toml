@@ -2,6 +2,17 @@ id = "createconnected"
 kind = "native-mod"
 name = "Create Connected"
 summary = "Shear pin kinetic connector wired to create_reborn."
+description = """
+Create: Connected for Horizon — a clean-room rewrite. First slice: the shear
+pin, a single-use coaxial connector bound to the Create Reborn kinetic core
+(parent id create_reborn): it carries the speed class of a coaxial
+create_reborn neighbour. Its upstream recipe (cut from a shaft on a mechanical
+saw) is blocked on the absent parent saw, and its overstress snap is blocked
+on the absent parent stress model; both are recorded in notes.md. All
+textures, models and lang are regenerated procedurally (tools/gen_assets.py);
+zero bytes come from the upstream jar. Upstream is AGPL-3.0-or-later; this
+port ships under the same licence with its source.
+"""
 authors = ["hlysine", "AdLf0208"]
 owners = ["AdLf0208"]
 owner_ids = [107615167]
