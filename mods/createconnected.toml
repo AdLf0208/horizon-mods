@@ -1,0 +1,20 @@
+id = "createconnected"
+kind = "native-mod"
+name = "Create Connected"
+summary = "Shear pin kinetic connector wired to create_reborn."
+authors = ["hlysine", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "AGPL-3.0-or-later"
+source = "https://github.com/AdLf0208/createconnected"
+icon = "icons/createconnected.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-16"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "cf088c961005ac143ed65dcf9409d019603e85b488b457108a217b10d07d3f65"
+changelog = """Create Connected first slice 0.1.0 @7ec3f5b AGPL-3.0-or-later rank1 (Tier G skipped no-repo at slice time local fallback bare cargo+released0.2.110 native-build; repo created owner ruling after): gate jar create_connected-1.3.4 sha3b270005 no LICENSE file mods.toml license GNU AGPL v3 verdict AGPL rank1 publishable-with-source assets regenerated jar-derived0 (3 PNGs vs75 jar textures) ledger added licence0 dispatch0 registry404 census109 blockstates276 recipes ZERO vanilla-only recipes exactly ONE binds landed parent shear pin cut create:shaft->create_reborn:shaft all other families blocked(parent-surface: create_reborn:<id>) precise zinc/brass/andesite_casing/hand_crank/gearbox/mechanical_saw/stress notes parent-binding table wiring correction create_reborn: only never create:/createaddition/create_hypertube. Landed createconnected:shear_pin axis+speed iron_block template pickaxe tag mirroring first coaxial neighbour speed class landed create_reborn shaft/cogwheel/creative_motor recipe+overstress snap blocked precise TDD red11tests Axis::Z::contains real bug caught clippy clean. Proof default PASS pinA mirrors fwd shaft pinB rev cogwheel perpendicular/disconnected stop removal drains /ccp speed exact rpm32 class=fwd survival loot1 (15ticks pickaxe bare-hand301/none tag added) SELFTEST EXIT1 naming speed=fwd control shared-bin PASS unknown screenshot read-opened8752b5f3 verdict notes PNG deleted check-e2e3/3. Package17855B cf088c96 x2 byte-stable deployed root version0.1.0 check0 gates slice0 verify1of1 skills PASS cleanup export273M natives320M+1006M clone deleted report var/migration/slice-createconnected-first.md FIRST PUBLICATION kind native-mod parent create_reborn."""
+
