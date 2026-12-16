@@ -28,12 +28,44 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "time", "acceleration"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
+version = "0.2.8"
+published = "2026-12-16"
 game = "26.3"
 file = "tiab.hmod"
-sha256 = "af9399a5e6d02184bb1bd15646de114d253ffc33006ab365ddb2fe119f49f8d1"
-changelog = "First release"
+sha256 = "e593eb5f64e245e2e72e9f2ac214e2650bb73d40f36d7c5719816289343c61ef"
+changelog = """TimeInABottle 0.2.8 server config file @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted GREEN Circle f635dab6 route circle kind full on test branch @9a72c8c (RED hosted Circle faa510c9 unit EXIT101 39 baseline intact 12 failed Settings defaults/derived parser custom rules): gate notes-tail Next slice config-file family verbatim licence0 dispatch0 manifest0.2.7 at pin package40488B 59b8c95f=registry main PR #2427 merged no open PR no recut no gate bump repo resolves nothing inflight pin config surface register_configs config_loading/reloading/unloading Config/ConfigKind ConfigFiles service expressible. TDD red hosted first -> green 51 passed 0 failed clippy0 fmt clean native0 package0. In game phase L default cost exactly600 with 600-tick budget control then writing each_use_duration=10 max_rate_multi=7 max_stored_time=100000 into config/tiab-server.toml live readout cfg_use=200 cfg_maxrate=64 cfg_maxstored=100000 running accelerator kept budget next use exactly200 200-tick budget restore read600/128 back default PASS EXIT0 SELFTEST inverts phase L now failed naming reloaded use budget200 expected201 EXIT1 phase L before G so G inversion no longer reached its assertion still runs default leg. Package45082B e593eb5f x2 cmp-identical deployed root version0.2.8 inside check0 fits --build0 (nightly no longer resolves tag moved past pin). Gates slice strict0 e2e10/10 strict0 skills strict PASS. Gaps malformed config keeps last good change applies next use not running accelerator vanilla-BE-tick families blocked. Cleanup target798M scratch Cargo.lock screenshot PNGs read-opened hashes recorded deleted. Next blocked-family re-gate grep cites in notes. Report var/migration/slice-time_in_a_bottle-topup.md."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "59b8c95f4f490b4a724611f4ddf1c64985a671654a829b8e498d804e9b411da4"
+changelog = """TimeInABottle 0.2.7 floating remaining-time text @7ec3f5b Unlicense rank0 hosted run49669654436 SUCCESS route github/full released0.2.110 direct (resume adopted gate EXP-RESSIBLE+implementation in-tree root .hmod stale0.2.6-inside-0.2.7-manifest prior; merge #2335+#2360 MERGED main0.2.6 a18220aa 0.2.7 unused): gate Deviations1 quoted upstream renderer TimeAcceleratorEntityRenderer25-36 getRemainingTime/20+s29-30 red<10s36 offsets0.7063/0.4375 Entity79-82 landed readback /tiab info acc=RxREM +fakes pins world_text0 billboard32 name_tag17 draw_text1 text_display3 gui_layer67 surface spawn_client_entity fake minecraft:text_display idx23 COMPONENT idx15 billboard Center nameless-root-NBT fix read_network empty compound misparse root cause (CTRL summoned rendered fakes did not discriminator runs). Landed floating text format ticks->upstream seconds respawn1Hz fake text_display entities over accelerated blocks. Evidence unit39 (37+2) screenshot1 parsed block-11 remaining327..320=16s..16s block-12 162..154=8s..7s PASS floating remaining-time text EXIT0 SELFTEST FAIL campfire timer212 expected213 EXIT1 read-opened AGREE phasek-s0 0e1efd2e shows16s/-11 8s/-12 phasek2-s0 ed5e7c59 no text exhausted PNGs deleted hashes recorded. Package40488B 59b8c95f x2 cmp identical deployed root version0.2.7 verified gates slice0 e2e8strict0 verify1of1 skills PASS cleanup shots~9M dirs tmps target444K deleted report var/migration/slice-tiab-floatingtext.md publishable yes Update fresh manual gh (main head0.2.6 checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "a18220aa521222ef770ec24dcbd33746acc54472ceed85e2bca1ec0b4e98b661"
+changelog = """TimeInABottle 0.2.6 accelerator persistence @7ec3f5b hosted run49579442637 SUCCESS released0.2.110 direct gh-slice route github/full (TDD red49554181875 5new FAILED 32 baseline intact -> green37 fmt/clippy0): gate licence0 dispatch0 ours-on-main; surfaces Holder::{Level,Chunk} attachments138-146 AttachmentType plain364 codec=saved form store host.attachments() mod_state18 Hooks::level_save exists; proven powah ENDER_CHANNELS powah.rs1738 get_existing/set Holder::Level1813/1822 survives relaunch; landed loss RUNNING Mutex<Vec<Running>> glue49 in-memory only never written; upstream FINDINGS66 {position,timeRate,remainingTime} entity NBT; verdict expressible per part per-level codec attachment every mutation resumed once per level handle. Landed runtime snapshot/restore drop exhausted/dead clamp rate MAX_RATE, glue codec tiab:accelerators powah-shaped malformed=decode error, ensure_loaded level_tick_post/right_click_block, persist_level after click+tick mutations. Evidence phases A-I green phaseB remove window stored80 t250->0 t254 0 re-stored; phaseJ before quit remaining560 t6331 -> ctl quit -> relaunch same world -> after restart remaining407->340 over67ticks dropped67 control furnace acc=none both PASS EXIT0; inversions SELFTEST1 campfire210exp211 EXIT1, SELFTEST3 leaves air exp oak_leaves EXIT1, SELFTEST4 after restart326 exp fresh600 EXIT1; no screenshots parsed-state no visual claim no fallback; failed attempts codec sig/PORT/clonewrap/st3 flake/fmt/clippy kept. Publisher correction: agent report claimed PR#2335 OPEN + sha528e7894 38037B in-workflow; state re-check found #2335 MERGED 14:45Z and local archive stale 0.2.5 (35328B 9219fb4b, version inside 0.2.5, no ensure_loaded). Orchestrator publisher-built locally x2 identical a18220aa 38108B version0.2.6 ensure_loaded present deployed root gates slice0 after deploy. check-e2e strict 12ok (pre-deploy logs for same sources), check-slice0, skills0. Publishable yes Update fresh manual gh (main head0.2.5 checked)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "9219fb4b8e4daff14f80a8f22952b9c49bec96680588e80b95893538ee3281ed"
+changelog = """Tiab 0.2.5 random-tick family re-gate @7ec3f5b MIT rank0 GH run49548209979 success released0.2.110 direct: gate licence0 dispatch0 upstream FINDINGS42-46,64,96 FAIL if no BE not randomly ticking entity loop i in0..rate no-ticker random block one randomTick1/1365 host impl wrapper2694 trait levels1436 real native_level_refs1158 Behaviours::random_tick tick2141-361-380 is_randomly_ticking RANDOM_TICKS flag level1572 random_tick_block402 vanilla class NOT scheduled BlockPart::random_tick exists surfacex1 generated default no mod-facing predicate surface randomly_ticking0 random_ticks1 own-content declaration content_declarations30 block_state no flag block_random_tick bool verdict expressible stated deviation non-BE rolls host flag stone-class charged no-op where upstream FAILs documented Deviations2 BE outside furnace/campfire FAIL 0 tick_block_entity. Landed runtime target_family Family::RandomTick RANDOM_TICK_CHANCE1365 random_tick_hits glue rolls rate draws/tick with_random->block_random_tick click/prune family_at TDD red forwarded 30passed2failed green32 baseline28 phaseB intact ladder forwarded all-remote PASS verify PASS. Evidence GH FIRST bytes66df8c3 test/github-actions-tiab ladder32 native Compiling tiab EXIT0 phaseB remove window stored80 t236->0 t240 0restored phaseI acc1->32 readout leaves decayed mid-ramp rolls1675-3350@1/1365 decayed1 accelerated air control oak_leaves PASS EXIT0 speed0 control untouched SELFTEST1 campfire210exp211 EXIT1 SELFTEST3 accelerated air expected oak_leaves EXIT1 logs mirrored probes/tiab/run-49548209979 + canonical phasei failed attempts kept aim/void/click flakes runs listed no screenshots parsed no local leased substituted. Package33328B 9219fb4b 0.2.5 unused registry main only0.2.1/0.2.3 gates slice0 e2e8strict0 skills0 cleanup tiab273M+clone792K deleted remote unreachable recorded report in slice record publishable yes Update manual gh fresh/append per merge-state check."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "7058d8a788309365ddce9d8a2a7a0672a728594e08d0f52a829417c469d589a5"
+changelog = """Tiab 0.2.4 phase-B race fix + forced recut @7ec3f5b released0.2.110: gate harness race proved locally hosted pair t309 stored60 total60 -> t321 stored20 total80 only reachable remove-zeroed+one boundary re-store broken remove reads >=60; cites old e2e324-327 unbounded info176-197 accrual lib72,81 upstream TiabMod119-123 TiabItem49-57 b8bb6d6 source-map463 remove runtime92-100 lib224-240 upstream TiabCommand60,83,85,88-91 local repro scratch ctl wait21 a_T280 stored60 total60 -> b0_T316 stored20 total100 FAIL total+40 exact2 boundaries stored20 re-accrual only gate-localize.log. Fix e2e.sh phaseB src untouched pre-remove bpre stored>0 assert total-delta==ACCRUED exactly (t-1)/20 count + stored<=ACCRUED remove took >=bpre subsumes exact-zero; still fails broken remove live scratch no-op80(t242)->80(t246) ACCRUED0 FAIL; fail() reprints verdict tail gate PIN_BIN horizon-7ec3f5b. Bump verdict yes brief unchanged-proof impossible old-pin build failed both placements forwarded+scoped 0a875da no signed SDK 404 check-slice INCOMPLETE recut quarryplus precedent manifest7ec3f5b version0.2.4 unused verified GitLab only0.2.1/0.2.3 product bytes unchanged runtime identical before33762B c5fcfe58 after33767B 7058d8a7 buildx2 identical. Evidence final released native-7ec3f5b-37b399e19b87 default1 PASS stored80(t272 total80)->0(t276 total80) 0 re-stored 204ticks stored0->200 exact default2 PASS stored80(t440)->0(t445 total100) 20 re-stored 204 exact SELFTEST FAIL campfire timer212 expected213 EXIT:1 phaseB green same run no screenshots parsed-only. Gates pipeline run3 OVERALL PASS unit28 clippy/fmt/buildx2/check/fits remote check-slice ok e2e6/6 strict0 skills PASS verify1/1 report var/migration/slice-tiab-phaseb.md publishable yes Tier R compiles forwarded e2e local Tier L one built_tag race attempt2 recovered."""
 
 [[versions]]
 version = "0.2.3"
@@ -42,3 +74,11 @@ game = "26.3"
 file = "tiab.hmod"
 sha256 = "c5fcfe581c7bc0b0dc1e6bbefa4b2470d3588dcd6c7284d76a033ec50d5f1ab6"
 changelog = """Slice 2, the campfire family: campfires and soul campfires are now accelerated targets beside the furnace family. A lit campfire's four cooking timers advance by the game ticks plus the delivered ticks, an unlit one cools two ticks a tick, and a timer stops at its cooking time; the click acceptance, the tick check and the readout all name the family now, so a click on a chest is no longer claimed. Proven in game: over 105 game ticks the accelerated campfire's timer advanced 210 against the control's 134, the accelerated potato finished and dropped while the control was still cooking at 406, and the bottle recipe crafts with both controls empty. This version also corrects an over-tight assertion in the existing furnace leg: a cook that starts exactly at its cooking time completes and discards the increment it added, so the fast-forward can lose up to one tick per completed cook — measured as 59 of 60 sampled intervals exact and one short by exactly one — and the legs now bound by rate times cooks instead of demanding exactness. That is the honest shape, and it replaced an assertion that would have failed intermittently."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "af9399a5e6d02184bb1bd15646de114d253ffc33006ab365ddb2fe119f49f8d1"
+changelog = """First release"""

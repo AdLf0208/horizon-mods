@@ -278,7 +278,17 @@ impl Menus {
 
     /// The search they typed: the page of its results.
     pub fn set_query(&mut self, uuid: u128, text: &str) -> Page {
-        self.prefs.entry(uuid).or_default().query = text.trim().chars().take(QUERY_MAX).collect();
+        // No `§` codes: the query is shown back in the button's lore, where they would format it.
+        let mut chars = text.trim().chars();
+        let mut query = String::new();
+        while let Some(c) = chars.next() {
+            if c == '§' {
+                chars.next();
+            } else {
+                query.push(c);
+            }
+        }
+        self.prefs.entry(uuid).or_default().query = query.trim().chars().take(QUERY_MAX).collect();
         Page::Search(0)
     }
 
@@ -528,7 +538,7 @@ mod tests {
     use super::*;
 
     fn configs() -> (ShopConfig, Market) {
-        (ShopConfig::default(), Market::new(Default::default()))
+        (ShopConfig::default(), Market::new(Default::default(), &[]))
     }
 
     /// A market of four items, none in the shop's categories (so all under
@@ -551,7 +561,7 @@ mod tests {
             categories: Vec::new(),
             ..ShopConfig::default()
         };
-        (shop, Market::new(config))
+        (shop, Market::new(config, &[]))
     }
 
     /// The items a list page shows, in order.
@@ -671,6 +681,8 @@ mod tests {
         assert!(!m.take_search(1, 2_000), "a search is asked for once");
         m.start_search(1, 1_000);
         assert!(!m.take_search(1, 1_000 + SEARCH_MS), "it times out");
+        m.set_query(1, "§cdia§lmond");
+        assert_eq!(m.prefs[&1].query, "diamond", "formatting codes are dropped");
         let page = m.set_query(1, "  DIAMOND  ");
         assert_eq!(page, Page::Search(0));
         m.views.insert(1, (Some(3), page));

@@ -2,7 +2,7 @@ id = "fog_control"
 kind = "native-mod"
 name = "Simple Fog Control"
 summary = "Per-dimension fog begin and end as a percentage of view distance, plus rain, water and far-terrain fog density. No mixins."
-description = """A port of [SimpleFogControl](https://github.com/Draradech/SimpleFogControl) by Manuel Kasten (MIT), rewritten in Rust for Horizon on Minecraft 26.3. The original patches three vanilla fog classes; this port does the same work in Horizon's `render_fog` hook, so it changes no game code and needs no mixin — which also makes it buildable into Horizon Pocket Edition on iOS.
+description = """A port of [SimpleFogControl](https://github.com/Draradech/SimpleFogControl) by Manuel Kasten (MIT), rewritten in Rust for Horizon on Minecraft 26.3. The original patches three vanilla fog classes; this port does the same work in Horizon's `render_fog` hook, so it changes no game code and needs no mixin.
 
 Every begin and end is a percentage of the view distance, as in the original. It is a client-side render tweak: it changes no world state, no gameplay and nothing another player sees; the fog it replaces is vanilla's own for the frame.
 
@@ -21,8 +21,10 @@ Every begin and end is a percentage of the view distance, as in the original. It
 | Rain: fog apply speed | 1 | How fast the rain fog fades in and out, per tick |
 | Nether fog | on | The Nether's own begin and end |
 | Nether: fog begin / end (%) | 5 / 80 | Closer than the overworld, as the original has it |
+| Nether: far fog density (%) | 0 | As above, for the Nether end |
 | End fog | on | The End's own begin and end |
 | End: fog begin / end (%) | 70 / 130 | |
+| End: far fog density (%) | 0 | As above, for the End end |
 | Water fog | on | Fog while the camera is in water |
 | Water: fog begin / end (%) | -20 / 90 | The begin is negative, as the original's is: the fog starts behind the camera |
 | Water: fog end in swamps (%) | 60 | Used where the game's own water fog is the murky one |

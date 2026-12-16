@@ -19,7 +19,7 @@ Known limitations of this first Horizon release: a set of PlutoLib routes is not
 
 Everything else — registration and all content, materials, tools, stations and menus, the smeltery and casting, and crafting — works.
 
-This package is built for Horizon build f1bb66f (game 26.3), signed with minisign. It declares a floor-only dependency on PlutoLib (pluto_lib >= 1.0.0), so newer PlutoLib releases keep working with it — and connect more of it — without a new Tinkers release.
+This package is built for Horizon build 7ec3f5b (game 26.3), signed with minisign. It declares a floor-only dependency on PlutoLib (pluto_lib >= 1.0.0), so newer PlutoLib releases keep working with it — and connect more of it — without a new Tinkers release.
 
 Tinkers' Construct is by SlimeKnights — the original project is https://github.com/SlimeKnights/TinkersConstruct. The icon is the project's official logo, from the project's own Modrinth page, used under the MIT License: the project's page states that its binaries, textures and code are licensed under the MIT License, and the MIT LICENSE (Copyright (c) 2022 SlimeKnights) ships inside this package. This is an unofficial port — please report problems with this port on the mod page or the GitHub repository, not to SlimeKnights.
 """
@@ -32,6 +32,19 @@ key = "RWSv9pqujQwaoTLsfaMMIYX0VLbv4D8/pKRo5wVqdS0EtAw/naVQiw/G"
 icon = "icons/tconstruct.png"
 categories = ["equipment", "technology", "game-mechanics"]
 tags = ["tools", "smeltery", "library-dependent"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-15"
+game = "26.3"
+file = "tconstruct.hmod"
+sha256 = "96523692996712e5af0d3b25fb0dbce06ac538b3bd25e1453462864e1bdda5b6"
+signature = """untrusted comment: signature from minisign secret key
+RUSv9pqujQwaodDQkZuDpv1Zz0Gkik8oMoCFV4Pt0oS+NkVXEqbFkxX0WcSn9GCOiL42pJ4+YTVEWfSBpJRFNjM0SgjfkaviLAk=
+trusted comment: timestamp:1797281451	file:tconstruct.hmod	hashed
+Xnf1pr0BwfOuNtO7zd9YZxlg6K40Zuosjq1xohCvdKRt9f6PUIpZMiimxqZzZZATeWqCRvztSpsdj75o8vtYCg==
+"""
+changelog = "Same Tinkers' Construct content as 1.0.0, rebuilt for Horizon build 7ec3f5b (game 26.3), re-issued as version 1.0.1 because a published file never changes."
 
 [[versions]]
 version = "1.0.0"

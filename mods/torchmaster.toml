@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "21b5cd5cf54df2ac109e5f158e6eaf121be4268fd35fec918e3ec8678e8abdf7"
+changelog = """Torchmaster 0.2.11 recut @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted run49790789599 SUCCESS route github (branch test/github-actions-torchmaster @8b9de5b; run1-22 history in notes): gate recut at pin, licence0 dispatch0. run19 exact FAIL phase EXIT:124 workflow timeout2400 around e2e while in J13 no assertion failed 27578 of 29842 tick waits before J13 reaching J13 at 40min cap normal pacing runner 13-15TPS. Harness-only fixes applied (no mod assertion changed): e2e step timeout 2400->9000s job120->240min template-pipeline.yml, e2e timeout 2400->9000s template-circle.yml [NOTE orchestrator: template files are campaign tooling, edit recorded in HANDOVER]; stale K assumption exposed pin gates guest /list behind guest command access lan_actions/commands.rs:58 absent at11cd443 /list now recorded pin policy /me probe hard level-0 liveness assertion src untouched throughout. Package51416B 21b5cd5c two builds byte-identical; hosted in-workflow package 9cc140ab same size differs only README.md pin line because gh-slice prepare never copies README swapping only that file reproduces 9cc140ab exactly. Evidence ladder/job success native0 package0 default e2e PASS EXIT0 inverted SELFTEST FAIL expected spawn with torch in range saw none EXIT1. Gates skills notes PASS slice strict0 e2e45/45 strict0 verify1of1. Cleanup target1.4G hmodtool-target901MB old tool backup clone scratch removed."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-12"
 game = "26.3"

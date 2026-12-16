@@ -33,6 +33,38 @@ categories = ["decoration"]
 tags = ["port", "blocks"]
 
 [[versions]]
+version = "0.3.11"
+published = "2026-12-16"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "936cacfc658d1e90a066941613271d8736edfa60b6ffed4e3a7251318cfc2cf4"
+changelog = """BellsAndWhistles 0.3.11 map colours declarations @7ec3f5b GPL-3.0 rank1 dispatch0 OURS-on-main Update hosted run49704878954 SUCCESS route github (circle suspended probe) released0.2.110: gate gap9 verbatim licence0 dispatch0 PR #2455 OPEN-at-gate merged-by-publish main0.3.10 0.3.11 unused upstream ids rails0 headlight6 metro/platform/ornate11 pilots6 27/36 blocks wrong inherited colours readout re-gate no map command horizon-ctl 0 map hits docs/commands.rs declarations landed inert-safe check/fits green filled-map leg blocked(no map-colour readout) cites no fake proof TDD RED30p/1f -> GREEN31. Evidence PASS panel-light0/0 headlight0/f north+rotated resting-y recipes EXIT0 inverted SELFTEST EXIT1 no screenshots text-only. Package208573B 936cacfc x2 identical deployed root 0.3.11 map_color inside delivered bytes check/fits0 gates slice0 e2e79strict0 verify1of1 skills PASS cleanup target703M tmp lock deleted report var/migration/slice-bellsandwhistles-mapcolours.md publishable yes Update fresh manual gh (#2455 MERGED checked)."""
+
+[[versions]]
+version = "0.3.10"
+published = "2026-12-16"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "dd9e1a3d7666c598e120603de7485e17d68295e2a5b267e33ee70d3572fc591d"
+changelog = """BellsAndWhistles 0.3.10 metro panel light 0 @7ec3f5b GPL-3.0 rank1 dispatch0 OURS-on-main Update hosted run49697522890 SUCCESS route circle quoted spend-Circle-first same SSH-key refusal recorded -> GH backend released0.2.110: gate next-slice verbatim licence0 dispatch0 PR #2455 OPEN main0.3.8 0.3.10 unused upstream FINDINGS58 mossy-cobble copy no emission vs port END_ROD template inheriting14. Landed declare light:0 generator + both panel JSONs verified sync TDD baseline29 RED29p/1f -> GREEN30. Evidence metro_panel light0 corrugated0 end_rod twin e headlight0/f door-step90.03125 pilot90.875 headlight-floor90.1875 PASS378 EXIT0 inverted SELFTEST EXIT1 named panel-light standalone leg no screenshots text-only. Package207663B dd9e1a3d x2 identical deployed root 0.3.10 check/fits0 gates slice0 e2e75strict0 verify1of1 skills PASS cleanup target703M tmp lock deleted report var/migration/slice-bellsandwhistles-panels.md publishable yes appended retained #2455 state checked manual gh."""
+
+[[versions]]
+version = "0.3.9"
+published = "2026-12-16"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "14efd9b7ad0f7404ff439bc43db6823af032778e8e08545075b6ba2db06d8ced"
+changelog = """BellsAndWhistles 0.3.9 custom shapes gap3 @7ec3f5b GPL-3.0 rank1 dispatch0 OURS-on-main Update hosted run49689334303 SUCCESS route github/full override (ROUTE circle/full spend-Circle-first refused project has no SSH key recorded) released0.2.110 (fails49686902432 rest_y tp-reply capture, 49688222077 ladder control plate-top91.0 kept): gate gap3 verbatim licence0 dispatch0 PR #2443 OPEN-at-gate merged by publish main0.3.8 0.3.9 unused upstream shapes v0.4.7 fb2e040 rotation validated4/4 platform precedent per-part bogie/door-step/headlight/pilots declared out-of-cell accepted pin grab rails already correct no upstream getShape ladder template differential-proven. Landed declared shapes bogie/door-step/headlight/pilots TDD baseline24 RED25p/4f -> GREEN29 clippy/fmt0. Evidence door-step resting y90.03125 pilot90.875 vs pumpkin91.0 headlight-floor90.1875 vs lever88.0 bogie-steps91.0 grab-rails91.0=vanilla ladder PASS378 states EXIT0 inverted SELFTEST EXIT1 no screenshots text-only. Package207462B 14efd9b7 x2 identical deployed root version0.3.9 check/fits0 gates slice0 e2e73strict0 verify1of1 skills PASS cleanup target797M tmp clone lock deleted report var/migration/slice-bellsandwhistles-next.md publishable yes Update fresh manual gh (#2443 MERGED checked)."""
+
+[[versions]]
+version = "0.3.8"
+published = "2026-12-16"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "371b07caf64827cf8750671ae4697452286f4d69b9985c64a3ae20a118a991f7"
+changelog = """BellsAndWhistles 0.3.8 recut + headlight powered light @7ec3f5b GPL-3.0 rank1 dispatch0 OURS-on-main Update hosted run49681591732 SUCCESS route github/full GHcore87 Circle29631/30000 released0.2.110 (fail-capable priors49665076055 panels inherited end_rod emission14 masks stored light isolated-cell fix, 49679630402 player-left tp-back fix kept): gate gap2 verbatim powered state template artefact light constant15 assertion powered=false light0 interact powered=true light15 SELFTEST=headlight-powered inverts licence0 dispatch0 merge #1911 MERGED main0.3.7 0.3.8 unused repo AdLf0208/create_bells_and_whistles manifest0.3.7@11cd443 retired recut repin-port.sh --bump patch --apply 0.3.8@7ec3f5b. Landed state_light{powered:true=15,default:0} on headlight pin Per-state light recorded deviation upstream always-lit no powered state also fixed pre-existing gen_content.py:270 defect TDD baseline23 RED23p/1f -> GREEN24 clippy/fmt0. Evidence PASS 378 states accepted headlight light powered=false:0 toggled powered=true light f EXIT0 inverted SELFTEST FAIL false-claim EXIT1 named headlight-powered inversion in standalone harness leg stated honestly no screenshots harness none shots empty text only. Package196794B 371b07ca x2 identical deployed root version0.3.8 check/fits0 gates slice0 e2e71strict0 verify1of1 skills PASS cleanup target798M tmp lock deleted report var/migration/slice-bellsandwhistles-topup.md publishable yes Update fresh manual gh (main head0.3.7 checked, no open PR)."""
+
+[[versions]]
 version = "0.3.7"
 published = "2026-12-10"
 game = "26.3"

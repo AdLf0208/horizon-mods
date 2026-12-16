@@ -26,9 +26,81 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "decoration"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "fb37d4f0b7b3d126a27174762e7ed40f459c2dec8ec0e06e71fd5120b7d06fce"
+changelog = """YungsExtras 0.2.9 computed desert families @7ec3f5b hosted run49617777954 FULL GREEN route github/full GHcore93 Circle remaining29859/30000 released native EXIT0 (red49588266599 E0425; 3 attempts ruins place harness rig one-box clear36941>32768 fill limit terrain placer innocent; computed exact sole failure cubby draw coincidence green+1+unlit=template fixed one-retry guard): gate per-family DesertSmallRuins ID20 fixed no rng corner(-2,0,-2)39 SAND43 solid46-56 centred at surface59 chance1000 GiantTorch ID20 solid46-56 above59 chance700 Chillzone ID20 corner(-1,0,-2)39 solid46-56 above59 chance1000 census ruins[4,5,4]14/base2 chests2 LootTable BE torch[4,7,4]36/4 campfire BE empty chillzone[3,4,4]19/4 chest1 BE no markers EXPRESSIBLE full chest-loot BE deviation blocked(FeatureContext::block_entity) only blocked() now EMPTY all11 families place. Landed three no-field registrations fixed template placer gen_computed8/8 3flat+3placed+modifier 48tests hosted. Evidence computed PASS ruins body12 chests2 torch body32 base4 chillzone body15 base4 chest1 markers0 foreign0 control FAIL element desert/misc/desert_ruins_0 registry EXIT1 SELFTEST FAIL false claim held ruins body12 EXIT1 obelisk40/16 wells72sus2 ogre25 church212 doublearch22 cubby48 pillar29 arch15 decoration-1142,73,-540:22/0/12 /place honest headless no shots fallbacks stubs none used. Package140499B fb37d4f0 217entries hosted==local verify1of1 gates slice0 e2e136+77strict0 skills PASS cleanup clone3.0M target1.8G .horizon24M upstream1.5M tmp deleted report var/migration/slice-yungsextras-computeddesert.md publishable yes Update appended retained #2352 state checked OPEN title0.2.8 manual gh (body rewrite at publish)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "6a61fd86024ba1c16b8a93803c60eb411a2dba36e22694fa50c4b7311a4506b9"
+changelog = """YungsExtras 0.2.8 desert obelisk @7ec3f5b hosted run49582699141 FULL GREEN released native-build EXIT0 route github full GHcore86 Circle29859/30000 (red49578830961 fmt, red2 49580196879 test101 E0425 kept; ladder route circle noted single workflow full governs): gate DesertObeliskFeature no processor extends AbstractNbtFeature18 walk y>2:32-34 corner offset(-2,0,-2):37 SAND41 SOLID surface44-54 centred surfacePos.above57 census 4 templates56/56/56/41 base16/16/16/12 entities0 chances700 rare3000 deltas sand tag obelisk_checks_ok corner_y=surface+1 EXPRESSIBLE full nothing blocked. Landed seventh registration location-only gen_obelisk10/10 4flat+4placed+modifier blocked()now3 44tests hosted (40+4 wells intact). Evidence obelisk PASS EXIT0 Placed yungsextras:desert/obelisks/desert_obelisk at24,80,8 body40 base16 gray0 light_gray0 foreign0 control FAIL element registry minecraft:worldgen/feature EXIT1 SELFTEST FAIL false claim held observed body40 EXIT1 wells72 sus2 ogre25 church212 doublearch22 cubby48 pillar29 arch15 decoration-1121,67,-470:10/0/6 same run /place honest headless no shots pixel text stated fallbacks stubs kept none used. Package135597B 6a61fd86 209entries hosted==local verify1of1 gates slice0 e2e99+74strict0 skills PASS cleanup clone2.9M target1.8G .horizon32M upstream1.5M deleted report var/migration/slice-yungsextras-desertobelisk.md publishable yes Update appended retained #2352 state checked OPEN at publish manual gh."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "d324461d3504e86d6c25ba4fc85870fca08a3ca2e2e1cbeb74a480d0d71df6f6"
+changelog = """YungsExtras 0.2.7 desert wells @7ec3f5b hosted run49574271662 FULL GREEN released native-build EXIT0 manual template (gh-slice present at gate, grid/probe diagnostics kept): gate DesertWellFeature walk47-49 y>7 SAND-tag55 deep checks i1..7 centre+4 diagonals58-69 centred 6-below72 DesertWellProcessor brown cap nextInt3+2:29 roll<.1:32 ensure>=2:42-48 yellow cap51 roll<.4:53 BE loot62-67 rarity1200 census 9 templates sm/md/lg x well/dry/wishing brown6-18 yellow wishing only entities0 deltas well_surface sand tag block_in_tag+__private::tag_key well_deep_clear corner_y=surface-6 well processor expressible subset loot BE blocked(FeatureContext::block_entity) deviation. Landed sixth registration location+radius schema gen_wells20/20 9flat+9placed+modifier blocked()now4 40tests hosted. Evidence wells PASS EXIT0 72footprint brown0 yellow0 suspicious2 sand23 foreign0 origin base y70 sandstone8 top birch_slab1 6-below proven control FAIL element desert/wells/desert_well_sm registry SELFTEST FAIL sus2 EXIT1 ogre/church/doublearch/cubby/pillar/arch/decoration green same run four failed attempts wells-leg suspicious=1 sand-shelf gravity collapse silent set refusals counted anyway fixed placer success-counted+sand fallback+ensure retries rig gravity-free shelf deep-box census. Package129956B d324461d 179entries hosted==local cmp x2 Cargo.lock excluded verify1of1 gates slice0 e2e79+71strict0 skills PASS cleanup clone2.7M target2.0G upstream deleted hosted-only report var/migration/slice-yungsextras-desertwells.md publishable yes Update appended retained #2337 if open else fresh manual gh checked at publish."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "95d484a601234bfcdb2225f280a861118db5efc094ddf0e41a596d9382d43206"
+changelog = """YungsExtras 0.2.6 swamp_ogre @7ec3f5b hosted run49549215985 green (red49531791278 E0425 + intermediates49533219397/49544220370 adaptation defects fixed kept): gate SwampOgreFeature walk26-28 corner-2,0,-2:31 checks cornerPos no DOWN34-44 unique centred47 census[4,5,3] 38entries entities0 no markers/BE rarity3000 delta ogre_corners_clear surface-level (0,-1)(0,+2)(3,-1)(3,+2) rel centred expressible. Landed 35tests hosted fifth registration gen_ogre4/4 1flat+1placed+modifier blocked()now5 package114206B 95d484a6 179entries hosted sha==local (stray Cargo.lock removed cmp x2) verify1of1. Proof ogre PASS EXIT0 25body 0gray 0lightgray 0foreign base10template0gray control FAIL EXIT1 element swamp/misc/swamp_ogre registry SELFTEST FAIL EXIT1 25/0/0 church212/61 doublearch22 cubby48 pillar29 arch15 decoration-1127,67,-487 12/0/6 place honest no screenshots gates slice0 e2e62+61strict0 skills PASS cleanup clone2.4M target1.8G upstream deleted hosted-only report var/migration/slice-yungsextras-swampogre.md publishable yes Update native-mod (append retained #2310 if open else fresh manual gh after merge-state check)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "f086e853335a5d29281dce50fde350711dd03f965a38c4dbbf0fcb9d51ad9dae"
+changelog = """YungsExtras 0.2.5 swamp_church @7ec3f5b forwarded released far-side EXPORT_BUILD_EXIT:0: gate SwampChurchFeature walk30-32 corner-6,0,-2:35 checks (0,0)(0,+4z)(+12x,0)(+12x,+4z):38-48 centred51 census[13,13,5] 273blocks gray61 y0 light32 cobble14 candle7 entities0 noBE/loot rarity3000 re-derived coverage identical placer except check delta church_corners_clear(+12/+4) dispatched per family precedents+3/+8 expressible. Landed TDD red101 GREEN31 fourth registration gen_church4/4 1flat+1placed+modifier blocked()now6 package111647B f086e853 175entries x2 before108059B311490b5 0.2.5 unused API. Proof church PASS EXIT:0 212body 0gray 0lightgray cobble14 candles7(brown2candle2green1purple1white1) foreign0 base61stone-brick0gray control FAIL EXIT:1 element swamp/misc/swamp_church not registry SELFTEST FAIL EXIT:1 212/14/7 double-arch22/0/0 cubby48/cobble6 pillar29/0/0 arch15/0/0 decoration-1127,67,-487 12/0/6 place honest no screenshots. Ladder unit31 clippy0 fmt gens-check check/fits0 verify1of1 gates slice0 e2e50+52strict0 skills PASS cleanup local274M remote276M+native-a0233f6f1.1G target520K clone deleted slots/channels/evidence kept report var/migration/slice-yungsextras-swampchurch.md publishable yes Update native-mod (0.2.4 already PR2300 publisher appends)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "311490b54318b401e75698d2c5051d743d648ec729ac2887b30cc272a2b2d769"
+changelog = """YungsExtras 0.2.4 swamp_double_arch @7ec3f5b forwarded final bytes EXPORT_BUILD_EXIT:0 released far-side: gate SwampDoubleArchFeature walk29-31 corner-4,0,0:34 checks only west foot37-38 east foot EAST8:40-41 centred44 census22 templates9x5grayx3feet no lightgray/candle/cobble/BE rarity2400 re-derived placer coverage identical except corner checks square(+3,+3) interior delta double_arch_corners_clear (+0/+8 only) dispatched per family expressible one delta. Placement correction honoured scoped-local waiter terminated EXIT:143 no lease remaining forwarded build-slot e2e logs trimmed remote release raw kept one named flake forwarded cubby green+1+unlit census1 identical bytes rerun PASS. Landed third registration gen_doublearch.py46/46 22flat+22placed+modifier blocked()now7 27tests TDD red101 GREEN. Package108059B 311490b5 171entries x2 identical before0.2.3 88869B 3c702206 0.2.4 unused API. Proof double-arch PASS EXIT:0 22body 0gray 0lightgray 0foreign base3feet0gray control FAIL EXIT:1 element yungsextras:swamp/double_arches/swamp_double_arch_0 SELFTEST FAIL EXIT:1 22/0/0 cubby PASS48 cobble6 candles markers0 pillar PASS29/0/0 arch PASS15/0/0 decoration PASS -1127,67,-487 12/0/6 place proof honest. Ladder unit27 clippy0 fmt gen checks check/fits0 verify1of1 gates slice0 e2e39+44strict0 skills PASS report var/migration/slice-yungsextras-swampdoublearch.md publishable yes Update native-mod."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "3c70220651db5f35c1042012043c9c33b5e9dc59d8f021567fcf5ad88adb241a"
+changelog = """YungsExtras 0.2.3 swamp_cubby via registered FeatureType+candle branch @7ec3f5b released0.2.110: gate SwampCubbyFeature29-50 walk corner-2,0,-1:34 4-corner checks centred SwampFeatureProcessor56-63 candles nextInt(4)+1:57 lit nextFloat<.1:58 colours75-76 [CANDLE,WHITE,GRAY,LIGHT_GRAY,BROWN,GREEN,PURPLE,BLACK] cobblestone no processor branch passthrough; landed PillarPlacer shape reused second registration pin candle keys block_key candles/lit state_with draws RandomSource generated tables shipped .nbt nothing absent rng_initializer absent dropped deviation. TDD red EXIT:101 green22 unit clippy0 fmt clean generators18/18+8/8+23/23+199/199 check/fits0 verify1/1 launcher forwarded EXIT:127 released0.2.110 primary EXIT:0 no override native-7ec3f5b-fefcdcecd700. Landed generalized placer+candle branch count->lit->colour draw order 8 flat+8 placed rarity2000+modifier blocked() now8. Package88869B 3c702206 125 entries built identicalx2 forwarded before79782B 3d5c9d54 0.2.3 unused API. In-game cubby PASS EXIT:0 Placed swamp/cubbies/swamp_cubby_0 at16,80,0 parsed48 body 0gray 0light-gray cobblestone6 candle_colours2(brown1 purple1) foreign0 green markers0 base12 stone-brick0gray control FAIL Cant find element swamp_cubby_0 minecraft:worldgen/feature EXIT:1 SELFTEST FAIL naming census48 cobble6 candles2 marker0 EXIT:1 pillar PASS29/0/0 base12 arch PASS15/0/0 leg6 decoration PASS-1127,67,-487 12body0markers6leg /place honestly stated. Gates check-slice0 e2e29+37 strict0 skills PASS report var/migration/slice-yungsextras-swampcubby.md gate evidence/yungsextras/swampcubby/gate.log LGPL publishable yes Tier R/L compiles forwarded proofs local."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "3d5c9d54da3e0c310057aaada63eddd1c873dade83989f25d5b795cb59f5c21d"
+changelog = """YungsExtras 0.2.2 swamp_pillar via registered FeatureType @7ec3f5b released0.2.110: gate first gate.log queue5/5 15 waiting no orphan Tier R forwarded Tier L proof; family arch11/2400 shipped template pillar3/1400 LANDED cubby8/2000 same surface+candle processor next double_arch22/2400 church1/3000 ogre1/3000 Location own logic blocked desert_well9+radius/1200 sand+6-below+loot obelisk4/700 ruins0/giant_torch/chillzone Computed blocked exact; surface FeatureType::place+FeatureContext world/feature_type.rs config/state/state_with/is_air/block/block_in_tag/set_block NEIGHBORS|CLIENTS/height/random dimension/biome unbacked block_entity false Registrar::register_feature_type parts/features.rs flat decode removes type -> flat location Identifier pin native_feature_types.rs no template loader FeatureContext generated const tables shipped .nbt gen_pillar.py --check8/8 rng_initializer absent zero grep vocab/api pin placement fixed enum dropped arch deviation; pillar expressible upstream surface walk y>2 4-corner 4-down refusal centred template SwampFeatureProcessor .45/.90+.6+random facing TDD red EXIT:101 green17 unit clippy0 fmt clean (one scoped-local write after logged forwarded failure) check/fits0 verify1/1 launcher forwarded EXIT:127 released0.2.110 EXIT:0 no override native-7ec3f5b-f5519860ee93; landed Hooks::register+PillarPlacer pure rules+tables runtime/pillar_templates 3 flat configured+3 placed rarity1400+modifier blocked() now9 other nine untouched deviations rng dropped fill-down air/water/lava pillar_2 campfire BE block-state only; package79782B 3d5c9d54 107 entries built identicalx2 forwarded before70404B 27d52875 0.2.2 unused API; in-game pillar PASS EXIT:0 Placed swamp/pillars/swamp_pillar_0 at16,80,0 parsed29 blocks 0gray 0light-gray 0foreign base12 stone-brick0gray control FAIL Cant find element swamp_pillar_0 in minecraft:worldgen/feature EXIT:1 SELFTEST FAIL naming29 EXIT:1 recut same bytes e2e PASS62/62 well251/0 arch15/0/0 leg6 decoration PASS-1227,74,-850 12body0markers8leg draw shift noted /place proof stated honestly; gates check-slice0 e2e20+31 strict0 skills PASS report var/migration/slice-yungsextras-featuretypegate.md publishable yes Tier R/L compiles forwarded."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-15"
+game = "26.3"
+file = "yungsextras.hmod"
+sha256 = "27d5287576f9675f1905ee568e23a9f8a9007403a969102241164b7d9ff0eb01"
+changelog = """YungsExtras 0.2.1 recut 0b14f8a->7ec3f5b @7ec3f5b LGPL native-mod: repin audit first repin-audit.log EXIT:0 gate-recut.log legs before running queue5/5 9-17 waiting no orphan Tier R forwarded compiles; census hooks749-819-854 traits215-231-244 handles1765-1930-2031 types1647-1834-1934 functions63-68-70 behaviours2-3-3 0 removals both hops; all7 frozen uses present-identical all pins breaking subset none touched Block hashes identical; new at7ec3f5b only trait FeatureType Registrar::register_feature_type untouched out of scope; registry owners AdLf0208 kind native-mod only0.2.0 28da290a 0.2.1 unused; runtime carry-over no glue src lib/runtime byte-identical flip version0.2.0->0.2.1 pin7ec3f5b both manifests SDK restaged; before70404B 28da290a after70404B 27d52875 99 entries rebuilt identical x2 forwarded; ladder unit11 clippy0 fmt clean check native-1/7ec3f5b EXIT:0 fits made-for verify1/1 launcher forwarded EXIT:127 scoped-local pinbuilt override native-7ec3f5b-583e67d29f25 EXIT:0; in-game every leg first attempt no flakes headless no visual e2e.sh PASS EXIT:0 62/62 templates arch body stone-brick only 0 gray_stained_glass leg cracked/mossy well_lg by hand251 blocks its feature0 Cant find element desert_well_sm control FAIL1 chillzone placed nothing SELFTEST FAIL1 vanilla left empty COUNTERFACTUAL PASS0; e2e-feature-blocks PASS Placed swamp_arch_0 at16,80,0 body15 0 non-brick 0 marker top chiseled leg6/0 counterfactual vanilla0 SELFTEST FAIL control FAIL Cant find swamp_arch_0; e2e-decoration PASS pregen7845 chunks r800 swamp[-748,66,-610] arch at-1127,67,-487 find-block crown12 body0 markers6 leg CONTROL PASS unmodded0/0/0 SELFTEST FAIL1; gates check-slice0 e2e11+23 strict0 skills PASS report var/migration/slice-yungsextras-recut7ec3f5b.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-18"
 game = "26.3"
 file = "yungsextras.hmod"
 sha256 = "28da290a7bff9efe572e46dc89394b8f178f027842f29a0f29ebdc9160f83b5f"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""

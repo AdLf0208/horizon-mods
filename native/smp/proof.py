@@ -944,13 +944,17 @@ def market(server, alex, out, data):
 
     def worth():
         lines = alex.say("/worth diamond")
-        line = next(l for l in lines if "diamond: " in l and "each, to buy or sell." in l)
-        return int(re.search(r"diamond: ([\d,]+) coins each", line)[1].replace(",", "")), lines
+        line = next(l for l in lines if "diamond: " in l and " to buy, " in l)
+        sell = int(re.search(r", ([\d,]+) coins to sell", line)[1].replace(",", ""))
+        # Only the bid tracks the mid here: below factor 1 the ask is
+        # floored at 1.2 * base (240), not proportional to the mid, so
+        # the mid estimate comes from the bid alone (152 / 0.8 = 190).
+        return round(sell / 0.8), lines
 
     # Her 9 diamonds lowered the price as they sold: 200 * e^-0.045 = 191.2 (it drifts back slowly, 6 h half-life).
     price, lines = worth()
     results["after_sale"] = lines
-    assert price == 191, lines
+    assert price == 190, lines
     # The move itself is checked above; "Moves" compares with the oldest point of the last hour, which on a history
     # this young can be the first minute's own (0.0%).
     assert any("Moves: " in l and "traded in 24 h: 9" in l for l in lines), lines
@@ -989,8 +993,15 @@ def market(server, alex, out, data):
         time.sleep(5)
     results["web"] = {k: diamond[k] for k in ("price", "buy", "sell", "change_1h", "volume_24h", "category")}
     assert doc["schema"] == 1 and doc["moving"] and diamond["category"] == "Mining", results["web"]
-    # One price, which buying and selling both use.
-    assert 190 < diamond["price"] < 200 and diamond["buy"] == diamond["sell"] == diamond["price"], results["web"]
+    # The mid price, with the floored ask and plain bid either side of it
+    # at the 20% spread.
+    assert 190 < diamond["price"] < 200, results["web"]
+    assert diamond["buy"] > diamond["price"] > diamond["sell"], results["web"]
+    # The ask is floored at 1.2 * base while the mid sits below it, so it
+    # is checked against 1.2 * max(mid, base), not 1.2 * mid alone.
+    assert diamond["buy"] >= 1.2 * diamond["price"] - 1, results["web"]
+    assert abs(diamond["buy"] - 1.2 * max(diamond["price"], diamond["base"])) <= 2, results["web"]
+    assert abs(diamond["sell"] / diamond["price"] - 0.8) < 0.03, results["web"]
     assert diamond["volume_24h"] == 10 and diamond["day"]["price"], results["web"]
     return paid, results
 
@@ -1002,8 +1013,12 @@ def farm(server, alex):
 
     def worth():
         lines = alex.say("/worth wheat")
-        line = next(l for l in lines if "wheat: " in l and "each, to buy or sell." in l)
-        return float(re.search(r"wheat: ([\d.,]+) coins? each", line)[1].replace(",", "")), lines
+        line = next(l for l in lines if "wheat: " in l and " to buy, " in l)
+        buy = int(re.search(r"wheat: ([\d,]+) coins to buy", line)[1].replace(",", ""))
+        sell = int(re.search(r", ([\d,]+) coins to sell", line)[1].replace(",", ""))
+        # The mid lies between sell/0.8 and buy/1.2 at the 20% spread;
+        # whole-coin quotes quantize a 2-coin item's estimate coarsely.
+        return (sell / 0.8 + buy / 1.2) / 2, lines
 
     server.console("give Alex minecraft:wheat 1000")
     time.sleep(2)
@@ -1027,12 +1042,14 @@ def farm(server, alex):
         assert minute == 3 or any("kept: its price moved 5% this minute" in l for l in lines), lines
         assert not any("limit" in l for l in lines), lines
         price, wl = worth()
-        assert price < prices[-1], (prices, wl)
+        # Whole-coin quotes quantize the estimate: it may tie a step.
+        assert price <= prices[-1], (prices, wl)
         prices.append(price)
     assert alex.count("minecraft:wheat") == 0, alex.run("inventory")
     results["sales"], results["prices"], results["coins"] = sales, prices, got
-    # Four 5% steps down from 2 (a little drift back between): about 2 * e^-0.2 = 1.64.
-    assert 1.6 < prices[-1] < 1.7 and 1500 < got < 2000, results
+    # Four 5% steps down from 2 (a little drift back between): about 2 * e^-0.2 = 1.64
+    # (the quote-derived estimate lands near 1.46: both quotes are whole coins).
+    assert 1.3 < prices[-1] < 1.6 and prices[-1] < prices[0] and 1500 < got < 2000, results
     return got, results
 
 
@@ -1227,6 +1244,48 @@ def claims_alone(ctl, resources, out):
         time.sleep(1.5)
         r["border_control"] = block(x0 - 1, y + 1, z0 + 4)
         assert "oak_planks" in r["border_control"], r
+        # 1b. Aimed at no block (deep water from the shore, steep down, so the crosshair pick misses the
+        # pool floor beyond reach and only the item packet goes): a lily pad and a boat Steve aims at the
+        # claim's water land nowhere, at free water they land.
+        for xx in range(x0 + 12, x0 + 16):
+            for zz in range(z0 + 3, z0 + 6):
+                for yy in (y - 3, y - 2, y - 1):
+                    server.console(f"setblock {xx} {yy} {zz} minecraft:water")
+        for xx in range(x0 - 6, x0 - 2):
+            for zz in range(z0 + 3, z0 + 6):
+                for yy in (y - 3, y - 2, y - 1):
+                    server.console(f"setblock {xx} {yy} {zz} minecraft:water")
+        server.console("give Steve minecraft:lily_pad 2")
+        server.console("give Steve minecraft:oak_boat 2")
+        time.sleep(2)
+        server.console(f"tp Steve {x0 + 11.5} {y} {z0 + 4.5}")
+        time.sleep(2)
+        steve.run("select", "minecraft:lily_pad")
+        steve.run("look-at", x0 + 13.5, y - 1, z0 + 4.5)
+        steve.run("use-item")
+        time.sleep(1.5)
+        steve.run("select", "minecraft:oak_boat")
+        steve.run("use-item")
+        time.sleep(1.5)
+        boats_in_claim = [e for e in steve.run("entities", 16, "oak_boat")["entities"]
+                          if x0 <= e["pos"][0] < x0 + 16]
+        lilies_in_claim = [block(xx, y, z0 + 4) for xx in range(x0 + 12, x0 + 16)]
+        r["air_aim"] = [lilies_in_claim, boats_in_claim]
+        assert all("lily_pad" not in b for b in lilies_in_claim) and not boats_in_claim, r
+        server.console(f"tp Steve {x0 - 7.5} {y} {z0 + 4.5}")
+        time.sleep(2)
+        steve.run("select", "minecraft:lily_pad")
+        steve.run("look-at", x0 - 4.5, y - 1, z0 + 4.5)
+        steve.run("use-item")
+        time.sleep(1.5)
+        steve.run("select", "minecraft:oak_boat")
+        steve.run("use-item")
+        time.sleep(1.5)
+        boats_outside = [e for e in steve.run("entities", 16, "oak_boat")["entities"]
+                         if abs(e["pos"][0] - (x0 - 4.5)) < 4]
+        lilies_outside = [block(xx, y, z0 + 4) for xx in range(x0 - 6, x0 - 2)]
+        r["air_aim_control"] = [lilies_outside, boats_outside]
+        assert any("lily_pad" in b for b in lilies_outside) and boats_outside, r
         # 2. Dispensers outside: water into the claim fails, water away from it pours; an arrow from 3 blocks out
         # spares a cow in the claim, one fired outside hurts a cow there.
         water = '{Items:[{Slot:0b,id:"minecraft:water_bucket",count:1}]}'

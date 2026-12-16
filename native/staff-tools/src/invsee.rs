@@ -11,7 +11,8 @@ pub const ROWS: u8 = 6;
 pub const SIZE: usize = 54;
 /// The bottom row's buttons.
 const INFO: usize = 49;
-const CLOSE: usize = 53;
+pub const CLOSE_SLOT: usize = 53;
+const CLOSE: usize = CLOSE_SLOT;
 
 /// Which inventory: the player's 41 slots (0..36 main, 36..40 armour feet to
 /// head, 40 off hand), or the ender chest's 27.
@@ -123,6 +124,56 @@ impl<S> Default for Invsee<S> {
 }
 
 impl<S: Stack> Invsee<S> {
+    /// The view for `op` on `target`, built from a pre-read snapshot (e.g. read in `target`'s region).
+    pub fn open_snapshot(
+        &mut self,
+        op: u128,
+        target: u128,
+        name: &str,
+        kind: Kind,
+        shown: Vec<Option<S>>,
+        online: bool,
+    ) {
+        self.views.insert(
+            op,
+            View {
+                target,
+                name: name.to_owned(),
+                kind,
+                window: None,
+                shown,
+                online,
+                busy: None,
+                moved: Vec::new(),
+            },
+        );
+    }
+
+    /// Applies a pre-read snapshot to an open view: whether anything shown changed.
+    pub fn apply_snapshot(
+        &mut self,
+        op: u128,
+        result: Result<(Vec<Option<S>>, bool), String>,
+    ) -> bool {
+        let Some(v) = self.views.get_mut(&op) else {
+            return false;
+        };
+        let (shown, online, busy) = match result {
+            Ok((s, on)) => (s, on, None),
+            Err(e) => (v.shown.clone(), v.online, Some(e)),
+        };
+        let changed = shown != v.shown || online != v.online || busy != v.busy;
+        (v.shown, v.online, v.busy) = (shown, online, busy);
+        changed
+    }
+
+    /// Records a completed move in `op`'s summary (used by cross-region moves).
+    pub fn record_moved(&mut self, op: u128, take: bool, item: String, count: u32) {
+        if let Some(v) = self.views.get_mut(&op) {
+            v.moved.push((take, item, count));
+        }
+    }
+
     /// The view for `op` on `target`, read now (the glue opens the menu).
     pub fn open(
         &mut self,

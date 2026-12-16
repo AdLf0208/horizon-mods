@@ -13,9 +13,12 @@
 mod actions;
 mod command;
 mod config;
+mod deaths;
 mod freeze;
+mod invrestore;
 mod invsee;
 mod invsee_glue;
+mod lag;
 mod lastpos;
 mod log;
 mod menu;
@@ -30,6 +33,7 @@ mod state;
 mod store;
 mod text;
 mod vanish;
+mod whispers;
 
 use mod_api::{
     Flow, Hand, Hooks, HostSide, InteractionResult, LevelSide, ServerHost, ServerTickPhase,
@@ -57,8 +61,28 @@ fn held(uuid: u128) -> bool {
     state::with(|s| s.frozen(uuid) || s.in_mode.contains(&uuid)) == Some(true)
 }
 
+/// Frozen, in staff mode, or vanished: never pick up dropped items or XP orbs.
+fn no_pickup(uuid: u128) -> bool {
+    state::with(|s| s.frozen(uuid) || s.in_mode.contains(&uuid) || s.vanished(uuid)) == Some(true)
+}
+
+/// Staff in staff mode, vanished staff, and (when configured) frozen players take no damage.
+fn damage_protected(s: &State, uuid: u128) -> bool {
+    s.in_mode.contains(&uuid)
+        || s.vanished(uuid)
+        || (s.config.freeze.invulnerable && s.frozen(uuid))
+}
+
 fn acting(host: &dyn ServerHost) -> Option<u128> {
     host.players().acting_player().map(|p| p.uuid())
+}
+
+fn online_player_uuid(host: &dyn ServerHost, name: &str) -> Option<u128> {
+    host.players()
+        .server_players()
+        .into_iter()
+        .find(|p| p.name(host).is_some_and(|n| n.eq_ignore_ascii_case(name)))
+        .map(|p| p.uuid())
 }
 
 fn acting_held(host: &dyn ServerHost) -> Flow {
@@ -136,18 +160,90 @@ impl Hooks for Mod {
         }
     }
 
+    fn level_tick_post(&self, host: HostSide<'_>, event: &mut mod_api::LevelTickPostEvent) {
+        let HostSide::Server(host) = host else {
+            return;
+        };
+        let level = event.level;
+        lag::on_level_tick_post(host, level);
+        invrestore::tick_region(host);
+        command::open_menus_in_level(host, level);
+        invsee_glue::level_ticked(host, level);
+        // Drain restock_due for staff members local to this region and level.
+        let restock_candidates =
+            state::with(|s| std::mem::take(&mut s.restock_due)).unwrap_or_default();
+        if !restock_candidates.is_empty() {
+            let mut keep = Vec::new();
+            for uuid in restock_candidates {
+                if let Some(player) = host.player(uuid)
+                    && state::is_local_player(host, player)
+                    && player.level(host) == Some(level)
+                {
+                    if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
+                        modes::restock(host, uuid);
+                    }
+                } else {
+                    keep.push(uuid);
+                }
+            }
+            if !keep.is_empty() {
+                state::with(|s| s.restock_due.extend(keep));
+            }
+        }
+        // Per-second region-local housekeeping: lost-power flight/mode cleanup, staff-mode
+        // restore retries, and vanish fire/air protection run in each player's owning region.
+        let Some(epoch) = state::with(|s| s.second_epoch) else {
+            return;
+        };
+        let local_players: Vec<mod_api::PlayerRef> = host
+            .players()
+            .server_players()
+            .into_iter()
+            .filter(|&p| state::is_local_player(host, p) && p.level(host) == Some(level))
+            .collect();
+        for player in local_players {
+            let uuid = player.uuid();
+            let todo = state::with(|s| {
+                if s.player_second.get(&uuid) == Some(&epoch) {
+                    return None;
+                }
+                s.player_second.insert(uuid, epoch);
+                Some((s.restores.contains(&uuid), s.vanished(uuid)))
+            })
+            .flatten();
+            let Some((needs_restore, vanished)) = todo else {
+                continue;
+            };
+            actions::drop_lost_powers(host, uuid);
+            if needs_restore {
+                modes::restore(host, uuid);
+            }
+            if vanished {
+                let entity = player.entity();
+                if entity.fire_ticks(host).is_some_and(|t| t > 0) {
+                    entity.clear_fire(host);
+                }
+                if let (Some(air), Some(max)) =
+                    (entity.air_supply(host), entity.max_air_supply(host))
+                    && air < max
+                {
+                    entity.set_air_supply(host, max);
+                }
+            }
+        }
+    }
+
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut mod_api::ServerTickEvent<'_>) {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
-        let Some((second, lines, back, restores)) = state::with(|s| {
+        let Some((ticks, second, lines)) = state::with(|s| {
             s.ticks += 1;
-            (
-                s.ticks % 20 == 0,
-                std::mem::take(&mut s.outbox),
-                std::mem::take(&mut s.restock_due),
-                s.restores.iter().copied().collect::<Vec<_>>(),
-            )
+            let second = s.ticks % 20 == 0;
+            if second {
+                s.second_epoch = s.second_epoch.wrapping_add(1);
+            }
+            (s.ticks, second, std::mem::take(&mut s.outbox))
         }) else {
             return;
         };
@@ -159,21 +255,51 @@ impl Hooks for Mod {
                 tell(host, q.to, q.line);
             }
         }
-        for uuid in back {
-            if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
-                modes::restock(host, uuid);
+        // Fallback for restocks local to the global host (single-threaded servers) and prune offline.
+        let restock_candidates =
+            state::with(|s| std::mem::take(&mut s.restock_due)).unwrap_or_default();
+        if !restock_candidates.is_empty() {
+            let mut keep = Vec::new();
+            for uuid in restock_candidates {
+                match host.player(uuid) {
+                    None => {}
+                    Some(p) if state::is_local_player(host, p) => {
+                        if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
+                            modes::restock(host, uuid);
+                        }
+                    }
+                    Some(_) => keep.push(uuid),
+                }
+            }
+            if !keep.is_empty() {
+                state::with(|s| s.restock_due.extend(keep));
             }
         }
         command::open_menus(host);
         actions::pull_back(host);
         invsee_glue::tick(host, second);
+        lag::tick(host, ticks);
         if !second {
             return;
         }
+        invrestore::expire_pending(host);
+        // Single-threaded fallback for restores local to the global host (far players stay queued
+        // for their owning region's `level_tick_post`), plus prune offline restores.
+        let restores =
+            state::with(|s| s.restores.iter().copied().collect::<Vec<_>>()).unwrap_or_default();
         for uuid in restores {
-            modes::restore(host, uuid);
+            match host.player(uuid) {
+                None => {
+                    state::with(|s| s.restores.remove(&uuid));
+                }
+                Some(p) if state::is_local_player(host, p) => modes::restore(host, uuid),
+                Some(_) => {}
+            }
         }
-        // The reminders on the action bar, which fades after three seconds.
+        // Action-bar reminders forward across regions via the shared roster.
+        // For players local to the global host (single-threaded servers / tests without
+        // `level_tick_post`), also run the per-second housekeeping once per epoch.
+        let epoch = state::with(|s| s.second_epoch).unwrap_or(0);
         let online: Vec<u128> = host
             .players()
             .server_players()
@@ -181,17 +307,45 @@ impl Hooks for Mod {
             .map(|p| p.uuid())
             .collect();
         for uuid in online {
-            actions::drop_lost_powers(host, uuid);
-            let key = state::with(|s| {
-                if s.frozen(uuid) {
-                    Some("frozen-bar")
-                } else {
-                    s.vanished(uuid).then_some("vanish-subtitle")
+            if let Some(player) = host.player(uuid) {
+                if state::is_local_player(host, player) {
+                    let todo = state::with(|s| {
+                        if s.player_second.get(&uuid) == Some(&epoch) {
+                            return None;
+                        }
+                        s.player_second.insert(uuid, epoch);
+                        Some(s.vanished(uuid))
+                    })
+                    .flatten();
+                    if let Some(vanished) = todo {
+                        actions::drop_lost_powers(host, uuid);
+                        if vanished {
+                            let entity = player.entity();
+                            if entity.fire_ticks(host).is_some_and(|t| t > 0) {
+                                entity.clear_fire(host);
+                            }
+                            if let (Some(air), Some(max)) =
+                                (entity.air_supply(host), entity.max_air_supply(host))
+                                && air < max
+                            {
+                                entity.set_air_supply(host, max);
+                            }
+                        }
+                    }
                 }
-            })
-            .flatten();
-            if let (Some(key), Some(player)) = (key, host.player(uuid)) {
-                let _ = player.action_bar(host, message(key, &[]));
+                let key = state::with(|s| {
+                    if s.frozen(uuid) {
+                        Some("frozen-bar")
+                    } else if s.vanished(uuid) {
+                        Some("vanish-subtitle")
+                    } else {
+                        None
+                    }
+                })
+                .flatten();
+                if let Some(key) = key {
+                    let _ = player.action_bar(host, message(key, &[]));
+                }
             }
         }
     }
@@ -207,6 +361,7 @@ impl Hooks for Mod {
         };
         let entity = player.entity().id() as i32;
         let Some((vanished, frozen)) = state::with(|s| {
+            s.entities.retain(|_, u| *u != uuid);
             s.entities.insert(entity, uuid);
             (s.vanished(uuid), s.frozen(uuid))
         }) else {
@@ -283,10 +438,16 @@ impl Hooks for Mod {
             s.entities.retain(|_, u| *u != uuid);
             s.in_mode.remove(&uuid);
             s.restores.remove(&uuid);
+            s.restock_due.remove(&uuid);
+            s.player_second.remove(&uuid);
             s.kit_used.remove(&uuid);
             s.report_menus.remove(&uuid);
             s.anchors.remove(&uuid);
         });
+    }
+
+    fn player_died(&self, host: &mut dyn ServerHost, event: &mut mod_api::PlayerDiedEvent<'_>) {
+        invrestore::capture_death(host, event.player, event.cause);
     }
 
     fn player_respawned(
@@ -295,12 +456,6 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerRespawnedEvent<'_>,
     ) {
         let uuid = event.player;
-        if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
-            modes::restock(host, uuid);
-            modes::set_flight(host, uuid, true);
-        }
-        // A frozen player who died is held where they respawned.
-        actions::anchor(host, uuid);
         if let Some(player) = host.player(uuid) {
             let entity = player.entity().id() as i32;
             state::with(|s| {
@@ -308,6 +463,20 @@ impl Hooks for Mod {
                 s.entities.insert(entity, uuid);
             });
         }
+        let Some((in_mode, vanished)) =
+            state::with(|s| (s.in_mode.contains(&uuid), s.vanished(uuid)))
+        else {
+            return;
+        };
+        if in_mode {
+            modes::restock(host, uuid);
+            modes::set_flight(host, uuid, true);
+        }
+        if vanished {
+            actions::apply_vanish(host, uuid, true);
+        }
+        // A frozen player who died is held where they respawned.
+        actions::anchor(host, uuid);
     }
 
     /// A frozen player's commands, and social spy. Early, so no mod acts on a command a freeze
@@ -319,12 +488,22 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerCommandEvent<'_>,
     ) -> Flow {
         let (uuid, name, line) = (event.player, event.name, event.command);
+        let whisper = actions::private_message(line);
+        let (anyone_vanished, log_whispers) = state::with(|s| {
+            (
+                s.vanish.as_ref().is_ok_and(|v| !v.is_empty()),
+                s.config.socialspy.log_whispers,
+            )
+        })
+        .unwrap_or((false, false));
+        let recipient_uuid = if anyone_vanished || log_whispers {
+            whisper.and_then(|(to, _)| online_player_uuid(host, to))
+        } else {
+            None
+        };
         // A private message to a vanished player is answered as if nobody had that name.
-        let anyone_vanished =
-            state::with(|s| s.vanish.as_ref().is_ok_and(|v| !v.is_empty())) == Some(true);
         if anyone_vanished
-            && let Some((to, _)) = actions::private_message(line)
-            && let Some(target) = host.players().player_by_name(to).map(|p| p.uuid())
+            && let Some(target) = recipient_uuid
             && target != uuid
             && state::with(|s| s.vanished(target)) == Some(true)
             && !perm::has(host, uuid, perm::VANISH_SEE)
@@ -337,7 +516,7 @@ impl Hooks for Mod {
             if s.frozen(uuid) && !freeze::command_allowed(line, &s.config.freeze.allowed_commands) {
                 return Some(s.messages.text("frozen-command", &[]));
             }
-            if let Some((to, text)) = actions::private_message(line) {
+            if let Some((to, text)) = whisper {
                 let spy = s.messages.text(
                     "spy-format",
                     &[("from", name), ("to", to), ("message", text)],
@@ -357,6 +536,21 @@ impl Hooks for Mod {
                     skip: Some(recipient.clone()),
                     line: spy.clone(),
                 }));
+                if s.config.socialspy.log_whispers {
+                    let now = store::now_ms();
+                    let entry = whispers::Entry {
+                        time: now,
+                        utc: store::utc_iso(now),
+                        from: store::uuid_string(uuid),
+                        from_name: name.to_owned(),
+                        to: recipient,
+                        to_uuid: recipient_uuid.map(store::uuid_string),
+                        message: text.to_owned(),
+                    };
+                    if let Err(e) = s.whispers.append(&entry) {
+                        eprintln!("[staff-tools] whispers.log: {e}");
+                    }
+                }
             }
             None
         })
@@ -731,9 +925,67 @@ impl Hooks for Mod {
         _host: &mut dyn ServerHost,
         event: &mut mod_api::ItemPickedUpEvent<'_>,
     ) {
-        if held(event.player) {
+        if no_pickup(event.player) {
             *event.can_pickup = TriState::False;
         }
+    }
+
+    /// Frozen, staff-mode, and vanished players don't vacuum up XP orbs.
+    fn pickup_xp(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::PickupXpEvent<'_>,
+    ) -> Flow {
+        cancel(no_pickup(event.player))
+    }
+
+    /// XP orbs don't fly toward vanished, staff-mode, or frozen players (which would reveal a
+    /// vanished staff member or stall orbs near them). Redirect to the nearest visible player in
+    /// range when one exists.
+    fn xp_orb_targeting(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::XpOrbTargetingEvent<'_>,
+    ) {
+        let Some(target) = *event.following else {
+            return;
+        };
+        if !no_pickup(target.uuid()) {
+            return;
+        }
+        let Some(orb_pos) = event.orb.position(host) else {
+            *event.following = None;
+            return;
+        };
+        let orb_level = event.orb.level(host);
+        let max_sq = event.scan_distance * event.scan_distance;
+        let mut best: Option<(f64, mod_api::PlayerRef)> = None;
+        for candidate in host.players().server_players() {
+            if no_pickup(candidate.uuid()) || candidate.is_spectator(host).unwrap_or(false) {
+                continue;
+            }
+            if orb_level.is_some() && candidate.level(host) != orb_level {
+                continue;
+            }
+            if host
+                .living(candidate.entity())
+                .and_then(|l| l.health(host))
+                .is_some_and(|h| h <= 0.0)
+            {
+                continue;
+            }
+            let Some(pos) = candidate.entity().position(host) else {
+                continue;
+            };
+            let dx = pos[0] - orb_pos[0];
+            let dy = pos[1] - orb_pos[1];
+            let dz = pos[2] - orb_pos[2];
+            let dist_sq = dx * dx + dy * dy + dz * dz;
+            if dist_sq < max_sq && best.is_none_or(|(d, _)| dist_sq < d) {
+                best = Some((dist_sq, candidate));
+            }
+        }
+        *event.following = best.map(|(_, p)| p);
     }
 
     /// A staff kit item never lands in the world: its toss is cancelled (which destroys the
@@ -768,7 +1020,8 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    /// Frozen players and staff in staff mode take no damage; `/kill` and the void still do.
+    /// Frozen players, vanished staff, and staff in staff mode take no damage; `/kill` and the
+    /// void still do.
     fn entity_invulnerability_check(
         &self,
         _level: LevelSide,
@@ -781,13 +1034,82 @@ impl Hooks for Mod {
             return;
         }
         let protected = state::with(|s| {
-            s.entities.get(&event.entity).is_some_and(|&u| {
-                s.in_mode.contains(&u) || (s.config.freeze.invulnerable && s.frozen(u))
-            })
+            s.entities
+                .get(&event.entity)
+                .is_some_and(|&u| damage_protected(s, u))
         });
         if protected == Some(true) {
             event.invulnerable = true;
         }
+    }
+
+    /// Vanished staff, staff in staff mode, and invulnerable frozen players don't drown or emit
+    /// drowning bubbles.
+    fn living_drown(
+        &self,
+        _context: &dyn mod_api::LoopContext,
+        event: &mut mod_api::LivingDrownEvent<'_>,
+    ) -> Flow {
+        if event.kind != PLAYER {
+            return Flow::Continue;
+        }
+        let Ok(entity) = i32::try_from(event.entity) else {
+            return Flow::Continue;
+        };
+        cancel(
+            state::with(|s| {
+                s.entities
+                    .get(&entity)
+                    .is_some_and(|&u| damage_protected(s, u))
+            }) == Some(true),
+        )
+    }
+
+    /// Mobs don't target vanished staff or staff in staff mode.
+    fn living_change_target(
+        &self,
+        _host: &dyn mod_api::Host,
+        event: &mut mod_api::LivingChangeTargetEvent<'_>,
+    ) -> Flow {
+        let Some(target) = *event.new_target else {
+            return Flow::Continue;
+        };
+        let Ok(entity) = i32::try_from(target.entity().id()) else {
+            return Flow::Continue;
+        };
+        let hidden = state::with(|s| {
+            s.entities
+                .get(&entity)
+                .is_some_and(|&u| s.vanished(u) || s.in_mode.contains(&u))
+        });
+        if hidden == Some(true) {
+            *event.new_target = None;
+        }
+        Flow::Continue
+    }
+
+    /// Phantoms don't spawn around vanished staff.
+    fn player_spawn_phantoms(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerSpawnPhantomsEvent<'_>,
+    ) -> Option<mod_api::PhantomSpawnResult> {
+        (state::with(|s| s.vanished(event.player)) == Some(true))
+            .then_some(mod_api::PhantomSpawnResult::Deny)
+    }
+
+    /// Vanished staff don't alert sculk sensors, wardens, or allays.
+    fn vanilla_game_event(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::VanillaGameEventEvent<'_>,
+    ) -> Flow {
+        let Some(cause) = event.cause.and_then(|id| i32::try_from(id).ok()) else {
+            return Flow::Continue;
+        };
+        cancel(
+            state::with(|s| s.entities.get(&cause).is_some_and(|&u| s.vanished(u))) == Some(true),
+        )
     }
 
     fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut mod_api::MenuClickedEvent) {
@@ -809,11 +1131,8 @@ mod tests {
     use crate::freeze::Frozen;
     use mod_api::testing::FakeHost;
 
-    /// The mod's state is one global: tests that set it run one at a time.
-    static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
-
     fn serial() -> std::sync::MutexGuard<'static, ()> {
-        SERIAL.lock().unwrap_or_else(|e| e.into_inner())
+        state::test_serial()
     }
 
     fn start(dir: &std::path::Path) {
@@ -932,5 +1251,610 @@ mod tests {
         Mod.player_teleport_cause(&mut host, &mut event);
         assert_eq!(state::with(|s| s.pull_back.len()), Some(0));
         state::set(None);
+    }
+
+    struct EmptyLevel;
+    impl mod_api::LevelHost for EmptyLevel {}
+
+    struct EmptyLoop;
+    impl mod_api::LoopContext for EmptyLoop {
+        fn mod_recipe_property_contains(&self, _set: &str, _item: mod_api::ItemKey) -> bool {
+            false
+        }
+
+        fn side(&self) -> mod_api::LoopSide {
+            mod_api::LoopSide::Server
+        }
+
+        fn registry(&self, _name: &str) -> Option<std::sync::Arc<[String]>> {
+            None
+        }
+
+        fn setting(&self, _mod_id: &str, _key: &str) -> Option<String> {
+            None
+        }
+
+        fn mods(&self) -> mod_api::LoadedMods {
+            unimplemented!()
+        }
+    }
+
+    fn invulnerable_to(entity: i32, damage_type: &str) -> bool {
+        let source = mod_api::HurtSource {
+            damage_type,
+            causing: 0,
+            direct: 0,
+            position: None,
+        };
+        let mut event = mod_api::EntityInvulnerabilityCheckEvent {
+            entity,
+            kind: PLAYER,
+            source: &source,
+            original_invulnerability: false,
+            invulnerable: false,
+        };
+        Mod.entity_invulnerability_check(LevelSide::Server(&EmptyLevel), &mut event);
+        event.invulnerable
+    }
+
+    #[test]
+    fn vanished_player_is_invulnerable_except_kill_and_void() {
+        let _serial = serial();
+        let dir = store::scratch("vanish-invulnerable");
+        start(&dir);
+
+        // Vanish player 10 (not in staff mode and not frozen) and track both players' entities.
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.entities.insert(100, 10);
+            s.entities.insert(101, 11);
+        });
+
+        assert!(state::with(|s| !s.in_mode.contains(&10) && !s.frozen(10)).unwrap());
+        for damage_type in [
+            "minecraft:on_fire",
+            "minecraft:in_fire",
+            "minecraft:lava",
+            "minecraft:drown",
+            "minecraft:mob_attack",
+            "minecraft:player_attack",
+            "minecraft:fall",
+        ] {
+            assert!(
+                invulnerable_to(100, damage_type),
+                "vanished player should be invulnerable to {damage_type}"
+            );
+            assert!(
+                !invulnerable_to(101, damage_type),
+                "non-vanished player should take {damage_type}"
+            );
+        }
+        // `/kill` and the void still bypass invulnerability, matching staff mode.
+        assert!(!invulnerable_to(100, "minecraft:generic_kill"));
+        assert!(!invulnerable_to(100, "minecraft:out_of_world"));
+
+        // Rejoin/respawn refreshes the entity mapping and removes the stale entity id.
+        state::with(|s| {
+            s.entities.retain(|_, u| *u != 10);
+            s.entities.insert(200, 10);
+        });
+        assert!(invulnerable_to(200, "minecraft:on_fire"));
+        assert!(!invulnerable_to(100, "minecraft:on_fire"));
+
+        // Unvanishing restores normal damage.
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", false).unwrap();
+        });
+        assert!(!invulnerable_to(200, "minecraft:on_fire"));
+        state::set(None);
+    }
+
+    #[test]
+    fn vanished_player_cannot_pick_up_items_or_xp() {
+        let _serial = serial();
+        let dir = store::scratch("vanish-pickup");
+        let mut host = FakeHost::new();
+        start(&dir);
+
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+        });
+        assert!(state::with(|s| !s.in_mode.contains(&10) && !s.frozen(10)).unwrap());
+
+        let item =
+            mod_api::ItemEntityRef::new(mod_api::EntityRef::new(mod_api::WorldEpoch::new(1), 500));
+        let mut can_pickup = TriState::Default;
+        let mut pickup = mod_api::ItemPickedUpEvent {
+            player: 10,
+            item,
+            can_pickup: &mut can_pickup,
+        };
+        Mod.item_picked_up(&mut host, &mut pickup);
+        assert_eq!(can_pickup, TriState::False);
+
+        let mut other_can_pickup = TriState::Default;
+        let mut other_pickup = mod_api::ItemPickedUpEvent {
+            player: 11,
+            item,
+            can_pickup: &mut other_can_pickup,
+        };
+        Mod.item_picked_up(&mut host, &mut other_pickup);
+        assert_eq!(other_can_pickup, TriState::Default);
+
+        let mut xp = mod_api::PickupXpEvent {
+            player: 10,
+            dimension: "minecraft:overworld",
+            orb: 501,
+            value: 5,
+            count: 1,
+            cancelled: false,
+        };
+        assert_eq!(Mod.pickup_xp(&mut host, &mut xp), Flow::Cancel);
+
+        let mut other_xp = mod_api::PickupXpEvent {
+            player: 11,
+            dimension: "minecraft:overworld",
+            orb: 502,
+            value: 5,
+            count: 1,
+            cancelled: false,
+        };
+        assert_eq!(Mod.pickup_xp(&mut host, &mut other_xp), Flow::Continue);
+
+        // Unvanishing restores item and XP pickup.
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", false).unwrap();
+        });
+        let mut restored_can_pickup = TriState::Default;
+        let mut restored_pickup = mod_api::ItemPickedUpEvent {
+            player: 10,
+            item,
+            can_pickup: &mut restored_can_pickup,
+        };
+        Mod.item_picked_up(&mut host, &mut restored_pickup);
+        assert_eq!(restored_can_pickup, TriState::Default);
+        let mut restored_xp = mod_api::PickupXpEvent {
+            player: 10,
+            dimension: "minecraft:overworld",
+            orb: 503,
+            value: 5,
+            count: 1,
+            cancelled: false,
+        };
+        assert_eq!(Mod.pickup_xp(&mut host, &mut restored_xp), Flow::Continue);
+        state::set(None);
+    }
+
+    #[test]
+    fn vanished_player_does_not_drown_or_alert_mobs_phantoms_or_sculk() {
+        let _serial = serial();
+        let dir = store::scratch("vanish-leaks");
+        let mut host = FakeHost::new();
+        let level = host.level.level();
+        host.players.join(10, 100, level);
+        host.players.join(11, 101, level);
+        start(&dir);
+
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.entities.insert(100, 10);
+            s.entities.insert(101, 11);
+        });
+
+        let mut drown_vanished = mod_api::LivingDrownEvent {
+            entity: 100,
+            kind: PLAYER,
+            is_drowning: true,
+            damage_amount: 2.0,
+            bubble_count: 8,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.living_drown(&EmptyLoop, &mut drown_vanished),
+            Flow::Cancel
+        );
+
+        let mut drown_other = mod_api::LivingDrownEvent {
+            entity: 101,
+            kind: PLAYER,
+            is_drowning: true,
+            damage_amount: 2.0,
+            bubble_count: 8,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.living_drown(&EmptyLoop, &mut drown_other),
+            Flow::Continue
+        );
+
+        let epoch = mod_api::WorldEpoch::new(1);
+        let mob = mod_api::MobRef::new(mod_api::EntityRef::new(epoch, 300));
+        let vanished_living = mod_api::LivingRef::new(mod_api::EntityRef::new(epoch, 100));
+        let other_living = mod_api::LivingRef::new(mod_api::EntityRef::new(epoch, 101));
+
+        let mut new_target = Some(vanished_living);
+        let mut target_vanished = mod_api::LivingChangeTargetEvent {
+            mob,
+            original_target: Some(vanished_living),
+            new_target: &mut new_target,
+            is_brain: false,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.living_change_target(&host, &mut target_vanished),
+            Flow::Continue
+        );
+        assert_eq!(new_target, None);
+
+        let mut other_new_target = Some(other_living);
+        let mut target_other = mod_api::LivingChangeTargetEvent {
+            mob,
+            original_target: Some(other_living),
+            new_target: &mut other_new_target,
+            is_brain: false,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.living_change_target(&host, &mut target_other),
+            Flow::Continue
+        );
+        assert_eq!(other_new_target, Some(other_living));
+
+        let mut phantoms = Some(2);
+        let mut spawn_vanished = mod_api::PlayerSpawnPhantomsEvent {
+            player: 10,
+            name: "rdbt",
+            pos: [0, 70, 0],
+            phantoms: &mut phantoms,
+        };
+        assert_eq!(
+            Mod.player_spawn_phantoms(&mut host, &mut spawn_vanished),
+            Some(mod_api::PhantomSpawnResult::Deny)
+        );
+
+        let mut spawn_other = mod_api::PlayerSpawnPhantomsEvent {
+            player: 11,
+            name: "Steve",
+            pos: [0, 70, 0],
+            phantoms: &mut phantoms,
+        };
+        assert_eq!(Mod.player_spawn_phantoms(&mut host, &mut spawn_other), None);
+
+        let mut game_event_vanished = mod_api::VanillaGameEventEvent {
+            dimension: "minecraft:overworld",
+            event: "minecraft:step",
+            pos: [0.0, 64.0, 0.0],
+            cause: Some(100),
+            affected_state: None,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.vanilla_game_event(&mut host, &mut game_event_vanished),
+            Flow::Cancel
+        );
+
+        let mut game_event_other = mod_api::VanillaGameEventEvent {
+            dimension: "minecraft:overworld",
+            event: "minecraft:step",
+            pos: [0.0, 64.0, 0.0],
+            cause: Some(101),
+            affected_state: None,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.vanilla_game_event(&mut host, &mut game_event_other),
+            Flow::Continue
+        );
+
+        state::set(None);
+    }
+
+    #[test]
+    fn whisper_log_is_off_by_default_and_writes_structured_private_lines_when_enabled() {
+        let _serial = serial();
+        let dir = store::scratch("whisper-hook");
+        let mut host = FakeHost::new();
+
+        // Default config: log_whispers is false and creates no whispers.log file.
+        let default_cfg: config::Config = toml::from_str("").unwrap();
+        assert!(!default_cfg.socialspy.log_whispers);
+        state::set(Some(State::open(
+            &dir,
+            None,
+            default_cfg,
+            Default::default(),
+        )));
+
+        let mut replies = Vec::new();
+        let mut ev = mod_api::PlayerCommandEvent {
+            player: 10,
+            name: "Alice",
+            command: "msg Bob secret default off",
+            replies: &mut replies,
+            cancelled: false,
+        };
+        assert_eq!(Mod.player_command(&mut host, &mut ev), Flow::Continue);
+        assert!(
+            !dir.join("whispers.log").exists(),
+            "whispers.log must not be created when log_whispers is false"
+        );
+
+        // Opt-in config: log_whispers = true logs /msg, /tell, /w without IPs and with 0600 mode.
+        let enabled_cfg: config::Config =
+            toml::from_str("[socialspy]\nlog_whispers = true\n").unwrap();
+        assert!(enabled_cfg.socialspy.log_whispers);
+        state::set(Some(State::open(
+            &dir,
+            None,
+            enabled_cfg,
+            Default::default(),
+        )));
+
+        for cmd in ["msg Bob meet at spawn", "w Bob ping", "say not a whisper"] {
+            let mut replies = Vec::new();
+            let mut ev = mod_api::PlayerCommandEvent {
+                player: 10,
+                name: "Alice",
+                command: cmd,
+                replies: &mut replies,
+                cancelled: false,
+            };
+            assert_eq!(Mod.player_command(&mut host, &mut ev), Flow::Continue);
+        }
+
+        let path = dir.join("whispers.log");
+        assert!(path.exists());
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode, 0o600);
+        }
+
+        let raw = std::fs::read_to_string(&path).unwrap();
+        let entries: Vec<whispers::Entry> = raw
+            .lines()
+            .map(|l| serde_json::from_str(l).unwrap())
+            .collect();
+        assert_eq!(entries.len(), 2);
+        assert_eq!(entries[0].from, store::uuid_string(10));
+        assert_eq!(entries[0].from_name, "Alice");
+        assert_eq!(entries[0].to, "Bob");
+        assert_eq!(entries[0].message, "meet at spawn");
+        assert!(entries[0].utc.ends_with('Z'));
+        assert_eq!(entries[1].message, "ping");
+        assert!(!raw.contains("\"ip\""), "whispers.log must not record IPs");
+
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn console_commands_return_feedback_including_staff_chat() {
+        let _serial = serial();
+        let dir = store::scratch("console-cmds");
+        let mut host = FakeHost::new();
+        start(&dir);
+
+        let console = mod_api::CommandSource::Console {
+            permission: mod_api::PermissionLevel::Owners,
+        };
+        let run = |host: &mut FakeHost,
+                   literals: &[&str],
+                   args: Vec<(&str, mod_api::CommandArgumentValue)>| {
+            fn render(t: &mod_api::Text, out: &mut String) {
+                if let mod_api::text::TextContent::Literal(s) = &t.content {
+                    out.push_str(s);
+                }
+                for child in &t.children {
+                    render(child, out);
+                }
+            }
+            let invocation = mod_api::CommandInvocation::new(
+                literals.iter().map(|s| (*s).to_owned()).collect(),
+                args.into_iter()
+                    .map(|(k, v)| mod_api::CommandArgument::new(k.to_owned(), v))
+                    .collect(),
+                mod_api::DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            let handled = command::run(host, &console, &invocation);
+            let feedback: Vec<String> = std::mem::take(&mut host.commands.feedback)
+                .into_iter()
+                .map(|t| {
+                    let mut s = String::new();
+                    render(&t, &mut s);
+                    s
+                })
+                .collect();
+            (handled, feedback)
+        };
+
+        let (handled, lines) = run(&mut host, &["reports"], vec![]);
+        assert!(handled);
+        assert_eq!(lines, vec!["No reports."]);
+
+        let (handled, lines) = run(&mut host, &["vanish", "list"], vec![]);
+        assert!(handled);
+        assert_eq!(lines, vec!["Nobody is vanished."]);
+
+        let (handled, lines) = run(&mut host, &["freeze", "list"], vec![]);
+        assert!(handled);
+        assert_eq!(lines, vec!["Nobody is frozen."]);
+
+        let (handled, lines) = run(&mut host, &["staff", "log"], vec![]);
+        assert!(handled);
+        assert!(!lines.is_empty());
+
+        let (handled, lines) = run(
+            &mut host,
+            &["sc"],
+            vec![(
+                "message",
+                mod_api::CommandArgumentValue::String("hello team".into()),
+            )],
+        );
+        assert!(handled);
+        assert_eq!(lines, vec!["[Staff] console: hello team"]);
+
+        let (handled, lines) = run(&mut host, &["socialspy"], vec![]);
+        assert!(handled);
+        assert_eq!(lines, vec!["Only a player can do this."]);
+
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn whisper_hook_records_recipient_uuid_and_purge_survives_rename_and_store_errors() {
+        let _serial = serial();
+        let dir = store::scratch("whisper-rename-e2e");
+        let mut host = FakeHost::new();
+        host.join(20, 20).name = "Bob".into();
+
+        let cfg: config::Config =
+            toml::from_str("[socialspy]\nlog_whispers = true\n[purge]\ncommands = []\n").unwrap();
+        state::set(Some(State::open(&dir, None, cfg, Default::default())));
+
+        // Case-insensitive match for online "Bob" resolves UUID 20; offline "Ghost" stays None.
+        for cmd in ["msg bob secret before rename", "msg Ghost nobody home"] {
+            let mut replies = Vec::new();
+            let mut ev = mod_api::PlayerCommandEvent {
+                player: 10,
+                name: "Alice",
+                command: cmd,
+                replies: &mut replies,
+                cancelled: false,
+            };
+            assert_eq!(Mod.player_command(&mut host, &mut ev), Flow::Continue);
+        }
+
+        let path = dir.join("whispers.log");
+        let entries: Vec<whispers::Entry> = store::read_recent(&path, store::READ_TAIL_BYTES);
+        assert_eq!(entries.len(), 2);
+        assert_eq!(entries[0].to, "bob");
+        assert_eq!(entries[0].to_uuid, Some(store::uuid_string(20)));
+        assert_eq!(entries[1].to, "Ghost");
+        assert_eq!(entries[1].to_uuid, None);
+
+        // Bob renames to "Bobby"; console purge under the new name removes Bob's received whisper.
+        let console = Actor::of(
+            &host,
+            &mod_api::CommandSource::Console {
+                permission: mod_api::PermissionLevel::Owners,
+            },
+        );
+        actions::purge(&mut host, &console, 20, "Bobby");
+        let remaining: Vec<whispers::Entry> = store::read_recent(&path, store::READ_TAIL_BYTES);
+        assert_eq!(remaining.len(), 1);
+        assert_eq!(remaining[0].to, "Ghost");
+
+        // P2-10: a whispers.log purge error does not stop last_positions from being purged.
+        state::with(|s| {
+            s.last
+                .as_mut()
+                .unwrap()
+                .left(
+                    30,
+                    LastPosition {
+                        name: "Cara".into(),
+                        dimension: "minecraft:overworld".into(),
+                        x: 1.0,
+                        y: 64.0,
+                        z: 2.0,
+                        at: 1000,
+                    },
+                )
+                .unwrap();
+        });
+        std::fs::remove_file(&path).unwrap();
+        std::fs::create_dir(&path).unwrap();
+        actions::purge(&mut host, &console, 30, "Cara");
+        assert_eq!(
+            state::with(|s| s.last.as_ref().unwrap().get(30).is_none()),
+            Some(true),
+            "last_positions must still be purged even when whispers.log fails"
+        );
+
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn non_player_actor_bypass_requires_console_or_level_3() {
+        let _serial = serial();
+        let dir = store::scratch("actor-gate");
+        let mut host = FakeHost::new();
+        host.join(1, 1).name = "Target".into();
+        start(&dir);
+
+        let console = mod_api::CommandSource::Console {
+            permission: mod_api::PermissionLevel::Owners,
+        };
+        let fn_lvl2 = mod_api::CommandSource::Function {
+            id: mod_api::Identifier::parse("test:low").unwrap(),
+            permission: mod_api::PermissionLevel::Gamemasters,
+        };
+        let fn_lvl3 = mod_api::CommandSource::Function {
+            id: mod_api::Identifier::parse("test:admin").unwrap(),
+            permission: mod_api::PermissionLevel::Admins,
+        };
+        let block_lvl2 = mod_api::CommandSource::CommandBlock {
+            position: [0, 64, 0],
+            level: mod_api::DimensionKey::OVERWORLD,
+            permission: mod_api::PermissionLevel::Gamemasters,
+        };
+        let minecart_lvl2 = mod_api::CommandSource::CommandBlockMinecart {
+            entity: mod_api::prelude::PlayersHost::player(&host, 1)
+                .unwrap()
+                .entity(),
+            permission: mod_api::PermissionLevel::Gamemasters,
+        };
+
+        let console_actor = Actor::of(&host, &console);
+        assert!(console_actor.uuid.is_none());
+        assert!(console_actor.bypass);
+        assert!(console_actor.may_act_on(&mut host, 1));
+
+        let fn_lvl3_actor = Actor::of(&host, &fn_lvl3);
+        assert!(fn_lvl3_actor.uuid.is_none());
+        assert!(fn_lvl3_actor.bypass);
+        assert!(fn_lvl3_actor.may_act_on(&mut host, 1));
+
+        for low_src in [&fn_lvl2, &block_lvl2, &minecart_lvl2] {
+            let actor = Actor::of(&host, low_src);
+            assert!(actor.uuid.is_none());
+            assert!(
+                !actor.bypass,
+                "level-2 non-player origin must not get bypass: {low_src:?}"
+            );
+            assert!(
+                !actor.may_act_on(&mut host, 1),
+                "level-2 non-player origin must not pass rank protection: {low_src:?}"
+            );
+        }
+
+        // Level-2 non-player `/sc` does not emit console-style feedback.
+        let mut sc_host = FakeHost::new();
+        let invocation = mod_api::CommandInvocation::new(
+            vec!["sc".into()],
+            vec![mod_api::CommandArgument::new(
+                "message".into(),
+                mod_api::CommandArgumentValue::String("from low function".into()),
+            )],
+            mod_api::DimensionKey::OVERWORLD,
+            [0.0; 3],
+        );
+        assert!(command::run(&mut sc_host, &fn_lvl2, &invocation));
+        assert!(sc_host.commands.feedback.is_empty());
+
+        // Level-2 non-player cannot freeze a target because rank protection refuses it.
+        let low_actor = Actor::of(&sc_host, &fn_lvl2);
+        actions::set_frozen(&mut sc_host, &low_actor, 1, "Target", true);
+        assert_eq!(state::with(|s| s.frozen(1)), Some(false));
+        assert!(!sc_host.commands.feedback.is_empty());
+
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

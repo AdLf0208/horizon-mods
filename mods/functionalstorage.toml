@@ -30,6 +30,62 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "ce5296618a70508b6dfa8952e560844e0b971e102aa0b9aa753d7b99138f9468"
+changelog = """FunctionalStorage 0.2.9 2x2 drawer @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49737463752 SUCCESS route github released0.2.110: upstream javap X_4 4 slots base8 ->512/slot recipe PCP/PPP/PCP count? front 4 kinds. Landed drawer_shape slots4 container views menu drawer4 ten <wood>_4 blocks/items/loot/recipes/lang per-slot codec/tick/settle/break per-block containers front render 4 counts 1x2+GUI-upgrade legs stay green. Evidence unit52 fmt/clippy0 PASS 2x2 readout oak_4 10/512 stone 5/512 dirt 3/512 cobblestone 0/512 empty slot-3 withdrawal 2/512 front shot 234331B sha02f7faca EXIT0 SELFTEST FAIL upgrade 68/131072 not single-upgrade16384 EXIT1 noted selftest leg fails at first inverted assertion upgrade not 2x2 own inversion declared not reached. 5 frames read-opened AGREE front-2x2 02f7faca three windows 10/5/2+empty fourth vs parsed, front-1x2 25ab1b0f, front-68 a89c19dc, front-emptied c5383566, front-empty fda40d24 all AGREE PNGs deleted manifest kept. Package192453B ce529661 262entries x2 cmp identical no packed lock deployed root 0.2.9 check0 fits made-for gates slice0 e2e6strict0 check-skills PASS verify1of1 cleanup target792M lock tmp PNGs deleted report var/migration/slice-functionalstorage-2x2.md publishable yes."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "86e86cefbb84a95865c0fec661c5435d0d14eb60714b1217c564f44f308e1e58"
+changelog = """FunctionalStorage 0.2.8 1x2 drawers @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49730240698 SUCCESS route github/full (Circle suspended; RED49719483898 48p/2f new 1x2 rule + superseded oak_2-absence) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.7 dc7038e0 at pin no recut PR #2477 merged 0.2.8 unused upstream javap DrawerType X_2 2 slots base16 ->1024/slot 64-stack recipe PCP/PPP/PCP count2. Landed drawer_shape(slots,base)+Drawer.base per-slot codec/tick/settle/break accounting per-block containers 1x2: 2 views+4 upgrades menu drawer2 two-item front render per-slot counts ten <wood>_2 blocks/items/loot/recipes/lang deviation slot choice first accepting/filled not hit half. Evidence unit50 fmt/clippy0 PASS 1x2 readout oak_2 10/1024 stone 5/1024 dirt slot-2 menu withdrawal 4/1024 dirt returned break+restore 8/1024 stone 2/1024 dirt ten-wood existence oak_2 recipe crafted count2 consumed prior legs green EXIT0 SELFTEST EXIT1 naming capacity screenshots read-opened AGREE front-1x2 10+4 side-by-side PNGs deleted hashes notes. Package154586B 86e86cef x2 identical deployed root 0.2.8 check/fits0 gates slice0 e2e6strict0 verify1of1 skills PASS cleanup target792M lock PNGs deleted report var/migration/slice-functionalstorage-1x2.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "dc7038e0d649c961968e427c2db0bd636a52cdd60b177eb847cb7c7381f772c6"
+changelog = """FunctionalStorage 0.2.7 GUI upgrade slots removal+stacking @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49717121610 SUCCESS route github/full (Circle suspended; RED49710641196 43p/5f exactly new stacking/cap/removal) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.6 7df3d8a5 at pin no recut PR #2477 OPEN-at-gate merged-by-publish 0.2.7 unused upstream javap DrawerTile.getStorageSlotAmount 4 slots limit1 factors multiply. Landed container grows view+4 menu-only upgrade slots faces/inputs/outputs stay[0] runtime upgrades vec product multiplier insert/remove tick recomputes product slots right-click installs first free stacks held-upgrade intercept fixed (harness opens empty-handed first) break/place carry stacks deviation no per-slot input filter non-upgrades ignored product player-removable 0.2.6 single-upgrade superseded tick-order phantom-items bug fixed reconcile old limit before refresh. Evidence unit48 fmt/clippy0 PASS stacked readout oak_1 68/131072 stone removal->68/16384 copper back inventory1 right-click re-stack131072 front matches prior legs green EXIT0 SELFTEST EXIT1 naming131072 screenshots read-opened AGREE PNGs deleted hashes notes. Package115523B dc7038e0 x2 identical deployed root 0.2.7 check/fits0 gates slice0 e2e6strict0 verify1of1 skills PASS cleanup target697M lock PNGs deleted report var/migration/slice-functionalstorage-gui.md publishable yes Update fresh manual gh (#2477 MERGED checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "7df3d8a5b856384af3ea7a6c32dcea954f3be1fc053cb03cf96c20d2435f19c9"
+changelog = """FunctionalStorage 0.2.6 storage upgrades @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49705174639 SUCCESS route github/full override (route quoted circle, Circle401/403 recorded) released0.2.110 (RED49698270567 42p/4f exactly new tests): gate Next-slice verbatim drawer upgrades gap4 licence0 dispatch0 manifest0.2.5 8397f61c at pin no recut main0.2.4+PR2460-open-at-gate merged-by-publish 0.2.6 unused upstream javap getLevelMult copper8/gold16/diamond24/netherite32 ModifyFactor copper2048x8=16384. Landed Drawer.upgrade multiplier+apply_upgrade strictly-stronger replaces tier table runtime upgrade saved key rides break item right-click-front install consumes1 refuses weaker 4 upgrade items jar models/textures drawer tag 3 shaped recipes+netherite smithing deviation single carried upgrade no GUI removal/stacking yet. Evidence unit46 clippy/fmt0 PASS upgraded readout oak_1 68/16384 stone copper/gold/diamond crafted+consumed netherite smithed slot+inputs consumed prior legs (left-click take locked tombstone hoppers comparator break/restore) green EXIT0 SELFTEST EXIT1 naming16384 two recipe-encoding fixes caught in-game 26.3 #tag strings smithing strings screenshots read-opened agree PNGs deleted hashes notes. Package114097B 7df3d8a5 x2 identical deployed root 0.2.6 check/fits0 gates slice0 e2e6strict0 verify1of1 skills PASS cleanup target697M lock PNGs deleted report var/migration/slice-functionalstorage-next.md publishable yes Update fresh manual gh (#2460 MERGED checked)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "8397f61c838a5484883bfe943a95a5f150305461aebaa312c4a77011d13672a1"
+changelog = """FunctionalStorage 0.2.5 stale front-item fix @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49691652230 SUCCESS route github/full override (route quoted circle 29579/30000, Circle dispatch HTTP403 recorded; one 403 rate-limit sparse backoff) released0.2.110 (RED49689746837 39p/3f exactly new tests baseline38): gate licence0 dispatch0 manifest already7ec3f5b 0.2.4 no recut main0.2.4 e78e96d5 no open PR 0.2.5 unused repo AdLf0208/functional_storage. Landed tombstone client tag item={}+amount:0 emptied drawers submit item guard amount<=0 block_entity_sync left-click take empties drawer support.rs front-emptied screenshot phase bump0.2.5 upgrades deferred no pin block measured. Evidence unit42 fmt/clippy0 PASS left click68->67 sneaking10->0 emptied locked readout spruce_1:0/2048 stone locked all10 recipes EXIT0 SELFTEST FAIL drawer holds68 not empty EXIT1 screenshots read-opened deleted hashes recorded (item mesh black window both frames differential digits+window stated honestly). Package101811B 8397f61c x3 identical deployed root version0.2.5 check/fits0 gates slice0 e2e6strict0 skills PASS cleanup target697M lock PNGs6 deleted report var/migration/slice-functionalstorage-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "e78e96d50d514cafece8e2e59245052b6db88460f96b9c46806d9212a87ce77f"
+changelog = """FunctionalStorage 0.2.4 front count text @7ec3f5b MIT rank0 hosted run49648786668 SUCCESS route github/full GHcore90 Circle29631/30000 released0.2.110 (iterations: 49622249072 failure late break-pickup front legs passed no-visible-68 no claim; 49630084222 TEMP-DIAG text route PROVEN DI glyphs offset-40 left2.5blocks ladder fmt red; 49643985078 glowing tops visible occluded mesh; 49646724198 glowing partial tops occluded bodies — systematic: trait text p3 glowing p4 outline draw.rs546ff non-glowing LIT by light near-black front vanishes, client-tag amount excluded support274-278 tag arrives item proves; fix y0.82->0.95 offset0.51->0.58 scale1/32->1/48): gate gap quoted front item without count landed item-only submit pin text signature wire_guest_generated83 (Text,[f32;2],u32,bool,Option<u32>) submit/screenshot/info present merge #2365 MERGED main780aa3e0 0.2.4 unused local manifest pre-bumped prior session. Evidence 38tests fmt/clippy0 readout oak_1:68/2048 stone left68->67 hand1 sneaking10->0 10recipes PASS EXIT0 SELFTEST FAIL holds68 not empty EXIT1 read-open AGREE front-68 539716c9 readable white-outlined 68 above window matches parsed front-empty54597a3e no digits differential VISUAL CLAIM on agreement only. Package100733B e78e96d5 x2 identical deployed root version0.2.4 TEMP-DIAG 0hits check/fits0 gates slice0 e2e6strict0 skills PASS cleanup shots8dirs2.7M PNGs deleted manifests kept target878M tmp deleted report var/migration/slice-functionalstorage-frontcount.md publishable yes Update fresh manual gh (#2365 merged checked; main head0.2.3)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "780aa3e0ad699b29a3948c0bc45035d8460d816af5806322a26ff9d8ff2a2afe"
+changelog = """FunctionalStorage 0.2.3 recut @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update GH-primary run49598662873 SUCCESS route github/full GHcore93 Circle29631/30000: gate no Next-slice heading notes tail scoped=brief Task2 recut next workable gap quoted front-shows-item-without-count SDK BlockEntityDrawContext::text later slice deferred Next; licence0 dispatch0 precheck3 already-ported manifest0.2.2 horizon0a875da retired package99246B 244f5b8a merge main head0.2.2 ours 0.2.3 unused repo AdLf0208/functional_storage exists breaking grep NONE_USED. Recut repin-port.sh --bump patch --apply 0.2.3@7ec3f5b46c mixins unchanged Cargo aligned no source fixes. Evidence unit34 clippy/fmt0 e2e PASS left click68->67 stone hand1 sneaking10->0 emptied locked readout functionalstorage:spruce_1:0/2048 stone locked all10 drawer recipes craft SELFTEST FAIL drawer stored158 not0 EXIT1 no e2e-shots harness no frames text only. Package99377B 780aa3e0 x2 identical deployed root version-inside0.2.3 check0 fits7ec3f5b0 gates slice0 e2e8strict0 skills PASS cleanup target100K tmp deleted report var/migration/slice-functionalstorage-repop.md publishable yes Update fresh manual gh (no open PR checked; main records ascending 0.2.1/0.2.2 inserted newest-first top)."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"

@@ -1,0 +1,27 @@
+id = "mostructures"
+kind = "mod"
+name = "MoStructures"
+summary = """New structures for Minecraft (carried structures and loot tables), Horizon port"""
+description = """New structures for Minecraft, carried over as Horizon content: structures and their loot tables.
+
+**Implemented so far:** the full carried structure set with all 17 loot tables rolled and asserted in game (16 container-proven; pyramid_custom barrel-only with the missing-container gap recorded).
+
+**Not yet ported:** see the repository's notes for the recorded gaps.
+
+Ported to Horizon 0.2 from the upstream mod; pinned to game 26.3. The full corresponding source ships in this repository beside the artifact."""
+authors = ["AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/mostructures"
+icon = "icons/mostructures.png"
+categories = ["adventure"]
+tags = ["port", "worldgen", "structures"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-15"
+game = "26.3"
+file = "mostructures.hmod"
+sha256 = "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a"
+changelog = """First publication. Loot series complete: all 17 carried loot tables rolled and asserted in game at pin 7ec3f5b (hosted run 49543422685 green); mansion_map destination tag repointed to the 26.3 name (on_woodland_mansion_maps) as a recorded upstream-defect fix; pyramid_custom proven barrel-only with missing-container gap recorded."""

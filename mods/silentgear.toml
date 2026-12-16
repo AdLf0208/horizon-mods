@@ -30,6 +30,30 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-16"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "6f0cf6cc8c92487e71594a1220fab665313262ef2b3499b15b166ec7ca2d25bf"
+changelog = """SilentGear 0.2.30 self-repair stellar renewal fix @7ec3f5b GPL-3.0-or-later content/deep hosted GREEN49769258304 + SELFTEST-at-FA49778873450: root cause pin EntityRef::tick_count refuses players native_entity_state answers mobs/item entities/orbs/minecarts only own test asserts player.tick_count None so renewal %20 due gate never fired no activation ~820 due rolls 5 FA waits P<1e-7 under intended gate. Fixed reading game_time%20 level write-back matches ticked stack by item/components/damage. Same pin fact makes 0.2.28 wielder effect %10 cadence inert for players recorded for that family next touch code untouched. 0.2.29 build superseded before publication kept version sequence honest rather than silently changing bytes. FA green damage after157 polls 2 expected exactly2 worn3-1 stellar repair EX iron5 ancient6 exact. SELFTEST-at-FA gated FA_ONLY failure EXIT1 refined-iron pickaxe damage2 expected exactly3. Flake decision redispatch NO tolerance change: 42 mirrored FAIL logs ~20 legs dig-tick25 ranged8 EX5 EZ/shield2 other2 every class green counterexample; only harness changes non-tolerance FA polls 10-tick steps at most one due roll exact -1 assert unchanged + FA_ONLY switch. Package204409B 6f0cf6cc8c92 x2 identical check/fits0 verify1of1 148 unit tests clippy clean. Gates slice0 e2e68strict0 skills PASS. Cleanup target2.4G tmp3.4M removed. Note publish tree stale 0.2.0 publish-ready needed by publish.py route - manual registry flow used instead."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-15"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "7d64b01157074290e184e3f1bca759d914b10e22d360dc188c33787c076e4bf1"
+changelog = """SilentGear 0.2.28 wieldereffect @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted acceptance run49630066404 SUCCESS on exact product bytes b23b83b3 (gh-api head_sha verified) route github/full (resume: 49620644065 failure EX iron zombie not killed60swings player dead respawn heal-every-10th wall-seconds hosted ladder144 green; flake recurred49638399770 stone): gate notes-tail wielder_effect row gate.md licence dispatchable dispatch Update main head0.2.27 owners AdLf0208 manifest already0.2.28@7ec3f5b no recut no open PR. Landed prior session wieldereffect implementation (this resume product unchanged delivered bytes version-inside0.2.28). Evidence EX iron attempt1 XP delta5 expected5 stone attempt1 delta6 expected6 EY invar stone ticks1dig[7] fastest7 full PASS incl EZ wielder amp0->1 inverted SELFTEST EXIT0-form no e2e-shots text only. EX harness fix tools/e2e.sh only exact5/6 asserts unchanged heal-every-swing respawn/reheal death uncounted5-cap pin per swing ex_fight-1 retry reachable dispatched0cf26c2 route github/full: 49644431861 dagger pumpkin21!=20 + 49646204273 diamond-crossbow golem drop0 both unrelated flakes pre-EX fix diagnosed hosted-unproven rides test branch next slice (tools not packed; product bytes unaffected). Package201953B 7d64b011 version0.2.28 gates slice0 e2e68strict0 verify1of1 skills PASS cleanup export276M tmp deleted report var/migration/slice-silentgear-repop.md publishable yes Update fresh manual gh (main head0.2.27 checked at publish; another dispatch49648386467 queued others not awaited acceptance independent)."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-15"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "a8da9104a9a03c29ac26e2cd84bb35f311e42d99ebcbe4f03a1bfa5b54b80522"
+changelog = """SilentGear 0.2.27 material expansion @7ec3f5b forwarded ladder: derivation first 132 jar files 115 distinct material ids 105 missing carried set derivation order self-contained plain fold enum tier gated instance invar640/7/13/iron adamantL2 lead260/4/15/iron aquaticL2 nickel380/7/12/iron adamantL1 refined_iron512/7/15/iron stellarL1 barrier1337/5/5/wood adamantL5+holyL5 definition-filtered off tools runtime MATERIALS10to15 trait defs+instances rod MULTIPLY_TOTAL modifiers no glue deferred amethyst blaze_gold/crimson_steel/azure/quartz glowstone prismarine phantom_membrane copper parent-inheriting variants reasons. Family verdicts wielder_effect+self_repair surfaces present inventory_tick+add_effect deferred proof-design instances now exist item_magnet blocked(no carried instance blaze_gold) attribute blocked(no instance) extra_damage blocked(attack_entity damage write-back no damage field) no curios reprobe. Proof default PASS EXIT:0 assembly durability640/640 harvest7 enchant13 tieriron traits malleable3 adamant2 flexible2 unknown material unobtanium refused stone broken folded speed fastest dig exactly7 ticks ceil45/7 cobble drop obsidian burn intact unworn ES15 ET20 EU57 EW416vs458 EX5/6 exact SELFTEST FAIL EY fastest7 EXIT:1 harness fresh-world EY own launch fastest-of-4 warmed-world +5 deterministic finding. Placement correction selftest re-issued forwarded two fresh exact-tick failures licensed scoped-local finish recorded. Package198138B a8da9104 x2 identical 140tests clippy fmt check fits verify0 e2e61strict0 slice0 skills0 report var/migration/slice-silentgear-materialexpansion.md publishable yes."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-15"
 game = "26.3"

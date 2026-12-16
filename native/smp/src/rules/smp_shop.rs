@@ -318,13 +318,22 @@ impl Shop {
 }
 
 /// An item's button: its name and what the market asks and pays.
-pub fn item_label(id: &str, price: Price, money: &dyn Fn(i64) -> String) -> String {
+/// `sell_open` says the market buys it at all: an item worth under a coin
+/// on its own rounds to 0 yet still sells in a stack (see `Book::fill`).
+pub fn item_label(
+    id: &str,
+    price: Price,
+    sell_open: bool,
+    money: &dyn Fn(i64) -> String,
+) -> String {
     let mut parts = Vec::new();
     if price.buy > 0 {
         parts.push(format!("buy {}", money(price.buy)));
     }
     if price.sell > 0 {
         parts.push(format!("sell {}", money(price.sell)));
+    } else if sell_open {
+        parts.push("sell under a coin each".to_owned());
     }
     format!("{}: {}", title(id), parts.join(", "))
 }
@@ -475,12 +484,37 @@ mod tests {
     fn labels_read_well() {
         let money = |n: i64| format!("{n} coins");
         assert_eq!(
-            item_label("minecraft:iron_ingot", Price { buy: 30, sell: 8 }, &money),
+            item_label(
+                "minecraft:iron_ingot",
+                Price { buy: 30, sell: 8 },
+                true,
+                &money
+            ),
             "Iron Ingot: buy 30 coins, sell 8 coins"
         );
         assert_eq!(
-            item_label("minecraft:bone", Price { buy: 0, sell: 1 }, &money),
+            item_label("minecraft:bone", Price { buy: 0, sell: 1 }, true, &money),
             "Bone: sell 1 coins"
+        );
+        // Under a coin on its own, but the market buys it in stacks.
+        assert_eq!(
+            item_label(
+                "minecraft:melon_slice",
+                Price { buy: 1, sell: 0 },
+                true,
+                &money
+            ),
+            "Melon Slice: buy 1 coins, sell under a coin each"
+        );
+        // Sell-only with its live quote rounded to 0 on both sides.
+        assert_eq!(
+            item_label(
+                "minecraft:rotten_flesh",
+                Price { buy: 0, sell: 0 },
+                true,
+                &money
+            ),
+            "Rotten Flesh: sell under a coin each"
         );
     }
 }

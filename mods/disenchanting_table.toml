@@ -24,9 +24,65 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "enchanting", "machines", "utility"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "2aaa2676345323190cbfc0c10d2ea1a3121b2d32a530524d12d0c189f4ab5b06"
+changelog = """DisenchantingTable 0.2.8 hopper mayPlace @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update hosted run49777095819 SUCCESS route github (RED49767340531 cannot find adm EXIT101 baseline41 e2e legs green old code): gate notes-tail Next dedicated-server proof BLOCKED(hosted-client-view) template 0 dedicated mentions no --server no server mode took next workable hopper mayPlace re-check at pin hook:can_place_item server replace consulted by hoppers droppers /loot insert ITEMS capability now stamped EXPRESSIBLE old blocked(pending-hook) licence0 dispatch0 manifest at pin no recut 0.2.8 unused main newest0.2.7 no open PR. Shipped runtime::admits one rule shared menu slot + TablePart::can_place_item register-time ItemKeys hostless component patch. Evidence fmt0 unit42 clippy0 e2e PASS EXIT0 hopper stick/enchanted-book refused book->book slot sword->input slot inverted SELFTEST FAIL expected impossible hopper-input=none mode=automatic progress=24 EXIT1 two intermediates fixed fmt line + 0.2.4-class automatic double-fire T17 table left loaded harness clears screenshots read-opened hashes PNGs deleted no visual claim. Package68921B 2aaa2676 x2 byte-identical deployed root version0.2.8 check0 fits cannot resolve pin locally environment not verdict hosted native-build same pin proof. Cleanup target tmps PNGs deleted. Next jar GUI texture via DrawContext::sprite read-opened frame assertion SELFTEST inversion. Report var/migration/slice-disenchanting_table-topup.md."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "10bbfb4dd77d66312aab3abebc4ca7e0ab22455a3c2cf925f55ffbc36f4c1868"
+changelog = """DisEnchantingTable 0.2.7 automatic-menu subset @7ec3f5b hosted run49618058557 SUCCESS route github/full (RED49595305842 E0425 -> GREEN41passed): gate menu-type BLOCKED(no per-open menu-type selection surface ModContainer.menu static) upstream picks per open BlockEntity90 pin barrel always declared menu only generic chest open_menu; parsed ctl variant BLOCKED(ctl-screen-exposes-no-menu-type-or-drawn-text) JSON buttons/carried/container/slots only; screen-draw EXPRESSIBLE ScreenDrawEvent.data charginggadgets precedent LANDED frame disagreement below; player refusal EXPRESSIBLE upstream automatic/manual predicates identical Menu41-55 landed rules refuse ineligible both modes; hopper gating BLOCKED(static ModContainer declaration no per-call capability gate) pre-existing deviation named; progress EXPRESSIBLE BE Progress int upstream95/101 menu data+readout. Evidence refusal automatic book=none output=none mode=automatic progress0 xp110 plain sword changed nothing eligible book accepted mode=automatic progress22 ready=true progress0->22->28 manual-off mode=manual progress27 nothing fired sound/knobs/automatic green heard9->10,10->10,10->11 levels9->7 PASS EXIT0 SELFTEST FAIL expected manual under automatic-on observed mode=automatic progress29 EXIT1 screenshot d8e8d955 manifest read-opened menu/cost agree mode label MANUAL under automatic-on client-guest tick overwrites synced data visual DISAGREES no visual claim PNG deleted verdict+hash kept. Package67158B 10bbfb4d x2 identical check/fits0 gates slice0 e2e36strict0 verify1of1 skills PASS cleanup target799M clone732K tmps deleted remote No-route remains recorded report var/migration/slice-disenchanting_table-automenu.md publishable yes Update appended retained #2354 state checked OPEN title0.2.6 manual gh."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "fbaffc977ad3798fb74c2ce04d0e6148a307ad4c5152e210714538eb44c02bd0"
+changelog = """DisEnchantingTable 0.2.6 sound+portal particles @7ec3f5b hosted run49586717331 SUCCESS route github/full GHcore94 released direct (RED49581521542 E0425 only -> 40passed ladder0x3): gate SOUND EXPRESSIBLE upstream no sound event both takes level.levelEvent(1503,pos,0) DisEnchantingMenu89-91 BlockEntity126 pin1503->minecraft:block.end_portal_frame.fill landed LevelRef::level_event every applied finish manual sync+deferred incl automatic never refusal; PARTICLES EXPRESSIBLE expected blocked(animateTick) did not materialise upstream Block113-124 3PORTAL/pick pin client block_animate_tick+add_particle pure-math unit pins deviation render_block_particles knob not carried both parts. Evidence manual success heard9->10 +1 refused no-book10->10 +0 enchantment kept automatic10->11 +1 zero clicks knobs/automatic/manual green levels9->7 xp135->91 resets far table PASS EXIT0 SELFTEST FAIL expected no sound observed9->10 EXIT1 screenshot195256B 95e83e93 read-opened table+chat agree parsed portal particles not distinguishable dark texture NO visual claim verdict+hash shots-manifest PNG deleted protocol. Package65964B fbaffc97 x2 identical check/fits0 gates slice0 e2e32strict0 verify1of1 skills PASS cleanup target799M upstream732K tmp deleted remote No-route remaining recorded report var/migration/slice-disenchanting_table-soundparticles.md publishable yes Update appended retained #2354 state checked OPEN title0.2.5 manual gh."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "bdf8df5967d4558bada37effcb5d8f0697ac34299fb22ac4a6e4dd04aeaaa536"
+changelog = """DisEnchantingTable 0.2.5 remaining baked knobs @7ec3f5b hosted run49570181133 SUCCESS released0.2.110 native-build direct (RED49549364715 37passed1failed new knob test only -> ladder EXIT0x3 38passed): resets_repair_cost EXPRESSIBLE upstream DisEnchantingMenu96-97/AutomaticDisEnchantingProcess26-28 sets REPAIR_COST0 landed reader lone baked-constant strip_patch threaded live settings through finish; requires_experience EXPRESSIBLE DisEnchantingStrategy53-56 runtime::charge already honoured live settings parser-only; uses_points EXPRESSIBLE DisEnchantingMenu119-122 points-vs-levels deferred take carries Charge executes/refunds by console name in priced units (automatic+levels included) manual levels unchanged. Evidence levels charge level9->7 xp135->91 book sharpness3 uses_points=false cost2 live reload; points control cost2 xp133 level8 exactly2 points; free take cost0 xp0 level0 book produced requires_experience=false at 0xp; resets true repair_cost {} removal marker cleared false repair_cost7 kept both data get readbacks; automatic same run charge30 xp135->105 far table intact PASS E2E EXIT0; SELFTEST FAIL expected points charge2 xp135->133 observed level drop9->7 xp135->91 EXIT1 in-workflow inverted. No visual claim offscreen parsed only no screenshots. Package63538B bdf8df59 built x2 identical hosted proved check/fits0 gates slice0 e2e30strict0 verify1of1 skills PASS cleanup export274M native1006Mx2 target480K clones deleted remote unreachable recorded report var/migration/slice-disenchanting_table-knobs.md publishable yes Update fresh manual gh (#2328 merged checked, 0.2.4 not duplicated; 0.2.5 verified unused)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "e85d23bbe8c4a60bcc18386d01715c2461d7a6ed11a68da3c64915b564b62cc9"
+changelog = """DisenchantingTable 0.2.4 automatic mode @7ec3f5b Unlicense hosted run49543161995 green (ladder37tests, e2e automatic charge30 xp135->105, far-table output none ready=true, PASS E2E EXIT0, SELFTEST FAIL expected empty observed enchanted_book sharpness3 produced no click xp135->105 EXIT1, logs mirrored automaticmode/gh-49543161995): gate derivation + double-charge root cause (two eligible tables T4/T6 both legitimately firing same tick; harness fix + pending-dedupe + console-refund hardening kept, claim machinery removed recorded) config surface from slice serverconfig (Settings-honouring paths). Deviations: menu variant automatic mode, sound/particles, remaining baked knobs (resets_repair_cost/requires_experience/uses_points) not ported. Package62881B e85d23bb 24entries manifest0.2.4@7ec3f5b gates slice0 plain0 e2e26strict0 skills PASS verify1of1 tests37 runtime6173d2f1 verify report var/migration/slice-disenchanting_table-automaticmode.md publishable yes Update (0.2.3 #2222 merged fresh manual gh branch)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "8662dca1ffd9814bcdd06e82b58c283d0cc46f725708ca4eea13cc98e03cdc57"
+changelog = """DisenchantingTable 0.2.3 server config experience_cost @7ec3f5b: gate upstream22b228f DisEnchantingTableServer10-17 six-knob defaults cost25 file config/disenchanting_table-server.toml21-30 missing copied unparsed32-53 parse-all cost62 no default toIntExact throws read once startup DisEnchantingTable12 no live reload; pin register_configs+Config::new(Server) disenchanting_table-server.toml mod_configs12-19 game237-265 config_loading text hand-over20-33 config_reloading mtime poll1/s34-45 readout cost= live cell proven crashutilities; automatic DEFERRED upstream BE tick nearest player<=16 saved per-BE progress DisEnchantingTableBlockEntity117-141 + menu swap90 second family not contiguous. Exact native-7ec3f5b-818edbec88d4 left_out=[] default cost25 xp135 level9 ready=true click output sharpness3 cost25 xp110 charge25 control Unknown item/block; config leg harness found game/config/disenchanting_table-server.toml experience_cost=25 rewrote30 readout cost30 xp135 click output enchanted_book sharpness3 cost30 xp105 charge30 exact; SELFTEST FAIL expected25 under cost30 observed30 xp135->105 EXIT:1 empty/unenchanted/no-book/0xp+vanilla station green PASS EXIT:0. Ladder TDD red E0425 forwarded green32 (26 intact) clippy/fmt/check/fits forwarded launcher forwarded127 pinbuilt override verify local1/1 (forwarded EXIT:1 stale-remote pull-back repaired re-verified). Package58243B 8662dca1 24 entries gates check-slice0 e2e10/10 strict0 skills PASS deviations live reload vs startup-only parser default/clamp vs throw subset file other five knobs baked report var/migration/slice-disenchanting_table-serverconfig.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "8c19145c6a1e16b9ee7c19222520dae243ea8a584fecbbbc5af26ce9e09e4a41"
+changelog = """DisenchantingTable 0.2.2 recut 0b14f8a->7ec3f5b @7ec3f5b Unlicense native-mod: repin audit logged before edits crosses two retired pins census hooks749->854 traits215->244 handles1765->2031 types1647->1934 0 removals; frozen uses365: 230 top-level identical-hash +135 member identical-hash at7ec3f5b changed parents additive only (traits gain methods 0 removed/signature; Command +unused denied; RegistrationContext fields identical); enumerated breaking subset none used (entity_inside/living_breathe/server_list_ping/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp.Rotate/Datapack* 0 uses 0 src) indirect Block.scaffolding_collision/attachment_direction new fields neither used Block::new identical; registry GitLab main owners AdLf0208 kind native-mod versions[0.2.1] 0.2.2 unused Update; adaptations none src runtime carry-over manifest flips+e2e CTL pin flip only; before0.2.1 55345B 7ff3de30 after0.2.2 55397B 8c19145c 24 entries rebuilt identical x2 forwarded cmp clean; ladder unit26 forwarded (one retry after SDK materialisation per placement rule; killed local waiter re-issued forwarded) clippy0 fmt clean buildx2 check native-1/7ec3f5b fits made-for all forwarded bare PATH verify1/1 local; launcher forwarded exit127 logged pinbuilt override native-7ec3f5b-93da526f696b EXIT:0; in-game native-7ec3f5b-93da526f696b left_out=[] control Unknown item/block disenchanting_table air info Unknown or incomplete command; empty input/output none ready=false loaded input_ench sharpness:3 book ready=true cost25 xp135 level9 click input none book none output enchanted_book sharpness:3 xp135->110 exact taken via menu1 held; controls unenchanted refused no-book nothing lost 0xp nothing lost/charged vanilla station ours unchanged; PASS E2E EXIT:0 SELFTEST FAIL sword stripped check alive EXIT:1 no flakes/assertions weakened; gates check-slice0 e2e8/8 strict0 skills PASS Tier G skipped brief names no probe Tier R compiles forwarded report var/migration/slice-disenchanting_table-recut7ec3f5b.md."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "disenchanting_table.hmod"
 sha256 = "7ff3de30ee854f79d9ddbd501d3f68dacac0ac6219684b470c094340ed2e9323"
-changelog = "First release"
+changelog = """First release"""

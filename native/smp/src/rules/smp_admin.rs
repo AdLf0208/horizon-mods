@@ -318,7 +318,7 @@ mod tests {
             ("minecraft:the_nether", -3.0, -3.0),
         ] {
             let out = c
-                .command(&steve, &at(dim, x, 64.0, z), 0, &fnd, &nm, "claim")
+                .command(&steve, &at(dim, x, 64.0, z), 0, &fnd, &nm, 0, "claim")
                 .unwrap();
             assert!(!out.is_empty());
         }
@@ -328,6 +328,7 @@ mod tests {
             0,
             &fnd,
             &nm,
+            0,
             "trust alex",
         )
         .unwrap();

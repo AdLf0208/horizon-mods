@@ -41,6 +41,38 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "59e8b228d085859e79178392784857e9cc487912a663606111d3b6b9c4c249c5"
+changelog = """DimStorage 0.2.9 tank auto-eject @7ec3f5b AGPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49725156838 SUCCESS route github/full (RED49716793050 52p/1f todo baseline intact; 4 attempts kept E0308/must_use harness stand/click-ray freqcomp pickup flake retry loop) released0.2.110: gate Next-slice+slice2 gap verbatim licence0 dispatch0 manifest0.2.8 b88ff981 re-measured PR #2483 OPEN-at-gate merged-by-publish main0.2.6 0.2.9 unused upstream clone read/deleted per server tick <=100mB per neighbour handler touching face skip same-frequency autoEject persisted lock not consulted pin capability(&FLUIDS) transactional insert + TankStore::drain expressible. Landed tank_eject_amount=clamp(amount,0,100) on tick pushes per side insert commits drain exactly taken /dimstorage eject toggles persisted info [auto-eject on] old saves read off. Evidence unit53 fmt/clippy/native0 PASS told auto-eject on after60t source public5 0/16000 empty [auto-eject on] receiver public6 3000/16000 water comparator/xdim/freqcomp green EXIT0 SELFTEST=eject FAIL receiver not empty EXIT1 no shots text only. Package96670B 59e8b228 x2 cmp identical deployed root 0.2.9 check/fits0 gates slice0 e2e20strict0 verify1of1 skills PASS cleanup target96K scratch deleted report var/migration/slice-dimstorage-eject.md publishable yes Update fresh manual gh (#2483 MERGED checked)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "b88ff981945b87cef5fface8aab1f212a95650c12907dff41574171bdf2175bf"
+changelog = """DimStorage 0.2.8 item frequency component @7ec3f5b AGPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49714123601 SUCCESS route github/full (red49710940688 51p/1f todo stub baseline intact; one dispatch died secondary rate limit push-run awaited both kept) released0.2.110: gate Next-slice+Gaps5 verbatim licence0 dispatch0 manifest0.2.7 22398216 92680B PR #2483 OPEN main0.2.6 0.2.8 unused upstream fresh clone read/deleted FREQUENCY persistent codec BE collects break/applies placement loot copy_components pin component_types + Component get/set + block_drops/block_entity_data + on_block_placed_by pending queue all present. Landed dimstorage:frequency registered value=canonical text public,2 deviation upstream record codec break stamps drops (explosions plain no held BE same upstream limit) placement queues stack frequency tick-applied pending. TDD red todo -> green52. Evidence PASS dropped chest frequency inventory0 ground1 hotbar slot8 carries placed-back info public/2 1/54 3items emerald hasx3 plain differential public/1 x0 comparator/xdim/caps green EXIT0 SELFTEST=freqcomp FAIL expected public/1 got public/2 EXIT1 no shots text only. Package95060B b88ff981 x2 cmp identical deployed root 0.2.8 check/fits0 gates slice0 e2e18strict0 verify1of1 skills PASS cleanup target96K clone tmp deleted report var/migration/slice-dimstorage-freqcomp.md publishable yes appended retained #2483 state checked manual gh."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "223982162ec5488688cbfd27a1883de31fb3ea28c88fd56189a31783e105d6ff"
+changelog = """DimStorage 0.2.7 tank comparator output @7ec3f5b AGPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49705643234 SUCCESS route github/full override (route said circle, Circle dispatch HTTP401 recorded; reds49692659557 fmt +49696891505 E0015 const HashMap->LazyLock honest; true red49697748245 50p/1f not-yet-implemented EXIT101) released0.2.110: gate Next-slice+gap verbatim licence0 dispatch0 manifest0.2.6 8ca3c7ce=main head reachability re-gated pin has/analog_output keyed state AA tick-mirror+OutputSignal wake proven botanypots blocked harness-specific verdict expressible-pending-probe composter echo-control in-leg. Landed runtime tank_analog_output=clamp(amount/1000,0,15) tank tick publishes (dimension,pos) mirror neighbour wake TankBlock has_analog_output/analog_output part. Evidence unit51 fmt/clippy/native0 PASS comparator wires public/1 power3 public/2 power0 composter control power8 all prior incl xdim green EXIT0 SELFTEST=cmp FAIL reads power3 flipped-0 fails EXIT1 3 failed attempts kept stray bucket flooded wire cell fixed channel1 z=8 sibling fill no shots text only. Package92680B 22398216 x2 cmp identical deployed root 0.2.7 check/fits0 gates slice0 e2e16strict0 (dimstorage-e2e) verify1of1 skills PASS cleanup target92K clone tmp deleted report var/migration/slice-dimstorage-next.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "8ca3c7ceb72d12d93a1cb005983e5686dac814bdd987997282f6d365797e92a6"
+changelog = """DimStorage 0.2.6 chest store-cap twin @7ec3f5b AGPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49617732697 SUCCESS route github/full (red49600801365 ladder override backend route said circle baseline47 exactly3new FAILED deposit left0right5 refused stored): gate slice4 tail item4 quoted chest side Store::set refusal ignored sync/commit next candidate licence0 dispatch0 manifest0.2.5@0a875da retired 88786B 74a967bc=main head 0.2.6 unused recut repin-port.sh --bump patch --apply 7ec3f5b46c repo AdLf0208/dimstorage. Landed chest twin slice4 Store::admits deposit refuses whole sync merge keeps local Synced.refused not wiping commit ChestWrite{changed,refused} snapshot-drop retry glue distinct /dimstorage put refusal no part blocked. Evidence fmt/clippy0 50passed e2e PASS EXIT0 SELFTEST FAIL expected empty container4,100,0 got diamond8 EXIT1 chest-cap seeded inventories.dat4096 refused put already-holds-channels differential Stored1xdiamond channel1 reads8 menu deposit survived ticks own chest sibling nothing store still4096 no public,9000 no screenshot calls no e2e-shots text only 403 mid-watch backed off. Package90723B 8ca3c7ce x2 cmp identical deployed version-inside0.2.6 check/fits0 gates slice0 e2e10strict0 verify1of1 skills PASS cleanup target92K tmp92K fixed148K deleted report var/migration/slice-dimstorage-repop.md publishable yes (AGPL source travels) Update fresh manual gh (main head0.2.5 checked)."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-11-23"
 game = "26.3"
