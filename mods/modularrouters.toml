@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-16"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "209bcd097ad4eea6a8f0df5fd8f930ed16f41b00dd3013bd7e1f041cc72f9d34"
+changelog = """ModularRouters 0.2.28 Creative Module @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.27 no recut: ModuleKind::Creative; FilterEntry item/count with Filter::stacks/entries (id-only Filter::new stays one-of-each old saves unchanged); split_count; CreativePick + pick_creative cursor walk stops at first entry the buffer takes anything of skips refused cursor unchanged when nothing inserts; support filter entries read/write both NBT forms count-1 plain string, CreativeNext cursor, filter x<count> tail, readout minecraft:stone x3, creative_operation tick; creative module item model jar texture definition lang creative tab modules tag no recipe (jar ships none correcting next-slice text); 6 new unit tests 154 total. Circle route failed harness phase H after relaunch FAIL expected info module 1; GH override run 49838391364 SUCCESS e2e PASS EXIT:0 inverted SELFTEST FAIL target chest holds stone check alive EXIT:1; root cause phase H lost saved world fixed e2e save-all retry + wait process exit + player back in End + post-launch diagnostic. Evidence AI after ten ops creative+sender chest stone 7 dirt 6 empty-filter 0 module-less 0 capped buffer 64 readout filter whitelist minecraft:stone x3,minecraft:dirt x5. Package 258,900 B sha 209bcd09 210 entries x2 check/fits0 verify-sdk 1/1; gates slice0 e2e 122/122 strict skills PASS. Author repo main .circleci/config.yml + CONTENT.md commit 20cc9de. Next Filter Round Robin Augment."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-16"
 game = "26.3"
