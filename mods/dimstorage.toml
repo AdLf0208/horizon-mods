@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "59e8b228d085859e79178392784857e9cc487912a663606111d3b6b9c4c249c5"
+changelog = """DimStorage 0.2.9 tank auto-eject @7ec3f5b AGPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49725156838 SUCCESS route github/full (RED49716793050 52p/1f todo baseline intact; 4 attempts kept E0308/must_use harness stand/click-ray freqcomp pickup flake retry loop) released0.2.110: gate Next-slice+slice2 gap verbatim licence0 dispatch0 manifest0.2.8 b88ff981 re-measured PR #2483 OPEN-at-gate merged-by-publish main0.2.6 0.2.9 unused upstream clone read/deleted per server tick <=100mB per neighbour handler touching face skip same-frequency autoEject persisted lock not consulted pin capability(&FLUIDS) transactional insert + TankStore::drain expressible. Landed tank_eject_amount=clamp(amount,0,100) on tick pushes per side insert commits drain exactly taken /dimstorage eject toggles persisted info [auto-eject on] old saves read off. Evidence unit53 fmt/clippy/native0 PASS told auto-eject on after60t source public5 0/16000 empty [auto-eject on] receiver public6 3000/16000 water comparator/xdim/freqcomp green EXIT0 SELFTEST=eject FAIL receiver not empty EXIT1 no shots text only. Package96670B 59e8b228 x2 cmp identical deployed root 0.2.9 check/fits0 gates slice0 e2e20strict0 verify1of1 skills PASS cleanup target96K scratch deleted report var/migration/slice-dimstorage-eject.md publishable yes Update fresh manual gh (#2483 MERGED checked)."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-16"
 game = "26.3"
