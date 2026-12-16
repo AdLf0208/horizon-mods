@@ -84,13 +84,21 @@ pub fn drop_lost_powers(host: &mut dyn ServerHost, uuid: u128) {
     };
     if in_mode && perm::denied(host, uuid, perm::MODE) {
         let actor = Actor::player(host, uuid);
-        println!("[staff-tools] {} lost {}: staff mode ends", actor.name, perm::MODE);
+        println!(
+            "[staff-tools] {} lost {}: staff mode ends",
+            actor.name,
+            perm::MODE
+        );
         crate::modes::leave(host, &actor, uuid, true);
     }
     let vanished = vanished && state::with(|s| s.vanished(uuid)) == Some(true);
     if vanished && perm::denied(host, uuid, perm::VANISH) {
         let actor = Actor::player(host, uuid);
-        println!("[staff-tools] {} lost {}: shown again", actor.name, perm::VANISH);
+        println!(
+            "[staff-tools] {} lost {}: shown again",
+            actor.name,
+            perm::VANISH
+        );
         set_vanish(host, &actor, uuid, &actor.name, false);
     }
 }
@@ -469,16 +477,29 @@ pub fn purge(host: &mut dyn ServerHost, actor: &Actor, target: u128, name: &str)
     if actor.uuid != Some(target) && !actor.may_act_on(host, target) {
         return actor.answer(host, "rank", &[("player", name)]);
     }
-    let removed = state::with(|s| -> Result<usize, String> {
-        let own_actions = actor.uuid != Some(target);
-        let mut removed = s.log.purge(target, own_actions)? + s.reports.purge(target)?;
-        if let Ok(last) = &mut s.last {
-            removed += last.purge(target)?;
-        }
-        Ok(removed)
-    });
-    match removed {
-        Some(Ok(count)) => {
+    let outcome = state::with(
+        |s| -> Result<(usize, Vec<crate::invrestore::PendingRestore>), String> {
+            let own_actions = actor.uuid != Some(target);
+            let mut removed = s.log.purge(target, own_actions)? + s.reports.purge(target)?;
+            if let Ok(last) = &mut s.last {
+                removed += last.purge(target)?;
+            }
+            removed += s.deaths.purge(target)?;
+            let mut cancelled = Vec::new();
+            let mut i = 0;
+            while i < s.invrestore_pending.len() {
+                if s.invrestore_pending[i].target == target {
+                    cancelled.push(s.invrestore_pending.remove(i));
+                } else {
+                    i += 1;
+                }
+            }
+            Ok((removed, cancelled))
+        },
+    );
+    match outcome {
+        Some(Ok((count, cancelled))) => {
+            crate::invrestore::notify_purged(host, cancelled);
             let args = [("count", &*count.to_string()), ("player", name)];
             actor.answer(host, "purge-own", &args);
         }

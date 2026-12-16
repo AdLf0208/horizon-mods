@@ -98,19 +98,19 @@ pub fn give(host: &mut dyn ServerHost, uuid: u128, mut stack: ItemStack) {
 /// ledger's mod API) it keeps the stack's identity, so the ledger sees the same items go and come
 /// back instead of items lost and new ones made. Files saved either way read with both.
 #[cfg(feature = "ledger")]
-fn saved_nbt(stack: &ItemStack, host: &dyn ServerHost) -> Option<Compound> {
+pub(crate) fn saved_nbt(stack: &ItemStack, host: &dyn ServerHost) -> Option<Compound> {
     stack.to_saved_nbt(host)
 }
 #[cfg(not(feature = "ledger"))]
-fn saved_nbt(stack: &ItemStack, host: &dyn ServerHost) -> Option<Compound> {
+pub(crate) fn saved_nbt(stack: &ItemStack, host: &dyn ServerHost) -> Option<Compound> {
     stack.to_nbt(host)
 }
 #[cfg(feature = "ledger")]
-fn from_saved_nbt(host: &dyn ServerHost, tag: &Compound) -> Option<ItemStack> {
+pub(crate) fn from_saved_nbt(host: &dyn ServerHost, tag: &Compound) -> Option<ItemStack> {
     ItemStack::from_saved_nbt(host, tag)
 }
 #[cfg(not(feature = "ledger"))]
-fn from_saved_nbt(host: &dyn ServerHost, tag: &Compound) -> Option<ItemStack> {
+pub(crate) fn from_saved_nbt(host: &dyn ServerHost, tag: &Compound) -> Option<ItemStack> {
     ItemStack::from_nbt(host, tag)
 }
 

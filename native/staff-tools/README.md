@@ -10,6 +10,7 @@ with operator levels, and with a permission handler such as `permissions` when o
 | `/vanish`, `/vanish list` | `staff-tools.vanish` | op 3 | out of the Tab list and the world for everyone without `staff-tools.vanish.see` (op 3); lasts over a rejoin and a restart |
 | `/invsee <player>` | `staff-tools.invsee` | op 3 | their inventory in a chest menu, online or off; click to take or put a stack |
 | `/endersee <player>` | `staff-tools.endersee` | op 3 | the same for their ender chest |
+| `/invrestore <player> list`, `/invrestore <player> [index] [force]` | `staff-tools.invrestore` | op 3 | list or restore a player's pre-death inventory, armor, offhand, and XP (last 10 deaths saved automatically) |
 | `/report <player> <reason>` | `staff-tools.report` | everyone | tells the staff |
 | `/reports [page]`, `/reports menu` | `staff-tools.reports` | op 3 | the reports, newest first; holders are told of new ones |
 | `/staff lastpos <player>` | `staff-tools.lastpos` | op 3 | where they left; click to go there |
@@ -70,7 +71,7 @@ and says so.
 ## Files
 
 In `horizon-mod-data/staff_tools/`: `staff.log` and `reports.log` (a JSON object a line), `vanish.json`,
-`frozen.json`, `last_positions.json`, `toggles.json` (social spy and staff chat) and `staffmode/`.
+`frozen.json`, `last_positions.json`, `toggles.json` (social spy and staff chat), `staffmode/`, and `deaths/`.
 
 **A damaged `frozen.json` or `vanish.json`** is never replaced by an empty file and nobody is freed or revealed by
 it: the mod moves it to `frozen.json.broken` (`.broken.2`, ... if that exists; a damaged copy is never overwritten),

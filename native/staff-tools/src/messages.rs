@@ -60,6 +60,84 @@ const DEFAULTS: &[(&str, &str)] = &[
         "&c{player}: {error} (nothing moves now)",
     ),
     ("invsee-summary", "&7[Staff] {line}"),
+    // Invrestore.
+    (
+        "invrestore-none",
+        "&7No death snapshots saved for {player}.",
+    ),
+    (
+        "invrestore-list-header",
+        "&6Death snapshots for {player}, newest first ({count} saved):",
+    ),
+    (
+        "invrestore-list-row",
+        "&e#{index} &7{time} UTC ({ago} ago) &f{items} items, lvl {xp}{cause}{status} &bat {where} &7(click)",
+    ),
+    (
+        "invrestore-not-found",
+        "&cNo death snapshot #{index} saved for {player}.",
+    ),
+    (
+        "invrestore-offline",
+        "&c{player} must be online to restore their inventory and XP.",
+    ),
+    (
+        "invrestore-dead",
+        "&c{player} is currently dead: wait until they respawn to restore their inventory.",
+    ),
+    (
+        "invrestore-staff-mode",
+        "&c{player} is in staff mode: their real inventory is saved away.",
+    ),
+    (
+        "invrestore-not-empty",
+        "&c{player}'s inventory isn't empty ({count} stack(s)). Have them empty it or run /invrestore {player} {index} force to replace it.",
+    ),
+    (
+        "invrestore-already-restored",
+        "&cDeath #{index} for {player} was already restored by {staff}. Run /invrestore {player} {index} force to restore it again.",
+    ),
+    (
+        "invrestore-queued",
+        "&7Queued restore of {player}'s death #{index} on their region...",
+    ),
+    (
+        "invrestore-replaced",
+        "&eYour queued restore for {player} was replaced by {staff}.",
+    ),
+    (
+        "invrestore-purged",
+        "&cRestore for {player} was cancelled because their death history was purged.",
+    ),
+    (
+        "invrestore-timeout",
+        "&cRestore for {player} timed out: they may have disconnected.",
+    ),
+    (
+        "invrestore-done",
+        "&aRestored {player}'s death #{index} ({items} stack(s), lvl {xp}) &7from &b{where} &7(click).",
+    ),
+    (
+        "invrestore-skipped",
+        "&eNote: {count} slot(s) could not be restored and were left unchanged.",
+    ),
+    (
+        "invrestore-player",
+        "&aYour inventory and XP were restored by {staff}.",
+    ),
+    (
+        "invrestore-player-partial",
+        "&eYour inventory and XP were partially restored by {staff} ({count} slot(s) could not be restored).",
+    ),
+    (
+        "invrestore-staff",
+        "&7[Staff] {staff} restored {player}'s death #{index} ({items} stack(s), lvl {xp}).",
+    ),
+    (
+        "invrestore-xp-failed",
+        "&cRestored {player}'s inventory, but XP could not be restored and rollback failed ({error}).",
+    ),
+    ("invrestore-failed", "&cRestore failed: {error}."),
     // Reports.
     ("report-off", "&c/report is turned off on this server."),
     ("report-reason", "&cSay why: /report <player> <reason>"),

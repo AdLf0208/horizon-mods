@@ -13,7 +13,9 @@
 mod actions;
 mod command;
 mod config;
+mod deaths;
 mod freeze;
+mod invrestore;
 mod invsee;
 mod invsee_glue;
 mod lastpos;
@@ -170,6 +172,7 @@ impl Hooks for Mod {
         if !second {
             return;
         }
+        invrestore::expire_pending(host);
         for uuid in restores {
             modes::restore(host, uuid);
         }
@@ -287,6 +290,16 @@ impl Hooks for Mod {
             s.report_menus.remove(&uuid);
             s.anchors.remove(&uuid);
         });
+    }
+
+    fn level_tick_post(&self, host: HostSide, _event: &mut mod_api::LevelTickPostEvent) {
+        if let HostSide::Server(host) = host {
+            invrestore::tick_region(host);
+        }
+    }
+
+    fn player_died(&self, host: &mut dyn ServerHost, event: &mut mod_api::PlayerDiedEvent<'_>) {
+        invrestore::capture_death(host, event.player, event.cause);
     }
 
     fn player_respawned(
@@ -809,11 +822,8 @@ mod tests {
     use crate::freeze::Frozen;
     use mod_api::testing::FakeHost;
 
-    /// The mod's state is one global: tests that set it run one at a time.
-    static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
-
     fn serial() -> std::sync::MutexGuard<'static, ()> {
-        SERIAL.lock().unwrap_or_else(|e| e.into_inner())
+        state::test_serial()
     }
 
     fn start(dir: &std::path::Path) {

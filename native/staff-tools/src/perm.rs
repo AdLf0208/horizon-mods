@@ -8,6 +8,7 @@ use mod_api::{
 pub const VANISH: &str = "staff-tools.vanish";
 pub const VANISH_SEE: &str = "staff-tools.vanish.see";
 pub const INVSEE: &str = "staff-tools.invsee";
+pub const INVRESTORE: &str = "staff-tools.invrestore";
 pub const ENDERSEE: &str = "staff-tools.endersee";
 pub const REPORT: &str = "staff-tools.report";
 pub const REPORTS: &str = "staff-tools.reports";
@@ -20,10 +21,11 @@ pub const LOG: &str = "staff-tools.log";
 pub const PURGE: &str = "staff-tools.purge";
 
 /// Every node with the operator level that holds it without a permission handler.
-pub const NODES: [(&str, u8); 13] = [
+pub const NODES: [(&str, u8); 14] = [
     (VANISH, 3),
     (VANISH_SEE, 3),
     (INVSEE, 3),
+    (INVRESTORE, 3),
     (ENDERSEE, 3),
     (REPORT, 0),
     (REPORTS, 3),

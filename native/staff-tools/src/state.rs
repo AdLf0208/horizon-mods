@@ -12,7 +12,9 @@ use mod_api::{CommandSource, ServerHost, Text};
 use serde::{Deserialize, Serialize};
 
 use crate::config::Config;
+use crate::deaths::Deaths;
 use crate::freeze::Freeze;
+use crate::invrestore::PendingRestore;
 use crate::invsee::{Invsee, Kind};
 use crate::invsee_glue::Held;
 use crate::lastpos::LastPositions;
@@ -51,6 +53,7 @@ pub struct State {
     pub freeze: Result<Freeze, String>,
     pub reports: Reports,
     pub modes: Modes,
+    pub deaths: Deaths,
     pub log: StaffLog,
     pub toggles: Toggles,
     /// The online players by entity id.
@@ -68,6 +71,8 @@ pub struct State {
     pub invsee: Invsee<Held>,
     /// Asked in a command, opened at the next tick: (viewer, target, name, which).
     pub invsee_pending: Vec<(u128, u128, String, Kind)>,
+    /// Cross-region `/invrestore` requests waiting for the target's owning region tick.
+    pub invrestore_pending: Vec<PendingRestore>,
     /// The report menus open: viewer → (window, page).
     pub report_menus: HashMap<u128, (i32, usize)>,
     pub report_menus_pending: Vec<(u128, usize)>,
@@ -110,6 +115,7 @@ impl State {
             freeze: off("/freeze", Freeze::open(dir)),
             reports: Reports::open(dir),
             modes: Modes::new(dir),
+            deaths: Deaths::new(dir),
             log: StaffLog::new(dir),
             toggles,
             entities: HashMap::new(),
@@ -120,6 +126,7 @@ impl State {
             outbox: Vec::new(),
             invsee: Invsee::default(),
             invsee_pending: Vec::new(),
+            invrestore_pending: Vec::new(),
             report_menus: HashMap::new(),
             report_menus_pending: Vec::new(),
             anchors: HashMap::new(),
@@ -170,6 +177,13 @@ pub fn with<R>(f: impl FnOnce(&mut State) -> R) -> Option<R> {
 
 pub fn set(state: Option<State>) {
     *STATE.lock().unwrap_or_else(|e| e.into_inner()) = state;
+}
+
+/// Serializes tests that install global mod state.
+#[cfg(test)]
+pub fn test_serial() -> std::sync::MutexGuard<'static, ()> {
+    static SERIAL: Mutex<()> = Mutex::new(());
+    SERIAL.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 pub fn message(key: &str, args: &[(&str, &str)]) -> Text {

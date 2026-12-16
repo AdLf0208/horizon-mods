@@ -7,13 +7,24 @@ use mod_api::{
 
 use crate::invsee::Kind;
 use crate::state::{self, Actor};
-use crate::{actions, invsee_glue, menu, modes, perm};
+use crate::{actions, invrestore, invsee_glue, menu, modes, perm};
 
 const USAGES: &[(&str, &str)] = &[
     ("vanish", perm::VANISH),
     ("vanish list", perm::VANISH),
     ("invsee <player:player_name>", perm::INVSEE),
     ("endersee <player:player_name>", perm::ENDERSEE),
+    ("invrestore <player:player_name> list", perm::INVRESTORE),
+    ("invrestore <player:player_name>", perm::INVRESTORE),
+    ("invrestore <player:player_name> force", perm::INVRESTORE),
+    (
+        "invrestore <player:player_name> <index:integer>",
+        perm::INVRESTORE,
+    ),
+    (
+        "invrestore <player:player_name> <index:integer> force",
+        perm::INVRESTORE,
+    ),
     ("report <player:player_name> <reason:text>", perm::REPORT),
     ("reports", perm::REPORTS),
     ("reports menu", perm::REPORTS),
@@ -49,6 +60,13 @@ fn page(invocation: &CommandInvocation) -> usize {
     match invocation.argument("page") {
         Some(CommandArgumentValue::Integer(page)) => usize::try_from(*page).unwrap_or(1).max(1),
         _ => 1,
+    }
+}
+
+fn snapshot_index(invocation: &CommandInvocation) -> Option<u64> {
+    match invocation.argument("index") {
+        Some(CommandArgumentValue::Integer(index)) => Some(u64::try_from(*index).unwrap_or(0)),
+        _ => None,
     }
 }
 
@@ -96,6 +114,21 @@ pub fn run(
             };
             if let Some((uuid, name)) = target(host, actor, invocation) {
                 invsee_glue::ask(host, actor, uuid, &name, kind);
+            }
+        }
+        ["invrestore", "list"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                invrestore::list(host, actor, uuid, &name);
+            }
+        }
+        ["invrestore"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                invrestore::restore(host, actor, uuid, &name, snapshot_index(invocation), false);
+            }
+        }
+        ["invrestore", "force"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                invrestore::restore(host, actor, uuid, &name, snapshot_index(invocation), true);
             }
         }
         ["report"] => {
