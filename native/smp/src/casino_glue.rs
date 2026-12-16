@@ -42,7 +42,7 @@ fn color(c: Color) -> &'static str {
 }
 
 fn stack(game: &Game<'_>, icon: Icon) -> ItemStack {
-    game.named_stack(
+    game.button_count(
         icon.item,
         u32::from(icon.count.clamp(1, 99)),
         &icon.name,
@@ -202,9 +202,7 @@ fn apply(
                 game.native_tell(uuid, Text::literal(s).with_color(text::GOLD));
             }
             Fx::Out(Out::All(s)) => game.native_broadcast(Text::literal(s).with_color(text::GOLD)),
-            Fx::Out(Out::Reply(s) | Out::Styled(s, _) | Out::Error(s) | Out::Click(s, _)) => {
-                log::info!("[smp] casino: {s}")
-            }
+            Fx::Out(o) => log::info!("[smp] casino: {}", o.plain()),
             Fx::Sound {
                 to,
                 sound,

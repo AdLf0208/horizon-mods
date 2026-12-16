@@ -8,13 +8,15 @@ use super::smp_claims::Claims;
 use super::smp_economy::Player;
 use super::smp_perm::May;
 use super::smp_places::{Place, Places};
+use super::smp_style;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const COMMANDS: [&str; 1] = ["smpadmin"];
 
 /// The usages, for the command tree, each behind its node.
-pub const USAGES: [(&str, May); 3] = [
+pub const USAGES: [(&str, May); 4] = [
     ("smpadmin", May::AdminClaims),
+    ("smpadmin help", May::AdminClaims),
     ("smpadmin claims <player:player_name>", May::AdminClaims),
     ("smpadmin homes <player:player_name>", May::AdminHomes),
 ];
@@ -50,6 +52,8 @@ impl Go {
 pub struct Line {
     pub text: String,
     pub error: bool,
+    pub color: Option<&'static str>,
+    pub rich: Option<Vec<smp_style::Span>>,
     /// Where clicking the line goes.
     pub go: Option<Go>,
 }
@@ -59,7 +63,29 @@ impl Line {
         Self {
             text: text.into(),
             error: false,
+            color: None,
+            rich: None,
             go: None,
+        }
+    }
+    fn header(text: impl Into<String>) -> Self {
+        let s = text.into();
+        Self {
+            rich: Some(vec![smp_style::Span::bold(s.clone(), smp_style::GOLD)]),
+            color: Some(smp_style::GOLD),
+            ..Self::say(s)
+        }
+    }
+    fn help_cmd(cmd: &str, prefill: &str, desc: &str) -> Self {
+        let text = format!("  {cmd} — {desc}");
+        Self {
+            rich: Some(vec![
+                smp_style::Span::new("  ", smp_style::DARK_GRAY),
+                smp_style::Span::new(cmd, smp_style::WHITE).suggest(prefill, "Click to pre-fill"),
+                smp_style::Span::new(" — ", smp_style::DARK_GRAY),
+                smp_style::Span::new(desc, smp_style::GRAY),
+            ]),
+            ..Self::say(text)
         }
     }
     fn error(text: impl Into<String>) -> Self {
@@ -134,18 +160,35 @@ pub fn command(me: &Player, look: &Lookup, line: &str) -> Option<Vec<Line>> {
     if !me.may.has(May::AdminClaims) && !me.may.has(May::AdminHomes) {
         return Some(refused());
     }
-    let usage = || {
-        vec![Line::error(
-            "Usage: /smpadmin claims <player>, /smpadmin homes <player>",
-        )]
+    let help = || {
+        let mut lines = vec![Line::header("SMP Admin")];
+        if me.may.has(May::AdminClaims) {
+            lines.push(Line::help_cmd(
+                "/smpadmin claims <player>",
+                "/smpadmin claims ",
+                "Inspect a player's claims and trusted list.",
+            ));
+        }
+        if me.may.has(May::AdminHomes) {
+            lines.push(Line::help_cmd(
+                "/smpadmin homes <player>",
+                "/smpadmin homes ",
+                "Inspect a player's homes.",
+            ));
+        }
+        lines.push(Line::say("  Click any returned area or home to teleport."));
+        lines
     };
+    if matches!(words[1..], [] | ["help"]) {
+        return Some(help());
+    }
     let [what, name] = words[1..] else {
-        return Some(usage());
+        return Some(help());
     };
     let node = match what {
         "claims" => May::AdminClaims,
         "homes" => May::AdminHomes,
-        _ => return Some(usage()),
+        _ => return Some(help()),
     };
     if !me.may.has(node) {
         return Some(refused());
@@ -177,7 +220,7 @@ fn claims(look: &Lookup, uuid: u128, name: &str) -> Vec<Line> {
         .iter()
         .flat_map(|(d, cs)| areas(cs).into_iter().map(move |a| (*d, a)))
         .collect();
-    let mut out = vec![Line::say(format!(
+    let mut out = vec![Line::header(format!(
         "{name}'s claims: {} in {} (may hold {}).",
         count(chunks.len(), "chunk"),
         count(all.len(), "area"),
@@ -225,7 +268,7 @@ fn homes(look: &Lookup, uuid: u128, name: &str) -> Vec<Line> {
         Err(e) => return vec![Line::error(format!("Homes are off: {e}"))],
     };
     let homes = p.homes_of(uuid);
-    let mut out = vec![Line::say(format!(
+    let mut out = vec![Line::header(format!(
         "{name}'s homes ({} of {}){}",
         homes.len(),
         p.home_limit(uuid),
@@ -465,7 +508,9 @@ mod tests {
         ] {
             let out = run(&look, 3, line);
             assert!(
-                out[0].error && out[0].text.starts_with("Usage: "),
+                !out[0].error
+                    && out[0].text == "SMP Admin"
+                    && out.iter().any(|l| l.text.contains("/smpadmin claims")),
                 "{line}: {out:?}"
             );
         }

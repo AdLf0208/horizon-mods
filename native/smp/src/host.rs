@@ -661,6 +661,28 @@ fn component(text: &str, color: &str) -> Tag {
     Tag::Compound(c)
 }
 
+const UI_HIDDEN_TOOLTIP_COMPONENTS: [&str; 5] = [
+    "minecraft:attribute_modifiers",
+    "minecraft:potion_contents",
+    "minecraft:dyed_color",
+    "minecraft:jukebox_playable",
+    "minecraft:written_book_content",
+];
+
+fn ui_tooltip_display() -> Tag {
+    let mut c = Compound::new();
+    c.insert(
+        "hidden_components".into(),
+        Tag::List(
+            UI_HIDDEN_TOOLTIP_COMPONENTS
+                .into_iter()
+                .map(|id| Tag::String(id.into()))
+                .collect(),
+        ),
+    );
+    Tag::Compound(c)
+}
+
 impl Game<'_> {
     /// `count` of `item` named `name` (not in italics, as a name the game gives); a plain stone for an unknown item.
     pub fn named_stack(&self, item: &str, count: u32, name: &str, color: &str) -> ItemStack {
@@ -674,8 +696,17 @@ impl Game<'_> {
         stack
     }
 
+    /// A UI icon button: hides vanilla item stat clutter (`attribute_modifiers`, etc.).
+    pub fn button_count(&self, item: &str, count: u32, name: &str, color: &str) -> ItemStack {
+        let mut stack = self.named_stack(item, count, name, color);
+        let mut patch = Compound::new();
+        patch.insert("minecraft:tooltip_display".into(), ui_tooltip_display());
+        let _ = stack.apply_components(&patch);
+        stack
+    }
+
     pub fn button(&self, item: &str, name: &str, color: &str) -> ItemStack {
-        self.named_stack(item, 1, name, color)
+        self.button_count(item, 1, name, color)
     }
 
     /// Lines under an item's name in a menu.
@@ -761,3 +792,46 @@ impl Game<'_> {
 
 /// The ticket owner of `/rtp`'s chunks.
 const RTP_OWNER: u128 = 0x736d_705f_7274_7000_0000_0000_0000_0001;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mod_api::Identifier;
+    use mod_api::testing::FakeHost;
+
+    #[test]
+    fn ui_button_hides_vanilla_stat_tooltips_while_named_stack_keeps_real_item_tooltips() {
+        let mut host = FakeHost::new();
+        host.registries
+            .resolve_items([
+                Identifier::parse("minecraft:stone").unwrap(),
+                Identifier::parse("minecraft:player_head").unwrap(),
+                Identifier::parse("minecraft:diamond_sword").unwrap(),
+            ])
+            .unwrap();
+        let game = Game::new(&mut host);
+
+        let btn = game.button("minecraft:player_head", "My Orders", "aqua");
+        let nbt = btn.components().expect("button has components").as_nbt();
+        let Some(Tag::Compound(display)) = nbt.get(&"minecraft:tooltip_display".into()) else {
+            panic!("missing minecraft:tooltip_display on UI button: {nbt:?}");
+        };
+        let Some(Tag::List(hidden)) = display.get(&"hidden_components".into()) else {
+            panic!("missing hidden_components on UI button: {display:?}");
+        };
+        assert!(
+            hidden.contains(&Tag::String("minecraft:attribute_modifiers".into())),
+            "{hidden:?}"
+        );
+
+        let real = game.named_stack("minecraft:diamond_sword", 1, "Excalibur", "gold");
+        let real_nbt = real
+            .components()
+            .expect("named_stack has components")
+            .as_nbt();
+        assert!(
+            real_nbt.get(&"minecraft:tooltip_display".into()).is_none(),
+            "real item stacks must not hide tooltips: {real_nbt:?}"
+        );
+    }
+}

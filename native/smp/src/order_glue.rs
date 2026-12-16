@@ -9,6 +9,7 @@ use crate::{
     smp_orderbook::{NewOrder, Quote, Sale},
     smp_perm::Grants,
     smp_store::uuid_string,
+    smp_style,
 };
 use mod_api::{ItemStack, Text};
 use std::collections::HashMap;
@@ -414,11 +415,33 @@ pub(super) fn open(
     slots[slot] = Some(g.button("minecraft:compass", &label, "aqua"));
     actions.insert(slot, action);
     let waiting = e.orders.waiting(who);
-    slots[51] = Some(g.button(
+    let mail_label = if waiting > 0 {
+        format!("Claim Items ({waiting})")
+    } else {
+        "Claim Items".into()
+    };
+    let mut mail_lore: Vec<(String, &'static str)> = e
+        .orders
+        .mail_of(who)
+        .iter()
+        .take(8)
+        .map(|m| (format!("{}× {}", m.qty, title_name(&m.item)), "white"))
+        .collect();
+    let extra = e.orders.mail_of(who).len().saturating_sub(8);
+    if extra > 0 {
+        mail_lore.push((format!("… and {extra} more"), "gray"));
+    }
+    if mail_lore.is_empty() {
+        mail_lore.push(("Nothing waiting to claim".into(), "dark_gray"));
+    } else {
+        mail_lore.push(("Click to claim into your inventory".into(), "green"));
+    }
+    let mail_btn = g.button(
         "minecraft:chest",
-        &format!("Claim Mail ({waiting})"),
-        "aqua",
-    ));
+        &mail_label,
+        if waiting > 0 { "green" } else { "gray" },
+    );
+    slots[51] = Some(g.with_lore(mail_btn, &mail_lore));
     actions.insert(51, Action::Claim);
     slots[52] = Some(g.button("minecraft:barrier", "Close", "red"));
     actions.insert(52, Action::Close);
@@ -448,95 +471,101 @@ pub(super) fn open(
 }
 
 pub(super) fn help(topic: &str, enabled: bool) -> Vec<Out> {
-    let lines = match topic {
+    use smp_style::HelpRow;
+    match topic {
         "market" => {
-            let mut lines = vec![
-                ("Market", "gold"),
-                (
-                    "/market diamond  ·  See prices and trade diamonds.",
-                    "green",
+            let mut rows = vec![
+                HelpRow::run("/market", "Browse prices and trade."),
+                HelpRow::suggest(
+                    "/market diamond",
+                    "/market ",
+                    "See prices and trade diamonds.",
                 ),
-                (
-                    "/worth diamond  ·  Check the current buy and sell prices.",
-                    "gray",
+                HelpRow::suggest(
+                    "/worth diamond",
+                    "/worth ",
+                    "Check current buy and sell prices.",
                 ),
-                (
-                    "/buy diamond 16  ·  Buy 16 at the best available prices.",
-                    "green",
+                HelpRow::suggest(
+                    "/buy diamond 16",
+                    "/buy ",
+                    "Buy 16 at the best available prices.",
                 ),
-                (
-                    "/sell  ·  Put items in the box and close it to sell.",
-                    "gold",
-                ),
+                HelpRow::run("/sell", "Put items in the box and close it to sell."),
             ];
             if enabled {
-                lines.push(("/orders  ·  Browse orders and claim deliveries.", "aqua"));
+                rows.push(HelpRow::run(
+                    "/orders",
+                    "Browse orders and claim waiting items.",
+                ));
             }
-            lines
+            smp_style::help_rows("Market", &rows, None)
         }
-        "buy" => vec![
-            ("Buy orders", "gold"),
-            (
-                "/order buy diamond 16 200  ·  Buy up to 16 at 200 each or less.",
-                "green",
-            ),
-            (
-                "/order buy hand 16 200  ·  Use the item in your hand.",
-                "green",
-            ),
-            (
-                "Coins are reserved for unfilled orders. Collect purchases with /order claim.",
-                "gray",
-            ),
-        ],
-        "sell" => vec![
-            ("Sell offers", "gold"),
-            (
-                "/order sell diamond 16 200  ·  Offer 16 diamonds at 200 each.",
-                "green",
-            ),
-            (
-                "/order sell hand 16 200  ·  Sell 16 of the item in your hand.",
-                "green",
-            ),
-            (
-                "Only plain, stackable items can be listed. Seller fees apply.",
-                "gray",
-            ),
-        ],
-        "cancel" => vec![
-            ("Cancel an order", "gold"),
-            (
-                "/order cancel #5  ·  Replace #5 with the ID from My Orders.",
-                "green",
-            ),
-            (
-                "Unused coins return to your balance. Items go to /order claim.",
-                "gray",
-            ),
-        ],
-        _ => vec![
-            ("Order book", "gold"),
-            ("/orders  ·  Browse offers or manage My Orders.", "aqua"),
-            (
-                "/order buy diamond 16 200  ·  Bid for 16 diamonds at 200 each.",
-                "green",
-            ),
-            (
-                "/order sell hand 16 200  ·  Sell 16 of the item in your hand at 200 each.",
-                "gold",
-            ),
-            ("/order cancel #5  ·  Cancel your order by ID.", "gray"),
-            (
-                "/order claim  ·  Collect purchases and returned items.",
-                "gray",
-            ),
-        ],
-    };
-    lines
-        .into_iter()
-        .map(|(line, color)| Out::Styled(line.into(), color))
-        .collect()
+        "buy" => smp_style::help_rows(
+            "Buy Orders",
+            &[
+                HelpRow::suggest(
+                    "/order buy diamond 16 200",
+                    "/order buy ",
+                    "Buy up to 16 at 200 each or less.",
+                ),
+                HelpRow::suggest(
+                    "/order buy hand 16 200",
+                    "/order buy hand ",
+                    "Use the item in your hand.",
+                ),
+            ],
+            Some("Coins are reserved for unfilled orders. Collect purchases with /order claim."),
+        ),
+        "sell" => smp_style::help_rows(
+            "Sell Offers",
+            &[
+                HelpRow::suggest(
+                    "/order sell diamond 16 200",
+                    "/order sell ",
+                    "Offer 16 diamonds at 200 each.",
+                ),
+                HelpRow::suggest(
+                    "/order sell hand 16 200",
+                    "/order sell hand ",
+                    "Sell 16 of the item in your hand.",
+                ),
+            ],
+            Some("Only plain, stackable items can be listed. Seller fees apply."),
+        ),
+        "cancel" => smp_style::help_rows(
+            "Cancel an Order",
+            &[HelpRow::suggest(
+                "/order cancel #5",
+                "/order cancel #",
+                "Replace #5 with the ID from My Orders.",
+            )],
+            Some("Unused coins refund to your balance. Unsold items return to your inventory."),
+        ),
+        _ => smp_style::help_rows(
+            "Order Book",
+            &[
+                HelpRow::run("/orders", "Browse offers or manage My Orders."),
+                HelpRow::suggest(
+                    "/order buy diamond 16 200",
+                    "/order buy ",
+                    "Bid for 16 diamonds at 200 each.",
+                ),
+                HelpRow::suggest(
+                    "/order sell hand 16 200",
+                    "/order sell hand ",
+                    "Sell 16 of the item in your hand at 200 each.",
+                ),
+                HelpRow::suggest(
+                    "/order cancel #5",
+                    "/order cancel #",
+                    "Cancel your order by ID.",
+                ),
+                HelpRow::run("/order claim", "Collect waiting items."),
+            ],
+            None,
+        ),
+    }
 }
 
 fn check_access(g: &Game<'_>, smp: &Smp, me: &Player, trades: bool) -> Result<(), String> {
@@ -590,10 +619,12 @@ pub(super) fn command(
     e.now = crate::now_ms();
     e.seen(me.uuid, &me.name);
     match words.as_slice() {
-        ["order", "claim"] => Ok(vec![Out::Reply(e.claim_orders(me.uuid, &mut GameBag(g)))]),
-        ["order", "cancel", id] => Ok(vec![Out::Reply(
-            e.cancel_order(me.uuid, parse_order_id(id)?)?,
-        )]),
+        ["order", "claim"] => Ok(vec![e.claim_orders_out(me.uuid, &mut GameBag(g))]),
+        ["order", "cancel", id] => Ok(vec![e.cancel_order_to_bag(
+            me.uuid,
+            parse_order_id(id)?,
+            Some(&mut GameBag(g)),
+        )?]),
         ["order", side @ ("buy" | "sell"), raw, n, p] => {
             let mut bag = GameBag(g);
             let item = if *raw == "hand" {
@@ -654,10 +685,13 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
             location.page = next;
             vec![]
         }
-        Action::Claim => vec![Out::Reply(e.claim_orders(uuid, &mut GameBag(g)))],
+        Action::Claim => vec![e.claim_orders_out(uuid, &mut GameBag(g))],
         Action::Cancel(id) => {
             location.page.detail = None;
-            vec![e.cancel_order(uuid, id).map_or_else(Out::Error, Out::Reply)]
+            vec![
+                e.cancel_order_to_bag(uuid, id, Some(&mut GameBag(g)))
+                    .unwrap_or_else(Out::Error),
+            ]
         }
         Action::Deliver(id) => {
             if e.orders

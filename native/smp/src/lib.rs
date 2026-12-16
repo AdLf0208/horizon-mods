@@ -632,6 +632,8 @@ pub mod smp_report;
 pub mod smp_shop;
 #[path = "rules/smp_store.rs"]
 pub mod smp_store;
+#[path = "rules/smp_style.rs"]
+pub mod smp_style;
 #[path = "rules/smp_switch.rs"]
 pub mod smp_switch;
 #[path = "rules/smp_trade.rs"]

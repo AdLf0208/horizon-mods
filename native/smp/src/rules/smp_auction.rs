@@ -28,6 +28,7 @@ use super::smp_market::{Bag, item_name, valid_id};
 use super::smp_perm::May;
 use super::smp_shop::{Category, title};
 use super::smp_store::{parse_uuid, uuid_string};
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
@@ -58,10 +59,6 @@ const PREVIEW: usize = 22;
 const CANCEL: usize = 24;
 const ADMIN_CANCEL: usize = 31;
 const CLAIM_ALL: usize = 49;
-/// The home page's category buttons (the first is "All").
-const CATEGORY_SLOTS: [usize; 21] = [
-    10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34,
-];
 
 /// `config.json`'s `auction`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -695,7 +692,40 @@ impl AuctionHouse {
                 "The auction house trades only with players in survival or adventure mode.",
             );
         }
+        let ah_help = || {
+            let pct = self.sale_tax_percent();
+            let note = if pct > 0 {
+                Some(format!(
+                    "{pct}% sale fee on completed sales (listing is free)."
+                ))
+            } else {
+                None
+            };
+            smp_style::help(
+                "Auction House",
+                &[
+                    ("/ah", "Browse active listings."),
+                    ("/ah search <words>", "Search listings by item or seller."),
+                    (
+                        "/ah sell <price> [count]",
+                        "List the item in your hand at a fixed price.",
+                    ),
+                    (
+                        "/ah auction <start> [hours]",
+                        "Start a timed auction for the item in your hand.",
+                    ),
+                    ("/ah bid <listing> <amount>", "Place a bid on an auction."),
+                    ("/ah buy <listing>", "Buy a fixed-price listing."),
+                    ("/ah cancel <listing>", "Withdraw your listing."),
+                    ("/ah mine", "View your active listings."),
+                    ("/ah mail", "View items waiting to be claimed."),
+                    ("/ah claim", "Collect items from your auction mail."),
+                ],
+                note.as_deref(),
+            )
+        };
         match words[1..] {
+            ["help"] => out(ah_help()),
             [] => Some(Reply::Open(Page::home())),
             ["mine"] => Some(Reply::Open(Page::Mine)),
             ["mail"] => Some(Reply::Open(Page::Mail)),
@@ -761,9 +791,7 @@ impl AuctionHouse {
                 Err(_) => err("Usage: /ah cancel <listing>"),
             },
             ["claim"] => out(self.claim(me.uuid, bag, None)),
-            _ => err(
-                "Usage: /ah, /ah search <words>, /ah sell <price> [count], /ah auction <start> [hours], /ah bid <listing> <amount>, /ah buy <listing>, /ah cancel <listing>, /ah claim, /ah mine",
-            ),
+            _ => out(ah_help()),
         }
     }
 
@@ -901,7 +929,7 @@ impl AuctionHouse {
         };
         self.data.listings.push(l);
         self.dirty = true;
-        vec![Out::Reply(line)]
+        vec![smp_style::ok(line)]
     }
 
     /// The smallest bid `l` takes now.
@@ -983,7 +1011,7 @@ impl AuctionHouse {
             self.problems.push(format!("auction house sale #{id}: {e}"));
         }
         self.record_sale(&l, l.price, now);
-        let mut out = vec![Out::Reply(format!(
+        let mut out = vec![smp_style::ok(format!(
             "Bought {} from {} for {}.{}",
             Self::what(&l),
             l.seller_name,
@@ -1089,7 +1117,7 @@ impl AuctionHouse {
         self.dirty = true;
         out.insert(
             0,
-            Out::Reply(format!(
+            smp_style::ok(format!(
                 "You bid {} on #{id} ({}), ends in {}.{}",
                 economy.money(amount),
                 Self::what(&l),
@@ -1119,7 +1147,10 @@ impl AuctionHouse {
         }
         let l = self.data.listings.remove(i);
         self.post(&l.seller, Goods::of(&l), "withdrawn");
-        vec![Out::Reply(format!("Took #{id} ({}) back.", Self::what(&l)))]
+        vec![smp_style::ok(format!(
+            "Took #{id} ({}) back.",
+            Self::what(&l)
+        ))]
     }
 
     /// Staff (`smp.admin.auction`) ends a listing whatever it holds: the items go to the
@@ -1154,7 +1185,7 @@ impl AuctionHouse {
         self.notify(&mut out, &l.seller.clone(), line);
         out.insert(
             0,
-            Out::Reply(format!("Cancelled #{id} ({}).", Self::what(&l))),
+            smp_style::ok(format!("Cancelled #{id} ({}).", Self::what(&l))),
         );
         self.dirty = true;
         out
@@ -1165,7 +1196,7 @@ impl AuctionHouse {
     pub fn claim(&mut self, uuid: u128, bag: &mut dyn Hand, only: Option<usize>) -> Vec<Out> {
         let key = uuid_string(uuid);
         let Some(mut parcels) = self.data.mail.remove(&key) else {
-            return vec![Out::Reply("Your mail is empty.".into())];
+            return vec![smp_style::info("Your mail is empty.")];
         };
         let mut given_all = Vec::new();
         let mut full = false;
@@ -1212,7 +1243,7 @@ impl AuctionHouse {
         self.dirty = true;
         let mut out = Vec::new();
         if !given_all.is_empty() {
-            out.push(Out::Reply(format!(
+            out.push(smp_style::ok(format!(
                 "From your mail: {}.",
                 given_all.join(", ")
             )));
@@ -1223,7 +1254,7 @@ impl AuctionHouse {
             ));
         }
         if out.is_empty() {
-            out.push(Out::Reply("Nothing to claim.".into()));
+            out.push(smp_style::info("Nothing to claim."));
         }
         out
     }
@@ -1822,7 +1853,7 @@ mod tests {
             "ah sell 1000",
         );
         assert!(
-            matches!(&out[0], Out::Reply(s) if s.starts_with("Listed #1: 10 diamond for 1,000 coins (100.00 each)")),
+            matches!(&out[0], Out::Styled(s, _) if s.starts_with("Listed #1: 10 diamond for 1,000 coins (100.00 each)")),
             "{out:?}"
         );
         assert_eq!(
@@ -1837,7 +1868,7 @@ mod tests {
         let a = ah.buy(&mut e, &p(STEVE, "Steve"), &mut steve, 1, T0 + 1);
         let b = ah.buy(&mut e, &p(NOTCH, "Notch"), &mut notch, 1, T0 + 1);
         assert!(
-            matches!(&a[0], Out::Reply(s) if s.starts_with("Bought 10 diamond from Alex")),
+            matches!(&a[0], Out::Styled(s, _) if s.starts_with("Bought 10 diamond from Alex")),
             "{a:?}"
         );
         assert_eq!(
@@ -1954,7 +1985,7 @@ mod tests {
             "ah auction 100",
         );
         assert!(
-            matches!(&out[0], Out::Reply(s) if s.contains("ends in 6h")),
+            matches!(&out[0], Out::Styled(s, _) if s.contains("ends in 6h")),
             "{out:?}"
         );
         assert_eq!(ah.listing(1).unwrap().ends, T0 + 6 * 3_600_000);
@@ -2018,7 +2049,7 @@ mod tests {
         let late = T0 + 2 * 3_600_000 - 10_000;
         let out = ah.bid(&mut e, &steve, 1, Some(400), late);
         assert!(
-            matches!(&out[0], Out::Reply(s) if s.contains("the end moved back")),
+            matches!(&out[0], Out::Styled(s, _) if s.contains("the end moved back")),
             "{out:?}"
         );
         assert_eq!(ah.listing(1).unwrap().ends, late + 60_000);
@@ -2056,10 +2087,13 @@ mod tests {
         // Steve claims: the items, once.
         let mut bag = empty();
         let out = ah.claim(STEVE, &mut bag, None);
-        assert_eq!(out, [Out::Reply("From your mail: 3 emerald.".into())]);
+        assert_eq!(
+            out,
+            [Out::Styled("From your mail: 3 emerald.".into(), "green")]
+        );
         assert_eq!(
             ah.claim(STEVE, &mut bag, None),
-            [Out::Reply("Your mail is empty.".into())]
+            [Out::Styled("Your mail is empty.".into(), "gray")]
         );
         assert_eq!(bag.items["minecraft:emerald"], 3);
     }
@@ -2097,7 +2131,7 @@ mod tests {
         let mut room_once = |ah: &mut AuctionHouse| ah.claim(ALEX, &mut bag, Some(0));
         assert_eq!(
             room_once(&mut ah),
-            [Out::Reply("From your mail: 64 wheat.".into())]
+            [Out::Styled("From your mail: 64 wheat.".into(), "green")]
         );
         assert_eq!(ah.mail_of(ALEX).len(), 1);
         let mut full = Inv {
@@ -2296,7 +2330,7 @@ mod tests {
             ..p(99, "Staff")
         };
         let out = ah.admin_cancel(&mut e, &staff, 1);
-        assert!(matches!(&out[0], Out::Reply(s) if s.starts_with("Cancelled #1")));
+        assert!(matches!(&out[0], Out::Styled(s, _) if s.starts_with("Cancelled #1")));
         assert_eq!(e.balance(STEVE), start, "the bid is back");
         assert!(ah.listing(1).is_none());
         assert_eq!(
@@ -2365,7 +2399,7 @@ mod tests {
         let mut a = holding_whole(SWORD);
         let out = run(&mut ah, &mut e, &alex, &mut a, T0, "ah sell 500");
         assert!(
-            matches!(&out[0], Out::Reply(s) if s.starts_with("Listed #1: 1 diamond sword")),
+            matches!(&out[0], Out::Styled(s, _) if s.starts_with("Listed #1: 1 diamond sword")),
             "{out:?}"
         );
         assert_eq!(a.hand_whole, None);
@@ -2384,7 +2418,10 @@ mod tests {
         let mut s = empty();
         assert_eq!(
             ah.claim(STEVE, &mut s, None),
-            [Out::Reply("From your mail: 1 diamond sword.".into())]
+            [Out::Styled(
+                "From your mail: 1 diamond sword.".into(),
+                "green"
+            )]
         );
         assert_eq!(s.wholes, [SWORD]);
         // Auctioned: Notch wins it, claims it after a restart.
@@ -2500,7 +2537,7 @@ mod tests {
         ah.claim(STEVE, &mut s, None);
         assert_eq!(
             ah.claim(STEVE, &mut s, None),
-            [Out::Reply("Your mail is empty.".into())]
+            [Out::Styled("Your mail is empty.".into(), "gray")]
         );
         assert_eq!(
             (copies(&ah, &[&a, &s], SWORD), &s.wholes[..]),
@@ -2532,7 +2569,7 @@ mod tests {
         let mut s = empty();
         assert_eq!(
             ah.claim(STEVE, &mut s, None),
-            [Out::Reply("From your mail: 3 diamond.".into())]
+            [Out::Styled("From your mail: 3 diamond.".into(), "green")]
         );
         ah.buy(&mut e, &p(STEVE, "Steve"), &mut s, 7, T0);
         assert_eq!(
@@ -2578,8 +2615,9 @@ mod tests {
         );
         assert_eq!(
             listed,
-            [Out::Reply(
-                "Listed #1: 10 diamond for 1,000 coins (100.00 each), 48h.".into()
+            [Out::Styled(
+                "Listed #1: 10 diamond for 1,000 coins (100.00 each), 48h.".into(),
+                "green"
             )]
         );
         ah.online = [ALEX, STEVE].into();
@@ -2628,10 +2666,10 @@ mod tests {
         );
         assert_eq!(
             listed,
-            [Out::Reply(
+            [Out::Styled(
                 "Listed #1: 10 diamond for 4,500 coins (450.00 each), 48h (3% sale fee: -135 coins, you receive 4,365 coins when sold)."
                     .into()
-            )]
+            , "green")]
         );
         assert_eq!(e.balance(ALEX), 1000, "listing is free");
 
@@ -2640,7 +2678,10 @@ mod tests {
         let bought = ah.buy(&mut e, &p(STEVE, "Steve"), &mut steve, 1, T0 + 1);
         assert_eq!(
             bought[0],
-            Out::Reply("Bought 10 diamond from Alex for 4,500 coins.".into())
+            Out::Styled(
+                "Bought 10 diamond from Alex for 4,500 coins.".into(),
+                "green"
+            )
         );
         assert!(bought.contains(&Out::Tell(
             ALEX,
@@ -2674,10 +2715,10 @@ mod tests {
         );
         assert_eq!(
             listed_small,
-            [Out::Reply(
+            [Out::Styled(
                 "Listed #2: 1 dirt for 33 coins (33.00 each), 48h (3% sale fee: you receive 33 coins when sold)."
                     .into()
-            )]
+            , "green")]
         );
         let bought_small = ah.buy(&mut e, &p(STEVE, "Steve"), &mut steve, 2, T0 + 3);
         assert!(bought_small.contains(&Out::Tell(
@@ -2713,17 +2754,20 @@ mod tests {
         );
         assert_eq!(
             listed,
-            [Out::Reply(
+            [Out::Styled(
                 "Auction #1: 3 emerald from 1,000 coins, ends in 2h (3% sale fee on final winning bid)."
                     .into()
-            )]
+            , "green")]
         );
         assert_eq!(e.balance(ALEX), 1000, "listing an auction is free");
 
         // Alex goes offline; Steve bids 1,000 and wins when the auction ends.
         ah.online = [STEVE].into();
         let bid_out = ah.bid(&mut e, &p(STEVE, "Steve"), 1, Some(1000), T0 + 1);
-        assert!(matches!(&bid_out[0], Out::Reply(_)), "{bid_out:?}");
+        assert!(
+            matches!(&bid_out[0], Out::Styled(_, "green")),
+            "{bid_out:?}"
+        );
         assert_eq!((e.balance(STEVE), e.pool(POOL)), (0, 1000));
 
         let end = T0 + 2 * 3_600_000;

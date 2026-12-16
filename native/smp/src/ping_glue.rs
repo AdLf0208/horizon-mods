@@ -26,7 +26,12 @@ static WHISPERED: AtomicBool = AtomicBool::new(false);
 const MAX: usize = 64;
 
 pub(crate) fn commands(commands: &mut Vec<Usage>) {
-    for usage in ["pingsound", "pingsound on", "pingsound off"] {
+    for usage in [
+        "pingsound",
+        "pingsound help",
+        "pingsound on",
+        "pingsound off",
+    ] {
         commands.push(Usage::new(usage));
     }
 }
@@ -64,6 +69,8 @@ pub(crate) fn perform(
         });
     for o in out {
         let line = match o {
+            Out::Styled(s, color) => Text::literal(s).with_color(color),
+            Out::Rich(spans) => crate::glue::render_rich(spans),
             Out::Reply(s) => Text::literal(s).with_color(text::GREEN),
             Out::Error(s) => Text::literal(s).with_color(text::RED),
             _ => continue,
