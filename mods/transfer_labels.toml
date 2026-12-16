@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "e6ab46594093e729d4a3fa40d183d779d2477220f37d07dac161aedf0f716194"
+changelog = """TransferLabels 0.2.3 recut to 7ec3f5b + two fluid labels (fluidTransferMultiplier=100) with cauldron in-game assertions. 56,771 B sha e6ab4659 x2 byte-identical deployed; check/fits 0; gates slice strict 0, e2e 7/7 strict, skills PASS. Next block_changed cleanup."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
