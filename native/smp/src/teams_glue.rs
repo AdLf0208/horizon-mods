@@ -19,8 +19,8 @@ use mod_api::text::{TextClick, TextHover};
 use std::collections::HashSet;
 use std::sync::Mutex;
 
-/// Chat lines waiting for the end of the tick, each bound to the sender's team when they said it.
-static CHAT: Mutex<Vec<smp_teams::Said>> = Mutex::new(Vec::new());
+/// Chat lines waiting for the end of the tick: (the sender's team when they said it, sender, text).
+static CHAT: Mutex<Vec<(String, u128, String)>> = Mutex::new(Vec::new());
 /// The most lines kept for one tick.
 const MAX: usize = 64;
 
@@ -140,8 +140,8 @@ pub(super) fn command(
                 seconds,
             } => invite(game, to, &from, &team, seconds),
             Act::Chat(text) => {
-                if let Some(said) = smp.teams.as_ref().ok().and_then(|t| t.chat(me.uuid, &text)) {
-                    queue(said);
+                if let Some(k) = smp.teams.as_ref().ok().and_then(|t| t.team_key(me.uuid)) {
+                    queue(k.to_owned(), me.uuid, &text);
                 }
             }
         }
@@ -197,10 +197,10 @@ pub(super) fn sync_trust(smp: &mut Smp) {
 }
 
 /// A line for the end of the tick.
-fn queue(said: smp_teams::Said) {
+fn queue(team: String, from: u128, text: &str) {
     let mut lines = CHAT.lock().unwrap_or_else(|e| e.into_inner());
     if lines.len() < MAX {
-        lines.push(said);
+        lines.push((team, from, text.to_owned()));
         super::BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
     }
 }
@@ -230,8 +230,8 @@ pub(super) fn chat_heard(from: u128, text: &str, replies: &mut Vec<Text>) -> boo
         );
         return true;
     }
-    if let Some(said) = teams.chat(from, text) {
-        queue(said);
+    if let Some(k) = teams.team_key(from) {
+        queue(k.to_owned(), from, text);
     }
     true
 }
@@ -283,8 +283,15 @@ pub(super) fn tick(game: &mut Game<'_>, smp: &mut Smp, second: bool, now: i64) -
     }
     let players = game.native_server_players();
     let name_of = |u: u128| players.iter().find(|p| p.uuid == u).map(|p| p.name.clone());
-    for said in lines {
-        let (from, text) = (said.from, said.text.as_str());
+    let Ok(teams) = &smp.teams else {
+        return out;
+    };
+    for (k, from, text) in lines {
+        // The team it was said in, to its members now.
+        let Some(said) = teams.chat_in(&k, from, &text) else {
+            continue;
+        };
+        let text = said.text.as_str();
         let Some(name) = name_of(from) else {
             continue;
         };

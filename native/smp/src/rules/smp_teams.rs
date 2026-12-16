@@ -294,7 +294,18 @@ impl Teams {
 
     /// One message from `from` to their team, or None when they are in none.
     pub fn chat(&self, from: u128, text: &str) -> Option<Said> {
-        let team = self.data.teams.get(self.of.get(&from)?)?;
+        self.chat_in(self.of.get(&from)?, from, text)
+    }
+
+    /// The key of the team `uuid` is in: a chat line is bound to it when said.
+    pub fn team_key(&self, uuid: u128) -> Option<&str> {
+        self.of.get(&uuid).map(String::as_str)
+    }
+
+    /// One message from `from` to the team `k` (the one they were in when they said it), to its members now;
+    /// None when it is gone.
+    pub fn chat_in(&self, k: &str, from: u128, text: &str) -> Option<Said> {
+        let team = self.data.teams.get(k)?;
         let uuids = |set: &BTreeSet<String>| -> Vec<u128> {
             set.iter()
                 .filter_map(|m| smp_store::parse_uuid(m))
@@ -567,6 +578,7 @@ impl Teams {
                 if let Some(t) = self.data.teams.get_mut(&k) {
                     t.owner = id(new);
                 }
+                self.disbanding.retain(|_, (t, _)| *t != k);
                 self.touch();
                 let mut out = vec![Out::Reply(format!("{new_name} owns {} now.", team.name))];
                 out.extend(self.tell_team(
@@ -785,6 +797,8 @@ impl Teams {
                 if let Some(t) = self.data.teams.get_mut(&k) {
                     t.owner = id(target);
                 }
+                // A new owner: a disband asked for before needs asking again.
+                self.disbanding.retain(|_, (t, _)| *t != k);
                 self.touch();
                 let mut out = vec![Out::Reply(format!("{name} owns {} now.", team.name))];
                 out.extend(self.tell_team(&k, me.uuid, &format!("{} made {name} the owner of the team.", me.name)));
@@ -1222,6 +1236,36 @@ mod tests {
         run(&mut t, STEVE, 8, "team invite Kim");
         say(&mut t, KIM, 8, "team accept");
         assert!(t.trust_pairs().is_empty());
+    }
+
+    #[test]
+    fn a_disband_confirmation_lapses_when_the_team_changes_owner() {
+        let mut t = reds();
+        say(&mut t, ALEX, 2, "team disband");
+        say(&mut t, ALEX, 3, "team transfer Steve");
+        say(&mut t, STEVE, 4, "team transfer Alex");
+        assert!(say(&mut t, ALEX, 5, "team disband confirm").contains("removes the team"));
+        say(&mut t, ALEX, 6, "team disband");
+        say(&mut t, STAFF, 7, "smpadmin team Reds transfer Steve");
+        say(&mut t, STEVE, 8, "team transfer Alex");
+        assert!(say(&mut t, ALEX, 9, "team disband confirm").contains("removes the team"));
+        assert_eq!(t.team_of(ALEX), Some("Reds"));
+    }
+
+    #[test]
+    fn team_chat_goes_to_the_team_said_in_and_its_members_at_delivery() {
+        let mut t = reds();
+        let k = t.team_key(ALEX).unwrap().to_owned();
+        run(&mut t, ALEX, 2, "team invite Kim");
+        say(&mut t, KIM, 2, "team accept");
+        say(&mut t, STEVE, 3, "team leave");
+        let mut to = t.chat_in(&k, ALEX, "hi").unwrap().members;
+        to.sort();
+        assert_eq!(
+            to,
+            vec![ALEX, KIM],
+            "Kim joined, Steve left before the line went out"
+        );
     }
 
     #[test]
