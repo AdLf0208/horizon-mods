@@ -2112,6 +2112,8 @@ pub(crate) fn perform(
                 let on = smp.shows.insert(me.uuid);
                 if !on {
                     smp.shows.remove(&me.uuid);
+                    // A refresh queued by `tick` would draw the walls again after this clear.
+                    smp.region.borders.remove(&me.uuid);
                     border_glue::clear(game.h, me.uuid);
                 }
                 save_shows(&smp.dir, &smp.shows);
@@ -3476,6 +3478,8 @@ fn switched(
                 }
             }
             Part::Claims => {
+                // `process_region_work` clears before it draws: a queued refresh would bring the walls back.
+                smp.region.borders.clear();
                 for uuid in smp.shows.iter().copied().collect::<Vec<_>>() {
                     if game.is_local_player(uuid) {
                         border_glue::clear(game.h, uuid);
