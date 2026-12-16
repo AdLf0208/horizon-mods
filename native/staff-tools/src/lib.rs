@@ -18,6 +18,7 @@ mod freeze;
 mod invrestore;
 mod invsee;
 mod invsee_glue;
+mod lag;
 mod lastpos;
 mod log;
 mod menu;
@@ -57,6 +58,18 @@ fn cancel(canceled: bool) -> Flow {
 /// Frozen, or in staff mode: their hands are off the world.
 fn held(uuid: u128) -> bool {
     state::with(|s| s.frozen(uuid) || s.in_mode.contains(&uuid)) == Some(true)
+}
+
+/// Frozen, in staff mode, or vanished: never pick up dropped items or XP orbs.
+fn no_pickup(uuid: u128) -> bool {
+    state::with(|s| s.frozen(uuid) || s.in_mode.contains(&uuid) || s.vanished(uuid)) == Some(true)
+}
+
+/// Staff in staff mode, vanished staff, and (when configured) frozen players take no damage.
+fn damage_protected(s: &State, uuid: u128) -> bool {
+    s.in_mode.contains(&uuid)
+        || s.vanished(uuid)
+        || (s.config.freeze.invulnerable && s.frozen(uuid))
 }
 
 fn acting(host: &dyn ServerHost) -> Option<u128> {
@@ -138,13 +151,21 @@ impl Hooks for Mod {
         }
     }
 
+    fn level_tick_post(&self, host: HostSide<'_>, event: &mut mod_api::LevelTickPostEvent) {
+        if let HostSide::Server(host) = host {
+            lag::on_level_tick_post(host, event.level);
+            invrestore::tick_region(host);
+        }
+    }
+
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut mod_api::ServerTickEvent<'_>) {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
-        let Some((second, lines, back, restores)) = state::with(|s| {
+        let Some((ticks, second, lines, back, restores)) = state::with(|s| {
             s.ticks += 1;
             (
+                s.ticks,
                 s.ticks % 20 == 0,
                 std::mem::take(&mut s.outbox),
                 std::mem::take(&mut s.restock_due),
@@ -169,6 +190,7 @@ impl Hooks for Mod {
         command::open_menus(host);
         actions::pull_back(host);
         invsee_glue::tick(host, second);
+        lag::tick(host, ticks);
         if !second {
             return;
         }
@@ -185,16 +207,32 @@ impl Hooks for Mod {
             .collect();
         for uuid in online {
             actions::drop_lost_powers(host, uuid);
-            let key = state::with(|s| {
-                if s.frozen(uuid) {
+            let (vanished, key) = state::with(|s| {
+                let vanished = s.vanished(uuid);
+                let key = if s.frozen(uuid) {
                     Some("frozen-bar")
                 } else {
-                    s.vanished(uuid).then_some("vanish-subtitle")
-                }
+                    vanished.then_some("vanish-subtitle")
+                };
+                (vanished, key)
             })
-            .flatten();
-            if let (Some(key), Some(player)) = (key, host.player(uuid)) {
-                let _ = player.action_bar(host, message(key, &[]));
+            .unwrap_or((false, None));
+            if let Some(player) = host.player(uuid) {
+                if vanished {
+                    let entity = player.entity();
+                    if entity.fire_ticks(host).is_some_and(|t| t > 0) {
+                        entity.clear_fire(host);
+                    }
+                    if let (Some(air), Some(max)) =
+                        (entity.air_supply(host), entity.max_air_supply(host))
+                        && air < max
+                    {
+                        entity.set_air_supply(host, max);
+                    }
+                }
+                if let Some(key) = key {
+                    let _ = player.action_bar(host, message(key, &[]));
+                }
             }
         }
     }
@@ -210,6 +248,7 @@ impl Hooks for Mod {
         };
         let entity = player.entity().id() as i32;
         let Some((vanished, frozen)) = state::with(|s| {
+            s.entities.retain(|_, u| *u != uuid);
             s.entities.insert(entity, uuid);
             (s.vanished(uuid), s.frozen(uuid))
         }) else {
@@ -292,12 +331,6 @@ impl Hooks for Mod {
         });
     }
 
-    fn level_tick_post(&self, host: HostSide, _event: &mut mod_api::LevelTickPostEvent) {
-        if let HostSide::Server(host) = host {
-            invrestore::tick_region(host);
-        }
-    }
-
     fn player_died(&self, host: &mut dyn ServerHost, event: &mut mod_api::PlayerDiedEvent<'_>) {
         invrestore::capture_death(host, event.player, event.cause);
     }
@@ -308,12 +341,6 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerRespawnedEvent<'_>,
     ) {
         let uuid = event.player;
-        if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
-            modes::restock(host, uuid);
-            modes::set_flight(host, uuid, true);
-        }
-        // A frozen player who died is held where they respawned.
-        actions::anchor(host, uuid);
         if let Some(player) = host.player(uuid) {
             let entity = player.entity().id() as i32;
             state::with(|s| {
@@ -321,6 +348,20 @@ impl Hooks for Mod {
                 s.entities.insert(entity, uuid);
             });
         }
+        let Some((in_mode, vanished)) =
+            state::with(|s| (s.in_mode.contains(&uuid), s.vanished(uuid)))
+        else {
+            return;
+        };
+        if in_mode {
+            modes::restock(host, uuid);
+            modes::set_flight(host, uuid, true);
+        }
+        if vanished {
+            actions::apply_vanish(host, uuid, true);
+        }
+        // A frozen player who died is held where they respawned.
+        actions::anchor(host, uuid);
     }
 
     /// A frozen player's commands, and social spy. Early, so no mod acts on a command a freeze
@@ -744,9 +785,67 @@ impl Hooks for Mod {
         _host: &mut dyn ServerHost,
         event: &mut mod_api::ItemPickedUpEvent<'_>,
     ) {
-        if held(event.player) {
+        if no_pickup(event.player) {
             *event.can_pickup = TriState::False;
         }
+    }
+
+    /// Frozen, staff-mode, and vanished players don't vacuum up XP orbs.
+    fn pickup_xp(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::PickupXpEvent<'_>,
+    ) -> Flow {
+        cancel(no_pickup(event.player))
+    }
+
+    /// XP orbs don't fly toward vanished, staff-mode, or frozen players (which would reveal a
+    /// vanished staff member or stall orbs near them). Redirect to the nearest visible player in
+    /// range when one exists.
+    fn xp_orb_targeting(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::XpOrbTargetingEvent<'_>,
+    ) {
+        let Some(target) = *event.following else {
+            return;
+        };
+        if !no_pickup(target.uuid()) {
+            return;
+        }
+        let Some(orb_pos) = event.orb.position(host) else {
+            *event.following = None;
+            return;
+        };
+        let orb_level = event.orb.level(host);
+        let max_sq = event.scan_distance * event.scan_distance;
+        let mut best: Option<(f64, mod_api::PlayerRef)> = None;
+        for candidate in host.players().server_players() {
+            if no_pickup(candidate.uuid()) || candidate.is_spectator(host).unwrap_or(false) {
+                continue;
+            }
+            if orb_level.is_some() && candidate.level(host) != orb_level {
+                continue;
+            }
+            if host
+                .living(candidate.entity())
+                .and_then(|l| l.health(host))
+                .is_some_and(|h| h <= 0.0)
+            {
+                continue;
+            }
+            let Some(pos) = candidate.entity().position(host) else {
+                continue;
+            };
+            let dx = pos[0] - orb_pos[0];
+            let dy = pos[1] - orb_pos[1];
+            let dz = pos[2] - orb_pos[2];
+            let dist_sq = dx * dx + dy * dy + dz * dz;
+            if dist_sq < max_sq && best.is_none_or(|(d, _)| dist_sq < d) {
+                best = Some((dist_sq, candidate));
+            }
+        }
+        *event.following = best.map(|(_, p)| p);
     }
 
     /// A staff kit item never lands in the world: its toss is cancelled (which destroys the
@@ -781,7 +880,8 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    /// Frozen players and staff in staff mode take no damage; `/kill` and the void still do.
+    /// Frozen players, vanished staff, and staff in staff mode take no damage; `/kill` and the
+    /// void still do.
     fn entity_invulnerability_check(
         &self,
         _level: LevelSide,
@@ -794,13 +894,82 @@ impl Hooks for Mod {
             return;
         }
         let protected = state::with(|s| {
-            s.entities.get(&event.entity).is_some_and(|&u| {
-                s.in_mode.contains(&u) || (s.config.freeze.invulnerable && s.frozen(u))
-            })
+            s.entities
+                .get(&event.entity)
+                .is_some_and(|&u| damage_protected(s, u))
         });
         if protected == Some(true) {
             event.invulnerable = true;
         }
+    }
+
+    /// Vanished staff, staff in staff mode, and invulnerable frozen players don't drown or emit
+    /// drowning bubbles.
+    fn living_drown(
+        &self,
+        _context: &dyn mod_api::LoopContext,
+        event: &mut mod_api::LivingDrownEvent<'_>,
+    ) -> Flow {
+        if event.kind != PLAYER {
+            return Flow::Continue;
+        }
+        let Ok(entity) = i32::try_from(event.entity) else {
+            return Flow::Continue;
+        };
+        cancel(
+            state::with(|s| {
+                s.entities
+                    .get(&entity)
+                    .is_some_and(|&u| damage_protected(s, u))
+            }) == Some(true),
+        )
+    }
+
+    /// Mobs don't target vanished staff or staff in staff mode.
+    fn living_change_target(
+        &self,
+        _host: &dyn mod_api::Host,
+        event: &mut mod_api::LivingChangeTargetEvent<'_>,
+    ) -> Flow {
+        let Some(target) = *event.new_target else {
+            return Flow::Continue;
+        };
+        let Ok(entity) = i32::try_from(target.entity().id()) else {
+            return Flow::Continue;
+        };
+        let hidden = state::with(|s| {
+            s.entities
+                .get(&entity)
+                .is_some_and(|&u| s.vanished(u) || s.in_mode.contains(&u))
+        });
+        if hidden == Some(true) {
+            *event.new_target = None;
+        }
+        Flow::Continue
+    }
+
+    /// Phantoms don't spawn around vanished staff.
+    fn player_spawn_phantoms(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerSpawnPhantomsEvent<'_>,
+    ) -> Option<mod_api::PhantomSpawnResult> {
+        (state::with(|s| s.vanished(event.player)) == Some(true))
+            .then_some(mod_api::PhantomSpawnResult::Deny)
+    }
+
+    /// Vanished staff don't alert sculk sensors, wardens, or allays.
+    fn vanilla_game_event(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::VanillaGameEventEvent<'_>,
+    ) -> Flow {
+        let Some(cause) = event.cause.and_then(|id| i32::try_from(id).ok()) else {
+            return Flow::Continue;
+        };
+        cancel(
+            state::with(|s| s.entities.get(&cause).is_some_and(|&u| s.vanished(u))) == Some(true),
+        )
     }
 
     fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut mod_api::MenuClickedEvent) {
@@ -941,6 +1110,302 @@ mod tests {
         };
         Mod.player_teleport_cause(&mut host, &mut event);
         assert_eq!(state::with(|s| s.pull_back.len()), Some(0));
+        state::set(None);
+    }
+
+    struct EmptyLevel;
+    impl mod_api::LevelHost for EmptyLevel {}
+
+    struct EmptyLoop;
+    impl mod_api::LoopContext for EmptyLoop {
+        fn mod_recipe_property_contains(&self, _set: &str, _item: mod_api::ItemKey) -> bool {
+            false
+        }
+
+        fn side(&self) -> mod_api::LoopSide {
+            mod_api::LoopSide::Server
+        }
+
+        fn registry(&self, _name: &str) -> Option<std::sync::Arc<[String]>> {
+            None
+        }
+
+        fn setting(&self, _mod_id: &str, _key: &str) -> Option<String> {
+            None
+        }
+
+        fn mods(&self) -> mod_api::LoadedMods {
+            unimplemented!()
+        }
+    }
+
+    fn invulnerable_to(entity: i32, damage_type: &str) -> bool {
+        let source = mod_api::HurtSource {
+            damage_type,
+            causing: 0,
+            direct: 0,
+            position: None,
+        };
+        let mut event = mod_api::EntityInvulnerabilityCheckEvent {
+            entity,
+            kind: PLAYER,
+            source: &source,
+            original_invulnerability: false,
+            invulnerable: false,
+        };
+        Mod.entity_invulnerability_check(LevelSide::Server(&EmptyLevel), &mut event);
+        event.invulnerable
+    }
+
+    #[test]
+    fn vanished_player_is_invulnerable_except_kill_and_void() {
+        let _serial = serial();
+        let dir = store::scratch("vanish-invulnerable");
+        start(&dir);
+
+        // Vanish player 10 (not in staff mode and not frozen) and track both players' entities.
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.entities.insert(100, 10);
+            s.entities.insert(101, 11);
+        });
+
+        assert!(state::with(|s| !s.in_mode.contains(&10) && !s.frozen(10)).unwrap());
+        for damage_type in [
+            "minecraft:on_fire",
+            "minecraft:in_fire",
+            "minecraft:lava",
+            "minecraft:drown",
+            "minecraft:mob_attack",
+            "minecraft:player_attack",
+            "minecraft:fall",
+        ] {
+            assert!(
+                invulnerable_to(100, damage_type),
+                "vanished player should be invulnerable to {damage_type}"
+            );
+            assert!(
+                !invulnerable_to(101, damage_type),
+                "non-vanished player should take {damage_type}"
+            );
+        }
+        // `/kill` and the void still bypass invulnerability, matching staff mode.
+        assert!(!invulnerable_to(100, "minecraft:generic_kill"));
+        assert!(!invulnerable_to(100, "minecraft:out_of_world"));
+
+        // Rejoin/respawn refreshes the entity mapping and removes the stale entity id.
+        state::with(|s| {
+            s.entities.retain(|_, u| *u != 10);
+            s.entities.insert(200, 10);
+        });
+        assert!(invulnerable_to(200, "minecraft:on_fire"));
+        assert!(!invulnerable_to(100, "minecraft:on_fire"));
+
+        // Unvanishing restores normal damage.
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", false).unwrap();
+        });
+        assert!(!invulnerable_to(200, "minecraft:on_fire"));
+        state::set(None);
+    }
+
+    #[test]
+    fn vanished_player_cannot_pick_up_items_or_xp() {
+        let _serial = serial();
+        let dir = store::scratch("vanish-pickup");
+        let mut host = FakeHost::new();
+        start(&dir);
+
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+        });
+        assert!(state::with(|s| !s.in_mode.contains(&10) && !s.frozen(10)).unwrap());
+
+        let item =
+            mod_api::ItemEntityRef::new(mod_api::EntityRef::new(mod_api::WorldEpoch::new(1), 500));
+        let mut can_pickup = TriState::Default;
+        let mut pickup = mod_api::ItemPickedUpEvent {
+            player: 10,
+            item,
+            can_pickup: &mut can_pickup,
+        };
+        Mod.item_picked_up(&mut host, &mut pickup);
+        assert_eq!(can_pickup, TriState::False);
+
+        let mut other_can_pickup = TriState::Default;
+        let mut other_pickup = mod_api::ItemPickedUpEvent {
+            player: 11,
+            item,
+            can_pickup: &mut other_can_pickup,
+        };
+        Mod.item_picked_up(&mut host, &mut other_pickup);
+        assert_eq!(other_can_pickup, TriState::Default);
+
+        let mut xp = mod_api::PickupXpEvent {
+            player: 10,
+            dimension: "minecraft:overworld",
+            orb: 501,
+            value: 5,
+            count: 1,
+            cancelled: false,
+        };
+        assert_eq!(Mod.pickup_xp(&mut host, &mut xp), Flow::Cancel);
+
+        let mut other_xp = mod_api::PickupXpEvent {
+            player: 11,
+            dimension: "minecraft:overworld",
+            orb: 502,
+            value: 5,
+            count: 1,
+            cancelled: false,
+        };
+        assert_eq!(Mod.pickup_xp(&mut host, &mut other_xp), Flow::Continue);
+
+        // Unvanishing restores item and XP pickup.
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", false).unwrap();
+        });
+        let mut restored_can_pickup = TriState::Default;
+        let mut restored_pickup = mod_api::ItemPickedUpEvent {
+            player: 10,
+            item,
+            can_pickup: &mut restored_can_pickup,
+        };
+        Mod.item_picked_up(&mut host, &mut restored_pickup);
+        assert_eq!(restored_can_pickup, TriState::Default);
+        let mut restored_xp = mod_api::PickupXpEvent {
+            player: 10,
+            dimension: "minecraft:overworld",
+            orb: 503,
+            value: 5,
+            count: 1,
+            cancelled: false,
+        };
+        assert_eq!(Mod.pickup_xp(&mut host, &mut restored_xp), Flow::Continue);
+        state::set(None);
+    }
+
+    #[test]
+    fn vanished_player_does_not_drown_or_alert_mobs_phantoms_or_sculk() {
+        let _serial = serial();
+        let dir = store::scratch("vanish-leaks");
+        let mut host = FakeHost::new();
+        let level = host.level.level();
+        host.players.join(10, 100, level);
+        host.players.join(11, 101, level);
+        start(&dir);
+
+        state::with(|s| {
+            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.entities.insert(100, 10);
+            s.entities.insert(101, 11);
+        });
+
+        let mut drown_vanished = mod_api::LivingDrownEvent {
+            entity: 100,
+            kind: PLAYER,
+            is_drowning: true,
+            damage_amount: 2.0,
+            bubble_count: 8,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.living_drown(&EmptyLoop, &mut drown_vanished),
+            Flow::Cancel
+        );
+
+        let mut drown_other = mod_api::LivingDrownEvent {
+            entity: 101,
+            kind: PLAYER,
+            is_drowning: true,
+            damage_amount: 2.0,
+            bubble_count: 8,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.living_drown(&EmptyLoop, &mut drown_other),
+            Flow::Continue
+        );
+
+        let epoch = mod_api::WorldEpoch::new(1);
+        let mob = mod_api::MobRef::new(mod_api::EntityRef::new(epoch, 300));
+        let vanished_living = mod_api::LivingRef::new(mod_api::EntityRef::new(epoch, 100));
+        let other_living = mod_api::LivingRef::new(mod_api::EntityRef::new(epoch, 101));
+
+        let mut new_target = Some(vanished_living);
+        let mut target_vanished = mod_api::LivingChangeTargetEvent {
+            mob,
+            original_target: Some(vanished_living),
+            new_target: &mut new_target,
+            is_brain: false,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.living_change_target(&host, &mut target_vanished),
+            Flow::Continue
+        );
+        assert_eq!(new_target, None);
+
+        let mut other_new_target = Some(other_living);
+        let mut target_other = mod_api::LivingChangeTargetEvent {
+            mob,
+            original_target: Some(other_living),
+            new_target: &mut other_new_target,
+            is_brain: false,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.living_change_target(&host, &mut target_other),
+            Flow::Continue
+        );
+        assert_eq!(other_new_target, Some(other_living));
+
+        let mut phantoms = Some(2);
+        let mut spawn_vanished = mod_api::PlayerSpawnPhantomsEvent {
+            player: 10,
+            name: "rdbt",
+            pos: [0, 70, 0],
+            phantoms: &mut phantoms,
+        };
+        assert_eq!(
+            Mod.player_spawn_phantoms(&mut host, &mut spawn_vanished),
+            Some(mod_api::PhantomSpawnResult::Deny)
+        );
+
+        let mut spawn_other = mod_api::PlayerSpawnPhantomsEvent {
+            player: 11,
+            name: "Steve",
+            pos: [0, 70, 0],
+            phantoms: &mut phantoms,
+        };
+        assert_eq!(Mod.player_spawn_phantoms(&mut host, &mut spawn_other), None);
+
+        let mut game_event_vanished = mod_api::VanillaGameEventEvent {
+            dimension: "minecraft:overworld",
+            event: "minecraft:step",
+            pos: [0.0, 64.0, 0.0],
+            cause: Some(100),
+            affected_state: None,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.vanilla_game_event(&mut host, &mut game_event_vanished),
+            Flow::Cancel
+        );
+
+        let mut game_event_other = mod_api::VanillaGameEventEvent {
+            dimension: "minecraft:overworld",
+            event: "minecraft:step",
+            pos: [0.0, 64.0, 0.0],
+            cause: Some(101),
+            affected_state: None,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.vanilla_game_event(&mut host, &mut game_event_other),
+            Flow::Continue
+        );
+
         state::set(None);
     }
 }

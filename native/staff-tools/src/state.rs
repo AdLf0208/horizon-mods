@@ -17,6 +17,7 @@ use crate::freeze::Freeze;
 use crate::invrestore::PendingRestore;
 use crate::invsee::{Invsee, Kind};
 use crate::invsee_glue::Held;
+use crate::lag::LagState;
 use crate::lastpos::LastPositions;
 use crate::log::{Entry, StaffLog};
 use crate::messages::Messages;
@@ -81,6 +82,7 @@ pub struct State {
     pub anchors: HashMap<u128, (String, [f64; 3])>,
     /// Frozen players to put back at their anchor at the tick's end.
     pub pull_back: Vec<u128>,
+    pub lag: LagState,
     pub ticks: u64,
 }
 
@@ -131,6 +133,7 @@ impl State {
             report_menus_pending: Vec::new(),
             anchors: HashMap::new(),
             pull_back: Vec::new(),
+            lag: LagState::default(),
             ticks: 0,
         }
     }
@@ -176,14 +179,17 @@ pub fn with<R>(f: impl FnOnce(&mut State) -> R) -> Option<R> {
 }
 
 pub fn set(state: Option<State>) {
+    if state.is_none() {
+        crate::lag::reset_atomics();
+    }
     *STATE.lock().unwrap_or_else(|e| e.into_inner()) = state;
 }
 
-/// Serializes tests that install global mod state.
+/// The mod's state is one global: tests that set it run one at a time across every module.
 #[cfg(test)]
 pub fn test_serial() -> std::sync::MutexGuard<'static, ()> {
-    static SERIAL: Mutex<()> = Mutex::new(());
-    SERIAL.lock().unwrap_or_else(|e| e.into_inner())
+    static TEST_SERIAL: Mutex<()> = Mutex::new(());
+    TEST_SERIAL.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 pub fn message(key: &str, args: &[(&str, &str)]) -> Text {

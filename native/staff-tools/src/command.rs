@@ -7,7 +7,7 @@ use mod_api::{
 
 use crate::invsee::Kind;
 use crate::state::{self, Actor};
-use crate::{actions, invrestore, invsee_glue, menu, modes, perm};
+use crate::{actions, invrestore, invsee_glue, lag, menu, modes, perm};
 
 const USAGES: &[(&str, &str)] = &[
     ("vanish", perm::VANISH),
@@ -36,11 +36,20 @@ const USAGES: &[(&str, &str)] = &[
     ("sc <message:text>", perm::CHAT),
     ("socialspy", perm::SOCIALSPY),
     ("staffmode", perm::MODE),
+    ("hotchunks", perm::LAG),
+    ("hotchunks <filter:word>", perm::LAG),
     ("staff lastpos <player:player_name>", perm::LASTPOS),
     ("staff log", perm::LOG),
     ("staff log <player:player_name>", perm::LOG),
     ("staff log <player:player_name> <page:integer>", perm::LOG),
     ("staff purge <player:player_name>", perm::PURGE),
+    ("staff lag", perm::LAG),
+    ("staff lag chunks", perm::LAG),
+    ("staff lag chunks <filter:word>", perm::LAG),
+    ("staff lag profile", perm::LAG),
+    ("staff lag profile <seconds:integer>", perm::LAG),
+    ("staff lag report", perm::LAG),
+    ("staff lag stop", perm::LAG),
 ];
 
 pub fn usages(commands: &mut Vec<NodeCommand>) {
@@ -52,6 +61,13 @@ pub fn usages(commands: &mut Vec<NodeCommand>) {
 fn word<'a>(invocation: &'a CommandInvocation, name: &str) -> Option<&'a str> {
     match invocation.argument(name)? {
         CommandArgumentValue::String(s) => Some(s),
+        _ => None,
+    }
+}
+
+fn integer(invocation: &CommandInvocation, name: &str) -> Option<i32> {
+    match invocation.argument(name)? {
+        CommandArgumentValue::Integer(n) => Some(*n),
         _ => None,
     }
 }
@@ -190,6 +206,14 @@ pub fn run(
                 actions::purge(host, actor, uuid, &name);
             }
         }
+        ["hotchunks"] | ["staff", "lag"] | ["staff", "lag", "chunks"] => {
+            lag::hotchunks(host, source, actor, word(invocation, "filter"));
+        }
+        ["staff", "lag", "profile"] => {
+            lag::profile_start(host, source, actor, integer(invocation, "seconds"));
+        }
+        ["staff", "lag", "report"] => lag::profile_report(host, source, actor),
+        ["staff", "lag", "stop"] => lag::profile_stop(host, source, actor),
         _ => {}
     }
     true

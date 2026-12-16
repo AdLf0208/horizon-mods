@@ -345,7 +345,13 @@ impl Hooks for Mod {
             return None;
         };
         let mut claimed = false;
-        claims_glue::interact_entity(&mut Game::new(host), event.entity, event.kind, &mut claimed);
+        claims_glue::interact_entity(
+            &mut Game::new(host),
+            event.entity,
+            event.kind,
+            event.stack,
+            &mut claimed,
+        );
         claimed.then_some(InteractionResult::Fail)
     }
 

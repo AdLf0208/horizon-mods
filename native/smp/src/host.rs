@@ -217,6 +217,24 @@ pub fn plain(s: &ItemStack) -> bool {
     s.damage_component().is_none() && s.components().is_none_or(|c| c.as_nbt().is_empty())
 }
 
+/// Whether `s` is held in anti-dupe quarantine (Season 3 `ledger` feature).
+pub fn held_in_quarantine(s: &ItemStack) -> bool {
+    #[cfg(feature = "ledger")]
+    {
+        ItemStack::provenance_flagged(s)
+    }
+    #[cfg(not(feature = "ledger"))]
+    {
+        let _ = s;
+        false
+    }
+}
+
+/// Whether `s` can be sold as a plain market stack: plain and not quarantined.
+pub fn sellable_plain(s: &ItemStack) -> bool {
+    plain(s) && !held_in_quarantine(s)
+}
+
 /// The inventory slot (0..9 the hotbar, 9..36 the rest) a click on `slot` of a chest menu of `size` slots
 /// landed on, when it is the player's inventory below the menu.
 pub fn native_menu_inventory_slot(size: usize, slot: i32) -> Option<usize> {
@@ -328,7 +346,7 @@ impl<'a> Game<'a> {
         let slot = p.selected_slot(&*self.h)?;
         let stacks = self.native_player_stacks(me)?;
         let s = stacks.get(slot)?.as_ref()?;
-        Some((self.item_id(s), s.count(), plain(s)))
+        Some((self.item_id(s), s.count(), sellable_plain(s)))
     }
 
     fn acting_stacks(&self) -> Vec<Option<ItemStack>> {
@@ -337,7 +355,7 @@ impl<'a> Game<'a> {
             .unwrap_or_default()
     }
 
-    /// Every plain item the acting player carries (36 slots and the off hand), by id.
+    /// Every plain, unquarantined item the acting player carries (36 slots and the off hand), by id.
     pub fn native_carried_items(&self) -> Vec<(String, u32)> {
         let stacks = self.acting_stacks();
         let mut out: Vec<(String, u32)> = Vec::new();
@@ -346,7 +364,7 @@ impl<'a> Game<'a> {
             .take(MAIN)
             .chain(stacks.get(OFFHAND))
             .flatten()
-            .filter(|s| plain(s))
+            .filter(|s| sellable_plain(s))
         {
             let id = self.item_id(s);
             match out.iter_mut().find(|(i, _)| *i == id) {
@@ -361,18 +379,18 @@ impl<'a> Game<'a> {
         (0..MAIN).chain([OFFHAND]).collect()
     }
 
-    /// How many of plain `item` the acting player carries.
+    /// How many of plain, unquarantined `item` the acting player carries.
     pub fn native_count_items(&mut self, item: &str) -> u32 {
         let stacks = self.acting_stacks();
         self.carried_slots()
             .into_iter()
             .filter_map(|i| stacks.get(i)?.as_ref())
-            .filter(|s| plain(s) && self.item_id(s) == item)
+            .filter(|s| sellable_plain(s) && self.item_id(s) == item)
             .map(|s| s.count())
             .sum()
     }
 
-    /// Takes up to `count` plain `item`, the main hand first; what it took.
+    /// Takes up to `count` plain, unquarantined `item`, the main hand first; what it took.
     pub fn native_take_items(&mut self, item: &str, count: u32) -> u32 {
         let Some(me) = self.acting else { return 0 };
         let Some(p) = self.pref(me) else { return 0 };
@@ -386,7 +404,7 @@ impl<'a> Game<'a> {
             let Some(Some(s)) = stacks.get(i) else {
                 continue;
             };
-            if !plain(s) || self.item_id(s) != item {
+            if !sellable_plain(s) || self.item_id(s) != item {
                 continue;
             }
             let n = s.count().min(left);
@@ -412,7 +430,7 @@ impl<'a> Game<'a> {
         self.carried_slots()
             .into_iter()
             .map(|i| match stacks.get(i) {
-                Some(Some(s)) if plain(s) && self.item_id(s) == item => {
+                Some(Some(s)) if sellable_plain(s) && self.item_id(s) == item => {
                     max.saturating_sub(s.count())
                 }
                 Some(None) if i < MAIN => max,

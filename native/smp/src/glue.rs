@@ -633,13 +633,8 @@ impl Provenance for ItemStack {
     fn from_saved(h: &dyn mod_api::Host, tag: &mod_api::Compound) -> Option<Self> {
         ItemStack::from_nbt(h, tag)
     }
-    #[cfg(feature = "ledger")]
     fn held_in_quarantine(&self) -> bool {
-        ItemStack::provenance_flagged(self)
-    }
-    #[cfg(not(feature = "ledger"))]
-    fn held_in_quarantine(&self) -> bool {
-        false
+        crate::host::held_in_quarantine(self)
     }
 }
 
@@ -2154,20 +2149,29 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
     show(game, out);
 }
 
-/// Plain items of `item` in `uuid`'s main inventory; 0 while any non-plain stack of `item` is
-/// carried (matching `MenuBag::count`, since `clear` could take a named or damaged stack).
+/// Plain, unquarantined items of `item` in `uuid`'s main inventory; 0 while any non-plain
+/// or quarantined stack of `item` is carried (matching `MenuBag::count`, since `clear` could
+/// take a named, damaged, or quarantined stack).
 fn menu_bag_count(g: &Game<'_>, uuid: u128, item: &str) -> u32 {
-    let stacks: Vec<Option<ItemStack>> = g
-        .native_player_stacks(uuid)
-        .unwrap_or_default()
-        .into_iter()
+    let all = g.native_player_stacks(uuid).unwrap_or_default();
+    let main_rows: Vec<(String, u32, bool, bool)> = all
+        .iter()
         .take(MAIN)
+        .flatten()
+        .map(|s| (g.item_id(s), s.count(), plain(s), s.held_in_quarantine()))
         .collect();
-    let of = || stacks.iter().flatten().filter(|s| g.item_id(s) == item);
-    if of().any(|s| !plain(s)) {
-        return 0;
-    }
-    of().map(|s| s.count()).sum()
+    let all_rows: Vec<(String, bool, bool)> = all
+        .iter()
+        .flatten()
+        .map(|s| (g.item_id(s), plain(s), s.held_in_quarantine()))
+        .collect();
+    menu_sellable_count(
+        main_rows
+            .iter()
+            .map(|(id, n, p, q)| (id.as_str(), *n, *p, *q)),
+        all_rows.iter().map(|(id, p, q)| (id.as_str(), *p, *q)),
+        item,
+    )
 }
 
 /// A player's items outside their command (a click in a menu): read from
@@ -2179,14 +2183,71 @@ struct MenuBag<'a, 'g> {
     name: String,
 }
 
+/// Why a stack clicked in `/shop` cannot be sold to the market, if it cannot.
+fn shop_stack_rejection(is_plain: bool, quarantined: bool) -> Option<&'static str> {
+    if quarantined {
+        Some("That stack is quarantined and can't be sold.")
+    } else if !is_plain {
+        Some("The market only takes plain items (not worn, named or enchanted).")
+    } else {
+        None
+    }
+}
+
+/// Carried plain, unquarantined stacks aggregated by item id.
+fn menu_carried<'a>(
+    items: impl IntoIterator<Item = (&'a str, u32, bool, bool)>,
+) -> Vec<(String, u32)> {
+    let mut out: Vec<(String, u32)> = Vec::new();
+    for (id, count, is_plain, quarantined) in items {
+        if !is_plain || quarantined {
+            continue;
+        }
+        match out.iter_mut().find(|(i, _)| i == id) {
+            Some((_, n)) => *n += count,
+            None => out.push((id.to_owned(), count)),
+        }
+    }
+    out
+}
+
+/// How many of `target` `MenuBag` may sell via `/clear`: 0 if any carried slot
+/// (including armor/offhand) holds a non-plain or quarantined stack of `target`,
+/// since `/clear` removes by item id only.
+fn menu_sellable_count<'a>(
+    main_items: impl IntoIterator<Item = (&'a str, u32, bool, bool)>,
+    all_items: impl IntoIterator<Item = (&'a str, bool, bool)>,
+    target: &str,
+) -> u32 {
+    if all_items
+        .into_iter()
+        .any(|(id, is_plain, quarantined)| id == target && (!is_plain || quarantined))
+    {
+        return 0;
+    }
+    main_items
+        .into_iter()
+        .filter(|(id, _, is_plain, quarantined)| *id == target && *is_plain && !*quarantined)
+        .map(|(_, count, _, _)| count)
+        .sum()
+}
+
+fn has_quarantined_item(game: &Game<'_>, uuid: u128, item: &str) -> bool {
+    game.native_player_stacks(uuid)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .any(|s| game.item_id(&s) == item && s.held_in_quarantine())
+}
+
 impl MenuBag<'_, '_> {
-    fn stacks(&self) -> Vec<Option<ItemStack>> {
+    fn all_stacks(&self) -> Vec<Option<ItemStack>> {
         self.game
             .native_player_stacks(self.uuid)
             .unwrap_or_default()
-            .into_iter()
-            .take(MAIN)
-            .collect()
+    }
+    fn stacks(&self) -> Vec<Option<ItemStack>> {
+        self.all_stacks().into_iter().take(MAIN).collect()
     }
     /// Every stack of `item`, plain or not (`clear` takes any).
     fn total(&self, item: &str) -> u32 {
@@ -2204,18 +2265,23 @@ impl Bag for MenuBag<'_, '_> {
         None
     }
     fn carried(&self) -> Vec<(String, u32)> {
-        let mut out: Vec<(String, u32)> = Vec::new();
-        for s in self.stacks().iter().flatten().filter(|s| plain(s)) {
-            let id = self.game.item_id(s);
-            match out.iter_mut().find(|(i, _)| *i == id) {
-                Some((_, n)) => *n += s.count(),
-                None => out.push((id, s.count())),
-            }
-        }
-        out
+        let stacks = self.stacks();
+        let rows: Vec<(String, u32, bool, bool)> = stacks
+            .iter()
+            .flatten()
+            .map(|s| {
+                (
+                    self.game.item_id(s),
+                    s.count(),
+                    plain(s),
+                    s.held_in_quarantine(),
+                )
+            })
+            .collect();
+        menu_carried(rows.iter().map(|(id, n, p, q)| (id.as_str(), *n, *p, *q)))
     }
-    /// The plain ones; none while a named or worn one is carried, which
-    /// `clear` could take in their place.
+    /// The plain, unquarantined ones; none while a named, worn or quarantined
+    /// one is carried, which `clear` could take in their place.
     fn count(&mut self, item: &str) -> u32 {
         menu_bag_count(self.game, self.uuid, item)
     }
@@ -2233,7 +2299,7 @@ impl Bag for MenuBag<'_, '_> {
             .iter()
             .map(|s| match s {
                 None => smp_shop::STACK,
-                Some(s) if self.game.item_id(s) == item && plain(s) => {
+                Some(s) if self.game.item_id(s) == item && plain(s) && !s.held_in_quarantine() => {
                     smp_shop::STACK.saturating_sub(s.count())
                 }
                 Some(_) => 0,
@@ -2368,12 +2434,13 @@ fn shop_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32, shift
             .native_player_stacks(uuid)
             .and_then(|s| s.get(i).cloned().flatten())
         {
-            Some(s) if !plain(&s) => {
-                let why = "The market only takes plain items (not worn, named or enchanted).";
-                tell(game, uuid, vec![Out::Error(why.into())]);
-                return;
+            Some(s) => {
+                if let Some(why) = shop_stack_rejection(plain(&s), s.held_in_quarantine()) {
+                    tell(game, uuid, vec![Out::Error(why.into())]);
+                    return;
+                }
+                (Some((game.item_id(&s), s.count())), Click::Nothing)
             }
-            Some(s) => (Some((game.item_id(&s), s.count())), Click::Nothing),
             None => return,
         },
         None => match usize::try_from(slot) {
@@ -2739,6 +2806,11 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
         Click::Buy(..) | Click::Sell(..) | Click::SellAll(..) if !matches!(p.game_mode, 0 | 2) => {
             out.push(Out::Error(
                 "The market trades only with players in survival or adventure mode.".into(),
+            ));
+        }
+        Click::Sell(ref id, _) | Click::SellAll(ref id) if has_quarantined_item(game, uuid, id) => {
+            out.push(Out::Error(
+                "That stack is quarantined and can't be sold.".into(),
             ));
         }
         trade => {
@@ -3938,5 +4010,54 @@ mod auction_provenance_tests {
         assert!(!lore.is_empty());
 
         std::fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn menu_bag_refuses_quarantined_plain_stacks() {
+        // Quarantined plain stacks are excluded from carried() and block count() for that item id
+        // so /clear can never take a quarantined stack in place of a clean one.
+        let main = [
+            ("minecraft:diamond", 16, true, true),
+            ("minecraft:iron_ingot", 32, true, false),
+            ("minecraft:gold_ingot", 8, false, false),
+        ];
+        assert_eq!(
+            menu_carried(main),
+            vec![("minecraft:iron_ingot".to_owned(), 32)]
+        );
+        let all = [
+            ("minecraft:diamond", true, true),
+            ("minecraft:iron_ingot", true, false),
+            ("minecraft:gold_ingot", false, false),
+        ];
+        assert_eq!(menu_sellable_count(main, all, "minecraft:diamond"), 0);
+        assert_eq!(menu_sellable_count(main, all, "minecraft:iron_ingot"), 32);
+        assert_eq!(menu_sellable_count(main, all, "minecraft:gold_ingot"), 0);
+
+        // Even when a clean stack sits in main inventory, a quarantined same-id stack in offhand
+        // zeroes sellable count so /clear cannot touch it.
+        let main_clean = [("minecraft:diamond", 10, true, false)];
+        let all_with_offhand_quarantine = [
+            ("minecraft:diamond", true, false),
+            ("minecraft:diamond", true, true),
+        ];
+        assert_eq!(
+            menu_sellable_count(main_clean, all_with_offhand_quarantine, "minecraft:diamond"),
+            0
+        );
+
+        assert_eq!(
+            shop_stack_rejection(true, true),
+            Some("That stack is quarantined and can't be sold.")
+        );
+        assert_eq!(
+            shop_stack_rejection(false, true),
+            Some("That stack is quarantined and can't be sold.")
+        );
+        assert_eq!(
+            shop_stack_rejection(false, false),
+            Some("The market only takes plain items (not worn, named or enchanted).")
+        );
+        assert_eq!(shop_stack_rejection(true, false), None);
     }
 }

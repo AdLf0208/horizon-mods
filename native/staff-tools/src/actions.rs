@@ -19,7 +19,14 @@ pub fn apply_vanish(host: &mut dyn ServerHost, uuid: u128, vanished: bool) {
     player.hide_node(host, vanished.then_some(&node));
     // A vanished player doesn't hold the night up.
     player.set_sleep_ignored(host, vanished);
-    if !vanished {
+    if vanished {
+        let entity = player.entity();
+        // Extinguish active burning and refill air silently on vanish or rejoin.
+        entity.clear_fire(host);
+        if let Some(max) = entity.max_air_supply(host) {
+            entity.set_air_supply(host, max);
+        }
+    } else {
         let _ = player.action_bar(host, Text::literal(""));
     }
 }

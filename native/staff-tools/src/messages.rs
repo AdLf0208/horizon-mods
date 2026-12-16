@@ -285,6 +285,67 @@ const DEFAULTS: &[(&str, &str)] = &[
     ("purge-ran", "&a/{command}: done. &7{output}"),
     ("purge-error", "&c/{command} failed: {output}"),
     ("purge-failed", "&cStaff tools' own purge failed: {error}"),
+    // Lag diagnostics.
+    (
+        "lag-header",
+        "&6[Lag] &fTPS {tps} &7| &fMSPT {mspt}ms &7(p95 {p95} / max {max}) &7| &f{chunks} chunks &7| &f{summary}",
+    ),
+    ("lag-empty", "&7No loaded chunks matched ({filter})."),
+    (
+        "lag-row",
+        "&6#{rank} &b{where} &8[{chunk}] &e{metric} &7({detail}) &7{near} &8[TP]",
+    ),
+    (
+        "lag-footer",
+        "&8Filters: all, items, xp, mobs, passive, hostile, vehicles, blocks, hoppers | /staff lag profile [sec]",
+    ),
+    (
+        "lag-bad-filter",
+        "&cUnknown filter '{filter}'. Use: all, items, xp, mobs, passive, hostile, vehicles, blocks, hoppers.",
+    ),
+    (
+        "lag-bad-seconds",
+        "&cChoose 1 to 60 seconds for /staff lag profile.",
+    ),
+    (
+        "lag-profile-started",
+        "&aStarted {seconds}s profiler (chunks + entities + mods). Report posts when done, or run /staff lag report.",
+    ),
+    (
+        "lag-profile-running",
+        "&eA profiler session is already running ({progress}). Use /staff lag report or /staff lag stop.",
+    ),
+    (
+        "lag-profile-busy",
+        "&cThe mod profiler is busy (/modprofile or event trace is running).",
+    ),
+    (
+        "lag-profile-unavailable",
+        "&cThe server profiler isn't available right now.",
+    ),
+    (
+        "lag-profile-none",
+        "&7No profiler report yet. Run /staff lag profile [seconds].",
+    ),
+    (
+        "lag-profile-not-running",
+        "&7No profiler session is running.",
+    ),
+    ("lag-profile-stopped", "&eStopped profiler early."),
+    (
+        "lag-profile-header",
+        "&6[Lag Profile] &f{status} ({ticks}t) &7| &fTPS {tps} &7| &fMSPT {mspt}ms{note}",
+    ),
+    ("lag-profile-section", "&e{label}: &f{items}"),
+    ("lag-profile-empty", "&7No timed samples recorded."),
+    (
+        "lag-scanning",
+        "&7Scanning {dims} parked dimension(s); report will print next tick.",
+    ),
+    (
+        "lag-scan-busy",
+        "&eA chunk scan is already in progress; try again in a moment.",
+    ),
 ];
 
 #[derive(Clone, Debug)]

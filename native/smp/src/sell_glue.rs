@@ -423,7 +423,7 @@ fn finish(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
     let mut counts = Counts::default();
     let mut back = Vec::new();
     for (stack, whole) in stacks {
-        if sells && plain(&stack) {
+        if sells && plain(&stack) && !stack.held_in_quarantine() {
             *counts.0.entry(game.item_id(&stack)).or_default() += stack.count();
         } else {
             back.push((stack, whole));

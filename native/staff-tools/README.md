@@ -20,6 +20,8 @@ with operator levels, and with a permission handler such as `permissions` when o
 | `/staffmode` | `staff-tools.mode` | op 3 | see below |
 | `/staff log [player] [page]` | `staff-tools.log` | op 3 | what staff did, to whom and when |
 | `/staff purge <player>` | `staff-tools.purge` | op 4 | see below |
+| `/hotchunks [filter]`, `/staff lag [chunks [filter]]` | `staff-tools.lag` | op 3 | TPS/MSPT and top loaded chunks by entities (`all`, `items`, `xp`, `mobs`, `passive`, `hostile`, `vehicles`) or block entities (`blocks`, `hoppers`), with nearest player and click-to-teleport |
+| `/staff lag profile [seconds]`, `/staff lag report`, `/staff lag stop` | `staff-tools.lag` | op 3 | timed chunk/mob/mod profiler (1–60 s, default 5 s) with per-chunk block-entity ms/t and click-to-teleport |
 
 Social spy shows what a player typed, even when another mod (a mute) then refuses it.
 
