@@ -2459,7 +2459,7 @@ fn market_console(smp: &Smp, economy: &Economy, item: Option<&str>, now: i64) ->
     if base.buy <= 0 && base.sell <= 0 {
         return vec![smp_style::info(format!("The market doesn't trade {name}."))];
     }
-    let ways = match (base.buy > 0, base.sell > 0) {
+    let ways = match (base.buy > 0, smp.market.can_npc_sell(&id)) {
         (true, true) => "to buy or sell",
         (true, false) => "to buy (the market doesn't buy it)",
         (false, true) => "to sell (the market doesn't sell it)",

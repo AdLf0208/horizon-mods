@@ -588,7 +588,7 @@ impl Market {
             let value = if best > 0 {
                 let money = economy.map_or_else(|| Economy::number(best), |e| e.money(best));
                 format!("{money} each{suffix}")
-            } else if !buy && self.base(item).sell > 0 {
+            } else if !buy && self.can_npc_sell(item) {
                 "under a coin each (stacks pool)".into()
             } else {
                 "unavailable".into()
@@ -618,7 +618,11 @@ impl Market {
         if base.buy <= 0 && base.sell <= 0 {
             return q;
         }
-        let npc_open = (if buy { base.buy } else { base.sell }) > 0;
+        let npc_open = if buy {
+            base.buy > 0
+        } else {
+            self.can_npc_sell(item)
+        };
         let mut npc_left = if npc_open && !matches!(route, Route::Delivery(_)) {
             npc_limit.min(qty)
         } else {
@@ -834,14 +838,9 @@ impl Market {
                 continue;
             }
             // Scratch contains only touched factors. Earlier lines can move
-            // the price of another member of the same recipe family.
-            scratch
-                .items
-                .entry(item.clone())
-                .or_insert_with(|| crate::smp_market_prices::Track {
-                    factor: self.book.factor(&item),
-                    ..Default::default()
-                });
+            // the price of another member of the same recipe family or a
+            // shared recipe-linked base ingredient.
+            self.seed_scratch(&mut scratch, &item);
             let limit = self.npc_sale_limit(e, who, &item, qty, played);
             let route = delivery.map_or(Route::Market, Route::Delivery);
             let q = self.route(
@@ -860,17 +859,7 @@ impl Market {
                 continue;
             }
             if q.npc_qty > 0 && self.config.dynamic.enabled {
-                let base = self.base(&item);
-                let family = self.family.get(&item).map_or(&[][..], Vec::as_slice);
-                scratch.trade(
-                    &self.config.dynamic,
-                    &item,
-                    family,
-                    base_mid(base.buy, base.sell),
-                    self.unit_move(&item),
-                    q.npc_qty,
-                    false,
-                );
+                self.apply_trade_on(&mut scratch, &item, q.npc_qty, false);
             }
             sale.total = sale.total.saturating_add(q.total);
             sale.lines.push(q);
