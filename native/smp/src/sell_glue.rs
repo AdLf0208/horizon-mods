@@ -529,12 +529,6 @@ fn cancel(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
     let back: Vec<(ItemStack, Whole)> = b.slots.into_iter().flatten().collect();
     let mut out = Vec::new();
     let player = game.player_summary(uuid);
-    if let Some((name, _)) = &player
-        && let Ok(economy) = &mut smp.economy
-    {
-        economy.seen(uuid, name);
-        economy.now = crate::now_ms();
-    }
     if back.is_empty() {
         out.push(Out::Reply("Sell cancelled.".into()));
     } else if player.is_some() && !game.is_local_player(uuid) {
@@ -607,6 +601,8 @@ fn finish(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
         let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
         let now = economy.now;
         out = if let Some(quoted) = b.quoted {
+            economy.seen(uuid, name);
+            economy.now = crate::now_ms();
             let sale = smp
                 .market
                 .sale_quote(economy, uuid, &counts, played, b.delivery);

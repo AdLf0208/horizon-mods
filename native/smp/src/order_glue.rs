@@ -2,7 +2,7 @@
 //! IDs. A row is never resolved by its position in a newly sorted list.
 use super::{GameBag, Smp, sell, tell};
 use crate::{
-    host::Game,
+    host::{Game, MAIN, OFFHAND},
     smp_economy::{Economy, Out, Player},
     smp_market::{Bag, Counts, Market, item_id, title_name},
     smp_market_menu::Cell,
@@ -62,7 +62,7 @@ impl Button {
         }
     }
 
-    fn draw(&self, g: &Game<'_>, e: &Economy, all: bool) -> ItemStack {
+    fn draw(&self, g: &Game<'_>, e: &Economy, all: bool, note: Option<&str>) -> ItemStack {
         let (verb, color, icon, n, total, mut lore) = match self {
             Self::Buy(q) => ("Buy", "green", "lime_concrete", q.qty, q.total, q.lore(e)),
             Self::Sell(_, _, sale) => (
@@ -93,6 +93,9 @@ impl Button {
         );
         let _ = b.set_count(n.min(64));
         lore.push((format!("Total: {}", e.money(total)), "white"));
+        if let Some(note) = note {
+            lore.push((note.to_owned(), "yellow"));
+        }
         g.with_lore(b, &lore)
     }
 }
@@ -111,7 +114,9 @@ pub(super) fn market_button(
                 .native_player_stacks(uuid)
                 .unwrap_or_default()
                 .iter()
-                .flatten()
+                .enumerate()
+                .filter(|(slot, _)| *slot < MAIN || *slot == OFFHAND)
+                .filter_map(|(_, stack)| stack.as_ref())
                 .filter(|stack| crate::host::sellable_plain(stack) && g.item_id(stack) == *id)
                 .map(mod_api::ItemStack::count)
                 .sum();
@@ -131,7 +136,10 @@ pub(super) fn market_button(
         }
         _ => return None,
     };
-    Some((button.draw(g, e, matches!(cell, Cell::SellAll(_))), button))
+    Some((
+        button.draw(g, e, matches!(cell, Cell::SellAll(_)), None),
+        button,
+    ))
 }
 
 #[derive(Clone, Copy, Default)]
@@ -235,15 +243,9 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
                     continue;
                 }
                 let button = Button::Buy(q);
-                let drawn = button.draw(g, e, slot == 25);
-                slots[slot] = Some(if slot == 25 && o.remaining_qty > 2304 {
-                    g.with_lore(
-                        drawn,
-                        &[("Limited to 2,304 items per click.".into(), "yellow")],
-                    )
-                } else {
-                    drawn
-                });
+                let note = (slot == 25 && o.remaining_qty > 2304)
+                    .then_some("Limited to 2,304 items per click.");
+                slots[slot] = Some(button.draw(g, e, slot == 25, note));
                 actions.insert(slot, Action::Buy(o.id, button));
             }
         }
@@ -326,7 +328,9 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
         format!("Order Book · {} · {}/{}", tab_name, page.index + 1, pages)
     };
     for cell in slots.iter_mut().skip(45).take(9) {
-        *cell = Some(g.button("minecraft:gray_stained_glass_pane", " ", "gray"));
+        if cell.is_none() {
+            *cell = Some(g.button("minecraft:gray_stained_glass_pane", " ", "gray"));
+        }
     }
     for (slot, icon, label, tab) in [
         (46, "book", "All", Tab::All),
