@@ -31,6 +31,30 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "2dad96c7f73f48fa4117c19af917715169eaec4b22a19c04495f05cb956b4665"
+changelog = """LaserIO 0.2.9 strong (direct) redstone output @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49725647800 SUCCESS route github/full (RED49718051395 no method with_rs_strong EXIT101 baseline33; greens49720593733 E0658 const clamp manual, 49723227274 far lamp dark beyond-wake added, 49724612093 phase-U snapshot race moved after strength-0 proof) released0.2.110: gate Next-slice verbatim strong remainder licence0 dispatch0 manifest0.2.8 fdbabba5 63958B PR #2488 OPEN main0.2.6-at-gate 0.2.9 unused upstream clone4d278a63 deleted getStrong41 +15 LaserNodeBE456-457 weak strips/direct-only-strong LaserNode160-164 BE425-437 pin block_signal direct flag modularrouters precedent + wake touched block strong changes. Landed strong rsout Card.rs_strong bit18 /laserio strong on|off mirror (strength,strong) per face block_signal output_signal weak=strength either direct=strength-only-strong else0 weak rsout direct now0 upstream-correct publish wakes touched block face strong-flip re-reads strong neighbour re-emits beyond deferred count-filter/allow-deny/multi-entry/fluid energy blocked stands. Evidence unit35 (33+2) fmt/clippy/native0 PASS phaseV weak lever-on near lit=true far=false above-stone=false readout east rsout strength15 strong far lit=true above-stone lit=true near lit strength15 strong weak-again far dark near lit A-U intact EXIT0 SELFTEST_STRONG FAIL far stayed dark weak rig EXIT1 adaptation SELFTEST=0 SELFTEST_STRONG=1 recorded no shots text only. Package65400B 2dad96c7 x2 lock-free identical deployed root 0.2.9 check/fits0 gates slice0 e2e20strict0 verify1of1 skills PASS cleanup clone4.3M tmps target64K deleted report var/migration/slice-laserio-strong.md publishable yes appended retained #2488 state checked manual gh."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "fdbabba5f74bef3ac396eb301e6d7d6ef1ae37b21cf4c39057cb86f610dac25e"
+changelog = """LaserIO 0.2.8 redstone input cards @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49715967298 SUCCESS route github/full (auto said circle then probe GH; RED49714055255 no variant RsIn EXIT101 baseline31; green-attempt49715282107 E0502 borrow hoisted) released0.2.110: gate Next-slice verbatim rs-input licence0 dispatch0 manifest already7ec3f5b 0.2.7 2ad31c6d 62805B PR #2488 OPEN main0.2.6 0.2.8 unused baseline49708190054/31 adopted upstream clone4d278a63 deleted input CardRedstone mode0 level.getSignal(nodePos.relative(direction),direction) per side max-fold channel LaserNodeBE313-349 merge356-372 pin LevelRef::signal host pos direction = SignalGetter incl block_signal pin neighbour scan signal(rel,dir) exact shape modularrouters precedent. Landed RsIn bit15 /laserio mode rsin tick reads external strength step(pos,face) ALL[face] folds fold_channel max clamp0..15 alongside sensor publishers rsout+gated follow moves no items readout rsin strength N deferred count-filter strong allow/deny multi-entry fluid/energy blocked(no ENERGY source/sink jar) stands. Evidence unit33 (31+2) fmt/clippy/native0 PASS phaseU lever off lit=false strength0 lever on lever[face=wall,facing=east,powered=true] lit=true strength15 gated extract moved source19/target2 echo lever off dark held EXIT0 SELFTEST_RSINPUT FAIL lamp stayed dark lever off EXIT1 adaptation SELFTEST=0 SELFTEST_RSINPUT=1 recorded no shots text only. Package63958B fdbabba5 x2 lock-free identical deployed root 0.2.8 check/fits0 gates slice0 e2e18strict0 verify1of1 skills PASS cleanup clone4.3M tmps target64K deleted report var/migration/slice-laserio-rsinput.md publishable yes appended retained #2488 state checked manual gh."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "2ad31c6dac6555ff36498dc05b81da1779822481e68b87df60ea1eae9e09f893"
+changelog = """LaserIO 0.2.7 sensor + redstone output/gating @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49708190054 SUCCESS route github/full (auto said circle, Circle dispatch HTTP401 recorded then probe GH; attempts RED49690102421 no variant Sensor/RsOut EXIT101 baseline28, 49695434451 E0308 LevelKey, 49696143036 duplicate block_part launch death, 49696945674/49700377555 phase-K straddle settled polling, 49697967732/49703881290 flip-off destroy-replace, 49705019598 player void park floor, 49706278343 gate-ordering race inverted-leg) released0.2.110: gate Next-slice verbatim gap4 sensors/redstone licence0 dispatch0 manifest already7ec3f5b 0.2.6 no recut delivered58244B 216f6d79 main0.2.4+PR2413-open-at-gate merged-by-publish main0.2.6 0.2.7 unused baseline49669723632/28 adopted. Landed sensor TransferMode bit13 filter strength15 accepted-stack else0 moves nothing no-filter never matches senseItems empty; rsout bit14 emits channel strength own face block_signal mirrored NeighbourUpdate wake deviation separate CardRedstone item not ported item-card mode weak-only; rs_gate bits16-17 low@0 high>0 own channel single-channel deviation sensors always sense inserts ungated /laserio info readouts deferred count-filter/rs-input/strong/allow-deny deviations energy blocked(no ENERGY source/sink jar) stands. Evidence unit31 fmt/clippy/native0 PASS phaseT unmatched lit=false stone20/dirt0 strength0 gate high matched5 dirt lit=true15 extract18/2 flipped-off dark0 A-S intact EXIT0 SELFTEST_SENSOR FAIL lamp stayed dark stone20 dirt0 EXIT1 inverted leg adaptation SELFTEST=0 SELFTEST_SENSOR=1 recorded no shots text only. Package62805B 2ad31c6d x2 lock-free identical deployed root 0.2.7 check/fits0 gates slice0 e2e16strict0 verify1of1 skills PASS cleanup clone4.3M tmps target64K deleted report var/migration/slice-laserio-topup.md publishable yes Update fresh manual gh (#2413 MERGED checked)."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-15"
 game = "26.3"
