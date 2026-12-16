@@ -1,0 +1,20 @@
+id = "fallingleaves"
+kind = "native-mod"
+name = "Falling Leaves"
+summary = "Leaves shed falling particles on decay and break."
+authors = ["Fourmisain", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/fallingleaves"
+icon = "icons/fallingleaves.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-16"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "eddf5ef8d62a51dc0a21be946f0518dc1790ac2dcd13f74bd272b4bb5e8e9a8d"
+changelog = """Falling Leaves first slice 0.1.0 @7ec3f5b MIT rank0 (Tier G skipped no-repo at slice time; repo AdLf0208/fallingleaves created owner ruling after landing, local fallback released0.2.110 native-build native-7ec3f5b-2a6685d90242): gate MIT jar LICENSE_fallingleaves+fabric.mod.json+Modrinth sha1 matches jar sha67e2071d licence-cache assets MIT whole jar carried1283B (927B textures byte-identical+356B particle JSONs) ledger added licence0 dispatch0 registry404 census zero blocks NO pile feature upstream pile recorded not-ported-not-gap pin block_animate_tick/add_particle/providers tag random_tick decay break_block PRESENT exact client block-read absent blocked(client-block-read) approximated block_collision recorded. Landed ambient shed (regular0.01 spruce-conifer0 jungle0 persistent never) decay burst binomial9 break burst binomial3 +1 floor deviation provider gravity/sway/fade/200tick life native-mod0.1.0. TDD red8failed -> green11 clippy/fmt0 proof parsed default EXIT0 counts baseline0 stone0 oak166 persistent192 decay197 break201 (stone+persistent exact differentials; End scenario after Overworld canopy leaks+3..7 recorded) SELFTEST EXIT1 (C1=7 C2=203) screenshot read-opened final98164963 canopy+readout visible no particle pixels claimable NO visual claim PNG deleted counter submission-side client_particle_added0 recorded not hidden. Package20957B eddf5ef8 x2 identical deployed root version0.1.0 check/fits0 gates slice0 e2e2strict0 verify1of1 skills PASS cleanup export273M native320M superseded target1.1G PNG clone deleted selected native2a6685d retained shared-instance reason report var/migration/slice-fallingleaves-first.md FIRST PUBLICATION kind native-mod."""
+
