@@ -31,6 +31,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "216f6d7901e91f73e5f036134daeaa6884aca751facc8300e10e51a09fa300d9"
+changelog = """LaserIO 0.2.6 stock level keep-at-level @7ec3f5b MIT rank0 hosted run49669723632 SUCCESS route github/full GHcore94 Circle29631/30000 released0.2.110 (TDD red49662963075 unit101 no variant Stock/stock_want baseline26; intermediate49666394752 fmt-only behavior green inverted exposed pre-existing I-phase harness race filter-before-mode in I/K/S fixed): gate deferred rows quoted stock behaviours/stocker not ported gap4 untouched allow/deny+multi-entry deviations stand energy short blocked(no ENERGY source/sink jar) upstream STOCK BaseCard40 LaserNodeBE195-196 collection filter required1456 keep-at-level findItemStack1640-1658 amtHad>=desired prune want=min(desired-amtHad,extractAmt) sources channel-matched inserters1688 level FilterCount BaseCardCache111-128 regulate1354-1368 landed already_holding laser437-452 ResourceHandler::amount sdk507 capped_insert runtime289-301 cap_<face> persistence laser201-256 pin level stock_<face> Tag::Int replace_data destination already_holding keep-at-level stock_want tick source pull reversed run_card transaction card /laserio mode stock bit12 old saves intact + /laserio stock ALL expressible merge #2413 OPEN main0.2.4-at-gate then (0.2.5 record on #2413 branch) 0.2.6 unused. Landed stock level+keep-at-level+config; regulate excess NOT ported deferred upstream default-off, exact mode not ported, basic unbounded not ported explicit level required, sensors/redstone next slice. Evidence 28passed (26+2 saved-encoding roundtrip) fmt/clippy/package/native0 S before source20 target preload18 north stock level20 after60ticks source18 target20 after120 same container slot0 dirt20 exact J/K green cap20 source18 dirt15/stone0 SELFTEST_STOCK FAIL target stayed18 stock10 below preload18 source20 EXIT1 default PASS EXIT0 A-K/S/R/L/G no e2e-shots text only. Package58244B 216f6d79 x2 identical deployed root version0.2.6@7ec3f5b/e59da909 check0 gates slice0 e2e14strict0 verify1of1 skills PASS cleanup upstream clone4.3M wf896K tmp60K target60K Cargo.lock deleted report var/migration/slice-laserio-stock11.md publishable yes Update appended retained #2413 state checked at publish manual gh."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "ad4ca26a0c8d8dc837fe4de5d71537b5073ebd41644f4beda7181a3298d59da7"
+changelog = """LaserIO 0.2.5 inserter count cap + NBT filter @7ec3f5b MIT rank0 hosted run49659182968 SUCCESS route github/full GHcore93 Circle29631/30000 released0.2.110 (red49647934856 capped_insert/clamp_cap/Nbt missing101 baseline23; intermediates49650924293 const-min E0658 49655276956 clippy collapsible_if x2 49657187964 G-leg missing root package J/K already green kept): gate deferred rows quoted upstream ItemHandlerUtil170-179 insert only filterCount-alreadyInInv BaseCardCache111-128,235-242 LaserNodeBE1689 landed predicate/ResourceHandler::amount already holding pin per-destination persistence BE Tag::Int cap_<face> destination count amount(host,slot) summed matching component ItemResource::component insert tick level_tick_post pass ALL expressible no blocked energy short blocked(no ENERGY source/sink jar) merge #2389 OPEN-at-gate merged by publish main0.2.4 0.2.5 unused. Landed capped_insert/clamp_cap/ItemFilter::Nbt/accepts_stack runtime cap persistence+destination count+inserter acceptance laser.rs /laserio cap lib.rs e2e phases J/K SELFTEST_COUNTCAP G-leg precondition horizon0.2.5. Evidence 26tests (23+3) fmt/clippy/package0 exact bytes2c1ab84+workflow adaptation SELFTEST=0 SELFTEST_COUNTCAP=1 @0586fad J before source20 target preload18 after80ticks cap20 source18 target20 after140 source18 target20 K Replaced1slot marked readout west filter nbt:minecraft:custom_name source stone20 dirt15 target stone0 dirt5 SELFTEST FAIL target stayed18 cap10 below preload18 source20 EXIT1 default PASS EXIT0 A-K/R/L/G+I/I2 same run no e2e-shots text only. Package56356B ad4ca26a x2 identical deployed root version0.2.5@7ec3f5b check0 gates slice0 e2e12strict0 verify1of1 skills PASS cleanup target56K Cargo.lock wf752K deleted report var/migration/slice-laserio-next10.md publishable yes Update fresh manual gh (#2389 merged checked; main head0.2.4)."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-15"
 game = "26.3"
