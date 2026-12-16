@@ -2,6 +2,9 @@ id = "fallingleaves"
 kind = "native-mod"
 name = "Falling Leaves"
 summary = "Leaves shed falling particles on decay and break."
+description = """
+A port of Falling Leaves 1.17.1 (Fourmisain/fallingleaves, MIT), slice 1: client-side falling-leaf particles shed by leaf blocks. Leaf blocks picked by the client's ambient display tick, decaying leaves (distance 7, not persistent) and player-broken leaves spawn regular or conifer falling-leaf particles that drift down, sway and fade over 200 ticks. Per-block spawn chances follow upstream defaults (regular leaves 0.01 per pick, spruce conifer 0, jungle 0; player-placed persistent leaves never spawn). Readout command: /fallingleaves spawned. Not yet ported: snow particles, cherry petal rate, the wind system, seasons, the config file and GUI, texture-average leaf tinting, and the exact free-space-below collision check (approximated with the block below's collision).
+"""
 authors = ["Fourmisain", "AdLf0208"]
 owners = ["AdLf0208"]
 owner_ids = [107615167]
