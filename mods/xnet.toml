@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-16"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "ee00c5962ab9eaaf70d7ce09dc908cfd7bd4c178a24cfb7bfb4d8d405832e79e"
+changelog = """XNet 0.2.19 fluid channel round-robin + /xnet speed @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.17 (0.2.18 on open PR #2610): upstream FluidChannelSettings.java:49 fluid defaults round robin (item stays priority), rotates destination plan by shared per-channel session offset, /xnet speed edits fluid entries via fluid screen tick list FluidConnectorSettings.java:169-178,219-231. TDD red hosted 13 compile errors EXIT:101 baseline 69 -> green GH run 49857720470 SUCCESS: 72 passed fmt/clippy0 package build0 native-build0 e2e PASS EXIT:0 roundrobin window 2,000/2,000 mB vs priority window 4,000/0 speed-40 window 1 operation where default pays 2 inverted SELFTEST=fluidroundrobin FAIL naming split EXIT:1; Circle tried first ROUTE_DECISION backend=circle full workflow 11da41bc failed compiling intermediate bytes E0502 fixed, final legs --backend github. Package 146,397 B sha ee00c596 x2 byte-identical check/fits0; gates slice strict0 e2e91/91 strict skills PASS vision PASS. Visual: headless (round-robin split and speed interval are machine state with no rendered surface; identical blocks render in both modes; only oracle parsed readout), no frames, no visual claim. Next fluid filter and minmax stock levels."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-16"
 game = "26.3"
