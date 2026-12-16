@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "2c45877cc872f9d9d1bf220f2deb31db9a75c6656b3a88703d1d080121fea6cb"
+changelog = """SFM 0.2.4 disk + label gun family @7ec3f5b MPL-2.0 rank1 dispatch0 OURS-on-main Update main0.2.3 no recut: disk item and labelgun item ported (upstream id sfm:labelgun per SFMItems.java:74), use_item_on_block/use_without_item/block_drops/ItemStack components/PlayerRef slot ops all pin surfaces. TDD red run 49816298779 38 passed 7 failed not yet implemented -> GREEN hosted run 49834554305 (GH override, branch test/github-actions-sfm): fmt/clippy 0, 45 passed, native-7ec3f5b-f88c0ce564a9, e2e PASS EXIT:0 phases L disk state no_program -> extract disk=none -> reinsert running -> break+reinsert running triggers=1 disk-less break differential no disk; M label g 1 block after gun push negative click no label; N relaunch disk=sitem:disk state=running label listed; inverted SELFTEST FAIL chest B gained diamonds EXIT:1. Package 60,427 B sha 2c45877c x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e13/13 strict skills PASS. No screenshots headless. Next gun modes and disk/menu GUIs."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
