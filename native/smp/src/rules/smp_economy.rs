@@ -122,6 +122,7 @@ pub struct Player {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Out {
     Reply(String),
+    Styled(String, &'static str),
     Error(String),
     Tell(u128, String),
     /// A line to every player (and the server's log).
@@ -740,6 +741,10 @@ impl Economy {
 
     /// `1,250 coins`.
     pub fn money(&self, amount: i64) -> String {
+        format!("{} {}", Self::number(amount), self.config.currency)
+    }
+
+    pub fn number(amount: i64) -> String {
         let digits = amount.unsigned_abs().to_string();
         let mut out = String::new();
         for (i, c) in digits.chars().enumerate() {
@@ -749,7 +754,7 @@ impl Economy {
             out.push(c);
         }
         let sign = if amount < 0 { "-" } else { "" };
-        format!("{sign}{out} {}", self.config.currency)
+        format!("{sign}{out}")
     }
 
     fn entry(

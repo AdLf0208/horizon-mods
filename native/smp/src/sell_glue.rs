@@ -33,7 +33,7 @@ const WHY: &str = "sell menu";
 pub(super) struct SellBox {
     pub(super) window: i32,
     slots: Vec<Option<(ItemStack, Whole)>>,
-    delivery: Option<u64>,
+    delivery: Option<(u64, super::orders::Location)>,
     quoted: Option<Sale>,
 }
 
@@ -252,12 +252,7 @@ fn render(
     let (title, color, mut lore) =
         if let (Some(sale), Ok(e), true) = (&quote, &smp.economy, has_items) {
             let mut lines = Vec::new();
-            let players: i64 = sale.lines.iter().map(|q| q.total - q.npc_coins).sum();
             let money = |n: i64| e.money(n);
-            lines.push((format!("Players after tax: {}", money(players)), "aqua"));
-            if delivery.is_none() {
-                lines.push((format!("Market: {}", money(sale.total - players)), "gold"));
-            }
             for q in sale.lines.iter().take(MAX_PREVIEW_LINES) {
                 let kept = q.requested_qty.saturating_sub(q.qty);
                 lines.push((
@@ -281,7 +276,6 @@ fn render(
                     "gray",
                 ));
             }
-            lines.push(("Click or close to confirm".into(), "gray"));
             (format!("Sell for {}", money(sale.total)), "green", lines)
         } else {
             preview_button(smp, uuid, &counts, has_items)
@@ -304,12 +298,30 @@ fn render(
         );
         lore.push(("Other items return to you".into(), "gray"));
     }
+    if let Some(sale) = &quote {
+        let player_qty: u32 = sale
+            .lines
+            .iter()
+            .flat_map(|q| &q.players)
+            .map(|fill| fill.qty)
+            .sum();
+        if player_qty > 0 {
+            lore.push((
+                format!("Includes {player_qty}× filled by player orders (fee included)"),
+                "gray",
+            ));
+        }
+    }
     let preview = game.button("minecraft:emerald", &title, color);
     view[PREVIEW] = Some(if lore.is_empty() {
         preview
     } else {
         game.with_lore(preview, &lore)
     });
+    if delivery.is_some() {
+        view[ITEM_SLOTS] =
+            Some(game.button("minecraft:arrow", "Back to orders (return items)", "white"));
+    }
     view[CANCEL] = Some(game.with_lore(
         game.button("minecraft:barrier", "Cancel (return all items)", "red"),
         &[("Closes the menu without selling".into(), "gray")],
@@ -327,7 +339,7 @@ pub(super) fn render_open(
         return None;
     }
     let b = smp.sell_boxes.get(&uuid)?;
-    let (items, quote) = render(game, smp, uuid, &b.slots, b.delivery);
+    let (items, quote) = render(game, smp, uuid, &b.slots, b.delivery.as_ref().map(|d| d.0));
     // A background refresh cannot waive the payout the player has seen.
     if let Some(new) = quote
         && b.quoted.as_ref().is_none_or(|old| new.honors(old))
@@ -358,8 +370,31 @@ pub(super) fn open(
     open_box(game, smp, me, trades, None)
 }
 
-pub(super) fn deliver(game: &mut impl SellHost, smp: &mut Smp, me: &Player, id: u64) -> Vec<Out> {
-    open_box(game, smp, me, true, Some(id))
+pub(super) fn deliver(
+    game: &mut impl SellHost,
+    smp: &mut Smp,
+    me: &Player,
+    id: u64,
+    from: super::orders::Location,
+) -> Vec<Out> {
+    open_box(game, smp, me, true, Some((id, from)))
+}
+
+/// Remove custody before replacing the window. Its close callback must
+/// never settle a delivery after Back has returned the items.
+pub(super) fn back(
+    game: &mut impl SellHost,
+    smp: &mut Smp,
+    uuid: u128,
+    slot: i32,
+) -> Option<super::orders::Location> {
+    if slot != ITEM_SLOTS as i32 || !game.is_local_player(uuid) {
+        return None;
+    }
+    let (_, from) = smp.sell_boxes.get_mut(&uuid)?.delivery.take()?;
+    let b = smp.sell_boxes.remove(&uuid)?;
+    cancel(game, smp, uuid, b);
+    Some(from)
 }
 
 fn open_box(
@@ -367,7 +402,7 @@ fn open_box(
     smp: &mut Smp,
     me: &Player,
     trades: bool,
-    delivery: Option<u64>,
+    delivery: Option<(u64, super::orders::Location)>,
 ) -> Vec<Out> {
     if !smp.market.config.enabled {
         return vec![Out::Error("The market is closed.".into())];
@@ -390,8 +425,9 @@ fn open_box(
         finish(game, smp, me.uuid, old);
     }
     let slots = vec![None; ITEM_SLOTS];
-    let (initial, quoted) = render(game, smp, me.uuid, &slots, delivery);
-    let title = delivery.map_or_else(|| "Sell".into(), |id| format!("Deliver to order #{id}"));
+    let id = delivery.as_ref().map(|d| d.0);
+    let (initial, quoted) = render(game, smp, me.uuid, &slots, id);
+    let title = id.map_or_else(|| "Sell".into(), |id| format!("Deliver to order #{id}"));
     let window = game.open_menu(me.uuid, ROWS, Text::literal(title), initial);
     match window {
         Some(window) => {
@@ -505,7 +541,7 @@ pub(super) fn clicked(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, slot:
     let items = smp
         .sell_boxes
         .get(&uuid)
-        .map(|b| render(game, smp, uuid, &b.slots, b.delivery));
+        .map(|b| render(game, smp, uuid, &b.slots, b.delivery.as_ref().map(|d| d.0)));
     if let Some((items, quote)) = items {
         if let Some(b) = smp.sell_boxes.get_mut(&uuid) {
             b.quoted = quote;
@@ -594,9 +630,13 @@ fn finish(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
         out = if let Some(quoted) = b.quoted {
             economy.now = crate::now_ms();
             economy.seen(uuid, name);
-            let sale = smp
-                .market
-                .sale_quote(economy, uuid, &counts, played, b.delivery);
+            let sale = smp.market.sale_quote(
+                economy,
+                uuid,
+                &counts,
+                played,
+                b.delivery.as_ref().map(|d| d.0),
+            );
             smp.market
                 .exchange_sell(economy, &me, &mut counts, sale, Some(&quoted))
         } else {
@@ -1066,6 +1106,54 @@ mod tests {
                 may: crate::smp_perm::Grants::NONE,
             };
             (uuid, me)
+        }
+
+        #[test]
+        fn npc_only_preview_shows_only_the_item_and_payout() {
+            let (uuid, me) = alex();
+            let mut host = FakeSellHost::new(uuid);
+            let (mut smp, dir) = test_smp("npc-preview", uuid);
+            smp.market.config.orders.enabled = true;
+            host.give_slot(uuid, 0, "minecraft:diamond", 1);
+            assert!(open(&mut host, &mut smp, &me, true, "sell").is_empty());
+            clicked(&mut host, &mut smp, uuid, (SIZE + 27) as i32);
+            let slots = &host.open_windows[&uuid].1;
+            let patch = slots[PREVIEW]
+                .as_ref()
+                .unwrap()
+                .components()
+                .unwrap()
+                .as_nbt();
+            assert_eq!(
+                patch.get(&"minecraft:custom_name".into()),
+                Some(&Tag::String("green:Sell for 159 coins".into()))
+            );
+            assert_eq!(
+                patch.get(&"minecraft:lore".into()),
+                Some(&Tag::List(vec![Tag::String(
+                    "white:1 × Diamond: 159 coins".into()
+                )]))
+            );
+            std::fs::remove_dir_all(dir).ok();
+        }
+
+        #[test]
+        fn delivery_back_returns_every_item_before_the_old_window_closes() {
+            let (uuid, me) = alex();
+            let mut host = FakeSellHost::new(uuid);
+            let (mut smp, dir) = test_smp("delivery-back", uuid);
+            smp.market.config.orders.enabled = true;
+            host.give_slot(uuid, 0, "minecraft:diamond", 4);
+            let from =
+                crate::glue::orders::Location::from_market(crate::smp_market_menu::Page::Main);
+            assert!(deliver(&mut host, &mut smp, &me, 1, from).is_empty());
+            clicked(&mut host, &mut smp, uuid, (SIZE + 27) as i32);
+            assert_eq!(host.count_item(uuid, "minecraft:diamond"), 0);
+            assert!(back(&mut host, &mut smp, uuid, 45).is_some());
+            closed(&mut host, &mut smp, uuid);
+            assert_eq!(host.count_item(uuid, "minecraft:diamond"), 4);
+            assert_eq!(smp.economy.as_ref().unwrap().balance(uuid), 0);
+            std::fs::remove_dir_all(dir).ok();
         }
 
         #[test]

@@ -5,7 +5,7 @@ use crate::{
     host::{Game, MAIN, OFFHAND},
     smp_economy::{Economy, Out, Player},
     smp_market::{Bag, Counts, Market, item_id, title_name},
-    smp_market_menu::Cell,
+    smp_market_menu::{Cell, EXCHANGE, Page as MarketPage},
     smp_orderbook::{NewOrder, Quote, Sale},
     smp_perm::Grants,
     smp_store::uuid_string,
@@ -19,7 +19,7 @@ fn parse_order_id(raw: &str) -> Result<u64, String> {
         .map_err(|_| "Invalid order ID.".into())
 }
 
-#[derive(Clone)]
+#[derive(Clone, PartialEq)]
 pub(super) enum Button {
     Buy(Quote),
     Sell(String, u32, Sale),
@@ -142,7 +142,7 @@ pub(super) fn market_button(
     ))
 }
 
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy, Default, PartialEq)]
 enum Tab {
     #[default]
     All,
@@ -151,14 +151,31 @@ enum Tab {
     Mine,
 }
 
-#[derive(Default, Clone, Copy)]
+#[derive(Default, Clone, Copy, PartialEq)]
 struct Page {
     tab: Tab,
     index: usize,
     detail: Option<u64>,
 }
 
+#[derive(Clone)]
+pub(super) struct Location {
+    page: Page,
+    market: MarketPage,
+}
+
+impl Location {
+    pub(super) fn from_market(market: MarketPage) -> Self {
+        Self {
+            page: Page::default(),
+            market,
+        }
+    }
+}
+
+#[derive(Clone, PartialEq)]
 enum Action {
+    Market(MarketPage),
     Show(Page),
     Deliver(u64),
     Buy(u64, Button),
@@ -167,21 +184,43 @@ enum Action {
     Close,
 }
 
-#[derive(Default)]
 pub(super) struct View {
     pub window: i32,
-    page: Page,
+    title: String,
+    location: Location,
     actions: HashMap<usize, Action>,
 }
 
-fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<(), String> {
-    let e = smp.economy.as_ref().map_err(|_| "Economy unavailable.")?;
+fn market_switch(market: &MarketPage) -> (usize, String, Action) {
+    let label = match market {
+        MarketPage::Item(id, ..) => format!("Back to {}", title_name(id)),
+        MarketPage::Category(..) => "Back to category".into(),
+        MarketPage::Main => "Market".into(),
+    };
+    (EXCHANGE, label, Action::Market(market.clone()))
+}
+
+pub(super) fn open(
+    g: &mut Game<'_>,
+    smp: &mut Smp,
+    who: u128,
+    location: Location,
+    refresh: Option<i32>,
+) -> Result<(), String> {
+    let Location { mut page, market } = location;
+    let filter = match &market {
+        MarketPage::Item(item, ..) => Some(item),
+        _ => None,
+    };
+    let e = smp.economy.as_mut().map_err(|_| "Economy unavailable.")?;
+    e.now = crate::now_ms();
     let mut slots = vec![None; 54];
     let mut actions = HashMap::new();
     let owner = uuid_string(who);
     let mut entries: Vec<_> = e
         .orders
         .entries(e.now)
+        .filter(|(_, o)| filter.is_none_or(|id| id == &o.item))
         .filter(|(bid, o)| match page.tab {
             Tab::All => true,
             Tab::Bids => *bid,
@@ -322,10 +361,11 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
         if empty {
             slots[22] = Some(g.with_lore(
                 g.button("minecraft:paper", "No orders here", "gray"),
-                &[("Try another tab or post an order.".into(), "gray")],
+                &[("Use /order help to post an order.".into(), "gray")],
             ));
         }
-        format!("Order Book · {} · {}/{}", tab_name, page.index + 1, pages)
+        let heading = filter.map_or_else(|| "Order Book".into(), |id| title_name(id));
+        format!("{heading} · {tab_name} · {}/{}", page.index + 1, pages)
     };
     for cell in slots.iter_mut().skip(45).take(9) {
         if cell.is_none() {
@@ -336,14 +376,24 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
         (46, "book", "All", Tab::All),
         (47, "emerald", "Buy Orders", Tab::Bids),
         (48, "gold_ingot", "Sell Offers", Tab::Asks),
-        (50, "player_head", "My Orders", Tab::Mine),
+        (49, "player_head", "My Orders", Tab::Mine),
     ] {
-        let active = std::mem::discriminant(&page.tab) == std::mem::discriminant(&tab);
-        let tab_lore = if active {
+        let active = page.tab == tab;
+        let mut tab_lore = if active {
             vec![("Active tab".into(), "aqua")]
         } else {
             Vec::new()
         };
+        if tab == Tab::Mine {
+            tab_lore.push(("Use /order help to post an order.".into(), "gray"));
+            tab_lore.push((
+                format!(
+                    "Seller fee: {}%",
+                    smp.market.config.orders.tax_percent.min(99)
+                ),
+                "gray",
+            ));
+        }
         slots[slot] = Some(g.with_lore(
             g.button(
                 &format!("minecraft:{icon}"),
@@ -360,20 +410,9 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
             }),
         );
     }
-    slots[49] = Some(g.with_lore(
-        g.button("minecraft:writable_book", "Post an order", "yellow"),
-        &[
-            ("/order buy <item|hand> <count> <price>".into(), "green"),
-            ("/order sell <item|hand> <count> <price>".into(), "gold"),
-            (
-                format!(
-                    "Seller tax: {}%",
-                    smp.market.config.orders.tax_percent.min(99)
-                ),
-                "gray",
-            ),
-        ],
-    ));
+    let (slot, label, action) = market_switch(&market);
+    slots[slot] = Some(g.button("minecraft:compass", &label, "aqua"));
+    actions.insert(slot, action);
     let waiting = e.orders.waiting(who);
     slots[51] = Some(g.button(
         "minecraft:chest",
@@ -383,18 +422,146 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
     actions.insert(51, Action::Claim);
     slots[52] = Some(g.button("minecraft:barrier", "Close", "red"));
     actions.insert(52, Action::Close);
+    // Reuse a window only when every click still refers to the same order
+    // and quote. A queued click cannot accept a price or quantity change.
+    if let Some(view) = smp.order_menus.get(&who)
+        && refresh == Some(view.window)
+        && title == view.title
+        && actions == view.actions
+    {
+        g.native_set_menu_items(who, slots);
+        return Ok(());
+    }
     let window = g
-        .native_open_menu(who, 6, Text::literal(title), slots)
+        .native_open_menu(who, 6, Text::literal(title.clone()), slots)
         .ok_or("Could not open orders.")?;
     smp.order_menus.insert(
         who,
         View {
             window,
-            page,
+            title,
+            location: Location { page, market },
             actions,
         },
     );
     Ok(())
+}
+
+pub(super) fn help(topic: &str, enabled: bool) -> Vec<Out> {
+    let lines = match topic {
+        "market" => {
+            let mut lines = vec![
+                ("Market", "gold"),
+                (
+                    "/market diamond  ·  See prices and trade diamonds.",
+                    "green",
+                ),
+                (
+                    "/worth diamond  ·  Check the current buy and sell prices.",
+                    "gray",
+                ),
+                (
+                    "/buy diamond 16  ·  Buy 16 at the best available prices.",
+                    "green",
+                ),
+                (
+                    "/sell  ·  Put items in the box and close it to sell.",
+                    "gold",
+                ),
+            ];
+            if enabled {
+                lines.push(("/orders  ·  Browse orders and claim deliveries.", "aqua"));
+            }
+            lines
+        }
+        "buy" => vec![
+            ("Buy orders", "gold"),
+            (
+                "/order buy diamond 16 200  ·  Buy up to 16 at 200 each or less.",
+                "green",
+            ),
+            (
+                "/order buy hand 16 200  ·  Use the item in your hand.",
+                "green",
+            ),
+            (
+                "Coins are reserved for unfilled orders. Collect purchases with /order claim.",
+                "gray",
+            ),
+        ],
+        "sell" => vec![
+            ("Sell offers", "gold"),
+            (
+                "/order sell diamond 16 200  ·  Offer 16 diamonds at 200 each.",
+                "green",
+            ),
+            (
+                "/order sell hand 16 200  ·  Sell 16 of the item in your hand.",
+                "green",
+            ),
+            (
+                "Only plain, stackable items can be listed. Seller fees apply.",
+                "gray",
+            ),
+        ],
+        "cancel" => vec![
+            ("Cancel an order", "gold"),
+            (
+                "/order cancel #5  ·  Replace #5 with the ID from My Orders.",
+                "green",
+            ),
+            (
+                "Unused coins return to your balance. Items go to /order claim.",
+                "gray",
+            ),
+        ],
+        _ => vec![
+            ("Order book", "gold"),
+            ("/orders  ·  Browse offers or manage My Orders.", "aqua"),
+            (
+                "/order buy diamond 16 200  ·  Bid for 16 diamonds at 200 each.",
+                "green",
+            ),
+            (
+                "/order sell hand 16 200  ·  Sell 16 of the item in your hand at 200 each.",
+                "gold",
+            ),
+            ("/order cancel #5  ·  Cancel your order by ID.", "gray"),
+            (
+                "/order claim  ·  Collect purchases and returned items.",
+                "gray",
+            ),
+        ],
+    };
+    lines
+        .into_iter()
+        .map(|(line, color)| Out::Styled(line.into(), color))
+        .collect()
+}
+
+fn check_access(g: &Game<'_>, smp: &Smp, me: &Player, trades: bool) -> Result<(), String> {
+    if !smp.market.config.enabled || !smp.market.config.orders.enabled {
+        return Err("Orders are closed.".into());
+    }
+    if !trades || smp.in_trade(me.uuid) || !g.is_local_player(me.uuid) {
+        return Err(
+            "Use orders in survival or adventure after finishing your trade or transfer.".into(),
+        );
+    }
+    Ok(())
+}
+
+pub(super) fn start(
+    g: &mut Game<'_>,
+    smp: &mut Smp,
+    me: &Player,
+    trades: bool,
+    market: MarketPage,
+) -> Result<(), String> {
+    check_access(g, smp, me, trades)?;
+    let e = smp.economy.as_mut().map_err(|_| "Economy unavailable.")?;
+    e.seen(me.uuid, &me.name);
+    open(g, smp, me.uuid, Location::from_market(market), None)
 }
 
 pub(super) fn command(
@@ -407,31 +574,46 @@ pub(super) fn command(
     if !smp.market.config.enabled || !smp.market.config.orders.enabled {
         return Err("Orders are closed.".into());
     }
-    if !trades || smp.in_trade(me.uuid) || !g.is_local_player(me.uuid) {
-        return Err(
-            "Use orders in survival or adventure after finishing your trade or transfer.".into(),
-        );
+    let words: Vec<_> = line.split_whitespace().collect();
+    match words.as_slice() {
+        ["orders"] => {
+            start(g, smp, me, trades, MarketPage::Main)?;
+            return Ok(vec![]);
+        }
+        ["order"] | ["order" | "orders", "help"] => return Ok(help("order", true)),
+        ["order", side @ ("buy" | "sell" | "cancel")]
+        | ["order", side @ ("buy" | "sell"), "help"] => return Ok(help(side, true)),
+        _ => {}
     }
+    check_access(g, smp, me, trades)?;
     let e = smp.economy.as_mut().map_err(|_| "Economy unavailable.")?;
     e.now = crate::now_ms();
     e.seen(me.uuid, &me.name);
-    let words: Vec<_> = line.split_whitespace().collect();
     match words.as_slice() {
-        ["orders"]=>{open(g,smp,me.uuid,Page::default())?; Ok(vec![])},
-        ["order","claim"]=>Ok(vec![Out::Reply(e.claim_orders(me.uuid,&mut GameBag(g)))]),
+        ["order", "claim"] => Ok(vec![Out::Reply(e.claim_orders(me.uuid, &mut GameBag(g)))]),
         ["order", "cancel", id] => Ok(vec![Out::Reply(
             e.cancel_order(me.uuid, parse_order_id(id)?)?,
         )]),
-        ["order",side @ ("buy"|"sell"),raw,n,p]=>{
-            let mut bag=GameBag(g);
-            let item=if *raw=="hand" {
-                let Some((item,_,true))=bag.held() else {return Err("Hold a plain stackable item.".into())};
+        ["order", side @ ("buy" | "sell"), raw, n, p] => {
+            let mut bag = GameBag(g);
+            let item = if *raw == "hand" {
+                let Some((item, _, true)) = bag.held() else {
+                    return Err("Hold a plain stackable item.".into());
+                };
                 item
-            } else {item_id(raw)};
-            let order=NewOrder{buy:*side=="buy",item,qty:n.parse().map_err(|_|"Invalid quantity.")?,price:p.parse().map_err(|_|"Invalid price.")?};
-            smp.market.place(e,me,&mut bag,order)
+            } else {
+                item_id(raw)
+            };
+            let order = NewOrder {
+                buy: *side == "buy",
+                item,
+                qty: n.parse().map_err(|_| "Invalid quantity.")?,
+                price: p.parse().map_err(|_| "Invalid price.")?,
+            };
+            let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(me.uuid));
+            smp.market.place(e, me, &mut bag, order, line, played)
         }
-        _=>Err("Use /orders, /order buy|sell <item|hand> <count> <price>, /order cancel <id> or /order claim.".into())
+        _ => Ok(help("order", true)),
     }
 }
 
@@ -450,24 +632,31 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
         name: player.name,
         may: Grants::NONE,
     };
-    let Some(view) = smp.order_menus.get_mut(&uuid) else {
+    let Some(view) = smp.order_menus.get(&uuid) else {
         return;
     };
-    let Some(action) = view.actions.remove(&(slot as usize)) else {
+    let Some(action) = view.actions.get(&(slot as usize)).cloned() else {
         return;
     };
-    let mut page = view.page;
+    let window = view.window;
+    let mut location = view.location.clone();
     let Ok(e) = &mut smp.economy else { return };
     e.now = crate::now_ms();
     g.acting = Some(uuid);
     let mut out = match action {
+        Action::Market(page) => {
+            let now = e.now;
+            let out = super::open_market_page(g, smp, uuid, page, now);
+            tell(g, uuid, out);
+            return;
+        }
         Action::Show(next) => {
-            page = next;
+            location.page = next;
             vec![]
         }
         Action::Claim => vec![Out::Reply(e.claim_orders(uuid, &mut GameBag(g)))],
         Action::Cancel(id) => {
-            page.detail = None;
+            location.page.detail = None;
             vec![e.cancel_order(uuid, id).map_or_else(Out::Error, Out::Reply)]
         }
         Action::Deliver(id) => {
@@ -475,7 +664,7 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
                 .get(id)
                 .is_some_and(|(bid, o)| bid && o.expires_ms > e.now)
             {
-                let out = sell::deliver(g, smp, &me, id);
+                let out = sell::deliver(g, smp, &me, id, location);
                 tell(g, uuid, out);
                 return;
             }
@@ -498,7 +687,7 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
             return;
         }
     };
-    if let Err(err) = open(g, smp, uuid, page) {
+    if let Err(err) = open(g, smp, uuid, location, Some(window)) {
         out.push(Out::Error(err));
     }
     tell(g, uuid, out);
@@ -507,6 +696,31 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn slot_50_round_trips_the_exact_market_page() {
+        use crate::smp_market_menu::{Click, Menus};
+        let shop = Default::default();
+        let mut market = crate::smp_market::Config::default();
+        market.orders.enabled = true;
+        let mut menus = Menus::default();
+        for page in [
+            MarketPage::Main,
+            MarketPage::Category(2, 1),
+            MarketPage::Item("minecraft:diamond".into(), 2, 1),
+        ] {
+            menus.views.insert(1, (Some(9), page.clone()));
+            let Click::Orders(from) = menus.click(&shop, &market, 1, 50) else {
+                panic!("missing orders switch")
+            };
+            let (slot, label, action) = market_switch(&from);
+            assert_eq!(slot, 50);
+            assert!(action == Action::Market(page.clone()));
+            if matches!(page, MarketPage::Item(..)) {
+                assert_eq!(label, "Back to Diamond");
+            }
+        }
+    }
 
     #[test]
     fn refresh_cannot_authorize_selling_more_of_the_same_stack() {

@@ -331,6 +331,7 @@ mod tests {
                 | Out::Error(s)
                 | Out::Tell(_, s)
                 | Out::All(s)
+                | Out::Styled(s, _)
                 | Out::Click(s, _) => s.as_str(),
             })
             .collect::<Vec<_>>()

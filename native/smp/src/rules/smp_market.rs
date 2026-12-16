@@ -391,6 +391,8 @@ pub fn item_name(id: &str) -> String {
 }
 
 pub struct Market {
+    /// One short-lived, single-use order preview per connected player.
+    pub(crate) pending_orders: BTreeMap<u128, super::smp_orderbook::Confirmation>,
     pub config: Config,
     /// The SMP data directory; None in tests that keep nothing.
     dir: Option<PathBuf>,
@@ -509,6 +511,7 @@ impl Market {
             book_dirty: !rebased.is_empty(),
             warnings: Vec::new(),
             family: BTreeMap::new(),
+            pending_orders: BTreeMap::new(),
         };
         market.link(recipes);
         (market, problems)
@@ -542,6 +545,7 @@ impl Market {
             book_dirty: false,
             warnings: Vec::new(),
             family: BTreeMap::new(),
+            pending_orders: BTreeMap::new(),
         };
         m.link(recipes);
         m
@@ -785,49 +789,26 @@ impl Market {
             [item] => item_id(item),
             _ => return vec![Out::Error("Usage: /worth [item]".into())],
         };
-        let p = self.price(&id);
+        let base = self.base(&id);
         let name = item_name(&id);
-        let ways = match (p.buy > 0, p.sell > 0) {
-            (true, true) => "to buy or sell",
-            (true, false) => "to buy (the market doesn't buy it)",
-            (false, true) => "to sell (the market doesn't sell it)",
-            (false, false) => return vec![Out::Reply(format!("The market doesn't trade {name}."))],
-        };
-        // With moving prices, show what one actually costs and brings now
-        // (the ask is floored at `buy_min_factor`, the mid is neither), not
-        // the mid price either way.
-        let first = if self.config.dynamic.enabled {
-            let mut sides = Vec::new();
-            if p.buy > 0 {
-                sides.push(format!("{} to buy", economy.money(p.buy)));
-            }
-            if p.sell > 0 {
-                sides.push(format!("{} to sell", economy.money(p.sell)));
-            }
-            format!("{name}: {}.", sides.join(", "))
-        } else {
-            format!(
-                "{name}: {} each, {ways}.",
-                each_money(economy, self.each(&id))
-            )
-        };
-        let mut out = vec![Out::Reply(first)];
-        if self.config.orders.enabled {
-            out.extend(
-                economy
-                    .orders
-                    .prices(self, economy, &id, me.uuid, economy.now)
-                    .into_iter()
-                    .map(Out::Reply),
-            );
+        if base.buy <= 0 && base.sell <= 0 {
+            return vec![Out::Reply(format!("The market doesn't trade {name}."))];
         }
+        let mut out = vec![Out::Styled(format!("{name}:"), "gold")];
+        out.extend(
+            self.price_lines(Some(economy), &id, me.uuid, economy.now)
+                .into_iter()
+                .map(|(line, color)| Out::Styled(line, color)),
+        );
         if self.config.dynamic.enabled {
-            out.push(Out::Reply(format!(
-                "Moves: {}; traded in 24 h: {}. Chart: /market {}",
-                self.changes_line(&id, economy.now),
-                self.volume(&id, economy.now, 24),
-                id.trim_start_matches("minecraft:")
-            )));
+            out.push(Out::Styled(
+                format!(
+                    "{} · 24h volume: {}",
+                    self.changes_line(&id, economy.now),
+                    self.volume(&id, economy.now, 24),
+                ),
+                "gray",
+            ));
         }
         out
     }
@@ -1715,8 +1696,12 @@ mod tests {
             .command(&mut e, &me, false, &mut b, "worth diamond")
             .unwrap();
         assert_eq!(
-            worth[0],
-            Out::Reply("diamond: 200 coins each, to buy or sell.".into())
+            worth,
+            [
+                Out::Styled("diamond:".into(), "gold"),
+                Out::Styled("Buy: 200 coins each".into(), "green"),
+                Out::Styled("Sell: 200 coins each".into(), "gold")
+            ]
         );
         m.config.enabled = false;
         let out = m.command(&mut e, &me, true, &mut b, "buy dirt").unwrap();
@@ -2508,10 +2493,8 @@ mod tests {
         let worth = m
             .command(&mut e, &me, false, &mut bag(&[], 0), "worth diamond")
             .unwrap();
-        assert!(
-            matches!(&worth[0], Out::Reply(r) if r.starts_with("diamond: 240 coins to buy,")),
-            "{worth:?}"
-        );
+        assert_eq!(worth[1], Out::Styled("Buy: 240 coins each".into(), "green"));
+        assert_eq!(worth[2], Out::Styled("Sell: 8 coins each".into(), "gold"));
         e.adjust("test_funds", me.uuid, 1_000_000, "").unwrap();
         let mut b = bag(&[], 64 * 36);
         let out = m.buy(&mut e, &me, &mut b, &["diamond", "10"]);

@@ -20,6 +20,7 @@ const BACK: usize = 45;
 const NEWS: usize = 46;
 const PREV: usize = 47;
 const BALANCE: usize = 48;
+pub const EXCHANGE: usize = 50;
 const NEXT: usize = 51;
 const CLOSE: usize = 53;
 const CATEGORY_SLOTS: [usize; 21] = [
@@ -75,7 +76,7 @@ pub enum Cell {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Click {
     Nothing,
-    Orders,
+    Orders(Page),
     /// The page changed: show it.
     Show,
     Buy(String, u32),
@@ -131,7 +132,7 @@ impl Menus {
         }
         cells[BALANCE] = Cell::Balance;
         if market.orders.enabled {
-            cells[50] = Cell::Orders;
+            cells[EXCHANGE] = Cell::Orders;
         }
         cells[CLOSE] = Cell::Close;
         match page {
@@ -201,7 +202,7 @@ impl Menus {
         let cats = categories(shop, market);
         match (cells.get(slot), page.clone()) {
             (Some(Cell::Close), _) => Click::Close,
-            (Some(Cell::Orders), _) => Click::Orders,
+            (Some(Cell::Orders), from) => Click::Orders(from),
             (Some(Cell::Category(..)), Page::Main) => {
                 match CATEGORY_SLOTS.iter().position(|s| *s == slot) {
                     Some(i) if i < cats.len() => {

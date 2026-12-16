@@ -612,9 +612,20 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "shop",
         "market",
         "market <item:item>",
+        "market help",
         "orders",
-        "order buy <item:word> <count:integer> <price:integer>",
-        "order sell <item:word> <count:integer> <price:integer>",
+        "orders help",
+        "order",
+        "order help",
+        "order buy",
+        "order buy help",
+        "order buy hand <count:integer> <price:integer>",
+        "order buy <item:item> <count:integer> <price:integer>",
+        "order sell",
+        "order sell help",
+        "order sell hand <count:integer> <price:integer>",
+        "order sell <item:item> <count:integer> <price:integer>",
+        "order cancel",
         "order cancel <id:word>",
         "order claim",
         "trade <player:player_name>",
@@ -2188,6 +2199,8 @@ pub(crate) fn perform(
                 "Homes and warps are off: their file can't be read (see the server log).".into(),
             )],
         }
+    } else if word == "market" && line.split_whitespace().nth(1) == Some("help") {
+        orders::help("market", smp.market.config.orders.enabled)
     } else if matches!(word, "order" | "orders") {
         orders::command(game, smp, &me, trades, line).unwrap_or_else(|err| vec![Out::Error(err)])
     } else if word == "sell" {
@@ -2597,6 +2610,16 @@ fn perform_console_in(
             }
             None => vec![Out::Error("Usage: /worth <item>".into())],
         },
+        ["market", "help"] => orders::help("market", smp.market.config.orders.enabled),
+        ["order" | "orders", "help"] | ["order"] if smp.market.config.orders.enabled => {
+            orders::help("order", true)
+        }
+        ["order", side @ ("buy" | "sell" | "cancel")]
+        | ["order", side @ ("buy" | "sell"), "help"]
+            if smp.market.config.orders.enabled && inv.arguments.is_empty() =>
+        {
+            orders::help(side, true)
+        }
         ["market"] => match &smp.economy {
             Ok(e) => market_console(smp, e, item_arg.as_deref(), now),
             Err(_) => eco_off(),
@@ -3303,6 +3326,13 @@ pub(crate) fn menu_clicked(
         return;
     }
     if sell::owns(smp, uuid, window) {
+        if let Some(location) = sell::back(game, smp, uuid, slot) {
+            if let Err(err) = orders::open(game, smp, uuid, location, None) {
+                game.native_close_menu(uuid);
+                tell(game, uuid, vec![Out::Error(err)]);
+            }
+            return;
+        }
         sell::clicked(game, smp, uuid, slot);
         return;
     }
@@ -3993,32 +4023,9 @@ fn change_line(label: &str, change: Option<f64>) -> (String, &'static str) {
 
 /// An item's prices and moves, as lore lines: what the market asks and what it pays.
 fn price_lines(smp: &Smp, uuid: u128, id: &str, now: i64) -> Vec<(String, &'static str)> {
-    let price = smp.market.price(id);
-    let money = |n: i64| {
-        smp.economy
-            .as_ref()
-            .map_or_else(|_| n.to_string(), |e| e.money(n))
-    };
-    let mut lines = vec![
-        match price.buy > 0 {
-            true => (format!("Buy: {} each", money(price.buy)), "green"),
-            false => ("Buy: the market doesn't sell it".to_owned(), "gray"),
-        },
-        match price.sell > 0 {
-            true => (format!("Sell: {} each", money(price.sell)), "gold"),
-            false if smp.market.base(id).sell > 0 => (
-                "Sell: under a coin each on its own (stacks pool)".to_owned(),
-                "gold",
-            ),
-            false => ("Sell: the market doesn't buy it".to_owned(), "gray"),
-        },
-    ];
-    if smp.market.config.orders.enabled
-        && let Ok(e) = &smp.economy
-    {
-        let players = e.orders.prices(&smp.market, e, id, uuid, now);
-        lines.splice(0..0, players.into_iter().map(|line| (line, "aqua")));
-    }
+    let mut lines = smp
+        .market
+        .price_lines(smp.economy.as_ref().ok(), id, uuid, now);
     lines.push(change_line("1 h", smp.market.change(id, now, 60)));
     lines.push(change_line("24 h", smp.market.change(id, now, 24 * 60)));
     lines
@@ -4107,7 +4114,21 @@ fn market_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, now: i64) -> Vec<Option
                 return Some(button);
             }
             Some(match cell {
-                C::Orders => g.button("minecraft:chest", "Orders / Mail", "aqua"),
+                C::Orders => {
+                    let detail = matches!(
+                        smp.market_menus.views.get(&uuid),
+                        Some((_, smp_market_menu::Page::Item(..)))
+                    );
+                    g.button(
+                        "minecraft:chest",
+                        if detail {
+                            "View Orders"
+                        } else {
+                            "Orders / Mail"
+                        },
+                        "aqua",
+                    )
+                }
                 C::Empty => return None,
                 C::Filler => g.button("minecraft:gray_stained_glass_pane", " ", "gray"),
                 C::Category(icon, title, n) => g.with_lore(
@@ -4257,21 +4278,26 @@ fn open_market(game: &mut Game<'_>, smp: &mut Smp, me: &Player, line: &str, now:
             }
         }
     };
-    smp.market_menus.views.insert(me.uuid, (None, page.clone()));
-    let items = market_items(game, smp, me.uuid, now);
-    let window = game.native_open_menu(
-        me.uuid,
-        smp_market_menu::ROWS,
-        Text::literal("Market"),
-        items,
-    );
+    open_market_page(game, smp, me.uuid, page, now)
+}
+
+fn open_market_page(
+    game: &mut Game<'_>,
+    smp: &mut Smp,
+    uuid: u128,
+    page: smp_market_menu::Page,
+    now: i64,
+) -> Vec<Out> {
+    smp.market_menus.views.insert(uuid, (None, page.clone()));
+    let items = market_items(game, smp, uuid, now);
+    let window = game.native_open_menu(uuid, smp_market_menu::ROWS, Text::literal("Market"), items);
     match window {
         Some(w) => {
-            smp.market_menus.views.insert(me.uuid, (Some(w), page));
+            smp.market_menus.views.insert(uuid, (Some(w), page));
             Vec::new()
         }
         None => {
-            smp.market_menus.views.remove(&me.uuid);
+            smp.market_menus.views.remove(&uuid);
             vec![Out::Error("The market couldn't open.".into())]
         }
     }
@@ -4302,8 +4328,8 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
     let mut out = Vec::new();
     match click {
         Click::Nothing => return,
-        Click::Orders => {
-            let result = orders::command(game, smp, &me, matches!(p.game_mode, 0 | 2), "orders");
+        Click::Orders(from) => {
+            let result = orders::start(game, smp, &me, matches!(p.game_mode, 0 | 2), from);
             if let Err(err) = result {
                 tell(game, uuid, vec![Out::Error(err)]);
             }
@@ -4893,6 +4919,9 @@ fn ah_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32, right: 
 fn tell(game: &mut Game<'_>, uuid: u128, out: Vec<Out>) {
     for o in out {
         match o {
+            Out::Styled(s, color) => {
+                game.native_tell(uuid, Text::literal(s).with_color(color));
+            }
             Out::Reply(s) => {
                 game.native_tell(uuid, Text::literal(s).with_color(text::GREEN));
             }
@@ -4908,6 +4937,7 @@ fn show_console(game: &mut Game<'_>, out: Vec<Out>) {
     for o in out {
         match o {
             Out::Reply(s) => game.native_feedback(Text::literal(s)),
+            Out::Styled(s, color) => game.native_feedback(Text::literal(s).with_color(color)),
             Out::Error(s) => game.native_feedback(Text::literal(s).with_color(text::RED)),
             Out::Tell(uuid, s) => {
                 game.native_tell(uuid, Text::literal(s).with_color(text::GOLD));
@@ -4925,6 +4955,7 @@ fn show(game: &mut Game<'_>, out: Vec<Out>) {
     for o in out {
         match o {
             Out::Reply(s) => game.native_feedback(Text::literal(s)),
+            Out::Styled(s, color) => game.native_feedback(Text::literal(s).with_color(color)),
             Out::Error(s) => game.native_feedback(Text::literal(s).with_color(text::RED)),
             Out::Tell(uuid, s) => {
                 game.native_tell(uuid, Text::literal(s).with_color(text::GOLD));
@@ -4977,6 +5008,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     // A player who left with a `/sell` menu open: its items are settled (mailed, as they can't be given).
     let gone = std::mem::take(&mut *LEFT.lock().unwrap_or_else(|e| e.into_inner()));
     for uuid in gone {
+        smp.market.pending_orders.remove(&uuid);
         smp.order_menus.remove(&uuid);
         smp.quotes.remove(&uuid);
         smp.market_menus.views.remove(&uuid);
@@ -6100,6 +6132,46 @@ mod console_tests {
         }
         let disabled = disabled_words(&mut host);
         assert!(!disabled.contains(&"order") && !disabled.contains(&"orders"));
+        closed();
+        std::fs::remove_dir_all(world).unwrap();
+    }
+
+    #[test]
+    fn order_and_market_help_explain_the_actions_with_examples() {
+        let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let world = scratch_world("exchange-help");
+        let mut host = ConsoleTestHost::new();
+        let console = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        {
+            let mut guard = state(world.join(smp_store::DIR), &host);
+            guard.as_mut().unwrap().market.config.orders.enabled = true;
+        }
+        for (command, example) in [
+            ("market help", "/worth diamond"),
+            ("order", "/order sell hand"),
+            ("order help", "/order sell hand"),
+            ("orders help", "/order sell hand"),
+            ("order buy", "/order buy hand"),
+            ("order buy help", "/order buy hand"),
+            ("order sell", "/order sell hand"),
+            ("order sell help", "/order sell hand"),
+            ("order cancel", "/order cancel #5"),
+        ] {
+            let words: Vec<_> = command.split_whitespace().collect();
+            let (ran, lines) = run(&mut host, &world, &console, &inv(&words, vec![]));
+            assert!(ran && lines.len() >= 3, "{command}: {lines:?}");
+            assert!(
+                lines.iter().any(|line| line.contains(example)),
+                "{command}: {lines:?}"
+            );
+            assert!(
+                lines
+                    .iter()
+                    .all(|line| !line.is_empty() && !line.contains("Usage:"))
+            );
+        }
         closed();
         std::fs::remove_dir_all(world).unwrap();
     }
