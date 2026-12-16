@@ -40,6 +40,14 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "abaea03863624d59c2ab91b0372c23bee5f4b0595abf9bd5e6a34229ea23ddf4"
+changelog = """IntegratedCrafting 0.2.5 interface menu and screen @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4: content menu integratedcrafting:interface_menu (13 slots, results 9-12 take-only) named by block ModContainer; right-click opens via BlockPart::use_item_on/use_without_item -> PlayerRef::open_menu (sneak lets held item act); BlockEntityPart::screen lays out 13 slots (3x3 grid + 2x2 results) with player inventory from pure runtime::interface_screen() +4 tests. Hosted Circle: RED 37add53c unit EXIT:101 12 errors in-game FAIL interface did not open container menu EXIT:1; one compile iteration E0599 player_open_menu fixed to PlayerRef::open_menu; GREEN e1254453 54 passed 0 failed fmt/clippy0 e2e PASS EXIT:0 L screen Crafting Interface 13 container slots click round-trip through ic_slots inverted SELFTEST=1 FAIL 13 container slots expected 12 EXIT:1 native-build0; screenshot mirrored read-opened matches parsed 13 slots/title sha recorded PNG deleted. Package 58,797 B sha abaea038 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e15/15 strict skills PASS. Next interface settings screen blocking-mode engine setting."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"

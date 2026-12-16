@@ -57,6 +57,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "e0dfb320f6c31ac9ce4bcfba4a2bc941cfa9993be9ccd6b7bfa9fe79d44ee648"
+changelog = """RootsClassic 0.2.2 topup @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update recut from retired 0a875da via repin-port --bump patch 0.2.1->0.2.2: bark knife family lands (six barks, peel/wear/axis-keeping strip at barkKnifeBlockStripChance, knife recipe, barks tags + c:rods/wooden), 130 carried files, 36 tests (29+7); red hosted E0425 unit EXIT:101; hosted run 49829428443 green fmt/clippy/package/native 0, e2e PASS EXIT:0 bark knife PASS axis PASS stone control PASS break PASS, SELFTEST inverted EXIT:1; screenshot read-opened dark End frame no contradiction hashed deleted; package 75,070 B sha e0dfb320 x3 byte-identical check/fits 0; gates slice strict 0 e2e 8/8 strict skills PASS."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"

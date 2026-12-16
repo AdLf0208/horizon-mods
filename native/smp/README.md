@@ -44,6 +44,7 @@ header and footer).
 | `/home [name]`, `/sethome [name]`, `/delhome [name]`, `/homes` | your homes (`home` when unnamed): go, set or move one where you stand, delete, list (a line each: click one to go there) |
 | `/warp <name>`, `/warps` | to a warp, the list; `/setwarp <name>`, `/delwarp <name>` for `smp.warp.manage` |
 | `/tpa <player>`, `/tpaccept [player]`, `/tpdeny [player]` | asks to go to a player (60 s to answer); answers a request |
+| `/tpahere <player>` | asks a player to come to you (60 s to answer, `/tpaccept` or `/tpdeny` as for `/tpa`) |
 | `/rtp [near\|spread]`, `/wild` | opens a menu: near the spawn (within 500 blocks) or spread out (500 to 10,000 blocks, the default). `/rtp near` and `/rtp spread` skip the menu. Random safe spot, in the Overworld only; once every 10 seconds |
 | `/rules` | the server's rules |
 | `/back` | back to where you died, or where your last teleport took you from (warmup and cooldown as any teleport) |
@@ -123,7 +124,7 @@ matched like `reserved`). The SMP checks nicknames itself: the server's chat fil
 `min_playtime_minutes` of play before their first nickname (holders of `smp.nick.bypass` don't). At each start, nicknames that break
 these rules are taken off, each logged (`[smp] nickname X of <uuid> taken off: why`). The change is made at the next
 second. The nickname shows in chat (messages, `/me`, `/msg`) and the Tab list, and hovering it gives the real name;
-the real name stays everywhere else: the server's log, the anticheat, selectors, the Discord bridge. `/pay`, `/tpa`,
+the real name stays everywhere else: the server's log, the anticheat, selectors, the Discord bridge. `/pay`, `/tpa`, `/tpahere`,
 `/trade`, `/playtime`, `/tpaccept`, `/tpdeny` and `/eco` take a nickname (with or without `~`) wherever they take a
 player's name. The player's profile (name, UUID) never changes.
 `config.json`'s `nicks`: `enabled`, `ops_only` (true), `cooldown_seconds` (600), `min_playtime_minutes` (60), `protected` (the Team's
@@ -215,7 +216,8 @@ told to everyone. Settings in `config.json`'s `casino`, also `crash_edge_percent
 stays where they are, and `cooldown_seconds` (10) passes between two of one player's teleports. Teleports are free (an older config's
 `places.fees` is ignored). `/tpa` takes the
 asker to where the other player is when the warmup ends; `/tpaccept` while the asker's cooldown still runs is refused with the
-seconds left, and the request stays for a new `/tpaccept`. Homes grow with the time played on the server since the mod
+seconds left, and the request stays for a new `/tpaccept`. `/tpahere` takes the one who accepts to the asker, with the
+accepter's own warmup and cooldown (refused, the request staying, while that cooldown runs). Homes grow with the time played on the server since the mod
 was on (`homes`: `[hours, homes]`, by default 2 to start, one more every 10 hours played, up to 7). `rules` holds `/rules`'
 lines. `/spawn` lands on a random safe column within `spawn_radius` (250) blocks of the spawn point, like vanilla's `respawn_radius` for a first join or a respawn: after the `tp`, vanilla's `spreadplayers` moves the player off fluid, fire and magma onto solid ground (0: exactly the spawn point; if no column is found the player stays at the spawn point). Teleports are vanilla's `tp`, run as the server (`execute in <level> run tp`), so they cross levels and land
 as any teleport does.
@@ -347,7 +349,7 @@ The currency is earned in game only: it can't be bought with real money or cashe
 (everything but land protection), `/smp off <part> [reason]`, `/smp on [part]`, `/smp status` (what is off, by whom,
 when and why). Parts: `economy` (balances, `/pay`, `/eco`, the daily
 reward), `market` (`/worth`, `/sell`, `/buy`, `/shop`, `/market`), `auction`, `trades`, `gambling` (coinflips, the
-lottery, the casino), `places` (spawn, homes, warps, `/tpa`, `/back`), `claims` (land protection and
+lottery, the casino), `places` (spawn, homes, warps, `/tpa`, `/tpahere`, `/back`), `claims` (land protection and
 `/claim`: only by name, `/smp off claims`), `board` (the sidebar and the Tab list's header and footer), `presence`
 (welcomes, AFK, the commands' rate limit), `nicks`. A part that is off answers its commands with "... is
 turned off for now by the server's staff", and its menus close at the next click. Turning one off ends open trades

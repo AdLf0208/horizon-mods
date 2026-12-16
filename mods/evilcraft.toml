@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-16"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "fd50fa6743f461a9b52ecec7c04dcfd76b96ba33c2d704a7ae52c998a2d3d976"
+changelog = """EvilCraft 0.2.21 bowl chain @7ec3f5b CC-BY-4.0 rank0 dispatch0 OURS-on-main Update main0.2.20 no recut: bowl chain landed — empty 3x dark_power_gem -> dusted + 2x crushed -> four core/bowl_of_promises_tier0..3 infusions (5,000 mB / 1,000 t) jar bytes; promise_* crafting blocked(no-crafting-remainder-hook); active-bowl tint not ported; dark_block/dark_power_gem_block blocked(uncarried-evilcraft-input). TDD red Circle ladder 0849bbcc 100 passed 1 failed a_dusted_bowl_becomes_the_bowl_of_its_tier -> green 101 passed fmt/clippy0; hosted GH run 49832580575 branch dd6d959 after Circle e2e attempts recorded: e2e PASS EXIT:0 AW green empty bowl crafted from 3 gems dusted from empty + 2 crushed dusted -> bowl_of_promises_tier3@1 exactly 5,000 mB in 1,000 ticks recipes 24/24 and same bowl -> tier0 promise-less differential; inverted SELFTEST FAIL pickaxe not repaired in 53 ticks damage 217 EXIT:1. Package 298,560 B sha fd50fa67 x2 CMP-IDENTICAL deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e15/15 strict skills PASS. No screenshots headless."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-16"
 game = "26.3"
