@@ -40,6 +40,14 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "244a0d6c8ea008b2b9a44de482f22290111d360fd630e584b9847199b29bfe9e"
+changelog = """IntegratedCrafting 0.2.3 recut + crafting remainders @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49779877727 SUCCESS route github: gate no Next-slice scope from Gaps list gap5 re-usable ingredients licence0 dispatch0 manifest0a875da retired delivered46984B d69d48d5 main head0.2.2 no lost record no open PRs 0.2.3 unused repo exists no prior runs. Recut repin-port --bump patch 0.2.3 at pin+e59da909 SDK restaged no pin-breakage recut bytes ran in game unchanged. Family crafting remainders Recipe.remainders resolved once per job Host::item_crafting_remainder returned to empty ingredient slots by plan_craft, craft whose remainders cannot fit blocks InputFull consumes nothing, remainders save with step +5 tests. Evidence RED49772110943 E0609 no field remainders E0599 no method resolve_remainders EXIT101 baseline e2e A-I PASS at new pin; GREEN49776819786 42p/0f (baseline37) fmt/clippy0 e2e PASS EXIT0 phaseJ 3 buckets inverted FAIL 3 buckets expected0 EXIT1; FINAL49779877727 after harness fix FAIL line printed last so log gate reads it success. Package49576B 244a0d6c x2 byte-identical deployed root 0.2.3 check0 native-1/7ec3f5b/e59da90 fits --build7ec3f5b made-for0. Gates e2e8/8 slice strict problems0 skills PASS. Cleanup target52K tmp52K clone3.8M deleted. Next bound machine first half level_tick_post bridge chest beside interface logs in request planks exactly8 back SELFTEST fails naming8."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-18"
 game = "26.3"
