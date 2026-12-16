@@ -40,6 +40,62 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-16"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "3d7307f0a6c5f4270bf80e73caebc204a7364712f0220fccf22f89be2aeb74af"
+changelog = """ActuallyAdditions 0.2.46 slice 44 rice crop + worldgen (content-only). Hosted run 49730842405 mirrored; package 0.2.46 deployed. 592,891 B sha 3d7307f0 600 entries x2 byte-identical; check/fits 0; gates slice strict 0, e2e 50/50 strict, skills PASS. Next 0.2.47 rice products and rice recipes."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-16"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "c2c45507f59099a1dd39eb92fc76a849863dbf979b29fd0c89f3af9c5eefff18"
+changelog = """ActuallyAdditions 0.2.45 flax crop + worldgen @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49723857324 SUCCESS route github/full (Circle token invalid/suspended; run49722339055 FAILED coffee leg first mature coffee dropped7 beans vs slice42 asserted ceiling3-6 measured7 again green pin alternatives/fortune exceeds jar arithmetic 4+1+2 harness asserts falsifiable floor coffee + shared envelope flax deviation recorded) released0.2.110: gate Next-slice verbatim flax tries8 licence0 dispatch0 PR #2491 OPEN main0.2.42 0.2.45 unused manifest0.2.44 a5b45714 576223B no recut jar census wheat-template tries8 loot pool1 string2-6 alt seedsx1 + pool2 seeds1-2 no flax item upstream produce vanilla string modifier neoforge:or two absent c: tags deviation #minecraft:is_overworld tags crops/flax seeds/flax AACrops FLAX_SEEDS. Landed content-only flax block item:false new flax_seeds wheat_seeds bound crop creative tab jar loot both tags worldgen trio simple_random_selector byte placed re-typed modifier assemble +20 files tab only check_flax.py red14 -> green. Evidence unit234 fmt/clippy/native0 PASS placed18&22 (1/3 origins failed) find-block5 nearest20,100,-10 mature break string4 flax_seeds2 jar envelope seeds plant flax[age=0] control refuses feature id canola+coffee green EXIT0 SELFTEST=flaxgen EXIT1 no shots. Package583659B c2c45507 576entries x2 identical deployed root 0.2.45 no Cargo.lock R9 check/fits0 gates slice0 e2e50+74strict0 verify1of1 skills PASS cleanup target564K deleted report var/migration/slice-actuallyadditions-flax.md publishable yes appended retained #2491 state checked manual gh."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-16"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "a5b457143e2a267c88db960b84644a53206a3034d8bd944545e6fb359ecb9653"
+changelog = """ActuallyAdditions 0.2.44 coffee crop + worldgen @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49715870112 SUCCESS first dispatch route github/full (Circle token invalid/suspended) released0.2.110 @701f97a: gate Next-slice verbatim coffee licence0 dispatch0 PR #2491 OPEN main0.2.42 0.2.44 unused manifest0.2.43 f35695db 569465B no recut jar census wheat-template crop age0-7 models loot age7 beansx2-4 altx1 +x1-2 total3-6 configured tries6 placed rarity8/noise modifier #c:is_hot/overworld vegetal deviation #minecraft:is_overworld canola precedent beans=seed AACrops COFFEE_BEANS. Landed content-only coffee block item:false wheat template jar loot c:crops/coffee c:seeds/coffee tags worldgen trio 26.3 simple_random_selector byte-for-byte placed re-typed modifier beans rebound wheat_seeds bound crop planting works Coffee Machine leg green same beans check_coffee.py red12 -> green assemble +16 files beans declaration only. Evidence unit234 fmt/clippy/native0 PASS place coffee_patch22,101,-8 (2 of 3 origins failed tries6) find-block2 nearest23,100,-5 mature break coffee_beans:5 jar range3-6 beans plant coffee[age=0] control refuses feature id canola green EXIT0 SELFTEST FAIL flipped kept3080FE not0 EXIT1 harness SELFTEST=coffee-crop in-leg no shots. Package576223B a5b45714 556entries x2 identical deployed root 0.2.44 no Cargo.lock R9 check/fits0 gates slice0 e2e50+72strict0 verify1of1 skills PASS cleanup target564K deleted report var/migration/slice-actuallyadditions-coffee.md publishable yes appended retained #2491 state checked manual gh."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-16"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "f35695dbe7aefca153eadbe02ea4f4dbe95c6c01bf873f3612782955e69cba2f"
+changelog = """ActuallyAdditions 0.2.43 canola crop block + worldgen @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49709258774 SUCCESS route github/full (Circle token invalid/suspended; fails49698821317 item:false fix, 49700141868 wheat age-only persistent rejected, 49705421796 farmland strip comparator break strip restored stone) released0.2.110: gate Next-slice verbatim slice-18 canola gap licence0 dispatch0 PR #2396 MERGED main0.2.42 0.2.43 unused manifest0.2.42 817942d3 561917B no recut per-part configured-feature OPEN 26.3 decode no random_patch ship simple_random_selector transform placed OPEN biome modifier OPEN deviation #c:is_hot/overworld absent26.3 -> #minecraft:is_overworld generateCanola dropped. Landed content-only canola crop wheat template item:false canola_seeds wheat_seeds bound crop jar loot canola2-5+seeds1-2 age7 c:crops/canola c:seeds/canola tags blockstate/models/textures worldgen feature 26.3 shape placed byte-for-byte re-typed add_canola modifier assemble_content section check_canola.py red14fail -> green fail-capable cropgen leg SELFTEST=cropgen. Evidence unit234 fmt/clippy/native0 PASS Placed canola_patch at20,101,-8 find-block1 nearest22,100,-10 mature break canola3 seeds1 seeds plant age0 EXIT0 SELFTEST FAIL kept2900FE not0 EXIT1 no shots. Package569465B f35695db 540entries x2 identical deployed root 0.2.43 no Cargo.lock R9 check/fits0 gates slice0 e2e50+70strict0 verify1of1 skills PASS cleanup target564K deleted report var/migration/slice-actuallyadditions-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-15"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "817942d3666a03f1ba67634007e2158a68d7ea1f1572a1e14ed5c8c54e78aacb"
+changelog = """ActuallyAdditions 0.2.42 black quartz ore worldgen @7ec3f5b MIT rank0 hosted run49642965127 SUCCESS route github/full GHcore94 Circle29631/30000 released0.2.110 direct (resume adopted: prior gate/folder rename configured_feature->feature/0.2.42 bump/oregen leg/runs49605449567/49608468914/49612143394/49617646108/49619596839 branch43711b5 done here SELFTRUE leg scoped+package x2 verify+notes+report+gates+cleanup): gate slice4 row quoted ore worldgen configured+placed+biome blocked(configured-feature-not-registered) placed merged skipped Cant-find-element data modifier read shipped configured minecraft:ore size6 stone+deepslate placed count8 trapezoid-25..45 neoforge:add_features loot black_quartz x1 fortune pin registration OPEN mod_content2704 WORLDGEN_BUNDLES feature 2733 worldgen_entry tests admit only feature/ generation OPEN2705 placed lookup OPEN2725 COMMAND_REGISTRIES root cause 1.21.1 folder configured_feature/ ->None rename-only NO blocked analog blocked(no-bound-analog-read) GUI blocked(no-single-player-mod-screen) short merge #2348 MERGED main0.2.41 0.2.42 unused. Evidence place feature Placed ore_black_quartz at8,40,-170 ok:true find-block generated29 nearest13.84 break drops black_quartz1 picked_up{} ground1 unmodded Cant-find-element259 differential cobblestone PASS SELFTEST oregen FAIL feature generated29 flipped none EXIT1 via workflow-only commit7782c06 SELFTEST=1->oregen (gh-slice no knob manual fallback stated) headline incl redstoneface PASS EXIT0 unit234 no Rust changed no e2e-shots /place ctl text. Package561917B 817942d3 520entries x2 identical root match check/fits0 recipe52/0 gates slice0 e2e50+68strict0 verify1of1 skills PASS cleanup target552K tmp552K selftest6.8M deleted report var/migration/slice-actuallyadditions-blackquartzore.md publishable yes Update fresh manual gh (#2348 merged checked; main head0.2.41)."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-15"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "00dfaf18b1f5af55f700e6af9a9dbbcd3ed8a6a6e3651e0dc78cf3202f8fcd6d"
+changelog = """ActuallyAdditions 0.2.41 phantom redstoneface @7ec3f5b MIT rank0 hosted run49591691269 SUCCESS route github/full GHcore89 Circle29859/30000 (TDD red49583700358 strong-mirror expectation failed in-game strong0,5,0,0,5,5 vs expected all-zero pin direct-read deviation measured harness corrected): gate notes-tail quoted re-gate Phantom Redstoneface TileEntityPhantomRedstoneface@cd9d9c63 last phantom variant blocked(no-bound-block-signal-read) slice35; licence0 dispatch0 OURS-on-main Update; manifest0.2.41@7ec3f5b46c mixins e59da909 already pin no recut delivered root was stale0.2.40 550397B tree carried stopped prior agent redstoneface.rs+content+e2e (no file newer prepare push); merge PR#2348 OPEN Update0.2.40 main owners AdLf0208 head0.2.39 0.2.41 unused repo AdLf0208/actually_additions. Carried subset bound per-facing weak/strong mirror LevelRef::signal/direct_signal + block_signal provide OPEN implemented; generic bound-analog blocked(no-bound-analog-read); GUI blocked(no-single-player-mod-screen). Evidence unit234 clippy/fmt/native0 bound phantom at16,100,-164 bound10,100,-164 range16 weak0,5,0,0,5,5 strong0,5,0,0,5,5 t38066 face-powered power5 unbound weak/strong all0 output0 PASS EXIT0 headline green counterfactual FAIL SELFTEST flipped placed machine kept3260FE not0 EXIT1 no e2e-shots harness no frames text only. Package duty buildx2 identical deployed root 561903B 00dfaf18 520entries check0 fits7ec3f5b0 recipe-keys52/0 gates slice0 e2e50+65strict0 verify1of1 skills PASS cleanup target552K+tmp deleted report var/migration/slice-actuallyadditions-repop.md publishable yes Update appended retained #2348 state checked OPEN title0.2.40 manual gh."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-15"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "229575902afdad9e18f776727d4f61ff1352dc2d20166cae2e062f0e042b8ade"
+changelog = """ActuallyAdditions 0.2.40 Phantom Placer/Breaker @7ec3f5b MIT rank0 hosted run49556823250 success released0.2.110 direct (attempts49523372907/49532156660/49545680205 kept guest /list unknown at7ec3f5b differential /tell Guest echo measured pw_inv_of parse fix): gate tail Next slice0.2.40 quoted licence0 dispatch0 precheck3 content/machines P0 registry0.2.40 unused repo exists adoption stopped recut ladder baseline only legs/gate/code fresh here per-part OPEN except side button blocked(no-single-player-mod-screen) fake-player orientation blocked(no-fake-player-creation) slice26 deviations. Landed src/phantomworker.rs both tiles containers upstream acceptor/remover connector binding range3 boosted 30tick cycle/pulse inventory-fill comparator runtime PhantomWorker +5tests TDD red101 slice26 break_at/place_at refactor content both51 craftable keys e2e SELFTEST=phantomplacer/phantomworker flips. Evidence unit230 forwarded clippy/fmt pkgx2 check/fits0 550397B 22957590 hosted ladder2m33 e2e43m31 PASS EXIT0 bound+up stone inv spent unbound placer stone x1@0 bound breaker cobble x1@0 bound cell air take cobble x1 SELFTEST FAIL EXIT1 logs mirrored probes/actuallyadditions/run-49556823250 no local leased hosted acceptance no vision offscreen ctl only gates verify1of1 slice0 e2e50+63strict0 licence/dispatch0 cleanup target debug+horizon-mod deleted remote unreachable recorded report var/migration/slice-actuallyadditions-nextslice.md publishable yes Update (#2162 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-14"
 game = "26.3"

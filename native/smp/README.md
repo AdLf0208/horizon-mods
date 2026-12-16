@@ -62,6 +62,8 @@ header and footer).
 | `/ledger [page]`, `/ledger <player> [page]`, `/ledger minted` | `smp.ledger`: the coin ledger (`audit.log`): the newest coin movements (who to whom, how much, why, when), one player's, or the coins the server made and destroyed in each of the last 6 hours and what made most of them. Reads the end of the file (1 MB) only when asked |
 | `/smpadmin claims <player>`, `/smpadmin homes <player>` | `smp.admin.claims`, `smp.admin.homes`: any player's claims (each area of touching chunks: dimension, corners, chunks and size; who they trust), or homes. The player may be offline: found by the server's names (accounts, `usercache.json`) or the name they left with. A click on a home teleports there; on a claim, puts the teleport (at your height) in the chat box. Others get vanilla's unknown command |
 
+**Dedicated server console & RCON.** Read-only inspection and admin commands can also be run directly from the server console or RCON without a logged-in player account: `/bal <player>` / `/balance <player>`, `/baltop [page]`, `/eco stats`, `/eco give` / `/eco take` (and `/money ...`, recorded as `"by": "console"` in `audit.log` without creating a console account), `/worth <item>`, `/market [item]` (text status/movers or item price/base/moves/volume summary instead of a chest menu), `/ledger [player|minted]`, `/smp [status|on|off]`, `/smpadmin claims|homes <player>`, `/realname <nick>`, `/nick <player> <nick>`, `/rules`, `/warps`, `/delwarp <name>`, `/playtime <player>`, `/casino help|top`, `/lottery`, and `/coinflip list`. Player-only commands return a clear error without affecting in-game players.
+
 The market trades only plain items (not worn, named or enchanted), and only with players in survival or adventure
 mode. Items move first, then money, both logged; a sale the log refuses gives the items back, and a purchase checks the
 money and the room before anything moves.
@@ -295,10 +297,10 @@ limited. All of it is looked at once a second.
 leave the seller's inventory at once; what doesn't sell, what an auction's winner gets, and what didn't fit in a
 buyer's inventory wait in the player's mail (`/ah claim`, or the menu's mail page; as much as fits, the rest stays).
 A purchase takes the whole listing: the listing leaves first, the items move, then the money (the seller gets the
-whole price); of two players who buy at once (the game runs every click on one
+whole price, or the price minus `sale_tax_percent` when enabled); of two players who buy at once (the game runs every click on one
 thread), the second finds it gone. Bids wait in the `auction` pool: a higher bid gives the last one back at once,
 raising one's own only holds the difference, and a bid in the last `snipe_seconds` (60) moves the end back to
-60 seconds away. When an auction ends, the seller is paid the winning bid and the items go to the winner's mail. Sellers
+60 seconds away. When an auction ends, the seller is paid the winning bid (less any `sale_tax_percent`) and the items go to the winner's mail. Sellers
 and outbid players who are offline find a note when they come back. Everything (listings, bids, mail, notes) is
 written in `economy.json` with the balances, in one step: a crash can't keep the money and lose the items, or the
 reverse. A listing carries the whole stack (since 0.31): its enchantments, name, damage, lore, a shulker box's
@@ -310,12 +312,12 @@ back the same (its data written and read back equal); not market charts (free at
 more than 32 KiB of data (a box of books). Listings and mail from before 0.31 hold plain items and are given back as
 before. Survival and adventure players only. `config.json`'s `auction`:
 `enabled`, `start_listings` (5 a player to start), `listing_every_hours` (2: one more listing per this many hours played), `max_listings` (50), `listing_hours` (48), `auction_hours` (12),
-`auction_hours_max` (24), `bid_step_percent` (5: the smallest raise), `snipe_seconds` (60). Ended listings are
+`auction_hours_max` (24), `bid_step_percent` (5: the smallest raise), `snipe_seconds` (60), `sale_tax_percent` (0: optional percentage fee on completed sales only, clamped `0..=50`, integer floor, burned as `auction_tax`; listing stays free and buyers always pay the exact listed/winning price). Ended listings are
 looked at once a second (a pass over the open listings).
 
 **Money in and out.** Money enters the game through what the market buys from players, the daily reward, the
 casino's float (once) and operators' `/eco give` (with a reason everyone reads, logged as `eco_give`). It leaves
-through what the market sells and operators' `/eco take`. There are no fees, taxes, bank, contracts or futures: no
+through what the market sells, operators' `/eco take`, and any opt-in `auction.sale_tax_percent` fee (off by default, burned as `auction_tax`). By default there are no fees, taxes, bank, contracts or futures: no
 VAT, land or wealth tax, no tax on market trades, no teleport, auction or coinflip fee. A world from before 0.30 is
 cleaned up at its first start: bank savings and the margins of open futures positions go back to their owners
 (`bank_closed`, `futures_closed`), and the Treasury, its insurance fund, contracts and land tax owed are dropped.

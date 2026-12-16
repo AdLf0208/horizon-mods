@@ -31,6 +31,30 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "rangedpumps.hmod"
+sha256 = "9fcae1af3c2f6db2a862b7ff187cca3f740d8c464046bede1e04a7aa9e496494"
+changelog = """RangedPumps 0.2.8 config keys (gap-4 rest) @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted run49809919520 SUCCESS route github override (Circle selected spend-first not observable -> --backend github same branch; red49791042600 29p/1f phase N red): gate next workable gap-4 rest energy_per_drain energy_per_move replace_liquid_with_block replace_block server-config keys upstream defaults clamps tank/energy capacities blocked(registration-time-capacity-declaration) declared mod load config per world recorded not faked runtime energy_after_cost + replacement_block tests29->33 port already at pin no recut only version bump licence0 dispatch0. Evidence ladder green 33 passed fmt/clippy0 e2e PASS EXIT0 phase N minecraft:dirt tank1000mB energy250FE (1000-500 move-250 drain) inverted SELFTEST EXIT1 naming observed values screenshots mirrored read-open agreed hashes recorded PNGs deleted. Real estimator defect phase L aim tolerance1.0 block at2.5 distance inflated half-rig panel count tightened0.15 x/z hard failure instead silent wrong frame assertions unchanged. 0.2.8 unused main. Gates slice strict0 e2e strict both trees verify1of1 skills PASS. Recorded not fixed carried pump recipe dead data at pin invalid ingredient minecraft:obsidian notes proposes fix next. Report var/migration/slice-ranged_pumps-topup.md."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "rangedpumps.hmod"
+sha256 = "9d8d501cb765aef7a0735938ecd66909ac70e40f876ad8bf7d81e19a22f2b3a2"
+changelog = """RangedPumps 0.2.7 useEnergy completion @7ec3f5b released0.2.110-no-override: gate ServerConfig35 useEnergy default true PumpBlockEntity83 tick fill before drain gate131-142 fill-to-full every tick disabled158 drain100 182 move0 landed config route0.2.5 BE energy int info segment0.3 cadence derived before measuring fill-at-tick-start buffer[31900,32000] draining/refilling exactly32000 pre-drain settled. TDD red forwarded green29 ServerConfig.use_energy default true both spellings parse pure energy_at_tick_start fill rule tick-start fill disabled runtime246fc8c3->8d1f4f46 also landed gauge cube-box geometry gauge_box supersedes scaled-block panel scale-y proved not vary height. Exact native-7ec3f5b-36c82b5897c7 released0.2.110 primary EXIT:0 no override forwarded EXIT:7 logged phaseM pre-drain buffer exactly32000FE no charge ever merged stacked sources99..96 stone tank4000mB 24 rapid samples min32000 max32000 inside[31900,32000] drain-window lease read31900 exact true-mode control phaseA merged500 drain400FE exact distinct A-L green gauge empty0 half420 full2625 stone0 vision shots agree PASS EXIT:0 SELFTEST_USEENERGY FAIL observed32000 EXIT:1 SELFTEST/REDSTONE/CONFIG/RENDER/CONTROL FAIL EXIT:1. Package33284B 9d8d501c buildx2 identical 364 API items made-for fits made-for verify1/1 gates check-slice0 e2e93+31 strict0 skills PASS legs repin-7ec3f5b/e2e*.log rangedpumps-e2e/e2e-useenergy*.log report var/migration/slice-rangedpumps-useenergy.md gate useenergy-gate/gate-useenergy.log publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "rangedpumps.hmod"
+sha256 = "8ebce3cbae5c545b94f184de37f65dccd27b422bfd3a482cae015daabdf2ef39"
+changelog = """RangedPumps 0.2.6 BE tank gauge @7ec3f5b: adopted gate/TDD25/ladder/candidate sha-verified STOPPED; redone phase-L diagnosis+proof reruns only queue5/5 Tier L compiles forwarded launcher/e2e scoped-local pinbuilt override after forwarded EXIT:7. Phase-L root cause measured harness-side assertions unchanged: client BE fluids data-merge syncs intermittent in-session server info verified tanks panel absent fixed relaunch-after-merge submit geometry bakes section mesh fixed in-section remesh toggle look-at/bare tp fail intermittently load yaw unverifiable state aim tp-with-rotation position readback once per rig panel texel brightness borderline product set_light(0xFFF0) fullbright panel draw counts max-of-4 charged/min-of-4 empty+stone mis-aim frames poison other estimator several leases died mid-leg load OOM/Vulkan incomplete rerun never counted. Gate upstream NO BE renderer zero Render hits13da16f static cube only gauge brief-directed port-added presentation recorded deviation pin block_entity_submit+draw context translate/scale/set_light/block BE nbt readable render. Exact PASS native-7ec3f5b-04d6c6ab7fe0 centre-crop strict-blue empty0 half16000mB2625 full32000mB3591 stone0 vision read-opened all four empty dim arrow only half bright stem mid-face full stem furthest stone plain grey-green agrees counts A-K green PASS EXIT:0 SELFTEST_RENDER FAIL empty-gauge blue0 EXIT:1 SELFTEST/REDSTONE/CONFIG/CONTROL FAIL EXIT:1. Package32496B 8ebce3cb buildx2 identical 366 API items made-for fits made-for verify1/1 runtime246fc8c3 gates check-slice0 e2e73+24 strict0 skills PASS legs repin-7ec3f5b/e2e*.log + rangedpumps-e2e/e2e-berenderer*.log shots berender-gate/shots report var/migration/slice-rangedpumps-berenderer.md publishable YES #2163 not duplicated Tier L e2e local-guarded compiles forwarded."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-14"
 game = "26.3"

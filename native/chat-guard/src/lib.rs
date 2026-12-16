@@ -29,11 +29,11 @@ use mod_api::{
 
 use mod_api::text::TextStyle;
 
-use escalate::Outcome;
+use escalate::{MuteReply, Outcome};
 use ignore::Ignores;
 use rules::{
     Lists, Place, Reason, State, Verdict,
-    score::{Category, Levels, Penalty},
+    score::{Category, Levels, MuteDisposition, Penalty},
     settings::{Action, Settings},
 };
 
@@ -238,7 +238,7 @@ impl Guard {
     /// Counts a refusal, logs it and queues the staff alert. A chat line or message command from a
     /// player whose mute of ours should still run got past the punishments mod, which drops a
     /// muted player's lines before this mod hears them: an operator lifted the mute and gives the
-    /// player a clean start. (A sign, a book or an anvil name is no line a mute stops: it counts.)
+    /// player a clean start.
     #[allow(clippy::too_many_arguments)]
     fn refuse(
         &mut self,
@@ -574,10 +574,28 @@ impl ChatGuard {
             // The engine has no mutes of its own: without the punishments mod nothing mutes.
             let command = punishments.then(|| {
                 let line = escalate::mute_line(name, at, until, messages::punishment(category));
-                escalate::run(host, &line)
+                escalate::run(host, &line).map(|fb| escalate::classify_mute_feedback(&fb))
             });
             match &command {
-                Some(Ok(())) => console(
+                Some(Ok(MuteReply::Confirmed(reply))) => console(
+                    host,
+                    ConsoleLevel::Info,
+                    &format!(
+                        "muted {name} ({}, hit {}): {reply}",
+                        reason.name(),
+                        penalty.level
+                    ),
+                ),
+                Some(Ok(MuteReply::AlreadyMuted(reply))) => console(
+                    host,
+                    ConsoleLevel::Info,
+                    &format!(
+                        "{name} is already muted ({}, hit {}): {reply}",
+                        reason.name(),
+                        penalty.level
+                    ),
+                ),
+                Some(Ok(MuteReply::Unconfirmed)) => console(
                     host,
                     ConsoleLevel::Info,
                     &format!(
@@ -586,6 +604,7 @@ impl ChatGuard {
                         penalty.level
                     ),
                 ),
+                Some(Ok(MuteReply::Refused(reply))) => failed(host, "mute", reply),
                 Some(Err(error)) => failed(host, "mute", error),
                 None if escalate::plain_name(name) => {
                     failed(host, "mute", "skipped: no punishments mod takes /tempmute");
@@ -594,16 +613,21 @@ impl ChatGuard {
             }
             let result = escalate::mute_outcome(command.as_ref());
             outcome(host, result.label("mute"));
-            // Never confirmed: the player keeps the refusal notice, and their hits keep counting
-            // as if unmuted, so a mute that didn't hold is asked for again.
             self.with(|g| {
                 let window = match category {
                     Category::Words => g.state.settings.punish.words.window_minutes,
                     Category::Spam => g.state.settings.punish.spam.window_minutes,
                     Category::Ads => g.state.settings.punish.ads.window_minutes,
                 };
-                let handled = result == Outcome::Unconfirmed;
-                g.levels.after_mute(player, category, handled, window, at);
+                let disposition = match result {
+                    Outcome::Confirmed | Outcome::AlreadyActive => MuteDisposition::Held,
+                    Outcome::Unconfirmed => MuteDisposition::Unconfirmed,
+                    Outcome::Refused | Outcome::Failed | Outcome::Verified => {
+                        MuteDisposition::Failed
+                    }
+                };
+                g.levels
+                    .after_mute(player, category, disposition, window, at);
             });
         }
         if penalty.kick {
@@ -892,6 +916,8 @@ impl Hooks for ChatGuard {
         }
     }
 
+    /// After the punishments mod, which refuses a muted player's sign text.
+    #[listener(priority = -100)]
     fn sign_changed(&self, host: &mut dyn ServerHost, event: &mut SignChangedEvent<'_>) -> Flow {
         let written: Vec<&str> = event
             .lines
@@ -939,6 +965,8 @@ impl Hooks for ChatGuard {
         }
     }
 
+    /// After the punishments mod, which refuses a muted player's book edits.
+    #[listener(priority = -100)]
     fn player_edit_book_text(
         &self,
         host: &mut dyn ServerHost,
@@ -959,6 +987,8 @@ impl Hooks for ChatGuard {
         }
     }
 
+    /// After the punishments mod, which refuses a muted player's anvil renames.
+    #[listener(priority = -100)]
     fn anvil_update(&self, host: HostSide<'_>, event: &mut AnvilUpdateEvent<'_>) -> Flow {
         let HostSide::Server(host) = host else {
             return Flow::Continue;

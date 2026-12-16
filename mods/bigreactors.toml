@@ -34,6 +34,86 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "3e8df295f88e6c89e1db59214ef438af4d213cf5e76495d12caab2de9df73ce7"
+changelog = """BigReactors 0.2.24 reprocessor machine @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49789963896 SUCCESS route github override (Circle routed first but account suspended HTTP401 documented override @47f8aef; two earlier attempts kept harness quirk ctl container bypasses lazy mod-slot setup fixed /item replace block container.0): gate fluid surface PRESENT every fluid-bearing part block_fluids+ModFluidTanks per-face contents BE compound FLUIDS capability tank readback keys/tags item containers fluid_util interaction world pickup/place move_resources block energy/containers custom crafting-recipe registration no machine audit-closed on fluid gap per machine reprocessor landed smallest complete turbine+fluidizer recorded own machines slices fluid surface proven no false blocked turbine computer port blocked(computer-peripheral-surface) stands. Landed eight reprocessor blocks jar models/textures loot lang tab pickaxe tags eight crafting recipes machine fixed 3x7x3 shell one controller waste injector fluid injector output port power port bottom collector controller on/off 5000 FE input buffer power port 5000mB input tank fluid injector bucket interaction 40 ticks x25 FE operation 5000-slot input/output jar water row 2 cyanite+1000mB water ->1 blutonium exactly1000FE other four rows blocked(fluidizer-fluids) jar cites not carried untested runtime tests10 109 total. Evidence unit109 fmt/clippy/native0 PASS T6 4061->3061 FE exactly40x25 tank1000mB->empty waste emptied output blutonium x1 T5 one ingot no progress no FE phases A-S+T PASS EXIT0 inverted SELFTEST EXIT1 no frames no visual claim. Package225880B 3e8df295 340entries x2 byte-identical both root names no packed lock version0.2.24 check0 fits0 dialect88 0. Gates slice strict ok e2e47/47 skills strict ok verify1of1 cleanup target806M temp copies deleted."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "a70fe1ef7574cf0cce8109282e8ca54ef596de0f5053f4817fa9dced66f1154b"
+changelog = """BigReactors 0.2.23 crystals + energizer recipes @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49764858863 SUCCESS route github released0.2.110: gate crystals census anglesite/benitoite present ore/worldgen gated separately no invented placement computer blocked stands. Root cause of 2 failed attempts HARNESS DEFECT not mod: carried recipe ARA/EME/ARA ender eye 103/105 magentite 104, craft_check placed swapped ARA/MEM/ARA cannot match; hosted branch recipe bytes via gh api identical local so recipe never discriminator; attempt2 identical bytes timing never explanation. Fix minimal magentite x1 at104 ender eye x2 at103/105 no assertion weakened. Evidence unit99 fmt/clippy/native0 PASS energy core -> energycore slot200 energizer cell -> energizercell slot200 phases A-S EXIT0 SELFTEST FAIL expected graphite_block got energycore EXIT1 no shots parsed text only. Package190996B a70fe1ef 335entries x2 cmp identical both root names no packed lock version0.2.23 check0 fits made-for dialect72 EXIT0 gates slice0 e2e44strict0 skills PASS verify1of1 cleanup target188K tmp deleted report var/migration/slice-bigreactors-crystals.md publishable yes."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "6a10447f62c9039d2570fe4fd51e40fadc875e44b8232be4e23a1fa0f9319c5c"
+changelog = """BigReactors 0.2.22 reactant metals ludicrite/ridiculite/inanite/insanite @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49728561048 SUCCESS route github/full (route github Circle suspended; red49722196584 give ludicrite_block failed EXIT1; attempt1 loot reach inanite x148 arena floor ended x146 fills x152 fixed assertions unchanged; attempt2 energizercell break player died mid-floor flake) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.21 bc430738 171643B no recut PR #2498 OPEN-at-gate merged-by-publish main0.2.20 0.2.22 unused per-metal census all PRESENT assets+loot+lang crafting recipes ABSENT all four turbine only computer0/0 blocked stands. Landed content-only four ingot+block pairs diamond items coal-block blocks jar models/textures loot lang tab pickaxe NO recipes invented harness lists + phase-A reactant give SELFTEST flip no fake slot-200 leg no Rust 99 baseline brief 32->36 undercount recorded run log 40ids/30blocks authority. Evidence PASS 40 block+item ids give-able reactant metals ludicrite_ingot gives x1 30 blocks place 30+2 drops 126.71FE/t phases A-S EXIT0 SELFTEST FAIL expected graphite_ingot after giving ludicrite inventory holds ludicrite EXIT1 no shots. Package186172B 6a10447f 321entries x2 identical both root names 0.2.22 check/fits/verify0 gates slice0 e2e40strict0 skills PASS cleanup target tmps deleted report var/migration/slice-bigreactors-reactants.md publishable yes Update fresh manual gh (#2498 MERGED checked not append)."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "bc430738fedb0269b627432839ef51adb1c26bc33404e4ce9192f43f6ee2c310"
+changelog = """BigReactors 0.2.21 magentite storage pair @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49717909357 SUCCESS route github/full (Circle suspended; red49717114249 give magentite_block failed EXIT1 unit99) released0.2.110 @cb57abb: gate Next-slice verbatim licence0 dispatch0 manifest0.2.20 10c17421 167383B no recut PR #2482 merged main0.2.19 PR #2494 OPEN-at-gate merged-by-publish 0.2.21 unused existence census PRESENT ingot+block assets loot both storage recipes lang ludicrite skip re-quoted no storage recipes computer0/0 blocked stands. Landed content-only magentite_ingot+magentite_block storage9<->1 harness legs SELFTEST=1 flips magentite no Rust 99 baseline. Evidence PASS magentite storage9 ingots->1 block slot200 unpack1->9 consumed 32ids/26blocks/26+2 drops 126.71FE/t blutonium+raw green EXIT0 SELFTEST EXIT1 slot200 no shots. Package171643B bc430738 277entries x2 identical both root names 0.2.21 check/fits/verify0 gates slice0 e2e35strict0 skills PASS cleanup target tmp deleted report var/migration/slice-bigreactors-magentite.md publishable yes Update fresh manual gh (#2494 MERGED checked not append)."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "10c17421696af35e29c04ee50c8c991c9b9efb66baf42baa7864b89840a76545"
+changelog = """BigReactors 0.2.20 blutonium storage pair @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49713016292 SUCCESS route github (Circle suspended; first dispatch GH API rate-limit403 ls-remote proved branch adopted push red) released0.2.110 (RED49710754577 give blutonium_block failed EXIT1 unit99): gate Next-slice verbatim licence0 dispatch0 manifest0.2.19 1f1f3901 163080B no recut PR #2482 OPEN-at-gate merged-by-publish main0.2.18 0.2.20 unused existence gate jar census PRESENT ingot+block assets loot both storage recipes lang computer short re-gate0/0 blocked stands. Landed content-only blutonium_ingot+blutonium_block storage9<->1 harness legs SELFTEST=1 flips no Rust 99 baseline intact. Evidence fmt/clippy/unit/native0 PASS blutonium storage9->1 block slot200 unpack1->9 consumed 30ids/25blocks/25+2 drops 126.71FE/t raw legs green EXIT0 SELFTEST EXIT1 slot200 no shots. Package167383B 10c17421 264entries x2 identical both root names 0.2.20 check/fits/verify0 gates slice0 e2e32strict0 verify1of1 skills PASS cleanup target tmp deleted report var/migration/slice-bigreactors-blutonium.md publishable yes Update fresh manual gh (#2482 MERGED checked; agent expected append now fresh)."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "1f1f390107d4a78c7bb28b36865a80f1263a7fcef811fafc4e3ec0d08d233991"
+changelog = """BigReactors 0.2.19 raw yellorium family @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49704216141 SUCCESS route github/full override (route circle, Circle dispatch HTTP401 recorded prev slice404) released0.2.110 (RED49697749125 give raw_yellorium_block failed EXIT1; attempt1 B1 no menu open flake pre-raw; attempt2 phase-O click flake kept): gate Next-slice+gap verbatim licence0 dispatch0 manifest0.2.18 a33fa83b 157724B no recut PR #2451 OPEN-at-gate merged-by-publish main0.2.17 0.2.19 unused jar census raw item/block models+textures loot 2 storage+smelting/blasting computer short re-gate surface0/0 blocked stands. Landed content-only raw_yellorium item+raw_yellorium_block storage9<->1 furnace/blast raw->ingot harness legs SELFTEST=1 flips raw no Rust runtime byte-identical99 baseline. Evidence fmt/clippy/unit99/native0 PASS raw storage9->1 block slot200 unpack1->9 furnace/blast raw->[bucket,yellorium_ingot]200t 28ids/24blocks/24+2 drops 126.71FE/t EXIT0 SELFTEST EXIT1 slot200 no shots. Package163080B 1f1f3901 251entries x2 identical both root names 0.2.19 check/fits0 gates slice0 e2e29strict0 verify1of1 skills PASS cleanup target160K tmps deleted report var/migration/slice-bigreactors-raw.md publishable yes Update fresh manual gh (#2451 MERGED checked)."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "a33fa83bba9df53f9314bb486b053968bc3fb64f87618f34796d176e0879b217"
+changelog = """BigReactors 0.2.18 yellorium storage block @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49691469167 SUCCESS route github/full override (route said circle spend-Circle-first 29579, Circle dispatch HTTP404 repo unregistered at dispatch recorded) released0.2.110 (RED49688506140 give yellorium_block failed EXIT1 unit99): gate notes-tail Next slice verbatim yellorium storage block licence0 dispatch0 manifest already7ec3f5b no recut main0.2.17 no open PR #2384 merged 0.2.18 unused computer ports re-gated short surface computer0 peripheral0 stay blocked(computer-peripheral-surface) reprocessor not invented. Landed content-only no Rust yellorium_block coal-block template jar cube model/texture loot lang tab pickaxe tag + both shapeless storage recipes 9<->1 harness BLOCKS/craft legs SELFTEST=1 flips yellorium first. Evidence fmt/clippy/unit99/native0 PASS 9 ingots->1 block slot200 unpack1->9 consumed 26ids giveable 23place 23+2 drops insertion0 at126.71FE/t EXIT0 SELFTEST EXIT1 naming slot200 graphite expectation no shots text only. Package157724B a33fa83b 236entries x2 identical deployed both root names version0.2.18 check/fits0 gates slice0 e2e24strict0 verify1of1 skills PASS cleanup target156K tmp deleted report var/migration/slice-bigreactors-topup.md publishable yes Update fresh manual gh (main head0.2.17 checked)."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-15"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "a1300a80694cbbbdf5cd661cc5027dffe9126ad08ac64f3279b030d874d37e46"
+changelog = """BigReactors 0.2.17 cyanite storage block @7ec3f5b MIT rank0 hosted run49649144359 SUCCESS route github/full GHcore89 Circle29631/30000 released0.2.110 (red49647311289 unit99 e2e FAIL give cyanite_block failed EXIT1 vs0.2.16 bytes): gate computer short surface computer0 peripheral0 notes.rs1501 prose blocked(computer-peripheral-surface) stands gap quoted ores+metal chain cyanite->yellorium loop storage half only no reprocessor invented upstream jar2.4.28 Content170 CYANITE_BLOCK registerMetalBlock479-483 577 item shapeless component_to_storage9->1 storage_to_component1->9 loot survives_explosion cube_all landed ingot0.2.16 decl/model/lang/tab lib52 runtime186 phaseS pin PRESENT graphite precedent coal-block template+item:true shapeless string recipes singular loot model/lang/tab/pickaxe no blocked merge #2384 OPEN-at-gate (merged by publish main0.2.16) 0.2.17 unused both. Landed cyanite_block content+recipes runtime byte-identical0.2.16. Evidence fmt/clippy/unit99/native0 e2e PASS cyanite storage 9->1 slot200 unpack1->9 slot200 25ids giveable 22place/readback 22+2drop frozen waste2427->427 2ingots graphite9->1 insertion0 FE126.8=126.71 heat426.0 SELFTEST FAIL expected graphite_block got cyanite_block slot200 EXIT1 phasesA-S waste+graphite+headline green no e2e-shots text only. Package154624B a1300a80 227entries x2 identical both root names version0.2.17 check/fits0 gates slice0 e2e21+66strict0? agent334? records: e2e-logs21/21 check-slice0 verify1of1 skills PASS dialect52 files0 cleanup target154624 deleted test tree0jar report var/migration/slice-bigreactors-next10.md publishable yes Update fresh manual gh (main head0.2.16 checked)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-15"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "f9b83980c65e20ddf3d1ed55f0498c0c43a43064692c608455c9bfdd3f692e74"
+changelog = """BigReactors 0.2.16 waste ejection @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49619595620 SUCCESS route github/full GHcore98 Circle29631/30000 released0.2.110 direct (resume finish-only after rate-limit death: await conclusion success mirror EXIT0/1 local src/lib/e2e/manifest byte-identical run head262c0d93 packaged sources tree-identical notes/changelog post-push docs only): gate computer re-gate short pin7ec3f5b surface computer0 peripheral0 blocked(computer-peripheral-surface) stands waste gap quoted upstream Content566 CYANITE_INGOT ReactantMappings56 1000mB/item MultiblockReactor259-261,617-619 automatic ejection ReactantHelper110-158 ReactorSolidAccessPort83-87,186ff two inventories full/incompatible0 FuelContainer44 landed 1:1 waste uncapped no ejection 1slot port status parsed all pin PRESENT no blocked. TDD red sdk-test-red101 unit99passed (94+5 waste graphite/headline green126.71FE/t). Evidence blocked burning past2000 waste2420 was2158 fuel181580 FE12960000 frozen blocked fuel181572 waste2428 heat444.3 insertion100% ejecting poll waste428 cyanite x2 AccessPort141,102,20 out cyanite_ingotx2 frozen2428->428 resumed100ticks fuel181562->181417 waste438->583 FE13268317->14018556 PASS tall reinforced no port burns past2000 tank intact frozen insertion100 ejects exactly1000mB/ingot resumes1:1 rising FE buffer EXIT0 SELFTEST FAIL waste fell2000mB 2ingots expected0 flipped EXIT1 no e2e-shots text only. Package151504B f9b83980 both root names identical x2 version0.2.16 gates slice0 e2e66strict0 verify1of1 skills PASS cleanup target803M remote568K deleted report var/migration/slice-bigreactors-waste.md publishable yes Update fresh manual gh (#2367 merged checked; main head0.2.15)."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-15"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "ca63302d308c16f861d304cc0156bdf03b89ae0d64f018bfc6e5f23d47f3c353"
+changelog = """BigReactors 0.2.15 recut + graphite block @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49601675834 SUCCESS route github/full GHcore95 Circle29631/30000 (attempt49598936076 harness PORT derivation repo-root path bug recorded): gate notes-tail quoted re-gate computer ports next pin surface.json computer0 peripheral0 prose notes.rs1501 both STILL blocked(computer-peripheral-surface); next workable row quoted graphite block storage + coal-block recipes not ported ore/metal-chain gap dead recipes dropped; licence0 dispatch0 manifest0.2.14@11cd4438 retired delivered144762B da8c0ca4 merge no open PR extreme_reactors main ours head0.2.14 0.2.15 unused repo AdLf0208/extreme_reactors exists. Landed repin-port.sh --bump patch --apply pin7ec3f5b46c no Rust change + graphite_block coal-block template jar model/texture loot lang/tab/tags 2 shapeless coal-block recipes smelting/blasting coal_block->graphite_block harness PORT fix. Evidence fmt/clippy0 unit94 native0 e2e PASS graphite storage 9ingots->graphite_block x1 slot200 coal furnace/blast consumed first200tick headlines126.72FE/t heat426.1 moderators294.88FE/t x8 reinforced158.46FE/t cap810000 SELFTEST FAIL furnace coal block did not make graphite_ingot observed bucket+graphite_block EXIT1 no e2e-shots parsed only. Package148493B ca63302d x2 identical deployed root bigreactors.hmod+extreme_reactors.hmod version-inside0.2.15 check/fits0 gates slice0 e2e19strict0 verify1of1 skills PASS cleanup tmp148Kx2 brjar52K target148K deleted report var/migration/slice-bigreactors-repop.md publishable yes Update fresh manual gh (main head0.2.14 checked)."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-13"
 game = "26.3"

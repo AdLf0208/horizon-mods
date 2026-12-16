@@ -216,7 +216,9 @@ impl Modes {
                 slots: unreadable,
                 ..saved.clone()
             };
-            let path = self.path(uuid).with_extension(format!("{}.unreadable.json", saved.at));
+            let path = self
+                .path(uuid)
+                .with_extension(format!("{}.unreadable.json", saved.at));
             store::write_json(&path, &aside)?;
             eprintln!(
                 "[staff-tools] !! {} saved stack(s) of {} can't be read any more: kept in {}",

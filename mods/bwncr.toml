@@ -27,9 +27,41 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "bwncr.hmod"
+sha256 = "aed9faaf8684e1e54f7f43689756385c68dd19c1e1d003e967dfd6188d25f636"
+changelog = """BWNCR 0.2.5 live listen printing @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49723754652 SUCCESS first try route github/full (Circle suspended probe) released0.2.110: gate Next-slice+gap verbatim licence0 dispatch0-actual precheck3 manifest at pin no recut PR #2474 merged PR #2500 OPEN-carrying-0.2.4 0.2.5 unused counter short-quote stands pin unchanged upstream SoundHandler61-67 client listen prints each heard name chat as arrives grep-first ClientHost::chat_line WorldOnly client level_tick_post drain in phase GUI refresh already there expressible no blocked symbol. Landed while listening play_sound queues names cap256 client tick drains bwncr-listen:<name> chat_line feed/heard unchanged runtime.rs byte-identical TDD red EXIT101 -> green25 (24+1). Evidence PASS phase4 bwncr-listen: minecraft:entity.cow.ambient in chat BEFORE any /bwncr-heard listen-off differential no live pig line Options>Mods4c+debug4d green EXIT0 SELFTEST FAIL EXIT1 screenshot read-opened Mod Settings matches ui dump sha9fe55464 PNG deleted. Package27578B aed9faaf x2 identical deployed root 0.2.5 check0 gates slice0 e2e19strict0 verify1of1 skills PASS cleanup target799M tmp PNGs deleted report var/migration/slice-bwncr-listen.md publishable yes appended retained #2500 state checked manual gh."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "bwncr.hmod"
+sha256 = "0c1d1f3b65ac631facf3e194e567e80648b625de676ad148cb5d03982a11b55f"
+changelog = """BWNCR 0.2.4 config-GUI toggles @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49722153133 SUCCESS route github/full (Circle suspended; 4 failed runs kept hung ctl wait/ui headless ui_control holds until drawn frame mods-list selection page exit fixed offscreen launch timeout-bounded GUI ctl search-filter auto-select Config bounded Done/Back/Esc) released0.2.110: gate Next-slice verbatim licence0 dispatch0-actual-quoted precheck3 manifest at pin no recut PR #2474 OPEN-at-gate merged-by-publish GitHub main heads re-checked at publish upstream BadwitherNoCookieNeoForge generic ConfigurationScreen no custom Screen ModMenu Fabric-only absent registrar Registrar::register_setting/SettingSpec EXISTS Options>Mods kinds toggle/choice/range/colour no list kind five booleans expressible silenceUs blocked(no-list-setting-kind) counter short-quote stands. Landed Hooks::register 5 toggles upstream lang label keys client level_tick_post refreshes setting_bool effective() ANDs GUI over common defaults=upstream untouched=identity runtime byte-identical TDD red EXIT101 -> green24 (23+1). Evidence PASS phase4c persisted readbacks debug_mode=true silence_wither false->true .horizon-mod-data/bwncr/<key> phase4d debug legs green EXIT0 SELFTEST FAIL EXIT1 screenshot exported read-opened Mod Settings five toggles defaults sha c1a4e506 PNGs deleted. Package27165B 0c1d1f3b x2 identical deployed root 0.2.4 check0 gates slice0 e2e17strict0 verify1of1 skills PASS cleanup target798M tmp deleted report var/migration/slice-bwncr-configgui.md publishable yes Update fresh manual gh (#2474 MERGED checked not append)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "bwncr.hmod"
+sha256 = "9e3142de954f223ff508ca382a650eddb5e605192e6fd211556bf8cd68321a07"
+changelog = """BWNCR 0.2.3 debugMode carried @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49702833508 SUCCESS route github/full (Circle token invalid/suspended; prepare eb4ae00, dispatch GH secondary403 sparse, push-triggered resolved) released0.2.110: gate tail Next-slice notes758-771 pin-trigger re-gate same pin record_heard audio2561 precedes play_sound_allowed sound_engine1558/hooks180 census1278 no cumulative counter blocked(no-post-hook-sound-counter) stands fallback Messages::console_log exists7ec3f5b (absent0b14f8a present11cd443) ServerHost/World-phase only licence0 dispatch0-actual-quoted precheck3 manifest at pin no recut 0.2.3 unused. Landed play_sound queues intercepted names cap256 support.rs drained [bwncr] debug:<name> console_log ServerTickEnd lib.rs runtime byte-identical0b300267 TDD red drain_debug_lines EXIT101 baseline22 -> green23 clippy/fmt0 deviation drain next tick end not live LAN-guest queues never drain. Evidence PASS phase4c no debug line off -> cow.ambient+wither.spawn lines after reload EXIT0 SELFTEST FAIL EXIT1 NEGATIVE not re-run hosted stated no shots headless. Package25105B 9e3142de x2 identical deployed root 0.2.3 check0 gates slice0 e2e15strict0 skills PASS cleanup target799M export273M tmp deleted report var/migration/slice-bwncr-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "bwncr.hmod"
+sha256 = "adfcda9d5b04160be1526a7dbb6d4b05e512da7918f72363edfa3a058bde8986"
+changelog = """bwncr 0.2.2 recut 0b14f8a->11cd443(not built)->7ec3f5b @7ec3f5b MIT native-mod: repin audit logged before edits hooks749-819-854 handles1765-1930-2031 types1647-1834-1934 traits215-231-244 functions63-68-70 0 removals all164 uses present identical hashes at7ec3f5b used hooks play_sound/command/register_configs/config_loading+reloading/register_commands/run_mod_command/register_client_commands hash-identical all pins; breaking subset zero hits entity_inside/living_breathe/server_list_ping/scaffolding_collision/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp/Datapack; surface.source breaking intersects trait Host/ServerHost/ClientHost unchanged + type Command denied field None via Command::new/op constructors used not breaking; registry GitLab owners AdLf0208 sole0.2.1 sha216ccb50 0.2.2 unused Update; before0.2.1 23766B 216ccb50 after0.2.2 23764B adfcda9d 12 entries rebuilt identical x2 forwarded cmp clean manifest flips only version/pin/README/e2e SHARED/stale .horizon/sdk zero glue runtime byte-identical src untouched; ladder test22 passed (after logged bare forwarded EXIT:101 SDK-materialising invocation) clippy0 fmt clean buildx2 check0 fits full-hash0 verify local1/1 (forwarded attempt logged); launcher forwarded EXIT:127 then fresh EXIT:7 remote Nightly!=7ec3f5b scoped-local pinbuilt override EXIT:0; in-game e2e-pass PASS EXIT:0 native-7ec3f5b-3775573b6c55 defaults silenceWither=on custom=0 debug=off all five rule families SILENCE correct names incl prefixed/upper wither death cow ALLOW custom +=(now1)->SILENCE(silenceUs)->-=(now0)->ALLOW config silenceWither=true silenceUs empty-string entry listen feed played entity.cow.ambient LAN guest isolation host pig ambient host-heard guest-line pig-free control Unknown or incomplete command no bwncr:; NEGATIVE=1 SELFTEST=1 FAIL EXIT:1; audible-half disclosed decision+feed proven sound=None unit-tested headless no visual; gates check-slice0 e2e10/10 strict0 skills PASS report var/migration/slice-bwncr-recut7ec3f5b.md Tier R compiles forwarded launcher scoped-local empty-string list rendered in prose changelog by agent Tier G n/a."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "bwncr.hmod"
 sha256 = "216ccb50e043f1ee354915c46777c52ed4ef75d0f7a7a56b0fcc7acaeda1217b"
-changelog = "First release"
+changelog = """First release"""

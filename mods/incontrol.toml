@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "bb5f2338ef130d6fe877ab117828f380b8efcae6d4f8b63058a949e2b671972b"
+changelog = """InControl 0.2.2 recut to 7ec3f5b + despawn rules family (when: despawn). Hosted proof e2e PASS EXIT:0 and inverted SELFTEST EXIT:1; package 38,286 B sha bb5f2338 x2 byte-identical deployed; check/fits 0; gates slice strict 0, e2e 2/2 strict, skills PASS. Blocked re-gated at pin: minlight/maxlight, biome/biometags, mob tags, finalize set_health/merge_nbt/add_tag. Next finalize rules equipment/attributes/custom name."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-18"
 game = "26.3"

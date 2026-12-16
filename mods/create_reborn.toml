@@ -1,0 +1,108 @@
+id = "create_reborn"
+kind = "native-mod"
+name = "Create Reborn"
+summary = "Kinetic rotation core (motor, shaft, cogwheel) for Horizon. Code MIT, assets regenerated."
+description = """
+Create Reborn for Horizon — a clean-room kinetic core. First slice: a creative
+motor driving a shaft line and a meshed cogwheel pair, with rotation propagated
+straight along coaxial shafts and reversed across a cog mesh. All textures,
+models and lang are regenerated procedurally from this port's own generator;
+zero bytes come from the upstream jar (upstream code is MIT, its assets are
+All Rights Reserved; the mechanics are reimplemented under the new id).
+"""
+authors = ["Creators of Create", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/create_reborn"
+icon = "icons/create_reborn.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "aaac9c2fbb35e978646df468dc0a2898108e96393ede4793f55fbaa3509c9884"
+changelog = """CreateReborn 0.1.10 sequenced gearshift @7ec3f5b code MIT assets ARR rank0 hosted run49767792444 SUCCESS route github released0.2.110: census blockstates+lang 24 variants axis x state x vertical GUI sequencer instructions lang-derived, gate package0.1.9 60803B b415d4c2 MATCH PR #2435 OPEN 0.1.10 unused. Landed sequenced_gearshift axis/state/vertical instruction state stored pulse advances far-shaft direction per instruction deviations part/vertical read-back only. Fixes: run49736240038 plain-gearshift differential asserted rev before powered corrected fwd; run49764670049 removal counterfactual air once after loot tour return player echo raw reply. Evidence unit53 fmt/clippy/native0 PASS state0 far fwd pulse state1 far rev /crb exact rpm=-32 class=rev slice1-10 legs green removal drained EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot cog-mesh b098b9ff read-opened meshed pair agrees verdict file PNG deleted. Package63576B aaac9c2f x2 root copy byte-identical no rebuild harness-only since built gates slice0 e2e24strict0 check-skills0 verify1of1 cleanup target877M PNG clone deleted report var/migration/slice-create_reborn-sequenced.md publishable yes."""
+
+[[versions]]
+version = "0.1.9"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "b415d4c2ff0934155e98c6d5c6dcf66869727033f421aa7bc2cee0a937e7f0e9"
+changelog = """CreateReborn 0.1.9 encased chain drive + adjustable chain gearshift @7ec3f5b code MIT assets ARR rank0 hosted run49733880557 SUCCESS first attempt route github/full (probe Circle token invalid/suspended) released0.2.110: gate Next-slice verbatim licence0 dispatch0 provenance19PNGs vs jar1253 0 identical package0.1.8 54778B 42663ba8 MATCH PR #2435 OPEN main404 sparse re-checked 0.1.9 unused census blockstates+recipes+lang 48 variants axisxaxis_along_firstxpartxpowered ponder doubling gearshift recipe electron tube blocked(parent-surface: create_reborn:electron_tube) encased chain drive recipe casing+3 iron nuggets landed craft-proven. Landed encased_chain_drive belt-like identical pass + adjustable_chain_gearshift same +powered unpowered=chain drive powered doubles downstream rpm use-toggle deviations part/axis_along_first read-back only mid-row halving not modelled. TDD red45p/4f -> green49 clippy/fmt0. Evidence PASS plain chain far /crb rpm32 exact gearshift powered far rpm64 class=fwd doubled own state speed=fwd input speed plain differential unchanged chain recipe crafted consumption gearshift loot1 slice1-9 legs EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened meshed cogs agree sha497edaf2 PNG deleted. Package60803B b415d4c2 x2 identical deployed root 0.1.9 check/fits0 gates slice0 e2e24strict0 verify1of1 skills PASS cleanup target877M deleted hosted-only report var/migration/slice-create_reborn-chaindrive.md publishable yes appended retained #2435 state checked manual gh. New binding surface: create_reborn:encased_chain_drive, create_reborn:adjustable_chain_gearshift."""
+
+[[versions]]
+version = "0.1.8"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "42663ba8a53966e3d1fab47e6af640f15e5ab03feec7c35fab74d0443d5cf69b"
+changelog = """CreateReborn 0.1.8 encased large cogwheels @7ec3f5b code MIT assets ARR rank0 hosted run49731219596 SUCCESS first attempt route github/full (probe Circle token invalid/suspended) released0.2.110: gate Next-slice verbatim licence0 dispatch0 provenance18PNGs vs jar1253 0 identical package0.1.7 49739B e3684331 MATCH PR #2435 OPEN main404 sparse re-checked 0.1.8 unused census blockstates+lang both variants axisxbottom_shaftxtop_shaft12each no recipe files jar no recipes ship recorded. Landed andesite_encased_large_cogwheel+brass_encased_large_cogwheel axis bottom/top shaft booleans speed mesh large size class plain->encased-large /2 reversed encased-large->plain x2 encased<->large equal shaft booleans read-back only deviation right-angle relay plain-LargeCogwheel-only stays. TDD red42p/3f -> green45 clippy/fmt0. Evidence PASS encased large far shaft speed=rev bottom_shaft=true..top_shaft=true exact /crb speed rpm=-16 class=rev brass differential rpm=-16 plain large control rpm=-16 loot1 slice1-8 legs green EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened meshed cogs agree sha2185e7d6 PNG deleted. Package54778B 42663ba8 x2 identical deployed root 0.1.8 check/fits0 gates slice0 e2e-largecog22strict0 verify1of1 skills PASS cleanup target877M deleted hosted-only report var/migration/slice-create_reborn-encasedlarge.md publishable yes appended retained #2435 state checked manual gh. New binding surface: create_reborn:andesite_encased_large_cogwheel, create_reborn:brass_encased_large_cogwheel."""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "e3684331d17f22bae9530609a7c980cab15f6363fffca695ad739b5d3dfe10bd"
+changelog = """CreateReborn 0.1.7 brass casing + brass encased shaft @7ec3f5b code MIT assets ARR rank0 hosted run49726114725 SUCCESS route github/full (probe Circle token invalid/suspended; 3 dispatch attempts GH secondary rate limits sparse retries recorded not failures) released0.2.110: gate Next-slice verbatim licence0 dispatch0 provenance18PNGs vs jar1253 0 identical package0.1.6 46014B 9157a48f MATCH PR #2435 OPEN main404 sparse re-checked 0.1.7 unused census blockstates+recipes+lang brass ingot compacting-cycle/heated-mixing blocked(parent-surface: create_reborn:brass_ingot) precise not landed casing recipe item_application blocked(parent-surface: create_reborn:deployer) no brass encased shaft recipe upstream. Landed brass_casing inert no props + brass_encased_shaft axis+speed kinetically plain shaft mirroring andesite pair exactly no recipes ship TDD red41p/1f brass parse honest characterization -> green42 clippy/fmt0. Evidence PASS brass encased speed=fwd casing exact readback /crb speed rpm32 andesite differential same run brass loot1+1 slice1-7 legs EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened meshed cogs agree sha f59b9fbe PNG deleted. Package49739B e3684331 x2 identical deployed root 0.1.7 check/fits0 gates slice0 e2e20strict0 verify1of1 skills PASS cleanup target877M deleted hosted-only report var/migration/slice-create_reborn-brassencased.md publishable yes appended retained #2435 state checked manual gh. New binding surface: create_reborn:brass_casing, create_reborn:brass_encased_shaft."""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "9157a48f480fe94d8e8f9c67414fe782249a9d39099e31f739e96bad6cace047"
+changelog = """CreateReborn 0.1.6 andesite casing + encased shaft + alloy @7ec3f5b code MIT assets ARR rank0 hosted run49723705911 SUCCESS route github/full (probe Circle token invalid/suspended; earlier attempt alloy pattern-slot fix 100/104 diagonal) released0.2.110: gate Next-slice verbatim licence0 dispatch0 provenance17PNGs vs jar1253 0 identical package0.1.5 40725B a22892c4 MATCH PR #2435 OPEN main404 0.1.6 unused census blockstates+recipes+lang casing no props encased shaft axisx3 alloy vanilla shaped recipe jar landed item substitute casing recipe create:item_application only blocked(parent-surface: create_reborn:deployer) precise encased shaft no upstream recipe file. Landed andesite_casing inert block+item no props, andesite_encased_shaft axis+speed kinetically plain shaft, andesite_alloy item + diagonal andesite/iron-nugget recipe craft-proven addon cites casing/alloy may bind casing recipe stays deployer-blocked. TDD red39p/1f runtime characterization honest -> green40 clippy/fmt0. Evidence PASS encased speed=fwd casing exact readback plain differential fwd /crb speed rpm32 both alloy crafted consumption encased+casing loot1 slice1-6 legs green EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened meshed cogs agree sha5d5713e8 PNG deleted. Package46014B 9157a48f x2 identical deployed root 0.1.6 check/fits0 gates slice0 e2e18strict0 verify1of1 skills PASS cleanup target877M deleted hosted-only report var/migration/slice-create_reborn-encased.md publishable yes appended retained #2435 state checked manual gh. New binding surface: create_reborn:andesite_casing, create_reborn:andesite_encased_shaft, create_reborn:andesite_alloy."""
+
+[[versions]]
+version = "0.1.5"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "a22892c4de4643904b6c0ba296203f9db591cf7a6948cc538311656b7317311b"
+changelog = """CreateReborn 0.1.5 large-large right-angle mesh @7ec3f5b code MIT assets ARR rank0 hosted run49720538957 SUCCESS route github/full (probe Circle token invalid/suspended quoted; earlier attempt control-line adjacency leak z25->z26 straight-drive control moved z28 fixed; 2 dispatch403 secondary sparse retries) released0.2.110: gate Next-slice+ponder verbatim licence0 dispatch0 provenance0 identical package0.1.4 40350B b9c05a88 MATCH PR #2435 OPEN main404 0.1.5 unused geometry derived at gate partner one step shared perpendicular (Y for X/Z pair) ratio1 same-size sign reversed universal mesh gate-derived hypothesis deviation notes. Landed solver-only no new blocks/assets large<->large perpendicular-axis mesh shared-perpendicular step equal speed reversed plain cogs right angles never connect slice1-5 legs unchanged TDD red37p/1f -> green38 clippy/fmt0. Evidence PASS right-angle partner+far Z shaft speed=rev /crb speed rpm=-32 class=rev exact plain right-angle control stop prior legs green EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened meshed cogs agree sha bcddccb9 PNG deleted. Package40725B a22892c4 x2 identical deployed root 0.1.5 check/fits0 gates slice0 e2e16strict0 verify1of1 skills PASS cleanup target877M deleted hosted-only report var/migration/slice-create_reborn-largecog2.md publishable yes appended-or-fresh per PR2435 state at publish manual gh."""
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "b9c05a886a5ecb3ce6f2909c81b3b866efe58a45658d222b77a8ea1d76186abd"
+changelog = """CreateReborn 0.1.4 large cogwheel @7ec3f5b code MIT assets ARR rank0 hosted run49717148130 SUCCESS first attempt route github/full (probe Circle token invalid/suspended quoted) released0.2.110: gate Next-slice+gap verbatim licence0 dispatch0 provenance0 identical package0.1.3 37185B 0f8e659e MATCH PR #2435 OPEN main404 0.1.4 unused census blockstates+lang large cog axisx3 encased blocked casings. Landed create_reborn:large_cogwheel axis/speed mesh plain->large /2 reversed large->plain x2 reversed same-size x1 speed_class sign-based +-16/+-64 fwd/rev +-32 unchanged both cogwheel recipes shaft+oak_planks / +2planks craft-proven deviation 1-block adjacency vs upstream larger centre large-large right-angle relay not landed. TDD red31p/4f -> green36 clippy/fmt0. Evidence PASS large-cog far shaft speed=rev /crb speed rpm=-16 class=rev plain-pair control rpm=-32 four recipes crafted consumption large-cog loot1 slice1-4 legs green EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened meshed cogs agree sha ea10a4d8 PNG deleted. Package40350B b9c05a88 x2 identical deployed root 0.1.4 check/fits0 gates slice0 e2e14strict0 verify1of1 skills PASS cleanup target877M deleted hosted-only no local dirs report var/migration/slice-create_reborn-largecog.md publishable yes appended retained #2435 state checked manual gh. New binding surface: create_reborn:large_cogwheel."""
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "0f8e659eb358653bd1f5cbae2613a646e8735b6bd4c3972a8c195683eef8cee8"
+changelog = """CreateReborn 0.1.3 water wheel @7ec3f5b code MIT assets ARR rank0 hosted run49714835030 SUCCESS route github/full (probe Circle token invalid/suspended quoted; attempts fluid-flow debugging unsealed still source/draining level5/flow x=-1 column kept probe-verified; 2 dispatch403 secondary rate sparse retries) released0.2.110: gate Next-slice+coverage verbatim licence0 dispatch0 provenance15PNGs vs jar1253 0 identical package0.1.2 33163B 7cc25632 MATCH PR #2435 OPEN main404 0.1.3 unused census blockstates+lang facingx6 large axisxextension blocked(parent-surface: create_reborn:large_water_wheel). Landed create_reborn:water_wheel facing+speed flowing neighbour water[level>=1] live read per solve water-change re-solve seeds BFS WHEEL_RPM still/dry inert pass-through driven rotation recipe 8 oak_planks tag-substitute recorded + shaft craft-proven TDD red28p/1f -> green31 clippy/fmt0. Evidence PASS flowing wheel+shafts speed=fwd still control stop /crb speed rpm32 exact both recipes crafted consumption wheel loot1 slice1+2+3 legs green EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened meshed cogs agree sha babb667b PNG deleted. Package37185B 0f8e659e x2 identical deployed root 0.1.3 check/fits0 gates slice0 e2e12strict0 verify1of1 skills PASS cleanup export1006M native1006M target877M shots deleted report var/migration/slice-create_reborn-waterwheel.md publishable yes appended retained #2435 state checked manual gh. New binding surface: create_reborn:water_wheel."""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "7cc2563268fc9c7efbd07970d26432083c3c7c5944053097ad1873b36b644505"
+changelog = """CreateReborn 0.1.2 belt family @7ec3f5b code MIT assets ARR rank0 hosted run49705408294 SUCCESS route github/full (probe Circle token invalid/suspended quoted; earlier attempts wool-sounds crash/loot pickup edge kept) released0.2.110: gate Next-slice verbatim gearbox report licence0 dispatch0 provenance13PNGs vs jar1253 0 identical package0.1.1 30497B 122bca46 MATCH PR #2435 OPEN main404 0.1.2 unused census blockstates+lang only 320 variants casing/facing/part/slope/waterlogged ponder identical speed+direction span2-20. Landed create_reborn:belt axis=run direction speed enum shafts beside segment feed it (reversed powered gearshift stopped powered clutch) segments chain run parallel end shaft identical speed+direction deviations per-block segments+solver adjacency vs connector-created entity funnels/item-transport/casing not landed. TDD red22p/3f -> green26 clippy/fmt0. Evidence PASS belt far shaft offset2 speed=fwd broken-belt far stop intact-line fwd differential /crb speed rpm32 exact belt loot1 slice1+2 legs green EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened meshed cogs agree sha97027c49 PNG deleted. Package33163B 7cc25632 x2 identical deployed root 0.1.2 check/fits0 gates slice0 e2e10strict0 verify1of1 refreshed ladder logs skills PASS cleanup export1006M native1006M target877M shots deleted report var/migration/slice-create_reborn-belts.md publishable yes appended retained #2435 state checked manual gh. New binding surface: create_reborn:belt."""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "122bca46859a1ccf10cb860ca57831c56fb5979d08d0471923a83da7b2f09112"
+changelog = """CreateReborn 0.1.1 gearbox/clutch/gearshift @7ec3f5b code MIT assets ARR rank0 hosted run49697148519 SUCCESS route github/full override (route said circle 28315/30000, Circle dispatch 404 project not enabled recorded) released0.2.110: gate Next-slice verbatim licence0 dispatch0 assets-ARR provenance 12PNGs vs jar1253 0 identical package0.1.0 20843B f3fb0d76 MATCH PR #2435 OPEN main404 0.1.1 unused census blockstates+lang only gearbox axis gearshift/clutch axisxpowered sequenced/chain blocked precise create_reborn:<id>. Landed clutch powered breaks straight transmission, gearshift powered reverses, gearbox any-face entry reversed straight+corner, right-click main-hand toggle, shaft recipe craft-proven 3iron->1 shaft (recipe absent tree added), new-block recipes blocked(parent-surface: create_reborn:andesite_casing). TDD red14p/4f -> green21 clippy/fmt0. Evidence PASS clutch stop->fwd gearshift rev differential gearbox straight+corner rev /crb speed exact recipe craft+consumption gearbox loot1 slice-1 legs green EXIT0 SELFTEST FAIL cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened meshed cog pair agrees sha73fa23ba PNG deleted. Package30497B 122bca46 x2 identical deployed root 0.1.1 check/fits0 gates slice0 e2e8strict0 verify exit0 (first run stale slice-1 fits log refreshed quoted) skills PASS cleanup export1006M natives3x1006M target877M shots deleted report var/migration/slice-create_reborn-gearbox.md publishable yes appended retained #2435 state checked manual gh. New binding surface: create_reborn:clutch/gearshift/gearbox."""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "f3fb0d7644eeb5901adf10598d5dda55bd4faeba961d9a0febc9d9501dd4f7fe"
+changelog = """Create Reborn first slice 0.1.0 @7ec3f5b code MIT assets ARR (Tier G skipped no-repo at slice time local fallback released0.2.110 native-build scratch pin instance): gate licence jar LICENSE.md_create-1.21.1 Assets ARR assets/ + Code MIT other files assets-arr rank0 licence0 dispatch0 registry create_reborn404 create404 main re-verified jar ef87fe57 Create6.0.10 inventory644 blockstates1990 recipes shaft6 cogwheel6 creative_motor1 water_wheel3 belt3 gear4 clutch1 axis/facing from blockstates only no Java copied author repo absent-at-slice created owner ruling after. Landed kinetic subset creative_motor(facing,speed rev/stop/fwd)+shaft(axis,speed)+cogwheel(axis,speed) each block+item drop-self loot pure BFS propagation set_block_property no BE-NBT persistence deviation recorded all else blocked(parent-surface: create_reborn:<id>) per notes (large_cogwheel water_wheel belt gearbox clutch encased recipes). Assets regenerated gen_assets.py --check clean jar-derived byte count0 (7 PNGs vs1251 jar texture sha256 0 identical provenance.log). TDD red101 0/8 -> green11 fmt/clippy/check0 fits2 nightly-no-SDK local env recorded e2e default PASS EXIT0 motor/shafts/cog speed=fwd meshed cog rev axis-mismatch+disconnected stop removal drains cogs /crb speed exact incl refusal loot1 control unmodded PASS EXIT0 SELFTEST FAIL naming cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened3807c510 two brass cogwheels meshed centre agrees parsed PNG deleted earlier aim-miss superseded retake recipe blocked(craft-menu-clicks) probe evidence no recipe ships unproven gates slice0 e2e-strict0 verify1 fits-FAIL-only noted. Package20843B f3fb0d76 x2 identical rm Cargo.lock deployed root version0.1.0 cleanup target790M exports273M natives4x320M shots tmp deleted report var/migration/slice-create_reborn-first.md FIRST PUBLICATION kind native-mod id create_reborn stable binding surface for 7 addons."""
+

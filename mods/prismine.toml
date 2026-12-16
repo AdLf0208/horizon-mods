@@ -1,0 +1,38 @@
+id = "prismine"
+kind = "mod"
+name = "Prismine"
+summary = "Assisted mining with connected-vein, 3x3, and 1x2 excavation modes."
+description = """
+Prismine is an assisted mining mod for Horizon with real-time target detection, a subtle silver-blue visual outline, and selectable excavation modes.
+
+- Vein: mine connected blocks of the same type, up to 64 blocks.
+- 3x3: carve a 3x3 tunnel aligned with the targeted block face.
+- 1x2: mine a clean 1x2 passage forward.
+- Drops and XP are gathered at the mining origin.
+
+Controls:
+- Prismine: Toggle enables or disables assisted mining.
+- Prismine: Cycle Mode switches between Vein, 3x3, and 1x2.
+
+Multiplayer: excavation and HUD features should be off by default and may be disallowed on servers or trigger anticheat; check server rules before use.
+
+The package is WebAssembly. MIT licensed.
+
+Source: https://github.com/evilryyure/Prismine
+"""
+authors = ["ryyure"]
+owners = ["evilryyure"]
+owner_ids = [201997327]
+license = "MIT"
+source = "https://github.com/evilryyure/Prismine"
+icon = "icons/prismine.png"
+categories = ["utility", "game-mechanics"]
+tags = ["mining", "vein", "excavation", "outline"]
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "prismine.hmod"
+sha256 = "6747caeb8204637cc256790a328dfde56a219f93c88348fbfb7ec11328e90b14"
+changelog = "Initial Prismine listing: assisted target detection, visual outline, and Vein, 3x3, and 1x2 mining modes."

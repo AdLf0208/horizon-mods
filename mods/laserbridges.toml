@@ -34,6 +34,46 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "laserbridges.hmod"
+sha256 = "ead302c40ed0bfff5f411043f99d4233ecc23b97504db41ceb7f1015f7edad45"
+changelog = """LaserBridges 0.2.6 off-hand dye clicks + ITEM_USED @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49724415543 SUCCESS route github/full (RED49715173644 49p/3f not-yet-implemented dye hand EXIT101; attempts fmt/clippy scoreboard spelling double-dye2->0 phaseP settle waits kept) released0.2.110: gate Next-slice verbatim offhand dye second try licence0 dispatch0 manifest0.2.5 8a934b48 86877B no recut PR #2489 OPEN-at-gate merged-by-publish main0.2.3 0.2.6 unused upstream per-hand handleUseItemOn consume1 creative-noop award ITEM_USED set COLOR main-first off-second pin other-hand inventory_slots40 writeback player_award_stat Used present separately. Landed runtime DyeHand+dye_hand precedence 3 tests lib both-hands resolution clicked stack+inventory dye only clicked hand event (both fire measured twice-dye fix) consumption dyed-hand slot ITEM_USED every dye e2e phaseS scoreboard used:red_dye delta offhand2->1 SELFTEST=7 flip. Evidence unit52 fmt/clippy/native0 PASS offhand count2->1 scoreboard has1 lbused 0->1 color14 stick-offhand changed:false colour0 EXIT0 SELFTEST EXIT1 screenshot read-opened red plate crosshair 39982 red px sha aaea8d07 PNG deleted manifest retained. Package88040B ead302c4 x2 identical deployed root 0.2.6 check/fits0 gates slice0 e2e14strict0 verify1of1 skills PASS cleanup PNG target deleted report var/migration/slice-laserbridges-offhanddye.md publishable yes Update fresh manual gh (#2489 MERGED checked)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "laserbridges.hmod"
+sha256 = "8a934b48e2c174f0a5b076f545f1ddf1616fc0982aee8ab72635b3ede8e7477f"
+changelog = """LaserBridges 0.2.5 onRemove metal_break playback @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49712446781 SUCCESS route github/full (RED49710815163 47p/2f not-yet-implemented removal sound EXIT101; dispatch sparse retries secondary limits branch git-verified) released0.2.110: gate Next-slice verbatim onRemove metal_break one play_sound clear path removing raises heard>=1 placing none licence0 dispatch0 manifest0.2.4 b9745565 86305B no recut PR #2479 OPEN-at-gate merged-by-publish main0.2.3 0.2.5 unused correction vanilla id minecraft:block.metal.break asserted that form upstream handleOnRemove source BLOCKS0.3/0.5 then generate0 receivers never port Clear/Replace sources-only exact equivalent. Landed runtime METAL_BREAK_SOUND+removal_sound(cleared) 2 tests lib clear branch play metal_break BLOCKS0.3/0.5 source centre before generate0 e2e phaseR placement delta0 removal+1 off+1 replace+1 SELFTEST=6 flip. Evidence unit49 fmt/clippy/native0 PASS placement metal_break5->5 removal5->6 off43->44 replace fence->bridge6->7 EXIT0 SELFTEST EXIT1 screenshot read-opened red plate crosshair 49647 centre-crop red sha0423deca PNG deleted manifest retained phaseR text no visual claim. Package86877B 8a934b48 x2 identical deployed root 0.2.5 check/fits0 gates slice0 e2e12strict0 verify1of1 skills PASS cleanup PNG target deleted report var/migration/slice-laserbridges-metalbreak.md publishable yes Update fresh manual gh (#2479 MERGED checked)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "laserbridges.hmod"
+sha256 = "b9745565e10dcd3f49205b2d77d2bf63f112a5ac42d79881ae5667e5e0dcf30c"
+changelog = """LaserBridges 0.2.4 config file @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49705394092 SUCCESS route github (route said github; RED49699374423 43p/4f not-yet-implemented EXIT101) released0.2.110: gate Next-slice verbatim config max_length15 cut-through constants licence0 dispatch0 manifest0.2.3 a760119e 82214B no recut PR #2459 OPEN-at-gate merged-by-publish main0.2.2 0.2.4 unused pin register_configs Server Config file laserbridges.json config_loading/reloading owner-checked unloading post-launch placement all present upstream defaults max_length15 eight cut-through ids. Landed runtime Config{max_length,cut_through} defaults=shipped hand-rolled JSON parse/format per-field fallback cell_for_name list-driven airs 5 tests lib registers Server config load/reload store unload reset generate/classify/bridge_sound consume snapshot CUTTABLE const removed e2e phaseQ atomic post-launch placement all roots written twice max5 leg unlisted-grass survival-before-power listed-fern differential SELFTEST=5 flip. Evidence unit47 fmt/clippy/native0 PASS phaseQ offset5 air after offset4 beam short_grass survives offset2 offset3 air fern cut+beamed EXIT0 SELFTEST EXIT1 two failed attempts diagnosed fmt/clippy + grass-on-stone pops fixed dirt support screenshot read-opened red plate crosshair 39987 centre-crop red sha01f593a6 PNG deleted config legs text-only. Package86305B b9745565 x2 identical deployed root 0.2.4 check/fits0 gates slice0 e2e10strict0 verify1of1 skills PASS cleanup shot PNG target deleted report var/migration/slice-laserbridges-config.md publishable yes Update fresh manual gh (#2459 MERGED checked)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "laserbridges.hmod"
+sha256 = "a760119e622b803264330e46d33ac98cf522838e707eacd04aa38ec80a31bd3e"
+changelog = """LaserBridges 0.2.3 on/off sound playback @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49695735093 SUCCESS route github/full override (RED49688787856 circle403->GH 40p/2f not-yet-implemented bridge sound EXIT101; attempt49692222515 fmt-only e2e already PASS kept) released0.2.110: gate notes-tail Next slice verbatim on/off playback carried never played one play_sound generate BLOCKS0.3/0.5 on iff length>0 assertion heard map SELFTEST=4 licence0 dispatch0 manifest already7ec3f5b 0.2.2 no recut no open PR main0.2.2 same sha 0.2.3 unused correction heard map on ctl status .heard control.rs1958 not ctl state pin play_sound+SoundSource::Blocks generated2785 non-minecraft events by name notes1688 sounds.json/on.ogg/off.ogg ship expressible full. Landed runtime bridge_sound(power,max_length) on iff length()>0 +2tests lib one play_sound source centre generate (evaluate+power0 clear) e2e phaseP windowed .heard deltas SELFTEST=4 flips powered window bump0.2.3. Evidence unit42 fmt/clippy/native0 PASS phaseP baselines on18/off37 unpowered18->18/37->38 powered->20/38->38 unpower->20/38->40 removal->20/40->41 EXIT0 SELFTEST EXIT1 screenshots downloaded read-opened red plate centre crosshair 39970 centre-crop red px phaseO frame hashes report PNGs deleted. Package82214B a760119e x2 identical deployed root 0.2.3 check/fits0 gates slice0 e2e8strict0 (laserbridges-e2e) skills PASS cleanup target84K PNGs deleted report var/migration/slice-laserbridges-topup.md publishable yes Update fresh manual gh."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "laserbridges.hmod"
+sha256 = "db993627b2c4c363650abfe18174846284fe4fdd95eaacd84922d0cd33d8c6d3"
+changelog = """LaserBridges 0.2.2 recut + dyeing/tint @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49680106322 SUCCESS route github/full released0.2.110 (RED49666863634 37passed3failed not-yet-implemented dye/tint/dyeable; one ladder kind routed circle HTTP403 -> GitHub override recorded): gate scoped Slice3 candidate verbatim dyeing only remaining content interaction tint client-side gap-or-config licence0 dispatch0 manifest0.2.1@0a875da retired 77460B 192d58ff recut repin-port.sh --bump patch --apply 0.2.2@7ec3f5b46c/e59da909 no pin-breakage merge main0.2.1 0.2.2 unused repo AdLf0208/laser_bridges_and_doors_fabric_forge_neoforge resume none per-part player dye LANDED use_item_on_block tint LANDED register_block_tint_sources+BlockTintSource all8 blocks dispenser LANDED dispense_method sources-only upstream sounds/config not scoped surface cites recorded. Evidence unit40 (37+3) fmt/clippy/native0 PASS EXIT0 stick leaves colour0 red dye color=14 lime receiver color=5 survival blue color=11 dye consumed2->1 dispenser blue11 stick0 SELFTEST FAIL expected air got laser_block_powered EXIT1 screenshot read-opened red plate centre-frame 39975 centre-crop red px sha495564fe PNG deleted two earlier mis-framed attempts caught superseded shas notes. Package81286B db993627 x2 identical deployed root version0.2.2 check/fits0 gates slice0 e2e6strict0 verify1of1 skills PASS cleanup target80K PNGs3 deleted Cargo.lock absent-after-rm noted gates green report var/migration/slice-laserbridges-topup.md publishable yes Update fresh manual gh (main head0.2.1-at-gate; verify anchor at publish)."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"

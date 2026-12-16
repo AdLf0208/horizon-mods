@@ -1,0 +1,39 @@
+id = "chat_heads"
+kind = "native-mod"
+name = "Chat Heads"
+summary = "See who you're chatting with: the sender's head next to their name in chat. A port of Chat Heads by dzwdz."
+description = """
+See who you're chatting with: the sender's head, with their own skin, appears at the start of their message in chat.
+
+A Horizon port of [Chat Heads](https://modrinth.com/mod/chat-heads) 1.3.4 by [dzwdz](https://github.com/dzwdz/chat_heads). The sender detection is translated from the original's Java source to Rust, and the heads are drawn by Horizon's own text renderer. MPL-2.0, as the original; the icon is the original mod's.
+
+**What it does**
+
+- Takes the sender from the server when the server names one, and otherwise finds a player's name in the message: account names, Tab list names and nicknames.
+- Works with vanilla chat and with servers that reformat chat with ranks and colours.
+- Puts the head at the start of the line, or right before the name.
+- Learns nicknames from EssentialsX's `/realname`. You can add your own in `horizon-mod-data/chat_heads/aliases.txt`.
+- Settings in Options > Mods > Chat Heads, in English and Russian.
+
+**Multiplayer.** Client side only: the server and other players don't need it. It changes how chat lines look on your screen, sends nothing to the server and changes no gameplay. If a server has rules about client mods, check them first.
+
+**Not in this port:** heads in name suggestions and in books, the 3D hat effect, and switching the mod off with a server's resource pack.
+
+Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning.
+"""
+authors = ["OrangeRosee"]
+owners = ["OrangeRosee"]
+owner_ids = [365007340]
+license = "MPL-2.0"
+source = "https://github.com/OrangeRosee/chat_heads"
+icon = "icons/chat_heads.png"
+categories = ["social"]
+tags = ["chat", "heads", "skins", "multiplayer", "port"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-16"
+game = "26.3"
+file = "chat_heads-0.1.1.hmod"
+sha256 = "8dac58292e99b764005a194b9e30485d430bb33af5850a27f7dae1526e93d1b8"
+changelog = "First release: a port of Chat Heads 1.3.4. Pinned to Horizon 8c40222 and Horizon Mixins e59da90."

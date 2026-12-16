@@ -1,0 +1,65 @@
+id = "auto_lectern"
+kind = "native-mod"
+name = "auto_lectern"
+summary = "A Horizon port of Auto Lectern (CC-BY-NC-SA-4.0): the 1:1 trade-cycle state machine, commands and config ship with tests; in-game calls wait on tick hooks."
+description = """An exact 1:1 Rust port of [Auto Lectern](https://github.com/capthehacker99/AutoLectern)
+(capthehacker99, CC-BY-NC-SA-4.0) for [Horizon](https://github.com/horizon-rust/horizon),
+which cycles librarian trades by breaking and replacing lecterns until an
+offered book matches your goal. The upstream license and credit carry with
+this port; see LICENSE.
+
+## Scope (1:1, upstream sys.exe.al)
+
+- src/state.rs, src/goal.rs, src/auto_lectern.rs: ALState, ALGoal,
+  ALAutoTrade, DummyInput and the AutoLectern main class 1:1 (state cycle,
+  goal matching with upstream's -1 sentinel quirks, the vanilla price
+  helpers, autolec.txt config load/save).
+- src/commands_seam.rs: the commands package 1:1 (AutoLec's register tree,
+  ClientCommandManager with the CommandSyntaxException context-line
+  rendering, FakeCommandSource) plus the Brigadier surface it drives
+  (StringReader, literal/required argument builders, IntegerArgumentType,
+  RegistryEntryReferenceArgumentType with registry fall-through,
+  CommandDispatcher) as a same-shape seam.
+- src/mixins.rs: the mixin package 1:1 (ClientCommonNetworkHandler send
+  redirect with the rotation spoof, GameRenderer render head,
+  MinecraftClient tick/stop, ClientPlayerInteractionManager breaking hooks,
+  ClientPlayNetworkHandler: merchant screen open/close, command tree
+  update, entity-tracker librarian switch, item pickup animation, and the
+  full trade pipeline: findCheapestTrade, checkTrades, attemptLockTrade,
+  determineTrades).
+
+## Honest status: nothing happens in game yet
+
+The /autolec command tree registers and the client tick hook runs the
+state machine every tick, but through an empty seam: the API's client
+tick does not expose the live player, level, packet, villager or
+keyboard state the action needs, so no lectern is ever touched. What the
+pinned SDK already provides is mapped in the seam plan (serverbound
+packet sends, key mappings, crosshair target, hotbar selection); what is
+missing (client-side merchant and lectern reads, dig-progress
+rendering, client system messages) is asked on horizon-rust/horizon
+#24844, and the port wires the real game state when it lands.
+
+## Packaging
+
+Source-only .hmod built on the current SDK (Horizon f00125f); cargo
+build and cargo test pass on the pinned SDK.
+
+Licence: CC-BY-NC-SA-4.0. Source: https://github.com/Sparticle62ops/horizon-auto-lectern
+"""
+authors = ["capthehacker99", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "CC-BY-NC-SA-4.0"
+source = "https://github.com/Sparticle62ops/horizon-auto-lectern"
+icon = "icons/auto_lectern.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.3"
+file = "auto_lectern-1.0.0.hmod"
+sha256 = "642aefe30cc794b6d3ceeef6991d1a894a7b4872fce44f8a75e8e0186b46f48d"
+changelog = "r4: manifest fixed in the package (the obsolete [[native.module]] injection table dropped, real description written) and the package rebuilt from source main, sha 642aefe3 (50,809 B), asset replaced at v1.0.0; RECEIPT.md + notes.md ladder added; real cargo build/test log (39/39 green) posted on the PR. Listing text, licence and icon unchanged from r3"

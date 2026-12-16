@@ -1,0 +1,43 @@
+id = "boatiview"
+kind = "mod"
+name = "Boat Item View"
+summary = "Keeps your hand and held item visible while you row a boat, with the held map and its arms placed as in vanilla."
+description = """
+https://github.com/Xileon-exe/Boat-Item-View_horizon
+Original mod: https://github.com/50ap5ud5/BoatItemView
+
+View your held items whilst you sit in a moving boat!
+
+Boat Item View is a client mod for Horizon, the Minecraft: Java Edition 26.3 client written in Rust. It is a WebAssembly port of [Boat Item View](https://github.com/50ap5ud5/BoatItemView) by 50ap5ud5, from an idea by Treblero.
+
+When you paddle a boat or a raft, the game lowers both hands out of view and you cannot see what you hold. The mod keeps the hand up, so the item, the map or the bare arm stays on screen while you row.
+
+- Keeps the hand and the item it holds visible while you ride a boat or a raft, following the game's own equip displacement every frame.
+- Replays the game's item-change animation at once when the held stack changes while rowing.
+- Places a held map exactly as in vanilla, with its two-handed pose and one-handed arms at every equip value.
+- By default every hand is kept, empty hands included. The original whitelist is available through `whitelist_only`, with `whitelisted_items` (`minecraft:filled_map` by default, `modid:*` and `*` supported).
+- One switch on the mod's page in Options > Mods, **Show Items in Moving Boat**, on by default, matching `show_hands` in `config/boatiview/client.toml`.
+- Writes a small diagnostic file, `horizon-mod-data/boatiview/render_hand.txt`, at most one line a second, for bug reports.
+- Eight language files ship in the package, and 26 unit tests cover the list's matching, the defaults, the lift numbers, the map's arms and the config file.
+
+The package is WebAssembly for Horizon 26.3, built and tested in game on Nightly 2026-12-13 (`7ec3f5b`). It draws on the client only, sends nothing and changes nothing in the world. Some servers may disallow client mods: check their rules first.
+
+An unofficial port, not affiliated with 50ap5ud5. Original mod: https://github.com/50ap5ud5/BoatItemView (LGPL-3.0-only). The port keeps the original's licence text and copyright notice, its icon and its language files under that licence, and credits the original in `NOTICE.md`.
+"""
+
+authors = ["Xileon-exe", "50ap5ud5"]
+owners = ["Xileon-exe"]
+owner_ids = [193354266]
+license = "LGPL-3.0-only"
+source = "https://github.com/Xileon-exe/Boat-Item-View_horizon"
+icon = "icons/boatiview.png"
+categories = ["utility"]
+tags = ["boat", "hand", "item", "rendering", "map", "port"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-15"
+game = "26.3"
+file = "boatiview.hmod"
+sha256 = "08fd0708d50f656dc418b47caa5251c11a5d18026009243cb3d081515b8a8774"
+changelog = "First stable release, built and tested in game on Horizon Nightly 2026-12-13 (`7ec3f5b`). Keeps the hand and the held item visible while rowing, replays the game's item-change animation, and places a held map and its arms as in vanilla. Fixed since 0.1.9: the one-hand / two-hand map test and the arm's 10-degree turn. Eight language files, 26 unit tests; package 3,530,430 bytes."

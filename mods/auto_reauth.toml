@@ -1,0 +1,57 @@
+id = "auto_reauth"
+kind = "native-mod"
+name = "auto_reauth"
+summary = "A Horizon port of Auto Reauth: the 1:1 auth core ships with tests; the in-game calls and the background refresh wait on carrier hooks the mod API does not have."
+description = """A Rust port of [Auto Reauth](https://github.com/Basicprogrammer10/auto-reauth)
+by Connor (MIT), built on Horizon's native mod API: it refreshes a
+Microsoft-account session when it expires, so a long play session does
+not end at the token's expiry.
+
+## What 1.0.0 carries
+
+The port's core logic is 1:1 and tested: the /autoreauth command grammar
+(login, status, reauth, auto on|off, plus the /reauth alias), the OAuth
+authorize and token request bodies, the Microsoft -> Xbox -> XSTS ->
+Minecraft chain parsers, the profile call, the status mapping
+(Online / Invalid / Offline / Unknown) and the JWT expiry check. The
+auto and debug settings register and are read at client setup. Tokens
+live in <config dir>/auto-reauth/config.json, the same folder the game
+keeps its other config in, and a stored account stays compatible with
+the original's OAuth client. Like the original warns: that file holds
+live authentication tokens, so treat it like a password.
+
+## What 1.0.0 does not do yet
+
+The mod API has no carrier hooks for outbound HTTP, opening a browser or
+listening on a localhost callback port, so /autoreauth login and reauth
+report the missing carrier seam instead of completing their network
+calls; /autoreauth status still does its local token-expiry check. The
+background refresh is not scheduled and the game's live session token is
+never replaced: Horizon ruled mod-side session swaps outside Mojang's
+rules (horizon-rust/horizon #9603 and #9605, both closed not planned on
+2026-11-06), so long-session refresh belongs to the launcher itself.
+This listing states only what the published build provides.
+
+## Packaging
+
+Source-only .hmod built on the current SDK (Horizon f00125f), API 0.2,
+Rust 1.99.1; cargo build and cargo test pass on the pinned SDK.
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-auto-reauth
+"""
+authors = ["Connor", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-auto-reauth"
+icon = "icons/auto_reauth.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.3"
+file = "auto_reauth-1.0.0.hmod"
+sha256 = "6d4df26fe3b9332b3385939514203d3229f29c0f4cb7b8c953dc34668736afed"
+changelog = "r4: source repo main now carries the exact packaged src/lib.rs (the bare-setting setup fix) and the RECEIPT.md + notes.md build ladder for package 6d4df26f (12,893 B); real cargo build/test log (11/11 green) posted on the PR; PR body sha/size refreshed. Setup-safe toggle reads and the listing text are unchanged from r3"

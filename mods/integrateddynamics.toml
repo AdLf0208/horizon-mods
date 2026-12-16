@@ -36,6 +36,78 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-16"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "628067754ce7ad7c4f6ea5f3f86e7f9967d763148b2b0ff572ca692033749b24"
+changelog = """IntegratedDynamics 0.2.22 slice 22 crystalized menril variants: slab/stairs/brick/brick_slab/brick_stairs carried using the proven oak_slab/oak_stairs/stone template routes; upstream defect fix for two malformed jar stairs item models with trailing s recorded. Hosted proof green; package 184,263 B sha 62806775 x2 byte-identical deployed; check/fits 0; gates slice strict 0, e2e 73/73 strict, skills PASS. Next crystalized chorus variants."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "3d1b1ecd3a5e4323ec3b853b17ce14b63c58719bdbfdfe90a0f7ba009a1ed943"
+changelog = """IntegratedDynamics 0.2.21 menril wood set @7ec3f5b MIT rank0 hosted run49648840288 SUCCESS route github/full released0.2.110 (red49642562551 tests-before-impl fmt-stopped derived compile-red; 49646560738 fmt+fence state-string order only kept): merge main0.2.19 PR#2383 OPEN-at-gate (merged by publish check main0.2.20) 0.2.21 unused. Landed 12 blocks menril_planks/planks_stairs/slab/door/fence/fence_gate/log_stripped/wood/wood_stripped oak templates log_filled stone template axis/facing torch+torch_stone light14 + item menril_berries sweet_berries template no bush block jar blocked(no-wall-torch-template) menril_torch_wall/torch_stone_wall refused by name e2e Y only crystalized slab/stairs/brick not attempted next natural blocked(no-configured-feature-declaration) string/list blocked(typed-value) short. Evidence unit64 (61+3) legs A-AD green AD deterministic random_tick_speed4096 bounded poll AE menril_log_filled[axis=y,facing=north] held berries1 unknown menril_planks_slab SELFTEST=1 FAIL H cable value15 expected14 EXIT1 SELFTEST=U inverting AE also carried no e2e-shots headless parsed. Package169648B 3d1b1ecd x2 identical deployed root version0.2.21 gates slice0 e2e71strict0 verify1of1 (legacy61 hosted64 noted) skills PASS cleanup tmp pkg target red dir deleted report var/migration/slice-integrateddynamics-woodset10.md publishable yes Update fresh manual gh (main head0.2.20 checked at publish)."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "db4802007fe016dfb649dafabd90415109d4d2240c0ab32bec0106eaea4fb6ce"
+changelog = """IntegratedDynamics 0.2.20 menril tree minimum @7ec3f5b hosted run49632903658 SUCCESS route github/full 61tests (RED49608485436 fmt/compile fixes apt403 infra ladder green Y-leg retarget menril_wood kept): landed menril_sapling grows pin random_tick stage0 advances stage1 minimum tree 24 logs stump cross/base trunk/wider crosses 76 leaves radius1/2/2/2/2/1 corners skipped air-only + menril_leaves declaration; natural worldgen blocked(no-configured-feature-declaration) no pin declaration surface configured/placed/custom placers; random height5..9 filled-log draw bonemeal decay rest wood set recorded not carried string/list blocked(typed-value) stands. Evidence AD planted menril_sapling[stage=0] grown after1polls menril_log[axis=y] deterministic random_tick_speed4096 bounded poll60x20 restored3 representative log/leaf/corner/centre exact stone control ungrown legs A-AC green SELFTEST=1 inverted EXIT1 no screenshots headless parsed. Package duty agent x2 identical deployed root 134232B db480200 version-inside0.2.20 verified unused main+openPR#2332 at bump gates slice0 e2e69strict0 verify0 skills0 cleanup none created report var/migration/slice-integrateddynamics-menril.md publishable yes Update fresh manual gh (main head0.2.19 checked at publish; #2332 merged)."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6fd9ffd5b97f9a3d1b1206ccf620327a15e62fc319fdcb53348fb29f650144ff"
+changelog = """IntegratedDynamics 0.2.19 mechanical squeezer+drying basin @7ec3f5b hosted run49598941384 SUCCESS route github/full 59tests: landed Mechanical Squeezer + Mechanical Drying Basin declared100000FE buffers receive-only 80FE/tick x15ticks squeezer drains5000->3800FE squeezing one log into1000mB resin +2 guaranteed chunks mech basin drains resin->crystalized block same3800FE remainder chance outputs/lit states/tankOut recorded not carried menril tree stays blocked(worldgen/tree-growth). Evidence AC lines exact energy3800 resin1000 input0 output2 basin output integrateddynamics:crystalized_menril_block1 legs A-AB green SELFTEST=1 inverted EXIT1 no screenshots headless parsed. Package duty done agent-side cargo horizon-mod build x2 identical deployed root 125373B 6fd9ffd5 version-inside0.2.19 verify-sdk0 gates slice0 e2e67strict0 cleanup none created report var/migration/slice-integrateddynamics-squeezers.md publishable yes Update appended retained #2332 state checked OPEN title0.2.18 manual gh."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "28a58b2ddace91f2d4c1b9ea764411d822fb6245d572aa7aa1a5e795e6712a36"
+changelog = """IntegratedDynamics 0.2.18 Machine Reader booleans @7ec3f5b hosted run49577608599 SUCCESS route github/full 57tests: applicable/caninsert/canextract via capability presence + aborted-transaction simulate probes (correcting slice10 verdict in gate log); isreceiver blocked(no-canReceive-read), isprovider blocked(no-canExtract-read) amount-independent flags pin handler does not expose, both stay refused by name. Evidence W leg: applicable:15, empty caninsert:15/canextract:0, full caninsert:0/canextract:15 parsed exact; isreceiver refused; legs A-AB green same run; SELFTEST=1 inverted EXIT:1 at caninsert channel. No screenshots exported (headless parsed legs stated). Package: agent left local archive 0.2.17 stale; orchestrator built 0.2.18 publisher-side cargo horizon-mod build x2 byte-identical 28a58b2d 113356B version inside verified, deployed port root, check-slice strict 0 after deploy. Gates fresh: check-e2e-logs strict 65ok0, check-slice0. Publishable yes Update appended retained #2332 (state checked OPEN head0.2.17 title at publish; main head0.2.15). Report var/migration/slice-integrateddynamics-readerbooleans.md."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "2bf97148158f2de50fc885ec6a891900c903a64233f77325df150cfb815841cc"
+changelog = """IntegratedDynamics 0.2.17 typed-value transformer minimum (gap8) @7ec3f5b hosted run49562987180 SUCCESS released0.2.110 direct (first49557792424 e2e PASS fmt-only red fixed; pos-extraction bug found from its log fixed): gate per-part programmer GUI blocked(no-screen-surface) entry already landed slice3 variable command transformer slot items blocked(no-part-variable-slot) operator application EXPRESSIBLE landed store precedents. Landed /integrateddynamics transform <src> <dst> <op> increment/decrement/not between Variable Stores. Evidence AB source integer:7 -> destination integer:8 reply+readback refusal operator not cannot applied integer:7 boolean:true->false unknown operator (increment|decrement|not) A-AA green SELFTEST=1 inverted EXIT1 headless no vision. Package manifest0.2.17 local archive rebuilt by publisher for release (hosted-only slice, none created locally by agent) gates e2e63strict0 slice0 report var/migration/slice-integrateddynamics-typedvalues.md publishable yes Update (0.2.16 #2332 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "2d35d45378b2519a2a5021838bd450dd617983faadb36744a41df8b044220da8"
+changelog = """IntegratedDynamics 0.2.16 Drying Basin minimum (menril chain closes, gap6) @7ec3f5b hosted runs49542917746 (e2e PASS ladder fmt red fixed) -> 49546439670 SUCCESS released0.2.110 direct ladder55tests: gate recipe+ticker cites 1000mB resin -> 1 crystalized menril block 150ticks inverse of squeeze-fill declared-tank slice15 form. Landed declared1000mB tank drained by recipe over150ticks into crystalized block. Evidence AA exact: empty amount0 differential dry reply menril_resin1000 Fluid Reader amount1000 mid-dry progress88 drained output crystalized_menril_block1 tank amount0 refusal exact Z squeeze + A-Y green SELFTEST=1 EXIT1 TDD red dispatch rate-limit-blocked recorded tests preceded implementation. Package manifest0.2.16 gates e2e61strict0 slice0 artefact none local hosted-only report var/migration/slice-integrateddynamics-dryingbasin.md publishable yes Update (0.2.15 #2320 publisher appends; local root archive rebuilt 0.2.16 for release asset)."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "d786809a55fcbb48c4b745d4800c0a2526cbb7a40871e1325f162cd7dd0a8bb5"
+changelog = """IntegratedDynamics 0.2.15 Squeezer minimum + menril_log @7ec3f5b hosted run49532121290 success released0.2.110 direct ladder2m07 e2e17m28: landed menril_log axis block + Squeezer declared1000mB tank block_fluids/ModFluidTanks declare_fluid(menril_resin) without it pin tank reads0 measured fixed yield SingleUseTank1000 + menril_resin_logs 1log->1000mB squeeze only empty tank. Evidence default PASS EXIT0 Z leg fluids east amount0 differential squeeze reply menril_resin1000 amount1000 exact channel/probe15 refusals exact A-Y green SELFTEST1 FAIL EXIT1 local Z core repeatedly full local V2/O click desync pre-existing client aim/teleport freeze probe-tp.sh isolated O placement via operator command recorded deviation click placement proven G/U2/V2/W2/X2 no vision headless. Package104806B d786809a ladder54tests gates e2e59strict0 slice0 cleanup274M export+734M native+clone deleted report var/migration/slice-integrateddynamics-squeezer.md publishable yes."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "0c2bf017298ceea87b4bf057c0d62357852e1049d26e65c5af96d7c4113eef38"
+changelog = """IntegratedDynamics 0.2.14 Menril chain minimum gap5 @7ec3f5b: crystalized_menril_block declared content snow sound strength1.5 cube_all carried texture self-drop loot + chunk<->block crafting cycle recipes data package-inspected no crafting-table harness surface standing precedent; chunk already carried since0.2.0. Per-part gate sapling/tree blocked(worldgen/tree-growth) resin blocked(no-squeezer-machine) squeezer/drying basin blocked(no-machine) gap6. TDD red forwarded first green53 tests clippy/fmt0 buildx2 identical check0 fits-pin0 verify0 hazard protocol. Fresh default PASS EXIT:0 legs A-Y held crystalized menril chunks1 place reads integrateddynamics:crystalized_menril_block break air Unknown block menril_sapling refusal exact SELFTEST=M FAIL held chunks1 expected2 EXIT:1 control FAIL EXIT:1. Gates e2e57 strict0 check-slice0 skills PASS package94311B 0c2bf017 version0.2.14 MIT publishable yes launcher override scoped-local logged forwarded attempts per step queue-checked hazard pulls."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-15"
 game = "26.3"

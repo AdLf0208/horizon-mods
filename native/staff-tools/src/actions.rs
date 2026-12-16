@@ -19,7 +19,14 @@ pub fn apply_vanish(host: &mut dyn ServerHost, uuid: u128, vanished: bool) {
     player.hide_node(host, vanished.then_some(&node));
     // A vanished player doesn't hold the night up.
     player.set_sleep_ignored(host, vanished);
-    if !vanished {
+    if vanished {
+        let entity = player.entity();
+        // Extinguish active burning and refill air silently on vanish or rejoin.
+        entity.clear_fire(host);
+        if let Some(max) = entity.max_air_supply(host) {
+            entity.set_air_supply(host, max);
+        }
+    } else {
         let _ = player.action_bar(host, Text::literal(""));
     }
 }
@@ -84,13 +91,21 @@ pub fn drop_lost_powers(host: &mut dyn ServerHost, uuid: u128) {
     };
     if in_mode && perm::denied(host, uuid, perm::MODE) {
         let actor = Actor::player(host, uuid);
-        println!("[staff-tools] {} lost {}: staff mode ends", actor.name, perm::MODE);
+        println!(
+            "[staff-tools] {} lost {}: staff mode ends",
+            actor.name,
+            perm::MODE
+        );
         crate::modes::leave(host, &actor, uuid, true);
     }
     let vanished = vanished && state::with(|s| s.vanished(uuid)) == Some(true);
     if vanished && perm::denied(host, uuid, perm::VANISH) {
         let actor = Actor::player(host, uuid);
-        println!("[staff-tools] {} lost {}: shown again", actor.name, perm::VANISH);
+        println!(
+            "[staff-tools] {} lost {}: shown again",
+            actor.name,
+            perm::VANISH
+        );
         set_vanish(host, &actor, uuid, &actor.name, false);
     }
 }
@@ -469,20 +484,50 @@ pub fn purge(host: &mut dyn ServerHost, actor: &Actor, target: u128, name: &str)
     if actor.uuid != Some(target) && !actor.may_act_on(host, target) {
         return actor.answer(host, "rank", &[("player", name)]);
     }
-    let removed = state::with(|s| -> Result<usize, String> {
+    let outcome = state::with(|s| {
         let own_actions = actor.uuid != Some(target);
-        let mut removed = s.log.purge(target, own_actions)? + s.reports.purge(target)?;
+        let mut removed = 0usize;
+        let mut errors = Vec::new();
+        let mut run = |res: Result<usize, String>| match res {
+            Ok(n) => removed += n,
+            Err(e) => errors.push(e),
+        };
+        run(s.log.purge(target, own_actions));
+        run(s.reports.purge(target));
+        run(s.whispers.purge(target, name));
         if let Ok(last) = &mut s.last {
-            removed += last.purge(target)?;
+            run(last.purge(target));
         }
-        Ok(removed)
+        run(s.deaths.purge(target));
+        let mut cancelled = Vec::new();
+        let mut i = 0;
+        while i < s.invrestore_pending.len() {
+            if s.invrestore_pending[i].target == target {
+                cancelled.push(s.invrestore_pending.remove(i));
+            } else {
+                i += 1;
+            }
+        }
+        (
+            if errors.is_empty() {
+                Ok(removed)
+            } else {
+                Err(errors.join("; "))
+            },
+            cancelled,
+        )
     });
-    match removed {
-        Some(Ok(count)) => {
-            let args = [("count", &*count.to_string()), ("player", name)];
-            actor.answer(host, "purge-own", &args);
+    match outcome {
+        Some((result, cancelled)) => {
+            crate::invrestore::notify_purged(host, cancelled);
+            match result {
+                Ok(count) => {
+                    let args = [("count", &*count.to_string()), ("player", name)];
+                    actor.answer(host, "purge-own", &args);
+                }
+                Err(e) => actor.answer(host, "purge-failed", &[("error", &e)]),
+            }
         }
-        Some(Err(e)) => actor.answer(host, "purge-failed", &[("error", &e)]),
         None => return,
     }
     // After the purge, so who purged whom stays on record.

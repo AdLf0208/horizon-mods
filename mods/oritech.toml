@@ -29,6 +29,70 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-16"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "33d11e747dc6ea69023cbf4177e6cd25a50115b047bc51fdbf283306aa0be4a1"
+changelog = """Oritech 0.2.45 furnace extender-offered redstone gate @7ec3f5b CC0-1.0 rank0 dispatch0 OURS-on-main Update hosted run49730468258 SUCCESS route github/full released0.2.110: gate Slice 36 Next-slice verbatim figures re-derived 100t/3200FE per-part fitted-only furnace_entries extender-below CU-east(9,99,0) expressible. Landed tick_furnace gates extended entries redstone_gate_entries readout gate_connected entry_ids runtime pin e2e OC2b SELFTEST_REDSTONE_EXTENDER_FURNACE bump0.2.45. Evidence unit283 (282+1) fmt/clippy/native0 PASS OC2b held progress0 recipe none 60t buffer10000 input iron_ore x1 addons redstone+extender disabled released exactly100t 3200FE buffer6800 NB8/NB7/MA3 green same run PASS EXIT0 SELFTEST FAIL ENERGY10000 expected9968 EXIT1 no shots offscreen parsed. Package517307B 33d11e74 553files x2 cmp identical no packed Cargo.lock deployed root 0.2.45 check0 fits made-for gates slice0 e2e108strict0 check-skills0 verify1of1 cleanup target1.7G pkg tmp mirror log deleted report var/migration/slice-oritech-furnace.md publishable yes Update fresh manual gh."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-16"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "bc0c7a88a4a7ca0761bbe4e4f81a28837ef5ad3af85fae119aafde6267e1f647"
+changelog = """Oritech 0.2.44 foundry extender-offered redstone gate @7ec3f5b CC0-1.0 rank0 dispatch0 OURS-on-main Update hosted run49714018137 SUCCESS route github/full (probe Circle token suspended -> GH; first adapted attempt) released0.2.110: gate Slice35 Next-slice verbatim licence0 dispatch0 precheck3 manifest0.2.43 710ccbb9 at pin no recut main0.2.42 PR #2485 OPEN-at-gate merged-by-publish 0.2.44 unused per-part fitted-only tick_foundry->redstone_gate addon_slots readout defect support5889 neighbour(4,101,13) expressible figures steel time26x128=3328FE. Landed tick_foundry gates extended entries redstone_gate_entries readout gate_connected runtime pin test e2e NB8 SELFTEST_REDSTONE_EXTENDER_FOUNDRY bump0.2.44. Evidence unit282 (281+1) fmt/clippy0 held recipe-none buffer10000 in0 coal_dust in1 iron_ingot redstone disabled released26t/3328FE buffer6672 PASS EXIT0 NB8+NB7+MA3 green SELFTEST FAIL ENERGY10000 expected9872 EXIT1 no shots offscreen parsed test-branch adaptations CLONE/timeout6000/NB8 env recorded. Package517036B bc0c7a88 553entries x2 identical no Cargo.lock deployed root 0.2.44 check/fits0 gates slice0 e2e106strict0 verify1of1 skills PASS cleanup clone5.4M tmp508K deleted report var/migration/slice-oritech-foundry.md publishable yes Update fresh manual gh (#2485 MERGED checked)."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-16"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "710ccbb95b24459258c50f90e31c2bb63fb98b571f36abc9a98c3b58802e1f6c"
+changelog = """Oritech 0.2.43 centrifuge extender-offered redstone gate @7ec3f5b CC0-1.0 rank0 dispatch0 OURS-on-main Update hosted run49697239491 SUCCESS route github/full override (route circle spend-Circle-first, Circle dispatch HTTP403 recorded; attempts49688215689 CLONE overshoot adaptations, 49689034042 NB7 readout fixed) released0.2.110: gate Next-slice verbatim centrifuge gate extended scan licence0 dispatch0 precheck3 manifest already7ec3f5b no recut main0.2.42 PR #2430 MERGED 0.2.43 unused per-part fitted-only confirmed tick_centrifuge->redstone_gate addon_slots fluid switch extended entries slot0 neighbour(16,101,9) expressible. Landed tick_centrifuge gates extended entries redstone_gate_entries (assembler delegates) centrifuge readout redstone_connected fixed gate_connected entry_ids defect attempt2 runtime pin test e2e NB7 SELFTEST_REDSTONE_EXTENDER_CENTRIFUGE bump0.2.43. Evidence unit281 (280+1) fmt/clippy0 NB7 held recipe-none buffer10000 disabled released50t/3200FE buffer6800 PASS EXIT0 SELFTEST FAIL ENERGY10000 expected9936 EXIT1 no shots offscreen parsed. Package516777B 710ccbb9 553entries x2 identical no Cargo.lock deployed root 0.2.43 check/fits0 gates slice0 e2e104strict0 verify1of1 skills PASS cleanup testbranch5.6M tmp508K deleted report var/migration/slice-oritech-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-16"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "eba2f75f6116c5e717e76a18eb79d7e05385299fa9299153d241e161096d77f9"
+changelog = """Oritech 0.2.42 assembler extender-offered redstone gate pin @7ec3f5b hosted run49661266192 SUCCESS route github/full GHcore91 Circle29631/30000 released0.2.110 direct (attempts49647724217 ladder280 e2e CLONE overshoot parse_info not found, 49651667414 killed40m01s inner timeout2400 kept; 403s sparse backoff never failures): BEHAVIOUR PRE-EXISTED slice30 0.2.38 MA3 — brief target already landed, slice33 candidate overlooked MA3, product change = derivation pin test + SELFTEST inversion reaching MA3, no runtime rule changed, no fake TDD red (new test passed first run stated deviation1 notes). Gate assembler slots Assembler22,92-98 quality Multiblock175-176,232 extender queue MachineAddon190-195 getNeighbors344-352 combi stop197-201 writeAddons273-288 controller every result incl extended CU power own cell RedstoneAddon54-62 hasNeighborSignal(pos) BE96-103 constants re-derived motor time48 energyPerTick128 Config356,405 released processing48x128=6144 buffer10000-6144=3856 held10000 harness prime e2e261 untouched landed sites assembler_entries760 redstone_gate_scanned1258-1288 gate_connected extended has_neighbor_signal CU1279 tick2585 merge #2391 OPEN-at-gate merged by publish main0.2.41 0.2.42 unused. Evidence unit280 (279+1 derivation pin) fmt/clippy0 MA3 powered progress0 recipe none60ticks buffer10000 in0 nickelx1 addons redstone+extender disabled signal removed finished48ticks 6144FE buffer3856 PASS EXIT0 PD1-4/NB/MA/LZ-LR green SELFTEST_REDSTONE_EXTENDER_ASSEMBLER FAIL ENERGY10000 expected9872 EXIT1 no e2e-shots offscreen parsed. Package516311B eba2f75f 553entries x2 identical no Cargo.lock check/fits0 gates slice0 e2e102strict0 verify1of1 skills PASS carry543/0 cleanup testbranch clone pkg1 deleted report var/migration/slice-oritech-next10.md publishable yes Update fresh manual gh (#2391 merged checked; main head0.2.41)."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "ab0c2365018ca2cd71911012fd35533b9748e41760955f1ae8ddac6bc1e5a335"
+changelog = """Oritech 0.2.41 lava+laser extender traversal @7ec3f5b hosted run49619231073 SUCCESS route github/full released0.2.110 primary identical hash no override (attempts49532430185 timeout 49542214240/49553814160 PD3 aim splicer occluding 49566352278 PD3 SLOT0 49606615830 PD4 re-aim kept): gate LANDABLE both lava slots(1,0,0)(1,1,0) single-core avg quality laser MachineAddonController82-83 per-entry counters483-502 reachable extended scan constants lava extender generator_burn_ticks(120,2/3,1.2)=66 x output115=7590 vs alone120x64=7680 laser firing192/need1504 through vs128/1254 alone primes from parsed carried progress in-leg. Landed every base-slot scan extended both machines copy verified tree. Evidence unit279 (277/2 red) fmt/clippy carry543/0 check+fits verify0 ladder PD1 66/7590 PD2 120/7680 PD3 192FE x8 prime1536 spent progress32 PD4 128FE x10 prime1280 progress58 NB/MA/LZ/LY/LX/LW/LT/LU/LS/LR green PASS EXIT0 SELFTEST FAIL ENERGY10000 expected9872 EXIT1 no screenshots harness none no claim. Package515997B ab0c2365 x2 identical no Cargo.lock gates slice0 e2e100strict0 skills PASS cleanup export279M native736M scratch9M deleted remote unreachable recorded branch diff main exactly6 files zero new binaries report var/migration/slice-oritech-lavalaser-extender.md publishable yes Update fresh manual gh (main head0.2.40 per slice record #2297; verified at publish)."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "8e4cdf852dc69a138832f5679e48d57449a9c8d844732e6f24b86876b6d04c35"
+changelog = """Oritech 0.2.40 furnace+chiller extender traversal slice32 @7ec3f5b released0.2.110 native-7ec3f5b-868f4a2da5c6 forwarded EXIT:7 logged no override: gate LANDABLE both furnace slot(0,-1,0) below controller floor PoweredFurnace194-198 single-core average quality chiller slot(0,0,-2) core north no addon-stat override no fluid switch constants re-derived furnace through tally processing_ticks(200,1/3)=67 energy_usage(32,2.0)=58 total3886 vs alone100/3200 chiller134x58=7772 vs alone200/6400 each machine own recipe/rate/divisor pinned formulas never copied. Evidence unit red275/2 GREEN277 fmt/clippy carry543/0 forwarded check/fits verify0 default PASS EXIT:0 first attempt OC1 67/3886 speed+extender OC2 100/3200 OC3 134/7772 tank1000to0 OC4 200/6400 tank emptied NB/MA/LZ/LY/LX/LW/LT/LU/LS/LR green same run SELFTEST FAIL EXIT:1 ENERGY10000 expected9872. Package514929B 8e4cdf85 byte-identicalx2 no Cargo.lock gates slice0 e2e98strict0 skills PASS report var/migration/slice-oritech-furnaceextender.md publishable yes 0.2.40 unused verified main head0.2.13 TierL/R forwarded-first logs kept."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "1e5420ca4ad53685aa70a1a4d09c024bb29cfcb249baf5656bb1745c52729587"
+changelog = """Oritech 0.2.39 centrifuge+foundry extender traversal slice31 @7ec3f5b released0.2.110: gate LANDABLE both centrifugeextender-gate.log centrifuge quality multiblock average one core above tier2 budget2 fluid switch per result entry CentrifugeBlockEntity160-164 over MachineAddonController217-265 Fluid Addon through extender switches clay foundry census same generic composition no overrides FoundryBlockEntity18,72-77 constants re-derived centrifuge through34t processing_ticks(50,2/3f) x116FE/t ceil(64x1.2/(2/3))=3944 alone50/3200 foundry through18tx231=4158 alone26/3328 never copied assembler. Unit red272/3 green275 fmt/clippy carry543/0 forwarded check+fits verify0 launcher forwarded EXIT:7 released0.2.110 primary native-7ec3f5b-16dc27a2c217 no override default PASS EXIT:0 attempt6 attempts1-5 kept LS stance-floor identical-reply slot/fluid polls LU/FE cleanup rebuilds harness-only NB1 34/3944 NB2 50/3200 NB3 fluid-through-extender clayx1 tank250->0 100/6400 NB4 alone no clay prime held NB5 18/4158 NB6 26/3328 MA/LZ/LY/LX/LW/LT/LU/LS/LR green selftest FAIL ENERGY10000 expected9872 EXIT:1. Package513973B 1e5420ca byte-identicalx2 no Cargo.lock gates check-slice0 e2e96 logs both forms0 skills PASS report var/migration/slice-oritech-centrifugeextender.md publishable yes 0.2.38 published #2240 not duplicated 0.2.39 unused vs main head0.2.13 Tier L exported-game legs compiles forwarded."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "73b000d2ec9dfe51abba23bae6c838144aca026058e22d1b82a29e26f9e2e098"
+changelog = """Oritech 0.2.38 assembler extender traversal slice30 @7ec3f5b: gate LANDABLE assemblerextender-gate.log assembler quality=multiblock core average MultiblockMachineController175-176,232 LX rig 3xtier2->2.0 budget2 combi stop composes extended queue MachineAddonController197-201 neighbour offering190-195,344-351; constants re-derived MA1 scan [extender,speed] 32 ticks processing_ticks(48,2/3f) 231FE/tick ceil(128x1.2/(2/3))=7392FE MA2 [extender] neutral 48/6144 distinct by construction; unit red270/2 green272 fmt/clippy0 carry543/0 package x2 identical512779B 73b000d2 no Cargo.lock forwarded check+fits PAIR_EXIT:0 verify0 launcher forwarded EXIT:7 override native-7ec3f5b-f4eab0e68bbf; default e2e PASS EXIT:0 MA1 32t/7392 speed+extender MA2 48/6144 MA3 powered neighbour held10000FE progress0 recipe none60t released48/6144 buffer3856 LZ3/LZ4/LY/LX/LW/LT/LU/LS/LR green; selftest FAIL ENERGY is10000 expected9872 EXIT:1; gates check-slice0 e2e94 logs both forms0 skills PASS report var/migration/slice-oritech-assemblerextender.md publishable yes 0.2.37 published #2218 not duplicated Tier L e2e exported-game legs compiles forwarded."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-15"
 game = "26.3"

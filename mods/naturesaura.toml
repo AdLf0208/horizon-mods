@@ -35,6 +35,38 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-16"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "8d8c94fde85b17ad4dd4d39dee3d13b8691bec0cc725a42cb98d3c737229a168"
+changelog = """NatureAura 0.2.29 ancient leaves empty-container random tick @7ec3f5b hosted run49733893734 SUCCESS route github released0.2.110: container drained 2000->0 by replenishing polls, ancient_leaves -> decayed_leaves at poll4 random_tick_speed100, full twin stayed ancient at 2000, unit104, default PASS EXIT:0, SELFTEST generic altar inversion FAIL EXIT:1 recorded gap pipeline hardwired SELFTEST=1. Package158332B 8d8c94fd 148entries x2 cmp identical no packed Cargo.lock deployed root 0.2.29 check/fits0 gates slice0 e2e15strict0 check-skills PASS verify1of1 104 tests clippy0 skills PASS cleanup own tmp files listed report notes.md 0.2.29 section."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-15"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "3d3f5939ecf2311445185b5e1120f087e610c3bb95bc3e757fbc4b93e13c41ec"
+changelog = """NaturesAura 0.2.28 decayed leaves + recut already @7ec3f5b: gate ndecayed-gate.log decayed EXPRESSIBLE picked BlockDecayedLeaves15/20-24 unconditional server randomTick->air pin hook:random_tick surface45544 random_ticks flag118582 load-bearing stone template direct LevelWriteHost::set_block ancient EXPRESSIBLE-BUT-DEFERRED BlockAncientLeaves71-82 container-empty->decayed BE aura read drain + replenishing rig + template super-tick audit owed recorded Next. Evidence A-AG PASS EXIT0 same-run AE poll1 AF held16-16-15 decay cell loaded speed0 620ticks then poll1 air window60pollsx5ticks300ticks speed1000 at(-5000,120,40) twin(-3400,120,40) decayed_leaves SELFTEST FAIL poll0 air expected decayed EXIT1 CONTROL attempts1-3 kept ctl/AC-capture/Z-radius widened12to60 attempt4 PASS EXIT0 launcher forwarded released EXIT7 fresh scoped-local released0.2.110 native-282923490033 override unused cleanup local export275M deleted native absent remote none. Package157328B 3d3f5939 148entries 0.2.28 unused verified ladder red101 GREEN102 clippy fmt carry diff data_shape0 buildx2 check/fits7ec3f5b verify1of1 gates slice0 e2e14+31strict0 skills PASS report var/migration/slice-naturesaura-decayedleaves.md publishable yes (0.2.27/#2268 untouched publisher appends)."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-15"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "2fd6b30a8280125b5df3b42e4d65bbebb9f7fc9f032ced0bb39d45f003fb20a3"
+changelog = """NaturesAura 0.2.27 nether-grass bonemeal spread @7ec3f5b released0.2.110-no-override: gate upstream BlockNetherGrass40-47 validity above-is-air success always true 50-84 128-attempt walk attempt0 deterministic above source placement only air over dirt tag nether grass never converted; pin BlockPart bonemeal methods surface60381/60277/60578 LevelRef::bone_meal collision_boxes level-random copy/store-back consumption growth39-84 survival-1 creative none refusal kept no blocked. Exact AF default A-AF PASS EXIT:0 same-run AE decay poll1 netherrack held bone meal16->16 covered refused nothing spread ->15 open use1 grass_block above source(-4200,121,40)+neighbour-above(-4199,121,40) after use1 window <=3 uses 20-tick settle both nether grass unchanged SELFTEST=block-nethergrass-bonemeal FAIL is grass_block expected air EXIT:1 CONTROL unmodded refusals PASS EXIT:0 held16->16->15 again launcher forwarded released EXIT:7 fresh scoped-local released0.2.110 EXIT:0 native-7ec3f5b-405081cce020 override not used any leg. Ladder TDD red101 green101 passed clippy/fmt clean data_shape0 tree+package buildx2 cmp-identical check/fits 7ec3f5b-made-for verify1/1 gates check-slice0 e2e13+30 strict0 skills PASS package156728B 2fd6b30a 148 entries version0.2.27 verified unused report var/migration/slice-naturesaura-nethergrassbonemeal.md gate nbonemeal-gate.log publishable yes 0.2.26/#2239 untouched Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-15"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "36d0407095b124174da170ed2e9fd630e2dc6c483737e8c2d869ef443e0a7702"
+changelog = """NaturesAura 0.2.26 nether-grass decay @7ec3f5b: adopted STOPPED re-verified logs recut0.2.25 95 forwarded runtime identical decay gate EXPRESSIBLE recut default PASS+SELFTEST FAIL; redone recut CONTROL PASS TDD red exit101 impl AE proof. Gate ndecay-gate.log hook random_tick surface45544 BlockPart::random_tick60683 BlockProperties.random_ticks118582 JSON random_ticks true load-bearing netherrack template LevelRef block_face_sturdy95715 slice25-proven; upstream BlockNetherGrass tag41.10 above-cell face-sturdy-down->netherrack; bonemeal surface present separately explicitly not ported this slice. Exact final default A-AE PASS EXIT:0 canonical evidence/naturesaura-e2e/e2e-launcher.log gamerule random_tick_speed1000 readback set1000 poll1 covered minecraft:netherrack window60pollsx5t=300t@1000 open twin naturesaura:nether_grass stayed; SELFTEST=block-nethergrass-decay FAIL is netherrack expected nether_grass EXIT:1; CONTROL unmodded refusals PASS EXIT:0 AE poll1 again; no configreload leg harness grep-verified A-AE same run. Ladder forwarded97 passed clippy/fmt clean buildx2 cmp-identical check/fits 7ec3f5b-made-for data_shape0 tree+package verify1/1 launcher forwarded EXIT:7 override EXIT:0 native-7ec3f5b-ababc3a9c3ad. Package152862B 36d04070 148 entries gates check-slice0 e2e12+29 strict0 skills PASS notes recut+decay coverage0.2.24 decay deviation closed bonemeal not ported changelog0.2.26 report var/migration/slice-naturesaura-nethergrassdecay.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-14"
 game = "26.3"

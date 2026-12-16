@@ -33,6 +33,46 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "f3862e2358ab9be31ea482ac73eab8ecb78cf663027567f8fb07073b9d40f1fe"
+changelog = """ModernIndustrialization 0.2.33 unpacker @7ec3f5b MIT rank0 hosted run49651584338 SUCCESS route github/full released0.2.110 direct (dispatch+manual both 403 secondary sparse recorded push-triggered cd429be; TDD red49646910506 E0425 ELECTRIC_UNPACKER_ID fmt-attempt49643181797 kept): gate census found192 exact vs192 cited eu2 1inx1 outputs157x1entry35x2entry 80 carryable->80rows 112 blocked per item create compat conditions+create:* <mat>_block MI inputs cable/hull/casing/tank outputs steel_upgrade coil->cable unregistered tiny-dusts all35 two-entry blocked carried single-entry runtime models1-2 unit pins two-entry apply upstream SingleBlockCraftingMachines148-154 1,2,0,0 STEEL|ELECTRIC no bronze pin PRESENT packer BH/BI precedent absent none licence0 dispatch0 PR#2363 OPEN-at-gate (merged by publish main0.2.32) 0.2.33 unused. Evidence 149passed (143+6 incl insufficient-FE controls) BJ electric_unpacker6000/32000FE600EU iron_ingot9 iron_block consumed 10000-400EUx10=6000 BK steel36000/40000FE3600/4000mB steam 9ingots BA-BI green PASS EXIT0 SELFTEST FAIL EXIT1 hosted SELFTEST=1 material BJ inversion after AU stated no shots headless. Package836950B f3862e23 1949entries x2 identical deployed root version0.2.33 check/fits0 gates slice0 e2e35+67strict0 verify1of1 skills PASS cleanup target820K tmp820K rows/logs deleted report var/migration/slice-modernindustrialization-unpacker.md publishable yes Update fresh manual gh (main head0.2.32 checked)."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "c04f42f0fc6829a710b74ae2ab4bcc5ba9a01dd83fd1803328a16dd8e6b5efdd"
+changelog = """ModernIndustrialization 0.2.32 packer @7ec3f5b MIT rank0 hosted run49621981816 SUCCESS route github/full GHcore95 released0.2.110 direct: gate PACKER census found290 files (cited295 overstates5) STEEL|ELECTRIC only NO bronze packer artefact corrected brief title 3in/1out 177files carry->179rows incl34 unlocked registering2 packer template catalysts blocked per item create compat eu-1000000 quantum <mat>_block outputs MI cables fuel rods steel upgrades fine-wire/cutting blocked rows stand all pin PRESENT merge PR#2363 OPEN0.2.31 untouched 0.2.32 unused. TDD red29 errors101 -> green143passed (138 baseline +5 packer incl missing-template control) clippy clean. Evidence BH electric_packer6000/32000FE iron_blockx1 packer_block_templatex1 ingots consumed BI steel_packer36000/40000FE 3600/4000mB steam same BA-BG green PASS EXIT0 SELFTEST FAIL EXIT1 no shots headless. Package824050B c04f42f0 root x2 identical version0.2.32 check/fits0 gates slice0 e2e35+65strict0 verify1of1 skills PASS cleanup tmp824050 Cargo.lock deleted report var/migration/slice-modern_industrialization-next9.md publishable yes Update appended retained #2363 state checked OPEN title0.2.31 manual gh."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "e2b0da12275734de0f1e7ea8c52bb6cd10c9294065bebf5314ab5ebe13ec5a5a"
+changelog = """ModernIndustrialization 0.2.31 cutting machine @7ec3f5b MIT rank0 hosted runs49601651039 FAILED mixer fluid leg (generalized reply minecraft:water vs expected water fixed display only both kept) -> 49608599080 SUCCESS route github/full released0.2.110 direct: gate census113 jar files uniform1in/1out/1mB lubricant 111 carryable ->153 tag-expanded 2 blocked per item create:andesite_alloy/create:shaft compat + monocrystalline_silicon/silicon_wafer wiremill fine-wire unchanged SingleBlockCraftingMachines86-91 pin PRESENT fluid tank declare_fluid lubricant precedent merge PR#2363 OPEN0.2.30 untouched 0.2.31 unused. TDD red39 errors101 -> green138 (133 baseline BD/BE +5 cutting dry-lubricant/steam controls) clippy clean. Evidence BF electric_cutting_machine8000/32000FE lubricant9/16000mB 6oak_planks log consumed BG steel38000/40000FE 3800/4000mB steam lubricant9/16000 6planks BA/BB/BC/BD/BE green PASS EXIT0 SELFTEST FAIL EXIT1 stated form no shots headless. Package801262B e2b0da12 0.2.31 root x2 identical check/fits0 gates slice0 e2e35+63strict0 verify1of1 skills PASS cleanup tmp801243 Cargo.lock deleted report var/migration/slice-modernindustrialization-cutting.md publishable yes Update appended retained #2363 state checked OPEN title0.2.30 manual gh."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "77b9b9fed7f66951566826e856f6e164c13a7617840f05a5f51d2d5d4fa2b77f"
+changelog = """ModernIndustrialization 0.2.30 wiremill @7ec3f5b MIT rank0 hosted run49595246561 SUCCESS route github/full GHcore98 released0.2.110 direct (gh-slice dispatch direct push twin cancelled recorded): gate census13 jar eu2 10 carryable aluminum annealed_copper copper cupronickel electrum kanthal platinum silver superconductor tin plate->2wire 3 blocked per item copper_fine_wire/electrum_fine_wire/platinum_fine_wire upstream SingleBlockCraftingMachines140-146 STEEL|ELECTRIC 1/1/0/0 pin surfaces PRESENT compressor precedent BA/BB/BC quoted none absent merge PR#2363 OPEN 0.2.29 not duplicated 0.2.30 unused main. Landed TDD red sdk-test-red 28errors101 -> green133passed clippy0 (128 baseline +5 wiremill dry-steam edge). Evidence BD electric_wiremill 6000/32000FE aluminum_wire count2 plate consumed; BE steel_wiremill 36000/40000FE 3600/4000mB steam aluminum_wire2; BA/BB/BC green PASS EXIT0 SELFTEST FAIL EXIT1 hosted SELFTEST=1 material BD inversion after AU stated no shots headless. Package786345B 77b9b9fe 0.2.30 root x2 identical check/fits7ec3f5b0 gates slice0 e2e35+60strict0 verify1of1 skills PASS cleanup tmp786345 Cargo.lock deleted report var/migration/slice-modernindustrialization-wiremill.md publishable yes Update appended retained #2363 state checked OPEN title0.2.29 manual gh."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "2530dfa37b6644d863615bb98bd3630db0998a420ba04695ced5b81c53e302ec"
+changelog = """ModernIndustrialization 0.2.29 recut @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update route GH-primary run49585237822 SUCCESS route github/full GHcore95 Circle29859/30000 released0.2.110 (gh-slice dispatch twin errored manual gh workflow run both recorded): gate licence0 dispatch0 title Update0.2.29 manifest/delivered confirmed0.2.28/11cd4438/d8061a7e774428B merge gh pr list [] main owners AdLf0208 head0.2.28 0.2.29 unused repo AdLf0208/modern_industrialization exists Tier G slice29 Next quoted; silver inventory data/c/tags/item/ingots/silver.json:3 silver_ingot + full chain decls/tags. Recut repin-port.sh --bump patch --apply 11cd4438->7ec3f5b46c 0.2.29 SDK staged Cargo match e2e PIN_BIN horizon-7ec3f5b no src/content change. Evidence unit128 clippy/fmt/package/native0 e2e PASS EXIT0 BA/BB/BC compressors 6000/32000 16000/20000 36000/40000FE 1 aluminum_plate each SELFTEST FAIL EXIT1 no shots headless stated. Silver at new pin parsed built package c:ingots/silver=[modern_industrialization:silver_ingot] item+dusts/raw/plates tags parent surface restored ironfurnaces follow-up orchestrator no IF work done. Wiremill audit-close census13 jar files 10 carryable 3 blocked(fine_wire item) deferred Next slice. Package774456B 2530dfa3 root x2 identical check/fits7ec3f5b0 gates slice0 e2e35+58strict0 verify1of1 skills PASS cleanup tmp774456deleted no caches Cargo.lock absent report var/migration/slice-modernindustrialization-recut.md publishable yes Update fresh manual gh (no open PR main head0.2.28 checked)."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-12"
 game = "26.3"

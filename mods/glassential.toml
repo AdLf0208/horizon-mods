@@ -30,6 +30,54 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b45ef690b2c44820c7fcbd92bc73e4bd509d276464f086729a7bdf737110911f"
+changelog = """Glassential 0.2.8 one-way + tinted one-way glass @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49788499638 SUCCESS route github (Circle401 sanctioned GH override; red49734902911 setblock one_way_glass failed baseline42): gate REPIN-AUDIT#8 verbatim renderer PRESENT block_entity_submit native_draw_cube framedblocks precedent decision production BE renderer static model empty+particle mimic first side sprite collision blocked #44 short-quote last block family licence0 dispatch0 main0.2.5-at-gate merged-by-publish 0.2.8 unused. Product oneway.rs implemented from RED tests placement Direction.orderedByNearest ordering vanilla face parsing mimic refusal camera-side cull both blocks declared opaque_face6 default north ENTITYBLOCK_ANIMATED occludes:false glass/tinted templates empty static model glass particle upstream item models recipes silk loot tags functional tab lang tooltip glue OneWay BlockPart+BlockEntityPart placement default block-item disguise face+mimic one-way refused empty-hand re-aim Mimic update tag sync BE submit cube mimic on opaque face camera culling far side. Evidence red -> accepted 49788499638 success east mimic patch 34 9 7 west through-glass 55 63 55 never mimic Mimic red_wool read back SELFTEST FAIL east centre not cyan-dominant RGB 71 12 16 EXIT1 whole scenario PASS EXIT0 unit49 fmt/clippy0. Three measured findings fixed cube units texels16, centre sample on crosshair, mimic face camera culling double-sided. Package620166B b45ef690 x2 byte-identical version0.2.8 pin7ec3f5b check0 fits made-for0. Gates slice strict0 e2e24/24 skills PASS verify1of1. Cleanup shot PNGs hashes notes tmp hmod shot dirs target800M deleted kept delivered hmod SDK evidence mirrored runs."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "77bb5df2a39d7a626e07108d81e940ebafb8e8f5a92854d0666bc9b16b5a5888"
+changelog = """Glassential 0.2.7 colorable stairs (last shape family) @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49731345103 SUCCESS route github/full (auto Circle dispatch401 sanctioned GHSLICE_BACKEND=github) released0.2.110: gate licence0 dispatch0 precheck3 manifest at pin7ec3f5b 0.2.6 5a6ba372 re-measured PR #2456 MERGED registry main0.2.5 0.2.7 unused both colorable stairs minecraft:oak_stairs generator byte-copied assets shaped recipes silk loot functional tab upstream no stairs tag none carried registry94->96 declaration tests all96 blocked collision blocked(getEntityInsideCollisionShape #44) painter machines-tier short-quoted. TDD red stub compile-fail + setblock colorable_glass_stairs failed baseline41 -> green42. Evidence PASS both stairs bind shape=straight outer corner shape=outer_right inner corner shape=inner_left (corner rules calibrated in-game 4 probe runs front-clockwise outer_right front-CCW outer_left behind-north inner_left) crafted120/96 shape recipes tabs120 tooltip/lava/wood/shape legs green final tooltip frames read-opened agree lava c9072736 glowstone1a1a8320 stone9e8e0f26 PNGs deleted EXIT0 SELFTEST FAIL straight shape is straight expected inner_left EXIT1. Package606744B 77bb5df2 x2 identical deployed root 0.2.7 check0 gates slice0 e2e23strict0 verify1of1 skills PASS cleanup target596K clones7.3Mx2 tmp PNGs deleted report var/migration/slice-glassential-stairs.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "5a6ba372864c4d32737c4539d9aebf2d1ceb2b847cbed643659ac09e1bcf3125"
+changelog = """Glassential 0.2.6 wood-glass + dyed doors/trapdoors @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49720379246 SUCCESS route github/full (auto Circle dispatch401 sanctioned GHSLICE_BACKEND=github) released0.2.110: gate licence0 dispatch0 precheck3 manifest at pin7ec3f5b 0.2.5 b93ef4a1 re-measured 0.2.6 unused (PR2456 merged-by-publish main0.2.3-at-agent-gate) 56 blocks landed 12 wood-glass doors+12 wood trapdoors own wood template iron-on-iron +16 dyed colours x door+trapdoor oak templates extended gen_shapes.py byte-copied assets shapeless wood recipes +24 reverse conversions vanilla doors/trapdoors dyed shaped recipes c:dyed + c:dyed/<colour> tags blocks tab registry shapes.rs 38->94 declaration tests all94 blocked collision blocked(getEntityInsideCollisionShape #44) painter machines-tier dyed map colour not carried numeric schema deviation. TDD red37p/4f baseline39 -> green41. Evidence PASS 28/28 wood+dyed doors bind both halves 28/28 trapdoors wood-glass door opens both halves dyed trapdoor opens crafted118/94 shape recipes (94+24 conversions) output+consumption tabs118 tooltip/lava/shape green EXIT0 SELFTEST FAIL red_glass_trapdoor open false expected true EXIT1 frames read-opened agree lava fb5dd66f glowstone89d68111 stone9f2488a PNGs deleted. Package598546B 5a6ba372 x2 identical deployed root 0.2.6 check0 gates slice0 e2e21strict0 verify1of1 skills PASS cleanup target588K clones7.3Mx2 tmp PNGs deleted report var/migration/slice-glassential-woodglass.md publishable yes Update fresh manual gh (#2456 MERGED checked)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b93ef4a11d246802cca97db312f4f7a56dbc6ac4962b5aa66fc20be74c390117"
+changelog = """Glassential 0.2.5 shapes panes/slabs/doors/trapdoors @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49713738701 SUCCESS route github/full (auto Circle dispatch401 sanctioned GHSLICE_BACKEND=github) released0.2.110: gate licence0 dispatch0 precheck3 manifest already7ec3f5b 0.2.4 b68e036b re-measured PR #2456 OPEN-at-gate merged-by-publish main0.2.3 0.2.5 unused jar census landed subset 11 panes+3 slabs+12 functional doors+12 trapdoors=38 shapes gen_shapes.py byte-copied blockstates/models/textures 26.3 recipes slab/silk loot tags tabs lang pure registry shapes.rs deferred wood-glass doors/trapdoors24+dyed32 next per-shape collision/signal/painter blocked(getEntityInsideCollisionShape #44)/machines-tier. TDD red34p/4f stub baseline32 -> green39. Evidence PASS 11/11 panes bind second pane connects both ways 3/3 slabs bottom+double 12/12 doors both halves opens interact trapdoors opens placed slab bottom crafted38/38 recipes output+consumption tabs62 tooltip/lava legs green final tooltip frames read-opened agree lava99f0f157 glowstone4c5d3b60 stone cbd7aac4 PNGs deleted EXIT0 SELFTEST FAIL glass_light_pane north false expected true EXIT1. Package323924B b93ef4a1 x2 identical deployed root 0.2.5 stars gates slice0 e2e19strict0 verify1of1 skills PASS cleanup target320K clones7.3Mx2 tmp PNGs deleted report var/migration/slice-glassential-panes.md publishable yes Update fresh manual gh (#2456 MERGED checked)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b68e036b8a31f377995595a31e679392ab97e56a9188f34fea55ab31e5474833"
+changelog = """Glassential 0.2.4 item tooltips @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49700384903 SUCCESS route github/full (auto Circle dispatch 403/401 sanctioned GHSLICE_BACKEND=github every run) released0.2.110: gate licence0 dispatch0 precheck3 continuation manifest already7ec3f5b 0.2.3 a5251d92 137916B re-measured PR #2456 OPEN-at-gate merged-by-publish 0.2.4 unused upstream mapping per-class appendHoverText lang124-144. Landed item-scoped tooltip hook data tier+client half TDD red26p/6f stub -> green32 (23+9). Evidence fmt/clippy/unit/package/native0 tooltip phase parsed band counts lava31808>glowstone26489>stone18428 vision read-opened all3 agree lava Natural lantern burns like magma glowstone Emits light stone name only hashes report PNGs deleted headline lava burn20->15 controls9 bubble green PASS EXIT0 SELFTEST FAIL stone band did not exceed lava (stone18428 lava31808) EXIT1. Package141833B b68e036b x2 identical deployed root 0.2.4 check0 gates slice0 e2e17strict0 verify1of1 skills PASS cleanup target140K clone7.3M tmp PNGs deleted report var/migration/slice-glassential-next.md publishable yes Update fresh manual gh (#2456 MERGED checked)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "a5251d92b9be6ddaebd74cad2309ba706b4958dbfae977528117e36a6972c84b"
+changelog = """Glassential 0.2.3 recut + lava lamp step damage/bubble column @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49695397040 SUCCESS route github/full forced GHSLICE_BACKEND=github (auto Circle dispatch 403 recorded) released0.2.110: gate licence0 dispatch0 precheck3 continuation registry main0.2.2 no open PR 0.2.3 unused repo AdLf0208/glassential_renewed manifest0a875da retired recut repin-port.sh --bump patch --apply 7ec3f5b rows re-gated blocked(should_hide_adjacent_fluid_face no position/level) blocked(getEntityInsideCollisionShape #44) gravity same next workable row verbatim lava lamp step damage hotFloor1.0 unless sneaking + water-above bubble column not ported block_step_on exists pin. Landed both parts unit17->23. Evidence fmt/clippy/unit/package/native0 standing glass_lava_lamp health20->15 tinted15->9 glowstone9->9 stone9->9 above lava minecraft:bubble_column[drag=true] glowstone water stays PASS EXIT0 SELFTEST FAIL NEGATIVE drops=0 EXIT1 no screenshots harness none stated. Package137916B a5251d92 x2 identical deployed root version0.2.3 check0 gates slice0 e2e13strict0 verify1of1 skills PASS cleanup target136K clone7.3M tmp deleted report var/migration/slice-glassential-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"

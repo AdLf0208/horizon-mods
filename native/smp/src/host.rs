@@ -40,6 +40,33 @@ impl<'a> Game<'a> {
         self.h.player(uuid)
     }
 
+    /// Whether `uuid` is held locally by this game (false for far players in another region).
+    pub fn is_local_player(&self, uuid: u128) -> bool {
+        let Some(p) = self.h.player(uuid) else {
+            return false;
+        };
+        p.inventory_slots(&*self.h).is_some() || p.abilities(&*self.h).is_some()
+    }
+
+    /// Whether `uuid` is held locally by this game and (when `level` is Some) standing in `level`.
+    pub fn is_local_in_level(&self, uuid: u128, level: Option<mod_api::LevelRef>) -> bool {
+        let Some(p) = self.h.player(uuid) else {
+            return false;
+        };
+        (p.inventory_slots(&*self.h).is_some() || p.abilities(&*self.h).is_some())
+            && level.is_none_or(|l| p.level(&*self.h) == Some(l))
+    }
+
+    /// Whether chunk `(cx, cz)` of `dimension` is loaded in *this* game (region).
+    pub fn is_chunk_loaded(&self, dimension: &str, (cx, cz): (i32, i32)) -> bool {
+        let Some(level) = self.h.level(dimension) else {
+            return false;
+        };
+        level
+            .chunk_ref(&*self.h, [cx, cz])
+            .is_some_and(|chunk| chunk.loaded(&*self.h))
+    }
+
     pub fn native_server_players(&self) -> Vec<NativeServerPlayer> {
         let h: &dyn ServerHost = &*self.h;
         h.players()
@@ -217,6 +244,24 @@ pub fn plain(s: &ItemStack) -> bool {
     s.damage_component().is_none() && s.components().is_none_or(|c| c.as_nbt().is_empty())
 }
 
+/// Whether `s` is held in anti-dupe quarantine (Season 3 `ledger` feature).
+pub fn held_in_quarantine(s: &ItemStack) -> bool {
+    #[cfg(feature = "ledger")]
+    {
+        ItemStack::provenance_flagged(s)
+    }
+    #[cfg(not(feature = "ledger"))]
+    {
+        let _ = s;
+        false
+    }
+}
+
+/// Whether `s` can be sold as a plain market stack: plain and not quarantined.
+pub fn sellable_plain(s: &ItemStack) -> bool {
+    plain(s) && !held_in_quarantine(s)
+}
+
 /// The inventory slot (0..9 the hotbar, 9..36 the rest) a click on `slot` of a chest menu of `size` slots
 /// landed on, when it is the player's inventory below the menu.
 pub fn native_menu_inventory_slot(size: usize, slot: i32) -> Option<usize> {
@@ -328,7 +373,7 @@ impl<'a> Game<'a> {
         let slot = p.selected_slot(&*self.h)?;
         let stacks = self.native_player_stacks(me)?;
         let s = stacks.get(slot)?.as_ref()?;
-        Some((self.item_id(s), s.count(), plain(s)))
+        Some((self.item_id(s), s.count(), sellable_plain(s)))
     }
 
     fn acting_stacks(&self) -> Vec<Option<ItemStack>> {
@@ -337,7 +382,7 @@ impl<'a> Game<'a> {
             .unwrap_or_default()
     }
 
-    /// Every plain item the acting player carries (36 slots and the off hand), by id.
+    /// Every plain, unquarantined item the acting player carries (36 slots and the off hand), by id.
     pub fn native_carried_items(&self) -> Vec<(String, u32)> {
         let stacks = self.acting_stacks();
         let mut out: Vec<(String, u32)> = Vec::new();
@@ -346,7 +391,7 @@ impl<'a> Game<'a> {
             .take(MAIN)
             .chain(stacks.get(OFFHAND))
             .flatten()
-            .filter(|s| plain(s))
+            .filter(|s| sellable_plain(s))
         {
             let id = self.item_id(s);
             match out.iter_mut().find(|(i, _)| *i == id) {
@@ -361,18 +406,18 @@ impl<'a> Game<'a> {
         (0..MAIN).chain([OFFHAND]).collect()
     }
 
-    /// How many of plain `item` the acting player carries.
+    /// How many of plain, unquarantined `item` the acting player carries.
     pub fn native_count_items(&mut self, item: &str) -> u32 {
         let stacks = self.acting_stacks();
         self.carried_slots()
             .into_iter()
             .filter_map(|i| stacks.get(i)?.as_ref())
-            .filter(|s| plain(s) && self.item_id(s) == item)
+            .filter(|s| sellable_plain(s) && self.item_id(s) == item)
             .map(|s| s.count())
             .sum()
     }
 
-    /// Takes up to `count` plain `item`, the main hand first; what it took.
+    /// Takes up to `count` plain, unquarantined `item`, the main hand first; what it took.
     pub fn native_take_items(&mut self, item: &str, count: u32) -> u32 {
         let Some(me) = self.acting else { return 0 };
         let Some(p) = self.pref(me) else { return 0 };
@@ -386,7 +431,7 @@ impl<'a> Game<'a> {
             let Some(Some(s)) = stacks.get(i) else {
                 continue;
             };
-            if !plain(s) || self.item_id(s) != item {
+            if !sellable_plain(s) || self.item_id(s) != item {
                 continue;
             }
             let n = s.count().min(left);
@@ -412,7 +457,7 @@ impl<'a> Game<'a> {
         self.carried_slots()
             .into_iter()
             .map(|i| match stacks.get(i) {
-                Some(Some(s)) if plain(s) && self.item_id(s) == item => {
+                Some(Some(s)) if sellable_plain(s) && self.item_id(s) == item => {
                     max.saturating_sub(s.count())
                 }
                 Some(None) if i < MAIN => max,
@@ -547,6 +592,59 @@ impl<'a> Game<'a> {
             write_slots(host, a_player, &a_before, a_after)?;
             write_slots(host, b_player, &b_before, b_after)
         })
+    }
+
+    /// Phase 1/2 of a cross-region trade: on `uuid`'s owning region, verifies `uuid` is alive,
+    /// in survival/adventure mode, still holds every `(slot, stack)` in `offered`, and will have
+    /// enough room in their 36 main slots for `expected_incoming` after `offered` is removed —
+    /// then removes `offered` in one atomic transaction.
+    pub fn native_take_trade_offer(
+        &mut self,
+        uuid: u128,
+        offered: &[(usize, ItemStack)],
+        expected_incoming: &[ItemStack],
+        who: &str,
+    ) -> Result<(), String> {
+        use mod_api::HostTransaction;
+
+        let Some(player) = self.pref(uuid) else {
+            return Err(format!("{who} is no longer here"));
+        };
+        if self.h.players().acting_player() == Some(player) {
+            return Err(format!("{who} is busy"));
+        }
+        let alive = self
+            .h
+            .living(player.entity())
+            .and_then(|l| l.health(&*self.h))
+            .is_some_and(|h| h > 0.0);
+        let trade_mode = player
+            .game_mode(&*self.h)
+            .is_some_and(|m| matches!(m as i32, 0 | 2));
+        if !alive || !trade_mode {
+            return Err(format!("{who} must be alive in survival or adventure mode"));
+        }
+        let Some(before) = self.native_player_stacks(uuid) else {
+            return Err(format!("{who} is in another region"));
+        };
+        let mut after = before.clone();
+        for (slot, expected) in offered {
+            let cell = after.get_mut(*slot).filter(|_| *slot < MAIN);
+            match cell {
+                Some(cell) if cell.as_ref() == Some(expected) => *cell = None,
+                _ => return Err(format!("{who} no longer holds their offer")),
+            }
+        }
+        // Verify room for the incoming offer before taking anything.
+        let mut check = after.clone();
+        for stack in expected_incoming {
+            let max = self.h.max_stack_size(stack.item()).unwrap_or(64);
+            if insert(&mut check, stack, max, 0..MAIN, 0..MAIN) != stack.count() {
+                return Err(format!("{who} has no room"));
+            }
+        }
+        self.h
+            .transaction(|host, _| write_slots(host, player, &before, after))
     }
 }
 
