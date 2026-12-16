@@ -240,7 +240,7 @@ fn render(
         *cell = Some(game.button("minecraft:gray_stained_glass_pane", " ", "gray"));
     }
     let (counts, has_items) = box_counts(game, slots);
-    let quote = if smp.market.config.orders.enabled {
+    let quote = if smp.market.config.orders.enabled && has_items {
         let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
         smp.economy
             .as_ref()
@@ -257,33 +257,50 @@ fn render(
         {
             lines.push((
                 format!(
-                    "{} × {} @ {}c",
+                    "{} × {} @ {}",
                     order.remaining_qty,
                     smp_market::title_name(&order.item),
-                    order.unit_price
+                    smp.economy.as_ref().map_or_else(
+                        |_| order.unit_price.to_string(),
+                        |e| e.money(order.unit_price)
+                    )
                 ),
                 "aqua",
             ));
             lines.push(("Other items return to you".into(), "gray"));
         }
         let players: i64 = sale.lines.iter().map(|q| q.total - q.npc_coins).sum();
-        lines.push((format!("Players after tax: {players}c"), "aqua"));
+        let economy = smp.economy.as_ref().ok();
+        let money = |n: i64| economy.map_or_else(|| n.to_string(), |e| e.money(n));
+        lines.push((format!("Players after tax: {}", money(players)), "aqua"));
         if delivery.is_none() {
-            lines.push((format!("Market: {}c", sale.total - players), "gold"));
+            lines.push((format!("Market: {}", money(sale.total - players)), "gold"));
         }
         for q in sale.lines.iter().take(MAX_PREVIEW_LINES) {
+            let kept = q.requested_qty.saturating_sub(q.qty);
             lines.push((
                 format!(
-                    "{} × {}: {}c",
+                    "{} × {}{}: {}",
                     q.qty,
                     smp_market::title_name(&q.item),
-                    q.total
+                    if kept > 0 {
+                        format!(" ({} kept)", kept)
+                    } else {
+                        String::new()
+                    },
+                    money(q.total)
                 ),
                 "white",
             ));
         }
+        if sale.lines.len() > MAX_PREVIEW_LINES {
+            lines.push((
+                format!("... and {} more", sale.lines.len() - MAX_PREVIEW_LINES),
+                "gray",
+            ));
+        }
         lines.push(("Click or close to confirm".into(), "gray"));
-        (format!("Sell for {}c", sale.total), "green", lines)
+        (format!("Sell for {}", money(sale.total)), "green", lines)
     } else {
         preview_button(smp, uuid, &counts, has_items)
     };
@@ -313,7 +330,16 @@ pub(super) fn render_open(
     let (items, quote) = render(game, smp, uuid, &b.slots, b.delivery);
     // A background refresh cannot waive the payout the player has seen.
     if let Some(new) = quote
-        && b.quoted.as_ref().is_none_or(|old| new.total > old.total)
+        && b.quoted.as_ref().is_none_or(|old| {
+            new.total > old.total
+                && new.lines.len() == old.lines.len()
+                && new.lines.iter().all(|q| {
+                    old.lines
+                        .iter()
+                        .find(|o| o.item == q.item)
+                        .is_some_and(|o| q.qty == o.qty && q.total >= o.total)
+                })
+        })
     {
         smp.sell_boxes.get_mut(&uuid)?.quoted = Some(new);
     }
@@ -503,6 +529,12 @@ fn cancel(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
     let back: Vec<(ItemStack, Whole)> = b.slots.into_iter().flatten().collect();
     let mut out = Vec::new();
     let player = game.player_summary(uuid);
+    if let Some((name, _)) = &player
+        && let Ok(economy) = &mut smp.economy
+    {
+        economy.seen(uuid, name);
+        economy.now = crate::now_ms();
+    }
     if back.is_empty() {
         out.push(Out::Reply("Sell cancelled.".into()));
     } else if player.is_some() && !game.is_local_player(uuid) {
@@ -638,10 +670,7 @@ fn give_back(
             && let Ok(e) = &mut smp.economy
         {
             e.mail_plain(uuid, &whole.item, rest.count());
-            out.push(Out::Reply(format!(
-                "{} items returned to /order claim.",
-                rest.count()
-            )));
+            mailed += rest.count();
             continue;
         }
         let Some(whole) = rest_whole(game, whole, &rest, count) else {
@@ -667,9 +696,12 @@ fn give_back(
         )));
     }
     if mailed > 0 {
-        out.push(Out::Error(format!(
-            "{mailed} items couldn't be given back: they wait in your mail (/ah claim)."
-        )));
+        let command = if smp.market.config.orders.enabled {
+            "/order claim"
+        } else {
+            "/ah claim"
+        };
+        out.push(Out::Reply(format!("{mailed} items returned to {command}.")));
     }
 }
 

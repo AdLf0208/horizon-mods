@@ -4016,7 +4016,7 @@ fn price_lines(smp: &Smp, uuid: u128, id: &str, now: i64) -> Vec<(String, &'stat
     if smp.market.config.orders.enabled
         && let Ok(e) = &smp.economy
     {
-        let players = e.orders.prices(&smp.market, id, uuid, now);
+        let players = e.orders.prices(&smp.market, e, id, uuid, now);
         lines.splice(0..0, players.into_iter().map(|line| (line, "aqua")));
     }
     lines.push(change_line("1 h", smp.market.change(id, now, 60)));
@@ -4238,6 +4238,10 @@ fn open_market(game: &mut Game<'_>, smp: &mut Smp, me: &Player, line: &str, now:
     if smp.in_trade(me.uuid) {
         return vec![Out::Error("Finish or cancel your trade first.".into())];
     }
+    if let Ok(economy) = &mut smp.economy {
+        economy.now = now;
+        economy.seen(me.uuid, &me.name);
+    }
     let page = match line.split_whitespace().nth(1) {
         None => smp_market_menu::Page::Main,
         Some(item) => {
@@ -4331,6 +4335,7 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
                 return;
             };
             let Ok(e) = &mut smp.economy else { return };
+            e.now = now;
             e.seen(uuid, &me.name);
             let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
             game.acting = Some(uuid);

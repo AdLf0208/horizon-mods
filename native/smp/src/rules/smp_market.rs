@@ -816,7 +816,7 @@ impl Market {
             out.extend(
                 economy
                     .orders
-                    .prices(self, &id, me.uuid, economy.now)
+                    .prices(self, economy, &id, me.uuid, economy.now)
                     .into_iter()
                     .map(Out::Reply),
             );

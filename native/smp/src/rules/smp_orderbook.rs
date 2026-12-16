@@ -9,6 +9,10 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
+fn net_unit_price(gross: i64, tax_percent: u32) -> i64 {
+    gross.saturating_sub(gross.saturating_mul(i64::from(tax_percent.min(99))) / 100)
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Config {
@@ -135,7 +139,14 @@ impl Orders {
         orders
     }
 
-    pub fn prices(&self, market: &Market, item: &str, who: u128, now: i64) -> Vec<String> {
+    pub fn prices(
+        &self,
+        market: &Market,
+        economy: &Economy,
+        item: &str,
+        who: u128,
+        now: i64,
+    ) -> Vec<String> {
         let p = market.price(item);
         let mut lines = Vec::new();
         for (buy, npc) in [(true, p.buy), (false, p.sell)] {
@@ -149,19 +160,31 @@ impl Orders {
                 .take_while(|o| o.unit_price == price)
                 .map(|o| u64::from(o.remaining_qty))
                 .sum();
-            let best = npc == 0 || if buy { price <= npc } else { price >= npc };
+            let net = if buy {
+                price
+            } else {
+                net_unit_price(price, market.config.orders.tax_percent)
+            };
+            let best = npc == 0 || if buy { price <= npc } else { net >= npc };
             let tag = if best { "Best " } else { "" };
             let tax = if buy {
                 String::new()
             } else {
-                format!(" ({}% tax)", market.config.orders.tax_percent.min(99))
+                format!(
+                    " ({} after {}% tax)",
+                    economy.money(net),
+                    market.config.orders.tax_percent.min(99)
+                )
             };
             let action = if buy {
                 "Buy from players"
             } else {
                 "Sell to players"
             };
-            lines.push(format!("{tag}{action}: {depth} @ {price}c{tax}"));
+            lines.push(format!(
+                "{tag}{action}: {depth} @ {} each{tax}",
+                economy.money(price)
+            ));
         }
         lines
     }
@@ -192,7 +215,7 @@ impl Orders {
 
     fn release(&mut self, id: u64, changes: &mut Settlement) {
         if let Some(b) = self.bids.remove(&id) {
-            changes.credit(&b.order.owner, b.escrow_coins);
+            changes.refund(&b.order.owner, b.escrow_coins);
         } else if let Some(o) = self.asks.remove(&id) {
             self.deliver(&o.owner, &o.item, o.remaining_qty);
         }
@@ -210,6 +233,7 @@ pub struct Fill {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Quote {
     pub item: String,
+    pub requested_qty: u32,
     pub players: Vec<Fill>,
     pub npc_qty: u32,
     pub npc_coins: i64,
@@ -218,7 +242,7 @@ pub struct Quote {
 }
 
 impl Quote {
-    pub fn lore(&self) -> Vec<(String, &'static str)> {
+    pub fn lore(&self, economy: &Economy) -> Vec<(String, &'static str)> {
         let mut lines = Vec::new();
         let mut fills = self.players.iter().peekable();
         while let Some(fill) = fills.next() {
@@ -226,15 +250,22 @@ impl Quote {
             while let Some(other) = fills.next_if(|next| next.price == fill.price) {
                 n += other.qty;
             }
-            lines.push((format!("Players: {n} @ {}c", fill.price), "aqua"));
+            lines.push((
+                format!("Players: {n} @ {} each", economy.money(fill.price)),
+                "aqua",
+            ));
         }
         let tax: i64 = self.players.iter().map(|f| f.tax).sum();
         if tax > 0 {
-            lines.push((format!("Seller tax: {tax}c"), "gold"));
+            lines.push((format!("Seller tax: {}", economy.money(tax)), "gold"));
         }
         if self.npc_qty > 0 {
             lines.push((
-                format!("Market: {} for {}c", self.npc_qty, self.npc_coins),
+                format!(
+                    "Market: {} for {}",
+                    self.npc_qty,
+                    economy.money(self.npc_coins)
+                ),
                 "gray",
             ));
         }
@@ -251,6 +282,7 @@ pub struct Sale {
 #[derive(Default)]
 pub(crate) struct Settlement {
     pub balances: BTreeMap<String, i64>,
+    pub refunds: BTreeMap<String, i64>,
     pub tax: i64,
     pub npc: i64,
     pub events: Vec<serde_json::Value>,
@@ -261,7 +293,19 @@ impl Settlement {
         *self.balances.entry(owner.to_owned()).or_default() += delta;
     }
 
-    fn fill(&mut self, orders: &mut Orders, who: &str, quote: &Quote, buy: bool) -> Vec<Out> {
+    pub(crate) fn refund(&mut self, owner: &str, delta: i64) {
+        self.credit(owner, delta);
+        *self.refunds.entry(owner.to_owned()).or_default() += delta;
+    }
+
+    fn fill(
+        &mut self,
+        orders: &mut Orders,
+        who: &str,
+        quote: &Quote,
+        buy: bool,
+        economy: &Economy,
+    ) -> Vec<Out> {
         let mut out = vec![];
         for fill in &quote.players {
             let n = fill.qty;
@@ -277,7 +321,11 @@ impl Settlement {
                 }
                 (
                     owner,
-                    format!("Sold {n} {} for {net}c after tax.", item_name(&quote.item)),
+                    format!(
+                        "Sold {n} {} for {} after tax.",
+                        item_name(&quote.item),
+                        economy.money(net)
+                    ),
                 )
             } else {
                 let bid = orders.bids.get_mut(&fill.id).expect("quoted bid");
@@ -345,18 +393,22 @@ impl Economy {
             .filter(|(_, o)| o.expires_ms <= self.now)
             .map(|(_, o)| o.id)
             .collect();
-        if expired.is_empty() {
-            return Ok(());
+        for id in expired {
+            let Some((_, order)) = self.orders.get(id) else {
+                continue;
+            };
+            let owner = order.owner.clone();
+            let mut next = self.orders.clone();
+            let mut changes = Settlement::default();
+            next.release(id, &mut changes);
+            changes
+                .events
+                .push(serde_json::json!({"kind":"order_expire","ids":[id]}));
+            if let Err(error) = self.settle_orders(next, changes) {
+                log::warn!("[smp] couldn't expire order #{id} for {owner}: {error}");
+            }
         }
-        let mut next = self.orders.clone();
-        let mut changes = Settlement::default();
-        for id in &expired {
-            next.release(*id, &mut changes);
-        }
-        changes
-            .events
-            .push(serde_json::json!({"kind":"order_expire","ids":expired}));
-        self.settle_orders(next, changes)
+        Ok(())
     }
 
     pub(crate) fn mail_plain(&mut self, uuid: u128, item: &str, n: u32) {
@@ -434,6 +486,7 @@ impl Market {
         } = r;
         let mut q = Quote {
             item: item.to_owned(),
+            requested_qty: qty,
             ..Default::default()
         };
         let base = self.base(item);
@@ -461,10 +514,11 @@ impl Market {
             while npc_left > 0 && left > 0 {
                 let next = self.value_on(book, item, npc + 1, buy).0;
                 let unit = next - q.npc_coins;
+                let maker_net = net_unit_price(o.unit_price, self.config.orders.tax_percent);
                 if if buy {
                     unit >= o.unit_price
                 } else {
-                    unit <= o.unit_price
+                    unit <= maker_net
                 } {
                     break;
                 }
@@ -528,8 +582,11 @@ impl Market {
             && (q.item != old.item || q.qty != old.qty || q.total > old.total)
         {
             return vec![Out::Error(format!(
-                "Price updated from {}c for {} to {}c for {}. Check the new quote and click again.",
-                old.total, old.qty, q.total, q.qty
+                "Price updated from {} for {} to {} for {}. Check the new quote and click again.",
+                e.money(old.total),
+                old.qty,
+                e.money(q.total),
+                q.qty
             ))];
         }
         if q.qty == 0 || q.total <= 0 || q.total > MAX_AMOUNT {
@@ -544,7 +601,7 @@ impl Market {
         let owner = uuid_string(me.uuid);
         let mut changes = Settlement::default();
         let mut next = e.orders.clone();
-        let mut out = changes.fill(&mut next, &owner, &q, true);
+        let mut out = changes.fill(&mut next, &owner, &q, true, e);
         if let Err(err) = e.settle_orders(next, changes) {
             return vec![Out::Error(err)];
         }
@@ -658,16 +715,22 @@ impl Market {
     ) -> Vec<Out> {
         if let Some(old) = expected
             && (sale.total < old.total
-                || old.lines.iter().any(|o| {
-                    !sale
-                        .lines
+                || sale.lines.len() != old.lines.len()
+                || sale.lines.iter().any(|q| {
+                    old.lines
                         .iter()
-                        .any(|q| q.item == o.item && q.total >= o.total && q.qty <= o.qty)
-                }))
+                        .find(|o| o.item == q.item)
+                        .is_none_or(|o| q.qty != o.qty || q.total < o.total)
+                })
+                || old
+                    .lines
+                    .iter()
+                    .any(|o| sale.lines.iter().all(|q| q.item != o.item)))
         {
             return vec![Out::Error(format!(
-                "Sale quote changed from {}c to {}c. Nothing sold. Check /sell again.",
-                old.total, sale.total
+                "Sale quote changed from {} to {}. Nothing sold. Check /sell again.",
+                e.money(old.total),
+                e.money(sale.total)
             ))];
         }
         if sale.total <= 0 || sale.total > MAX_AMOUNT {
@@ -686,7 +749,7 @@ impl Market {
                 if n != q.qty {
                     return Err("Inventory changed. Nothing sold.".to_string());
                 }
-                out.extend(changes.fill(&mut next, &uuid_string(me.uuid), q, false));
+                out.extend(changes.fill(&mut next, &uuid_string(me.uuid), q, false, e));
             }
             e.settle_orders(next, changes)
         })();
@@ -730,6 +793,10 @@ impl Market {
         if !valid_id(&item) || !self.config.items.contains_key(&item) || !bag.stackable(&item) {
             return Err("Choose a plain stackable market item. Use /ah for unique items.".into());
         }
+        let npc = self.price(&item);
+        if npc.buy <= 0 && npc.sell <= 0 {
+            return Err("That item has no market price.".into());
+        }
         let value = price
             .checked_mul(i64::from(qty))
             .ok_or("Order too large.")?;
@@ -742,17 +809,16 @@ impl Market {
                 e.money(config.min_order_coins)
             ));
         }
-        let npc = self.price(&item);
         if buy && npc.buy > 0 && price > npc.buy {
             return Err(format!(
-                "The market sells for {}c. Lower your bid or use /buy.",
-                npc.buy
+                "The market sells for {}. Lower your bid or use /buy.",
+                e.money(npc.buy)
             ));
         }
         if !buy && price < npc.sell {
             return Err(format!(
-                "The market pays {}c. Raise your offer or use /sell.",
-                npc.sell
+                "The market pays {}. Raise your offer or use /sell.",
+                e.money(npc.sell)
             ));
         }
         let owner = uuid_string(me.uuid);
@@ -784,7 +850,7 @@ impl Market {
         );
         let mut changes = Settlement::default();
         let mut next = e.orders.clone();
-        let mut out = changes.fill(&mut next, &owner, &q, buy);
+        let mut out = changes.fill(&mut next, &owner, &q, buy, e);
         let remaining = qty - q.qty;
         if buy {
             next.deliver(&owner, &item, q.qty);
@@ -821,8 +887,9 @@ impl Market {
                 next.asks.insert(id, order);
             }
             out.push(Out::Reply(format!(
-                "Order #{id}: {remaining} {} @ {price}c.",
-                item_name(&item)
+                "Order #{id}: {remaining} {} @ {}.",
+                item_name(&item),
+                e.money(price)
             )));
         }
         if q.qty > 0 {
@@ -1078,7 +1145,7 @@ mod tests {
         let q = m.buy_quote(&e, 2, ITEM, 2);
         m.exchange_buy(&mut e, &player(2), &mut bag, ITEM, 2, Some(&q));
         let out = m.exchange_buy(&mut e, &player(2), &mut bag, ITEM, 2, Some(&q));
-        assert!(matches!(&out[0],Out::Error(s) if s.contains("360c")));
+        assert!(matches!(&out[0],Out::Error(s) if s.contains("360 coins")));
         assert_eq!(e.balance(2), 99_640);
         assert_eq!(bag.count, 2);
         assert_eq!(m.book.factor(ITEM), 1.0);
@@ -1105,6 +1172,73 @@ mod tests {
         assert_eq!(items.count("minecraft:coal"), 3);
         assert_eq!(e.balance(2), 100_000);
         assert_eq!(m.book.factor(ITEM), 1.0);
+    }
+
+    #[test]
+    fn sell_uses_the_tax_adjusted_bid_against_the_npc_curve() {
+        let (mut m, mut e, _) = setup("tax-vs-npc");
+        m.config.items.insert(
+            ITEM.into(),
+            Price {
+                buy: 240,
+                sell: 152,
+            },
+        );
+        m.config.dynamic.enabled = false;
+        post(&m, &mut e, 1, true, 1, 200);
+        let mut bag = Inventory::new(1);
+        let before = e.balance(2);
+        let out = m.sell(&mut e, &player(2), &mut bag, &[ITEM]);
+        assert!(
+            out.iter()
+                .any(|o| matches!(o, Out::Reply(s) if s.contains("196 coins")))
+        );
+        assert_eq!(e.balance(2), before + 196);
+        assert_eq!(e.orders.waiting(1), 0);
+        assert_eq!(e.orders.bids[&1].order.remaining_qty, 1);
+    }
+
+    #[test]
+    fn stale_sell_cannot_capture_an_item_that_was_kept_in_the_old_quote() {
+        let (mut m, mut e, _) = setup("newly-sellable");
+        let mut items = Counts::default();
+        items.give(STONE, 64);
+        let old = m.sale_quote(&e, 2, &items, 0, None);
+        assert!(old.lines.is_empty());
+        m.place(
+            &mut e,
+            &player(1),
+            &mut Inventory::new(0),
+            order(true, STONE, 1, 50),
+        )
+        .unwrap();
+        let new = m.sale_quote(&e, 2, &items, 0, None);
+        assert_eq!(new.lines.first().map(|q| q.qty), Some(1));
+        let mut bag = Inventory::new(64);
+        let out = m.exchange_sell(&mut e, &player(2), &mut bag, new, Some(&old));
+        assert!(matches!(out.first(), Some(Out::Error(_))));
+        assert_eq!(bag.count, 64);
+        assert_eq!(e.balance(2), 100_000);
+    }
+
+    #[test]
+    fn expiry_continues_after_one_order_cannot_refund_its_owner() {
+        let (m, mut e, _) = setup("expiry-isolated");
+        post(&m, &mut e, 1, true, 1, 200);
+        post(&m, &mut e, 2, true, 1, 200);
+        e.remove_account_for_test(1);
+        e.now = 72 * 3_600_000;
+        e.expire_orders().unwrap();
+        assert!(e.orders.bids.contains_key(&1));
+        assert!(!e.orders.bids.contains_key(&2));
+    }
+
+    #[test]
+    fn old_market_config_keeps_orders_disabled() {
+        let config: crate::smp_market::Config =
+            serde_json::from_value(serde_json::json!({"enabled": true, "items": {}})).unwrap();
+        assert!(!config.orders.enabled);
+        assert_eq!(config.orders.tax_percent, 3);
     }
 
     #[test]

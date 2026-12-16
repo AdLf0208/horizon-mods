@@ -13,6 +13,12 @@ use crate::{
 use mod_api::{ItemStack, Text};
 use std::collections::HashMap;
 
+fn parse_order_id(raw: &str) -> Result<u64, String> {
+    raw.trim_start_matches('#')
+        .parse()
+        .map_err(|_| "Invalid order ID.".into())
+}
+
 #[derive(Clone)]
 pub(super) enum Button {
     Buy(Quote),
@@ -23,7 +29,9 @@ impl Button {
     pub fn worse_than(&self, old: &Self) -> bool {
         match (self, old) {
             (Self::Buy(new), Self::Buy(prev)) => new.total > prev.total || new.qty != prev.qty,
-            (Self::Sell(_, _, new), Self::Sell(_, _, prev)) => new.total < prev.total,
+            (Self::Sell(_, new_qty, new), Self::Sell(_, prev_qty, prev)) => {
+                new.total < prev.total || new_qty != prev_qty
+            }
             _ => true,
         }
     }
@@ -54,16 +62,16 @@ impl Button {
         }
     }
 
-    fn draw(&self, g: &Game<'_>, all: bool) -> ItemStack {
+    fn draw(&self, g: &Game<'_>, e: &Economy, all: bool) -> ItemStack {
         let (verb, color, icon, n, total, mut lore) = match self {
-            Self::Buy(q) => ("Buy", "green", "lime_concrete", q.qty, q.total, q.lore()),
+            Self::Buy(q) => ("Buy", "green", "lime_concrete", q.qty, q.total, q.lore(e)),
             Self::Sell(_, _, sale) => (
                 "Sell",
                 "red",
                 "red_concrete",
                 sale.lines.first().map_or(0, |q| q.qty),
                 sale.total,
-                sale.lines.iter().flat_map(Quote::lore).collect(),
+                sale.lines.iter().flat_map(|q| q.lore(e)).collect(),
             ),
         };
         let label = if all {
@@ -80,11 +88,11 @@ impl Button {
         }
         let mut b = g.button(
             &format!("minecraft:{icon}"),
-            &format!("{label} for {total}c"),
+            &format!("{label} for {}", e.money(total)),
             color,
         );
         let _ = b.set_count(n.min(64));
-        lore.push((format!("Total: {total}c"), "white"));
+        lore.push((format!("Total: {}", e.money(total)), "white"));
         g.with_lore(b, &lore)
     }
 }
@@ -99,7 +107,14 @@ pub(super) fn market_button(
     let button = match cell {
         Cell::Buy(id, n) => Button::Buy(smp.market.buy_quote(e, uuid, id, *n)),
         Cell::Sell(id, _) | Cell::SellAll(id) => {
-            let have = super::menu_bag_count(g, uuid, id);
+            let have = g
+                .native_player_stacks(uuid)
+                .unwrap_or_default()
+                .iter()
+                .flatten()
+                .filter(|stack| crate::host::sellable_plain(stack) && g.item_id(stack) == *id)
+                .map(mod_api::ItemStack::count)
+                .sum();
             let qty = if let Cell::Sell(_, n) = cell {
                 (*n).min(have)
             } else {
@@ -116,7 +131,7 @@ pub(super) fn market_button(
         }
         _ => return None,
     };
-    Some((button.draw(g, matches!(cell, Cell::SellAll(_))), button))
+    Some((button.draw(g, e, matches!(cell, Cell::SellAll(_))), button))
 }
 
 #[derive(Clone, Copy, Default)]
@@ -141,6 +156,7 @@ enum Action {
     Buy(u64, Button),
     Cancel(u64),
     Claim,
+    Close,
 }
 
 #[derive(Default)]
@@ -174,6 +190,13 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
             o.id,
         )
     });
+    let empty = entries.is_empty();
+    let tab_name = match page.tab {
+        Tab::All => "All",
+        Tab::Bids => "Buy Orders",
+        Tab::Asks => "Sell Offers",
+        Tab::Mine => "My Orders",
+    };
     let pages = entries.len().max(1).div_ceil(45);
     page.index = page.index.min(pages - 1);
     let detail = page
@@ -184,7 +207,7 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
         let label = title_name(&o.item);
         slots[13] = Some(g.button(
             &o.item,
-            &format!("{} × {label} @ {}c", o.remaining_qty, o.unit_price),
+            &format!("{} × {label} @ {}", o.remaining_qty, e.money(o.unit_price)),
             "white",
         ));
         if o.owner == owner {
@@ -199,7 +222,11 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
             ));
             actions.insert(22, Action::Cancel(o.id));
         } else {
-            for (slot, n) in [(19, 1), (21, 16), (23, 64), (25, o.remaining_qty)] {
+            let mut choices = vec![(19, 1), (21, 16), (23, 64)];
+            if !matches!(o.remaining_qty, 1 | 16 | 64) {
+                choices.push((25, o.remaining_qty.min(2304)));
+            }
+            for (slot, n) in choices {
                 if n > o.remaining_qty {
                     continue;
                 }
@@ -208,7 +235,15 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
                     continue;
                 }
                 let button = Button::Buy(q);
-                slots[slot] = Some(button.draw(g, slot == 25));
+                let drawn = button.draw(g, e, slot == 25);
+                slots[slot] = Some(if slot == 25 && o.remaining_qty > 2304 {
+                    g.with_lore(
+                        drawn,
+                        &[("Limited to 2,304 items per click.".into(), "yellow")],
+                    )
+                } else {
+                    drawn
+                });
                 actions.insert(slot, Action::Buy(o.id, button));
             }
         }
@@ -240,7 +275,7 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
                 g.button(&o.item, &name, color),
                 &[
                     (
-                        format!("{} left @ {}c each", o.remaining_qty, o.unit_price),
+                        format!("{} left @ {} each", o.remaining_qty, e.money(o.unit_price)),
                         "white",
                     ),
                     (format!("#{} · {}", o.id, o.owner_name), "gray"),
@@ -282,15 +317,37 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
                 }),
             );
         }
-        format!("Order Book · {}/{}", page.index + 1, pages)
+        if empty {
+            slots[22] = Some(g.with_lore(
+                g.button("minecraft:paper", "No orders here", "gray"),
+                &[("Try another tab or post an order.".into(), "gray")],
+            ));
+        }
+        format!("Order Book · {} · {}/{}", tab_name, page.index + 1, pages)
     };
+    for cell in slots.iter_mut().skip(45).take(9) {
+        *cell = Some(g.button("minecraft:gray_stained_glass_pane", " ", "gray"));
+    }
     for (slot, icon, label, tab) in [
         (46, "book", "All", Tab::All),
         (47, "emerald", "Buy Orders", Tab::Bids),
         (48, "gold_ingot", "Sell Offers", Tab::Asks),
         (50, "player_head", "My Orders", Tab::Mine),
     ] {
-        slots[slot] = Some(g.button(&format!("minecraft:{icon}"), label, "white"));
+        let active = std::mem::discriminant(&page.tab) == std::mem::discriminant(&tab);
+        let tab_lore = if active {
+            vec![("Active tab".into(), "aqua")]
+        } else {
+            Vec::new()
+        };
+        slots[slot] = Some(g.with_lore(
+            g.button(
+                &format!("minecraft:{icon}"),
+                label,
+                if active { "aqua" } else { "white" },
+            ),
+            &tab_lore,
+        ));
         actions.insert(
             slot,
             Action::Show(Page {
@@ -320,6 +377,8 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
         "aqua",
     ));
     actions.insert(51, Action::Claim);
+    slots[52] = Some(g.button("minecraft:barrier", "Close", "red"));
+    actions.insert(52, Action::Close);
     let window = g
         .native_open_menu(who, 6, Text::literal(title), slots)
         .ok_or("Could not open orders.")?;
@@ -350,12 +409,15 @@ pub(super) fn command(
         );
     }
     let e = smp.economy.as_mut().map_err(|_| "Economy unavailable.")?;
+    e.now = crate::now_ms();
     e.seen(me.uuid, &me.name);
     let words: Vec<_> = line.split_whitespace().collect();
     match words.as_slice() {
         ["orders"]=>{open(g,smp,me.uuid,Page::default())?; Ok(vec![])},
         ["order","claim"]=>Ok(vec![Out::Reply(e.claim_orders(me.uuid,&mut GameBag(g)))]),
-        ["order","cancel",id]=>Ok(vec![Out::Reply(e.cancel_order(me.uuid,id.parse().map_err(|_|"Invalid order ID.")?)?)]),
+        ["order", "cancel", id] => Ok(vec![Out::Reply(
+            e.cancel_order(me.uuid, parse_order_id(id)?)?,
+        )]),
         ["order",side @ ("buy"|"sell"),raw,n,p]=>{
             let mut bag=GameBag(g);
             let item=if *raw=="hand" {
@@ -392,6 +454,7 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
     };
     let mut page = view.page;
     let Ok(e) = &mut smp.economy else { return };
+    e.now = crate::now_ms();
     g.acting = Some(uuid);
     let mut out = match action {
         Action::Show(next) => {
@@ -425,9 +488,25 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
                 )]
             }
         }
+        Action::Close => {
+            g.native_close_menu(uuid);
+            smp.order_menus.remove(&uuid);
+            return;
+        }
     };
     if let Err(err) = open(g, smp, uuid, page) {
         out.push(Out::Error(err));
     }
     tell(g, uuid, out);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_order_id;
+
+    #[test]
+    fn cancel_id_accepts_the_gui_order_label() {
+        assert_eq!(parse_order_id("#5"), Ok(5));
+        assert_eq!(parse_order_id("5"), Ok(5));
+    }
 }

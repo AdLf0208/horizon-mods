@@ -248,6 +248,11 @@ impl Economy {
             .collect()
     }
 
+    #[cfg(test)]
+    pub(crate) fn remove_account_for_test(&mut self, uuid: u128) {
+        self.accounts.accounts.remove(&uuid_string(uuid));
+    }
+
     /// Money the server made and destroyed, by kind (rolled to `now`'s day).
     pub fn flows(&mut self) -> &Flows {
         self.accounts.flows.roll(self.now.div_euclid(DAY_MS));
@@ -628,7 +633,9 @@ impl Economy {
             if after < 0 {
                 return Err("Insufficient funds.".into());
             }
-            if after > MAX_AMOUNT * 1000 && *delta > 0 {
+            let refund = change.refunds.get(key).copied().unwrap_or_default();
+            let ordinary_credit = delta.saturating_sub(refund);
+            if after > MAX_AMOUNT * 1000 && ordinary_credit > 0 {
                 return Err("Account limit reached.".into());
             }
         }
@@ -1070,6 +1077,7 @@ pub fn parse_amount(s: &str) -> Option<i64> {
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_orderbook::{Orders, Settlement};
     use super::super::smp_perm::Grants;
     use super::*;
     use std::fs;
@@ -1104,6 +1112,17 @@ mod tests {
             .lines()
             .map(|l| serde_json::from_str(l).unwrap())
             .collect()
+    }
+
+    #[test]
+    fn escrow_refund_may_cross_the_balance_cap() {
+        let (mut e, _) = economy("refund-cap");
+        let key = uuid_string(ALEX);
+        e.accounts.accounts.get_mut(&key).unwrap().balance = MAX_AMOUNT * 1000 - 10;
+        let mut change = Settlement::default();
+        change.refund(&key, 20);
+        e.settle_orders(Orders::default(), change).unwrap();
+        assert_eq!(e.balance(ALEX), MAX_AMOUNT * 1000 + 10);
     }
 
     #[test]
