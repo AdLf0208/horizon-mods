@@ -3118,34 +3118,28 @@ fn menu_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
         .map(|cell| match cell {
             Cell::Empty => None,
             Cell::Stack(s) => Some(s),
-            Cell::Divider => Some(g.button("minecraft:gray_stained_glass_pane", " ", "gray")),
+            Cell::Divider => Some(g.button(smp_style::icons::FILLER, " ", "gray")),
             Cell::Money(true, n) => Some(g.button(
-                "minecraft:gold_ingot",
+                smp_style::icons::MONEY,
                 &format!("Your money: {} (/trade money <amount>)", money(n)),
                 "gold",
             )),
             Cell::Money(false, n) => Some(g.button(
-                "minecraft:gold_ingot",
+                smp_style::icons::MONEY,
                 &format!("Their money: {}", money(n)),
                 "gold",
             )),
-            Cell::Confirm(false) => Some(g.button(
-                "minecraft:lime_stained_glass_pane",
-                "Confirm the trade",
-                "green",
-            )),
+            Cell::Confirm(false) => {
+                Some(g.button(smp_style::icons::CONFIRM, "Confirm the trade", "green"))
+            }
             Cell::Confirm(true) => Some(g.button(
-                "minecraft:lime_concrete",
+                smp_style::icons::CONFIRM,
                 "Confirmed (click to take it back)",
                 "green",
             )),
-            Cell::Cancel => Some(g.button(
-                "minecraft:red_stained_glass_pane",
-                "Cancel the trade",
-                "red",
-            )),
+            Cell::Cancel => Some(g.button(smp_style::icons::REJECT, "Cancel the trade", "red")),
             Cell::Other(name, true) => Some(g.button(
-                "minecraft:lime_concrete",
+                smp_style::icons::CONFIRM,
                 &format!("{name} confirmed"),
                 "green",
             )),
@@ -3946,7 +3940,7 @@ fn shop_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
             use smp_shop::Cell as C;
             Some(match cell {
                 C::Empty => return None,
-                C::Filler => g.button("minecraft:gray_stained_glass_pane", " ", "gray"),
+                C::Filler => g.button(smp_style::icons::FILLER, " ", "gray"),
                 C::Category(icon, name, n) => {
                     g.button(&icon, &format!("{name} ({n} items)"), "yellow")
                 }
@@ -3971,13 +3965,13 @@ fn shop_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
                         "white",
                     )
                 }
-                C::Back => g.button("minecraft:arrow", "Back", "white"),
-                C::Prev => g.button("minecraft:arrow", "Previous page", "white"),
-                C::Next => g.button("minecraft:arrow", "Next page", "white"),
+                C::Back => g.button(smp_style::icons::NAV, "Back", "white"),
+                C::Prev => g.button(smp_style::icons::NAV, "Previous page", "white"),
+                C::Next => g.button(smp_style::icons::NAV, "Next page", "white"),
                 C::Balance => {
                     let b = economy.map_or(0, |e| e.balance(uuid));
                     g.button(
-                        "minecraft:gold_ingot",
+                        smp_style::icons::MONEY,
                         &format!("Balance: {}", money(b)),
                         "gold",
                     )
@@ -3987,8 +3981,8 @@ fn shop_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
                     "Sell everything the market buys",
                     "green",
                 ),
-                C::Help => g.button("minecraft:book", smp_shop::HELP_TEXT, "white"),
-                C::Close => g.button("minecraft:barrier", "Close", "red"),
+                C::Help => g.button(smp_style::icons::HELP, smp_shop::HELP_TEXT, "white"),
+                C::Close => g.button(smp_style::icons::CLOSE, "Close", "red"),
             })
         })
         .collect()
@@ -4213,17 +4207,13 @@ fn market_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, now: i64) -> Vec<Option
                         Some((_, smp_market_menu::Page::Item(..)))
                     );
                     g.button(
-                        "minecraft:chest",
-                        if detail {
-                            "View Orders"
-                        } else {
-                            "Orders / Mail"
-                        },
+                        smp_style::icons::PORTAL,
+                        if detail { "View Orders" } else { "Orders" },
                         "aqua",
                     )
                 }
                 C::Empty => return None,
-                C::Filler => g.button("minecraft:gray_stained_glass_pane", " ", "gray"),
+                C::Filler => g.button(smp_style::icons::FILLER, " ", "gray"),
                 C::Category(icon, title, n) => g.with_lore(
                     g.button(&icon, &title, "yellow"),
                     &[(format!("{n} items"), "gray")],
@@ -4300,18 +4290,18 @@ fn market_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, now: i64) -> Vec<Option
                         &lines,
                     )
                 }
-                C::Back => g.button("minecraft:arrow", "Back", "white"),
-                C::Prev => g.button("minecraft:arrow", "Previous page", "white"),
-                C::Next => g.button("minecraft:arrow", "Next page", "white"),
+                C::Back => g.button(smp_style::icons::NAV, "Back", "white"),
+                C::Prev => g.button(smp_style::icons::NAV, "Previous page", "white"),
+                C::Next => g.button(smp_style::icons::NAV, "Next page", "white"),
                 C::Balance => {
                     let b = economy.map_or(0, |e| e.balance(uuid));
                     g.button(
-                        "minecraft:gold_ingot",
+                        smp_style::icons::MONEY,
                         &format!("Balance: {}", money(b)),
                         "gold",
                     )
                 }
-                C::Close => g.button("minecraft:barrier", "Close", "red"),
+                C::Close => g.button(smp_style::icons::CLOSE, "Close", "red"),
             })
         })
         .collect();
@@ -4807,7 +4797,7 @@ fn ah_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, admin: bool) -> Vec<Option<
             use smp_auction::Cell as C;
             Some(match cell {
                 C::Empty => return None,
-                C::Filler => g.button("minecraft:gray_stained_glass_pane", " ", "gray"),
+                C::Filler => g.button(smp_style::icons::FILLER, " ", "gray"),
                 C::CategoryFilter(icon, names, current) => {
                     let lines: Vec<(String, &str)> = names
                         .iter()
@@ -4888,22 +4878,22 @@ fn ah_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, admin: bool) -> Vec<Option<
                 C::Confirm(id) => {
                     let l = a.listing(id)?;
                     g.button(
-                        "minecraft:lime_concrete",
+                        smp_style::icons::CONFIRM,
                         &a.confirm_label(l, &money),
                         "green",
                     )
                 }
-                C::Cancel => g.button("minecraft:red_stained_glass_pane", "Back", "red"),
-                C::Back => g.button("minecraft:arrow", "Back", "white"),
-                C::Prev => g.button("minecraft:arrow", "Previous page", "white"),
-                C::Next => g.button("minecraft:arrow", "Next page", "white"),
+                C::Cancel => g.button(smp_style::icons::REJECT, "Back", "red"),
+                C::Back => g.button(smp_style::icons::NAV, "Back", "white"),
+                C::Prev => g.button(smp_style::icons::NAV, "Previous page", "white"),
+                C::Next => g.button(smp_style::icons::NAV, "Next page", "white"),
                 C::Mine(n) => g.button(
-                    "minecraft:chest",
+                    smp_style::icons::MINE,
                     &format!("Your listings ({n}): click one to take it back"),
                     "aqua",
                 ),
                 C::Mail(n) => g.button(
-                    "minecraft:barrel",
+                    smp_style::icons::CLAIM,
                     &format!("Your mail ({n} parcels)"),
                     "aqua",
                 ),
@@ -4911,7 +4901,7 @@ fn ah_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, admin: bool) -> Vec<Option<
                 C::Balance => {
                     let b = economy.map_or(0, |e| e.balance(uuid));
                     g.button(
-                        "minecraft:gold_ingot",
+                        smp_style::icons::MONEY,
                         &format!("Balance: {}", money(b)),
                         "gold",
                     )
@@ -4919,9 +4909,12 @@ fn ah_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, admin: bool) -> Vec<Option<
                 C::Help => {
                     let lines: Vec<(String, &str)> =
                         a.help_lines().into_iter().map(|l| (l, "gray")).collect();
-                    g.with_lore(g.button("minecraft:book", "Auction house", "white"), &lines)
+                    g.with_lore(
+                        g.button(smp_style::icons::HELP, "Auction house", "white"),
+                        &lines,
+                    )
                 }
-                C::Close => g.button("minecraft:barrier", "Close", "red"),
+                C::Close => g.button(smp_style::icons::CLOSE, "Close", "red"),
             })
         })
         .collect()

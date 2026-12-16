@@ -237,7 +237,7 @@ fn render(
         .collect();
     view.resize(SIZE, None);
     for cell in &mut view[ITEM_SLOTS..SIZE] {
-        *cell = Some(game.button("minecraft:gray_stained_glass_pane", " ", "gray"));
+        *cell = Some(game.button(crate::smp_style::icons::FILLER, " ", "gray"));
     }
     let (counts, has_items) = box_counts(game, slots);
     let quote = if smp.market.config.orders.enabled {
@@ -319,11 +319,18 @@ fn render(
         game.with_lore(preview, &lore)
     });
     if delivery.is_some() {
-        view[ITEM_SLOTS] =
-            Some(game.button("minecraft:arrow", "Back to orders (return items)", "white"));
+        view[ITEM_SLOTS] = Some(game.button(
+            crate::smp_style::icons::NAV,
+            "Back to orders (return items)",
+            "white",
+        ));
     }
     view[CANCEL] = Some(game.with_lore(
-        game.button("minecraft:barrier", "Cancel (return all items)", "red"),
+        game.button(
+            crate::smp_style::icons::CLOSE,
+            "Cancel (return all items)",
+            "red",
+        ),
         &[("Closes the menu without selling".into(), "gray")],
     ));
     (view, quote)

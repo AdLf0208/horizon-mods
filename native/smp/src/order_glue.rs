@@ -289,7 +289,7 @@ pub(super) fn open(
                 actions.insert(slot, Action::Buy(o.id, button));
             }
         }
-        slots[45] = Some(g.button("minecraft:arrow", "Back", "white"));
+        slots[45] = Some(g.button(smp_style::icons::NAV, "Back", "white"));
         actions.insert(
             45,
             Action::Show(Page {
@@ -340,7 +340,7 @@ pub(super) fn open(
             );
         }
         if page.index > 0 {
-            slots[45] = Some(g.button("minecraft:arrow", "Previous", "white"));
+            slots[45] = Some(g.button(smp_style::icons::NAV, "Previous", "white"));
             actions.insert(
                 45,
                 Action::Show(Page {
@@ -350,7 +350,7 @@ pub(super) fn open(
             );
         }
         if page.index + 1 < pages {
-            slots[53] = Some(g.button("minecraft:arrow", "Next", "white"));
+            slots[53] = Some(g.button(smp_style::icons::NAV, "Next", "white"));
             actions.insert(
                 53,
                 Action::Show(Page {
@@ -370,7 +370,7 @@ pub(super) fn open(
     };
     for cell in slots.iter_mut().skip(45).take(9) {
         if cell.is_none() {
-            *cell = Some(g.button("minecraft:gray_stained_glass_pane", " ", "gray"));
+            *cell = Some(g.button(smp_style::icons::FILLER, " ", "gray"));
         }
     }
     for (slot, icon, label, tab) in [
@@ -412,7 +412,7 @@ pub(super) fn open(
         );
     }
     let (slot, label, action) = market_switch(&market);
-    slots[slot] = Some(g.button("minecraft:compass", &label, "aqua"));
+    slots[slot] = Some(g.button(smp_style::icons::PORTAL, &label, "aqua"));
     actions.insert(slot, action);
     let waiting = e.orders.waiting(who);
     let mail_label = if waiting > 0 {
@@ -437,13 +437,13 @@ pub(super) fn open(
         mail_lore.push(("Click to claim into your inventory".into(), "green"));
     }
     let mail_btn = g.button(
-        "minecraft:chest",
+        smp_style::icons::CLAIM,
         &mail_label,
         if waiting > 0 { "green" } else { "gray" },
     );
     slots[51] = Some(g.with_lore(mail_btn, &mail_lore));
     actions.insert(51, Action::Claim);
-    slots[52] = Some(g.button("minecraft:barrier", "Close", "red"));
+    slots[52] = Some(g.button(smp_style::icons::CLOSE, "Close", "red"));
     actions.insert(52, Action::Close);
     // Reuse a window only when every click still refers to the same order
     // and quote. A queued click cannot accept a price or quantity change.

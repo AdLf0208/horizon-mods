@@ -19,6 +19,21 @@ pub const GRAY: &str = "gray";
 pub const DARK_GRAY: &str = "dark_gray";
 pub const RED: &str = "red";
 
+/// Unified UI icon dictionary shared across all SMP menus so paired/linked
+/// buttons and shared concepts always use the exact same item icon.
+pub mod icons {
+    pub const PORTAL: &str = "minecraft:compass";
+    pub const CLAIM: &str = "minecraft:chest";
+    pub const MINE: &str = "minecraft:player_head";
+    pub const NAV: &str = "minecraft:arrow";
+    pub const CLOSE: &str = "minecraft:barrier";
+    pub const FILLER: &str = "minecraft:gray_stained_glass_pane";
+    pub const HELP: &str = "minecraft:book";
+    pub const MONEY: &str = "minecraft:gold_ingot";
+    pub const CONFIRM: &str = "minecraft:lime_concrete";
+    pub const REJECT: &str = "minecraft:red_concrete";
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum SpanClick {
     Run(String),
