@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "285631cda6a877593f42a93beb442b438fd80eeabb836cf9153ab977bc7ff349"
+changelog = """PneumaticCraft 0.2.5 safety-valve tube module @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.3 (0.2.4 on open PR #2613): safety-valve tube module. TDD red Circle 0945621a 50 passed 4 failed four new safety_valve tests not yet implemented EXIT:101 -> green GH run 49861949534 SUCCESS 54/54 unit clippy clean e2e PASS EXIT:0 inverted SELFTEST FAIL selftest safety-valve tube did not explode as expected EXIT:1 at L1 new assertion; in game 9 bar module tube survived at 4,698 mL while same fill without module exploded, advanced tube settled 19.541 bar (19.9 threshold), sneak wrench detached module drop 1->2 keeping tube. Package 249,039 B sha 285631cd x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e8/8 strict skills PASS vision PASS. Visual: headless no frames no visual claim. Next pressure-gauge tube module."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"
