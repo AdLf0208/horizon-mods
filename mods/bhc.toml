@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "93d1d46cc88e314f44f2330ec1ecc56bc51054d80f4daf3c5366e49d9b37448b"
+changelog = """BHC 0.2.10 relic food nutrition (weapons blocked on amulet) @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49733023492 SUCCESS route github/full (RED49730699030 drained food14 sat0.0 after eating still14/0.0 expected20 EXIT1 unit101) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.9 4cf680f2 73091B PR #2508 OPEN main0.2.8 0.2.10 unused decision(b) jar blade/bow held-container weapons recipes spend bhc:soul_heart_amulet blocked amulet item parity forbids carrying blocked(bhc:soul_heart_amulet recipe ingredient — amulet blocked(no Registrar slot declaration at 7ec3f5b)) fallback PlayerRef::feed host/players1442 present. Landed relic-apple food nutrition wiring (feed full) TDD red unit101 -> green65 (64+1). Evidence PASS after eating food20 saturation20.0 patch/crystal/drops/starting-health green EXIT0 SELFTEST EXIT1 no shots headless. Package73549B 93d1d46c x2 identical deployed root 0.2.10 check/fits0 gates slice0 e2e25strict0 verify1of1 skills PASS cleanup target1.9G lock compare jar scratch deleted report var/migration/slice-bhc-vitality.md publishable yes appended retained #2508 state checked manual gh."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-16"
 game = "26.3"
