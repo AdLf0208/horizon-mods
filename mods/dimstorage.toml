@@ -41,6 +41,22 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "b88ff981945b87cef5fface8aab1f212a95650c12907dff41574171bdf2175bf"
+changelog = """DimStorage 0.2.8 item frequency component @7ec3f5b AGPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49714123601 SUCCESS route github/full (red49710940688 51p/1f todo stub baseline intact; one dispatch died secondary rate limit push-run awaited both kept) released0.2.110: gate Next-slice+Gaps5 verbatim licence0 dispatch0 manifest0.2.7 22398216 92680B PR #2483 OPEN main0.2.6 0.2.8 unused upstream fresh clone read/deleted FREQUENCY persistent codec BE collects break/applies placement loot copy_components pin component_types + Component get/set + block_drops/block_entity_data + on_block_placed_by pending queue all present. Landed dimstorage:frequency registered value=canonical text public,2 deviation upstream record codec break stamps drops (explosions plain no held BE same upstream limit) placement queues stack frequency tick-applied pending. TDD red todo -> green52. Evidence PASS dropped chest frequency inventory0 ground1 hotbar slot8 carries placed-back info public/2 1/54 3items emerald hasx3 plain differential public/1 x0 comparator/xdim/caps green EXIT0 SELFTEST=freqcomp FAIL expected public/1 got public/2 EXIT1 no shots text only. Package95060B b88ff981 x2 cmp identical deployed root 0.2.8 check/fits0 gates slice0 e2e18strict0 verify1of1 skills PASS cleanup target96K clone tmp deleted report var/migration/slice-dimstorage-freqcomp.md publishable yes appended retained #2483 state checked manual gh."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "223982162ec5488688cbfd27a1883de31fb3ea28c88fd56189a31783e105d6ff"
+changelog = """DimStorage 0.2.7 tank comparator output @7ec3f5b AGPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49705643234 SUCCESS route github/full override (route said circle, Circle dispatch HTTP401 recorded; reds49692659557 fmt +49696891505 E0015 const HashMap->LazyLock honest; true red49697748245 50p/1f not-yet-implemented EXIT101) released0.2.110: gate Next-slice+gap verbatim licence0 dispatch0 manifest0.2.6 8ca3c7ce=main head reachability re-gated pin has/analog_output keyed state AA tick-mirror+OutputSignal wake proven botanypots blocked harness-specific verdict expressible-pending-probe composter echo-control in-leg. Landed runtime tank_analog_output=clamp(amount/1000,0,15) tank tick publishes (dimension,pos) mirror neighbour wake TankBlock has_analog_output/analog_output part. Evidence unit51 fmt/clippy/native0 PASS comparator wires public/1 power3 public/2 power0 composter control power8 all prior incl xdim green EXIT0 SELFTEST=cmp FAIL reads power3 flipped-0 fails EXIT1 3 failed attempts kept stray bucket flooded wire cell fixed channel1 z=8 sibling fill no shots text only. Package92680B 22398216 x2 cmp identical deployed root 0.2.7 check/fits0 gates slice0 e2e16strict0 (dimstorage-e2e) verify1of1 skills PASS cleanup target92K clone tmp deleted report var/migration/slice-dimstorage-next.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-15"
 game = "26.3"
