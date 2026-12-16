@@ -94,6 +94,18 @@ impl Hooks for Mod {
             .retain(|c| !command_line::is_one_of(&c.command.usage, &off));
     }
 
+    /// `/team` is the SMP's, in place of vanilla's scoreboard teams (a server rejects a mod usage whose root
+    /// is a vanilla command nobody claimed). Left to vanilla while `/smp off teams` is on.
+    fn replace_vanilla_commands(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::ReplaceVanillaCommandsEvent<'_>,
+    ) {
+        if !glue::disabled_words(host).contains(&"team") {
+            event.roots.push("team".to_owned());
+        }
+    }
+
     /// A command a player typed, the SMP's own when it is one.
     fn registered_player_command(
         &self,

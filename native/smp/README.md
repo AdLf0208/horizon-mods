@@ -514,9 +514,10 @@ server is the owners' decision.
 - `/vanish`, `/invsee`, `/endersee`, `/report`, `/reports` and `/smpadmin lastpos` moved to staff-tools; staff checks
   are `smp.*` permission nodes (see Permissions); nickname messages name the node they need.
 
-### 0.39.0
+### 0.38.20
 
 - Teams: `/team` (create, rename, invite, accept, deny, leave, kick, transfer, disband, info, list, pvp, chat, home,
   homes, sethome, delhome), `/tc`, `/teamspy`, `/smpadmin team`, and `/claim trust-team true|false` (see Teams above).
   New permission nodes `smp.teams.spy` and `smp.admin.teams`, new switch part `teams`, new file `teams.json`, new
-  `config.json` section `teams`. No mod API change.
+  `config.json` section `teams`. `/team` replaces vanilla's scoreboard `/team` on the server (the SMP claims the
+  command root) while teams are on. No mod API change.

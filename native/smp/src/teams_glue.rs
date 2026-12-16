@@ -84,6 +84,10 @@ pub(super) fn command(
     };
     let words: Vec<&str> = line.split_whitespace().collect();
     let claim = words.first() == Some(&"claim");
+    // `/claim` is the claims' command word, so `/claim trust-team` reaches here with teams off.
+    if claim && !smp.switches.on(Part::Teams) {
+        return vec![smp_switch::refusal(Part::Teams)];
+    }
     if claim && !smp.claims.as_ref().is_ok_and(|c| c.config.enabled) {
         return vec![Out::Error("Claims are off on this server.".into())];
     }
