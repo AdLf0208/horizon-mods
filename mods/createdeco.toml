@@ -2,6 +2,15 @@ id = "createdeco"
 kind = "native-mod"
 name = "Create Deco"
 summary = "Iron/copper supports for Horizon, wired to create_reborn."
+description = """
+Create Deco for Horizon — a clean-room rewrite of the decorative-block
+mechanics. First slice: the vanilla-material support family (iron_support and
+copper_support, each crafted from four vanilla ingots in the jar's plus
+pattern). Create-parent recipes (zinc/brass/andesite supports, sheet metals,
+lamps on cores) are blocked on the create_reborn surface they bind to. All
+textures, models and lang are regenerated procedurally by tools/gen_assets.py;
+zero bytes come from the upstream jar.
+"""
 authors = ["talrey", "AdLf0208"]
 owners = ["AdLf0208"]
 owner_ids = [107615167]
