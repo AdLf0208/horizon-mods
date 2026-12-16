@@ -21,6 +21,54 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "06c8f4f6dd67b82d341d87234a56ea8ec47fa8785be565c610b817540f976ceb"
+changelog = """MysticalAgriculture 0.2.7 tier-1 dirt crop @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49804852148 SUCCESS route github (Circle suspended GH core94; first attempt49802746841 failed only harness control old stone control used dirt now real ingredient fixed harness bytes unaffected): gate Next-slice dirt crop verbatim licence0 dispatch0 manifest at pin no recut PR #2407 0.2.6 merged main0.2.6 different bytes 0.2.7 verified unused repo exists no in-flight. Subset jar re-derived dirt tier ONE RESOURCE default MysticalCropBlock material minecraft:dirt seed recipe MEM/ESE/MEM E inferium essence S prosperity seed base essence conversion 8 dirt essence -> 24 dirt carried dirt crop block/assets items seed recipe conversion loot fallback carry red16 pending exit1 -> green128 files 0 pending data shape22/22 Rust glue dirt_crop shared harvest_resource branch no new runtime rule 14 tests. Evidence dirt planted grow0->7 ripe drops1 dirt_essence +1 dirt_seeds 0 minecraft:dirt young seeds only seed recipe + 8->24 conversion crafted consumption SELFTEST EXIT1 FAIL naming observed drops no screenshots no visual claim. Package60666B 06c8f4f6 x2 byte-identical check/fits0 verify1of1. Gates slice strict0 e2e8/8 strict0 skills strict0. Cleanup target60K temp build Cargo.lock removed. Next tier-1 wood crop material tag #minecraft:logs. Report var/migration/slice-mysticalagriculture-topup.md."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "d983df720c11f5a2bdb5cf406b2a74a3d1017fd2ee261a3c297eca97eb78173b"
+changelog = """MysticalAgriculture 0.2.6 tier-5 supremium @7ec3f5b MIT rank0 hosted run49654687951 SUCCESS route github/full GHcore84 released0.2.110 (49647088544 ladder9 transient ctl break plain imperium; 49648957213 tier5 proven failed only new craft control imperium legitimately uncrafts tertium control corrected): gate Gaps remainder quoted licence/dispatch0 PR#2392 OPEN-at-gate merged by publish main0.2.5 0.2.6 unused jar tier5 present blockstate37d56d36 item models72932d3d/b4add3af essence texa7884335 farmland recipe shapeless essence+farmland uncraft1->4imperium ModBlocks75 SUPREMIUM_FARMLAND CropTier.FIVE ModItems66 supremium crop/seeds ABSENT 0jar no lang blocked(supremium_crop) blocked(supremium_seeds) do-not-invent formula InferiumCrop crop=(int)(0.5t+0.5) even extra tier>1&&%2==0 tier5 base3 odd deterministic exactly3 proven gate tiers1-4 patterns Ground tier5 runtime42 table5->3 no Rust farmland_till/watering_can short stands infusion_crystal forward blocked cruxes short Crop511 setCruxBlock no base caller inferium crux null no essence-crux jar not carried next-row. Landed supremium_essence+farmland tags/recipes incl uncraft carry red --check1 15pending -> green95files data_shape17/17 bump0.2.6. Evidence ladder0x 9tests supremium_farmland[moisture=7] inferium crop age7 drops inferium_essence3+seeds1 tier5-ground PASS>=3 plain dirt20 supremium_essence4in20 recipes essence+farmland->farmland uncraft1->4imperium consumption asserted tiers1-4 green SELFTEST FAIL age7 dropped1 expects0 EXIT1 no e2e-shots text only. Package48199B d983df72 x2 identical deployed check/fits0 gates slice0 e2e6strict0 verify1of1 skills PASS cleanup target48K tmp48K pycache deleted report var/migration/slice-mysticalagriculture-next10.md publishable yes Update fresh manual gh (#2392 merged checked; main head0.2.5)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "6b2dfb1046094deeaa1f0cdf84662474344247fc0dc6e1a92a95985f3740645d"
+changelog = """MysticalAgriculture 0.2.5 tier-4 imperium @7ec3f5b MIT rank0 hosted run49642522693 SUCCESS route github/full GHcore95 Circle29631/30000 (resume: prior gate+carry-red+content+bump+local build done, run49624821863 craft_check menu-state fail after imperium phase harness fixed, run49630051047 success never mirrored at death — resume mirrored it, fixed label tier3->tier4, re-dispatched final bytes @e7a91fb proof matches tree): gate Gaps tiers quoted licence/dispatch0 PR#2366 MERGED main0.2.4 757924c0 0.2.5 unused jar per-file gate-tier4.log imperium_farmland37d56d36 farmland/essence models72932d3d/6af03f6a essence tex9c0de2ec farmland recipe1805dd09 uncraft15dd510a ModBlocks74 ModItems65 imperium_crop/seeds zero jar no lang blocked(imperium_crop) blocked(imperium_seeds) do-not-invent tier-base re-derived InferiumCrop39 (int)(0.5*tier+0.5) 41 even extra tier4 base2 no Rust. Landed imperium_essence+farmland tags/recipes incl uncraft carry red --check1 15pending -> green84files0pending data_shape14/14 bump0.2.5. Evidence ladder0x5 9tests imperium_farmland[moisture=7] bound crop-break inferium_essence:2 tier4-ground PASS>=2 plain dirt20 imperium_essence3in20 tiers1-3 green SELFTEST FAIL age7 dropped1 expects0 EXIT1 no e2e-shots text only. Package44669B 6b2dfb10 x2 identical deployed check/fits0 gates slice0 e2e strict0 verify1of1 skills PASS cleanup target44K tmp deleted report var/migration/slice-mysticalagriculture-tier4.md publishable yes Update fresh manual gh (#2366 merged checked; main head0.2.4)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "757924c01be71304e206ed7ac808fe937c2e6583fb10ee860943bbba7aa27451"
+changelog = """MysticalAgriculture 0.2.4 tier-3 tertium @7ec3f5b MIT rank0 hosted run49621403803 SUCCESS route github/full GHcore96 released0.2.110: gate Gaps tiers quoted licence/dispatch0 PR#2366 OPEN retitled0.2.3 not duplicated 0.2.4 unused jar per-file hashes gate-tier3.log tertium essence/farmland PRESENT tertium_crop/seeds re-checked ABSENT upstream blocked(tertium_crop) blocked(tertium_seeds) do-not-invent stands farmland_till/watering_can stand greps unchanged pin tier1/2 patterns Ground tier3 unit no Rust. Landed tertium_essence+tertium_farmland tags recipes incl uncraft loot carry red exit1 15pending -> green73files data_shape11/11 bump0.2.4. Evidence ladder0x 9tests tertium farmland PASS moisture7 bound crop planted+dropped>=2 silk->1farmland plain->dirt+3tertium_essence20 inferium crop tertium ground inferium_essence:2 tier1/2 green SELFTEST FAIL age7 crop dropped1 expects0 EXIT1 no e2e-shots text only. Package41180B 757924c0 x2 identical deployed check/fits0 gates slice0 e2e strict0 verify1of1 skills PASS cleanup target44K tmp41180 deleted report var/migration/slice-mysticalagriculture-next9.md publishable yes Update appended retained #2366 state checked OPEN title0.2.3 manual gh."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "38447fdda0c78da50d41bc68b2538f9b9b459a1f6a15c89f916cbabebf9abf38"
+changelog = """MysticalAgriculture 0.2.3 tier-2 prudentium @7ec3f5b MIT rank0 hosted run49608264922 SUCCESS route github/full GHcore97 Circle29631/30000 (sparse-check403 backed off via await not failure): gate Gaps tier2-5 quoted licence/dispatch0 Update PR#2366 OPEN0.2.2 not duplicated 0.2.3 unused main CRITICAL jar prudentium_crop/prudentium_seeds do NOT exist zero jar files no lang ModBlocks120 only INFERIUM_CROP blocked(prudentium_crop) blocked(prudentium_seeds) literal brief assertion not inventable expressible subset carried farmland_till/watering_can blocked re-quoted greps unchanged pin. Landed prudentium_essence + prudentium_farmland tags recipes incl essence uncraft silk/dirt+25% loot carry generator red --check exit1 15pending -> green62files0pending data_shape8/8 no Rust bump0.2.3. Evidence ladder0x 9tests prudentium farmland PASS moisture7 bound crop planted+dropped silk->1farmland plain->dirt+9prudentium_essence20 inferium crop tier2 ground dropped2 inferium both new recipes crafted consumed tier1 green SELFTEST FAIL age7 crop dropped1 expects0 EXIT1 no e2e-shots text only. Package37680B 38447fdd x2 identical deployed check/fits0 gates slice0 e2e strict0 verify1of1 skills PASS cleanup target40K tmp37680 deleted report var/migration/slice-mysticalagriculture-tier2.md publishable yes Update appended retained #2366 state checked OPEN title0.2.2 manual gh."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "65651a995e9ff33cefb2e05fd68353f57ac30ee973f0da9311731efe9e57e5bd"
+changelog = """MysticalAgriculture 0.2.2 recut + tier-1 inferium farmland @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49600370811 SUCCESS route github/full GHcore91 Circle29631/30000 (first49598346115 new silk break crop above farmland harness cell cleared product unchanged): gate no Next-slice heading notes scoped Gaps bullet2 quoted inferium+essence farmland tiers crafting/moisture/watering-can refill drop formula accepts runtime::Ground only pure tests tiers today licence0 dispatch0 manifest retired0a875da v0.2.1 30400B bdb1fb31 recut required registry main head0.2.1 no open submit PR (#1809 MERGED) repo AdLf0208/mystical_agriculture exists. Landed repin-port.sh --bump patch --apply 0.2.1->0.2.2 unused main + tier-1 inferium_farmland farmland template jar blockstate/models verbatim tags shapeless silk/dirt+25%essence loot no Rust change carry TDD red --check exit1 12pending -> green51files0pending data_shape5/5 blocked(custom recipe type mysticalagriculture:farmland_till) pin NotMatchable notes2221 blocked(watering_can) tiers2-5 not ported. Evidence ladder0x 9tests farmland PASS moisture7 bound crop planted silk->1 farmland plain->dirt+5essence20 headline green SELFTEST FAIL age-7 crop dropped1 selftest expects0 EXIT1 no e2e-shots text only. Package34016B 65651a99 x2 identical deployed root check/fits0 gates slice0 e2e strict0 verify1of1 skills PASS cleanup target36K tmp deleted report var/migration/slice-mysticalagriculture-repop.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"

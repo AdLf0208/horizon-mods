@@ -526,6 +526,37 @@ impl Economy {
         Ok(())
     }
 
+    /// Money destroyed from a pool (such as auction sale tax), logged as
+    /// `kind` and counted as burned: never more than the pool holds.
+    pub fn burn_pool(
+        &mut self,
+        kind: &str,
+        pool: &str,
+        amount: i64,
+        reason: &str,
+    ) -> Result<(), String> {
+        if amount <= 0 || amount > MAX_AMOUNT {
+            return Err("The amount must be a positive whole number.".into());
+        }
+        let held = self.pool(pool);
+        if held < amount {
+            return Err(format!("The {pool} only holds {}.", self.money(held)));
+        }
+        let mut entry = serde_json::json!({
+            "time": self.now, "kind": kind, "amount": amount,
+            "from_pool": pool, "pool_before": held,
+            "flow": "burned",
+        });
+        if !reason.is_empty() {
+            entry["reason"] = reason.into();
+        }
+        self.audit.append(&entry)?;
+        self.pool_add(pool, -amount);
+        self.count_flow(kind, -amount);
+        self.touch();
+        Ok(())
+    }
+
     /// A bet against a pool decided: `uuid`'s held `stake` goes into
     /// `pool`, then `payout` (at most what the pool then holds) comes out
     /// to them; one log line. What was paid. Never makes money.
@@ -929,7 +960,11 @@ impl Economy {
             return vec![Out::Error(format!("No player named {who} has an account."))];
         };
         let name = account.name.clone();
-        let by = uuid_string(me.uuid);
+        let by = if me.uuid == 0 {
+            me.name.clone()
+        } else {
+            uuid_string(me.uuid)
+        };
         let (kind, delta) = if give {
             ("eco_give", amount)
         } else {
@@ -1219,14 +1254,20 @@ mod tests {
         e.pool_move("test", "ah", "casino", 5, "").unwrap();
         e.mint_pool("casino_float", "casino", 100, "the casino's float")
             .unwrap();
-        assert_eq!((e.pool("ah"), e.pool("casino")), (15, 105));
+        assert!(
+            e.burn_pool("auction_tax", "ah", 16, "too much").is_err(),
+            "more than the pool holds"
+        );
+        e.burn_pool("auction_tax", "ah", 5, "listing #1").unwrap();
+        assert_eq!((e.pool("ah"), e.pool("casino")), (10, 105));
         assert_eq!((e.balance(ALEX), e.balance(STEVE)), (70, 110));
         assert_eq!(e.flows().minted["casino_float"], 100);
+        assert_eq!(e.flows().burned["auction_tax"], 5);
         // Pools are nobody's: not in the ranking.
         assert_eq!(e.accounts().len(), 2);
         e.save().unwrap();
         let again = Economy::open(&dir, Config::default()).unwrap();
-        assert_eq!((again.pool("ah"), again.pool("casino")), (15, 105));
+        assert_eq!((again.pool("ah"), again.pool("casino")), (10, 105));
         fs::remove_dir_all(dir).unwrap();
     }
 

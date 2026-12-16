@@ -102,8 +102,7 @@ impl Grants {
         self.0 & (1 << may as u16) != 0
     }
 
-    /// What an operator of `level` holds without a permission handler.
-    #[cfg(test)]
+    /// What an operator or non-player source of `level` holds without a permission handler.
     pub fn at_level(level: u8) -> Self {
         Self::of(|_| level >= LEVEL)
     }

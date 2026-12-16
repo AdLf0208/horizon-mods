@@ -20,6 +20,7 @@ mod ping_glue;
 mod recipes_glue;
 mod smp_chat;
 pub mod text;
+mod trade_escrow;
 
 use host::Game;
 use mod_api::{
@@ -118,6 +119,22 @@ impl Hooks for Mod {
         cancel(ran)
     }
 
+    /// Console, RCON, command block and function invocations of SMP commands.
+    /// Players run through `registered_player_command`, so `CommandSource::Player` is left alone.
+    fn run_mod_command(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::RunModCommandEvent<'_>,
+    ) -> Flow {
+        if matches!(event.source, mod_api::CommandSource::Player { .. }) {
+            return Flow::Continue;
+        }
+        let mut game = Game::new(host);
+        let mut ran = false;
+        glue::perform_console(&mut game, event.source, event.command, &mut ran);
+        cancel(ran)
+    }
+
     /// A command a player typed: a /msg pings its recipient.
     fn player_command(
         &self,
@@ -128,14 +145,16 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    /// A player's chat line: queued for the SMP's pings, read at the tick's end.
+    /// A player's chat line: queued for the SMP's pings, read at the tick's end. After the punishments mod and
+    /// chat-guard, so a muted player's line or a refused one never reaches their team or pings anyone.
+    #[listener(priority = -200)]
     fn server_chat(
         &self,
         _host: &mut dyn ServerHost,
         event: &mut mod_api::ServerChatEvent<'_>,
     ) -> Flow {
         // A player whose chat goes to their team: the line is theirs alone, no ping and no public line.
-        if glue::team_chat_heard(event.player, event.raw_text) {
+        if glue::team_chat_heard(event.player, event.raw_text, event.replies) {
             return Flow::Cancel;
         }
         smp_chat::heard(event.player, event.raw_text);
@@ -158,11 +177,13 @@ impl Hooks for Mod {
         }
     }
 
-    /// After a level's tick: in the Overworld, the `/rtp`s waiting for their land read it.
+    /// After a level's tick: in the Overworld, `/rtp` reads locally-owned chunks; in every
+    /// dimension, queued region-local work (trades, borders, market/casino menus, sell returns)
+    /// runs for players held by this region.
     fn level_tick_post(&self, host: HostSide, event: &mut mod_api::LevelTickPostEvent) {
         let HostSide::Server(host) = host else { return };
         let overworld = host.level(smp_places::OVERWORLD) == Some(event.level);
-        glue::level_ticked(&mut Game::new(host), overworld);
+        glue::level_ticked(&mut Game::new(host), event.level, overworld);
     }
 
     /// The world opened and is ready for ticks: open the SMP eagerly and make
@@ -355,7 +376,13 @@ impl Hooks for Mod {
             return None;
         };
         let mut claimed = false;
-        claims_glue::interact_entity(&mut Game::new(host), event.entity, event.kind, &mut claimed);
+        claims_glue::interact_entity(
+            &mut Game::new(host),
+            event.entity,
+            event.kind,
+            event.stack,
+            &mut claimed,
+        );
         claimed.then_some(InteractionResult::Fail)
     }
 

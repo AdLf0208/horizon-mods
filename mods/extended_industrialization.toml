@@ -17,6 +17,54 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.42"
+published = "2026-12-16"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "4dfa9d0e19d38bf017351a1da82ce0502f2d3e7b91f93d9c723895d4394d7025"
+changelog = """ExtendedIndustrialization 0.1.42 slice 44 toggles: wheel speed toggle via mouse_scrolling Alt+wheel steps main-hand tool saved speed +1/-1 clamped 1..10 with actionbar messages (server speedstep command + pure tool_speed_step rule). Inventory secondary-click toggles audit-closed blocked(no headless inventory-click proof route); headless wheel event blocked(no gameplay-scroll ctl route); 2a product code reverted. Hosted run 49734147168 success (GHSLICE_BACKEND=github after Circle 403; RED 49691758429 E0425 EXIT:101): 256 unit tests, clippy/fmt 0, e2e PASS EXIT:0 speed 5->4->5 and bound 10 refusals, SELFTEST EXIT:1. Package 507,207 B sha 4dfa9d0e x2 byte-identical deployed; check/fits 0, verify-sdk 1/1; gates slice strict 0, e2e 190/190 strict, skills PASS."""
+
+[[versions]]
+version = "0.1.41"
+published = "2026-12-16"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "f2254d9d3b74cdb627ce818567b9d5ac179b0a94f6c7216906fc500758a7da11"
+changelog = """ExtendedIndustrialization 0.1.41 travelling saber sweep entity @7ec3f5b hosted run49685963913 SUCCESS route github/full (one Circle dispatch HTTP403 documented GH override; attempts49661615582 RED + 4 kept) released0.2.110: gate deferred verdict nano10 gate62-67 EXPRESSIBLE deferred first general-entity spawn needs own proof run quote + upstream re-derived EIEntities17-21 MISC1.5x6/16 tracking4 interval10 NanoSweep70 velocityx3 140-148 COLLIDER clip expanded bbox 164 discard200 199-219 nanoSweep source ElectricTool884-894 spawn point power MAX 911-920 8192EU+20tick cooldown EIDamage58-68 landed instant4.5 cone quantum MAX cost81920FE pin surfaces declaration160-172 spawn velocity General tick clip hurt direct/causing discard all present held-exchange/lock/per-face/fake-sword short re-quotes unchanged blocked. Pin gap in game: teleport_to does not place general rows (place_teleport_in_level Target::General empty) engine tick dispatches only -> blocked(EntityRef::teleport_to does not place general rows) travel computed Part state deviation42 row stays spawn until discard. Evidence unit255 (251+4) clippy/fmt0 travelling sweep hit exact10blocks golem100->85 instant4.5 control off-axis stayed100 wall discard fired81920FE target100 wall-removed100->85 quantum one-shot10blocks golem gone 8192EU spent once held163840->81920 second refused PASS EXIT0 inverted SELFTEST EXIT1 no screens headless. Package505562B f2254d9d x2 identical deployed root version0.1.41 check/fits0 gates slice0 e2e187strict0 verify1of1 skills PASS cleanup hosted-only target copy deleted .horizon/sdk retained report var/migration/slice-extended_industrialization-next12.md publishable yes Update fresh manual gh (#2409 MERGED checked main head0.1.40)."""
+
+[[versions]]
+version = "0.1.40"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "7c937121e68e2dae1f66bcbcaeb01e113e7f6620f460c08f5ae9cb588c021ee9"
+changelog = """ExtendedIndustrialization 0.1.40 nano quantum subset @7ec3f5b hosted run49654971884 SUCCESS route github/full released0.2.110 direct no fallback (RED49643357653 unit101 E0425 new pure rules): gate sweep EXPRESSIBLE declare_general_entity+LevelRef::spawn_entity General new vs11cd443 upstream NanoSaberSweepEntity70,164-219 spawn ElectricToolItem876-895 DEFERRED minimal subset first general-entity spawn campaign next slice; inventory-click toggles surface item_stacked_on_other Electric469-481 present blocked(no headless inventory-click proof route); speed toggle artefact Alt+wheel packet not key EIClient78-95 surface mouse_scrolling+payloads blocked(no gameplay-scroll ctl route); creative-flight blocked(no creative-flight attribute in 26.3 registry) attributes.json verified may_fly tick carried; quantum LANDED MI ids refused registrar foreign namespace EI declares extended_industrialization:quantum_armor +1/piece living_incoming_damage rolls pieces/4 count cached tick MIArmorEffects40-58; infinite damage LANDED EI infinite_damage attribute quantum saber only that modifier hit+sweep Integer.MAX_VALUE MI201-206 Electric889-890; held-exchange short blocked(held-stack energy insert does not persist in use_item_on) slice41 drain-yes/charge-no slot Ok1500FE held0 no reprobe; player-lock/per-face/fake-sword short recheck stands. Evidence unit251 (249+2 quantum incl off-state) fmt/clippy0 e2e PASS suitless fall20.0->11.0 full quantum stayed20.0 nano saber golem100->85 quantum saber one-shot hit health_before100 after0 sweep0 transformer legs6400 held/east-only green SELFTEST=1 EXIT1 harness SELFTEST=quantum guards fall-cancel no e2e-shots headless. Package497539B 7c937121 x2 identical deployed root version0.1.40 check/fits0 gates slice0 e2e185strict0 verify1of1 skills PASS cleanup target488K .horizon59M deleted report var/migration/slice-extended_industrialization-next10.md publishable yes Update fresh manual gh (#2381 merged checked; main head0.1.39)."""
+
+[[versions]]
+version = "0.1.39"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "c0a2b21df1422d29e61a27a6551b9a7ffdf718e23a29a9c44c1b2a31306e42d3"
+changelog = """ExtendedIndustrialization 0.1.39 transformer redstone gate @7ec3f5b hosted run49623945182 SUCCESS route github/full every dispatch released0.2.110 in-workflow no override (RED49572714326 fmt, fixes49578332565/49583218500/49589045460, charge probes49592950441/49601972230/49606392004/49610248434 kept): gate casing blocked(no MI tier-casing items registrable own namespace) tier hulls MI items port casings not CableTier; dynamic capacity/face split/FROM admission re-verified blocked static ModEnergyBuffer no admission hook 7ec3f5b; redstone gate LANDED tick-side saved none|low|high vs live neighbor capability-side refusal stays gated static faces; held-item exchange built probed REVERTED drain persists both routes charge neither slot write Ok applied1500FE held reads0 capability insert likewise blocked(held-stack energy insert does not persist in use_item_on) shipping would destroy FE. Evidence ladder249 fmt/clippy0 e2e PASS redstone gate held6400FE west/east0 no signal open6400FE east only readout redstone high chest-lock/enchantmodule/killadvancement/fakeplayer/smalllists/arraybatch/mojangtables/tesla green SELFTEST EXIT1 no screens headless parsed no visual claim. Package493878B c0a2b21d buildx2 identical check/fits/dialect/verify0 gates slice0 e2e182strict0 skills0 cleanup484K build output deleted report var/migration/slice-extended_industrialization-transformer.md publishable yes Update fresh manual gh (main head0.1.38 checked at publish)."""
+
+[[versions]]
+version = "0.1.38"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "4c3fab3446a678251aefccd420a0ac9c217eec1d4f9399fd0182355c1e2f11f2"
+changelog = """ExtendedIndustrialization 0.1.38 chest slot lock slice40 @7ec3f5b TierG hosted primary no slots invoked stubs: gate per-face blocked(no per-face container admission hook) re-verified event{pos,entity,slot,stack} no face upstream none either extract gate blocked(no can-take/extract admission hook) sole can_take BookView field outputs static lock-by-item EXPRESSIBLE incoming id host-free mod_api::__private::item_key_id registry_keys579 overturns slice17 player lock blocked(no verified locked-interaction surface) no menu/use readback. Landed lock-by-item only. Evidence runs49546363505 RED fmt -> 49550976619 fmt -> 49553345103 compile item_id path fixed __private::item_key_id -> 49556692618 mut -> 49562703757 e2e module-fit flake -> 49565993030 SUCCESS ladder248 fmt/clippy0 e2e PASS EXIT0 locks[0=cobblestone] cobble admitted x5 stone refused slot1 locked refusal exact cleared lock admits stone unlocked differential enchantmodule/killadvancement/fakeplayer/smalllists/arraybatch/mojangtables/tesla green SELFTEST inverted EXIT1 released0.2.110 direct no override watch rate-limit sparse ridden manual-prepare fallback gh-slice SSH clone failing head a01fe05 no screenshots headless. Package492769B 4c3fab34 local buildx2 identical after slot removal check/fits/dialect/verify0 gates slice0 e2e172strict0 skills0 cleanup clones6.0M+5.0M target484K deleted report var/migration/slice-extended_industrialization-chestmodes.md publishable yes Update (#2290 merged agent-checked, fresh manual gh branch)."""
+
+[[versions]]
+version = "0.1.37"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "d03eb6d1927dbf3dcd51df6e290070c0a7df78492e76c971f48f2db43112c8f5"
+changelog = """ExtendedIndustrialization 0.1.37 enchantment module slice38 @7ec3f5b: gate upstream pays getEnergyCost(tier)+getAdditionalEuCost(tier) tag only looting_module datamap LV fallback{level1,32EU} package had no item/slot/state grep-verified pin item carry-over EXPRESSIBLE 1-slot BE container EXPRESSIBLE block_container+tower-insert tag admission registry_entry_in_tag EXPRESSIBLE surcharge pure EXPRESSIBLE fake enchanted sword deferred proof scope no blocked landed; two in-game findings fixed tick reads BE-mirrored module string BE out of world during tick + refused criterion pends killcrit_pending bounded100 retries. Exact e2e-0.1.37-default.log PASS EXIT:0 fitted coil fresh module looting_module at360FE hit1 1800->1440=360 spent cow10.0->8.0 placer20.0 kept kill five360 hits fake Tesla credit killcrit mismatch module-less control plain40FEx5 mismatch killadvancement legs cow mismatch wither passed differential none fakeplayer/smalllists/arraybatch/mojangtables/tesla green SELFTEST FAIL fitted module surcharged first hit exactly360FE alive EXIT:1 headless no screenshot parsed readouts. Package491481B d03eb6d1 buildx2 identical check/fits/dialect/verify0 unit247 gates check-slice0 e2e159 strict0 skills PASS report var/migration/slice-extended_industrialization-enchantmodule.md publishable yes Tier L e2e scoped-local compiles forwarded launcher forwarded exit7/missing-ctl logged pinbuilt override set (briefed pre-repin)."""
+
+[[versions]]
 version = "0.1.36"
 published = "2026-12-15"
 game = "26.3"

@@ -29,12 +29,52 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "3d5eb1da659bd0cb82f3618147c39c074069f035545399377d31cbe044c00ac1"
+changelog = """ConstructionStick 0.2.10 #non_placable blacklist tag arm @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49713380522 SUCCESS route github/full (Circle suspended probe; dispatch secondary-limit backoff180s manual gh workflow run fallback; attempt49712300932 scratch dev-mod tag merge failed -> buildinggadgets2 world-data-pack+/reload pattern) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.9@7ec3f5b main0.2.7-at-gate-then-merged PR #2471 carrying0.2.8/0.2.9 0.2.10 unused baseline26 per-part tag expressible TagsHost::block_in_tag stamped ServerHost reachable BE-list blocked(no-has-block-entity-query) no has-BE query surface per-pos wrong shape shipped tag powah optional carried. Landed pure is_non_placable glue filters pool sources block_in_tag per-source skip=upstream snapshot sole blacklisted places/pays nothing TDD red E0425 -> green27 clippy/fmt0. Evidence PASS plane bedrock before0 after0 held64 dirt plane3 same wall offhand EXIT0 SELFTEST EXIT1 no shots text only. Package101206B 3d5eb1da x2 identical deployed root 0.2.10 check/fits0 gates slice0 e2e17strict0 verify1of1 skills PASS cleanup target796M deleted report var/migration/slice-constructionstick-blacklist.md publishable yes Update fresh manual gh (#2471 MERGED checked)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "59b7bd56390c5587f6e38cacc32453cefad329a3946351214dc6d51d69e6c8e6"
+changelog = """ConstructionStick 0.2.9 similar supply+support @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49707641121 SUCCESS route github/full (attempt49706515930 harness count bug ctl blocks grass_block[snowy=false] behaviour correct fixed id|id[ match) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.8@7ec3f5b main0.2.7 merged PR #2471 OPEN-carrying-0.2.8 0.2.9 unused baseline22 jar-vs-brief discrepancy jar won recorded upstream default similar dirt-family only ConstructionConfig22-24 cobblestone~stone no group positive legs grass_block-for-dirt+support matching cobblestone-for-stone dissimilar control tag queries stamped unused upstream similar=config groups not tags default group baked custom config recorded gap. Landed runtime SIMILAR_GROUPS/is_similar/support_matches/pool_order planner accepts similar supports glue ordered source pool target first similars held offhand override exclusive TDD red E0425 -> green26 clippy/fmt0. Evidence PASS placed grass_block plane grass3 dirt0 cell behind grass support dirt cobblestone after64 0 placed EXIT0 SELFTEST EXIT1 no shots text only. Package100479B 59b7bd56 x2 identical deployed root 0.2.9 check/fits0 gates slice0 e2e15strict0 verify1of1 skills PASS cleanup target798M deleted report var/migration/slice-constructionstick-similar.md publishable yes appended retained #2471 state checked manual gh."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "a28585fb383b29875a8f4e7fa0d03d1ace422563c70524d86ff44c09f7968b86"
+changelog = """ConstructionStick 0.2.8 off-hand BlockItem source override @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49701326494 SUCCESS route github/full auto-probe (Circle suspended recorded) released0.2.110: gate Next-slice FINDINGS6 getSupply45-66 licence0 dispatch0 manifest0.2.7@7ec3f5b no recut delivered97275B 01ab73cc main0.2.6-with-0.2.7-PR2465-open-at-gate merged-by-publish 0.2.8 unused surface item_block BlockStatesHost + block_state_id stamped expressible containers stay blocked(no-item-container-surface) deviation override places default state getStateForPlacement blocked. Landed pure source_choice glue offhand slot40 resolves block+state pays offhand stick-in-offhand Other never self-overrides TDD red E0433/E0425 -> green22 (21+1) clippy/fmt0. Evidence PASS phase9 placed dirt@(0,101,1) plane dirt3 stone0 9b main stone64 override beats stocked main 9c no-source0->0 EXIT0 SELFTEST EXIT1 no shots text only. Package98298B a28585fb x2 identical deployed root 0.2.8 check/fits0 gates slice0 e2e13strict0 verify1of1 skills PASS cleanup target798M tmp deleted report var/migration/slice-constructionstick-next.md publishable yes Update fresh manual gh (#2465 MERGED checked)."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "01ab73cccc44f008a5c53493ed92f331a26c739c3056addb422f7f0fea4a9fa1"
+changelog = """ConstructionStick 0.2.7 off-hand loose pool pays last @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49698646318 SUCCESS route github/full override (route circle spend-Circle-first 29562, Circle account SUSPENDED 403 watch timeout3630 recorded not bytes failure; attempt49688978671 harness jq null bug fixed .offhand.count//0) released0.2.110: gate tail row re-gated upstream containers=shulker/bundle inventory items not open chest container-items blocked(no-item-container-surface) item_container_slots/extract+bundle 0 hits surface.json internal trait only open-chest stamped not upstream semantics not landed licence0 dispatch0 manifest already7ec3f5b 0.2.6 no recut delivered96455B a0c8d8bf=main head PR #2416 closed 0.2.7 unused repo AdLf0208/construction_sticks. Landed runtime take_split glue counts/pays off hand slot40 after main inventory e2e phase8 SELFTEST=offhand TDD red E0425 take_split x5 -> green21 (20+1) clippy/fmt0. Evidence ladder21 EXIT0x4 PASS stone main0 offhand3 -> plane stone after3 offhand0 EXIT0 SELFTEST EXIT1 no shots text only. Package97275B 01ab73cc x2 identical deployed root 0.2.7 check/fits0 gates slice0 e2e11strict0 verify1of1 skills PASS cleanup target798M tmp deleted report var/migration/slice-constructionstick-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "constructionstick.hmod"
 sha256 = "c26a23f8d2883533e7e7ad17cf115df05960d484b91a8ee1d209997bd593e175"
 changelog = "First release"
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "a0c8d8bf6abdaad8d3364c7d3ba50f5154afa7944a7eaa2ac2893aa5427142bc"
+changelog = """ConstructionStick 0.2.6 recut + entity obstruction/spawn protection @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49666674136 SUCCESS route github/full GHcore99 Circle29631/30000 released0.2.110 (run1 49665081386 harness string expected-air vs minecraft:air behavior correct cow air/3placed/61stone fixed package bytes unaffected): gate no Next-slice heading notes tail912 scoped coverage row quoted canSurvive/entity obstruction/getStateForPlacement/spawn-protection blocked(gap) 0.2.0 list per-part entity obstruction EXPRESSIBLE LevelRef::entities_in EntityRef::bounding_box/classification/known_uuid EntityTypeKey::id spawn EXPRESSIBLE PlayerRef::may_interact getStateForPlacement blocked(no-placement-state-query) block_transform tool-only canSurvive query blocked(no-can-survive-query) hook:can_survive surface7792 own-blocks only licence0 dispatch0 precheck3 manifest0.2.5@0a875da retired delivered94435B 73c1fd3e=registry main0.2.5 merge only #1994 MERGED no open main owners AdLf0208 head0.2.5 0.2.6 unused repo AdLf0208/construction_sticks exists main-only Tier G resume-check none. Recut repin-port.sh --bump patch --apply 0.2.6@7ec3f5b46c baseline18 intact new pin TDD red E0425 obstructing_entity x4 landed pure runtime::obstructing_entity strict box overlap actor/non-living never + glue LevelWorld::obstructed mob-or-player lively actor excluded UUID wired can_place may_interact!=Some(false) may_write e2e phase7 SELFTEST=obstruct. Evidence unit20 fmt/clippy0 cows before1 cow cell minecraft:air plane stone3 cows1 air kept fill around PASS EXIT0 phases1-6 green SELFTEST FAIL click placed3 expected4 EXIT1 no e2e-shots text only. Package96455B a0c8d8bf x2 identical deployed root version0.2.6 check/fits0 gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target888M tmps deleted report var/migration/slice-constructionstick-topup.md publishable yes Update fresh manual gh (no open PR checked; main head0.2.5)."""
 
 [[versions]]
 version = "0.2.5"

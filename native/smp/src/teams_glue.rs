@@ -19,8 +19,8 @@ use mod_api::text::{TextClick, TextHover};
 use std::collections::HashSet;
 use std::sync::Mutex;
 
-/// Chat lines waiting for the end of the tick: (sender, text).
-static CHAT: Mutex<Vec<(u128, String)>> = Mutex::new(Vec::new());
+/// Chat lines waiting for the end of the tick, each bound to the sender's team when they said it.
+static CHAT: Mutex<Vec<smp_teams::Said>> = Mutex::new(Vec::new());
 /// The most lines kept for one tick.
 const MAX: usize = 64;
 
@@ -139,7 +139,11 @@ pub(super) fn command(
                 team,
                 seconds,
             } => invite(game, to, &from, &team, seconds),
-            Act::Chat(text) => queue(me.uuid, &text),
+            Act::Chat(text) => {
+                if let Some(said) = smp.teams.as_ref().ok().and_then(|t| t.chat(me.uuid, &text)) {
+                    queue(said);
+                }
+            }
         }
     }
     sync_trust(smp);
@@ -193,31 +197,43 @@ pub(super) fn sync_trust(smp: &mut Smp) {
 }
 
 /// A line for the end of the tick.
-fn queue(from: u128, text: &str) {
+fn queue(said: smp_teams::Said) {
     let mut lines = CHAT.lock().unwrap_or_else(|e| e.into_inner());
     if lines.len() < MAX {
-        lines.push((from, text.to_owned()));
+        lines.push(said);
         super::BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
     }
 }
 
 /// A player's chat line (`server_chat`): taken for their team when their chat is switched to it. True when
-/// taken, and the public chat doesn't get it.
-pub(super) fn chat_heard(from: u128, text: &str) -> bool {
-    let taken = super::STATE
-        .lock()
-        .unwrap_or_else(|e| e.into_inner())
-        .as_ref()
-        .is_some_and(|s| {
-            s.switches.on(Part::Teams)
-                && s.teams
-                    .as_ref()
-                    .is_ok_and(|t| t.config.enabled && t.chatting(from))
-        });
-    if taken {
-        queue(from, text);
+/// taken, and the public chat doesn't get it. While Teams is off the line is still taken, never made public, and
+/// the sender's chat goes back to public with a word.
+pub(super) fn chat_heard(from: u128, text: &str, replies: &mut Vec<Text>) -> bool {
+    let mut state = super::STATE.lock().unwrap_or_else(|e| e.into_inner());
+    let Some(s) = state.as_mut() else {
+        return false;
+    };
+    let on = s.switches.on(Part::Teams);
+    let Ok(teams) = &mut s.teams else {
+        return false;
+    };
+    if !teams.chatting(from) {
+        return false;
     }
-    taken
+    if !(on && teams.config.enabled) {
+        teams.stop_chat(from);
+        replies.push(
+            Text::literal(
+                "Teams are off for now: that line wasn't sent, and your chat is public again.",
+            )
+            .with_color(text::RED),
+        );
+        return true;
+    }
+    if let Some(said) = teams.chat(from, text) {
+        queue(said);
+    }
+    true
 }
 
 /// A player's hit on the entity `target` (`attack_entity`): cancelled between teammates while their team's pvp is
@@ -265,20 +281,15 @@ pub(super) fn tick(game: &mut Game<'_>, smp: &mut Smp, second: bool, now: i64) -
     if lines.is_empty() {
         return out;
     }
-    let Ok(teams) = &smp.teams else {
-        return out;
-    };
     let players = game.native_server_players();
     let name_of = |u: u128| players.iter().find(|p| p.uuid == u).map(|p| p.name.clone());
-    for (from, text) in lines {
-        let Some(said) = teams.chat(from, &text) else {
-            continue;
-        };
+    for said in lines {
+        let (from, text) = (said.from, said.text.as_str());
         let Some(name) = name_of(from) else {
             continue;
         };
         // True without a word list; None where the server is out of reach: let it through.
-        if game.h.messages().text_allowed(&text) == Some(false) {
+        if game.h.messages().text_allowed(text) == Some(false) {
             out.push(Out::Tell(
                 from,
                 "The server's word filter held your team message back.".into(),
@@ -286,12 +297,12 @@ pub(super) fn tick(game: &mut Game<'_>, smp: &mut Smp, second: bool, now: i64) -
             continue;
         }
         log::info!("[smp] [team {}] {name}: {text}", said.team);
-        let line = Text::literal(smp_teams::chat_line(&name, &text)).with_color(text::AQUA);
+        let line = Text::literal(smp_teams::chat_line(&name, text)).with_color(text::AQUA);
         for &m in &said.members {
             game.native_tell(m, line.clone());
         }
         let spy =
-            Text::literal(smp_teams::spy_line(&said.team, &name, &text)).with_color(text::GRAY);
+            Text::literal(smp_teams::spy_line(&said.team, &name, text)).with_color(text::GRAY);
         for &s in said.spies.iter().filter(|s| !said.members.contains(s)) {
             if players.iter().any(|p| p.uuid == s) && perm_glue::has(game.h, s, May::TeamSpy) {
                 game.native_tell(s, spy.clone());

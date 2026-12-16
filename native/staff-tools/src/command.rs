@@ -7,13 +7,24 @@ use mod_api::{
 
 use crate::invsee::Kind;
 use crate::state::{self, Actor};
-use crate::{actions, invsee_glue, menu, modes, perm};
+use crate::{actions, invrestore, invsee_glue, lag, menu, modes, perm};
 
 const USAGES: &[(&str, &str)] = &[
     ("vanish", perm::VANISH),
     ("vanish list", perm::VANISH),
     ("invsee <player:player_name>", perm::INVSEE),
     ("endersee <player:player_name>", perm::ENDERSEE),
+    ("invrestore <player:player_name> list", perm::INVRESTORE),
+    ("invrestore <player:player_name>", perm::INVRESTORE),
+    ("invrestore <player:player_name> force", perm::INVRESTORE),
+    (
+        "invrestore <player:player_name> <index:integer>",
+        perm::INVRESTORE,
+    ),
+    (
+        "invrestore <player:player_name> <index:integer> force",
+        perm::INVRESTORE,
+    ),
     ("report <player:player_name> <reason:text>", perm::REPORT),
     ("reports", perm::REPORTS),
     ("reports menu", perm::REPORTS),
@@ -25,11 +36,20 @@ const USAGES: &[(&str, &str)] = &[
     ("sc <message:text>", perm::CHAT),
     ("socialspy", perm::SOCIALSPY),
     ("staffmode", perm::MODE),
+    ("hotchunks", perm::LAG),
+    ("hotchunks <filter:word>", perm::LAG),
     ("staff lastpos <player:player_name>", perm::LASTPOS),
     ("staff log", perm::LOG),
     ("staff log <player:player_name>", perm::LOG),
     ("staff log <player:player_name> <page:integer>", perm::LOG),
     ("staff purge <player:player_name>", perm::PURGE),
+    ("staff lag", perm::LAG),
+    ("staff lag chunks", perm::LAG),
+    ("staff lag chunks <filter:word>", perm::LAG),
+    ("staff lag profile", perm::LAG),
+    ("staff lag profile <seconds:integer>", perm::LAG),
+    ("staff lag report", perm::LAG),
+    ("staff lag stop", perm::LAG),
 ];
 
 pub fn usages(commands: &mut Vec<NodeCommand>) {
@@ -45,10 +65,24 @@ fn word<'a>(invocation: &'a CommandInvocation, name: &str) -> Option<&'a str> {
     }
 }
 
+fn integer(invocation: &CommandInvocation, name: &str) -> Option<i32> {
+    match invocation.argument(name)? {
+        CommandArgumentValue::Integer(n) => Some(*n),
+        _ => None,
+    }
+}
+
 fn page(invocation: &CommandInvocation) -> usize {
     match invocation.argument("page") {
         Some(CommandArgumentValue::Integer(page)) => usize::try_from(*page).unwrap_or(1).max(1),
         _ => 1,
+    }
+}
+
+fn snapshot_index(invocation: &CommandInvocation) -> Option<u64> {
+    match invocation.argument("index") {
+        Some(CommandArgumentValue::Integer(index)) => Some(u64::try_from(*index).unwrap_or(0)),
+        _ => None,
     }
 }
 
@@ -98,6 +132,21 @@ pub fn run(
                 invsee_glue::ask(host, actor, uuid, &name, kind);
             }
         }
+        ["invrestore", "list"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                invrestore::list(host, actor, uuid, &name);
+            }
+        }
+        ["invrestore"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                invrestore::restore(host, actor, uuid, &name, snapshot_index(invocation), false);
+            }
+        }
+        ["invrestore", "force"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                invrestore::restore(host, actor, uuid, &name, snapshot_index(invocation), true);
+            }
+        }
         ["report"] => {
             if let Some((uuid, name)) = target(host, actor, invocation) {
                 let reason = word(invocation, "reason").unwrap_or_default();
@@ -127,7 +176,16 @@ pub fn run(
             }
         }
         ["sc"] => match word(invocation, "message") {
-            Some(text) => actions::staff_chat(host, &actor.name, text),
+            Some(text) => {
+                actions::staff_chat(host, &actor.name, text);
+                if actor.uuid.is_none() && actor.bypass {
+                    actor.answer(
+                        host,
+                        "chat-format",
+                        &[("player", &actor.name), ("message", text)],
+                    );
+                }
+            }
             None => actions::toggle_chat(host, actor),
         },
         ["socialspy"] => actions::toggle_spy(host, actor),
@@ -157,15 +215,65 @@ pub fn run(
                 actions::purge(host, actor, uuid, &name);
             }
         }
+        ["hotchunks"] | ["staff", "lag"] | ["staff", "lag", "chunks"] => {
+            lag::hotchunks(host, source, actor, word(invocation, "filter"));
+        }
+        ["staff", "lag", "profile"] => {
+            lag::profile_start(host, source, actor, integer(invocation, "seconds"));
+        }
+        ["staff", "lag", "report"] => lag::profile_report(host, source, actor),
+        ["staff", "lag", "stop"] => lag::profile_stop(host, source, actor),
         _ => {}
     }
     true
 }
 
-/// Opens the report menus asked for, once the asking command is over.
+/// Opens queued report menus for players local to `(host, level)` once the asking command is over.
+pub fn open_menus_in_level(host: &mut dyn ServerHost, level: mod_api::LevelRef) {
+    let pending = state::with(|s| std::mem::take(&mut s.report_menus_pending)).unwrap_or_default();
+    if pending.is_empty() {
+        return;
+    }
+    let mut ready = Vec::new();
+    let mut keep = Vec::new();
+    for (viewer, page) in pending {
+        if let Some(player) = host.player(viewer)
+            && state::is_local_player(host, player)
+            && player.level(host) == Some(level)
+        {
+            ready.push((viewer, page));
+        } else {
+            keep.push((viewer, page));
+        }
+    }
+    if !keep.is_empty() {
+        state::with(|s| s.report_menus_pending.extend(keep));
+    }
+    for (viewer, page) in ready {
+        menu::open_reports(host, viewer, page);
+    }
+}
+
+/// Drops queued report menus for players who disconnected before their region opened them,
+/// and opens any for viewers local to the global host (single-threaded fallback).
 pub fn open_menus(host: &mut dyn ServerHost) {
     let pending = state::with(|s| std::mem::take(&mut s.report_menus_pending)).unwrap_or_default();
+    if pending.is_empty() {
+        return;
+    }
+    let mut ready = Vec::new();
+    let mut keep = Vec::new();
     for (viewer, page) in pending {
+        match host.player(viewer) {
+            None => {}
+            Some(player) if state::is_local_player(host, player) => ready.push((viewer, page)),
+            Some(_) => keep.push((viewer, page)),
+        }
+    }
+    if !keep.is_empty() {
+        state::with(|s| s.report_menus_pending.extend(keep));
+    }
+    for (viewer, page) in ready {
         menu::open_reports(host, viewer, page);
     }
 }

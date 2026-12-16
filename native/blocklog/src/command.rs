@@ -1,9 +1,11 @@
 //! `/co`: its usages and permission nodes, what each subcommand does, and how lookups are answered.
 
+use std::sync::Mutex;
+
 use mod_api::{
-    Command, CommandArgumentValue, CommandInvocation, CommandSource, ItemStack, MenuReplace,
-    NodeCommand, NodeDefault, PermissionError, PermissionLevel, PermissionNode, PermissionNodes,
-    PermissionValueType, ServerHost, Tag, Text,
+    Command, CommandArgumentValue, CommandInvocation, CommandSource, ItemStack, LevelRef,
+    MenuReplace, NodeCommand, NodeDefault, PermissionError, PermissionLevel, PermissionNode,
+    PermissionNodes, PermissionValueType, ServerHost, Tag, Text,
 };
 
 use crate::format;
@@ -643,8 +645,47 @@ pub fn menu_closed(uuid: u128, window: i32) {
     });
 }
 
+/// `/co menu` pages waiting for the viewer's owning region to tick (`level_tick_post`).
+static PENDING_MENUS: Mutex<Vec<(u128, Page)>> = Mutex::new(Vec::new());
+
+/// Clears queued cross-region menu opens (world closed).
+pub fn reset_menus() {
+    PENDING_MENUS
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .clear();
+}
+
+/// A level's tick ended: opens queued `/co menu` pages for players local to this region.
+pub fn level_ticked(host: &mut dyn ServerHost, level: LevelRef) {
+    let mut ready = Vec::new();
+    {
+        let mut pending = PENDING_MENUS.lock().unwrap_or_else(|e| e.into_inner());
+        let mut keep = Vec::new();
+        for (uuid, page) in pending.drain(..) {
+            if let Some(player) = host.player(uuid)
+                && rollback::is_local_player(&*host, player)
+                && player.level(&*host) == Some(level)
+            {
+                ready.push((uuid, page));
+            } else {
+                keep.push((uuid, page));
+            }
+        }
+        *pending = keep;
+    }
+    for (uuid, page) in ready {
+        open_menu(host, uuid, &page);
+    }
+}
+
 /// The tick's end: answers that came back.
 pub fn deliver(host: &mut dyn ServerHost) {
+    // Drop queued menus for players who disconnected before their region opened them.
+    {
+        let mut pending = PENDING_MENUS.lock().unwrap_or_else(|e| e.into_inner());
+        pending.retain(|(uuid, _)| host.player(*uuid).is_some());
+    }
     let answers =
         glue::with(|s| s.worker().map(|w| w.answers()).unwrap_or_default()).unwrap_or_default();
     for answer in answers {
@@ -653,7 +694,16 @@ pub fn deliver(host: &mut dyn ServerHost) {
                 if let (Shown::Menu, Asker::Player(uuid), Ok(page)) = (shown, to, &result)
                     && !page.rows.is_empty()
                 {
-                    open_menu(host, uuid, page);
+                    if host
+                        .player(uuid)
+                        .is_some_and(|p| rollback::is_local_player(&*host, p))
+                    {
+                        open_menu(host, uuid, page);
+                    } else if host.player(uuid).is_some() {
+                        let mut pending = PENDING_MENUS.lock().unwrap_or_else(|e| e.into_inner());
+                        pending.retain(|(u, _)| *u != uuid);
+                        pending.push((uuid, page.clone()));
+                    }
                     continue;
                 }
                 for line in page_lines(&result, shown) {

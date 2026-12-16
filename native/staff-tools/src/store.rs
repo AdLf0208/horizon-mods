@@ -8,12 +8,34 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Writes `bytes` to `path` so that a crash leaves either the old file or the new one.
 pub fn write_atomic(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    write_atomic_mode(path, bytes, false)
+}
+
+/// Like [`write_atomic`], setting owner-only `0600` permissions on Unix.
+pub fn write_atomic_private(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    write_atomic_mode(path, bytes, true)
+}
+
+fn write_atomic_mode(path: &Path, bytes: &[u8], private: bool) -> io::Result<()> {
     let dir = path.parent().unwrap_or(Path::new("."));
     fs::create_dir_all(dir)?;
     let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("file");
     let temp = dir.join(format!(".{name}.tmp"));
     {
-        let mut file = File::create(&temp)?;
+        let mut opts = OpenOptions::new();
+        opts.write(true).create(true).truncate(true);
+        #[cfg(unix)]
+        if private {
+            use std::os::unix::fs::OpenOptionsExt;
+            opts.mode(0o600);
+        }
+        let mut file = opts.open(&temp)?;
+        #[cfg(unix)]
+        if private {
+            use std::os::unix::fs::PermissionsExt;
+            file.set_permissions(fs::Permissions::from_mode(0o600))?;
+        }
+        let _ = private;
         file.write_all(bytes)?;
         file.sync_all()?;
     }
@@ -42,18 +64,40 @@ pub fn write_json<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), Str
 
 /// Appends one JSON line and flushes it to disk.
 pub fn append_line<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), String> {
+    append_line_mode(path, value, false)
+}
+
+/// Like [`append_line`], creating/enforcing owner-only `0600` permissions on Unix.
+pub fn append_line_private<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), String> {
+    append_line_mode(path, value, true)
+}
+
+fn append_line_mode<T: serde::Serialize>(
+    path: &Path,
+    value: &T,
+    private: bool,
+) -> Result<(), String> {
     let error = |e: io::Error| format!("{}: {e}", path.display());
     let mut line = serde_json::to_vec(value).map_err(|e| e.to_string())?;
     line.push(b'\n');
     if let Some(dir) = path.parent() {
         fs::create_dir_all(dir).map_err(error)?;
     }
-    let mut file = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .read(true)
-        .open(path)
-        .map_err(error)?;
+    let mut opts = OpenOptions::new();
+    opts.create(true).append(true).read(true);
+    #[cfg(unix)]
+    if private {
+        use std::os::unix::fs::OpenOptionsExt;
+        opts.mode(0o600);
+    }
+    let mut file = opts.open(path).map_err(error)?;
+    #[cfg(unix)]
+    if private {
+        use std::os::unix::fs::PermissionsExt;
+        file.set_permissions(fs::Permissions::from_mode(0o600))
+            .map_err(error)?;
+    }
+    let _ = private;
     // A line cut short by a crash is ended first, so it doesn't swallow this one.
     if ends_unterminated(&mut file).map_err(error)? {
         line.insert(0, b'\n');
@@ -139,6 +183,18 @@ pub fn append_capped<T: serde::Serialize>(
     append_line(path, value)
 }
 
+/// Like [`append_capped`], keeping `0600` owner-only permissions on Unix.
+pub fn append_capped_private<T: serde::Serialize>(
+    path: &Path,
+    value: &T,
+    max_bytes: u64,
+) -> Result<(), String> {
+    if fs::metadata(path).is_ok_and(|m| m.len() >= max_bytes) {
+        fs::rename(path, rotated(path)).map_err(|e| format!("{}: {e}", path.display()))?;
+    }
+    append_line_private(path, value)
+}
+
 /// A JSON document that may be damaged. Read as [`read_json`] does, except that a file that
 /// doesn't parse is moved to `<name>.broken` (`.broken.2`... when that exists: a damaged copy
 /// is never overwritten), what `salvage` makes of its text is written in its place, and the
@@ -205,6 +261,22 @@ pub fn purge_lines<T: serde::de::DeserializeOwned>(
     path: &Path,
     drop: impl Fn(&T) -> bool,
 ) -> Result<usize, String> {
+    purge_lines_mode(path, drop, false)
+}
+
+/// Like [`purge_lines`], keeping `0600` owner-only permissions on Unix.
+pub fn purge_lines_private<T: serde::de::DeserializeOwned>(
+    path: &Path,
+    drop: impl Fn(&T) -> bool,
+) -> Result<usize, String> {
+    purge_lines_mode(path, drop, true)
+}
+
+fn purge_lines_mode<T: serde::de::DeserializeOwned>(
+    path: &Path,
+    drop: impl Fn(&T) -> bool,
+    private: bool,
+) -> Result<usize, String> {
     let text = match fs::read_to_string(path) {
         Ok(t) => t,
         Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(0),
@@ -221,7 +293,12 @@ pub fn purge_lines<T: serde::de::DeserializeOwned>(
         }
     }
     if dropped > 0 {
-        write_atomic(path, kept.as_bytes()).map_err(|e| format!("{}: {e}", path.display()))?;
+        let write = if private {
+            write_atomic_private
+        } else {
+            write_atomic
+        };
+        write(path, kept.as_bytes()).map_err(|e| format!("{}: {e}", path.display()))?;
     }
     Ok(dropped)
 }
@@ -273,6 +350,26 @@ pub fn parse_iso_ms(stamp: &str) -> Option<i64> {
 
 /// `2026-11-02 14:05` from ms since the epoch (UTC).
 pub fn utc_minute(ms: i64) -> String {
+    let (y, m, d, rem) = utc_parts(ms);
+    format!(
+        "{y:04}-{m:02}-{d:02} {:02}:{:02}",
+        rem / 3600,
+        rem % 3600 / 60
+    )
+}
+
+/// `2026-11-02T14:05:09Z` from ms since the epoch (UTC).
+pub fn utc_iso(ms: i64) -> String {
+    let (y, m, d, rem) = utc_parts(ms);
+    format!(
+        "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+        rem / 3600,
+        rem % 3600 / 60,
+        rem % 60
+    )
+}
+
+fn utc_parts(ms: i64) -> (i64, i64, i64, i64) {
     let secs = ms.div_euclid(1000);
     let (days, rem) = (secs.div_euclid(86_400), secs.rem_euclid(86_400));
     // Howard Hinnant's civil_from_days.
@@ -285,11 +382,7 @@ pub fn utc_minute(ms: i64) -> String {
     let d = doy - (153 * mp + 2) / 5 + 1;
     let m = if mp < 10 { mp + 3 } else { mp - 9 };
     let y = yoe + era * 400 + i64::from(m <= 2);
-    format!(
-        "{y:04}-{m:02}-{d:02} {:02}:{:02}",
-        rem / 3600,
-        rem % 3600 / 60
-    )
+    (y, m, d, rem)
 }
 
 /// A scratch folder for one test, under the mod's `target/`.

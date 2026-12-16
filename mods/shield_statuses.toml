@@ -1,0 +1,65 @@
+id = "shield_statuses"
+kind = "native-mod"
+name = "shield_statuses"
+summary = "A Horizon port of Walksy's Shield Statuses (MIT). 1.0.0 ships the cooldown/tint logic only; the tint is not visible in game yet (integration planned)."
+description = """A Rust port of [Walksy's Shield Statuses](https://github.com/Walksy/ShieldStatus)
+(MIT). The mod's design: tints players' shields by whether the shield is
+disabled, so you can see at a glance whether a shield is live or axe-disabled,
+and estimate when it comes back.
+
+## What 1.0.0 ships
+
+1.0.0 ships the cooldown and tint logic only:
+
+- The state logic (config, per-player shield-cooldown tracker, tint and
+  interpolation math, shown-players gating) lives in src/runtime.rs, tested
+  against the pinned SDK.
+- The behavior it is built to deliver, once the integration lands: enabled
+  shields show the enabled color, disabled shields the disabled color; with
+  interpolation on the disabled color transitions back as the cooldown runs
+  out; the shown-players setting gates whose shields are tinted and the
+  keybind toggle cycles it; with the mod off, no tint anywhere.
+- Nothing is visible in game yet: the packet feed is not registered and
+  nothing renders the tint.
+
+## Planned integration (not in 1.0.0)
+
+- Packet registration: the cooldown facts would arrive through the client
+  packet hook (API 408, read-only clientbound play packets), which hears the
+  shield cooldown reports the server sends this client. Not registered yet.
+- On-screen tint: the held-item/equipment render redirect (upstream replaces
+  the shield special renderer with a tinted model submit). Horizon's client
+  mod API has no held-item render hook (native_mob_submit covers mobs,
+  native_render_item_in_frame covers item frames only), so the tint cannot
+  reach the shield model yet.
+- Keybind cycling and the shown-players settings page are wired with the
+  surfaces above.
+
+## Horizon seams
+
+- Other players' shield states: upstream's other-player feature is
+  server-assisted through its WalksyLib payload. Horizon has no equivalent
+  surface; the tracker here keys on what the client itself hears.
+- Filed on horizon-rust/horizon per standing policy; tracked until patched.
+
+Package ships the full modular source (src/runtime.rs + the mod API entry)
+on the current SDK (Horizon f00125f, mixins e59da909, mod api 0.2).
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-shield-statuses
+"""
+authors = ["Walksy", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-shield-statuses"
+icon = "icons/shield_statuses.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.3"
+file = "shield_statuses-1.0.0.hmod"
+sha256 = "bfda9862c3eb23c37c897bbc12c10b5d3211385e3b1b30738aca5ae3e3ffc25a"
+changelog = "r4: summary shortened to the 160-char registry limit (the sole check error); RECEIPT.md + notes.md build ladder added to the source repo; fresh cargo build/test log for package bfda9862 (7/7 tests green) posted on the PR. Package unchanged: shield_statuses-1.0.0.hmod, sha256 bfda9862..."

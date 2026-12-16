@@ -50,7 +50,7 @@ struct Batch {
 /// A batch whose chunks are being loaded.
 struct Waiting {
     batch: Batch,
-    /// The chunks this job's ticket holds.
+    /// The chunks this job's ticket holds (acquired on the global server tick).
     held: Vec<[i32; 2]>,
     ticks: u32,
 }
@@ -62,6 +62,10 @@ struct Job {
     ids: Vec<i64>,
     batches: VecDeque<Batch>,
     waiting: Option<Waiting>,
+    /// Region slices currently executing `write()` outside the `JOB` lock.
+    in_flight: usize,
+    /// Tickets held on the global server host awaiting release on the global tick.
+    release_held: Vec<(String, Vec<[i32; 2]>)>,
     /// The ticket's operation id.
     operation: u128,
     stats: Stats,
@@ -120,6 +124,75 @@ pub fn set_planning(on: bool) {
 
 fn chunk_of(pos: [i32; 3]) -> [i32; 2] {
     [pos[0] >> 4, pos[2] >> 4]
+}
+
+impl Batch {
+    fn is_empty(&self) -> bool {
+        self.chunks.is_empty()
+            && self.blocks.is_empty()
+            && self.items.is_empty()
+            && self.entities.is_empty()
+    }
+
+    fn remaining_count(&self) -> u64 {
+        (self.blocks.len() + self.items.len() + self.entities.len()) as u64
+    }
+
+    /// Splits out the subset of chunks (and their targets) for which `is_loaded` returns true,
+    /// leaving all other chunks and targets intact in `self` for their owning region(s).
+    fn split_loaded(&mut self, mut is_loaded: impl FnMut([i32; 2]) -> bool) -> Option<Batch> {
+        let mut ready = Vec::new();
+        let mut keep = Vec::new();
+        for &c in &self.chunks {
+            if is_loaded(c) {
+                ready.push(c);
+            } else {
+                keep.push(c);
+            }
+        }
+        if ready.is_empty() {
+            return None;
+        }
+        self.chunks = keep;
+        let mut slice = Batch {
+            world: self.world.clone(),
+            chunks: ready,
+            ..Batch::default()
+        };
+        let mut keep_blocks = Vec::new();
+        for b in std::mem::take(&mut self.blocks) {
+            if slice.chunks.contains(&chunk_of(b.pos)) {
+                slice.blocks.push(b);
+            } else {
+                keep_blocks.push(b);
+            }
+        }
+        self.blocks = keep_blocks;
+        let mut keep_items = Vec::new();
+        for i in std::mem::take(&mut self.items) {
+            if slice.chunks.contains(&chunk_of(i.pos)) {
+                slice.items.push(i);
+            } else {
+                keep_items.push(i);
+            }
+        }
+        self.items = keep_items;
+        let mut keep_entities = Vec::new();
+        for e in std::mem::take(&mut self.entities) {
+            if slice.chunks.contains(&chunk_of(e.pos)) {
+                slice.entities.push(e);
+            } else {
+                keep_entities.push(e);
+            }
+        }
+        self.entities = keep_entities;
+        Some(slice)
+    }
+}
+
+/// Whether `player` is held locally by this game (false for players in another region).
+pub fn is_local_player(host: &dyn ServerHost, player: mod_api::PlayerRef) -> bool {
+    player.inventory_slots(host).is_some() || player.abilities(host).is_some()
 }
 
 /// The plan split into batches: by world, then chunk, `BATCH_CHUNKS` chunks each.
@@ -185,6 +258,8 @@ pub fn start(to: Asker, op: Op, plan: Plan) -> bool {
         with_items: plan.with_items,
         batches: batches(plan),
         waiting: None,
+        in_flight: 0,
+        release_held: Vec::new(),
         operation,
         stats: Stats::default(),
         moved: Vec::new(),
@@ -225,103 +300,167 @@ fn release(host: &mut dyn ServerHost, world: &str, held: &[[i32; 2]], operation:
     }
 }
 
-fn all_loaded(host: &dyn ServerHost, batch: &Batch) -> bool {
-    let Some(level) = level_of(host, &batch.world) else {
-        return false;
-    };
-    batch.chunks.iter().all(|&c| {
-        level
-            .chunk_ref(host, c)
-            .is_some_and(|chunk| chunk.loaded(host))
-    })
-}
-
-/// The server tick's end: the next batch's chunks are asked for, and a finished operation is
-/// handed back.
+/// The server tick's end: releases completed tickets, expires batches whose remaining chunks
+/// never loaded in any region within [`LOAD_TIMEOUT_TICKS`], starts the next batch, and hands
+/// back a finished operation.
 pub fn tick(host: &mut dyn ServerHost) -> Option<Finished> {
-    let mut job = lock(&JOB).take()?;
-    if let Some(waiting) = &mut job.waiting {
-        waiting.ticks += 1;
-        // Its level never ticked to write it (a level that closed): it is left out.
-        if waiting.ticks > 2 * LOAD_TIMEOUT_TICKS {
-            let waiting = job.waiting.take().expect("matched above");
-            release(host, &waiting.batch.world, &waiting.held, job.operation);
-            let b = &waiting.batch;
-            job.stats.skipped += (b.blocks.len() + b.items.len() + b.entities.len()) as u64;
-        }
-    } else {
-        match job.batches.pop_front() {
-            Some(batch) => {
-                if level_of(&*host, &batch.world).is_none() {
-                    job.stats.skipped +=
-                        (batch.blocks.len() + batch.items.len() + batch.entities.len()) as u64;
-                } else {
-                    let held = hold(host, &batch, job.operation);
-                    job.waiting = Some(Waiting {
-                        batch,
-                        held,
-                        ticks: 0,
-                    });
+    let (to_release, to_hold, operation, finished) = {
+        let mut guard = lock(&JOB);
+        let job = guard.as_mut()?;
+        let operation = job.operation;
+        let mut to_release = std::mem::take(&mut job.release_held);
+        if let Some(waiting) = &mut job.waiting {
+            if waiting.batch.is_empty() && job.in_flight == 0 {
+                let waiting = job.waiting.take().expect("matched above");
+                if !waiting.held.is_empty() {
+                    to_release.push((waiting.batch.world, waiting.held));
+                }
+            } else {
+                waiting.ticks += 1;
+                if waiting.ticks >= LOAD_TIMEOUT_TICKS && job.in_flight == 0 {
+                    let waiting = job.waiting.take().expect("matched above");
+                    if !waiting.held.is_empty() {
+                        to_release.push((waiting.batch.world.clone(), waiting.held));
+                    }
+                    job.stats.skipped += waiting.batch.remaining_count();
                 }
             }
-            None => {
-                return Some(Finished {
-                    to: job.to,
-                    op: job.op,
-                    ids: job.ids,
-                    stats: job.stats,
-                    moved: job.moved,
-                    seconds: job.started.elapsed().as_secs_f64(),
-                    with_items: job.with_items,
+        }
+        let mut to_hold = None;
+        let mut finished = None;
+        if job.waiting.is_none() && job.in_flight == 0 {
+            while let Some(batch) = job.batches.pop_front() {
+                if level_of(&*host, &batch.world).is_none() {
+                    job.stats.skipped += batch.remaining_count();
+                } else {
+                    to_hold = Some(batch);
+                    break;
+                }
+            }
+            if to_hold.is_none() {
+                let done = guard.take().expect("job present");
+                finished = Some(Finished {
+                    to: done.to,
+                    op: done.op,
+                    ids: done.ids,
+                    stats: done.stats,
+                    moved: done.moved,
+                    seconds: done.started.elapsed().as_secs_f64(),
+                    with_items: done.with_items,
                 });
             }
         }
+        (to_release, to_hold, operation, finished)
+    };
+    for (world, held) in to_release {
+        release(host, &world, &held, operation);
     }
-    *lock(&JOB) = Some(job);
-    None
+    if let Some(batch) = to_hold {
+        let held = hold(host, &batch, operation);
+        let mut guard = lock(&JOB);
+        if let Some(job) = guard.as_mut()
+            && job.operation == operation
+            && job.waiting.is_none()
+        {
+            job.waiting = Some(Waiting {
+                batch,
+                held,
+                ticks: 0,
+            });
+        } else {
+            drop(guard);
+            release(host, &batch.world, &held, operation);
+        }
+    }
+    finished
 }
 
-/// A level's tick has ended: the waiting batches of its world are written, while the tick's
-/// budget lasts and the next batch's chunks are already there.
+/// A level's tick has ended: writes only the waiting batch's chunks that are loaded in *this*
+/// game (region), leaving unowned chunks intact for their owning region(s) even past the global
+/// load timeout. Never holds `JOB` across host writes.
 pub fn level_ticked(host: &mut dyn ServerHost, level: LevelRef, budget: Duration) {
-    let Some(mut job) = lock(&JOB).take() else {
-        return;
-    };
     let started = Instant::now();
-    while let Some(waiting) = job.waiting.take() {
-        let here = level_of(&*host, &waiting.batch.world) == Some(level);
-        let ready = waiting.ticks >= LOAD_TIMEOUT_TICKS || all_loaded(&*host, &waiting.batch);
-        if !here || !ready {
-            job.waiting = Some(waiting);
-            break;
-        }
-        let (stats, moved) = write(host, &waiting.batch, job.with_items);
-        job.moved.extend(moved);
-        release(host, &waiting.batch.world, &waiting.held, job.operation);
-        job.stats.blocks += stats.blocks;
-        job.stats.items += stats.items;
-        job.stats.entities += stats.entities;
-        job.stats.skipped += stats.skipped;
-        if started.elapsed() >= budget {
-            break;
-        }
-        // The next batch goes on in this tick when it is in this world and already loaded.
-        match job.batches.front() {
-            Some(next)
-                if level_of(&*host, &next.world) == Some(level) && all_loaded(&*host, next) =>
-            {
-                let batch = job.batches.pop_front().expect("front above");
-                let held = hold(host, &batch, job.operation);
-                job.waiting = Some(Waiting {
-                    batch,
-                    held,
-                    ticks: 0,
-                });
+    loop {
+        let work = {
+            let mut guard = lock(&JOB);
+            let Some(job) = guard.as_mut() else {
+                return;
+            };
+            let Some(waiting) = job.waiting.as_mut() else {
+                return;
+            };
+            if level_of(&*host, &waiting.batch.world) != Some(level) {
+                return;
             }
-            _ => break,
+            let slice = waiting.batch.split_loaded(|c| {
+                level
+                    .chunk_ref(&*host, c)
+                    .is_some_and(|chunk| chunk.loaded(&*host))
+            });
+            match slice {
+                Some(slice) => {
+                    job.in_flight += 1;
+                    Some((job.operation, job.with_items, slice))
+                }
+                None => None,
+            }
+        };
+        let Some((operation, with_items, slice)) = work else {
+            return;
+        };
+        let (stats, moved) = write(host, &slice, with_items);
+        let keep_going = {
+            let mut guard = lock(&JOB);
+            let Some(job) = guard.as_mut() else {
+                return;
+            };
+            if job.operation != operation {
+                return;
+            }
+            job.in_flight = job.in_flight.saturating_sub(1);
+            job.moved.extend(moved);
+            job.stats.blocks += stats.blocks;
+            job.stats.items += stats.items;
+            job.stats.entities += stats.entities;
+            job.stats.skipped += stats.skipped;
+            if job.waiting.as_ref().is_some_and(|w| w.batch.is_empty())
+                && job.in_flight == 0
+                && let Some(done_waiting) = job.waiting.take()
+                && !done_waiting.held.is_empty()
+            {
+                job.release_held
+                    .push((done_waiting.batch.world, done_waiting.held));
+            }
+            if started.elapsed() >= budget {
+                false
+            } else if job.waiting.is_none() && job.in_flight == 0 {
+                let next_ready = job.batches.front().is_some_and(|next| {
+                    level_of(&*host, &next.world) == Some(level)
+                        && next.chunks.iter().all(|&c| {
+                            level
+                                .chunk_ref(&*host, c)
+                                .is_some_and(|chunk| chunk.loaded(&*host))
+                        })
+                });
+                if next_ready {
+                    let batch = job.batches.pop_front().expect("front above");
+                    job.waiting = Some(Waiting {
+                        batch,
+                        held: Vec::new(),
+                        ticks: 0,
+                    });
+                    true
+                } else {
+                    false
+                }
+            } else {
+                false
+            }
+        };
+        if !keep_going {
+            return;
         }
     }
-    *lock(&JOB) = Some(job);
 }
 
 /// Network NBT back as a compound.
@@ -607,19 +746,41 @@ pub fn preview(host: &mut dyn ServerHost, player: u128, op: Op, plan: Plan) -> u
     shown
 }
 
-/// The tick's end: previews are shown, and ended ones hidden, up to the tick's block budget.
+/// The tick's end (global): clears offline players' previews and pumps previews for any player
+/// held locally by the global host (single-threaded servers / unit tests).
 pub fn pump(host: &mut dyn ServerHost) {
+    pump_filtered(host, None);
+}
+
+/// A level's tick end (per region): pumps previews and hides for players local to this region
+/// and standing in `level`.
+pub fn pump_level(host: &mut dyn ServerHost, level: LevelRef) {
+    pump_filtered(host, Some(level));
+}
+
+fn pump_filtered(host: &mut dyn ServerHost, only_level: Option<LevelRef>) {
     let mut budget = PREVIEW_BLOCKS_PER_TICK;
     let mut hiding = std::mem::take(&mut *lock(&HIDING));
     for h in &mut hiding {
         if budget == 0 {
             break;
         }
+        let Some(p) = host.player(h.player) else {
+            h.sent = h.positions.len();
+            continue;
+        };
+        if !is_local_player(&*host, p) {
+            continue;
+        }
+        if let Some(level) = only_level
+            && p.level(&*host) != Some(level)
+        {
+            continue;
+        }
         let level = level_of(&*host, &h.world);
-        let player = host.player(h.player);
         let end = (h.sent + budget).min(h.positions.len());
         for &pos in &h.positions[h.sent..end] {
-            if let (Some(p), Some(level)) = (&player, level)
+            if let Some(level) = level
                 && let Some(real) = level.block_state(&*host, pos)
             {
                 let _ = p.show_block(host, pos, real);
@@ -630,7 +791,7 @@ pub fn pump(host: &mut dyn ServerHost) {
     }
     hiding.retain(|h| h.sent < h.positions.len());
     lock(&HIDING).append(&mut hiding);
-    // Show the previews' blocks, the oldest preview's player first is not needed: any order.
+    // Show the previews' blocks for local players in this region.
     let mut previews = lock(&PREVIEWS).take();
     for (&uuid, preview) in previews.iter_mut().flatten() {
         if budget == 0 {
@@ -644,6 +805,14 @@ pub fn pump(host: &mut dyn ServerHost) {
             preview.sent = preview.plan.blocks.len();
             continue;
         };
+        if !is_local_player(&*host, p) {
+            continue;
+        }
+        if let Some(level) = only_level
+            && p.level(&*host) != Some(level)
+        {
+            continue;
+        }
         let end = (preview.sent + budget).min(preview.plan.blocks.len());
         for b in preview.plan.blocks[preview.sent..end]
             .iter()
@@ -848,5 +1017,139 @@ mod tests {
             .unwrap();
         assert_eq!(items.count("minecraft:apple"), 6);
         assert_eq!(items.count("minecraft:diamond"), 2);
+    }
+
+    #[test]
+    fn multi_region_batch_writes_each_chunk_only_in_its_owning_region_even_after_timeout() {
+        use mod_api::__private::game::{BackendMutRefOf, BackendRefOf};
+        use mod_api::__private::parts_installation::block_key;
+        use mod_api::prelude::{
+            BlockEntitiesHost, BlockStatesHost, EntitiesHost, LevelsBackend, WorldEditServerHost,
+        };
+        use mod_api::{
+            Backend, BackendMut, BackendMutRef, BackendRef, BlockStateRecord, ChunkRef,
+            DimensionKey, Host, WorldEpoch,
+        };
+        use std::collections::HashSet;
+
+        struct RegionHost {
+            level: LevelRef,
+            loaded: HashSet<[i32; 2]>,
+            written_runs: Vec<[i32; 3]>,
+        }
+
+        impl RegionHost {
+            fn new(loaded: &[[i32; 2]]) -> Self {
+                Self {
+                    level: LevelRef::new(WorldEpoch::new(1), DimensionKey::OVERWORLD),
+                    loaded: loaded.iter().copied().collect(),
+                    written_runs: Vec::new(),
+                }
+            }
+        }
+
+        impl Host for RegionHost {
+            fn backend(&self) -> Option<BackendRef<'_>> {
+                Some(BackendRef::of(self))
+            }
+        }
+        impl EntitiesHost for RegionHost {
+            fn level(&self, dimension: &str) -> Option<LevelRef> {
+                (dimension == "minecraft:overworld").then_some(self.level)
+            }
+        }
+        impl BlockEntitiesHost for RegionHost {
+            fn block_entity(
+                &self,
+                _level: LevelRef,
+                _pos: [i32; 3],
+            ) -> Option<mod_api::BlockEntityRef> {
+                None
+            }
+        }
+        impl BlockStatesHost for RegionHost {
+            fn block_state_id(&self, _name: &str) -> Option<BlockState> {
+                Some(BlockState::from(BlockStateRecord::new(block_key(1), 0)))
+            }
+        }
+        mod_api::impl_host_areas!(RegionHost, except(block_entities, block_states, entities));
+
+        impl ServerHost for RegionHost {
+            fn backend_mut(&mut self) -> Option<BackendMutRef<'_>> {
+                Some(BackendMutRef::of(self))
+            }
+        }
+        impl WorldEditServerHost for RegionHost {
+            fn edit_blocks(&mut self, _dimension: &str, edit: &BlockEdit) -> Result<u64, String> {
+                for r in &edit.runs {
+                    self.written_runs.push([r.x, r.y, r.z]);
+                }
+                Ok(edit.runs.len() as u64)
+            }
+        }
+        mod_api::impl_server_host_areas!(RegionHost, except(world_edit));
+
+        impl Backend for RegionHost {}
+        impl LevelsBackend for RegionHost {
+            fn level_chunk_ref(&self, level: LevelRef, pos: [i32; 2]) -> Option<ChunkRef> {
+                (level == self.level).then(|| ChunkRef::new(level, pos))
+            }
+            fn chunk_loaded(&self, chunk: ChunkRef) -> bool {
+                chunk.level() == self.level && self.loaded.contains(&chunk.pos())
+            }
+        }
+        mod_api::impl_backend_areas!(RegionHost, except(levels));
+        impl BackendMut for RegionHost {}
+        mod_api::impl_backend_mut_areas!(RegionHost);
+
+        reset();
+        let plan = Plan {
+            blocks: vec![
+                block("minecraft:overworld", [2, 64, 2]), // chunk [0, 0] -> Region A
+                block("minecraft:overworld", [162, 64, 162]), // chunk [10, 10] -> Region B
+                block("minecraft:overworld", [322, 64, 322]), // chunk [20, 20] -> unloaded everywhere
+            ],
+            ..Plan::default()
+        };
+        assert!(start(Asker::Console, Op::Rollback, plan));
+
+        let mut global = RegionHost::new(&[]);
+        let mut region_a = RegionHost::new(&[[0, 0]]);
+        let mut region_b = RegionHost::new(&[[10, 10]]);
+        let mut region_c = RegionHost::new(&[[50, 50]]);
+        let ow = global.level;
+
+        // First global tick moves the batch into `waiting`.
+        assert!(tick(&mut global).is_none());
+
+        // Simulate waiting right up to LOAD_TIMEOUT_TICKS - 1.
+        for _ in 0..(LOAD_TIMEOUT_TICKS - 1) {
+            assert!(tick(&mut global).is_none());
+        }
+
+        // Non-owning Region C ticks even when close to timeout: must NOT drop or skip the batch!
+        level_ticked(&mut region_c, ow, Duration::from_millis(5));
+        assert!(region_c.written_runs.is_empty());
+        assert!(busy(), "non-owning region must not drop waiting batch");
+
+        // Region A ticks: writes ONLY its owned chunk [0, 0], leaves [10, 10] and [20, 20].
+        level_ticked(&mut region_a, ow, Duration::from_millis(5));
+        assert_eq!(region_a.written_runs, vec![[2, 64, 2]]);
+        assert!(busy());
+
+        // Region B ticks: writes ONLY its owned chunk [10, 10], leaves [20, 20].
+        level_ticked(&mut region_b, ow, Duration::from_millis(5));
+        assert_eq!(region_b.written_runs, vec![[162, 64, 162]]);
+        assert!(busy());
+
+        // Non-owning Region C ticking again still does nothing.
+        level_ticked(&mut region_c, ow, Duration::from_millis(5));
+        assert!(region_c.written_runs.is_empty());
+
+        // Next global tick hits LOAD_TIMEOUT_TICKS and skips ONLY the genuinely unloaded [20, 20].
+        let finished = tick(&mut global).expect("job finishes once remaining chunk times out");
+        assert_eq!(finished.stats.blocks, 2);
+        assert_eq!(finished.stats.skipped, 1);
+        reset();
     }
 }

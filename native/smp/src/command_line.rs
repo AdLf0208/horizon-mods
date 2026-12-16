@@ -127,6 +127,8 @@ mod tests {
         assert!(!with("setspawn", warps));
         assert!(with("setspawn", Grants::NONE.with(May::SetSpawn)));
         // `/nick <name>` is everyone's, `/nick <player> <nick>` a node's.
+        assert!(with("nick", Grants::NONE));
+        assert!(with("nick off", Grants::NONE));
         assert!(with("nick Sunny", Grants::NONE));
         assert!(!with("nick Steve Sunny", Grants::NONE));
         assert!(with("nick Steve Sunny", Grants::NONE.with(May::NickOthers)));
@@ -190,5 +192,53 @@ mod tests {
         ] {
             assert!(!usages.iter().any(|u| u.starts_with(gone)), "{gone}");
         }
+    }
+
+    #[test]
+    fn registered_usages_have_no_conflicting_argument_kinds() {
+        use std::collections::BTreeMap;
+
+        let mut roots = Vec::new();
+        super::registered(&mut roots);
+        let mut nodes = Vec::new();
+        super::registered_nodes(&mut nodes);
+        let usages: Vec<&str> = roots
+            .iter()
+            .chain(nodes.iter().map(|n| &n.command))
+            .map(|c| c.usage.as_str())
+            .collect();
+
+        // Mirrors Horizon's command_tree_accepting rule: two usages sharing a prefix
+        // must not bind the same child name to different node kinds/types.
+        let mut seen: BTreeMap<Vec<String>, (String, &str)> = BTreeMap::new();
+        for usage in &usages {
+            let mut path = Vec::new();
+            for word in usage.split_whitespace() {
+                let (name, kind) = if let Some(inner) = word
+                    .strip_prefix('<')
+                    .and_then(|w| w.strip_suffix('>'))
+                    .or_else(|| word.strip_prefix('[').and_then(|w| w.strip_suffix(']')))
+                {
+                    let (n, k) = inner
+                        .split_once(':')
+                        .unwrap_or_else(|| panic!("malformed arg in `{usage}`: `{word}`"));
+                    (n.to_owned(), format!("arg:{k}"))
+                } else {
+                    (word.to_owned(), "literal".to_owned())
+                };
+                path.push(name);
+                if let Some((prev_kind, prev_usage)) = seen.get(&path) {
+                    assert_eq!(
+                        prev_kind, &kind,
+                        "usage `{usage}` conflicts with `{prev_usage}` at path {path:?}: `{kind}` vs `{prev_kind}`"
+                    );
+                } else {
+                    seen.insert(path.clone(), (kind, *usage));
+                }
+            }
+        }
+
+        assert!(usages.contains(&"nick <name:word>"));
+        assert!(usages.contains(&"nick <player:player_name> <nick:word>"));
     }
 }

@@ -12,15 +12,19 @@ use mod_api::{CommandSource, ServerHost, Text};
 use serde::{Deserialize, Serialize};
 
 use crate::config::Config;
+use crate::deaths::Deaths;
 use crate::freeze::Freeze;
+use crate::invrestore::PendingRestore;
 use crate::invsee::{Invsee, Kind};
 use crate::invsee_glue::Held;
+use crate::lag::LagState;
 use crate::lastpos::LastPositions;
 use crate::log::{Entry, StaffLog};
 use crate::messages::Messages;
 use crate::reports::Reports;
 use crate::staffmode::Modes;
 use crate::vanish::Vanish;
+use crate::whispers::WhisperLog;
 use crate::{migrate, perm, store};
 
 /// The toggles that outlast a restart, in `toggles.json`, by UUID.
@@ -51,7 +55,9 @@ pub struct State {
     pub freeze: Result<Freeze, String>,
     pub reports: Reports,
     pub modes: Modes,
+    pub deaths: Deaths,
     pub log: StaffLog,
+    pub whispers: WhisperLog,
     pub toggles: Toggles,
     /// The online players by entity id.
     pub entities: HashMap<i32, u128>,
@@ -66,8 +72,20 @@ pub struct State {
     /// Staff chat and social spy lines for the tick's end: a hook can't always reach players.
     pub outbox: Vec<Queued>,
     pub invsee: Invsee<Held>,
-    /// Asked in a command, opened at the next tick: (viewer, target, name, which).
+    /// Asked in a command, opened in the target/viewer region(s): (viewer, target, name, which).
     pub invsee_pending: Vec<(u128, u128, String, Kind)>,
+    /// Cross-region `/invrestore` requests waiting for the target's owning region tick.
+    pub invrestore_pending: Vec<PendingRestore>,
+    /// Pre-read snapshots from the target's region waiting for the viewer's region to open the menu.
+    pub invsee_ready_open: Vec<crate::invsee_glue::ReadyOpen>,
+    /// Open invsee viewers whose target inventory needs a refresh read in the target's region.
+    pub invsee_refresh_due: BTreeSet<u128>,
+    /// Open invsee viewers whose menu items need redrawing in the viewer's region.
+    pub invsee_redraw_due: BTreeSet<u128>,
+    /// Open invsee viewers whose menu must be closed in the viewer's region.
+    pub invsee_close_due: BTreeSet<u128>,
+    /// In-flight two-phase cross-region invsee stack moves.
+    pub invsee_moves: Vec<crate::invsee_glue::CrossMove>,
     /// The report menus open: viewer → (window, page).
     pub report_menus: HashMap<u128, (i32, usize)>,
     pub report_menus_pending: Vec<(u128, usize)>,
@@ -76,7 +94,12 @@ pub struct State {
     pub anchors: HashMap<u128, (String, [f64; 3])>,
     /// Frozen players to put back at their anchor at the tick's end.
     pub pull_back: Vec<u128>,
+    pub lag: LagState,
     pub ticks: u64,
+    /// Incremented once a second on the global tick; each player's region runs its per-second
+    /// housekeeping (lost powers, staff-mode restore retry, vanish fire/air) once per epoch.
+    pub second_epoch: u64,
+    pub player_second: HashMap<u128, u64>,
 }
 
 impl State {
@@ -110,7 +133,9 @@ impl State {
             freeze: off("/freeze", Freeze::open(dir)),
             reports: Reports::open(dir),
             modes: Modes::new(dir),
+            deaths: Deaths::new(dir),
             log: StaffLog::new(dir),
+            whispers: WhisperLog::new(dir),
             toggles,
             entities: HashMap::new(),
             in_mode: BTreeSet::new(),
@@ -120,11 +145,20 @@ impl State {
             outbox: Vec::new(),
             invsee: Invsee::default(),
             invsee_pending: Vec::new(),
+            invrestore_pending: Vec::new(),
+            invsee_ready_open: Vec::new(),
+            invsee_refresh_due: BTreeSet::new(),
+            invsee_redraw_due: BTreeSet::new(),
+            invsee_close_due: BTreeSet::new(),
+            invsee_moves: Vec::new(),
             report_menus: HashMap::new(),
             report_menus_pending: Vec::new(),
             anchors: HashMap::new(),
             pull_back: Vec::new(),
+            lag: LagState::default(),
             ticks: 0,
+            second_epoch: 0,
+            player_second: HashMap::new(),
         }
     }
 
@@ -169,7 +203,17 @@ pub fn with<R>(f: impl FnOnce(&mut State) -> R) -> Option<R> {
 }
 
 pub fn set(state: Option<State>) {
+    if state.is_none() {
+        crate::lag::reset_atomics();
+    }
     *STATE.lock().unwrap_or_else(|e| e.into_inner()) = state;
+}
+
+/// The mod's state is one global: tests that set it run one at a time across every module.
+#[cfg(test)]
+pub fn test_serial() -> std::sync::MutexGuard<'static, ()> {
+    static TEST_SERIAL: Mutex<()> = Mutex::new(());
+    TEST_SERIAL.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 pub fn message(key: &str, args: &[(&str, &str)]) -> Text {
@@ -200,10 +244,12 @@ impl Actor {
     }
 
     pub fn of(host: &dyn ServerHost, source: &CommandSource) -> Self {
+        let bypass =
+            matches!(source, CommandSource::Console { .. }) || source.permission().level() >= 3;
         let other = |name: &str| Self {
             uuid: None,
             name: name.to_owned(),
-            bypass: true,
+            bypass,
         };
         match source {
             CommandSource::Player { player, permission } => {
@@ -221,9 +267,12 @@ impl Actor {
 
     /// Rank protection: whether they may act on the player `target`.
     pub fn may_act_on(&self, host: &mut dyn ServerHost, target: u128) -> bool {
+        if self.bypass {
+            return true;
+        }
         match self.uuid {
-            Some(uuid) if !self.bypass => perm::outranks(host, uuid, target),
-            _ => true,
+            Some(uuid) => perm::outranks(host, uuid, target),
+            None => false,
         }
     }
 
@@ -295,6 +344,11 @@ pub fn name_of(host: &dyn ServerHost, uuid: u128) -> String {
         .and_then(|p| p.name(host))
         .or_else(|| host.profile_by_uuid(uuid).map(|p| p.name))
         .unwrap_or_else(|| store::uuid_string(uuid))
+}
+
+/// Whether `player` is held locally by this game (false for far players in another region).
+pub fn is_local_player(host: &dyn ServerHost, player: mod_api::PlayerRef) -> bool {
+    player.inventory_slots(host).is_some() || player.abilities(host).is_some()
 }
 
 /// A player who has played here, by name: online, else the server's user cache, else where this

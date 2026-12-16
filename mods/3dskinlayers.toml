@@ -1,0 +1,43 @@
+id = "3dskinlayers"
+kind = "native-mod"
+name = "3dskinlayers"
+summary = "A Horizon port of 3D Skin Layers (MIT): the second-layer geometry and policy logic ship with tests; the textured 3D layer waits on the client skin API."
+description = """Behavioral clean-room port of [3D Skin Layers](https://modrinth.com/mod/3dskinlayers) by tr7zw for [Horizon](https://github.com/horizon-rust/horizon). Upstream is licensed under LicenseRef-tr7zw-Protective-License, so this port contains **no upstream code or assets**; it reimplements the observable behavior and is released under CC0-1.0. Ported by sparticle.
+
+## What 1.0.0 ships
+
+The logic upstream uses to render the skin's **second layer as an extruded 3D shell** instead of a flat billboard. Nothing draws in game yet (see Degradations):
+
+- **Pixel volume model**: the standard 64x64 skin overlay layout is parsed into per-part shells (head 8x8x8, body 8x12x4, arms and legs 4x12x4), with each face sampling its atlas region.
+- **Greedy quad merging**: adjacent opaque overlay pixels merge into the fewest quads (a fully drawn face is one quad), keeping vertex count low.
+- **Per-part toggles**: head, body, arms, legs can each be enabled or disabled, plus a master switch.
+- **First-person policy**: the shell on the player's own head is hidden in first person by default, matching upstream, with an opt-in.
+- **Shell animation**: a wobble/breathing phase advances per tick when animations are on.
+
+## Degradations (backend/render seams)
+
+1. **Nothing is visible in game yet**: 1.0.0 ships the geometry and policy logic (tested) while the draw call stays stock, so no extruded shell is drawn.
+2. **The render seam exists; the skin read does not.** Horizon added player render layers (horizon-rust/horizon #6257, completed 2026-11-01): `register_entity_layers` can carry the shell's geometry over a player model and `render_player_pre` can hide the vanilla second layer. A faithful shell also needs the player's skin pixels to color its faces, and the client skin-read API is still open (horizon-rust/horizon #19506), so the port wires the layer when that lands.
+
+Source-only .hmod built on the current SDK (Horizon f00125f).
+
+Package: 3dskinlayers-1.0.0.hmod, 13,581 B, SHA-256 d2c8566077a50b0708bf7b66f24a819f767d5ddd7877a78ef8fde82a7b825c28, direct release asset: https://github.com/Sparticle62ops/horizon-3dskinlayers/releases/download/v1.0.0/3dskinlayers-1.0.0.hmod
+
+Upstream licence: LicenseRef-tr7zw-Protective-License (Modrinth); port licence as stated in the source repo: CC0-1.0. Source: https://github.com/Sparticle62ops/horizon-3dskinlayers
+"""
+authors = ["horizon-rust", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "CC0-1.0"
+source = "https://github.com/Sparticle62ops/horizon-3dskinlayers"
+icon = "icons/3dskinlayers.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.3"
+file = "3dskinlayers-1.0.0.hmod"
+sha256 = "d2c8566077a50b0708bf7b66f24a819f767d5ddd7877a78ef8fde82a7b825c28"
+changelog = "r4: original registry icon drawn for this port (the old file copied upstream artwork); mod API entry point added (#[mod_api::horizon_mod] impl Hooks + horizon-mod-api dep); package rebuilt with the CC0 licence text, sha d2c85660 (13,581 B), asset replaced at v1.0.0; r5: [[versions]] sha256 aligned with the shipped asset (d2c85660, 13,581 B) and the summary trimmed to the 160-char listing limit"

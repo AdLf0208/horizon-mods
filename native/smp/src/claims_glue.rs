@@ -59,11 +59,33 @@ pub(crate) fn use_item_on(
     smp_glue::guard(game, beside, claimed);
 }
 
+/// Whether interacting with `kind` holding `item_id` is exempt from claim
+/// protection: trading with villagers/wandering traders stays open, while
+/// mutating/moving items (lead, name tag, shears, spawn eggs) still require
+/// claim permission.
+fn trader_exempt(kind: &str, item_id: Option<&str>) -> bool {
+    matches!(kind, "minecraft:villager" | "minecraft:wandering_trader")
+        && !item_id.is_some_and(|id| {
+            matches!(
+                id,
+                "minecraft:lead" | "minecraft:name_tag" | "minecraft:shears"
+            ) || id.ends_with("_spawn_egg")
+        })
+}
+
 /// A player uses an entity: a claim's animals, frames, stands and vehicles
 /// keep to its members (no lead, saddle, ride, shears, dye, bucket, item
-/// taken or swapped). Traders still trade (`native_interact_entity`).
-pub(crate) fn interact_entity(game: &mut Game<'_>, entity: i32, kind: &str, claimed: &mut bool) {
-    if *claimed || matches!(kind, "minecraft:villager" | "minecraft:wandering_trader") {
+/// taken or swapped). Traders still trade (`native_interact_entity`), but
+/// leading, renaming, shearing or spawn-egging them stays guarded.
+pub(crate) fn interact_entity(
+    game: &mut Game<'_>,
+    entity: i32,
+    kind: &str,
+    stack: Option<&ItemStack>,
+    claimed: &mut bool,
+) {
+    let held_id = stack.map(|s| game.item_id(s));
+    if *claimed || trader_exempt(kind, held_id.as_deref()) {
         return;
     }
     if smp_glue::with_claims(|c| c.protects(kind)) != Some(true) {
@@ -154,6 +176,27 @@ pub(crate) fn joined(entity: u32, kind: &str, pos: [f64; 3], loaded: bool) {
     map.insert(entity, (block_of(pos), now));
 }
 
+/// Classifies a non-zero projectile owner:
+/// - Online player -> `Source::Player(uuid, overrides)`
+/// - Live non-player entity -> `Source::Mob`
+/// - Missing entity, unknown kind, or unresolved player entity -> `Source::Unknown` (fail closed)
+fn classify_owner(
+    entity_exists: bool,
+    player: Option<(u128, bool)>,
+    entity_kind: Option<&str>,
+) -> Source {
+    if !entity_exists {
+        return Source::Unknown;
+    }
+    if let Some((uuid, overrides)) = player {
+        return Source::Player(uuid, overrides);
+    }
+    match entity_kind {
+        Some(kind) if !kind.is_empty() && kind != "minecraft:player" => Source::Mob,
+        _ => Source::Unknown,
+    }
+}
+
 /// A projectile hits a block or an entity (`projectile_impact`): in
 /// another's claim, only a member's shot does anything (a mob's hit on an
 /// entity too, and nobody's from inside the claim): no button pressed,
@@ -190,19 +233,23 @@ pub(crate) fn impact(
             .and_then(|m| m.get(&projectile))
             .map_or(Source::Unknown, |(from, _)| Source::Launched(*from))
     } else {
-        game.h
-            .entity(owner)
-            .and_then(|e| {
-                game.h
+        match game.h.entity(owner) {
+            None => Source::Unknown,
+            Some(e) => {
+                let player = game
+                    .h
                     .players()
                     .server_players()
                     .into_iter()
                     .find(|p| p.entity() == e)
-            })
-            .map_or(Source::Mob, |p| {
-                let overrides = perm_glue::has(game.h, p.uuid(), May::ClaimsOverride);
-                Source::Player(p.uuid(), overrides)
-            })
+                    .map(|p| {
+                        let overrides = perm_glue::has(game.h, p.uuid(), May::ClaimsOverride);
+                        (p.uuid(), overrides)
+                    });
+                let kind = e.kind(&*game.h).map(|k| k.id(&*game.h));
+                classify_owner(true, player, kind.as_deref())
+            }
+        }
     };
     let hit = entity.map(|_| entity_kind);
     if smp_glue::with_claims(|c| c.impact_allowed(dimension, target, hit, source)) == Some(false) {
@@ -517,4 +564,42 @@ pub(crate) fn egg_join(
     loaded: bool,
 ) -> bool {
     join_refused(host, dimension, pos, loaded, Some(kind))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn trader_interact_exemption_blocks_lead_name_tag_shears_and_spawn_eggs() {
+        for trader in ["minecraft:villager", "minecraft:wandering_trader"] {
+            assert!(trader_exempt(trader, None));
+            assert!(trader_exempt(trader, Some("minecraft:emerald")));
+            assert!(!trader_exempt(trader, Some("minecraft:lead")));
+            assert!(!trader_exempt(trader, Some("minecraft:name_tag")));
+            assert!(!trader_exempt(trader, Some("minecraft:shears")));
+            assert!(!trader_exempt(trader, Some("minecraft:villager_spawn_egg")));
+        }
+        assert!(!trader_exempt("minecraft:cow", None));
+        assert!(!trader_exempt("minecraft:cow", Some("minecraft:emerald")));
+    }
+
+    #[test]
+    fn unresolved_projectile_owner_fails_closed_as_unknown() {
+        assert_eq!(classify_owner(false, None, None), Source::Unknown);
+        assert_eq!(
+            classify_owner(true, None, Some("minecraft:player")),
+            Source::Unknown
+        );
+        assert_eq!(classify_owner(true, None, None), Source::Unknown);
+        assert_eq!(classify_owner(true, None, Some("")), Source::Unknown);
+        assert_eq!(
+            classify_owner(true, Some((42, false)), Some("minecraft:player")),
+            Source::Player(42, false)
+        );
+        assert_eq!(
+            classify_owner(true, None, Some("minecraft:skeleton")),
+            Source::Mob
+        );
+    }
 }

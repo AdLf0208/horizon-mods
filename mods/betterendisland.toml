@@ -8,7 +8,9 @@ description = """A complete redesign of the End island: 41 arena structure templ
 
 **Not yet ported:** see the repository's notes for the recorded gaps.
 
-Ported to Horizon 0.2 from the upstream mod; pinned to game 26.3, Horizon SDK `0b14f8a` and horizon-mixins `e59da90`. The full corresponding source ships in this repository beside the artifact."""
+Ported to Horizon 0.2 from the upstream mod; pinned to game 26.3, Horizon SDK `0b14f8a` and horizon-mixins `e59da90`. The full corresponding source ships in this repository beside the artifact.
+
+Upstream repository: https://github.com/yungnickyoung/YUNGs-Better-End-Island"""
 authors = ["YUNGNICKYOUNG", "Acarii", "AdLf0208"]
 owners = ["AdLf0208"]
 owner_ids = [107615167]
@@ -19,9 +21,25 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "structures"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "betterendisland.hmod"
+sha256 = "331373a2b0517c0b78c47f7cfe7cd5093f63db2c5ed1aa778428fe54ab38a054"
+changelog = """BetterEndIsland 0.2.2 licence packaging fix @7ec3f5b LGPL-3.0-only rank1 dispatch0 content-only OURS-on-main Update hosted run49684309704 SUCCESS manual GH BDT-form workflow on test/github-actions-betterendisland @35e3d51 route quoted circle 29631/30000 prepare fails content layout manual adaptation released0.2.110: gate PR #2225 item3 verbatim levzzz5154+NikitaMGrimm missing licence attribution package47entries no LICENSE/LICENSE-GPL-3.0/LICENSE-NOTICE content manifest omits license notes161-163 contradicts LICENSE-NOTICE22-25,45-47 licence0 dispatch0 merge #2225 MERGED-by-publish-check main0.2.1 0.2.2 unused frozen0.2.1 216203B 7a95873b author repo AdLf0208/yungs_better_end_island tag tree lacked LICENSE-GPL-3.0. TDD red new tools/check_licence_package.py on 0.2.1 4defects EXIT1 -> green 0.2.2 50entries three texts byte-identical port root EXIT0. Landed cargo horizon-mod build packs only manifest+assets+data measured so notice.py post-build injection (regions_unexplored precedent) + carry_content syncs/verifies texts in content/ 46files current + license=LGPL-3.0-only in content manifest (schema check green) + notes contradiction resolved favour LICENSE-NOTICE. Evidence local default PASS censuses exact EXIT0 MODE=selftest FAIL obsidian121vs999 EXIT1 hosted ladder green default PASS EXIT0 inverted FAIL EXIT1 runner-built package226630B differs compressed bytes only same50entries e2e launched committed delivered hmod exact-bytes proof stated fits2 content n/a verify1of1 no shots headless text. Package232491B 331373a2 50entries x2 identical version0.2.2 check0 gates e2e15strict0 skills PASS check-slice EXIT1 structural content-only quoted honestly cleanup content/target228K clone2.4M tmp deleted report var/migration/slice-betterendisland-licence.md publishable yes Update fresh manual gh (#2225 merged checked) + upstream link added entry description + source tag pushed author repo."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-15"
+game = "26.3"
+file = "betterendisland.hmod"
+sha256 = "7a95873b3e286b8c45cca8e12f3747d392b03935ee2c2cf71e8efeac95f1d34c"
+changelog = """BetterEndIsland 0.2.1 recut content-only @7ec3f5b: audit log before edits pin field established content/horizon-mod.toml no [native] pin content-only compatibility.json named1d63e0a delivered0.2.0 built/re-proven0b14f8a uses.json absent no src/Cargo; per-surface 7ec3f5b package_format6/content0.2 unchanged both retired pins manifest fields present capability:registries present templates/tag present proven game hooks/handles/types/traits/functions/macros/parts/behaviours none used; breaking subset not touched grep-verified zero code; newly present unused register_feature_type/FeaturesRegistrar/FeatureType next-slice re-gate not assumed reach vanilla End dispatch; registry main owners AdLf0208 kind mod only0.2.0=frozen sha 0.2.1 verified unused; before0.2.0 216203B 93c7105f after0.2.1 216203B 7a95873b 47 entries built x2 forwarded identical adaptations version bump compatibility pin flip incl moved game/mods.rs hash e2e shared-binary defaults11cd443->7ec3f5b README zero bytes changed 46 carried files carry-check same manifest hash; check forwarded EXIT:0 no code content only fits EXIT:2 fits doesnt apply n/a unit/clippy/fmt n/a no Rust; in-game headless no visual L1 default PASS EXIT:0 dragon_immune24 gateway tag exactly4 spawn_platform290 obsidian121 bricks116 wall45 stairs8 0 outside tower_initial3794 bricks2909 obsidian343 wall207 stairs154 slab115 gray65 bell1 attachment=ceiling,facing=south,powered=false pillar_initial_1182 61 purple placeholders gateway36 bedrock2 unknown refused There is no template with ID betterendisland:not_a_template box unchanged; L2 control PASS no --dev-mod spawn refused box empty; L3 SELFTEST FAIL obsidian121 expected999 EXIT:1; L4 CONTROL_FAIL FAIL probe unknown template without package EXIT:1; gates e2e7/7 strict0 skills PASS verify1/1 check-slice EXIT:1 structural hardcodes port-root [native] manifest content-only in content/ by design disclosed not fabricated; Tier R compiles forwarded e2e shared-binary guard scoped-local pinbuilt env inert report var/migration/slice-betterendisland-recut7ec3f5b.md LGPL rank1 publishable yes."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-18"
 game = "26.3"
 file = "betterendisland.hmod"
 sha256 = "93c7105f41889c4a392ea9ec0b035a484e46cb5fa3f736c7409f21cba315cdcf"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""

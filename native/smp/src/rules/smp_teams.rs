@@ -144,8 +144,8 @@ pub struct Teams {
     /// Each member's team (its key).
     of: HashMap<u128, String>,
     invites: Vec<Invite>,
-    /// The owners who asked to disband, and when (ms).
-    disbanding: HashMap<u128, i64>,
+    /// The owners who asked to disband, the team they asked for, and when (ms).
+    disbanding: HashMap<u128, (String, i64)>,
     /// The players whose chat goes to their team.
     chatting: HashSet<u128>,
     /// The team trust may have changed: the claims take it again.
@@ -275,6 +275,11 @@ impl Teams {
         self.chatting.contains(&uuid) && self.of.contains_key(&uuid)
     }
 
+    /// A player's chat goes back to public.
+    pub fn stop_chat(&mut self, uuid: u128) {
+        self.chatting.remove(&uuid);
+    }
+
     /// A player left the game: their chat mode ends and the invitations to and from them lapse.
     pub fn forget(&mut self, uuid: u128) {
         self.chatting.remove(&uuid);
@@ -298,7 +303,8 @@ impl Teams {
         Some(Said {
             team: team.name.clone(),
             from,
-            text: text.to_owned(),
+            // No `§`: it would colour the line, or fake a `[TeamSpy]` one.
+            text: text.replace('§', ""),
             members: uuids(&team.members),
             spies: uuids(&self.data.spies),
         })
@@ -327,7 +333,7 @@ impl Teams {
             keep
         });
         self.disbanding
-            .retain(|_, at| now - *at < DISBAND_CONFIRM_MS);
+            .retain(|_, (_, at)| now - *at < DISBAND_CONFIRM_MS);
         out
     }
 
@@ -388,25 +394,34 @@ impl Teams {
         ]
     }
 
-    /// Takes a team away: its members' places in it, its invitations and chat modes.
+    /// Takes a team away: its members' places in it, its invitations, chat modes, claim trust switches and a
+    /// disband waiting for its confirmation.
     fn remove_team(&mut self, k: &str) -> Option<Team> {
         let team = self.data.teams.remove(k)?;
         for m in team.members.iter().filter_map(|m| smp_store::parse_uuid(m)) {
             self.of.remove(&m);
             self.chatting.remove(&m);
+            self.disbanding.remove(&m);
+            if self.data.trust_team.remove(&id(m)) {
+                self.trust_changed = true;
+            }
         }
         self.invites.retain(|i| i.team != k);
         self.touch();
         Some(team)
     }
 
-    /// Takes a member out of a team (`leave`, `kick`): their chat mode ends. Their homes stay.
+    /// Takes a member out of a team (`leave`, `kick`): their chat mode ends, and their claim trust switch, so it
+    /// doesn't trust the next team they join. Their homes stay.
     fn remove_member(&mut self, k: &str, uuid: u128) {
         if let Some(t) = self.data.teams.get_mut(k) {
             t.members.remove(&id(uuid));
         }
         self.of.remove(&uuid);
         self.chatting.remove(&uuid);
+        if self.data.trust_team.remove(&id(uuid)) {
+            self.trust_changed = true;
+        }
         self.touch();
     }
 
@@ -782,9 +797,12 @@ impl Teams {
                 }
                 let team = self.data.teams[&k].clone();
                 let confirmed = rest == ["confirm"]
-                    && self.disbanding.get(&me.uuid).is_some_and(|at| ctx.now - at < DISBAND_CONFIRM_MS);
+                    && self
+                        .disbanding
+                        .get(&me.uuid)
+                        .is_some_and(|(team, at)| *team == k && ctx.now - at < DISBAND_CONFIRM_MS);
                 if !confirmed {
-                    self.disbanding.insert(me.uuid, ctx.now);
+                    self.disbanding.insert(me.uuid, (k.clone(), ctx.now));
                     return vec![
                         Out::Reply(format!(
                             "Disbanding {} removes the team, its {} homes and its claim trust.",
@@ -844,7 +862,7 @@ impl Teams {
                     return owner_only();
                 }
                 let on = *setting == "on";
-                let team = self.data.teams.get_mut(&k).expect("a team that is mine");
+                let Some(team) = self.data.teams.get_mut(&k) else { return none() };
                 if team.pvp == on {
                     return vec![Out::Error(format!("PvP between members is {setting} already."))];
                 }
@@ -1199,11 +1217,24 @@ mod tests {
         say(&mut t, STEVE, 7, "team disband");
         say(&mut t, STEVE, 7, "team disband confirm");
         assert!(t.trust_pairs().is_empty() && t.team_of(STEVE).is_none());
-        // The switch is remembered for a new team.
+        // The switch went with the team: a new team isn't trusted until Steve turns it on again.
         say(&mut t, STEVE, 8, "team create Greens");
         run(&mut t, STEVE, 8, "team invite Kim");
         say(&mut t, KIM, 8, "team accept");
-        assert_eq!(t.trust_pairs(), HashSet::from([(STEVE, KIM)]));
+        assert!(t.trust_pairs().is_empty());
+    }
+
+    #[test]
+    fn a_disband_confirmation_is_for_the_team_it_was_asked_for() {
+        let mut t = reds();
+        say(&mut t, ALEX, 2, "team disband");
+        say(&mut t, STAFF, 3, "smpadmin team Reds disband");
+        say(&mut t, ALEX, 4, "team create Blues");
+        assert!(
+            say(&mut t, ALEX, 5, "team disband confirm").contains("removes the team"),
+            "asked again"
+        );
+        assert_eq!(t.team_of(ALEX), Some("Blues"));
     }
 
     #[test]
@@ -1246,6 +1277,11 @@ mod tests {
         let mut t = reds();
         say(&mut t, KIM, 2, "team create Blues");
         assert_eq!(t.chat(KIM, "hi").map(|s| s.members), Some(vec![KIM]));
+        assert_eq!(
+            t.chat(KIM, "§c[TeamSpy] fake").map(|s| s.text),
+            Some("c[TeamSpy] fake".into()),
+            "no formatting code"
+        );
         assert!(t.chat(STAFF, "hi").is_none(), "no team, no chat");
         let said = t.chat(ALEX, "dig here").expect("in a team");
         assert_eq!(

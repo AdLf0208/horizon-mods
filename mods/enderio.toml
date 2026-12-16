@@ -31,6 +31,38 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "43658bc8d98e71ae48ccf3223dce14968ad6293d381472f40d16a5889292197a"
+changelog = """EnderIO 0.2.11 Gap3 tier items @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update hosted run49705408853 SUCCESS route github/full override (route said github; RED49702473768 unit101 53p/1f placed-tier; 49703927099 e2e green fmt-only kept) released0.2.110 direct: gate Next-slice+Gap3 verbatim licence0 dispatch0 manifest0.2.10 74d8367d 75745B no recut PR #2466 OPEN main0.2.9 0.2.11 unused upstream one conduit item tier=enderio:conduit component data32/20 64/20 64/10 binder vanilla-only pin route PRESENT component_types registration + ItemPart::on_block_placed_by stack read + BE write config path + recipe result components alloy tags vanilla stand-in deviation gap7 upgrade recipes not ported component-typed ingredient unverified. Landed tier component save on place + crafted tier conduits. Evidence unit55 fmt/clippy0 PASS legV composite shapedx8 smelt+blast binderx2 basic/enhanced/vibrant craftedx8 output+consumed exact enhanced placed info tier line exact first jump64 basicE32 differential screen legs green EXIT0 SELFTEST FAIL tier line check alive EXIT1 3 shots read-opened final625eae7e PNGs deleted. Package85595B 43658bc8 40entries x2 identical deployed root 0.2.11 check/fits0 gates slice0 e2e19strict0 verify1of1 skills PASS cleanup target88K tmps shots deleted report var/migration/slice-enderio-next.md publishable yes appended retained #2466 state checked manual gh."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "74d8367d272c52e168261071fc406d87266b3f44b21b3ce12fb0bc95e5b5e2b6"
+changelog = """EnderIO 0.2.10 conduit screen boolean subset @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update hosted run49698905282 SUCCESS route github/full override (route said circle, Circle403 x2 recorded; RED49690994345 unit101 50p/3f screen tests; kept49688832170 fmt, 49695886448 fmt+E0382, 49697016432 clippy101 e2e PASS there) released0.2.110 direct: gate notes-tail Next slice verbatim Gap2 conduit screen licence0 dispatch0 precheck3 continuation manifest already7ec3f5b 0.2.9 no recut PR #2401 MERGED main0.2.9 e6dc2af9 0.2.10 unused repo AdLf0208/ender_io screen expressible open_menu/menu_set_items menu_clicked use_item_on/use_without_item BE write=command path. Landed right-click opens Ender IO Conduit 3-row chest menu slots0-5 insert 6-11 extract 12-17 self-feed per face 18 round robin lime=on gray=off clicks write same BE config as commands redstone/tier/channels/priority/filter remain operator commands deferred subset recorded not pin-blocked. Evidence unit53 fmt/clippy/native0 PASS EXIT0 T slot5 gray->lime info insert east 5 stone moved U east self-feed slot17 lime [32,32] prior A-S+F green SELFTEST FAIL east insert slot lime_dye check alive EXIT1 screenshots exported read-opened title/dye agree hashes2e6ae6f2/091d8157 PNGs deleted. Package75745B 74d8367d x2 identical deployed root 0.2.10 check/fits-made-for0 gates slice0 e2e17strict0 verify1of1 skills PASS cleanup target76K+388K tmp shots deleted report var/migration/slice-enderio-topup.md publishable yes Update fresh manual gh (#2401 merged checked do not append)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-15"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "e6dc2af97c121d6a9fe67f61057639ac35fb63b39621ea4d1c18499de61809d7"
+changelog = """EnderIO 0.2.9 self-feed @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update hosted run49651753758 SUCCESS route github/full released0.2.110 (RED49648493540 ladder override backend Circle403x2 47passed3failed101 push-triggered b15ce76 after sparse403): gate priority insert destinations ItemConduitConnectionConfig20-27,134-137 self-feed extract side ItemConduitTicker65,122-127 default false25-26 landed runtime537-548,577,756-772,787,830,955 support143-150,205 pin BE mask persist tick tick_network/Port ctl container readback crux move_resources extracts FIRST resource651,656 same-handler nets zero unobservable upstream inserts BEFORE real extract Ticker76,150-155 expressible insert-first self-move self endpoint only OBSERVABILITY EXPRESSIBLE not blocked no upstream gametest merge #2386 OPEN at gate (merged by publish check main0.2.8) 0.2.9 unused. Landed per-side isSelfFeed + insert-first self-move. Evidence 50passed (46+priority) fmt/clippy/native0 self-feed off every side slots slot064 slot10 total64 west on slots32/32 total64 off again32/32 east on32/32 first arrival south32 north0 source32of64 PASS EXIT0 SELFTEST FAIL self-fed slots32/32 alive EXIT1 no e2e-shots headless stated. Package70696B e6dc2af9 x2 identical deployed root 20entries version0.2.9 check/fits0 gates slice0 e2e15strict0 verify1of1 skills/licence/dispatch PASS cleanup target72K upstream gate43M tmp72K deleted report var/migration/slice-enderio-next10.md publishable yes Update fresh manual gh (main head0.2.8 checked)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "bba47b24ebedac6a533fb92ad32ebe7503d99cebc897e173e5fb3b3ced620f80"
+changelog = """EnderIO 0.2.8 priority insert destination @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update hosted run49619917670 SUCCESS route github/full GHcore97 released0.2.110 direct (resume: prior49608011066 failure E0308 unit82 superseded before death; final run success notes0.2.8+package already landed resume close-out mirror/gates only no redispatch): gate licence0 dispatch0 manifest0.2.8@7ec3f5b/e59da90 merge no open PR main head0.2.6 0.2.8 unused (0.2.7 local-only bump step, never published record). Evidence ladder46passed mirror PASS priority-10 insert destination took first cycle exact32stone EXIT0 SELFTEST FAIL high-priority target holds32stone EXIT1 no e2e-shots headless stated no fallback. Package68624B bba47b24 resume rebuild x2 cmp identical deployed root 20entries version-inside0.2.8 check/fits0 gates slice0 e2e13strict0 verify1of1 skills PASS cleanup tmp copy target68K deleted flake attempt renamed byte-identical e3b2f96c disclosed verdict report var/migration/slice-enderio-repop.md publishable yes Update fresh manual gh (main head0.2.6 checked)."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-11"
 game = "26.3"

@@ -92,6 +92,7 @@ impl Hooks for Mod {
         ) {
             glue::stop();
             rollback::reset();
+            command::reset_menus();
         }
     }
 
@@ -101,11 +102,14 @@ impl Hooks for Mod {
         }
     }
 
-    /// A rollback writes a world's blocks after its level's tick.
+    /// A rollback writes a world's blocks after its level's tick; previews and `/co menu` open
+    /// for players local to this region.
     fn level_tick_post(&self, host: HostSide, event: &mut mod_api::LevelTickPostEvent) {
         let HostSide::Server(host) = host else { return };
         let budget = glue::with(|s| s.config.tick_budget_us).unwrap_or(5000);
         rollback::level_ticked(host, event.level, Duration::from_micros(budget));
+        rollback::pump_level(host, event.level);
+        command::level_ticked(host, event.level);
     }
 
     // ---- blocks ----
