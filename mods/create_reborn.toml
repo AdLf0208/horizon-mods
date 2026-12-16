@@ -1,0 +1,20 @@
+id = "create_reborn"
+kind = "native-mod"
+name = "Create Reborn"
+summary = "Kinetic rotation core (motor, shaft, cogwheel) for Horizon. Code MIT, assets regenerated."
+authors = ["Creators of Create", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/create_reborn"
+icon = "icons/create_reborn.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-16"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "f3fb0d7644eeb5901adf10598d5dda55bd4faeba961d9a0febc9d9501dd4f7fe"
+changelog = """Create Reborn first slice 0.1.0 @7ec3f5b code MIT assets ARR (Tier G skipped no-repo at slice time local fallback released0.2.110 native-build scratch pin instance): gate licence jar LICENSE.md_create-1.21.1 Assets ARR assets/ + Code MIT other files assets-arr rank0 licence0 dispatch0 registry create_reborn404 create404 main re-verified jar ef87fe57 Create6.0.10 inventory644 blockstates1990 recipes shaft6 cogwheel6 creative_motor1 water_wheel3 belt3 gear4 clutch1 axis/facing from blockstates only no Java copied author repo absent-at-slice created owner ruling after. Landed kinetic subset creative_motor(facing,speed rev/stop/fwd)+shaft(axis,speed)+cogwheel(axis,speed) each block+item drop-self loot pure BFS propagation set_block_property no BE-NBT persistence deviation recorded all else blocked(parent-surface: create_reborn:<id>) per notes (large_cogwheel water_wheel belt gearbox clutch encased recipes). Assets regenerated gen_assets.py --check clean jar-derived byte count0 (7 PNGs vs1251 jar texture sha256 0 identical provenance.log). TDD red101 0/8 -> green11 fmt/clippy/check0 fits2 nightly-no-SDK local env recorded e2e default PASS EXIT0 motor/shafts/cog speed=fwd meshed cog rev axis-mismatch+disconnected stop removal drains cogs /crb speed exact incl refusal loot1 control unmodded PASS EXIT0 SELFTEST FAIL naming cogwheel[axis=x,speed=rev] EXIT1 screenshot read-opened3807c510 two brass cogwheels meshed centre agrees parsed PNG deleted earlier aim-miss superseded retake recipe blocked(craft-menu-clicks) probe evidence no recipe ships unproven gates slice0 e2e-strict0 verify1 fits-FAIL-only noted. Package20843B f3fb0d76 x2 identical rm Cargo.lock deployed root version0.1.0 cleanup target790M exports273M natives4x320M shots tmp deleted report var/migration/slice-create_reborn-first.md FIRST PUBLICATION kind native-mod id create_reborn stable binding surface for 7 addons."""
+
