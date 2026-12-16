@@ -3310,6 +3310,8 @@ pub(crate) fn menu_clicked(
             .into_iter()
             .find(|p| p.uuid == uuid)
         {
+            // No command hook is running here, so `show` would send the answer to the console.
+            let _reply = ReplyTo::set(uuid);
             perform(
                 game,
                 &player,
@@ -3508,8 +3510,13 @@ fn switched(
             Part::Gambling => {}
             Part::Places => {
                 for (uuid, _) in smp.rtp_menus.drain() {
-                    game.native_close_menu(uuid);
+                    if game.is_local_player(uuid) {
+                        game.native_close_menu(uuid);
+                    } else {
+                        smp.region.menu_closes.insert(uuid);
+                    }
                 }
+                smp.sync_region_work();
                 if let Ok(p) = &mut smp.places {
                     for t in std::mem::take(&mut p.pending) {
                         out.push(Out::Tell(
@@ -4929,11 +4936,44 @@ fn show_console(game: &mut Game<'_>, out: Vec<Out>) {
     }
 }
 
+thread_local! {
+    /// The player a command run from a menu click answers to (`show`'s feedback has no command
+    /// hook to bind to there).
+    static REPLY_TO: std::cell::Cell<Option<u128>> = const { std::cell::Cell::new(None) };
+}
+
+/// Sends `show`'s `Reply`/`Error`/`Click` lines to one player until dropped.
+struct ReplyTo;
+
+impl ReplyTo {
+    fn set(uuid: u128) -> Self {
+        REPLY_TO.set(Some(uuid));
+        Self
+    }
+}
+
+impl Drop for ReplyTo {
+    fn drop(&mut self) {
+        REPLY_TO.set(None);
+    }
+}
+
 fn show(game: &mut Game<'_>, out: Vec<Out>) {
+    let reply_to = REPLY_TO.get();
     for o in out {
         match o {
-            Out::Reply(s) => game.native_feedback(Text::literal(s)),
-            Out::Error(s) => game.native_feedback(Text::literal(s).with_color(text::RED)),
+            Out::Reply(s) => match reply_to {
+                Some(uuid) => {
+                    game.native_tell(uuid, Text::literal(s).with_color(text::GREEN));
+                }
+                None => game.native_feedback(Text::literal(s)),
+            },
+            Out::Error(s) => match reply_to {
+                Some(uuid) => {
+                    game.native_tell(uuid, Text::literal(s).with_color(text::RED));
+                }
+                None => game.native_feedback(Text::literal(s).with_color(text::RED)),
+            },
             Out::Tell(uuid, s) => {
                 game.native_tell(uuid, Text::literal(s).with_color(text::GOLD));
             }
@@ -4945,7 +4985,12 @@ fn show(game: &mut Game<'_>, out: Vec<Out>) {
                     "Click to run {command}"
                 )))));
                 line.style.click = Some(TextClick::RunCommand(command));
-                game.native_feedback(line);
+                match reply_to {
+                    Some(uuid) => {
+                        game.native_tell(uuid, line);
+                    }
+                    None => game.native_feedback(line),
+                }
             }
         }
     }
