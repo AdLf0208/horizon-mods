@@ -72,6 +72,9 @@ struct Team {
     members: BTreeSet<String>,
     pvp: bool,
     homes: BTreeMap<String, Home>,
+    /// For this run only: kept through a rename, never given to another team.
+    #[serde(skip)]
+    serial: u64,
 }
 
 /// `teams.json`.
@@ -150,6 +153,8 @@ pub struct Teams {
     chatting: HashSet<u128>,
     /// The team trust may have changed: the claims take it again.
     trust_changed: bool,
+    /// The `serial` the next team founded gets.
+    next_serial: u64,
 }
 
 fn key(name: &str) -> String {
@@ -189,7 +194,12 @@ impl Teams {
     /// `teams.json` in `dir`; an error when it exists but can't be read (never replaced by an empty one).
     pub fn open(dir: &Path, config: Config) -> Result<Self, String> {
         let path = dir.join("teams.json");
-        let data: Data = smp_store::read_json(&path)?;
+        let mut data: Data = smp_store::read_json(&path)?;
+        let mut next_serial = 1;
+        for team in data.teams.values_mut() {
+            team.serial = next_serial;
+            next_serial += 1;
+        }
         let mut of = HashMap::new();
         for (k, team) in &data.teams {
             for m in &team.members {
@@ -209,6 +219,7 @@ impl Teams {
             disbanding: HashMap::new(),
             chatting: HashSet::new(),
             trust_changed: true,
+            next_serial,
         })
     }
 
@@ -294,18 +305,19 @@ impl Teams {
 
     /// One message from `from` to their team, or None when they are in none.
     pub fn chat(&self, from: u128, text: &str) -> Option<Said> {
-        self.chat_in(self.of.get(&from)?, from, text)
+        self.chat_in(self.team_serial(from)?, from, text)
     }
 
-    /// The key of the team `uuid` is in: a chat line is bound to it when said.
-    pub fn team_key(&self, uuid: u128) -> Option<&str> {
-        self.of.get(&uuid).map(String::as_str)
+    /// The team `uuid` is in, as a serial that survives a rename and is never reused: a chat line is bound to
+    /// it when said.
+    pub fn team_serial(&self, uuid: u128) -> Option<u64> {
+        Some(self.data.teams.get(self.of.get(&uuid)?)?.serial)
     }
 
-    /// One message from `from` to the team `k` (the one they were in when they said it), to its members now;
-    /// None when it is gone.
-    pub fn chat_in(&self, k: &str, from: u128, text: &str) -> Option<Said> {
-        let team = self.data.teams.get(k)?;
+    /// One message from `from` to the team `serial` (the one they were in when they said it), to its members
+    /// now; None when it is gone.
+    pub fn chat_in(&self, serial: u64, from: u128, text: &str) -> Option<Said> {
+        let team = self.data.teams.values().find(|t| t.serial == serial)?;
         let uuids = |set: &BTreeSet<String>| -> Vec<u128> {
             set.iter()
                 .filter_map(|m| smp_store::parse_uuid(m))
@@ -632,8 +644,10 @@ impl Teams {
                     name: (*name).to_owned(),
                     owner: id(me.uuid),
                     members: BTreeSet::from([id(me.uuid)]),
+                    serial: self.next_serial,
                     ..Team::default()
                 };
+                self.next_serial += 1;
                 self.data.teams.insert(key(name), team);
                 self.of.insert(me.uuid, key(name));
                 self.touch();
@@ -1255,11 +1269,18 @@ mod tests {
     #[test]
     fn team_chat_goes_to_the_team_said_in_and_its_members_at_delivery() {
         let mut t = reds();
-        let k = t.team_key(ALEX).unwrap().to_owned();
+        let k = t.team_serial(ALEX).unwrap();
         run(&mut t, ALEX, 2, "team invite Kim");
         say(&mut t, KIM, 2, "team accept");
         say(&mut t, STEVE, 3, "team leave");
-        let mut to = t.chat_in(&k, ALEX, "hi").unwrap().members;
+        // Renamed, and the old name taken by a new team: the line still finds its own team.
+        say(&mut t, ALEX, 3, "team rename Blues");
+        say(&mut t, STAFF, 3, "team create Reds");
+        assert_eq!(
+            (t.team_of(ALEX), t.team_of(STAFF)),
+            (Some("Blues"), Some("Reds"))
+        );
+        let mut to = t.chat_in(k, ALEX, "hi").unwrap().members;
         to.sort();
         assert_eq!(
             to,
