@@ -624,6 +624,8 @@ pub mod smp_ping;
 pub mod smp_places;
 #[path = "rules/smp_presence.rs"]
 pub mod smp_presence;
+#[path = "rules/smp_proximity.rs"]
+pub mod smp_proximity;
 #[path = "rules/smp_recipes.rs"]
 pub mod smp_recipes;
 #[path = "rules/smp_report.rs"]

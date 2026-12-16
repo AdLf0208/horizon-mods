@@ -27,6 +27,7 @@ use crate::{
     smp_perm::{Grants, May},
     smp_places::{self, Body, Place, Places},
     smp_presence::{self, Presence},
+    smp_proximity,
     smp_report::{self, Report},
     smp_shop::{self, Shop},
     smp_store,
@@ -676,6 +677,8 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "sidebar off",
         "nick <name:word>",
         "realname <nick:word>",
+        "pc",
+        "pc <message:text>",
         "ah",
         "ah search <words:text>",
         "ah sell <price:integer> [count:integer]",
@@ -1966,6 +1969,7 @@ pub(crate) fn perform(
         &smp_claims::COMMANDS,
         &smp_board::COMMANDS,
         &smp_nick::COMMANDS,
+        &smp_proximity::COMMANDS,
         &smp_switch::COMMANDS,
         &smp_ledger::COMMANDS,
         &smp_admin::COMMANDS,
@@ -2117,6 +2121,25 @@ pub(crate) fn perform(
             Err(_) => vec![Out::Error(
                 "Nicknames are off: nicks.json can't be read (see the server log).".into(),
             )],
+        }
+    } else if smp_proximity::COMMANDS.contains(&word) {
+        let all = bodies(&players);
+        let shown = smp
+            .nicks
+            .as_ref()
+            .ok()
+            .and_then(|n| n.nick_of(me.uuid))
+            .map_or_else(|| me.name.clone(), |n| format!("~{n}"));
+        match all.iter().find(|b| b.uuid == me.uuid) {
+            Some(body) => {
+                let out = smp_proximity::command(body, &shown, &all, line);
+                if matches!(out.first(), Some(Out::Tell(..))) {
+                    // For moderation: the console keeps what was said nearby.
+                    log::info!("[smp] /pc {} ({}): {}", me.name, body.at.dimension, line);
+                }
+                out
+            }
+            None => vec![Out::Error("You are not in the world.".into())],
         }
     } else if smp_board::COMMANDS.contains(&word) {
         match &mut smp.board {
@@ -3559,7 +3582,7 @@ fn switched(
                     game.native_set_nickname(uuid, None);
                 }
             }
-            Part::Economy | Part::Presence => {}
+            Part::Economy | Part::Presence | Part::Chat => {}
         }
     }
     BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
