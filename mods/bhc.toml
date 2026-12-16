@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "9db6ac7e099275e46d3bb68839235a6d04a4c3a0b6307cd98f966a2c44b2e4a0"
+changelog = """BHC 0.2.8 heart patches (amulet blocked) @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49722560289 SUCCESS route github/full (Circle401 recorded; RED49716257267 blue patch max_damage0 expected50 missing minecraft:damage component; harness-only failures leftover relic Resistance + held-click refire cooldown0 taps + recipe flake fixed) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.7 7bfea0c6 61106B PR #2486 open-at-gate merged-by-publish main0.2.6 0.2.8 unused decision(b) amulet Curios necklace+container GUI pin has item-container+menus but NO Registrar API declares mod equipment/accessory slot (mod_slot_will_change/changed notices only) blocked(no Registrar API declares a mod equipment/accessory slot at 7ec3f5b) re-check new pins fallback heart patches all surfaces present use_item Part set_item_cooldown set_damage max_damage+damage components. Landed 4 heart patches heal/durability/cooldown/break-at-zero TDD red unit101 -> green64 (59+5). Evidence PASS all4 patch recipes crafted blue healed20 clamped held damage1of50 cooldown blocks immediate reuse red broke20th use durability20 relic/starting-health/drops green EXIT0 SELFTEST EXIT1 no shots headless. Package71375B 9db6ac7e x2 identical deployed root 0.2.8 check/fits0 gates slice0 e2e21strict0 verify1of1 skills PASS cleanup target1.9G lock compare jar scratch deleted report var/migration/slice-bhc-amulet.md publishable yes Update fresh manual gh (#2486 MERGED checked)."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-16"
 game = "26.3"
