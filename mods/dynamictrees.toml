@@ -34,6 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-16"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "8e6e4427c3b9138e5ea8da1e104c3558fc83c78e4d66fbc758a87735a89b3e43"
+changelog = """DynamicTrees 0.1.4 spruce species @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update (0.1.3 on open PR #2585): notes-tail spruce or dark oak; spruce taken with own signal_energy/growth_rate and branch/leaves family. TDD Circle attempt b266f9b6 fmt fail recorded then GH; red GH 49841691067 24 passed 2 failed EXIT:101 e2e FAIL held item minecraft:bone_meal not spruce seed EXIT:1 -> green GH 49847018214 sha 75e818f 26 passed 0 failed clippy/fmt0 native0 package0 e2e PASS EXIT:0 spruce phase species=spruce base cell dynamictrees:spruce_branch blocks 1->2 differential acacia=acacia cherry=cherry spruce=spruce, inverted SELFTEST FAIL first sample has 3 blocks not a whole tree EXIT:1; intermediate run 49845036530 caught packaging trap jar spruce_seed.png mode 0777 unpacked executable native build refused chmod 644 bytes unchanged. Package 56,692 B sha 8e6e4427 96 files x2 CMP_IDENTICAL check/fits0 carry --check PASS 87 files 0 failures verify-sdk 1/1; gates slice strict0 e2e4/4 strict skills PASS. Next dark oak species."""
+
+[[versions]]
 version = "0.1.3"
 published = "2026-12-16"
 game = "26.3"
