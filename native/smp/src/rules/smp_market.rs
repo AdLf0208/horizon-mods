@@ -835,7 +835,7 @@ impl Market {
         }
         if self.config.dynamic.enabled {
             out.push(smp_style::kv(
-                "24h",
+                "Trend",
                 self.changes_line(&id, economy.now),
                 smp_style::GRAY,
                 Some(format!(" · {} traded", self.volume(&id, economy.now, 24))),

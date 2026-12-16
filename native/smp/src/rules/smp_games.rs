@@ -68,16 +68,26 @@ pub struct Games {
 }
 
 fn coinflip_help() -> Vec<Out> {
-    smp_style::help(
+    use smp_style::HelpRow;
+    smp_style::help_rows(
         "Coinflip",
         &[
-            (
+            HelpRow::suggest(
                 "/coinflip <amount> [player]",
+                "/coinflip ",
                 "Offer a 50/50 coinflip wager.",
             ),
-            ("/coinflip accept <player>", "Accept a waiting coinflip."),
-            ("/coinflip list", "Show open coinflips."),
-            ("/coinflip cancel", "Cancel your waiting coinflip."),
+            HelpRow::suggest(
+                "/coinflip accept <player>",
+                "/coinflip accept ",
+                "Accept a waiting coinflip.",
+            ),
+            HelpRow::run("/coinflip list", "Show open coinflips."),
+            HelpRow::suggest(
+                "/coinflip cancel",
+                "/coinflip cancel",
+                "Cancel your waiting coinflip.",
+            ),
         ],
         None,
     )

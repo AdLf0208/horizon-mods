@@ -3137,7 +3137,7 @@ fn menu_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
                 "Confirmed (click to take it back)",
                 "green",
             )),
-            Cell::Cancel => Some(g.button(smp_style::icons::REJECT, "Cancel the trade", "red")),
+            Cell::Cancel => Some(g.button(smp_style::icons::CLOSE, "Cancel the trade", "red")),
             Cell::Other(name, true) => Some(g.button(
                 smp_style::icons::CONFIRM,
                 &format!("{name} confirmed"),
@@ -4247,7 +4247,7 @@ fn market_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, now: i64) -> Vec<Option
                     // payout sell (the rest are handed back straight away).
                     let (gets, done) = smp.market.value(&id, n, false);
                     let mut b = g.button(
-                        "minecraft:red_concrete",
+                        smp_style::icons::REJECT,
                         &format!("Sell {done} for {}", money(gets)),
                         "red",
                     );
@@ -4883,7 +4883,7 @@ fn ah_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, admin: bool) -> Vec<Option<
                         "green",
                     )
                 }
-                C::Cancel => g.button(smp_style::icons::REJECT, "Back", "red"),
+                C::Cancel => g.button(smp_style::icons::CLOSE, "Back", "red"),
                 C::Back => g.button(smp_style::icons::NAV, "Back", "white"),
                 C::Prev => g.button(smp_style::icons::NAV, "Previous page", "white"),
                 C::Next => g.button(smp_style::icons::NAV, "Next page", "white"),

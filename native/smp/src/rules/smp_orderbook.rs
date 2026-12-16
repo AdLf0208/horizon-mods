@@ -498,7 +498,7 @@ impl Economy {
         } else {
             smp_style::line_with_button(
                 format!(
-                    "Claimed {} ({remaining} left — free space and click",
+                    "Claimed {} ({remaining} left — free space to claim the rest).",
                     claimed_items.join(", ")
                 ),
                 smp_style::GREEN,

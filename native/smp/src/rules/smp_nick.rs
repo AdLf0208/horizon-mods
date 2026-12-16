@@ -355,18 +355,28 @@ impl Nicks {
             return Some(vec![Out::Error("Nicknames are off on this server.".into())]);
         }
         let nick_help = || {
-            let mut entries = vec![
-                ("/nick <name>", "Pick a nickname (shown as ~name)."),
-                ("/nick off", "Remove your nickname."),
-                ("/realname <nick>", "Find the player behind a nickname."),
+            use smp_style::HelpRow;
+            let mut rows = vec![
+                HelpRow::suggest(
+                    "/nick <name>",
+                    "/nick ",
+                    "Pick a nickname (shown as ~name).",
+                ),
+                HelpRow::suggest("/nick off", "/nick off", "Remove your nickname."),
+                HelpRow::suggest(
+                    "/realname <nick>",
+                    "/realname ",
+                    "Find the player behind a nickname.",
+                ),
             ];
             if me.may.has(May::NickOthers) {
-                entries.push((
+                rows.push(HelpRow::suggest(
                     "/nick <player> <nick|off>",
+                    "/nick ",
                     "Set or clear another player's nickname.",
                 ));
             }
-            smp_style::help("Nicknames", &entries, None)
+            smp_style::help_rows("Nicknames", &rows, None)
         };
         Some(match (name, args) {
             ("nick", ["help"]) => nick_help(),

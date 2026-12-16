@@ -264,7 +264,7 @@ pub(super) fn open(
                 if bid {
                     "Cancel and refund coins"
                 } else {
-                    "Cancel and return to mail"
+                    "Cancel and return items"
                 },
                 "red",
             ));

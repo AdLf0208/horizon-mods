@@ -1097,9 +1097,13 @@ impl Places {
                 ],
                 None,
             ),
-            "rtp" | "wild" => smp_style::help(
+            "rtp" | "wild" => smp_style::help_rows(
                 "Random Teleport",
-                &[("/rtp", "Teleport to a random safe spot in the Overworld.")],
+                &[smp_style::HelpRow::suggest(
+                    "/rtp",
+                    "/rtp",
+                    "Teleport to a random safe spot in the Overworld.",
+                )],
                 Some("Alias: /wild"),
             ),
             _ => vec![Out::Error("You may not use this command.".into())],

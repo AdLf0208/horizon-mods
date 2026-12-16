@@ -177,21 +177,36 @@ impl<S: Clone + PartialEq> Trades<S> {
         self.requests.retain(|r| now - r.at < REQUEST_MS);
         let err = |s: &str| Some((vec![Out::Error(s.to_owned())], Vec::new()));
         let help = || {
+            use smp_style::HelpRow;
             Some((
-                smp_style::help(
+                smp_style::help_rows(
                     "Player Trading",
                     &[
-                        ("/trade <player>", "Request a trade with a nearby player."),
-                        (
+                        HelpRow::suggest(
+                            "/trade <player>",
+                            "/trade ",
+                            "Request a trade with a nearby player.",
+                        ),
+                        HelpRow::suggest(
                             "/trade accept [player]",
+                            "/trade accept ",
                             "Accept an incoming trade request.",
                         ),
-                        ("/trade deny [player]", "Decline an incoming trade request."),
-                        (
+                        HelpRow::suggest(
+                            "/trade deny [player]",
+                            "/trade deny ",
+                            "Decline an incoming trade request.",
+                        ),
+                        HelpRow::suggest(
                             "/trade money <amount>",
+                            "/trade money ",
                             "Set your coin offer in an open trade.",
                         ),
-                        ("/trade cancel", "Cancel your trade or pending request."),
+                        HelpRow::suggest(
+                            "/trade cancel",
+                            "/trade cancel",
+                            "Cancel your trade or pending request.",
+                        ),
                     ],
                     None,
                 ),

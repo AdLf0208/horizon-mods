@@ -558,17 +558,26 @@ impl Claims {
         );
         let me_key = smp_store::uuid_string(me.uuid);
         let claims_help = || {
-            smp_style::help(
+            use smp_style::HelpRow;
+            smp_style::help_rows(
                 "Land Claims",
                 &[
-                    ("/claim", "Claim the chunk you stand in."),
-                    ("/claim info", "Check who owns this chunk."),
-                    ("/claim show", "Outline nearby claims with particles."),
-                    ("/unclaim", "Release your claim on this chunk."),
-                    ("/claims", "List your claimed chunks and trusted players."),
-                    ("/claims map", "Show a chunk map around you."),
-                    ("/trust <player>", "Allow a friend to build on your claims."),
-                    ("/untrust <player>", "Remove a player's build access."),
+                    HelpRow::suggest("/claim", "/claim", "Claim the chunk you stand in."),
+                    HelpRow::run("/claim info", "Check who owns this chunk."),
+                    HelpRow::run("/claim show", "Outline nearby claims with particles."),
+                    HelpRow::suggest("/unclaim", "/unclaim", "Release your claim on this chunk."),
+                    HelpRow::run("/claims", "List your claimed chunks and trusted players."),
+                    HelpRow::run("/claims map", "Show a chunk map around you."),
+                    HelpRow::suggest(
+                        "/trust <player>",
+                        "/trust ",
+                        "Allow a friend to build on your claims.",
+                    ),
+                    HelpRow::suggest(
+                        "/untrust <player>",
+                        "/untrust ",
+                        "Remove a player's build access.",
+                    ),
                 ],
                 None,
             )
