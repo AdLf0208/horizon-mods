@@ -102,6 +102,8 @@ pub struct Smp {
     shop: Shop,
     /// The `/market` menus open.
     market_menus: smp_market_menu::Menus,
+    order_menus: HashMap<u128, orders::View>,
+    quotes: HashMap<u128, HashMap<usize, orders::Button>>,
     /// When `web/market.json` was last written (ms).
     market_web: i64,
     /// Where the web pages are sent.
@@ -217,6 +219,8 @@ impl Smp {
 /// Fast-path atomic indicating `level_tick_post` has region-local player work to inspect.
 static REGION_WORK: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+#[path = "order_glue.rs"]
+mod orders;
 #[path = "sell_glue.rs"]
 mod sell;
 
@@ -368,6 +372,8 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
         shop_config: config.shop,
         shop: Shop::default(),
         market_menus: Default::default(),
+        order_menus: Default::default(),
+        quotes: Default::default(),
         market_web: 0,
         web: config.web.clone(),
         trades: Trades::default(),
@@ -606,6 +612,11 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "shop",
         "market",
         "market <item:item>",
+        "orders",
+        "order buy <item:word> <count:integer> <price:integer>",
+        "order sell <item:word> <count:integer> <price:integer>",
+        "order cancel <id:word>",
+        "order claim",
         "trade <player:player_name>",
         "trade accept [player:player_name]",
         "trade deny [player:player_name]",
@@ -703,6 +714,9 @@ pub fn commands(commands: &mut Vec<Usage>) {
 struct GameBag<'a, 'g>(&'a mut Game<'g>);
 
 impl Bag for GameBag<'_, '_> {
+    fn stackable(&self, item: &str) -> bool {
+        self.0.max_stack_size(item).is_some_and(|max| max > 1)
+    }
     fn held(&self) -> Option<(String, u32, bool)> {
         self.0.native_held()
     }
@@ -1008,9 +1022,9 @@ impl smp_auction::Hand for GameBag<'_, '_> {
     }
 }
 
-const COMMANDS: [&str; 16] = [
-    "balance", "bal", "pay", "baltop", "eco", "money", "worth", "sell", "buy", "shop", "market",
-    "trade", "coinflip", "lottery", "ah", "casino",
+const COMMANDS: [&str; 18] = [
+    "order", "orders", "balance", "bal", "pay", "baltop", "eco", "money", "worth", "sell", "buy",
+    "shop", "market", "trade", "coinflip", "lottery", "ah", "casino",
 ];
 
 /// The world border of the Overworld, as the game has it now; None without a level (the default border, 60
@@ -1286,7 +1300,7 @@ fn process_region_work(
                 .get(&uuid)
                 .is_some_and(|v| v.0.is_some())
             {
-                ops.push((uuid, market_items(game, smp, uuid, now)));
+                ops.push((uuid, refresh_market_items(game, smp, uuid, now)));
             }
         }
         let local_sells: Vec<u128> = smp
@@ -1431,13 +1445,13 @@ fn process_region_work(
         let mut ops = Vec::new();
         for u in local {
             if let Some(wholes) = smp.region.sell_returns.remove(&u) {
-                ops.push((u, wholes));
+                ops.push((u, wholes, smp.market.config.orders.enabled));
             }
         }
         ops
     };
-    for (uuid, wholes) in sell_ops {
-        let (to_mail, out) = sell::deliver_queued(game, uuid, wholes);
+    for (uuid, wholes, orders) in sell_ops {
+        let (to_mail, out) = sell::deliver_queued(game, uuid, wholes, orders);
         if !to_mail.is_empty() {
             let mut guard = state(smp_dir.to_path_buf(), &*game.h);
             if let Some(smp) = guard.as_mut() {
@@ -1889,12 +1903,12 @@ fn heads() -> bool {
 /// The command words that do nothing in this world: a part an operator switched off (`/smp off`),
 /// or one `config.json` leaves off (gambling is off until the owner turns it on).
 pub(crate) fn disabled_words(host: &mut dyn mod_api::ServerHost) -> Vec<&'static str> {
-    const WORDS: [&str; 40] = [
-        "balance", "bal", "pay", "baltop", "eco", "money", "worth", "sell", "buy", "shop",
-        "market", "ah", "trade", "coinflip", "lottery", "casino", "claim", "unclaim", "claims",
-        "trust", "untrust", "sidebar", "nick", "realname", "spawn", "setspawn", "home", "sethome",
-        "delhome", "homes", "warp", "warps", "setwarp", "delwarp", "tpa", "tpahere", "tpaccept",
-        "tpdeny", "rules", "back",
+    const WORDS: [&str; 42] = [
+        "order", "orders", "balance", "bal", "pay", "baltop", "eco", "money", "worth", "sell",
+        "buy", "shop", "market", "ah", "trade", "coinflip", "lottery", "casino", "claim",
+        "unclaim", "claims", "trust", "untrust", "sidebar", "nick", "realname", "spawn",
+        "setspawn", "home", "sethome", "delhome", "homes", "warp", "warps", "setwarp", "delwarp",
+        "tpa", "tpahere", "tpaccept", "tpdeny", "rules", "back",
     ];
     let game = Game::new(host);
     let Some(dir) = game.native_world_dir() else {
@@ -1917,6 +1931,7 @@ pub(crate) fn disabled_words(host: &mut dyn mod_api::ServerHost) -> Vec<&'static
                     "coinflip" | "lottery" => !gambling,
                     "casino" => !gambling || !smp.casino.config.enabled,
                     "worth" | "sell" | "buy" | "shop" | "market" => !market,
+                    "order" | "orders" => !market || !smp.market.config.orders.enabled,
                     "ah" => !auction,
                     "claim" | "unclaim" | "claims" | "trust" | "untrust" => !claims,
                     _ => false,
@@ -2173,6 +2188,8 @@ pub(crate) fn perform(
                 "Homes and warps are off: their file can't be read (see the server log).".into(),
             )],
         }
+    } else if matches!(word, "order" | "orders") {
+        orders::command(game, smp, &me, trades, line).unwrap_or_else(|err| vec![Out::Error(err)])
     } else if word == "sell" {
         sell::open(game, smp, &me, trades, line)
     } else if word == "shop" || word == "market" {
@@ -3277,6 +3294,14 @@ pub(crate) fn menu_clicked(
         tell(game, uuid, vec![refusal]);
         return;
     }
+    if smp
+        .order_menus
+        .get(&uuid)
+        .is_some_and(|v| v.window == window)
+    {
+        orders::clicked(game, smp, uuid, slot);
+        return;
+    }
     if sell::owns(smp, uuid, window) {
         sell::clicked(game, smp, uuid, slot);
         return;
@@ -3352,6 +3377,10 @@ fn menu_part(smp: &Smp, uuid: u128, window: i32) -> Option<Part> {
     let open = |v: Option<i32>| v == Some(window);
     if smp.shop.views.get(&uuid).is_some_and(|v| open(v.0))
         || smp.market_menus.views.get(&uuid).is_some_and(|v| open(v.0))
+        || smp
+            .order_menus
+            .get(&uuid)
+            .is_some_and(|v| v.window == window)
         || sell::owns(smp, uuid, window)
     {
         return Some(Part::Market);
@@ -3434,6 +3463,7 @@ fn switched(
                     .views
                     .keys()
                     .chain(smp.market_menus.views.keys())
+                    .chain(smp.order_menus.keys())
                     .chain(smp.sell_boxes.keys())
                     .copied()
                     .collect();
@@ -3524,6 +3554,14 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
     };
     let mut guard = state(dir.join(smp_store::DIR), &*game.h);
     let smp = guard.as_mut().expect("opened");
+    if smp
+        .order_menus
+        .get(&uuid)
+        .is_some_and(|v| v.window == window)
+    {
+        smp.order_menus.remove(&uuid);
+        return;
+    }
     if sell::owns(smp, uuid, window) {
         sell::closed(game, smp, uuid);
         return;
@@ -3543,6 +3581,7 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
         .get(&uuid)
         .is_some_and(|v| v.0 == Some(window))
     {
+        smp.quotes.remove(&uuid);
         smp.market_menus.views.remove(&uuid);
         return;
     }
@@ -3953,7 +3992,7 @@ fn change_line(label: &str, change: Option<f64>) -> (String, &'static str) {
 }
 
 /// An item's prices and moves, as lore lines: what the market asks and what it pays.
-fn price_lines(smp: &Smp, id: &str, now: i64) -> Vec<(String, &'static str)> {
+fn price_lines(smp: &Smp, uuid: u128, id: &str, now: i64) -> Vec<(String, &'static str)> {
     let price = smp.market.price(id);
     let money = |n: i64| {
         smp.economy
@@ -3974,6 +4013,12 @@ fn price_lines(smp: &Smp, id: &str, now: i64) -> Vec<(String, &'static str)> {
             false => ("Sell: the market doesn't buy it".to_owned(), "gray"),
         },
     ];
+    if smp.market.config.orders.enabled
+        && let Ok(e) = &smp.economy
+    {
+        let players = e.orders.prices(&smp.market, id, uuid, now);
+        lines.splice(0..0, players.into_iter().map(|line| (line, "aqua")));
+    }
     lines.push(change_line("1 h", smp.market.change(id, now, 60)));
     lines.push(change_line("24 h", smp.market.change(id, now, 24 * 60)));
     lines
@@ -4020,17 +4065,49 @@ fn sell_all_button(
     (title, lore)
 }
 
+/// A minute refresh can show a new price but cannot authorize a worse
+/// trade on behalf of a click already in flight.
+fn refresh_market_items(
+    g: &Game<'_>,
+    smp: &mut Smp,
+    uuid: u128,
+    now: i64,
+) -> Vec<Option<ItemStack>> {
+    let old = smp.quotes.remove(&uuid);
+    let items = market_items(g, smp, uuid, now);
+    if let Some(old) = old
+        && let Some(live) = smp.quotes.get_mut(&uuid)
+    {
+        for (slot, button) in old {
+            if live.get(&slot).is_some_and(|new| new.worse_than(&button)) {
+                live.insert(slot, button);
+            }
+        }
+    }
+    items
+}
+
 /// The `/market` menu's cells as items.
-fn market_items(g: &Game<'_>, smp: &Smp, uuid: u128, now: i64) -> Vec<Option<ItemStack>> {
+fn market_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, now: i64) -> Vec<Option<ItemStack>> {
     use smp_market_menu::{Cell as C, Chart};
     let economy = smp.economy.as_ref().ok();
     let money = |n: i64| economy.map_or_else(|| n.to_string(), |e| e.money(n));
     let name = |id: &str| smp_market::title_name(id);
-    smp.market_menus
+    let mut quotes = HashMap::new();
+    let items = smp
+        .market_menus
         .layout(&smp.shop_config, &smp.market.config, uuid)
         .into_iter()
-        .map(|cell| {
+        .enumerate()
+        .map(|(slot, cell)| {
+            if smp.market.config.orders.enabled
+                && let Some((button, quote)) = orders::market_button(g, smp, uuid, &cell)
+            {
+                quotes.insert(slot, quote);
+                return Some(button);
+            }
             Some(match cell {
+                C::Orders => g.button("minecraft:chest", "Orders / Mail", "aqua"),
                 C::Empty => return None,
                 C::Filler => g.button("minecraft:gray_stained_glass_pane", " ", "gray"),
                 C::Category(icon, title, n) => g.with_lore(
@@ -4038,11 +4115,11 @@ fn market_items(g: &Game<'_>, smp: &Smp, uuid: u128, now: i64) -> Vec<Option<Ite
                     &[(format!("{n} items"), "gray")],
                 ),
                 C::Item(id) => {
-                    let lines = price_lines(smp, &id, now);
+                    let lines = price_lines(smp, uuid, &id, now);
                     g.with_lore(g.button(&id, &name(&id), "white"), &lines)
                 }
                 C::Detail(id) => {
-                    let mut lines = price_lines(smp, &id, now);
+                    let mut lines = price_lines(smp, uuid, &id, now);
                     let base = smp.market.base(&id);
                     lines.push((
                         format!("Base price: {}", money(base.buy.max(base.sell))),
@@ -4123,7 +4200,11 @@ fn market_items(g: &Game<'_>, smp: &Smp, uuid: u128, now: i64) -> Vec<Option<Ite
                 C::Close => g.button("minecraft:barrier", "Close", "red"),
             })
         })
-        .collect()
+        .collect();
+    if smp.market.config.orders.enabled {
+        smp.quotes.insert(uuid, quotes);
+    }
+    items
 }
 
 /// The three biggest risers and fallers over 24 h (at least 1%).
@@ -4217,7 +4298,15 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
     let mut out = Vec::new();
     match click {
         Click::Nothing => return,
+        Click::Orders => {
+            let result = orders::command(game, smp, &me, matches!(p.game_mode, 0 | 2), "orders");
+            if let Err(err) = result {
+                tell(game, uuid, vec![Out::Error(err)]);
+            }
+            return;
+        }
         Click::Close => {
+            smp.quotes.remove(&uuid);
             smp.market_menus.views.remove(&uuid);
             game.native_close_menu(uuid);
             return;
@@ -4233,6 +4322,25 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
             out.push(Out::Error(
                 "That stack is quarantined and can't be sold.".into(),
             ));
+        }
+        _ if smp.market.config.orders.enabled => {
+            if !game.is_local_player(uuid) {
+                return;
+            }
+            let Some(button) = smp.quotes.get(&uuid).and_then(|buttons| buttons.get(&slot)) else {
+                return;
+            };
+            let Ok(e) = &mut smp.economy else { return };
+            e.seen(uuid, &me.name);
+            let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
+            game.acting = Some(uuid);
+            out = button.execute(&mut smp.market, e, &me, &mut GameBag(game), played);
+            // Rotate the window ID. A queued second click from the old
+            // screen cannot accept a new, more expensive quote.
+            let line = format!("market {}", button.item());
+            out.extend(open_market(game, smp, &me, &line, now));
+            tell(game, uuid, out);
+            return;
         }
         trade => {
             let Ok(economy) = &mut smp.economy else {
@@ -4366,7 +4474,7 @@ fn market_minute(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlay
         .collect();
     for uuid in open {
         if game.is_local_player(uuid) {
-            let items = market_items(game, smp, uuid, now);
+            let items = refresh_market_items(game, smp, uuid, now);
             game.native_set_menu_items(uuid, items);
         } else {
             smp.region.market_refreshes.insert(uuid);
@@ -4864,7 +4972,10 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     // A player who left with a `/sell` menu open: its items are settled (mailed, as they can't be given).
     let gone = std::mem::take(&mut *LEFT.lock().unwrap_or_else(|e| e.into_inner()));
     for uuid in gone {
-        sell::closed(game, smp, uuid);
+        smp.order_menus.remove(&uuid);
+        smp.quotes.remove(&uuid);
+        smp.market_menus.views.remove(&uuid);
+        sell::disconnected(game, smp, uuid);
     }
     note_spawns(smp);
     // Who is still waiting for their random start, by entity id, for `settling_hurt`: refreshed while anyone
@@ -5024,6 +5135,11 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         let _span = crate::spans::guard("smp_market");
         for w in smp.market.warnings.drain(..) {
             log::warn!("[smp] market: {w}");
+        }
+        if let Ok(e) = &mut smp.economy
+            && let Err(err) = e.expire_orders()
+        {
+            log::error!("[smp] order expiry: {err}");
         }
         let moved = smp.market.tick(now);
         if moved || now - smp.market_web >= 5 * 60_000 {

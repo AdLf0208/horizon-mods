@@ -81,7 +81,7 @@ impl Part {
     pub fn of_command(word: &str) -> Option<Part> {
         Some(match word {
             "balance" | "bal" | "pay" | "baltop" | "eco" | "money" => Part::Economy,
-            "worth" | "sell" | "buy" | "shop" | "market" => Part::Market,
+            "worth" | "sell" | "buy" | "shop" | "market" | "order" | "orders" => Part::Market,
             "ah" => Part::Auction,
             "trade" => Part::Trades,
             "coinflip" | "lottery" | "casino" => Part::Gambling,

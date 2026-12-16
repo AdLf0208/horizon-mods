@@ -13,6 +13,7 @@ use crate::{
     smp_auction::Whole,
     smp_economy::{Out, Player},
     smp_market::{self, Bag, Counts},
+    smp_orderbook::Sale,
     smp_switch::Part,
 };
 use mod_api::{ItemStack, Text};
@@ -32,6 +33,8 @@ const WHY: &str = "sell menu";
 pub(super) struct SellBox {
     pub(super) window: i32,
     slots: Vec<Option<(ItemStack, Whole)>>,
+    delivery: Option<u64>,
+    quoted: Option<Sale>,
 }
 
 /// Host operations used by `/sell`, implemented by `Game` in production and a lightweight fake in unit tests.
@@ -225,7 +228,8 @@ fn render(
     smp: &Smp,
     uuid: u128,
     slots: &[Option<(ItemStack, Whole)>],
-) -> Vec<Option<ItemStack>> {
+    delivery: Option<u64>,
+) -> (Vec<Option<ItemStack>>, Option<Sale>) {
     let mut view: Vec<Option<ItemStack>> = slots
         .iter()
         .take(ITEM_SLOTS)
@@ -236,7 +240,53 @@ fn render(
         *cell = Some(game.button("minecraft:gray_stained_glass_pane", " ", "gray"));
     }
     let (counts, has_items) = box_counts(game, slots);
-    let (title, color, lore) = preview_button(smp, uuid, &counts, has_items);
+    let quote = if smp.market.config.orders.enabled {
+        let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
+        smp.economy
+            .as_ref()
+            .ok()
+            .map(|e| smp.market.sale_quote(e, uuid, &counts, played, delivery))
+    } else {
+        None
+    };
+    let (title, color, lore) = if let Some(sale) = &quote {
+        let mut lines = Vec::new();
+        if let Some(id) = delivery
+            && let Ok(e) = &smp.economy
+            && let Some((_, order)) = e.orders.get(id)
+        {
+            lines.push((
+                format!(
+                    "{} × {} @ {}c",
+                    order.remaining_qty,
+                    smp_market::title_name(&order.item),
+                    order.unit_price
+                ),
+                "aqua",
+            ));
+            lines.push(("Other items return to you".into(), "gray"));
+        }
+        let players: i64 = sale.lines.iter().map(|q| q.total - q.npc_coins).sum();
+        lines.push((format!("Players after tax: {players}c"), "aqua"));
+        if delivery.is_none() {
+            lines.push((format!("Market: {}c", sale.total - players), "gold"));
+        }
+        for q in sale.lines.iter().take(MAX_PREVIEW_LINES) {
+            lines.push((
+                format!(
+                    "{} × {}: {}c",
+                    q.qty,
+                    smp_market::title_name(&q.item),
+                    q.total
+                ),
+                "white",
+            ));
+        }
+        lines.push(("Click or close to confirm".into(), "gray"));
+        (format!("Sell for {}c", sale.total), "green", lines)
+    } else {
+        preview_button(smp, uuid, &counts, has_items)
+    };
     let preview = game.button("minecraft:emerald", &title, color);
     view[PREVIEW] = Some(if lore.is_empty() {
         preview
@@ -247,18 +297,27 @@ fn render(
         game.button("minecraft:barrier", "Cancel (return all items)", "red"),
         &[("Closes the menu without selling".into(), "gray")],
     ));
-    view
+    (view, quote)
 }
 
 /// Renders the live payout preview for `uuid`'s open `/sell` menu, if still open.
 pub(super) fn render_open(
     game: &impl SellHost,
-    smp: &Smp,
+    smp: &mut Smp,
     uuid: u128,
 ) -> Option<Vec<Option<ItemStack>>> {
-    smp.sell_boxes
-        .get(&uuid)
-        .map(|b| render(game, smp, uuid, &b.slots))
+    if !game.is_local_player(uuid) {
+        return None;
+    }
+    let b = smp.sell_boxes.get(&uuid)?;
+    let (items, quote) = render(game, smp, uuid, &b.slots, b.delivery);
+    // A background refresh cannot waive the payout the player has seen.
+    if let Some(new) = quote
+        && b.quoted.as_ref().is_none_or(|old| new.total > old.total)
+    {
+        smp.sell_boxes.get_mut(&uuid)?.quoted = Some(new);
+    }
+    Some(items)
 }
 
 /// Whether `window` is `uuid`'s open `/sell` menu.
@@ -279,6 +338,20 @@ pub(super) fn open(
     if line.split_whitespace().count() > 1 {
         return Vec::new();
     }
+    open_box(game, smp, me, trades, None)
+}
+
+pub(super) fn deliver(game: &mut impl SellHost, smp: &mut Smp, me: &Player, id: u64) -> Vec<Out> {
+    open_box(game, smp, me, true, Some(id))
+}
+
+fn open_box(
+    game: &mut impl SellHost,
+    smp: &mut Smp,
+    me: &Player,
+    trades: bool,
+    delivery: Option<u64>,
+) -> Vec<Out> {
     if !smp.market.config.enabled {
         return vec![Out::Error("The market is closed.".into())];
     }
@@ -300,11 +373,20 @@ pub(super) fn open(
         finish(game, smp, me.uuid, old);
     }
     let slots = vec![None; ITEM_SLOTS];
-    let initial = render(game, smp, me.uuid, &slots);
-    let window = game.open_menu(me.uuid, ROWS, Text::literal("Sell"), initial);
+    let (initial, quoted) = render(game, smp, me.uuid, &slots, delivery);
+    let title = delivery.map_or_else(|| "Sell".into(), |id| format!("Deliver to order #{id}"));
+    let window = game.open_menu(me.uuid, ROWS, Text::literal(title), initial);
     match window {
         Some(window) => {
-            smp.sell_boxes.insert(me.uuid, SellBox { window, slots });
+            smp.sell_boxes.insert(
+                me.uuid,
+                SellBox {
+                    window,
+                    slots,
+                    delivery,
+                    quoted,
+                },
+            );
             Vec::new()
         }
         None => vec![Out::Error("The sell menu couldn't open.".into())],
@@ -325,6 +407,14 @@ pub(super) fn clicked(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, slot:
         game.close_menu(uuid);
         return;
     }
+    if !game.is_local_player(uuid) {
+        return;
+    }
+    if slot == PREVIEW as i32 && smp.market.config.orders.enabled {
+        closed(game, smp, uuid);
+        game.close_menu(uuid);
+        return;
+    }
     let mut out = Vec::new();
     match native_menu_inventory_slot(SIZE, slot) {
         Some(i) => {
@@ -334,6 +424,20 @@ pub(super) fn clicked(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, slot:
             else {
                 return;
             };
+            if smp.market.config.orders.enabled
+                && (!plain(&stack)
+                    || game
+                        .max_stack_size(&game.item_id(&stack))
+                        .is_none_or(|max| max <= 1))
+            {
+                game.tell_out(
+                    uuid,
+                    vec![Out::Error(
+                        "Only plain stackable items. Use /ah for unique items.".into(),
+                    )],
+                );
+                return;
+            }
             let whole = game
                 .encode_whole(&stack)
                 .filter(|w| game.decode_whole(&w.data).as_ref() == Some(&stack));
@@ -384,8 +488,11 @@ pub(super) fn clicked(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, slot:
     let items = smp
         .sell_boxes
         .get(&uuid)
-        .map(|b| render(game, smp, uuid, &b.slots));
-    if let Some(items) = items {
+        .map(|b| render(game, smp, uuid, &b.slots, b.delivery));
+    if let Some((items, quote)) = items {
+        if let Some(b) = smp.sell_boxes.get_mut(&uuid) {
+            b.quoted = quote;
+        }
         game.set_menu_items(uuid, items);
     }
     game.tell_out(uuid, out);
@@ -406,6 +513,18 @@ fn cancel(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
     }
     if player.is_some() {
         game.tell_out(uuid, out);
+    }
+}
+
+pub(super) fn disconnected(game: &mut impl SellHost, smp: &mut Smp, uuid: u128) {
+    if smp.market.config.orders.enabled {
+        if let Some(b) = smp.sell_boxes.remove(&uuid) {
+            for (_, whole) in b.slots.into_iter().flatten() {
+                mail(smp, uuid, whole);
+            }
+        }
+    } else {
+        closed(game, smp, uuid);
     }
 }
 
@@ -455,7 +574,15 @@ fn finish(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
         // The guard's playtime rule counts as for the menus' sales.
         let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
         let now = economy.now;
-        out = smp.market.sell_box(economy, &me, &mut counts, now, played);
+        out = if let Some(quoted) = b.quoted {
+            let sale = smp
+                .market
+                .sale_quote(economy, uuid, &counts, played, b.delivery);
+            smp.market
+                .exchange_sell(economy, &me, &mut counts, sale, Some(&quoted))
+        } else {
+            smp.market.sell_box(economy, &me, &mut counts, now, played)
+        };
     }
     // The plain items not sold, as stacks again.
     for (id, mut left) in counts.carried() {
@@ -468,6 +595,11 @@ fn finish(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
                 .and_then(|s| Some((game.encode_whole(&s)?, s)))
             {
                 Some((whole, stack)) => back.push((stack, whole)),
+                None if smp.market.config.orders.enabled => {
+                    if let Ok(e) = &mut smp.economy {
+                        e.mail_plain(uuid, &id, n);
+                    }
+                }
                 None => log::error!("[smp] the sell menu lost {n} {id}: it can't be made again"),
             }
         }
@@ -502,6 +634,16 @@ fn give_back(
             continue;
         };
         given += count - rest.count();
+        if smp.market.config.orders.enabled
+            && let Ok(e) = &mut smp.economy
+        {
+            e.mail_plain(uuid, &whole.item, rest.count());
+            out.push(Out::Reply(format!(
+                "{} items returned to /order claim.",
+                rest.count()
+            )));
+            continue;
+        }
         let Some(whole) = rest_whole(game, whole, &rest, count) else {
             continue;
         };
@@ -536,6 +678,7 @@ pub(super) fn deliver_queued(
     game: &mut Game<'_>,
     uuid: u128,
     wholes: Vec<Whole>,
+    orders: bool,
 ) -> (Vec<Whole>, Vec<Out>) {
     let mut to_mail = Vec::new();
     let mut out = Vec::new();
@@ -552,6 +695,15 @@ pub(super) fn deliver_queued(
             continue;
         };
         given += count - rest.count();
+        if orders {
+            mailed += rest.count();
+            to_mail.push(Whole {
+                item: whole.item,
+                count: rest.count(),
+                data: String::new(),
+            });
+            continue;
+        }
         let Some(whole) = rest_whole(game, whole, &rest, count) else {
             continue;
         };
@@ -575,8 +727,9 @@ pub(super) fn deliver_queued(
         )));
     }
     if mailed > 0 {
+        let command = if orders { "/order claim" } else { "/ah claim" };
         out.push(Out::Error(format!(
-            "{mailed} items couldn't be given back: they wait in your mail (/ah claim)."
+            "{mailed} items couldn't be given back: they wait in your mail ({command})."
         )));
     }
     (to_mail, out)
@@ -614,6 +767,13 @@ fn rest_whole(game: &impl SellHost, old: Whole, rest: &ItemStack, was: u32) -> O
 
 /// A stack to `uuid`'s auction-house mail; logged as lost when there is no auction house to keep it.
 fn mail(smp: &mut Smp, uuid: u128, whole: Whole) {
+    // With orders enabled the box admits only plain stackable items.
+    if smp.market.config.orders.enabled
+        && let Ok(e) = &mut smp.economy
+    {
+        e.mail_plain(uuid, &whole.item, whole.count);
+        return;
+    }
     match &mut smp.auction {
         Some(a) => a.mail_whole(uuid, whole, WHY),
         None => log::error!(
@@ -855,6 +1015,8 @@ mod tests {
                 shop_config: Default::default(),
                 shop: Default::default(),
                 market_menus: Default::default(),
+                order_menus: Default::default(),
+                quotes: Default::default(),
                 market_web: 0,
                 web: Default::default(),
                 trades: Default::default(),
@@ -1011,11 +1173,11 @@ mod tests {
             host.give_slot(uuid, 0, "minecraft:diamond", 16);
             let (mut smp, dir) = test_smp("render-open", uuid);
 
-            assert!(render_open(&host, &smp, uuid).is_none());
+            assert!(render_open(&host, &mut smp, uuid).is_none());
             assert!(open(&mut host, &mut smp, &me, true, "sell").is_empty());
             clicked(&mut host, &mut smp, uuid, (SIZE + 27) as i32);
 
-            let items = render_open(&host, &smp, uuid).expect("open /sell box renders");
+            let items = render_open(&host, &mut smp, uuid).expect("open /sell box renders");
             assert_eq!(items.len(), SIZE);
             assert!(items[0].is_some());
             assert_eq!(
@@ -1024,7 +1186,7 @@ mod tests {
             );
 
             closed(&mut host, &mut smp, uuid);
-            assert!(render_open(&host, &smp, uuid).is_none());
+            assert!(render_open(&host, &mut smp, uuid).is_none());
             std::fs::remove_dir_all(dir).ok();
         }
     }

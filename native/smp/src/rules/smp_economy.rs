@@ -133,6 +133,7 @@ pub enum Out {
 pub struct Economy {
     pub config: Config,
     accounts: Accounts,
+    pub orders: super::smp_orderbook::Orders,
     path: PathBuf,
     audit: Audit,
     dirty: bool,
@@ -149,10 +150,12 @@ impl Economy {
     /// rather than start from nothing.
     pub fn open(dir: &std::path::Path, config: Config) -> Result<Self, String> {
         let path = dir.join("economy.json");
-        let accounts = read_json(&path)?;
+        let accounts: Accounts = read_json(&path)?;
+        let orders = super::smp_orderbook::Orders::load(accounts.ext.get("orders"))?;
         let mut economy = Self {
             config,
             accounts,
+            orders,
             path,
             audit: Audit::new(dir.join("audit.log")),
             dirty: false,
@@ -598,6 +601,64 @@ impl Economy {
     pub fn set_ext(&mut self, part: &str, value: serde_json::Value) {
         self.accounts.ext.insert(part.to_owned(), value);
         self.dirty = true;
+    }
+
+    pub(crate) fn orders_changed(&mut self) {
+        self.set_ext(
+            "orders",
+            serde_json::to_value(&self.orders).expect("serializable order book"),
+        );
+    }
+
+    /// Check every affected account and append the journal before publishing any leg.
+    /// Escrowing principal moves no money into or out of circulation.
+    pub(crate) fn settle_orders(
+        &mut self,
+        next: super::smp_orderbook::Orders,
+        mut change: super::smp_orderbook::Settlement,
+    ) -> Result<(), String> {
+        for (key, delta) in &change.balances {
+            let before = self
+                .accounts
+                .accounts
+                .get(key)
+                .ok_or("Unknown account.")?
+                .balance;
+            let after = before.checked_add(*delta).ok_or("Account limit reached.")?;
+            if after < 0 {
+                return Err("Insufficient funds.".into());
+            }
+            if after > MAX_AMOUNT * 1000 && *delta > 0 {
+                return Err("Account limit reached.".into());
+            }
+        }
+        let npc_kind = if change.npc > 0 { "sell" } else { "buy" };
+        if change.tax > 0 {
+            change
+                .events
+                .push(serde_json::json!({"kind":"order_tax","amount":change.tax,"flow":"burned"}));
+        }
+        for entry in &mut change.events {
+            entry["time"] = self.now.into();
+        }
+        self.audit.append_batch(&change.events)?;
+        for (key, delta) in change.balances {
+            self.accounts
+                .accounts
+                .get_mut(&key)
+                .expect("validated account")
+                .balance += delta;
+        }
+        if change.tax > 0 {
+            self.count_flow("order_tax", -change.tax);
+        }
+        if change.npc != 0 {
+            self.count_flow(npc_kind, change.npc);
+        }
+        self.orders = next;
+        self.orders_changed();
+        self.touch();
+        Ok(())
     }
 
     /// Writes `economy.json` when it changed (end of a tick, world closing).
