@@ -35,6 +35,14 @@ categories = ["storage"]
 tags = ["port", "storage"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "storagedelight.hmod"
+sha256 = "41b633236f1c19624cb8bfe3d82d992904866aa086255ca3e46959a864391b25"
+changelog = """StorageDelight 0.2.2 recut 7ec3f5b + comparator output tested @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.1 recut from retired 0a875da via repin-port --bump patch 0.2.1->0.2.2, no source change; coverage next workable row redstone comparator output not ported proven: 169/169 blocks fuel comparator empty 0 one stack 1 all 27 slots 15 vanilla-barrel differential 1 all 169 recipes; no glue engine computes mod container signal via pin has_analog_output/analog_output; two harness defects fixed survival reach + comparator recompute on neighbour change (vanilla barrel read 0 before poke) and earlier vacuous SELFTEST run rejected. Hosted GH run 49834193381 ROUTE_DECISION backend=github after CircleCI 401 on suspended token: 15 passed clippy0 fmt native-7ec3f5b-f116d2345869 package build0 e2e PASS EXIT:0 inverted SELFTEST FAIL observed {"block":"minecraft:air"} at 2,100,0 EXIT:1. Package 881,591 B sha 41b63323 x4 byte-identical no Cargo.lock deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e7/7 strict skills PASS. Next open/close sound + OPEN_BARREL stat via right_click_block/play_level_sound_at_position/player_stat_award scoreboard objective assertion."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-18"
 game = "26.3"
