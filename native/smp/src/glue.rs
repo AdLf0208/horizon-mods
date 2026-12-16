@@ -44,7 +44,7 @@ use std::{
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
-pub const VERSION: &str = "0.38.15";
+pub const VERSION: &str = "0.38.16";
 
 /// `config.json` in `world/horizon-smp/`, written with its defaults the
 /// first time, and again with the keys a newer version adds (values kept).
@@ -6038,7 +6038,12 @@ mod console_tests {
     }
 
     mod_api::impl_host_areas!(ConsoleTestHost, except(recipes, players));
-    mod_api::impl_server_host_areas!(ConsoleTestHost, except(services));
+    impl mod_api::prelude::ConfigServerHost for ConsoleTestHost {
+        fn world_dir(&self) -> Option<PathBuf> {
+            self.inner.world_dir.clone()
+        }
+    }
+    mod_api::impl_server_host_areas!(ConsoleTestHost, except(services, config));
 
     fn scratch_world(name: &str) -> PathBuf {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -6072,6 +6077,31 @@ mod console_tests {
             perform_console_in(&mut game, world.to_path_buf(), source, invocation, &mut ran);
         }
         (ran, host.feedback_lines())
+    }
+
+    #[test]
+    fn legacy_config_hides_order_commands_until_enabled() {
+        let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let world = scratch_world("order-commands");
+        let dir = world.join(smp_store::DIR);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("config.json"), r#"{"market":{"enabled":true}}"#).unwrap();
+        let mut host = ConsoleTestHost::new();
+        host.inner.world_dir = Some(world.clone());
+        let disabled = disabled_words(&mut host);
+        assert!(disabled.contains(&"order") && disabled.contains(&"orders"));
+        assert!(!disabled.contains(&"market"));
+        {
+            let mut guard = state(dir, &host);
+            let orders = &mut guard.as_mut().unwrap().market.config.orders;
+            assert!(!orders.enabled);
+            assert_eq!(orders.tax_percent, 3);
+            orders.enabled = true;
+        }
+        let disabled = disabled_words(&mut host);
+        assert!(!disabled.contains(&"order") && !disabled.contains(&"orders"));
+        closed();
+        std::fs::remove_dir_all(world).unwrap();
     }
 
     #[test]

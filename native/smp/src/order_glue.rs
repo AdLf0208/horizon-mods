@@ -30,7 +30,7 @@ impl Button {
         match (self, old) {
             (Self::Buy(new), Self::Buy(prev)) => new.total > prev.total || new.qty != prev.qty,
             (Self::Sell(_, new_qty, new), Self::Sell(_, prev_qty, prev)) => {
-                new.total < prev.total || new_qty != prev_qty
+                new_qty != prev_qty || !new.honors(prev)
             }
             _ => true,
         }
@@ -245,7 +245,7 @@ fn open(g: &mut Game<'_>, smp: &mut Smp, who: u128, mut page: Page) -> Result<()
                 let button = Button::Buy(q);
                 let note = (slot == 25 && o.remaining_qty > 2304)
                     .then_some("Limited to 2,304 items per click.");
-                slots[slot] = Some(button.draw(g, e, slot == 25, note));
+                slots[slot] = Some(button.draw(g, e, slot == 25 && note.is_none(), note));
                 actions.insert(slot, Action::Buy(o.id, button));
             }
         }
@@ -506,7 +506,71 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
 
 #[cfg(test)]
 mod tests {
-    use super::parse_order_id;
+    use super::*;
+
+    #[test]
+    fn refresh_cannot_authorize_selling_more_of_the_same_stack() {
+        let item = "minecraft:cobblestone";
+        let button = |qty, total| {
+            let line = Quote {
+                item: item.into(),
+                requested_qty: 64,
+                qty,
+                total,
+                ..Default::default()
+            };
+            Button::Sell(
+                item.into(),
+                64,
+                Sale {
+                    lines: vec![line],
+                    total,
+                },
+            )
+        };
+        let old = button(1, 50);
+        assert!(button(64, 63).worse_than(&old));
+        assert!(!button(1, 55).worse_than(&old));
+    }
+
+    #[test]
+    fn capped_purchase_keeps_both_price_legs_and_the_total() {
+        use mod_api::{Identifier, Tag, testing::FakeHost};
+        let mut host = FakeHost::new();
+        host.registries
+            .resolve_items([Identifier::parse("minecraft:lime_concrete").unwrap()])
+            .unwrap();
+        let game = Game::new(&mut host);
+        let dir = std::env::temp_dir().join(format!("smp-order-lore-{}", std::process::id()));
+        let e = Economy::open(&dir, Default::default()).unwrap();
+        let button = Button::Buy(Quote {
+            qty: 2304,
+            players: vec![crate::smp_orderbook::Fill {
+                id: 1,
+                qty: 4,
+                price: 100,
+                tax: 12,
+            }],
+            npc_qty: 2300,
+            npc_coins: 460_000,
+            total: 460_400,
+            ..Default::default()
+        });
+        let stack = button.draw(&game, &e, false, Some("Limited to 2,304 items per click."));
+        let patch = stack.components().unwrap().as_nbt();
+        let Some(Tag::List(lines)) = patch.get(&"minecraft:lore".into()) else {
+            panic!("missing quote")
+        };
+        for expected in [
+            "Players: 4 @ 100 coins each",
+            "Market: 2300 for 460,000 coins",
+            "Total: 460,400 coins",
+            "Limited to 2,304 items per click.",
+        ] {
+            assert!(lines.iter().any(|line| matches!(line, Tag::Compound(c) if c.get(&"text".into()) == Some(&Tag::String(expected.into())))));
+        }
+        std::fs::remove_dir_all(dir).ok();
+    }
 
     #[test]
     fn cancel_id_accepts_the_gui_order_label() {

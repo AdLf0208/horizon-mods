@@ -279,6 +279,17 @@ pub struct Sale {
     pub total: i64,
 }
 
+impl Sale {
+    // Counts yields one line per item in sorted order. A refresh must preserve
+    // the same sold quantities, including items previously kept in full.
+    pub fn honors(&self, old: &Self) -> bool {
+        self.lines.len() == old.lines.len()
+            && self.lines.iter().zip(&old.lines).all(|(new, prev)| {
+                new.item == prev.item && new.qty == prev.qty && new.total >= prev.total
+            })
+    }
+}
+
 #[derive(Default)]
 pub(crate) struct Settlement {
     pub balances: BTreeMap<String, i64>,
@@ -714,18 +725,7 @@ impl Market {
         expected: Option<&Sale>,
     ) -> Vec<Out> {
         if let Some(old) = expected
-            && (sale.total < old.total
-                || sale.lines.len() != old.lines.len()
-                || sale.lines.iter().any(|q| {
-                    old.lines
-                        .iter()
-                        .find(|o| o.item == q.item)
-                        .is_none_or(|o| q.qty != o.qty || q.total < o.total)
-                })
-                || old
-                    .lines
-                    .iter()
-                    .any(|o| sale.lines.iter().all(|q| q.item != o.item)))
+            && !sale.honors(old)
         {
             return vec![Out::Error(format!(
                 "Sale quote changed from {} to {}. Nothing sold. Check /sell again.",
@@ -793,10 +793,11 @@ impl Market {
         if !valid_id(&item) || !self.config.items.contains_key(&item) || !bag.stackable(&item) {
             return Err("Choose a plain stackable market item. Use /ah for unique items.".into());
         }
-        let npc = self.price(&item);
-        if npc.buy <= 0 && npc.sell <= 0 {
+        let base = self.base(&item);
+        if base.buy <= 0 && base.sell <= 0 {
             return Err("That item has no market price.".into());
         }
+        let npc = self.price(&item);
         let value = price
             .checked_mul(i64::from(qty))
             .ok_or("Order too large.")?;
@@ -933,6 +934,7 @@ mod tests {
         count: u32,
         space: u32,
         writable: u32,
+        take_limit: u32,
     }
     impl Inventory {
         fn new(n: u32) -> Self {
@@ -940,6 +942,7 @@ mod tests {
                 count: n,
                 space: 2304,
                 writable: 2304,
+                take_limit: u32::MAX,
             }
         }
     }
@@ -967,7 +970,7 @@ mod tests {
             given
         }
         fn take(&mut self, _: &str, n: u32) -> u32 {
-            let removed = n.min(self.count);
+            let removed = n.min(self.count).min(self.take_limit);
             self.count -= removed;
             removed
         }
@@ -1180,12 +1183,15 @@ mod tests {
         m.config.items.insert(
             ITEM.into(),
             Price {
-                buy: 240,
-                sell: 152,
+                buy: 246,
+                sell: 246,
             },
         );
-        m.config.dynamic.enabled = false;
+        assert_eq!(m.price(ITEM).sell, 196);
         post(&m, &mut e, 1, true, 1, 200);
+        let prices = e.orders.prices(&m, &e, ITEM, 2, e.now);
+        assert!(prices[0].starts_with("Sell to players"));
+        assert!(prices[0].contains("194 coins after 3% tax"));
         let mut bag = Inventory::new(1);
         let before = e.balance(2);
         let out = m.sell(&mut e, &player(2), &mut bag, &[ITEM]);
@@ -1234,11 +1240,36 @@ mod tests {
     }
 
     #[test]
-    fn old_market_config_keeps_orders_disabled() {
-        let config: crate::smp_market::Config =
-            serde_json::from_value(serde_json::json!({"enabled": true, "items": {}})).unwrap();
-        assert!(!config.orders.enabled);
-        assert_eq!(config.orders.tax_percent, 3);
+    fn partial_take_restores_items_and_leaves_the_crossing_bid_intact() {
+        let (m, mut e, _) = setup("partial-take");
+        post(&m, &mut e, 1, true, 5, 200);
+        let before = e.orders.clone();
+        let mut bag = Inventory::new(5);
+        bag.take_limit = 2;
+        bag.writable = 1;
+        assert!(
+            m.place(&mut e, &player(2), &mut bag, order(false, ITEM, 5, 180))
+                .is_err()
+        );
+        assert_eq!((bag.count, e.orders.waiting(2)), (4, 1));
+        assert_eq!(e.orders.bids, before.bids);
+        assert_eq!(e.orders.waiting(1), 0);
+        assert_eq!(e.balance(2), 100_000);
+    }
+
+    #[test]
+    fn failed_settlement_returns_the_whole_offer_and_does_not_publish_a_fill() {
+        let (m, mut e, _) = setup("failed-settlement");
+        post(&m, &mut e, 1, true, 2, 200);
+        let before = e.orders.clone();
+        let mut bag = Inventory::new(5);
+        let error = m
+            .place(&mut e, &player(99), &mut bag, order(false, ITEM, 5, 180))
+            .unwrap_err();
+        assert_eq!(error, "Unknown account.");
+        assert_eq!(bag.count, 5);
+        assert_eq!(e.orders, before);
+        assert!(!e.flows().burned.contains_key("order_tax"));
     }
 
     #[test]
