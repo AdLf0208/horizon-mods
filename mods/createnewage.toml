@@ -2,6 +2,15 @@ id = "createnewage"
 kind = "native-mod"
 name = "Create New Age"
 summary = "Copper wire blocks and wires for Horizon, wired to create_reborn."
+description = """
+Create New Age for Horizon — a clean-room rewrite of the electricity add-on's
+wire content. First slice: the standalone copper wire family. `copper_wire_block` is a
+placeable block crafted 2x2 from four `copper_wire` items (and uncrafts back to four) with
+vanilla recipes; its wiring/energy behaviour is blocked on the parent Create port
+(create_reborn) surface. All textures, models and lang are regenerated procedurally from
+this port's own generator; zero bytes come from the upstream jar (upstream is BSD-3-Clause,
+which permits carrying assets, but this port regenerates them anyway).
+"""
 authors = ["antarcticgardens", "AdLf0208"]
 owners = ["AdLf0208"]
 owner_ids = [107615167]
