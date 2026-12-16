@@ -1,0 +1,20 @@
+id = "createenchantmentindustry"
+kind = "native-mod"
+name = "Create Enchantment Industry"
+summary = "Experience hatch for Horizon, wired to create_reborn."
+authors = ["Lucky_Levi78", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/AdLf0208/createenchantmentindustry"
+icon = "icons/createenchantmentindustry.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-16"
+game = "26.3"
+file = "createenchantmentindustry.hmod"
+sha256 = "33d3e0b9c938aa1237be3d550b63bbd1b65c8acb9e4049647197394990fd0014"
+changelog = """Create Enchantment Industry first slice 0.1.0 @7ec3f5b LGPL-3.0-or-later rank1 (Tier G skipped no-repo at slice time local fallback released0.2.110 native-build; repo AdLf0208/createenchantmentindustry created owner ruling after landing, tree pushed at publish): gate jar mods.toml LGPL-3.0-or-later LICENSE.txt LGPLv3 quoted assets regenerated 0/3 PNGs identical jar jar sha0230b4df licence-cache ledger added licence0 dispatch0 precheck3-recorded registry404 both guesses census20 blocks ~34 items 66 recipes (10 vanilla 4 smithing 21 create:* 8 ENI custom) 593 lang keys parent create_reborn slice1 motor/shaft/cogwheel only hatch binds standalone tank blocked(parent-surface: create_reborn:fluid_tank) blaze machines blocked(parent-surface: create_reborn:blaze_burner) grindstone blocked(parent-surface: create_reborn:item_drain) printer/infuser/gem_cutter/affix blocked(parent-surface: create_reborn:fluid_tank) bookshelves blocked(parent-surface: create_reborn:apotheosis_stats) lantern recipe blocked(parent-surface: create_reborn:experience_block) create:* recipes blocked(parent-surface: create_reborn:mixer) wiring create_reborn: ids only never upstream create:. Landed experience_hatch (iron_block template declared facing enum pickaxe tag): empty-hand click deposits whole XP balance sneak-click withdraws all /cei hatch exact readout/refusal deviations in-memory storage for missing fluid_tank scroll/filter/GUI blocked. TDD red0/6 -> green6 clippy/fmt0. In-game PASS deposit/withdraw 16 points stored/restored controls inert EXIT0 SELFTEST FAIL stored999 naming observed stored16 EXIT1 control unmodded PASS screenshot read-opened19278f7a PNG deleted. Evidence-fix resume: initial package packed probe Cargo.lock (verify correctly failed) lock excluded rebuilt x2 byte-identical lock-free 29207B 33d3e0b9 only delta lock entry removed src/content identical to proven game ladder logs captured fmt/clippy/test6/check all EXIT0 gates slice0 e2e15strict0 verify1of1 skills PASS cleanup target+Cargo.lock deleted report var/migration/slice-createenchantmentindustry-first.md FIRST PUBLICATION kind native-mod."""
+
