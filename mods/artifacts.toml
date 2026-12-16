@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "798882fac9982c758811be23a309ed37dd61d6e65cd0cebfa2ef12cd2f2d81e6"
+changelog = """Artifacts 0.2.10 rabbit hurt-sound rule in pure runtime (hurt_sound_for + BUNNY_HOPPERS_HURT_SOUND, unit-proved); sound glue not shipped: pin has no ctl sound readback route blocked(no ctl sound readback), no behaviour change. Hosted GREEN run 49735077138 (unit/clippy/fmt 0, baseline 31 intact); package 38,676 B sha 798882fa x2 byte-identical deployed, check/fits 0; gates slice strict 0, e2e strict green, skills PASS."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-16"
 game = "26.3"
