@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.42"
+published = "2026-12-16"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "4dfa9d0e19d38bf017351a1da82ce0502f2d3e7b91f93d9c723895d4394d7025"
+changelog = """ExtendedIndustrialization 0.1.42 slice 44 toggles: wheel speed toggle via mouse_scrolling Alt+wheel steps main-hand tool saved speed +1/-1 clamped 1..10 with actionbar messages (server speedstep command + pure tool_speed_step rule). Inventory secondary-click toggles audit-closed blocked(no headless inventory-click proof route); headless wheel event blocked(no gameplay-scroll ctl route); 2a product code reverted. Hosted run 49734147168 success (GHSLICE_BACKEND=github after Circle 403; RED 49691758429 E0425 EXIT:101): 256 unit tests, clippy/fmt 0, e2e PASS EXIT:0 speed 5->4->5 and bound 10 refusals, SELFTEST EXIT:1. Package 507,207 B sha 4dfa9d0e x2 byte-identical deployed; check/fits 0, verify-sdk 1/1; gates slice strict 0, e2e 190/190 strict, skills PASS."""
+
+[[versions]]
 version = "0.1.41"
 published = "2026-12-16"
 game = "26.3"
