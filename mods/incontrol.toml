@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "0c9bfc8abc6eaf620c26ef3ffe032ab5ebf236b2ebf1433f5031ab6b3d503259"
+changelog = """InControl 0.2.3 finalize moment @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 no recut: finalize moment rules equipment attributes custom name tags via When::Finalize/FinalizeDecision; TDD red Circle 66b7248e 13 new runtime tests 40 errors E0599 When::Finalize E0609 finalize E0433 EquipSlot/AttrChange/FinalizeDecision E0425 decide_finalize EXIT:101 baseline 75; GREEN Circle 13fef38e pipeline 14 branch 978e47a ROUTE_DECISION backend=circle kind=full spend-Circle-first remaining 12184: fmt0 88 passed 0 failed clippy0 native-7ec3f5b-4e98537fca9d0 e2e PASS EXIT:0 inverted SELFTEST=1 EXIT:1; in-game finalize equipment head diamond_helmet custom name RuleZombie tags incontrol-rule max health 40.0 rule survives 30 hit zombie=1; control Found no elements matching equipment max health 20.0 control dies zombie=0; Health topped to 40f because pin has no current-health write 40/40 sticks under rule control clamps 19/20. Package 45,034 B sha 0c9bfc8a x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e4/4 strict skills PASS. Next pre-join veto redesign entity_join_level + mob_spawn_position_check."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"
