@@ -2,6 +2,15 @@ id = "createenchantmentindustry"
 kind = "native-mod"
 name = "Create Enchantment Industry"
 summary = "Experience hatch for Horizon, wired to create_reborn."
+description = """
+Create: Enchantment Industry for Horizon — a clean-room rewrite. First slice:
+the Experience Hatch deposit/withdraw core (right-click stores the player's
+whole experience balance, sneak-right-click retrieves it). All textures,
+models and lang are regenerated procedurally by this port's own generator;
+zero bytes come from the upstream jar. Upstream is LGPL-3.0-or-later; this
+port ships under the same licence. Wired to our own Create port id
+create_reborn — never to upstream create ids.
+"""
 authors = ["Lucky_Levi78", "AdLf0208"]
 owners = ["AdLf0208"]
 owner_ids = [107615167]
