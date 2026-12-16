@@ -33,6 +33,30 @@ categories = ["equipment", "technology"]
 tags = ["port", "tools", "armour", "equipment"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "0643fde5a820bd06647df11d9997cf5cc386d6d8cd2dcb297af6ecb429b3af42"
+changelog = """MekanismTools 0.2.7 refined-glowstone piglin neutrality @7ec3f5b MIT rank0 hosted run49575524293 SUCCESS released0.2.110 direct gh-slice: gate licence0 dispatch0 re-gates unchanged Gap2x4 parent0.2.41 8b8df362 blocked(parent-symbol mekanism:ingot_<metal>) shield pose blocked(held_use_pose flag stack.item==minecraft:shield frame_geometry426) plate blocked(no shield plate texture route) upstream ItemRefinedGlowstoneArmor.makesPiglinsNeutral->true tag v1.21.1-10.7.19.85 pin wearing_gold() game/mobs/piglins127-146 any() worn in #minecraft:piglin_safe_armor consulting Hooks::makes_piglins_neutral only when Part listens tag membership data-only route. Landed generator adds 4 refined-glowstone pieces to #minecraft:piglin_safe_armor TDD red hosted49551255344 13passed1failed GREEN14 0.2.7 unused registry main. Evidence bare-head piglin closes8.0->1.20 50ticks hostile glowstone helmet stays8.99 golden helmet stays8.99 parsed entities survival (creative ignored measured) piglin neutrality PASS SELFTEST FAIL glowstone expecting hostile observed8.99 piglin stayed neutral EXIT1 trim240 shield blocking advancement banner paxel recipe green default72/72 EXIT0 screenshots hosted shield read-opened agree known blocked pose PNGs deleted hashes manifest earlier harness flakes creative targeting equip race paxel menu hardening kept assertions never weakened. Package383604B 0643fde5 744entries x2 identical check/fits0 verify1of1(14tests) slice0 e2e22strict0 cleanup target376K PNGs6 (hashes kept) clone+mirror temps deleted report var/migration/slice-mekanismtools-piglin.md publishable yes Update (#2329 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "453d6867abc95a769eefe6cf0a62c3c1e8c5f07efd3df78c32d29c91b362e937"
+changelog = """MekanismTools 0.2.6 advancements+translations carry @7ec3f5b MIT rank0 hosted run49546187644 success released0.2.110 direct native-626a0744739c: gate licence0 dispatch0 re-gates unchanged Gap2x4 parent0.2.41 8b8df362 blocked(parent-symbol mekanism:ingot_<metal>) shield pose blocked(held_use_pose flag stack.item==minecraft:shield frame_geometry426) plate blocked(no shield plate texture route) jar inventory 6advancements inventory_changed any-of parents mekanism:materials x3 mekanism:root x1 mekanismtools:alternate_armor x2 no rewards 80lang 8969keys en/fr/ja/zh complete800 others184-185 vs carried en_us only. Landed generator all6 advancements verbatim pin parses missing parents tree-only + 79 plain-path-valid lang verbatim ry_UA.json empty uppercase refused packer check_path skipped census-recorded TDD red hosted49542381330 12passed/1failed GREEN13 0.2.6 unused registry main. Evidence gh-slice run49546187644 @d2e385d no execute-if-advancement revoke-probe parsed: advancement PASS alternate_armor+paxel ungranted empty grant on criterion SELFTEST FAIL alternate_armor granted expected observed not granted Couldnt revoke EXIT1 trim240 shield blocking PASS default72/72 EXIT0 no screenshot hosted text. Package383068B 453d6867 743entries x2 local identical check/fits0 verify1of1(13tests) slice0 e2e20strict0 cleanup target376K deleted clone auto-removed report var/migration/slice-mekanismtools-advancements.md publishable yes Update (0.2.5 #2304 merged fresh manual gh branch)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "d25f3430e8ef2973da472a2935a8e65a49bc3be690e51d13a0904782d2b28555"
+changelog = """MekanismTools 0.2.5 armour trims 240 + recut11cd443to7ec3f5b @7ec3f5b: gate tail Next slice quoted Gap2 re-check then 240-model armour-trim audit licence0 dispatch0 manifest0.2.4@11cd443 ledger content/data MIT0 queue4/5 0waiting forwarded-first. Gap2 blocked x4 parent delivered0.2.41 sha8b8df362 pin7ec3f5b still no ingot_steel/bronze/refined_glowstone/refined_obsidian decls c:ingots tags blocked(parent-symbol) no craft attempted. Trims IMPLEMENT jar census trim_surface.py240 models 24piecesx10materials jar trim_type order layer1 vanilla palette vanilla-generic smithing_trim recipes #minecraft:trimmable_armor carried10 materials 26.3 resin postdates jar plain-model fallback deviation recorded. Recut gate-proven inside slice launcher-game460 dies non-7ec3f5b parent zip7ec3f5b-only proof impossible 11cd443 0.2.5 unused registry only0.2.0. Landed generator gen_content one minecraft:select on minecraft:trim_material per piece over240 models 24selects+240models census240 manifest pin7ec3f5b ver0.2.5 e2e checkout-portable pre-existing craft_trim harness used fmt TDD red forwarded bronze_helmet missing select 11/1failed GREEN12. Evidence GH FIRST AdLf0208/mekanism_tools branch d443c5d run49517554592 success14m04 released0.2.110 native-7ec3f5b-316443d26f31 EXIT:0 no fallback six smithing cases verbatim minecraft:trim components template+addition consumed controls null armour trim PASS all240 read back parsed default PASS72/72 EXIT:0 SELFTEST gold-vs-iron FAIL EXIT:1 logs mirrored probes/mekanismtools/run-49517554592 local pipeline115306 PASS remote scoped-local carry exit0 fits build7ec3f5b0. Package285990B d25f3430 659entries no Cargo.lock gates verify1of1 slice0 e2e14strict0 cleanup done by agent (GH clone230M export771M target deleted). Publishable yes MIT Update."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-12"
 game = "26.3"

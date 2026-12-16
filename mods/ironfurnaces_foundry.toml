@@ -7,9 +7,9 @@ Foundry Edition adds 13 furnace tiers, six augments, electric factories with aut
 
 **Choose one Iron Furnaces port per instance.** Foundry has its own project ID but retains the ironfurnaces block and item names. It conflicts with the other Iron Furnaces port. Use a fresh world for this prerelease. Migration from earlier builds and other ports is unverified. Keep backups and use a separate configuration file, ironfurnaces_foundry.json.
 
-This native build targets Minecraft 26.3, Horizon f1bb66f and Mod API 0.2. The launcher compiles it locally. Use matching builds on both sides. The pinned SDK has no Windows dedicated-server export.
+This native build targets Minecraft 26.3, Horizon 7ec3f5b and Mod API 0.2. The launcher compiles it locally. Use matching builds on both sides. The pinned SDK has no Windows dedicated-server export.
 
-Unofficial Rust port of [Iron Furnaces](https://github.com/astryxion/Iron-Furnaces) by Astryxion, pizzatime and XenoMustache. The original art and adapted resources retain their Apache-2.0 notices. [Attribution and changes](https://github.com/allenplay7/iron-furnaces-horizon/blob/a4f7f64fb1fb83bf5651259679ccc3cd2f361621/MODIFICATIONS.md)
+Unofficial Rust port of [Iron Furnaces](https://github.com/astryxion/Iron-Furnaces) by Astryxion, pizzatime and XenoMustache. The original art and adapted resources retain their Apache-2.0 notices. [Attribution and changes](https://github.com/allenplay7/iron-furnaces-horizon/blob/995647e75309a120018efa79efe939460aa51c56/MODIFICATIONS.md)
 """
 authors = ["allenplay7", "Astryxion", "pizzatime", "XenoMustache"]
 owners = ["allenplay7"]
@@ -19,6 +19,14 @@ source = "https://github.com/allenplay7/iron-furnaces-horizon"
 icon = "icons/ironfurnaces_foundry.png"
 categories = ["technology"]
 tags = ["smelting", "automation", "furnaces", "energy", "port"]
+
+[[versions]]
+version = "0.3.4"
+published = "2026-12-15"
+game = "26.3"
+file = "ironfurnaces_foundry-0.3.4.hmod"
+sha256 = "93f2a1abbf2695c84f9ddd043efd0ba15fd0bb7967b7398112502c8895d4a85c"
+changelog = "Experimental update for Nightly 7ec3f5b. Fixes furnace GUI atlas loading. Use a fresh world and matching clients and servers. Windows dedicated export is unavailable."
 
 [[versions]]
 version = "0.3.3"

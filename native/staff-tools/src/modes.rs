@@ -98,19 +98,19 @@ pub fn give(host: &mut dyn ServerHost, uuid: u128, mut stack: ItemStack) {
 /// ledger's mod API) it keeps the stack's identity, so the ledger sees the same items go and come
 /// back instead of items lost and new ones made. Files saved either way read with both.
 #[cfg(feature = "ledger")]
-fn saved_nbt(stack: &ItemStack, host: &dyn ServerHost) -> Option<Compound> {
+pub(crate) fn saved_nbt(stack: &ItemStack, host: &dyn ServerHost) -> Option<Compound> {
     stack.to_saved_nbt(host)
 }
 #[cfg(not(feature = "ledger"))]
-fn saved_nbt(stack: &ItemStack, host: &dyn ServerHost) -> Option<Compound> {
+pub(crate) fn saved_nbt(stack: &ItemStack, host: &dyn ServerHost) -> Option<Compound> {
     stack.to_nbt(host)
 }
 #[cfg(feature = "ledger")]
-fn from_saved_nbt(host: &dyn ServerHost, tag: &Compound) -> Option<ItemStack> {
+pub(crate) fn from_saved_nbt(host: &dyn ServerHost, tag: &Compound) -> Option<ItemStack> {
     ItemStack::from_saved_nbt(host, tag)
 }
 #[cfg(not(feature = "ledger"))]
-fn from_saved_nbt(host: &dyn ServerHost, tag: &Compound) -> Option<ItemStack> {
+pub(crate) fn from_saved_nbt(host: &dyn ServerHost, tag: &Compound) -> Option<ItemStack> {
     ItemStack::from_nbt(host, tag)
 }
 
@@ -293,11 +293,16 @@ pub fn toggle(host: &mut dyn ServerHost, actor: &Actor) {
 }
 
 /// A player who joined with an inventory saved: after a crash, or a restart that didn't see
-/// them leave. A dead player is looked at again once they respawned.
+/// them leave. A dead or far player stays queued until their owning region restores them while
+/// alive; failed restores are never dropped from the queue.
 pub fn restore(host: &mut dyn ServerHost, uuid: u128) {
     let Some(player) = host.player(uuid) else {
         return;
     };
+    if !state::is_local_player(host, player) {
+        state::with(|s| s.restores.insert(uuid));
+        return;
+    }
     let alive = host
         .living(player.entity())
         .and_then(|l| l.health(host))
@@ -306,21 +311,22 @@ pub fn restore(host: &mut dyn ServerHost, uuid: u128) {
         state::with(|s| s.restores.insert(uuid));
         return;
     }
-    let Some(modes) = state::with(|s| {
-        s.restores.remove(&uuid);
-        s.modes.clone()
-    }) else {
+    let Some(modes) = state::with(|s| s.modes.clone()) else {
         return;
     };
     let actor = Actor::player(host, uuid);
     match modes.join(uuid, &mut HostBag { host, uuid }) {
-        Ok(Joined::Nothing) => {}
+        Ok(Joined::Nothing) => {
+            state::with(|s| s.restores.remove(&uuid));
+        }
         Ok(Joined::Restored) => {
+            state::with(|s| s.restores.remove(&uuid));
             set_flight(host, uuid, false);
             tell(host, uuid, message("mode-restored", &[]));
             let _ = record(&actor, "staffmode-restore", None, "after a restart");
         }
         Ok(Joined::Kept(saved)) => {
+            state::with(|s| s.restores.remove(&uuid));
             eprintln!(
                 "[staff-tools] {}'s player file is from before staff mode: kept; the saved copy is in staffmode/{}.{}.bak",
                 actor.name,
@@ -329,6 +335,8 @@ pub fn restore(host: &mut dyn ServerHost, uuid: u128) {
             );
         }
         Err(error) => {
+            // Keep queued so the next per-second tick in the player's region retries!
+            state::with(|s| s.restores.insert(uuid));
             eprintln!(
                 "[staff-tools] {}'s saved inventory wasn't restored: {error}",
                 actor.name
@@ -490,5 +498,236 @@ fn random_teleport(host: &mut dyn ServerHost, actor: &Actor, uuid: u128) {
         let name = state::name_of(host, target);
         actor.answer(host, "teleport-done", &[("player", &name)]);
         let _ = record(actor, "random-teleport", Some((target, &name)), "");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mod_api::__private::game::{BackendMutRefOf, BackendRefOf};
+    use mod_api::__private::parts_installation::{item_key, item_key_slot};
+    use mod_api::prelude::{
+        ItemsHost, KeysBackend, LivingHost, ModStateServerHost, PlayersBackend, PlayersBackendMut,
+        PlayersClientBackend, PlayersHost, PlayersServerHost,
+    };
+    use mod_api::testing::FakeHost;
+    use mod_api::{
+        Backend, BackendMut, BackendMutRef, BackendRef, DimensionKey, EntityRef, Host, Identifier,
+        ItemKey, LevelRef, PlayerAbilities, PlayerDataRefusal, TextFormError, TransactionSeal,
+        WorldEpoch,
+    };
+
+    struct RestoreHost {
+        fake: FakeHost,
+        uuid: u128,
+        local: bool,
+        fail_write: bool,
+        slots: Vec<Option<ItemStack>>,
+        abilities: PlayerAbilities,
+        told: Vec<Text>,
+    }
+
+    impl RestoreHost {
+        fn new(uuid: u128, local: bool) -> Self {
+            Self {
+                fake: FakeHost::new(),
+                uuid,
+                local,
+                fail_write: false,
+                slots: vec![None; SLOTS],
+                abilities: PlayerAbilities::from(mod_api::__private::built::PlayerAbilities {
+                    invulnerable: false,
+                    flying: false,
+                    may_fly: false,
+                    instabuild: false,
+                    may_build: true,
+                    fly_speed: 0.05,
+                    walk_speed: 0.1,
+                }),
+                told: Vec::new(),
+            }
+        }
+        fn player_ref(&self) -> PlayerRef {
+            mod_api::__private::game::player_ref(EntityRef::new(WorldEpoch::new(1), 1), self.uuid)
+        }
+    }
+
+    impl Host for RestoreHost {
+        fn backend(&self) -> Option<BackendRef<'_>> {
+            Some(BackendRef::of(self))
+        }
+    }
+    impl PlayersHost for RestoreHost {
+        fn player(&self, uuid: u128) -> Option<PlayerRef> {
+            (uuid == self.uuid).then(|| self.player_ref())
+        }
+    }
+    impl ItemsHost for RestoreHost {
+        fn item_key(&self, id: &Identifier) -> Option<ItemKey> {
+            match id.to_string().as_str() {
+                "minecraft:diamond" => Some(item_key(1)),
+                _ => None,
+            }
+        }
+    }
+    impl LivingHost for RestoreHost {
+        fn living(&self, _entity: EntityRef) -> Option<mod_api::LivingRef> {
+            None
+        }
+    }
+    mod_api::impl_host_areas!(RestoreHost, except(items, living, players));
+
+    impl ServerHost for RestoreHost {
+        fn backend_mut(&mut self) -> Option<BackendMutRef<'_>> {
+            Some(BackendMutRef::of(self))
+        }
+    }
+    impl PlayersServerHost for RestoreHost {
+        fn operator_level(&self, _uuid: u128) -> Option<u8> {
+            Some(4)
+        }
+    }
+    impl ModStateServerHost for RestoreHost {
+        fn transaction_open(&mut self) -> TransactionSeal {
+            self.fake.transaction_open()
+        }
+        fn transaction_close(&mut self, seal: &TransactionSeal, commit: bool) {
+            self.fake.transaction_close(seal, commit);
+        }
+    }
+    mod_api::impl_server_host_areas!(RestoreHost, except(mod_state, players));
+
+    impl Backend for RestoreHost {}
+    impl KeysBackend for RestoreHost {
+        fn item_key_id(&self, key: ItemKey) -> String {
+            match item_key_slot(key) {
+                1 => "minecraft:diamond".into(),
+                _ => "minecraft:stone".into(),
+            }
+        }
+    }
+    impl PlayersClientBackend for RestoreHost {}
+    impl PlayersBackend for RestoreHost {
+        fn player_name(&self, _player: PlayerRef) -> Option<String> {
+            Some("Staffer".into())
+        }
+        fn player_level(&self, _player: PlayerRef) -> Option<LevelRef> {
+            Some(LevelRef::new(WorldEpoch::new(1), DimensionKey::OVERWORLD))
+        }
+        fn player_inventory_slots(&self, _player: PlayerRef) -> Option<Vec<(u32, ItemStack)>> {
+            if !self.local {
+                return None;
+            }
+            Some(
+                self.slots
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(i, s)| s.clone().map(|s| (i as u32, s)))
+                    .collect(),
+            )
+        }
+        fn player_abilities(&self, _player: PlayerRef) -> Option<PlayerAbilities> {
+            self.local.then_some(self.abilities)
+        }
+        fn player_is_creative(&self, _player: PlayerRef) -> Option<bool> {
+            Some(false)
+        }
+        fn player_is_spectator(&self, _player: PlayerRef) -> Option<bool> {
+            Some(false)
+        }
+    }
+    mod_api::impl_backend_areas!(RestoreHost, except(keys, players));
+
+    impl BackendMut for RestoreHost {}
+    impl PlayersBackendMut for RestoreHost {
+        fn player_tell(&mut self, _player: PlayerRef, line: Text) -> Result<bool, TextFormError> {
+            self.told.push(line);
+            Ok(true)
+        }
+        fn player_set_abilities(&mut self, _player: PlayerRef, abilities: PlayerAbilities) -> bool {
+            if !self.local {
+                return false;
+            }
+            self.abilities = abilities;
+            true
+        }
+        fn player_set_inventory_slot(
+            &mut self,
+            _player: PlayerRef,
+            slot: u32,
+            stack: Option<ItemStack>,
+        ) -> Result<(), PlayerDataRefusal> {
+            if !self.local || self.fail_write {
+                return Err(PlayerDataRefusal::Stale);
+            }
+            self.slots[slot as usize] = stack;
+            Ok(())
+        }
+    }
+    mod_api::impl_backend_mut_areas!(RestoreHost, except(players));
+
+    #[test]
+    fn restore_stays_queued_on_far_or_failed_attempt_until_local_restore_succeeds() {
+        let _serial = state::test_serial();
+        let dir =
+            std::env::temp_dir().join(format!("staff-tools-restore-retry-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        state::set(Some(state::State::open(
+            &dir,
+            None,
+            Default::default(),
+            Default::default(),
+        )));
+
+        let uuid = 42u128;
+        let mut local = RestoreHost::new(uuid, true);
+        let diamond = ItemStack::new(item_key(1), 8).unwrap();
+        local.slots[0] = Some(diamond.clone());
+        local.abilities.may_fly = true;
+        local.abilities.flying = true;
+
+        // Save a staff-mode backup (as if the server crashed while the staffer was in staff mode).
+        let modes = state::with(|s| s.modes.clone()).unwrap();
+        modes
+            .enter(
+                uuid,
+                "Staffer",
+                false,
+                &mut HostBag {
+                    host: &mut local,
+                    uuid,
+                },
+            )
+            .unwrap();
+        assert_eq!(local.slots[0], None);
+
+        // 1. Far host (e.g. global server_tick) must keep `uuid` in `restores` and NOT fail loudly.
+        let mut far = RestoreHost::new(uuid, false);
+        restore(&mut far, uuid);
+        assert_eq!(state::with(|s| s.restores.contains(&uuid)), Some(true));
+        assert!(
+            far.told.is_empty(),
+            "far host must silently defer to owning region"
+        );
+
+        // 2. Local host with a transient write error must KEEP `uuid` queued for retry!
+        local.fail_write = true;
+        restore(&mut local, uuid);
+        assert_eq!(
+            state::with(|s| s.restores.contains(&uuid)),
+            Some(true),
+            "failed restore must NOT be dropped from the restore queue"
+        );
+
+        // 3. Next local retry succeeds, restores inventory + disables flight, and removes from queue.
+        local.fail_write = false;
+        restore(&mut local, uuid);
+        assert_eq!(state::with(|s| s.restores.contains(&uuid)), Some(false));
+        assert_eq!(local.slots[0], Some(diamond));
+        assert!(!local.abilities.may_fly);
+        assert!(!local.abilities.flying);
+
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

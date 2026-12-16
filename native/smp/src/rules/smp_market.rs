@@ -215,7 +215,7 @@ fn migrate_prices(config: &mut Config) -> bool {
 /// A config's prices made safe: an amount out of range closes that side; an
 /// item traded both ways gets one price; an item a chain of recipes makes
 /// for less than it sells for is no longer bought. What changed, to log.
-pub fn validate(config: &mut Config) -> Vec<String> {
+pub fn validate(config: &mut Config, recipes: &[super::smp_recipes::Recipe]) -> Vec<String> {
     let mut closed = Vec::new();
     config.dynamic.validate();
     for (id, p) in config.items.iter_mut() {
@@ -243,17 +243,28 @@ pub fn validate(config: &mut Config) -> Vec<String> {
     // Chains of recipes at the base prices. Items made of one another share
     // one factor (`families`), so their prices keep these ratios as they
     // move: no chain can open later.
-    let loops = super::smp_recipes::loops(&config.items, &super::smp_recipes::recipes());
+    closed.extend(close_loops(&mut config.items, recipes));
+    config.items.retain(|_, p| p.buy > 0 || p.sell > 0);
+    closed
+}
+
+/// Closes the sell side of every item in `items` that `recipes` make for
+/// less than its sell price. Returns one log line per closed item.
+fn close_loops(
+    items: &mut BTreeMap<String, Price>,
+    recipes: &[super::smp_recipes::Recipe],
+) -> Vec<String> {
+    let mut closed = Vec::new();
+    let loops = super::smp_recipes::loops(items, recipes);
     for l in loops {
         closed.push(format!(
             "{}: crafted from the market's items for {:.2}, sells for {}; the market won't buy it",
             l.item, l.cost, l.sell
         ));
-        if let Some(p) = config.items.get_mut(&l.item) {
+        if let Some(p) = items.get_mut(&l.item) {
             p.sell = 0;
         }
     }
-    config.items.retain(|_, p| p.buy > 0 || p.sell > 0);
     closed
 }
 
@@ -284,6 +295,24 @@ pub fn valid_id(id: &str) -> bool {
             })
     };
     ok(ns, "") && ok(path, "/")
+}
+
+/// One item's simulated sale inside a `/sell` box preview.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PreviewLine {
+    pub id: String,
+    pub sold: u32,
+    pub total: u32,
+    pub pay: i64,
+    /// True when the effective unit payout is below 25% of the item's base sell price.
+    pub low_price: bool,
+}
+
+/// Read-only simulation of `Market::sell_box` for the `/sell` menu's live payout preview.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct BoxPreview {
+    pub total: i64,
+    pub lines: Vec<PreviewLine>,
 }
 
 /// The acting player's items, lent by the game for one command.
@@ -371,44 +400,64 @@ pub struct Market {
 }
 
 /// The market's items made of one another, in groups of two or more: they
-/// share one moving factor. Linked by every vanilla conversion out of a
-/// single kind of ingredient (`smp_recipes::recipes`): compression pairs,
-/// smelting, stonecutting and single-material crafts (a minecart out of
-/// iron ingots, a copper door out of copper). Recipes out of several kinds
-/// (a diamond pickaxe) do not link: the market's own `validate` still
-/// closes any sell side they would make profitable at base prices, and
-/// linking through them would merge most of the price list into one
-/// factor through sticks and planks.
-pub fn families(items: &BTreeMap<String, Price>) -> Vec<Vec<String>> {
-    let mut group: BTreeMap<String, usize> = items
-        .keys()
-        .cloned()
-        .enumerate()
-        .map(|(i, k)| (k, i))
-        .collect();
-    let root = |g: &BTreeMap<String, usize>, id: &str| g.get(id).copied();
-    for r in super::smp_recipes::recipes() {
-        if r.inputs.len() != 1 {
+/// share one moving factor. Linked by every active conversion out of a
+/// single kind of ingredient (`recipes`): compression pairs, smelting,
+/// stonecutting and single-material crafts (a minecart out of iron ingots,
+/// a copper door out of copper). Connectivity is built over the full
+/// single-input recipe graph first so two priced items connected only via an
+/// unpriced intermediate (e.g. brick -> bricks -> brick_slab) still link,
+/// then each connected component is filtered down to priced items. Recipes
+/// out of several kinds (a diamond pickaxe) do not link: the market's own
+/// `validate` still closes any sell side they would make profitable at base
+/// prices, and linking through them would merge most of the price list into
+/// one factor through sticks and planks.
+pub fn families(
+    items: &BTreeMap<String, Price>,
+    recipes: &[super::smp_recipes::Recipe],
+) -> Vec<Vec<String>> {
+    fn find(parent: &mut [usize], mut x: usize) -> usize {
+        while parent[x] != x {
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
+        x
+    }
+    fn intern<'a>(
+        id: &'a str,
+        ids: &mut BTreeMap<&'a str, usize>,
+        parent: &mut Vec<usize>,
+    ) -> usize {
+        if let Some(&idx) = ids.get(id) {
+            idx
+        } else {
+            let idx = parent.len();
+            ids.insert(id, idx);
+            parent.push(idx);
+            idx
+        }
+    }
+    let mut ids: BTreeMap<&str, usize> = BTreeMap::new();
+    let mut parent: Vec<usize> = Vec::new();
+    for id in items.keys() {
+        intern(id.as_str(), &mut ids, &mut parent);
+    }
+    for r in recipes {
+        if r.count == 0 || r.inputs.len() != 1 {
             continue;
         }
-        for (choices, _) in &r.inputs {
-            for c in choices {
-                if let (Some(a), Some(b)) = (root(&group, &r.result), root(&group, c))
-                    && a != b
-                {
-                    let (keep, gone) = (a.min(b), a.max(b));
-                    for v in group.values_mut() {
-                        if *v == gone {
-                            *v = keep;
-                        }
-                    }
-                }
+        let a = intern(r.result.as_str(), &mut ids, &mut parent);
+        for c in &r.inputs[0].0 {
+            let b = intern(c.as_str(), &mut ids, &mut parent);
+            let (ra, rb) = (find(&mut parent, a), find(&mut parent, b));
+            if ra != rb {
+                parent[ra.max(rb)] = ra.min(rb);
             }
         }
     }
     let mut out: BTreeMap<usize, Vec<String>> = BTreeMap::new();
-    for (id, g) in group {
-        out.entry(g).or_default().push(id);
+    for id in items.keys() {
+        let root = find(&mut parent, ids[id.as_str()]);
+        out.entry(root).or_default().push(id.clone());
     }
     out.into_values().filter(|f| f.len() > 1).collect()
 }
@@ -419,7 +468,11 @@ const BOOK_EVERY_MS: i64 = 5 * MINUTE_MS;
 impl Market {
     /// The market of `dir` (`world/horizon-smp/`), its config made safe
     /// (`validate`), with what to log.
-    pub fn open(dir: &std::path::Path, mut config: Config) -> (Self, Vec<String>) {
+    pub fn open(
+        dir: &std::path::Path,
+        mut config: Config,
+        recipes: &[super::smp_recipes::Recipe],
+    ) -> (Self, Vec<String>) {
         let mids = |c: &Config| -> BTreeMap<String, f64> {
             c.items
                 .iter()
@@ -427,7 +480,7 @@ impl Market {
                 .collect()
         };
         let before = mids(&config);
-        let mut problems: Vec<String> = validate(&mut config)
+        let mut problems: Vec<String> = validate(&mut config, recipes)
             .into_iter()
             .map(|l| format!("market: {l}"))
             .collect();
@@ -451,13 +504,30 @@ impl Market {
             warnings: Vec::new(),
             family: BTreeMap::new(),
         };
-        market.link();
+        market.link(recipes);
         (market, problems)
+    }
+
+    /// Re-runs the recipe-graph guards against a newly loaded recipe set
+    /// (for example after `/reload`): closes any sell side that a new or
+    /// changed recipe makes profitable, and re-links conversion families on
+    /// their lowest factor (never raising a price).
+    pub fn apply_recipes(&mut self, recipes: &[super::smp_recipes::Recipe]) -> Vec<String> {
+        let problems: Vec<String> = close_loops(&mut self.config.items, recipes)
+            .into_iter()
+            .map(|l| format!("market: {l}"))
+            .collect();
+        self.config.items.retain(|_, p| p.buy > 0 || p.sell > 0);
+        self.link(recipes);
+        if !problems.is_empty() || !self.family.is_empty() {
+            self.book_dirty = true;
+        }
+        problems
     }
 
     /// A market that keeps nothing on disk, its config as given (tests).
     #[cfg(test)]
-    pub fn new(config: Config) -> Self {
+    pub fn new(config: Config, recipes: &[super::smp_recipes::Recipe]) -> Self {
         let mut m = Self {
             config,
             dir: None,
@@ -467,13 +537,13 @@ impl Market {
             warnings: Vec::new(),
             family: BTreeMap::new(),
         };
-        m.link();
+        m.link(recipes);
         m
     }
 
     /// The families of the config's items, their factors made one.
-    fn link(&mut self) {
-        let groups = families(&self.config.items);
+    fn link(&mut self, recipes: &[super::smp_recipes::Recipe]) {
+        let groups = families(&self.config.items, recipes);
         self.book.link(&groups);
         self.family = groups
             .iter()
@@ -509,7 +579,9 @@ impl Market {
 
     /// What `n` of `id` are worth now, bought (`buy`) or sold, in whole
     /// coins: along the price as the trade moves it (fixed prices: n times
-    /// the price); and how many of them this minute's band lets go.
+    /// the price); and how many of them go — all of a buy, and of a sell
+    /// only the fewest paying the whole batch's payout (the rest stay
+    /// with the seller, see `Book::fill`).
     pub fn value(&self, id: &str, n: u32, buy: bool) -> (i64, u32) {
         let b = self.base(id);
         let mid = base_mid(b.buy, b.sell);
@@ -713,10 +785,25 @@ impl Market {
             (false, true) => "to sell (the market doesn't sell it)",
             (false, false) => return vec![Out::Reply(format!("The market doesn't trade {name}."))],
         };
-        let mut out = vec![Out::Reply(format!(
-            "{name}: {} each, {ways}.",
-            each_money(economy, self.each(&id))
-        ))];
+        // With moving prices, show what one actually costs and brings now
+        // (the ask is floored at `buy_min_factor`, the mid is neither), not
+        // the mid price either way.
+        let first = if self.config.dynamic.enabled {
+            let mut sides = Vec::new();
+            if p.buy > 0 {
+                sides.push(format!("{} to buy", economy.money(p.buy)));
+            }
+            if p.sell > 0 {
+                sides.push(format!("{} to sell", economy.money(p.sell)));
+            }
+            format!("{name}: {}.", sides.join(", "))
+        } else {
+            format!(
+                "{name}: {} each, {ways}.",
+                each_money(economy, self.each(&id))
+            )
+        };
+        let mut out = vec![Out::Reply(first)];
         if self.config.dynamic.enabled {
             out.push(Out::Reply(format!(
                 "Moves: {}; traded in 24 h: {}. Chart: /market {}",
@@ -726,6 +813,118 @@ impl Market {
             )));
         }
         out
+    }
+
+    /// Read-only simulation of `sell_box` without playtime or daily-limit guards: computes the exact
+    /// curve-integrated payout across a multi-item / shared-family batch without mutating market prices.
+    pub fn preview_box(&self, items: &Counts) -> BoxPreview {
+        self.preview_box_guarded(items, None, 0, i64::MAX)
+    }
+
+    /// Read-only simulation of `sell_box` for `uuid` at `now` (ms) with `played` seconds, matching
+    /// `sell_box`'s exact curve-integrated payout and guard limits without mutating market prices.
+    pub fn preview_box_for(&self, items: &Counts, uuid: u128, now: i64, played: i64) -> BoxPreview {
+        self.preview_box_guarded(items, Some(uuid), now, played)
+    }
+
+    fn preview_box_guarded(
+        &self,
+        items: &Counts,
+        who: Option<u128>,
+        now: i64,
+        played: i64,
+    ) -> BoxPreview {
+        let wanted: Vec<(String, u32)> = items
+            .carried()
+            .into_iter()
+            .filter(|(id, _)| self.base(id).sell > 0)
+            .collect();
+        if wanted.is_empty() {
+            return BoxPreview::default();
+        }
+        // Lightweight scratch book holding only the current factors of the involved items and their families.
+        let mut scratch = Book::default();
+        if self.config.dynamic.enabled {
+            for (id, _) in &wanted {
+                if let Some(t) = self.book.items.get(id) {
+                    scratch.items.entry(id.clone()).or_default().factor = t.factor;
+                }
+                if let Some(fam) = self.family.get(id) {
+                    for other in fam {
+                        if let Some(t) = self.book.items.get(other) {
+                            scratch.items.entry(other.clone()).or_default().factor = t.factor;
+                        }
+                    }
+                }
+            }
+        }
+        let who_str = who.map(super::smp_store::uuid_string);
+        let day = now.div_euclid(DAY_MS);
+        let mut total = 0i64;
+        let mut lines = Vec::new();
+        for (id, carried) in wanted {
+            let base = self.base(&id);
+            let mid = base_mid(base.buy, base.sell);
+            let delta = self.unit_move(&id);
+            let each = if self.config.dynamic.enabled {
+                scratch.quote(&self.config.dynamic, &id, mid, delta).mid
+            } else {
+                mid
+            }
+            .max(0.01);
+            let cap = (MAX_AMOUNT as f64 / each).min(f64::from(u32::MAX)) as u32;
+            let mut limited = carried.min(cap);
+            if let (Some(who_s), Some(&daily_cap)) =
+                (&who_str, self.config.guard.daily_items.get(&id))
+            {
+                let min_secs = i64::try_from(self.config.guard.new_player_hours)
+                    .unwrap_or(i64::MAX)
+                    .saturating_mul(3600);
+                if min_secs > 0 && played < min_secs {
+                    continue;
+                }
+                let sold_today = self
+                    .book
+                    .guard_daily
+                    .get(who_s)
+                    .filter(|(d, _)| *d == day)
+                    .and_then(|(_, items)| items.get(&id).copied())
+                    .unwrap_or(0);
+                let left_today = daily_cap.saturating_sub(sold_today);
+                if left_today == 0 {
+                    continue;
+                }
+                limited = limited.min(left_today);
+            }
+            if limited == 0 {
+                continue;
+            }
+            let (pay, done) = if !self.config.dynamic.enabled {
+                ((mid as i64).saturating_mul(i64::from(limited)), limited)
+            } else {
+                let (v, _, done) =
+                    scratch.fill(&self.config.dynamic, &id, mid, delta, limited, false);
+                (to_get(v), done)
+            };
+            if done == 0 || pay <= 0 {
+                continue;
+            }
+            if self.config.dynamic.enabled {
+                let family = self.family.get(&id).cloned().unwrap_or_default();
+                scratch.trade(&self.config.dynamic, &id, &family, mid, delta, done, false);
+            }
+            total = total.saturating_add(pay);
+            let eff_each = pay as f64 / f64::from(done);
+            let low_price = base.sell > 0 && eff_each < (base.sell as f64) * 0.25;
+            lines.push(PreviewLine {
+                id,
+                sold: done,
+                total: carried,
+                pay,
+                low_price,
+            });
+        }
+        BoxPreview { total, lines }
     }
 
     /// Sells the plain items put in the `/sell` menu, all the market buys of
@@ -743,7 +942,7 @@ impl Market {
         if left.is_empty() {
             return Vec::new();
         }
-        if left.iter().all(|(id, _)| self.price(id).sell <= 0) {
+        if left.iter().all(|(id, _)| self.base(id).sell <= 0) {
             return vec![Out::Error("The market buys none of these.".into())];
         }
         self.sell_guarded(economy, me, items, &["all"], now, played)
@@ -779,7 +978,7 @@ impl Market {
             ["all"] => bag
                 .carried()
                 .into_iter()
-                .filter(|(id, _)| self.price(id).sell > 0)
+                .filter(|(id, _)| self.base(id).sell > 0)
                 .collect(),
             [item] => vec![(item_id(item), u32::MAX)],
             [item, n] => match parse_count(n) {
@@ -844,11 +1043,18 @@ impl Market {
             let (pay, done) = self.value(&id, taken, false);
             if done < taken {
                 bag.give(&id, taken - done);
-                out.push(Out::Reply(format!(
-                    "{} {name} kept: its price moved {}% this minute, as far as it may; sell them in a minute.",
-                    taken - done,
-                    self.config.dynamic.max_minute_move_percent
-                )));
+                let msg = if done == 0 {
+                    format!(
+                        "{diff} {name} kept: under a coin in all at this price, so none sell; sell more at once, or when the price recovers.",
+                        diff = taken - done
+                    )
+                } else {
+                    format!(
+                        "{diff} {name} kept: the market is saturated — they add no whole coin to the payout at this price; sell them when the price recovers.",
+                        diff = taken - done
+                    )
+                };
+                out.push(Out::Reply(msg));
             }
             let taken = done;
             if taken == 0 {
@@ -1156,10 +1362,11 @@ impl WebView {
                     "name": title_name(id),
                     "category": category,
                     "price": cents(q.mid),
-                    // The same one price, on the sides the market trades
-                    // (for readers of the older buy/sell pair).
-                    "buy": (base.buy > 0).then_some(cents(q.mid)),
-                    "sell": (base.sell > 0).then_some(cents(q.mid)),
+                    // What one costs to buy and brings to sell now (the
+                    // floored ask and the plain bid), on the sides the
+                    // market trades.
+                    "buy": (base.buy > 0).then_some(cents(q.buy as f64)),
+                    "sell": (base.sell > 0).then_some(cents(q.sell as f64)),
                     "mid": cents(q.mid),
                     "base": cents(base_mid(base.buy, base.sell)),
                     "change_1h": change(60),
@@ -1241,6 +1448,33 @@ mod tests {
         setup_with(name, fixed())
     }
 
+    /// Purely synthetic compression/decompression recipes for market tests.
+    fn test_recipes() -> Vec<super::super::smp_recipes::Recipe> {
+        use super::super::smp_recipes::Recipe;
+        vec![
+            Recipe {
+                result: "test:crate_a".into(),
+                count: 1,
+                inputs: vec![(vec!["test:ingot_a".into()], 7)],
+            },
+            Recipe {
+                result: "test:ingot_a".into(),
+                count: 7,
+                inputs: vec![(vec!["test:crate_a".into()], 1)],
+            },
+            Recipe {
+                result: "test:crate_b".into(),
+                count: 1,
+                inputs: vec![(vec!["test:ingot_b".into()], 7)],
+            },
+            Recipe {
+                result: "test:ingot_b".into(),
+                count: 7,
+                inputs: vec![(vec!["test:crate_b".into()], 1)],
+            },
+        ]
+    }
+
     fn setup_with(name: &str, config: Config) -> (Economy, Market, Player, std::path::PathBuf) {
         let dir = std::env::temp_dir().join(format!("smp-market-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
@@ -1251,7 +1485,7 @@ mod tests {
             name: "Alex".into(),
             may: Grants::NONE,
         };
-        (e, Market::new(config), me, dir)
+        (e, Market::new(config, &test_recipes()), me, dir)
     }
 
     fn bag(items: &[(&str, u32)], room: u32) -> TestBag {
@@ -1284,7 +1518,7 @@ mod tests {
             .to_string(),
         )
         .unwrap();
-        let (loaded, problems) = Market::open(&dir, m.config.clone());
+        let (loaded, problems) = Market::open(&dir, m.config.clone(), &test_recipes());
         assert!(problems.is_empty(), "{problems:?}");
         m = loaded;
         let mut b = bag(&[("minecraft:diamond", 700)], 0);
@@ -1307,7 +1541,7 @@ mod tests {
         assert_eq!(e.balance(ALEX), earned + 6000);
         assert_eq!(e.balance(2), 4000);
         // Reopening on the same day ignores the old full daily ledger too.
-        let (mut m, problems) = Market::open(&dir, m.config.clone());
+        let (mut m, problems) = Market::open(&dir, m.config.clone(), &test_recipes());
         assert!(problems.is_empty(), "{problems:?}");
         b.items.insert("minecraft:diamond".into(), 700);
         m.sell(&mut e, &me, &mut b, &["all"]);
@@ -1453,27 +1687,28 @@ mod tests {
     fn prices_that_would_make_money_are_closed() {
         let mut config = fixed();
         let set = |c: &mut Config, id: &str, buy, sell| {
-            c.items
-                .insert(format!("minecraft:{id}"), Price { buy, sell });
+            c.items.insert(id.to_owned(), Price { buy, sell });
         };
-        set(&mut config, "emerald", 20, 20);
-        set(&mut config, "iron_block", 0, 300);
-        set(&mut config, "gold_block", 0, 180);
-        set(&mut config, "rotten_flesh", -5, i64::MAX);
+        set(&mut config, "minecraft:emerald", 20, 20);
+        set(&mut config, "test:ingot_a", 15, 15);
+        set(&mut config, "test:crate_a", 0, 200);
+        set(&mut config, "test:ingot_b", 20, 20);
+        set(&mut config, "test:crate_b", 0, 140);
+        set(&mut config, "minecraft:rotten_flesh", -5, i64::MAX);
         config.items.insert(
             "minecraft:diamond 1\nop me".into(),
             Price { buy: 1, sell: 0 },
         );
-        let closed = validate(&mut config);
+        let closed = validate(&mut config, &test_recipes());
         assert_eq!(closed.len(), 2, "{closed:?}");
         assert_eq!(
             config.items["minecraft:emerald"],
             Price { buy: 20, sell: 20 }
         );
-        // 9 ingots at 15 make a block: sold for 300, a loop; gold's 9 at 20
-        // are 180, sold for 180: no gain.
-        assert!(!config.items.contains_key("minecraft:iron_block"));
-        assert_eq!(config.items["minecraft:gold_block"].sell, 180);
+        // 7 ingot_a at 15 make a crate_a: sold for 200, a loop; 7 ingot_b at 20
+        // are 140, sold for 140: no gain.
+        assert!(!config.items.contains_key("test:crate_a"));
+        assert_eq!(config.items["test:crate_b"].sell, 140);
         assert_eq!(
             config.items["minecraft:rotten_flesh"],
             Price {
@@ -1512,7 +1747,7 @@ mod tests {
                 sell: 1,
             },
         );
-        let (m, _) = Market::open(&dir, config);
+        let (m, _) = Market::open(&dir, config, &test_recipes());
         // Both sides are cut to the limit, then to one price (their geometric
         // mean: sqrt(1,000,000,000,000 * 1)).
         assert_eq!(
@@ -1578,7 +1813,7 @@ mod tests {
     /// Moving prices, validated: only the prices stand between a trader and money.
     fn moving() -> Config {
         let mut c = Config::default();
-        let _ = validate(&mut c);
+        let _ = validate(&mut c, &test_recipes());
         c
     }
 
@@ -1588,7 +1823,7 @@ mod tests {
         // drift between; then every position is closed. On every item the
         // market ends up with the money.
         let c = moving();
-        let mut m = Market::new(c.clone());
+        let mut m = Market::new(c.clone(), &test_recipes());
         let t0 = 1_800_000_000_000i64;
         let mut seed = 12345u64;
         let mut rand = |n: u64| {
@@ -1627,71 +1862,85 @@ mod tests {
             );
             // Sold back a minute at a time, as the band allows.
             let (mut held, mut now) = (held, t0 + 2000 * MINUTE_MS);
-            while held > 0 && m.base(&id).sell > 0 {
+            let mid = base_mid(m.base(&id).buy, m.base(&id).sell);
+            let mut steps = 0;
+            while held > 0 && m.base(&id).sell > 0 && steps < 100_000 {
+                steps += 1;
                 let (v, n) = m.value(&id, held as u32, false);
                 coins += v;
                 held -= i64::from(n);
                 m.moved(&id, n, false);
                 now += MINUTE_MS;
                 m.tick(now);
+                if n == 0
+                    && m.book.factor(&id) <= 1.0
+                    && mid * (1.0 - c.dynamic.spread_percent / 100.0) < 1.0
+                {
+                    // The held remainder pays 0 coins in all at this
+                    // price, and drift toward 1 cannot lift a single
+                    // base-1 item to a coin: leave it held (the coins
+                    // invariant below is what is checked).
+                    break;
+                }
             }
             assert!(coins <= 0, "{id}: the players made {coins}");
         }
     }
 
     #[test]
-    fn a_block_of_nine_is_nine_ingots_on_the_curve_and_crafting_never_pays() {
-        // An op adds iron blocks at nine ingots' price: one family. (No spread: it would
+    fn a_compressed_crate_matches_its_ingots_on_the_curve_and_crafting_never_pays() {
+        // An op adds a compressed crate at seven ingots' price: one family. (No spread: it would
         // widen the gap between the two ways round, which is checked on the curve.)
         let mut c = moving();
         c.dynamic.spread_percent = 0.0;
+        c.items
+            .insert("test:ingot_a".into(), Price { buy: 15, sell: 15 });
         c.items.insert(
-            "minecraft:iron_block".into(),
+            "test:crate_a".into(),
             Price {
-                buy: 135,
-                sell: 135,
+                buy: 105,
+                sell: 105,
             },
         );
-        assert!(validate(&mut c).is_empty() || c.items.contains_key("minecraft:iron_block"));
-        let mut m = Market::new(c);
-        assert!(m.family["minecraft:iron_ingot"].contains(&"minecraft:iron_block".to_string()));
+        let recipes = test_recipes();
+        assert!(validate(&mut c, &recipes).is_empty() || c.items.contains_key("test:crate_a"));
+        let mut m = Market::new(c, &recipes);
+        assert!(m.family["test:ingot_a"].contains(&"test:crate_a".to_string()));
         m.tick(1_800_000_000_000);
         for n in [1u32, 7, 14] {
-            // Buy 9n ingots, craft n blocks, sell them; and the other way.
-            let (paid, done) = m.value("minecraft:iron_ingot", 9 * n, true);
-            assert_eq!(done, 9 * n);
-            m.moved("minecraft:iron_ingot", 9 * n, true);
-            let (got, _) = m.value("minecraft:iron_block", n, false);
-            m.moved("minecraft:iron_block", n, false);
+            // Buy 7n ingots, craft n crates, sell them; and the other way.
+            let (paid, done) = m.value("test:ingot_a", 7 * n, true);
+            assert_eq!(done, 7 * n);
+            m.moved("test:ingot_a", 7 * n, true);
+            let (got, _) = m.value("test:crate_a", n, false);
+            m.moved("test:crate_a", n, false);
             assert!(got <= paid && paid - got <= 2, "{n}: {paid} {got}");
-            let (paid, _) = m.value("minecraft:iron_block", n, true);
-            m.moved("minecraft:iron_block", n, true);
-            let (got, _) = m.value("minecraft:iron_ingot", 9 * n, false);
-            m.moved("minecraft:iron_ingot", 9 * n, false);
+            let (paid, _) = m.value("test:crate_a", n, true);
+            m.moved("test:crate_a", n, true);
+            let (got, _) = m.value("test:ingot_a", 7 * n, false);
+            m.moved("test:ingot_a", 7 * n, false);
             assert!(got <= paid && paid - got <= 2, "{n}: {paid} {got}");
-            assert_eq!(
-                m.book.factor("minecraft:iron_block"),
-                m.book.factor("minecraft:iron_ingot")
-            );
+            assert_eq!(m.book.factor("test:crate_a"), m.book.factor("test:ingot_a"));
         }
-        // A block priced above nine ingots is a loop: no longer bought.
+        // A crate priced above seven ingots is a loop: no longer bought.
         let mut c = moving();
         c.items
-            .insert("minecraft:iron_block".into(), Price { buy: 0, sell: 200 });
-        let log = validate(&mut c);
+            .insert("test:ingot_a".into(), Price { buy: 15, sell: 15 });
+        c.items
+            .insert("test:crate_a".into(), Price { buy: 0, sell: 200 });
+        let log = validate(&mut c, &recipes);
         assert!(
-            log.iter()
-                .any(|l| l.starts_with("minecraft:iron_block: crafted")),
+            log.iter().any(|l| l.starts_with("test:crate_a: crafted")),
             "{log:?}"
         );
-        assert!(!c.items.contains_key("minecraft:iron_block"));
+        assert!(!c.items.contains_key("test:crate_a"));
     }
 
     #[test]
     fn a_whale_who_pumps_a_price_and_sells_into_it_loses_money() {
         let c = moving();
         let (mut e, _, me, dir) = setup("whale");
-        let mut m = Market::new(c);
+        let mut m = Market::new(c, &test_recipes());
         let t0 = 1_800_000_000_000i64;
         e.now = t0;
         e.adjust("test_funds", me.uuid, 50_000_000, "").unwrap();
@@ -1753,7 +2002,9 @@ mod tests {
     fn selling_ten_thousand_of_any_item_drives_its_price_to_the_floor() {
         // No daily cap: an AFK farm sells 10,000 of one item, a minute at a
         // time as the band allows. The price falls to a fifth of its base
-        // and the farm gets far less than 10,000 at the base price.
+        // and the farm gets far less than 10,000 at the base price; a
+        // trailing handful adding no whole coin is handed back each
+        // minute and sells as the price drifts back.
         let c = moving();
         let ids: Vec<String> = c
             .items
@@ -1765,7 +2016,7 @@ mod tests {
         let t0 = 1_800_000_000_000i64;
         for id in ids {
             let (mut e, _, me, dir) = setup(&format!("farm-{id}"));
-            let mut m = Market::new(c.clone());
+            let mut m = Market::new(c.clone(), &test_recipes());
             let base = m.base(&id).sell;
             // Room for what a minute's band keeps.
             let mut b = bag(&[(id.as_str(), 10_000)], u32::MAX);
@@ -1773,14 +2024,21 @@ mod tests {
             e.now = now;
             m.tick(now);
             let mut minutes = 0;
-            while b.count(&id) > 0 && minutes < 600 {
+            // The cap is long: the dump itself reaches the floor, but a
+            // trailing handful may pay 0 coins in all there and only sell
+            // minutes later once drift lifts its payout to a coin, by
+            // when the factor has drifted back up some (hence `lowest`).
+            let mut lowest = f64::MAX;
+            while b.count(&id) > 0 && minutes < 6_000 {
                 m.sell(&mut e, &me, &mut b, &[&id]);
                 minutes += 1;
                 now += MINUTE_MS;
                 e.now = now;
                 m.tick(now);
+                lowest = lowest.min(m.book.factor(&id));
             }
-            // A few left worth less than a coin at the floor: kept.
+            // All but a trailing handful (handed back while they add no
+            // whole coin) sell, down at the floor.
             assert!(b.count(&id) < 5, "{id}: {} unsold", b.count(&id));
             let got = e.balance(ALEX);
             let at_base = 10_000 * base;
@@ -1788,8 +2046,10 @@ mod tests {
                 got * 2 < at_base,
                 "{id}: 10,000 sold for {got}, {at_base} at the base price"
             );
-            let f = m.book.factor(&id);
-            assert!(f < c.dynamic.min_factor * 1.01, "{id}: factor {f}");
+            assert!(
+                lowest < c.dynamic.min_factor * 1.01,
+                "{id}: factor {lowest}"
+            );
             if std::env::var_os("SMP_MARKET_REPORT").is_some() {
                 eprintln!("{id}: 10,000 sold for {got} ({at_base} at the base) in {minutes} min");
             }
@@ -1822,7 +2082,7 @@ mod tests {
             for start in ["fresh", "floor", "top"] {
                 for n in [1u32, 7, 64, 640, 64 * 36] {
                     let (mut e, _, me, dir) = setup("loop");
-                    let mut m = Market::new(c.clone());
+                    let mut m = Market::new(c.clone(), &test_recipes());
                     let mut now = t0;
                     m.tick(now);
                     // Others push the price to a bound, a minute at a time.
@@ -1887,7 +2147,7 @@ mod tests {
         }))
         .unwrap();
         let (mut e, _, me, dir) = setup("dyn");
-        let (mut m, problems) = Market::open(&dir, c);
+        let (mut m, problems) = Market::open(&dir, c, &test_recipes());
         assert!(problems.is_empty(), "{problems:?}");
         let t0 = 1_800_000_000_000i64;
         e.now = t0;
@@ -1913,7 +2173,7 @@ mod tests {
             uuid_string(me.uuid): [["minecraft:iron_ingot", t0, 10]]
         });
         write_json(&dir.join("market_prices.json"), &old_book).unwrap();
-        let (mut m, problems) = Market::open(&dir, m.config.clone());
+        let (mut m, problems) = Market::open(&dir, m.config.clone(), &test_recipes());
         assert!(problems.is_empty(), "{problems:?}");
         let out = m.sell(&mut e, &me, &mut b, &["iron_ingot"]);
         assert_eq!(
@@ -1941,7 +2201,7 @@ mod tests {
                 sell: 100,
             },
         );
-        let (m, log) = Market::open(&dir, c.clone());
+        let (m, log) = Market::open(&dir, c.clone(), &test_recipes());
         let t = &m.book.items["minecraft:diamond"];
         // Now quoted in the one price, 200: 1.1 times it, no cliff.
         assert!((t.minutes[0].price - 220.0).abs() < 1e-9, "{:?}", t.minutes);
@@ -1957,7 +2217,7 @@ mod tests {
             serde_json::to_string(&m.book).unwrap(),
         )
         .unwrap();
-        let (m, log) = Market::open(&dir, c);
+        let (m, log) = Market::open(&dir, c, &test_recipes());
         assert!((m.book.items["minecraft:diamond"].minutes[0].price - 220.0).abs() < 1e-9);
         assert!(!log.iter().any(|l| l.contains("history")), "{log:?}");
         std::fs::remove_dir_all(&dir).ok();
@@ -1976,7 +2236,7 @@ mod tests {
         );
         c.items
             .insert("minecraft:melon_slice".into(), Price { buy: 2, sell: 1 });
-        let log = validate(&mut c);
+        let log = validate(&mut c, &test_recipes());
         assert_eq!(
             c.items["minecraft:diamond"],
             Price {
@@ -1994,13 +2254,13 @@ mod tests {
         for (id, p) in &c.items {
             assert!(p.buy == p.sell || p.buy == 0 || p.sell == 0, "{id}");
         }
-        assert!(validate(&mut c).is_empty(), "once");
+        assert!(validate(&mut c, &test_recipes()).is_empty(), "once");
     }
 
     #[test]
     fn the_web_page_gets_prices_moves_and_five_minute_points() {
         let (mut e, _, me, dir) = setup("web");
-        let mut m = Market::new(moving());
+        let mut m = Market::new(moving(), &test_recipes());
         let t0 = 1_800_000_000_000i64;
         e.now = t0;
         e.adjust("test_funds", me.uuid, 10_000_000, "").unwrap();
@@ -2026,9 +2286,15 @@ mod tests {
         assert_eq!(d["category"], "Mining");
         assert_eq!(d["volume_24h"], 60);
         assert!(d["change_1h"].as_f64().unwrap() > 0.0, "{d}");
-        // One price: what buying and selling both use.
-        assert_eq!(d["buy"], d["price"]);
-        assert_eq!(d["sell"], d["price"]);
+        // The ask and bid around the mid price, spread included.
+        assert!(
+            d["buy"].as_f64().unwrap() > d["price"].as_f64().unwrap() * 1.15,
+            "{d}"
+        );
+        assert!(
+            d["sell"].as_f64().unwrap() < d["price"].as_f64().unwrap() * 0.85,
+            "{d}"
+        );
         assert!(d["price"].as_f64().unwrap() > 200.0, "{d}");
         // 60 minute points in 12 five-minute ones (13 when the first hour
         // doesn't start on a 5-minute mark), volumes kept.
@@ -2085,5 +2351,242 @@ mod tests {
         // Next UTC day resets the cap.
         let _out3 = m.sell_guarded(&mut e, &me, &mut b, &["diamond"], now + DAY_MS, 6 * 3600);
         assert_eq!(b.count("minecraft:diamond"), 0);
+    }
+
+    #[test]
+    fn selling_a_large_stack_keeps_only_the_items_adding_nothing() {
+        // With the sell floor at 1%, a deep iron stack (base 15) has a
+        // trailing tail adding no whole coin: exactly those stay put, and
+        // the payout is the whole stack's.
+        let mut c = moving();
+        c.dynamic.min_factor = 0.01;
+        let (mut e, mut m, me, dir) = setup_with("marginal", c);
+        let id = "minecraft:iron_ingot";
+        // A stack size with a trailing tail (quote only, nothing moves).
+        let (count, pay, k) = (8_000..=20_000u32)
+            .step_by(37)
+            .find_map(|n| {
+                let (pay, k) = m.value(id, n, false);
+                (pay > 0 && k < n).then_some((n, pay, k))
+            })
+            .expect("a stack with trailing items");
+        let mut b = bag(&[(id, count)], u32::MAX);
+        let out = m.sell(&mut e, &me, &mut b, &[id]);
+        assert_eq!(e.balance(ALEX), pay);
+        assert_eq!(b.count(id), count - k, "{out:?}");
+        assert!(
+            out.iter().any(
+                |o| matches!(o, Out::Reply(r) if r.starts_with(&format!("Sold {k} iron ingot")))
+            ),
+            "{out:?}"
+        );
+        assert!(
+            out.iter().any(
+                |o| matches!(o, Out::Reply(r) if r.contains("kept") && r.contains("saturated"))
+            ),
+            "{out:?}"
+        );
+        // Deeply saturated: melon slice flooded to the 1% floor pays
+        // 0 coins for a whole stack of 64, so all of it is refused.
+        m.moved("minecraft:melon_slice", 100_000, false);
+        assert!((m.book.factor("minecraft:melon_slice") - 0.01).abs() < 1e-9);
+        let before = e.balance(ALEX);
+        let mut b = bag(&[("minecraft:melon_slice", 64)], u32::MAX);
+        let out = m.sell(&mut e, &me, &mut b, &["melon_slice"]);
+        assert_eq!(e.balance(ALEX), before);
+        assert_eq!(b.count("minecraft:melon_slice"), 64);
+        assert!(
+            out.iter()
+                .any(|o| matches!(o, Out::Reply(r) if r.starts_with("64 melon slice kept"))),
+            "{out:?}"
+        );
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn pooling_fractions_still_sells_a_stack_but_never_a_losing_item() {
+        // Melon slice: base 1, so one brings 0.8 coins — alone it pays
+        // 0 coins and is returned; in a stack the fractions pool to the
+        // stack's full payout, and only the fewest items reaching it go.
+        let (mut e, mut m, me, dir) = setup_with("cheap", moving());
+        let mut b = bag(&[("minecraft:melon_slice", 1)], u32::MAX);
+        let out = m.sell(&mut e, &me, &mut b, &["melon_slice"]);
+        assert_eq!(e.balance(ALEX), 0);
+        assert_eq!(b.count("minecraft:melon_slice"), 1);
+        assert!(
+            out.iter().any(
+                |o| matches!(o, Out::Reply(r) if r.contains("kept") && r.contains("under a coin in all"))
+            ),
+            "{out:?}"
+        );
+        let (pay, k) = m.value("minecraft:melon_slice", 10, false);
+        assert!(pay > 0 && (1..=10).contains(&k), "{pay} {k}");
+        let mut b = bag(&[("minecraft:melon_slice", 10)], u32::MAX);
+        m.sell(&mut e, &me, &mut b, &["melon_slice"]);
+        assert_eq!(e.balance(ALEX), pay);
+        assert_eq!(b.count("minecraft:melon_slice"), 10 - k);
+        // Sell-only rotten flesh (also base 1) sells the same way in a
+        // stack of 64, for the stack's full payout.
+        let (pay, k) = m.value("minecraft:rotten_flesh", 64, false);
+        assert!(pay > 0 && (1..=64).contains(&k), "{pay} {k}");
+        let before = e.balance(ALEX);
+        let mut b = bag(&[("minecraft:rotten_flesh", 64)], u32::MAX);
+        m.sell(&mut e, &me, &mut b, &["rotten_flesh"]);
+        assert_eq!(e.balance(ALEX), before + pay);
+        assert_eq!(b.count("minecraft:rotten_flesh"), 64 - k);
+        // Sell-all includes them (their one-item quote rounds to 0, but
+        // the stack pools): the same payout as selling them by name.
+        let (pay, k) = m.value("minecraft:melon_slice", 10, false);
+        let before = e.balance(ALEX);
+        let mut b = bag(&[("minecraft:melon_slice", 10)], u32::MAX);
+        m.sell(&mut e, &me, &mut b, &["all"]);
+        assert_eq!(e.balance(ALEX), before + pay);
+        assert_eq!(b.count("minecraft:melon_slice"), 10 - k);
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn a_dumped_price_is_still_dear_to_buy() {
+        let mut c = moving();
+        c.dynamic.min_factor = 0.05;
+        let (mut e, mut m, me, dir) = setup_with("dumped", c);
+        let t0 = 1_800_000_000_000i64;
+        e.now = t0;
+        m.tick(t0);
+        // Another player floods diamond to the 5% sell floor.
+        m.moved("minecraft:diamond", 100_000, false);
+        assert!((m.book.factor("minecraft:diamond") - 0.05).abs() < 1e-9);
+        let p = m.price("minecraft:diamond");
+        // Sold for a twentieth of base (under the spread), but bought at
+        // the buy floor: the base price plus the spread, 240.
+        assert!(p.sell <= 10, "{p:?}");
+        assert!(p.buy >= 240, "{p:?}");
+        // `/worth` shows the floored ask and the plain bid, not the mid.
+        let worth = m
+            .command(&mut e, &me, false, &mut bag(&[], 0), "worth diamond")
+            .unwrap();
+        assert!(
+            matches!(&worth[0], Out::Reply(r) if r.starts_with("diamond: 240 coins to buy,")),
+            "{worth:?}"
+        );
+        e.adjust("test_funds", me.uuid, 1_000_000, "").unwrap();
+        let mut b = bag(&[], 64 * 36);
+        let out = m.buy(&mut e, &me, &mut b, &["diamond", "10"]);
+        assert_eq!(
+            out[0],
+            Out::Reply("Bought 10 diamond at 240 coins each: 2,400 coins.".into()),
+            "{out:?}"
+        );
+        assert_eq!(e.balance(ALEX), 1_000_000 - 2_400);
+        // The purchase still pushes the factor up its curve from the floor.
+        let want = 0.05 * (10.0 * 0.005f64).exp();
+        assert!((m.book.factor("minecraft:diamond") - want).abs() < 1e-6);
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn preview_box_matches_sell_box_across_multi_item_and_shared_family_without_mutating() {
+        use super::super::smp_recipes::Recipe;
+        let mut c = moving();
+        c.items.insert(
+            "minecraft:diamond_block".into(),
+            Price {
+                buy: 1800,
+                sell: 1800,
+            },
+        );
+        let recipes = vec![
+            Recipe {
+                result: "minecraft:diamond_block".into(),
+                count: 1,
+                inputs: vec![(vec!["minecraft:diamond".into()], 9)],
+            },
+            Recipe {
+                result: "minecraft:diamond".into(),
+                count: 9,
+                inputs: vec![(vec!["minecraft:diamond_block".into()], 1)],
+            },
+        ];
+        let dir =
+            std::env::temp_dir().join(format!("smp-market-preview-box-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let mut e = Economy::open(&dir, Default::default()).unwrap();
+        e.seen(ALEX, "Alex");
+        let mut m = Market::new(c, &recipes);
+        let me = Player {
+            uuid: ALEX,
+            name: "Alex".into(),
+            may: super::super::smp_perm::Grants::NONE,
+        };
+
+        let mut counts = Counts::default();
+        counts.0.insert("minecraft:diamond".into(), 64);
+        counts.0.insert("minecraft:diamond_block".into(), 8);
+        counts.0.insert("minecraft:iron_ingot".into(), 128);
+        counts.0.insert("minecraft:bread".into(), 32); // buy-only, not bought
+
+        let book_before = m.book.clone();
+        let preview = m.preview_box(&counts);
+        assert_eq!(
+            m.book, book_before,
+            "preview_box must not mutate market prices or state"
+        );
+        assert_eq!(preview.lines.len(), 3, "bread is buy-only and excluded");
+        assert!(preview.total > 0);
+        // Shared-family check: previewing diamond + diamond_block together must pay strictly less
+        // than summing independent value() calls, because selling diamond moves the family factor.
+        let indep = m.value("minecraft:diamond", 64, false).0
+            + m.value("minecraft:diamond_block", 8, false).0
+            + m.value("minecraft:iron_ingot", 128, false).0;
+        assert!(
+            preview.total < indep,
+            "shared family must depress subsequent family member payout: {} vs {}",
+            preview.total,
+            indep
+        );
+
+        let bal_before = e.balance(ALEX);
+        m.sell_box(&mut e, &me, &mut counts, 0, i64::MAX);
+        assert_eq!(
+            e.balance(ALEX) - bal_before,
+            preview.total,
+            "preview_box total must match sell_box exact coin payout"
+        );
+        assert_eq!(
+            counts.count("minecraft:bread"),
+            32,
+            "unsellable items stay in counts"
+        );
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn preview_box_flags_low_market_price_below_25_percent_of_base() {
+        let mut c = moving();
+        c.dynamic.min_factor = 0.05;
+        let (_e, mut m, _me, dir) = setup_with("preview-low", c);
+        // Crash diamond to the 5% floor (effective sell ~4% of base < 25%).
+        m.moved("minecraft:diamond", 100_000, false);
+        let mut counts = Counts::default();
+        counts.0.insert("minecraft:diamond".into(), 16);
+        counts.0.insert("minecraft:iron_ingot".into(), 16);
+        let preview = m.preview_box(&counts);
+        let diamond = preview
+            .lines
+            .iter()
+            .find(|l| l.id == "minecraft:diamond")
+            .expect("diamond line");
+        let iron = preview
+            .lines
+            .iter()
+            .find(|l| l.id == "minecraft:iron_ingot")
+            .expect("iron line");
+        assert!(
+            diamond.low_price,
+            "crashed diamond must be flagged low_price"
+        );
+        assert!(!iron.low_price, "normal iron must not be flagged low_price");
+        fs::remove_dir_all(dir).ok();
     }
 }

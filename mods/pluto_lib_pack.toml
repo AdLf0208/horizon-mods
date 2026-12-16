@@ -11,7 +11,7 @@ Install it together with PlutoLib (pluto_lib) v1.0.0 or later. Mods built on Plu
 
 Limitations:
 
-- This package is made for exactly one game build (Horizon build f1bb66f, game 26.3). When a new game build ships, the pack is re-pinned and re-released for it; until then, only the features behind its seams stop — the PlutoLib core and the mods built on it keep running
+- This package is made for exactly one game build (Horizon build 7ec3f5b, game 26.3). When a new game build ships, the pack is re-pinned and re-released for it; until then, only the features behind its seams stop — the PlutoLib core and the mods built on it keep running
 - The pack's modules are compiled by the launcher when it prepares the mod for your game build, so the first launch after installing or updating can take longer than usual
 """
 authors = ["sofia-gros"]
@@ -23,6 +23,19 @@ key = "RWSv9pqujQwaoTLsfaMMIYX0VLbv4D8/pKRo5wVqdS0EtAw/naVQiw/G"
 icon = "icons/pluto_lib_pack.png"
 categories = ["library"]
 tags = ["library", "api"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-15"
+game = "26.3"
+file = "pluto_lib_pack.hmod"
+sha256 = "ad86505fe7ad4d2b9f665da36d2d1f9d1204574be42ccc85c350ef51fc14a16c"
+signature = """untrusted comment: signature from minisign secret key
+RUSv9pqujQwaoVnDrRzef0X7HNNxSvgYF1c8SrwAxqgAyvNfrQ8+XurW9h/fFB65WKuPisLTz1MTDPAx1b6t85JjuDycy3U2VwI=
+trusted comment: timestamp:1797281035	file:pluto_lib_pack.hmod	hashed
+VWYvF64tw707S6jlYjRt0C7DpYoC85lkhcrbD0GlGN72hXpTOa4QFWrjYsstbOkrAmiGXY+f/yXZZWGhgglTAw==
+"""
+changelog = "Made for Horizon build 7ec3f5b (game 26.3); requires PlutoLib (pluto_lib) v1.0.0 or later. Version 1.0.1: re-issued under a new version number because a published file never changes."
 
 [[versions]]
 version = "1.0.0"

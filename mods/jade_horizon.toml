@@ -29,6 +29,14 @@ tags = ["hud", "tooltip", "waila", "jade", "port", "qol"]
 screenshots = ["screenshots/jade_horizon/1.png", "screenshots/jade_horizon/2.png", "screenshots/jade_horizon/3.png"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-16"
+game = "26.3"
+file = "jade_horizon-0.1.3.hmod"
+sha256 = "5f845a73d672479d703c5b042b153403b8f97bff01c5afa103ad25c4db508fe0"
+changelog = "Rebuilt for Horizon Nightly 2026-12-13 (7ec3f5b), which refuses 0.1.2 (it no longer lets wasm mods import ClientHost::clipboard_text). No change in features."
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-11"
 game = "26.3"

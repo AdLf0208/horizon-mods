@@ -62,6 +62,8 @@ header and footer).
 | `/ledger [page]`, `/ledger <player> [page]`, `/ledger minted` | `smp.ledger`: the coin ledger (`audit.log`): the newest coin movements (who to whom, how much, why, when), one player's, or the coins the server made and destroyed in each of the last 6 hours and what made most of them. Reads the end of the file (1 MB) only when asked |
 | `/smpadmin claims <player>`, `/smpadmin homes <player>` | `smp.admin.claims`, `smp.admin.homes`: any player's claims (each area of touching chunks: dimension, corners, chunks and size; who they trust), or homes. The player may be offline: found by the server's names (accounts, `usercache.json`) or the name they left with. A click on a home teleports there; on a claim, puts the teleport (at your height) in the chat box. Others get vanilla's unknown command |
 
+**Dedicated server console & RCON.** Read-only inspection and admin commands can also be run directly from the server console or RCON without a logged-in player account: `/bal <player>` / `/balance <player>`, `/baltop [page]`, `/eco stats`, `/eco give` / `/eco take` (and `/money ...`, recorded as `"by": "console"` in `audit.log` without creating a console account), `/worth <item>`, `/market [item]` (text status/movers or item price/base/moves/volume summary instead of a chest menu), `/ledger [player|minted]`, `/smp [status|on|off]`, `/smpadmin claims|homes <player>`, `/realname <nick>`, `/nick <player> <nick>`, `/rules`, `/warps`, `/delwarp <name>`, `/playtime <player>`, `/casino help|top`, `/lottery`, and `/coinflip list`. Player-only commands return a clear error without affecting in-game players.
+
 The market trades only plain items (not worn, named or enchanted), and only with players in survival or adventure
 mode. Items move first, then money, both logged; a sale the log refuses gives the items back, and a purchase checks the
 money and the room before anything moves.
@@ -70,18 +72,21 @@ money and the room before anything moves.
 - One price per item, to buy and to sell (since 0.29): a config that still has two (`buy` 400, `sell` 100) gets
   their geometric mean (200) at load, logged ("one price now"); `buy` or `sell` 0 still closes that side. A trade
   of N items is priced along the curve it moves the price on (below), so buying N and selling them back gives back
-  exactly what was paid (less whole-coin rounding): a round trip never earns (tested for 1, 64 and past the minute's band, and
+  exactly what was paid (less whole-coin rounding; below the buy floor the way back is priced at the floor and loses the drop): a round trip never earns (tested for 1, 64 and past the minute's band, and
   over thousands of random trades with the drift in between).
 - No chain of recipes turns what the market sells into something it buys for more: the cheapest way to get each item
-  from the market (bought, or crafted, smelted, cut from bought items, through any number of recipes, counting what a
-  recipe leaves behind — a cake's returned buckets) is worked out over every vanilla recipe, and an item the market
-  would buy for more than that cost isn't bought. The full recipe graph is embedded (`gen_recipes.py` generates it
-  from the game's recipe data), so this holds for any price list a server runs; the tests also walk the game's own
-  recipe files when they are at hand (`SMP_VANILLA_DATA=<.local/horizon-client/26.3/data/minecraft> cargo test`).
+  from the market (bought, or crafted, smelted, cut or smithed from bought items, through any number of recipes,
+  counting what a recipe leaves behind — a cake's returned buckets) is worked out at runtime over every active
+  recipe the server loads (vanilla, content mods and data packs, via `host.recipe_types()` / `host.recipes_of_type()`),
+  plus container-emptying mechanics, and an item the market would buy for more than that cost isn't bought. The guards
+  re-run on `/reload` as well (a sell side closed by a recipe stays closed until restart if that recipe is later
+  removed). Unit tests run on small synthetic recipes, and also walk local recipe files when pointed
+  at them (`SMP_VANILLA_DATA="/path/to/data/minecraft" cargo test`, replacing the path with your local data folder).
 - Items a single-ingredient conversion links (an ingot and its block, wheat and hay, ingots and the minecart or
-  trapdoor made of them...) share one moving price, the block moving it as its 9 ingots do, so crafting never beats
+  trapdoor made of them, including priced items connected through an unpriced single-input intermediate such as
+  brick → bricks → brick slab) share one moving price, the block moving it as its 9 ingots do, so crafting never beats
   the market however prices move; recipes out of several ingredients (a pickaxe) don't link, but the check above
-  still closes any sell side they would make profitable at base prices. The vanilla-recipe test checks every item
+  still closes any sell side they would make profitable at base prices. The drift test checks every item
   at the worst drift (what makes it at 0.2 times its price, it at 1.6) too.
 - There are no daily coin or per-item limits on market sales, or daily limits on `/pay` receipts.
   The former `daily_sell_coins` and `daily_sell_items` settings and `market.json` counts are ignored,
@@ -131,12 +136,11 @@ times a factor that supply and demand move as each trade happens. Every item bou
 sold; `depth` overrides it per item). A trade of N is
 worth the area under that curve (`price / step × (e^(N × step) - 1)`), rounded up to whole coins when buying and down
 when selling: with no spread, one diamond at 200 costs 201 and sells for 199, and a sale walks back the
-exact path of the purchase. Trading never stops: every item bought or sold trades, and the price keeps moving until it
-reaches the floor or the ceiling. The market asks `spread_percent` (20) over the mid price and pays that much under it, so
-what it asks is 50% more than what it pays. The factor goes back to 1 with a half-life of `half_life_hours` (6) and stays within `min_factor` (0.2)
+exact path of the purchase. Trading never stops: every item bought trades, and a sale takes the fewest items that pay its payout, handing back any trailing items that add no whole coin to it (the market is saturated; no trailing item adding no whole coin is ever taken, and a stack paying under a coin in all does not sell at all, so even 1-coin items sell in stacks that pool to a payout), and the price keeps moving until it reaches the floor or the ceiling. The market asks `spread_percent` (20) over the mid price and pays that much under it, so
+what it asks is 50% more than what it pays. Buys are priced at the factor floored at `buy_min_factor` (1.0: a dumped item is still asked at its base price, never at the flooded sell price; it stays above what a sale brings, so a round trip still loses). The factor goes back to 1 with a half-life of `half_life_hours` (6) and stays within `min_factor` (0.2, down to 0.01)
 and `max_factor` (1.6), where the rest of a trade goes at that price. With no daily sale caps (since 0.33), the floor
 is what bounds a farm: selling one item without end takes its price down to a fifth of its base, where it stays while
-the selling goes on; a config with the old floor (0.6) gets 0.2 when it loads. There is no tax on trades (an older config's
+the selling goes on (trailing items that add no whole coin are kept and handed back, above); a config with the old floor (0.6) gets 0.2 when it loads. There is no tax on trades (an older config's
 `tax_percent` is ignored): the receipt is the price ("Sold 3 diamond at 159 coins each: 476 coins."). Market purchases can be sold back immediately;
 the former `round_trip_hours` setting and saved purchase receipts are ignored. (`max_trade_impact_percent` and
 `max_player_impact_percent` are no longer used: the curve and the
@@ -217,7 +221,9 @@ lines. `/spawn` lands on a random safe column within `spawn_radius` (250) blocks
 as any teleport does.
 
 `/rtp` (or `/wild`) opens a 3-row chest menu with two choices: **Near the spawn** (`/rtp near`: within `rtp_near_distance`,
-500, blocks of the spawn) and **Spread out** (`/rtp spread`, the default). Closing the menu does nothing; a choice runs the
+500, blocks of the spawn; its button warns when the claims' `no_new_claims_radius` covers the Overworld) and **Spread
+out** (`/rtp spread`, the default). With `rtp_near_distance` at 0, `/rtp near` is refused and `/rtp` goes straight to
+spread out, with no menu. Closing the menu does nothing; a choice runs the
 command, with the same Overworld check, cooldown and warmup. Spread out draws 96 columns at random between `rtp_min_distance` (500) and `rtp_max_distance`
 (10000) blocks from the spawn (`/setspawn`'s point, 0 0 without one), uniform over the ring's area and at least 16 blocks
 inside the world border (as last saved in `world_border.dat`), and asks the game's terrain generator about all of them at
@@ -245,11 +251,14 @@ nothing, and the action bar says whose land it is. The chunks a player may hold 
 turns them off. `claims.free_radius` (0, none) keeps the land within that many blocks of 0 0, in every dimension, free
 for all: no one claims a chunk that touches it, and claims already there are dropped at start (each logged).
 `claims.free_axis_width` (0, none) does the same for the highways: no chunk touching |x| or |z| up to that many blocks
-is claimed, in every dimension (48 frees chunks −3 to 3, as x 48 is chunk 3's first row; 47 frees −3 to 2). The world stays out too: no water or lava flows, no fire spreads or burns, and no piston pushes into
+is claimed, in every dimension (48 frees chunks −3 to 3, as x 48 is chunk 3's first row; 47 frees −3 to 2).
+`claims.no_new_claims_radius` (0, none) refuses new claims touching that many blocks of 0 0 in
+`claims.no_new_claims_dimensions` (default `["minecraft:overworld"]`) without dropping existing claims at start;
+`/unclaim` on your own chunk inside that ring asks you to run `/unclaim` again within 15 seconds to confirm. The world stays out too: no water or lava flows, no fire spreads or burns, and no piston pushes into
 a claim from land that isn't its owner's (or a player's they trust), and explosions break no claimed block, whoever
 lit them (a TNT cannon, a creeper, a crystal, a bed, a wither skull), nor the claim's animals, paintings and item
-frames. Buckets are guarded where they fill or empty; nothing is placed against a claim's border from outside (a
-block, fire, a spawn egg, an armour stand); a dispenser does nothing to the block in front of it in another's
+frames, and farmland in a claim is never trampled to dirt, whoever falls on it. Buckets are guarded where they fill or empty; nothing is placed against a claim's border from outside (a
+block, fire, a spawn egg, an armour stand, a boat, a lily pad); a dispenser does nothing to the block in front of it in another's
 claim; lava outside a claim lights none of its blocks (lava 4 or more blocks inside still lights its owner's). A
 projectile of someone not trusted (an arrow, a trident, a snowball, a pearl, a potion, a fire charge) does nothing in
 a claim but to monsters and players: no button pressed, target lit, chorus or pot broken, TNT lit, crystal set off,
@@ -259,7 +268,7 @@ shears, dyes, buckets, a frame's or a stand's items) does nothing for others (`c
 ids; monsters and players aren't in it; villagers and wandering traders still trade; end crystals are always guarded,
 even when a world's list predates them). Not guarded yet, for want of a
 Horizon hook: wind charges bursting outside a claim (they open doors inside), armour stands and vehicles in a blast,
-farmland trampled, a wither's or an enderman's own block changes. The server's `spawn-protection` (vanilla's) guards
+a wither's or an enderman's own block changes. The server's `spawn-protection` (vanilla's) guards
 the spawn.
 
 **Chat pings.** A chat line that names an online player (a whole word, any case: `alex`, `@Alex`) plays the
@@ -292,10 +301,10 @@ limited. All of it is looked at once a second.
 leave the seller's inventory at once; what doesn't sell, what an auction's winner gets, and what didn't fit in a
 buyer's inventory wait in the player's mail (`/ah claim`, or the menu's mail page; as much as fits, the rest stays).
 A purchase takes the whole listing: the listing leaves first, the items move, then the money (the seller gets the
-whole price); of two players who buy at once (the game runs every click on one
+whole price, or the price minus `sale_tax_percent` when enabled); of two players who buy at once (the game runs every click on one
 thread), the second finds it gone. Bids wait in the `auction` pool: a higher bid gives the last one back at once,
 raising one's own only holds the difference, and a bid in the last `snipe_seconds` (60) moves the end back to
-60 seconds away. When an auction ends, the seller is paid the winning bid and the items go to the winner's mail. Sellers
+60 seconds away. When an auction ends, the seller is paid the winning bid (less any `sale_tax_percent`) and the items go to the winner's mail. Sellers
 and outbid players who are offline find a note when they come back. Everything (listings, bids, mail, notes) is
 written in `economy.json` with the balances, in one step: a crash can't keep the money and lose the items, or the
 reverse. A listing carries the whole stack (since 0.31): its enchantments, name, damage, lore, a shulker box's
@@ -307,12 +316,12 @@ back the same (its data written and read back equal); not market charts (free at
 more than 32 KiB of data (a box of books). Listings and mail from before 0.31 hold plain items and are given back as
 before. Survival and adventure players only. `config.json`'s `auction`:
 `enabled`, `start_listings` (5 a player to start), `listing_every_hours` (2: one more listing per this many hours played), `max_listings` (50), `listing_hours` (48), `auction_hours` (12),
-`auction_hours_max` (24), `bid_step_percent` (5: the smallest raise), `snipe_seconds` (60). Ended listings are
+`auction_hours_max` (24), `bid_step_percent` (5: the smallest raise), `snipe_seconds` (60), `sale_tax_percent` (0: optional percentage fee on completed sales only, clamped `0..=50`, integer floor, burned as `auction_tax`; listing stays free and buyers always pay the exact listed/winning price). Ended listings are
 looked at once a second (a pass over the open listings).
 
 **Money in and out.** Money enters the game through what the market buys from players, the daily reward, the
 casino's float (once) and operators' `/eco give` (with a reason everyone reads, logged as `eco_give`). It leaves
-through what the market sells and operators' `/eco take`. There are no fees, taxes, bank, contracts or futures: no
+through what the market sells, operators' `/eco take`, and any opt-in `auction.sale_tax_percent` fee (off by default, burned as `auction_tax`). By default there are no fees, taxes, bank, contracts or futures: no
 VAT, land or wealth tax, no tax on market trades, no teleport, auction or coinflip fee. A world from before 0.30 is
 cleaned up at its first start: bank savings and the margins of open futures positions go back to their owners
 (`bank_closed`, `futures_closed`), and the Treasury, its insurance fund, contracts and land tax owed are dropped.

@@ -59,11 +59,33 @@ pub(crate) fn use_item_on(
     smp_glue::guard(game, beside, claimed);
 }
 
+/// Whether interacting with `kind` holding `item_id` is exempt from claim
+/// protection: trading with villagers/wandering traders stays open, while
+/// mutating/moving items (lead, name tag, shears, spawn eggs) still require
+/// claim permission.
+fn trader_exempt(kind: &str, item_id: Option<&str>) -> bool {
+    matches!(kind, "minecraft:villager" | "minecraft:wandering_trader")
+        && !item_id.is_some_and(|id| {
+            matches!(
+                id,
+                "minecraft:lead" | "minecraft:name_tag" | "minecraft:shears"
+            ) || id.ends_with("_spawn_egg")
+        })
+}
+
 /// A player uses an entity: a claim's animals, frames, stands and vehicles
 /// keep to its members (no lead, saddle, ride, shears, dye, bucket, item
-/// taken or swapped). Traders still trade (`native_interact_entity`).
-pub(crate) fn interact_entity(game: &mut Game<'_>, entity: i32, kind: &str, claimed: &mut bool) {
-    if *claimed || matches!(kind, "minecraft:villager" | "minecraft:wandering_trader") {
+/// taken or swapped). Traders still trade (`native_interact_entity`), but
+/// leading, renaming, shearing or spawn-egging them stays guarded.
+pub(crate) fn interact_entity(
+    game: &mut Game<'_>,
+    entity: i32,
+    kind: &str,
+    stack: Option<&ItemStack>,
+    claimed: &mut bool,
+) {
+    let held_id = stack.map(|s| game.item_id(s));
+    if *claimed || trader_exempt(kind, held_id.as_deref()) {
         return;
     }
     if smp_glue::with_claims(|c| c.protects(kind)) != Some(true) {
@@ -154,6 +176,27 @@ pub(crate) fn joined(entity: u32, kind: &str, pos: [f64; 3], loaded: bool) {
     map.insert(entity, (block_of(pos), now));
 }
 
+/// Classifies a non-zero projectile owner:
+/// - Online player -> `Source::Player(uuid, overrides)`
+/// - Live non-player entity -> `Source::Mob`
+/// - Missing entity, unknown kind, or unresolved player entity -> `Source::Unknown` (fail closed)
+fn classify_owner(
+    entity_exists: bool,
+    player: Option<(u128, bool)>,
+    entity_kind: Option<&str>,
+) -> Source {
+    if !entity_exists {
+        return Source::Unknown;
+    }
+    if let Some((uuid, overrides)) = player {
+        return Source::Player(uuid, overrides);
+    }
+    match entity_kind {
+        Some(kind) if !kind.is_empty() && kind != "minecraft:player" => Source::Mob,
+        _ => Source::Unknown,
+    }
+}
+
 /// A projectile hits a block or an entity (`projectile_impact`): in
 /// another's claim, only a member's shot does anything (a mob's hit on an
 /// entity too, and nobody's from inside the claim): no button pressed,
@@ -190,19 +233,23 @@ pub(crate) fn impact(
             .and_then(|m| m.get(&projectile))
             .map_or(Source::Unknown, |(from, _)| Source::Launched(*from))
     } else {
-        game.h
-            .entity(owner)
-            .and_then(|e| {
-                game.h
+        match game.h.entity(owner) {
+            None => Source::Unknown,
+            Some(e) => {
+                let player = game
+                    .h
                     .players()
                     .server_players()
                     .into_iter()
                     .find(|p| p.entity() == e)
-            })
-            .map_or(Source::Mob, |p| {
-                let overrides = perm_glue::has(game.h, p.uuid(), May::ClaimsOverride);
-                Source::Player(p.uuid(), overrides)
-            })
+                    .map(|p| {
+                        let overrides = perm_glue::has(game.h, p.uuid(), May::ClaimsOverride);
+                        (p.uuid(), overrides)
+                    });
+                let kind = e.kind(&*game.h).map(|k| k.id(&*game.h));
+                classify_owner(true, player, kind.as_deref())
+            }
+        }
     };
     let hit = entity.map(|_| entity_kind);
     if smp_glue::with_claims(|c| c.impact_allowed(dimension, target, hit, source)) == Some(false) {
@@ -297,5 +344,262 @@ pub(crate) fn hanging_break(
         && smp_glue::with_claims(|c| c.owner(&dimension, pos[0], pos[2]).is_some()) == Some(true)
     {
         *cancel = true;
+    }
+}
+
+/// Farmland at `pos` is about to be trampled to dirt (`farmland_trample`):
+/// kept in a claimed chunk, whoever falls on it. The hook carries no
+/// dimension, so a claim on those coordinates in any dimension keeps it.
+pub(crate) fn trample(pos: [i32; 3], cancel: &mut bool) {
+    if *cancel {
+        return;
+    }
+    if smp_glue::with_claims(|c| c.claimed_anywhere(pos[0], pos[2])) == Some(true) {
+        *cancel = true;
+    }
+}
+
+/// A block is about to be placed at `positions` (`entity_place`): a
+/// player's placement nothing is written in land that is not theirs (or
+/// they are trusted on). A placement with no player behind it — a
+/// dispenser's shulker box (already refused across a border by
+/// `dispense`), a snow golem's trail, an enderman's carried block —
+/// goes through as vanilla has it: mob griefing is the world's own
+/// switch, and a dispenser's are a member's build. The placer is the
+/// acting player of the action placing it, else the placer entity
+/// matched among the online players; their dimension is their record's.
+pub(crate) fn entity_place(
+    game: &mut Game<'_>,
+    placer: Option<EntityRef>,
+    positions: &[[i32; 3]],
+    claimed: &mut bool,
+) {
+    if *claimed || positions.is_empty() {
+        return;
+    }
+    let who = game
+        .h
+        .players()
+        .acting_player()
+        .filter(|p| Some(p.entity()) == placer)
+        .map(|p| p.uuid())
+        .or_else(|| {
+            placer.and_then(|e| {
+                game.h
+                    .players()
+                    .server_players()
+                    .into_iter()
+                    .find(|p| p.entity() == e)
+                    .map(|p| p.uuid())
+            })
+        });
+    let Some(uuid) = who else {
+        return;
+    };
+    if perm_glue::has(game.h, uuid, May::ClaimsOverride) {
+        return;
+    }
+    let Some(info) = game.player_info(uuid) else {
+        return;
+    };
+    let blocked = smp_glue::with_claims(|c| {
+        positions
+            .iter()
+            .any(|&p| c.foreign(uuid, &info.dimension, p))
+    }) == Some(true);
+    if blocked {
+        *claimed = true;
+        // Tell them whose land, as the click guards do: the acting
+        // player's guard refuses the first position and names the owner.
+        let mut again = false;
+        smp_glue::guard(game, positions[0], &mut again);
+    }
+}
+
+/// Boat items and boat kinds (`*_boat`, `*_raft`): placed by their own
+/// aim in `Item.use`, never through a block placement.
+fn boat_kind(id: &str) -> bool {
+    id.ends_with("_boat") || id.ends_with("_raft")
+}
+
+/// Players who aimed a boat or threw a spawn egg this tick or the last
+/// (a frozen tick still tells the join a tick late), by dimension and
+/// feet position, for `boat_join` and `egg_join`: (player, feet block);
+/// an egg also names the mob it brings (`minecraft:zombie`).
+type Aimers = HashMap<String, Vec<(u128, [i32; 3])>>;
+type EggAimers = HashMap<String, Vec<(u128, [i32; 3], String)>>;
+struct AimClicks {
+    tick: u64,
+    boats: Aimers,
+    eggs: EggAimers,
+}
+static AIMED: Mutex<Option<AimClicks>> = Mutex::new(None);
+
+/// A player used a boat or a spawn egg aiming at no block
+/// (`right_click_item`): remembered with where they stand, for what
+/// follows in the same or the next tick.
+pub(crate) fn aim_clicked(dimension: &str, player: u128, feet: [i32; 3], item: &str) {
+    let boats = boat_kind(item);
+    let egg_kind = item
+        .strip_suffix("_spawn_egg")
+        .filter(|_| !boats)
+        .map(str::to_owned);
+    if !boats && egg_kind.is_none() {
+        return;
+    }
+    let now = smp_glue::ticks();
+    let mut map = AIMED.lock().unwrap_or_else(|e| e.into_inner());
+    let clicks = map.get_or_insert_with(|| AimClicks {
+        tick: now,
+        boats: HashMap::new(),
+        eggs: HashMap::new(),
+    });
+    if clicks.tick != now {
+        clicks.tick = now;
+        clicks.boats.clear();
+        clicks.eggs.clear();
+    }
+    if boats {
+        let v = clicks.boats.entry(dimension.to_owned()).or_default();
+        if !v.iter().any(|&(u, _)| u == player) {
+            v.push((player, feet));
+        }
+    } else if let Some(kind) = egg_kind {
+        let v = clicks.eggs.entry(dimension.to_owned()).or_default();
+        let seen = (player, feet, kind.clone());
+        if !v.contains(&seen) {
+            v.push(seen);
+        }
+    }
+}
+
+/// The boat aimers recorded for `dimension`, aimed within six blocks
+/// (x and z, the reach of a click) of `at`.
+fn near_boats(which: &AimClicks, dimension: &str, at: [i32; 3]) -> Vec<u128> {
+    which
+        .boats
+        .get(dimension)
+        .into_iter()
+        .flatten()
+        .filter(|&&(_, feet)| (feet[0] - at[0]).abs() <= 6 && (feet[2] - at[2]).abs() <= 6)
+        .map(|&(u, _)| u)
+        .collect()
+}
+
+/// The spawn-egg aimers recorded for `dimension` whose egg brings a
+/// `kind`, aimed within six blocks of `at`. Only that mob's own join is
+/// ever refused for them: nobody else's drops, orbs or shots.
+fn near_eggs(which: &AimClicks, dimension: &str, at: [i32; 3], kind: &str) -> Vec<u128> {
+    which
+        .eggs
+        .get(dimension)
+        .into_iter()
+        .flatten()
+        .filter(|&(_, feet, k)| {
+            k == kind && (feet[0] - at[0]).abs() <= 6 && (feet[2] - at[2]).abs() <= 6
+        })
+        .map(|&(u, _, _)| u)
+        .collect()
+}
+
+/// Whether a fresh join at `pos` in `dimension` is one of `aimers`'
+/// refuses: somebody nearby aimed this tick or the last, and none of
+/// them may build on that land. `egg_kind` is the mob an egg brings;
+/// None is a boat.
+fn join_refused(
+    host: &mut dyn mod_api::ServerHost,
+    dimension: &str,
+    pos: [f64; 3],
+    loaded: bool,
+    egg_kind: Option<&str>,
+) -> bool {
+    if loaded {
+        return false;
+    }
+    let now = smp_glue::ticks();
+    let at = block_of(pos);
+    let clickers: Vec<u128> = {
+        let map = AIMED.lock().unwrap_or_else(|e| e.into_inner());
+        match map.as_ref() {
+            Some(c) if now.saturating_sub(c.tick) <= 1 => match egg_kind {
+                Some(kind) => near_eggs(c, dimension, at, kind),
+                None => near_boats(c, dimension, at),
+            },
+            _ => Vec::new(),
+        }
+    };
+    if clickers.is_empty() {
+        return false;
+    }
+    let who: Vec<(u128, bool)> = clickers
+        .iter()
+        .map(|&u| (u, perm_glue::has(host, u, May::ClaimsOverride)))
+        .collect();
+    smp_glue::with_claims(|c| c.join_blocked(dimension, at[0], at[2], &who)) == Some(true)
+}
+
+/// A boat of `kind` is joining at `pos` (`entity_join_level`): refused
+/// when a player nearby aimed a boat this tick (or the last) and none
+/// of them may build on that land. A boat nobody here aimed (loaded
+/// from disk, a dispenser's in the claim its owner built) joins.
+pub(crate) fn boat_join(
+    host: &mut dyn mod_api::ServerHost,
+    dimension: &str,
+    kind: &str,
+    pos: [f64; 3],
+    loaded: bool,
+) -> bool {
+    boat_kind(kind) && join_refused(host, dimension, pos, loaded, None)
+}
+
+/// The mob a spawn egg aimed at no block imported is joining at `pos`:
+/// refused the same way as a boat, and only that mob — every other
+/// fresh join (drops, orbs, shots) goes through. (An egg aimed at a
+/// block is already stopped beside the claim.)
+pub(crate) fn egg_join(
+    host: &mut dyn mod_api::ServerHost,
+    dimension: &str,
+    kind: &str,
+    pos: [f64; 3],
+    loaded: bool,
+) -> bool {
+    join_refused(host, dimension, pos, loaded, Some(kind))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn trader_interact_exemption_blocks_lead_name_tag_shears_and_spawn_eggs() {
+        for trader in ["minecraft:villager", "minecraft:wandering_trader"] {
+            assert!(trader_exempt(trader, None));
+            assert!(trader_exempt(trader, Some("minecraft:emerald")));
+            assert!(!trader_exempt(trader, Some("minecraft:lead")));
+            assert!(!trader_exempt(trader, Some("minecraft:name_tag")));
+            assert!(!trader_exempt(trader, Some("minecraft:shears")));
+            assert!(!trader_exempt(trader, Some("minecraft:villager_spawn_egg")));
+        }
+        assert!(!trader_exempt("minecraft:cow", None));
+        assert!(!trader_exempt("minecraft:cow", Some("minecraft:emerald")));
+    }
+
+    #[test]
+    fn unresolved_projectile_owner_fails_closed_as_unknown() {
+        assert_eq!(classify_owner(false, None, None), Source::Unknown);
+        assert_eq!(
+            classify_owner(true, None, Some("minecraft:player")),
+            Source::Unknown
+        );
+        assert_eq!(classify_owner(true, None, None), Source::Unknown);
+        assert_eq!(classify_owner(true, None, Some("")), Source::Unknown);
+        assert_eq!(
+            classify_owner(true, Some((42, false)), Some("minecraft:player")),
+            Source::Player(42, false)
+        );
+        assert_eq!(
+            classify_owner(true, None, Some("minecraft:skeleton")),
+            Source::Mob
+        );
     }
 }

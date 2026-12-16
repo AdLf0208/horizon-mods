@@ -33,6 +33,46 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "7f933ad814cbc40d716523f8749f2833440d7afc1fa64157319c28865c02e237"
+changelog = """SolCarrot 0.2.8 client sync packet @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update hosted run49805103076 SUCCESS route github: gate notes-tail Next slice pin-gated at unchanged pin, client sync packet row taken next licence0 dispatch0 manifest0.2.8 but delivered archive still0.2.7 41749B de1ee653 -> 0.2.8 had to be built registry main0.2.7 0.2.8 unused repo resolves. Resumed in-flight 0.2.8 fixed encode_payload missing limit arg + rustfmt then hardened never-run CLIENTSYNC leg on two hosted failures kept named runs49796089914/49801000139 console gamemode feedback empty guest not op .server.game_mode absent -> read .gamemode. Evidence unit38 fmt/clippy0 default PASS SELFTEST FAIL MODE=control PASS FILTERRESET PASS CLIENTSYNC PASS CLIENTSYNC SELFTEST FAIL expected Not yet eaten observed Eaten Assisted in adding hearts EXIT1. Screenshots e2e-shots-49805103076 downloaded both frames read-opened agree parsed probe hashes recorded shots-verdict PNGs deleted. Package45946B 7f933ad8 x2 byte-identical version0.2.8 at pin check/fits0. Gates slice strict0 e2e54logs strict0 skills PASS. Cleanup target48K screenshot scratch1.2M duplicate copies clones deleted all legs hosted. Report var/migration/slice-spice_of_life_carrot_edition-topup.md."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "de1ee6532868299e34baddbff2aed37b307425896a4ee7c7fc7e3b612d1865a0"
+changelog = """Solcarrot 0.2.7 disabled/hearty/cheap tooltip lines @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update hosted run49617742632 SUCCESS route github/full manual template adaptation (stock lacks TOOLTIPS step added test branch after gh-slice prepare) released0.2.110 (TDD red49598507939 cannot find tooltip_lines101 baseline32; kept49602528222 fmt+harness sed vision-caught, 49607299905 launcher-prepare infra retry green): gate notes-tail pin-gated re-verification pin current7ec3f5b46c manifest0.2.6 delivered40784B fd88d5b9=registry main head PR#2251 merged no recut licence0 dispatch0 precheck3 continuation repo AdLf0208/spice_of_life_carrot_edition no open PRs short re-gates blocked(custom_screen_registrar) blocked(particles_cumulative_readback) blocked(ctl_screen_tooltip_field) stand SDK/ctl greps scoped rows hearty.not_eaten/eaten + cheap/cheap.eaten/disabled.eaten not carried quoted. Landed tooltip_lines pure rules six parsed lines exact disabled uneaten hearty uneaten/eaten disabled-eaten two-line cheap uneaten/eaten two-line PASS EXIT0 TOOLTIPS SELFTEST FAIL expected Not yet eaten observed Eaten Assisted hearts EXIT1 default PASS+SELFTEST EXIT1 unit36 (32+4) clippy/fmt0 screenshots exported e2e-shots-49617742632 both read-opened vs parsed apple two disabled lines + bread hearty-eaten agree verdicts+sha ab42bf97/ab0f406e shots-verdict PNGs deleted never committed. Package41749B de1ee653 x2 identical deployed root version0.2.7 check/fits0 verify1of1 gates slice0 e2e48strict0 skills PASS cleanup export274M target512K clone tmps deleted report var/migration/slice-solcarrot-repop.md publishable yes (LGPL source travels) Update fresh manual gh (no open PR checked; main head0.2.6)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "fd88d5b9bd3b056078b5988ff62bf319912e46a8945d7764bcdc3c350b4cba1b"
+changelog = """Solcarrot 0.2.6 milestone level-up sound @7ec3f5b released0.2.110-no-override particles blocked(particles_cumulative_readback): gate FoodTracker38-52 new-milestone plays SoundEvents.PLAYER_LEVELUP minecraft:entity.player.levelup PLAYERS1.0/1.0 client-side behind shouldPlayMilestoneSounds default true HEARTx12/HAPPY_VILLAGERx16 + intermediate END_RODx12 behind toggles; .heard re-derived pin cumulative per-id BTreeMap record_heard audio play paths ctl status whole server plays register proven in-leg not assumed; particles spawn exists ParticleEngine::made zero increment sites no cumulative readback blocked both-surfaces rule; client toggles not carried deviation. Exact offscreen SOUNDS heard levelup baseline0 after four foods0 after fifth1 delta1 re-eat1 PASS EXIT:0 SELFTEST expects delta2 FAIL observed delta1 baseline0 after1 EXIT:1 action-bar not ctl-readable not claimed senior foodbook tooltips screenshots retaken vision re-read agree filter/reset configreload default MODE=control green parsed-only sound no screenshot claimed. Ladder TDD red E0425 forwarded green32 clippy0 fmt clean buildx2 identical check/fits full-pin/verify1/1 launcher forwarded released exit7/EXIT:1 far-side nightly proof local released native-7ec3f5b-765368bd99bb no override queue5/5 17 waiting. Package40784B fd88d5b9 13 entries gates e2e44 strict0 check-slice0 skills PASS report var/migration/slice-solcarrot-milestonesounds.md gate evidence/solcarrot-milestonesounds/gate.log publishable yes 0.2.5 out no duplicate Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "910d580eca2f0eaba766cb0bb5ff1eaa7f5f098d72a97d9e9f3a08cd2fc5ee9e"
+changelog = """Solcarrot 0.2.5 disabled tooltip lines @7ec3f5b released0.2.110-no-override: gate append EXPRESSIBLE global client item_tooltip hook (screen_tooltip block-scoped over no item wrong route); hover measured scroll-at centers hover mouse-move refuses screens; text readback BLOCKED(ctl_screen_tooltip_field) screen/state/ui/events expose no tooltip text hovering probe4 no tesseract; landed proof /foodlist tooltip probe held stack line exact betteradvancedtooltips precedent + screenshot vision actual draw; lines disabled.blacklist tested disabled.whitelist unit/rule hearty/cheap/disabled.eaten + enable toggle not carried. Exact probe apple new chat: This food is in the blacklist and thus cannot improve your health. control probe bread new chat: Food Book tooltip: none. Vision both PNGs read-opened tooltip-blacklist.png Apple/This food is in blacklist... tooltip-control.png only Bread agree parsed no discrepancy. SELFTEST FAIL observed blacklist vs expected whitelist EXIT:1 senior foodbook readout/craft filter/reset configreload default MODE=control green kept failures attempt1 tail-window harness attempt2 select-lag settle-wait probes1-4. Ladder TDD red E0425 forwarded green29 clippy0 fmt clean buildx2 identical check/fits full-pin/verify1/1 launcher released0.2.110 primary forwarded exit7 Nightly local released direct native-7ec3f5b-24a96b7e72fe no override e2e forwarded per leg EXIT:1 proof scoped-local offscreen queue5/5 19 waiting. Package39487B 910d580e 13 entries gates e2e36 strict0 check-slice0 skills PASS report var/migration/slice-solcarrot-tooltips.md gate evidence/solcarrot-tooltips/gate.log publishable yes 0.2.4 published no duplicate Tier L offscreen compiles forwarded."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "e03f076bef02e326a942e6df6acfae0b7fe08857c8aec7c7474b3d481f9cdeb5"
+changelog = """Solcarrot 0.2.4 food book item+recipe+readout @7ec3f5b: gate item EXPRESSIBLE content on vanilla minecraft:book template+lang deviation vanilla texture jar custom not carried; recipe EXPRESSIBLE shapeless measured jar {item:...} ingredients malformed at26.3 dropped attempt2 kept plain strings register advancement not carried; bespoke screen blocked(custom_screen_registrar); readout menu EXPRESSIBLE right_click_item+host.open_menu chest menu; parse ctl screen --offscreen .title[].text+slots300+ headless screen/ui timeout mod menu open attempt1 guard124 kept parsed-only no screenshot. Exact: title Food Book: 5 unique foods tasted, next milestone at10 (5 to go); slots exact5 apple,baked_potato,bread,carrot,cooked_beef matching /foodlist size5+progress before open; craft book alone->null, book+carrot->{count1,item solcarrot:food_book,slot200}, inventory after taking {solcarrot:food_book:1} ingredients consumed -> PASS EXIT:0; SELFTEST FAIL expected counted4 observed slot_count5 title... EXIT:1; senior legs filter/reset configreload default MODE=control PASS EXIT:0 attempt3 harness rm race after CRAFT PASS fixed harness rerun green failures kept named notes. Ladder TDD red E0425 forwarded green26 tests clippy0 fmt clean buildx2 identical check/fits full-pin/verify1/1 launcher forwarded exit7 pinbuilt override native-7ec3f5b-cbffb3e142e2 one shared-cache race exit10 retried green e2e forwarded per leg EXIT:1 logged proof scoped-local queue3/5 0 waiting no orphan. Package37897B e03f076b 13 entries gates e2e29 strict0 check-slice0 skills PASS report var/migration/slice-solcarrot-foodbook.md gate evidence/solcarrot-foodbook/gate.log publishable yes Tier ? compiles forwarded."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"

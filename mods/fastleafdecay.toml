@@ -1,0 +1,44 @@
+id = "fastleafdecay"
+kind = "native-mod"
+name = "Fast Leaf Decay"
+summary = "Leaves that lost their tree fall away within a second or two instead of lingering for minutes."
+description = """
+Leaves that lost their tree fall away within a second or two instead of lingering for minutes.
+Saplings, sticks and apples drop as usual, and leaves placed by a player stay.
+
+**Off by default.** Switch "Fast leaf decay" on in Options > Mods.
+
+**Multiplayer warning.** This mod changes how the world behaves, so some servers may disallow it
+or their anticheat may react to it. Check the server's rules before you use it there.
+
+**How it works.** A few ticks after a leaf changes (or a log next to it is removed) the mod asks the
+game to give that leaf its random tick. The game itself decides whether the leaf still has a log in
+reach, so the drops, sounds and rules are the game's own. Leaves that are still held up by another
+tree stay, exactly as in the normal game.
+
+**Settings.** The shortest and the longest wait before a leaf is checked, in Options > Mods
+(default 4 to 12 ticks, 0.2 to 0.6 seconds).
+
+A Horizon port of the idea of [Fast Leaf Decay](https://modrinth.com/plugin/fast-leaf-decay)
+(Java Edition). It is an independent reimplementation written from scratch for Horizon: it contains
+no code, textures, sounds or text from the original.
+
+Native source mod: install it on the launcher's Mods page, press Build there, and confirm the
+native-code warning. The launcher compiles it against the Horizon build it is pinned to.
+Server side: install it where the world runs (single player, or the server). MIT licensed.
+"""
+authors = ["OrangeRosee"]
+owners = ["OrangeRosee"]
+license = "MIT"
+source = "https://github.com/OrangeRosee/fastleafdecay"
+icon = "icons/fastleafdecay.png"
+categories = ["utility"]
+tags = ["leaves", "trees", "decay", "performance", "quality-of-life"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-15"
+game = "26.3"
+file = "fastleafdecay-0.1.1.hmod"
+sha256 = "5c8d01ba4fd399276aaa439f3bc5acd5b46d64373246bd545c877cf82a1b2f72"
+changelog = "Off by default (switch it on in Options > Mods) and a multiplayer warning on the page. Pinned to Horizon 8c40222 and Horizon Mixins e59da90."

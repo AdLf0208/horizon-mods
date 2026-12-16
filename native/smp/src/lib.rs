@@ -17,8 +17,10 @@ mod glue;
 pub mod nbt_codec;
 mod perm_glue;
 mod ping_glue;
+mod recipes_glue;
 mod smp_chat;
 pub mod text;
+mod trade_escrow;
 
 use host::Game;
 use mod_api::{
@@ -117,6 +119,22 @@ impl Hooks for Mod {
         cancel(ran)
     }
 
+    /// Console, RCON, command block and function invocations of SMP commands.
+    /// Players run through `registered_player_command`, so `CommandSource::Player` is left alone.
+    fn run_mod_command(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::RunModCommandEvent<'_>,
+    ) -> Flow {
+        if matches!(event.source, mod_api::CommandSource::Player { .. }) {
+            return Flow::Continue;
+        }
+        let mut game = Game::new(host);
+        let mut ran = false;
+        glue::perform_console(&mut game, event.source, event.command, &mut ran);
+        cancel(ran)
+    }
+
     /// A command a player typed: a /msg pings its recipient.
     fn player_command(
         &self,
@@ -153,11 +171,30 @@ impl Hooks for Mod {
         }
     }
 
-    /// After a level's tick: in the Overworld, the `/rtp`s waiting for their land read it.
+    /// After a level's tick: in the Overworld, `/rtp` reads locally-owned chunks; in every
+    /// dimension, queued region-local work (trades, borders, market/casino menus, sell returns)
+    /// runs for players held by this region.
     fn level_tick_post(&self, host: HostSide, event: &mut mod_api::LevelTickPostEvent) {
         let HostSide::Server(host) = host else { return };
         let overworld = host.level(smp_places::OVERWORLD) == Some(event.level);
-        glue::level_ticked(&mut Game::new(host), overworld);
+        glue::level_ticked(&mut Game::new(host), event.level, overworld);
+    }
+
+    /// The world opened and is ready for ticks: open the SMP eagerly and make
+    /// sure the market's recipe guards ran against the host's live recipes.
+    fn server_started(&self, host: &mut dyn ServerHost, _event: &mut mod_api::ServerStartedEvent) {
+        glue::server_started(&mut Game::new(host));
+    }
+
+    /// Server data tables loaded or reloaded (`/reload`): re-run the market's
+    /// recipe guards against the updated recipe table.
+    fn tags_updated(&self, host: HostSide, event: &mut mod_api::TagsUpdatedEvent) {
+        let HostSide::Server(host) = host else {
+            return;
+        };
+        if matches!(event.cause, mod_api::TagsUpdateCause::ServerDataLoad { .. }) {
+            glue::recipes_reloaded(&*host);
+        }
     }
 
     /// The world closing: the SMP writes its files and lets its state go.
@@ -262,6 +299,61 @@ impl Hooks for Mod {
         cancel(claimed && !event.cancelled)
     }
 
+    /// A block is about to be placed (a player's BlockItem, a lily pad on
+    /// water, a mob's carried block): nothing is written in land its
+    /// placer may not build on. This hook also sees placements whose
+    /// click arrived as a bare item use, which no block hook is told of.
+    fn entity_place(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::EntityPlaceEvent,
+    ) -> Flow {
+        let mut positions = vec![[event.pos.x, event.pos.y, event.pos.z]];
+        if let mod_api::Placement::Multi(blocks) = &event.placement {
+            positions.extend(blocks.iter().map(|b| [b.pos.x, b.pos.y, b.pos.z]));
+        }
+        let mut game = Game::new(host);
+        let mut claimed = event.cancelled;
+        claims_glue::entity_place(&mut game, event.placer, &positions, &mut claimed);
+        cancel(claimed && !event.cancelled)
+    }
+
+    /// A player uses an item without aiming at a block: a boat or a spawn
+    /// egg placed by its own aim is remembered for this tick, so what it
+    /// brings in can be refused in a claim its placer may not build on
+    /// (`entity_join_level`).
+    fn right_click_item(
+        &self,
+        host: HostSide,
+        event: &mut mod_api::RightClickItemEvent<'_>,
+    ) -> Flow {
+        let HostSide::Server(host) = host else {
+            return Flow::Continue;
+        };
+        let game = Game::new(host);
+        let id = game.item_id(event.click.stack);
+        claims_glue::aim_clicked(
+            &glue::dimension_id(event.click.dimension),
+            event.click.player,
+            event.click.pos,
+            id.as_str(),
+        );
+        Flow::Continue
+    }
+
+    /// Farmland is about to be trampled to dirt: never in a claimed chunk,
+    /// whoever falls on it (the hook names no dimension, so any
+    /// dimension's claim at those coordinates keeps it).
+    fn farmland_trample(
+        &self,
+        _context: &dyn mod_api::LoopContext,
+        event: &mut mod_api::FarmlandTrampleEvent,
+    ) -> Flow {
+        let mut cancel_it = event.cancelled;
+        claims_glue::trample(event.pos, &mut cancel_it);
+        cancel(cancel_it && !event.cancelled)
+    }
+
     /// A player uses an entity: a claim's animals, frames and stands keep to its members.
     fn entity_interact(
         &self,
@@ -272,7 +364,13 @@ impl Hooks for Mod {
             return None;
         };
         let mut claimed = false;
-        claims_glue::interact_entity(&mut Game::new(host), event.entity, event.kind, &mut claimed);
+        claims_glue::interact_entity(
+            &mut Game::new(host),
+            event.entity,
+            event.kind,
+            event.stack,
+            &mut claimed,
+        );
         claimed.then_some(InteractionResult::Fail)
     }
 
@@ -338,13 +436,31 @@ impl Hooks for Mod {
         claims_glue::spare(&game, event.dimension, event.entities);
     }
 
-    /// An entity joins the level: where a projectile left from.
+    /// An entity joins the level: where a projectile left from, and a boat
+    /// aimed into land its placer may not build on never joins it.
     fn entity_join_level(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::EntityJoinLevelEvent<'_>,
     ) -> Flow {
         claims_glue::joined(event.entity, event.kind, event.pos, event.loaded_from_disk);
+        if !event.cancelled
+            && (claims_glue::boat_join(
+                host,
+                event.dimension,
+                event.kind,
+                event.pos,
+                event.loaded_from_disk,
+            ) || claims_glue::egg_join(
+                host,
+                event.dimension,
+                event.kind,
+                event.pos,
+                event.loaded_from_disk,
+            ))
+        {
+            return Flow::Cancel;
+        }
         Flow::Continue
     }
 
@@ -508,8 +624,6 @@ pub mod smp_places;
 pub mod smp_presence;
 #[path = "rules/smp_recipes.rs"]
 pub mod smp_recipes;
-#[path = "rules/smp_recipes_data.rs"]
-pub mod smp_recipes_data;
 #[path = "rules/smp_report.rs"]
 pub mod smp_report;
 #[path = "rules/smp_shop.rs"]

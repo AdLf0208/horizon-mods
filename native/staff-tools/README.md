@@ -10,6 +10,7 @@ with operator levels, and with a permission handler such as `permissions` when o
 | `/vanish`, `/vanish list` | `staff-tools.vanish` | op 3 | out of the Tab list and the world for everyone without `staff-tools.vanish.see` (op 3); lasts over a rejoin and a restart |
 | `/invsee <player>` | `staff-tools.invsee` | op 3 | their inventory in a chest menu, online or off; click to take or put a stack |
 | `/endersee <player>` | `staff-tools.endersee` | op 3 | the same for their ender chest |
+| `/invrestore <player> list`, `/invrestore <player> [index] [force]` | `staff-tools.invrestore` | op 3 | list or restore a player's pre-death inventory, armor, offhand, and XP (last 10 deaths saved automatically) |
 | `/report <player> <reason>` | `staff-tools.report` | everyone | tells the staff |
 | `/reports [page]`, `/reports menu` | `staff-tools.reports` | op 3 | the reports, newest first; holders are told of new ones |
 | `/staff lastpos <player>` | `staff-tools.lastpos` | op 3 | where they left; click to go there |
@@ -19,13 +20,17 @@ with operator levels, and with a permission handler such as `permissions` when o
 | `/staffmode` | `staff-tools.mode` | op 3 | see below |
 | `/staff log [player] [page]` | `staff-tools.log` | op 3 | what staff did, to whom and when |
 | `/staff purge <player>` | `staff-tools.purge` | op 4 | see below |
+| `/hotchunks [filter]`, `/staff lag [chunks [filter]]` | `staff-tools.lag` | op 3 | TPS/MSPT and top loaded chunks by entities (`all`, `items`, `xp`, `mobs`, `passive`, `hostile`, `vehicles`) or block entities (`blocks`, `hoppers`), with nearest player and click-to-teleport |
+| `/staff lag profile [seconds]`, `/staff lag report`, `/staff lag stop` | `staff-tools.lag` | op 3 | timed chunk/mob/mod profiler (1–60 s, default 5 s) with per-chunk block-entity ms/t and click-to-teleport |
 
 Social spy shows what a player typed, even when another mod (a mute) then refuses it.
 
+**Dedicated server console & RCON.** Non-interactive inspection and admin commands (`/reports [page]`, `/vanish list`, `/freeze`, `/unfreeze`, `/freeze list`, `/sc <message>`, `/staff lastpos <player>`, `/staff log [player] [page]`, `/staff purge <player>`) work directly from the console or RCON with command feedback; player-only toggles and menus answer `Only a player can do this.` cleanly.
+
 **Rank protection.** You can freeze, unfreeze, invsee, endersee or purge only a player whose rank is strictly below
 yours. With the `permissions` mod, the rank is `permissions.weight`: the highest weight of the player's roles, or,
-with no role, their operator level x 10. Without it, the rank is the operator level. The console, command blocks,
-functions and level-4 operators pass.
+with no role, their operator level x 10. Without it, the rank is the operator level. The console, level-3+ non-player
+sources (such as elevated functions/command blocks) and level-4 operators pass.
 
 ## Freeze
 
@@ -61,7 +66,7 @@ frozen can still be let go. `/freeze list` shows who is frozen.
 
 ## Purge
 
-`/staff purge <player>` removes this mod's `staff.log` lines, reports and last position about them (the purge
+`/staff purge <player>` removes this mod's `staff.log` lines, reports, last position, and any opt-in `whispers.log` lines about them (the purge
 itself is then logged). It then runs each command in `[purge] commands` whose root has a `purge` usage on this
 server, and shows what each answered. The defaults are `punishments purge {player}`, `co purge user:{player}` and
 `alts purge {player}`. Block Log's `/co purge` deletes by age only today and refuses a player, so its line fails
@@ -70,7 +75,7 @@ and says so.
 ## Files
 
 In `horizon-mod-data/staff_tools/`: `staff.log` and `reports.log` (a JSON object a line), `vanish.json`,
-`frozen.json`, `last_positions.json`, `toggles.json` (social spy and staff chat) and `staffmode/`.
+`frozen.json`, `last_positions.json`, `toggles.json` (social spy and staff chat), `staffmode/`, `deaths/`, and (only when `[socialspy] log_whispers = true`) `whispers.log` (structured JSONL of `/msg`, `/tell`, `/w` with timestamp, UTC time, sender, recipient and message — no player IPs — kept owner-only `0600` on Unix and rotated at 8 MiB to `whispers.log.1`).
 
 **A damaged `frozen.json` or `vanish.json`** is never replaced by an empty file and nobody is freed or revealed by
 it: the mod moves it to `frozen.json.broken` (`.broken.2`, ... if that exists; a damaged copy is never overwritten),
@@ -112,6 +117,9 @@ max_per_hour = 60          # reports the whole server takes an hour, all players
 
 [purge]
 commands = ["punishments purge {player}", "co purge user:{player}", "alts purge {player}"]
+
+[socialspy]
+log_whispers = false       # opt-in: append /msg, /tell, /w lines to whispers.log (0600, JSONL, no IPs)
 ```
 
 `config/staff_tools/messages.toml` replaces any line, with `&` colour codes and `{name}` placeholders, for

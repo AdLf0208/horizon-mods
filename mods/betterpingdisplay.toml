@@ -1,0 +1,38 @@
+id = "betterpingdisplay"
+kind = "mod"
+name = "Better Ping Display"
+summary = "Shows each player's ping in milliseconds in the player list, instead of only the connection bars."
+description = """
+https://github.com/Xileon-exe/Better-Ping-Display_horizon
+Original mod: https://github.com/vladmarica/better-ping-display
+
+A Horizon port of [Better Ping Display](https://github.com/vladmarica/better-ping-display) by vladmarica (Quintinity), as a WebAssembly mod.
+
+- Holding the player list key shows each player's ping as a number in milliseconds, in that player's own ping cell, right-aligned inside the row.
+- The colour follows the original's ladder unless it is turned off: green at 0 ms, yellow at 150 ms, red at 300 ms and above, grey when the client does not know the latency.
+- The text format comes from the original's config file `config/betterpingdisplay-client.toml`: `textFormatString` (`%dms` by default), `textColor` and `autoColorText`, renamed and described as in the original. An edited file is read while the game runs.
+- One switch on the mod's page in Options > Mods, **Enable Better Ping Display**, on by default. A binding in Options > Controls toggles the same setting; it has no default key.
+- **Ping Text Size** draws the number at 50, 75, 100, 125 or 150 percent. The number is placed on whole screen pixels, so it stays sharp at the usual interface scales; above and below 100 percent the game scales the font itself, which can make the glyphs look soft.
+- Seventeen language files ship in the package.
+
+It reads the latency the client already has and draws on the player list. It changes nothing in the world and sends nothing anywhere. Some servers may disallow HUD mods: check their rules first.
+
+An unofficial port, not affiliated with vladmarica. Original mod: https://github.com/vladmarica/better-ping-display (MIT, Copyright (c) 2018 Vlad Marica). The port keeps the original's MIT licence text with its copyright notice, ships the original's language files and icon under that licence, and credits the original in `LICENSE` inside the package. The behaviour the platform cannot reproduce (the dedicated ping-icon hook of newer builds, `renderPingBars`) is listed in the repository's `PARITY.md`.
+"""
+
+authors = ["Xileon-exe", "vladmarica"]
+owners = ["Xileon-exe"]
+owner_ids = [193354266]
+license = "MIT"
+source = "https://github.com/Xileon-exe/Better-Ping-Display_horizon"
+icon = "icons/betterpingdisplay.png"
+categories = ["utility"]
+tags = ["ping", "latency", "player-list", "tab", "hud", "port"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-14"
+game = "26.3"
+file = "betterpingdisplay.hmod"
+sha256 = "a21664ba69ef09ed3c47aef9653c6b63e79017e6babd9a916e522577a555b7d0"
+changelog = "First stable release, built for Horizon Nightly 2026-12-13 (`7ec3f5b`). The Toggle key row is gone from the mod's settings page; the key stays in Options > Controls. The number is placed on whole device pixels. Seventeen language files."

@@ -10,11 +10,11 @@ description = """
 - **Grow** your Pokémon: levels, evolutions, natures, EVs and IVs, shinies.
 - **Build** with berries, Apricorn trees, fossils and revival machines, healing machines, PCs, cooking pots and more.
 
-Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning. The launcher compiles it against the Horizon build it is pinned to, named in each version's changelog. It runs with your account's permissions.
+Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning. The launcher compiles it against the Horizon build it is pinned to, named in each version's changelog. The newest version runs on Horizon Nightly 2026-12-13 (7ec3f5b); the last part of a version number is the date of the Nightly it runs on. It runs with your account's permissions.
 
 **Network:** the pause menu has a *Report bug* button. Only when the player presses *Send* does it upload the game log to mclo.gs (the launcher's own share-log path), and it opens this mod's GitHub issues page. Nothing is sent otherwise.
 
-Port of [Cobblemon](https://gitlab.com/cable-mc/cobblemon) by The Cobblemon Team. Code and data are under its MPL 2.0 licence. Cobblemon's models, textures, animations and sounds come from [cobblemon-assets](https://gitlab.com/cable-mc/cobblemon-assets) under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/); the package ships that licence with the credits and the list of changes (sounds re-encoded smaller, textures re-saved losslessly). Unofficial and non-commercial, not made or endorsed by The Cobblemon Team. Port by Jean Vitor and MNS Tech. 24 languages."""
+Port of [Cobblemon](https://gitlab.com/cable-mc/cobblemon) by The Cobblemon Team. Code and data are under its MPL 2.0 licence. Cobblemon's models, textures, animations and sounds come from [cobblemon-assets](https://gitlab.com/cable-mc/cobblemon-assets) under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/); the package ships that licence with the credits and the list of changes (sounds re-encoded smaller, textures re-saved losslessly, Pokémon model and animation files packed together). Unofficial and non-commercial, not made or endorsed by The Cobblemon Team. Port by Jean Vitor and MNS Tech. 24 languages."""
 authors = ["The Cobblemon Team", "Jean Vitor", "MNS Tech"]
 owners = ["mnstechbr"]
 owner_ids = [293702222]
@@ -23,6 +23,14 @@ source = "https://github.com/mnstechbr/cobblemon-horizon"
 icon = "icons/cobblemon.png"
 categories = ["adventure", "mobs"]
 tags = ["pokemon", "cobblemon", "creatures", "battles", "port"]
+
+[[versions]]
+version = "1.8.4-horizon.20261213"
+published = "2026-12-16"
+game = "26.3"
+file = "cobblemon.hmod"
+sha256 = "d92721be3feaac533cac5d797b9d3fefae507519e2e4379901c499746d503882"
+changelog = "Runs on Nightly 2026-12-13 (7ec3f5b). Fewer files: the 4,266 Pokémon model, animation and pose files are packed into 6 bundles that the mod reads itself (31,706 to 27,440 files), so the launcher has less to copy and check. Glowing Pokémon no longer outshine the sun by day."
 
 [[versions]]
 version = "1.8.4-horizon.3"

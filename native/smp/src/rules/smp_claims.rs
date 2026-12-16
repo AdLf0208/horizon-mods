@@ -33,6 +33,11 @@ pub struct Config {
     /// one may claim (highways): a chunk touching |x| <= this or |z| <= this
     /// is free; 0 for none. Claims already there are dropped at start.
     pub free_axis_width: i64,
+    /// Blocks around 0 0, in `no_new_claims_dimensions`, where no new claims
+    /// may be made; 0 for none. Existing claims there stay until unclaimed.
+    pub no_new_claims_radius: i64,
+    /// Dimensions covered by `no_new_claims_radius`.
+    pub no_new_claims_dimensions: Vec<String>,
 }
 
 impl Default for Config {
@@ -47,6 +52,8 @@ impl Default for Config {
                 .collect(),
             free_radius: 0,
             free_axis_width: 0,
+            no_new_claims_radius: 0,
+            no_new_claims_dimensions: vec!["minecraft:overworld".into()],
         }
     }
 }
@@ -142,6 +149,9 @@ pub struct Claims {
     trusted: HashSet<(u128, u128)>,
     /// When each player was last told a chunk isn't theirs.
     told: HashMap<u128, i64>,
+    /// Pending `/unclaim` confirmation for a grandfathered chunk in the
+    /// no-new-claims zone: player UUID -> ((dimension, cx, cz), timestamp ms).
+    pending_unclaim: HashMap<u128, ((String, i32, i32), i64)>,
 }
 
 /// What sent a projectile, for `Claims::impact_allowed`.
@@ -201,6 +211,7 @@ impl Claims {
             owners,
             trusted,
             told: HashMap::new(),
+            pending_unclaim: HashMap::new(),
         })
     }
 
@@ -218,6 +229,21 @@ impl Claims {
         let w = self.config.free_axis_width;
         let near = |c: i32| i64::from(c) * 16 <= w && i64::from(c) * 16 + 15 >= -w;
         w > 0 && (near(cx) || near(cz))
+    }
+
+    /// Whether a chunk touches the no-new-claims zone around 0 0 in a covered
+    /// dimension. Existing claims there stay until unclaimed.
+    fn in_no_new_claims_zone(&self, dimension: &str, cx: i32, cz: i32) -> bool {
+        let r = self.config.no_new_claims_radius;
+        let near = |c: i32| i64::from(c) * 16 <= r && i64::from(c) * 16 + 15 >= -r;
+        r > 0
+            && self
+                .config
+                .no_new_claims_dimensions
+                .iter()
+                .any(|d| d == dimension)
+            && near(cx)
+            && near(cz)
     }
 
     /// Drops the claims inside the free zone (a radius set after they were
@@ -265,6 +291,31 @@ impl Claims {
 
     fn chunk_owner(&self, dimension: &str, cx: i32, cz: i32) -> Option<u128> {
         self.owners.get(dimension)?.get(&(cx, cz)).copied()
+    }
+
+    /// Whether any dimension claims the chunk holding (`x`, `z`): for
+    /// hooks that name no dimension (farmland trampling).
+    pub fn claimed_anywhere(&self, x: i32, z: i32) -> bool {
+        self.config.enabled
+            && self
+                .owners
+                .values()
+                .any(|c| c.contains_key(&(x >> 4, z >> 4)))
+    }
+
+    /// Whether something joining at (`x`, `z`) from one of `who` (a UUID
+    /// and whether it holds `smp.claims.override`) is kept out: only when
+    /// the chunk is someone's and none of `who` may build there. Nobody
+    /// aiming it (a dispenser, a summon) is never kept out here.
+    pub fn join_blocked(&self, dimension: &str, x: i32, z: i32, who: &[(u128, bool)]) -> bool {
+        if !self.config.enabled || who.is_empty() {
+            return false;
+        }
+        let Some(owner) = self.owner(dimension, x, z) else {
+            return false;
+        };
+        !who.iter()
+            .any(|&(u, overrides)| overrides || u == owner || self.trusts(owner, u))
     }
 
     /// Whether the world may change the block at `to` from `from` (a fluid,
@@ -475,7 +526,8 @@ impl Claims {
 
     /// The claims' commands; None for another command. `at` is where the
     /// player stands; `find` a player's UUID and name from a name (on or
-    /// known); `name_of` a name from a UUID.
+    /// known); `name_of` a name from a UUID; `now` is milliseconds since epoch.
+    #[allow(clippy::too_many_arguments)]
     pub fn command(
         &mut self,
         me: &Player,
@@ -483,6 +535,7 @@ impl Claims {
         played: i64,
         find: &dyn Fn(&str) -> Option<(u128, String)>,
         name_of: &dyn Fn(u128) -> String,
+        now: i64,
         line: &str,
     ) -> Option<Vec<Out>> {
         let words: Vec<&str> = line.split_whitespace().collect();
@@ -515,6 +568,10 @@ impl Claims {
                     "No claims within {} blocks of the x and z axes: the highways are free for all.",
                     self.config.free_axis_width
                 ))],
+                None if self.in_no_new_claims_zone(here, cx, cz) => vec![Out::Error(format!(
+                    "No new claims within {} blocks of 0 0.",
+                    self.config.no_new_claims_radius
+                ))],
                 None => {
                     let (held, limit) = (self.held(me.uuid), self.limit(played));
                     if held >= limit {
@@ -539,12 +596,36 @@ impl Claims {
             })],
             ("unclaim", []) => match self.chunk_owner(here, cx, cz) {
                 Some(u) if u == me.uuid || me.may.has(May::ClaimsOverride) => {
-                    if let Some(chunks) = self.owners.get_mut(here) {
-                        chunks.remove(&(cx, cz));
+                    let needs_confirm = u == me.uuid
+                        && self.in_no_new_claims_zone(here, cx, cz)
+                        && !self.in_free_zone(cx, cz)
+                        && !self.on_free_axis(cx, cz);
+                    let confirmed = !needs_confirm
+                        || self
+                            .pending_unclaim
+                            .get(&me.uuid)
+                            .is_some_and(|((d, pcx, pcz), at_ms)| {
+                                d == here
+                                    && (*pcx, *pcz) == (cx, cz)
+                                    && now >= *at_ms
+                                    && now - *at_ms <= UNCLAIM_CONFIRM_MS
+                            });
+                    if !confirmed {
+                        self.pending_unclaim
+                            .insert(me.uuid, ((here.to_owned(), cx, cz), now));
+                        vec![Out::Reply(format!(
+                            "This chunk is inside the no-new-claims zone ({} blocks). If you unclaim it, nobody can claim it again. Run /unclaim again within 15s to confirm.",
+                            self.config.no_new_claims_radius
+                        ))]
+                    } else {
+                        self.pending_unclaim.remove(&me.uuid);
+                        if let Some(chunks) = self.owners.get_mut(here) {
+                            chunks.remove(&(cx, cz));
+                        }
+                        self.data.chunks.remove(&key(here, cx, cz));
+                        self.changed = true;
+                        vec![Out::Reply(format!("Unclaimed this chunk ({blocks})."))]
                     }
-                    self.data.chunks.remove(&key(here, cx, cz));
-                    self.changed = true;
-                    vec![Out::Reply(format!("Unclaimed this chunk ({blocks})."))]
                 }
                 Some(u) => vec![Out::Error(format!("This chunk is {}'s.", name_of(u)))],
                 None => vec![Out::Error("This chunk isn't claimed.".into())],
@@ -642,6 +723,9 @@ impl Claims {
 /// How many chunks `/claims map` shows on each side of the player's.
 const MAP_RADIUS: i32 = 5;
 
+/// How long (ms) a `/unclaim` confirmation inside `no_new_claims_radius` lasts.
+const UNCLAIM_CONFIRM_MS: i64 = 15_000;
+
 /// The claims' commands.
 pub const COMMANDS: [&str; 5] = ["claim", "unclaim", "claims", "trust", "untrust"];
 
@@ -689,7 +773,7 @@ mod tests {
     fn a_chunk_is_yours_someone_elses_or_free() {
         let d = dir();
         let mut c = Claims::open(&d, Config::default()).unwrap();
-        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, "claim")
+        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, 0, "claim")
             .unwrap();
         let ow = "minecraft:overworld";
         assert_eq!(c.relation(ow, 3, 3, A), Some(true));
@@ -704,7 +788,7 @@ mod tests {
         let mut c = Claims::open(&d, Config::default()).unwrap();
         let alex = player(A, 0);
         for (x, z) in [(8.0, 8.0), (-520.0, 8.0), (600.0, 600.0)] {
-            c.command(&alex, &at(x, z), 1_000_000, &find, &name_of, "claim")
+            c.command(&alex, &at(x, z), 1_000_000, &find, &name_of, 0, "claim")
                 .unwrap();
         }
         c.save().unwrap();
@@ -726,6 +810,7 @@ mod tests {
                 1_000_000,
                 &find,
                 &name_of,
+                0,
                 "claim",
             )
             .unwrap();
@@ -736,7 +821,7 @@ mod tests {
             ..at(8.0, 8.0)
         };
         let out = c
-            .command(&alex, &nether, 1_000_000, &find, &name_of, "claim")
+            .command(&alex, &nether, 1_000_000, &find, &name_of, 0, "claim")
             .unwrap();
         assert!(matches!(&out[0], Out::Error(e) if e.contains("free for all")));
         // Saved without them.
@@ -752,7 +837,7 @@ mod tests {
         let mut c = Claims::open(&d, Config::default()).unwrap();
         let alex = player(A, 0);
         let claim = |c: &mut Claims, x: f64, z: f64| {
-            c.command(&alex, &at(x, z), 1_000_000, &find, &name_of, "claim")
+            c.command(&alex, &at(x, z), 1_000_000, &find, &name_of, 0, "claim")
                 .unwrap()
         };
         // Made before the strips: chunk 2 300 (x 32 to 47) and chunk 300 -4 (z -64 to -49).
@@ -790,7 +875,7 @@ mod tests {
             ..at(8.0, 900.0)
         };
         let out = c
-            .command(&alex, &nether, 1_000_000, &find, &name_of, "claim")
+            .command(&alex, &nether, 1_000_000, &find, &name_of, 0, "claim")
             .unwrap();
         assert!(refused(out));
         // 0 is off: the axis row itself may be claimed.
@@ -804,7 +889,7 @@ mod tests {
         let d = dir();
         let mut c = Claims::open(&d, Config::default()).unwrap();
         // Alex holds chunk 0 0 (x 0 to 15, z 0 to 15).
-        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, "claim")
+        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, 0, "claim")
             .unwrap();
         let ow = "minecraft:overworld";
         let (cow, zombie) = (Some("minecraft:cow"), Some("minecraft:zombie"));
@@ -832,6 +917,7 @@ mod tests {
             0,
             &find,
             &name_of,
+            0,
             "trust steve",
         )
         .unwrap();
@@ -842,6 +928,7 @@ mod tests {
             0,
             &find,
             &name_of,
+            0,
             "untrust steve",
         )
         .unwrap();
@@ -866,6 +953,7 @@ mod tests {
             0,
             &find,
             &name_of,
+            0,
             "trust steve",
         )
         .unwrap();
@@ -880,7 +968,7 @@ mod tests {
     fn the_world_stays_out_of_a_claim() {
         let d = dir();
         let mut c = Claims::open(&d, Config::default()).unwrap();
-        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, "claim")
+        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, 0, "claim")
             .unwrap();
         let ow = "minecraft:overworld";
         // Into Alex's chunk from outside: refused; inside it and out of it: allowed.
@@ -889,8 +977,16 @@ mod tests {
         assert!(c.spread_allowed(ow, [15, 64, 8], [16, 64, 8]));
         assert!(c.spread_allowed("minecraft:the_nether", [16, 64, 8], [15, 64, 8]));
         // From Steve's chunk next door: allowed once Alex trusts Steve.
-        c.command(&player(B, 0), &at(24.0, 8.0), 0, &find, &name_of, "claim")
-            .unwrap();
+        c.command(
+            &player(B, 0),
+            &at(24.0, 8.0),
+            0,
+            &find,
+            &name_of,
+            0,
+            "claim",
+        )
+        .unwrap();
         assert!(!c.spread_allowed(ow, [16, 64, 8], [15, 64, 8]));
         c.command(
             &player(A, 0),
@@ -898,6 +994,7 @@ mod tests {
             0,
             &find,
             &name_of,
+            0,
             "trust steve",
         )
         .unwrap();
@@ -922,7 +1019,15 @@ mod tests {
         let d = dir();
         let mut c = Claims::open(&d, Config::default()).unwrap();
         let out = c
-            .command(&player(A, 0), &at(-3.5, 20.0), 0, &find, &name_of, "claim")
+            .command(
+                &player(A, 0),
+                &at(-3.5, 20.0),
+                0,
+                &find,
+                &name_of,
+                0,
+                "claim",
+            )
             .unwrap();
         assert!(
             matches!(&out[0], Out::Reply(s) if s.contains("x -16 to -1, z 16 to 31")),
@@ -964,6 +1069,7 @@ mod tests {
             0,
             &find,
             &name_of,
+            0,
             "trust steve",
         )
         .unwrap();
@@ -978,6 +1084,7 @@ mod tests {
                 0,
                 &find,
                 &name_of,
+                0,
                 "unclaim",
             )
             .unwrap();
@@ -995,6 +1102,7 @@ mod tests {
                 0,
                 &find,
                 &name_of,
+                0,
                 "untrust Steve",
             )
             .unwrap();
@@ -1013,11 +1121,11 @@ mod tests {
         let (alex, steve) = (player(A, 0), player(B, 0));
         // Alex holds chunks 0 0 and 1 0; Steve holds chunk 0 -2.
         for (who, x, z) in [(&alex, 8.0, 8.0), (&alex, 24.0, 8.0), (&steve, 8.0, -24.0)] {
-            c.command(who, &at(x, z), 0, &find, &name_of, "claim")
+            c.command(who, &at(x, z), 0, &find, &name_of, 0, "claim")
                 .unwrap();
         }
         let ask = |c: &mut Claims, who: &Player, x, z| {
-            c.command(who, &at(x, z), 0, &find, &name_of, "claims map")
+            c.command(who, &at(x, z), 0, &find, &name_of, 0, "claims map")
                 .unwrap()
         };
         // Standing in chunk 0 0: a header, then 11 rows of 11 chunks, north
@@ -1046,7 +1154,7 @@ mod tests {
             3
         );
         // Steve trusting Alex turns his chunk into a `+` on Alex's map.
-        c.command(&steve, &at(8.0, -24.0), 0, &find, &name_of, "trust alex")
+        c.command(&steve, &at(8.0, -24.0), 0, &find, &name_of, 0, "trust alex")
             .unwrap();
         let out = ask(&mut c, &alex, 8.0, 8.0);
         assert!(
@@ -1070,7 +1178,7 @@ mod tests {
             ..at(8.0, 8.0)
         };
         let out = c
-            .command(&alex, &nether, 0, &find, &name_of, "claims map")
+            .command(&alex, &nether, 0, &find, &name_of, 0, "claims map")
             .unwrap();
         assert!(
             matches!(&out[6], Out::Reply(r) if r == "-----O-----"),
@@ -1105,18 +1213,18 @@ mod tests {
         // -1 0 (x -16 to -1, west of the origin); Steve the corners 5 chunks
         // away (-5 -5 and 5 5) and a chunk 6 away on each side of 0 0.
         let played = 1_000_000;
-        c.command(&alex, &at(-8.0, 8.0), played, &find, &name_of, "claim")
+        c.command(&alex, &at(-8.0, 8.0), played, &find, &name_of, 0, "claim")
             .unwrap();
         for (cx, cz) in [(-5, -5), (5, 5), (-6, 0), (6, 0), (0, -6), (0, 6)] {
             let place = at(f64::from(cx * 16 + 8), f64::from(cz * 16 + 8));
             let out = c
-                .command(&steve, &place, played, &find, &name_of, "claim")
+                .command(&steve, &place, played, &find, &name_of, 0, "claim")
                 .unwrap();
             assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
         }
         let rows = |c: &mut Claims, x, z| -> Vec<String> {
             let out = c
-                .command(&alex, &at(x, z), played, &find, &name_of, "claims map")
+                .command(&alex, &at(x, z), played, &find, &name_of, 0, "claims map")
                 .unwrap();
             out[1..]
                 .iter()
@@ -1167,6 +1275,83 @@ mod tests {
     }
 
     #[test]
+    fn a_claimed_chunk_keeps_its_farmland_in_any_dimension() {
+        let d = dir();
+        let mut c = Claims::open(&d, Config::default()).unwrap();
+        // Alex holds chunk 0 0 in the Overworld and chunk 1 0 in the Nether.
+        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, 0, "claim")
+            .unwrap();
+        let nether = Place {
+            dimension: "minecraft:the_nether".into(),
+            ..at(24.0, 8.0)
+        };
+        c.command(&player(A, 0), &nether, 0, &find, &name_of, 0, "claim")
+            .unwrap();
+        // Trampling checks no dimension: both chunks count, free land and
+        // the End (no claim at those coordinates) do not.
+        assert!(c.claimed_anywhere(3, 3));
+        assert!(c.claimed_anywhere(20, 3));
+        assert!(!c.claimed_anywhere(40, 3));
+        assert!(!c.claimed_anywhere(3, -20));
+        // Negative coordinates name their own chunk.
+        assert!(!c.claimed_anywhere(-1, 3));
+        c.config.enabled = false;
+        assert!(!c.claimed_anywhere(3, 3));
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn a_boat_aimed_into_a_claim_by_a_stranger_never_joins() {
+        let d = dir();
+        let mut c = Claims::open(&d, Config::default()).unwrap();
+        // Alex holds chunk 0 0 (x 0 to 15, z 0 to 15).
+        c.command(&player(A, 0), &at(8.0, 8.0), 0, &find, &name_of, 0, "claim")
+            .unwrap();
+        let ow = "minecraft:overworld";
+        let steve = [(B, false)];
+        let alex = [(A, false)];
+        let mut operator = steve;
+        operator[0].1 = true;
+        // A boat aimed by Steve alone is kept out of Alex's chunk; his own
+        // aim, an operator's and free land are let in, and so is a boat
+        // nobody aimed.
+        assert!(c.join_blocked(ow, 5, 5, &steve));
+        assert!(!c.join_blocked(ow, 5, 5, &alex));
+        assert!(!c.join_blocked(ow, 5, 5, &operator));
+        assert!(!c.join_blocked(ow, 20, 5, &steve));
+        assert!(!c.join_blocked(ow, 5, 5, &[]));
+        assert!(!c.join_blocked("minecraft:the_nether", 5, 5, &steve));
+        // A second aimer who may build there lets it in.
+        assert!(!c.join_blocked(ow, 5, 5, &[(B, false), (A, false)]));
+        // Trusted, Steve's boat joins; untrusted again, it does not.
+        c.command(
+            &player(A, 0),
+            &at(8.0, 8.0),
+            0,
+            &find,
+            &name_of,
+            0,
+            "trust steve",
+        )
+        .unwrap();
+        assert!(!c.join_blocked(ow, 5, 5, &steve));
+        c.command(
+            &player(A, 0),
+            &at(8.0, 8.0),
+            0,
+            &find,
+            &name_of,
+            0,
+            "untrust steve",
+        )
+        .unwrap();
+        assert!(c.join_blocked(ow, 5, 5, &steve));
+        c.config.enabled = false;
+        assert!(!c.join_blocked(ow, 5, 5, &steve));
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
     fn chunks_grow_with_time_played() {
         let d = dir();
         let mut c = Claims::open(&d, Config::default()).unwrap();
@@ -1178,13 +1363,22 @@ mod tests {
                     0,
                     &find,
                     &name_of,
+                    0,
                     "claim",
                 )
                 .unwrap();
             assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
         }
         let out = c
-            .command(&player(A, 0), &at(160.0, 0.0), 0, &find, &name_of, "claim")
+            .command(
+                &player(A, 0),
+                &at(160.0, 0.0),
+                0,
+                &find,
+                &name_of,
+                0,
+                "claim",
+            )
             .unwrap();
         assert!(
             matches!(&out[0], Out::Error(s) if s.contains("10 of 10")),
@@ -1197,6 +1391,7 @@ mod tests {
                 3600,
                 &find,
                 &name_of,
+                0,
                 "claim",
             )
             .unwrap();
@@ -1205,21 +1400,234 @@ mod tests {
             "{out:?}"
         );
         let out = c
-            .command(&player(B, 0), &at(0.0, 0.0), 0, &find, &name_of, "claim")
+            .command(&player(B, 0), &at(0.0, 0.0), 0, &find, &name_of, 0, "claim")
             .unwrap();
         assert_eq!(out, vec![Out::Error("This chunk is Alex's.".into())]);
         // An operator may free any chunk.
         let out = c
-            .command(&player(B, 3), &at(0.0, 0.0), 0, &find, &name_of, "unclaim")
+            .command(
+                &player(B, 3),
+                &at(0.0, 0.0),
+                0,
+                &find,
+                &name_of,
+                0,
+                "unclaim",
+            )
             .unwrap();
         assert!(matches!(&out[0], Out::Reply(_)));
         let out = c
-            .command(&player(A, 0), &at(0.0, 0.0), 0, &find, &name_of, "claims")
+            .command(
+                &player(A, 0),
+                &at(0.0, 0.0),
+                0,
+                &find,
+                &name_of,
+                0,
+                "claims",
+            )
             .unwrap();
         assert!(
             matches!(&out[0], Out::Reply(s) if s.starts_with("Your chunks (10 of 10)")),
             "{out:?}"
         );
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn no_new_claims_zone_keeps_existing_claims_and_blocks_new_ones() {
+        // Legacy configs without the new fields load with defaults.
+        let legacy: Config = serde_json::from_str(r#"{"free_radius": 1000}"#).unwrap();
+        assert_eq!(legacy.free_radius, 1000);
+        assert_eq!(legacy.no_new_claims_radius, 0);
+        assert_eq!(legacy.no_new_claims_dimensions, vec!["minecraft:overworld"]);
+
+        let d = dir();
+        let mut c = Claims::open(&d, Config::default()).unwrap();
+        let alex = player(A, 0);
+        let op = player(B, 3);
+        // Existing claims made before the zones: one in free_radius (500, 500),
+        // one on free_axis_width (16, 1800), one grandfathered in
+        // no_new_claims_radius (1500, 1500), and one outside (3000, 3000).
+        for (x, z) in [
+            (500.0, 500.0),
+            (16.0, 1800.0),
+            (1500.0, 1500.0),
+            (3000.0, 3000.0),
+        ] {
+            let out = c
+                .command(&alex, &at(x, z), 1_000_000, &find, &name_of, 0, "claim")
+                .unwrap();
+            assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+        }
+        c.save().unwrap();
+
+        let config = Config {
+            free_radius: 1000,
+            free_axis_width: 47,
+            no_new_claims_radius: 2500,
+            ..Config::default()
+        };
+        let mut c = Claims::open(&d, config).unwrap();
+        // clear_free_zone drops only free_radius + free_axis_width, never no_new_claims_radius.
+        assert_eq!(c.clear_free_zone().len(), 2);
+        let ow = "minecraft:overworld";
+        assert_eq!(c.owner(ow, 500, 500), None);
+        assert_eq!(c.owner(ow, 16, 1800), None);
+        assert_eq!(c.owner(ow, 1500, 1500), Some(A));
+        assert_eq!(c.owner(ow, 3000, 3000), Some(A));
+
+        // New Overworld claims touching |x| <= 2500 && |z| <= 2500 are refused
+        // (including chunk 156 at x 2496..2511 and chunk -157 at x -2512..-2497),
+        // even for smp.claims.override holders.
+        for (who, x, z) in [
+            (&alex, 1600.0, 1600.0),
+            (&alex, 2510.0, 2510.0),
+            (&alex, -2510.0, 1500.0),
+            (&op, 1600.0, 1600.0),
+        ] {
+            let out = c
+                .command(who, &at(x, z), 1_000_000, &find, &name_of, 0, "claim")
+                .unwrap();
+            assert!(
+                matches!(&out[0], Out::Error(e) if e.contains("No new claims") && e.contains("2500")),
+                "{x} {z}: {out:?}"
+            );
+        }
+        // Just outside 2500 (chunk 157 at x 2512..2527, chunk -158 at x -2528..-2513): allowed.
+        for (x, z) in [(2512.0, 1500.0), (-2520.0, 1500.0)] {
+            let out = c
+                .command(&alex, &at(x, z), 1_000_000, &find, &name_of, 0, "claim")
+                .unwrap();
+            assert!(matches!(&out[0], Out::Reply(_)), "{x} {z}: {out:?}");
+        }
+        // Default dimensions cover Overworld only: Nether past free_radius stays claimable.
+        let nether = Place {
+            dimension: "minecraft:the_nether".into(),
+            ..at(1500.0, 1500.0)
+        };
+        let out = c
+            .command(&alex, &nether, 1_000_000, &find, &name_of, 0, "claim")
+            .unwrap();
+        assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+
+        // Adding the Nether to no_new_claims_dimensions blocks new Nether claims in the ring.
+        c.config
+            .no_new_claims_dimensions
+            .push("minecraft:the_nether".into());
+        let nether2 = Place {
+            dimension: "minecraft:the_nether".into(),
+            ..at(1600.0, 1600.0)
+        };
+        let out = c
+            .command(&alex, &nether2, 1_000_000, &find, &name_of, 0, "claim")
+            .unwrap();
+        assert!(
+            matches!(&out[0], Out::Error(e) if e.contains("No new claims")),
+            "{out:?}"
+        );
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn unclaim_in_no_new_claims_zone_requires_15s_confirmation() {
+        let d = dir();
+        let mut c = Claims::open(&d, Config::default()).unwrap();
+        let alex = player(A, 0);
+        let staff = player(B, 3);
+        let ow = "minecraft:overworld";
+        let nether_dim = "minecraft:the_nether";
+        let p1 = at(1500.0, 1500.0);
+        let p2 = at(1600.0, 1600.0);
+        let outside = at(3000.0, 3000.0);
+        let nether = Place {
+            dimension: nether_dim.into(),
+            ..at(1500.0, 1500.0)
+        };
+        for place in [&p1, &p2, &outside, &nether] {
+            let out = c
+                .command(&alex, place, 1_000_000, &find, &name_of, 0, "claim")
+                .unwrap();
+            assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+        }
+        c.save().unwrap();
+
+        let config = Config {
+            free_radius: 1000,
+            no_new_claims_radius: 2500,
+            ..Config::default()
+        };
+        let mut c = Claims::open(&d, config).unwrap();
+        let expected_warn = "This chunk is inside the no-new-claims zone (2500 blocks). If you unclaim it, nobody can claim it again. Run /unclaim again within 15s to confirm.";
+
+        // First /unclaim on own grandfathered chunk warns and does not unclaim.
+        let out = c
+            .command(&alex, &p1, 1_000_000, &find, &name_of, 10_000, "unclaim")
+            .unwrap();
+        assert_eq!(out, vec![Out::Reply(expected_warn.into())]);
+        assert_eq!(c.owner(ow, 1500, 1500), Some(A));
+
+        // After >15s (15_001 ms), treats as a fresh warning and still does not unclaim.
+        let out = c
+            .command(&alex, &p1, 1_000_000, &find, &name_of, 25_001, "unclaim")
+            .unwrap();
+        assert_eq!(out, vec![Out::Reply(expected_warn.into())]);
+        assert_eq!(c.owner(ow, 1500, 1500), Some(A));
+
+        // Moving to a different chunk in the zone gives a fresh warning and replaces p1.
+        let out = c
+            .command(&alex, &p2, 1_000_000, &find, &name_of, 26_000, "unclaim")
+            .unwrap();
+        assert_eq!(out, vec![Out::Reply(expected_warn.into())]);
+        assert_eq!(c.owner(ow, 1600, 1600), Some(A));
+
+        // Returning to p1 now requires a fresh warning again.
+        let out = c
+            .command(&alex, &p1, 1_000_000, &find, &name_of, 27_000, "unclaim")
+            .unwrap();
+        assert_eq!(out, vec![Out::Reply(expected_warn.into())]);
+        assert_eq!(c.owner(ow, 1500, 1500), Some(A));
+
+        // Second /unclaim on p1 within 15s (at 27_000 + 15_000 = 42_000) succeeds.
+        let out = c
+            .command(&alex, &p1, 1_000_000, &find, &name_of, 42_000, "unclaim")
+            .unwrap();
+        assert!(
+            matches!(&out[0], Out::Reply(r) if r.starts_with("Unclaimed this chunk")),
+            "{out:?}"
+        );
+        assert_eq!(c.owner(ow, 1500, 1500), None);
+        // And it cannot be claimed again.
+        let out = c
+            .command(&alex, &p1, 1_000_000, &find, &name_of, 42_500, "claim")
+            .unwrap();
+        assert!(matches!(&out[0], Out::Error(e) if e.contains("No new claims")));
+
+        // Outside no_new_claims_radius: unclaims immediately on first call.
+        let out = c
+            .command(
+                &alex, &outside, 1_000_000, &find, &name_of, 50_000, "unclaim",
+            )
+            .unwrap();
+        assert!(matches!(&out[0], Out::Reply(r) if r.starts_with("Unclaimed this chunk")));
+        assert_eq!(c.owner(ow, 3000, 3000), None);
+
+        // Uncovered dimension (Nether): unclaims immediately on first call.
+        let out = c
+            .command(
+                &alex, &nether, 1_000_000, &find, &name_of, 51_000, "unclaim",
+            )
+            .unwrap();
+        assert!(matches!(&out[0], Out::Reply(r) if r.starts_with("Unclaimed this chunk")));
+        assert_eq!(c.owner(nether_dim, 1500, 1500), None);
+
+        // Staff using smp.claims.override on someone else's grandfathered chunk unclaims immediately.
+        let out = c
+            .command(&staff, &p2, 1_000_000, &find, &name_of, 52_000, "unclaim")
+            .unwrap();
+        assert!(matches!(&out[0], Out::Reply(r) if r.starts_with("Unclaimed this chunk")));
+        assert_eq!(c.owner(ow, 1600, 1600), None);
+
         let _ = std::fs::remove_dir_all(d);
     }
 }

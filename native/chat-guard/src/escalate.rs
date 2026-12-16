@@ -49,10 +49,11 @@ pub fn ban_holds(entry: Option<&mod_api::BanEntry>, until: i64) -> bool {
 /// What a ban through the punishments mod came to: done when the ban list holds it, whatever the
 /// command said (it can ban and then report an error, such as a record it couldn't save);
 /// otherwise why not.
-pub fn ban_result(command: Result<(), String>, holds: bool) -> Result<(), String> {
+pub fn ban_result(command: Result<Vec<String>, String>, holds: bool) -> Result<(), String> {
     match command {
         _ if holds => Ok(()),
-        Ok(()) => Err("its command made no ban".to_owned()),
+        Ok(feedback) if !feedback.is_empty() => Err(feedback.join(" ")),
+        Ok(_) => Err("its command made no ban".to_owned()),
         Err(error) => Err(error),
     }
 }
@@ -63,40 +64,122 @@ pub fn ban_result(command: Result<(), String>, holds: bool) -> Result<(), String
 pub enum Outcome {
     /// The server shows it holds: a ban in the live ban list, a kick the server took.
     Verified,
-    /// Asked for, with no way to see that it holds.
+    /// The punishments mod confirmed applying the mute in its command reply.
+    Confirmed,
+    /// The punishments mod reported the player was already muted.
+    AlreadyActive,
+    /// Asked for, with no feedback saying whether it held or was refused.
     Unconfirmed,
+    /// The punishments mod ran the command and replied with a refusal.
+    Refused,
     Failed,
 }
 
 impl Outcome {
-    /// `ban verified`, `mute unconfirmed`...
+    /// `ban verified`, `mute confirmed`, `mute refused`...
     pub fn label(self, what: &str) -> String {
         let how = match self {
             Outcome::Verified => "verified",
+            Outcome::Confirmed => "confirmed",
+            Outcome::AlreadyActive => "already active",
             Outcome::Unconfirmed => "unconfirmed",
+            Outcome::Refused => "refused",
             Outcome::Failed => "failed",
         };
         format!("{what} {how}")
     }
 }
 
-/// A mute through the punishments mod. Its command's answer proves nothing (a mod that handles a
-/// command it refuses answers the same, and its saved file may hold a mute it doesn't enforce),
-/// and the mod API has no way yet to ask it: a mute it took is unconfirmed, one it refused failed.
-/// None: the command was never sent (no punishments mod, or a name that can't go into it), so
-/// nothing muted: failed.
-pub fn mute_outcome(command: Option<&Result<(), String>>) -> Outcome {
+/// What a handled `/tempmute` command replied.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum MuteReply {
+    /// Punishments confirmed creating the mute (e.g. `[#42] ...`).
+    Confirmed(String),
+    /// Punishments reported the player is already muted.
+    AlreadyMuted(String),
+    /// The command returned an explicit refusal or error (e.g. broken data file,
+    /// save failure, permission/rank/cap refusal).
+    Refused(String),
+    /// The command ran with no captured feedback or unrecognized feedback (e.g.
+    /// region-routed, silent mod, or custom `messages.toml` success template).
+    Unconfirmed,
+}
+
+/// Whether `text` starts with punishments' record-ID confirmation tag `[#<digits>]`.
+fn starts_with_record_id(text: &str) -> bool {
+    let Some(rest) = text.trim_start().strip_prefix("[#") else {
+        return false;
+    };
+    let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
+    digits > 0 && rest.as_bytes().get(digits) == Some(&b']')
+}
+
+/// Whether lowercased feedback matches an explicit refusal or error from the punishments mod.
+/// Unrecognized feedback (such as custom `messages.toml` overrides) is treated as `Unconfirmed`
+/// rather than a refusal so custom success templates do not reset escalation windows.
+fn is_explicit_refusal(lower: &str) -> bool {
+    lower.starts_with("usage:")
+        || [
+            "the server refused it:",
+            "punishments file didn't load",
+            "don't have permission",
+            "dedicated servers only",
+            "has played here",
+            "isn't online",
+            "isn't a duration",
+            "can't punish",
+            "rank isn't below yours",
+            "couldn't be read, so nothing was done",
+            "for at most ",
+            "for good: your longest is ",
+        ]
+        .iter()
+        .any(|needle| lower.contains(needle))
+}
+
+/// Classifies the plain-text feedback captured from a handled `/tempmute` command.
+pub fn classify_mute_feedback(feedback: &[String]) -> MuteReply {
+    let joined = feedback
+        .iter()
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    if joined.is_empty() {
+        return MuteReply::Unconfirmed;
+    }
+    if starts_with_record_id(&joined) {
+        return MuteReply::Confirmed(joined);
+    }
+    let lower = joined.to_ascii_lowercase();
+    if lower.contains("already muted") {
+        MuteReply::AlreadyMuted(joined)
+    } else if is_explicit_refusal(&lower) {
+        MuteReply::Refused(joined)
+    } else {
+        MuteReply::Unconfirmed
+    }
+}
+
+/// A mute through the punishments mod. Punishments answers `Flow::Cancel` (`success = true`)
+/// whether it applied or refused the mute, so captured feedback distinguishes confirmation,
+/// already-muted, explicit refusal and truly silent/unconfirmed runs.
+pub fn mute_outcome(command: Option<&Result<MuteReply, String>>) -> Outcome {
     match command {
-        Some(Ok(())) => Outcome::Unconfirmed,
+        Some(Ok(MuteReply::Confirmed(_))) => Outcome::Confirmed,
+        Some(Ok(MuteReply::AlreadyMuted(_))) => Outcome::AlreadyActive,
+        Some(Ok(MuteReply::Unconfirmed)) => Outcome::Unconfirmed,
+        Some(Ok(MuteReply::Refused(_))) => Outcome::Refused,
         Some(Err(_)) | None => Outcome::Failed,
     }
 }
 
-/// Runs `line` as the console does. The error is what the command said.
-pub fn run(host: &mut dyn ServerHost, line: &str) -> Result<(), String> {
+/// Runs `line` as the console does. On success, returns captured feedback lines; on failure,
+/// returns what the command said.
+pub fn run(host: &mut dyn ServerHost, line: &str) -> Result<Vec<String>, String> {
     let result = host.commands().run_command_with_output(line);
     if result.success {
-        Ok(())
+        Ok(result.feedback)
     } else if result.feedback.is_empty() {
         Err("the command failed".to_owned())
     } else {
@@ -135,9 +218,16 @@ mod tests {
     fn a_ban_the_list_holds_counts_whatever_the_command_said() {
         // Punishments bans first and can then fail to save its record: still a ban.
         assert_eq!(ban_result(Err("unrecorded".into()), true), Ok(()));
-        assert_eq!(ban_result(Ok(()), true), Ok(()));
-        assert!(ban_result(Ok(()), false).is_err());
-        assert_eq!(ban_result(Err("refused".into()), false), Err("refused".into()));
+        assert_eq!(ban_result(Ok(Vec::new()), true), Ok(()));
+        assert!(ban_result(Ok(Vec::new()), false).is_err());
+        assert_eq!(
+            ban_result(Ok(vec!["rank refusal".into()]), false),
+            Err("rank refusal".into())
+        );
+        assert_eq!(
+            ban_result(Err("refused".into()), false),
+            Err("refused".into())
+        );
     }
 
     #[test]
@@ -146,7 +236,10 @@ mod tests {
             mod_api::BanEntry::new(7, "Dave".into(), 0, "punishments".into(), expires, None)
         };
         let until = NOW + 86_400_000;
-        assert!(!ban_holds(None, until), "a command that said yes but banned nothing");
+        assert!(
+            !ban_holds(None, until),
+            "a command that said yes but banned nothing"
+        );
         assert!(ban_holds(Some(&entry(Some(until))), until));
         // Rounded up to the second, and a permanent one, hold.
         assert!(ban_holds(Some(&entry(Some(until + 999))), until));
@@ -156,11 +249,73 @@ mod tests {
     }
 
     #[test]
-    fn a_handled_mute_is_unconfirmed_never_verified() {
-        assert_eq!(mute_outcome(Some(&Ok(()))), Outcome::Unconfirmed);
+    fn mute_feedback_distinguishes_confirmed_already_muted_refused_and_unconfirmed() {
+        assert_eq!(classify_mute_feedback(&[]), MuteReply::Unconfirmed);
+        assert_eq!(
+            classify_mute_feedback(&[
+                "[#42] [Silent] Alice was muted for 10m by Server: spamming".into()
+            ]),
+            MuteReply::Confirmed(
+                "[#42] [Silent] Alice was muted for 10m by Server: spamming".into()
+            )
+        );
+        assert_eq!(
+            classify_mute_feedback(&["Alice is already muted (#42); /unmute first.".into()]),
+            MuteReply::AlreadyMuted("Alice is already muted (#42); /unmute first.".into())
+        );
+        assert_eq!(
+            classify_mute_feedback(&[
+                "The punishments file didn't load (corrupt), so no mute or warning can be made."
+                    .into()
+            ]),
+            MuteReply::Refused(
+                "The punishments file didn't load (corrupt), so no mute or warning can be made."
+                    .into()
+            )
+        );
+        assert_eq!(
+            classify_mute_feedback(&["The server refused it: disk full.".into()]),
+            MuteReply::Refused("The server refused it: disk full.".into())
+        );
+        assert_eq!(
+            classify_mute_feedback(&["You don't have permission to do that.".into()]),
+            MuteReply::Refused("You don't have permission to do that.".into())
+        );
+        assert_eq!(
+            classify_mute_feedback(&[
+                "You can't punish Alice: their rank isn't below yours.".into()
+            ]),
+            MuteReply::Refused("You can't punish Alice: their rank isn't below yours.".into())
+        );
+        // Custom punishments `staff` template override (e.g. `staff = "{line} [#{id}]"`)
+        // is unrecognized rather than an explicit refusal, so it stays Unconfirmed.
+        assert_eq!(
+            classify_mute_feedback(&["Alice was muted for 10m by Server: spamming [#42]".into()]),
+            MuteReply::Unconfirmed
+        );
+
+        assert_eq!(
+            mute_outcome(Some(&Ok(MuteReply::Confirmed("[#42] muted".into())))),
+            Outcome::Confirmed
+        );
+        assert_eq!(
+            mute_outcome(Some(&Ok(MuteReply::AlreadyMuted("already muted".into())))),
+            Outcome::AlreadyActive
+        );
+        assert_eq!(
+            mute_outcome(Some(&Ok(MuteReply::Unconfirmed))),
+            Outcome::Unconfirmed
+        );
+        assert_eq!(
+            mute_outcome(Some(&Ok(MuteReply::Refused("broken file".into())))),
+            Outcome::Refused
+        );
         assert_eq!(mute_outcome(Some(&Err("refused".into()))), Outcome::Failed);
         assert_eq!(mute_outcome(None), Outcome::Failed, "a mute never sent");
+        assert_eq!(Outcome::Confirmed.label("mute"), "mute confirmed");
+        assert_eq!(Outcome::AlreadyActive.label("mute"), "mute already active");
         assert_eq!(Outcome::Unconfirmed.label("mute"), "mute unconfirmed");
+        assert_eq!(Outcome::Refused.label("mute"), "mute refused");
         assert_eq!(Outcome::Verified.label("ban"), "ban verified");
     }
 
@@ -178,7 +333,7 @@ mod tests {
     fn a_failed_command_hands_back_what_it_said() {
         let mut host = FakeHost::new();
         host.commands.known("tempmute Alice 60s -s x");
-        assert_eq!(run(&mut host, "tempmute Alice 60s -s x"), Ok(()));
+        assert_eq!(run(&mut host, "tempmute Alice 60s -s x"), Ok(Vec::new()));
         assert_eq!(
             run(&mut host, "tempmute Bob 60s -s x"),
             Err("the command failed".to_owned())

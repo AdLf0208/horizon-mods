@@ -20,6 +20,46 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-15"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "eb7c3242523e3bc728aca45f297d25f56e45ae3e5ead8ff092ea1def701fe9dc"
+changelog = """KeybindBundles 0.1.7 entry title editing @7ec3f5b MIT rank0 hosted run49618057333 SUCCESS route github/full (49601290174 --replace literal typed, 49612531072 push-triggered API403 backoff panel overflow+field pick harness/layout fixes): gate upstream EditKeyScreen177-265 title init198 icon AutoCompleteEditBox SearchTree200-201,220 onClose key-immutable KeyEntry(old.key,title,parsedIcon)255-265 landed KeyEntry{key,title,icon} runtime60-64 no title= token screen name+mapping only repo slug via gh api bind filter (matches registry) icon blocked(no-autocomplete-widget) autocomplete/search_tree grep0 SDK mod-api/widgets/surface.json title expressible 3rd field+Set title+title= token merge PR#2357 OPEN main0.1.2 0.1.7 unused. Landed TDD red5xE0599 101 set_bookmarked_title_in_active trimmed non-empty key immutable +2tests 40passed screen title field starts empty deviation recorded ctl type --replace literal measured panel height capped overflow culled measured. Evidence unit40 clippy/fmt0 status after Set title title=Leap notice=titled key.jump entries unchanged trigger dispatched key.jump key-immutable differential add/strict/remove/CCW green PASS EXIT0 SELFTEST FAIL title read Leap not old key.jump EXIT1 shots read-opened counts agree hashes manifest PNGs deleted 403 mid-slice sparse backoff push-run interim. Gates slice0 e2e13strict0 verify1of1 cleanup target2.0G clone deleted report var/migration/slice-keybindundles-titles.md publishable yes Update appended retained #2357 state checked OPEN title0.1.6 manual gh (slug/dir spellings glob-resolved)."""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-15"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "39cb38e8459d9ff18bc93044546b4f34c61438162dee03a110e68e7f2229287d"
+changelog = """KeybindBundles 0.1.6 counter-clockwise move @7ec3f5b MIT rank0 hosted run49597071323 SUCCESS route github/full GHcore96: gate upstream shift+right CCW157-167 quoted landed move_entry(CounterClockwise) runtime499/558 Direction42 press(outcome) lib784/809 hooks carried event.modifiers press discarded prediction synthetic shift reads0 (no ModifiersChanged synth ctl) EMPIRICALLY WRONG modifiers delivered readback mechanism not over-claimed clip blocked(no-cursor-confinement-api) re-quoted merge main0.1.2 PR#2357=0.1.5 untouched 0.1.6 unused. Landed TDD red6 errors101 direction_for_modifiers bit1 shift->CCW + generalized move_bookmarked_in_active(direction) press threaded modifiers + status mods= readback 38tests bump0.1.6 one swap-vs-rotation expectation corrected. Evidence unit38 clippy/fmt0 status after shift+Move mods=1 wedge=2 notice=moved key.jump plain differential mods=0 wedge=0 removes dispatched key.sprint add/strict/remove/clip green PASS EXIT0 SELFTEST FAIL shift+Move wedge2 not clockwise wedge1 CCW alive EXIT1 shots read-opened counts agree mods visible hashes manifest PNGs deleted. Gates slice0 e2e11strict0 verify1of1 cleanup target1.9G deleted report var/migration/slice-keybindbundles-ccwmove.md publishable yes Update appended retained #2357 state checked OPEN title0.1.5 manual gh."""
+
+[[versions]]
+version = "0.1.5"
+published = "2026-12-15"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "d5fc1afacb889d38970cec815cb997adb4a67b515dde1678b62f8029a18620af"
+changelog = """KeybindBundles 0.1.5 remove/move gestures @7ec3f5b MIT rank0 hosted run49594478204 SUCCESS first dispatch route github/full GHcore98: gate upstream143-171 left+shift deletes hovered bookmark==element setBookmark(-1) right swaps clockwise wrap shift+right counter-clockwise wrap landed pure remove_entry runtime483 saturating clamp move_entry499 bookmark follows entry recorded deviation Direction42 pin shift/right synthetic routes exist ctl but Widgets::mouse_pressed Ignored non-left Outcome::Pressed no modifiers literal gestures blocked(Widgets::mouse_pressed-non-left-outcome) carried route Remove/Move buttons bookmarked entry clip blocked(no-cursor-confinement-api) re-quoted merge re-checked #2357 OPEN main0.1.2 0.1.5 unused. Landed TDD red5xE0599 101 remove_bookmarked_from_active/move_bookmarked_clockwise_in_active + buttons 37tests bump0.1.5. Evidence unit37 clippy/fmt0 notice=removed key.sprint entries4->3 clamp wedge0 re-add notice=moved key.jump wedge0->1 notice=removed key.jump trigger dispatched key.sprint boundary last removal entries2 no panic add/strict/wedge/clip green PASS EXIT0 SELFTEST FAIL screen remove shrank4->3 EXIT1 shots read-opened counts agree hashes manifest PNGs deleted. Gates slice0 e2e9strict0 verify1of1 cleanup target1.9G+clone deleted report var/migration/slice-keybindbundles-gestures.md publishable yes Update appended retained #2357 state checked OPEN title0.1.4 manual gh."""
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-15"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "8b1df0927404843785c584863b7f5b761b13014d112f98b4a703b634281550e7"
+changelog = """KeybindBundles 0.1.4 per-entry edit screens @7ec3f5b MIT rank0 hosted run49590996305 SUCCESS route github/full (49585130561 field-count, 49587596655 ctl ui no field text, 49589487666 adds retargeted Edit bundle harness-only root-caused): gate S1 quoted per-entry edit screens not ported upstream KeyBundleModificationScreen137-141 ADD_ENTRY->KeyBindsScreen BaseKeyEntryMixin35 select appends KeyEntry(name) 143-171 shift-delete/right-move 259 title/icon-only KBClientConfig23-26 ignore default false landed Screen/open lib50,161-182 add_from_field/press184/213 notice288 strict runtime452 pin all present mod_screen_open 2nd text field+click-focus widgets447 widget click status readback clip blocked(no-cursor-confinement-api) stands deviation upstream KeyBindsScreen picker typed mapping field Horizon route. Landed TDD red 4xE0599 add_entry_to_active101 pure Manager::add_entry_to_active strict refusal adds nothing +3tests 34passed K-screen mapping field + Add entry button bump0.1.4 verified unused main0.1.2 PR#2357=0.1.3 untouched. Evidence unit34 clippy/fmt0 notice=added key.jump entries2->3 strict refusal unchanged notice not.a.mapping is not a mapping wedge/strict/clip green PASS EXIT0 SELFTEST FAIL screen add grew2->3 assertion alive EXIT1 shots exported read-opened vs counts agree sha manifest PNGs deleted. Gates slice0 e2e7strict0 verify1of1 skills PASS cleanup target1.9G+clone deleted report var/migration/slice-keybindbundles-editscreens.md publishable yes Update appended retained #2357 state checked OPEN title0.1.3 manual gh."""
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-15"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "cab129b709a297cb809be4542dae3e992e46cc928c29cabd9b5e86d03bdce0cc"
+changelog = """KeybindBundles 0.1.3 recut @7ec3f5b MIT rank0 dispatch6 OURS-on-main Update route GH-primary run49581536327 SUCCESS route github/full GHcore97 (run49579681239 harness wedge_counts path only fixed both-layouts): gate notes-tail S7 quoted, manifest was 0.1.2@11cd443 delivered34173B 071578b6 recut needed, merge state only PR#1913 MERGED main head0.1.2, repo AdLf0208/keybindbundles exists Tier G no creation. Recut repin-port.sh --bump patch --apply pin7ec3f5b46c version0.1.3 Cargo hand-bump, pin-breakage only stale target cleared (47-error SDK) packed Cargo.lock stripped R10. Next family: ignoreInvalidKeyChecks implemented Manager strict/lenient flag status strict= trigger counts only accepted click refusal dispatch=- notice=could not dispatch not.a.mapping TDD red6 errors green31 tests; clipMouseToMenu partial in-memory option + status clip= landed, clamp audit-closed blocked(no-cursor-confinement-api) no symbol 7ec3f5b GuiLayerDrawEvent no mouse. Evidence unit31 clippy/fmt0 e2e PASS wedge0=5472/0 inverted0/5472 single0/0 strict refusal8->8 lenient accepts triggers5 clip1 SELFTEST FAIL deferral assertion alive EXIT1 (exits release inversion before strict leg; strict fail-capable refusal->acceptance differential stated). Shots exported read-opened vs counts green follows bookmark none single-entry verdicts/hashes manifests PNGs deleted. Package32734B cab129b7 gates slice0 e2e5strict0 verify1of1 skills PASS cleanup target1.8G deleted report var/migration/slice-keybindbundles-recut.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-10"
 game = "26.3"

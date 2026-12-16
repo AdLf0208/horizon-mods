@@ -47,7 +47,8 @@ pub struct Config {
     pub rtp_attempts: i64,
     /// How long `/rtp` waits, after the warmup, for the land to load.
     pub rtp_search_seconds: i64,
-    /// `/rtp near` lands within this many blocks of the spawn.
+    /// `/rtp near` lands within this many blocks of the spawn; 0 turns it off (`/rtp` then goes straight to
+    /// spread out, with no menu).
     pub rtp_near_distance: i64,
 }
 
@@ -580,6 +581,11 @@ impl Places {
         if me.at.dimension != OVERWORLD {
             return vec![Out::Error("/rtp only works in the Overworld.".into())];
         }
+        if area == RtpArea::Near && self.config.rtp_near_distance <= 0 {
+            return vec![Out::Error(
+                "/rtp near is off on this server: use /rtp spread.".into(),
+            )];
+        }
         let key = smp_store::uuid_string(me.uuid);
         if let Some(&t) = self.data.rtp.get(&key) {
             let wait = t + self.config.rtp_cooldown_seconds * 1000 - now;
@@ -726,6 +732,84 @@ impl Places {
             });
         }
         spot
+    }
+
+    /// Checks settling players whose chunk is readable by `look` (does not expire unread chunks
+    /// owned by another region; expiration runs once globally via [`Self::settle_expire`]).
+    pub fn settle_look_loaded(&mut self, look: &mut dyn FnMut(u128, (i32, i32)) -> Option<Ground>) {
+        for s in std::mem::take(&mut self.settling) {
+            let (x, z) = (s.spot.x.floor() as i32, s.spot.z.floor() as i32);
+            let Some(ground) = look(s.uuid, (x >> 4, z >> 4)) else {
+                self.settling.push(s);
+                continue;
+            };
+            let sound = ground.columns.iter().any(|&(cx, cz, y, [g, f, h])| {
+                let ok = |i: u16, room: bool| {
+                    ground
+                        .palette
+                        .get(usize::from(i))
+                        .is_some_and(|n| if room { room_ok(n) } else { ground_ok(n) })
+                };
+                (cx, cz) == (x, z)
+                    && (0.0..=1.0).contains(&(s.spot.y - f64::from(y)))
+                    && ok(g, false)
+                    && ok(f, true)
+                    && ok(h, true)
+            });
+            if !sound {
+                self.welcome_queue.push((s.uuid, false));
+            }
+        }
+    }
+
+    /// Expires settling newcomers whose chunk was not loaded by any region before `s.until`.
+    pub fn settle_expire(&mut self, now: i64) {
+        for s in std::mem::take(&mut self.settling) {
+            if now > s.until {
+                self.welcome_queue.push((s.uuid, false));
+            } else {
+                self.settling.push(s);
+            }
+        }
+    }
+
+    /// Current `(uuid, chunk)` pairs waiting for `/rtp` chunk inspection.
+    pub fn rtp_needed_chunks(&self) -> Vec<(u128, (i32, i32))> {
+        self.pending
+            .iter()
+            .filter_map(|p| {
+                let To::Random(r) = &p.to else {
+                    return None;
+                };
+                if r.spot.is_some() {
+                    return None;
+                }
+                r.chunks.first().copied().map(|c| (p.uuid, c))
+            })
+            .collect()
+    }
+
+    /// Remaining candidate chunks queued for `uuid`'s active `/rtp` search.
+    #[cfg(test)]
+    pub fn rtp_candidate_chunks(&self, uuid: u128) -> Vec<(i32, i32)> {
+        self.pending
+            .iter()
+            .find_map(|p| match &p.to {
+                To::Random(r) if p.uuid == uuid => Some(r.chunks.clone()),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// Current `(uuid, chunk)` pairs waiting for newcomer settle verification.
+    pub fn settle_needed_chunks(&self) -> Vec<(u128, (i32, i32))> {
+        self.settling
+            .iter()
+            .map(|s| {
+                let (x, z) = (s.spot.x.floor() as i32, s.spot.z.floor() as i32);
+                (s.uuid, (x >> 4, z >> 4))
+            })
+            .collect()
     }
 
     /// Reads the chunk of each newcomer the join hook placed: where trees, lava or a cactus spoiled the spot, a
@@ -1008,11 +1092,50 @@ impl Places {
         if !COMMANDS.contains(&command) {
             return None;
         }
+        let named = |n: &str| bodies.iter().find(|b| b.name.eq_ignore_ascii_case(n));
+        // Read-only and non-positional commands work without an in-world body (including console).
+        match (command, &words[1..]) {
+            ("playtime", [name]) => {
+                return Some(match named(name) {
+                    Some(b) => vec![Out::Reply(format!(
+                        "{} has played here for {}.",
+                        b.name,
+                        duration(self.played_seconds(b.uuid))
+                    ))],
+                    None => vec![Out::Error(format!("{name} isn't on."))],
+                });
+            }
+            ("rules", []) => {
+                let mut out = vec![Out::Reply("Rules of this server:".into())];
+                for (i, r) in self.config.rules.iter().enumerate() {
+                    out.push(Out::Reply(format!("{}. {r}", i + 1)));
+                }
+                return Some(out);
+            }
+            ("warps", []) => {
+                let names: Vec<&str> = self.data.warps.keys().map(String::as_str).collect();
+                return Some(vec![Out::Reply(if names.is_empty() {
+                    "No warps yet.".into()
+                } else {
+                    format!("Warps: {}", names.join(", "))
+                })]);
+            }
+            ("delwarp", [name]) if me.may.has(May::WarpManage) => {
+                return Some(
+                    if self.data.warps.remove(&name.to_ascii_lowercase()).is_some() {
+                        self.changed = true;
+                        vec![Out::Reply(format!("Warp \"{name}\" deleted."))]
+                    } else {
+                        vec![Out::Error(format!("No warp \"{name}\"."))]
+                    },
+                );
+            }
+            _ => {}
+        }
         let Some(body) = bodies.iter().find(|b| b.uuid == me.uuid) else {
             return Some(vec![Out::Error("You are not in the world.".into())]);
         };
         let key = smp_store::uuid_string(me.uuid);
-        let named = |n: &str| bodies.iter().find(|b| b.name.eq_ignore_ascii_case(n));
         Some(match (command, &words[1..]) {
             ("back", []) => match self.back.get(&me.uuid).cloned() {
                 Some((p, died)) => {
@@ -1031,23 +1154,8 @@ impl Places {
                 "You have played here for {}.",
                 duration(self.played_seconds(me.uuid))
             ))],
-            ("playtime", [name]) => match named(name) {
-                Some(b) => vec![Out::Reply(format!(
-                    "{} has played here for {}.",
-                    b.name,
-                    duration(self.played_seconds(b.uuid))
-                ))],
-                None => vec![Out::Error(format!("{name} isn't on."))],
-            },
             ("rtp" | "wild", [] | ["spread"]) => self.rtp(body, now, RtpArea::Spread),
             ("rtp" | "wild", ["near"]) => self.rtp(body, now, RtpArea::Near),
-            ("rules", []) => {
-                let mut out = vec![Out::Reply("Rules of this server:".into())];
-                for (i, r) in self.config.rules.iter().enumerate() {
-                    out.push(Out::Reply(format!("{}. {r}", i + 1)));
-                }
-                out
-            }
             ("spawn", []) => match self.data.spawn.clone() {
                 Some(p) => self.start(body, To::Spawn(p), now),
                 None => vec![Out::Error(
@@ -1131,14 +1239,6 @@ impl Places {
                     _ => vec![Out::Error(format!("No home \"{name}\"."))],
                 }
             }
-            ("warps", []) => {
-                let names: Vec<&str> = self.data.warps.keys().map(String::as_str).collect();
-                vec![Out::Reply(if names.is_empty() {
-                    "No warps yet.".into()
-                } else {
-                    format!("Warps: {}", names.join(", "))
-                })]
-            }
             ("warp", [name]) => match self.data.warps.get(&name.to_ascii_lowercase()).cloned() {
                 Some(p) => self.start(
                     body,
@@ -1159,14 +1259,6 @@ impl Places {
                 self.data.warps.insert(name.clone(), body.at.clone());
                 self.changed = true;
                 vec![Out::Reply(format!("Warp \"{name}\" set here."))]
-            }
-            ("delwarp", [name]) if me.may.has(May::WarpManage) => {
-                if self.data.warps.remove(&name.to_ascii_lowercase()).is_some() {
-                    self.changed = true;
-                    vec![Out::Reply(format!("Warp \"{name}\" deleted."))]
-                } else {
-                    vec![Out::Error(format!("No warp \"{name}\"."))]
-                }
             }
             ("tpa", [name]) => match named(name) {
                 None => vec![Out::Error(format!("{name} is not on."))],
@@ -1883,6 +1975,26 @@ mod tests {
                 go[0].to
             );
         }
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn rtp_near_is_refused_when_its_distance_is_zero() {
+        let d = dir();
+        let config = Config {
+            rtp_near_distance: 0,
+            ..Config::default()
+        };
+        let mut p = Places::open(&d, config).unwrap();
+        let out = p
+            .command(&player(A, 0), &[body(A, 0.0)], 0, "rtp near")
+            .unwrap();
+        assert_eq!(
+            out,
+            vec![Out::Error(
+                "/rtp near is off on this server: use /rtp spread.".into()
+            )]
+        );
         let _ = std::fs::remove_dir_all(d);
     }
 

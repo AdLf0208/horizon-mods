@@ -1,0 +1,55 @@
+id = "authme"
+kind = "native-mod"
+name = "authme"
+summary = "A Horizon port of Auth Me (MIT): startup registration and the 1:1 token chain ship with tests; the auth screens and in-game sign-in wait on the screen API."
+description = """Exact 1:1 Rust translation of [Auth Me](https://github.com/axieum/authme)
+(upstream Java, MIT, v9.3.0+26.3, master @78db0f5) by axieum, ported for
+the Horizon client by sparticle (MIT).
+
+## What 1.0.0 runs
+
+The startup registration runs on the current SDK (Horizon f00125f, mixins
+e59da909, mod API 0.2): the old config/authme.json5 migration and
+AuthMe#init run 1:1 in client_setup, the authme settings register on the
+Options > Mods page (auth button position and draggable flag, the
+Microsoft OAuth callback port; the toggles are read through the bare
+setting operation, which Setup allows), and the stored account's token
+chain (Microsoft -> Xbox -> XSTS -> Minecraft, profile fetch, the MD5
+device check) is carried 1:1 with tests.
+
+## What 1.0.0 does not do yet
+
+The five auth screens (AuthScreen, OfflineAuthScreen, AuthMethodScreen,
+MicrosoftAuthScreen) and the draggable AuthButtonWidget on the
+multiplayer screen are host seams: the mod API has no hook to draw
+widgets on vanilla or title screens, and a mod's own screen cannot open
+over the title, so no login UI opens in game yet (the port carries them
+1:1 in screens/widget/mixins, ready for the seam; asked on
+horizon-rust/horizon #24843). The token chain's HTTP calls also wait on
+the outbound-IO carrier hook the mod API does not have, so the in-game
+sign-in flow cannot complete its network calls yet. This listing states
+only what the published build provides.
+
+## Packaging
+
+Source-only .hmod built from main; cargo build and cargo test pass on
+the pinned SDK.
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-auth-me
+"""
+authors = ["axieum", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-auth-me"
+icon = "icons/authme.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.3"
+file = "authme-1.0.0.hmod"
+sha256 = "27305f04538a38d330359fd74f7d19f621c4fd4f19f5cc786f82d213d3edc02d"
+changelog = "r4: RECEIPT.md + notes.md build ladder added at source main (same sources as f25b162, Cargo.lock refreshed by the build); package refreshed in place at v1.0.0, sha 27305f04 (40,353 B); real cargo build/test log (25/25 green) posted on the PR. Code, licence, icon and the setup-safe setting reads are unchanged from r3"

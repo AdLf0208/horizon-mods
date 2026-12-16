@@ -199,13 +199,23 @@ fn import_from(file: &std::path::Path, bans: &[mod_api::BanEntry], now: i64) -> 
 /// Moves the imported old mutes file to `<file>.imported` (`.imported-2`... when taken), so the
 /// engine stops warning about it and it is read no more.
 fn archive(file: &std::path::Path) {
-    let name = file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let name = file
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
     let target = (1..1000).map(|n| {
-        let suffix = if n == 1 { String::new() } else { format!("-{n}") };
+        let suffix = if n == 1 {
+            String::new()
+        } else {
+            format!("-{n}")
+        };
         file.with_file_name(format!("{name}.imported{suffix}"))
     });
     let Some(target) = target.into_iter().find(|t| !t.exists()) else {
-        log::error!("[punishments] {}: no free name to move it to", file.display());
+        log::error!(
+            "[punishments] {}: no free name to move it to",
+            file.display()
+        );
         return;
     };
     match std::fs::rename(file, &target) {
@@ -245,6 +255,32 @@ fn muted_line(player: u128) -> Option<Text> {
         )))
     })
     .flatten()
+}
+
+/// The stack's own `minecraft:custom_name` component tag, or `None` if absent or removed.
+fn custom_name_tag(stack: &mod_api::ItemStack) -> Option<mod_api::Tag> {
+    let tag = mod_api::Tag::Compound(stack.components()?.as_nbt().clone());
+    if tag.get("!minecraft:custom_name").is_some() {
+        return None;
+    }
+    tag.get("minecraft:custom_name").cloned()
+}
+
+/// Whether an anvil update assigns a new or changed custom name (as opposed to repairing or
+/// combining an item without altering its custom name).
+fn anvil_renames_stack(
+    name: Option<&str>,
+    left: &mod_api::ItemStack,
+    output: Option<&mod_api::ItemStack>,
+) -> bool {
+    if name.is_none_or(|n| n.trim().is_empty()) {
+        return false;
+    }
+    let Some(output) = output else {
+        return false;
+    };
+    let out_name = custom_name_tag(output);
+    out_name.is_some() && out_name != custom_name_tag(left)
 }
 
 #[mod_api::horizon_mod]
@@ -390,6 +426,82 @@ impl Hooks for Mod {
         }
     }
 
+    /// A muted player can't write persistent text onto signs (blank signs still pass).
+    #[listener(priority = 100)]
+    fn sign_changed(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::SignChangedEvent<'_>,
+    ) -> Flow {
+        if event.lines.iter().all(|line| line.trim().is_empty()) {
+            return Flow::Continue;
+        }
+        match muted_line(event.player) {
+            Some(line) => {
+                if let Some(player) = host.player(event.player) {
+                    let _ = player.tell(host, line);
+                }
+                Flow::Cancel
+            }
+            None => Flow::Continue,
+        }
+    }
+
+    /// A muted player can't write text into or sign books (clearing to blank still passes).
+    #[listener(priority = 100)]
+    fn player_edit_book_text(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerEditBookTextEvent<'_>,
+    ) -> Flow {
+        let has_text = event.title.is_some_and(|t| !t.trim().is_empty())
+            || event.page_texts.iter().any(|p| !p.trim().is_empty());
+        if !has_text {
+            return Flow::Continue;
+        }
+        match muted_line(event.player) {
+            Some(line) => {
+                if let Some(player) = host.player(event.player) {
+                    let _ = player.tell(host, line);
+                }
+                Flow::Cancel
+            }
+            None => Flow::Continue,
+        }
+    }
+
+    /// A muted player can't rename items in an anvil (repairing/combining without renaming stays allowed).
+    #[listener(priority = 100)]
+    fn anvil_update(
+        &self,
+        host: mod_api::HostSide<'_>,
+        event: &mut mod_api::AnvilUpdateEvent<'_>,
+    ) -> Flow {
+        let mod_api::HostSide::Server(host) = host else {
+            return Flow::Continue;
+        };
+        if !anvil_renames_stack(
+            event.update.name.as_deref(),
+            &event.update.left,
+            event
+                .update
+                .output
+                .as_ref()
+                .or(event.update.vanilla.output.as_ref()),
+        ) {
+            return Flow::Continue;
+        }
+        match muted_line(event.player) {
+            Some(line) => {
+                if let Some(player) = host.player(event.player) {
+                    let _ = player.action_bar(host, line);
+                }
+                Flow::Cancel
+            }
+            None => Flow::Continue,
+        }
+    }
+
     fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut mod_api::MenuClickedEvent) {
         menu::clicked(host, event.uuid, event.window, event.slot);
     }
@@ -458,7 +570,8 @@ mod tests {
         store::with(|s| s.data.mute(uuid, now).is_some()) == Some(true)
     }
 
-    const ANN: &str = r#"{"uuid":"00000000-0000-0000-0000-000000000007","name":"Ann","until":null}"#;
+    const ANN: &str =
+        r#"{"uuid":"00000000-0000-0000-0000-000000000007","name":"Ann","until":null}"#;
 
     #[test]
     fn a_mutes_file_that_does_not_parse_is_imported_once_it_is_repaired() {
@@ -469,7 +582,11 @@ mod tests {
         assert!(!muted(7, 1_000));
         // Repaired, and the server started again.
         std::fs::write(&file, format!(r#"{{"mutes":[{ANN}]}}"#)).unwrap();
-        store::set(Some(store::State::open(&data, Default::default(), Default::default())));
+        store::set(Some(store::State::open(
+            &data,
+            Default::default(),
+            Default::default(),
+        )));
         import_from(&file, &[], 1_000);
         assert!(muted(7, 1_000), "the repaired file's mute holds");
         store::set(None);
@@ -486,7 +603,11 @@ mod tests {
         // Bob's row repaired: the next start imports it, and Ann only once.
         let good = r#"{"uuid":"00000000-0000-0000-0000-000000000008","name":"Bob","until":null}"#;
         std::fs::write(&file, format!(r#"{{"mutes":[{ANN},{good}]}}"#)).unwrap();
-        store::set(Some(store::State::open(&data, Default::default(), Default::default())));
+        store::set(Some(store::State::open(
+            &data,
+            Default::default(),
+            Default::default(),
+        )));
         import_from(&file, &[], 1_000);
         assert!(muted(8, 1_000));
         let anns = store::with(|s| s.data.records.iter().filter(|r| r.uuid == Some(7)).count());
@@ -545,7 +666,11 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
         std::fs::write(&dir, "").unwrap();
         // The unmute isn't saved, so it doesn't take effect: a restart would bring the mute back.
-        assert!(command::run(&mut host, &console, &line("unmute", &[("player", "Steve")])));
+        assert!(command::run(
+            &mut host,
+            &console,
+            &line("unmute", &[("player", "Steve")])
+        ));
         assert_eq!(lets(&mut host, 7, "msg Alex hi"), [false, false]);
         // Nor does a mute of someone else that isn't saved.
         let mut login = mod_api::PlayerLoggedInEvent {
@@ -553,7 +678,11 @@ mod tests {
             name: "Alex",
         };
         Mod.player_logged_in(&mut host, &mut login);
-        assert!(command::run(&mut host, &console, &line("mute", &[("player", "Alex")])));
+        assert!(command::run(
+            &mut host,
+            &console,
+            &line("mute", &[("player", "Alex")])
+        ));
         assert_eq!(lets(&mut host, 8, "msg Steve hi"), [true, true]);
         let _ = std::fs::remove_file(&dir);
         store::set(None);
@@ -563,7 +692,11 @@ mod tests {
     fn the_logout_of_a_replaced_session_keeps_the_new_sessions_menu() {
         let _serial = store::SERIAL.lock().unwrap_or_else(|e| e.into_inner());
         let dir = store::scratch("menu-logout");
-        store::set(Some(store::State::open(&dir, Default::default(), Default::default())));
+        store::set(Some(store::State::open(
+            &dir,
+            Default::default(),
+            Default::default(),
+        )));
         let menu = store::MenuView {
             window: 3,
             target: 8,
@@ -577,10 +710,18 @@ mod tests {
         let mut host = FakeHost::new();
         host.join(7, 1);
         Mod.player_logged_out(&mut host, &mut logout);
-        assert_eq!(store::with(|s| s.menus.contains_key(&7)), Some(true), "still online");
+        assert_eq!(
+            store::with(|s| s.menus.contains_key(&7)),
+            Some(true),
+            "still online"
+        );
         let mut host = FakeHost::new();
         Mod.player_logged_out(&mut host, &mut logout);
-        assert_eq!(store::with(|s| s.menus.contains_key(&7)), Some(false), "gone");
+        assert_eq!(
+            store::with(|s| s.menus.contains_key(&7)),
+            Some(false),
+            "gone"
+        );
         store::set(None);
     }
 
@@ -608,7 +749,11 @@ mod tests {
         let console = CommandSource::Console {
             permission: PermissionLevel::Owners,
         };
-        assert!(command::run(&mut host, &console, &line("mute", &[("player", "Steve")])));
+        assert!(command::run(
+            &mut host,
+            &console,
+            &line("mute", &[("player", "Steve")])
+        ));
         assert_eq!(lets(&mut host, 7, "msg Alex hi"), [false, false]);
         let function = CommandSource::Function {
             id: mod_api::Identifier::parse("smp:clean").unwrap(),
@@ -621,9 +766,17 @@ mod tests {
             [0.0; 3],
         );
         assert!(command::run(&mut host, &function, &purge));
-        assert_eq!(lets(&mut host, 7, "msg Alex hi"), [false, false], "still muted");
+        assert_eq!(
+            lets(&mut host, 7, "msg Alex hi"),
+            [false, false],
+            "still muted"
+        );
         assert!(command::run(&mut host, &console, &purge));
-        assert_eq!(lets(&mut host, 7, "msg Alex hi"), [true, true], "the console may");
+        assert_eq!(
+            lets(&mut host, 7, "msg Alex hi"),
+            [true, true],
+            "the console may"
+        );
         store::set(None);
     }
 
@@ -683,6 +836,163 @@ mod tests {
             Default::default(),
         )));
         assert_eq!(lets(&mut host, 7, "tell Alex hi"), [false, false]);
+        store::set(None);
+    }
+
+    #[test]
+    fn muted_player_cannot_write_signs_books_or_rename_in_anvils() {
+        let _serial = store::SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let dir = store::scratch("mute-persistent-text");
+        let mut state = store::State::open(&dir, Default::default(), Default::default());
+        state.dedicated = true;
+        store::set(Some(state));
+        let mut host = FakeHost::new();
+        let mut login = mod_api::PlayerLoggedInEvent {
+            player: 7,
+            name: "Steve",
+        };
+        Mod.player_logged_in(&mut host, &mut login);
+        let console = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let inv = CommandInvocation::new(
+            vec!["tempmute".into()],
+            vec![
+                word("player", "Steve"),
+                word("duration", "10m"),
+                word("reason", "spam -s"),
+            ],
+            DimensionKey::OVERWORLD,
+            [0.0; 3],
+        );
+        assert!(command::run(&mut host, &console, &inv));
+
+        // Non-empty sign edit is cancelled for muted player; blank sign is allowed; unmuted passes.
+        let mut lines = vec![
+            "join my server".into(),
+            String::new(),
+            String::new(),
+            String::new(),
+        ];
+        let mut sign = mod_api::SignChangedEvent {
+            player: 7,
+            name: "Steve",
+            dimension: "minecraft:overworld",
+            pos: [0, 64, 0],
+            front: true,
+            lines: &mut lines,
+            cancelled: false,
+        };
+        assert_eq!(Mod.sign_changed(&mut host, &mut sign), Flow::Cancel);
+
+        let mut blank = vec![String::new(), "   ".into(), String::new(), String::new()];
+        let mut blank_sign = mod_api::SignChangedEvent {
+            player: 7,
+            name: "Steve",
+            dimension: "minecraft:overworld",
+            pos: [0, 64, 0],
+            front: true,
+            lines: &mut blank,
+            cancelled: false,
+        };
+        assert_eq!(Mod.sign_changed(&mut host, &mut blank_sign), Flow::Continue);
+
+        let mut other_lines = vec!["hello".into(), String::new(), String::new(), String::new()];
+        let mut other_sign = mod_api::SignChangedEvent {
+            player: 8,
+            name: "Alex",
+            dimension: "minecraft:overworld",
+            pos: [0, 64, 0],
+            front: true,
+            lines: &mut other_lines,
+            cancelled: false,
+        };
+        assert_eq!(Mod.sign_changed(&mut host, &mut other_sign), Flow::Continue);
+
+        // Book edits and signing with text are cancelled for muted player; blank clear passes.
+        let pages = vec!["harassment page".into()];
+        let mut book = mod_api::PlayerEditBookTextEvent {
+            player: 7,
+            name: "Steve",
+            page_texts: &pages,
+            title: Some("Title"),
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.player_edit_book_text(&mut host, &mut book),
+            Flow::Cancel
+        );
+
+        let empty_pages = vec![String::new()];
+        let mut blank_book = mod_api::PlayerEditBookTextEvent {
+            player: 7,
+            name: "Steve",
+            page_texts: &empty_pages,
+            title: None,
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.player_edit_book_text(&mut host, &mut blank_book),
+            Flow::Continue
+        );
+
+        let mut other_book = mod_api::PlayerEditBookTextEvent {
+            player: 8,
+            name: "Alex",
+            page_texts: &pages,
+            title: Some("Title"),
+            cancelled: false,
+        };
+        assert_eq!(
+            Mod.player_edit_book_text(&mut host, &mut other_book),
+            Flow::Continue
+        );
+
+        // Anvil rename helper: blocks new/changed custom names, allows repairs without renaming.
+        use mod_api::prelude::ItemsHost as _;
+        let sword = mod_api::Identifier::parse("minecraft:iron_sword").unwrap();
+        host.registries.resolve_items([sword.clone()]).unwrap();
+        let item = host.item_key(&sword).unwrap();
+        let plain = mod_api::ItemStack::new(item, 1).unwrap();
+        let named = |label: &str| {
+            let mut s = mod_api::ItemStack::new(item, 1).unwrap();
+            let mod_api::Tag::Compound(patch) = mod_api::Tag::compound([(
+                "minecraft:custom_name",
+                mod_api::Tag::String(label.into()),
+            )]) else {
+                unreachable!()
+            };
+            s.set_components(patch).unwrap();
+            s
+        };
+        let renamed_a = named("spam text");
+        let renamed_b = named("other text");
+
+        assert!(
+            anvil_renames_stack(Some("spam text"), &plain, Some(&renamed_a)),
+            "renaming a plain item must be blocked"
+        );
+        assert!(
+            anvil_renames_stack(Some("other text"), &renamed_a, Some(&renamed_b)),
+            "changing an existing custom name must be blocked"
+        );
+        assert!(
+            !anvil_renames_stack(Some("spam text"), &renamed_a, Some(&renamed_a)),
+            "repairing an already-named item without changing its name stays allowed"
+        );
+        assert!(
+            !anvil_renames_stack(Some("Iron Sword"), &plain, Some(&plain)),
+            "repairing/enchanting a plain item without a custom name stays allowed"
+        );
+        assert!(
+            !anvil_renames_stack(Some(""), &renamed_a, Some(&plain)),
+            "clearing a custom name stays allowed"
+        );
+        assert!(
+            !anvil_renames_stack(None, &plain, Some(&plain)),
+            "no rename text stays allowed"
+        );
+
         store::set(None);
     }
 }

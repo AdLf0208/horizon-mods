@@ -89,21 +89,35 @@ pub struct Penalty {
 }
 
 impl Penalty {
-    /// The strongest thing that follows, as the log and alert name it before it is carried out
+    /// The strongest thing that follows, marked clearly as pre-outcome before it is carried out
     /// (what came of it is logged after, as an `escalate::Outcome`).
     pub fn name(&self) -> &'static str {
         if self.ban_until.is_some() {
-            "ban attempted"
+            "ban pending"
         } else if self.kick {
-            "kick attempted"
+            "kick pending"
         } else if self.mute_until.is_some() {
-            "mute attempted"
+            "mute pending"
         } else if self.warn {
             "warned"
         } else {
             "refused"
         }
     }
+}
+
+/// How a mute request ended, for updating the player's ladder state.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MuteDisposition {
+    /// Punishments confirmed applying the mute or reported it already active: keep `muted_until`
+    /// so we don't re-ask while it holds.
+    Held,
+    /// The command ran with no captured feedback: keep the extended window, but clear
+    /// `muted_until` so a silent failure doesn't reset the ladder on the next message.
+    Unconfirmed,
+    /// The command failed or was explicitly refused: clear `muted_until` and run the window from
+    /// `now` so the next hit retries and keeps escalating.
+    Failed,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -150,7 +164,7 @@ impl Levels {
             self.0.remove(&(player, category));
             return penalty;
         }
-        if reached(ladder.mute) {
+        if reached(ladder.mute) && level.muted_until <= now {
             let until = now + i64::from(ladder.mute_minutes) * MINUTE;
             // The window starts again when the mute ends.
             level.counts_until = until.saturating_add(window);
@@ -177,25 +191,25 @@ impl Levels {
         }
     }
 
-    /// After a mute `strike` gave was asked for. Either way the player isn't taken as muted, so a
-    /// mute that didn't hold is asked for again at the next hit. A `handled` request (one the
-    /// punishments mod took) keeps the window from the requested mute's end, as `strike` set it:
-    /// a mute that held kept the player from chatting, and that time doesn't count. One that
-    /// failed runs the window from `now`.
+    /// Updates the player's level after a mute request ran.
     pub fn after_mute(
         &mut self,
         player: u128,
         category: Category,
-        handled: bool,
+        disposition: MuteDisposition,
         window_minutes: u32,
         now: i64,
     ) {
-        if handled {
-            if let Some(level) = self.0.get_mut(&(player, category)) {
-                level.muted_until = 0;
+        match disposition {
+            MuteDisposition::Held => {}
+            MuteDisposition::Unconfirmed => {
+                if let Some(level) = self.0.get_mut(&(player, category)) {
+                    level.muted_until = 0;
+                }
             }
-        } else {
-            self.not_muted(player, category, window_minutes, now);
+            MuteDisposition::Failed => {
+                self.not_muted(player, category, window_minutes, now);
+            }
         }
     }
 
@@ -267,27 +281,66 @@ mod tests {
     }
 
     #[test]
-    fn a_handled_mute_keeps_its_window_and_is_asked_for_again() {
+    fn held_mute_skips_reasking_while_unconfirmed_and_failed_retry() {
         let mut levels = Levels::default();
-        words(&mut levels, 4, NOW);
+        let no_ban = Ladder {
+            ban: 0,
+            ..Ladder::WORDS
+        };
         let second = NOW + MINUTE;
-        let until = words(&mut levels, 4, second).mute_until.expect("the mute");
-        levels.after_mute(4, Category::Words, true, 10, second);
-        assert!(!levels.muted(4, second + MINUTE), "an unconfirmed mute is no mute");
-        // 8 minutes after the requested mute ended is still within the window: the ban.
+
+        // Confirmed/held mute keeps muted_until and skips re-asking while in force.
+        levels.strike(4, Category::Words, &no_ban, NOW);
+        let until = levels
+            .strike(4, Category::Words, &no_ban, second)
+            .mute_until
+            .expect("the mute");
+        levels.after_mute(4, Category::Words, MuteDisposition::Held, 10, second);
+        assert!(levels.muted(4, second + MINUTE));
         assert!(
-            words(&mut levels, 4, until + 8 * MINUTE)
+            levels
+                .strike(4, Category::Words, &no_ban, second + MINUTE)
+                .mute_until
+                .is_none(),
+            "do not re-ask while an active mute is still in force"
+        );
+        // Once the mute expires, a hit within the post-mute window asks again.
+        assert!(
+            levels
+                .strike(4, Category::Words, &no_ban, until + MINUTE)
+                .mute_until
+                .is_some()
+        );
+
+        // Unconfirmed mute clears muted_until (so silent failure never triggers forget())
+        // while keeping the extended window.
+        levels.strike(5, Category::Words, &Ladder::WORDS, NOW);
+        let until = levels
+            .strike(5, Category::Words, &Ladder::WORDS, second)
+            .mute_until
+            .expect("the mute");
+        levels.after_mute(5, Category::Words, MuteDisposition::Unconfirmed, 10, second);
+        assert!(!levels.muted(5, second + MINUTE));
+        assert!(
+            levels
+                .strike(5, Category::Words, &Ladder::WORDS, until + 8 * MINUTE)
                 .ban_until
                 .is_some()
         );
-        // A ladder with no ban asks for the mute again at the next hit.
-        let no_ban = Ladder { ban: 0, ..Ladder::WORDS };
-        levels.strike(5, Category::Words, &no_ban, NOW);
-        assert!(levels.strike(5, Category::Words, &no_ban, second).mute_until.is_some());
-        levels.after_mute(5, Category::Words, true, 10, second);
+
+        // Refused/failed mute clears muted_until and retries on the next hit.
+        levels.strike(6, Category::Words, &no_ban, NOW);
         assert!(
             levels
-                .strike(5, Category::Words, &no_ban, second + MINUTE)
+                .strike(6, Category::Words, &no_ban, second)
+                .mute_until
+                .is_some()
+        );
+        levels.after_mute(6, Category::Words, MuteDisposition::Failed, 10, second);
+        assert!(!levels.muted(6, second + MINUTE));
+        assert!(
+            levels
+                .strike(6, Category::Words, &no_ban, second + MINUTE)
                 .mute_until
                 .is_some()
         );
@@ -310,7 +363,7 @@ mod tests {
         );
         assert_eq!(
             levels.strike(1, Category::Words, &ladder, NOW + 1).name(),
-            "kick attempted"
+            "kick pending"
         );
     }
 }

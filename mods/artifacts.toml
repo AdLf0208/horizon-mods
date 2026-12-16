@@ -31,6 +31,78 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "798882fac9982c758811be23a309ed37dd61d6e65cd0cebfa2ef12cd2f2d81e6"
+changelog = """Artifacts 0.2.10 rabbit hurt-sound rule in pure runtime (hurt_sound_for + BUNNY_HOPPERS_HURT_SOUND, unit-proved); sound glue not shipped: pin has no ctl sound readback route blocked(no ctl sound readback), no behaviour change. Hosted GREEN run 49735077138 (unit/clippy/fmt 0, baseline 31 intact); package 38,676 B sha 798882fa x2 byte-identical deployed, check/fits 0; gates slice strict 0, e2e strict green, skills PASS."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "03e137a0d5a6afce64a18d6c0c474c500269905f04fc51ca6601da3bb5c42624"
+changelog = """Artifacts 0.2.9 tooltip text generation (readback blocked) @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49729262261 SUCCESS route github/full (RED49726921299 E0425 EXIT101 baseline30; API rate-limit sparse retries) released0.2.110: gate Next-slice verbatim deviation8 licence0 dispatch0 manifest0.2.8 28daea85 PR #2503 OPEN main0.2.7 0.2.9 unused upstream lang337/342/345/351/365/398 brief correction tooltips per-stack display lines not worn-state generation PRESENT ItemPart::tooltip generated10785 readback BLOCKED(no ctl tooltip readback) no tooltip/hover verb screen_value/inventory_value no lines mouse-move turns view generation-only no glue no fake visual claim. Landed tooltip text generation fn unit-proved behaviour unchanged verify failed package-matches-tree on generation-only source rebuilt 0.2.9. Evidence unit31 fmt/clippy/native0 PASS prior legs green EXIT0 SELFTEST EXIT1 no shots. Package38296B 03e137a0 x2 identical deployed root 0.2.9 check/fits0 gates slice0 logs18strict0 verify1of1 skills PASS cleanup target/tmp deleted report var/migration/slice-artifacts-tooltips.md publishable yes appended retained #2503 state checked manual gh."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "28daea85ff1b272d09f88f5b976af9ac22f7e7a7bb2c5e6fe5da70586011fb24"
+changelog = """Artifacts 0.2.8 Shock Pendant retaliation strike @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49724130788 SUCCESS route github/full (RED49713403813 E0425x6 EXIT101 baseline29; intermediates fmt/compile kept) released0.2.110: gate Next-slice verbatim deviation5 licence0 dispatch0 manifest0.2.7 ff044391 34641B PR #2484 OPEN-at-gate merged-by-final-check main-entry rate-limited recorded 0.2.8 unused specs ItemConfigs880-903 strikeChance0.25 cooldown2s TriggerBased max50 damagePerActivation1 ModItems278-285 surfaces causing attacker id strike_lightning tick writeback present deviations can-see-sky not carried canBeDamaged/indestructible not carried chance not forced counted-hit assertion. Root causes evidence-found pin rejects /damage by numeric id (80 silent misses) knockback walked player out leftover golem blocked claws cow fixed harness type selector re-teleport per hit golem killed leg end cow refresh roll player_tick_post LevelRef::random server-authoritative. Evidence unit30 fmt/clippy/native0 PASS Applied1.0 damage Player94519 control golem health100 baseline100 activation1 hit6 pendant damage1/50 golem health95 activation2 hit12 gap97t golem73 2 activations damage2/50 EXIT0 SELFTEST FAIL observed1/320 EXIT1 no shots headless. Package37398B 28daea85 x2 identical deployed root 0.2.8 check/fits0 gates slice0 logs16strict0 verify1of1 skills PASS cleanup target/tmp/stash deleted report var/migration/slice-artifacts-pendant.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ff044391a112f3091eef0f8fc9a79a84f6365ea547d03755f960da6829f81623"
+changelog = """Artifacts 0.2.7 Bunny Hoppers fall wear @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49706936522 SUCCESS route github/full (RED49704041441 E0425x5 EXIT101 baseline28; intermediates fmt-only kept) released0.2.110: gate Next-slice verbatim deviation3 remainder licence0 dispatch0 manifest0.2.6 f5a75c3a 32220B PR #2449 merged main0.2.5 PR #2462 OPEN-0.2.6-at-gate merged-by-publish 0.2.7 unused specs ItemConfigs172-190 super200 damagePerFallSurvived1 damagePerJump0 trigger ArtifactHooks339-344 ambiguity vanilla effectiveFallDistance not pin sources port measures distance-3.0 agrees harness falls dead-code alternative recorded canBeDamaged/indestructible deviations as claws surfaces living_fall record+tick resolve pin formula attribute_value 0.2.6 writeback present. Landed hopper fall-survived wear offhand. Evidence unit29 fmt/clippy/native0 PASS 3 survived falls offhand damage3/200 durability_left197 slot504 fall at199 -> offhand null held-not-worn0/200 EXIT0 SELFTEST FAIL observed1/320 EXIT1 no shots headless. Package34641B ff044391 x2 identical deployed root 0.2.7 check/fits0 gates slice0 counts logs14strict0 (artifacts-e2e) verify1of1 skills PASS cleanup target+tmp deleted report var/migration/slice-artifacts-hoppers.md publishable yes Update fresh manual gh (#2462 MERGED checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "f5a75c3a44630225b182eaaf4f47737b3b1a76c516f02e047b0b704f057a5d05"
+changelog = """Artifacts 0.2.6 Feral Claws wear + pendant audit-close @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49697552657 SUCCESS route github/full override (Circle401 x2 recorded, API rate-limit sparse backoff; RED49695305305 E0425x2 EXIT101 baseline27, intermediates fmt-fails kept) released0.2.110: gate divergence artefact wins brief upstream26.3 27bab878 pendant cancel DamageImmunity ALWAYS ModItems286-292 NO cancel cooldown 2s ItemConfigs890-892 gates retaliation strike deviation5 brief second-hit-hurts rejected cites pendant audit-closed by proof claws AttackBasedDurability1500 :497 damagePerAttack1 :1362-1368 licence0 dispatch0 PR #2449 OPEN-at-gate merged-by-publish main0.2.5 0.2.6 unused deviations canBeDamaged=false default + indestructible clamp-at-1499 not carried port wears enabled breaks1500. Landed claws per-attack wear offhand writeback breakage at max (0.2.5 edge). Evidence unit28 fmt/clippy/native0 pendant health20 cancels second immediate lightning (no cancel cooldown) claws held-not-worn0/1500 3 worn attacks offhand damage3/1500 durability_left1497 slot504 attack at1499 -> offhand null PASS EXIT0 SELFTEST FAIL observed damage1/320 EXIT1 no shots headless. Package32220B f5a75c3a x2 identical deployed root 0.2.6 check/fits0 gates slice0 counts logs12strict0 verify1of1 skills PASS cleanup target32K tmp deleted report var/migration/slice-artifacts-next.md publishable yes Update fresh manual gh (#2449 MERGED checked)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ec2d05cd47ab4906f79c2487904dccbdeddfdf6192209cf1801c69045b396359"
+changelog = """Artifacts 0.2.5 breakage edge + beef eat proof @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted CIRCLE 039b4a54 SUCCESS route circle/full pipeline#7 (RED circle ladder b6bb2bfd unit EXIT101 E0425 breaks_after_eating missing; intermediate fmt-only): gate notes-tail Next slice verbatim deviation-3 remainder + beef coverage licence0 dispatch0 manifest already7ec3f5b 0.2.4 no recut delivered sha=main head 0.2.5 unused repo AdLf0208/artifacts resume last run49667673792 adopted baseline. Defect proved+fixed: formula damage_after_eating(319)=320 correct but glue wrote 320/320 stack back Some(result) engine filters count>0 only item_use.rs227 SDK accepts damage==max spent stack survived -> runtime breaks_after_eating + glue writes None at edge set-damage route give damage=319 readback asserted beef shares hook e2e-only leg no food-restore readback claimed creative. Evidence unit27 clippy/fmt/native0 ate everlasting_beef held damage1/320 second beef use refused15s cooldown setup eternal_steak damage319/320 ate worn held null inventory0 cooking200/100/600t worn4.0->5.2 green PASS EXIT0 SELFTEST FAIL observed damage1/320 EXIT1 no e2e-shots headless text. Package31180B ec2d05cd x2 identical deployed root version0.2.5 check/fits0 gates slice0 e2e10strict0 (artifacts-e2e form) verify1of1 skills PASS cleanup target32K tmp deleted report var/migration/slice-artifacts-topup.md publishable yes Update fresh manual gh (main head0.2.4 checked no open PR)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "632878efe1207bb5e66ec0b5a324bb1fdbd2dd7645d20588b969247ca10b3624"
+changelog = """Artifacts 0.2.4 everlasting-food damage+cooldown @7ec3f5b MIT rank0 hosted run49667673792 SUCCESS route github/full released0.2.110 (RED49661262281 unit101 12xE0425 missing rules baseline26; intermediates49662694800 survival-drain never started->creative eat, 49663901953 clippy Host import, 49666218152 fmt kept): gate ModItems131-147 verbatim both foods durability(config) damageWhenConsumed(config.enabled,damageWhenConsumed) useCooldown(config.cooldown) INFINITE_CONSUMABLE configs defineCooldown15 damage1 super64*5=max320 landed0.2.3 max_damage320/max_stack1 vanilla-food-only consumed+wore-nothing per-part DAMAGE PRESENT Hooks::living_entity_use_item_finish event.result replaceable + ItemStack::set_damage bhc/theurgy precedent COOLDOWN PRESENT PlayerRef::set_item_cooldown(host,group,300)+item_cooldown_group pin use-path skips cooldown items theurgy precedent tooltip blocked(no ctl tooltip readback) distinct display-vs-gameplay stated merge #2410 OPEN-at-gate merged by publish main0.2.3 0.2.4 unused. Landed runtime rules 320/damage1/15s300ticks/cooldown-edge + finish-hook glue player-only both foods proves steak game. Evidence unit27 fmt/clippy/native0 ate eternal_steak held damage1/320 SELFTEST=0 components damage1 count1 durability_left319 max320 second immediate held1/320 15s-cooldown refuses cooking furnace200t smoker100t campfire600t worn4.0->5.2 green PASS EXIT0 SELFTEST FAIL damage asserted absent observed1/320 EXIT1 no e2e-shots headless. Package30911B 632878ef rm Cargo.lock x2 identical deployed root version0.2.4 check/fits0 gates slice0 e2e9strict0 verify1of1 skills PASS cleanup tmp30911 target32K deleted report var/migration/slice-artifacts-next12.md publishable yes Update fresh manual gh (#2410 merged checked; main head0.2.3)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "70d09bbab61445668052bf5f7249538973806e0ac5270fadf1cf1001958f2f22"
+changelog = """Artifacts 0.2.3 eternal_steak cooking recipes @7ec3f5b MIT rank0 hosted run49657796167 SUCCESS route github/full GHcore95 Circle29631/30000 released0.2.110 (resume red49621568143 unit101 13xE0425/E0433 CookingKind/cooking_recipe/ETERNAL_STEAK_RECIPES Circle403x2 GitHub push fallback; green-attempt49630093953 everlasting_beef not inventory after give max_damage without max_stack_size1 upstream durability unstackable diagnosed harness-only smoker early-probe race x2 campfire creative-hand/ctl-container probes invalid pin fixed tools/e2e.sh): gate gap exact recipes-three-artifacts not ported upstream none loot-only jar+26.3 only eternal_steak three cooking jar census exactly3 everlasting_beef->eternal_steak xp0.35 campfire600t smelting200t smoking100t 26.3 same smelting xp0.1 carried furnace container PRESENT cooked200ticks input0 smoker same100ticks campfire tiab put route attempt1 inventory beef0 steak1 after600ticks landed before none tooltip/cooldown/custom-slot short stands PR#2369 MERGED main0.2.2 0.2.3 unused. Landed CookingKind/cooking_recipe/ETERNAL_STEAK_RECIPES table + everlasting_beef item max_stack interplay + 3 cooking legs. Evidence unit26 fmt/clippy/native0 PASS EXIT0 worn legs carried4.0 worn5.2 safe fall13 jump0.588 same run SELFTEST FAIL furnace output asserted absent observed eternal_steak EXIT1 no e2e-shots headless text only. Package29052B 70d09bba rm Cargo.lock x2 identical deployed root version0.2.3 check0 fits made-for gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target32K tmp36K deleted report var/migration/slice-artifacts-next9.md publishable yes Update fresh manual gh (#2369 merged checked; main head0.2.2)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "3488a85d2b184d59b5339d65236eb99bdb57873a5f2639684f6e4e6e829cd49e"
+changelog = """Artifacts 0.2.2 recut + player_inventory_changed @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49608745176 SUCCESS route github/full (Circle ladder route403 GH fallback49598281494 red101 E0425 worn_from_inventory_changed baseline24 intact; prior49602049107 ladder green e2e hosted path derivation fixed tools/e2e.sh layout +README pin text gh-slice subset excludes README local-only form noted): gate no Next heading scoped migration gap2 quoted player_inventory_changed cheaper hook not adopted obvious next needs in-game differential licence0 dispatch0 manifest0b14f8a retired recut registry main head0.2.1 9382fa0c=delivered 0.2.2 unused per-part inventory_changed present pin carried ADDITIONAL refresh tick retained respawn repair tooltip blocked(no ctl tooltip readback) cooldowns blocked(no upstream spec/no tick source damage) custom slots blocked(no custom slot registry). Recut repin-port.sh --bump patch --apply 7ec3f5b46c 0.2.2. Evidence unit25 clippy/fmt/native0 attack_speed4.0 carried ->5.2 worn PASS claws carried nothing worn offhand504 attack5.2 once hoppers safe fall13 jump0.588 pendant cancels lightning not fall EXIT0 SELFTEST FAIL expected attack_speed4.0 got5.2 EXIT1 no e2e-shots text only. Package24462B 3488a85d x2 identical after rm Cargo.lock stale-lock discarded deployed version-inside0.2.2 check0 fits made-for uses.json has player_inventory_changed gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target24K stale build26801 deleted report var/migration/slice-artifacts-repop.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
