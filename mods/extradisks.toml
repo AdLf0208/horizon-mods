@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "a9c826558aa9ce88376898e6777ed1dbf9580639e3b7badf9193c1c140ec13c9"
+changelog = """ExtraDisks 0.2.3 comparator output gap9 @7ec3f5b Apache-2.0 rank0 dispatch0 OURS-on-main Update main0.2.2 no recut: BlockPart::has_analog_output/analog_output present; hook gets only &dyn LevelHost no block-entity access so signal published in new signal block-state property by storage writer and part answers from it deviation recorded; value = vanilla container formula 0 empty / 8 half / 15 full. TDD hosted red Circle e5a584d7 29 passed 2 failed not yet implemented comparator signal rule EXIT:101 e2e FAIL comparator signal through dust at 52,64,0 is 0 expected 8 EXIT:1 (earlier red a27f4e62 e2e first); green GH run 49856811982 sha 880bd0f ROUTE_DECISION backend=github kind=full: 31 passed fmt/clippy0 e2e dust 0->8->15 PASS EXIT:0 SELFTEST redstone dust(52,64,0).power=15 expected14 FAIL EXIT:1. Package 42,608 B sha a9c82655 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e11/11 strict skills PASS vision PASS. Visual: headless (tools/e2e.sh runs ctl launch --headless and has no --offscreen/ctl screenshot step), no frames, no visual claim. Next item rung 4096k."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"
