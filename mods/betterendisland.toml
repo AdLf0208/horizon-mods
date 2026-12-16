@@ -8,7 +8,9 @@ description = """A complete redesign of the End island: 41 arena structure templ
 
 **Not yet ported:** see the repository's notes for the recorded gaps.
 
-Ported to Horizon 0.2 from the upstream mod; pinned to game 26.3, Horizon SDK `0b14f8a` and horizon-mixins `e59da90`. The full corresponding source ships in this repository beside the artifact."""
+Ported to Horizon 0.2 from the upstream mod; pinned to game 26.3, Horizon SDK `0b14f8a` and horizon-mixins `e59da90`. The full corresponding source ships in this repository beside the artifact.
+
+Upstream repository: https://github.com/yungnickyoung/YUNGs-Better-End-Island"""
 authors = ["YUNGNICKYOUNG", "Acarii", "AdLf0208"]
 owners = ["AdLf0208"]
 owner_ids = [107615167]
@@ -17,6 +19,14 @@ source = "https://github.com/AdLf0208/yungs_better_end_island"
 icon = "icons/betterendisland.png"
 categories = ["adventure"]
 tags = ["port", "worldgen", "structures"]
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "betterendisland.hmod"
+sha256 = "331373a2b0517c0b78c47f7cfe7cd5093f63db2c5ed1aa778428fe54ab38a054"
+changelog = """BetterEndIsland 0.2.2 licence packaging fix @7ec3f5b LGPL-3.0-only rank1 dispatch0 content-only OURS-on-main Update hosted run49684309704 SUCCESS manual GH BDT-form workflow on test/github-actions-betterendisland @35e3d51 route quoted circle 29631/30000 prepare fails content layout manual adaptation released0.2.110: gate PR #2225 item3 verbatim levzzz5154+NikitaMGrimm missing licence attribution package47entries no LICENSE/LICENSE-GPL-3.0/LICENSE-NOTICE content manifest omits license notes161-163 contradicts LICENSE-NOTICE22-25,45-47 licence0 dispatch0 merge #2225 MERGED-by-publish-check main0.2.1 0.2.2 unused frozen0.2.1 216203B 7a95873b author repo AdLf0208/yungs_better_end_island tag tree lacked LICENSE-GPL-3.0. TDD red new tools/check_licence_package.py on 0.2.1 4defects EXIT1 -> green 0.2.2 50entries three texts byte-identical port root EXIT0. Landed cargo horizon-mod build packs only manifest+assets+data measured so notice.py post-build injection (regions_unexplored precedent) + carry_content syncs/verifies texts in content/ 46files current + license=LGPL-3.0-only in content manifest (schema check green) + notes contradiction resolved favour LICENSE-NOTICE. Evidence local default PASS censuses exact EXIT0 MODE=selftest FAIL obsidian121vs999 EXIT1 hosted ladder green default PASS EXIT0 inverted FAIL EXIT1 runner-built package226630B differs compressed bytes only same50entries e2e launched committed delivered hmod exact-bytes proof stated fits2 content n/a verify1of1 no shots headless text. Package232491B 331373a2 50entries x2 identical version0.2.2 check0 gates e2e15strict0 skills PASS check-slice EXIT1 structural content-only quoted honestly cleanup content/target228K clone2.4M tmp deleted report var/migration/slice-betterendisland-licence.md publishable yes Update fresh manual gh (#2225 merged checked) + upstream link added entry description + source tag pushed author repo."""
 
 [[versions]]
 version = "0.2.1"
