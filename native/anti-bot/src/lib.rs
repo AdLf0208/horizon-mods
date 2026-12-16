@@ -378,22 +378,32 @@ impl Runtime {
         }
     }
 
-    fn status(&self, now: Duration) -> Vec<String> {
-        let attack = match (self.guard.forced, self.guard.attack(now)) {
-            (true, _) => "on (forced)",
-            (false, true) => "on",
-            (false, false) => "off",
+    fn status(&self, now: Duration) -> Vec<Text> {
+        let (attack_colour, attack_label) = match (self.guard.forced, self.guard.attack(now)) {
+            (true, _) => ("yellow", "on (forced)"),
+            (false, true) => ("yellow", "on"),
+            (false, false) => ("green", "off"),
         };
+        let tracked = format!("{} tracked", self.guard.tracked());
+        let blocked = format!("{} blocked", self.guard.blocked(now));
+        let verified = format!("{} verified", self.verified.len());
+        let trusted = format!("{} trusted", self.trusted.len());
+        let counters = format!("Since start: {}", self.counters.line());
         vec![
-            format!(
-                "AntiBot: attack mode {attack}; {} addresses tracked, {} blocked; {} verified \
-                 players, {} operator or whitelisted names",
-                self.guard.tracked(),
-                self.guard.blocked(now),
-                self.verified.len(),
-                self.trusted.len()
-            ),
-            format!("Since start, {}", self.counters.line()),
+            bold_gold("Anti-Bot"),
+            parts(&[
+                ("gray", "  Attack mode: "),
+                (attack_colour, attack_label),
+                ("dark_gray", " · "),
+                ("white", &tracked),
+                ("dark_gray", " · "),
+                ("white", &blocked),
+                ("dark_gray", " · "),
+                ("white", &verified),
+                ("dark_gray", " · "),
+                ("white", &trusted),
+            ]),
+            coloured(format!("  {counters}"), "dark_gray"),
         ]
     }
 }
@@ -502,31 +512,67 @@ impl AntiBot {
         }
     }
 
-    fn command(&self, host: &mut dyn ServerHost, words: &[String]) -> Vec<String> {
+    fn command(&self, host: &mut dyn ServerHost, words: &[String]) -> Vec<Text> {
         let words: Vec<&str> = words.iter().map(String::as_str).collect();
         match words.as_slice() {
+            ["antibot"] | ["antibot", "help"] => vec![
+                bold_gold("Anti-Bot"),
+                help_row(
+                    "/antibot status",
+                    "/antibot status",
+                    true,
+                    "show attack mode and traffic counters",
+                ),
+                help_row(
+                    "/antibot attack on",
+                    "/antibot attack on",
+                    false,
+                    "force attack mode on",
+                ),
+                help_row(
+                    "/antibot attack off",
+                    "/antibot attack off",
+                    false,
+                    "end attack mode",
+                ),
+                help_row(
+                    "/antibot reload",
+                    "/antibot reload",
+                    false,
+                    "reload config/anti_bot.toml",
+                ),
+            ],
             ["antibot", "reload"] => match self.configure(host) {
-                Ok(on) => vec![format!(
-                    "AntiBot reloaded: {}",
-                    if on { "on" } else { "off" }
+                Ok(true) => vec![parts(&[("gray", "Anti-Bot reloaded: "), ("green", "on")])],
+                Ok(false) => vec![parts(&[("gray", "Anti-Bot reloaded: "), ("yellow", "off")])],
+                Err(error) => vec![coloured(
+                    format!("Anti-Bot kept the previous configuration: {error}"),
+                    "red",
                 )],
-                Err(error) => vec![format!("AntiBot kept the previous configuration: {error}")],
             },
             ["antibot", rest @ ..] => {
                 let mut slot = self.lock();
                 let Some(runtime) = slot.as_mut().filter(|r| r.config.enabled) else {
-                    return vec![
-                        "AntiBot is off: set enabled = true in config/anti_bot.toml".into(),
-                    ];
+                    return vec![parts(&[
+                        ("yellow", "Anti-Bot is off"),
+                        ("dark_gray", " — "),
+                        ("gray", "set enabled = true in config/anti_bot.toml"),
+                    ])];
                 };
                 match rest {
                     ["attack", "on"] => {
                         runtime.guard.forced = true;
-                        vec!["AntiBot attack mode on".into()]
+                        vec![parts(&[
+                            ("gray", "Anti-Bot attack mode: "),
+                            ("yellow", "on (forced)"),
+                        ])]
                     }
                     ["attack", "off"] => {
                         runtime.guard.end_attack();
-                        vec!["AntiBot attack mode off".into()]
+                        vec![parts(&[
+                            ("gray", "Anti-Bot attack mode: "),
+                            ("green", "off"),
+                        ])]
                     }
                     _ => runtime.status(now()),
                 }
@@ -534,6 +580,48 @@ impl AntiBot {
             _ => Vec::new(),
         }
     }
+}
+
+fn bold_gold(text: impl Into<String>) -> Text {
+    let mut style = mod_api::text::TextStyle::default();
+    style.color = Some("gold".into());
+    style.bold = Some(true);
+    Text::literal(text.into()).with_style(style)
+}
+
+fn help_row(syntax: &str, cmd: &str, run: bool, desc: &str) -> Text {
+    let mut cmd_style = mod_api::text::TextStyle::default();
+    cmd_style.color = Some("white".into());
+    cmd_style.click = Some(if run {
+        mod_api::text::TextClick::RunCommand(cmd.into())
+    } else {
+        mod_api::text::TextClick::SuggestCommand(cmd.into())
+    });
+    cmd_style.hover = Some(mod_api::text::TextHover::Text(Box::new(Text::literal(
+        if run {
+            "Click to run"
+        } else {
+            "Click to pre-fill"
+        },
+    ))));
+    Text::literal("  ")
+        .append(Text::literal(syntax).with_style(cmd_style))
+        .append(coloured(" — ", "dark_gray"))
+        .append(coloured(desc, "gray"))
+}
+
+fn coloured(text: impl Into<String>, colour: &str) -> Text {
+    let mut style = mod_api::text::TextStyle::default();
+    style.color = Some(colour.to_owned());
+    Text::literal(text.into()).with_style(style)
+}
+
+fn parts(spans: &[(&str, &str)]) -> Text {
+    let mut root = Text::literal("");
+    for (colour, text) in spans {
+        root = root.append(coloured(*text, colour));
+    }
+    root
 }
 
 fn log(host: &mut dyn ServerHost, level: ConsoleLevel, line: &str) {
@@ -702,6 +790,8 @@ impl Hooks for AntiBot {
         event: &mut mod_api::RegisterCommandsEvent<'_>,
     ) {
         for usage in [
+            "antibot",
+            "antibot help",
             "antibot status",
             "antibot attack on",
             "antibot attack off",
@@ -721,7 +811,7 @@ impl Hooks for AntiBot {
             return Flow::Continue;
         }
         for line in lines {
-            let _ = host.commands().feedback(Text::literal(line));
+            let _ = host.commands().feedback(line);
         }
         Flow::Cancel
     }
