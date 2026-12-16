@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "accelerateddecay.hmod"
+sha256 = "c58a9a2cab68d23492049a94718e399e2478042c9657c2507e6412c24e2ba68b"
+changelog = """AcceleratedDecay 0.2.3 topup @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update recut from retired pin via repin-port --bump patch 0.2.2->0.2.3: non-player log removal now opens the felled-tree scan via block_changed_by; hosted RED 49830258136 failed a leaf is left around the console-felled column EXIT:1; GREEN Circle workflow c6ac3bbf (branch 1d29233) success and final branch tip cab8b2b GH run 49835034008 green: 23 passed (19+3 runtime+1 glue), clippy/fmt 0, native-build at pin, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1; package 33,678 B sha c58a9a2c x2 byte-identical deployed check/fits 0; gates slice strict 0 e2e 6/6 strict skills PASS. Docs committed on test branch main untouched."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-15"
 game = "26.3"

@@ -34,6 +34,30 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-16"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "8e6e4427c3b9138e5ea8da1e104c3558fc83c78e4d66fbc758a87735a89b3e43"
+changelog = """DynamicTrees 0.1.4 spruce species @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update (0.1.3 on open PR #2585): notes-tail spruce or dark oak; spruce taken with own signal_energy/growth_rate and branch/leaves family. TDD Circle attempt b266f9b6 fmt fail recorded then GH; red GH 49841691067 24 passed 2 failed EXIT:101 e2e FAIL held item minecraft:bone_meal not spruce seed EXIT:1 -> green GH 49847018214 sha 75e818f 26 passed 0 failed clippy/fmt0 native0 package0 e2e PASS EXIT:0 spruce phase species=spruce base cell dynamictrees:spruce_branch blocks 1->2 differential acacia=acacia cherry=cherry spruce=spruce, inverted SELFTEST FAIL first sample has 3 blocks not a whole tree EXIT:1; intermediate run 49845036530 caught packaging trap jar spruce_seed.png mode 0777 unpacked executable native build refused chmod 644 bytes unchanged. Package 56,692 B sha 8e6e4427 96 files x2 CMP_IDENTICAL check/fits0 carry --check PASS 87 files 0 failures verify-sdk 1/1; gates slice strict0 e2e4/4 strict skills PASS. Next dark oak species."""
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-16"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "d2fc409511d0697940829f1c6c5c42a60c3afe974437da02e4be60b0a1a33fd5"
+changelog = """DynamicTrees 0.1.3 slice 4 cherry species (signal_energy/growth_rate assert, branch/leaves family) with acacia/oak differential. Hosted Circle 2ae63dc1 pipeline 14 success (sha acad57e) 24 tests clippy 0 native-build 0 package-build 0, e2e PASS EXIT:0 cherry branch blocks 3->4, differential oak=oak acacia=acacia cherry=cherry, inverted SELFTEST EXIT:1 first sample has 3 blocks not a whole tree; GH twin 49824965887 SUCCESS on same sha; red Circle 8dffb055 cherry_has_the_jar_s_own_numbers FAILED 22 passed 1 failed EXIT:101 and GH 49821840568 cherry e2e EXIT:1. Package 51,407 B sha d2fc4095 81 files x2 CMP_IDENTICAL deployed, check/fits 0, verify-sdk 1/1; gates slice strict 0, e2e 4/4 strict, skills PASS. Docs commit 4f2b629. No screenshots (headless). Next spruce or dark oak species."""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-16"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "a86f4d938e2c1e88a33fb55590b90f6faf60ffc2157e19dab60335b4d628b28d"
+changelog = """DynamicTrees 0.1.2 acacia species @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49815449141 SUCCESS route github (Circle red pipeline8 intended red 20p/1f acacia_has_jar_numbers EXIT101 but e2e died package-build no such command horizon-mod because template-circle.yml never installs cargo-horizon-mod shared-tooling gap reported; GH red49812884344 both reds same unit + in-game held bone_meal not acacia seed; prior49777008139 birch bytes not adopted) released0.2.110: gate notes-tail Next slice acacia verbatim licence0 dispatch0 manifest already at pin0.1.1 no recut no open PR main0.1.0+0.1.1 0.1.2 unused baseline20. Family third species acacia jar numbers hosted-proven cross-species differential. Evidence green 22 passed clippy0 fmt0 native0 package0 in-game PASS EXIT0 three species read back oak=oak birch=birch acacia=acacia no cross-species block inverted SELFTEST FAIL EXIT1. Package44150B a86f4d93 65files version0.1.2 inside x2 cmp-identical check/fits green carry57 files 0 failures. Gates e2e strict0 slice strict0 verify1of1. Author repo Circle workflow now exists test branch prepare auto wrote .circleci/config.yml adapted README/CONTENT created port tree publish carries them writes RECEIPT pushing main is publish route job not agent. Next cherry species differential acacia+oak."""
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-16"
 game = "26.3"

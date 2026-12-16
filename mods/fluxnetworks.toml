@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-16"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "42237ba7716517b74089bfa526817c4134f76dfd8423998b28b2a9dcdfb1b752"
+changelog = """FluxNetworks 0.2.26 controller network statistics @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.25 no recut: per-network statistics (20-tick average FE/t in/out, member counts, summed buffers stored energy) recorded in level pass bounded like limiter cleared at world lifecycle printed on controller readout; wireless sends fold into output; upstream NetworkStatistics semantics ea8b6e0. TDD hosted RED 4c32a30e unit EXIT:101 E0425/E0433/E0061 two compile attempts kept; green GH 49853656697 ROUTE_DECISION backend=github kind=full: 119 passed (was 114) fmt/clippy0 native-build released 0.2.110 0 e2e PASS EXIT:0 parsed in=120000 out=120000 FE/t against independently measured 120000/120000 census 1/1/1/0 frozen buffer sum exact second network in=0 out=0 stored=500000 inverted SELFTEST FAIL EXIT:1. Package 212,674 B sha 42237ba7 x2 byte-identical check/fits0 verify-sdk 1/1; gates slice strict0 e2e67/67 strict skills PASS. Next arm model rendering visually verified."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-16"
 game = "26.3"

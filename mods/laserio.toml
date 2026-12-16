@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "d95a165c0165c5a55afa51ceafcd761c9a150fbed4ee79add3f1dbc6af5f9085"
+changelog = """LaserIO 0.2.11 allow/deny inversion @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.10 no recut: FilterMode Allow/Deny + SideFilter runtime.rs (upstream accepts_stack semantics BaseFilter.java:74-75 BaseCardCache.java:43,90,215-251), deny_<face> saved beside filter_<face>, /laserio deny <pos> <side> on|off, readout deny, applied to extract scan insert acceptance sensor scan and stock pull (stocker refuses deny); upstream Direwolf20-MC/LaserIO 4d278a63. TDD red Circle ladder 0dc4d182 EXIT:101 21x E0433 cannot find type SideFilter/FilterMode 38 baseline intact -> green 41 passed (38+3); hosted Circle e8405205 pipeline 59 success ROUTE_DECISION backend=circle kind=full (spend-Circle-first) fmt/clippy/unit0 package0 e2e PASS EXIT:0 phase X after deny source stone 0 source dirt 20 target stone 20 target dirt 0 after allow target stone 20 target dirt 1, inverted SELFTEST_DENY FAIL allow filter moved dirt EXIT:1. Package 69,102 B sha d95a165c x2 byte-identical deployed check/fits0 53 entries; gates slice strict0 e2e24/24 strict skills PASS. No screenshots headless. Incident: notes.md restored byte-exactly after bad splice and re-gated. Next overclockers gap5."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-16"
 game = "26.3"

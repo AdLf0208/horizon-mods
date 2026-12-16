@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "6f4c2586cd5286e5d878a81b67adc15f55480d3a7314bf77efea5f0457716f33"
+changelog = """BaubleyHeartCanisters 0.2.11 audit-close census complete + enchanted golden apple recipe lands: 8 gold blocks around an apple crafts 1 minecraft:enchanted_golden_apple at a crafting table with ingredients consumed; amulet family stays pin-gated blocked(no Registrar API declares a mod equipment/accessory slot at 7ec3f5b). Hosted green run 49764603737 success: 65 tests, clippy/fmt 0, e2e PASS EXIT:0; RED 49735086156 recipe absent FAIL expected; inverted SELFTEST FAIL zombie dropped 2 hearts EXIT:1. Package 74,125 B sha 6f4c2586 135 entries x2 byte-identical deployed; check/fits 0, verify-sdk 1/1; gates slice strict 0, e2e strict green, skills PASS."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-16"
 game = "26.3"
