@@ -1050,11 +1050,50 @@ impl Places {
         if !COMMANDS.contains(&command) {
             return None;
         }
+        let named = |n: &str| bodies.iter().find(|b| b.name.eq_ignore_ascii_case(n));
+        // Read-only and non-positional commands work without an in-world body (including console).
+        match (command, &words[1..]) {
+            ("playtime", [name]) => {
+                return Some(match named(name) {
+                    Some(b) => vec![Out::Reply(format!(
+                        "{} has played here for {}.",
+                        b.name,
+                        duration(self.played_seconds(b.uuid))
+                    ))],
+                    None => vec![Out::Error(format!("{name} isn't on."))],
+                });
+            }
+            ("rules", []) => {
+                let mut out = vec![Out::Reply("Rules of this server:".into())];
+                for (i, r) in self.config.rules.iter().enumerate() {
+                    out.push(Out::Reply(format!("{}. {r}", i + 1)));
+                }
+                return Some(out);
+            }
+            ("warps", []) => {
+                let names: Vec<&str> = self.data.warps.keys().map(String::as_str).collect();
+                return Some(vec![Out::Reply(if names.is_empty() {
+                    "No warps yet.".into()
+                } else {
+                    format!("Warps: {}", names.join(", "))
+                })]);
+            }
+            ("delwarp", [name]) if me.may.has(May::WarpManage) => {
+                return Some(
+                    if self.data.warps.remove(&name.to_ascii_lowercase()).is_some() {
+                        self.changed = true;
+                        vec![Out::Reply(format!("Warp \"{name}\" deleted."))]
+                    } else {
+                        vec![Out::Error(format!("No warp \"{name}\"."))]
+                    },
+                );
+            }
+            _ => {}
+        }
         let Some(body) = bodies.iter().find(|b| b.uuid == me.uuid) else {
             return Some(vec![Out::Error("You are not in the world.".into())]);
         };
         let key = smp_store::uuid_string(me.uuid);
-        let named = |n: &str| bodies.iter().find(|b| b.name.eq_ignore_ascii_case(n));
         Some(match (command, &words[1..]) {
             ("back", []) => match self.back.get(&me.uuid).cloned() {
                 Some((p, died)) => {
@@ -1073,22 +1112,7 @@ impl Places {
                 "You have played here for {}.",
                 duration(self.played_seconds(me.uuid))
             ))],
-            ("playtime", [name]) => match named(name) {
-                Some(b) => vec![Out::Reply(format!(
-                    "{} has played here for {}.",
-                    b.name,
-                    duration(self.played_seconds(b.uuid))
-                ))],
-                None => vec![Out::Error(format!("{name} isn't on."))],
-            },
             ("rtp" | "wild", []) => self.rtp(body, now),
-            ("rules", []) => {
-                let mut out = vec![Out::Reply("Rules of this server:".into())];
-                for (i, r) in self.config.rules.iter().enumerate() {
-                    out.push(Out::Reply(format!("{}. {r}", i + 1)));
-                }
-                out
-            }
             ("spawn", []) => match self.data.spawn.clone() {
                 Some(p) => self.start(body, To::Spawn(p), now),
                 None => vec![Out::Error(
@@ -1172,14 +1196,6 @@ impl Places {
                     _ => vec![Out::Error(format!("No home \"{name}\"."))],
                 }
             }
-            ("warps", []) => {
-                let names: Vec<&str> = self.data.warps.keys().map(String::as_str).collect();
-                vec![Out::Reply(if names.is_empty() {
-                    "No warps yet.".into()
-                } else {
-                    format!("Warps: {}", names.join(", "))
-                })]
-            }
             ("warp", [name]) => match self.data.warps.get(&name.to_ascii_lowercase()).cloned() {
                 Some(p) => self.start(
                     body,
@@ -1200,14 +1216,6 @@ impl Places {
                 self.data.warps.insert(name.clone(), body.at.clone());
                 self.changed = true;
                 vec![Out::Reply(format!("Warp \"{name}\" set here."))]
-            }
-            ("delwarp", [name]) if me.may.has(May::WarpManage) => {
-                if self.data.warps.remove(&name.to_ascii_lowercase()).is_some() {
-                    self.changed = true;
-                    vec![Out::Reply(format!("Warp \"{name}\" deleted."))]
-                } else {
-                    vec![Out::Error(format!("No warp \"{name}\"."))]
-                }
             }
             ("tpa", [name]) => match named(name) {
                 None => vec![Out::Error(format!("{name} is not on."))],

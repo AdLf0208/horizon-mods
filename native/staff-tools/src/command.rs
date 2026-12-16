@@ -176,7 +176,16 @@ pub fn run(
             }
         }
         ["sc"] => match word(invocation, "message") {
-            Some(text) => actions::staff_chat(host, &actor.name, text),
+            Some(text) => {
+                actions::staff_chat(host, &actor.name, text);
+                if actor.uuid.is_none() && actor.bypass {
+                    actor.answer(
+                        host,
+                        "chat-format",
+                        &[("player", &actor.name), ("message", text)],
+                    );
+                }
+            }
             None => actions::toggle_chat(host, actor),
         },
         ["socialspy"] => actions::toggle_spy(host, actor),

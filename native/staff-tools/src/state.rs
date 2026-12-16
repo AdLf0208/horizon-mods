@@ -24,6 +24,7 @@ use crate::messages::Messages;
 use crate::reports::Reports;
 use crate::staffmode::Modes;
 use crate::vanish::Vanish;
+use crate::whispers::WhisperLog;
 use crate::{migrate, perm, store};
 
 /// The toggles that outlast a restart, in `toggles.json`, by UUID.
@@ -56,6 +57,7 @@ pub struct State {
     pub modes: Modes,
     pub deaths: Deaths,
     pub log: StaffLog,
+    pub whispers: WhisperLog,
     pub toggles: Toggles,
     /// The online players by entity id.
     pub entities: HashMap<i32, u128>,
@@ -133,6 +135,7 @@ impl State {
             modes: Modes::new(dir),
             deaths: Deaths::new(dir),
             log: StaffLog::new(dir),
+            whispers: WhisperLog::new(dir),
             toggles,
             entities: HashMap::new(),
             in_mode: BTreeSet::new(),
@@ -241,10 +244,12 @@ impl Actor {
     }
 
     pub fn of(host: &dyn ServerHost, source: &CommandSource) -> Self {
+        let bypass =
+            matches!(source, CommandSource::Console { .. }) || source.permission().level() >= 3;
         let other = |name: &str| Self {
             uuid: None,
             name: name.to_owned(),
-            bypass: true,
+            bypass,
         };
         match source {
             CommandSource::Player { player, permission } => {
@@ -262,9 +267,12 @@ impl Actor {
 
     /// Rank protection: whether they may act on the player `target`.
     pub fn may_act_on(&self, host: &mut dyn ServerHost, target: u128) -> bool {
+        if self.bypass {
+            return true;
+        }
         match self.uuid {
-            Some(uuid) if !self.bypass => perm::outranks(host, uuid, target),
-            _ => true,
+            Some(uuid) => perm::outranks(host, uuid, target),
+            None => false,
         }
     }
 

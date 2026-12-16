@@ -960,7 +960,11 @@ impl Economy {
             return vec![Out::Error(format!("No player named {who} has an account."))];
         };
         let name = account.name.clone();
-        let by = uuid_string(me.uuid);
+        let by = if me.uuid == 0 {
+            me.name.clone()
+        } else {
+            uuid_string(me.uuid)
+        };
         let (kind, delta) = if give {
             ("eco_give", amount)
         } else {

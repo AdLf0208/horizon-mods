@@ -119,6 +119,22 @@ impl Hooks for Mod {
         cancel(ran)
     }
 
+    /// Console, RCON, command block and function invocations of SMP commands.
+    /// Players run through `registered_player_command`, so `CommandSource::Player` is left alone.
+    fn run_mod_command(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::RunModCommandEvent<'_>,
+    ) -> Flow {
+        if matches!(event.source, mod_api::CommandSource::Player { .. }) {
+            return Flow::Continue;
+        }
+        let mut game = Game::new(host);
+        let mut ran = false;
+        glue::perform_console(&mut game, event.source, event.command, &mut ran);
+        cancel(ran)
+    }
+
     /// A command a player typed: a /msg pings its recipient.
     fn player_command(
         &self,

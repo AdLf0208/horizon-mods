@@ -33,6 +33,7 @@ mod state;
 mod store;
 mod text;
 mod vanish;
+mod whispers;
 
 use mod_api::{
     Flow, Hand, Hooks, HostSide, InteractionResult, LevelSide, ServerHost, ServerTickPhase,
@@ -74,6 +75,14 @@ fn damage_protected(s: &State, uuid: u128) -> bool {
 
 fn acting(host: &dyn ServerHost) -> Option<u128> {
     host.players().acting_player().map(|p| p.uuid())
+}
+
+fn online_player_uuid(host: &dyn ServerHost, name: &str) -> Option<u128> {
+    host.players()
+        .server_players()
+        .into_iter()
+        .find(|p| p.name(host).is_some_and(|n| n.eq_ignore_ascii_case(name)))
+        .map(|p| p.uuid())
 }
 
 fn acting_held(host: &dyn ServerHost) -> Flow {
@@ -479,12 +488,22 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerCommandEvent<'_>,
     ) -> Flow {
         let (uuid, name, line) = (event.player, event.name, event.command);
+        let whisper = actions::private_message(line);
+        let (anyone_vanished, log_whispers) = state::with(|s| {
+            (
+                s.vanish.as_ref().is_ok_and(|v| !v.is_empty()),
+                s.config.socialspy.log_whispers,
+            )
+        })
+        .unwrap_or((false, false));
+        let recipient_uuid = if anyone_vanished || log_whispers {
+            whisper.and_then(|(to, _)| online_player_uuid(host, to))
+        } else {
+            None
+        };
         // A private message to a vanished player is answered as if nobody had that name.
-        let anyone_vanished =
-            state::with(|s| s.vanish.as_ref().is_ok_and(|v| !v.is_empty())) == Some(true);
         if anyone_vanished
-            && let Some((to, _)) = actions::private_message(line)
-            && let Some(target) = host.players().player_by_name(to).map(|p| p.uuid())
+            && let Some(target) = recipient_uuid
             && target != uuid
             && state::with(|s| s.vanished(target)) == Some(true)
             && !perm::has(host, uuid, perm::VANISH_SEE)
@@ -497,7 +516,7 @@ impl Hooks for Mod {
             if s.frozen(uuid) && !freeze::command_allowed(line, &s.config.freeze.allowed_commands) {
                 return Some(s.messages.text("frozen-command", &[]));
             }
-            if let Some((to, text)) = actions::private_message(line) {
+            if let Some((to, text)) = whisper {
                 let spy = s.messages.text(
                     "spy-format",
                     &[("from", name), ("to", to), ("message", text)],
@@ -517,6 +536,21 @@ impl Hooks for Mod {
                     skip: Some(recipient.clone()),
                     line: spy.clone(),
                 }));
+                if s.config.socialspy.log_whispers {
+                    let now = store::now_ms();
+                    let entry = whispers::Entry {
+                        time: now,
+                        utc: store::utc_iso(now),
+                        from: store::uuid_string(uuid),
+                        from_name: name.to_owned(),
+                        to: recipient,
+                        to_uuid: recipient_uuid.map(store::uuid_string),
+                        message: text.to_owned(),
+                    };
+                    if let Err(e) = s.whispers.append(&entry) {
+                        eprintln!("[staff-tools] whispers.log: {e}");
+                    }
+                }
             }
             None
         })
@@ -1513,5 +1547,314 @@ mod tests {
         );
 
         state::set(None);
+    }
+
+    #[test]
+    fn whisper_log_is_off_by_default_and_writes_structured_private_lines_when_enabled() {
+        let _serial = serial();
+        let dir = store::scratch("whisper-hook");
+        let mut host = FakeHost::new();
+
+        // Default config: log_whispers is false and creates no whispers.log file.
+        let default_cfg: config::Config = toml::from_str("").unwrap();
+        assert!(!default_cfg.socialspy.log_whispers);
+        state::set(Some(State::open(
+            &dir,
+            None,
+            default_cfg,
+            Default::default(),
+        )));
+
+        let mut replies = Vec::new();
+        let mut ev = mod_api::PlayerCommandEvent {
+            player: 10,
+            name: "Alice",
+            command: "msg Bob secret default off",
+            replies: &mut replies,
+            cancelled: false,
+        };
+        assert_eq!(Mod.player_command(&mut host, &mut ev), Flow::Continue);
+        assert!(
+            !dir.join("whispers.log").exists(),
+            "whispers.log must not be created when log_whispers is false"
+        );
+
+        // Opt-in config: log_whispers = true logs /msg, /tell, /w without IPs and with 0600 mode.
+        let enabled_cfg: config::Config =
+            toml::from_str("[socialspy]\nlog_whispers = true\n").unwrap();
+        assert!(enabled_cfg.socialspy.log_whispers);
+        state::set(Some(State::open(
+            &dir,
+            None,
+            enabled_cfg,
+            Default::default(),
+        )));
+
+        for cmd in ["msg Bob meet at spawn", "w Bob ping", "say not a whisper"] {
+            let mut replies = Vec::new();
+            let mut ev = mod_api::PlayerCommandEvent {
+                player: 10,
+                name: "Alice",
+                command: cmd,
+                replies: &mut replies,
+                cancelled: false,
+            };
+            assert_eq!(Mod.player_command(&mut host, &mut ev), Flow::Continue);
+        }
+
+        let path = dir.join("whispers.log");
+        assert!(path.exists());
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode, 0o600);
+        }
+
+        let raw = std::fs::read_to_string(&path).unwrap();
+        let entries: Vec<whispers::Entry> = raw
+            .lines()
+            .map(|l| serde_json::from_str(l).unwrap())
+            .collect();
+        assert_eq!(entries.len(), 2);
+        assert_eq!(entries[0].from, store::uuid_string(10));
+        assert_eq!(entries[0].from_name, "Alice");
+        assert_eq!(entries[0].to, "Bob");
+        assert_eq!(entries[0].message, "meet at spawn");
+        assert!(entries[0].utc.ends_with('Z'));
+        assert_eq!(entries[1].message, "ping");
+        assert!(!raw.contains("\"ip\""), "whispers.log must not record IPs");
+
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn console_commands_return_feedback_including_staff_chat() {
+        let _serial = serial();
+        let dir = store::scratch("console-cmds");
+        let mut host = FakeHost::new();
+        start(&dir);
+
+        let console = mod_api::CommandSource::Console {
+            permission: mod_api::PermissionLevel::Owners,
+        };
+        let run = |host: &mut FakeHost,
+                   literals: &[&str],
+                   args: Vec<(&str, mod_api::CommandArgumentValue)>| {
+            fn render(t: &mod_api::Text, out: &mut String) {
+                if let mod_api::text::TextContent::Literal(s) = &t.content {
+                    out.push_str(s);
+                }
+                for child in &t.children {
+                    render(child, out);
+                }
+            }
+            let invocation = mod_api::CommandInvocation::new(
+                literals.iter().map(|s| (*s).to_owned()).collect(),
+                args.into_iter()
+                    .map(|(k, v)| mod_api::CommandArgument::new(k.to_owned(), v))
+                    .collect(),
+                mod_api::DimensionKey::OVERWORLD,
+                [0.0; 3],
+            );
+            let handled = command::run(host, &console, &invocation);
+            let feedback: Vec<String> = std::mem::take(&mut host.commands.feedback)
+                .into_iter()
+                .map(|t| {
+                    let mut s = String::new();
+                    render(&t, &mut s);
+                    s
+                })
+                .collect();
+            (handled, feedback)
+        };
+
+        let (handled, lines) = run(&mut host, &["reports"], vec![]);
+        assert!(handled);
+        assert_eq!(lines, vec!["No reports."]);
+
+        let (handled, lines) = run(&mut host, &["vanish", "list"], vec![]);
+        assert!(handled);
+        assert_eq!(lines, vec!["Nobody is vanished."]);
+
+        let (handled, lines) = run(&mut host, &["freeze", "list"], vec![]);
+        assert!(handled);
+        assert_eq!(lines, vec!["Nobody is frozen."]);
+
+        let (handled, lines) = run(&mut host, &["staff", "log"], vec![]);
+        assert!(handled);
+        assert!(!lines.is_empty());
+
+        let (handled, lines) = run(
+            &mut host,
+            &["sc"],
+            vec![(
+                "message",
+                mod_api::CommandArgumentValue::String("hello team".into()),
+            )],
+        );
+        assert!(handled);
+        assert_eq!(lines, vec!["[Staff] console: hello team"]);
+
+        let (handled, lines) = run(&mut host, &["socialspy"], vec![]);
+        assert!(handled);
+        assert_eq!(lines, vec!["Only a player can do this."]);
+
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn whisper_hook_records_recipient_uuid_and_purge_survives_rename_and_store_errors() {
+        let _serial = serial();
+        let dir = store::scratch("whisper-rename-e2e");
+        let mut host = FakeHost::new();
+        host.join(20, 20).name = "Bob".into();
+
+        let cfg: config::Config =
+            toml::from_str("[socialspy]\nlog_whispers = true\n[purge]\ncommands = []\n").unwrap();
+        state::set(Some(State::open(&dir, None, cfg, Default::default())));
+
+        // Case-insensitive match for online "Bob" resolves UUID 20; offline "Ghost" stays None.
+        for cmd in ["msg bob secret before rename", "msg Ghost nobody home"] {
+            let mut replies = Vec::new();
+            let mut ev = mod_api::PlayerCommandEvent {
+                player: 10,
+                name: "Alice",
+                command: cmd,
+                replies: &mut replies,
+                cancelled: false,
+            };
+            assert_eq!(Mod.player_command(&mut host, &mut ev), Flow::Continue);
+        }
+
+        let path = dir.join("whispers.log");
+        let entries: Vec<whispers::Entry> = store::read_recent(&path, store::READ_TAIL_BYTES);
+        assert_eq!(entries.len(), 2);
+        assert_eq!(entries[0].to, "bob");
+        assert_eq!(entries[0].to_uuid, Some(store::uuid_string(20)));
+        assert_eq!(entries[1].to, "Ghost");
+        assert_eq!(entries[1].to_uuid, None);
+
+        // Bob renames to "Bobby"; console purge under the new name removes Bob's received whisper.
+        let console = Actor::of(
+            &host,
+            &mod_api::CommandSource::Console {
+                permission: mod_api::PermissionLevel::Owners,
+            },
+        );
+        actions::purge(&mut host, &console, 20, "Bobby");
+        let remaining: Vec<whispers::Entry> = store::read_recent(&path, store::READ_TAIL_BYTES);
+        assert_eq!(remaining.len(), 1);
+        assert_eq!(remaining[0].to, "Ghost");
+
+        // P2-10: a whispers.log purge error does not stop last_positions from being purged.
+        state::with(|s| {
+            s.last
+                .as_mut()
+                .unwrap()
+                .left(
+                    30,
+                    LastPosition {
+                        name: "Cara".into(),
+                        dimension: "minecraft:overworld".into(),
+                        x: 1.0,
+                        y: 64.0,
+                        z: 2.0,
+                        at: 1000,
+                    },
+                )
+                .unwrap();
+        });
+        std::fs::remove_file(&path).unwrap();
+        std::fs::create_dir(&path).unwrap();
+        actions::purge(&mut host, &console, 30, "Cara");
+        assert_eq!(
+            state::with(|s| s.last.as_ref().unwrap().get(30).is_none()),
+            Some(true),
+            "last_positions must still be purged even when whispers.log fails"
+        );
+
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn non_player_actor_bypass_requires_console_or_level_3() {
+        let _serial = serial();
+        let dir = store::scratch("actor-gate");
+        let mut host = FakeHost::new();
+        host.join(1, 1).name = "Target".into();
+        start(&dir);
+
+        let console = mod_api::CommandSource::Console {
+            permission: mod_api::PermissionLevel::Owners,
+        };
+        let fn_lvl2 = mod_api::CommandSource::Function {
+            id: mod_api::Identifier::parse("test:low").unwrap(),
+            permission: mod_api::PermissionLevel::Gamemasters,
+        };
+        let fn_lvl3 = mod_api::CommandSource::Function {
+            id: mod_api::Identifier::parse("test:admin").unwrap(),
+            permission: mod_api::PermissionLevel::Admins,
+        };
+        let block_lvl2 = mod_api::CommandSource::CommandBlock {
+            position: [0, 64, 0],
+            level: mod_api::DimensionKey::OVERWORLD,
+            permission: mod_api::PermissionLevel::Gamemasters,
+        };
+        let minecart_lvl2 = mod_api::CommandSource::CommandBlockMinecart {
+            entity: mod_api::prelude::PlayersHost::player(&host, 1)
+                .unwrap()
+                .entity(),
+            permission: mod_api::PermissionLevel::Gamemasters,
+        };
+
+        let console_actor = Actor::of(&host, &console);
+        assert!(console_actor.uuid.is_none());
+        assert!(console_actor.bypass);
+        assert!(console_actor.may_act_on(&mut host, 1));
+
+        let fn_lvl3_actor = Actor::of(&host, &fn_lvl3);
+        assert!(fn_lvl3_actor.uuid.is_none());
+        assert!(fn_lvl3_actor.bypass);
+        assert!(fn_lvl3_actor.may_act_on(&mut host, 1));
+
+        for low_src in [&fn_lvl2, &block_lvl2, &minecart_lvl2] {
+            let actor = Actor::of(&host, low_src);
+            assert!(actor.uuid.is_none());
+            assert!(
+                !actor.bypass,
+                "level-2 non-player origin must not get bypass: {low_src:?}"
+            );
+            assert!(
+                !actor.may_act_on(&mut host, 1),
+                "level-2 non-player origin must not pass rank protection: {low_src:?}"
+            );
+        }
+
+        // Level-2 non-player `/sc` does not emit console-style feedback.
+        let mut sc_host = FakeHost::new();
+        let invocation = mod_api::CommandInvocation::new(
+            vec!["sc".into()],
+            vec![mod_api::CommandArgument::new(
+                "message".into(),
+                mod_api::CommandArgumentValue::String("from low function".into()),
+            )],
+            mod_api::DimensionKey::OVERWORLD,
+            [0.0; 3],
+        );
+        assert!(command::run(&mut sc_host, &fn_lvl2, &invocation));
+        assert!(sc_host.commands.feedback.is_empty());
+
+        // Level-2 non-player cannot freeze a target because rank protection refuses it.
+        let low_actor = Actor::of(&sc_host, &fn_lvl2);
+        actions::set_frozen(&mut sc_host, &low_actor, 1, "Target", true);
+        assert_eq!(state::with(|s| s.frozen(1)), Some(false));
+        assert!(!sc_host.commands.feedback.is_empty());
+
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

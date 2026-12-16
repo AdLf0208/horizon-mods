@@ -2241,6 +2241,529 @@ pub(crate) fn perform(
     show_admin(game, admin);
 }
 
+/// An empty bag for non-player sources (console/RCON running `/worth <item>`).
+struct EmptyBag;
+
+impl Bag for EmptyBag {
+    fn held(&self) -> Option<(String, u32, bool)> {
+        None
+    }
+    fn carried(&self) -> Vec<(String, u32)> {
+        Vec::new()
+    }
+    fn count(&mut self, _item: &str) -> u32 {
+        0
+    }
+    fn take(&mut self, _item: &str, _count: u32) -> u32 {
+        0
+    }
+    fn room(&mut self, _item: &str) -> u32 {
+        0
+    }
+    fn give(&mut self, _item: &str, _count: u32) -> u32 {
+        0
+    }
+}
+
+fn is_smp_command(word: &str) -> bool {
+    let ours = [
+        &COMMANDS[..],
+        &smp_places::COMMANDS,
+        &smp_claims::COMMANDS,
+        &smp_board::COMMANDS,
+        &smp_nick::COMMANDS,
+        &smp_switch::COMMANDS,
+        &smp_ledger::COMMANDS,
+        &smp_admin::COMMANDS,
+        &["pingsound"],
+    ];
+    ours.iter().any(|c| c.contains(&word))
+}
+
+fn console_actor(source: &mod_api::CommandSource) -> Player {
+    let name = match source {
+        mod_api::CommandSource::Console { .. } => "console",
+        mod_api::CommandSource::CommandBlock { .. } => "command block",
+        mod_api::CommandSource::CommandBlockMinecart { .. } => "command block minecart",
+        mod_api::CommandSource::Function { .. } => "function",
+        _ => "server",
+    };
+    Player {
+        uuid: 0,
+        name: name.to_owned(),
+        may: Grants::at_level(source.permission().level()),
+    }
+}
+
+fn arg_str<'a>(inv: &'a mod_api::CommandInvocation, name: &str) -> Option<&'a str> {
+    match inv.argument(name)? {
+        mod_api::CommandArgumentValue::String(s) => Some(s.as_str()),
+        _ => None,
+    }
+}
+
+fn arg_int(inv: &mod_api::CommandInvocation, name: &str) -> Option<i32> {
+    match inv.argument(name)? {
+        mod_api::CommandArgumentValue::Integer(n) => Some(*n),
+        _ => None,
+    }
+}
+
+fn arg_item(game: &Game<'_>, inv: &mod_api::CommandInvocation, name: &str) -> Option<String> {
+    match inv.argument(name)? {
+        mod_api::CommandArgumentValue::Item(stack) => Some(game.item_id(stack)),
+        mod_api::CommandArgumentValue::String(s) => Some(s.clone()),
+        _ => None,
+    }
+}
+
+/// Text-only `/market [item]` summary for dedicated server console / RCON.
+fn market_console(smp: &Smp, economy: &Economy, item: Option<&str>, now: i64) -> Vec<Out> {
+    if !smp.market.config.enabled {
+        return vec![Out::Error("The market is closed.".into())];
+    }
+    let Some(raw) = item else {
+        let count = smp
+            .market
+            .config
+            .items
+            .values()
+            .filter(|p| p.buy > 0 || p.sell > 0)
+            .count();
+        let mode = if smp.market.config.dynamic.enabled {
+            "dynamic"
+        } else {
+            "fixed"
+        };
+        let mut out = vec![Out::Reply(format!(
+            "Market: open ({count} items traded, {mode} prices)."
+        ))];
+        if smp.market.config.dynamic.enabled {
+            let m = movers(smp, now);
+            if !m.is_empty() {
+                out.push(Out::Reply(format!(
+                    "24 h movers: {}",
+                    m.into_iter().map(|(s, _)| s).collect::<Vec<_>>().join(", ")
+                )));
+            }
+        }
+        out.push(Out::Reply(
+            "Inspect an item with /market <item> or /worth <item>.".into(),
+        ));
+        return out;
+    };
+    let id = smp_market::item_id(raw);
+    let base = smp.market.base(&id);
+    let p = smp.market.price(&id);
+    let name = smp_market::item_name(&id);
+    if base.buy <= 0 && base.sell <= 0 {
+        return vec![Out::Reply(format!("The market doesn't trade {name}."))];
+    }
+    let ways = match (base.buy > 0, base.sell > 0) {
+        (true, true) => "to buy or sell",
+        (true, false) => "to buy (the market doesn't buy it)",
+        (false, true) => "to sell (the market doesn't sell it)",
+        (false, false) => unreachable!(),
+    };
+    if smp.market.config.dynamic.enabled {
+        let mut sides = Vec::new();
+        if p.buy > 0 {
+            sides.push(format!("{} to buy", economy.money(p.buy)));
+        }
+        if p.sell > 0 {
+            sides.push(format!("{} to sell", economy.money(p.sell)));
+        }
+        let price_str = if sides.is_empty() {
+            "under 1 coin".to_owned()
+        } else {
+            sides.join(", ")
+        };
+        let base_price = base.buy.max(base.sell);
+        vec![
+            Out::Reply(format!(
+                "{name}: {price_str} (mid {}, base {}).",
+                smp_market::each_money(economy, smp.market.each(&id)),
+                economy.money(base_price)
+            )),
+            Out::Reply(format!(
+                "Moves: {}; traded in 24 h: {}.",
+                smp.market.changes_line(&id, now),
+                smp.market.volume(&id, now, 24)
+            )),
+        ]
+    } else {
+        vec![Out::Reply(format!(
+            "{name}: {} each, {ways}.",
+            smp_market::each_money(economy, smp.market.each(&id))
+        ))]
+    }
+}
+
+/// Non-player (console, RCON, command block, function) execution of SMP commands.
+/// Read-only inspection and admin commands run directly; player-only commands return
+/// a clean error via command feedback without panicking or creating a fake console account.
+pub(crate) fn perform_console(
+    game: &mut Game<'_>,
+    source: &mod_api::CommandSource,
+    inv: &mod_api::CommandInvocation,
+    ran: &mut bool,
+) {
+    let Some(dir) = game.native_world_dir() else {
+        return;
+    };
+    perform_console_in(game, dir, source, inv, ran);
+}
+
+fn perform_console_in(
+    game: &mut Game<'_>,
+    dir: PathBuf,
+    source: &mod_api::CommandSource,
+    inv: &mod_api::CommandInvocation,
+    ran: &mut bool,
+) {
+    let literals: Vec<&str> = inv.literals.iter().map(String::as_str).collect();
+    let Some(&root) = literals.first() else {
+        return;
+    };
+    if !is_smp_command(root) {
+        return;
+    }
+    BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
+    let me = console_actor(source);
+    let players = game.native_server_players();
+    let now = crate::now_ms();
+    // Resolve any `<item:item>` argument before locking state.
+    let item_arg = arg_item(game, inv, "item");
+
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
+    let smp = guard.as_mut().expect("opened");
+
+    // Emergency switches (`/smp ...`) run even when other parts are off.
+    if root == "smp" {
+        let mut line = literals.join(" ");
+        if let Some(part) = arg_str(inv, "part") {
+            line.push(' ');
+            line.push_str(part);
+        }
+        if let Some(reason) = arg_str(inv, "reason") {
+            line.push(' ');
+            line.push_str(reason);
+        }
+        let out = match smp.switches.command(&me, now, &line) {
+            Some((out, changed)) => switched(game, smp, &me, &players, changed, now, out),
+            None => Vec::new(),
+        };
+        drop(guard);
+        *ran = true;
+        show_console(game, out);
+        return;
+    }
+    if let Some(part) = smp_switch::Part::of_command(root).filter(|&p| !smp.switches.on(p)) {
+        let refusal = smp_switch::refusal(part);
+        drop(guard);
+        *ran = true;
+        show_console(game, vec![refusal]);
+        return;
+    }
+
+    let resolve_nick = |smp: &Smp, line: &str| -> String {
+        smp.nicks
+            .as_ref()
+            .ok()
+            .and_then(|n| {
+                let accounts = smp
+                    .economy
+                    .as_ref()
+                    .map(|e| e.accounts())
+                    .unwrap_or_default();
+                let is_name = |w: &str| {
+                    players.iter().any(|p| p.name.eq_ignore_ascii_case(w))
+                        || accounts.iter().any(|a| a.1.eq_ignore_ascii_case(w))
+                };
+                let name_of = |u: u128| {
+                    players
+                        .iter()
+                        .find(|p| p.uuid == u)
+                        .map(|p| p.name.clone())
+                        .or_else(|| accounts.iter().find(|a| a.0 == u).map(|a| a.1.clone()))
+                };
+                n.resolve(line, &is_name, &name_of)
+            })
+            .unwrap_or_else(|| line.to_owned())
+    };
+    let on: Vec<(u128, String)> = players.iter().map(|p| (p.uuid, p.name.clone())).collect();
+    let eco_off = || {
+        vec![Out::Error(
+            "The economy is off: its file can't be read (see the server log).".into(),
+        )]
+    };
+
+    let mut admin = Vec::new();
+    let out = match literals.as_slice() {
+        ["balance" | "bal"] => match arg_str(inv, "player") {
+            Some(who) => {
+                let who = smp
+                    .nicks
+                    .as_ref()
+                    .ok()
+                    .and_then(|n| n.owner(who))
+                    .and_then(|u| {
+                        players
+                            .iter()
+                            .find(|p| p.uuid == u)
+                            .map(|p| p.name.clone())
+                            .or_else(|| {
+                                smp.economy
+                                    .as_ref()
+                                    .ok()
+                                    .and_then(|e| e.name_of(u).map(str::to_owned))
+                            })
+                    })
+                    .unwrap_or_else(|| who.to_owned());
+                let line = format!("balance {who}");
+                match &mut smp.economy {
+                    Ok(e) => e.command(&me, &on, &line).unwrap_or_default(),
+                    Err(_) => eco_off(),
+                }
+            }
+            None => vec![Out::Error("Usage: /balance <player>".into())],
+        },
+        ["baltop"] => {
+            let line = match arg_int(inv, "page") {
+                Some(p) => format!("baltop {p}"),
+                None => "baltop".into(),
+            };
+            match &mut smp.economy {
+                Ok(e) => e.command(&me, &on, &line).unwrap_or_default(),
+                Err(_) => eco_off(),
+            }
+        }
+        ["eco" | "money", "stats"] => match &mut smp.economy {
+            Ok(e) => smp
+                .report
+                .as_ref()
+                .and_then(|r| r.command(e, "eco stats"))
+                .unwrap_or_default(),
+            Err(_) => eco_off(),
+        },
+        ["eco" | "money", verb @ ("give" | "take")] => {
+            let mut raw = format!("eco {verb}");
+            if let Some(player) = arg_str(inv, "player") {
+                raw.push(' ');
+                raw.push_str(player);
+            }
+            if let Some(amount) = arg_int(inv, "amount") {
+                raw.push(' ');
+                raw.push_str(&amount.to_string());
+            }
+            if let Some(reason) = arg_str(inv, "reason") {
+                raw.push(' ');
+                raw.push_str(reason);
+            }
+            let line = resolve_nick(smp, &raw);
+            match &mut smp.economy {
+                Ok(e) => e.command(&me, &on, &line).unwrap_or_default(),
+                Err(_) => eco_off(),
+            }
+        }
+        ["worth"] => match item_arg.as_deref() {
+            Some(item) => {
+                let line = format!("worth {item}");
+                match &mut smp.economy {
+                    Ok(e) => smp
+                        .market
+                        .command(e, &me, false, &mut EmptyBag, &line)
+                        .unwrap_or_default(),
+                    Err(_) => eco_off(),
+                }
+            }
+            None => vec![Out::Error("Usage: /worth <item>".into())],
+        },
+        ["market"] => match &smp.economy {
+            Ok(e) => market_console(smp, e, item_arg.as_deref(), now),
+            Err(_) => eco_off(),
+        },
+        ["ledger"] | ["ledger", "minted"] => {
+            let mut line = literals.join(" ");
+            if let Some(player) = arg_str(inv, "player") {
+                line.push(' ');
+                line.push_str(player);
+            }
+            if let Some(page) = arg_int(inv, "page") {
+                line.push(' ');
+                line.push_str(&page.to_string());
+            }
+            let economy = smp.economy.as_ref().ok();
+            let find = |n: &str| {
+                let on = players.iter().find(|p| p.name.eq_ignore_ascii_case(n));
+                on.map(|p| (p.uuid, p.name.clone()))
+                    .or_else(|| economy?.find(n).map(|(u, a)| (u, a.name.clone())))
+            };
+            let name_of = |u: u128| economy?.name_of(u).map(str::to_owned);
+            let money = |n: i64| economy.map_or_else(|| n.to_string(), |e| e.money(n));
+            smp_ledger::command(
+                &me,
+                &smp.dir.join("audit.log"),
+                &find,
+                &name_of,
+                &money,
+                now,
+                &line,
+            )
+            .unwrap_or_default()
+        }
+        ["smpadmin"] | ["smpadmin", "claims" | "homes"] => {
+            let mut line = literals.join(" ");
+            if let Some(player) = arg_str(inv, "player") {
+                line.push(' ');
+                line.push_str(player);
+            }
+            let economy = smp.economy.as_ref().ok();
+            let names = ServerNames::read(&dir, economy);
+            let find = |n: &str| {
+                let on = players.iter().find(|p| p.name.eq_ignore_ascii_case(n));
+                on.map(|p| (p.uuid, p.name.clone()))
+                    .or_else(|| names.find(n))
+            };
+            let name_of = |u: u128| {
+                let on = players.iter().find(|p| p.uuid == u).map(|p| p.name.clone());
+                on.or_else(|| names.name_of(u))
+                    .unwrap_or_else(|| smp_store::uuid_string(u))
+            };
+            let off = |what: &str| format!("{what} can't be read (see the server log)");
+            let look = smp_admin::Lookup {
+                claims: smp.claims.as_ref().map_err(|_| off("claims.json")),
+                places: smp.places.as_ref().map_err(|_| off("places.json")),
+                find: &find,
+                name_of: &name_of,
+            };
+            admin = smp_admin::command(&me, &look, &line).unwrap_or_default();
+            Vec::new()
+        }
+        ["realname"] => {
+            let line = match arg_str(inv, "nick") {
+                Some(nick) => format!("realname {nick}"),
+                None => "realname".into(),
+            };
+            let names = ServerNames::read(&dir, smp.economy.as_ref().ok());
+            match &mut smp.nicks {
+                Ok(n) => n.command(&me, &names, 0, now, &line).unwrap_or_default(),
+                Err(_) => vec![Out::Error(
+                    "Nicknames are off: nicks.json can't be read (see the server log).".into(),
+                )],
+            }
+        }
+        ["nick"] => match (
+            arg_str(inv, "player").or_else(|| arg_str(inv, "name")),
+            arg_str(inv, "nick"),
+        ) {
+            (Some(who), Some(new)) => {
+                let line = format!("nick {who} {new}");
+                let names = ServerNames::read(&dir, smp.economy.as_ref().ok());
+                match &mut smp.nicks {
+                    Ok(n) => {
+                        let mut out = n.command(&me, &names, 0, now, &line).unwrap_or_default();
+                        if out.is_empty() && !n.pending.is_empty() {
+                            let pending = std::mem::take(&mut n.pending);
+                            for change in pending {
+                                let real = names.name_of(change.uuid).unwrap_or_default();
+                                for line in n.apply(&change, &real, now) {
+                                    match line {
+                                        Out::Tell(0, text) => out.push(Out::Reply(text)),
+                                        other => out.push(other),
+                                    }
+                                }
+                                let shown = change.nick.as_ref().map(|s| format!("~{s}"));
+                                if players.iter().any(|p| p.uuid == change.uuid)
+                                    && game.native_set_nickname(change.uuid, shown.as_deref())
+                                {
+                                    smp.nicks_shown.insert(change.uuid);
+                                } else {
+                                    smp.nicks_shown.remove(&change.uuid);
+                                }
+                            }
+                        }
+                        out
+                    }
+                    Err(_) => vec![Out::Error(
+                        "Nicknames are off: nicks.json can't be read (see the server log).".into(),
+                    )],
+                }
+            }
+            _ => vec![Out::Error("Only a player can run /nick.".into())],
+        },
+        ["rules"] | ["warps"] => match &mut smp.places {
+            Ok(p) => p
+                .command(&me, &bodies(&players), now, root)
+                .unwrap_or_default(),
+            Err(_) => vec![Out::Error(
+                "Homes and warps are off: their file can't be read (see the server log).".into(),
+            )],
+        },
+        ["playtime"] => match arg_str(inv, "player") {
+            Some(who) => {
+                let line = resolve_nick(smp, &format!("playtime {who}"));
+                match &mut smp.places {
+                    Ok(p) => p
+                        .command(&me, &bodies(&players), now, &line)
+                        .unwrap_or_default(),
+                    Err(_) => vec![Out::Error(
+                        "Homes and warps are off: their file can't be read (see the server log)."
+                            .into(),
+                    )],
+                }
+            }
+            None => vec![Out::Error("Usage: /playtime <player>".into())],
+        },
+        ["delwarp"] => match arg_str(inv, "name") {
+            Some(name) => match &mut smp.places {
+                Ok(p) => p
+                    .command(&me, &bodies(&players), now, &format!("delwarp {name}"))
+                    .unwrap_or_default(),
+                Err(_) => vec![Out::Error(
+                    "Homes and warps are off: their file can't be read (see the server log)."
+                        .into(),
+                )],
+            },
+            None => vec![Out::Error("Usage: /delwarp <name>".into())],
+        },
+        ["casino", sub @ ("help" | "top")] => match &mut smp.economy {
+            Ok(e) => smp
+                .casino
+                .command(e, &me, now, &format!("casino {sub}"))
+                .map(|(out, _)| out)
+                .unwrap_or_default(),
+            Err(_) => eco_off(),
+        },
+        ["lottery"] => match &mut smp.economy {
+            Ok(e) => smp
+                .lottery
+                .command(&smp.games.config, e, &me, now, "lottery")
+                .unwrap_or_default(),
+            Err(_) => eco_off(),
+        },
+        ["coinflip", "list"] => match &mut smp.economy {
+            Ok(e) => {
+                let online = |name: &str| {
+                    players
+                        .iter()
+                        .find(|p| p.name.eq_ignore_ascii_case(name))
+                        .map(|p| (p.uuid, p.name.clone()))
+                };
+                smp.games
+                    .command(e, &me, &online, now, &mut heads, "coinflip list")
+                    .unwrap_or_default()
+            }
+            Err(_) => eco_off(),
+        },
+        _ => vec![Out::Error(format!("Only a player can run /{root}."))],
+    };
+    drop(guard);
+    *ran = true;
+    show_console(game, out);
+    show_admin(game, admin);
+}
+
 /// `/smpadmin`'s lines, each place a link: a click teleports the operator
 /// there (or, for a claim, whose ground isn't known, puts the command in
 /// their chat box).
@@ -2875,8 +3398,11 @@ fn switched(
         log::warn!("[smp] {} turned {verb}: {}{reason}", me.name, names(parts));
         if let Ok(e) = &mut smp.economy
             && let Err(err) = e.record(serde_json::json!({
-                "time": now, "kind": format!("switch_{verb}"), "by": smp_store::uuid_string(me.uuid),
-                "parts": parts.iter().map(|p| p.name()).collect::<Vec<_>>(), "reason": reason.trim_start_matches(": "),
+                "time": now,
+                "kind": format!("switch_{verb}"),
+                "by": if me.uuid == 0 { me.name.clone() } else { smp_store::uuid_string(me.uuid) },
+                "parts": parts.iter().map(|p| p.name()).collect::<Vec<_>>(),
+                "reason": reason.trim_start_matches(": "),
             }))
         {
             log::error!("[smp] {err}");
@@ -4264,6 +4790,23 @@ fn tell(game: &mut Game<'_>, uuid: u128, out: Vec<Out>) {
     }
 }
 
+fn show_console(game: &mut Game<'_>, out: Vec<Out>) {
+    for o in out {
+        match o {
+            Out::Reply(s) => game.native_feedback(Text::literal(s)),
+            Out::Error(s) => game.native_feedback(Text::literal(s).with_color(text::RED)),
+            Out::Tell(uuid, s) => {
+                game.native_tell(uuid, Text::literal(s).with_color(text::GOLD));
+            }
+            Out::All(s) => {
+                game.native_broadcast(Text::literal(s.clone()).with_color(text::GOLD));
+                game.native_feedback(Text::literal(s));
+            }
+            Out::Click(s, _) => game.native_feedback(Text::literal(s)),
+        }
+    }
+}
+
 fn show(game: &mut Game<'_>, out: Vec<Out>) {
     for o in out {
         match o {
@@ -4962,6 +5505,9 @@ pub fn closed() {
 }
 
 #[cfg(test)]
+static STATE_TEST_LOCK: Mutex<()> = Mutex::new(());
+
+#[cfg(test)]
 mod auction_provenance_tests {
     use super::*;
 
@@ -5097,6 +5643,7 @@ mod auction_provenance_tests {
 
     #[test]
     fn rtp_level_tick_skips_unowned_chunks_and_advances_once_per_four_ticks() {
+        let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         use mod_api::__private::game::{BackendMutRefOf, BackendRefOf};
         use mod_api::__private::parts_installation::{block_key, block_key_slot};
         use mod_api::prelude::{
@@ -5283,5 +5830,358 @@ mod auction_provenance_tests {
         assert!(queue.has_pending_work(false));
         queue.sell_refreshes.remove(&7);
         assert!(!queue.has_pending_work(false));
+    }
+}
+
+#[cfg(test)]
+mod console_tests {
+    use super::*;
+    use mod_api::prelude::ItemsHost;
+    use mod_api::testing::FakeHost;
+    use mod_api::{
+        BackendMutRef, BackendRef, CommandArgument, CommandArgumentValue, CommandInvocation,
+        CommandSource, Commands, DimensionKey, Host, Identifier, ItemStack, Messages,
+        PermissionLevel, Players, ServerHost,
+    };
+    use std::sync::Arc;
+
+    struct ConsoleTestHost {
+        inner: FakeHost,
+    }
+
+    impl ConsoleTestHost {
+        fn new() -> Self {
+            Self {
+                inner: FakeHost::new(),
+            }
+        }
+
+        fn feedback_lines(&mut self) -> Vec<String> {
+            fn render(t: &mod_api::Text, out: &mut String) {
+                if let mod_api::text::TextContent::Literal(s) = &t.content {
+                    out.push_str(s);
+                }
+                for child in &t.children {
+                    render(child, out);
+                }
+            }
+            std::mem::take(&mut self.inner.commands.feedback)
+                .into_iter()
+                .map(|t| {
+                    let mut s = String::new();
+                    render(&t, &mut s);
+                    s
+                })
+                .collect()
+        }
+    }
+
+    impl mod_api::prelude::RecipesHost for ConsoleTestHost {
+        fn recipe_types(&self) -> Arc<[String]> {
+            Arc::from([])
+        }
+        fn recipes_of_type(&self, _kind: &str) -> Arc<[mod_api::Recipe]> {
+            Arc::from([])
+        }
+    }
+
+    impl Host for ConsoleTestHost {
+        fn backend(&self) -> Option<BackendRef<'_>> {
+            self.inner.backend()
+        }
+    }
+
+    impl ServerHost for ConsoleTestHost {
+        fn backend_mut(&mut self) -> Option<BackendMutRef<'_>> {
+            self.inner.backend_mut()
+        }
+    }
+
+    impl mod_api::prelude::ServicesServerHost for ConsoleTestHost {
+        fn commands(&mut self) -> &mut dyn Commands {
+            &mut self.inner.commands
+        }
+        fn messages(&self) -> &dyn Messages {
+            &self.inner.messages
+        }
+        fn players(&self) -> &dyn Players {
+            &self.inner.players
+        }
+    }
+
+    impl mod_api::prelude::PlayersHost for ConsoleTestHost {
+        fn player(&self, uuid: u128) -> Option<mod_api::PlayerRef> {
+            self.inner.player(uuid)
+        }
+    }
+
+    mod_api::impl_host_areas!(ConsoleTestHost, except(recipes, players));
+    mod_api::impl_server_host_areas!(ConsoleTestHost, except(services));
+
+    fn scratch_world(name: &str) -> PathBuf {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("target/test-scratch")
+            .join(format!("console-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("scratch world dir");
+        dir
+    }
+
+    fn inv(literals: &[&str], args: Vec<(&str, CommandArgumentValue)>) -> CommandInvocation {
+        CommandInvocation::new(
+            literals.iter().map(|s| (*s).to_owned()).collect(),
+            args.into_iter()
+                .map(|(k, v)| CommandArgument::new(k.to_owned(), v))
+                .collect(),
+            DimensionKey::OVERWORLD,
+            [0.0; 3],
+        )
+    }
+
+    fn run(
+        host: &mut ConsoleTestHost,
+        world: &std::path::Path,
+        source: &CommandSource,
+        invocation: &CommandInvocation,
+    ) -> (bool, Vec<String>) {
+        let mut ran = false;
+        {
+            let mut game = Game::new(host);
+            perform_console_in(&mut game, world.to_path_buf(), source, invocation, &mut ran);
+        }
+        (ran, host.feedback_lines())
+    }
+
+    #[test]
+    fn console_runs_economy_market_ledger_and_admin_commands_cleanly() {
+        let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        closed();
+        let world = scratch_world("eco-market");
+        let smp_dir = world.join(smp_store::DIR);
+        {
+            let mut eco = Economy::open(&smp_dir, smp_economy::Config::default()).unwrap();
+            eco.seen(1, "Alice");
+            eco.seen(2, "Bob");
+            eco.save().unwrap();
+        }
+
+        let mut host = ConsoleTestHost::new();
+        let diamond_id = Identifier::parse("minecraft:diamond").unwrap();
+        host.inner
+            .registries
+            .resolve_items([diamond_id.clone()])
+            .unwrap();
+        let diamond = ItemStack::new(host.inner.item_key(&diamond_id).unwrap(), 1).unwrap();
+
+        let console = CommandSource::Console {
+            permission: PermissionLevel::Owners,
+        };
+        let cmd_block = CommandSource::CommandBlock {
+            position: [0, 64, 0],
+            level: DimensionKey::OVERWORLD,
+            permission: PermissionLevel::Gamemasters,
+        };
+
+        // /bal <player> and bare /bal
+        let (ran, lines) = run(
+            &mut host,
+            &world,
+            &console,
+            &inv(
+                &["bal"],
+                vec![("player", CommandArgumentValue::String("Alice".into()))],
+            ),
+        );
+        assert!(ran);
+        assert_eq!(lines.len(), 1);
+        assert!(lines[0].contains("Alice:"), "{lines:?}");
+
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["bal"], vec![]));
+        assert!(ran);
+        assert!(lines[0].contains("Usage: /balance <player>"), "{lines:?}");
+
+        // /baltop and /eco stats
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["baltop"], vec![]));
+        assert!(ran);
+        assert!(lines[0].contains("Richest players"), "{lines:?}");
+
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["eco", "stats"], vec![]));
+        assert!(ran);
+        assert!(lines[0].contains("Money supply:"), "{lines:?}");
+
+        // /eco give from console: succeeds, returns feedback + broadcast, no fake console account
+        let (ran, lines) = run(
+            &mut host,
+            &world,
+            &console,
+            &inv(
+                &["eco", "give"],
+                vec![
+                    ("player", CommandArgumentValue::String("Alice".into())),
+                    ("amount", CommandArgumentValue::Integer(250)),
+                    ("reason", CommandArgumentValue::String("event prize".into())),
+                ],
+            ),
+        );
+        assert!(ran);
+        assert!(
+            lines
+                .iter()
+                .any(|l| l.contains("console gave 250 coins to Alice: event prize.")),
+            "{lines:?}"
+        );
+        assert!(
+            !host.inner.messages.broadcast_lines().is_empty(),
+            "eco give still broadcasts to players"
+        );
+
+        // /eco take from console
+        let (ran, lines) = run(
+            &mut host,
+            &world,
+            &console,
+            &inv(
+                &["eco", "take"],
+                vec![
+                    ("player", CommandArgumentValue::String("Alice".into())),
+                    ("amount", CommandArgumentValue::Integer(50)),
+                    ("reason", CommandArgumentValue::String("refund fix".into())),
+                ],
+            ),
+        );
+        assert!(ran);
+        assert!(
+            lines
+                .iter()
+                .any(|l| l.contains("Took 50 coins from Alice.")),
+            "{lines:?}"
+        );
+
+        // Low-level command block (level 2 < 3) is refused /eco give
+        let (ran, lines) = run(
+            &mut host,
+            &world,
+            &cmd_block,
+            &inv(
+                &["eco", "give"],
+                vec![
+                    ("player", CommandArgumentValue::String("Alice".into())),
+                    ("amount", CommandArgumentValue::Integer(10)),
+                    ("reason", CommandArgumentValue::String("test".into())),
+                ],
+            ),
+        );
+        assert!(ran);
+        assert!(lines[0].contains("Only operators of level 3"), "{lines:?}");
+
+        // Audit log records "by": "console" and no fake UUID-0 account was created
+        let audit = std::fs::read_to_string(smp_dir.join("audit.log")).unwrap();
+        assert!(audit.contains("\"by\":\"console\""), "{audit}");
+        {
+            let guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
+            let eco = guard.as_ref().unwrap().economy.as_ref().unwrap();
+            assert_eq!(eco.find("console"), None, "console must not get an account");
+        }
+
+        // /worth <item> and bare /worth
+        let (ran, lines) = run(
+            &mut host,
+            &world,
+            &console,
+            &inv(
+                &["worth"],
+                vec![("item", CommandArgumentValue::Item(diamond.clone()))],
+            ),
+        );
+        assert!(ran);
+        assert!(lines[0].contains("diamond"), "{lines:?}");
+
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["worth"], vec![]));
+        assert!(ran);
+        assert!(lines[0].contains("Usage: /worth <item>"), "{lines:?}");
+
+        // /market and /market <item>
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["market"], vec![]));
+        assert!(ran);
+        assert!(lines[0].contains("Market: open"), "{lines:?}");
+
+        let (ran, lines) = run(
+            &mut host,
+            &world,
+            &console,
+            &inv(
+                &["market"],
+                vec![("item", CommandArgumentValue::Item(diamond))],
+            ),
+        );
+        assert!(ran);
+        assert!(lines[0].contains("diamond:"), "{lines:?}");
+        assert!(lines[0].contains("base "), "{lines:?}");
+
+        // /ledger, /smp status, /smpadmin claims, /rules, /warps
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["ledger"], vec![]));
+        assert!(ran);
+        assert!(!lines.is_empty());
+
+        let (ran, lines) = run(
+            &mut host,
+            &world,
+            &console,
+            &inv(&["smp", "status"], vec![]),
+        );
+        assert!(ran);
+        assert!(!lines.is_empty());
+
+        let (ran, lines) = run(
+            &mut host,
+            &world,
+            &console,
+            &inv(
+                &["smpadmin", "claims"],
+                vec![("player", CommandArgumentValue::String("Alice".into()))],
+            ),
+        );
+        assert!(ran);
+        assert!(!lines.is_empty());
+
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["rules"], vec![]));
+        assert!(ran);
+        assert!(lines[0].contains("Rules of this server:"), "{lines:?}");
+
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["warps"], vec![]));
+        assert!(ran);
+        assert!(!lines.is_empty());
+
+        // /nick <player> <nick> uses the `player` arg name from the disambiguated usage
+        let (ran, lines) = run(
+            &mut host,
+            &world,
+            &console,
+            &inv(
+                &["nick"],
+                vec![
+                    ("player", CommandArgumentValue::String("Alice".into())),
+                    ("nick", CommandArgumentValue::String("Sunny".into())),
+                ],
+            ),
+        );
+        assert!(ran);
+        assert!(
+            lines.iter().any(|l| l.contains("Sunny")),
+            "expected console /nick to set Alice's nick to Sunny, got {lines:?}"
+        );
+
+        // Player-only SMP command returns a clean error without panicking
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["sell"], vec![]));
+        assert!(ran);
+        assert_eq!(lines, vec!["Only a player can run /sell."]);
+
+        // Non-SMP command is ignored (ran == false)
+        let (ran, lines) = run(&mut host, &world, &console, &inv(&["reports"], vec![]));
+        assert!(!ran);
+        assert!(lines.is_empty());
+
+        closed();
+        let _ = std::fs::remove_dir_all(&world);
     }
 }
