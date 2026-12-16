@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "backups"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-16"
+game = "26.3"
+file = "simplebackups.hmod"
+sha256 = "74ccc7ab3e81fd2984b2de147143b22cd1e3f7fa86a5cbdaaab9200741cb7570"
+changelog = """SimpleBackups 0.2.13 archive compression @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.12: notes-tail rows disk reservation blocked(no-disk-space-api) sync-copy blocked(no-sync-observable) regex barred R9 Cherished Worlds/mc2discord absent; next workable compression: compression_level upstream compressionLevel default -1 0 stored drives port own fixed-Huffman LZ77 deflate with stored-block fallback manifest and backup.log stay stored reader inflates merge still works. TDD red GH run 49843369397 EXIT:101 8 errors missing compression_effort/set_compression/METHOD_DEFLATED; debug cycle padding bits between deflate blocks parsed bogus stored block fixed carrying bit state across blocks verified scratch probe vs CPython zlib; green GH run 49856812313 branch 613457a2 ROUTE_DECISION backend=github kind=full (Circle preflight stale branch config): fmt0 90 passed 0 failed clippy -D warnings clean native build 0 e2e PASS EXIT:0 scenario O payload entry method=8 stored=1048576 packed=6710 counterfactual method=0 bytes=1048576 inverted SELFTEST=1 EXIT:1. Package 77,141 B sha 74ccc7ab x2 byte-identical deployed check-slice strict0 e2e strict vision PASS verify-sdk 1/1; author branch docs commit 8130a995. Next re-check blocked gates at next pin."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-16"
 game = "26.3"
