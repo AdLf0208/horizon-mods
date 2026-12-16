@@ -150,6 +150,8 @@ struct RegionQueue {
     menu_closes: HashSet<u128>,
     /// Open `/market` menus waiting to refresh in each player's owning region after a market minute.
     market_refreshes: HashSet<u128>,
+    /// Open `/sell` menus waiting to refresh their live payout preview in each player's owning region.
+    sell_refreshes: HashSet<u128>,
     /// Incremented every market minute so each region refreshes carried chart maps once per minute.
     market_chart_epoch: u64,
     market_chart_now: i64,
@@ -179,6 +181,7 @@ impl RegionQueue {
             || !self.trade_shows.is_empty()
             || !self.menu_closes.is_empty()
             || !self.market_refreshes.is_empty()
+            || !self.sell_refreshes.is_empty()
             || !self.casino_menus.is_empty()
             || !self.borders.is_empty()
             || !self.border_clears.is_empty()
@@ -669,7 +672,7 @@ pub fn commands(commands: &mut Vec<Usage>) {
         ("setspawn", May::SetSpawn),
         ("setwarp <name:word>", May::WarpManage),
         ("delwarp <name:word>", May::WarpManage),
-        ("nick <name:player_name> <nick:word>", May::NickOthers),
+        ("nick <player:player_name> <nick:word>", May::NickOthers),
         ("ledger", May::Ledger),
         ("ledger minted", May::Ledger),
         ("ledger <player:player_name> [page:integer]", May::Ledger),
@@ -1283,6 +1286,19 @@ fn process_region_work(
                 .is_some_and(|v| v.0.is_some())
             {
                 ops.push((uuid, market_items(game, smp, uuid, now)));
+            }
+        }
+        let local_sells: Vec<u128> = smp
+            .region
+            .sell_refreshes
+            .iter()
+            .copied()
+            .filter(|&u| game.is_local_in_level(u, level))
+            .collect();
+        for uuid in local_sells {
+            smp.region.sell_refreshes.remove(&uuid);
+            if let Some(items) = sell::render_open(game, smp, uuid) {
+                ops.push((uuid, items));
             }
         }
         ops
@@ -3829,7 +3845,16 @@ fn market_minute(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlay
             smp.region.market_refreshes.insert(uuid);
         }
     }
-    sell::refresh_open(game, smp);
+    let open_sells: Vec<u128> = smp.sell_boxes.keys().copied().collect();
+    for uuid in open_sells {
+        if game.is_local_player(uuid) {
+            if let Some(items) = sell::render_open(game, smp, uuid) {
+                game.native_set_menu_items(uuid, items);
+            }
+        } else {
+            smp.region.sell_refreshes.insert(uuid);
+        }
+    }
     smp.region.market_chart_epoch = smp.region.market_chart_epoch.wrapping_add(1).max(1);
     smp.region.market_chart_now = now;
     let chart_epoch = smp.region.market_chart_epoch;
@@ -4553,6 +4578,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         smp.region
             .market_refreshes
             .retain(|u| online_set.contains(u));
+        smp.region.sell_refreshes.retain(|u| online_set.contains(u));
         smp.region
             .casino_menus
             .retain(|u, _| online_set.contains(u));
@@ -5247,5 +5273,15 @@ mod auction_provenance_tests {
 
         closed();
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn region_queue_tracks_pending_sell_refreshes() {
+        let mut queue = RegionQueue::default();
+        assert!(!queue.has_pending_work(false));
+        queue.sell_refreshes.insert(7);
+        assert!(queue.has_pending_work(false));
+        queue.sell_refreshes.remove(&7);
+        assert!(!queue.has_pending_work(false));
     }
 }

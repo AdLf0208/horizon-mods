@@ -250,16 +250,15 @@ fn render(
     view
 }
 
-/// Refreshes the live payout preview in every open `/sell` menu (called when prices tick).
-pub(super) fn refresh_open(game: &mut impl SellHost, smp: &Smp) {
-    let updates: Vec<(u128, Vec<Option<ItemStack>>)> = smp
-        .sell_boxes
-        .iter()
-        .map(|(&uuid, b)| (uuid, render(game, smp, uuid, &b.slots)))
-        .collect();
-    for (uuid, items) in updates {
-        game.set_menu_items(uuid, items);
-    }
+/// Renders the live payout preview for `uuid`'s open `/sell` menu, if still open.
+pub(super) fn render_open(
+    game: &impl SellHost,
+    smp: &Smp,
+    uuid: u128,
+) -> Option<Vec<Option<ItemStack>>> {
+    smp.sell_boxes
+        .get(&uuid)
+        .map(|b| render(game, smp, uuid, &b.slots))
 }
 
 /// Whether `window` is `uuid`'s open `/sell` menu.
@@ -396,12 +395,16 @@ pub(super) fn clicked(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, slot:
 fn cancel(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, b: SellBox) {
     let back: Vec<(ItemStack, Whole)> = b.slots.into_iter().flatten().collect();
     let mut out = Vec::new();
+    let player = game.player_summary(uuid);
     if back.is_empty() {
         out.push(Out::Reply("Sell cancelled.".into()));
+    } else if player.is_some() && !game.is_local_player(uuid) {
+        let wholes: Vec<Whole> = back.into_iter().map(|(_, w)| w).collect();
+        smp.queue_sell_return(uuid, wholes);
     } else {
         give_back(game, smp, uuid, back, &mut out);
     }
-    if game.player_summary(uuid).is_some() {
+    if player.is_some() {
         game.tell_out(uuid, out);
     }
 }
@@ -666,7 +669,7 @@ mod tests {
         use mod_api::prelude::ItemsHost;
         use mod_api::testing::FakeHost;
         use mod_api::{Compound, Identifier, Tag};
-        use std::collections::BTreeMap;
+        use std::collections::{BTreeMap, HashSet};
 
         struct FakeSellHost {
             inner: FakeHost,
@@ -674,6 +677,7 @@ mod tests {
             open_windows: BTreeMap<u128, (i32, Vec<Option<ItemStack>>)>,
             inv: BTreeMap<u128, Vec<Option<ItemStack>>>,
             tells: Vec<(u128, Vec<Out>)>,
+            remote: HashSet<u128>,
         }
 
         impl FakeSellHost {
@@ -701,6 +705,7 @@ mod tests {
                     open_windows: BTreeMap::new(),
                     inv,
                     tells: Vec::new(),
+                    remote: HashSet::new(),
                 }
             }
 
@@ -795,6 +800,9 @@ mod tests {
             }
             fn player_summary(&self, uuid: u128) -> Option<(String, i32)> {
                 self.inv.contains_key(&uuid).then(|| ("Alex".into(), 0))
+            }
+            fn is_local_player(&self, uuid: u128) -> bool {
+                !self.remote.contains(&uuid)
             }
             fn tell_out(&mut self, uuid: u128, out: Vec<Out>) {
                 if !out.is_empty() {
@@ -957,6 +965,66 @@ mod tests {
                 expected_pay,
                 "normal close must pay exact previewed amount in 1 step"
             );
+            std::fs::remove_dir_all(dir).ok();
+        }
+
+        #[test]
+        fn cancel_button_queues_sell_return_for_non_local_player() {
+            let (uuid, me) = alex();
+            let mut host = FakeSellHost::new(uuid);
+            host.give_slot(uuid, 0, "minecraft:diamond", 16);
+            let (mut smp, dir) = test_smp("cancel-remote", uuid);
+            let book_before = smp.market.book.clone();
+
+            assert!(open(&mut host, &mut smp, &me, true, "sell").is_empty());
+            clicked(&mut host, &mut smp, uuid, (SIZE + 27) as i32);
+            assert_eq!(host.count_item(uuid, "minecraft:diamond"), 0);
+
+            // Simulate the player now belonging to another region thread when cancelling.
+            host.remote.insert(uuid);
+            clicked(&mut host, &mut smp, uuid, CANCEL as i32);
+            closed(&mut host, &mut smp, uuid);
+
+            assert!(!smp.sell_boxes.contains_key(&uuid));
+            assert_eq!(
+                host.count_item(uuid, "minecraft:diamond"),
+                0,
+                "non-local cancel must not mutate remote player's inventory directly"
+            );
+            let queued = smp
+                .region
+                .sell_returns
+                .get(&uuid)
+                .expect("non-local cancel must queue sell_returns for owning region");
+            assert_eq!(queued.len(), 1);
+            assert_eq!(queued[0].item, "minecraft:diamond");
+            assert_eq!(queued[0].count, 16);
+            assert_eq!(smp.economy.as_ref().unwrap().balance(uuid), 0);
+            assert_eq!(smp.market.book, book_before);
+            std::fs::remove_dir_all(dir).ok();
+        }
+
+        #[test]
+        fn render_open_returns_preview_while_open_and_none_after_close() {
+            let (uuid, me) = alex();
+            let mut host = FakeSellHost::new(uuid);
+            host.give_slot(uuid, 0, "minecraft:diamond", 16);
+            let (mut smp, dir) = test_smp("render-open", uuid);
+
+            assert!(render_open(&host, &smp, uuid).is_none());
+            assert!(open(&mut host, &mut smp, &me, true, "sell").is_empty());
+            clicked(&mut host, &mut smp, uuid, (SIZE + 27) as i32);
+
+            let items = render_open(&host, &smp, uuid).expect("open /sell box renders");
+            assert_eq!(items.len(), SIZE);
+            assert!(items[0].is_some());
+            assert_eq!(
+                host.item_id(items[PREVIEW].as_ref().unwrap()),
+                "minecraft:emerald"
+            );
+
+            closed(&mut host, &mut smp, uuid);
+            assert!(render_open(&host, &smp, uuid).is_none());
             std::fs::remove_dir_all(dir).ok();
         }
     }
