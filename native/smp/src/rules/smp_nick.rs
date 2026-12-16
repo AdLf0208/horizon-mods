@@ -326,7 +326,7 @@ impl Nicks {
         let at = match words.as_slice() {
             ["trade", "accept" | "deny", _] => 2,
             [
-                "pay" | "tpa" | "trade" | "playtime" | "tpaccept" | "tpdeny",
+                "pay" | "tpa" | "tpahere" | "trade" | "playtime" | "tpaccept" | "tpdeny",
                 _,
                 ..,
             ] => 1,

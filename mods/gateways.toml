@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-16"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "cfe8ecf9dd29b8826fbd161bd23a976f9c76cb574f1eee8d8972d095659bb9d2"
+changelog = """Gateways 0.2.12 visible gateway display entity @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.12->head0.2.11 no recut: Size::display_scale runtime; Live.display/display_nbt marker tag/portal_center/portal_transform/ensure_display/remove_stale_display/remove_display support; every open gateway shows a nether-portal block display at centre at gateway size brightness 15/15 saved portals replaced on re-open display removed on completion/failure; display route all PRESENT at pin (summon item_display, DisplayRef, DisplayKind, Transformation, set_block_state/set_transformation/set_brightness, block_state_id, level_entities_in). TDD red hosted run 49826701125 ladder compile error ERRORS 8; green 66 passed (63 baseline+3) clippy -D warnings 0 fmt clean; Circle pipeline 6 harness data-get selector defect recorded fixed, pipeline 7 Circle 10-min no-output timeout recorded -> GH run 49838011981 sha 7761553a ladder green e2e PASS EXIT:0 SELFTEST EXIT:1 display legs count1 Pos[0.5,102.0,-12.5] block_state minecraft:nether_portal scale[4,4,1] brightness sky15 block15 Tags gateways_gateway, count0 No entity was found after failure; screenshot read-open portal plane visible verdict+sha bda8ff73 in evidence PNG deleted. Package 67,267 B sha cfe8ecf9 x2 byte-identical deployed check/fits0 verify1/1; gates slice strict0 e2e7/7 strict skills PASS. Next lightning bolt on failure."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-16"
 game = "26.3"

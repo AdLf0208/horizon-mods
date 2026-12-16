@@ -41,6 +41,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-16"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "e3902200580ad75be6cd781de17137ef743a01137a6b7eb80128d2acc4c0b5ff"
+changelog = """Occultism 0.2.26 item minecraft:logs_that_burn cross-reference @7ec3f5b MIT rank1 dispatch0 OURS-on-main Update main0.2.25 no recut: carried jar data/minecraft/tags/item/logs_that_burn.json byte-identically (six otherwood log ids explicit) + unit test + furnace phase AJ; baseline 98 tests red first hosted 98 passed 1 failed missing file EXIT:101 -> green 99 passed EXIT:0 clippy/fmt0; hosted GH run 49837461075 PASS EXIT:0 A..AJ one otherworld log output minecraft:charcoal x1 input left None as one oak log, one dirt output None; inverted SELFTEST FAIL expected 2 awakened feathers got 3 EXIT:1; routing Circle ladder red + two full Circle runs failed harness recorded then push-triggered GH green; corrections otherstone control smeltable to polished_otherstone -> dirt used, phase L retry guards dropped fruit. Package 365,963 B sha e3902200 728 entries x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e28/28 strict skills PASS. Next two vanilla block log tags with execute if block #minecraft:logs assertions."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-16"
 game = "26.3"

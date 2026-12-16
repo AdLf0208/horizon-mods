@@ -94,8 +94,8 @@ impl Part {
             "nick" | "realname" => Part::Nicks,
             "team" | "tc" | "teamspy" => Part::Teams,
             "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "warp" | "warps"
-            | "setwarp" | "delwarp" | "tpa" | "tpaccept" | "tpdeny" | "rules" | "back"
-            | "playtime" | "rtp" | "wild" => Part::Places,
+            | "setwarp" | "delwarp" | "tpa" | "tpahere" | "tpaccept" | "tpdeny" | "rules"
+            | "back" | "playtime" | "rtp" | "wild" => Part::Places,
             _ => return None,
         })
     }

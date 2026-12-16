@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "0e72ddd5599a0f136d7fcf242e7a5e50aed7acc854a25bf77c2914973edbf9ae"
+changelog = """LittleBigRedstone 0.2.4 T flip-flop @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 no recut: T flip-flop logic gate landed from upstream guide+source with pure runtime rule +3 tests (58 baseline intact -> 61 passed). TDD red GH run 49843162316 58 passed 3 failed EXIT:101; earlier Circle pipeline 8 fmt failure fixed + Circle e2e harness flake craft_check no menu open not reproduced on GH; green GH run 49847185162: fmt/61 passed/clippy/native-build 0, e2e PASS EXIT:0 trace 0->15 edge->15 held->0 toggle->0 held->7 analog->7 held->0, inverted SELFTEST=1 FAIL output wire at 1,64,0 expected power=15 got power=0 EXIT:1. Package 61,106 B sha 0e72ddd5 x2 byte-identical deployed uses.json 315 entries check/fits0 verify-sdk 1/1; gates slice strict0 e2e7/7 strict skills PASS. No screenshots headless. Next pulse throttler."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
