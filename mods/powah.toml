@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-16"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "665edd2a60dc676e172d37f9b48a71fd4b4cab04100df659577da8ed9e00453d"
+changelog = """Powah 0.2.43 Furnator screen @7ec3f5b LGPL-3.0-only rank1 dispatch0 OURS-on-main Update (0.2.42 on open PR #2609): furnator container gains menu data/powah/horizon/menu/furnator.json, furnator_screen() jar 176x166 layout charge (4,54) fuel (87,18) inventory (8,84), FurnatorPart opens via use_without_item -> PlayerRef::open_menu route proved for cell at 0.2.42. TDD red Circle ladder 8203c3da EXIT:101 170 passed 2 failed left None right Some(powah:furnator) + not yet implemented; hosted GH run 49844561758 ROUTE_DECISION backend=github kind=full override (route circle; Circle full first died on 10-min no_output_timeout recorded): fmt/clippy0 172 passed package build native-build0 e2e PASS EXIT:0 inverted SELFTEST=furnator-gui EXIT:1 screenshot exported read-opened vs parsed bounds agreement verdict recorded PNG deleted. Package 835,235 B sha 665edd2a 1315 entries x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e337/337 strict skills PASS. Next side-config and redstone buttons on opened machine screens."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-16"
 game = "26.3"
