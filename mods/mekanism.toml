@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "0caee0eba199650b7d13d1f158bfbd1946c9df81ee1288a28e46655a55697cfc"
+changelog = """Mekanism 0.2.52 slice 53 redstone control modes on Metallurgic Infuser @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.51 no recut: infuser tick lands gate after saved reads before energy-slot drain infuse draw and process tick; red Circle pipeline 8 FAIL mekanism:metallurgic_infuser should be configurable 230 passed 1 failed EXIT:101; Circle green attempt killed by 10-min no-output limit mid-e2e recorded -> GH override run 49846418971 SUCCESS: 231 passed 0 failed fmt/clippy/native build/package build 0, all 24 bounded legs PASS; new leg frozen window byte-identical in high mode neighbour tank untouched disabled differential exact 200-tick row 10,000 FE alloy out neighbour emptied inverted SELFTEST=metalred fails with observed window. Package 419,061 B sha 0caee0eb 615 entries x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e352/352 strict skills PASS. Next redstone modes extended to Digital Miner."""
+
+[[versions]]
 version = "0.2.51"
 published = "2026-12-16"
 game = "26.3"
