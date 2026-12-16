@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-16"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "dd1be3fe109bb536f63f97afedf2bc10fa2b01db709bf4646404a7f87e83a0f4"
+changelog = """Powah 0.2.42 slice 42 Energy Cell screen GUI (first screen): player_open_menu route opens the menu, title, 38 slots, ui bounds place slots 300/301 at jar (4,4)/(4,29) and inventory at (8,59), both wired to cell saved charge slots. Hosted run 49820427367 success: 171 tests, fmt/clippy 0, e2e PASS EXIT:0, SELFTEST EXIT:1, new tools/e2e-cellgui.sh PASS EXIT:0 and SELFTEST=cellgui EXIT:1; screenshot read-opened, sha recorded, deleted. Package 834,191 B sha dd1be3fe 1314 entries x2 byte-identical deployed; check/fits 0, verify-sdk 1/1; gates slice strict 0, e2e 236/236 strict, skills PASS."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-15"
 game = "26.3"
