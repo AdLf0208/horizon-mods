@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-16"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "8d8c94fde85b17ad4dd4d39dee3d13b8691bec0cc725a42cb98d3c737229a168"
+changelog = """NatureAura 0.2.29 ancient leaves empty-container random tick @7ec3f5b hosted run49733893734 SUCCESS route github released0.2.110: container drained 2000->0 by replenishing polls, ancient_leaves -> decayed_leaves at poll4 random_tick_speed100, full twin stayed ancient at 2000, unit104, default PASS EXIT:0, SELFTEST generic altar inversion FAIL EXIT:1 recorded gap pipeline hardwired SELFTEST=1. Package158332B 8d8c94fd 148entries x2 cmp identical no packed Cargo.lock deployed root 0.2.29 check/fits0 gates slice0 e2e15strict0 check-skills PASS verify1of1 104 tests clippy0 skills PASS cleanup own tmp files listed report notes.md 0.2.29 section."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-15"
 game = "26.3"
