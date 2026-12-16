@@ -2,6 +2,15 @@ id = "createdieselgenerators"
 kind = "native-mod"
 name = "Create Diesel Generators"
 summary = "Diesel engines producing FE for Horizon, wired to create_reborn."
+description = """
+Create Diesel Generators for Horizon — a clean-room first slice: the normal
+diesel engine as a standalone fuel-burning generator. One axial diesel engine
+block with a 1,000 mB fuel tank (filled with a diesel bucket), burning diesel
+at the upstream rate of 0.05 mB per tick into a Forge Energy buffer, with a
+/cdg readout. Upstream's Create-coupled rotation output, the modular and huge
+engines, oil processing and every other family are not in this slice; see
+notes.md. Ported from Create Diesel Generators 1.21.1-1.3.16 (MIT).
+"""
 authors = ["george8188625", "AdLf0208"]
 owners = ["AdLf0208"]
 owner_ids = [107615167]
