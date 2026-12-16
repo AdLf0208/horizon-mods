@@ -29,6 +29,14 @@ categories = ["technology", "utility"]
 tags = ["port", "energy", "charging", "machines"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "charginggadgets.hmod"
+sha256 = "436ac86fed15a5a7b0012fea6ee9278568fe92f2faf0ade8084eb0516959fd67"
+changelog = """ChargingGadgets 0.2.10 advancement schema fix @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49705040775 SUCCESS route github/full (RED49697667653 file<none> FAIL, RED49699130076 recipe give unlocked1 absent has_the_recipe FAIL schema defect in game, 49700449288 E0106, 49703998968 clippy and_then e2e PASS there) released0.2.110: gate licence0 dispatch0 manifest0.2.9 76f6955f 58813B PR #2457 OPEN-at-gate merged-by-publish main0.2.8 0.2.10 unused census one recipe-unlock advancement OR recipe_unlocked/inventory_changed diamond no display no toast/chat brief corrected from evidence schema vs 26.3 samples only diff conditions key recipe(1.21.1) vs recipes(26.3) pin parser reads only recipes has_the_recipe unsatisfiable as carried. Landed schema fix recipe->recipes +CONTENT.md pure runtime JSON-progress helpers+test harness /charginggadgets advancement via live PlayerRef::advancements (file readback unreliable in-run <none> after save-all red). Evidence unit38 fmt/clippy/native0 PASS legP absent->give done=true has_the_recipe=true ->revoke absent ->diamond done=true has_diamonds=true A-O+N+CONTROL EXIT0 SELFTEST EXIT1 at E (legP flip coded workflow stops E stated) screenshots read-opened agree hashes notes PNGs deleted. Package60434B 436ac86f x2 identical deployed root 0.2.10 check/fits0 gates slice0 e2e41strict0 verify1of1 skills PASS cleanup hosted-only target60K kept PNGs deleted report var/migration/slice-charginggadgets-advancements.md publishable yes Update fresh manual gh (#2457 MERGED checked)."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-16"
 game = "26.3"
