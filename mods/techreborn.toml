@@ -27,6 +27,14 @@ categories = ["technology"]
 tags = ["port", "energy", "machines"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "16f5f8f63090f3951dd74c707089c71417cef6aef22bfa14d615c4ee262633da"
+changelog = """TechReborn 0.2.4 slice 4 redstone control @7ec3f5b MIT rank1 dispatch0 OURS-on-main Update main0.2.2 (0.2.3 on open PR #2595): upstream RedstoneConfiguration is per-element IGNORED/ENABLED_ON/ENABLED_OFF valid on these machines only for item_io + power_io and never gates the furnace cook; implemented redstoneConfig NBT storage, /techreborn redstone <pos> <element> <state> GUI substitute, redstone= in info, POWER_IO capping battery charge/discharge at 0; blocked(no-dynamic-energy-capability) power_io on energy faces, blocked(no-dynamic-container-gating) item_io automation, recipe_processing not applicable. TDD red hosted EXIT:101 31 errors; green Circle 0096ad3f pipeline success ROUTE_DECISION backend=circle kind=full 46 tests (38+8) fmt/clippy0 e2e PASS EXIT:0 K ENABLED_ON lever off -> 0 E battery 800 lever on -> 800 E, ENABLED_OFF inverse IGNORED charges, inverted SELFTEST EXIT:1 naming C/H/J/K. Package 55,828 B sha 16f5f8f6 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e9/9 strict skills PASS."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
