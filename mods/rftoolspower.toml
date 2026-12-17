@@ -17,6 +17,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.32"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "328249d3cc20fe3043663fbd64ca5ac4ba00569df119f7ac4aaf7ad4ba00529f"
+changelog = """- Slice: coal generator GUI (GuiCoalGenerator) — menu JSON 180x152 energybar hint(10,7,8,54) showtext(false), redstone toggle (154,46), slot pixels (82,24)/(118,24); ContainerSetData value i16 explains /32 scaling; energy bar draws no text; container write merge_data resets transient menu data vector fixed.
+- Hosted TDD red run 50095612671: 234 passed 3 failed all not yet implemented, e2e FF leg red capacity data slot -1; green run 50160707955: 238 passed, fmt/clippy EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=generator-gui EXIT:1.
+- Package 0.1.32: 266,043 B, sha256 328249d3cc20fe3043663fbd64ca5ac4ba00569df119f7ac4aaf7ad4ba00529f, built x2 identical deployed by mirror; gates check-slice strict0, e2e 70/70, skills notes/vision/ci, verify-sdk-package 1/1; frame read-open 334317… recorded, PNGs deleted.
+- Next slice: power monitor GUI (clickable-control GUI the route now enables)."""
+
+[[versions]]
 version = "0.1.28"
 published = "2026-12-15"
 game = "26.3"
