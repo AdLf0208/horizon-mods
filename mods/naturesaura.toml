@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "06ca777c879686ff911cf1ae86c4ded38fba07584ca405035eb6f9d05abb26ba"
+changelog = """NaturesAura 0.2.30 — the altar's aura-container fill. Three blocked families re-checked at 7ec3f5b and stay blocked (bush target set: 0 BushBlock hits; breed handle: 0 set_in_love; player attack targeting: pin ctl cannot expose mob attack target). Carried the altar aura-container branch: upstream BlockEntityNatureAltar.tick drains 1,000/tick from its own container into a slot's IAuraContainer item, else runs the recipe; runtime::fill_container + ALTAR_FILL_PER_TICK/AURA_CACHE_MAX, altar_tick fills aura_cache and skips recipe tick. Red-first compile fail -> 107 tests passed; hosted run 50034934716 green: default PASS EXIT:0 phase AI 401000 -> 1000 slot=naturesaura:aura_cache x1 area=-210800, family leg FAIL 1000 expected 401000 EXIT:1 (attempt 3; prior two flaked on unrelated races, AD race now bounded poll). Package 159,278 B sha256 06ca777c879686ff911cf1ae86c4ded38fba07584ca405035eb6f9d05abb26ba, 148 entries, x2 byte-identical, check/fits green. Gates: check-slice strict, e2e 33/33+16/16, skills notes/vision/ci, verify-sdk-package 1/1. Note given brief predates hosted-only lint and fails check-skills --brief (reported, not rewritten).
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-16"
 game = "26.3"
