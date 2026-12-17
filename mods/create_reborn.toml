@@ -19,6 +19,18 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.16"
+published = "2026-12-17"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "984713f0b082942f2bd29d43d11d0eb3225029a25bea9af71f3d90a1d5d74750"
+changelog = """- Carried `create_reborn:hand_crank` block (facing × waterlogged), shaped recipe (3 oak_planks + andesite_alloy), drop-self loot, creative tab, and 100 regenerated assets (texture/model/blockstate/item/lang).
+- Runtime `Kind::HandCrank`/`HandCrankIdle`, `CRANK_RPM`/`CRANK_CAPACITY`, and a 100-tick turn window refreshed by main-hand right-click (expires and drains the network); 4 runtime + 5 lib tests.
+- Recorded deviations: both coaxial sides are driven; the window approximates hold-to-turn; sneak direction is `blocked(no-sneak-read)`; source constants are port-defined.
+- Hosted TDD: red run 50091078030 e2e FAIL expected 1 `create_reborn:hand_crank`, got None (`EXIT:1`); intermediates 50096027815 (fmt) and 50103167529 (selftest marker); green run 50110300115, 72 unit tests, fmt/clippy/native-build `EXIT:0`, e2e PASS `EXIT:0` (`rpm=32 class=fwd`, control stopped, window expired, re-armed), inverted SELFTEST FAIL `EXIT:1`.
+- Package 0.1.16: 86,790 B, sha256 `984713f0b082942f2bd29d43d11d0eb3225029a25bea9af71f3d90a1d5d74750`, built twice byte-identical, check/fits `EXIT:0`, verify-sdk-package 1/1."""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-17"
 game = "26.3"
