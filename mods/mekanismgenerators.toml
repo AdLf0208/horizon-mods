@@ -33,6 +33,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "921ce42962f3c4eb7180cfe65c4ce5e0812e48047f31c30c3bfcb3c4a71b478f"
+changelog = """- Slice 17: the Fusion Reactor multiblock — upstream `v1.21.1-10.7.19.85` re-derived (`FusionReactorValidator` 5×5×5 per-face wall grid, controller at top-face centre; `FusionReactorMultiblockData` burns D-T above 100,000,000 K and runs plasma→case→water/FE heat loop).
+- Implemented 5×5×5 formation scan with jar wall grid/controller rules, plasma/case burn + heat-transfer recurrence with queued-heat capacitor, port real `horizon:fluids` tank water boiling into steam, thermocouple FE buffer emitted to adjacent acceptors, and `/mekanismgenerators fusion info|laser|rate|fuel|ignite|water`; four blocks carried (controller, frame, port, laser focus matrix) with models, textures, lang, 26.3 loot, recipes, tag, creative tab.
+- Hosted proof run 50139590295: three formation refusals with jar reasons, formed 5×5×5 reactor, unignited control, exact 2 GJ laser reply (200,000,300 K), ignition above 100M K, tick-exact plasma/case/fuel/energy recurrence (69 ticks, MATCH), 2,000,000 mB water = steam + tanks with case 431,216 K below dry expectation, energy cube 32,000 → 468,000 FE; inverted `SELFTEST=fusion` `EXIT:1` with `(selftest: must fail)`.
+- Package 0.2.16: 241,263 B, sha256 `921ce42962f3c4eb7180cfe65c4ce5e0812e48047f31c30c3bfcb3c4a71b478f`, built twice byte-identical, check/fits 0, verify-sdk 1/1.
+- Gates all exit 0: check-slice, check-e2e-logs 24/24, check-skills notes/vision/ci, verify-sdk-package.
+- Next slice: fission reactor's port output modes, then turbine disperser plane if parent carries `mekanism:pressure_disperser`."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"
