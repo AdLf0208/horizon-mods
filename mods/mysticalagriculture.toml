@@ -21,6 +21,17 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "c2e6622a7b476c37b26a4ff4286d4d9482754dd60820b20c513180b4ea46523f"
+changelog = """- Slice 20: tier-3 redstone crop — ModCrops.java:56 REDSTONE tier THREE LazyIngredient.tag(c:dusts/redstone), E tertium_essence, CropRegistry default MysticalCropBlock, CropComponentIngredient E=essence S=prosperity_seed_base M=material items, crop hat/essence/seeds + recipe/seed/crafting/redstone.json (MEM/ESE/MEM) + recipe/essence/minecraft/redstone.json ring 8->12 redstone; no redstone_crop loot table (68 checked) fallback generated; 17 carried files re-check 0 pending jar sha1 4a774506…; no upstream defect.
+- Hosted red carry_content --check exit1 308 files 17 pending; green run 50158436523 (backend=github kind=full runner_label=ubuntu-24.04): ladder all EXIT:0 package x2 BUILD_CMP=identical check/fits0, redstone_seeds on farmland -> redstone_crop[age=0], grow 0->7 after 380 ticks, age7 loot 1 essence + 1 seeds 0 dust, young 0 essence +1 seeds, 4 tertium essence +4 redstone +1 prosperity seed base -> redstone_seeds, redstone-block control null, 8 essence -> 12 minecraft:redstone, short-ring control null, default EXIT:0, inverted SELFTEST FAIL expected 0 redstone_essence observed 1 EXIT:1.
+- Package 0.2.18: 126,091 B, sha256 c2e6622a7b476c37b26a4ff4286d4d9482754dd60820b20c513180b4ea46523f, 317 entries, deployed by mirror; verify-sdk-package 1/1 (no README drift); gates check-slice strict0, e2e 28/28, skills notes/vision/ci all0; 11 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: next plain-item tier-3 crop sculk_crop/sculk_essence/sculk_seeds (ModCrops SCULK tier THREE LazyIngredient.item(minecraft:sculk)); plant sculk_seeds farmland moisture7, grow age7, break drops sculk_essence>=1 sculk_seeds>=1 0 sculk; craft 4 tertium essence +4 sculk +1 prosperity seed base -> sculk_seeds with consumption and wrong-material control empty; SELFTEST=1 expects 0 sculk essence FAIL EXIT:1."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
