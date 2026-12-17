@@ -11,7 +11,8 @@ pub struct Message<'a> {
 }
 
 /// The staff commands and the node that gates each; `/ignore` and `/unignore` are open to everyone.
-pub const STAFF: [(&str, &str); 4] = [
+pub const STAFF: [(&str, &str); 5] = [
+    (perm::SLOWMODE, "slowmode"),
     (perm::SLOWMODE, "slowmode <seconds:integer>"),
     (perm::CHATLOCK, "chatlock"),
     (perm::CLEARCHAT, "clearchat"),

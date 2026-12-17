@@ -6,8 +6,10 @@
 
 use std::sync::Mutex;
 
+use mod_api::text::{TextClick, TextHover, TextStyle};
 use mod_api::{
-    Command, CommandArgumentValue, CommandInvocation, CommandSource, LoginBan, NodeCommand,
+    Command, CommandArgumentError, CommandArgumentKind, CommandArgumentType, CommandArgumentValue,
+    CommandInvocation, CommandSender, CommandSource, CommandSuggestion, LoginBan, NodeCommand,
     PlayerRef, ServerHost, Text,
 };
 
@@ -20,36 +22,82 @@ pub const VANILLA_ROOTS: [&str; 6] = ["kick", "ban", "ban-ip", "pardon", "pardon
 
 const USAGES: &[(&str, &str)] = &[
     (perm::KICK, "kick <player:player_name> [reason:text]"),
+    (perm::KICK, "kick"),
     (perm::BAN, "ban <player:player_name> [reason:text]"),
+    (perm::BAN, "ban"),
     (
         perm::BAN,
         "tempban <player:player_name> <duration:word> [reason:text]",
     ),
+    (perm::BAN, "tempban"),
     (perm::BAN_IP, "ban-ip <target:word> [reason:text]"),
+    (perm::BAN_IP, "ban-ip"),
     (perm::UNBAN, "pardon <player:player_name>"),
+    (perm::UNBAN, "pardon"),
     (perm::UNBAN, "unban <player:player_name> [reason:text]"),
+    (perm::UNBAN, "unban"),
     (perm::UNBAN_IP, "pardon-ip <address:word>"),
+    (perm::UNBAN_IP, "pardon-ip"),
     (perm::BANLIST, "banlist"),
     (perm::BANLIST, "banlist players"),
     (perm::BANLIST, "banlist ips"),
     (perm::WARN, "warn <player:player_name> [reason:text]"),
+    (perm::WARN, "warn"),
     (perm::MUTE, "mute <player:player_name> [reason:text]"),
+    (perm::MUTE, "mute"),
     (
         perm::MUTE,
         "tempmute <player:player_name> <duration:word> [reason:text]",
     ),
+    (perm::MUTE, "tempmute"),
     (perm::UNMUTE, "unmute <player:player_name> [reason:text]"),
+    (perm::UNMUTE, "unmute"),
     (perm::MUTELIST, "mutelist"),
     (perm::HISTORY, "history <player:player_name> [page:integer]"),
-    (perm::PUNISH, "punish <player:player_name> [template:text]"),
+    (perm::HISTORY, "history"),
+    (
+        perm::PUNISH,
+        "punish <player:player_name> [template:punishments:template] [flag:word]",
+    ),
+    (perm::PUNISH, "punish"),
     (perm::PURGE, "punishments purge <player:player_name>"),
 ];
+
+/// Completes configured punishment template names from live config.
+pub struct TemplateArgument;
+
+impl CommandArgumentType for TemplateArgument {
+    fn kind(&self) -> CommandArgumentKind {
+        CommandArgumentKind::Word
+    }
+
+    fn parse(&self, input: &str) -> Result<String, CommandArgumentError> {
+        Ok(input.to_owned())
+    }
+
+    fn suggest(&self, _: Option<&CommandSender>, prefix: &str) -> Vec<CommandSuggestion> {
+        store::with(|s| {
+            s.config
+                .templates
+                .keys()
+                .filter(|name| name.starts_with(prefix))
+                .map(CommandSuggestion::new)
+                .collect()
+        })
+        .unwrap_or_default()
+    }
+}
 
 /// Each usage behind its node and, for the built-in handler, the node's default level.
 pub fn usages(commands: &mut Vec<NodeCommand>) {
     for (node, usage) in USAGES {
         commands.push(Command::op(usage, perm::level(node)).with_node(&perm::node(node)));
     }
+}
+
+pub fn help_usages(commands: &mut Vec<Command>) {
+    commands.push(Command::new("punishments"));
+    commands.push(Command::new("punishments help"));
 }
 
 /// The node a root (and its first literal) needs.
@@ -111,7 +159,7 @@ fn words(inv: &CommandInvocation) -> (Vec<String>, bool) {
     let mut out = Vec::new();
     for arg in &inv.arguments {
         match &arg.value {
-            CommandArgumentValue::String(s) => {
+            CommandArgumentValue::String(s) | CommandArgumentValue::Custom { value: s, .. } => {
                 out.extend(s.split_whitespace().map(str::to_owned));
             }
             CommandArgumentValue::Integer(i) => out.push(i.to_string()),
@@ -296,7 +344,8 @@ pub struct Request {
 /// When the data file didn't load: tells the other holders of `punishments.notify` that someone
 /// tried, and gives the line that refuses the actor. None when the file is fine.
 fn broken_refusal(host: &mut dyn ServerHost, source: &CommandSource) -> Option<String> {
-    let (error, key) = store::with(|s| s.broken.clone().map(|e| (e, s.broken_notice()))).flatten()?;
+    let (error, key) =
+        store::with(|s| s.broken.clone().map(|e| (e, s.broken_notice()))).flatten()?;
     let notice = message(key, &[("error", &error)]);
     let actor = source_uuid(source);
     for uuid in perm::holders(host, perm::NOTIFY) {
@@ -452,7 +501,10 @@ fn punish_with(
         Some(Ok(id)) => (Some(id), None),
         Some(Err(e)) if req.kind == Kind::Ban => {
             log::warn!("[punishments] {} is banned, unrecorded: {e}", who.name);
-            return Err(message("ban-unrecorded", &[("player", &who.name), ("error", &e)]));
+            return Err(message(
+                "ban-unrecorded",
+                &[("player", &who.name), ("error", &e)],
+            ));
         }
         Some(Err(e)) if acts_unrecorded(req.kind) => (None, Some(e)),
         Some(Err(e)) => return Err(message("failed", &[("error", &e)])),
@@ -500,7 +552,11 @@ fn punish_with(
     announce(host, source, id, req.silent, &public);
     if let Some(e) = unrecorded {
         log::warn!("[punishments] {} was kicked, unrecorded: {e}", who.name);
-        say(host, "kick-unrecorded", &[("player", &who.name), ("error", &e)]);
+        say(
+            host,
+            "kick-unrecorded",
+            &[("player", &who.name), ("error", &e)],
+        );
     }
     Ok(())
 }
@@ -517,6 +573,17 @@ fn commit<R>(change: impl FnOnce(&mut model::Data) -> R) -> Result<R, String> {
 /// Runs one of the mod's commands; false when it isn't one.
 pub fn run(host: &mut dyn ServerHost, source: &CommandSource, inv: &CommandInvocation) -> bool {
     let lits: Vec<&str> = inv.literals.iter().map(String::as_str).collect();
+    if matches!(lits.as_slice(), ["punishments"] | ["punishments", "help"]) {
+        let allowed = perm::NODES
+            .iter()
+            .any(|(node, _)| perm::allowed(host, source, node));
+        if allowed {
+            send_help(host);
+        } else {
+            say(host, "no-permission", &[]);
+        }
+        return true;
+    }
     let Some(node) = node_of(&lits) else {
         return false;
     };
@@ -567,12 +634,138 @@ pub fn run(host: &mut dyn ServerHost, source: &CommandSource, inv: &CommandInvoc
     true
 }
 
+fn send_help(host: &mut dyn ServerHost) {
+    let mut title_style = TextStyle::default();
+    title_style.color = Some("gold".into());
+    title_style.bold = Some(true);
+    let _ = host
+        .commands()
+        .feedback(Text::literal("Punishments").with_style(title_style));
+    let rows = [
+        (
+            "/punish <player> [template] [-s]",
+            "/punish ",
+            false,
+            "open punish menu or apply a ladder template",
+        ),
+        (
+            "/ban <player> [reason]",
+            "/ban ",
+            false,
+            "permanently ban a player",
+        ),
+        (
+            "/tempban <player> <duration> [reason]",
+            "/tempban ",
+            false,
+            "temporarily ban a player",
+        ),
+        (
+            "/ban-ip <player|ip> [reason]",
+            "/ban-ip ",
+            false,
+            "ban an IP address (or /pardon-ip)",
+        ),
+        (
+            "/unban <player> [reason]",
+            "/unban ",
+            false,
+            "lift a player's ban (alias: /pardon)",
+        ),
+        (
+            "/mute <player> [reason]",
+            "/mute ",
+            false,
+            "permanently mute a player",
+        ),
+        (
+            "/tempmute <player> <duration> [reason]",
+            "/tempmute ",
+            false,
+            "temporarily mute a player",
+        ),
+        (
+            "/unmute <player> [reason]",
+            "/unmute ",
+            false,
+            "lift a player's mute",
+        ),
+        (
+            "/warn <player> [reason]",
+            "/warn ",
+            false,
+            "record and deliver a warning",
+        ),
+        (
+            "/kick <player> [reason]",
+            "/kick ",
+            false,
+            "disconnect a player",
+        ),
+        (
+            "/history <player> [page]",
+            "/history ",
+            false,
+            "view a player's punishment history",
+        ),
+        (
+            "/banlist",
+            "/banlist",
+            true,
+            "list active player and IP bans",
+        ),
+        ("/mutelist", "/mutelist", true, "list active mutes"),
+        (
+            "/punishments purge <player>",
+            "/punishments purge ",
+            false,
+            "delete a player's punishment history",
+        ),
+    ];
+    for (syntax, cmd, run, desc) in rows {
+        let mut cmd_style = TextStyle::default();
+        cmd_style.color = Some("white".into());
+        cmd_style.click = Some(if run {
+            TextClick::RunCommand(cmd.into())
+        } else {
+            TextClick::SuggestCommand(cmd.into())
+        });
+        cmd_style.hover = Some(TextHover::Text(Box::new(Text::literal(if run {
+            "Click to run"
+        } else {
+            "Click to pre-fill"
+        }))));
+        let mut sep_style = TextStyle::default();
+        sep_style.color = Some("dark_gray".into());
+        let mut desc_style = TextStyle::default();
+        desc_style.color = Some("gray".into());
+        let line = Text::literal("  ")
+            .append(Text::literal(syntax).with_style(cmd_style))
+            .append(Text::literal(" — ").with_style(sep_style))
+            .append(Text::literal(desc).with_style(desc_style));
+        let _ = host.commands().feedback(line);
+    }
+}
+
 fn usage_of(root: &str) -> String {
-    USAGES
+    let raw = USAGES
         .iter()
         .find(|(_, u)| u.split(' ').next() == Some(root))
-        .map(|(_, u)| (*u).to_owned())
-        .unwrap_or_default()
+        .map(|(_, u)| *u)
+        .unwrap_or(root);
+    let clean: Vec<String> = raw
+        .split(' ')
+        .map(|tok| {
+            if let Some(inner) = tok.strip_prefix('<').and_then(|s| s.strip_suffix('>')) {
+                format!("<{}>", inner.split(':').next().unwrap_or(inner))
+            } else if let Some(inner) = tok.strip_prefix('[').and_then(|s| s.strip_suffix(']')) {
+                format!("[{}]", inner.split(':').next().unwrap_or(inner))
+            } else {
+                tok.to_owned()
+            }
+        })
+        .collect();
+    format!("/{}", clean.join(" "))
 }
 
 /// `/ban`, `/tempban`, `/mute`, `/tempmute`, `/warn`, `/kick`: the player, a duration (required by
@@ -717,7 +910,10 @@ fn ban_ip(
         Some(Ok(id)) => id,
         Some(Err(e)) => {
             log::warn!("[punishments] {address} is banned, unrecorded: {e}");
-            return Err(message("ban-unrecorded", &[("player", &address), ("error", &e)]));
+            return Err(message(
+                "ban-unrecorded",
+                &[("player", &address), ("error", &e)],
+            ));
         }
         None => return Err(message("not-dedicated", &[])),
     };
@@ -852,9 +1048,15 @@ fn unban(
     }
     let lift = lifted(host, source, rest);
     // The engine's list is lifted already: a history that can't be saved is told, not hidden.
-    if let Err(e) = commit(|data| data.lift(Kind::Ban, Target::Player(uuid), &lift, duration::now())) {
+    if let Err(e) =
+        commit(|data| data.lift(Kind::Ban, Target::Player(uuid), &lift, duration::now()))
+    {
         log::warn!("[punishments] the ban of {shown} is lifted, unrecorded: {e}");
-        say(host, "lift-unrecorded", &[("player", &shown), ("error", &e)]);
+        say(
+            host,
+            "lift-unrecorded",
+            &[("player", &shown), ("error", &e)],
+        );
     }
     let public = message("public-unban", &[("player", &shown), ("staff", &lift.by)]);
     announce(host, source, None, silent, &public);
@@ -897,7 +1099,11 @@ fn unban_ip(
         )
     }) {
         log::warn!("[punishments] the ban of {address} is lifted, unrecorded: {e}");
-        say(host, "lift-unrecorded", &[("player", address), ("error", &e)]);
+        say(
+            host,
+            "lift-unrecorded",
+            &[("player", address), ("error", &e)],
+        );
     }
     let public = message(
         "public-unban-ip",
@@ -929,9 +1135,8 @@ fn unmute(
     }
     let lift = lifted(host, source, rest);
     // Saved first: an unmute a restart would undo isn't made.
-    let count = commit(|data| {
-        data.lift(Kind::Mute, Target::Player(who.uuid), &lift, duration::now())
-    })?;
+    let count =
+        commit(|data| data.lift(Kind::Mute, Target::Player(who.uuid), &lift, duration::now()))?;
     if count == 0 {
         return Err(message("not-muted", &[("player", &who.name)]));
     }
@@ -1227,7 +1432,11 @@ fn punish_menu(
     Ok(())
 }
 
-fn purge(host: &mut dyn ServerHost, source: &CommandSource, words: &[String]) -> Result<(), String> {
+fn purge(
+    host: &mut dyn ServerHost,
+    source: &CommandSource,
+    words: &[String],
+) -> Result<(), String> {
     let Some(name) = words.first() else {
         return Err(message("usage", &[("usage", &usage_of("punishments"))]));
     };
@@ -1331,10 +1540,23 @@ mod tests {
 
     #[test]
     fn the_engines_own_actions_run_while_the_history_is_broken() {
-        for node in [perm::KICK, perm::BAN, perm::BAN_IP, perm::UNBAN, perm::UNBAN_IP, perm::BANLIST] {
+        for node in [
+            perm::KICK,
+            perm::BAN,
+            perm::BAN_IP,
+            perm::UNBAN,
+            perm::UNBAN_IP,
+            perm::BANLIST,
+        ] {
             assert!(runs_while_broken(node), "{node}");
         }
-        for node in [perm::MUTE, perm::UNMUTE, perm::WARN, perm::HISTORY, perm::PURGE] {
+        for node in [
+            perm::MUTE,
+            perm::UNMUTE,
+            perm::WARN,
+            perm::HISTORY,
+            perm::PURGE,
+        ] {
             assert!(!runs_while_broken(node), "{node}");
         }
         // A kick or ban that can't be recorded still happens; a mute or warning lives only in

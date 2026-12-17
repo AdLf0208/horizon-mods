@@ -614,6 +614,8 @@ pub mod smp_market_menu;
 pub mod smp_market_prices;
 #[path = "rules/smp_nick.rs"]
 pub mod smp_nick;
+#[path = "rules/smp_orderbook.rs"]
+pub mod smp_orderbook;
 #[path = "rules/smp_perm.rs"]
 pub mod smp_perm;
 #[path = "rules/smp_ping.rs"]
@@ -622,6 +624,8 @@ pub mod smp_ping;
 pub mod smp_places;
 #[path = "rules/smp_presence.rs"]
 pub mod smp_presence;
+#[path = "rules/smp_proximity.rs"]
+pub mod smp_proximity;
 #[path = "rules/smp_recipes.rs"]
 pub mod smp_recipes;
 #[path = "rules/smp_report.rs"]

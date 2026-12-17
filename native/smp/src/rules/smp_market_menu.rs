@@ -20,6 +20,7 @@ const BACK: usize = 45;
 const NEWS: usize = 46;
 const PREV: usize = 47;
 const BALANCE: usize = 48;
+pub const EXCHANGE: usize = 50;
 const NEXT: usize = 51;
 const CLOSE: usize = 53;
 const CATEGORY_SLOTS: [usize; 21] = [
@@ -68,12 +69,14 @@ pub enum Cell {
     Prev,
     Next,
     Balance,
+    Orders,
     Close,
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Click {
     Nothing,
+    Orders(Page),
     /// The page changed: show it.
     Show,
     Buy(String, u32),
@@ -128,6 +131,9 @@ impl Menus {
             *c = Cell::Filler;
         }
         cells[BALANCE] = Cell::Balance;
+        if market.orders.enabled {
+            cells[EXCHANGE] = Cell::Orders;
+        }
         cells[CLOSE] = Cell::Close;
         match page {
             Page::Main => {
@@ -156,20 +162,20 @@ impl Menus {
                 cells[ICON] = Cell::Detail(id.clone());
                 let p = market.items.get(id).copied().unwrap_or_default();
                 for (slot, n) in BUYS {
-                    cells[slot] = if p.buy > 0 {
+                    cells[slot] = if p.buy > 0 || market.orders.enabled {
                         Cell::Buy(id.clone(), n)
                     } else {
                         Cell::Filler
                     };
                 }
                 for (slot, n) in SELLS {
-                    cells[slot] = if p.sell > 0 {
+                    cells[slot] = if p.sell > 0 || market.orders.enabled {
                         Cell::Sell(id.clone(), n)
                     } else {
                         Cell::Filler
                     };
                 }
-                if p.sell > 0 {
+                if p.sell > 0 || market.orders.enabled {
                     cells[SELL_ALL] = Cell::SellAll(id.clone());
                 }
                 cells[CHART_DAY] = Cell::Chart(id.clone(), Chart::Day);
@@ -196,6 +202,7 @@ impl Menus {
         let cats = categories(shop, market);
         match (cells.get(slot), page.clone()) {
             (Some(Cell::Close), _) => Click::Close,
+            (Some(Cell::Orders), from) => Click::Orders(from),
             (Some(Cell::Category(..)), Page::Main) => {
                 match CATEGORY_SLOTS.iter().position(|s| *s == slot) {
                     Some(i) if i < cats.len() => {
