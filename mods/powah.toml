@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-17"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "c1dedc2c034d51a0e048c20e08f2bf68e90557ed62f31975a9e2f52dd6e36a22"
+changelog = """Powah 0.2.52 solar panel screen and buttons slice 52 @7ec3f5b LGPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.42 PR #2666 branch head 0.2.51 (0.2.51+0.2.50+... on PR #2666): upstream SolarScreen/SolarContainer/SolarTile/SideConfig/AbstractEnergyScreen/AbstractTileScreen/Containers; red hosted run 50090376646 a26fde6 Groundbox ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 FAIL solar panel use did not open container screen screen playing EXIT:1; green run 50097965520 e21fe2e ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (queue GH queued 50 active, Sengi 12/8, Groundbox 4/4, BuildPulse HTTP 401, Circle token invalid) fmt0 190 passed0 clippy0 package x2 BUILD_CMP=identical check/fits0 e2e PASS EXIT:0 inverted SELFTEST=solarbuttons EXIT:1; in game use opened screen container title Solar Panel (Starter) slots36 container[] slot-9 at 133,108 panel origin 125,49+8,59 redstone on/off/ignore down face extract->none->extract up refused twice isEnergyPresent down only all widget toggling down; earlier attempt 50095216807 failed fmt gate glued doc comment fixed. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 afe7b9fb verdict recorded PNGs deleted. Package 844,985 B sha c1dedc2c034d51a0e048c20e08f2bf68e90557ed62f31975a9e2f52dd6e36a22 x2 byte-identical deployed mirror verify-sdk1/1 190 passed check fits; gates slice strict0 e2e242/242 strict skills notes vision ci verify-sdk1/1 all0. Next thermo generator screen ThermoScreen over its container then buttons gap other machine screens thermo magmator transmitter ender cell reactor not ported one per slice; machines thermo Part owns BE tank saved compound menu one content declaration one container press pair slices 44/46/47/49/51/52 proved storage-like tile with tank every face energy side side press walks four-type cycle; in-game empty-handed use of placed thermo generator opens screen titled by block parsed slots jar bounds redstone widget cycles mode /powah info side widget walks face /powah side read-open frame agrees SELFTEST inverts cycle EXIT:1."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-16"
 game = "26.3"
