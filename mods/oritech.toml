@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-17"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "e8536e3884bd86290aa845423d1ebdcfe6f439b3c3d5c02100923fc78bea25b1"
+changelog = """Oritech 0.2.49 Bio Generator slice 41 @7ec3f5b MIT? rank0 dispatch0 OURS-on-main Update main? PR #2681 branch head 0.2.48 (0.2.48+0.2.47+... on PR #2681): jar inventory found BioGeneratorBlock/FuelGeneratorBlock beside basic and lava generators; Bio Generator ported oritech:bio_generator_block one core above controller assembles it burns jar oritech:bio_generator table one input slot 100,000 FE buffer no insert 512 extract 64 FE a burning tick ten-target push; carried fuel rawbio over #oritech:biomatter vanilla saplings/seeds/crops/plant matter one oak sapling 300 ticks exactly 19,200 FE; Fuel generator not landed its fuels #c:oil #c:diesel #c:turbofuel #c:naphtha oritech:still_heavy_oil uncarried fluids no in-game source recorded; six of seven biogen recipes not carried items do not exist recorded. Hosted ROUTE_DECISION backend=github kind=full red run 50022507659 ladder green 292 passed e2e FAIL EXIT:1 at BG1 [8,100,6] is not a mod block entity; attempt2 50036703993 ladder red missing BIO_RECIPE registration test fixed e2e PASS inverted leg timed out at 2400s branch timeout raised 9000s; green run 50075906437 success unit 292 passed fmt/clippy0 default e2e PASS EXIT:0 BG2 burning 252/300 48 ticks made exactly 3072 FE one sapling burn exactly 19200 FE BG3 unfed control 0 inverted SELFTEST=bio FAIL EXIT:1 buffer should hold 19264 not 19200. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: headless (tools/e2e.sh makes no ctl screenshot call offscreen run cannot capture frame), no frames, no visual claim. Package built twice hosted deployed mirror 525,194 B sha e8536e3884bd86290aa845423d1ebdcfe6f439b3c3d5c02100923fc78bea25b1 0.2.49 check/fits0; gates slice strict0 e2e114/114 strict skills notes vision ci 0 verify-sdk green 17 lines fails only README.md archive-equals-tree hosted-flow artifact fix belongs gh-slice.sh prepare. Next ore-processing dust chain gap slice-1 deviation 6 117 of 124 pulverizer recipes uncarried naming Oritech dusts/clumps/gems coverage recipe:* not ported; machines already run work jar dust/clump/gem items plus recipes; prove one carried ore -> dust in out0 after exactly time at 32 FE/t parsed /oritech info dust smelted back ingot exact FE nine small dusts combine into one real crafting table; fuel generator uncarried fluids splicer GUI button hunter-mode cycle age-less crop query comparator modes augment stations unchanged."""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-16"
 game = "26.3"
