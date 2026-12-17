@@ -1,5 +1,5 @@
 id = "silentgems"
-kind = "mod"
+kind = "native-mod"
 name = "Silent's Gems"
 summary = "21 gems with storage blocks and 84 ores, plus overworld, nether and end worldgen."
 description = """
@@ -42,6 +42,14 @@ source = "https://github.com/AdLf0208/silentgems"
 icon = "icons/silentgems.png"
 categories = ["technology", "game-mechanics"]
 tags = ["port", "gems", "ores", "worldgen"]
+
+[[versions]]
+version = "5.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "silentgems.hmod"
+sha256 = "db2858521420bfb9d14e1bc90eede7ae92733ed1dfc60fc75eaf1a2af752c842"
+changelog = """SilentGems 5.2.5 slice 7 gem building-block variants @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main entry kind=mod (kind-cannot-change; PR #2591 open carrying 5.2.3; 5.2.5 unused): 126 blocks 21 gems x _bricks _tiles _small_bricks polished_ smooth_ chiseled_ from gap 1 content-carry like glass; glass 5.2.4 not redone; on-disk brief stale 5.2.4 glass brief dispatch slice matches notes tail. TDD red GH run 49944292267 FAIL creative tab misses silentgems:ruby_bricks EXIT:1 first green attempt exposed harness bug peridot_bricks missing 126 stacks overflow 36-slot inventory fixed batching gives by 30; green GH run 49954460054 6b8185c ROUTE_DECISION backend=github kind=full ladder fmt/unit16/clippy0 native-build0 package0 e2e PASS EXIT:0 126/126 give place+bind bricks self-drop 6 family recipes ->12 with 2 empty controls unknown id refused inverted SELFTEST=1 EXIT:1 naming building_readback=silentgems:ruby_bricks bricks_drop=1. CI: backend=github; single backend no other backend tried. Visual: 1 frame read-open sha256 49965dfa glass row on End platform agrees parsed 21/21 read-back PNG deleted SCREENSHOT-HASHES.txt. Package 863,023 B sha prefix db285852 2,518 entries version 5.2.5 x2 byte-identical check/fits0 verify-sdk 1/1; gates slice strict0 e2e12/12 strict skills PASS vision PASS ci PASS. Next glowrose plants <gem>_glowrose + potted_<gem>_glowrose cutout model potted no-item variant mayPlaceOn rule."""
 
 [[versions]]
 version = "5.2.0"
