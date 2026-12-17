@@ -162,9 +162,13 @@ impl Hooks for Mod {
     #[listener(priority = -200)]
     fn server_chat(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::ServerChatEvent<'_>,
     ) -> Flow {
+        // A line typed for the market's search is that and nothing else.
+        if glue::search_heard(&mut Game::new(host), event.player, event.raw_text) {
+            return Flow::Cancel;
+        }
         // A player whose chat goes to their team: the line is theirs alone, no ping and no public line.
         if glue::team_chat_heard(event.player, event.raw_text, event.replies) {
             return Flow::Cancel;
@@ -583,6 +587,7 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerRespawnedEvent<'_>,
     ) {
         glue::spawn_news(event.player, "respawn");
+        border_glue::respawned(event.player);
     }
 
     /// A spawn point is set (a bed, an anchor, a command) or reset: a player with one never starts at a random

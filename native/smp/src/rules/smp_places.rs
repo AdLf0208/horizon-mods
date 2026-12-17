@@ -47,6 +47,9 @@ pub struct Config {
     pub rtp_attempts: i64,
     /// How long `/rtp` waits, after the warmup, for the land to load.
     pub rtp_search_seconds: i64,
+    /// `/rtp near` lands within this many blocks of the spawn; 0 turns it off (`/rtp` then goes straight to
+    /// spread out, with no menu).
+    pub rtp_near_distance: i64,
 }
 
 impl Default for Config {
@@ -68,6 +71,7 @@ impl Default for Config {
             rtp_cooldown_seconds: 10,
             rtp_attempts: 6,
             rtp_search_seconds: 30,
+            rtp_near_distance: 500,
         }
     }
 }
@@ -120,11 +124,21 @@ pub type Bounds = [f64; 4];
 /// The Overworld, the only level `/rtp` goes to.
 pub const OVERWORLD: &str = "minecraft:overworld";
 
+/// Where `/rtp` goes: the whole ring (`rtp_min_distance` to `rtp_max_distance`), or near the spawn.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RtpArea {
+    Spread,
+    Near,
+}
+
 /// An `/rtp` looking for its spot.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Rtp {
     /// Where the distances count from.
     centre: (f64, f64),
+    /// How far from `centre` the spot may be (blocks).
+    min: f64,
+    max: f64,
     border: Option<Bounds>,
     /// Columns drawn on the ring, not asked about yet: `rtp_screen` turns the dry ones into `chunks`.
     candidates: Vec<(i32, i32)>,
@@ -574,9 +588,14 @@ impl Places {
     /// `/rtp`: refused outside the Overworld and during its cooldown;
     /// otherwise the chunks to try are drawn and the warmup starts. The
     /// distances count from the spawn (`/setspawn`), 0 0 without one.
-    fn rtp(&mut self, me: &Body, now: i64) -> Vec<Out> {
+    fn rtp(&mut self, me: &Body, now: i64, area: RtpArea) -> Vec<Out> {
         if me.at.dimension != OVERWORLD {
             return vec![Out::Error("/rtp only works in the Overworld.".into())];
+        }
+        if area == RtpArea::Near && self.config.rtp_near_distance <= 0 {
+            return vec![Out::Error(
+                "/rtp near is off on this server: use /rtp spread.".into(),
+            )];
         }
         let key = smp_store::uuid_string(me.uuid);
         if let Some(&t) = self.data.rtp.get(&key) {
@@ -588,18 +607,26 @@ impl Places {
                 ))];
             }
         }
-        self.rtp_start(me, now, false, true)
+        self.rtp_start(me, now, false, true, area)
     }
 
     /// Draws the chunks to try and starts `/rtp`'s search; `welcome` makes it a random start (no warmup, nothing
     /// calls it off, and it leaves `/back` and the teleport cooldown alone). `rtp_cooldown` is a respawn
     /// start's: landing still starts the `/rtp` cooldown.
-    fn rtp_start(&mut self, me: &Body, now: i64, welcome: bool, rtp_cooldown: bool) -> Vec<Out> {
+    fn rtp_start(
+        &mut self,
+        me: &Body,
+        now: i64,
+        welcome: bool,
+        rtp_cooldown: bool,
+        area: RtpArea,
+    ) -> Vec<Out> {
         let centre = match &self.data.spawn {
             Some(s) if s.dimension == OVERWORLD => (s.x, s.z),
             _ => (0.0, 0.0),
         };
-        let candidates = self.rtp_columns(centre, self.border);
+        let (min, max) = self.rtp_range(area);
+        let candidates = self.rtp_columns(centre, self.border, min, max);
         if candidates.is_empty() {
             return vec![Out::Error(
                 "No land for /rtp: the world border is too close to the spawn.".into(),
@@ -608,6 +635,8 @@ impl Places {
         let border = self.border;
         let to = To::Random(Rtp {
             centre,
+            min,
+            max,
             border,
             candidates,
             chunks: Vec::new(),
@@ -689,7 +718,8 @@ impl Places {
             Some(s) if s.dimension == OVERWORLD => (s.x, s.z),
             _ => (0.0, 0.0),
         };
-        let mut columns = self.rtp_columns(centre, self.border);
+        let (min, max) = self.rtp_range(RtpArea::Spread);
+        let mut columns = self.rtp_columns(centre, self.border, min, max);
         columns.retain(|&(x, z)| !claimed(x, z));
         columns.truncate(JOIN_CANDIDATES);
         let spot = terrain(&columns).and_then(|seen| {
@@ -860,11 +890,26 @@ impl Places {
         self.changed |= changed;
     }
 
+    /// The distances an `/rtp` of this area keeps from the spawn.
+    fn rtp_range(&self, area: RtpArea) -> (f64, f64) {
+        match area {
+            RtpArea::Spread => {
+                let min = self.config.rtp_min_distance.max(0) as f64;
+                (min, (self.config.rtp_max_distance as f64).max(min))
+            }
+            RtpArea::Near => (0.0, self.config.rtp_near_distance.max(0) as f64),
+        }
+    }
+
     /// Up to `RTP_CANDIDATES` distinct columns drawn on the ring, inside the border (none when the border leaves no
     /// room).
-    fn rtp_columns(&mut self, centre: (f64, f64), border: Option<Bounds>) -> Vec<(i32, i32)> {
-        let min = self.config.rtp_min_distance.max(0) as f64;
-        let max = (self.config.rtp_max_distance as f64).max(min);
+    fn rtp_columns(
+        &mut self,
+        centre: (f64, f64),
+        border: Option<Bounds>,
+        min: f64,
+        max: f64,
+    ) -> Vec<(i32, i32)> {
         let mut columns = Vec::new();
         // Drawn until enough fall inside the border: a border that cuts the
         // ring takes more draws (a few microseconds each).
@@ -917,10 +962,7 @@ impl Places {
     fn pick(&mut self, rtp: &Rtp, ground: &Ground) -> Option<Place> {
         let ok: Vec<bool> = ground.palette.iter().map(|n| ground_ok(n)).collect();
         let room: Vec<bool> = ground.palette.iter().map(|n| room_ok(n)).collect();
-        let (min, max) = (
-            self.config.rtp_min_distance.max(0) as f64,
-            self.config.rtp_max_distance as f64,
-        );
+        let (min, max) = (rtp.min, rtp.max);
         let safe: Vec<&(i32, i32, i32, [u16; 3])> = ground
             .columns
             .iter()
@@ -1123,7 +1165,8 @@ impl Places {
                 "You have played here for {}.",
                 duration(self.played_seconds(me.uuid))
             ))],
-            ("rtp" | "wild", []) => self.rtp(body, now),
+            ("rtp" | "wild", [] | ["spread"]) => self.rtp(body, now, RtpArea::Spread),
+            ("rtp" | "wild", ["near"]) => self.rtp(body, now, RtpArea::Near),
             ("spawn", []) => match self.data.spawn.clone() {
                 Some(p) => self.start(body, To::Spawn(p), now),
                 None => vec![Out::Error(
@@ -1321,7 +1364,7 @@ impl Places {
                     "tpa" => "Usage: /tpa <player>",
                     "tpahere" => "Usage: /tpahere <player>",
                     "tpaccept" | "tpdeny" => "Usage: /tpaccept [player], /tpdeny [player]",
-                    "rtp" | "wild" => "Usage: /rtp",
+                    "rtp" | "wild" => "Usage: /rtp [near|spread]",
                     _ => "You may not use this command.",
                 }
                 .into(),
@@ -1358,7 +1401,7 @@ impl Places {
         for (uuid, charge_rtp) in queued {
             match bodies.iter().find(|b| b.uuid == uuid) {
                 Some(me) if me.at.dimension == OVERWORLD && me.health > 0.0 => {
-                    self.rtp_start(me, now, true, charge_rtp);
+                    self.rtp_start(me, now, true, charge_rtp, RtpArea::Spread);
                 }
                 Some(_) => {}
                 None => self.welcome_queue.push((uuid, charge_rtp)),
@@ -1938,7 +1981,17 @@ mod tests {
         now: i64,
         land: &mut dyn FnMut(u128, (i32, i32)) -> Option<Ground>,
     ) -> (Vec<Out>, Vec<Teleport>) {
-        let out = p.command(&player(A, 0), here, now, "rtp").unwrap();
+        rtp_line(p, here, now, "rtp", land)
+    }
+    /// `rtp_to` for another form of the command (`rtp near`).
+    fn rtp_line(
+        p: &mut Places,
+        here: &[Body],
+        now: i64,
+        line: &str,
+        land: &mut dyn FnMut(u128, (i32, i32)) -> Option<Ground>,
+    ) -> (Vec<Out>, Vec<Teleport>) {
+        let out = p.command(&player(A, 0), here, now, line).unwrap();
         assert_eq!(
             out,
             vec![Out::Reply("Teleporting in 3 s: don't move.".into())]
@@ -2025,6 +2078,54 @@ mod tests {
         assert!(
             matches!(&out[0], Out::Error(s) if s.contains("world border")),
             "{out:?}"
+        );
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn rtp_near_stays_within_500_blocks_of_the_spawn_and_spread_does_not() {
+        let d = dir();
+        let mut p = Places::open(&d, Config::default()).unwrap();
+        p.rng = 5;
+        for i in 0..40 {
+            let here = [body(A, 0.0)];
+            let (_, go) = rtp_line(&mut p, &here, i * 10_000_000, "rtp near", &mut |_, c| {
+                grass(c)
+            });
+            assert_eq!(go.len(), 1);
+            assert!(distance(&go[0]) <= 500.0, "{:?}", go[0].to);
+            let (_, go) = rtp_line(
+                &mut p,
+                &here,
+                i * 10_000_000 + 5_000_000,
+                "rtp spread",
+                &mut |_, c| grass(c),
+            );
+            assert!(
+                (500.0..=10_000.0).contains(&distance(&go[0])),
+                "{:?}",
+                go[0].to
+            );
+        }
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn rtp_near_is_refused_when_its_distance_is_zero() {
+        let d = dir();
+        let config = Config {
+            rtp_near_distance: 0,
+            ..Config::default()
+        };
+        let mut p = Places::open(&d, config).unwrap();
+        let out = p
+            .command(&player(A, 0), &[body(A, 0.0)], 0, "rtp near")
+            .unwrap();
+        assert_eq!(
+            out,
+            vec![Out::Error(
+                "/rtp near is off on this server: use /rtp spread.".into()
+            )]
         );
         let _ = std::fs::remove_dir_all(d);
     }
