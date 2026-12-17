@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-17"
+game = "26.3"
+file = "pocketstorage.hmod"
+sha256 = "cfa719c96c0626fc1449e930e20c7640171a30d6e3540bfa3f44ea1801663a19"
+changelog = """PocketStorage 0.2.18 tier-4 menu paging top-up @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.17: paging implementation adopted finish-only; in-flight run 49899722144 success; W counterfactual PAGE_SELFTEST pushed and hosted final GH run 49912584170 branch 78602ec success ROUTE_DECISION backend=github kind=full fmt/unit/clippy0 69 passed default e2e PASS EXIT:0 phases A-W inverted SELFTEST EXIT:1 inverted PAGE_SELFTEST EXIT:1 FAIL page-selftest slot 54 holds 0 after page-2 click flipped expectation fails as it must. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 6 frames per run verdict recorded hashes text PNGs deleted. Package 76,506 B sha cfa719c9 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e95/95 strict skills PASS vision PASS ci PASS. Audit-closed at pin (all remaining gaps pin-blocked; next pin re-gate)."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-15"
 game = "26.3"
