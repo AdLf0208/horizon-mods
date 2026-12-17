@@ -40,6 +40,18 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "0b1f310fcc4c2cd8338b62ff162cbc75832199c2374cb96e9f5f367334f24ce2"
+changelog = """- Bound-container/bound-machine bridge now talks to a configured target side instead of the first horizontal neighbour: `/integratedcrafting target <pos> <side>` saves it, the readout names it, both bridges use it, and an unsaved interface keeps the old scan.
+- `SELFTEST=1` now inverts phase T (phase S moved to `SELFTEST=cancel`); no redo of 0.2.12 cancel or 0.2.11 priorities.
+- Hosted TDD: red runs 50090018139 (fmt) and 50091921877 (unit `EXIT:101`, 28 errors), green final run 50119677658 SUCCESS (96 passed, fmt/clippy/native0, e2e PASS/`EXIT:0`, inverted `EXIT:1`).
+- Delivered package 0.2.13: 81,153 B, sha256 `0b1f310f...`, check/fits0, verify-sdk-package 1/1; check-slice/e2e/skills/vision/ci all exit 0.
+- Next slice: settings screen's target button."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
