@@ -34,6 +34,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-17"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "b81592eb494cea75911f60d7b3e995d5e20785868a1d5b7a39e541751925974c"
+changelog = """- Reinforced turbine variant and remaining turbine parts landed; 4 new reinforced tests red first (`not yet implemented`), then 141 unit tests green.
+- Hosted green run 50106744877: fmt/clippy `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST `EXIT:1`.
+- In game: 7x5x5 reinforced turbine forms at 2,780,000 FE / 50,000,000 FE/t vs basic 840,000 / 50,000; reinforced active reactor drives rotor to speed 29.9 with reinforced tap at 155/50,000,000 FE; reinforced charging port at 25,000 FE/t moves stone input->output; creative steam generator fills closed turbine to exactly 13,000 mB.
+- Package 0.2.27: 351,791 B, sha256 `b81592eb494cea75911f60d7b3e995d5e20785868a1d5b7a39e541751925974c`, check/fits `EXIT:0`; hosted artefact 351,254 B `d751c789...` kept as run evidence (stale author README drift recorded as tooling gap).
+- All final gates exit 0: check-slice, check-e2e-logs 51/51, check-skills notes/vision/ci, verify-sdk-package 1/1.
+- Recorded gaps: redstone port sensor config is GUI-only; passive turbine ports not carried; computer port blocked."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
