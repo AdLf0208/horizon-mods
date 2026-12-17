@@ -30,6 +30,19 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.61"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "8174c7009e1089d28a47f72d2fc52e2d1cdf117b3bf67ca680fd1d1a98cba587"
+changelog = """- Slice 62: the Configurator item's side-config cycling — carried `mekanism:configurator` item (declaration, item/handheld model, jar texture, lang, `mekanism:configurators` tag, shaped stand-in recipe, tab) + `runtime::ConfiguratorAction`/`configurator_click` + support `EJECTOR_BLOCKS`, `configurator_patch`/`configurator_apply`, `ConfiguratorClick` block Part on every ejector block and `ConfiguratorItem` item Part. Plain click cycles saved side map (`output`↔`none`) on `use_item_on`; sneak click flips `machine_eject` on item `use_on` (vanilla sneak gate skips block phase).
+- Hosted TDD red run 50117806538 @`dec2362`: ladder FAILED as intended E0425 x11 / E0433 x4 `EXIT:101`; attempts 50126335790 (E0308 glue test), 50136175124 (ladder green; leg K1 line of sight).
+- Hosted green run 50145219647 @`8338943` SUCCESS: fmt `EXIT:0`, 254 tests `EXIT:0`, clippy `-D warnings` `EXIT:0`, package x2 `EXIT:0`, check `EXIT:0`, fits `EXIT:0`, legs 1-44 green; package deployed by mirror 440,555 B 0.2.61.
+- In-game K1-K5: map `{south: "output"}` then `{south: "none"}`, `machine_eject: 1b`, info `, eject`, chest parsed smelted ingot with output slot empty, non-ejector block unchanged; PASS `EXIT:0`; inverted `SELFTEST=configurator` `FAIL: expected south none after first click, read '{south: "output"}'` `EXIT:1`; 1 frame read-open, verdict recorded, PNGs deleted.
+- Delivered package 0.2.61: 440,555 B, sha256 `8174c7009e1089d28a47f72d2fc52e2d1cdf117b3bf67ca680fd1d1a98cba587`, HOSTED_CHECK/FITS `EXIT:0`, verify-sdk-package 1/1; gates all exit 0.
+- Next slice: Configurator ROTATE mode on shipped machines (`ConfiguratorMode.ROTATE`: setFacing clicked side, opposite when sneaking) — writes existing facing block property via LevelRef::set_block."""
+
+[[versions]]
 version = "0.2.60"
 published = "2026-12-17"
 game = "26.3"
