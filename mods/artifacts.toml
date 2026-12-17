@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "bb04c6c9b796a0e5de9517ac53bcde7d920d0130bbc3b62e0726e5ddf5ee5c12"
+changelog = """Artifacts 0.2.21 Night Vision Goggles wearable @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.10 PR #2664 branch head 0.2.20 (0.2.20+0.2.19+... on PR #2664): jar 54 item models minus 12 ported items umbrella spawn egg leaves 35 items; 26.3 ModItems.java attribute census no remaining vanilla-attribute call all 11 ported wearables are every Attributes.* use rest ModAttributes.* or non-attribute; cleanest remaining single ctl-readable effect Night Vision Goggles minecraft:night_vision amplifier 0 219-tick refresh icon on particles off read through ctl effects. TDD hosted red run 50102296098 unit EXIT:101 designed errors 19 16xE0425 2xE0599 NightVisionGoggles 1xE0609 e2e EXIT:1 FAIL content mod did not provide artifacts:night_vision_goggles; intermediate 50106509082 failed harness selected minecraft:night_vision while vanilla effect ids bare night_vision fixed tools/e2e.sh plus vanilla-give read control no product change; green run 50108822187 success ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (GH queued 56 active Cloudflare ineligible Sengi 10/8 Groundbox 4/4 BuildPulse probe 401 Circle token invalid) unit 52 passed fmt/clippy/native-build0 e2e PASS EXIT:0 carried none -> worn night_vision amplifier0 218t -> taken off none inverted SELFTEST EXIT:1 at campsite inversion naming observed chest. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: headless (e2e launches --headless no screenshot), no frames, no visual claim. Package built twice workflow BUILD_CMP=identical 83,399 B sha bb04c6c9b796a0e5de9517ac53bcde7d920d0130bbc3b62e0726e5ddf5ee5c12 check/fits0 mirrored deployed; verify-sdk 17/18 known README drift; gates slice strict0 e2e9/9 strict skills notes vision ci 0. Next next wearable artifact remaining ~35 items loaf? one item pure effect rule worn-slot path; in-game give/wear/read ctl attribute/effects/damage with carried differential SELFTEST=1 inverted EXIT:1; gate re-derive jar list attributes exhausted scarf_of_invisibility snorkel obsidian_skull antidote_vessel next clean reads."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-16"
 game = "26.3"
