@@ -35,6 +35,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "69211f925d8f0cf06367f2839465d997290263a29f5e5e423389ef080aa13fd8"
+changelog = """- Slice: Charging Rune family and charging tank — rule re-derived from jar 1.1.51 + upstream 42bb66b: `charge_amount_mod` 10 a rune (20 reinforced), summed and raised by `(1 + consumption/2)`; charging capacity `max(0.5 × capacityMod, 1) × chargingRuneCount` at 1,000 mB per point; an idle altar stores `min(main, amount)` then `min(charge, cap − tank)`; a craft drains charging tank first; leech trigger counts `main + charging`.
+- Hosted TDD red run 50107415940: 60 compile errors (`E0425`/`E0560`/`E0061`/`E0609`) `EXIT:101`; earlier fmt red 50103094377 kept; harness attempts 50120937441, 50123877891, 50134738058 recorded.
+- Hosted green runs 50137935783 and delivered-package 50143974660 (after README commit): 54 tests passed, fmt/clippy `EXIT:0`, BUILD_CMP identical, CHECK/FITS 0, e2e PASS `EXIT:0`, inverted SELFTEST `FAIL: the inverted charge is 840, expected 0` `EXIT:1`.
+- In game phase R: charge 40→880 over 415 ticks (21 steps of 40), main 3960→3120; cap charge 3900→4000 (capacity 4000), main 4000→3900; 2,000 charge paid orb, 80 charge + 920 main left; control with same 1,000 LP and no charge kept diamond x1 at progress 420 lp 580 charge 0.
+- Delivered package 0.2.9: 98,841 B, sha256 `69211f925d8f0cf06367f2839465d997290263a29f5e5e423389ef080aa13fd8`, built twice cmp-identical, check/fits `EXIT:0`, verify-sdk 1/1; all gates exit 0.
+- Next slice: altar's analog (comparator) output (`AraVitaeTile.analogSignal` = `Mth.lerpDiscrete(main/capacity, 0, 15)` via native_analog_output/AnalogOutputEvent)."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-17"
 game = "26.3"
