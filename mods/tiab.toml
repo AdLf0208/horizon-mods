@@ -28,6 +28,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "time", "acceleration"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "b12168a9f93e1d3afbe0dc697a4633c18ab7019c70c5cd0a7fd3f146e7235f68"
+changelog = """TIAB 0.2.13 off-hand bottle @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.8 (0.2.12+0.2.11+0.2.10+0.2.9 on PR #2676): §Deviations 7 pin gate ItemPlace::PlayerSlot documents off hand as -106 item_place.rs:24-26 inventory_tick fires for every carried stack armour and off hand included hooks/inventory_tick.rs:5-9 notes.rs:3050 ctl readout 504 harness number not SDK; product runtime::OFF_HAND_SLOT/account_slots() + glue::first_bottle_slot scan 36 main slots then off hand so off-hand-only bottle accrues ticks and /tiab time reaches it main bottle still wins. TDD red GH run 49990399079 64 passed 1 failed left 36 right 37; green GH run 49994420655 ROUTE_DECISION backend=github kind=full 65 passed e2e PASS EXIT:0 phase O add landed exactly 100 ticks off-hand bottle main control 100 priority reads main bottle inverted SELFTEST=9 FAIL expected 101 selftest must fail EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: see report Visual line. Package 53,062 B sha b12168a9f93e1d3afbe0dc697a4633c18ab7019c70c5cd0a7fd3f146e7235f68 0.2.13 x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e18/18 strict skills PASS vision PASS ci PASS. Next re-gate vanilla-BE-tick family next pin (0 tick_block_entity handles attach_block_entity_part refuses minecraft id) or text-scale residue (§Deviations 5 pin refuses text-display VECTOR3 scale entry face glyphs default size vs upstream 0.02; future pin accepts set scale twelve fake texts per accelerator screenshot read-open vs parsed faketext window). No workable slice at current pin."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-16"
 game = "26.3"
