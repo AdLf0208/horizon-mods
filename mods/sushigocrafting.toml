@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-17"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "1b9bb2e4dc3dc730710fd8b95bfbb862be3a9807932f8658b741e87bf6c80b6b"
+changelog = """SushiGoCrafting 0.2.7 three mob effects slice 7 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.6+0.2.5+0.2.4 on PR #2719): upstream c3b296bf AcquiredTasteEffect SmallBitesEffect SteadyHandsEffect AmountItem.random SushiContent.Effects CuttingBoardTile; runtime acquired_taste Java (amp+1)/10 integer div small_bites_gives nextInt(9)<=amp+1 steady_hands_extra (amp+1)*min cut_amount_with_extra; food.rs reads first two in finish hook board.rs reads Steady Hands in cut; content three horizon/mob_effect declarations beneficial jar colours icons six lang keys. TDD hosted red 500442... no: red logs 70 passed 6 failed todo() bodies sdk-test-red-effects green 76/76; final hosted run 50084905625 branch 7b3bd81 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 SUCCESS fmt0 76 passed clippy0 native/package x2 BUILD_CMP=identical 1b9bb2e4 check/fits0 e2e PASS EXIT:0 AE food 13 plain 16 with Acquired Taste +3 AF Small Bites stack stays 3 AG plain cut 51 Steady Hands X cut 400 inverted SELFTEST FAIL food level with Acquired Taste is 16 expected 17 EXIT:1. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404); single backend: no other backend tried. Visual: headless (cannot read images), no frames read, no visual claim. Package hosted mirror deployed 271,422 B sha 1b9bb2e4dc3dc730710fd8b95bfbb862be3a9807932f8658b741e87bf6c80b6b 0.2.7 check/fits0; gates slice ok e2e15/15 strict skills notes vision ci PASS; verify-sdk 0/1 every point ok except package matches tree differs README.md prepare copies no root docs hosted carries author main README predates port README PR #2719 unmerged no code/content differs. Next crops gap2 place sushigocrafting:rice crop on hydrated farmland random_tick_speed 1000 read age ctl block grown random_tick_speed 0 differential SELFTEST=crop inversion expected age."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
