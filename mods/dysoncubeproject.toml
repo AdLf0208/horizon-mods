@@ -29,6 +29,14 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-17"
+game = "26.3"
+file = "dysoncubeproject.hmod"
+sha256 = "20dd6ae248d4e0122f44488426886d96e6acc284b450aceb383302cff8a90805"
+changelog = """DysonCubeProject 0.2.4 subscribe/unsubscribe pair @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 (0.2.3 on PR #2675): /dysoncubeproject subscribe <sphere> / unsubscribe level-0 commands operator forms level4 backed SphereOp::Subscribe/Unsubscribe Spheres::set_subscribed/unsubscribe CommandSource-aware handlers; non-player source refused subscription maps player only like upstream ClientSubscribeSphereMessage. TDD red 6x E0599 EXIT:101 then 77/77 clippy -D warnings fmt clean glue mutation-proved. Hosted GH run 49925468033 ROUTE_DECISION backend=github kind=full ladder0 77 tests native build selected e2e PASS EXIT:0 inverted SELFTEST FAIL EXIT:1 guest own sphere 404198aa -> subscribe host sphere c8632c91 -> unsubscribe 404198aa. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 555aa34a verdict recorded PNG deleted. Package 87,279 B sha 20dd6ae2 70 entries x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e15/15 strict skills PASS vision PASS ci PASS. Next advancements pin-gated blocked(no advancement-grant API)."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"
