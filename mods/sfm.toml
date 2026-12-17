@@ -29,6 +29,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "21dd7ba66c166f937adb4c655e5687ff81f92a67dadd8b64996158417bca17a0"
+changelog = """- Gate re-derivation corrected the notes tail: `WITH` is a **tag filter** (`resourceLimit … with?`, `with : WITH|WITHOUT withClause`, `tagMatcher`, `BooleanHas … with?`), not a per-id cap; the per-id cap is the already-ported `EACH`. Ported the real family.
+- Implemented `TagMatcher` (namespace + path-element pattern, `*`→`.*`, `**` deep match, port regex subset), `WithClause` (`Tag`/`Not`/`And`/`Or`), parsing in `INPUT`/`OUTPUT` and `HAS`, and a `TagTable` in `World` filled from `host.item_key` + `host.tags().item_tags/name` once per tick for distinct items.
+- Hosted TDD red run 50123859816: 98 passed / 4 failed; e2e `FAIL: WITH #planks did not move the planks` `EXIT:1` against previous package.
+- Green acceptance run 50137021712 (Groundbox `groundbox-2vcpu-ubuntu-2404`): fmt/clippy `EXIT:0`, 111 tests passed, package x2 `BUILD_CMP=identical` (89,224 B), `CHECK_EXIT=0`, `FITS_EXIT=0`, e2e PASS `EXIT:0`, inverted `SELFTEST=1` `EXIT:1`. Phase W proved `#tag` input filtering, `WITHOUT`, `AND/OR/NOT` with parens, `*` vs `**`, and `HAS … WITH` condition with comparisons/tag differentials.
+- Delivered package 0.2.12: 89,224 B, sha256 `21dd7ba66c166f937adb4c655e5687ff81f92a67dadd8b64996158417bca17a0`, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: comma-separated resource-limit list (`inputResourceLimits : resourceLimitList`)."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
