@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-17"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "f01c516675eaa43a628dfa879c246140699dac4b6e69ebc3e18024dc6fd735b1"
+changelog = """CompactMachines 0.2.7 compact dimension itself @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.6+0.2.5 on PR #2703): src/support.rs + lib.rs port registers own dimension compactmachines:compact_world void ChunkGenerator + DimensionSettings every new room lives there; room shells written from compact level own tick via level_tick_post hook because pin refuses block writes to level not in place native_set_block_caused native_hooks/shared.rs; level opened from server_tick when nothing visited it yet restart case; site validation relocation never move into unbuilt room invariant unchanged; tools/e2e.sh compact-dimension phase arrival dimension compactmachines:compact_world shell/air probes store line exit back Overworld machine relaunch /compactmachines teleport re-entry earlier phases re-targeted Nether-room phase adapted SELFTEST inversion moved new phase. Hosted run 50077047451 SUCCESS unit 55 passed fmt/clippy0 package check/fits0 e2e default PASS EXIT:0 inverted SELFTEST FAIL expected Overworld but room opened from Overworld machine arrived compactmachines:compact_world EXIT:1; red-first kept run 50050956479 failed new assertion against 0.2.6 before product change; parked-level write stall diagnosed runs 50057426535/50064333300 store built=0 + pin source. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend); single backend: no other backend tried. Visual: headless (cannot read exported e2e frame), no visual claim. Package 85,882 B sha f01c516675eaa43a628dfa879c246140699dac4b6e69ebc3e18024dc6fd735b1 x2 byte-identical hosted ladder deployed by mirror sha verified; gates slice strict0 e2e strict skills notes vision ci verify-sdk1/1. Next jar own compact_world data 48-tall machine_void_air layer machine biome fixed time 18000 with room-grid-y ruling."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
