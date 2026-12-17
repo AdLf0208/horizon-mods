@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "c1a0508e475929ec1175388a11481689cd1025d96e0b260e414493351c277756"
+changelog = """SuperFactoryManager 0.2.11 REDSTONE pulse trigger + condition @7ec3f5b MIT? rank0 dispatch0 OURS-on-main Update main0.2.4? PR #2665 branch head 0.2.10 (registry main 0.2.1-0.2.4, PR #2665 0.2.10+0.2.5+...): EVERY REDSTONE PULSE DO ... END runs block once per rising edge of has_neighbor_signal(pos) || has_neighbor_signal(above) upstream TRIGGERED debounce + pulse queue cleared after valid program tick not again while signal stays on; IF REDSTONE [comparison number] compares best_neighbor_signal(manager) default >=0 strength past i32::MAX refused; redstone HAS ... still label access; /sfm show prints redstone=n; e2e phase V added phase I moved to unknown statement since REDSTONE compiles now. TDD hosted red run 50089276802 89 passed 7 failed REDSTONE is not a number / REDSTONE conditions are not in this slice e2e passed old harness EXIT:101; green run 50104149401 ROUTE_DECISION backend=github kind=full fmt/clippy0 98 passed BUILD_CMP=identical CHECK0 FITS0 native-7ec3f5b-f8524dcdfbf8 e2e PASS EXIT:0 inverted SELFTEST=1 FAIL EXIT:1; in game unpowered vdst 0 vdst2 0 powered once vdst 5 vdst2 0 still powered vdst 5 second edge vdst 7 twin powered vdst2 5 redstone=15 / redstone=0 redstone 15 vth 4 vel 0 > 15 at 15 vel 4 redstone 0 vel 8. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: headless (tools/e2e.sh launches game --headless no frames parsed inventory assertions), no frames, no visual claim. Package 84,025 B sha c1a0508e475929ec1175388a11481689cd1025d96e0b260e414493351c277756 0.2.11 deployed mirror verify-sdk1/1; gates slice strict0 e2e19/19 strict skills notes vision ci verify-sdk all0. Next WITH clauses resourceLimit : limit? resourceIdDisjunction with? HAS ... with? condition known gap changes what a limit applies to INPUT 8 WITH EACH stone caps per resource id combination instead of one shared total; machines same tracker work Budget/Spent key by item; in-game source chest 8 stone 8 diamonds INPUT 8 WITH EACH * FROM src moves 8 of each where plain INPUT 8 moves 8 in total differential SELFTEST inversion EXIT:1."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"
