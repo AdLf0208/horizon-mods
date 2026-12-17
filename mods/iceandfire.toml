@@ -30,6 +30,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "f2fe415ecb406c71bad80ad91283f394ab2989fa47d1efc71ed017469d6dcf09"
+changelog = """- Dragon hunger: `Hunger` kept and clamped 0..100, one point lost per 3000-tick `hungerTickRate`, saved as it falls, 50 at hatch.
+- Dragon corpse loot: body survives death as upstream; empty-hand harvests roll carried female/male table then skeleton table from half death stages, jar's age-scaled `dragon_loot` counts, one drop per click until stages run out; dragon drops nothing on death.
+- Hosted TDD: unit red 50033837050 (`57 passed; 6 failed`); delivered run 50144231382 (`ROUTE_DECISION backend=github kind=full`): 63 passed, default e2e PASS `EXIT:0` (legs L and M), inverted SELFTEST FAIL `EXIT:1`.
+- Package 0.2.6: 113,902 B, sha256 `f2fe415ecb406c71bad80ad91283f394ab2989fa47d1efc71ed017469d6dcf09`, built twice byte-identical by workflow, check/fits `EXIT:0`, verify-sdk-package 1/1.
+- Gates all exit 0: check-slice, check-e2e-logs 11/11, check-skills notes/vision/ci, verify-sdk-package, brief.
+- Next slice: dragon's remaining death-harvest stages (blood bottle, heart, skull, egg) and sounds, needing dragonblood/dragon_heart/dragon_skull carried first; EGG_HATCH/FIRE_EXTINGUISH gap row."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-17"
 game = "26.3"
