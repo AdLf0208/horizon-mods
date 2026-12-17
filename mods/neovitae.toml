@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "76250560c2ea12c9643263b579280397d4c41e48692cace3dc44cf102f913d7a"
+changelog = """NeoVitae 0.2.8 altar fluid I/O acceleration and dislocation @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 (0.2.7+0.2.6+0.2.5+0.2.4 on PR #2697): carried ESSENTIA_VITAE fluid and bucket altar fluid capability input tank -> main main -> output tank rune_acceleration/rune_dislocation modifiers pace it. Hosted TDD red run 50055714426 EXIT:101 expected E0425/E0599/E0560/E0609; green runs 50080913832 50086122342 GitHub and 50092128501 Sengi delivered package ladder 47 passed clippy0 e2e PASS EXIT:0 inverted SELFTEST FAIL selftest must fail EXIT:1; in-game phase P/Q bucket -> in 1000/1000 empty bucket in hand base transfer 21 steps of 20 mB output gaining exactly main unchanged acceleration 26 steps same span 16-tick period dislocation 21 steps of 41 mB full output raised main tank by 861 mB bucket on bare stone block stayed hand. CI: backend=sengi (ROUTE_DECISION backend=sengi runner_label=sengi-basic-4-ubuntu-2404 kind=full run=50092128501 delivered package); single backend for that run: no other backend tried. Visual: headless (harness launches --headless no --offscreen or ctl screenshot leg), no frames, no visual claim. Package built twice in-workflow cmp-identical 92,684 B sha 76250560c2ea12c9643263b579280397d4c41e48692cace3dc44cf102f913d7a check/fits0 verify-sdk1/1 package matches tree; gates slice strict0 e2e18/18 strict skills notes vision ci verify-sdk all0. Next Charging Rune family and charging tank."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
