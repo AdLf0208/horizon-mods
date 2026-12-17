@@ -78,6 +78,24 @@ fn stack(host: &dyn ServerHost, item: &str, name: &str, lore: &[String]) -> Opti
         "minecraft:lore".into(),
         Tag::List(lore.iter().map(|l| component(l)).collect()),
     );
+    patch.insert(
+        "minecraft:tooltip_display".into(),
+        Tag::compound(vec![(
+            "hidden_components",
+            Tag::List(
+                [
+                    "minecraft:attribute_modifiers",
+                    "minecraft:potion_contents",
+                    "minecraft:dyed_color",
+                    "minecraft:jukebox_playable",
+                    "minecraft:written_book_content",
+                ]
+                .into_iter()
+                .map(|c| Tag::String(c.into()))
+                .collect(),
+            ),
+        )]),
+    );
     let _ = stack.apply_components(&patch);
     Some(stack)
 }
@@ -125,9 +143,9 @@ fn items(
             }
             Entry::Grant(g) => {
                 let (item, key) = if g.value {
-                    ("minecraft:lime_dye", "menu-granted")
+                    ("minecraft:lime_concrete", "menu-granted")
                 } else {
-                    ("minecraft:red_dye", "menu-negated")
+                    ("minecraft:red_concrete", "menu-negated")
                 };
                 let mut lore: Vec<String> = expiry(&g.expires).into_iter().collect();
                 lore.push(m("menu-toggle", &[]));
@@ -169,7 +187,7 @@ pub fn open(host: &mut dyn ServerHost, source: &CommandSource, subject: Subject,
             6,
             text::line(&title(&subject)),
             items,
-            MenuReplace::CloseFirst,
+            MenuReplace::InPlace,
         )
         .ok()
         .flatten();

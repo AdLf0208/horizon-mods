@@ -1,0 +1,66 @@
+# Which published code mods still fit the newest game build, and which API changes would switch off the most of them.
+# Informational: it changes nothing and blocks nothing; read the job summary or the fit-report artifact.
+# Each mod's newest version is downloaded from its own release, rehashed against its entry, and checked with
+# `cargo horizon-mod fits` (the launcher's rule) against the newest published SDK. The tool is built from that SDK's
+# own commit, because an older tool cannot read a newer SDK (.github/horizon-rev lags it). The tool only reads the
+# packages, in an empty folder with no token; scripts/fit_report.py does the rest.
+name: fit-report
+on:
+  schedule:
+    # After the Nightly and its SDK (about 01:00 UTC).
+    - cron: "40 3 * * *"
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "Full commit of a published SDK (sdk-<commit>); empty: the newest"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: fit-report
+  cancel-in-progress: true
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 -I scripts/test_fit_report.py
+      - name: The build
+        id: build
+        env:
+          WANTED: ${{ inputs.build }}
+        run: |
+          set -euo pipefail
+          if [ -n "$WANTED" ]; then
+            build="$WANTED"
+          else
+            tag="$(gh release list --repo horizon-rust/horizon --limit 100 --json tagName,createdAt \
+              --jq '[.[] | select(.tagName | test("^sdk-[0-9a-f]{40}$"))] | sort_by(.createdAt) | last | .tagName')"
+            build="${tag#sdk-}"
+          fi
+          [[ "$build" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::no published SDK found ('$build')"; exit 1; }
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+      - name: The tool at that commit
+        env:
+          BUILD: ${{ steps.build.outputs.build }}
+        run: |
+          cargo install --locked --git https://github.com/horizon-rust/horizon --rev "$BUILD" \
+            --root "$RUNNER_TEMP/tool" cargo-horizon-mod
+      - name: Check every mod
+        env:
+          BUILD: ${{ steps.build.outputs.build }}
+        run: |
+          python3 -I scripts/fit_report.py . "$RUNNER_TEMP/tool/bin/cargo-horizon-mod" "$BUILD" "$RUNNER_TEMP/fit-report"
+          cat "$RUNNER_TEMP/fit-report/fit-report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fit-report
+          path: ${{ runner.temp }}/fit-report/fit-report.*
+          retention-days: 30

@@ -402,6 +402,43 @@ impl Book {
         ((curve + flat) * spread, s1)
     }
 
+    /// Largest purchase prefix where no additional whole-coin charge exceeds
+    /// the limit. Orders can request billions of units. The unrounded cost
+    /// minus the limit budget is convex, so find its minimum, then the end
+    /// of the rounded minimum plateau (the next coin would exceed the limit).
+    pub(crate) fn buy_prefix(
+        &self,
+        config: &Dynamic,
+        id: &str,
+        mid: f64,
+        delta: f64,
+        qty: u32,
+        limit: i64,
+    ) -> u32 {
+        let cost = |n| self.fill_curve(config, id, mid, delta, n, true).0;
+        let (mut lo, mut hi) = (0, qty);
+        while lo < hi {
+            let n = lo + (hi - lo) / 2;
+            if cost(n + 1) - cost(n) <= limit as f64 {
+                lo = n + 1;
+            } else {
+                hi = n;
+            }
+        }
+        let excess = |n| to_pay(cost(n)) - i64::from(n) * limit;
+        let minimum = excess(lo);
+        hi = qty;
+        while lo < hi {
+            let n = lo + (hi - lo).div_ceil(2);
+            if excess(n) == minimum {
+                lo = n;
+            } else {
+                hi = n - 1;
+            }
+        }
+        lo
+    }
+
     /// How many of `n` sold now to take: the fewest whose whole-coin
     /// payout (`to_get` of the curve area) equals selling all `n`. The
     /// payout for `k` items is the integral of a positive curve, floored

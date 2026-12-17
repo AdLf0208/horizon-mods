@@ -1,0 +1,39 @@
+id = "dynamic_crosshair"
+kind = "native-mod"
+name = "Dynamic Crosshair"
+summary = "The crosshair hides when there's nothing to do and changes shape for blocks, mobs, tools and items. A port of Dynamic Crosshair by Crendgrim."
+description = """
+The crosshair disappears when there is nothing to do, and changes its shape with what a click would do.
+
+A Horizon port of [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair) by [Crendgrim](https://github.com/Crendgrim/DynamicCrosshair). The rules are translated from the original's Java source to Rust and simplified; the crosshair shapes and the icon are the original's. LGPL-3.0-only, as the original.
+
+**What it does**
+
+- Hides the crosshair while you look at the sky with nothing useful in your hands.
+- A cross on blocks, a diagonal cross on mobs and players, brackets around it on chests, doors and villagers.
+- A square with a tool in hand: a green dot when it's the right tool for the block, a red cross when it isn't.
+- A diamond with a block to place, a circle with something to throw.
+- A size slider, 1x to 4x. Every case can be switched off in Options > Mods > Dynamic Crosshair, in English and Russian.
+
+**Multiplayer.** Client side only: the server and other players don't need it. It changes what is drawn in the middle of your screen, sends nothing to the server and changes no gameplay or reach. If a server has rules about client mods, check them first.
+
+**Not in this port:** the crosshair editor, custom colors and the third-person crosshair. Rules for modded items are simpler. A resource pack with a crosshair that isn't pure white, or Horizon's own custom crosshair, won't mix well with it.
+
+Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning.
+"""
+authors = ["OrangeRosee"]
+owners = ["OrangeRosee"]
+owner_ids = [365007340]
+license = "LGPL-3.0-only"
+source = "https://github.com/OrangeRosee/dynamic_crosshair"
+icon = "icons/dynamic_crosshair.png"
+categories = ["utility"]
+tags = ["crosshair", "hud", "port"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-16"
+game = "26.3"
+file = "dynamic_crosshair-0.1.0.hmod"
+sha256 = "f8a81c05a2c973bfef2a2ec7108403071594aea7f9528d723d7f4179dffa7f04"
+changelog = "First release: a port of Dynamic Crosshair, with a size slider. Pinned to Horizon 8c40222 and Horizon Mixins e59da90."

@@ -53,6 +53,7 @@ header and footer).
 | `/claim show` | toggles the border of the chunk you stand in, for you only and until you toggle it off: banners along its edge, green yours or a trusting owner's, red someone else's, white free |
 | `/claims` | your chunks, how many you may hold, and who you trust |
 | `/claims map` | the claimed chunks around you in the chat, 11 by 11 chunks with north up: `O` where you stand, `#` yours, `+` an owner who trusts you, `X` someone else's, `-` free |
+| `/pc <message>` | proximity chat: only you and the players within 64 blocks of you, in your dimension, read it (as `[Nearby] name: message`, with your nickname if you have one); you're never told who heard it, and the console logs it. Muted players can't use it and chat-guard checks it by default; a server whose `punishments.toml` or chat-guard settings were written before should add `pc` to `muted-commands` and `commands.messages`. `/smp off chat` turns it off |
 | `/pingsound`, `/pingsound on`, `/pingsound off` | whether you hear a ding when someone names you in chat or `/msg`s you; turns it on or off |
 | `/trust <player>`, `/untrust <player>` | lets a player (or no longer) build and use things on all your land |
 | `/nick <name>`, `/nick off`, `/nick` | holders of `smp.nick.bypass` (with `ops_only`, the default): another name for you in chat and the Tab list, shown as `~name` (hovering it gives your real one); `/nick off` (anyone with a nickname) takes it off; `/nick` alone says how |
@@ -355,7 +356,7 @@ when and why). Parts: `economy` (balances, `/pay`, `/eco`, the daily
 reward), `market` (`/worth`, `/sell`, `/buy`, `/shop`, `/market`), `auction`, `trades`, `gambling` (coinflips, the
 lottery, the casino), `places` (spawn, homes, warps, `/tpa`, `/tpahere`, `/back`), `claims` (land protection and
 `/claim`: only by name, `/smp off claims`), `board` (the sidebar and the Tab list's header and footer), `presence`
-(welcomes, AFK, the commands' rate limit), `nicks`. A part that is off answers its commands with "... is
+(welcomes, AFK, the commands' rate limit), `nicks`, `chat` (`/pc`). A part that is off answers its commands with "... is
 turned off for now by the server's staff", and its menus close at the next click. Turning one off ends open trades
 with nothing moved, closes the shop, market and auction menus, calls off teleports waiting, takes the
 sidebars and nicknames away. Its timed work waits (the lottery's draw, auctions ending, the daily reward); nothing held is lost: coinflips not taken still go back and a casino
