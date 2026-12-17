@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-17"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "1e990280310338c02cb8d90774381b8366aba95443b7d2bd38e417ff10dc12b7"
+changelog = """Chisel 0.2.18 purple_wool family slice 18 @7ec3f5b GPL-2.0-only rank1 dispatch0 OURS-on-main Update main0.2.7 (0.2.17+0.2.16+0.2.15+0.2.14+0.2.13+0.2.12 on PR #2612): upstream GeneratedRegister.java:989-990 legacy/purple_wool then llama/purple_wool EzReg.java:54-56,79 minecraft:purple_wool group key/base before style all six jar block tag files no purple-wool style 0 hits 32 purple hits are purple_concrete family joins no mineable tag; in game walk purple_wool -> legacy -> llama -> purple_wool pink wool still its own family. TDD red GH run 49980814971 ROUTE_DECISION backend=github kind=full GH core86 unit E0425 cannot find value PURPLE_WOOL_FAMILY EXIT:101 e2e default green inverted EXIT:1; green GH run 49986529900 0ac5bdd selftest_name=purplewool fmt/clippy0 75 passed 72+2 runtime+1 glue package/native0 native-7ec3f5b-66ab2369def2 e2e PASS EXIT:0 inverted SELFTEST=purplewool FAIL vanilla purple_wool became chisel:legacy/purple_wool expected minecraft:purple_wool EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full run=49986529900); single backend: no other backend tried. Visual: headless (tools/e2e.sh --offscreen no ctl screenshot parsed block-id replies only), no frames, no visual claim. Package 187,521 B sha 1e990280310338c02cb8d90774381b8366aba95443b7d2bd38e417ff10dc12b7 523 entries 0.2.18 x2 byte-identical deployed check/fits0 content 501->515 +14 0 removed verify-sdk 1/1; gates slice strict0 e2e36/36 strict skills PASS vision PASS ci PASS; branch e2e525d. Next red_wool 2 styles legacy/llama remaining coloured wools red yellow walk legacy/red_wool dig llama then minecraft:red_wool wrap SELFTEST=redwool."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-16"
 game = "26.3"
