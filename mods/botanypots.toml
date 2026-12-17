@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "999375f4e3e9cb51358d37a7a110bdb710f686f0a942ac274712801e969c3db8"
+changelog = """BotanyPots 0.2.12 sixteen coloured terracotta hopper pots @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update main0.2.5 PR #2691 branch head 0.2.11 (0.2.11+0.2.10+0.2.9+... on PR #2691): jar fcb58dfa 16 variants x5 files = 80 entries coloured hopper pots on shared pot type. TDD hosted red run 50109203620 ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 exactly new test sixteen_coloured_hopper_pots_are_hopper_pots_on_the_shared_type failed 38 baseline passed e2e failed only new phase FAIL cannot give botanypots:white_terracotta_hopper_botany_pot EXIT:1; green run 50117584679 ROUTE_DECISION backend=github kind=full branch head ab734ca after README carried by hand unit 39 passed fmt/clippy0 package x2 identical check/fits0 e2e PASS EXIT:0 tag fifteen-slot menu self-harvest wheat1 no click export into chest below unknown id refused craft consumed hopper + white terracotta pot inverted SELFTEST=1 EXIT:1 marker selftest must fail. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: screenshots read-open 7 frame(s) sha256 3c9219c0 db3de058 49f69942 cba021ad 1be02dd0 76bf6981 c56196b6 verdict recorded PNGs deleted. Package 354,619 B sha 999375f4e3e9cb51358d37a7a110bdb710f686f0a942ac274712801e969c3db8 0.2.12 mirror deployed verify-sdk1/1 package matches tree; gates slice strict0 e2e11/11 strict skills notes vision ci verify-sdk all0. Gaps 68 of 183 pot variants remain comparator blocked dispatch_analog_output re-gate next pin. Next coloured waxed pots botanypots:<colour>_terracotta_waxed_botany_pot 16 coverage row other 68 pot variants; machines same shape as concrete waxed; in-game white_terracotta_waxed_botany_pot dirt+wheat seeds 200 ticks growth_of 0 while basic control >0 bone meal leaves 0 craft honeycomb + white terracotta basic pot -> 1 waxed pot both consumed basic pot alone empty unknown coloured waxed id refused give/setblock."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-16"
 game = "26.3"
