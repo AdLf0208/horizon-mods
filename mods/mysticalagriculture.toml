@@ -21,6 +21,18 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "05a1dd05e443193635ca42cff8fe67ad06a9bd29ba61146579ffb0d59d0bacdf"
+changelog = """- Tier-3 glowstone crop family: jar re-derived at `ce1a5aba` (`ModCrops.java:55` GLOWSTONE tier THREE `LazyIngredient.tag("c:dusts/glowstone")`, default `MysticalCropBlock`, E = `tertium_essence` `ModCorePlugin.java:43`); jar carries crop assets, seed recipe, essence ring → 12 `minecraft:glowstone_dust`, no crop loot table (fallback generated).
+- Carry `--check` red (17 pending) → green (292 files, 0 pending); data shape 63/63; Rust glue only (id constants, Part, `age_in`, `harvest_resource` branch) — 14 runtime tests unchanged.
+- Hosted green run 50141949222 (`ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04`): ladder `EXIT:0` (14 unit tests, clippy clean), package x2 byte-identical, check/fits `EXIT:0`, e2e PASS `EXIT:0` (`glowstone loot PASS: age 7 -> 1 glowstone_essence + 1 glowstone_seeds, 0 glowstone dust items`; young 0+1; seed recipe consumed with `#c:dusts/glowstone`; glowstone-block control empty; 8 essence → 12 dust); inverted SELFTEST `FAIL: the glowstone age-7 crop dropped 1 glowstone_essence …` `EXIT:1`.
+- Delivered package 0.2.17: 120,782 B, sha256 `05a1dd05e443193635ca42cff8fe67ad06a9bd29ba61146579ffb0d59d0bacdf`, 301 entries, inner manifest+Cargo at 0.2.17; README drift avoided via branch docs sync before dispatch (no host rebuild); verify-sdk-package 1/1; all gates exit 0.
+- Next: redstone_crop/redstone_essence/redstone_seeds (`ModCrops.java:56` tier THREE, `c:dusts/redstone`, ring 8 → 12 redstone)."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
