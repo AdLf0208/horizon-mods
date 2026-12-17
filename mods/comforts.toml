@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "89289c5dfe388611616d1e2bea372bc979cb6d505900df4398e6ee2ce7281648"
+changelog = """Comforts 0.2.6 rope waterlogged state top-up 4 @7ec3f5b LGPL-3.0-or-later rank1 dispatch0 OURS-on-main Update main0.2.3 (0.2.5+0.2.4+0.2.3 on PR #2721): upstream 5ee1465 rope and BaseComfortsBlock bags/hammocks implement SimpleWaterloggedBlock; rope moved minecraft:lever template to minecraft:ladder facing+waterlogged upstream wall-only placement ladder own rule waterlogged real fluid source bucket fill/pickup water tick; server-only RopePart retired 0.2.4 vertical-click refusal in-memory supporting set stay; hammock/bags blocked(no-fluid-state-part) no bed template declares waterlogged self-declared property could never hold/flow water no Part answers getFluidState; gen_hammock.py 8 rope variants --check green e2e phase H7 written first head-break flake fixed mining until head air. Hosted runs GitHub pin 7ec3f5b red 50042362395 kept FAIL H7 rope state carries no waterlogged=false face=wall facing=east powered=false EXIT:1; intermediate 50047748002 head-break flake fixed; green acceptance 50056467042 e2e PASS EXIT:0 water bucket rope A waterlogged=false->true under waterlogged rope minecraft:water under dry rope air inverted SELFTEST EXIT:1 ladder 39 tests clippy0 fmt0 native0; recut 50068543835 redeployed identical package after README alignment. CI: backend=github (ROUTE_DECISION backend=github kind=full run=50056467042); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 248562a4…7dd1 262883c7…588 verdict recorded PNGs deleted. Package 166,944 B sha 89289c5dfe388611616d1e2bea372bc979cb6d505900df4398e6ee2ce7281648 x2 identical check fits7ec3f5b made for verify-sdk1/1; gates slice strict0 e2e9/9 strict skills PASS vision PASS ci PASS check_261_dialect 97 files generators --check green. Gaps bag/hammock waterlogged blocked pin rope waterlogged-at-placement/pickup template own only bucket fill exercised hammock BER auto-use item hammocksStopPhantoms blocked/unobservable far rope pop with hammock untested. Next far rope pop with hammock hanging H6 far rope no-hammock control logic; in-game hang red hammock break wall B far side assert wall air rope B air foot/head air exactly one hammock floor differential same wall break no hammock rope drop only inverted SELFTEST EXIT:1."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
