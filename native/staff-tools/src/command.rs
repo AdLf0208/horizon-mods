@@ -49,6 +49,9 @@ const USAGES: &[(&str, &str)] = &[
     ("staff log", perm::LOG),
     ("staff log <player:player_name>", perm::LOG),
     ("staff log <player:player_name> <page:integer>", perm::LOG),
+    ("staff xray", perm::XRAY),
+    ("staff xray <player:player_name>", perm::XRAY),
+    ("staff xray reset <player:player_name>", perm::XRAY),
     ("staff purge <player:player_name>", perm::PURGE),
     ("staff lag", perm::LAG),
     ("staff lag chunks", perm::LAG),
@@ -276,6 +279,8 @@ pub fn run(
                 actions::last_position(host, actor, uuid, &name);
             }
         }
+        ["staff", "xray"] => xray(host, actor, invocation, false),
+        ["staff", "xray", "reset"] => xray(host, actor, invocation, true),
         ["staff", "log"] => {
             let name = word(invocation, "player");
             let found = name.and_then(|n| state::find_player(host, n));
@@ -307,6 +312,258 @@ pub fn run(
         _ => {}
     }
     true
+}
+
+fn styled(text: &str, color: &str, bold: bool) -> Text {
+    let mut style = TextStyle::default();
+    style.color = Some(color.into());
+    if bold {
+        style.bold = Some(true);
+    }
+    Text::literal(text).with_style(style)
+}
+
+fn tp_button(dim: crate::xray::Dimension, pos: [i32; 3], same_dim: bool) -> Text {
+    let [x, y, z] = pos;
+    let mut style = TextStyle::default();
+    style.color = Some("green".into());
+    style.bold = Some(true);
+    if same_dim {
+        let cmd = format!("/tp {x} {y} {z}");
+        style.click = Some(TextClick::RunCommand(cmd));
+        style.hover = Some(TextHover::Text(Box::new(Text::literal(format!(
+            "Click to teleport to {x} {y} {z}"
+        )))));
+    } else {
+        let cmd = format!("/execute in {} run tp @s {x} {y} {z}", dim.id());
+        style.click = Some(TextClick::SuggestCommand(cmd));
+        style.hover = Some(TextHover::Text(Box::new(Text::literal(format!(
+            "Click to pre-fill cross-dimension teleport ({})",
+            dim.short()
+        )))));
+    }
+    Text::literal("[TP]").with_style(style)
+}
+
+pub fn xray_alert_text(
+    player_name: &str,
+    alert: &crate::xray::Alert,
+    rpb: &str,
+    same_dim: bool,
+) -> Text {
+    let [x, y, z] = alert.position;
+    styled("[X-Ray] ", "red", true)
+        .append(styled(player_name, "white", true))
+        .append(styled(
+            &format!(
+                " ({}) CUSUM {:.1} · {} buried · {} blk/v · {x} {y} {z} ",
+                alert.dimension.short(),
+                alert.cusum,
+                alert.buried_veins,
+                rpb
+            ),
+            "gray",
+            false,
+        ))
+        .append(tp_button(alert.dimension, alert.position, same_dim))
+}
+
+fn format_dim_line(
+    dim: crate::xray::Dimension,
+    score: &crate::xray::DimScore,
+    viewer_dim: Option<&str>,
+) -> Text {
+    let rpb = score
+        .blocks_per_buried_vein()
+        .map_or_else(|| "-".into(), |v| format!("{v:.1}"));
+    let score_color = if score.max_cusum >= 15.0 {
+        "red"
+    } else if score.max_cusum >= 8.0 {
+        "yellow"
+    } else {
+        "green"
+    };
+    let mut line = styled(&format!("  {}: ", dim.short()), "gray", false)
+        .append(styled(
+            &format!("CUSUM {:.1}", score.cusum),
+            score_color,
+            true,
+        ))
+        .append(styled(
+            &format!(
+                " (peak {:.1}) · buried {} · exposed {} · {} blk/v ({} blocks)",
+                score.max_cusum, score.buried_veins, score.exposed_veins, rpb, score.rock_broken
+            ),
+            "gray",
+            false,
+        ));
+    if let Some(last) = &score.last_vein {
+        let [x, y, z] = last.position;
+        let same = viewer_dim.is_some_and(|d| d == last.dimension.id());
+        line = line
+            .append(styled(&format!(" · last {x} {y} {z} "), "dark_gray", false))
+            .append(tp_button(last.dimension, last.position, same));
+    }
+    line
+}
+
+fn xray(host: &mut dyn ServerHost, actor: &Actor, invocation: &CommandInvocation, reset: bool) {
+    let viewer_dim = actor
+        .uuid
+        .and_then(|u| host.player(u))
+        .and_then(|p| p.dimension(host))
+        .map(|d| d.to_string());
+    let name = word(invocation, "player");
+    if reset {
+        let Some((uuid, shown)) = name.and_then(|n| state::find_player(host, n)) else {
+            if let Some(n) = name {
+                actor.answer(host, "unknown-player", &[("player", n)]);
+            } else {
+                send_usage(
+                    host,
+                    "/staff xray reset <player>",
+                    "/staff xray reset ",
+                    "clear a player's stored X-ray counters",
+                );
+            }
+            return;
+        };
+        let cleared = state::with(|s| {
+            let had = s.xray.reset(uuid);
+            s.save_xray();
+            let _ = s.log.append(&crate::log::Entry {
+                time: crate::store::now_ms(),
+                by: actor
+                    .uuid
+                    .map(crate::store::uuid_string)
+                    .unwrap_or_default(),
+                by_name: actor.name.clone(),
+                action: "xray-reset".into(),
+                target: crate::store::uuid_string(uuid),
+                target_name: shown.clone(),
+                detail: String::new(),
+            });
+            had
+        })
+        .unwrap_or(false);
+        let msg = if cleared {
+            format!("Reset X-ray counters for {shown}.")
+        } else {
+            format!("{shown} had no recorded X-ray counters.")
+        };
+        actor.say(host, styled(&msg, "green", false));
+        return;
+    }
+
+    if let Some(n) = name {
+        let Some((uuid, shown)) = state::find_player(host, n) else {
+            actor.answer(host, "unknown-player", &[("player", n)]);
+            return;
+        };
+        let rec = state::with(|s| s.xray.record(uuid).cloned()).flatten();
+        let Some(rec) = rec else {
+            actor.say(
+                host,
+                styled(
+                    &format!("{shown} has no underground mining data yet."),
+                    "gray",
+                    false,
+                ),
+            );
+            return;
+        };
+        actor.say(
+            host,
+            styled("X-Ray Report — ", "gold", true).append(styled(&shown, "white", true)),
+        );
+        actor.say(
+            host,
+            format_dim_line(
+                crate::xray::Dimension::Overworld,
+                &rec.overworld,
+                viewer_dim.as_deref(),
+            ),
+        );
+        actor.say(
+            host,
+            format_dim_line(
+                crate::xray::Dimension::Nether,
+                &rec.nether,
+                viewer_dim.as_deref(),
+            ),
+        );
+        return;
+    }
+
+    let rows: Vec<(String, crate::xray::PlayerRecord)> = state::with(|s| {
+        s.xray
+            .ranked()
+            .into_iter()
+            .take(15)
+            .map(|(u, r)| (u.to_owned(), r.clone()))
+            .collect()
+    })
+    .unwrap_or_default();
+    if rows.is_empty() {
+        actor.say(
+            host,
+            styled(
+                "No players have buried-vein CUSUM scores yet.",
+                "gray",
+                false,
+            ),
+        );
+        return;
+    }
+    actor.say(
+        host,
+        styled("X-Ray Monitor (Buried-Vein CUSUM)", "gold", true),
+    );
+    for (uuid_str, rec) in rows {
+        let shown = if !rec.name.is_empty() {
+            rec.name.clone()
+        } else {
+            uuid_str.clone()
+        };
+        let (dim, score) = if rec.nether.max_cusum > rec.overworld.max_cusum {
+            (crate::xray::Dimension::Nether, &rec.nether)
+        } else {
+            (crate::xray::Dimension::Overworld, &rec.overworld)
+        };
+        let rpb = score
+            .blocks_per_buried_vein()
+            .map_or_else(|| "-".into(), |v| format!("{v:.1}"));
+        let color = if score.max_cusum >= 15.0 {
+            "red"
+        } else if score.max_cusum >= 8.0 {
+            "yellow"
+        } else {
+            "green"
+        };
+        let mut line = styled("  ", "gray", false)
+            .append(styled(&shown, "white", true))
+            .append(styled(&format!(" ({}) ", dim.short()), "dark_gray", false))
+            .append(styled(&format!("{:.1}", score.max_cusum), color, true))
+            .append(styled(
+                &format!(
+                    " (now {:.1}) · {} buried · {} blk/v",
+                    score.cusum, score.buried_veins, rpb
+                ),
+                "gray",
+                false,
+            ));
+        if let Some(last) = &score.last_vein {
+            let same = viewer_dim
+                .as_deref()
+                .is_some_and(|d| d == last.dimension.id());
+            line = line.append(Text::literal(" ")).append(tp_button(
+                last.dimension,
+                last.position,
+                same,
+            ));
+        }
+        actor.say(host, line);
+    }
 }
 
 fn help_row(syntax: &str, cmd: &str, run: bool, desc: &str) -> Text {
@@ -412,6 +669,18 @@ fn send_help(host: &mut dyn ServerHost) {
             "/staff log",
             true,
             "read the staff action log",
+        ),
+        (
+            "/staff xray [player]",
+            "/staff xray",
+            true,
+            "inspect live Buried-Vein CUSUM X-ray scores",
+        ),
+        (
+            "/staff xray reset <player>",
+            "/staff xray reset ",
+            false,
+            "reset a player's stored X-ray counters",
         ),
         (
             "/staff purge <player>",
