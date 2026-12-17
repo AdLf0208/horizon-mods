@@ -31,6 +31,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-17"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "0739014f2210d1c22b848510174db3a6f81705c7d774c459e1851d992cb7e4e4"
+changelog = """- Advanced connector slice (0.2.18): `laser_connector_advanced` blockstate, 22,240 B model, texture, item, recipe, lang, creative tab, loot table (singular condition) + three `c:` tags; cross-level settlement: partner block entity in another level readable from tick pass (`Host::block_entity` resolves parked levels, `native_level_refs.rs:348-380`), level not in place answers no container capability and refuses block-entity writes, so far-side write deferred to far level tick and transfer recorded blocked(level.capability refuses a level not in place).
+- Hosted TDD red run 50095411072 (`backend=groundbox kind=ladder`): fmt EXIT:0, unit compile EXIT:101 (`cannot find type GlobalPos / LinkReach`); green run 50153818065 (`backend=github kind=full runner_label=ubuntu-24.04`): 58 unit tests, clippy 0 warnings, package x2 byte-identical, check/fits EXIT 0, e2e PASS EXIT:0, inverted SELFTEST_LINK FAIL EXIT:1.
+- In game: 12-block advanced pair relays (target dirt 3, source 17), unlink stops; cross-level pair writes both sides (Nether 2,100,2 from End), network lists it, Nether chest stays empty 80 ticks, source holds 37->37.
+- Package 0.2.18: 102,992 B, sha256 0739014f2210d1c22b848510174db3a6f81705c7d774c459e1851d992cb7e4e4, deployed by mirror, check/fits EXIT 0; gates check-slice strict, e2e 34/34, skills notes/vision/ci, verify-sdk-package 1/1 all exit 0; 3 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: advanced connector client half (beam colour, particles, selected-partner highlight — gap 7 remainder): gate native_world_drawn/native_visuals/native_emissive against highlight assertion, record blocked(symbol) if inexpressible, prove carried model with read-opened frame and SELFTEST inversion; cross-level transfer stays blocked on parked-level capability refusal."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
