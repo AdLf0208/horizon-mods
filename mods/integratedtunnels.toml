@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "0514132e2c64d3a67db1371f732fc49fe8328844d86e48777f410077e3b79376"
+changelog = """IntegratedTunnels 0.2.9 World Fluid Importer/Exporter @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4 (0.2.8+0.2.7+0.2.6+0.2.5 on PR #2677): Part::ImporterWorldFluid/ExporterWorldFluid runtime names is_world/is_saved/is_fluid fluid status tank move reuses plan/commit_fluid_import|export glue constants placement arms two network-pass loops import_fluid_once/export_fluid_once against face block FLUIDS capability jar two items models active textures 438/361 B lang lines creative-tab entries both manifests 0.2.9. TDD red run 50040561173 GitHub 6 E0599 errors EXIT:101 new e2e phase FAIL World Fluid Importer item id not in inventory EXIT:1; delivered green run 50068703390 Groundbox ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 capacity queue no backend failed 53 tests fmt/clippy0 native build selected package x2 identical check0 fits7ec3f5b made for e2e PASS EXIT:0 WF0-WF4 cauldron drained to 1000 mB exporter refilled to water_cauldron[level=3] channel 0 none differentials unchanged inverted SELFTEST FAIL B expected 6401 selftest must fail EXIT:1. Deviations upstream plain liquid-block import/place replaceability refusal bucket sounds not expressible at pin capability surface cauldron is pin fail-capable world tank. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404); single backend: no other backend tried. Visual: headless (harness --headless no screenshot), no frames, no visual claim. Package deployed from hmod-package-50068703390 artifact 81,611 B sha 0514132e2c64d3a67db1371f732fc49fe8328844d86e48777f410077e3b79376 x2 byte-identical; gates slice strict0 e2e15/15 strict skills PASS vision PASS ci PASS verify-sdk1/1 brief PASS. Next Fluid Interface part part_interface_fluid gap 4 fluid half interface protocol proven for items 0.2.5 on fluid channel face tank becomes channel position cable exposes channel as FLUIDS handler Registrar::block_capability; in-game water cauldron on Fluid Interface face handed by fluid exporter same cable to sink cauldron reads water_cauldron[level=3] source empty empty cauldron beside exposed handler takes 1000 mB out of channel level3 channel0 no-interface rig moves nothing."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"
