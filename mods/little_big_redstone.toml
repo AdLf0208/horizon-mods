@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "1a4a994edb292ae67d9af86a66a40052c3a05fa974b005fdd629a73209cc98c3"
+changelog = """LittleBigRedstone 0.2.12 selector component @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4 (0.2.11+0.2.10+0.2.9+0.2.8+0.2.7+0.2.6+0.2.5 on PR #2657): LogicSelector re-derived MIT clone + jar guide 2..=10 outputs exactly one ON setter mode keeps last ON input port and signal counter mode steps down/up wrap stores greatest input pass_signal false emits 1-based index; implemented runtime.rs rule per-port output board builder command tokens glue typed command readout saved mode/outputs/pass_signal/selected. TDD hosted red 50044213792 fmt0 FAILED 106 passed 5 failed EXIT:101 five at todo! baseline intact; green run 50096595003 ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 111 passed 74 runtime+37 support clippy0 e2e PASS EXIT:0 inverted SELFTEST=1 FAIL selftest must fail EXIT:1. Harness findings fixed held counter inputs step every tick assert frozen saved selection End dragon destroyed rig wires freeze it mob_griefing false wire reads retry longer break re-aims prepare push after docs commit discards it final package run follows docs commit. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404); first tried buildpulse (GitHub-workflow runner) -> failed e2e assertion bug on held counter input run 50071216853 (earlier buildpulse run 50067931750 cancelled unconfigured 4x runner label); fallback groundbox. Visual: screenshots read-open 8 frame(s) sha256 ef015f53 bcbfc54e b3c3c300 af4e57ba afb84921 3e7d8e18 6ed55f76 c965e2e4 verdict recorded PNGs deleted. Package 96,584 B sha 1a4a994edb292ae67d9af86a66a40052c3a05fa974b005fdd629a73209cc98c3 x2 byte-identical hosted builds check/fits0 verify-sdk1/1; gates slice strict0 e2e7/7 and 22/22 strict skills notes vision ci brief all0. Next randomizer logic/randomizer.md LogicRandomizerConfig 1..10 outputs chance float 1 input port 1-in/2-out scene fits six-face command surface debugger 0-port board-view needs GUI gap other 2 logic components randomizer debugger not ported; in-game /lbr circuit 0 64 0 randomizer north east west 0 pass-through outputs north 15 held reads dark on both wires chance 100 input held lights exactly one of east/west 15 each tick ten samples see both ports SELFTEST=1 asserts one output ON while input off must fail EXIT:1."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"
