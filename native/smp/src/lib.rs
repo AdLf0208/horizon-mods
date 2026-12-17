@@ -469,19 +469,24 @@ impl Hooks for Mod {
         let dimension = glue::dimension_id(event.dimension);
         let d = event.direction;
         let step = |p: &mod_api::BlockPos| [p.x + d[0], p.y + d[1], p.z + d[2]];
-        let touched: Vec<[i32; 3]> = event
+        // The Pistons toggle only lets blocks in: where a block lands, not where it leaves or what is destroyed.
+        let kept: Vec<[i32; 3]> = event
             .push
             .iter()
-            .flat_map(|p| [[p.x, p.y, p.z], step(p)])
+            .map(|p| [p.x, p.y, p.z])
             .chain(event.destroy.iter().map(|p| [p.x, p.y, p.z]))
             .collect();
+        let landing: Vec<[i32; 3]> = event.push.iter().map(step).collect();
         let piston = [event.piston.x, event.piston.y, event.piston.z];
-        cancel(!glue::world_allows(
-            &dimension,
-            piston,
-            &touched,
-            Some(smp_claim_settings::Toggle::Pistons),
-        ))
+        cancel(
+            !glue::world_allows(&dimension, piston, &kept, None)
+                || !glue::world_allows(
+                    &dimension,
+                    piston,
+                    &landing,
+                    Some(smp_claim_settings::Toggle::Pistons),
+                ),
+        )
     }
 
     /// An explosion's blocks: claimed land is spared, and so are the animals and frames there it would reach.

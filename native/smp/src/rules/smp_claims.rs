@@ -2128,7 +2128,7 @@ mod tests {
         c.flip(A, Toggle::Pvp);
         c.flip(A, Toggle::Pvp);
         c.save().unwrap();
-        assert!(smp_store::flush().is_empty());
+        assert!(smp_store::flush_dir(&d).is_empty());
         let saved: serde_json::Value =
             serde_json::from_str(&std::fs::read_to_string(d.join("claims.json")).unwrap()).unwrap();
         let alex = smp_store::uuid_string(A);
@@ -2151,7 +2151,7 @@ mod tests {
         c.flip(A, Toggle::Doors);
         c.flip(A, Toggle::Trading);
         c.save().unwrap();
-        assert!(smp_store::flush().is_empty());
+        assert!(smp_store::flush_dir(&d).is_empty());
         let saved: serde_json::Value =
             serde_json::from_str(&std::fs::read_to_string(d.join("claims.json")).unwrap()).unwrap();
         assert_eq!(saved["settings"], serde_json::json!({}));

@@ -389,7 +389,7 @@ pub fn layout(on: &dyn Fn(Toggle) -> bool) -> Vec<Cell> {
                     (Group::World, true) => "ON: let in.".to_owned(),
                     (Group::World, false) => "OFF: kept out.".to_owned(),
                     (Group::Players, true) => "ON: players may fight here.".to_owned(),
-                    (Group::Players, false) => "OFF: nobody hurts a player here.".to_owned(),
+                    (Group::Players, false) => "OFF: blocks melee hits between players.".to_owned(),
                 },
                 color,
             ));

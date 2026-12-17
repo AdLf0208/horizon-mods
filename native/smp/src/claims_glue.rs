@@ -162,7 +162,10 @@ pub(crate) fn dispense(
     }
     // Water and lava go in when the owner lets fluids in, fire when it lets fire in; TNT and the rest stay out.
     let id = game.item_id(stack);
-    let via = if id.ends_with("_bucket") {
+    let via = if matches!(
+        id.as_str(),
+        "minecraft:water_bucket" | "minecraft:lava_bucket"
+    ) {
         Some(Toggle::Fluids)
     } else if matches!(
         id.as_str(),

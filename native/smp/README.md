@@ -283,10 +283,9 @@ in the lists never opens land to visitors.
 - *The world may come in* (off by default: kept out): fluids flowing in from outside (and dispensed water or lava),
   fire spreading in, lava lighting it and dispensed fire, explosions breaking the claim's blocks (its animals and
   frames stay spared), projectiles from outside hitting its blocks (a shot at an animal, frame or vehicle follows that
-  toggle instead), pistons pushing in from outside, and mobs that grief (creepers, endermen, ghasts, withers and the
+  toggle instead), pistons pushing blocks in from outside (blocks leaving the claim or broken by a piston stay refused), and mobs that grief (creepers, endermen, ghasts, withers and the
   like) breaking, taking or placing blocks near it.
-- *PvP* (**on** by default): off, no player hurts another where the victim stands in the claim, the owner included
-  (melee hits; arrows and other shots at players are not covered).
+- *PvP* (**on** by default): off, melee hits between players are blocked where the victim stands in the claim, the owner included.
 
 Pressure plates and tripwires stepped on by a visitor can't be told apart from anyone's by the mod API (its step hooks
 fire for mod blocks only), so the redstone toggle covers clicking them, not stepping on them, which stays open as before.
@@ -580,4 +579,6 @@ server is the owners' decision.
   bring in, and PvP) stored in `claims.json` under `settings`. Defaults are today's behaviour, so existing files and
   worlds change nothing until an owner flips a toggle. Block, item and entity categories are matched by id; anything
   uncategorized stays protected. Pressure plate and tripwire stepping is not enforceable (no mod API hook for vanilla
-  blocks) and arrow or other projectile damage to players is not covered by the PvP toggle. No mod API change.
+  blocks) and arrow or other projectile damage to players is not covered by the PvP toggle. Only water and lava buckets
+  in a dispenser count as fluids. Going back to 0.38 or older keeps claims and trust but drops `settings` on that
+  release's next claim save, so every owner is back on the defaults. No mod API change.
