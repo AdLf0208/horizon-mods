@@ -540,3 +540,10 @@ server is the owners' decision.
   New permission nodes `smp.teams.spy` and `smp.admin.teams`, new switch part `teams`, new file `teams.json`, new
   `config.json` section `teams`. `/team` replaces vanilla's scoreboard `/team` on the server (the SMP claims the
   command root) while teams are on. No mod API change.
+
+### 0.38.21
+
+- Claims: hook `living_destroy_block`, `entity_mob_griefing`, and mob `entity_place` so withers (body-break and wither
+  roses), ghasts, blazes, creepers, endermen, ravagers, zombies (doors), silverfish, breezes, and the ender dragon
+  cannot break, ignite, or place blocks inside claimed chunks while villager/allay/piglin/sheep/snow-golem farms keep
+  vanilla behavior. No mod API change.

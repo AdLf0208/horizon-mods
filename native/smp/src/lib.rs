@@ -464,6 +464,29 @@ impl Hooks for Mod {
         claims_glue::spare(&game, event.dimension, event.entities);
     }
 
+    /// A mob is about to break or take a block: claimed land is spared
+    /// (withers, endermen, ravagers, zombies on doors, silverfish, ender dragon).
+    fn living_destroy_block(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::LivingDestroyBlockEvent<'_>,
+    ) -> Flow {
+        let mut cancel_it = event.cancelled;
+        claims_glue::living_destroy(host.dimension(), event.pos, &mut cancel_it);
+        cancel(cancel_it && !event.cancelled)
+    }
+
+    /// A mob asks whether it may grief the world: hostile griefers (withers,
+    /// ghasts, blazes, creepers, endermen, ravagers, silverfish, breezes, ender
+    /// dragons) are denied near claimed land while farm mobs keep vanilla rules.
+    fn entity_mob_griefing(
+        &self,
+        host: &dyn mod_api::Host,
+        event: &mut mod_api::EntityMobGriefingEvent,
+    ) {
+        claims_glue::mob_griefing(host, event.entity, &mut event.can_grief);
+    }
+
     /// An entity joins the level: where a projectile left from, and a boat
     /// aimed into land its placer may not build on never joins it.
     fn entity_join_level(

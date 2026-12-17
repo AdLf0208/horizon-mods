@@ -359,15 +359,73 @@ pub(crate) fn trample(pos: [i32; 3], cancel: &mut bool) {
     }
 }
 
+/// A mob is about to break or pick up a block (`living_destroy_block`):
+/// withers breaking blocks around them, ender dragons breaking walls,
+/// endermen taking blocks, ravagers breaking leaves, zombies breaking doors,
+/// and silverfish waking infested blocks are all spared inside claimed land.
+pub(crate) fn living_destroy(dimension: &str, pos: [i32; 3], cancel: &mut bool) {
+    if *cancel {
+        return;
+    }
+    if smp_glue::with_claims(|c| c.owner(dimension, pos[0], pos[2]).is_some()) == Some(true) {
+        *cancel = true;
+    }
+}
+
+/// Radius (in blocks) around a claim within which `kind` is denied
+/// `entity_mob_griefing`. Only hostile/destructive griefers are listed so
+/// benign farm and item-pickup mobs (villagers, allays, piglins, sheep,
+/// snow golems, zombies/skeletons holding items) keep vanilla behavior.
+fn mob_grief_radius(kind: &str) -> Option<i32> {
+    match kind.trim_start_matches("minecraft:") {
+        "ghast" | "blaze" | "fireball" | "small_fireball" => Some(64),
+        "wither" | "wither_skull" | "ender_dragon" | "creeper" | "enderman" | "ravager"
+        | "silverfish" | "breeze" | "breeze_wind_charge" => Some(16),
+        _ => None,
+    }
+}
+
+/// Hostile mobs whose block placements (`entity_place`) are refused inside
+/// claimed land (endermen setting carried blocks, withers planting wither
+/// roses, silverfish merging). Snow golems and dispensers stay allowed.
+fn mob_place_blocked_kind(kind: &str) -> bool {
+    matches!(
+        kind.trim_start_matches("minecraft:"),
+        "enderman" | "wither" | "silverfish"
+    )
+}
+
+/// A mob asks whether it may grief the world (`entity_mob_griefing`):
+/// destructive mobs (withers, ghasts, blazes, creepers, endermen, ravagers,
+/// silverfish, breezes, ender dragons) are denied near claimed land in the
+/// current dimension.
+pub(crate) fn mob_griefing(host: &dyn mod_api::Host, entity: EntityRef, can_grief: &mut bool) {
+    if !*can_grief {
+        return;
+    }
+    let Some(kind) = entity.kind(host).map(|k| k.id(host)) else {
+        return;
+    };
+    let Some(radius) = mob_grief_radius(&kind) else {
+        return;
+    };
+    let Some(at) = entity.position(host) else {
+        return;
+    };
+    let dimension = host.dimension();
+    if smp_glue::with_claims(|c| c.near(dimension, block_of(at), radius)) == Some(true) {
+        *can_grief = false;
+    }
+}
+
 /// A block is about to be placed at `positions` (`entity_place`): a
-/// player's placement nothing is written in land that is not theirs (or
-/// they are trusted on). A placement with no player behind it — a
-/// dispenser's shulker box (already refused across a border by
-/// `dispense`), a snow golem's trail, an enderman's carried block —
-/// goes through as vanilla has it: mob griefing is the world's own
-/// switch, and a dispenser's are a member's build. The placer is the
-/// acting player of the action placing it, else the placer entity
-/// matched among the online players; their dimension is their record's.
+/// player's placement writes nothing in land that is not theirs (or
+/// they are trusted on), and hostile griefing mobs (endermen, withers,
+/// silverfish) place nothing in claimed land. A snow golem's trail and
+/// dispensers (already refused across a border by `dispense`) keep
+/// vanilla behavior. The placer is the acting player of the action
+/// placing it, else the placer entity matched among the online players;
+/// their dimension is their record's.
 pub(crate) fn entity_place(
     game: &mut Game<'_>,
     placer: Option<EntityRef>,
@@ -394,6 +452,20 @@ pub(crate) fn entity_place(
             })
         });
     let Some(uuid) = who else {
+        if let Some(e) = placer
+            && e.kind(&*game.h)
+                .is_some_and(|k| mob_place_blocked_kind(&k.id(&*game.h)))
+        {
+            let dimension = game.h.dimension();
+            if smp_glue::with_claims(|c| {
+                positions
+                    .iter()
+                    .any(|&p| c.owner(dimension, p[0], p[2]).is_some())
+            }) == Some(true)
+            {
+                *claimed = true;
+            }
+        }
         return;
     };
     if perm_glue::has(game.h, uuid, May::ClaimsOverride) {
@@ -601,5 +673,48 @@ mod tests {
             classify_owner(true, None, Some("minecraft:skeleton")),
             Source::Mob
         );
+    }
+
+    #[test]
+    fn mob_grief_policy_blocks_hostile_griefers_and_preserves_farm_mobs() {
+        for ranged in [
+            "minecraft:ghast",
+            "minecraft:blaze",
+            "minecraft:fireball",
+            "minecraft:small_fireball",
+        ] {
+            assert_eq!(mob_grief_radius(ranged), Some(64), "{ranged}");
+        }
+        for close in [
+            "minecraft:wither",
+            "minecraft:wither_skull",
+            "minecraft:ender_dragon",
+            "minecraft:creeper",
+            "minecraft:enderman",
+            "minecraft:ravager",
+            "minecraft:silverfish",
+            "minecraft:breeze",
+            "minecraft:breeze_wind_charge",
+        ] {
+            assert_eq!(mob_grief_radius(close), Some(16), "{close}");
+        }
+        for farm_or_passive in [
+            "minecraft:villager",
+            "minecraft:allay",
+            "minecraft:piglin",
+            "minecraft:sheep",
+            "minecraft:snow_golem",
+            "minecraft:zombie",
+            "minecraft:skeleton",
+            "minecraft:fox",
+            "minecraft:bee",
+        ] {
+            assert_eq!(mob_grief_radius(farm_or_passive), None, "{farm_or_passive}");
+        }
+        assert!(mob_place_blocked_kind("minecraft:enderman"));
+        assert!(mob_place_blocked_kind("minecraft:wither"));
+        assert!(mob_place_blocked_kind("minecraft:silverfish"));
+        assert!(!mob_place_blocked_kind("minecraft:snow_golem"));
+        assert!(!mob_place_blocked_kind("minecraft:villager"));
     }
 }
