@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "42445fe018ce698eb779a41fe5654954c418d5f97a12c6f364c3f6f5f04a2108"
+changelog = """Glassential 0.2.11 clear-fluid fluid-face occlusion @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.8 (0.2.10+0.2.9 on PR #2713): re-gate should_hide_adjacent_fluid_face exists at 7ec3f5b BlockPart method ShouldHideAdjacentFluidFaceEvent state direction fluid hidden; upstream per-position occlusion plates reduce at face fluid draws toward glass to fluid in #glassential:clear_fluid_glass_fluids (water) exactly pin per-state+fluid table verdict sufficient implemented; src/fluid.rs new pure tag water member hides_face 2 tests; carried data/glassential/tags/fluid/clear_fluid_glass_fluids.json upstream datagen tools/gen_content.py; support::FluidMask BlockPart both clear-fluid blocks lib.rs registers module e2e occlusion phase three rigs water/lava control/air baseline patch RGB SELFTEST=1 inversion first; version 0.2.11. Hosted red 50035084899 unit FAILED 62 passed 1 failed fluid tests only_the_tagged_fluid_is_hidden EXIT:101 e2e occlusion patch RGB air 33 32 25 water 30 46 63 lava 163 67 13 FAIL water face beside clear-fluid glass was drawn EXIT:1 earlier red 50022915171 stopped fmt; green 50037735843 63 passed air 34 32 25 water 33 32 25 lava 164 67 12 water hidden lava drawn whole scenario PASS EXIT:0 SELFTEST=1 FAIL occlusion selftest must fail water face was hidden RGB 37 37 37 EXIT:1. Deviation rule matches fluid id carried tag names minecraft:water hook host ClientHost no fluid-tag lookup. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 8 frame(s) sha256 e8d1362d 909bf3d0 b48b59f8 7bc8153a 768d66f7 b7a7b569 7a662c85 5cdc66aa verdict recorded PNGs deleted. Package 631,319 B sha 42445fe018ce698eb779a41fe5654954c418d5f97a12c6f364c3f6f5f04a2108 0.2.11 x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates brief slice strict0 e2e12 ok strict skills PASS vision PASS ci PASS. Next colour-able painter colorable_glass/colorable_stained_glass shapes machines block entity painter item/menu client tint per REPIN-AUDIT #5 paint colour-able glass read block entity colour /data get block assert frame tint replace second colour unpainted control SELFTEST=1 inverts default-colour EXIT:1."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-16"
 game = "26.3"
