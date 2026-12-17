@@ -19,6 +19,18 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-17"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "d67cbbd44b9a45158417eebeebf760d1108acede8ac4c0f541da23df97fb9aa0"
+changelog = """- Slice 18: encased cogwheels (0.1.17) — hand-crank sneak direction re-checked and stays `blocked(no-sneak-read)` (`BlockClick` has no sneak field at 7ec3f5b), so family chosen was encased cogwheel pair (andesite/brass encased cogwheels).
+- Hosted red run 50141796665 with harness assertions only failed exactly at new leg: `expected state at 2,100,81 to contain 'create_reborn:andesite_encased_cogwheel[...]' …, got: 'minecraft:air'` `EXIT:1`, ladder green in same run.
+- Hosted green run 50149186140 (`test/github-actions-create_reborn`, `ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04`): fmt/clippy `EXIT:0`, 76 unit tests passed, native-build `EXIT:0`; e2e PASS `EXIT:0` (both encased cogs meshed `speed=rev` with shaft flags read back, far shafts rev, `/crb` exact `rpm=-32 class=rev`, plain-cog differentials fwd); inverted SELFTEST `FAIL` `EXIT:1` naming `create_reborn:shaft[axis=x,speed=rev]`.
+- Package 0.1.17: 91,632 B, sha256 `d67cbbd44b9a45158417eebeebf760d1108acede8ac4c0f541da23df97fb9aa0`, built twice identical deployed by mirror, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: machines family (saw/press/mixer) after block-entity/inventory/menu gate, or another encased kinetic sibling (metal_girder_encased_shaft / andesite_encased_fan) after surface gate."""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-17"
 game = "26.3"
