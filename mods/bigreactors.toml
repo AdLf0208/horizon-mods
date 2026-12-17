@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "f127f1f1c920f24b3820730b3031d8cde2759f457331a6c6a4891b9e7acc5749"
+changelog = """BigReactors 0.2.26 turbine and reactor active steam mode respawn @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.24 (0.2.25 on PR #2662): adopted surviving turbine work finish-only fluidizer 0.2.25 evidence untouched; steam-mode dependency re-gated NOT pin-gated fluid conversion port own simulation; fixed while finishing each proven reactor water/steam tanks not saved TDD round-trip red first turbine parts missing proof invalidation one block click dispatched twice toggles once per click measured false->true then true->false held fluid container falls through port own bucket handling. Hosted GH run 50003712856 SUCCESS ROUTE_DECISION backend=github kind=full fmt/clippy0 unit 135 passed native-build0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1 phase V turbine forms 5x5x5 3 shafts 4 blades 4 coils controller on bearing engages inductor active reactor boils twelve water buckets steam 7406 at heat 680.9 port pushes bigreactors:steam 180 mB rotor speed 0->47.5 power tap 222/50000 FE. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: see report Visual line. Package 302,686 B sha f127f1f1c920f24b3820730b3031d8cde2759f457331a6c6a4891b9e7acc5749 0.2.26 x2 byte-identical deployed both port-root names check/fits0 verify-sdk 1/1; gates slice strict0 e2e49/49 strict skills PASS vision PASS ci PASS. Next reinforced turbine variant + remaining turbine parts charging redstone creative steam gap reinforced turbine variant and other turbine parts not ported basic variant set only; form reinforced turbine charge from reinforced reactor tap read higher energy capacity and extraction rate /bigreactors status before/after."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-16"
 game = "26.3"
