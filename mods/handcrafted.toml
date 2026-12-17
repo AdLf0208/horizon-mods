@@ -1,0 +1,20 @@
+id = "handcrafted"
+kind = "native-mod"
+name = "Handcrafted"
+summary = "Handcrafted furniture for Horizon (assets regenerated, 0 jar bytes)."
+authors = ["Terrarium", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/handcrafted"
+icon = "icons/handcrafted.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.15"
+published = "2026-12-17"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "0c74d1740f23b522294f7cfa5439285ab08784f2201698dbfe8ff8d7f0d409df"
+changelog = """Handcrafted 0.1.15 trophy family @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.1.13 (0.1.14+0.1.13 on PR #2442): 19 trophies 12 wall 6 statue 1 hanging jar recipes/tags/mineable membership 1427 generated files --check reproducible 0 jar-identical bytes against jar 11915 distinct hashes; two port defects fixed with proof shape boxes written in 16ths instead of block units trophy outline 15 blocks off slice-14 pot collision 8x14x8-block invisible wall now fractions proven trophy aim/break pot walk-through differential. TDD red hosted run 50006525107 cargo test 27 cannot find errors green 39 passed; acceptance run 50071422392 GitHub ubuntu-24.04 SUCCESS e2e PASS EXIT:0 19/19 trophies bound+placed+crafted trophy tag differential 19/19 self-drop inverted SELFTEST FAIL EXIT:1 SELFTEST observed slot200 creeper_trophy expected inverted skeleton_trophy; dispatch route ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 managed GH Actions runner run 50058735869 also green. CI: backend=github (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 on run 50058735869 managed GH runner; final acceptance 50071422392 push-triggered GitHub-hosted ubuntu-24.04); single backend: no other backend tried. Visual: headless (cannot perceive image content), no frames, no visual claim. Package hmod-package-50071422392 artifact deployed 531,334 B sha 0c74d1740f23b522294f7cfa5439285ab08784f2201698dbfe8ff8d7f0d409df x2 BUILD_CMP=identical CHECK_EXIT:0 FITS_EXIT:0; gates slice strict0 e2e strict skills notes vision ci verify-sdk1/1 all0. Next cushions deep-tier seat gate pin Seat/entity-spawn surface or crockery block-entity half machines container/menu first jar census re-derived gate."""
+
