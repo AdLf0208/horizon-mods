@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "a027e76a97e1ff2a8c6dd43709b69d98809610599e65b421527eecb1ab28a874"
+changelog = """MekanismGenerators 0.2.15 industrial turbine multiblock slice 16 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.10 (0.2.14+0.2.13+0.2.12+0.2.11 on PR #2695): runtime TurbineCell full TurbineValidator scan/postcheck odd width/length centred complex contiguous rotor stack connected coils vents Turbine jar exact tick (10/28)x min(blades, coils x4) FE/mB over vent-capped flow scaled by tank fill 18 new unit tests 134 total; in game run 50066731330 formed 5x5x5 2 blades 1 coil 1 vent 8 dispersers lower volume 25 volume 98 1,600,000 mB steam tank 1,568,000,000 FE capacity parsed steam/FE replayed tick by tick matched at 117 ticks steam/energy 62824 669390 adjacent energy cube 60,000->520,000 FE PASS EXIT:0 inverted SELFTEST=turbine FAIL selftest must fail EXIT:1. Red first run 50040725452 tests-only unit EXIT:101 missing turbine symbols; two intermediate hosted attempts harness defects held item blocked click failed formation reports clicked casing fixed e2e. CI: backend=github (ROUTE_DECISION backend=github kind=full ...); single backend: no other backend tried. Visual: screenshots read-open 3 frame(s) sha256 07276882 bdf08bce 700f34d8 verdict recorded PNGs deleted. Package 210,362 B sha a027e76a97e1ff2a8c6dd43709b69d98809610599e65b421527eecb1ab28a874 verify-sdk 1/1; gates slice strict0 e2e24/24 strict skills PASS vision PASS ci PASS brief PASS. Deviations no disperser plane parent block unregistrable namespace rotor counts full blades no condensers/vent water FE buffer controller. Next fusion reactor last reactor gap 11 re-derive FusionReactorValidator/FusionReactorMultiblockData carry controller/frame/port/laser focus matrix formed reactor igniting D-T fuel into plasma making FE SELFTEST=fusion inversion."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-16"
 game = "26.3"
