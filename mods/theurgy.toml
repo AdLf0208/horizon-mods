@@ -30,6 +30,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "c29d55128f31f3a9b09b73954d0e3d4f0b40956245393b1acd9fbb74a9b05787"
+changelog = """- Mercury crystal shapeless compression recipe carried: `tools/assemble_content.py` now writes the jar's `crafting/shapeless/mercury_crystal.json` as `data/theurgy/recipe/mercury_crystal.json` in the 26.3 dialect (`assemble_content.py --check` 1113 files); version 0.2.26, no Rust change (`src/runtime.rs` `0d88a37d…`).
+- Hosted TDD red run 50121274677 reached phase AD on package without recipe: `four mercury shards crafted 'empty', expected theurgy:mercury_crystal x1` + `EXIT:1`.
+- Hosted green run 50138710769 (`ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04`): 161 tests, fmt/clippy `EXIT:0`, native-build `EXIT:0`, package x2 identical 668,099 B, check/fits `EXIT:0`; e2e PASS `EXIT:0` (`control grid (3 shards + 1 stone): no result` → `four shards: result slot theurgy:mercury_crystal x1` → `craft taken: four shards consumed, 1 crystal(s), grid emptied`); inverted `SELFTEST=1` FAIL `EXIT:1`.
+- Delivered package 0.2.26: 668,099 B, sha256 `c29d55128f31f3a9b09b73954d0e3d4f0b40956245393b1acd9fbb74a9b05787`, verify-sdk-package 1/1; all gates exit 0.
+- Docs on test branch only; no PR touched. Next slice: mercury crystal reverse shapeless recipe (1 crystal → 4 shards)."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-17"
 game = "26.3"
