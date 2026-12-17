@@ -27,7 +27,7 @@ header and footer).
 | `/ah bid <listing> <amount>`, `/ah buy <listing>` | bids (the money is held until someone bids more or it ends), buys a fixed-price listing |
 | `/ah cancel <listing>`, `/ah claim`, `/ah search <words>`, `/ah mine`, `/ah mail` | takes back a listing nobody bid on (`smp.admin.auction`: anyone's); gives you your mail; the menu on a search, your listings, your mail |
 | `/shop` | the same menu as `/market` |
-| `/market [item]` | the moving market as a chest menu: categories, each item's price, its move over 1 h and 24 h and its volume; an item's page buys or sells 1, 16 or 64, sells all you carry, and gives its price chart as a map |
+| `/market [item]` | the moving market as a chest menu: categories, each item's price, its move over 1 h and 24 h and its volume; an item's page buys or sells 1, 16 or 64, sells all you carry, and gives its price chart as a map; the lists filter (all, buyable, sellable), sort (default, A-Z, Z-A, lowest, highest price) and search by name |
 | `/worth [item]` | an item's price, the same to buy and to sell (the one in your hand without a name) |
 | `/sell` | an empty chest menu: click stacks of your inventory to put them in (click one in the menu to take it back). When you close it, the plain items the market buys are sold and everything else comes back to your inventory (dropped at your feet if it no longer fits; in your `/ah` mail if you left or the server stopped). `/sell` takes no arguments: `/sell all`, `/sell hand` and `/sell <item>` are gone |
 | `/buy <item> [count]` | buys from the market, only what fits in your inventory |
@@ -45,7 +45,7 @@ header and footer).
 | `/warp <name>`, `/warps` | to a warp, the list; `/setwarp <name>`, `/delwarp <name>` for `smp.warp.manage` |
 | `/tpa <player>`, `/tpaccept [player]`, `/tpdeny [player]` | asks to go to a player (60 s to answer); answers a request |
 | `/tpahere <player>` | asks a player to come to you (60 s to answer, `/tpaccept` or `/tpdeny` as for `/tpa`) |
-| `/rtp`, `/wild` | to a random safe spot 500 to 10,000 blocks from the spawn, in the Overworld only; once every 10 seconds |
+| `/rtp [near\|spread]`, `/wild` | opens a menu: near the spawn (within 500 blocks) or spread out (500 to 10,000 blocks, the default). `/rtp near` and `/rtp spread` skip the menu. Random safe spot, in the Overworld only; once every 10 seconds |
 | `/rules` | the server's rules |
 | `/back` | back to where you died, or where your last teleport took you from (warmup and cooldown as any teleport) |
 | `/playtime [player]` | how long you (or a player who is on) have played here |
@@ -161,6 +161,14 @@ drawn by the server: the curve green when it rose, red when it fell, the price, 
 chart map is drawn again each minute for whoever carries it, and once a minute the open menus follow the prices.
 `/market <item>` opens the item's page. `/worth` adds the item's moves and volume.
 
+A category's page and the search results have three buttons on the bottom row: **Filter** (all items, buyable only,
+sellable only), **Sort** (default, A-Z, Z-A, lowest price, highest price: what the market asks, or what it pays for an
+item it doesn't sell and under "sellable only") and **Search**. Each click on the first two steps to the next choice
+and goes back to the first page; a player's choices are kept until the server stops. **Search** (also on the first
+page) closes the menu and takes the player's next chat line, within 60 seconds, as the words to look for (every word
+in the item's name, in any category); the line isn't sent to chat, and `cancel` opens the first page again. The
+results are a list like a category's, and Back from an item's page returns to them.
+
 **The shop.** `/shop` opens the same menu as `/market`, on the market's prices: the categories of `config.json`'s `shop` (an
 item in none goes under "Other"). It goes through the market's own rules (survival or adventure only,
 items then money, logged); the items move by the console's `clear` and `give`, measured on the
@@ -223,7 +231,11 @@ was on (`homes`: `[hours, homes]`, by default 2 to start, one more every 10 hour
 lines. `/spawn` lands on a random safe column within `spawn_radius` (250) blocks of the spawn point, like vanilla's `respawn_radius` for a first join or a respawn: after the `tp`, vanilla's `spreadplayers` moves the player off fluid, fire and magma onto solid ground (0: exactly the spawn point; if no column is found the player stays at the spawn point). Teleports are vanilla's `tp`, run as the server (`execute in <level> run tp`), so they cross levels and land
 as any teleport does.
 
-`/rtp` (or `/wild`) draws 96 columns at random between `rtp_min_distance` (500) and `rtp_max_distance`
+`/rtp` (or `/wild`) opens a 3-row chest menu with two choices: **Near the spawn** (`/rtp near`: within `rtp_near_distance`,
+500, blocks of the spawn; its button warns when the claims' `no_new_claims_radius` covers the Overworld) and **Spread
+out** (`/rtp spread`, the default). With `rtp_near_distance` at 0, `/rtp near` is refused and `/rtp` goes straight to
+spread out, with no menu. Closing the menu does nothing; a choice runs the
+command, with the same Overworld check, cooldown and warmup. Spread out draws 96 columns at random between `rtp_min_distance` (500) and `rtp_max_distance`
 (10000) blocks from the spawn (`/setspawn`'s point, 0 0 without one), uniform over the ring's area and at least 16 blocks
 inside the world border (as last saved in `world_border.dat`), and asks the game's terrain generator about all of them at
 once (`native_terrain_surface`: no chunk is loaded for it). It keeps the dry land: no water over the ground, solid ground
@@ -465,3 +477,8 @@ server is the owners' decision.
 
 - `/vanish`, `/invsee`, `/endersee`, `/report`, `/reports` and `/smpadmin lastpos` moved to staff-tools; staff checks
   are `smp.*` permission nodes (see Permissions); nickname messages name the node they need.
+
+### 0.38.17
+
+- `/market` lists can be filtered (all, buyable, sellable) and sorted (default, A-Z, Z-A, lowest and highest price),
+  and searched by typing in chat after clicking the search button.

@@ -103,6 +103,8 @@ pub struct Smp {
     shop: Shop,
     /// The `/market` menus open.
     market_menus: smp_market_menu::Menus,
+    /// The `/rtp` menus open: the window of each player's.
+    rtp_menus: std::collections::HashMap<u128, i32>,
     order_menus: HashMap<u128, orders::View>,
     quotes: HashMap<u128, HashMap<usize, orders::Button>>,
     /// When `web/market.json` was last written (ms).
@@ -373,6 +375,7 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
         shop_config: config.shop,
         shop: Shop::default(),
         market_menus: Default::default(),
+        rtp_menus: Default::default(),
         order_menus: Default::default(),
         quotes: Default::default(),
         market_web: 0,
@@ -662,7 +665,11 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "rules",
         "back",
         "rtp",
+        "rtp near",
+        "rtp spread",
         "wild",
+        "wild near",
+        "wild spread",
         "playtime [player:player_name]",
         "claim",
         "claim info",
@@ -2201,6 +2208,14 @@ pub(crate) fn perform(
                 "Claims are off: their file can't be read (see the server log).".into(),
             )],
         }
+    } else if matches!(word, "rtp" | "wild")
+        && line.split_whitespace().nth(1).is_none()
+        && smp
+            .places
+            .as_ref()
+            .is_ok_and(|p| p.config.rtp_near_distance > 0)
+    {
+        open_rtp(game, smp, &me, &players)
     } else if smp_places::COMMANDS.contains(&word) {
         match &mut smp.places {
             Ok(p) => {
@@ -3362,6 +3377,32 @@ pub(crate) fn menu_clicked(
         sell::clicked(game, smp, uuid, slot);
         return;
     }
+    if smp.rtp_menus.get(&uuid) == Some(&window) {
+        let area = match usize::try_from(slot) {
+            Ok(RTP_NEAR) => "near",
+            Ok(RTP_SPREAD) => "spread",
+            _ => return,
+        };
+        smp.rtp_menus.remove(&uuid);
+        drop(guard);
+        game.native_close_menu(uuid);
+        if let Some(player) = game
+            .native_server_players()
+            .into_iter()
+            .find(|p| p.uuid == uuid)
+        {
+            // No command hook is running here, so `show` would send the answer to the console.
+            let _reply = ReplyTo::set(uuid);
+            perform(
+                game,
+                &player,
+                Grants::NONE,
+                &format!("rtp {area}"),
+                &mut false,
+            );
+        }
+        return;
+    }
     if smp
         .shop
         .views
@@ -3440,6 +3481,9 @@ fn menu_part(smp: &Smp, uuid: u128, window: i32) -> Option<Part> {
         || sell::owns(smp, uuid, window)
     {
         return Some(Part::Market);
+    }
+    if smp.rtp_menus.get(&uuid) == Some(&window) {
+        return Some(Part::Places);
     }
     if smp
         .auction
@@ -3551,6 +3595,14 @@ fn switched(
             // (`menu_clicked` closes it at the next click).
             Part::Gambling => {}
             Part::Places => {
+                for (uuid, _) in smp.rtp_menus.drain() {
+                    if game.is_local_player(uuid) {
+                        game.native_close_menu(uuid);
+                    } else {
+                        smp.region.menu_closes.insert(uuid);
+                    }
+                }
+                smp.sync_region_work();
                 if let Ok(p) = &mut smp.places {
                     for t in std::mem::take(&mut p.pending) {
                         out.push(Out::Tell(
@@ -3622,6 +3674,10 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
     }
     if sell::owns(smp, uuid, window) {
         sell::closed(game, smp, uuid);
+        return;
+    }
+    if smp.rtp_menus.get(&uuid) == Some(&window) {
+        smp.rtp_menus.remove(&uuid);
         return;
     }
     if smp
@@ -4059,6 +4115,19 @@ fn price_lines(smp: &Smp, uuid: u128, id: &str, now: i64) -> Vec<(String, &'stat
     lines
 }
 
+/// The choices of a button that steps through them, the current one marked.
+fn choice_lines(choices: &[(&str, bool)]) -> Vec<(String, &'static str)> {
+    let mut lines: Vec<(String, &'static str)> = choices
+        .iter()
+        .map(|(name, on)| match on {
+            true => (format!("▶ {name}"), "green"),
+            false => (format!("  {name}"), "gray"),
+        })
+        .collect();
+    lines.push(("Click for the next one".into(), "dark_gray"));
+    lines
+}
+
 /// Title and lore for the `/market` item page's 1-click `Sell all` button.
 fn sell_all_button(
     market: &smp_market::Market,
@@ -4124,14 +4193,14 @@ fn refresh_market_items(
 
 /// The `/market` menu's cells as items.
 fn market_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, now: i64) -> Vec<Option<ItemStack>> {
-    use smp_market_menu::{Cell as C, Chart};
+    use smp_market_menu::{Cell as C, Chart, Filter, Sort};
     let economy = smp.economy.as_ref().ok();
     let money = |n: i64| economy.map_or_else(|| n.to_string(), |e| e.money(n));
     let name = |id: &str| smp_market::title_name(id);
     let mut quotes = HashMap::new();
     let items = smp
         .market_menus
-        .layout(&smp.shop_config, &smp.market.config, uuid)
+        .layout(&smp.shop_config, &smp.market, uuid)
         .into_iter()
         .enumerate()
         .map(|(slot, cell)| {
@@ -4235,6 +4304,22 @@ fn market_items(g: &Game<'_>, smp: &mut Smp, uuid: u128, now: i64) -> Vec<Option
                         &lines,
                     )
                 }
+                C::Filter(now) => g.with_lore(
+                    g.button("minecraft:hopper", "Filter", "yellow"),
+                    &choice_lines(&Filter::ALL.map(|f| (f.name(), f == now))),
+                ),
+                C::Sort(now) => g.with_lore(
+                    g.button("minecraft:comparator", "Sort", "yellow"),
+                    &choice_lines(&Sort::ALL.map(|s| (s.name(), s == now))),
+                ),
+                C::Search(query) => {
+                    let mut lines =
+                        vec![("Click, then type what to look for in chat".into(), "gray")];
+                    if !query.is_empty() {
+                        lines.push((format!("Last search: {query}"), "yellow"));
+                    }
+                    g.with_lore(g.button("minecraft:spyglass", "Search", "aqua"), &lines)
+                }
                 C::Back => g.button("minecraft:arrow", "Back", "white"),
                 C::Prev => g.button("minecraft:arrow", "Previous page", "white"),
                 C::Next => g.button("minecraft:arrow", "Next page", "white"),
@@ -4287,6 +4372,7 @@ fn open_market(game: &mut Game<'_>, smp: &mut Smp, me: &Player, line: &str, now:
     if smp.in_trade(me.uuid) {
         return vec![Out::Error("Finish or cancel your trade first.".into())];
     }
+    smp.market_menus.opened(me.uuid);
     if let Ok(economy) = &mut smp.economy {
         economy.now = now;
         economy.seen(me.uuid, &me.name);
@@ -4295,7 +4381,10 @@ fn open_market(game: &mut Game<'_>, smp: &mut Smp, me: &Player, line: &str, now:
         None => smp_market_menu::Page::Main,
         Some(item) => {
             let id = smp_market::item_id(item);
-            match smp_market_menu::Menus::page_of(&smp.shop_config, &smp.market.config, &id) {
+            match smp
+                .market_menus
+                .page_of(&smp.shop_config, &smp.market, me.uuid, &id)
+            {
                 Some(p) => p,
                 None => {
                     return vec![Out::Error(format!(
@@ -4309,6 +4398,7 @@ fn open_market(game: &mut Game<'_>, smp: &mut Smp, me: &Player, line: &str, now:
     open_market_page(game, smp, me.uuid, page, now)
 }
 
+/// Opens the `/market` menu on `page`.
 fn open_market_page(
     game: &mut Game<'_>,
     smp: &mut Smp,
@@ -4329,6 +4419,49 @@ fn open_market_page(
             vec![Out::Error("The market couldn't open.".into())]
         }
     }
+}
+
+/// Whether some player has clicked the market's search and not typed it yet
+/// (so a chat line is looked at only then).
+static SEARCHING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// A player's chat line: their search of the market if they clicked it
+/// (the line is then theirs alone, and the results open).
+pub(crate) fn search_heard(game: &mut Game<'_>, uuid: u128, text: &str) -> bool {
+    use std::sync::atomic::Ordering::{Acquire, Release};
+    if !SEARCHING.load(Acquire) {
+        return false;
+    }
+    let Some(dir) = game.native_world_dir() else {
+        return false;
+    };
+    let mut guard = state(dir.join(smp_store::DIR), &*game.h);
+    let smp = guard.as_mut().expect("opened");
+    let now = crate::now_ms();
+    let theirs = smp.market_menus.take_search(uuid, now);
+    if !smp.market_menus.any_searching(now) {
+        SEARCHING.store(false, Release);
+    }
+    if !theirs {
+        return false;
+    }
+    let out = if !smp.market.config.enabled || !smp.switches.on(Part::Market) {
+        vec![Out::Error("The market is closed.".into())]
+    } else if smp.in_trade(uuid) || smp.sell_boxes.contains_key(&uuid) {
+        // Opening the market would close their `/sell` box (selling what's in it) or the trade.
+        vec![Out::Error(
+            "Search cancelled: finish your trade or /sell first.".into(),
+        )]
+    } else if text.trim().eq_ignore_ascii_case("cancel") {
+        smp.market_menus.opened(uuid);
+        open_market_page(game, smp, uuid, smp_market_menu::Page::Main, now)
+    } else {
+        let page = smp.market_menus.set_query(uuid, text);
+        open_market_page(game, smp, uuid, page, now)
+    };
+    drop(guard);
+    tell(game, uuid, out);
+    true
 }
 
 /// A click in a player's `/market` menu: a page, a trade or a chart.
@@ -4352,7 +4485,7 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
     let now = crate::now_ms();
     let click = smp
         .market_menus
-        .click(&smp.shop_config, &smp.market.config, uuid, slot);
+        .click(&smp.shop_config, &smp.market, uuid, slot);
     let mut out = Vec::new();
     match click {
         Click::Nothing => return,
@@ -4370,6 +4503,16 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
             return;
         }
         Click::Show => {}
+        Click::Search => {
+            smp.market_menus.start_search(uuid, now);
+            SEARCHING.store(true, std::sync::atomic::Ordering::Release);
+            smp.market_menus.views.remove(&uuid);
+            game.native_close_menu(uuid);
+            let how =
+                "Type what to look for in chat (or cancel). The menu opens with what matches.";
+            tell(game, uuid, vec![Out::Reply(how.into())]);
+            return;
+        }
         Click::Chart(id, chart) => out.extend(give_chart(game, smp, uuid, &id, chart, now)),
         Click::Buy(..) | Click::Sell(..) | Click::SellAll(..) if !matches!(p.game_mode, 0 | 2) => {
             out.push(Out::Error(
@@ -4439,6 +4582,78 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
     let items = market_items(game, smp, uuid, now);
     game.native_set_menu_items(uuid, items);
     tell(game, uuid, out);
+}
+
+/// The `/rtp` menu's slots: near the spawn, spread out.
+const RTP_NEAR: usize = 11;
+const RTP_SPREAD: usize = 15;
+
+/// `/rtp` and `/wild` without an argument: the menu to choose where to go.
+fn open_rtp(
+    game: &mut Game<'_>,
+    smp: &mut Smp,
+    me: &Player,
+    players: &[NativeServerPlayer],
+) -> Vec<Out> {
+    let Ok(places) = &smp.places else {
+        return Vec::new();
+    };
+    if !players
+        .iter()
+        .any(|p| p.uuid == me.uuid && p.dimension == smp_places::OVERWORLD)
+    {
+        return vec![Out::Error("/rtp only works in the Overworld.".into())];
+    }
+    let cfg = &places.config;
+    let mut near = vec![(
+        format!("Within {} blocks of the spawn.", cfg.rtp_near_distance),
+        "gray",
+    )];
+    // Said up front: near the spawn may be inside the ring where no new land can be claimed.
+    if let Ok(claims) = &smp.claims
+        && claims.config.no_new_claims_radius > 0
+        && claims
+            .config
+            .no_new_claims_dimensions
+            .iter()
+            .any(|d| d == smp_places::OVERWORLD)
+    {
+        near.push((
+            format!(
+                "No new claims within {} blocks of 0 0.",
+                claims.config.no_new_claims_radius
+            ),
+            "yellow",
+        ));
+    }
+    let pane = || Some(game.button("minecraft:gray_stained_glass_pane", " ", "gray"));
+    let mut items: Vec<Option<ItemStack>> = (0..27).map(|_| pane()).collect();
+    items[RTP_NEAR] = Some(game.with_lore(
+        game.button("minecraft:oak_sapling", "Near the spawn", "green"),
+        &near,
+    ));
+    items[RTP_SPREAD] = Some(game.with_lore(
+        game.button("minecraft:compass", "Spread out", "aqua"),
+        &[
+            (
+                format!(
+                    "{} to {} blocks from the spawn.",
+                    cfg.rtp_min_distance, cfg.rtp_max_distance
+                ),
+                "gray",
+            ),
+            ("The default: /rtp spread".into(), "dark_gray"),
+        ],
+    ));
+    match game.native_open_menu(me.uuid, 3, Text::literal("Random teleport"), items) {
+        Some(w) => {
+            smp.rtp_menus.insert(me.uuid, w);
+            Vec::new()
+        }
+        None => vec![Out::Error(
+            "The menu couldn't open: try /rtp spread.".into(),
+        )],
+    }
 }
 
 /// Which chart a map id is: the item and the span.
@@ -4979,12 +5194,50 @@ fn show_console(game: &mut Game<'_>, out: Vec<Out>) {
     }
 }
 
+thread_local! {
+    /// The player a command run from a menu click answers to (`show`'s feedback has no command
+    /// hook to bind to there).
+    static REPLY_TO: std::cell::Cell<Option<u128>> = const { std::cell::Cell::new(None) };
+}
+
+/// Sends `show`'s `Reply`/`Error`/`Click` lines to one player until dropped.
+struct ReplyTo;
+
+impl ReplyTo {
+    fn set(uuid: u128) -> Self {
+        REPLY_TO.set(Some(uuid));
+        Self
+    }
+}
+
+impl Drop for ReplyTo {
+    fn drop(&mut self) {
+        REPLY_TO.set(None);
+    }
+}
+
 fn show(game: &mut Game<'_>, out: Vec<Out>) {
+    let reply_to = REPLY_TO.get();
     for o in out {
         match o {
-            Out::Reply(s) => game.native_feedback(Text::literal(s)),
-            Out::Styled(s, color) => game.native_feedback(Text::literal(s).with_color(color)),
-            Out::Error(s) => game.native_feedback(Text::literal(s).with_color(text::RED)),
+            Out::Reply(s) => match reply_to {
+                Some(uuid) => {
+                    game.native_tell(uuid, Text::literal(s).with_color(text::GREEN));
+                }
+                None => game.native_feedback(Text::literal(s)),
+            },
+            Out::Styled(s, color) => match reply_to {
+                Some(uuid) => {
+                    game.native_tell(uuid, Text::literal(s).with_color(color));
+                }
+                None => game.native_feedback(Text::literal(s).with_color(color)),
+            },
+            Out::Error(s) => match reply_to {
+                Some(uuid) => {
+                    game.native_tell(uuid, Text::literal(s).with_color(text::RED));
+                }
+                None => game.native_feedback(Text::literal(s).with_color(text::RED)),
+            },
             Out::Tell(uuid, s) => {
                 game.native_tell(uuid, Text::literal(s).with_color(text::GOLD));
             }
@@ -4996,7 +5249,12 @@ fn show(game: &mut Game<'_>, out: Vec<Out>) {
                     "Click to run {command}"
                 )))));
                 line.style.click = Some(TextClick::RunCommand(command));
-                game.native_feedback(line);
+                match reply_to {
+                    Some(uuid) => {
+                        game.native_tell(uuid, line);
+                    }
+                    None => game.native_feedback(line),
+                }
             }
         }
     }
