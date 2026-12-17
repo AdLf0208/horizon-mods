@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "990850198891253d895f834aacb815b5ce2f8cb4116000681070922bc7a453e0"
+changelog = """QuarryPlus 0.2.15 chest-minecart sweep @7ec3f5b LGPL-3.0 rank1 dispatch0 OURS-on-main Update main0.2.9 (0.2.14+0.2.13+0.2.12+0.2.11+0.2.10 on PR #2684): jar re-derived sha1 52ab6b6e upstream 21.1.165 QuarryEntity.java:564-573 config removeMinecartWithChest default true; pin surfaces entities_in + minecart/MinecartKind::Chest + ENTITY_ITEMS ResourceHandler read/extract + transaction + discard all present no blocked. TDD red hosted run 50057149567 unit EXIT:101 22 missing-API errors e2e job green unchanged; green hosted run 50084882914 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 GitHub workflow on Sengi-managed runner fmt0 75 tests clippy0 e2e default PASS EXIT:0 Phase P sweep target stores cart 3 diamonds removes it non-sweep keeps /quarryplus minecart off keeps on sweeps filter voids diamonds keeps cobblestone still removes cart inverted SELFTEST FAIL EXIT:1. CI: backend=github (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 run=50084882914 GitHub Actions workflow on Sengi-managed runner); single backend: no other backend ran. Visual: headless (e2e --headless no frames offscreen craft probe asserts slots not pixels), no frames, no visual claim. Package 67,577 B sha 990850198891253d895f834aacb815b5ce2f8cb4116000681070922bc7a453e0 x2 byte-identical deployed check/fits0 verify-sdk1/1; gates slice strict0 e2e24/24 strict skills notes vision ci brief all0. Next quarry own block state gap6 working carried never set facing stays north machines; in-game read working=true ctl block while fed quarry mines false when finished SELFTEST=1 flip EXIT:1; gate first whether block entity may write own block state from block_entity_tick at pin and upstream working transitions."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-16"
 game = "26.3"
