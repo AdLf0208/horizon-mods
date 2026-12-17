@@ -20,6 +20,14 @@ icon = "icons/createdieselgenerators.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-17"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "63a16523dea3187a0bda0b94eb50835226da8a8107cd605415cce7bed492527b"
+changelog = """CreateDieselGenerators 0.1.4 canister family @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.1.0 (0.1.3+0.1.2+0.1.1 on PR #2712): three candidates gated first canister workable oil worldgen/scanner deferred blocked(no saved-data API)+blocked(no PerlinNoise helper) kinetic blocked(parent-surface); landed createdieselgenerators:canister beacon template six-way facing upstream per-axis shapes 4,000 mB tank every face bucket fill/drain whole-bucket rule item carry drop gets minecraft:block_entity_data vanilla placement restores tank /cdg canister /cdg canister fill pure CanisterState in runtime.rs red 10 compile errors green 28 passed clippy0 fmt clean. Hosted run 50047186185 GitHub ROUTE_DECISION backend=github kind=full SUCCESS PASS canister family EXIT:0 inverted SELFTEST FAIL inverted burn identity diesel EXIT:1; parsed four buckets -> diesel 4000 different-fuel refusal four drains -> 0 partial-tank refusal clamp 5000->4000 carried payload biodiesel 2000 restored plain-canister 0 differential. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 546160b5…dbe1 verdict recorded PNGs deleted. Package 53,415 B sha 63a16523dea3187a0bda0b94eb50835226da8a8107cd605415cce7bed492527b x2 byte-identical final tree deployed check green fits0 verify-sdk 1/1; hosted artifact from later Sengi-routed run 50058111602 not adopted packs stale author README prepare does not carry README and e2e flaked recorded package-deployed-local-0.1.4.txt/notes; gates slice strict0 e2e strict skills PASS vision PASS ci PASS brief PASS verify-sdk 1/1. Next canister remaining halves parent/client-bound; next workable oil barrel as fluid storage block (place/fill/break/re-place with colour variants) or oil scanner readout with documented port-defined noise blocked PerlinNoise/no saved data; in-game barrel assertion place fill break place again read tank back."""
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-16"
 game = "26.3"
