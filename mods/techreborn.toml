@@ -27,6 +27,14 @@ categories = ["technology"]
 tags = ["port", "energy", "machines"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "db0df393e57e8cf77d029d668c2c6dfa969b5d72534abf15e63a686bc1deb9bc"
+changelog = """TechReborn 0.2.13 machine screen slot-configuration tab @7ec3f5b MIT? rank0 dispatch0 OURS-on-main Update main0.2.3 PR #2634 branch head 0.2.12 (0.2.12+0.2.11+... on PR #2634): upstream SlotConfigGui overlays machine slots slot press opens popup Auto Input/Auto Output/Filter toggles sending IoSavePayload SlotConfiguration saves under slotConfig.slot_<i> gates hopper IO; honest subset saved lock plus can_place_item Part hook asked on shared insertion path gates automation inserts per-side IO and extract gating blocked(no-dynamic-container-gating/-extract-gating); ctl container measured to write slots directly blockctl.rs so e2e proves gate with /loot insert instead. TDD hosted red run 50093006247 EXIT:101 40 missing-symbol errors; green run 50104313497 Groundbox ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 fmt/test 95/clippy/native-build0 package x2 byte-identical check/fits0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1 naming U lock readback. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 run=50104313497); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 f0c544bc b89ac90f verdict recorded PNGs deleted. Package techreborn.hmod 92,968 B sha db0df393e57e8cf77d029d668c2c6dfa969b5d72534abf15e63a686bc1deb9bc 0.2.13 deployed root verify-sdk 17/18 known README drift; gates slice strict0 e2e strict0 skills notes vision ci 0. Next upgrade tab UpgradesGui third tab GuiTab.TABS upstream; machines screen widget + menu_button proved twice; gate first IUpgradeable/MachineBaseBlockEntity.getUpgradeHandler needs upgrade ItemStackHandler Upgrade behaviours speed energy overclock and tick speedMultiplier/powerMultiplier; smallest honest slice one carried upgrade item one measurable effect; in-game upgrade in declared slot raw iron cooks fewer ticks for more energy than without /techreborn info prints multipliers SELFTEST=1 inverts multiplier readback EXIT:1."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
