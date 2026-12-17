@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.43"
+published = "2026-12-17"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "dd16a5fcace3c3174a8bd8e2c827484a28a8601e2088e6e49c50d18b06981d25"
+changelog = """TheLostCities 0.1.43 building4_1 forty-first decoded part @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.1.30 (0.1.42+0.1.41+0.1.40+0.1.39+0.1.38+0.1.37+0.1.36+0.1.35 on PR #2623): part re-measured jar building4_1.json 2,618 B sha 71ae1ecc 16x16 6 slices 1,012 non-space census #741 a120 S115 c12 :11 d6 *2 F2 1x1 C1 T1 new palette entries c/d jar default.json stone-brick stairs south/bottom north/top #/a alias second family S street 1/C/F/T/:/ * building1_5; band full base-y table re-derived over 40 existing parts no exactly-six free run remains so first run >=6 layers 91..99 taken at bottom BUILDING41_BASE_Y=91 (91..96) leaving 97..99 free rim for stair id 18+0+0. TDD hosted red run 50093913869 fmt0 10x E0425 EXIT:101 baseline 97; first run 50090633592 fmt red seven hunks hand-applied; green run 50096623879 SUCCESS ROUTE_DECISION backend=github kind=full override=--backend route said groundbox fmt/clippy0 100 passed e2e read-backs Test passed at (10,91,13) and (10,92,9) fill 18 vanilla control 0 PASS EXIT:0 SELFTEST=1 and BUILDING41_SELFTEST=1 FAIL authored 18 stone-brick stairs expected 0 EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend route said groundbox run 50096623879); single backend: no other backend tried. Visual: headless (offscreen harness no screenshot capture no e2e-shots), no frames, no visual claim. Package 79,949 B sha dd16a5fcace3c3174a8bd8e2c827484a28a8601e2088e6e49c50d18b06981d25 16 entries 0.1.43 BUILD_CMP=identical check/fits0 mirror deployed packed sources byte-identical tree literal round-trips jar sha; gates slice strict0 e2e35/35 strict skills notes vision ci verify-sdk1/1 brief PASS. Next parts/building4_2.json second building4 family part remeasure gate 42/165 207 part JSON files base-y table re-derive."""
+
+[[versions]]
 version = "0.1.30"
 published = "2026-12-16"
 game = "26.3"
