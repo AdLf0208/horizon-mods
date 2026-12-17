@@ -35,6 +35,19 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "453f29405b795f810d5abacbf9dfbfb959e9b95a1a1828649f2df7115f305830"
+changelog = """- Slice: delta family — `undergarden:delta` feature type (rim 0.9 draw, manhattan walk, shifted contents, no-replace + air-ring rules, pure geometry in `runtime.rs` with 4 new tests), `bog_delta` (`count_on_every_layer 40`), biome `undergarden:indigo_mushroom_bog` row 4, and `undergarden:virulent_mix` world fluid on water behaviour (bucket/effect/cauldron recorded gaps).
+- Jar re-derived: `indigo_mushroom_bog` row 4 (continentalness -0.2, erosion 0.85, weirdness -0.65, depth 0); `UGDeltaFeature` vanilla delta with no-replace list.
+- Hosted TDD: red in-game run 50092378250 (`FAIL: locate biome undergarden:indigo_mushroom_bog found no cell` `EXIT:1`); final run 50128833207 SUCCESS (27 unit tests; default `PASS: undergarden — the level exists, generates the mod's surface, and answers its table` `EXIT:0`; inverted SELFTEST `FAIL: expected no virulent_mix, found 223 (selftest, must fail)` `EXIT:1`; bog count 217, Overworld 0, `setblock` read back `undergarden:virulent_mix[level=0]`).
+- Delivered package 0.2.6: 217,244 B, sha256 `453f29405b795f810d5abacbf9dfbfb959e9b95a1a1828649f2df7115f305830`, built twice byte-identical, check/fits `EXIT:0`.
+- All final gates exit 0: check-slice, check-e2e-logs 8/8, check-skills notes/vision/ci, verify-sdk-package 1/1.
+- Next slice: `undergarden:droopvine` in a newly carried bog (`blood_mushroom_bog` or `veil_mushroom_bog`)."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-17"
 game = "26.3"
