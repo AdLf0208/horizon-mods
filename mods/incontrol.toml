@@ -39,6 +39,19 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-17"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "46ba831db83991958390d710c24b611f2410b1963c8392c0ef3379874f725b09"
+changelog = """- Numbers family landed: `number` rule condition plus `/incontrol numbers` / `/incontrol setnumber`, using named port state like phases (`DataStorage.numbers` is a `Map<String,Integer>`); operator forms added as a documented extension.
+- Upstream re-derived at `9b95c726` (upstream grammar uses named functions; the brief's `">=2"` is not upstream grammar).
+- Hosted TDD: red-first run 50106674117 ladder failed with 14 compile errors (`E0560 numbers`, `E0425 parse_expression`, `EXIT:101`, baseline 96); green run 50117977722 on `test/github-actions-incontrol` @ `d8e0c8f`: fmt `EXIT:0`, 101 passed, clippy `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST FAIL `EXIT:1`.
+- Delivered package 0.2.7: 51,775 B, sha256 `46ba831d...5b09`, built twice byte-identical, version 0.2.7 inside, check/fits `EXIT:0`.
+- Gates: check-slice, check-e2e-logs, check-skills notes/vision/ci PASS; verify-sdk-package has one known FAIL (`README.md` differs; author repo main README vs port README, recorded for orchestrator).
+- Next slice: `changenumber` action side (`NumberAction`)."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"
