@@ -32,6 +32,20 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "8aa88319c6176d169fc69a72ca53bca9cebc20411c148c02e0e0b0e4031555e1"
+changelog = """- Slice 28: the pattern grid's own half (autocrafting stays `blocked(no-autocrafting-system)`; pin re-checked: no pattern type/task queue/pattern provider/crafting monitor).
+- `runtime.rs`: `Kind::PatternGrid`, `PATTERN_GRID_USAGE = 14`, menu slot map (matrix 9, result 9, input 10, output 11, view 42), `EncodedPattern` encode/decode/summary/to_state/from_state, `pattern_action`, `Place::PatternGrid`.
+- `support.rs`: 12-slot block container, 9×6 chest menu, encode rule (blank pattern → encoded pattern, consumed), network view with promises, 14 FE/tick tick, `active` state, info line, census, right-click open.
+- Content from jar: block declaration, 24 blockstate variants, models/textures, item definitions, loot (26.3 shape), `pattern` item + both recipes (26.3 string form), `#refinedstorage:pattern_grids` tag, pickaxe tag, lang, creative tab.
+- Hosted evidence: red run 50109269624 (`168 passed; 5 failed`); green full run 50120814026 (173 passed, fmt/clippy 0, e2e PASS `EXIT:0` 51/51 recipes, package x2 identical); inverted `SELFTEST=patterngrid` run 50128344608 `EXIT:1` naming the encoded pattern.
+- Delivered package 0.2.28: 361,716 B, sha256 `8aa88319c6176d169fc69a72ca53bca9cebc20411c148c02e0e0b0e4031555e1`, check/fits green, verify-sdk-package 1/1.
+- Recorded gaps: decode into matrix `blocked(no-item-id-lookup)`; autocrafting `blocked(no-autocrafting-system)`; processing/stonecutter/smithing types and fuzzy mode not carried; coloured variants not ported."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-17"
 game = "26.3"
