@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.31"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "361977c371c609575e76686f6ce5a655ec9c7fae5382dcc623d88a871b2feb24"
+changelog = """RFToolsPower 0.1.31 charge + infusion slots on broken generator item @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.1.28 (0.1.30+0.1.29 on PR #2341): upstream generator keeps whole 2-slot container in item CoalGeneratorTileEntity.java:50-52 :187-192 :202-212 jar loot copies mcjtylib:item_inventory + item_energy + infusable; pin spills mod container on break unless port declares block_container_keeps_contents measured run 50057145335 dropped charge cell separately while payload carried it too; fix declaration plus carrying both slots through SDK item codec to_saved_nbt/from_saved_nbt components kept. TDD hosted red 50042541570 ladder EXIT:101 231 passed 2 failed not yet implemented slot_payload/slot_restored FE in game FAIL charge_id=none EXIT:1; green 50074577937 234 passed0 fmt/clippy clean default e2e PASS EXIT:0 inverted SELFTEST=item-payload FAIL EXIT:1 exact marker; phase FE full 500,000 FE cell and infused 128 carrier ride dropped item place back restores both slots and store empty slots carry neither key merged 12,345 FE payload restores exactly unknown id restores nothing no separate cell drop. CI: backend=github (ROUTE_DECISION backend=github kind=full; rationale GH queued active 47>=20 Cloudflare ineligible unavailable CircleCI invalid/suspended; manual input dispatch gh workflow run -f selftest_name=item-payload run 50074577937); single backend: no other backend tried. Visual: screenshots read-open 3 frame(s) sha256 25b6cff7 2c47b610 ec459654 verdict recorded PNGs deleted. Package x2 BUILD_CMP=identical deployed by mirror 260,138 B sha 361977c371c609575e76686f6ce5a655ec9c7fae5382dcc623d88a871b2feb24 204 entries check/fits0 verify-sdk1/1; gates slice strict0 e2e67/67 strict skills notes vision ci verify-sdk1/1. Next Gaps item4 client half coal generator GUI GuiCoalGenerator three slots energy bar menu API17 screen API19-20 in game open screen rendered client read slots energy bar invert displayed count SELFTEST=generator-gui EXIT:1."""
+
+[[versions]]
 version = "0.1.28"
 published = "2026-12-15"
 game = "26.3"
