@@ -28,6 +28,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.62"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "c830c8cd66055c0296ee2b42c84b20034143cc77b519d5d2d885a84d95ea29e2"
+changelog = """- Re-gated `machineinformationplus_module`: class absent from the 1.21-7.0.13 jar and upstream `f799314`; took the next Screens row, the **counter plus screen module** (`CounterPlusModuleItem extends CounterModuleItem`, `isPlusModule() = true`).
+- Implemented `screen_set_counterplus`, `counterplus_module_active` (always active), 5× pass cost (400 vs 80), `plus=true` readout suffix (plain line unchanged), shared `screen-counterplus` command, and carried content (model, texture, re-encoded recipe, advancement, item declarations, creative tab, five lang keys) with CNP harness legs and `screen_counterplus` SELFTEST family.
+- Hosted TDD: red run 50101117418 (8 unit failures at `not yet implemented` + e2e `no screen-counterplus reply`); green 50117266745; final package run 50124095114 SUCCESS (399 tests, e2e PASS/`EXIT:0`, inverted SELFTEST `EXIT:1`, fmt/clippy/check/fits `EXIT:0`).
+- Delivered package 0.2.62: 452,282 B, sha256 `c830c8cd...29e2`, 597 entries, deployed from `hmod-package-50124095114`; check-slice/e2e 59/59/skills/vision/ci/verify-sdk 1/1 all green."""
+
+[[versions]]
 version = "0.2.61"
 published = "2026-12-17"
 game = "26.3"
