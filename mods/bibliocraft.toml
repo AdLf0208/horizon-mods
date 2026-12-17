@@ -31,6 +31,14 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "6e77e4c1ef20416dabef8812ef249300e0d9e6f3060043dbb21c1c52931cf51b"
+changelog = """Bibliocraft 0.2.12 potion shelves slice12 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.6 PR #2622 branch head 0.2.11 (0.2.11+0.2.10+0.2.9+... on PR #2622): 12 potion shelves one per wood facing+waterlogged panel+feet shape MIT models no new texture recipes SSS/P#P/SSS loot potion_shelves/potion_shelf_potions tags lang tab entry; potion_shelf block entity 12 slots every face menu bibliocraft:potion_shelf upstream 3x4 layout; cell click lookingAtSlot swaps hand with that cell slot falling through menu; tick enforces potion filter and one-item slot capacity. TDD hosted red run 50095611093 E0432 four potion-shelf imports EXIT:101 fmt0; three green cycles shift-click merge missing stone pre-existing lantern-placement flake; accepted run 50105703702 ROUTE_DECISION backend=github kind=full fmt/clippy0 46 tests e2e PASS EXIT:0 inverted SELFTEST=1 EXIT:1 FAIL expected potion shelf slot0 stone found glass_bottle selftest must fail; package x2 byte-identical 2,193,711 B sha 6e77e4c1ef20416dabef8812ef249300e0d9e6f3060043dbb21c1c52931cf51b version 0.2.12 check/fits0 mirror deployed; in game 12-slot menu second potion landed clicked cell slot3 slot0 kept first stone refused tick+cell click shift-click stack clamped1 barrel differential 27 slots 8/8 states bound tags 12+12 8 potion kinds. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 9d3ec168 verdict recorded non-blank render no pixel claim others hashed manifest PNGs deleted. Gates slice strict0 e2e22/22 strict skills notes vision ci 0 verify-sdk known 0/1 README drift. Both blocked verdicts re-quoted pin unchanged start_riding_target Target::General count_bookshelves. Next cookie jar BCBlocks.COOKIE_JAR 8-slot capacity-1 CookieJarBlockEntity CookieJarMenu next machines-tier container reusing menu/tick machinery no per-cell hit mapping; in-game place cookie_jar open menu store cookie read back non-cookie refused broken jar spills contents barrel differential SELFTEST=1 inversion."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-16"
 game = "26.3"
