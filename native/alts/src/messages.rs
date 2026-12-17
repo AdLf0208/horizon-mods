@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use mod_api::Text;
 
 const DEFAULTS: &[(&str, &str)] = &[
+    (
+        "help",
+        "&6Alts Commands\n&e/alts <player> [page] &7· list accounts sharing an IP with a player\n&e/iphistory <player> [page] &7· view recorded IP history for a player\n&e/alts purge <player|uuid> &7· delete a player's recorded address history",
+    ),
+    (
+        "usage-iphistory",
+        "&6Usage: &e/iphistory <player> [page] &7· view recorded IP history for a player",
+    ),
     ("no-permission", "&cYou don't have permission to do that."),
     ("not-dedicated", "&cAlts works on dedicated servers only."),
     (

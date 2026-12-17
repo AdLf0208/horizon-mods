@@ -62,6 +62,8 @@ pub struct Config {
     pub dynamic: Dynamic,
     /// Per-item daily caps, new-player cooldown, and hourly sell-spike alerts.
     pub guard: Guard,
+    #[serde(default)]
+    pub orders: super::smp_orderbook::Config,
 }
 
 /// The default prices: (item, buy, sell). Farm, mine and mob produce the
@@ -152,6 +154,7 @@ impl Default for Config {
                 .collect(),
             dynamic: Dynamic::default(),
             guard: Guard::default(),
+            orders: Default::default(),
         }
     }
 }
@@ -317,6 +320,9 @@ pub struct BoxPreview {
 
 /// The acting player's items, lent by the game for one command.
 pub trait Bag {
+    fn stackable(&self, _item: &str) -> bool {
+        false
+    }
     /// The main hand: item id, count, plain.
     fn held(&self) -> Option<(String, u32, bool)>;
     /// Every plain item carried, with how many.
@@ -385,6 +391,8 @@ pub fn item_name(id: &str) -> String {
 }
 
 pub struct Market {
+    /// One short-lived, single-use order preview per connected player.
+    pub(crate) pending_orders: BTreeMap<u128, super::smp_orderbook::Confirmation>,
     pub config: Config,
     /// The SMP data directory; None in tests that keep nothing.
     dir: Option<PathBuf>,
@@ -396,7 +404,7 @@ pub struct Market {
     /// For the server log (the glue takes them).
     pub warnings: Vec<String>,
     /// Each item made of or into others: those others (`families`).
-    family: BTreeMap<String, Vec<String>>,
+    pub(crate) family: BTreeMap<String, Vec<String>>,
 }
 
 /// The market's items made of one another, in groups of two or more: they
@@ -503,6 +511,7 @@ impl Market {
             book_dirty: !rebased.is_empty(),
             warnings: Vec::new(),
             family: BTreeMap::new(),
+            pending_orders: BTreeMap::new(),
         };
         market.link(recipes);
         (market, problems)
@@ -536,6 +545,7 @@ impl Market {
             book_dirty: false,
             warnings: Vec::new(),
             family: BTreeMap::new(),
+            pending_orders: BTreeMap::new(),
         };
         m.link(recipes);
         m
@@ -558,7 +568,7 @@ impl Market {
     /// (a block of 9 moves it as 9 ingots do), so crafting can't beat it,
     /// from its cheapest member's depth (so that every member, not only
     /// the cheapest, reaches the floor within `MAX_DEPTH` items a 1%).
-    fn unit_move(&self, id: &str) -> f64 {
+    pub(crate) fn unit_move(&self, id: &str) -> f64 {
         let d = &self.config.dynamic;
         let mid = |id: &str| {
             let b = self.base(id);
@@ -583,14 +593,16 @@ impl Market {
     /// only the fewest paying the whole batch's payout (the rest stay
     /// with the seller, see `Book::fill`).
     pub fn value(&self, id: &str, n: u32, buy: bool) -> (i64, u32) {
+        self.value_on(&self.book, id, n, buy)
+    }
+
+    pub(crate) fn value_on(&self, book: &Book, id: &str, n: u32, buy: bool) -> (i64, u32) {
         let b = self.base(id);
         let mid = base_mid(b.buy, b.sell);
         if !self.config.dynamic.enabled {
             return ((mid as i64).saturating_mul(i64::from(n)), n);
         }
-        let (v, _, done) =
-            self.book
-                .fill(&self.config.dynamic, id, mid, self.unit_move(id), n, buy);
+        let (v, _, done) = book.fill(&self.config.dynamic, id, mid, self.unit_move(id), n, buy);
         (if buy { to_pay(v) } else { to_get(v) }, done)
     }
 
@@ -754,7 +766,7 @@ impl Market {
             return Some(vec![Out::Error("The market is closed.".into())]);
         }
         if name == "worth" {
-            return Some(self.worth(economy, bag, args));
+            return Some(self.worth(economy, me, bag, args));
         }
         if !trades {
             return Some(vec![Out::Error(
@@ -764,7 +776,7 @@ impl Market {
         Some(self.buy(economy, me, bag, args))
     }
 
-    fn worth(&self, economy: &Economy, bag: &mut dyn Bag, args: &[&str]) -> Vec<Out> {
+    fn worth(&self, economy: &Economy, me: &Player, bag: &mut dyn Bag, args: &[&str]) -> Vec<Out> {
         let id = match args {
             [] => match bag.held() {
                 Some((id, ..)) => id,
@@ -777,40 +789,26 @@ impl Market {
             [item] => item_id(item),
             _ => return vec![Out::Error("Usage: /worth [item]".into())],
         };
-        let p = self.price(&id);
+        let base = self.base(&id);
         let name = item_name(&id);
-        let ways = match (p.buy > 0, p.sell > 0) {
-            (true, true) => "to buy or sell",
-            (true, false) => "to buy (the market doesn't buy it)",
-            (false, true) => "to sell (the market doesn't sell it)",
-            (false, false) => return vec![Out::Reply(format!("The market doesn't trade {name}."))],
-        };
-        // With moving prices, show what one actually costs and brings now
-        // (the ask is floored at `buy_min_factor`, the mid is neither), not
-        // the mid price either way.
-        let first = if self.config.dynamic.enabled {
-            let mut sides = Vec::new();
-            if p.buy > 0 {
-                sides.push(format!("{} to buy", economy.money(p.buy)));
-            }
-            if p.sell > 0 {
-                sides.push(format!("{} to sell", economy.money(p.sell)));
-            }
-            format!("{name}: {}.", sides.join(", "))
-        } else {
-            format!(
-                "{name}: {} each, {ways}.",
-                each_money(economy, self.each(&id))
-            )
-        };
-        let mut out = vec![Out::Reply(first)];
+        if base.buy <= 0 && base.sell <= 0 {
+            return vec![Out::Reply(format!("The market doesn't trade {name}."))];
+        }
+        let mut out = vec![Out::Styled(format!("{name}:"), "gold")];
+        out.extend(
+            self.price_lines(Some(economy), &id, me.uuid, economy.now)
+                .into_iter()
+                .map(|(line, color)| Out::Styled(line, color)),
+        );
         if self.config.dynamic.enabled {
-            out.push(Out::Reply(format!(
-                "Moves: {}; traded in 24 h: {}. Chart: /market {}",
-                self.changes_line(&id, economy.now),
-                self.volume(&id, economy.now, 24),
-                id.trim_start_matches("minecraft:")
-            )));
+            out.push(Out::Styled(
+                format!(
+                    "{} · 24h volume: {}",
+                    self.changes_line(&id, economy.now),
+                    self.volume(&id, economy.now, 24),
+                ),
+                "gray",
+            ));
         }
         out
     }
@@ -942,7 +940,7 @@ impl Market {
         if left.is_empty() {
             return Vec::new();
         }
-        if left.iter().all(|(id, _)| self.base(id).sell <= 0) {
+        if !self.config.orders.enabled && left.iter().all(|(id, _)| self.base(id).sell <= 0) {
             return vec![Out::Error("The market buys none of these.".into())];
         }
         self.sell_guarded(economy, me, items, &["all"], now, played)
@@ -978,7 +976,7 @@ impl Market {
             ["all"] => bag
                 .carried()
                 .into_iter()
-                .filter(|(id, _)| self.base(id).sell > 0)
+                .filter(|(id, _)| self.base(id).sell > 0 || self.config.orders.enabled)
                 .collect(),
             [item] => vec![(item_id(item), u32::MAX)],
             [item, n] => match parse_count(n) {
@@ -987,6 +985,15 @@ impl Market {
             },
             _ => return usage(),
         };
+        if self.config.orders.enabled {
+            let mut items = Counts::default();
+            for (id, limit) in wanted {
+                let qty = bag.count(&id).min(limit);
+                items.0.insert(id, qty);
+            }
+            let sale = self.sale_quote(economy, me.uuid, &items, played, None);
+            return self.exchange_sell(economy, me, bag, sale, None);
+        }
         if wanted.is_empty() {
             return vec![Out::Error("You carry nothing the market buys.".into())];
         }
@@ -1070,56 +1077,7 @@ impl Market {
             let kind = format!("sell {taken} {id}");
             match economy.adjust(&kind, me.uuid, pay, "") {
                 Ok(_) => {
-                    self.moved(&id, taken, false);
-                    if self.config.guard.daily_items.contains_key(&id) {
-                        self.book.guard_daily.retain(|_, (d, _)| *d == day);
-                        let entry = self
-                            .book
-                            .guard_daily
-                            .entry(who.clone())
-                            .or_insert_with(|| (day, BTreeMap::new()));
-                        if entry.0 != day {
-                            entry.0 = day;
-                            entry.1.clear();
-                        }
-                        *entry.1.entry(id.clone()).or_insert(0) += taken;
-                        self.book_dirty = true;
-                    }
-                    let warn_hr = self.config.guard.warn_coins_per_hour;
-                    if warn_hr > 0 {
-                        let hour = now.div_euclid(HOUR_MS);
-                        self.book.guard_hourly.retain(|_, (h, _)| *h == hour);
-                        let entry = self
-                            .book
-                            .guard_hourly
-                            .entry(who.clone())
-                            .or_insert((hour, 0));
-                        let prev = if entry.0 == hour {
-                            entry.1
-                        } else {
-                            entry.0 = hour;
-                            entry.1 = 0;
-                            0
-                        };
-                        entry.1 = prev.saturating_add(pay);
-                        self.book_dirty = true;
-                        if entry.1 > warn_hr && prev <= warn_hr {
-                            self.warnings.push(format!(
-                                "market_spike: {} ({who}) earned {} in the current UTC hour (threshold {})",
-                                me.name,
-                                economy.money(entry.1),
-                                economy.money(warn_hr),
-                            ));
-                            let _ = economy.record(serde_json::json!({
-                                "kind": "market_spike",
-                                "player": &who,
-                                "name": &me.name,
-                                "hour": hour,
-                                "coins": entry.1,
-                                "threshold": warn_hr,
-                            }));
-                        }
-                    }
+                    self.record_sale(economy, me, &id, taken, pay, now);
                     total = total.saturating_add(pay);
                     let each = each_money(economy, pay as f64 / f64::from(taken));
                     out.push(Out::Reply(format!(
@@ -1144,6 +1102,69 @@ impl Market {
         out
     }
 
+    pub(crate) fn record_sale(
+        &mut self,
+        economy: &mut Economy,
+        me: &Player,
+        id: &str,
+        taken: u32,
+        pay: i64,
+        now: i64,
+    ) {
+        let who = super::smp_store::uuid_string(me.uuid);
+        let day = now.div_euclid(DAY_MS);
+        self.moved(id, taken, false);
+        if self.config.guard.daily_items.contains_key(id) {
+            self.book.guard_daily.retain(|_, (d, _)| *d == day);
+            let entry = self
+                .book
+                .guard_daily
+                .entry(who.clone())
+                .or_insert_with(|| (day, BTreeMap::new()));
+            if entry.0 != day {
+                entry.0 = day;
+                entry.1.clear();
+            }
+            *entry.1.entry(id.to_owned()).or_insert(0) += taken;
+            self.book_dirty = true;
+        }
+        let warn_hr = self.config.guard.warn_coins_per_hour;
+        if warn_hr > 0 {
+            let hour = now.div_euclid(HOUR_MS);
+            self.book.guard_hourly.retain(|_, (h, _)| *h == hour);
+            let entry = self
+                .book
+                .guard_hourly
+                .entry(who.clone())
+                .or_insert((hour, 0));
+            let prev = if entry.0 == hour {
+                entry.1
+            } else {
+                entry.0 = hour;
+                entry.1 = 0;
+                0
+            };
+            entry.1 = prev.saturating_add(pay);
+            self.book_dirty = true;
+            if entry.1 > warn_hr && prev <= warn_hr {
+                self.warnings.push(format!(
+                    "market_spike: {} ({who}) earned {} in the current UTC hour (threshold {})",
+                    me.name,
+                    economy.money(entry.1),
+                    economy.money(warn_hr),
+                ));
+                let _ = economy.record(serde_json::json!({
+                    "kind": "market_spike",
+                    "player": &who,
+                    "name": &me.name,
+                    "hour": hour,
+                    "coins": entry.1,
+                    "threshold": warn_hr,
+                }));
+            }
+        }
+    }
+
     /// Buys `args` (`<item> [count]`).
     pub fn buy(
         &mut self,
@@ -1162,7 +1183,7 @@ impl Market {
         };
         let id = item_id(item);
         let name = item_name(&id);
-        if self.base(&id).buy <= 0 {
+        if self.base(&id).buy <= 0 && !self.config.orders.enabled {
             return vec![Out::Error(format!("The market doesn't sell {name}."))];
         }
         if count > 64 * 36 {
@@ -1170,6 +1191,9 @@ impl Market {
         }
         if count == 0 {
             return vec![Out::Error("Usage: /buy <item> [count]".into())];
+        }
+        if self.config.orders.enabled {
+            return self.exchange_buy(economy, me, bag, &id, count, None);
         }
         let (cost, done) = self.value(&id, count, true);
         if done == 0 {
@@ -1248,7 +1272,7 @@ impl Market {
 
 impl Market {
     /// A trade's move of the price (at once, with its family's).
-    fn moved(&mut self, id: &str, n: u32, buy: bool) {
+    pub(crate) fn moved(&mut self, id: &str, n: u32, buy: bool) {
         if !self.config.dynamic.enabled {
             return;
         }
@@ -1672,8 +1696,12 @@ mod tests {
             .command(&mut e, &me, false, &mut b, "worth diamond")
             .unwrap();
         assert_eq!(
-            worth[0],
-            Out::Reply("diamond: 200 coins each, to buy or sell.".into())
+            worth,
+            [
+                Out::Styled("diamond:".into(), "gold"),
+                Out::Styled("Buy: 200 coins each".into(), "green"),
+                Out::Styled("Sell: 200 coins each".into(), "gold")
+            ]
         );
         m.config.enabled = false;
         let out = m.command(&mut e, &me, true, &mut b, "buy dirt").unwrap();
@@ -2465,10 +2493,8 @@ mod tests {
         let worth = m
             .command(&mut e, &me, false, &mut bag(&[], 0), "worth diamond")
             .unwrap();
-        assert!(
-            matches!(&worth[0], Out::Reply(r) if r.starts_with("diamond: 240 coins to buy,")),
-            "{worth:?}"
-        );
+        assert_eq!(worth[1], Out::Styled("Buy: 240 coins each".into(), "green"));
+        assert_eq!(worth[2], Out::Styled("Sell: 8 coins each".into(), "gold"));
         e.adjust("test_funds", me.uuid, 1_000_000, "").unwrap();
         let mut b = bag(&[], 64 * 36);
         let out = m.buy(&mut e, &me, &mut b, &["diamond", "10"]);

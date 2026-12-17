@@ -6,6 +6,30 @@ use std::collections::BTreeMap;
 use mod_api::Text;
 
 const DEFAULTS: &[(&str, &str)] = &[
+    (
+        "help",
+        "&6Staff Tools Commands\n&e/vanish [list] &7· hide from non-staff players\n&e/invsee <player> &7/ &e/endersee <player> &7· inspect and edit inventories\n&e/invrestore <player> [list|<index>] [force] &7· restore a pre-death snapshot\n&e/reports [menu|<page>] &7· view player reports\n&e/freeze <player> &7/ &e/unfreeze <player> &7/ &e/freeze list &7· hold a player in place\n&e/sc [message] &7· staff chat &7· &e/socialspy &7· &e/staffmode\n&e/hotchunks [filter] &7/ &e/staff lag [chunks|profile|report|stop] &7· lag diagnostics\n&e/staff lastpos <player> &7· &e/staff log [player] [page] &7· &e/staff purge <player>",
+    ),
+    (
+        "usage-invsee",
+        "&6Usage: &e/invsee <player> &7· inspect and edit a player's inventory",
+    ),
+    (
+        "usage-endersee",
+        "&6Usage: &e/endersee <player> &7· inspect and edit a player's ender chest",
+    ),
+    (
+        "usage-invrestore",
+        "&6Usage: &e/invrestore <player> [list|<index>] [force] &7· restore a pre-death snapshot",
+    ),
+    (
+        "usage-freeze",
+        "&6Usage: &e/freeze <player> &7/ &e/freeze list &7· freeze a player in place",
+    ),
+    (
+        "usage-unfreeze",
+        "&6Usage: &e/unfreeze <player> &7· release a frozen player",
+    ),
     ("no-permission", "&cYou don't have permission to do that."),
     ("needs-player", "&cOnly a player can do this."),
     (
@@ -176,8 +200,8 @@ const DEFAULTS: &[(&str, &str)] = &[
     ("reports-menu-time", "&7{time} UTC"),
     ("reports-menu-reason", "&f{reason}"),
     ("reports-menu-at", "&8{at}"),
-    ("menu-previous", "&ePrevious page"),
-    ("menu-next", "&eNext page"),
+    ("menu-previous", "&fPrevious page"),
+    ("menu-next", "&fNext page"),
     ("menu-close", "&cClose"),
     // Last positions.
     (

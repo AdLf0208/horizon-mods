@@ -16,7 +16,7 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "help",
-        "&7/perm user <player> info|menu &f- a player's roles and nodes\n&7/perm user <player> parent add|remove <role> &f- give or take a role\n&7/perm user <player> parent addtemp <role> <duration> &f- a role for a while\n&7/perm user <player> promote|demote <track> &f- move along a track\n&7/perm user <player> permission set|unset|settemp|check <node> ... &f- a player's own nodes\n&7/perm user <player> meta set|unset|setprefix|setsuffix ... &f- a player's values\n&7/perm role <role> create|delete|info|menu|setweight|parent|permission|meta ... &f- roles\n&7/perm track <track> create|delete|info|append|insert|remove ... &f- tracks\n&7/perm roles, /perm tracks, /perm tree [prefix], /perm log [page], /perm info, /perm reload",
+        "&6Permissions Commands\n&e/perm user <player> info|menu &7· a player's roles and nodes\n&e/perm user <player> parent add|remove <role> &7· give or take a role\n&e/perm user <player> parent addtemp <role> <duration> &7· a role for a while\n&e/perm user <player> promote|demote <track> &7· move along a track\n&e/perm user <player> permission set <node> [true|false] &7· set a player's node\n&e/perm user <player> permission settemp <node> [true|false] <duration> &7· temporary node\n&e/perm user <player> permission unset|check <node> &7· remove or check a node\n&e/perm user <player> meta set|unset|setprefix|setsuffix ... &7· a player's values\n&e/perm role <role> create|delete|info|menu|setweight|parent|permission|meta ... &7· roles\n&e/perm track <track> create|delete|info|append|insert|remove ... &7· tracks\n&e/perm roles &7· &e/perm tracks &7· &e/perm tree [prefix] &7· &e/perm log [page] &7· &e/perm info &7· &e/perm reload",
     ),
     ("needs-player", "&cOnly a player can do this."),
     (
@@ -169,8 +169,8 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ),
     ("menu-user-title", "{player}'s permissions"),
     ("menu-role-title", "Role {role}"),
-    ("menu-previous", "&ePrevious page"),
-    ("menu-next", "&eNext page"),
+    ("menu-previous", "&fPrevious page"),
+    ("menu-next", "&fNext page"),
     ("menu-close", "&cClose"),
     ("menu-role", "&bRole {role}"),
     ("menu-granted", "&a{node}"),

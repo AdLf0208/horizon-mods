@@ -122,6 +122,7 @@ pub struct Player {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Out {
     Reply(String),
+    Styled(String, &'static str),
     Error(String),
     Tell(u128, String),
     /// A line to every player (and the server's log).
@@ -133,6 +134,7 @@ pub enum Out {
 pub struct Economy {
     pub config: Config,
     accounts: Accounts,
+    pub orders: super::smp_orderbook::Orders,
     path: PathBuf,
     audit: Audit,
     dirty: bool,
@@ -149,10 +151,12 @@ impl Economy {
     /// rather than start from nothing.
     pub fn open(dir: &std::path::Path, config: Config) -> Result<Self, String> {
         let path = dir.join("economy.json");
-        let accounts = read_json(&path)?;
+        let accounts: Accounts = read_json(&path)?;
+        let orders = super::smp_orderbook::Orders::load(accounts.ext.get("orders"))?;
         let mut economy = Self {
             config,
             accounts,
+            orders,
             path,
             audit: Audit::new(dir.join("audit.log")),
             dirty: false,
@@ -243,6 +247,11 @@ impl Economy {
                 Some((super::smp_store::parse_uuid(k)?, a.name.clone(), a.balance))
             })
             .collect()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn remove_account_for_test(&mut self, uuid: u128) {
+        self.accounts.accounts.remove(&uuid_string(uuid));
     }
 
     /// Money the server made and destroyed, by kind (rolled to `now`'s day).
@@ -600,6 +609,66 @@ impl Economy {
         self.dirty = true;
     }
 
+    pub(crate) fn orders_changed(&mut self) {
+        self.set_ext(
+            "orders",
+            serde_json::to_value(&self.orders).expect("serializable order book"),
+        );
+    }
+
+    /// Check every affected account and append the journal before publishing any leg.
+    /// Escrowing principal moves no money into or out of circulation.
+    pub(crate) fn settle_orders(
+        &mut self,
+        next: super::smp_orderbook::Orders,
+        mut change: super::smp_orderbook::Settlement,
+    ) -> Result<(), String> {
+        for (key, delta) in &change.balances {
+            let before = self
+                .accounts
+                .accounts
+                .get(key)
+                .ok_or("Unknown account.")?
+                .balance;
+            let after = before.checked_add(*delta).ok_or("Account limit reached.")?;
+            if after < 0 {
+                return Err("Insufficient funds.".into());
+            }
+            let refund = change.refunds.get(key).copied().unwrap_or_default();
+            let ordinary_credit = delta.saturating_sub(refund);
+            if after > MAX_AMOUNT * 1000 && ordinary_credit > 0 {
+                return Err("Account limit reached.".into());
+            }
+        }
+        let npc_kind = if change.npc > 0 { "sell" } else { "buy" };
+        if change.tax > 0 {
+            change
+                .events
+                .push(serde_json::json!({"kind":"order_tax","amount":change.tax,"flow":"burned"}));
+        }
+        for entry in &mut change.events {
+            entry["time"] = self.now.into();
+        }
+        self.audit.append_batch(&change.events)?;
+        for (key, delta) in change.balances {
+            self.accounts
+                .accounts
+                .get_mut(&key)
+                .expect("validated account")
+                .balance += delta;
+        }
+        if change.tax > 0 {
+            self.count_flow("order_tax", -change.tax);
+        }
+        if change.npc != 0 {
+            self.count_flow(npc_kind, change.npc);
+        }
+        self.orders = next;
+        self.orders_changed();
+        self.touch();
+        Ok(())
+    }
+
     /// Writes `economy.json` when it changed (end of a tick, world closing).
     pub fn save(&mut self) -> Result<(), String> {
         self.audit.sync();
@@ -672,6 +741,10 @@ impl Economy {
 
     /// `1,250 coins`.
     pub fn money(&self, amount: i64) -> String {
+        format!("{} {}", Self::number(amount), self.config.currency)
+    }
+
+    pub fn number(amount: i64) -> String {
         let digits = amount.unsigned_abs().to_string();
         let mut out = String::new();
         for (i, c) in digits.chars().enumerate() {
@@ -681,7 +754,7 @@ impl Economy {
             out.push(c);
         }
         let sign = if amount < 0 { "-" } else { "" };
-        format!("{sign}{out} {}", self.config.currency)
+        format!("{sign}{out}")
     }
 
     fn entry(
@@ -1009,6 +1082,7 @@ pub fn parse_amount(s: &str) -> Option<i64> {
 
 #[cfg(test)]
 mod tests {
+    use super::super::smp_orderbook::{Orders, Settlement};
     use super::super::smp_perm::Grants;
     use super::*;
     use std::fs;
@@ -1043,6 +1117,17 @@ mod tests {
             .lines()
             .map(|l| serde_json::from_str(l).unwrap())
             .collect()
+    }
+
+    #[test]
+    fn escrow_refund_may_cross_the_balance_cap() {
+        let (mut e, _) = economy("refund-cap");
+        let key = uuid_string(ALEX);
+        e.accounts.accounts.get_mut(&key).unwrap().balance = MAX_AMOUNT * 1000 - 10;
+        let mut change = Settlement::default();
+        change.refund(&key, 20);
+        e.settle_orders(Orders::default(), change).unwrap();
+        assert_eq!(e.balance(ALEX), MAX_AMOUNT * 1000 + 10);
     }
 
     #[test]

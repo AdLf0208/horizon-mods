@@ -179,7 +179,7 @@ impl<'a> Game<'a> {
         items: Vec<Option<ItemStack>>,
     ) -> Option<i32> {
         self.h
-            .open_menu(uuid, rows, title, items, mod_api::MenuReplace::CloseFirst)
+            .open_menu(uuid, rows, title, items, mod_api::MenuReplace::InPlace)
             .ok()
             .flatten()
     }

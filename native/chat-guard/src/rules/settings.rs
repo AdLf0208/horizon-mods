@@ -172,6 +172,7 @@ section!(Commands {
         ("say", 0),
         ("teammsg", 0),
         ("tm", 0),
+        ("pc", 0),
     ]
     .map(|(name, skip)| MessageCommand {
         name: name.into(),
