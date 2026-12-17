@@ -28,6 +28,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.63"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "205659525bf0021fa6d053c3961039d1a6d72b9d3139345f34547f34a7c66671"
+changelog = """- Slice 62: inventory plus screen module — jar re-derivation found `InventoryPlusModuleItem` + model/texture/recipe/advancement; upstream `InventoryPlusModuleItem extends InventoryModuleItem` overriding only `isPlusModule() = true`, `InventoryScreenModule.validate` answers `withActive(true)` for isPlus before 64-block check; one carried module item plus established plus flag, no new block/renderer.
+- Hosted TDD: red run 50142063783 unit `E0425 cannot find function screen_set_inventoryplus`, e2e red at far-crafter placement (no arena floor); green run 50148237362 (Groundbox `groundbox-2vcpu-ubuntu-2404`): fmt/clippy `EXIT:0`, 407 tests, e2e PASS `EXIT:0`; family SELFTEST run 50151353275 `SELFTEST screen_inventoryplus` `EXIT:1` naming observed plus readout (workflow input selftest_name default "1" overrides branch default recorded trap); final package run 50157020208 after pushing drifted README to branch: SUCCESS same verdicts.
+- In game: plain module at 65 blocks `active=false slots=0`; plus module at same target `plus=true active=true slots=41 [0]=minecraft:stick x1 …`; re-taught shears grid follows; controller floors 200 (plus, 400/pass) then 40 (plain, 80/pass); slot 11 refused unchanged.
+- Package 0.2.63: 455,094 B, sha256 `205659525bf0…` (exact in release), 603 entries, version 0.2.63 inside, built x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, mirrored to port root; verify-sdk-package 1/1; all gates exit 0.
+- Next slice: `tablet_redstone` item (`TabletItem` registered in LogicBlockModule, returned by RedstoneInformationItem.getTablet(); jar carries model/texture only); gate first: redstone-information GUI half blocked(no-information-oracle), tablet link half proven screenlink_data {dim,pos} component of slice 50; in-game link to screen by command/click, `/rftoolsutility tablet` parses referenced pos+first text line, unlink none, unknown pos refused; if GUI half only record blocked(no-information-oracle)."""
+
+[[versions]]
 version = "0.2.62"
 published = "2026-12-17"
 game = "26.3"
