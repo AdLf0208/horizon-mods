@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "390f7fa6fa29247ad5f2d6b4b6fb61aaa89835cf11ef66c231da307d7d03fd38"
+changelog = """Theurgy 0.2.25 nine advancements data carry @7ec3f5b MIT? rank0 dispatch0 OURS-on-main Update main0.2.19 PR #2648 branch head 0.2.24 (0.2.24+0.2.23+... on PR #2648): all nine jar advancements use only vanilla triggers minecraft:tick for book_root minecraft:inventory_changed for other eight with 10 criteria -> no blocked trigger; no has_t1_rod file (t1 criterion of has_basic_rod) no display so no chat line proof reads saved progress file after ctl save; tools/assemble_content.py carries nine files byte-for-byte under data/theurgy/advancement 1112 content files --check green refuses advancement naming unregistered item; phase AC added to tools/e2e.sh all nine earned tick+inventory_changed has_t3_rod revoked with rod cleared then re-granted by obtaining rod again while has_t4_rod stays done zero advancement load errors SELFTEST inverts re-grant expectation phase E fails first by design. Hosted red-first run 50043988290 FAIL theurgy:book_root is not done after ticks tick trigger did not fire EXIT:1; green run 50098303991 493390c exact final bytes ROUTE_DECISION backend=github kind=full override=--backend ladder green 161 passed fmt/clippy0 hosted package x2 identical 667,791 B sha 390f7fa6fa29247ad5f2d6b4b6fb61aaa89835cf11ef66c231da307d7d03fd38 check/fits0 default e2e PASS EXIT:0 inverted SELFTEST FAIL EXIT:1; Sengi attempt 50068980344 failed pre-existing-phase timing flakes recorded. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend run=50098303991); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 849b9092 7013243b verdict recorded PNGs deleted. Package 667,791 B 1137 entries 0.2.25 verify-sdk1/1; gates slice strict0 e2e115/115 strict skills notes vision ci 0. Next mercury crystal shapeless compression recipe gap 0.2.5 section Not ported mercury_crystal and two shapeless compression recipes item registered since 0.2.9 jar crafting/shapeless/mercury_crystal.json 4 mercury shards -> 1 crystal absent 0.2.25 package; data carry no code; in-game give 4 theurgy:mercury_shard craft crafting table result slot theurgy:mercury_crystal x1 grid emptied 4 shards consumed 3-shards+1-stone control empty SELFTEST inverts expected crystal count EXIT:1."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-16"
 game = "26.3"
