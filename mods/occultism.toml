@@ -41,6 +41,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-16"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "40b8077f96f0a38c682921860efdee7b7f7d642289b38744bd595721919904ca"
+changelog = """Occultism 0.2.27 vanilla block log tags @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.26: carried jar bytes cmp identical data/minecraft/tags/block/logs.json + logs_that_burn.json both values #occultism:otherworld_logs and block-registry view data/occultism/tags/block/otherworld_logs.json six block ids (block tag resolves block registry not item). Red Circle pipeline 14 99 passed 1 failed runtime.rs:1076 EXIT:101; green GH run 49855982351 branch b362983 ROUTE_DECISION backend=github kind=full: 100 passed clippy/fmt0 full sweep PASS EXIT:0 phase AK included inverted SELFTEST FAIL EXIT:1; phase AK execute if block otherworld log/stripped log/wood match both vanilla tags and mod tag oak matches vanilla tags only stone and otherstone neither. Package 366,913 B sha 40b8077f 731 entries x2 byte-identical check/fits0 verify-sdk 1/1; gates slice strict0 e2e28/28 strict skills PASS vision PASS. Visual: headless (harness runs --headless, no screenshots), no frames, no visual claim. Next saplings tag consumer-less/pin-gated re-gate."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-16"
 game = "26.3"
