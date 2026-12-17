@@ -34,6 +34,19 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-17"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "862fa1f869ebdb047f210289daf11a039c48808d590bb8efbea7669bc3f02654"
+changelog = """- Slice 16: the mega spruce species landed. Jar re-derived fact set included in slice 15 baseline; this slice adds mega spruce species rule/content in `src/{runtime,glue,lib}.rs` plus 15 content files under `assets/`/`data/` (tags/lang/creative tab) and `tools/{e2e.sh,carry.py}` manifest.
+- Hosted red first: fmt red 50140550102 (`EXIT:1`); unit red Groundbox 50141469128 (`running 57 tests`, 4 mega-spruce/lookup FAILED, `53 passed; 4 failed`, `EXIT:101`; e2e job skipped by today's `needs: ladder` gate, recorded honestly).
+- Hosted green 50142956240 (GitHub `runner_label=ubuntu-24.04`, `15dedd8`): 57 tests passed, clippy 0 warnings, fmt clean, native-build `EXIT:0`, package built twice byte-identical, check/fits `EXIT:0`; in-game e2e PASS `EXIT:0`; inverted SELFTEST `EXIT:1`; mega spruce phase quotes `mega_spruce_branch` base cell with `blocks 1 -> 2` and differential `warped=warped crimson=crimson mega_spruce=mega_spruce`.
+- 1 frame read-open (`mega_spruce.png`, sha256 `e056728a…c3e5a9`) inside same default leg; verdict recorded; PNG deleted locally.
+- Delivered package 0.1.15: 114,430 B, sha256 `862fa1f869ebdb047f210289daf11a039c48808d590bb8efbea7669bc3f02654`, 258 files, version inside 0.1.15, deployed by `gh-slice.sh mirror` from `hmod-package-50142956240` (no local package build); `tools/carry.py --check` 250 files 0 failures; verify-sdk-package 1/1; all gates exit 0.
+- Next slice: one of remaining three mega species (mega jungle / mega crimson / mega warped)."""
+
+[[versions]]
 version = "0.1.14"
 published = "2026-12-17"
 game = "26.3"
