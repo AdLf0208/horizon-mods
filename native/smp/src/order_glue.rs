@@ -195,6 +195,7 @@ fn market_switch(market: &MarketPage) -> (usize, String, Action) {
     let label = match market {
         MarketPage::Item(id, ..) => format!("Back to {}", title_name(id)),
         MarketPage::Category(..) => "Back to category".into(),
+        MarketPage::Search(_) => "Back to search".into(),
         MarketPage::Main => "Market".into(),
     };
     (EXCHANGE, label, Action::Market(market.clone()))

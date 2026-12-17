@@ -50,6 +50,7 @@ header and footer).
 | `/back` | back to where you died, or where your last teleport took you from (warmup and cooldown as any teleport) |
 | `/playtime [player]` | how long you (or a player who is on) have played here |
 | `/claim`, `/claim info`, `/unclaim` | claims the chunk you stand in (all its height), says whose it is, frees it (`smp.claims.override`: anyone's) |
+| `/claim settings` | opens a chest menu of 20 toggles for all your land: click a toggle (or its dye below it) to turn it on or off; saved at once. They apply to visitors only (anyone but you, those you `/trust`, your team when `/claim trust-team` is on, and holders of `smp.claims.override`); members keep full access. See *Claim settings* under Claims |
 | `/claim show` | toggles walls for you only, until you toggle it off: full-height translucent walls (text displays only your client holds) on every border between claims within two chunks of you, and around the chunk you stand in. Green is yours or a trusting owner's, red someone else's, white free land; the chunks of one claim share a single outer wall |
 | `/claims` | your chunks, how many you may hold, and who you trust |
 | `/claims map` | the claimed chunks around you in the chat, 11 by 11 chunks with north up: `O` where you stand, `#` yours, `+` an owner who trusts you, `X` someone else's, `-` free |
@@ -265,6 +266,31 @@ stopped first; a chunk an operator forced already is used and left forced. `/bac
 
 **Random start.** A player who joins for the first time, with no spawn point (bed, respawn anchor or command), starts at a random spot on `/rtp`'s ring, at once: no warmup, no cooldown, and moving doesn't call it off. The game's join hook (`player_spawn_location`) asks the terrain generator for dry land on the ring and places the player there, so they never appear at the world spawn and no teleport follows; once that chunk is loaded it is checked (trees, lava and cacti come with the decoration), and a spoiled spot is replaced by a regular `/rtp` search. Where the game cannot tell the terrain, the player is placed at the world spawn and sent when the land has loaded. Every death after that sends a player without a spawn point the SMP has seen set to a random spot, including veterans: a bed set before this feature isn't known to it, so it is overridden until the player sleeps in a bed again (or sets an anchor). Players with one it has seen are left where vanilla puts them. A random start happens only in the Overworld. It is not a teleport of the player's own: it leaves `/back` where it was (after a death, the place they died, which the SMP notes as the death happens, even when they respawn before its next look) and starts no teleport cooldown. A newcomer's first start starts no `/rtp` cooldown either; a respawn's does, so dying over and over is no free `/rtp`.
 
+**Claim settings.** `/claim settings` opens a chest menu of 20 toggles, one set for all of an owner's chunks, saved in
+`claims.json`. They apply to visitors only; the owner, players they trust, their team (`/claim trust-team`) and holders of
+`smp.claims.override` keep full access. A block, item or entity that is in no category below stays protected, so a gap
+in the lists never opens land to visitors.
+
+- *Visitors may*, each off by default but trading: break blocks (crops also count for farming); place blocks (a crop also
+  for farming); doors, trapdoors and fence gates; redstone (buttons, levers, pressure plates, repeaters, comparators, note
+  blocks, daylight sensors, tripwire hooks); containers (chests, barrels, shulker boxes, hoppers, dispensers, droppers,
+  furnaces, smokers, blast furnaces, brewing stands, crafters); crafting stations (crafting table, anvil, enchanting
+  table, smithing table, grindstone, loom, stonecutter, cartography table); beds and respawn anchors; farming (harvest
+  or plant crops, bone meal, hoes, seeds, composters, farmland); buckets (fill, empty); animals (hit, breed, feed,
+  shear, milk, leash, name, saddle); item frames, armor stands and paintings; boats and minecarts (ride, place, break);
+  trading with villagers and wandering traders (**on** by default; leading, naming and shearing a villager are the
+  animals').
+- *The world may come in* (off by default: kept out): fluids flowing in from outside (and dispensed water or lava),
+  fire spreading in, lava lighting it and dispensed fire, explosions breaking the claim's blocks (its animals and
+  frames stay spared), projectiles from outside hitting its blocks (a shot at an animal, frame or vehicle follows that
+  toggle instead), pistons pushing in from outside, and mobs that grief (creepers, endermen, ghasts, withers and the
+  like) breaking, taking or placing blocks near it.
+- *PvP* (**on** by default): off, no player hurts another where the victim stands in the claim, the owner included
+  (melee hits; arrows and other shots at players are not covered).
+
+Pressure plates and tripwires stepped on by a visitor can't be told apart from anyone's by the mod API (its step hooks
+fire for mod blocks only), so the redstone toggle covers clicking them, not stepping on them, which stays open as before.
+
 **Claims.** In a claimed chunk, only its owner, the players they trust and holders of `smp.claims.override` (only while in creative) break blocks or right
 click blocks: doors, chests, levers, buttons, placing a block, a bucket or flint on a block. Anyone else's click does
 nothing, and the action bar says whose land it is. The chunks a player may hold grow with the time played here
@@ -432,7 +458,7 @@ folder is untouched until the mod first runs on it; it changes no block and no p
 | `casino.json` | the day's ledger: each player's bets, wins and rounds today (the daily loss cap), the day's biggest wins, each game's totals, the pot's last sweep |
 | `pings.json` | the players who turned chat pings off (`/pingsound off`) |
 | `teams.json` | each team (owner, members, pvp, homes with who set them), the claim owners who trust their team, and the staff who spy on team chat |
-| `claims.json` | each claimed chunk (`<dimension> <chunk x> <chunk z>`) with its owner, and whom each owner trusts |
+| `claims.json` | each claimed chunk (`<dimension> <chunk x> <chunk z>`) with its owner, whom each owner trusts, and `settings`: for each owner (UUID) the toggles of `/claim settings` that differ from their default (`{"<uuid>": {"doors": true}}`); a file without `settings` reads as every default, which is how claims behaved before |
 | `audit.log` | one JSON line per change, written before the change: `time` (ms), `kind` (`open`, `pay`, `grant`, `ah_listing_fee`...), `amount`, `from`/`to` with their balance before, `by` for an operator, `to_pool`/`from_pool` with `pool_before` and `reason` for a pool's movement, `flow` (`minted` or `burned`) for money the server made or destroyed (a market sale or purchase, the daily reward, `/eco give` and `take`); a trade's line (`trade`: both players, their items and money) comes before its swap, `trade_failed` after one that didn't go through |
 
 `economy.json` is written whole to a temporary file, flushed and renamed over the old one, at most once a server tick
@@ -547,3 +573,11 @@ server is the owners' decision.
   roses), ghasts, blazes, creepers, endermen, ravagers, zombies (doors), silverfish, breezes, and the ender dragon
   cannot break, ignite, or place blocks inside claimed chunks while villager/allay/piglin/sheep/snow-golem farms keep
   vanilla behavior. No mod API change.
+
+### 0.39.0
+
+- Claims: `/claim settings`, a chest menu of 20 per-owner toggles (13 for what visitors may do, 6 for what the world may
+  bring in, and PvP) stored in `claims.json` under `settings`. Defaults are today's behaviour, so existing files and
+  worlds change nothing until an owner flips a toggle. Block, item and entity categories are matched by id; anything
+  uncategorized stays protected. Pressure plate and tripwire stepping is not enforceable (no mod API hook for vanilla
+  blocks) and arrow or other projectile damage to players is not covered by the PvP toggle. No mod API change.

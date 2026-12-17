@@ -1070,7 +1070,11 @@ mod tests {
         let (out, _) = run(t, who, now, line);
         out.iter()
             .filter_map(|o| match o {
-                Out::Reply(s) | Out::Error(s) | Out::Click(s, _) | Out::All(s) => Some(s.as_str()),
+                Out::Reply(s)
+                | Out::Error(s)
+                | Out::Click(s, _)
+                | Out::All(s)
+                | Out::Styled(s, _) => Some(s.as_str()),
                 Out::Tell(..) => None,
             })
             .collect::<Vec<_>>()
