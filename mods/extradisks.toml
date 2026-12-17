@@ -32,6 +32,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "7681f0957c942e07188d78cc2d8468a38411715ef071c0725a4f64fb50c98a91"
+changelog = """- Slice: fourth fluid rung 1048576b — upstream ExtraFluidStorageVariant TIER_8_FLUID(1_048_576L) x1000 = 1,048,576,000 mB; jar lists 1048576b_fluid_storage_{block,disk,part} assets; carried block/disk/part and registered capacity.
+- Hosted TDD red run 50150281602 (backend=groundbox runner_label=groundbox-2vcpu-ubuntu-2404): unit EXIT:101 missing 1048576b; e2e Unknown block type extradisks:1048576b_fluid_storage_block -> FAIL -> EXIT:1.
+- Hosted green run 50157271428 @ef69d7d8: 36 tests, fmt/clippy EXIT:0, package x2 BUILD_CMP=identical, check/fits EXIT:0, e2e exact fill 1,048,576,000 mB with one more refused, 262144b differential 262,144,000 (refused 786,432,000), comparator 0/8/15, disk fill/refusal/extract, loot+carry PASS EXIT:0; inverted SELFTEST FAIL 44,64,28 is 15 expected 14 EXIT:1.
+- README drift closed via branch push + hosted re-run; verify-sdk-package 1/1; package 0.2.14 112,089 B sha256 7681f0957c942e07188d78cc2d8468a38411715ef071c0725a4f64fb50c98a91 deployed by mirror; gates check-slice/e2e 43/43/skills notes vision ci all exit 0.
+- Next slice: fluid ladder last rung infinite (TIER_9_FLUID null -> u64::MAX) with two i32-max inserts accepted/third not refused, comparator 1 tiny fraction SELFTEST inverts 0, extraction, 1048576b differential refusing past 1,048,576,000, disk, loot/carry."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
