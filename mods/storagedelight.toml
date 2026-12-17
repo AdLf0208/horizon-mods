@@ -35,6 +35,14 @@ categories = ["storage"]
 tags = ["port", "storage"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "storagedelight.hmod"
+sha256 = "be2f7ebec31a677038b628e2ebcf16c1c863dbfc2ba5c66873f0bd2b87f29085"
+changelog = """StorageDelight 0.2.5 horizontal-only placement + piglin recheck @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 (0.2.4+0.2.3 on PR #2652): notes-tail goal followed dispatched brief stale 0.2.3 OPEN_BARREL slice recorded; piglin anger rechecked at pin only enderman_anger hook is_piglin_currency/makes_piglins_neutral item behaviour row stays blocked(no piglin-anger surface); vertical placement pin exposes BlockPart::state_for_placement StoragePart answers it vertical click takes placer horizontal facing horizontal_facing(yaw) vanilla fromYRot horizontal click keeps face runtime 24->28 tests. TDD red GH run 49991637761 13x E0425 cannot find horizontal_facing ladder EXIT:101; green GH run 50026028884 ROUTE_DECISION backend=github kind=full fmt/clippy0 unit 28 passed e2e PASS EXIT:0 inverted SELFTEST=1 FAIL EXIT:1; in game vanilla barrel on up face facing=up differential drawer same click facing=west horizontal side click keeps west. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 6 frame(s) sha256 c8c0090a cc02e624 c9f6549f 547ba3a9 16526e59 98be84f5 verdict recorded PNGs deleted. Package 890,391 B sha be2f7ebec31a677038b628e2ebcf16c1c863dbfc2ba5c66873f0bd2b87f29085 0.2.5 x2 cmp-identical delivered check/fits0 verify-sdk 1/1; gates slice strict0 e2e8/8 strict skills PASS vision PASS ci PASS. Next piglin anger re-check next pin grep piglin/anger over new SDK if anger hook appears open oak_drawer beside piglin read anger/attack target ctl entities vanilla barrel differential; else remaining deviation ctl screen title setter recheck pin menu/screen API assert container.storagedelight.drawer."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"
