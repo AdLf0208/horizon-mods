@@ -38,6 +38,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "e3e2acf18eddc4f91d6227ff990e024f6dbe3a8a2459f88911d8902abaa1e2f5"
+changelog = """- Fluid Interface part (`part_interface_fluid`, gap 4 fluid half): face tank becomes channel position, cable exposes the channel as a `FLUIDS` handler; carried interface block/content and exporter/importer wiring.
+- Hosted TDD: red run 50094425153 (`E0599`/`E0425` + new phase failing on old package); final green run 50140022056 on Groundbox `groundbox-2vcpu-ubuntu-2404`: fmt/clippy `EXIT:0`, 56 tests passed, native-build `EXIT:0`, e2e PASS `EXIT:0` (IF0–IF2, HF0–HF3), inverted `SELFTEST=1` `FAIL: B: store + sink = 6400, expected 6401 … (selftest, must fail)` `EXIT:1`.
+- Measured pin gap recorded, not hidden: exposed handler insert is proven end-to-end (bucket → channel → exporter → cauldron); drain into player's bucket is refused because pin does not keep that held-stack write (`blocked(held-stack-write-not-kept)`; channel emptied while bucket stayed empty).
+- Package 0.2.10: 86,609 B, sha256 `e3e2acf18eddc4f91d6227ff990e024f6dbe3a8a2459f88911d8902abaa1e2f5`, built twice byte-identical, check/fits `EXIT:0`, verify-sdk-package 1/1.
+- All gates exit 0: check-slice, check-e2e-logs 15/15, check-skills notes/vision/ci, verify-sdk-package.
+- Next slice: filtering interface variant (`part_interface_filter_item`)."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-17"
 game = "26.3"
