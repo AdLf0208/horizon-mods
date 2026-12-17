@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "1e28ca0adeef19ee032d53c4bc8d1710de1fc3e05e70c75c97eb31a6a58dcb73"
+changelog = """PneumaticCraft 0.2.10 manometer slice @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.5 PR #2678 branch head 0.2.9 (0.2.9+0.2.8+0.2.7+0.2.6 on PR #2678): notes tail named pressure_gauge as handheld gauge but jar registers tool as manometer ManometerItem and pressure_gauge is plain crafting component; manometer ported component not carried; product pneumaticcraft:manometer with ItemPart::on_item_use_first prints clicked block name and for an air handler flux compressor dynamo any tube junction its pressure as Pressure: X bar rounded one decimal upstream BigDecimal HALF_DOWN src/manometer.rs 4 tests; content model texture 26.3 item definition declaration creative-tab entry 81 carried files; deviations no item air no canister/charging station no module-info lines no temperature lines no ambient use or entity measurement. TDD hosted red run 50040575842 four manometer tests panicked not yet implemented 71 passed 4 failed EXIT:101; green 50092127974 first full green sengi and 50108188498 final harness bytes groundbox ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 75 passed fmt/clippy0 package BUILD_CMP=identical check/fits0 e2e PASS EXIT:0 inverted SELFTEST FAIL selftest manometer read tube pressure selftest must fail EXIT:1; phase Q in game tube air=2000 bar=2.000 links=0 -> Pressure Tube + Pressure: 2.0 bar emptied -> 0.5 bar stone -> Stone only dynamo -> Pneumatic Dynamo + Pressure: 0.3 bar empty hand no manometer line. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404); first tried github -> failed harness click flakes at P6/P4/L3/M/N runs 50082504792 50074327690 50076103635; fallback groundbox. Visual: headless (harness --headless no screenshots no --offscreen/ctl screenshot), no frames, no visual claim. Package 296,392 B sha 1e28ca0adeef19ee032d53c4bc8d1710de1fc3e05e70c75c97eb31a6a58dcb73 0.2.10 deployed mirror verify-sdk1/1; gates slice strict0 e2e strict0 skills notes vision ci verify-sdk all0. Next charging station and air canister pneumaticcraft:charging_station pneumaticcraft:air_canister first item-air family restores manometer 30 mL use and out of air message deviation47; gap Upgrades and their items; machines one block + item BE saved air item slot charge rule no renderer/GUI needed basic half; in-game manometer in station slot station filled by /pneumaticcraft air manometer air component rises to 30,000 mL max right-click reads pressure again drained prints out of air differential same station with no air."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-16"
 game = "26.3"
