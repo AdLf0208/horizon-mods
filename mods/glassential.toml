@@ -30,6 +30,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "61f72bfedff3893680345cdbc6fc4500439d93344428ad8aee0c94c04e866b03"
+changelog = """- Slice 13: colour-able painter — hosted green run 50125794003 on ubuntu-24.04 with 69 unit tests, e2e PASS `EXIT:0`, SELFTEST `EXIT:1` with the painter inversion.
+- Delivered package 0.2.12: 637,711 B, sha256 `61f72bfe...66b03`, check/fits `EXIT:0`.
+- verify-sdk-package 1/1 (all 19 checks pass, including `package matches the tree` — README mismatch resolved because the package was rebuilt from the branch carrying the port's README).
+- Gates: check-slice --strict (0 problems), check-e2e-logs --strict, check-skills notes/vision/ci PASS.
+- Hygiene: swept 48 residual PNGs from earlier/superseded runs under evidence, recorded path+sha256+size in `SCREENSHOT-HASHES.txt` and deleted them."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
