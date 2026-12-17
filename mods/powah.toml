@@ -34,6 +34,20 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.53"
+published = "2026-12-17"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "5896ab2dad7fc4f7eb97647461ec44e6d5368bfeac08775d3fa18b3b62cd432e"
+changelog = """- Slice 53: the thermo generator's screen and its buttons (jar v6.2.10 re-derived: `ThermoTile extends AbstractEnergyProvider`, `isEnergyPresent` all-face default, `getTransferType()` = `EXTRACT`, so each face press toggles `extract <-> none`; all widget over agreeing set steps `all -> none`; `ThermoScreen` 176x166, `ThermoContainer` one slot at (4,54), player inventory at (8,84), menu id `powah:thermo`).
+- Hosted TDD red run 50114529599 (`9a91e2f`): new phase failed `the thermo generator's use did not open a container screen: screen 'playing'` `EXIT:1`.
+- Hosted green run 50142969638 (`a171102`, `ROUTE_DECISION backend=github kind=full override=--backend`): fmt `EXIT:0`, **194 passed, 0 failed**, clippy `EXIT:0`, package x2 `BUILD_CMP=identical` 845,995 B, check/fits `EXIT:0`, e2e PASS `EXIT:0`; inverted `SELFTEST=thermobuttons` `FAIL: the thermo's redstone button set the mode to on, as it should (selftest: must fail)` `EXIT:1`.
+- Parsed in game: title "Thermo Generator (Starter)" 37 slots container `[300]`, slot-300 at 129,91 (= origin 125,37 + 4,54), slot-9 at 133,121 (= + 8,84); redstone on/off/ignore; down extract→none→extract; up extract→none; all widget mixed→every face all, agreeing→every face none.
+- Frame read-open `powah-thermobuttons.png` sha256 `bf3fcbb5…4823`, verdict recorded, PNGs deleted.
+- Delivered package 0.2.53: 845,995 B, sha256 `5896ab2dad7fc4f7eb97647461ec44e6d5368bfeac08775d3fa18b3b62cd432e`, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: magmator's screen (`MagmatorScreen` over its container), then buttons."""
+
+[[versions]]
 version = "0.2.52"
 published = "2026-12-17"
 game = "26.3"
