@@ -30,6 +30,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "a092ec7139f611a6347504297e9d45dd91709e1648e899cccf5f5c053b362c29"
+changelog = """- Generator's blasting red branch (`GeneratorRecipe` / jar type+serializer id `ironfurnaces:generator_blasting`; jar ships 12 generator_blasting recipes, not 8; `Registration.java:128,136,142`, `getGeneratorBurn:412-436`).
+- `runtime.rs`: `generator_raw_burn` takes matched recipe energy and burns `energy / 20` under blasting. `support.rs`: `declare()` registers recipe type + raw serializer; `blasting_energy` matches fuel through `recipes_of_type` → `ingredient_text` → `recipe_ingredient` → `Ingredient::test`; generator tick/fuel-slot rule use it. Jar's 12 JSONs carried (BOM stripped); manifest 0.2.22; e2e blasting leg `SELFTEST=generator-blasting`.
+- Hosted TDD reds: 50109284010 fmt; 50121004218 `FAILED. 81 passed; 5 failed` `not yet implemented: 0.2.22`; 50133197333 `FAIL: the blasting burn total is 0 ticks` (pin recipe_ingredient refuses object-form ingredients, fixed with ingredient_text). Final green 50148149775 (`kind=full runner_label=ubuntu-24.04`): 86 tests, fmt/clippy `EXIT:0`, package cmp identical, CHECK/FITS `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST `EXIT:1`.
+- In game: `generator+blasting on iron ingot: ... red=ironfurnaces:augment_blasting:1 ... energy=3160`; `generator only on iron ingot: ... red=none ... energy=0`; `burn total with blasting: 1000 (want 1000 = iron ingot energy 20000 / 20)`; inverted leg `FAIL: SELFTEST generator-blasting: the inverted demand (no blasting burn) is false because the blasting branch works (selftest, must fail)` `EXIT:1`.
+- Package 0.2.22: 339,237 B, sha256 `a092ec7139f611a6347504297e9d45dd91709e1648e899cccf5f5c053b362c29`, deployed by mirror, verify-sdk-package 1/1; gates all 0; 2 frames read-open, hashes recorded, PNGs deleted.
+- Next slice: factory-mode comparator slot set (7..18)."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
