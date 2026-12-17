@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "d84ffc9212197b792e5bdfb54749bde6664b523e5806e9b9a11b456321485cfd"
+changelog = """HostileNetworks 0.2.25 elder_guardian model row gap3 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.13 PR #2620 branch head 0.2.24 (0.2.24+0.2.23+... on PR #2620): jar elder_guardian.json L2-L52 variants [] no conditions sim_cost 1024 matrix input overworld base drop seven non-optional rows cod x16 salmon x2 pufferfish x2 tropical_fish x2 prismarine_crystals x8 prismarine_shard x24 wet_sponge x32. TDD hosted red run 50087876206 sengi elder_guardian is carried FAILED 52 passed 1 failed EXIT:101 baseline 0.2.24 52; green run 50107384967 github ubuntu-24.04 success fmt/clippy0 53 unit tests package x2 byte-identical 68,680 B sha d84ffc9212197b792e5bdfb54749bde6664b523e5806e9b9a11b456321485cfd check/fits0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1 naming observed slots; in game seven runs drained exactly 244,736 FE each 2,000,000 -> 286,848 fabricated all seven rows earlier outputs unchanged guardian stacks parked inventory first; attempts 50095637727 failed cargo fmt MODELS line packing, 50101337805 flaked vanilla stone differential 0->0 after ladder/package/e2e-elder passed retried manual gh workflow run fallback. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 bbbda4e1 verdict recorded PNGs deleted. Package 68,680 B 0.2.25 gates slice strict0 e2e strict0 skills notes vision ci verify-sdk all0. Next rabbit."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-16"
 game = "26.3"
