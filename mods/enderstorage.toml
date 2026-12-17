@@ -31,17 +31,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.18"
+version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
 file = "enderstorage.hmod"
-sha256 = "7eb42cd8910e9770a17110dd0f89fc51c05e4415ad33441d5129dced32860565"
-changelog = """- `TankEntity` now renders three wool rings in the frequency's colours around the cauldron body plus the fluid level inside its bowl, driven by the tank's declared `fluids` compound sent via the new update tag; the tick re-syncs the block when the switch or merge changes what the client draws.
-- TDD hosted red run 50102305082 (unit `EXIT:101` missing tank render API; e2e `FAIL: 8,000 mB drew no fluid pixels (0)` `EXIT:1`); green run 50118841847 (`ROUTE_DECISION backend=github kind=full`).
-- In game: `band pixels: blue tank blue=12534 | white tank blue=0 | vanilla cauldron blue=0`; `water pixels: empty=0 8,000 mB=2816 full=5077`; default PASS/`EXIT:0`, inverted SELFTEST FAIL/`EXIT:1`.
-- 84 tests (80 + 4), fmt/clippy `EXIT:0`, package x2 byte-identical, check/fits `EXIT:0`, verify-sdk-package 1/1; all final gates exit 0.
-- Package 0.2.18: 85,536 B, sha256 `7eb42cd8910e9770a17110dd0f89fc51c05e4415ad33441d5129dced32860565`.
-- Next slice: tank input/output dial and redstone control (powered tank refuses bucket fills/drains)."""
+sha256 = "74d95e6b1f1abc49452440e5e8f33c735d47df78473c99ec425b1347d34a76af"
+changelog = """- Tank redstone control and dial: while pressed ejects up to 100 mB/tick from shared 16-bucket tank into every adjacent fluid handler; sneaking empty-hand click (dial, sub-hit 4 blocked(selection-subhit-region)) inverts pressure. Jar re-derived: upstream never gates bucket capability, it ejects (`PressureState`/`ejectLiquid`/`activate`/`invert`, `invert_redstone` saved in NBT).
+- Hosted red run 50147423505: unit `EXIT:101`, 17× `E0425` missing rules.
+- Hosted green run 50157574996 (`full runner_label=ubuntu-24.04`): fmt/unit 87 passed/clippy/native-build `EXIT:0`, package x2 `CMP_IDENTICAL`, check `EXIT:0`, fits `7ec3f5b made for` `EXIT:0`, default e2e PASS `EXIT:0`, inverted SELFTEST FAIL `EXIT:1`.
+- In game lever differential: off kept 4,000 mB, on ejected into neighbour; same bucket fill stayed unpowered and was ejected powered; dial flip removed and restored eject.
+- Package 0.2.19: 88,042 B, sha256 `74d95e6b1f1abc49452440e5e8f33c735d47df78473c99ec425b1347d34a76af`, deployed from hosted artifact; gates slice strict0 e2e69/69 skills notes/vision/ci verify-sdk1/1 all0; 16 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: tank comparator output — gate `has_analog_output` + `analog_output` at pin and `TileEnderTank.comparatorOutput()` (`14 * amount / capacity + 1` non-empty); prove comparator beside tank unpowered empty, mid level, higher when fuller, vanilla cauldron differential."""
 
 [[versions]]
 version = "0.2.17"
