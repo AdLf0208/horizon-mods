@@ -31,6 +31,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "1cabffd7fb4bbbc3410f9fa0ca1ee8d1503116cbe6f011a194e824f0ade845b5"
+changelog = """- Entangled Chalice autofill re-derived from upstream: caps at `mbFlowRate` = 100 mB per container per tick, gated on the `evilcraft:activated` component (crouch right-click toggle), walks the whole inventory, and writes containers before the tank so a refused write loses no blood.
+- Port carries the activation flag + toggle, the inventory tick (using-item gate), and `runtime::autofill` with five tests.
+- Hosted TDD: red run 50054726099 `FAILED. 119 passed; 3 failed` (`EXIT:101`, baseline 116); green run 50107725246 (122 tests, fmt/clippy0, package x2, check/fits0, e2e PASS/`EXIT:0`, inverted SELFTEST `EXIT:1`); family inversion run 50119198960 `FAIL: SELFTEST flipped: the extractor took the 4,000 mB, as it should` `EXIT:1`.
+- In game phase BA: unactivated 0 mB, toggle, 4,000 moved with shared 0, two walks to 1,000 mB on unheld extractor, id-3 differential.
+- Delivered package 0.2.25: 340,532 B, sha256 `1cabffd7fb4bbbc3410f9fa0ca1ee8d1503116cbe6f011a194e824f0ade845b5` (hosted artifact with Cargo.lock stripped and README/LICENSE-NOTICE refreshed), verify-sdk-package 1/1.
+- Gates: check-slice 0, check-e2e-logs 19/19, check-skills notes/vision/ci PASS."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-17"
 game = "26.3"
