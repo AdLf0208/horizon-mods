@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-17"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "c4bbce4cc43b7ff64c817ec8f2470f07d6d8df1a40341d08a817b4616520cb85"
+changelog = """FluxNetworks 0.2.29 wireless setting membership check slice 32 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.26 (0.2.28+0.2.27 on PR #2706): upstream ea8b6e0 Messages.java:642-675 rejects valid wireless network when access fails or no member entry exists owner is member FluxNetwork.java:98 enabling refusal changes nothing disabling one stores mode charging FluxControllerHandler.java:119 checks network id only; runtime.rs WirelessChange wireless_rejected change_wireless +2 tests wireless command now refuses non-member Access denied: No permission no store write. Hosted GH red 50021789210 7e24aab ladder green e2e FAIL EXIT:1 at WLS refusal pre-slice product accepted guest; first full run 50024157547 dffefdb 128 tests green WLS passed later slice-6 one-line store check failed leg placement relocated after DB1; green 50028327881 4a9542d ROUTE_DECISION backend=github kind=full ladder EXIT:0 fmt/clippy 128 passed native EXIT:0 e2e PASS EXIT:0 inverted SELFTEST FAIL EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full run=50028327881); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s), sha256 94655d1c…4f8adc9 breakkeep-restored 2883d6d1…661d0cc breakkeep-empty, verdict recorded (frames differ restored/empty; no positive visual claim raw bytes not interpretable, parsed assertions evidence), PNGs deleted. Package 223,382 B sha c4bbce4cc43b7ff64c817ec8f2470f07d6d8df1a40341d08a817b4616520cb85 0.2.29 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e75/75 strict skills PASS vision PASS ci PASS; CONTENT.md uncarried per slice-28 owner decision. Next super-admin bypass completed in game SEC coverage row super-admin bypass of security unit-tested not observed in game: host sets guest flag on guest fluxnetworks info 23 100 18 parses device line on owner private network 7001 host sets off same info refused Access denied: No permission SELFTEST inverts refusal."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-16"
 game = "26.3"
