@@ -17,6 +17,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.44"
+published = "2026-12-17"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "0213ababd83080c381bb86e7bbc8599ace8ec37db91e738596ae6b256faa88e0"
+changelog = """- Forty-second decoded part `building4_2` (fourth building family, second part): 2,618 B, sha256 `4ad3449e...`, 16x16, 6 slices, 993 non-space; census `#` 719 `a` 128 `S` 112 `c` 12 `:` 8 `d` 6 `F` 4 `T` 2 `1` 1 `C` 1 (spaces 543) — not a mirror of building4_1; palette merged by alias from building2_1/street/building1_5/default.json; two-sided differential proven.
+- Band: full 41-part base-y table re-derived; no six-layer free run remains, so `BUILDING42_BASE_Y = 158` (158..163) shares one layer with `stairsnormal` (different counted id; full e2e-band re-simulation keeps every existing count unchanged); rim 18 + 0 + 0.
+- Hosted: red run 50114042861 fmt0, unit `EXIT:101` 10× E0425 missing constants (baseline 100; earlier 50107484395 died on fmt only); green run 50130478663 SUCCESS (fmt/clippy0, 103 unit tests, e2e PASS/`EXIT:0`, `BUILDING42_SELFTEST=1` FAIL `authored 18 stone-brick stair(s); expected 0` `EXIT:1`, also BUILDING41 and generic SELFTEST `EXIT:1`).
+- Delivered package 0.1.44: 81,409 B, sha256 `0213abab...`, BUILD_CMP identical, check/fits0, deployed by mirror; verify-sdk-package 1/1.
+- Gates on final bytes: check-slice, check-e2e-logs 39 logs, check-skills notes/vision/ci, verify-sdk-package all exit 0.
+- Next slice: decode `parts/building4_3.json` (third part of fourth building family)."""
+
+[[versions]]
 version = "0.1.43"
 published = "2026-12-17"
 game = "26.3"
