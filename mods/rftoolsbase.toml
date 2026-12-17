@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "5f39186b2d2ab1bf113dfa23e8d3802b58a61c371fab87066f965ca99f035229"
+changelog = """RFToolsBase 0.2.30 config reload external edit @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.27 (0.2.29+0.2.28 on PR #2707): pin DOES dispatch config_reloading for changed config file native_configs.rs poll once per second text-compared called from levels.rs:1343 SDK doc ConfigFiles::write documented observed by poll so not blocked(no-config-file-watch); key result 0.2.29 external edit did not reload was harness read not pin ctl messages newest-first old helper took tail -1 oldest; re-measured external edit reloads 64 read back and write through mod own ConfigFiles service reloads 32 machine refusing level-64 shard at cap 32. Product runtime config_text/config_set +3 tests 82->85 /rftoolsbase config set <key> <value> op2 writing through host config service e2e phase AL SELFTEST_S20 inversion. TDD red GH run 49994236704 E0425 unit EXIT:101; final GH run 50015993274 SUCCESS ROUTE_DECISION backend=github kind=full fmt/clippy clean 85 passed e2e A-AL PASS EXIT:0 SELFTEST_S20 FAIL EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: 7 frames read-open hashes/verdict kept text 14 by hash no claim mirrored PNGs deleted. Package 102,548 B sha 5f39186b2d2ab1bf113dfa23e8d3802b58a61c371fab87066f965ca99f035229 96 entries x2 byte-identical deployed check/fits0 verify-sdk 1/1 13 checks; gates slice strict0 e2e134/134 strict skills PASS vision PASS ci PASS branch 1794644 skip-ci. Next no workable machine-family row left open at pin re-measure standing blocks next pin capability-reconfigure no-neighbour-energy-read no-smartwrench-selector-block no-open-book-handle beacon/lectern/jukebox capture shapes; if none unblocks take owner next queued row from Deviations and gaps slice 1 do not invent one."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-15"
 game = "26.3"
