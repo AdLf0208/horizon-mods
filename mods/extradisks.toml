@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "22c29d5debba1ca9a520079eeb95304e6ea53bb050d41085c6d9b3116400b97e"
+changelog = """ExtraDisks 0.2.13 262144b fluid rung slice 14 @7ec3f5b Apache-2.0 rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.12+0.2.11+0.2.10+0.2.9+0.2.8+0.2.7+0.2.6+0.2.5+0.2.4 on PR #2671): jar lists 262144b_fluid_storage_block/disk/part upstream ExtraFluidStorageVariant 91da5f58 TIER_7_FLUID(262_144L) x1000 = 262,144,000 mB; 16384b 0.2.11 and 65536b 0.2.12 untouched. TDD red hosted run 50086852521 7122e11 Groundbox unit left [16384b,65536b] right [16384b,65536b,262144b] EXIT:101 e2e Unknown block type extradisks:262144b_fluid_storage_block FAIL did not place EXIT:1; failed green attempt 50089284448 79af135 github fmt EXIT:1 only rustfmt vertical RUNGS e2e already PASS EXIT:0 SELFTEST EXIT:1 fixed formatting re-dispatched; green run 50094260683 9bf296a ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 36 passed fmt/clippy0 e2e exact fill 262,144,000 refusal 65536b differential refused 196,608,000 comparator 0/8/15 disk 1,000 into bucket loot/carry 100 mB PASS EXIT:0 SELFTEST FAIL 34,64,26 is 15 expected 14 EXIT:1. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404); single backend: no other backend tried. Visual: headless (tools/e2e.sh --headless no offscreen/screenshot), no frames, no visual claim. Package hosted x2 BUILD_CMP=identical mirror verified deployed 106,473 B sha 22c29d5debba1ca9a520079eeb95304e6ea53bb050d41085c6d9b3116400b97e 0.2.13 check/fits0 data_shape 11 loot tables 26.3 dialect 22 item models bound; gates slice strict0 e2e40/40 strict skills notes vision ci PASS verify-sdk all except known README.md drift. Next 1048576b fluid rung (1,048,576,000 mB) gap4 content + RUNGS entry + one e2e phase before 262144b with 262144b differential comparator 0/8/15 SELFTEST inversion disk loot/carry; then infinite fluid rung and five fluid parts remain."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
