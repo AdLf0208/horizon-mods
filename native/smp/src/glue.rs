@@ -2123,6 +2123,7 @@ pub(crate) fn perform(
         let look = smp_admin::Lookup {
             claims: smp.claims.as_ref().map_err(|_| off("claims.json")),
             places: smp.places.as_ref().map_err(|_| off("places.json")),
+            teams: smp.teams.as_ref().map_err(|_| off("teams.json")),
             find: &find,
             name_of: &name_of,
         };
@@ -2723,11 +2724,13 @@ fn perform_console_in(
             )
             .unwrap_or_default()
         }
-        ["smpadmin"] | ["smpadmin", "claims" | "homes"] => {
+        ["smpadmin"] | ["smpadmin", "claims" | "homes" | "teamhomes"] => {
             let mut line = literals.join(" ");
-            if let Some(player) = arg_str(inv, "player") {
-                line.push(' ');
-                line.push_str(player);
+            for arg in ["player", "team"] {
+                if let Some(value) = arg_str(inv, arg) {
+                    line.push(' ');
+                    line.push_str(value);
+                }
             }
             let economy = smp.economy.as_ref().ok();
             let names = ServerNames::read(&dir, economy);
@@ -2745,6 +2748,7 @@ fn perform_console_in(
             let look = smp_admin::Lookup {
                 claims: smp.claims.as_ref().map_err(|_| off("claims.json")),
                 places: smp.places.as_ref().map_err(|_| off("places.json")),
+                teams: smp.teams.as_ref().map_err(|_| off("teams.json")),
                 find: &find,
                 name_of: &name_of,
             };

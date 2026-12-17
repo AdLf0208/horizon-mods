@@ -60,7 +60,7 @@ header and footer).
 | `/team create <name>`, `/team rename <name>` | founds a team and makes you its owner (free; you are in no other); renames yours (owner) |
 | `/team invite <player>`, `/team accept [team]`, `/team deny [team]` | the owner asks a player on (60 s, a clickable chat line like `/tpa`); the invitee answers |
 | `/team leave`, `/team kick <player>`, `/team transfer <player>`, `/team disband` | leave (the owner can't until they transfer or disband); the owner removes a member (offline ones too), hands the team over, or removes it with its homes and claim trust (asks to confirm within 15 s) |
-| `/team info [team]`, `/team list` | members (online or offline), owner, homes and pvp setting of a team; every team |
+| `/team info [team]`, `/team list [page]` | the owner and members of a team; every team, the biggest first, 10 a page |
 | `/team pvp on\|off` | owner: whether teammates' melee hits hurt each other (off by default); applies at once, the team is told |
 | `/team chat <message>`, `/tc`, `/tc <message>` | one message to your team; `/tc` switches your chat between your team and everyone |
 | `/team home [name]`, `/team homes`, `/team sethome <name>`, `/team delhome <name>` | the team's homes: go (warmup, cooldown and `/back` as `/home`), list (click one, "used of cap"), set one where you stand (any member), delete one (the owner any; a member those they set) |
@@ -72,7 +72,7 @@ header and footer).
 | `/sidebar off`, `/sidebar on`, `/sidebar` | hides the scoreboard sidebar for you (remembered), shows it again |
 | `/smp status`, `/smp off [part\|all] [reason]`, `/smp on [part\|all]` | `smp.switch`: the emergency switches (below) |
 | `/ledger [page]`, `/ledger <player> [page]`, `/ledger minted` | `smp.ledger`: the coin ledger (`audit.log`): the newest coin movements (who to whom, how much, why, when), one player's, or the coins the server made and destroyed in each of the last 6 hours and what made most of them. Reads the end of the file (1 MB) only when asked |
-| `/smpadmin claims <player>`, `/smpadmin homes <player>` | `smp.admin.claims`, `smp.admin.homes`: any player's claims (each area of touching chunks: dimension, corners, chunks and size; who they trust), or homes. The player may be offline: found by the server's names (accounts, `usercache.json`) or the name they left with. A click on a home teleports there; on a claim, puts the teleport (at your height) in the chat box. Others get vanilla's unknown command |
+| `/smpadmin claims <player>`, `/smpadmin homes <player>`, `/smpadmin teamhomes <team>` | `smp.admin.claims`, `smp.admin.homes`: any player's claims (each area of touching chunks: dimension, corners, chunks and size; who they trust), or homes, or a team's homes. The player may be offline: found by the server's names (accounts, `usercache.json`) or the name they left with. A click on a home (a player's or a team's) teleports there; on a claim, puts the teleport (at your height) in the chat box. Others get vanilla's unknown command |
 
 **Dedicated server console & RCON.** Read-only inspection and admin commands can also be run directly from the server console or RCON without a logged-in player account: `/bal <player>` / `/balance <player>`, `/baltop [page]`, `/eco stats`, `/eco give` / `/eco take` (and `/money ...`, recorded as `"by": "console"` in `audit.log` without creating a console account), `/worth <item>`, `/market [item]` (text status/movers or item price/base/moves/volume summary instead of a chest menu), `/ledger [player|minted]`, `/smp [status|on|off]`, `/smpadmin claims|homes <player>`, `/realname <nick>`, `/nick <player> <nick>`, `/rules`, `/warps`, `/delwarp <name>`, `/playtime <player>`, `/casino help|top`, `/lottery`, and `/coinflip list`. Player-only commands return a clear error without affecting in-game players.
 
@@ -452,7 +452,7 @@ the `permissions` mod or another handler, a role grants a node (Admin holds `smp
 | `smp.switch` | `/smp`, `/smp on\|off\|status` |
 | `smp.nick.others` | `/nick <player> <nick>` |
 | `smp.nick.bypass` | the `ops_only` rule, the first nickname's playtime and the nickname cooldown |
-| `smp.admin.claims`, `smp.admin.homes` | `/smpadmin claims`, `/smpadmin homes` |
+| `smp.admin.claims`, `smp.admin.homes` | `/smpadmin claims`, `/smpadmin homes` and `/smpadmin teamhomes` (homes) |
 | `smp.admin.auction` | `/ah cancel` on another player's listing |
 | `smp.setspawn` | `/setspawn` |
 | `smp.warp.manage` | `/setwarp`, `/delwarp` |
