@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "04c48edac5bced4e48b5b35da08b13113e05afe24fe627d4c02b5fa5890c4808"
+changelog = """RedstonePen 0.2.8 bridge front 15-output relay @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4 (0.2.7+0.2.6+0.2.5+0.2.4 on PR #2708): upstream CircuitComponents.java:72-108 377-399 458-465 631-739 relay half answers POWERED?15:0 on getOutputFacing since hook face is redstone_side.opposite() so rotation side input side; POWERED RelayBlock.isPowered every side except front and side opposite mount with 2-tick scheduled fall rechecks at delivery. Code bridge_signal(power,powered,output,input,travel) answers both halves bridge_powered_sides bridge_delayed_off bridge block gained powered property 768 declared states 384 variants every state bound solve latches POWERED extends scheduled-tick map with bridge target. TDD red run 50023246446 unit EXIT:101 11x E0061 + E0425 bridge_powered_sides/bridge_delayed_off; green run 50066868639 fmt/clippy/unit 70 passed EXIT:0 package x2 BUILD_CMP=identical check/fits0 e2e PASS EXIT:0 768 bridge states inverted SELFTEST EXIT:1 at front lamp. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full override=--backend); single backend: no other backend tried as a fallback. Visual: screenshots read-open 2 frame(s) sha256 c27f14a4 c04d5ec5 verdict recorded PNGs deleted. Package 90,996 B sha 04c48edac5bced4e48b5b35da08b13113e05afe24fe627d4c02b5fa5890c4808 0.2.8 deployed from hosted hmod-package-50066868639 artifact by mirror; gates slice e2e skills notes vision ci verify-sdk all0; pipeline note hosted prepare carries only code/content subset package packs author README synced port README to deployed archive port text in evidence so verify-sdk archive-equals-tree passes. Next pen wear durability gaps 5 gate first pin item stack damage component write else comparator read for neighbouring blocks gap9; in-game draw until pen damage maximal read back ctl inventory SELFTEST_PEN_WEAR=1 inversion."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"
