@@ -38,6 +38,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "ffa6ec8db6ed4050025ab84f323ce59773f57ba91dcb670611f9b7bc6e0a4734"
+changelog = """- Slice: the jar's own compact_world data — carried dimension/compact_world.json (flat generator 48-tall machine_void_air), dimension_type/compact_world.json (height 48, min_y 0, no ceiling, fixed time 18000), worldgen/biome/machine.json; room grid moved to y=1 inside the 48-tall level.
+- Hosted run 50143479978 green then README drift fixed per 2026-12-17 ruling: README committed to test branch, hosted workflow re-run 50157786761 SUCCESS (55 tests, fmt/clippy 0, package x2 identical 88,005 B ffa6ec8d…, check/fits EXIT:0, default e2e PASS EXIT:0, SELFTEST FAIL EXIT:1).
+- In game: machine_void_air fills y=0..47 and y=48 outside; execute if biome machine matched vs plains differential; room grid at y=1 re-entry; 2 frames read-open, verdicts recorded, PNGs deleted.
+- Package 0.2.8: 88,005 B, sha256 ffa6ec8db6ed4050025ab84f323ce59773f57ba91dcb670611f9b7bc6e0a4734, mirrored by gh-slice.sh; gates check-slice strict0, e2e 29/29, skills notes/vision/ci, verify-sdk-package 1/1.
+- Numeric fixed time 18000 not expressible at pin (has_fixed_time flag; day_time readback recorded); /locate biome recorded.
+- Next slice: jar's per-template floor block carried into the room (farming grass_block vs normal solid_wall differential, SELFTEST inverts farming expectation EXIT:1)."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-17"
 game = "26.3"
