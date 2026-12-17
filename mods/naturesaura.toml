@@ -35,6 +35,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "965d17377960362fd4c4f15e899af3c24b35d69e1c193a2aa6c4d6400cbb50d7"
+changelog = """- Aura cache recharge family (`ItemAuraCache.inventoryTick` at tag 41.10): a sneaking player's aura cache repairs one carried rechargeable item by one damage point for exactly 300 aura, once per tick. Re-reading artefact corrected the brief's "second container": no aura container implements `IAuraRecharge`; capability is on mod's own armour (any slot) and tools (selected slot). No rechargeable item was carried, so `naturesaura:infused_iron_pickaxe` was carried as target (recipe needs uncarried `ancient_stick`, so no recipe).
+- Blocked families re-checked at `7ec3f5b`: all three stay blocked (0 BushBlock hits; no love setter; ctl attacks mobs only) — evidence `blocked-recheck-7ec3f5b.log`.
+- Hosted TDD: red run 50080623278 (`EXIT:101`, 31 errors missing `CACHE_RECHARGE_COST` etc); green run 50099235380 default PASS `EXIT:0` (phase AJ cache 600→0, pickaxe damage 10→8 while sneaking+selected; untouched with shift released and tool unselected); family `SELFTEST=cache-item` FAIL `the repaired tool is 8, expected 10` `EXIT:1`; 110 unit tests, fmt/clippy0. Final run on final bytes 50126003229 same legs green; package mirrored/deployed.
+- Delivered package 0.2.31: 163,822 B, sha256 `965d17377960362fd4c4f15e899af3c24b35d69e1c193a2aa6c4d6400cbb50d7`, BUILD_CMP identical, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: altar catalyst recipes (31 altar recipes matching catalyst block against four non-gold pillars at altar ± (2,0,±2)), carrying `crushing_catalyst` and `conversion_catalyst`."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-17"
 game = "26.3"
