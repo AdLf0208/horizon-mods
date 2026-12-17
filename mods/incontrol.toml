@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "6d11ada2ed7e0a5d5505c6ed7f993975973e86049b00a0d647c38f5ca536acaa"
+changelog = """InControl 0.2.6 phases family slice 8 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.5+0.2.4+0.2.3 on PR #2659): upstream pinned 9b95c726 phases named set in world data rule key phase one name number or list rule applies only when all names active commands /incontrol phases /incontrol setphase <name> /incontrol clearphase <name> level2 brief numeric sketch maps phase 2 name 2; landed Rule.phases/LootRule.phases active set in Spawn/LootQuery phase_list gating both matchers 4 new runtime tests 96 total glue keeps set across reloads registers three commands prints phases: in /incontrol status; deviations session-only not world-saved no phases.json no phase rule actions. TDD red hosted run 49956218433 E0560/E0609 missing fields EXIT:101 baseline 92; green hosted run 50094989611 e42c466 ROUTE_DECISION backend=sengi kind=e2e runner_label=sengi-basic-4-ubuntu-2404 fmt0 96 passed clippy0 native-build0 e2e PASS EXIT:0 inverted SELFTEST FAIL selftest must fail EXIT:1; phase rows off=1 on=0 two-name needs both cleared=1 plus loot-gated rows commands and status read set back. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=e2e runner_label=sengi-basic-4-ubuntu-2404 run=50094989611); single backend: no other backend tried. Visual: headless (tools/e2e.sh --headless no screenshots), no frames, no visual claim. Package 50,489 B sha 6d11ada2ed7e0a5d5505c6ed7f993975973e86049b00a0d647c38f5ca536acaa 0.2.6 x2 byte-identical from tree check/fits0 hosted artifact carried author README could not match tree recorded; gates slice strict0 e2e strict skills notes vision ci verify-sdk all0. Next numbers family number condition + /incontrol numbers/setnumber same named port state as phases DataStorage.numbers Map<String,Integer> condition {"name":"<key>","expression":">=2"}; in-game /incontrol setnumber wave 2 + number rule denies zombie 0 while wave 1 stays 1 /incontrol numbers reads {wave=2} back."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
