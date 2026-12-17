@@ -38,6 +38,18 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "0a3acf4f4c67229d30451ed41077e7c8dbc80d2cbe1d09867e9ef83afb10cf87"
+changelog = """- Slice 0.2.22: endless gateway's plate bar rows now carry gateway's own colour as background row (upstream barColor = 0xFF000000 | color), title/status lines stay backgroundless; portal-plane colour tint stays blocked (no block-display colour setter); 0.2.21 centring not redone.
+- Hosted TDD red run 50141020870: E0609 no field color on Gateway x2, E0599 no method bar_background x3, EXIT:101. Green run 50157227308 (backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404): fmt/clippy EXIT:0, 101 passed (99 baseline + 2), package x2 identical 81,118 B 0a3acf4f…cf87, check/fits EXIT:0, e2e PASS EXIT:0 (in-game background read back -124 = 0xFFFFFF84 for both bars, title 0, text default rejected; all seven gateways green), inverted SELFTEST FAIL EXIT:1 naming [-124].
+- First green 50142751074 failed clippy too_many_arguments fixed with PlateLine semantic type. README drift fixed via branch commit + hosted rerun.
+- Package 0.2.22: 81,118 B, sha256 0a3acf4f4c67229d30451ed41077e7c8dbc80d2cbe1d09867e9ef83afb10cf87, verify-sdk-package 1/1; gates check-slice strict0, e2e 7/7, skills notes/vision/ci all0; 2 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: gear sets' drop chances."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
