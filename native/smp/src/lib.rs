@@ -94,6 +94,18 @@ impl Hooks for Mod {
             .retain(|c| !command_line::is_one_of(&c.command.usage, &off));
     }
 
+    /// `/team` is the SMP's, in place of vanilla's scoreboard teams (a server rejects a mod usage whose root
+    /// is a vanilla command nobody claimed). Left to vanilla while `/smp off teams` is on.
+    fn replace_vanilla_commands(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::ReplaceVanillaCommandsEvent<'_>,
+    ) {
+        if !glue::disabled_words(host).contains(&"team") {
+            event.roots.push("team".to_owned());
+        }
+    }
+
     /// A command a player typed, the SMP's own when it is one.
     fn registered_player_command(
         &self,
@@ -145,7 +157,9 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    /// A player's chat line: queued for the SMP's pings, read at the tick's end.
+    /// A player's chat line: queued for the SMP's pings, read at the tick's end. After the punishments mod and
+    /// chat-guard, so a muted player's line or a refused one never reaches their team or pings anyone.
+    #[listener(priority = -200)]
     fn server_chat(
         &self,
         host: &mut dyn ServerHost,
@@ -153,6 +167,10 @@ impl Hooks for Mod {
     ) -> Flow {
         // A line typed for the market's search is that and nothing else.
         if glue::search_heard(&mut Game::new(host), event.player, event.raw_text) {
+            return Flow::Cancel;
+        }
+        // A player whose chat goes to their team: the line is theirs alone, no ping and no public line.
+        if glue::team_chat_heard(event.player, event.raw_text, event.replies) {
             return Flow::Cancel;
         }
         smp_chat::heard(event.player, event.raw_text);
@@ -276,7 +294,13 @@ impl Hooks for Mod {
         event: &mut mod_api::AttackEntityEvent<'_>,
     ) -> Flow {
         let mut canceled = event.cancelled;
-        glue::attack(&mut Game::new(host), event.kind, event.pos, &mut canceled);
+        glue::attack(
+            &mut Game::new(host),
+            event.kind,
+            event.entity,
+            event.pos,
+            &mut canceled,
+        );
         cancel(canceled && !event.cancelled)
     }
 
@@ -641,5 +665,7 @@ pub mod smp_shop;
 pub mod smp_store;
 #[path = "rules/smp_switch.rs"]
 pub mod smp_switch;
+#[path = "rules/smp_teams.rs"]
+pub mod smp_teams;
 #[path = "rules/smp_trade.rs"]
 pub mod smp_trade;

@@ -33,10 +33,14 @@ pub enum May {
     ClaimsOverride,
     /// No limit on how fast the SMP's commands run.
     SpamBypass,
+    /// `/teamspy`: reading every team's chat.
+    TeamSpy,
+    /// `/smpadmin team`.
+    AdminTeams,
 }
 
 impl May {
-    pub const ALL: [May; 12] = [
+    pub const ALL: [May; 14] = [
         May::Eco,
         May::Ledger,
         May::Switch,
@@ -49,6 +53,8 @@ impl May {
         May::WarpManage,
         May::ClaimsOverride,
         May::SpamBypass,
+        May::TeamSpy,
+        May::AdminTeams,
     ];
 
     /// The permission node's name.
@@ -66,6 +72,8 @@ impl May {
             May::WarpManage => "smp.warp.manage",
             May::ClaimsOverride => "smp.claims.override",
             May::SpamBypass => "smp.spam.bypass",
+            May::TeamSpy => "smp.teams.spy",
+            May::AdminTeams => "smp.admin.teams",
         }
     }
 }

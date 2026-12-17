@@ -39,6 +39,8 @@ pub enum Part {
     Presence,
     /// Nicknames.
     Nicks,
+    /// `/team`, `/tc`, `/teamspy`: teams, their chat, homes and trust.
+    Teams,
     /// `/pc`, proximity chat.
     Chat,
 }
@@ -55,6 +57,7 @@ impl Part {
         Part::Board,
         Part::Presence,
         Part::Nicks,
+        Part::Teams,
         Part::Chat,
     ];
 
@@ -70,6 +73,7 @@ impl Part {
             Part::Board => "board",
             Part::Presence => "presence",
             Part::Nicks => "nicks",
+            Part::Teams => "teams",
             Part::Chat => "chat",
         }
     }
@@ -92,6 +96,7 @@ impl Part {
             "claim" | "unclaim" | "claims" | "trust" | "untrust" => Part::Claims,
             "sidebar" => Part::Board,
             "nick" | "realname" => Part::Nicks,
+            "team" | "tc" | "teamspy" => Part::Teams,
             "pc" => Part::Chat,
             "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "warp" | "warps"
             | "setwarp" | "delwarp" | "tpa" | "tpahere" | "tpaccept" | "tpdeny" | "rules"
@@ -299,6 +304,7 @@ pub fn refusal(part: Part) -> Out {
             Part::Board => "The sidebar",
             Part::Presence => "AFK",
             Part::Nicks => "Nicknames",
+            Part::Teams => "Teams",
             Part::Chat => "Proximity chat",
         }
     ))

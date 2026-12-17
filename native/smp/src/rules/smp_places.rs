@@ -406,7 +406,7 @@ fn duration(seconds: i64) -> String {
 }
 
 /// A home's or a warp's name: 1 to 16 of `a-z 0-9 _ -`.
-fn name_ok(name: &str) -> bool {
+pub fn name_ok(name: &str) -> bool {
     (1..=16).contains(&name.len())
         && name
             .chars()
@@ -550,6 +550,12 @@ impl Places {
         let t = *self.last.get(&uuid)?;
         let wait = t + self.config.cooldown_seconds * 1000 - now;
         (wait > 0).then(|| (wait + 999) / 1000)
+    }
+
+    /// A teleport to `place` (`what` says where, as "team home \"base\""), with the warmup, cooldown and `/back`
+    /// of any other.
+    pub fn go(&mut self, me: &Body, place: Place, what: String, now: i64) -> Vec<Out> {
+        self.start(me, To::Place(place, what), now)
     }
 
     /// Starts a teleport's warmup, or says why not.

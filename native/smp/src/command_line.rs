@@ -140,6 +140,28 @@ mod tests {
     }
 
     #[test]
+    fn team_commands_are_everyones_but_the_spy_and_admin_ones_ask_their_nodes() {
+        for line in [
+            "team create Reds",
+            "team home base",
+            "tc hello",
+            "claim trust-team true",
+        ] {
+            assert!(with(line, Grants::NONE), "{line}");
+        }
+        assert!(!with("teamspy", Grants::NONE));
+        assert!(with("teamspy", Grants::NONE.with(May::TeamSpy)));
+        let admin = Grants::NONE.with(May::AdminTeams);
+        assert!(with("smpadmin team Reds disband", admin));
+        assert!(with("smpadmin team Reds transfer Steve", admin));
+        assert!(!with(
+            "smpadmin team Reds disband",
+            Grants::NONE.with(May::AdminClaims)
+        ));
+        assert!(!with("smpadmin claims Steve", admin));
+    }
+
+    #[test]
     fn what_staff_tools_took_is_not_the_smps() {
         for line in [
             "vanish",
