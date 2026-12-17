@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-17"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "dcac2472c2db32c71a22a1c7b1a4a01df08e4c036bb48b98ed08898d90d71287"
+changelog = """XNet 0.2.24 logic channel item and fluid sensors @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.19 (0.2.23+0.2.22+0.2.21+0.2.20 on PR #2679): upstream RSSensor.java:149-170 identical 4873d52/559b1d9 item mode counts ITEMS handler on connector access side countItem:204-226 fluid mode FLUIDS tanks countFluid:228-255 both through ghost filter :44,154-160 no new hook/capability. TDD hosted red run 50043946225 15 compile errors EXIT:101 baseline 83 passed 0.2.23; green runs 50056634321 item and 50066371592 fluid 84 passed fmt/clippy0 package/native-build0; in game PASS EXIT:0 both runs item sensor over 10-stone chest drove 7 at gt5 0 at gt15 fluid sensor over 4,000 mB rancher tank drove 7 at gt3000 0 at gt5000 each parsed from reader cable each with filter differential 0 filtered vs 7 cleared SELFTEST=logicsitem and logicsfluid inverted EXIT:1 2 screenshots read-open hashes recorded PNGs deleted; intermediate 50047307271 failed pre-existing AB lane new fixture touched network row fixed relocating lane recorded. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 843b20c0…f609 e284ccba…9078 verdict recorded PNGs deleted. Package 155,037 B sha dcac2472c2db32c71a22a1c7b1a4a01df08e4c036bb48b98ed08898d90d71287 164 entries no packed Cargo.lock x2 byte-identical deployed check/fits0 verify-sdk1/1; gates slice strict0 e2e105/105 strict skills PASS vision PASS ci PASS. Next logic channel sixteen colour bits and non-DIRECT boolean filters LogicChannelSettings.java:103-110 RSOutput.java proven by non-DIRECT output filter flipping reader cable parsed level against same sensor state SELFTEST=logicfilter inverting."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-16"
 game = "26.3"
