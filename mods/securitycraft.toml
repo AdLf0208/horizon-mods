@@ -31,6 +31,17 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.16"
+published = "2026-12-17"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "9665a560d1b423f89e8abf618aeaa6e90f0239744e43f4a4d9959106918d5d61"
+changelog = """- Slice 116 / phase 125: cobbled deepslate slab pair — vanilla `minecraft:cobbled_deepslate_slab` owner-interacts into `securitycraft:reinforced_cobbled_deepslate_slab` preserving `type` and `waterlogged`.
+- Jar re-derived: 26.3 schema `type × waterlogged` = 6 states, vanilla hardness 3.5, `ReinforcedSlabBlock` declares WATERLOGGED+SLAB_TYPE; 103 of 418 pairs carried.
+- Hosted TDD: red run 50099180806 (272 passed; 2 failed `EXIT:101`); green run 50121181862 SUCCESS (274 passed, fmt/clippy0, package x2 byte-identical 442,299 B, check/fits0, e2e PASS/`EXIT:0`, inverted `SELFTEST=cobbled-deepslate-slab` `EXIT:1`).
+- Delivered package 0.3.16: 442,299 B, sha256 `9665a560...5d61`; check-slice, check-e2e-logs 121/121, check-skills notes/vision/ci, verify-sdk-package 1/1, check-recipe-types all exit 0."""
+
+[[versions]]
 version = "0.3.15"
 published = "2026-12-17"
 game = "26.3"
