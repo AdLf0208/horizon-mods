@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "9ec5b654ea05a71823099725232f28b6970707125e8b0b80ab62547f3c54c32c"
+changelog = """Torchmaster 0.2.13 flare pearl config keys @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.11 PR #2726 branch head 0.2.12 (0.2.12+0.2.11+10+9 on PR #2726): product all five remaining flare/pearl config keys carried through Settings feralFlareRadius feralFlareTickRate feralFlareMinLightLevel feralFlareLanternLightCountHardcap frozenPearlDurability parsed/clamped to upstream defineInRange bounds written back default config text consumed by flare tick and frozen-pearl Part store shared Arc<Mutex<Store>>. TDD red first 30 compile errors local exact-toolchain log + hosted red run 50055300594 EXIT:101 then green 50 tests (44->50) clippy 0 warnings; in game hosted run 50097412525 PASS EXIT:0 phase M measured cap 2 -> exactly 2 lights still 2 later restored 255 -> 61 broken -> 0 with port flares.tsv child record quoted inverted SELFTEST=flare-config FAIL expected cap ignored saw exactly 2 selftest must fail EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full; queue offered groundbox overridden to GitHub-hosted free-plan 60-min cap below harness e2e leg Sengi at capacity); single backend: no other backend tried. Visual: headless (harness runs --offscreen no ctl screenshot step no pixel assertion), no frames, no visual claim. Package 56,372 B sha 9ec5b654ea05a71823099725232f28b6970707125e8b0b80ab62547f3c54c32c built twice byte-identical hosted check/fits0 deployed mirror verify-sdk1/1; gates slice strict0 e2e45/45 strict skills notes vision ci verify-sdk all0. Next blockVillageSieges/blockOnlyNaturalSpawns toggles with concrete siege-rig assertion."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-16"
 game = "26.3"
