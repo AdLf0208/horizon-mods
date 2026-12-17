@@ -50,7 +50,7 @@ header and footer).
 | `/back` | back to where you died, or where your last teleport took you from (warmup and cooldown as any teleport) |
 | `/playtime [player]` | how long you (or a player who is on) have played here |
 | `/claim`, `/claim info`, `/unclaim` | claims the chunk you stand in (all its height), says whose it is, frees it (`smp.claims.override`: anyone's) |
-| `/claim show` | toggles the border of the chunk you stand in, for you only and until you toggle it off: banners along its edge, green yours or a trusting owner's, red someone else's, white free |
+| `/claim show` | toggles walls for you only, until you toggle it off: full-height translucent walls (text displays only your client holds) on every border between claims within two chunks of you, and around the chunk you stand in. Green is yours or a trusting owner's, red someone else's, white free land; the chunks of one claim share a single outer wall |
 | `/claims` | your chunks, how many you may hold, and who you trust |
 | `/claims map` | the claimed chunks around you in the chat, 11 by 11 chunks with north up: `O` where you stand, `#` yours, `+` an owner who trusts you, `X` someone else's, `-` free |
 | `/pc <message>` | proximity chat: only you and the players within 64 blocks of you, in your dimension, read it (as `[Nearby] name: message`, with your nickname if you have one); you're never told who heard it, and the console logs it. Muted players can't use it and chat-guard checks it by default; a server whose `punishments.toml` or chat-guard settings were written before should add `pc` to `muted-commands` and `commands.messages`. `/smp off chat` turns it off |

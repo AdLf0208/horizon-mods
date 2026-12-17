@@ -45,7 +45,7 @@ use std::{
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
-pub const VERSION: &str = "0.38.18";
+pub const VERSION: &str = "0.38.19";
 
 /// `config.json` in `world/horizon-smp/`, written with its defaults the
 /// first time, and again with the keys a newer version adds (values kept).
@@ -164,7 +164,7 @@ struct RegionQueue {
     /// Casino menus waiting to update (`false`) or open (`true`) in each player's owning region.
     casino_menus: HashMap<u128, bool>,
     /// `/claim show` border updates waiting to render in each player's owning region.
-    borders: HashMap<u128, (i32, i32, i32, Option<bool>, i64)>,
+    borders: HashMap<u128, (Vec<border_glue::Wall>, i64)>,
     /// `/claim show` border clears waiting to run in each player's owning region.
     border_clears: HashSet<u128>,
     /// `/sell` returns waiting to be handed/dropped in each player's owning region.
@@ -1517,8 +1517,8 @@ fn process_region_work(
     for u in border_clears {
         border_glue::clear(game.h, u);
     }
-    for (u, (cx, cz, y, relation, at)) in border_updates {
-        border_glue::update(game.h, u, cx, cz, y, relation, at);
+    for (u, (walls, at)) in border_updates {
+        border_glue::update(game.h, u, &walls, at);
     }
 }
 
@@ -2168,13 +2168,15 @@ pub(crate) fn perform(
                 let on = smp.shows.insert(me.uuid);
                 if !on {
                     smp.shows.remove(&me.uuid);
+                    // A refresh queued by `tick` would draw the walls again after this clear.
+                    smp.region.borders.remove(&me.uuid);
                     border_glue::clear(game.h, me.uuid);
                 }
                 save_shows(&smp.dir, &smp.shows);
                 vec![Out::Reply(if on {
-                    "Chunk borders on: green banners are yours, red someone else's, white free. /claim show turns them off."
+                    "Claim walls on: green is yours, red someone else's, white the chunk you stand in. /claim show turns them off."
                 } else {
-                    "Chunk borders off."
+                    "Claim walls off."
                 }
                 .into())]
             }
@@ -2878,6 +2880,7 @@ fn show_admin(game: &mut Game<'_>, lines: Vec<smp_admin::Line>) {
 /// A player left the game (`native_player_logged_out`): queued for the next
 /// tick, as the hook may come while the SMP's state is held.
 pub(crate) fn player_left(uuid: u128) {
+    border_glue::forget(uuid);
     LEFT.lock().unwrap_or_else(|e| e.into_inner()).push(uuid);
     BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
 }
@@ -3610,6 +3613,8 @@ fn switched(
                 }
             }
             Part::Claims => {
+                // `process_region_work` clears before it draws: a queued refresh would bring the walls back.
+                smp.region.borders.clear();
                 for uuid in smp.shows.iter().copied().collect::<Vec<_>>() {
                     if game.is_local_player(uuid) {
                         border_glue::clear(game.h, uuid);
@@ -5628,7 +5633,8 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             }
         }
     }
-    // `/claim show`: render locally for players on this host; queue for far players' owning regions.
+    // `/claim show`: the walls between the claims around the players who turned it on, drawn here for players on
+    // this host and queued for the region that owns a far player.
     let mut borders = Vec::new();
     if n.is_multiple_of(10) && smp.switches.on(Part::Claims) {
         for &uuid in &smp.shows {
@@ -5639,16 +5645,18 @@ pub(crate) fn tick(game: &mut Game<'_>) {
                 (p.position[0].floor() as i32) >> 4,
                 (p.position[2].floor() as i32) >> 4,
             );
-            let relation = smp
-                .claims
-                .as_ref()
-                .ok()
-                .and_then(|c| c.relation(&p.dimension, cx * 16, cz * 16, uuid));
-            let y = p.position[1].floor() as i32;
+            let claims = smp.claims.as_ref().ok();
+            let holder = |x: i32, z: i32| {
+                let claims = claims?;
+                let owner = claims.owner(&p.dimension, x * 16, z * 16)?;
+                let mine = claims.relation(&p.dimension, x * 16, z * 16, uuid)?;
+                Some((owner, mine))
+            };
+            let walls = border_glue::walls(holder, cx, cz);
             if game.is_local_player(uuid) {
-                borders.push((uuid, cx, cz, y, relation));
+                borders.push((uuid, walls));
             } else {
-                smp.region.borders.insert(uuid, (cx, cz, y, relation, now));
+                smp.region.borders.insert(uuid, (walls, now));
             }
         }
     }
@@ -5774,8 +5782,8 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             game.native_sleep_ignored(uuid, ignored);
         }
     }
-    for (uuid, cx, cz, y, relation) in borders {
-        border_glue::update(game.h, uuid, cx, cz, y, relation, now);
+    for (uuid, walls) in borders {
+        border_glue::update(game.h, uuid, &walls, now);
     }
     for line in casino {
         game.native_run_command(&line);
