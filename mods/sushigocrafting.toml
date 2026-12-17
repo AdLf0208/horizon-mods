@@ -34,6 +34,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "9d167ae3353f6e2c21746737ba21c33a17fad35bfd0a6b9e329a0a23844cc75e"
+changelog = """- Slice 8: the rice crop — `rice_crop` on vanilla's beetroots template (four ages on farmland; jar maxAge 3, blockstate and loot condition carry unchanged), `rice_seeds` as crop block_item and planting item, jar loot table re-spelled for 26.3, four stage models/textures, crop + seed tags.
+- New fail-capable structural check `tools/check_crop.py` with four-shape `--selftest`; e2e legs AH–AK (plant, `random_tick_speed 0` differential, grow to age 3 and stop, harvest ripe vs young); no Rust changed, unit baseline 76.
+- Hosted: red run 50103781653 failed the new check against 0.2.7; final run 50121246062 SUCCESS (76 tests, package x2 `BUILD_CMP=identical` 283,299 B, check/fits0, e2e PASS/`EXIT:0`, inverted SELFTEST `FAIL: the rice crop age is 3, expected 4` `EXIT:1`).
+- Delivered package 0.2.8: 283,299 B, sha256 `9d167ae3...4cc75e`; check-slice, e2e 17/17, skills/vision/ci PASS; verify-sdk-package known README drift only."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-17"
 game = "26.3"
