@@ -40,6 +40,18 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "c1d331f2ac5c7de72995498cc8fcedac575dd9410f2f798c881c9e418baf91af"
+changelog = """- Slice: sixteen glazed terracotta waxed pots (GLAZED_WAXED_PATHS in src/pot.rs, 112 carried jar content files, blockstate/models/loot/shaped recipe/lang/tags/tab) — 147 of 183 jar pot variants now registered; 36 left = twelve brick materials x 3 basic/hopper/waxed.
+- Hosted TDD red run 50154009802: exactly `sixteen_glazed_waxed_pots_are_waxed_pots_on_the_shared_type` failed (40 passed 1 failed), fmt EXIT:0, e2e skipped by ladder gate. First green 50155403155 superseded because README embedded in package edited after; final green 50163109951 (backend=github kind=full runner_label=ubuntu-24.04): 41 passed, fmt/clippy EXIT:0, package x2 BUILD_CMP=identical, check/fits EXIT:0; e2e PASS EXIT:0 (`glazed waxed growth after 200 ticks: 0 (basic control beside it: 1200)`, craft output+consumed, glazed-basic-pot-alone control null, unknown id refused); inverted SELFTEST FAIL waxed pot stayed at growth 0 (selftest must fail) EXIT:1.
+- Package 0.2.14: 433,321 B, sha256 c1d331f2ac5c7de72995498cc8fcedac575dd9410f2f798c881c9e418baf91af, deployed by mirror; gates check-slice strict0, e2e 11/11, skills notes/vision/ci, verify-sdk-package 1/1; 9 frames read-open, verdicts recorded, PNGs deleted.
+- Gaps: 36 brick-material pots remain (bricks, deepslate_bricks, end_stone_bricks, mossy_stone_bricks, mud_bricks, nether_bricks, polished_blackstone_bricks, prismarine_bricks, quartz_bricks, red_nether_bricks, stone_bricks, tuff_bricks; each basic/hopper/waxed); comparator blocked(dispatch_analog_output never reached from comparator refresh at pin 7ec3f5b).
+- Next slice: twelve brick basic pots (botanypots:<material>_botany_pot); in-game place stone_bricks_botany_pot assert ctl block id and #botanypots:botany_pots membership, plant dirt+wheat seeds, growth_of rises over 40 ticks while waxed control beside stays 0; craft jar recipe assert output id/count and ingredients consumed; unknown brick pot id refused by give and setblock."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
