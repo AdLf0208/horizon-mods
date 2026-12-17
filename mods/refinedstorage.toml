@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "9d5166ce11717a8ad15ff7b9279519181ec8c47bb587211218c6917e1b4bdf21"
+changelog = """RefinedStorage 0.2.27 crafting grid slice 27 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.16 (0.2.26+0.2.25+0.2.24 on PR #2723): refinedstorage:crafting_grid network block 9x6 menu 3x3 matrix 0..8 result matched through engine LevelRef::recipe_for slot 9 44-entry network view 10..53 taking result consumes one item per occupied cell cell itself or network when cell holds one and network has it single-item templates craft straight out of network stay recipe template 14 FE/tick node charge active state matrix kept across menu closes jar content block/model/textures/loot/tag/recipe. TDD hosted red run 50033734394 163 passed 5 failed EXIT:101; green run 50091908138 SUCCESS ROUTE_DECISION backend=github kind=full 168 passed 163 baseline+5 new fmt/clippy/native0 package x2 byte-identical 343,416 B sha 9d5166ce11717a8ad15ff7b9279519181ec8c47bb587211218c6917e1b4bdf21 CHECK/FITS0 e2e PASS EXIT:0 49 of 49 carried recipes 46 controls inverted SELFTEST=craftinggrid EXIT:1 FAIL crafting grid took 3 ingredients from network total 4->1 old empty-matrix answer gone. Measured jar 1.21.1 recipe uses item object ingredients not load 26.3 migrated string form proven recipe driver c:player_workstations/crafting_tables tag not ours recipe names minecraft:crafting_table directly recorded deviations 44 view slots no GUI extras view gated last tick remainder refusal. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 bb90af55…fe5 verdict recorded offscreen capture shows End around grid no GUI layer no visible disagreement parsed assertions PNGs deleted. Gates slice strict0 e2e134/134 strict skills notes vision ci verify-sdk1/1 brief PASS. Next pattern grid refinedstorage:pattern_grid encoded pattern saved on block opened at network inverted SELFTEST honest half while blocked(no-autocrafting-system) stands; if shut dyed grids content-only or grid filter/sort GUI next workable rows."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-16"
 game = "26.3"
