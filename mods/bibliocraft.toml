@@ -31,6 +31,19 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "89eac6f1db09036a2b92343db9bbbdb4b7cee7b483f9771828b641124d5fd164"
+changelog = """- Slice 13: the cookie jar family — `BCBlocks.COOKIE_JAR` 8-slot capacity-1 `CookieJarBlockEntity` with `CookieJarMenu`, next machines-tier container after potion shelf; 51 tests; recipe/tags/lang/assets; barrel differential 27 slots.
+- Hosted TDD red run 50147369704 (`ROUTE_DECISION backend=groundbox kind=full`): fmt0, unit `E0432` seven missing cookie-jar imports + `E0599` `Family::CookieJar` ×2 `EXIT:101`; two green cycles found and fixed wrong lenient-family test expectation and clippy doc_lazy_continuation.
+- Accepted hosted run 50152868589 (Groundbox `groundbox-2vcpu-ubuntu-2404`): fmt/clippy `EXIT:0`, 51 tests; e2e PASS `EXIT:0` (8-slot menu, cookie stored, stack clamped to 1, stone refused, `open=true` with wire power 15 while menu open and `open=false` with 0 after, 4/4 states bound, cookie tag 1, broken jar spilled 3 cookies beside its own drop, barrel differential 27 slots, recipe crafts); inverted `SELFTEST=1` `FAIL: SELFTEST: expected the cookie jar slot 0 to hold minecraft:stone, found 'minecraft:cookie' …` `EXIT:1`.
+- Package 0.2.13: 2,201,077 B, sha256 `89eac6f1db09036a2b92343db9bbbdb4b7cee7b483f9771828b641124d5fd164`, built x2 byte-identical, version inside 0.2.13, CHECK/FITS `EXIT:0`, deployed by mirror.
+- Gates: check-slice, check-e2e-logs 24/24, check-skills notes/vision/ci PASS; verify-sdk 0/1 known README drift only; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: disc rack family (`BCBlocks.DISC_RACK`/`WALL_DISC_RACK`, 9-slot capacity-1 DiscRackBlockEntity + DiscRackMenu, music discs, wall form)."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
