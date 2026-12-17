@@ -40,6 +40,14 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "f5a8fd4b913c39f0f025ea3f1d78cbcd49d27efa6a249071b90737f61e74ee0c"
+changelog = """IntegratedCrafting 0.2.12 per-job cancel @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.5 (0.2.11+0.2.10+0.2.9+0.2.8+0.2.7+0.2.6 on PR #2653): /integratedcrafting cancel <pos> <job> drops one job by id upstream ICraftingInterface.cancelCraftingJob keeps others releases reservation cancel <pos> still drops all; upstream ICraftingInterface.java:80 CraftingNetwork.java:289-311 per-job false when absent dependencies first PartTypeInterfaceCraftingBase.java:429-431. TDD hosted red run 50043994537 unit EXIT:101 4x E0599 cancel_job in-game FAIL S cancel job 1 Incorrect argument EXIT:1 baseline 85 passed; one lint-red iteration 50047188110 clippy cloned_ref_to_slice_refs; green final run 50070137138 Groundbox SUCCESS 90 passed0 fmt/clippy/native-build0 default e2e PASS EXIT:0 two jobs reserve every log third refused job 1 cancelled readout names only job2 running freed log accepted job3 inverted SELFTEST=1 FAIL S selftest expected job1 still queued selftest must fail EXIT:1. Routes red/first green github intermediate green sengi active22>=20 final ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 active27>=20 sengi9/8 groundbox3/4 no backend failed. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404); single backend: no other backend tried. Visual: headless (cannot read image content 4 frames hashed deleted), no frames, no visual claim. Package hosted duty x2 byte-identical deployed by mirror 78,321 B sha f5a8fd4b913c39f0f025ea3f1d78cbcd49d27efa6a249071b90737f61e74ee0c 0.2.12 check/fits0 verify-sdk1/1; gates slice strict0 e2e22/22 strict skills PASS vision PASS ci PASS. Next configured target side for bound-container/bound-machine bridge saved target facing instead of first horizontal neighbour gap6 deviation bound container adjacency not configured machine facing; in-game chest west furnace east target west two logs chest request 8 planks accepted chest ends 8 planks furnace Items empty unset furnace source differential SELFTEST=1 expects furnace fails naming chest."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-16"
 game = "26.3"
