@@ -30,6 +30,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-17"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "d165d73e6160235b4b77f89653b143d8bb9ea00981d3547e0e88babb2fbdcbb1"
+changelog = """- Slice 51: the BioReactor (jar re-derived at `ce2852db`): 9 slots, 10,000 FE, 16,000 mB water fill + 16,000 mB biofuel drain, 100-tick countdown bar, 400 FE per operation, `((slots-1)*40+93)*slots+2` mB, seven input tags; `industrialforegoing:bioreactor` recipe type is JEI display grouping (jar recipe/bioreactor.json is block crafting recipe; input tag sweet berries). Brief's 8 slots/100,000 FE/recipe-type corrected from artefact.
+- Hosted TDD: reds 50110126926 then 50115739797 (fmt0, 824 passed/13 failed, all `not yet implemented`); first full run 50124389251 red on own e2e assertion (readout efficiency counts non-empty slots) corrected to 1 not weakened; green full run 50134352491, named `SELFTEST=bioreactor` run 50139580670 (`FAIL: the biofuel after one two-slot operation is 268, expected 267` `EXIT:1`), README-synced final run 50149935202.
+- In game FT: two tagged inputs → 268 mB biofuel for exactly 400 FE, slots consumed; unlisted stone no change (slot kept); valid input without water not consumed; one slot 95 mB; bioreactor crafting recipe also crafted in shared craft leg.
+- Package 0.2.48: 823,653 B, sha256 `d165d73e6160235b4b77f89653b143d8bb9ea00981d3547e0e88babb2fbdcbb1`, two hosted builds identical, check/fits `EXIT:0`, deployed by mirror; verify-sdk-package 1/1; all gates exit 0; 2 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: Biofuel Generator (`BiofuelGeneratorTile`) burns industrialforegoing:biofuel this bioreactor makes."""
+
+[[versions]]
 version = "0.2.47"
 published = "2026-12-17"
 game = "26.3"
