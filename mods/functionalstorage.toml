@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "c92c4f83ba3eb8760a97c71714e9875fc96cf1ded1c427e66694fe26038613d3"
+changelog = """FunctionalStorage 0.2.15 2x2 break + re-place phase @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.9 (0.2.14+0.2.13+0.2.12+0.2.11+0.2.10 on PR #2670): 2x2 break + re-place remaining 2x2 coverage row after 0.2.14; new in-game assertion fill four slots break survival side face collect spilled views re-place assert restored+spilled==held per kind exposed real port defect re-placed drawer restored saved amounts not container views first BE tick read fresh empty container as take subtracted one view per slot again slot whose bulk equalled view lost kind entirely RED cobblestone 0/512 empty upstream no loss whole tile NBT rides item; src/support.rs restored_view_counts + block_placed writes matching views non-compacting drawers only earlier 1x2 restore also improved 8/2 -> 9/3. TDD red hosted 50050902716 04107c0 unit 89 tests 88 passed 1 failed a_re_placed_drawer_renders_views_its_first_tick_does_not_read_as_takes e2e FAIL re-placed 2x2 lost minecraft:cobblestone EXIT:1; green 50075885380 96125dd sengi SUCCESS 89 passed e2e PASS EXIT:0 2x2 restored readout 8/512 stone 4/512 dirt 1/512 cobblestone 6/512 planks control 0/512 empty x4 SELFTEST EXIT:1 move phase inversion; post-README rerun 50082274149 groundbox identical bytes; four earlier iterations harness placement details. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 run=50075885380); single backend family: managed-runner pool only (Sengi 4x Groundbox 4x by capacity), no backend failure. Visual: headless (cannot interpret image content 7 PNGs hashed no verdict), no frames, no visual claim. Package x2 byte-identical deployed 246,659 B sha c92c4f83ba3eb8760a97c71714e9875fc96cf1ded1c427e66694fe26038613d3 0.2.15 check/fits0 verify-sdk 17/18 sole FAIL known README.md drift; gates slice0 e2e21/21 strict skills notes vision ci all0. Next fluid drawer family functionalstorage:fluid_drawer tag unblocking dripping/water upgrades fluid hooks API54-55; in-game place fluid drawer insert bucket water parsed readout stored mB + empty bucket returned withdraw empty bucket stone 1x1 drawer control refuses fluid SELFTEST inversion stored mB EXIT:1."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-16"
 game = "26.3"
