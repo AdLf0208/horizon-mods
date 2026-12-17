@@ -41,6 +41,21 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "a5198f0d8ff2266afafda515fcde81941229b6eddca875a376d269ae90050294"
+changelog = """- Slice 17: the break path under the owner rule — upstream `DimBlockBase.java:40-50` `onDestroyedByPlayer` refuses unless `canAccess(player) || player.isCreative()`; `Frequency.java:65` `canAccess` = public open / owner only (no operator exception).
+- Pin re-gate: `Hooks::break_block` is contract cancel (`BreakBlockEvent` runs before removal), `host.players().acting_player()` and `PlayerRef::is_creative(host)` exist, so implementable (not blocked).
+- Landed `runtime::may_break(creative, player, frequency) = creative || may_manage(false, player, frequency)` + unit test; `support::break_block` reads chest/tank frequency first, foreign frequency returns `Flow::Cancel` before any commit/empty, owner/creative commit as before.
+- E2e fresh z=38 leg: foreign chest survives survival break with 2 emeralds, creative breaks it, owner's own chest breaks with `<owner>,43` on hopper-caught drop; `SELFTEST=ownbreak` inverts refusal.
+- Hosted TDD red: unit 50104815247 (`57 passed; 1 failed`, `not yet implemented: the break owner rule`, `EXIT:101`); e2e red 50111666497 (`FAIL: the foreign-owned chest was broken by a non-owner in survival`, `EXIT:1`).
+- Hosted green run 50140350882 (GitHub ubuntu-24.04): fmt/clippy 0, 58 tests passed, native build 0, package x2 `BUILD_CMP=identical`, check/fits 0, e2e PASS `EXIT:0`, inverted `SELFTEST=ownbreak` `EXIT:1` naming offered block state `dimstorage:dimensional_chest[facing=north,open=false]`.
+- Delivered package 0.2.16: 100,915 B, sha256 `a5198f0d8ff2266afafda515fcde81941229b6eddca875a376d269ae90050294`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: dimensional tablet (remote access to a frequency's store from the item)."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"
