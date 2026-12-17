@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.47"
+published = "2026-12-17"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "35dcb409392b2ca8887c8ad024083bfd179d45e35a9a1279e7f5eb582707c8b0"
+changelog = """IndustrialForegoing 0.2.47 Mycelial Reactor controller and network slice 50 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.45 (0.2.46+0.2.45 on PR #2699): re-derived reactor not structural multiblock MycelialReactorBlock four-way block MycelialReactorTile controller multiblock validator MycelialDataManager.getReactorAvailable over generator network one running instance per type five-tick lastTracked/lastRun window consumed on complete answer complete network latches canWork five-tick bar adds 25,000,000 FE/tick to 100,000,000 FE buffer; delivered src/reactor.rs pure rule 16 tests src/reactornet.rs per-level registry reactor Part latch shared neighbour push energy buffer carry readout harness command one note_running in each fifteen generator ticks reactor block/item/content blockstate models textures loot chamber recipe advancement lang tab pickaxe tag 0.2.47; deviations network counts fifteen shipped types Slimey blocked keyed by level not owner one-tick registration edge saved can_work. Hosted final run 50090736076 test/github-actions-industrialforegoing ROUTE_DECISION backend=github kind=full run=50090736076 runner_label=ubuntu-24.04 fmt/clippy0 unit 823 passed0 native-build0 default e2e PASS EXIT:0 phase FS 14 generators -> network 14/15 unlatched 0 FE fifteenth -> latched one bar tick 25,000,000 FE inverted SELFTEST=1 EXIT:1 named SELFTEST=reactor FAIL buffer after one producing tick is 25000000 expected 25000001 EXIT:1; eight earlier runs recorded. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 6e87620d…8e02 verdict recorded PASS-VISUAL rendered End-arena scene reactor and generator row ahead no GUI open no contradiction parsed readouts PNGs deleted. Package 808,189 B sha 35dcb409392b2ca8887c8ad024083bfd179d45e35a9a1279e7f5eb582707c8b0 0.2.47 x2 byte-identical ladder mirror deployed check/fits0 verify-sdk1/1; gates slice strict0 e2e119/119 strict skills notes vision ci verify-sdk1/1 brief PASS docs 18d7fb7. Next BioReactor other generator BioReactorTile + industrialforegoing:bioreactor recipe type re-derived gate jar recipe/bioreactor.json and tags/item/bioreactor.json; place insert inputs tick one operation assert buffer and output unlisted input control SELFTEST=bioreactor inverting output count."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-16"
 game = "26.3"
