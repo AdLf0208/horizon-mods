@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-17"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "8f116d16a5e0ac26be18c2c4f368fd6a306822b2756df1f2ed18baac50da4c72"
+changelog = """ModernIndustrialization 0.2.39 chemical reactor slice 40 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.33 (0.2.38+0.2.37+0.2.36+0.2.35+0.2.34 on PR #2694): jar SingleBlockCraftingMachines.java tag 2.5.12 registers 3,3,3,3 TIER_ELECTRIC 24 three item inputs/outputs three fluid inputs/outputs 24,000 mB each electric LV only; of 146 chemical-reactor-type files 144 carry 146 rows 2 create compat rows blocked; four jar items silicon_wafer random_access_memory n-/p-doped silicon plates and c:mushrooms catalyst tag registered unlocking four more files. TDD hosted red run 50043007264 5369802 EXIT:101 21 compile errors; final green run 50074235556 740554d SUCCESS ROUTE_DECISION backend=github kind=full 182 passed clippy0 fmt/package-build/native-build0 e2e PASS EXIT:0 inverted SELFTEST FAIL EXIT:1; earlier kept attempts 50053676985 e2e red BH harness reply-matching 50058057939 50067230897 green code runs; in game sulfuric-acid row paid by exactly one full 32,000 FE buffer 500 mB acid inputs consumed wafer row stalled 666 permille then finished over second 16,000 FE fill into exactly 2 random access memory fed-but-empty control inert. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: headless (tools/e2e.sh no screenshots no offscreen no e2e-shots), no frames, no visual claim. Package x2 byte-identical on runner check/fits0 no packed Cargo.lock mirror deployed 918,559 B sha 8f116d16a5e0ac26be18c2c4f368fd6a306822b2756df1f2ed18baac50da4c72; gates slice strict0 e2e37 logs strict skills notes vision ci verify-sdk1/1 package matches tree. Next assembler 331 files 9-in/3-out/2-fluid."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-15"
 game = "26.3"
