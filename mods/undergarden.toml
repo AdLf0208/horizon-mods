@@ -35,6 +35,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "cadf306e21ce8d39a78ee597def2209e7a41158b92b1a70470af555ab6776bf7"
+changelog = """Undergarden 0.2.5 boulder mod feature-type biomes @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.4 on PR #2692): shipped one family deep tier undergarden:boulder Rust FeatureType src/features.rs reproducing jar UGBlockBlobFeature pure geometry runtime.rs +4 tests 23 total clippy0; two boulder features carried into dense_forest forgotten_field smogstem_forest 369 carry files --check green; stale manifest description five biomes corrected seven; root-cause carry.py fix 0.2.4 package minecraft:short_grass sound ids fixed only generated output rebuild reverted them game refused pack generator now derives them. Hosted GH ROUTE_DECISION backend=github kind=full six red runs found fixed real problems sound crash control teleport surface tight position assertion 44 control leaks depth -1 band missing SELFTEST marker ditchbulb random-tick flake; final GH run 49978674340 green default PASS undergarden level exists generates mod surface answers table EXIT:0 H shiverstone 9358 in dense_forest 0 in depth-band control inverted FAIL SELFTEST expected no shiverstone found 9358 selftest must fail EXIT:1 control leg refused level; ladder 23 unit tests native-build0. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame(s) sha256 226f1c8190a94b351391c3d458ed977f1fead59c72af0e97b0b2e1de27c20759 verdict recorded PNGs deleted. Package 191,371 B sha cadf306e21ce8d39a78ee597def2209e7a41158b92b1a70470af555ab6776bf7 380 files 0.2.5 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e8/8 strict skills PASS vision PASS ci PASS carry.py --check. Next undergarden:ancient_root depths biome find-block >0 Undergarden 0 Overworld SELFTEST=1; if depths lacks air pockets take undergarden:delta with carried mushroom-bog biome."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
