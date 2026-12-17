@@ -57,6 +57,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "823337e35b054446282349107b2add83fc969f7da0471189029c6f6a4cb28c86"
+changelog = """RootsClassic 0.2.5 summoning ritual family slice 6 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 (0.2.4+0.2.3 on PR #2673): jar re-derived chicken ritual level1 two incenses wheat_seeds nether_wart level-1 pattern eight mundane stones altar is ninth block brief nine stones no brazier corrected; defect found fixed slice 5 ritual start read every burning brazier including empty ones as empty string so second ritual within ~2 min refused jar skips empty braziers lights/empties every brazier on start port now same runtime::incense_slots + test new glue. TDD red GH run 49983477665 unit EXIT:101 E0425 incense_slots x2 e2e EXIT:1 FAIL summoning ritual spawned 0 chickens expected 1; green GH run 49987639850 fmt/clippy0 unit 50 passed e2e PASS EXIT:0 summon PASS one chicken at altar altar empty wrong-ingredient control PASS generic SELFTEST=1 EXIT:1; family run 50016765486 final bytes selftest_name=summon default PASS EXIT:0 inverted FAIL summoning ritual summoned a chicken count check alive selftest must fail EXIT:1; harness await_items/await_mobs bounded after two runs flaked reading just-spawned entity too early no assertion changed. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 85e62eb4fdc09bd99bb82bf081a0e82e57b877672f466f0a742af86ebd12f163 5ab61aba009e3acd494f04c462af58799507f652ecc833f356b469c4409840dc verdict recorded PNGs deleted. Package 137,183 B sha 823337e35b054446282349107b2add83fc969f7da0471189029c6f6a4cb28c86 234 entries no packed Cargo.lock x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e14/14 strict skills PASS vision PASS ci PASS. Next cause_rain/banish_rain level1 one and two incenses ctl state weather before/after 200 ticks, then sacrifice seed ctl entities item, then staves/mana bar Imbuer."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"
