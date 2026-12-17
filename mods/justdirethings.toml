@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "3e13763364e4897906e49289d7517716b31d5f2283fe8d634a758030f09e619c"
+changelog = """JustDireThings 0.2.11 Voidflame and Eclipse Ember world fluids @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.6 (0.2.10+0.2.9+0.2.8+0.2.7+0.2.6+0.2.1 on PR #2668): T3/T4 world fluids refined_t3_fluid Voidflame refined_t4_fluid Eclipse Ember with buckets rest of fuel fluids row; TDD hosted red run 50066497365 failed absent feature FAIL game does not know justdirethings:refined_t3_fluid_bucket EXIT:1 ladder green 41 tests; green hosted run 50069914547 SUCCESS sengi-basic-4-ubuntu-2404 ROUTE_DECISION backend=sengi kind=full rationale active 28>=20 Sengi third ready 7/8 GH core 88% fmt/clippy/native-build0 41 passed e2e PASS EXIT:0 SELFTEST EXIT:1; in game T3 bucket tank refined_t3_fluid 1000/4000 empty bucket left burnt 26 mB -> 33800 FE (1300x26) T4 1000/4000 burnt 28 mB -> 112000 FE (4000x28) water control 0 FE; implementation declare_fuel_fluid helper registers T2/T3/T4 declare_world_fluid + item_capability each two new look files 0xFF40C7C7 0xFF1B2027 four lang keys. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404; Sengi third queue GH active 28>=20); single backend: no other backend tried. Visual: headless (exported PNG arrives as image part cannot view), no frames, no visual claim. Package hosted x2 BUILD_CMP=identical 102,506 B sha 3e13763364e4897906e49289d7517716b31d5f2283fe8d634a758030f09e619c check/fits0 mirror deployed; verify-sdk all ok except known README.md tree-drift precedent slice9 12/13; gates slice strict0 e2e justdirethings-e2e 24/24 strict skills PASS vision PASS ci PASS. Next Energy Transmitter energytransmitter gap4 network per-side settings GUI native_move_energy moves; in-game generator beside transmitter beside receiver pull/push move equal FE conserved no dupe configured-off side moves nothing empty network nothing SELFTEST=energy inverts conserved amount."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-16"
 game = "26.3"
