@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.69"
+published = "2026-12-17"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "b1009223c9a95042ecb04c1925e3c64d393d995b5b7fa7a7db020953f2999b5a"
+changelog = """ComputerCraft 0.2.69 pcall computed key field slice 74 @7ec3f5b CCPL-1.0 rank1 dispatch0 OURS-on-main Update main0.2.62 (0.2.68+0.2.67+0.2.66+0.2.65+0.2.64+0.2.63 on PR #2661): plain-name computed key local k="v" return b[k] now resolves at named publication and at value-track read so method returning its argument computed-key field carries registered path into protected builtin argument; pure runtime.rs no new Horizon API; two extra shapes helper computed argument method-parameter key positive coverage. TDD probe oracle stock Lua 5.5.1 ORACLE_EXIT:0 decided MINT inventory both halves literal-only; hosted red run 50066910431 515 passed 3 failed EXIT:101; final green run 50084384852 Groundbox unit 518 passed0 fmt/clippy0 package x2 check0 default e2e PASS EXIT:0 every CB line V-CA green inverted SELFTEST=pcallmethodargcomputed FAIL naming values EXIT:1; ladder job red only pre-existing fits EXIT:2 over-64KiB manifest. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404; GH_ACTIVE_JOBS moved 13..32 across wave so queue moved between backends); first tried buildpulse -> failed unit red intermediate revisions 50072719631 516 passed 2 failed and fmt EXIT:1 50076086484; then github -> failed unit red intermediate revision 50078769300 two pre-existing bounds flipped moved to positive coverage; fallback groundbox 50084384852 green. Visual: headless (tools/e2e.sh captures no screenshots text readouts offscreen capture unsupported), no frames, no visual claim. Package local x2 cmp-identical and byte-identical hosted builds 334,933 B sha b1009223c9a95042ecb04c1925e3c64d393d995b5b7fa7a7db020953f2999b5a 0.2.69 deployed replacing 0.2.68; gates slice strict0 e2e strict skills notes vision ci PASS; verify-sdk 0/1 sole FAIL pre-existing fits rows every other row ok. Next non-first multi-return field as builtin argument o:pair() returning {9}, b.v consumed second parameter blocked method-return-field non-first-return explist capture keeps only first; in-game local t={3,1,2} local ok=pcall(function(x) local o={v=x} o.pair=function(self) return {9}, self.v end pcall(function(a,b) table.sort(b) end, o:pair()) end, t) prints true 1 2 3 SELFTEST=pcallmethodsecond phase CC."""
+
+[[versions]]
 version = "0.2.62"
 published = "2026-12-16"
 game = "26.3"
