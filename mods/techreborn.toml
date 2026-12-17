@@ -27,6 +27,20 @@ categories = ["technology"]
 tags = ["port", "energy", "machines"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "3734809a48080a036ec21cf2078b03e463db3d705203f7efb647575f1ef398d5"
+changelog = """- Slice 15: machine upgrade handler (overclocker) — jar's 6.2.1 GuiTab.TABS has no upgrade tab; upgrade system is `IUpgradeable`/`IUpgradeHandler` with 4 slots under `Upgrades`, additive speed (cap 0.99), multiplicative power, overclocker 0.25/0.75, 24x81 panel at screen left; artefact overrode notes' "tab" wording.
+- Built overclocker item (assets, item declaration, lang, creative tab), 4 upgrade slots on furnace menu (7 container slots, menu JSON), upgrades panel sprite, full speed/power formula in tick (cook total, truncated EU/t), `/techreborn info` `upg=/speed=/power=`, `menu_slot_rules` filter.
+- Two in-game findings fixed: tab strip sits 86 px below panel (`GuiBase` offset) because press over slot never reaches mod; `ItemKey::id(host)` is item-id API.
+- Hosted TDD: red run 50121236128 (unit `EXIT:101` missing `UpgradeMultipliers`/`upgrade_multipliers`/`OVERCLOCKER_ITEM`/`SPEED_CAP`, baseline 95); green run 50136844465 (GitHub ubuntu-24.04): 104 tests, fmt/clippy/native-build 0, package x2 byte-identical, check/fits 0, e2e PASS `EXIT:0`, inverted SELFTEST `EXIT:1` `FAIL: selftest V: two overclockers read speed=0.50 power=3.06, expected one overclocker's 0.25/1.75`.
+- In game phase V: 43 slots / 7 container, dirt click refused in upgrade slot, `upg=2 speed=0.50 power=3.06`, cook total 100 at 3 E/tick vs 200-tick 1 E/tick control, ingot produced where control had none.
+- Delivered package 0.2.14: 99,300 B, sha256 `3734809a48080a036ec21cf2078b03e463db3d705203f7efb647575f1ef398d5`, check/fits0, verify-sdk 17/18 known README drift; all other gates exit 0.
+- Next slice: remaining upgrade behaviours — energy_storage first (gated against ModEnergyBuffer static capacity, `blocked(no-dynamic-energy-capacity)` if cannot grow)."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
