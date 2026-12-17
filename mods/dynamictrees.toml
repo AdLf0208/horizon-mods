@@ -34,6 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.13"
+published = "2026-12-17"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "c2febb6efb4934f33f8747e229432c3bc09430b393d1ec22d551f95eb452455d"
+changelog = """DynamicTrees 0.1.13 swamp oak 14th species @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.1.4 (0.1.12+0.1.11+0.1.10+0.1.9+0.1.8 on PR #2651): jar re-derived 1,506 entries species/swamp_oak.json family oak leaves oak swamp_oak_sapling blockstate/model jo_codes/swamp_oak.txt no swamp_oak branch/leaves blockstate no seed model/texture; red hosted 50073625288 fmt red then 50075892791 51 tests 48 passed 3 failed EXIT:101 e2e FAIL held item bone_meal not swamp oak seed EXIT:1; green hosted 50085583230 c55738d ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 51 passed clippy0 fmt0 native-build0 package x2 BUILD1=BUILD2 c2febb6e BUILD_CMP=identical CHECK/FITS0 e2e PASS EXIT:0 inverted SELFTEST FAIL first sample has 2 blocks not whole tree selftest must fail EXIT:1; phase swamp oak seeds inventory 4 block above grass swamp_oak_sapling bone-meal reply swamp_oak_branch changed true grows blocks 1->2 warped=warped crimson=crimson swamp_oak=swamp_oak; harness fix ctl tp client-style position server can refuse now goto helper <=2-block hops server-authoritative ctl command tp no product source changed. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 at green 50085583230; red runs also sengi; active 22>=20) after github runs failed e2e cocoa teleport flake 50080590275 and goto stuck 50082995177 both fixed tools/e2e.sh. Visual: screenshots read-open 1 frame sha256 30e44b10…ccda verdict recorded real render sky top green centre/bottom model could not resolve scene no feature visual claim parsed primary PNGs deleted. Package deployed by mirror from hmod-package-50085583230 103,777 B sha c2febb6efb4934f33f8747e229432c3bc09430b393d1ec22d551f95eb452455d 229 files 0.1.13 carry.py --check PASS 221 files 0 failures; gates slice strict0 e2e4/4 strict skills notes vision ci verify-sdk1/1. Next tall birch or mega species same Gaps row warped/crimson differential; in-game plant tall birch seed grass bone meal species=tall_birch base cell dynamictrees:tall_birch_branch rising count warped keeps warped crimson keeps crimson."""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-16"
 game = "26.3"
