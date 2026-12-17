@@ -33,6 +33,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "e893a8b8cba0350a96e485dda0433032bd75a8f6cde2aa6e347071f030952e17"
+changelog = """- Rabbit model row (24th data model): `hostilenetworks:rabbit`, sim_cost 64, Prediction Matrix input, `overworld_prediction` base drop x1, three non-optional fabricator rows rabbit_hide x32 / rabbit x32 / rabbit_foot x8; `twilightforest:dwarf_rabbit` variant not carried, attunement stays blocked. No content file changed; manifest 0.2.25→0.2.26.
+- Hosted TDD red run 50139698948 (`kind=full`): 54 tests, `rabbit is carried` FAILED, 53 passed / 1 failed, unit `EXIT:101`; attempted green 50140995305 failed only copied closing-inventory check (fixed).
+- Hosted green run 50146815293: fmt/clippy `EXIT:0`, 54 passed, package x2 byte-identical, check/fits `EXIT:0`, e2e PASS `EXIT:0`, SELFTEST FAIL `EXIT:1` naming observed slots.
+- In game: rabbit runs drained exactly 15,296 FE each (2,000,000 → 1,984,704 → 1,969,408 → 1,954,112), fabricated rows 0–2 while every earlier output stayed unchanged.
+- Delivered package 0.2.26: 68,850 B, sha256 `e893a8b8cba0350a96e485dda0433032bd75a8f6cde2aa6e347071f030952e17`, version inside 0.2.26 at 7ec3f5b, mirrored/deployed; verify-sdk-package 1/1; all gates exit 0.
+- Next slice: blaze model row (`blaze.json`: variants [], sim_cost 256, matrix input, overworld base drop x1, one non-optional row blaze_rod x16; reliquary row optional excluded)."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-17"
 game = "26.3"
