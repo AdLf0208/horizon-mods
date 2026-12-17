@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "c8747268858f2f062bca9555b36ee8f24ca760335acf74c4eb4754a3e655e2ed"
+changelog = """IceAndFire 0.2.5 breath damage ignition @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 (0.2.4+0.2.3 on PR #2669): runtime.rs breath_damage stage x2 breath_status_duration 5+stage*5 breath_fire_ticks breath_damages_target breath_damage_box +4 tests; glue.rs entity half destroy_area runs regardless mob griefing entities_in over damage box owner-based team check has_line_of_sight hurt set_remaining_fire_ticks; tools/e2e.sh leg K newborn / walled pocket / seen with SELFTEST inversion plus four harness defects fixed J fire contaminating K hit knockback sliding player off arena H first-bite race J leaf ring at area edge. TDD unit red GH run 49978520154 FAILED 53 passed 4 failed EXIT:101 earlier attempt died fmt not counted; unit green GH run 50014967463 57 passed0 clippy/fmt0; in game newborn drops 1.0 fire0 walled drops 8.0 fire0 seen drops 8.0 6.0 fire359 PASS EXIT:0 inverted SELFTEST EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: see report Visual line. Package 102,580 B sha c8747268858f2f062bca9555b36ee8f24ca760335acf74c4eb4754a3e655e2ed x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e9/9 strict skills PASS vision PASS ci PASS. Next dragon loot table and hunger."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"
