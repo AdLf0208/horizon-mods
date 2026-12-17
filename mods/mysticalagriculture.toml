@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "e09dad85f473c09bfda701ade82f274fe59304c632af924986060077efaf9eb4"
+changelog = """MysticalAgriculture 0.2.16 tier-3 nether quartz crop slice 18 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.7 PR #2722 branch head 0.2.15 (0.2.15+0.2.14+... on PR #2722): jar ModCrops.java:54 NETHER_QUARTZ tier THREE LazyIngredient.tag c:gems/quartz default MysticalCropBlock E tertium_essence ModCorePlugin.java:43 essence ring 8->12 quartz no crop loot table fallback generated; carry_content red 17 pending green 276 files 0 pending data shape 60/60 Rust glue only id constants harvest_resource routing 14 runtime tests unchanged. Hosted green run 50105819724 ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (GH queued 42 active Cloudflare ineligible Sengi/Groundbox at capacity BuildPulse 401 Circle token invalid) ladder all0 package x2 byte-identical 8d078133 check/fits0 e2e PASS EXIT:0 crop grew 0->7 1 essence+1 seed 0 quartz items young 1 seed seed recipe with #c:gems/quartz tag crafted consumed 8 essence -> 12 quartz wrong-material and short-ring controls empty inverted SELFTEST=1 EXIT:1 naming observed drops; package hosted mirror 115,164 B then README-only drift LOCAL-FALLBACK-LICENSED rebuilt twice final tree cmp-identical 0.2.16 115,396 B sha e09dad85f473c09bfda701ade82f274fe59304c632af924986060077efaf9eb4 check/fits0 made for verify-sdk1/1. CI: backend=github (ROUTE_DECISION backend=github kind=full run=50105819724); single backend: no other backend tried. Visual: screenshots read-open 9 frame(s) sha256 1a2e3085 86d7efae fa8ddbd4 e0ac9c42 b31402e9 135b1a44 d08651d2 ee4f88eb e9ce76fe verdict recorded End-arena crops age7 parsed primary PNGs deleted. Gates slice strict0 e2e24/24 strict skills notes vision ci verify-sdk0. Next tier-3 glowstone_crop/glowstone_essence/glowstone_seeds ModCrops.java:55 GLOWSTONE tier THREE LazyIngredient.tag c:dusts/glowstone E tertium_essence already carried gap Cruxes remaining crops seed-crafting recipes twelve crops carried; in-game plant glowstone_seeds farmland moisture7 grow age7 survival-break glowstone_essence>=1 glowstone_seeds>=1 0 minecraft:glowstone_dust craft seed recipe 4 tertium essence + 4 glowstone dust + 1 prosperity seed base consumption wrong-material control empty SELFTEST=1 fail EXIT:1 naming drops."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-16"
 game = "26.3"
