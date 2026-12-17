@@ -16,6 +16,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "universalgrid.hmod"
+sha256 = "ddc1ddddb4dd2c2463c216fe614b4f0bd1d2caab62ae12ad1317011cd47aaa49"
+changelog = """UniversalGrid 0.2.3 creative-tab entry @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.1 (0.2.2 on PR #2658): pin build_creative_mode_tab_contents hook client collect event tab/has_permissions/items adds both items to parent refinedstorage:refinedstorage tab; ids + pure rule creative_tab_entries(tab) runtime; glue support.rs hook lib.rs; e2e phase K with SELFTEST inversion and J control cropped to item render half sky-drift flake measured 90/214px vs 200px threshold. TDD red GH 49887125796 the_parent_tab_lists_both_grids FAILED not yet implemented 11 passed 1 failed EXIT:101; green GH run 49891241223 ROUTE_DECISION backend=github kind=full fmt/clippy0 12 passed package0 check0 fits0 e2e phase K tab widgets empty tab strip not widget parent tab found page1 top column0 controller cable last page ends with both universalgrid ids PASS EXIT:0 inverted selftest K parent tab listed universal grid failed as designed EXIT:1; Circle token 401 recorded. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 4 frames sha256 e4eea34e404e2441689a859d152d1dbd87e02e07d8527a481bb55f3a8800c36c, 1d3f721de91ac012244d284ea6c1a3339d41a7e305d6fcccb8c5d84279bccb84, 7abbf605892a4d3f2408803aaf8cce5e83f45f59fb61c23e0321ca074cd45a69, 0996fa0cd67fcef5cbe7444e63af80c5e1c576547d888c946fa47c29e5b1b84b verdict recorded PNGs deleted. Package 32,616 B sha ddc1dddd x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e4/4 strict skills PASS vision PASS ci PASS. Next blocked-row re-gate at next pin."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-12-16"
 game = "26.3"
