@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-17"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "fb811c29a383ccc77f95c0e65c1100149bee2c4777819c95d74c77787e43bdd6"
+changelog = """IntegratedDynamics 0.2.27 wall torches slice 27 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.24 (0.2.26+0.2.25+0.2.24 on PR #2680): census four remaining gaps: wall torches WORKABLE carried pin has standing/wall pair Block::wall_block minecraft:wall_torch template proven by pin own wall-pair test old blocked(no-wall-torch-template) conservative read; Machine Reader isreceiver/isprovider still blocked(no-canReceive-read/no-canExtract-read) energy backend exposes amount/capacity/transactional insert/extract only; mechanical chorus variants not carried save resin_mb no fluid identity; chorus fluid block/bucket not carried pin derive ids liquid_chorus/liquid_chorus_bucket vs upstream block_liquid_chorus/bucket_liquid_chorus needs id ruling. Landed both wall blocks declared minecraft:wall_torch item false wall_block floor torches jar 4 wall blockstate/model files 2 self-drop loot tables MENRIL_WOODSET_BLOCKS 12->14 torch light 14 for both wall ids. TDD red run 50012523365 2 named unit failures FAIL AK menril wall torch cell reads minecraft:air EXIT:1; final hosted run 50082396032 SUCCESS 77 tests e2e default PASS EXIT:0 SELFTEST=AE inverted leg FAIL AK wall pair placed wall torch facing=west expected facing=east selftest must fail EXIT:1; wall pair places from floor torch item survival break records drops menril_torch 1. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: headless (harness --headless no screenshots), no frames, no visual claim. Package hosted duty x2 byte-identical 215,840 B sha fb811c29a383ccc77f95c0e65c1100149bee2c4777819c95d74c77787e43bdd6 CHECK/FITS0 mirror deployed verify-sdk1/1; gates slice strict0 e2e81/81 strict skills notes vision ci verify-sdk1/1; docs branch aae6907; brief rewritten passes. Next: wall torches landed, three gated parts keep measured verdicts, larger open families logic programmer screen typed-value parts blocked(typed-value: <part>) pin missing variable surface."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-16"
 game = "26.3"
