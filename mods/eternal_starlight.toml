@@ -33,6 +33,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "b76617a61e99c82178887a61c3f6e2a186f43050145bc3d779f712040045eb7f"
+changelog = """EternalStarlight 0.2.13 starlight_permafrost_forest fifteenth biome @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4 (0.2.12+0.2.11+0.2.10+0.2.9 on PR #2650): re-gate 14-biome table model reproduced 0.2.12 record exactly 3192/4096 lucent 512 then permafrost forest won 909 rows +8.8 pts 77.9->86.7% 360 cells no carried biome lost origin stays starlit_sea all 15 probe targets found; upstream material-rule branch sequence[3] places eternal_ice/haze_ice 2 new blocks templates stone/deepslate ESBlocks.java:396/403 909 parameter rows inside union biome_data height 90+-40 no upstream defect. TDD red GH run 50008546269 unit E0277 [&str;14] vs [&str;15] missing HazeIce/EternalIce EXIT:101 e2e FAIL 15 biomes EXIT:1; green GH run 50017154353 SUCCESS ROUTE_DECISION backend=github kind=full override=--backend GH core96 fmt/clippy/package/native0 unit 34 passed e2e PASS EXIT:0 permafrost cell -1312,224 top nightfall_dirt y=74 inside 90+-40 eternal ice under filler haze ice y=4 inverted SELFTEST FAIL EXIT:1 marker. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend); single backend: no other backend tried. Visual: see report Visual line. Package 102,960 B sha b76617a61e99c82178887a61c3f6e2a186f43050145bc3d779f712040045eb7f 115 files x2 byte-identical check/fits0 verify-sdk 1/1; gates slice strict0 e2e35/35 strict skills PASS vision PASS ci PASS branch 40f1f9e skip-ci. Next re-gate remaining biomes against 15-biome table regate-0.2.14.py validate 3552/4096 permafrost 360 take largest gain keeping every carried biome; if crystallized_desert/lush_shallow_sea still unselect grim_shore biome family exhausted next family pin-surface gap river biomes blocked(no-river-density-lookup) or Java-typed structures; 16 biomes + new biome searched cell ctl block height band control refusal SELFTEST; re-gate-only evidence-only 15-biome readout/origin green final package."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"
