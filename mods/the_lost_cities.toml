@@ -17,6 +17,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.45"
+published = "2026-12-17"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "dba16312d11188c477492fd53ddd39b1543b3f0e3dde1a1f15a9c594588f228f"
+changelog = """- Slice 46: forty-third decoded part `building4_3` (0.1.45) — `parts/building4_3.json` 2,618 B sha `155bf779…d63b78`, 16x16, 6 slices, 992 non-space; census #706 a120 S112 Q24 c12 :8 d6 F4, spaces 544; palette merged by alias (8 entries) `#`/`a` ← building2_1, `S` ← street, `F`/`:` ← building1_5, `Q`/`c`/`d` verbatim from jar `default.json`; embedded byte-identically (round-trips to jar sha); two-sided differential asserted.
+- Band: full 42-part table re-derived; free runs 0..3, 97..99, 112..115, 171..175, 254..255 (no six-layer run); `BUILDING43_BASE_Y = 171` (171..176) shares y=176 with building13 (176..181, counted id water not authored here); full e2e-band simulation 0 changed counts over 44 assertions; rim 18+0+0.
+- Hosted red run 50143106981 head `0f3ca43`: fmt 0, unit 11× E0425 missing constants `EXIT:101` (baseline 103 passed), e2e skipped. Hosted green run 50149621912 head `aeecbe4` (`kind=full override=--backend` route said github): fmt/clippy `EXIT:0`, 106 passed, e2e read-backs at (10,171,13)/(10,172,9) `Test passed`, stair fill 18, vanilla-noise control 0, `PASS EXIT:0`, `SELFTEST=1` `EXIT:1`, `BUILDING43_SELFTEST=1` `FAIL: authored 18 stone-brick stair(s); expected 0` `EXIT:1`.
+- Delivered package 0.1.45: 82,824 B, sha256 `dba16312d11188c477492fd53ddd39b1543b3f0e3dde1a1f15a9c594588f228f`, BUILD_CMP identical, check/fits `EXIT:0`, deployed by mirror, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: decode `parts/building4_4.json`, fourth/last part of fourth building family; coverage 43/164 → 44/163."""
+
+[[versions]]
 version = "0.1.44"
 published = "2026-12-17"
 game = "26.3"
