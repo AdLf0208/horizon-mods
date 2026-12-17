@@ -29,6 +29,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "1bae2d714d68aa83e78d50711a13460e436a32593dff86db526d884634667ce5"
+changelog = """- Slice: the logic channel's sixteen colour bits and non-DIRECT boolean output filters — upstream re-derived at both commits (`LogicChannelSettings.java:105/106`, `:126-128`; `RSOutput.java:25-28`; `LogicOperations.java:8-17,75-102`; `Color.java` ordinal order = bit index).
+- Hosted TDD: baseline 84 passed; RED reconstructed and hosted run 50153340288 (`EXIT:101`, 96 compile errors from three new tests against 0.2.24 sources); GREEN run 50142794599 — 87 passed, fmt/clippy `EXIT:0`.
+- In game (AO): red sensor bit set → DIRECT drove 7, INVERTED 0; AND 0 / OR 7 with input2 unset; AND 7 / XOR 0 with both set; DIRECT 0 on unset colour; `SELFTEST=logicfilter` inverted `FAIL … drove parsed level 7 where the inverted assertion demanded 0` `EXIT:1`; default e2e PASS `EXIT:0`.
+- Package 0.2.25: 159,612 B, sha256 `1bae2d714d68aa83e78d50711a13460e436a32593dff86db526d884634667ce5`, builds x2 identical, check/fits `EXIT:0`, deployed by mirror, verify-sdk-package 1/1; all gates exit 0; 2 frames read-open, verdict recorded, PNGs deleted.
+- Coverage gaps: colour bits + seven stateless filters tested; STATIC carried but not asserted in game; LATCH/COUNTER/TIMER, impulse, redstone gates not ported.
+- Next slice: stateful filters LATCH/COUNTER/TIMER and impulse modifier (`LogicOperations.java:18-73,75-102`, `RSOutput.java:37-41`)."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-17"
 game = "26.3"
