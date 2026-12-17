@@ -30,6 +30,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "d7b0b0466a9dc02e40e2536df70fa5d77a6bb65a1987e2c5f2582ba2b8187b97"
+changelog = """- Carried `functionalstorage:fluid_1` fluid drawer: one 32,000 mB tank (`block_fluids`/`ModFluidTanks`), 4-upgrade/no-view menu, `fluids` NBT readout, comparator, bucket interaction, and break/place tank stash.
+- Runtime `FluidSlot`/`FluidDrawer` shape/capacity/total/signal rules; 95 tests (89 + 6).
+- In game: tank `0/32000 empty` -> `1000/32000 minecraft:water` with bucket returned -> `0/32000`; item-drawer control reads no mB; family inversion `SELFTEST=fluid` `EXIT:1` naming the stored 1000 mB.
+- Hosted red run 50097270283 (89 passed / 6 new failed, e2e `FAIL: cannot give the fluid drawer` `EXIT:1`); green 50108293816 (95 tests, e2e PASS `EXIT:0`, SELFTEST `EXIT:1`), family inversion 50112778642 `EXIT:1`.
+- Scope gaps recorded: only `fluid_1`; `fluid_2`/`fluid_4`, framed variants and `#functionalstorage:fluid_drawer` tag not carried; upgrades install but tank capacity is registration-time.
+- Package 0.2.16: 255,310 B, sha256 `d7b0b0466a9dc02e40e2536df70fa5d77a6bb65a1987e2c5f2582ba2b8187b97`, built twice byte-identical, check/fits `EXIT:0`."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"
