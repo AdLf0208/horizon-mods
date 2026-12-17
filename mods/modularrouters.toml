@@ -30,6 +30,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-17"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "19499b6281e09e17712c1d5736fe7331da59b913e29bca247d051f75b275a90b"
+changelog = """- Redstone Augment (`redstone_augment`, gap 1 augment family): unlocks a module's saved redstone behaviour (`RedstoneBehaviour`, read by `ModuleItem::getRedstoneBehaviour`); a puller with the augment runs only while router signal satisfies mode (high/low/pulse), while identical module without it ignores redstone.
+- Hosted TDD red run 50121078236: ladder 42 compile errors naming missing outlined surface (`RedstoneBehaviour`, `AugmentKind::Redstone`, `check_redstone`/`set_redstone`, 2-arg `extruder_should_extend`) `EXIT:101`; in-game phase AN failed `Unknown augment: …` / `FAIL: expected reply to say 'Modular Router: installed modularrouters:redstone_augment'` `EXIT:1`.
+- Hosted green run 50136074494 (`kind=full runner_label=ubuntu-24.04`): 175 unit tests; clippy/fmt clean; package x2 byte-identical; check/fits `EXIT:0`; e2e PASS `EXIT:0` with AN buffers `high , plain x6, low x6, never , pulse` unpowered → `high x6, plain x12, low x6, never , pulse x1` powered, `pulse held x1`, `pulse again x2`, `low unpowered again x12`; generic inversion `EXIT:1`; named `ONLY=Y SELFTEST=redstone` `EXIT:1`. 5 frames read-open, hashes recorded, PNGs deleted.
+- Package 0.2.33: 300,376 B, sha256 `19499b6281e09e17712c1d5736fe7331da59b913e29bca247d051f75b275a90b`, 245 entries, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: Mimic Augment (`mimic_augment`) — lets Extruder Mk2 placed template frames mimic camouflage block's lighting/redstone emission/hardness/blast resistance via saved `TemplateFrameBlockEntity` Mimic flag."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-17"
 game = "26.3"
