@@ -29,6 +29,20 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "78e069a0ded8577250c417bce72a5be1c4516bbbf4744fb32b11b333733a15fc"
+changelog = """- Randomizer component (`logic/randomizer.md`): `LogicRandomizerConfig` allows 1..=10 outputs and a `chance` float with 1 input port; 1-in/2-out scene fits the six-face command surface.
+- Implemented rule/state/readout in runtime.rs and glue: one component rule, saved output count/chance and selected port, command tokens.
+- Hosted TDD red run 50115685245 (`ROUTE_DECISION backend=github kind=ladder`): fmt 0, unit `FAILED. 110 passed; 9 failed` + `EXIT:101`, all failures `todo!()` panics, no compile errors.
+- Hosted green run 50138343096 (`kind=full runner_label=ubuntu-24.04`): fmt 0, **119 tests passed**, clippy 0 warnings, native build 0; e2e default `PASS`/`EXIT:0` — chance 0 with input held never draws (both wires 0), chance 100 draws exactly one of east/west every sample with both ports seen and exactly one wire at 15; inverted `SELFTEST=1` `FAIL: expected output wire at 1,64,0 to carry power=15, got power=0 (selftest, must fail)` `EXIT:1`.
+- Package 0.2.13: 101,410 B, sha256 `78e069a0ded8577250c417bce72a5be1c4516bbbf4744fb32b11b333733a15fc`, built twice byte-identical, check/fits `EXIT:0`, verify-sdk-package 1/1.
+- Gates all exit 0: check-slice, check-e2e-logs 7/7, check-skills notes/vision/ci, verify-sdk-package.
+- Next slice: logic array (saved board travelling between microchips; debugger remains `blocked(needs board GUI)`)."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
