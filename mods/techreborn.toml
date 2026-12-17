@@ -27,6 +27,18 @@ categories = ["technology"]
 tags = ["port", "energy", "machines"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "1e354bb0e305d7b5355235ee6b578721ad226351078fecf3d9677d0fddeda7a7"
+changelog = """- Slice 16: generator upgrade panel — energy_storage dynamic capacity gated blocked(no-dynamic-energy-capacity) (ModEnergyBuffer fixed struct containers.rs:241-251, block_energy registration-time, native_energy clamps to buffer.capacity, no mutator; transformer blocked(no-dynamic-energy-capability)); fallback delivered generator upgrade panel: 4 upgrade slots in menu (menu JSON 6 slots, Screen.slots -18/12+18i), panel sprite, tab strip, menu_slot_rules filter shared upgrade_may_place, upg=/speed=/power= readback.
+- Hosted TDD red run 50148960255: fmt EXIT:0, test EXIT:101 E0425 GENERATOR_MENU_SLOTS/upgrade_may_place vs 104-test baseline. Final run 50160216258 SUCCESS (backend=github kind=full runner_label=ubuntu-24.04): 106 tests, clippy 0, native-build EXIT:0, package x2 byte-identical, check/fits EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1 incl two overclockers read speed=0.50 power=3.06 expected 0.25/1.75.
+- In game phase W: 42 slots (6 container), dirt refused, two overclockers in 302/303, -53 burn steps +530 E = 10 E/step (overclocker inert on generator as upstream).
+- Package 0.2.15: 101,159 B, sha256 1e354bb0e305d7b5355235ee6b578721ad226351078fecf3d9677d0fddeda7a7, README drift fixed via branch push + hosted rerun, verify-sdk-package 18/18 exit 0; gates check-slice strict0, e2e 21/21, skills notes/vision/ci all0; 24 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the grinder (techreborn:grinder) — first processing machine after furnace: block, menu, screen, own recipe type, one dust output, E/t tick reusing UpgradeMultipliers; raw iron in grinder with 1,000 E becomes iron_dust, buffer drops EU/t x ticks, two overclockers halve cook total while tripling EU/t."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"
