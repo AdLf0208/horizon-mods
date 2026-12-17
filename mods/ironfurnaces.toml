@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "a93bdc4744ffb8ea6a9ef18ad4ec0a72971d3643a042457b79113b0edb6f24ab"
+changelog = """IronFurnaces 0.2.21 generator red-slot burn source smoking half carried @7ec3f5b MIT rank0? dispatch0 OURS-on-main Update main0.2.14 PR #2704 branch head 0.2.20 (0.2.20+... on PR #2704): pin 7ec3f5b item_default_component register_recipe_type register_raw_recipe_serializer recipes_of_type recipe_ingredient stamped no blocked symbol; landed runtime::smoking_burn(nutrition)=nutrition x 800 and generator_raw_burn(cooking,fuel_time,nutrition) smoking -> nutrition burn blasting -> 0 because GeneratorRecipe type/data not carried else fuel burn time; RED slot wired into run_generator and generator fuel-slot admission GeneratorStep::started flame denominator whole burn readout generator-mode burn= from saved generator keys; honest subset blasting half scoped out follow-up slice pin can express it. TDD hosted red unit 50087927140 FAILED 79 passed 3 failed not yet implemented 0.2.21 EXIT:101 e2e reds 50090799603 slot 306 reads ok true ticks 5640 and 50095428470 burn total is 2398 want 2400; final green 50097850811 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 unit 82 passed fmt/clippy/package/check/fits/native-build0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1; in game generator+smoking on beef burn=2240/2400 energy=3200 vs generator only on beef burn=0/0 energy=0 burn total with smoking 2400 (beef nutrition 3 x 800). CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 0ce16a0f a9c81c10 verdict recorded PNGs deleted. Package ironfurnaces.hmod 332,988 B sha a93bdc4744ffb8ea6a9ef18ad4ec0a72971d3643a042457b79113b0edb6f24ab built twice byte-identical deployed mirror; gates slice strict0 e2e strict0 skills notes vision ci verify-sdk all0. Next blasting half generator red slot GeneratorRecipe gap line red slot blasting on generator GeneratorRecipe not carried; declare ironfurnaces:generator register_recipe_type + register_raw_recipe_serializer carry jar 8 generator_blasting JSONs match fuel recipe_ingredient assert /ironfurnaces info iron ingot under blasting augment burn total = energy/20 same ingot without RED reads 0 SELFTEST=generator-blasting inversion; cheaper alternative factory-mode comparator slot set 7..18 tier-gated."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-16"
 game = "26.3"
