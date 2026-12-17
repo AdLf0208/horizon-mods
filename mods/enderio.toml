@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "555cf6b02386167027a53b612eee9a9f08c45d1b608aac86c05fc20ebec7258d"
+changelog = """EnderIO 0.2.17 Yeta Wrench @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update main0.2.12 (0.2.16+0.2.15+0.2.13 on PR #2655): upstream v8.2.12-beta 9d35cace YetaWrenchItem cycles block SIDE_CONFIG capability conduit bundle onWrenched cuts hit connection ConnectionStatus.DISABLED forces cut face back on where something reconnects sneaking removes conduit #enderio:hide_facades hides facades changes break rule ConduitBundleBlock.onDestroyedByPlayer; landed carried enderio:yeta_wrench item jar texture/model max_stack_size 1 lang tab c:tools/wrench tag saved per-face disabled mask in BE applied drawn state network walk all four conduit kinds ports wrench click cuts/restores face screen stays shut under wrench loot_drops filter withholds facade item while hide_facades item held /enderio info names cut faces; deviations one-sided cut no sneak-remove/facade-only bundle one conduit per block hidden facade lost with block per-player plate hiding needs renderer no recipe needs enderio:grains_of_infinity no upstream defect. TDD hosted red run 50083303872 80 passed 7 failed EXIT:101 6 new tests not yet implemented + probe readout first red push 50081473103 compile failed LevelRef::state_block fixed; green runs 50084770378 86/1 damaged-mask assertion corrected 50087399161 pre-bump 50092443486 stale README refused verify-sdk final 50095616135 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 (earlier greens github/groundbox queue moved) ladder 87 passed0 fmt/clippy0 native0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1 package x2 BUILD_CMP=identical check/fits0; leg AB wrench click east=false info Conduit: links west; disabled east screen playing second 5 stone held second click reconnected target 5->10 break with wrench drops conduit:1 vs control conduit:1 facade:1. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404); single backend: no other backend tried. Visual: screenshots read-open 4 frame(s) sha256 2eb0ffeb 05cbd0c6 e3f7f09a 3fba3871 verdict recorded PNGs deleted. Package 134,451 B sha 555cf6b02386167027a53b612eee9a9f08c45d1b608aac86c05fc20ebec7258d 0.2.17 deployed; gates slice/e2e/skills notes vision ci verify-sdk1/1 all0. Next waterlogging gap line bundle facades Yeta Wrench waterlogging Conduit Probe ported 0.2.12; one waterlogged block-state property + pin fluid-state plumbing state_fluid_state/fluid_state no new capability; in-game place conduit into water ctl block waterlogged=true break water returns dry control waterlogged=false; after bundle."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-16"
 game = "26.3"
