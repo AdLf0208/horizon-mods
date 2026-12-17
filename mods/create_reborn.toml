@@ -19,6 +19,14 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-17"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "577711fc625317f0672ffec49a398bc980fd986e5cf232263373cf4106b64f27"
+changelog = """CreateReborn 0.1.15 vertical gearbox item + three recipes @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.1.10 (0.1.14+0.1.13+0.1.12+0.1.11 on PR #2688): vertical_gearbox item + jar recipes shaped C C/B/C C and shapeless gearbox->vertical_gearbox vertical_gearbox->gearbox conversions assets regenerated harness extended. TDD red hosted run 50041656472 failed exact new assertion gearbox->vertical_gearbox conversion expected 1 create_reborn:vertical_gearbox got None EXIT:1 ladder green; green hosted run 50073482123 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 ladder fmt/clippy0 67 unit tests native-build native-7ec3f5b-0ddb60eda799 e2e PASS EXIT:0 three new crafts asserted result id/count ingredient consumption inverted SELFTEST FAIL EXIT:1 naming got gearbox slot200; final package run 50076477695 GitHub-hosted rebuilt after README staleness create_reborn.hmod 83,089 B sha 577711fc625317f0672ffec49a398bc980fd986e5cf232263373cf4106b64f27 x2 byte-identical mirror deployed CHECK_EXIT:0 FITS_EXIT:0. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404); after github failed e2e menu-open race no menu is open run 50071462510 and buildpulse cancelled unconfigured 4x runner label run 50068137090 fallback sengi. Visual: headless (cannot read images), no frames, no visual claim. Gates slice/e2e42/42/skills notes vision ci/verify-sdk1/1 all0 docs 586cf26. Next hand crank family next rotation source on landed solver."""
+
+[[versions]]
 version = "0.1.10"
 published = "2026-12-16"
 game = "26.3"
