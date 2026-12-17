@@ -34,6 +34,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "787f2ac09cea1ffd7616cb57663feb123d8bcdc3e4e465f8340f1f228ec9c9b4"
+changelog = """- Slice 9: the cucumber crop — jar facts re-derived for `cucumber_crop` (four ages, ripe `cucumber` else `cucumber_seeds` + age-3 fortune bonus, tags, lang); `tools/assemble_content.py` table-driven over crop family (16 cucumber files added, every rice entry byte-identical to 0.2.8 package); `tools/check_crop.py` generalized (rice + cucumber, defect selftest); e2e legs AL–AQ (plant, speed-0 differential, grow to 3 and no further, ripe/young harvest, harvested item cut by board). No Rust changed; manifest 0.2.8→0.2.9.
+- Hosted red run 50139990040 (`ROUTE_DECISION backend=groundbox kind=full`): ladder green, e2e 14 cucumber FAILs + `EXIT:1`.
+- Hosted green run 50143237791 (`ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04`): fmt `EXIT:0`, 76 tests passed, clippy `EXIT:0`; package x2 `BUILD_CMP=identical` (294,946 B), check/fits `EXIT:0`; e2e PASS `EXIT:0`; inverted SELFTEST `FAIL: the cucumber crop age is 3, expected 4` `EXIT:1`.
+- Delivered package 0.2.9: 294,946 B, sha256 `787f2ac09cea1ffd7616cb57663feb123d8bcdc3e4e465f8340f1f228ec9c9b4`, deployed by mirror; check-slice/e2e 22/22/skills/vision/ci `EXIT:0`; verify-sdk-package known README drift only.
+- Next slice: soy crop (`soy_seeds` → `soy_bean` → barrel soy-sauce recipe)."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-17"
 game = "26.3"
