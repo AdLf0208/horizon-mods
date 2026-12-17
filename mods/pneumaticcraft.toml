@@ -31,6 +31,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "4731c9ed954f56e421ac65c2d92b07ab756e980a7decee5c34eb03b74fcaec81"
+changelog = """- Slice: the charging station and the air canister — pure `src/charging.rs` (upstream charge/discharge/drain branches with caps and >15 bar boost; manometer 30 mL gate); glue for charging_station block entity saved air + one charge slot (`ModContainer`), connection rules (facing/down), dispersion, overpressure, vent, charge loop, `slot=`/`slot_air=` readout, `item_air` on `minecraft:custom_data`, manometer survival-only 30 mL spend via `ItemPlace::edit`; station block and air canister content; e2e phase R with SELFTEST inversion.
+- Hosted TDD red run 50120050219: `test result: FAILED. 76 passed; 6 failed` (`not yet implemented: the charging station's charge rule` / `the manometer's air use`) `EXIT:101`.
+- Hosted green run 50150282131 (Groundbox `groundbox-2vcpu-ubuntu-2404`): fmt `EXIT:0`, 82 passed, clippy clean, package x2 byte-identical, check/fits `EXIT:0`, e2e PASS `EXIT:0`, selftest FAIL `EXIT:1`.
+- In game: slot 192 → exactly 30,000 mL; held stack `{"pneumaticcraft:air": 30000}`; survival click `Pressure: 2.0 bar` and stack fell to 29,970; drained printed `The Manometer is out of air!`; canister charged to 1,250 mL; no-air differential stayed 0.
+- Delivered package 0.2.11: 321,597 B, sha256 `4731c9ed954f56e421ac65c2d92b07ab756e980a7decee5c34eb03b74fcaec81`, verify-sdk-package 1/1; gates all 0. Deviations recorded: no menu (click fills slot), item air on custom_data, only manometer/basic canister chargeable, canister modes/tooltips and station GUI/upgrades/redstone/charge pad not carried; discharge/drain/boost unit-tested only; vent not asserted.
+- Next slice: pneumatic_wrench air / canister charge-mode distribution or station speed upgrade."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-17"
 game = "26.3"
