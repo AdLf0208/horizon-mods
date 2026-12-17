@@ -40,6 +40,21 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "0ce063cf6a361fa59897b2a0874ecd19ed0152b89ff5cf389a5146b58acf1aae"
+changelog = """- Coloured waxed pots (16): `botanypots:<colour>_terracotta_waxed_botany_pot` from coverage row other 52/68 pot variants; shared pot type block list + basic container/menu + jar content.
+- Hosted TDD red run 50140922419 (`kind=full runner_label=ubuntu-24.04`): exactly `sixteen_coloured_waxed_pots_are_waxed_pots_on_the_shared_type` failed, 39 baseline passed; e2e skipped by `needs: ladder`. In-game red run 50142101867: content-load refusal `botanypots:white_terracotta_waxed_botany_pot is not a block` `EXIT:3`.
+- Hosted green run 50146053443 (head `569c8ff`): 40 tests, fmt/clippy `EXIT:0`, package x2 byte-identical, check/fits `EXIT:0`; e2e PASS `EXIT:0`; inverted `SELFTEST=1` `FAIL: the waxed pot stayed at growth 0 (the check is alive) (selftest, must fail)` `EXIT:1`.
+- In game: `coloured waxed readout: …white_terracotta_waxed_botany_pot: growth=0/1200 soil=minecraft:dirt seed=minecraft:wheat_seeds ready=false`; growth after 200 ticks 0 vs basic control 1200; bone meal left 0; unknown id refused; craft honeycomb + white terracotta pot -> 1 white terracotta waxed pot both consumed, control null.
+- 8 frames read-open, hashes recorded, verdict recorded, PNGs deleted.
+- Delivered package 0.2.13: 392,899 B, sha256 `0ce063cf6a361fa59897b2a0874ecd19ed0152b89ff5cf389a5146b58acf1aae`, deployed by mirror; verify-sdk-package 1/1 (40 tests); all gates exit 0.
+- Remaining gaps: 52 of 183 pot variants; comparator blocked on `dispatch_analog_output` until next pin re-gate.
+- Next slice: sixteen glazed terracotta waxed pots."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
