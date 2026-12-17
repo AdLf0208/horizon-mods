@@ -15,7 +15,7 @@ pub const DEFAULT: &str = r#"# Punishments: settings, and the templates /punish 
 appeal = "Appeal on Discord with /appeal, or at playhorizon.dev/hub/appeal"
 
 # Commands a muted player can't use (the first word, or the first words, without the slash).
-muted-commands = ["msg", "tell", "w", "me", "teammsg", "tm", "say", "tc", "team chat"]
+muted-commands = ["msg", "tell", "w", "me", "teammsg", "tm", "say", "pc", "tc", "team chat"]
 
 # Whether a punishment is announced to every player. Staff holding punishments.notify always
 # see it, with its ID; -s keeps it among them.
@@ -106,6 +106,7 @@ fn muted_commands() -> Vec<String> {
         "teammsg",
         "tm",
         "say",
+        "pc",
         "tc",
         "team chat",
     ]

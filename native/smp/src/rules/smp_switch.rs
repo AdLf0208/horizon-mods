@@ -41,6 +41,8 @@ pub enum Part {
     Nicks,
     /// `/team`, `/tc`, `/teamspy`: teams, their chat, homes and trust.
     Teams,
+    /// `/pc`, proximity chat.
+    Chat,
 }
 
 impl Part {
@@ -56,6 +58,7 @@ impl Part {
         Part::Presence,
         Part::Nicks,
         Part::Teams,
+        Part::Chat,
     ];
 
     pub fn name(self) -> &'static str {
@@ -71,6 +74,7 @@ impl Part {
             Part::Presence => "presence",
             Part::Nicks => "nicks",
             Part::Teams => "teams",
+            Part::Chat => "chat",
         }
     }
 
@@ -85,7 +89,7 @@ impl Part {
     pub fn of_command(word: &str) -> Option<Part> {
         Some(match word {
             "balance" | "bal" | "pay" | "baltop" | "eco" | "money" => Part::Economy,
-            "worth" | "sell" | "buy" | "shop" | "market" => Part::Market,
+            "worth" | "sell" | "buy" | "shop" | "market" | "order" | "orders" => Part::Market,
             "ah" => Part::Auction,
             "trade" => Part::Trades,
             "coinflip" | "lottery" | "casino" => Part::Gambling,
@@ -93,6 +97,7 @@ impl Part {
             "sidebar" => Part::Board,
             "nick" | "realname" => Part::Nicks,
             "team" | "tc" | "teamspy" => Part::Teams,
+            "pc" => Part::Chat,
             "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "warp" | "warps"
             | "setwarp" | "delwarp" | "tpa" | "tpahere" | "tpaccept" | "tpdeny" | "rules"
             | "back" | "playtime" | "rtp" | "wild" => Part::Places,
@@ -300,6 +305,7 @@ pub fn refusal(part: Part) -> Out {
             Part::Presence => "AFK",
             Part::Nicks => "Nicknames",
             Part::Teams => "Teams",
+            Part::Chat => "Proximity chat",
         }
     ))
 }
@@ -337,6 +343,7 @@ mod tests {
                 | Out::Error(s)
                 | Out::Tell(_, s)
                 | Out::All(s)
+                | Out::Styled(s, _)
                 | Out::Click(s, _) => s.as_str(),
             })
             .collect::<Vec<_>>()
@@ -355,6 +362,7 @@ mod tests {
             &super::super::smp_claims::COMMANDS,
             &super::super::smp_board::COMMANDS,
             &super::super::smp_nick::COMMANDS,
+            &super::super::smp_proximity::COMMANDS,
         ];
         for word in glue.into_iter().chain(parts.into_iter().flatten().copied()) {
             assert!(Part::of_command(word).is_some(), "{word}");

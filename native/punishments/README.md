@@ -47,7 +47,7 @@ can't be saved in the mod's file isn't made; a ban already in vanilla's list who
 ## Mutes
 
 A muted player's chat lines are not sent, and the commands in `muted-commands` (default `msg`, `tell`, `w`, `me`,
-`teammsg`, `tm`, `say`, and the SMP's team chat `tc` and `team chat`) are refused; they are told how long the mute has left. A mute ends on time by itself.
+`teammsg`, `tm`, `say`, and the SMP's `pc`, team chat `tc` and `team chat`) are refused; they are told how long the mute has left. A mute ends on time by itself.
 
 Limits: a mute stops chat and the commands listed, by the command's first word (or first words: `team chat`
 stops `/team chat ...` but not `/team invite`). It does not reach a command run

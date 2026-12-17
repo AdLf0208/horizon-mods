@@ -122,8 +122,25 @@ fn load(host: &dyn ServerHost) -> State {
 
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
+    fn register(&self, r: &mut dyn mod_api::Registrar, _: &mod_api::RegistrationContext) {
+        r.register_command_argument(
+            "chunk_filter",
+            mod_api::ChoiceArgument::new([
+                "all", "items", "xp", "mobs", "passive", "hostile", "vehicles", "blocks", "hoppers",
+            ]),
+        );
+    }
+
     fn permission_gather_nodes(&self, event: &mut mod_api::PermissionGatherNodesEvent<'_>) {
         perm::declare(event.nodes);
+    }
+
+    fn register_commands(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::RegisterCommandsEvent<'_>,
+    ) {
+        command::help_usages(event.commands);
     }
 
     fn register_node_commands(

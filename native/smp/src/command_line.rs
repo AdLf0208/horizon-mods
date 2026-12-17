@@ -238,6 +238,13 @@ mod tests {
             }
         }
 
+        assert!(usages.iter().all(|u| !u.contains("item:word")));
+        for side in ["buy", "sell"] {
+            for item in ["<item:item>", "hand"] {
+                let usage = format!("order {side} {item} <count:integer> <price:integer>");
+                assert!(usages.contains(&usage.as_str()), "{usage}");
+            }
+        }
         assert!(usages.contains(&"nick <name:word>"));
         assert!(usages.contains(&"nick <player:player_name> <nick:word>"));
     }

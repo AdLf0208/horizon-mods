@@ -1,6 +1,6 @@
 //! Chest menus: their items, and the `/reports menu`.
 
-use mod_api::{ItemStack, MenuReplace, ServerHost, Text};
+use mod_api::{Compound, ItemStack, MenuReplace, ServerHost, Tag, Text};
 
 use crate::reports::Entry;
 use crate::state::{self, Actor};
@@ -18,10 +18,30 @@ pub fn stack(host: &dyn ServerHost, item: &str) -> Option<ItemStack> {
     ItemStack::new(key, 1)
 }
 
-/// An `item` shown with `name` and `lore`.
+/// An `item` shown with `name` and `lore` as a clean UI button (vanilla item stats hidden).
 pub fn named(host: &dyn ServerHost, item: &str, name: Text, lore: &[Text]) -> Option<ItemStack> {
     let mut stack = stack(host, item)?;
     stack.set_display(host, Some(&name), lore).ok()?;
+    let mut patch = Compound::new();
+    patch.insert(
+        "minecraft:tooltip_display".into(),
+        Tag::compound(vec![(
+            "hidden_components",
+            Tag::List(
+                [
+                    "minecraft:attribute_modifiers",
+                    "minecraft:potion_contents",
+                    "minecraft:dyed_color",
+                    "minecraft:jukebox_playable",
+                    "minecraft:written_book_content",
+                ]
+                .into_iter()
+                .map(|c| Tag::String(c.into()))
+                .collect(),
+            ),
+        )]),
+    );
+    let _ = stack.apply_components(&patch);
     Some(stack)
 }
 
@@ -46,7 +66,7 @@ pub fn open(
     title: Text,
     items: Vec<Option<ItemStack>>,
 ) -> Option<i32> {
-    host.open_menu(viewer, rows, title, items, MenuReplace::CloseFirst)
+    host.open_menu(viewer, rows, title, items, MenuReplace::InPlace)
         .ok()
         .flatten()
 }

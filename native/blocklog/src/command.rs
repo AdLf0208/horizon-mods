@@ -2,6 +2,7 @@
 
 use std::sync::Mutex;
 
+use mod_api::text::{TextClick, TextHover, TextStyle};
 use mod_api::{
     Command, CommandArgumentValue, CommandInvocation, CommandSource, ItemStack, LevelRef,
     MenuReplace, NodeCommand, NodeDefault, PermissionError, PermissionLevel, PermissionNode,
@@ -259,13 +260,97 @@ pub fn run(
         "cancel" => cancel(host, source),
         "undo" => undo(host, source),
         "purge" => purge(host, source, &text_argument(invocation, "params")),
-        _ => {
-            for line in message("help", &[]).lines() {
-                reply(host, line);
-            }
-        }
+        _ => send_help(host),
     }
     true
+}
+
+fn send_help(host: &mut dyn ServerHost) {
+    let mut title_style = TextStyle::default();
+    title_style.color = Some("gold".into());
+    title_style.bold = Some(true);
+    let _ = host
+        .commands()
+        .feedback(Text::literal("Block Log").with_style(title_style));
+    let rows = [
+        (
+            "/co inspect",
+            "/co inspect",
+            true,
+            "toggle block history inspector",
+        ),
+        (
+            "/co lookup <params>",
+            "/co lookup ",
+            false,
+            "search block, container, and chat logs",
+        ),
+        (
+            "/co menu [page]",
+            "/co menu",
+            true,
+            "open the last lookup as a chest menu",
+        ),
+        (
+            "/co rollback <params>",
+            "/co rollback ",
+            false,
+            "undo logged changes (add #preview to preview)",
+        ),
+        (
+            "/co restore <params>",
+            "/co restore ",
+            false,
+            "redo what a rollback undid",
+        ),
+        (
+            "/co apply",
+            "/co apply",
+            false,
+            "apply your active rollback preview",
+        ),
+        (
+            "/co cancel",
+            "/co cancel",
+            false,
+            "cancel your active rollback preview",
+        ),
+        (
+            "/co undo",
+            "/co undo",
+            false,
+            "revert your last rollback or restore",
+        ),
+        (
+            "/co purge <params>",
+            "/co purge ",
+            false,
+            "delete old rows or a player's log entries",
+        ),
+    ];
+    for (syntax, cmd, run, desc) in rows {
+        let mut cmd_style = TextStyle::default();
+        cmd_style.color = Some("white".into());
+        cmd_style.click = Some(if run {
+            TextClick::RunCommand(cmd.into())
+        } else {
+            TextClick::SuggestCommand(cmd.into())
+        });
+        cmd_style.hover = Some(TextHover::Text(Box::new(Text::literal(if run {
+            "Click to run"
+        } else {
+            "Click to pre-fill"
+        }))));
+        let mut sep_style = TextStyle::default();
+        sep_style.color = Some("dark_gray".into());
+        let mut desc_style = TextStyle::default();
+        desc_style.color = Some("gray".into());
+        let line = Text::literal("  ")
+            .append(Text::literal(syntax).with_style(cmd_style))
+            .append(Text::literal(" — ").with_style(sep_style))
+            .append(Text::literal(desc).with_style(desc_style));
+        let _ = host.commands().feedback(line);
+    }
 }
 
 fn inspect(host: &mut dyn ServerHost, source: &CommandSource) {
@@ -543,6 +628,24 @@ fn stack(host: &dyn ServerHost, item: &str, name: &str, lore: &[String]) -> Opti
         "minecraft:lore".into(),
         Tag::List(lore.iter().map(|l| component(l, "gray")).collect()),
     );
+    patch.insert(
+        "minecraft:tooltip_display".into(),
+        Tag::compound(vec![(
+            "hidden_components",
+            Tag::List(
+                [
+                    "minecraft:attribute_modifiers",
+                    "minecraft:potion_contents",
+                    "minecraft:dyed_color",
+                    "minecraft:jukebox_playable",
+                    "minecraft:written_book_content",
+                ]
+                .into_iter()
+                .map(|c| Tag::String(c.into()))
+                .collect(),
+            ),
+        )]),
+    );
     let _ = stack.apply_components(&patch);
     Some(stack)
 }
@@ -598,7 +701,7 @@ fn open_menu(host: &mut dyn ServerHost, uuid: u128, page: &Page) {
     }
     // The old page's menu closes inside this call: its state is replaced after.
     let window = host
-        .open_menu(uuid, 6, text::line(&title), items, MenuReplace::CloseFirst)
+        .open_menu(uuid, 6, text::line(&title), items, MenuReplace::InPlace)
         .ok()
         .flatten();
     let filter = glue::with(|s| s.last.get(&Asker::Player(uuid)).cloned()).flatten();
