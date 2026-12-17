@@ -1,5 +1,5 @@
 id = "xtonesreworked"
-kind = "mod"
+kind = "native-mod"
 name = "Xtones Reworked"
 summary = """34 tone families of 16 decorative blocks, the xtone tile and the flat lamp"""
 description = """
@@ -21,6 +21,14 @@ source = "https://github.com/AdLf0208/xtonesreworked"
 icon = "icons/xtonesreworked.png"
 categories = ["technology"]
 tags = ["port"]
+
+[[versions]]
+version = "1.1.4-1.21.1"
+published = "2026-12-16"
+game = "26.3"
+file = "xtonesreworked.hmod"
+sha256 = "7928152f980f0a9dfdbb99283116cea6425779dc4c5c1168c907875d8f89e382"
+changelog = """XtonesReworked 1.1.4-1.21.1 native package @7ec3f5b (owner-requested kind-change attempt): package 1474115B 9327283bf6d3 built at the campaign pin with all gates green locally. This PR changes kind mod -> native-mod so the native package can publish; if the registry refuses, a maintainer decision or a new id is needed. | UPDATED to re-cut 7ec3f5b verified build: XtonesReworked 1.1.4-1.21.1 kind-change attempt (content mod -> native-mod, owner-requested) re-cut to 7ec3f5b MIT rank0. Hosted GH run 49828770155 at db5c6e8 on 7ec3f5b: 6/6 tests fmt/clippy 0, native-build Compiling xtonesreworked (1 of 1), package build EXIT:0; default e2e PASS EXIT:0 18/18 alternate recipes crafted (ring consumed, gunpowder control empty), stonecutter 256/256 offers across 16 families selected on declared result one take per family input consumed, minecraft:stone offers no mod recipe; inverted SELFTEST=1 FAIL EXIT:1 three inverted assertions naming observed placement south/east; four red runs kept as evidence. Package 1,474,131 B sha 7928152f x2 cmp-identical deployed check/fits --build 7ec3f5b 0; gates slice 0 e2e 7/7 strict skills PASS. Screenshot grid.png sha 8c728f14 read-opened verdict recorded PNG deleted. Ledger blocked(registry:kind-cannot-change): maintainer decides kind change; if refused close and keep native build under a new id."""
 
 [[versions]]
 version = "1.1.1-1.21.1"
