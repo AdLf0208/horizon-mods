@@ -34,6 +34,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "4415517f5d8183d193b9645c39379323fb83e6c6d062cb7be06fd3ee909224e4"
+changelog = """- Slice 10: the soy crop — same jar shape as rice/cucumber; `soy_bean` feeds barrel soy-sauce recipe; 16 soy content files added, every earlier asset/data file byte-identical.
+- Hosted TDD red run 50153765148: ladder green (76 tests, fmt/clippy `EXIT:0`), e2e failed 14 soy package FAILs + `EXIT:1`.
+- Hosted green run 50155409045 (`kind=full runner_label=ubuntu-24.04`): ladder green, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` (soy legs AR–AW: plant, speed-0 differential, grow 0→3 and stop, ripe harvest, harvested bean fermented in barrel into soy sauce, young harvest); inverted SELFTEST `FAIL: the soy crop age is 3, expected 4` `EXIT:1`.
+- Delivered package 0.2.10: 306,359 B, sha256 `4415517f5d8183d193b9645c39379323fb83e6c6d062cb7be06fd3ee909224e4`, version 0.2.10 inside, mirrored/deployed; 3 frames read-open, verdict recorded, PNGs deleted; check-slice, check-e2e-logs 24/24, check-skills notes/vision/ci/brief PASS; verify-sdk known README drift only.
+- Next slice: sesame crop (same jar shape, same e2e family, SELFTEST moves to sesame age inversion)."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-17"
 game = "26.3"
