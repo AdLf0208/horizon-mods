@@ -468,6 +468,28 @@ pub fn private_message(command: &str) -> Option<(&str, &str)> {
     Some((to, text.trim_start()))
 }
 
+/// How far a proximity message (`/pc`) carries, in blocks: the SMP's own `smp_proximity::RADIUS`.
+pub const PROXIMITY_RADIUS: f64 = 64.0;
+/// The longest proximity message, in characters: the SMP cuts `/pc` there.
+const PROXIMITY_MAX: usize = 256;
+
+/// The text of the SMP's proximity chat command (`/pc <message>`), cut as the SMP cuts it.
+pub fn proximity_message(command: &str) -> Option<String> {
+    let (root, text) = command.split_once(' ')?;
+    let text = text.trim();
+    (root == "pc" && !text.is_empty()).then(|| text.chars().take(PROXIMITY_MAX).collect())
+}
+
+/// Whether a proximity message said at `from` carries to `to`: the same dimension, within the radius.
+pub fn in_earshot(from: (&str, [f64; 3]), to: (&str, [f64; 3])) -> bool {
+    let [dx, dy, dz] = [
+        to.1[0] - from.1[0],
+        to.1[1] - from.1[1],
+        to.1[2] - from.1[2],
+    ];
+    from.0 == to.0 && dx * dx + dy * dy + dz * dz <= PROXIMITY_RADIUS * PROXIMITY_RADIUS
+}
+
 /// Whether the server runs `purge` under this root: a mod's own command, with such a usage.
 fn has_purge(host: &mut dyn ServerHost, root: &str) -> bool {
     host.commands().command_info(root).is_some_and(|info| {
@@ -568,5 +590,27 @@ mod tests {
         );
         assert_eq!(private_message("tell Bob"), None);
         assert_eq!(private_message("me waves at Bob"), None);
+    }
+
+    #[test]
+    fn proximity_messages_are_pc_with_a_text() {
+        assert_eq!(proximity_message("pc  hello "), Some("hello".into()));
+        assert_eq!(proximity_message("pc"), None);
+        assert_eq!(proximity_message("pc   "), None);
+        assert_eq!(proximity_message("pcx hello"), None);
+        assert_eq!(
+            proximity_message(&format!("pc {}", "a".repeat(300))),
+            Some("a".repeat(256))
+        );
+    }
+
+    #[test]
+    fn earshot_is_the_same_dimension_within_64_blocks() {
+        let ow = "minecraft:overworld";
+        let at = (ow, [0.0, 64.0, 0.0]);
+        assert!(in_earshot(at, (ow, [64.0, 64.0, 0.0])), "exactly 64");
+        assert!(in_earshot(at, (ow, [40.0, 64.0, 30.0])), "50 away");
+        assert!(!in_earshot(at, (ow, [50.0, 64.0, 50.0])), "70.7 away");
+        assert!(!in_earshot(at, ("minecraft:the_nether", [1.0, 64.0, 1.0])));
     }
 }

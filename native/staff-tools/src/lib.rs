@@ -86,6 +86,56 @@ fn online_player_uuid(host: &dyn ServerHost, name: &str) -> Option<u128> {
         .map(|p| p.uuid())
 }
 
+/// The dimension and position of an online player.
+fn place_of(host: &dyn ServerHost, uuid: u128) -> Option<(String, [f64; 3])> {
+    let player = host.player(uuid)?;
+    Some((
+        player.dimension(host)?.to_string(),
+        player.entity().position(host)?,
+    ))
+}
+
+/// Who a proximity message from `uuid` carries to, when anyone has social spy on (nobody if the
+/// sender's place is unknown).
+fn proximity_heard_by(host: &dyn ServerHost, uuid: u128) -> Vec<u128> {
+    if state::with(|s| s.toggles.socialspy.is_empty()) != Some(false) {
+        return Vec::new();
+    }
+    let Some((dimension, at)) = place_of(host, uuid) else {
+        return Vec::new();
+    };
+    host.players()
+        .server_players()
+        .into_iter()
+        .map(|p| p.uuid())
+        .filter(|&u| {
+            place_of(host, u)
+                .is_some_and(|(d, pos)| actions::in_earshot((&dimension, at), (&d, pos)))
+        })
+        .collect()
+}
+
+/// The SMP's `/pc`: social spy shows it to the spies who didn't hear it (`heard`) anyway.
+fn spy_on_proximity(s: &mut State, from: u128, name: &str, text: &str, heard: &[u128]) {
+    let line = s
+        .messages
+        .text("spy-proximity-format", &[("from", name), ("message", text)]);
+    let spies: Vec<u128> = s
+        .toggles
+        .socialspy
+        .iter()
+        .filter_map(|k| store::parse_uuid(k))
+        .filter(|&u| u != from && !heard.contains(&u))
+        .filter(|&u| s.entities.values().any(|&on| on == u))
+        .collect();
+    s.outbox.extend(spies.into_iter().map(|u| Queued {
+        to: u,
+        node: Some(perm::SOCIALSPY),
+        skip: None,
+        line: line.clone(),
+    }));
+}
+
 fn acting_held(host: &dyn ServerHost) -> Flow {
     cancel(acting(host).is_some_and(held))
 }
@@ -690,6 +740,10 @@ impl Hooks for Mod {
             event.replies.push(none);
             return Flow::Cancel;
         }
+        let proximity = actions::proximity_message(line).map(|text| {
+            let heard = proximity_heard_by(host, uuid);
+            (text, heard)
+        });
         let refused = state::with(|s| {
             if s.frozen(uuid) && !freeze::command_allowed(line, &s.config.freeze.allowed_commands) {
                 return Some(s.messages.text("frozen-command", &[]));
@@ -729,6 +783,9 @@ impl Hooks for Mod {
                         eprintln!("[staff-tools] whispers.log: {e}");
                     }
                 }
+            }
+            if let Some((text, heard)) = &proximity {
+                spy_on_proximity(s, uuid, name, text, heard);
             }
             None
         })
@@ -1954,6 +2011,35 @@ mod tests {
             "last_positions must still be purged even when whispers.log fails"
         );
 
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn social_spy_shows_proximity_chat_only_to_spies_who_did_not_hear_it() {
+        let _serial = serial();
+        let dir = store::scratch("spy-proximity");
+        start(&dir);
+        let queued = state::with(|s| {
+            for uuid in [10, 30, 40, 50] {
+                s.entities.insert(uuid as i32, uuid);
+            }
+            // 10 says it, 30 and 40 are spies, 40 hears it, 50 is no spy.
+            for uuid in [10, 30, 40] {
+                s.toggles.socialspy.insert(store::uuid_string(uuid));
+            }
+            spy_on_proximity(s, 10, "Alice", "hello there", &[10, 40, 50]);
+            let line = s.messages.text(
+                "spy-proximity-format",
+                &[("from", "Alice"), ("message", "hello there")],
+            );
+            (
+                s.outbox.iter().map(|q| q.to).collect::<Vec<_>>(),
+                s.outbox.iter().all(|q| q.line == line),
+            )
+        })
+        .unwrap();
+        assert_eq!(queued, (vec![30], true));
         state::set(None);
         let _ = std::fs::remove_dir_all(&dir);
     }
