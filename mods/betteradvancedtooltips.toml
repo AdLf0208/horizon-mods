@@ -17,6 +17,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-17"
+game = "26.3"
+file = "betteradvancedtooltips.hmod"
+sha256 = "3b93c9a7bfee56474e7a6dc34edf268815d439bea83f40e29ad22879e261e440"
+changelog = """- Entity tag row re-gate at 7ec3f5b (no code): `Tags` enumerates only item/block/fluid tags (`world/tags.rs:85,93,101`); `entity_type_tags` has 0 hits in `crates/` and `surface.json`. Stack→entity read exists (`host/items.rs:30`) but only entity-tag reads are named membership (`host/items.rs:51`, `host/keys.rs:43`) and entry listing (`host/keys.rs:65`) — insufficient without hard-coded tag list, refused. Verdict `blocked(Tags::entity_type_tags)`; expected pig rows if arrives: `entity:#minecraft:can_equip_saddle`, `entity:#minecraft:dismounts_underwater`, `entity:#minecraft:followable_friendly_mobs`, none for stick.
+- Re-cut 0.1.5: frozen 11cd443 package cannot be rebuilt (signed-SDK release 404, run 50141629177); re-cut at 7ec3f5b via `repin-port.sh --bump patch`; no behaviour change.
+- Hosted Tier G run 50158048234 green: 20 tests, fmt/clippy clean, package built twice byte-identical (18,084 B), deployed from `hmod-package-<runid>`, check/fits `EXIT:0` (`7ec3f5b made for`), e2e PASS `EXIT:0` (all families, entity absence legs, unmodded control), inverted SELFTEST FAIL `EXIT:1`.
+- Gates all exit 0: check-slice, check-e2e-logs 10/10, check-skills notes/vision/ci, verify-sdk-package 1/1.
+- Next slice: re-gate remaining tag-registry walks (enchantment, instrument, painting-variant, banner-pattern) at next pin and re-check entity enumeration; implement only real per-key tag listing otherwise record blocked(symbol)."""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-11"
 game = "26.3"
