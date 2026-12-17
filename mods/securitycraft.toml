@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.15"
+published = "2026-12-17"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "8a1730564b72f0dfe5e44f53bb2163a99854c6269f988c2ff990a382552950a9"
+changelog = """SecurityCraft 0.3.15 cherry slab pair slice 115 phase 124 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.3.6 (0.3.14+0.3.13+0.3.12+0.3.11+0.3.10+0.3.9+0.3.8 on PR #2672): cherrieslab gate GATE_EXIT:0 jar sha recorded 0 builtin/entity in 10 files parent chain byte-compared into carried reinforced_slab/reinforced_slab_top double variant reinforced_cherry_planks -> reinforced_cube_all -> reinforced_block counterpart vanilla minecraft:cherry_slab no jar-own id 26.3 schema type x waterlogged 6 states/2 keys hardness 2.0 requires_tool false ReinforcedSlabBlock WATERLOGGED+SLAB_TYPE+SimpleWaterloggedBlock 102nd pair 419 blockstates/45 slabs remain. TDD hosted red run 50074110408 backend=buildpulse 270 passed 2 failed exit101 cherrieslab-red.log; green dispatch backend=sengi 50078290258 green but inverted leg used selftest_name default 1 fixed input default cherry-slab; acceptance run 50083615362 ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 SUCCESS after one rerun phase-26 raycast flake 272 tests fmt/clippy0 native0 package x2 BUILD_CMP=identical CHECK_EXIT=0 FITS_EXIT=0 default e2e PASS EXIT:0 phases1-124 inverted SELFTEST=cherry-slab EXIT:1; phase 124 parsed minecraft:cherry_slab[type=top,waterlogged=true] -> securitycraft:reinforced_cherry_slab[type=top,waterlogged=true] screen before playing interact changed true. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend for acceptance run: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 39935e35…464c 56850ae6…f813 verdict recorded disguise keypad tint agrees parsed green-dominant assertion PNGs deleted. Package 439,470 B sha 8a1730564b72f0dfe5e44f53bb2163a99854c6269f988c2ff990a382552950a9 deployed; gates slice strict0 e2e121/121 strict skills notes vision ci verify-sdk1/1 check-recipe-types brief PASS. Next cobbled deepslate slab pair reinforced_cobbled_deepslate_slab -> minecraft:cobbled_deepslate_slab phase 125 at 0.3.16 place minecraft:cobbled_deepslate_slab[type=top,waterlogged=true] owner-interact menu-closed assert securitycraft:reinforced_cobbled_deepslate_slab[type=top,waterlogged=true] parsed ctl block SELFTEST=cobbled-deepslate-slab inverts waterlogged EXIT:1."""
+
+[[versions]]
 version = "0.3.6"
 published = "2026-12-16"
 game = "26.3"
