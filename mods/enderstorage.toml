@@ -31,6 +31,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-17"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "7eb42cd8910e9770a17110dd0f89fc51c05e4415ad33441d5129dced32860565"
+changelog = """- `TankEntity` now renders three wool rings in the frequency's colours around the cauldron body plus the fluid level inside its bowl, driven by the tank's declared `fluids` compound sent via the new update tag; the tick re-syncs the block when the switch or merge changes what the client draws.
+- TDD hosted red run 50102305082 (unit `EXIT:101` missing tank render API; e2e `FAIL: 8,000 mB drew no fluid pixels (0)` `EXIT:1`); green run 50118841847 (`ROUTE_DECISION backend=github kind=full`).
+- In game: `band pixels: blue tank blue=12534 | white tank blue=0 | vanilla cauldron blue=0`; `water pixels: empty=0 8,000 mB=2816 full=5077`; default PASS/`EXIT:0`, inverted SELFTEST FAIL/`EXIT:1`.
+- 84 tests (80 + 4), fmt/clippy `EXIT:0`, package x2 byte-identical, check/fits `EXIT:0`, verify-sdk-package 1/1; all final gates exit 0.
+- Package 0.2.18: 85,536 B, sha256 `7eb42cd8910e9770a17110dd0f89fc51c05e4415ad33441d5129dced32860565`.
+- Next slice: tank input/output dial and redstone control (powered tank refuses bucket fills/drains)."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
