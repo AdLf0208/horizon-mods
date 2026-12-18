@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.49"
+version = "0.1.50"
 published = "2026-12-17"
 game = "26.3"
 file = "the_lost_cities.hmod"
-sha256 = "3191c4492e4c09b2c50d678335c3f9aa8317b35b9fcf09b76522b00ddd5ec6ec"
-changelog = """Decode parts/building5_3.json (47th part, 0.1.49): 2,618 B sha256 8978ef22..., 16x16, 6 slices, 900 non-space (#742 a88 =24 _24 l6 F4 T4 -4 .4); independent re-run 46 existing windows +0, new ladder window 6, rim 6; 118 tests (was 115).\n\nProven hosted: red 50313978472 unit EXIT:101 six E0425 BUILDING_5_3_PART_JSON; green 50381652728 at 7ec3f5b: 118 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1; BUILDING53 family inversion run 50383355366 FAIL (part authored 6 ladders; inverted expected 0) EXIT:1. Package 89,332 B sha256 3191c4492e4c09b2c50d678335c3f9aa8317b35b9fcf09b76522b00ddd5ec6ec."""
+sha256 = "79b4bdc70c3c865d8f6538acfc33761aeaea9988e720fc76cea9dd8e73ac476b"
+changelog = """Decode parts/building5_4.json (fourth/last part of fifth building family, 0.1.50): 2,618 B sha256 c740e5cf..., 16x16, 6 slices, 844 non-space cells, does not mirror building5_3; embedded byte-identically; band table occupied 256/256 -> base 6..11 (84 cells overwritten) sharing six layers with rails_down2; 47/47 existing e2e windows unchanged (+0), own ladder 0->6, rim 6. 121 tests (was 118).\n\nProven hosted: red 50388116412 6x E0425 BUILDING_5_4_PART_JSON unit EXIT:101; green 50389311134 at 7ec3f5b: 121 tests pass, fmt/clippy 0 warnings, two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0 (read-backs 7,6,9 / 7,11,9, fill count 6, vanilla control 0), generic SELFTEST=1 EXIT:1; family counterfactual 50390970699 BUILDING54_SELFTEST FAIL (authored 6 ladders; inverted expected 0) EXIT:1. Package 90,082 B sha256 79b4bdc70c3c865d8f6538acfc33761aeaea9988e720fc76cea9dd8e73ac476b."""
 
 [[versions]]
 version = "0.1.47"
