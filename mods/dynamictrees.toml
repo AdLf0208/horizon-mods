@@ -34,14 +34,12 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
-version = "0.1.20"
+version = "0.1.21"
 published = "2026-12-17"
 game = "26.3"
 file = "dynamictrees.hmod"
-sha256 = "b9b0771e7c046da600d012388affc6b5257c9bd3fa72f7d11d494b681acb86cb"
-changelog = """Add the mega seed recipe: pin crafting kind dynamictrees:mega_seed over pure rule MEGA_SEED_PAIRS/four_of_one/mega_seed_result, jar recipe file carried byte-identically; four spruce seeds give dynamictrees:mega_spruce_seed and consume seeds, four oak seeds/seeds in wrong count craft nothing; undergrowth route recorded blocked(no-dt-worldgen-host).
-
-Proven hosted in run 50301306107 at 7ec3f5b: 73 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 2 read-open frames. Package 165,054 B sha256 b9b0771e7c046da600d012388affc6b5257c9bd3fa72f7d11d494b681acb86cb."""
+sha256 = "93013489764e222afc51f1715d26a704c44c2e915acc00b1f8a17ed1f1da803c"
+changelog = """Add the undergrowth species oak_undergrowth/jungle_undergrowth as port-authored dynamictrees:undergrowth feature type (register_feature_type) with two leaves blocks; runtime carries species, one-trunk/five-leaf shape, species config field; glue UndergrowthFeature places bush only on accepted soil into air all-or-nothing.\n\nProven hosted: red 50312341406 76 tests/3 new failed (73 passed, EXIT:101); green 50370063889 at 7ec3f5b: 76 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0 (grass->oak_branch cap oak_undergrowth_leaves; jungle->jungle_undergrowth_leaves; stone->air; leaves #minecraft:leaves, trunk #minecraft:logs; shears drop oak_leaves), inverted SELFTEST FAIL/EXIT:1 with 3 read-open frames. Package 171,613 B sha256 93013489764e222afc51f1715d26a704c44c2e915acc00b1f8a17ed1f1da803c."""
 
 [[versions]]
 version = "0.1.15"
