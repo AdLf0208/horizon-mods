@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "5c50f573fa9c14245ecb2ab837ed339dd6f4eb1b754e2db49312ceaa9c4e7d6f"
+changelog = """Add the machines' break behaviour: a broken machine drops its contents and saved settings in a carried block_entity_data component and restores them on placement, while settings-bearing machines like the Energy Transmitter keep their configuration.
+
+Proven hosted in run 50208325160 and inverted leg 50209710166 at 7ec3f5b: 65 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and SELFTEST=breakdrop FAIL/EXIT:1. Package 119,326 B sha256 5c50f573fa9c14245ecb2ab837ed339dd6f4eb1b754e2db49312ceaa9c4e7d6f."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
