@@ -18,9 +18,12 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
-version = "0.2.0"
-published = "2026-12-18"
+version = "0.2.1"
+published = "2026-12-17"
 game = "26.3"
 file = "apothic_spawners.hmod"
-sha256 = "3c83188c072dcb865022fd99e0298b3fa954aed246eff5ba84bd4ebb56c120ab"
-changelog = """First publication of Apothic Spawners: a configurable spawner block with its own block entity (delays, counts, ranges, health, echoing, ignore flags, redstone control, no-AI, silent, youthful, burning), modifier items with their quartz inverses, spawn-egg setting, the silk-touch drop that keeps the stats, the in-place vanilla-spawner bridge, and the unstable detonation (a 60-tick countdown, then a radius-8 blast, a cluster of the contained mob and the unstable loot table). Proven hosted in run 50229666552 at 7ec3f5b: 15 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 29,459 B sha256 3c83188c072dcb865022fd99e0298b3fa954aed246eff5ba84bd4ebb56c120ab. All carried assets are regenerated (zero jar-derived asset bytes; code MIT)."""
+sha256 = "d179c63cbd09e5f4b64e6f3c5d4e7774800e1144ed73e54626be8a6c0a806e01"
+changelog = """Add vanilla-spawner saved-data decode and modifier clicks: silk-touched vanilla spawner re-placed with min_delay 300/max_delay 900/spawn_count 3/max_nearby 8/player_range 24/spawn_range 5 and zombie; in-place conversion carried 250/850/2/7/20/3 skeleton and consumed one item; sugar 200->190, quartz inverse ->200, chorus no_ai 1b, stick control unchanged; shared decode_vanilla_spawner + consume-only-on-success guard.
+
+Proven hosted in run 50302359893 at 7ec3f5b: 16 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 32,599 B sha256 d179c63cbd09e5f4b64e6f3c5d4e7774800e1144ed73e54626be8a6c0a806e01."""
+
