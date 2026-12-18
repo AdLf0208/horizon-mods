@@ -32,14 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.17"
+version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
 file = "extradisks.hmod"
-sha256 = "084f6cbe32c6439b26ffe0a7ee8d83281c79ca698481df5ff02be864b9777d76"
-changelog = """Add the machine casing (block) and advanced storage housing (item) with declarations, blockstate, models, items/ definitions, jar textures, loot table and creative entries; chemical ladder re-gate stays blocked(no-chemical-capability).
+sha256 = "525384c86b496c8fa8fcbfe249bf29c3ececcf25dd605dfc0bdcdb492d430e9c"
+changelog = """Add the eight item storage parts (256k ... infinite_item_storage_part): all eight given, read back with count 3 and no extradisks:storage component, /extradisks disk info refuses each by name while the infinite item disk differential carries the component after a 1,000-item insert.
 
-Proven hosted in run 50290055512 at 7ec3f5b: 38 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (casing placed and state read back, info refused, survival break drops casing) and inverted SELFTEST EXIT:1. Package 134,555 B sha256 084f6cbe32c6439b26ffe0a7ee8d83281c79ca698481df5ff02be864b9777d76."""
+Proven hosted in run 50298841110 at 7ec3f5b: 39 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 148,661 B sha256 525384c86b496c8fa8fcbfe249bf29c3ececcf25dd605dfc0bdcdb492d430e9c."""
 
 [[versions]]
 version = "0.2.14"
