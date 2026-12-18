@@ -29,6 +29,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-18"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "44e0e302fa926fe3cf030354196932fbcf449bef566aaee624b00c3b3229419a"
+changelog = """- Re-cut at pin `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` (0a875da's SDK assets are 404 on the download server; mandatory move) — no Rust source changed, zero breaking-list hits; version/pin updated in `horizon-mod.toml`.
+- Re-gated the four Create-interop families at the current pin: goggles-style readout, mode wrench, `PhysicsBlock`, display-link source all remain `blocked(no-mod-to-mod-api)`; measured pin delta (+105 hooks, +25 traits, +236 handles, +7 functions, +278 types, 0 removed) contains no mod-to-mod/display-source/wrench/kinetic surface, and `Host::block_entity` + `block_entity_data` cannot be proven in a single-package harness.
+- Hosted TDD: red run 50162522290 (old pin SDK fetch `curl: (22) … 404`); final green run 50192809852 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): 123 tests, clippy/fmt clean, package x2 `BUILD_CMP=identical` 223,527 B, check/fits `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST `FAIL` `EXIT:1`. Two harness defects fixed along the way (hosted port-root computation, SELFTEST acceptance marker).
+- Delivered package 0.2.17: 223,527 B, sha256 `44e0e302...`, deployed by mirror; gates check-slice strict0, e2e 3/3 + createaddition-e2e 76/76, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: nothing new workable at 7ec3f5b; closes until a newer pin stamps a mod-to-mod surface or Create publishes a Rust contract."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-11-24"
 game = "26.3"
