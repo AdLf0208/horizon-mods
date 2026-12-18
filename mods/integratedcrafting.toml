@@ -40,6 +40,18 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-18"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "2570e05d02c3b5a6782b313947e3c1608f63dc0ac55780173f6d8605de284f03"
+changelog = """- Settings screen's target button: a second button beside the blocking one draws `Target: auto` / `Target: <side>` from menu data slot 1, cycles the saved target through the game's six sides and clears back to the adjacency scan via the server menu-button path; the target key is removed from the saved compound when cleared.
+- Engine/glue: `SETTINGS_TARGET`, `SETTINGS_TARGET_BUTTON`, `target_label`/`target_cycle`/`target_code`/`target_from_code`, `Layout.settings_target`, `cycle_saved_target`; menu `data_slots: 2`.
+- Hosted TDD: red runs 50143323446 (in-game `FAIL: M the target button advances the saved side ... target west`, `EXIT:1`) and 50148480943 (unit `EXIT:101`, 18 errors naming the missing surface); green final run 50167586240 (`backend=github kind=full runner_label=ubuntu-24.04`) SUCCESS: 102 passed, fmt/clippy/native-build `EXIT:0`, e2e PASS `EXIT:0`, inverted `SELFTEST=1` `FAIL: M selftest: expected the old target ... target east (selftest, must fail)` `EXIT:1`.
+- Delivered package 0.2.14: 83,116 B, sha256 `2570e05d...`, built twice byte-identical (`BUILD_CMP=identical`), check/fits `EXIT:0`; gates check-slice strict0, e2e 22/22, skills notes/vision/ci, verify-sdk-package 1/1; 2 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: comparator output (`analog_output` hook)."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
