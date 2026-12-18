@@ -38,6 +38,17 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628"
+changelog = """Carry the gear sets' drop chances: the ranger chainmail/bow set and the brute golden/axe set expose their `drop_chances` on the items, matching the jar's gear definitions.
+
+Proven hosted in run 50204950697 (GitHub ubuntu-24.04) at 7ec3f5b: 104 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 with the vanilla control's equipment carrying no drop_chances, and inverted SELFTEST EXIT:1 on the ranger mainhand chance. Package: 82,684 B, sha256 50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
