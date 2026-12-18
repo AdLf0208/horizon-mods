@@ -29,6 +29,16 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "dysoncubeproject.hmod"
+sha256 = "4c1738ceea9406ed268b5e36758c0d31c685c31a447a3b47e461c120585a168c"
+changelog = """Add the ejector's one-slot menu: input moved from saved compound into a declared container slot; right-clicking the shell opens the menu, slot accepts only the four components at stack 1, tick/bar/hopper/menu share it; in game clicked beam bar 7/120 and take-back emptied it with 2 read-open frames.
+
+Proven hosted in run 50291817425 at 7ec3f5b: 84 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 96,382 B sha256 4c1738ceea9406ed268b5e36758c0d31c685c31a447a3b47e461c120585a168c."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-17"
 game = "26.3"
