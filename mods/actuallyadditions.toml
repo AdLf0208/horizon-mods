@@ -40,15 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
-version = "0.2.52"
+version = "0.2.54"
 published = "2026-12-17"
 game = "26.3"
 file = "actuallyadditions.hmod"
-sha256 = "d30fd5264fe3f3d0cf3ee3c48c2bf11493d45d41a5d33a5269492eebd70611f2"
-changelog = """- Slice 51: Empowerer's Palis chain — `palis_crystal` + `empowered_palis_crystal` items, `laser/crystalize_palis_crystal` carry (`#c:gems/lapis` -> palis at 40 CF), fourth Empowerer row (cyan dye + 3x prismarine shard, first triply repeated modifier), `c:gems/lapis` and `c:dyes/cyan` tags, K9 beam leg, Palis rig with wrong-ring differential, SELFTEST=empower moved to it.
-- Hosted TDD red run 50098389279: unit 242 passed / 1 failed (palis row absent, exit 101), e2e FAIL recipe none EXIT:1; beam leg passed. Green run 50155103605: 243 passed, e2e PASS EXIT:0, named inversion FAIL SELFTEST empower EXIT:1.
-- Package 0.2.52: 624,061 B, sha256 d30fd5264fe3f3d0cf3ee3c48c2bf11493d45d41a5d33a5269492eebd70611f2, 668 entries, built x2 byte-identical, check/fits 0, stale README drift fixed via branch docs commit + hosted rerun; gates check-slice strict0, e2e 50/50, skills notes/vision/ci, verify-sdk-package 1/1; 4 frames read-open, verdict recorded, PNGs deleted.
-- Next slice: Empowerer's Emeradic chain — crystalize_emeradic_crystal (#c:gems/emerald -> emeradic_crystal at 100 CF) and empowering/emeradic -> empowered_emeradic_crystal (lime dye, short grass, a minecraft:saplings member, a c:slimeballs member); beam converts dropped emerald into one emeradic_crystal at 1,000 CF gate + 100 CF; four charged stands finish reading empowered_emeradic_crystal x1 with stands drained; differential swaps one ring item for stick (no output, modifiers kept); SELFTEST=empower inverts."""
+sha256 = "8e89f3519cfe1572c91c3c2742fbb638e5d43521db6bbecdf67bfa8efc4a4577"
+changelog = """Add the Empowerer Void chain: laser/crystalize_void_crystal (#minecraft:coals -> void_crystal at 60 CF), the void_crystal item, empowering/void -> empowered_void_crystal, plus c:dyes/black and c:stones tags; recipe checker expands game tags.
+
+Proven hosted in run 50275650353 at 7ec3f5b: 245 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=empower EXIT:1. Package 633,123 B sha256 8e89f3519cfe1572c91c3c2742fbb638e5d43521db6bbecdf67bfa8efc4a4577."""
 
 [[versions]]
 version = "0.2.51"
