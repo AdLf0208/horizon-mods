@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.24"
+version = "0.2.25"
 published = "2026-12-17"
 game = "26.3"
 file = "constructionstick.hmod"
-sha256 = "5576f9c35101ba9a99ae53eba145853cae78cadd615dd7d8dd0d5add09683398"
-changelog = """Add container-sourced supply: ITEM_ITEMS at ItemPlace reachable from use_on; bundle contents count as supply and are spent from the bundle. In game no loose stone, bundle holding 3 stone paid 3-block fill, second click on fresh plane placed nothing once drained; inverted SELFTEST=container FAIL/EXIT:1. Shulker box contents blocked(no-vanilla-item-container-size); direction=player blocked(no-placement-state-query); option write side blocked(no-client-to-server-action); canSurvive query blocked; placed_block trigger blocked.\n\nProven hosted: red 50298696655 E0425 take_from_slots x5 EXIT:101; green 50375365274 at 7ec3f5b: 75 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check 0/fits made for, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1. Package 150,528 B sha256 5576f9c35101ba9a99ae53eba145853cae78cadd615dd7d8dd0d5add09683398."""
+sha256 = "9e2e062528ff124d8b1cf4587df64a07e1ca9c2a02a860f370ee4b19c8cc8c3a"
+changelog = """Add shulker box contents supply through minecraft:container component: ContainerEntry/container_total/container_take pure rules + glue; in game phase 25a shulker stick plane stone before 0 -> after 3, second click 0 -> 0 (bundle phase unchanged); 76 unit tests (was 75).\n\nProven hosted: red 50389549369 failed compile exactly new test (E0422 ContainerEntry x3, E0425 container_total x3, container_take x6 EXIT:101); green 50392335271 at 7ec3f5b (Groundbox runner): 76 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST=1 EXIT:1; family inversion 50394158139 SELFTEST=container FAIL/EXIT:1 (shulker click placed 3 blocks expected 0) with 2 read-open frames. Package 152,561 B sha256 9e2e062528ff124d8b1cf4587df64a07e1ca9c2a02a860f370ee4b19c8cc8c3a."""
 
 [[versions]]
 version = "0.2.21"
