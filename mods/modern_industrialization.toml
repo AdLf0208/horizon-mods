@@ -33,17 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.41"
+version = "0.2.43"
 published = "2026-12-17"
 game = "26.3"
 file = "modern_industrialization.hmod"
-sha256 = "8dc1333c70529ba7f969fa789bd67a1e48367c47a31829c7213828620b2f565e"
-changelog = """- Slice 42: assembler's blocked remainder unlocked by basic machine hull + cable chain — jar-first census: `basic_machine_hull` jar block+item (blockstate, cube-all model, self-drop loot, lang); `tin/electrum/aluminum_cable` items only (jar pipe-loader delegates rendered flat over jar electricity texture, recorded deviation); two rubber fluids declared. Assembler census 29→37 carried files (41→49 rows), 302→294 blocked; 8 unlocked files = two basic energy hatch rows + six cable rows; no row lost.
-- Hosted TDD red run 50142289107 @`614b019`: fmt green, `cargo test` FAILED 187 passed; 3 failed `EXIT:101` (`sdk-test-red-cables.log`); e2e ladder-gated and did not run.
-- Hosted green run 50145099425 @`79d5fb3` (`kind=full runner_label=ubuntu-24.04`): 190 passed, clippy 0 warnings, package x2 identical, CHECK/FITS `EXIT:0`, e2e PASS `EXIT:0` with BU hull placed/read back + four items give-accepted, BU2 28000/32000 FE exactly 3 aluminum_cable from 3 wires + 30 mB rubber, BU3 16000/32000 FE exactly 1 lv_energy_input_hatch hull + tin cable consumed, BU4 control, inverted SELFTEST `EXIT:1`.
-- Stale packed README found by verify-sdk-package; current README pushed to test branch and package re-run; final run 50154731964 @`73999f4` (Groundbox managed runner) deployed package.
-- Delivered package 0.2.41: 938,823 B, sha256 `8dc1333c70529ba7f969fa789bd67a1e48367c47a31829c7213828620b2f565e`, verify-sdk 1/1 (all packed files tree bytes); six final gates all `EXIT:0`.
-- Next slice: still-blocked assembler remainder next batch — fluid_pipes 23, analog_circuit 22, turbo_machine_hull 18, motor 17, advanced_machine_hull 16, electronic_circuit 16, steel_machine_casing 16; register one family at a time, census re-derived after each."""
+sha256 = "309d1db222e498ff795b383e80bac5faf074cc30996a6e4f97f513741cd3bba2"
+changelog = """Add the assembler's next carried component batch (EV energy input hatch and bronze casing etc): 195 unit tests, package x2 identical; BU7 EV energy input hatch built (hull alone takes nothing -> exactly 16,000 FE, 1 hatch, both inputs consumed) and BU8 bronze casing (exactly 16,000 FE, 1 casing, inputs consumed); census 75 carried files / 119 rows / 256 blocked.
+
+Proven hosted in run 50293290069 with named SELFTEST=assembler FAIL/EXIT:1 at 7ec3f5b: 195 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0. Package 1,000,153 B sha256 309d1db222e498ff795b383e80bac5faf074cc30996a6e4f97f513741cd3bba2."""
 
 [[versions]]
 version = "0.2.33"
