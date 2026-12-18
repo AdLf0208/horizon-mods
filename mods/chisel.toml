@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.32"
+version = "0.2.33"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "084258022c9535e5949b49a24d29ffb10f1f5b0c0073ee62ffb60bbcb79a5969"
-changelog = """Add the spruce_planks chisel family: 15-member group (vanilla + 14 styles), content regenerated 2026 files, pickaxe tag byte-identical; 117 tests (was 114).\n\nProven hosted: red 50398334802 E0425 SPRUCE_PLANKS_FAMILY unit EXIT:101; green 50399799401 at 7ec3f5b: 117 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (minecraft:spruce_planks -> braid -> crude_horizontal; vertical wraps to minecraft:spruce_planks), inverted SELFTEST=spruceplanks FAIL/EXIT:1. Package 805,938 B sha256 084258022c9535e5949b49a24d29ffb10f1f5b0c0073ee62ffb60bbcb79a5969."""
+sha256 = "39cf06d48be5a835dc462151fd9fc91d2749c88a9c1cc6130b0f6f4b3f52f815"
+changelog = """Iron block family: all 15 chisel:iron_block styles wired with conversion/left-click and recipe/loot parity (smallest remaining family; next glass at 19). Hosted red run 50406292159 failed on exactly the 2 new tests; green run 50407341499 passes 120 unit tests (baseline 117+3), fmt/clippy 0 warnings, package built twice byte-identical, check/fits EXIT:0, e2e default+control PASS+EXIT:0; inverted SELFTEST=iron FAIL+EXIT:1 (vanilla iron_block became chisel:brick/iron_block). Delivered chisel.hmod 852,307 B sha256 39cf06d4…f815 (2161 entries)."""
 
 [[versions]]
 version = "0.2.20"
