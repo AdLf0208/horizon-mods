@@ -86,6 +86,28 @@ fn online_player_uuid(host: &dyn ServerHost, name: &str) -> Option<u128> {
         .map(|p| p.uuid())
 }
 
+/// The SMP's `/pc`: social spy shows it to every spy but the sender, as typed. Who else hears it is the
+/// SMP's to decide (and it may refuse it), so the spy copy doesn't depend on that.
+fn spy_on_proximity(s: &mut State, from: u128, name: &str, text: &str) {
+    let line = s
+        .messages
+        .text("spy-proximity-format", &[("from", name), ("message", text)]);
+    let spies: Vec<u128> = s
+        .toggles
+        .socialspy
+        .iter()
+        .filter_map(|k| store::parse_uuid(k))
+        .filter(|&u| u != from)
+        .filter(|&u| s.entities.values().any(|&on| on == u))
+        .collect();
+    s.outbox.extend(spies.into_iter().map(|u| Queued {
+        to: u,
+        node: Some(perm::SOCIALSPY),
+        skip: None,
+        line: line.clone(),
+    }));
+}
+
 fn acting_held(host: &dyn ServerHost) -> Flow {
     cancel(acting(host).is_some_and(held))
 }
@@ -690,6 +712,7 @@ impl Hooks for Mod {
             event.replies.push(none);
             return Flow::Cancel;
         }
+        let proximity = actions::proximity_message(line);
         let refused = state::with(|s| {
             if s.frozen(uuid) && !freeze::command_allowed(line, &s.config.freeze.allowed_commands) {
                 return Some(s.messages.text("frozen-command", &[]));
@@ -729,6 +752,9 @@ impl Hooks for Mod {
                         eprintln!("[staff-tools] whispers.log: {e}");
                     }
                 }
+            }
+            if let Some(text) = &proximity {
+                spy_on_proximity(s, uuid, name, text);
             }
             None
         })
@@ -1954,6 +1980,35 @@ mod tests {
             "last_positions must still be purged even when whispers.log fails"
         );
 
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn social_spy_shows_proximity_chat_to_every_spy_but_the_sender() {
+        let _serial = serial();
+        let dir = store::scratch("spy-proximity");
+        start(&dir);
+        let queued = state::with(|s| {
+            for uuid in [10, 30, 40, 50] {
+                s.entities.insert(uuid as i32, uuid);
+            }
+            // 10 says it, 30 and 40 are spies, 50 is no spy.
+            for uuid in [10, 30, 40] {
+                s.toggles.socialspy.insert(store::uuid_string(uuid));
+            }
+            spy_on_proximity(s, 10, "Alice", "hello there");
+            let line = s.messages.text(
+                "spy-proximity-format",
+                &[("from", "Alice"), ("message", "hello there")],
+            );
+            (
+                s.outbox.iter().map(|q| q.to).collect::<Vec<_>>(),
+                s.outbox.iter().all(|q| q.line == line),
+            )
+        })
+        .unwrap();
+        assert_eq!(queued, (vec![30, 40], true));
         state::set(None);
         let _ = std::fs::remove_dir_all(&dir);
     }
