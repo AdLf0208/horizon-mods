@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.28"
+version = "0.2.29"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "5c4f8ffe436e625bc7fa4971c71b7e89ffa7a01b8f8bbb8fa128074da7e7fdab"
-changelog = """Add the emerald_block chisel family: 14 styles (carried content; 105 unit tests, package 1465 entries).\n\nProven hosted: red 50315535502 failed E0425 EMERALD_BLOCK_FAMILY EXIT:101; green 50368560841 at 7ec3f5b: 105 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST=emerald FAIL/EXIT:1. Package 559,496 B sha256 5c4f8ffe436e625bc7fa4971c71b7e89ffa7a01b8f8bbb8fa128074da7e7fdab."""
+sha256 = "6919d843e4e95eb1d131ced153b339bafcbc190456ae1d2180101dacdb049e8a"
+changelog = """Add the gold_block chisel family: 14 jar styles + vanilla base = 15-member group (brick, cart, coin_heads, coin_tails, crate_dark, crate_light, largeingot, plates, rivets, simple, smallingot, space, spaceblack, star; no pillar/twist), all mineable/pickaxe; package 608,826 B.\n\nProven hosted: red 50378604467 failed E0425 GOLD_BLOCK_FAMILY EXIT:101; green 50379826800 at 7ec3f5b: 108 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (gold -> brick -> cart, star wraps to vanilla), inverted SELFTEST=gold FAIL/EXIT:1. Package 608,826 B sha256 6919d843e4e95eb1d131ced153b339bafcbc190456ae1d2180101dacdb049e8a."""
 
 [[versions]]
 version = "0.2.20"
