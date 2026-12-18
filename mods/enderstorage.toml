@@ -31,6 +31,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-18"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "f9dcfb546c685d3950739a7f95dd052290e6243359f9570d951f430722b6cb88"
+changelog = """- Slice: the tank's comparator output — jar re-derived `TileEnderTank.comparatorOutput = 14 * amount / capacity + (amount > 0 ? 1 : 0)`, `BlockEnderStorage.hasAnalogOutputSignal` true; `runtime::tank_comparator` + `TankPart`'s two BlockPart methods (`has_analog_output`/`analog_output`) reading a position map the tank tick publishes, with `NeighbourUpdate::OutputSignal` on change; chest container comparator untouched.
+- Hosted TDD: red run 50167542725 (`E0425 cannot find function tank_comparator`, `EXIT:101`), fmt-only red 50169978005 kept honestly; green run 50172444055 (`backend=github kind=full runner_label=ubuntu-24.04`): fmt/clippy `EXIT:0`, 88 passed, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST `FAIL` `EXIT:1`.
+- In game: comparator beside the tank unpowered at 0 while empty; `powered=true` and wire 4 / 8 / 15 at the parsed 4,000 / 8,000 / 16,000 mB; vanilla cauldron differential 1 and 3 on the same wire.
+- Delivered package 0.2.20: 89,795 B, sha256 `f9dcfb54...`, 25 entries; gates check-slice strict0, check-e2e-logs 69/69, skills notes/vision/ci, verify-sdk-package 1/1; 16 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the dial's visual swing (invert flag rotation in `BlockEntityDrawContext`)."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
