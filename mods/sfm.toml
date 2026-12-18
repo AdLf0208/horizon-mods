@@ -29,14 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.16"
+version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
 file = "sfm.hmod"
-sha256 = "733c5bc7bac5af767319e4ebf03206f17dcc2955b23d1d577200dfe8295f882c"
-changelog = """Add the HAS resource disjunction (resourceIdDisjunction : resourceId (OR resourceId)*): phase AA parses hthen 5 helse 0 for 2 stone + 2 dirt across disjunction and hthen 5 helse 5 for a single id.
-
-Proven hosted in run 50285589559 at 7ec3f5b: 131 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 94,519 B sha256 733c5bc7bac5af767319e4ebf03206f17dcc2955b23d1d577200dfe8295f882c."""
+sha256 = "4bdccdbd54ebb02d9041b7cae726fd90e4c3f761b0d101e4e9de94473937f110"
+changelog = """Add SIDE forms LEFT/RIGHT/FRONT/BACK resolving through the labelled block's own facing state (upstream Side.resolve): LevelRef::block_property over LevelHost::state_property/block_state; furnace facing north reads fuel by FRONT/BACK/LEFT/RIGHT and input by TOP, chest FRONT reads chest, brewing stand no-facing moves nothing by FRONT and all by plain form.\n\nProven hosted: red 50372960542 133 passed/3 new relative-side tests failed EXIT:101; green 50385128806 at 7ec3f5b: 136 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1. Package 96,542 B sha256 4bdccdbd54ebb02d9041b7cae726fd90e4c3f761b0d101e4e9de94473937f110."""
 
 [[versions]]
 version = "0.2.13"
