@@ -22,6 +22,14 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-17"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "b33190b5b979f714befc2f93a51adeae2441a1ea21547aaa45fe490355b50bee"
+changelog = """Add the crank handle side (facing): both crank wheels carry facing (six values default north), CrankPlacement BlockPart derives facing and axis from clicked face at placement, blockstates regenerated (54 variants/wheel); in game east-face placement reads [axis=x,facing=east,speed=stop], floor reads [axis=y,facing=up,speed=stop], turned pin still answers ccp_speed rpm=32 class=fwd. Parent create_reborn 0.1.20 re-check: brake and mechanical saw still absent.\n\nProven hosted in run 50306643427 at 7ec3f5b: 22/22 tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 2 read-open frames. Package 26,576 B sha256 b33190b5b979f714befc2f93a51adeae2441a1ea21547aaa45fe490355b50bee."""
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-17"
 game = "26.3"
