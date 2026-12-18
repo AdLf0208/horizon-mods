@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.27"
+version = "0.2.28"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "9562f460bb63f25e1a7d4d727820db25af694ceb260b38e2dcbc2523e50cdbea"
-changelog = """Add the dark_oak_planks chisel family: 14 styles, all in mineable/axe only (content 1210->1359 files, +149; only lang/creative tab changed among pre-slice files, pickaxe tag byte-identical).\n\nProven hosted in run 50308191256 at 7ec3f5b: 102 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=darkoakplanks FAIL/EXIT:1. Package 525,141 B sha256 9562f460bb63f25e1a7d4d727820db25af694ceb260b38e2dcbc2523e50cdbea."""
+sha256 = "5c4f8ffe436e625bc7fa4971c71b7e89ffa7a01b8f8bbb8fa128074da7e7fdab"
+changelog = """Add the emerald_block chisel family: 14 styles (carried content; 105 unit tests, package 1465 entries).\n\nProven hosted: red 50315535502 failed E0425 EMERALD_BLOCK_FAMILY EXIT:101; green 50368560841 at 7ec3f5b: 105 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST=emerald FAIL/EXIT:1. Package 559,496 B sha256 5c4f8ffe436e625bc7fa4971c71b7e89ffa7a01b8f8bbb8fa128074da7e7fdab."""
 
 [[versions]]
 version = "0.2.20"
