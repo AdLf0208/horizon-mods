@@ -641,6 +641,10 @@ impl Hooks for Mod {
             s.restock_due.remove(&uuid);
             s.player_second.remove(&uuid);
             s.kit_used.remove(&uuid);
+            s.teleport_visits.remove(&uuid);
+            for visits in s.teleport_visits.values_mut() {
+                visits.remove(&uuid);
+            }
             s.report_menus.remove(&uuid);
             s.anchors.remove(&uuid);
         });
