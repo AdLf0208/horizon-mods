@@ -30,14 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.24"
+version = "0.2.25"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "91fb393160f6cc84f1e81fc83d261e021ddaf0aaeb9e3dcc317143f824a7cb16"
-changelog = """Add the acacia_planks family (14 styles): braid, crude_horizontal/paneling/vertical, encased/large/smooth, large, log_bordered, paneling, shipping_crate, smooth, stacked and vertical; place chisel:braid/acacia_planks -> dig reads back chisel:crude_horizontal/acacia_planks by id and vertical wraps to minecraft:acacia_planks.
+sha256 = "12c87f732946200ff90b7c05c46eb4926b17ac96f41820891e6379b19e557e66"
+changelog = """Add the birch_planks family (14 styles): place chisel:braid/birch_planks, dig and read back chisel:crude_horizontal/birch_planks by id, vertical wraps to minecraft:birch_planks; 912 -> 1061 content files.
 
-Proven hosted in run 50283588617 at 7ec3f5b: 93 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=acaciaplanks FAIL/EXIT:1. Package 329,109 B sha256 91fb393160f6cc84f1e81fc83d261e021ddaf0aaeb9e3dcc317143f824a7cb16."""
+Proven hosted in run 50295379081 at 7ec3f5b: 96 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=birchplanks FAIL/EXIT:1. Package 394,189 B sha256 12c87f732946200ff90b7c05c46eb4926b17ac96f41820891e6379b19e557e66."""
 
 [[versions]]
 version = "0.2.20"
