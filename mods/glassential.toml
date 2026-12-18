@@ -30,6 +30,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "ba8ca9a0189e85106ff8ac1cbd0b3fee8d4d6b2a78fbce220a06a3f7f320f0ab"
+changelog = """Add gravity-glass fall-distance writes for item/non-mob targets via the pin's EntityRef::run_command + /data merge entity path (item fall_distance=0.0345 vs air 11.957), restoring the saved double with SELFTEST EXIT:1; the interrupted colour-able-shapes-tint slice is parked under var/migration/parked-glassential-shapes-tint.
+
+Proven hosted in run 50272822528 at 7ec3f5b: 71 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 640,244 B sha256 ba8ca9a0189e85106ff8ac1cbd0b3fee8d4d6b2a78fbce220a06a3f7f320f0ab."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-18"
 game = "26.3"
