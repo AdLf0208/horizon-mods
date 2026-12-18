@@ -35,6 +35,18 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-18"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "06702766d3e5296039a09abe5cf3d80168e5727debb4de9ae95df8a61938c0d9"
+changelog = """- Slice: partial landing of `blood_mushroom_bog` (jar row 8; `POINTS` 12, `BIOMES` 9, status `biomes=9 points=12`), the `undergarden:droopvine`/`droopvine_plant` blocks (jar `glowy` state, light 10, shapes, growing-plant pair) and `droopvine_item`, proven in game by locate/`execute if biome` and setblock/give read-backs.
+- Blocked: `undergarden:droopvine` placed feature → `blocked(undergarden:undergarden_cave)` (measured natural count 0 in a located bog, 0/16 nearest depthrock cells with air below, `/place feature undergarden:droopvine` refused: `Can't find element … in registry 'minecraft:worldgen/feature'`). The carver would unblock it.
+- Hosted TDD: red in game 50145752812 (`FAIL: status does not report 9 biomes`, `EXIT:1`) → unit red 50155668388 (`29 passed; 2 failed`) → final green run 50194254562 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): 27 tests, default e2e PASS `EXIT:0`, inverted SELFTEST `FAIL: SELFTEST expected no droopvine blocks, found undergarden:droopvine…` `EXIT:1`; package x2 `BUILD_CMP=identical` 224,390 B.
+- Delivered package 0.2.7: 224,390 B, sha256 `06702766...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 10/10, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: `undergarden:utherium_growth` (two placed features in the already-carried `depths`, step 4) or the carver unblocking droopvine."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"
