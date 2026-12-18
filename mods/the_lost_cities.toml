@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.50"
+version = "0.1.51"
 published = "2026-12-17"
 game = "26.3"
 file = "the_lost_cities.hmod"
-sha256 = "79b4bdc70c3c865d8f6538acfc33761aeaea9988e720fc76cea9dd8e73ac476b"
-changelog = """Decode parts/building5_4.json (fourth/last part of fifth building family, 0.1.50): 2,618 B sha256 c740e5cf..., 16x16, 6 slices, 844 non-space cells, does not mirror building5_3; embedded byte-identically; band table occupied 256/256 -> base 6..11 (84 cells overwritten) sharing six layers with rails_down2; 47/47 existing e2e windows unchanged (+0), own ladder 0->6, rim 6. 121 tests (was 118).\n\nProven hosted: red 50388116412 6x E0425 BUILDING_5_4_PART_JSON unit EXIT:101; green 50389311134 at 7ec3f5b: 121 tests pass, fmt/clippy 0 warnings, two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0 (read-backs 7,6,9 / 7,11,9, fill count 6, vanilla control 0), generic SELFTEST=1 EXIT:1; family counterfactual 50390970699 BUILDING54_SELFTEST FAIL (authored 6 ladders; inverted expected 0) EXIT:1. Package 90,082 B sha256 79b4bdc70c3c865d8f6538acfc33761aeaea9988e720fc76cea9dd8e73ac476b."""
+sha256 = "9c667459e3c71c211134133c765c439c24c8bca318bce7be4af1660389bc2e87"
+changelog = """Decode parts/center00_3.json (centre family, 0.1.51): 2,618 B sha256 37672a78..., 16x16, 6 slices, 771 non-space cells (#426 a126 Q107 S97 )12 F2 T1); base 12..17 sharing rails_down2; 48 existing windows unchanged, new quartz-stair window 0->12, rim 0+0; 124 tests (was 121).\n\nProven hosted: red 50395898177 4x E0425 EXIT:101; green 50396863523 at 7ec3f5b: 124 unit tests pass, clippy 0 warnings, two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, generic SELFTEST=1 EXIT:1; family run 50398130485 CENTER003_SELFTEST FAIL/EXIT:1. Package 92,294 B sha256 9c667459e3c71c211134133c765c439c24c8bca318bce7be4af1660389bc2e87."""
 
 [[versions]]
 version = "0.1.47"
