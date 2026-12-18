@@ -1,0 +1,26 @@
+id = "create"
+kind = "native-mod"
+name = "Create"
+summary = "A Horizon port of create."
+description = """
+A port of [create](https://github.com/Creators-of-Create/Create) by The Create Team.
+
+This version makes the mechanical press a working consumer driven by the solved network. The artefact corrected the brief: there is no andesite-alloy pressing recipe; the real iron-to-iron-sheet recipe runs at two ticks per tick at sixteen RPM and transforms after one hundred and twenty running ticks, while an unpowered press is inert. Proven in game by an input becoming one iron sheet with the neighbour shaft's published speed read as sixteen, a cold press keeping its input, and an inverted self-test ending exit one. The cross-mod demonstration still needs a dependent port's own readout and is not claimed closed here.
+"""
+authors = ["The Create Team, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/create"
+icon = "icons/create.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-18"
+game = "26.3"
+file = "create.hmod"
+sha256 = "d1049d3dc10254683e012663e3091afabf7615a3fe802a4e18a1d0f89cf026e1"
+changelog = """This version makes the mechanical press a working consumer driven by the solved network. The artefact corrected the brief: there is no andesite-alloy pressing recipe; the real iron-to-iron-sheet recipe runs at two ticks per tick at sixteen RPM and transforms after one hundred and twenty running ticks, while an unpowered press is inert. Proven in game by an input becoming one iron sheet with the neighbour shaft's published speed read as sixteen, a cold press keeping its input, and an inverted self-test ending exit one. The cross-mod demonstration still needs a dependent port's own readout and is not claimed closed here."""
