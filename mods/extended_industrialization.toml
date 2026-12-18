@@ -17,6 +17,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.44"
+published = "2026-12-17"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "236aa99b0f826e283f0abfa36f80b1a6e1353b8e681807cd8b8e285cee7a2c41"
+changelog = """Add the steam chainsaw's burnt-fuel crafting remainder: insert_remainder/take_fuel pure rules and glue reinserting the remainder through the ignore-filter/lock MI handler, drops overflow; in game lava bucket lights saw and strips log, store parses fuel minecraft:bucket x1 (burn 0), coal refused over it, steamtake empties it, then 2 coal insert; README drift fixed hosted.
+
+Proven hosted in run 50303263289 at 7ec3f5b: 258 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=steamremainder EXIT:1. Package 510,502 B sha256 236aa99b0f826e283f0abfa36f80b1a6e1353b8e681807cd8b8e285cee7a2c41."""
+
+[[versions]]
 version = "0.1.42"
 published = "2026-12-16"
 game = "26.3"
