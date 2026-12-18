@@ -128,16 +128,22 @@ pub fn dress(uuid: u128, name: &Text) -> Option<Text> {
         return None;
     }
     let mut out = Text::literal("");
+    let mut colour = None;
     for piece in pieces(&affix.format) {
-        match piece {
-            Piece::Prefix => {
-                out = out.append(affix.prefix.clone().unwrap_or_else(|| Text::literal("")))
+        let part = match piece {
+            Piece::Prefix => affix.prefix.clone(),
+            Piece::Suffix => affix.suffix.clone(),
+            Piece::Name => Some(name.clone()),
+            Piece::Literal(text) => {
+                out = out.append(text::fragment(text, &mut colour));
+                continue;
             }
-            Piece::Suffix => {
-                out = out.append(affix.suffix.clone().unwrap_or_else(|| Text::literal("")))
+        };
+        if let Some(mut part) = part {
+            if part.style.color.is_none() {
+                part.style.color = colour.map(str::to_owned);
             }
-            Piece::Name => out = out.append(name.clone()),
-            Piece::Literal(text) => out = out.append(text::line(text)),
+            out = out.append(part);
         }
     }
     Some(out)
@@ -223,6 +229,19 @@ mod tests {
         let dressed = dress(uuid, &name).expect("a custom format always dresses");
         let shown = flat(&dressed);
         assert!(shown.contains("Steve") && shown.contains("» "), "{shown}");
+        let red = crate::messages::Messages::parse(r#"name-format = "&c{name}" "#).unwrap();
+        store::load(Box::new(store::FsDisk(dir.clone())), red);
+        update(uuid, "Steve");
+        let red_name = dress(uuid, &name).unwrap();
+        let displayed = red_name
+            .children
+            .iter()
+            .find(|c| c.content == name.content)
+            .unwrap();
+        assert_eq!(displayed.style.color.as_deref(), Some("red"));
+        let mut explicit = name.clone();
+        explicit.style.color = Some("gold".into());
+        assert!(dress(uuid, &explicit).unwrap().children.contains(&explicit));
         forget(uuid);
         let _ = std::fs::remove_dir_all(&dir);
     }
