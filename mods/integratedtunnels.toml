@@ -38,6 +38,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "c2195c73267d623df3ae8fb900a535b9f486ce1851a2b258180e086e8d50aa3d"
+changelog = """Add the Filtering Fluid Interface (part_interface_filter_fluid): FFF0-FFF5 prove filter keeps water in the face cauldron, cleared filter drains, handler takes lava 1000 -> water 2000 -> refused lava while filtered -> 3000 after clear -> 4000 matching; harness fixed for arena floor, dead-player guard and pour cleanup.
+
+Proven hosted in run 50278969517 at 7ec3f5b: 62 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 94,075 B sha256 c2195c73267d623df3ae8fb900a535b9f486ce1851a2b258180e086e8d50aa3d."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-18"
 game = "26.3"
