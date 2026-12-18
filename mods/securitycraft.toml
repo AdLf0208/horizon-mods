@@ -31,14 +31,12 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
-version = "0.3.19"
+version = "0.3.20"
 published = "2026-12-17"
 game = "26.3"
 file = "securitycraft.hmod"
-sha256 = "2a3e8903382ccdac1da54b21a22bdd7bf4bd30b0c447555cade9d7f15b9760da"
-changelog = """Add the crystal quartz slab conversion pair (first slab pair whose counterpart is the jar's own block): phase 128 converts placed securitycraft:crystal_quartz_slab[type=top,waterlogged=true] to securitycraft:reinforced_crystal_quartz_slab[type=top,waterlogged=true], 6 states, menu closed; README drift fixed by branch commit+rerun.
-
-Proven hosted in run 50299989104 at 7ec3f5b: 280 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (phases 1-128) and named SELFTEST=crystal-quartz-slab EXIT:1 with 4 read-open frames. Package 452,970 B sha256 2a3e8903382ccdac1da54b21a22bdd7bf4bd30b0c447555cade9d7f15b9760da."""
+sha256 = "1ca15f195008ecdcf45545c538667fd8c705a47ce2b292cbc3dcb6ae2cec2168"
+changelog = """Add the cut copper slab pair: reinforced_cut_copper_slab -> vanilla minecraft:cut_copper_slab (PAIRS 107, SLAB_PROPERTIES arm, support const + ReinforcedItem registration, carried blockstate/slab/slab-top/cube/item models and loot, 26.3 item definition, block declaration hardness 3.0, lang/tab/pickaxe tag), phase 129 converts minecraft:cut_copper_slab[type=top,waterlogged=true] -> securitycraft:reinforced_cut_copper_slab[type=top,waterlogged=true].\n\nProven hosted in run 50313016883 at 7ec3f5b: 282 unit tests pass (red 50307483629 280 passed/2 new failed), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 phases 1-129, inverted SELFTEST=cut-copper-slab EXIT:1 with 2 read-open frames. Package 455,672 B sha256 1ca15f195008ecdcf45545c538667fd8c705a47ce2b292cbc3dcb6ae2cec2168."""
 
 [[versions]]
 version = "0.3.16"
