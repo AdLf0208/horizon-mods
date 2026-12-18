@@ -34,6 +34,16 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.18"
+published = "2026-12-17"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "862d61ce5320e5ca41bd8e335c30f39aa7cce201f1c02d81e484906aa457dbc0"
+changelog = """Add the last mega species, the mega warped: its own mega_species entry with the warped family and leaves; in game it grows 1 -> 3 blocks with cell dynamictrees:mega_warped_branch while warped and crimson differentials keep their species.
+
+Proven hosted in run 50275124048 at 7ec3f5b: 66 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with a read-open frame. Package 131,231 B sha256 862d61ce5320e5ca41bd8e335c30f39aa7cce201f1c02d81e484906aa457dbc0."""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-17"
 game = "26.3"
