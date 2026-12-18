@@ -1,6 +1,6 @@
 // Staff lookups of any player, on the server or not: `/smpadmin claims
 // <player>` (their chunks, joined into areas, and who they trust) and
-// `/smpadmin homes <player>`. Each place is a line to click to go there.
+// `/smpadmin homes <player>`, and `/smpadmin teamhomes <team>`. Each place is a line to click to go there.
 // No game types. Added to the game as `game::smp_admin`; also a module of
 // this crate, for its tests.
 
@@ -8,15 +8,17 @@ use super::smp_claims::Claims;
 use super::smp_economy::Player;
 use super::smp_perm::May;
 use super::smp_places::{Place, Places};
+use super::smp_teams::Teams;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const COMMANDS: [&str; 1] = ["smpadmin"];
 
 /// The usages, for the command tree, each behind its node.
-pub const USAGES: [(&str, May); 3] = [
+pub const USAGES: [(&str, May); 4] = [
     ("smpadmin", May::AdminClaims),
     ("smpadmin claims <player:player_name>", May::AdminClaims),
     ("smpadmin homes <player:player_name>", May::AdminHomes),
+    ("smpadmin teamhomes <team:word>", May::AdminHomes),
 ];
 
 /// Where a click takes the operator.
@@ -80,6 +82,7 @@ impl Line {
 pub struct Lookup<'a> {
     pub claims: Result<&'a Claims, String>,
     pub places: Result<&'a Places, String>,
+    pub teams: Result<&'a Teams, String>,
     /// A player by name (any case): on now, then everyone the server knows
     /// (accounts, `usercache.json`).
     pub find: &'a dyn Fn(&str) -> Option<(u128, String)>,
@@ -136,7 +139,7 @@ pub fn command(me: &Player, look: &Lookup, line: &str) -> Option<Vec<Line>> {
     }
     let usage = || {
         vec![Line::error(
-            "Usage: /smpadmin claims <player>, /smpadmin homes <player>",
+            "Usage: /smpadmin claims <player>, /smpadmin homes <player>, /smpadmin teamhomes <team>",
         )]
     };
     let [what, name] = words[1..] else {
@@ -144,11 +147,14 @@ pub fn command(me: &Player, look: &Lookup, line: &str) -> Option<Vec<Line>> {
     };
     let node = match what {
         "claims" => May::AdminClaims,
-        "homes" => May::AdminHomes,
+        "homes" | "teamhomes" => May::AdminHomes,
         _ => return Some(usage()),
     };
     if !me.may.has(node) {
         return Some(refused());
+    }
+    if what == "teamhomes" {
+        return Some(team_homes(look, name));
     }
     let Some((uuid, name)) = (look.find)(name) else {
         return Some(vec![Line::error(format!(
@@ -240,10 +246,32 @@ fn homes(look: &Lookup, uuid: u128, name: &str) -> Vec<Line> {
     out
 }
 
+fn team_homes(look: &Lookup, name: &str) -> Vec<Line> {
+    let teams = match &look.teams {
+        Ok(t) => t,
+        Err(e) => return vec![Line::error(format!("Teams are off: {e}"))],
+    };
+    let Some((team, cap, homes)) = teams.homes_of(name) else {
+        return vec![Line::error(format!("No team called {name}."))];
+    };
+    let mut out = vec![Line::say(format!(
+        "{team}'s homes ({} of {cap}){}",
+        homes.len(),
+        if homes.is_empty() { ": none." } else { ":" }
+    ))];
+    for (home, at) in homes {
+        out.push(Line::go(
+            format!("{home}: {}", where_text(&at.dimension, at.x, at.y, at.z)),
+            Go::Exact(at),
+        ));
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::smp_perm::Grants;
-    use super::super::{smp_claims, smp_places};
+    use super::super::{smp_claims, smp_places, smp_teams};
     use super::*;
     use std::path::{Path, PathBuf};
     use std::sync::atomic::{AtomicU32, Ordering};
@@ -304,8 +332,8 @@ mod tests {
     }
 
     /// Steve's world: two touching chunks and one apart in the Overworld,
-    /// one in the Nether, Alex trusted, two homes.
-    fn steve_world(d: &Path) -> (Claims, Places) {
+    /// one in the Nether, Alex trusted, two homes, and the team Reds he founded with one home.
+    fn steve_world(d: &Path) -> (Claims, Places, Teams) {
         let mut c = Claims::open(d, smp_claims::Config::default()).unwrap();
         let mut p = Places::open(d, homes3()).unwrap();
         let steve = player(STEVE, 0);
@@ -343,7 +371,26 @@ mod tests {
             p.command(&steve, &[me], NOW, &format!("sethome {name}"))
                 .unwrap();
         }
-        (c, p)
+        let mut teams = Teams::open(d, smp_teams::Config::default()).unwrap();
+        let me = smp_places::Body {
+            uuid: STEVE,
+            name: "Steve".into(),
+            at: at("minecraft:the_nether", 8.0, 70.0, -9.0),
+            health: 20.0,
+        };
+        let bodies = [me];
+        let refused = |_: &str| None;
+        let ctx = smp_teams::Ctx {
+            bodies: &bodies,
+            find: &find,
+            name_of: &name_of,
+            refused: &refused,
+            now: NOW,
+        };
+        for line in ["team create Reds", "team sethome gate"] {
+            teams.command(&steve, &ctx, line).unwrap();
+        }
+        (c, p, teams)
     }
 
     fn run(look: &Lookup, level: u8, line: &str) -> Vec<Line> {
@@ -353,10 +400,11 @@ mod tests {
     #[test]
     fn an_operator_sees_an_offline_players_claims_and_homes() {
         let d = dir();
-        let (c, p) = steve_world(&d);
+        let (c, p, teams) = steve_world(&d);
         let look = Lookup {
             claims: Ok(&c),
             places: Ok(&p),
+            teams: Ok(&teams),
             find: &find,
             name_of: &name_of,
         };
@@ -406,12 +454,54 @@ mod tests {
     }
 
     #[test]
-    fn only_operators_look_players_up() {
+    fn an_operator_sees_a_teams_homes_to_click() {
         let d = dir();
-        let (c, p) = steve_world(&d);
+        let (c, p, teams) = steve_world(&d);
         let look = Lookup {
             claims: Ok(&c),
             places: Ok(&p),
+            teams: Ok(&teams),
+            find: &find,
+            name_of: &name_of,
+        };
+        let out = run(&look, 3, "smpadmin teamhomes reds");
+        assert_eq!(out.len(), 2);
+        assert_eq!(out[0].text, "Reds's homes (1 of 2):");
+        assert_eq!(out[1].text, "gate: the_nether 8 70 -9");
+        assert_eq!(
+            out[1].go.as_ref().unwrap().command(),
+            "/execute in minecraft:the_nether run tp @s 8.000 70.000 -9.000"
+        );
+        assert_eq!(
+            run(&look, 3, "smpadmin teamhomes Blues"),
+            [Line::error("No team called Blues.")]
+        );
+        // The node of homes opens it; a level alone below the operators' doesn't.
+        let homes_only = Player {
+            may: Grants::NONE.with(May::AdminHomes),
+            ..player(OP, 0)
+        };
+        assert_eq!(
+            command(&homes_only, &look, "smpadmin teamhomes Reds")
+                .unwrap()
+                .len(),
+            2
+        );
+        assert_eq!(
+            run(&look, 2, "smpadmin teamhomes Reds"),
+            [Line::error("Only operators may use /smpadmin.")]
+        );
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn only_operators_look_players_up() {
+        let d = dir();
+        let (c, p, teams) = steve_world(&d);
+        let look = Lookup {
+            claims: Ok(&c),
+            places: Ok(&p),
+            teams: Ok(&teams),
             find: &find,
             name_of: &name_of,
         };
@@ -442,10 +532,11 @@ mod tests {
     #[test]
     fn an_unknown_player_or_a_wrong_usage_is_refused() {
         let d = dir();
-        let (c, p) = steve_world(&d);
+        let (c, p, teams) = steve_world(&d);
         let look = Lookup {
             claims: Ok(&c),
             places: Ok(&p),
+            teams: Ok(&teams),
             find: &find,
             name_of: &name_of,
         };
