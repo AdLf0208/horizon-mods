@@ -18,9 +18,10 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
-version = "0.1.0"
-published = "2026-12-18"
+version = "0.2.0"
+published = "2026-12-17"
 game = "26.3"
 file = "crystalix.hmod"
-sha256 = "22588cd687f18a9b0872a5c560962e3c2f659ca704b9ca03baafae3bed6a7b3d"
-changelog = """First publication of a content-only data port: three glass blocks, the wand item, four shaped recipes, three loot tables, eleven tags, four advancements and six languages. The pin's recipe dialect rejects the artefact's c: tags, object-form ingredients and condition shape, so three minimal rewrites were proved from the failure log and applied; the original c: ingredients are recorded blocked(c-tags-unadmitted) rather than silently accepted. Proven by crafting all four recipes in game with every ingredient consumed and a loot table dropping one item, against an unmodded control and an inverted self-test. Kind is mod from 0.1.0 because the tier is data and the code families are not ported; fits correctly does not apply to a code-free package."""
+sha256 = "a6ba2500c203487744a3fc8f0b8272265e0d1bc21ccfdfed643409d2f2f67a94"
+changelog = """Fix c: tag ingredients in carried recipes: keep #c:gems/amethyst, #c:glass_blocks etc. as bare 26.3 tag form with c: tag declarations retained (minecraft:glass breaks jar self-referential bootstrap); tag-member grid crafts x4 with 0 cells left, no invalid ingredient line.\n\nProven hosted: red 50298945383 failed at new tag-member craft (produced empty expected crystalix:crystalix_glass); green 50374773860 at 7ec3f5b: tag-member grid crafts x4 with 0 cells left, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1, two builds byte-identical, check/fits exit 0/2, 1 read-open frame. Package 53,129 B sha256 a6ba2500c203487744a3fc8f0b8272265e0d1bc21ccfdfed643409d2f2f67a94."""
+
