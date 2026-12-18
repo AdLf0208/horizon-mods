@@ -16,6 +16,7 @@ use crate::{
     smp_auction::{self, AuctionHouse},
     smp_board::{self, Board, Line},
     smp_casino::{self, Casino},
+    smp_claim_settings::{self, Toggle},
     smp_claims::{self, Claims},
     smp_economy::{self, Economy, Out, Player},
     smp_games::{self, Games},
@@ -46,7 +47,7 @@ use std::{
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
-pub const VERSION: &str = "0.38.24";
+pub const VERSION: &str = "0.39.0";
 
 /// `config.json` in `world/horizon-smp/`, written with its defaults the
 /// first time, and again with the keys a newer version adds (values kept).
@@ -107,6 +108,8 @@ pub struct Smp {
     market_menus: smp_market_menu::Menus,
     /// The `/rtp` menus open: the window of each player's.
     rtp_menus: std::collections::HashMap<u128, i32>,
+    /// The `/claim settings` menus open: the window of each player's.
+    claim_menus: std::collections::HashMap<u128, i32>,
     order_menus: HashMap<u128, orders::View>,
     quotes: HashMap<u128, HashMap<usize, orders::Button>>,
     /// When `web/market.json` was last written (ms).
@@ -391,6 +394,7 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
         shop: Shop::default(),
         market_menus: Default::default(),
         rtp_menus: Default::default(),
+        claim_menus: Default::default(),
         order_menus: Default::default(),
         quotes: Default::default(),
         market_web: 0,
@@ -697,6 +701,7 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "claim",
         "claim info",
         "claim show",
+        "claim settings",
         "unclaim",
         "claims",
         "claims map",
@@ -2204,15 +2209,19 @@ pub(crate) fn perform(
                     border_glue::clear(game.h, me.uuid);
                 }
                 save_shows(&smp.dir, &smp.shows);
-                vec![Out::Reply(if on {
-                    "Chunk borders on"
-                } else {
-                    "Chunk borders off"
-                }
-                .into())]
+                vec![Out::Reply(
+                    if on {
+                        "Chunk borders on"
+                    } else {
+                        "Chunk borders off"
+                    }
+                    .into(),
+                )]
             }
             None => vec![Out::Error("You are not in the world.".into())],
         }
+    } else if line.split_whitespace().eq(["claim", "settings"]) {
+        open_claim_settings(game, smp, &me)
     } else if smp_claims::COMMANDS.contains(&word) {
         let at = bodies(&players)
             .into_iter()
@@ -2961,10 +2970,36 @@ fn note_spawns(smp: &mut Smp) {
     }
 }
 
-/// A player breaks or right clicks the block at `pos`: canceled in a chunk
-/// claimed by someone who doesn't trust them (`native_destroy_block`,
-/// `native_right_click_block`).
-pub(crate) fn guard(game: &mut Game<'_>, pos: [i32; 3], canceled: &mut bool) {
+/// What a claim's visitor needs to do at a block: the toggles of which any one on (for the land's owner) lets
+/// them through.
+pub(crate) enum Need<'a> {
+    /// These toggles (none: the land stays closed to visitors).
+    Toggles(&'a [Toggle]),
+    /// Breaking the block there: its id says whether farming counts too.
+    Break,
+    /// Right clicking the block there holding this (its id says which category it is in, else the item's use).
+    Click(Option<&'a ItemStack>),
+}
+
+/// The id of the block at `pos` in `dimension` (`minecraft:lever`), if it can be read.
+fn block_id(game: &Game<'_>, dimension: &str, pos: [i32; 3]) -> Option<String> {
+    let h: &dyn mod_api::ServerHost = &*game.h;
+    let level = h.level(dimension)?;
+    Some(level.block_state(h, pos)?.block().id(h))
+}
+
+/// What `stack` does when used on a block (`smp_claim_settings::item_toggle`).
+pub(crate) fn item_use(game: &Game<'_>, stack: &ItemStack) -> Option<Toggle> {
+    smp_claim_settings::item_toggle(
+        &game.item_id(stack),
+        game.h.item_block(stack.item()).is_some(),
+    )
+}
+
+/// A player acts at `pos` (breaks or uses a block, hits something, places): canceled in a chunk claimed by
+/// someone who doesn't trust them, unless the owner's settings let a visitor do what `need` names
+/// (`native_destroy_block`, `native_right_click_block` and the claims' other hooks).
+pub(crate) fn guard(game: &mut Game<'_>, pos: [i32; 3], need: Need<'_>, canceled: &mut bool) {
     if *canceled || !true {
         return;
     }
@@ -2981,8 +3016,22 @@ pub(crate) fn guard(game: &mut Game<'_>, pos: [i32; 3], canceled: &mut bool) {
     };
     // The handler is asked only where the claim would refuse: most blocks
     // are free land or one's own.
+    if !claims.foreign(who.uuid, &who.dimension, pos, &[]) {
+        return;
+    }
+    // What the visitor does is read only here, on someone else's land.
+    let toggles = match need {
+        Need::Toggles(t) => t.to_vec(),
+        Need::Break => {
+            smp_claim_settings::break_need(block_id(game, &who.dimension, pos).as_deref())
+        }
+        Need::Click(stack) => smp_claim_settings::click_need(
+            block_id(game, &who.dimension, pos).as_deref(),
+            stack.and_then(|s| item_use(game, s)),
+        ),
+    };
     let mut may = Grants::NONE;
-    if claims.foreign(who.uuid, &who.dimension, pos)
+    if claims.foreign(who.uuid, &who.dimension, pos, &toggles)
         && perm_glue::has(game.h, who.uuid, May::ClaimsOverride)
     {
         may = may.with(May::ClaimsOverride);
@@ -2999,7 +3048,7 @@ pub(crate) fn guard(game: &mut Game<'_>, pos: [i32; 3], canceled: &mut bool) {
             .map_or_else(|| smp_store::uuid_string(u), str::to_owned)
     };
     let now = crate::now_ms();
-    if let Err(line) = claims.check(&me, &who.dimension, pos, &name_of, now) {
+    if let Err(line) = claims.check(&me, &who.dimension, pos, &toggles, &name_of, now) {
         *canceled = true;
         drop(guard);
         if let Some(line) = line {
@@ -3020,8 +3069,10 @@ pub(crate) fn attack(
     if *canceled || !true {
         return;
     }
-    // A teammate is spared while their team's pvp is off.
     if kind == "minecraft:player" {
+        // No player hurts another on land whose owner turned PvP off, then a teammate is spared while their
+        // team's pvp is off.
+        crate::claims_glue::pvp(game, pos, canceled);
         teams::friendly_fire(game, entity, canceled);
         return;
     }
@@ -3033,7 +3084,15 @@ pub(crate) fn attack(
             s.switches.on(Part::Claims) && s.claims.as_ref().is_ok_and(|c| c.protects(kind))
         });
     if protected {
-        guard(game, pos.map(|v| v.floor() as i32), canceled);
+        let need: Vec<Toggle> = smp_claim_settings::entity_toggle(kind)
+            .into_iter()
+            .collect();
+        guard(
+            game,
+            pos.map(|v| v.floor() as i32),
+            Need::Toggles(&need),
+            canceled,
+        );
     }
 }
 
@@ -3053,10 +3112,16 @@ pub(crate) fn dimension_id(dimension: mod_api::LevelDimension) -> String {
 }
 
 /// Whether the world may change the blocks `to` from `from` (a fluid, fire,
-/// a piston's blocks): not into a claim from land of another owner. Asked
-/// on every flow: it only reads the claims already open, and allows while
-/// the SMP's state is busy (a hook inside the SMP's own call).
-pub(crate) fn world_allows(dimension: &str, from: [i32; 3], to: &[[i32; 3]]) -> bool {
+/// a piston's blocks): not into a claim from land of another owner, unless
+/// its owner turned `via` on. Asked on every flow: it only reads the claims
+/// already open, and allows while the SMP's state is busy (a hook inside the
+/// SMP's own call).
+pub(crate) fn world_allows(
+    dimension: &str,
+    from: [i32; 3],
+    to: &[[i32; 3]],
+    via: Option<Toggle>,
+) -> bool {
     let Ok(state) = STATE.try_lock() else {
         return true;
     };
@@ -3065,7 +3130,9 @@ pub(crate) fn world_allows(dimension: &str, from: [i32; 3], to: &[[i32; 3]]) -> 
         .filter(|s| s.switches.on(Part::Claims))
         .map(|s| &s.claims)
     {
-        Some(Ok(c)) => to.iter().all(|&t| c.spread_allowed(dimension, from, t)),
+        Some(Ok(c)) => to
+            .iter()
+            .all(|&t| c.spread_allowed(dimension, from, t, via)),
         _ => true,
     }
 }
@@ -3427,6 +3494,10 @@ pub(crate) fn menu_clicked(
         sell::clicked(game, smp, uuid, slot);
         return;
     }
+    if smp.claim_menus.get(&uuid) == Some(&window) {
+        claim_settings_clicked(game, smp, uuid, slot);
+        return;
+    }
     if smp.rtp_menus.get(&uuid) == Some(&window) {
         let area = match usize::try_from(slot) {
             Ok(RTP_NEAR) => "near",
@@ -3534,6 +3605,9 @@ fn menu_part(smp: &Smp, uuid: u128, window: i32) -> Option<Part> {
     }
     if smp.rtp_menus.get(&uuid) == Some(&window) {
         return Some(Part::Places);
+    }
+    if smp.claim_menus.get(&uuid) == Some(&window) {
+        return Some(Part::Claims);
     }
     if smp
         .auction
@@ -3663,6 +3737,13 @@ fn switched(
                 }
             }
             Part::Claims => {
+                for (uuid, _) in smp.claim_menus.drain() {
+                    if game.is_local_player(uuid) {
+                        game.native_close_menu(uuid);
+                    } else {
+                        smp.region.menu_closes.insert(uuid);
+                    }
+                }
                 // `process_region_work` clears before it draws: a queued refresh would bring the walls back.
                 smp.region.borders.clear();
                 for uuid in smp.shows.iter().copied().collect::<Vec<_>>() {
@@ -3730,6 +3811,10 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
     }
     if smp.rtp_menus.get(&uuid) == Some(&window) {
         smp.rtp_menus.remove(&uuid);
+        return;
+    }
+    if smp.claim_menus.get(&uuid) == Some(&window) {
+        smp.claim_menus.remove(&uuid);
         return;
     }
     if smp
@@ -4708,6 +4793,68 @@ fn open_rtp(
     }
 }
 
+/// The `/claim settings` menu's items: every toggle of `owner` as it stands.
+fn claim_settings_items(game: &Game<'_>, claims: &Claims, owner: u128) -> Vec<Option<ItemStack>> {
+    let mut items: Vec<Option<ItemStack>> = (0..smp_claim_settings::SIZE)
+        .map(|_| Some(game.button(smp_claim_settings::filler(), " ", "gray")))
+        .collect();
+    let cells = smp_claim_settings::layout(&|t| claims.allows(owner, t));
+    for cell in cells {
+        items[cell.slot] =
+            Some(game.with_lore(game.button(cell.item, &cell.name, cell.color), &cell.lore));
+    }
+    items
+}
+
+/// `/claim settings`: the chest menu of the toggles for all of `me`'s land.
+fn open_claim_settings(game: &mut Game<'_>, smp: &mut Smp, me: &Player) -> Vec<Out> {
+    let Ok(claims) = &smp.claims else {
+        return vec![Out::Error(
+            "Claims are off: their file can't be read (see the server log).".into(),
+        )];
+    };
+    if !claims.config.enabled {
+        return vec![Out::Error("Claims are off on this server.".into())];
+    }
+    if claims.held(me.uuid) == 0 {
+        return vec![Out::Error(
+            "You hold no land: /claim a chunk first, its settings cover all your chunks.".into(),
+        )];
+    }
+    let items = claim_settings_items(game, claims, me.uuid);
+    match game.native_open_menu(
+        me.uuid,
+        smp_claim_settings::ROWS,
+        Text::literal("Claim settings"),
+        items,
+    ) {
+        Some(w) => {
+            smp.claim_menus.insert(me.uuid, w);
+            Vec::new()
+        }
+        None => vec![Out::Error("The menu couldn't open.".into())],
+    }
+}
+
+/// A click in the `/claim settings` menu: the toggle under it flips, is saved, and the menu is drawn again.
+fn claim_settings_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
+    let Some(toggle) = usize::try_from(slot)
+        .ok()
+        .and_then(smp_claim_settings::at_slot)
+    else {
+        return;
+    };
+    let Ok(claims) = &mut smp.claims else {
+        return;
+    };
+    claims.flip(uuid, toggle);
+    if let Err(e) = claims.save() {
+        log::error!("[smp] claims.json: {e}");
+    }
+    let items = claim_settings_items(game, claims, uuid);
+    game.native_set_menu_items(uuid, items);
+}
+
 /// Which chart a map id is: the item and the span.
 fn chart_of(smp: &Smp, map_id: i32) -> Option<(String, smp_market_menu::Chart)> {
     let n = usize::try_from(map_id.checked_sub(CHART_MAPS)?).ok()?;
@@ -5348,6 +5495,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     for uuid in gone {
         smp.market.pending_orders.remove(&uuid);
         smp.order_menus.remove(&uuid);
+        smp.claim_menus.remove(&uuid);
         smp.quotes.remove(&uuid);
         smp.market_menus.views.remove(&uuid);
         sell::disconnected(game, smp, uuid);

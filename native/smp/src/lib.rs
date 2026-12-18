@@ -48,11 +48,12 @@ impl Hooks for Mod {
 
     fn dispenser_acts(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::DispenserActsEvent<'_>,
     ) -> Option<Dispensed> {
         let mut answer = None;
         claims_glue::dispense(
+            &Game::new(host),
             event.dimension,
             event.pos,
             event.facing.normal(),
@@ -257,7 +258,12 @@ impl Hooks for Mod {
         event: &mut mod_api::BreakBlockEvent<'_>,
     ) -> Flow {
         let mut canceled = event.cancelled;
-        glue::guard(&mut Game::new(host), event.pos, &mut canceled);
+        glue::guard(
+            &mut Game::new(host),
+            event.pos,
+            glue::Need::Break,
+            &mut canceled,
+        );
         cancel(canceled && !event.cancelled)
     }
 
@@ -271,7 +277,12 @@ impl Hooks for Mod {
             return Flow::Continue;
         };
         let mut canceled = event.cancelled;
-        glue::guard(&mut Game::new(host), event.click.pos, &mut canceled);
+        claims_glue::right_click(
+            &mut Game::new(host),
+            event.click.stack,
+            event.click.pos,
+            &mut canceled,
+        );
         cancel(canceled && !event.cancelled)
     }
 
@@ -282,7 +293,12 @@ impl Hooks for Mod {
         event: &mut mod_api::FillBucketEvent<'_>,
     ) -> Flow {
         let mut canceled = event.cancelled;
-        glue::guard(&mut Game::new(host), event.pos, &mut canceled);
+        glue::guard(
+            &mut Game::new(host),
+            event.pos,
+            glue::Need::Toggles(&[smp_claim_settings::Toggle::Buckets]),
+            &mut canceled,
+        );
         cancel(canceled && !event.cancelled)
     }
 
@@ -342,7 +358,13 @@ impl Hooks for Mod {
         }
         let mut game = Game::new(host);
         let mut claimed = event.cancelled;
-        claims_glue::entity_place(&mut game, event.placer, &positions, &mut claimed);
+        claims_glue::entity_place(
+            &mut game,
+            event.placer,
+            &positions,
+            event.state,
+            &mut claimed,
+        );
         cancel(claimed && !event.cancelled)
     }
 
@@ -430,7 +452,12 @@ impl Hooks for Mod {
             [event.from.x, event.from.y, event.from.z],
             [event.to.x, event.to.y, event.to.z],
         );
-        cancel(!glue::world_allows(&dimension, from, &[to]))
+        let via = match event.kind {
+            "fluid" => Some(smp_claim_settings::Toggle::Fluids),
+            "fire" => Some(smp_claim_settings::Toggle::Fire),
+            _ => None,
+        };
+        cancel(!glue::world_allows(&dimension, from, &[to], via))
     }
 
     /// A piston pushes, pulls or destroys blocks: kept out of the land others claimed.
@@ -442,14 +469,24 @@ impl Hooks for Mod {
         let dimension = glue::dimension_id(event.dimension);
         let d = event.direction;
         let step = |p: &mod_api::BlockPos| [p.x + d[0], p.y + d[1], p.z + d[2]];
-        let touched: Vec<[i32; 3]> = event
+        // The Pistons toggle only lets blocks in: where a block lands, not where it leaves or what is destroyed.
+        let kept: Vec<[i32; 3]> = event
             .push
             .iter()
-            .flat_map(|p| [[p.x, p.y, p.z], step(p)])
+            .map(|p| [p.x, p.y, p.z])
             .chain(event.destroy.iter().map(|p| [p.x, p.y, p.z]))
             .collect();
+        let landing: Vec<[i32; 3]> = event.push.iter().map(step).collect();
         let piston = [event.piston.x, event.piston.y, event.piston.z];
-        cancel(!glue::world_allows(&dimension, piston, &touched))
+        cancel(
+            !glue::world_allows(&dimension, piston, &kept, None)
+                || !glue::world_allows(
+                    &dimension,
+                    piston,
+                    &landing,
+                    Some(smp_claim_settings::Toggle::Pistons),
+                ),
+        )
     }
 
     /// An explosion's blocks: claimed land is spared, and so are the animals and frames there it would reach.
@@ -646,6 +683,8 @@ pub mod smp_casino_crash;
 pub mod smp_casino_roulette;
 #[path = "rules/smp_casino_slots.rs"]
 pub mod smp_casino_slots;
+#[path = "rules/smp_claim_settings.rs"]
+pub mod smp_claim_settings;
 #[path = "rules/smp_claims.rs"]
 pub mod smp_claims;
 #[path = "rules/smp_economy.rs"]
