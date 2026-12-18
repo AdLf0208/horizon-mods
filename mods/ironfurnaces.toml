@@ -30,6 +30,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-17"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "65243e457a45f875826aa83ebb774603d196a53302b4e8b9d0429a53b313e3ca"
+changelog = """Add the factory auto-split toggle (split/fillEmptySlots, settings id 8, getSplitCounts rounding): auto-split on spreads raw_iron as 2,2,2,2,1,1 across six slots (1/6 non-empty off vs 6/6 on) and cooks all six.
+
+Proven hosted in run 50282841580 at 7ec3f5b: 94 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 2 read-open frames. Package 343,726 B sha256 65243e457a45f875826aa83ebb774603d196a53302b4e8b9d0429a53b313e3ca."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
