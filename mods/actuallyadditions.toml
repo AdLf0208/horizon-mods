@@ -40,12 +40,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
-version = "0.2.56"
+version = "0.2.57"
 published = "2026-12-17"
 game = "26.3"
 file = "actuallyadditions.hmod"
-sha256 = "77ff73d1831b34ed7e5a147437135058f7ea3dad2142cae6a5a5fb74c8169e9e"
-changelog = """Add the Palis crystal block family: palis_crystal_block, empowered_palis_crystal_block, palis_crystal_shard, loot, same six compress/decompress recipes, c:storage_blocks tags; fixed missing mineable/pickaxe tag so blocks drop; chain checker now fails any shipped crystal block missing from tag. Carried tree 691->720 files.\n\nProven hosted: red 50315488269 e2e failed at new phase six Unknown recipe then FAIL missing shard; first green 50368288775 found pickaxe-tag defect; green run 50371760856 at 7ec3f5b: 245 unit tests pass, clippy/fmt clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, named SELFTEST=palis FAIL/EXIT:1 with 6 read-open frames. Package 654,683 B sha256 77ff73d1831b34ed7e5a147437135058f7ea3dad2142cae6a5a5fb74c8169e9e."""
+sha256 = "2304dde874b1376a676cf37e15a4486ed1559cc1b2943e69a6d3565436dfd537"
+changelog = """Add the Diamatine crystal block family: diamatine_crystal_block, empowered_diamatine_crystal_block, diamatine_crystal_shard, loot, six compress/decompress recipes, c:storage_blocks tags; content chain checker green; 7 read-open frames.\n\nProven hosted: content red 32 failures -> green ok; in-game red 50387973974 failed exactly new Diamatine phase (6 Unknown recipe -> no shard, EXIT:1); acceptance run 50393128102 at 7ec3f5b: 52/52 e2e logs gates pass, two builds byte-identical 665,421 B sha256 2304dde874b1376a676cf37e15a4486ed1559cc1b2943e69a6d3565436dfd537, check/fits exit 0, default e2e PASS/EXIT:0, named SELFTEST=diamatine FAIL/EXIT:1."""
 
 [[versions]]
 version = "0.2.51"
