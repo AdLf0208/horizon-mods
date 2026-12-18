@@ -17,6 +17,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.48"
+published = "2026-12-17"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "001ceb6a5f46af2b47084878c22b34e2582c6455bafc27a1cb8ef3e528465dfb"
+changelog = """Decode building5_2 (first part of the fifth family): 16x16, 6 slices, 881 non-space cells, embedded byte-identically with BUILDING52_BASE_Y=97 and the six ladders as authored blocks; rung-fill count 6 with the vanilla control 0.
+
+Proven hosted in runs 50265467249 and 50267114913 at 7ec3f5b: 115 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 with BUILDING52_SELFTEST EXIT:1 and generic SELFTEST EXIT:1. Package 88,248 B sha256 001ceb6a5f46af2b47084878c22b34e2582c6455bafc27a1cb8ef3e528465dfb."""
+
+[[versions]]
 version = "0.1.47"
 published = "2026-12-18"
 game = "26.3"
