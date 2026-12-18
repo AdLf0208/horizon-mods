@@ -46,7 +46,7 @@ use std::{
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
-pub const VERSION: &str = "0.38.23";
+pub const VERSION: &str = "0.38.24";
 
 /// `config.json` in `world/horizon-smp/`, written with its defaults the
 /// first time, and again with the keys a newer version adds (values kept).
@@ -2205,9 +2205,9 @@ pub(crate) fn perform(
                 }
                 save_shows(&smp.dir, &smp.shows);
                 vec![Out::Reply(if on {
-                    "Claim walls on: green is yours, red someone else's, white the chunk you stand in. /claim show turns them off."
+                    "Chunk borders on"
                 } else {
-                    "Claim walls off."
+                    "Chunk borders off"
                 }
                 .into())]
             }
@@ -5333,7 +5333,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         .is_ok_and(|p| !p.pending.is_empty() || p.rtp_searching());
     let need_players = n.is_multiple_of(20)
         || warming
-        || (n.is_multiple_of(10) && !smp.shows.is_empty())
+        || !smp.shows.is_empty()
         || !smp.trades.open.is_empty()
         || !smp.region.trade_escrows.is_empty();
     let players = if need_players {
@@ -5692,7 +5692,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     // `/claim show`: the walls between the claims around the players who turned it on, drawn here for players on
     // this host and queued for the region that owns a far player.
     let mut borders = Vec::new();
-    if n.is_multiple_of(10) && smp.switches.on(Part::Claims) {
+    if smp.switches.on(Part::Claims) {
         for &uuid in &smp.shows {
             let Some(p) = players.iter().find(|p| p.uuid == uuid) else {
                 continue;
@@ -5824,6 +5824,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         || !smp.trades.open.is_empty()
         || !smp.region.trade_escrows.is_empty()
         || !smp.region.sell_returns.is_empty()
+        || !smp.shows.is_empty()
         || smp.casino.animating();
     BUSY.store(busy, Relaxed);
     smp.sync_region_work();

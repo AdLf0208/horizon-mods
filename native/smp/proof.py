@@ -726,7 +726,7 @@ def polish(server, alex, steve, out):
     r["playtime_alex"] = steve.say("/playtime Alex")
     assert any("Alex has played here for" in l for l in r["playtime_alex"]), r
     r["show"] = alex.say("/claim show")
-    assert any("This chunk's border, for 10 s" in l for l in r["show"]), r
+    assert any("Chunk borders on" in l for l in r["show"]), r
     time.sleep(2)
     alex.run("screenshot", str(Path(out).resolve() / "claim-show.png"))
     return r
