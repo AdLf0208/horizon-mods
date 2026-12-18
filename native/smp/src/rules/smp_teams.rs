@@ -1392,9 +1392,9 @@ mod tests {
         say(&mut t, STEVE, 3, "team leave");
         assert!(say(&mut t, ALEX, 3, "team homes").contains("farm"));
         t.save().expect("saved");
-        smp_store::flush();
-        let again =
-            Teams::open(t.path.parent().expect("a folder"), Config::default()).expect("read back");
+        let dir = t.path.parent().expect("a folder");
+        assert!(smp_store::flush_dir(dir).is_empty());
+        let again = Teams::open(dir, Config::default()).expect("read back");
         assert_eq!(again.team_of(ALEX), Some("Reds"));
         assert_eq!(again.team_of(STEVE), None);
         assert!(!again.friendly_fire_blocked(ALEX, STEVE));
