@@ -30,14 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.10"
+version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
 file = "redstonepen.hmod"
-sha256 = "571e371e6af13ef0c4d6e720deb194a847f65f8b78f212392343b9d8c8c0656e"
-changelog = """Add the comparator read for neighbouring blocks: AnalogSource + analog_output in runtime.rs and SignalPart::has_analog_output/analog_output in support.rs (tracks answer net power on any face, relays answer false as upstream), e2e comparator rigs A-G proving 15/7/0, air 0, redstone block 15, non-arm side 15, relay 15.
-
-Proven hosted in run 50283413572 at 7ec3f5b: 73 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST_COMPARATOR EXIT:1 with 2 read-open frames. Package 94,986 B sha256 571e371e6af13ef0c4d6e720deb194a847f65f8b78f212392343b9d8c8c0656e."""
+sha256 = "c87a57a69b05c33026b587f1d6d07fafa4b837c6d6b9e47e9f78915be4478f08"
+changelog = """Fix comparator feed direction into the track/relay solve: neighbour_signal reads the level with ReadSide::TowardSource and the port's own model with ReadSide::TowardReader (SignalGetter.getSignal direction is from reader to block read; comparator pointing at a track now answers its signal).\n\nProven hosted in run 50307248207 at 7ec3f5b: 74 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (rigs H 15, I 9, K relay on then off) and inverted SELFTEST_COMPARATOR_INTO EXIT:1 with 2 read-open frames. Package 95,873 B sha256 c87a57a69b05c33026b587f1d6d07fafa4b837c6d6b9e47e9f78915be4478f08."""
 
 [[versions]]
 version = "0.2.8"
