@@ -38,6 +38,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-18"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "38e6ffb105fdc5699a2090645125bb4134c915599d4bc58bd406bcf2fa2b3936"
+changelog = """- The Filtering Item Interface (`part_interface_filter_item`): the filter command saves an item id in the cable's block entity (unknown item refused, `minecraft:stick` accepted); the face chest is exposed as a filtered position of the item channel — with the filter set an exporter takes only the 32 sticks while 16 cobblestone stay, clearing the filter lets both out, a hopper's cobblestone is refused by the exposed handler and empties after clearing, and 8 sticks pass while the filter is set.
+- Hosted TDD: red run 50146398894 (21 compile errors against the new tests); final green run 50171640435 (`backend=github kind=full runner_label=ubuntu-24.04`, GH queued fallback 69 active): 59 passed, fmt/clippy/native-build `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` with phases FF0–FF5, inverted `SELFTEST` `FAIL: B: store + sink = 6400, expected 6401 (nothing may be lost) (selftest, must fail)` `EXIT:1`. README drift fixed via test-branch commit `19e23b2` + hosted rebuild.
+- Delivered package 0.2.11: 90,792 B, sha256 `38e6ffb1...`, built twice byte-identical; gates check-slice strict0, check-e2e-logs 15/15, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: Filtering Fluid Interface (`part_interface_filter_fluid`)."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-17"
 game = "26.3"
