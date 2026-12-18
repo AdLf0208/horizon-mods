@@ -40,12 +40,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
-version = "0.2.55"
+version = "0.2.56"
 published = "2026-12-17"
 game = "26.3"
 file = "actuallyadditions.hmod"
-sha256 = "44d6f880d974a35204bd29dbec982315742081f9c47547b97d62a71b92ee6ab2"
-changelog = """Add the Restonia crystal block family: restonia_crystal_block, empowered_restonia_crystal_block (glint item), restonia_crystal_shard, loot tables, six compress/decompress recipes (9 shards <-> crystal <-> block, empowered pair), c:storage_blocks and crystal_blocks tags; content only (661->691 files).\n\nProven hosted in run 50297462011 at 7ec3f5b: 245 unit tests pass, clippy/fmt clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=restonia EXIT:1 with 5 read-open frames. Package 644,171 B sha256 44d6f880d974a35204bd29dbec982315742081f9c47547b97d62a71b92ee6ab2."""
+sha256 = "77ff73d1831b34ed7e5a147437135058f7ea3dad2142cae6a5a5fb74c8169e9e"
+changelog = """Add the Palis crystal block family: palis_crystal_block, empowered_palis_crystal_block, palis_crystal_shard, loot, same six compress/decompress recipes, c:storage_blocks tags; fixed missing mineable/pickaxe tag so blocks drop; chain checker now fails any shipped crystal block missing from tag. Carried tree 691->720 files.\n\nProven hosted: red 50315488269 e2e failed at new phase six Unknown recipe then FAIL missing shard; first green 50368288775 found pickaxe-tag defect; green run 50371760856 at 7ec3f5b: 245 unit tests pass, clippy/fmt clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, named SELFTEST=palis FAIL/EXIT:1 with 6 read-open frames. Package 654,683 B sha256 77ff73d1831b34ed7e5a147437135058f7ea3dad2142cae6a5a5fb74c8169e9e."""
 
 [[versions]]
 version = "0.2.51"
