@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-17"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "7df143414de5b52591cde115f94cd163f935abab00d6a496ccf0f0f5a2f9c25e"
+changelog = """Add Antidote Vessel: caps every finite effect in #artifacts:antidote_vessel_cancellable longer than maxEffectDuration (5 s) to 5 s while worn, preserving amplifier and flags; nine-effect tag carried as runtime list; in game carried slowness 197t, worn capped 97t, worn resistance 197t (tag filter), taken off slowness 197t, inverted SELFTEST EXIT:1.\n\nProven hosted: red 50387795846 unit EXIT:101 22 designed errors; green 50390596725 at 7ec3f5b: 55 tests pass, fmt/clippy/native build exit 0, two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0 (carried slowness 197t, worn capped 97t, worn resistance 197t tag filter, taken off 197t), inverted SELFTEST EXIT:1; final rebuild 50393111576 delivered 92,744 B sha256 7df143414de5b52591cde115f94cd163f935abab00d6a496ccf0f0f5a2f9c25e."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
