@@ -35,6 +35,16 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "481876b344fd51ab432c3f759fa31f8c09f958c206d5752ad8d4f1771901799a"
+changelog = """Add the utherium_growth feature type and its two carried Depths features plus the glowing utherium_growth block/item; utherium_growth=319 near the located mine with Overworld 0, and the invented jar findAir defect is fixed.
+
+Proven hosted in run 50271634291 at 7ec3f5b: unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 235,370 B sha256 481876b344fd51ab432c3f759fa31f8c09f958c206d5752ad8d4f1771901799a."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-18"
 game = "26.3"
