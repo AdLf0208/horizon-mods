@@ -30,6 +30,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "fdc0946d8f0450641559e19a79f51a926aa480b39f3f30e073f98dc1bf8f172f"
+changelog = """Add runtime::factory_progress(tier, saved) wired into /ironfurnaces info: active factory slots keep saved cook/total, slots outside factory_range read 0/0; in game gold factory charged to cap 200000 with progress 0/0, 20/120, 17/120, 14/120, 11/120, 0/0 and netherite differential 6/6 ingots.
+
+Proven hosted in run 50296026408 at 7ec3f5b: 95 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=factory-tier FAIL/EXIT:1 with 2 read-open frames. Package 344,285 B sha256 fdc0946d8f0450641559e19a79f51a926aa480b39f3f30e073f98dc1bf8f172f."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
