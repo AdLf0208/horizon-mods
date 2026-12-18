@@ -19,6 +19,16 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.18"
+published = "2026-12-17"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "59a6ecf25b95c9db14b1b0cc0800f30fe585aa568baa123f1a0a2b5a708d5452"
+changelog = """Add the metal girder and encased shaft family (slice 19): the x-arm girder state reads back exact, a shaft in a girder publishes its speed and class, the girder encases a shaft, and the two-pool loot pickup works.
+
+Proven hosted in run 50228630598 at 7ec3f5b: 79 unit tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 96,964 B sha256 59a6ecf25b95c9db14b1b0cc0800f30fe585aa568baa123f1a0a2b5a708d5452."""
+
+[[versions]]
 version = "0.1.17"
 published = "2026-12-17"
 game = "26.3"
