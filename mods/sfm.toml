@@ -29,6 +29,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-18"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "0d208f6265426a6a66abd9f583b68eb2b4e9d817ea823b2a4a83e5d9eced54b1"
+changelog = """- Slice: `INPUT`/`OUTPUT` now take upstream's `resourceLimitList` — each entry has its own quantity/`EACH`/`RETAIN`, ids and `WITH`/`WITHOUT` clause; `EXCEPT` stays statement-wide; the port's space-separated id list stays one entry; `HAS` keeps one id + one `WITH`.
+- Hosted TDD: red A run 50145298530 (`FAIL: the dirt entry did not move 4 dirt`, `EXIT:1` against 0.2.12); red B run 50148644425 (`114 passed; 8 failed`, `EXIT:101`); final green run 50196114714 (`backend=github kind=full runner_label=ubuntu-24.04`): fmt/clippy `EXIT:0`, 122 tests passed, `BUILD_CMP=identical`, CHECK/FITS `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST `FAIL` `EXIT:1`. Phase X parsed: `list: xdstA stone 3 dirt 4, xsrcA stone 2 dirt 1`, `shared: xdstB stone 3 dirt 0`, `per-entry with: xdstC log 3 stone 3`, `single with: xdstC log 5 stone 3`, `except: xdstD stone 3 dirt 0 gold 2`.
+- Delivered package 0.2.13: 91,217 B, sha256 `0d208f62...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 24/24, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: rest of the `EVERY` interval grammar (leading offset, `+NUMBER`, `GLOBAL` alignment); in game `EVERY 20 TICKS +5` moves nothing at 20 and moves by 25 where `EVERY 20 TICKS` already moved at 20, and a `GLOBAL` twin disagrees with a local one after `/sfm tick 0`."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
