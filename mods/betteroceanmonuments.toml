@@ -23,12 +23,12 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "structures"]
 
 [[versions]]
-version = "0.2.1"
-published = "2026-12-18"
+version = "0.2.2"
+published = "2026-12-17"
 game = "26.3"
 file = "betteroceanmonuments.hmod"
-sha256 = "44284976fb301b54f645e71134f8521eb32413e095e3058c690f00cb7533d6a1"
-changelog = """This version carries the guardian spawn override and fixes a real defect at the root: the artefact's 1.21.1 minCount/maxCount was silently collapsed to one guardian because 26.3 reads count instead. The carried structure now yields the jar's one-to-three count. Proven by a naturally generated monument holding sixty-eight guardians, an unmodded control where the structure id is unknown, a no-override leg where none spawn and an inverted self-test ending exit one. Twelve new plus four regression logs are green; fits correctly does not apply to a content-only package."""
+sha256 = "a7849af79156e592f9bdd76e3249e0f9863ec110fa86081cefe82852ed968940"
+changelog = """Carry the allowed vanilla-tag route: empty #minecraft:required_ocean_monument_surrounding (replace:true), suppressing natural ocean monument generation; /locate message, trident mixin and config toggle stay not ported (code behaviour); licence texts now travel in package.\n\nProven hosted: red 50308982901 failed exactly the new surrounding-tag check EXIT:1, gate-refusal probe 50305173984; green run 50312553765 at 7ec3f5b: ladder exit 0 twice byte-identical, check/fits exit 0/2, e2e PASS/EXIT:0 with suppression differential (could not find minecraft:monument with package, nearest at [-1312,~,-1712] without), inverted SELFTEST EXIT:1 with 2 read-open frames. Package 883,022 B sha256 a7849af79156e592f9bdd76e3249e0f9863ec110fa86081cefe82852ed968940."""
 
 [[versions]]
 version = "0.2.0"
