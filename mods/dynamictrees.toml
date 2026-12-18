@@ -34,14 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
-version = "0.1.19"
+version = "0.1.20"
 published = "2026-12-17"
 game = "26.3"
 file = "dynamictrees.hmod"
-sha256 = "36c0e522d1af94e1bfe58c5726e71b355c4d52688fd1ba1e42a71fdf5d18a2c2"
-changelog = """Add the rooty soil family: sprouting saplings turn the soil under them into the matching rooty_* block (random tick and bone meal), rooty soil counts as the soil it covers, 29 of the jar's 30 rooty blocks carried with blockstates and roots overlays (rooty_water recorded gap), 69 tests.
+sha256 = "b9b0771e7c046da600d012388affc6b5257c9bd3fa72f7d11d494b681acb86cb"
+changelog = """Add the mega seed recipe: pin crafting kind dynamictrees:mega_seed over pure rule MEGA_SEED_PAIRS/four_of_one/mega_seed_result, jar recipe file carried byte-identically; four spruce seeds give dynamictrees:mega_spruce_seed and consume seeds, four oak seeds/seeds in wrong count craft nothing; undergrowth route recorded blocked(no-dt-worldgen-host).
 
-Proven hosted in run 50287451345 at 7ec3f5b: 69 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with one read-open frame. Package 161,414 B sha256 36c0e522d1af94e1bfe58c5726e71b355c4d52688fd1ba1e42a71fdf5d18a2c2."""
+Proven hosted in run 50301306107 at 7ec3f5b: 73 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 2 read-open frames. Package 165,054 B sha256 b9b0771e7c046da600d012388affc6b5257c9bd3fa72f7d11d494b681acb86cb."""
 
 [[versions]]
 version = "0.1.15"
