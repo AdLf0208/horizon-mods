@@ -29,6 +29,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-17"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "7ca45d408dd60925c1c70a1aba69411b988f2a7cbd2d1d7720561f8d6bc5610c"
+changelog = """Add the ore-processing dust chain: the five metals' dusts, small dusts and nuggets, with their centrifuge/smelting recipes.
+
+Proven hosted at 7ec3f5b in run 50193981001 (README-synced rebuild): 294 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=dust FAIL/EXIT:1. Package: 569,973 B, sha256 7ca45d408dd60925c1c70a1aba69411b988f2a7cbd2d1d7720561f8d6bc5610c.
+"""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-17"
 game = "26.3"
