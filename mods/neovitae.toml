@@ -35,14 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.12"
+version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
 file = "neovitae.hmod"
-sha256 = "cbd63aab57406116da2d39a1ab3c94f198adc759608cf9164067639568917804"
-changelog = """Add the reinforced (rune_2_*) rune family in 0.2.12: two reinforced-capacity constants and capacity_mod arms, 8 twin blocks/items with 64 generated files; re-derived jar values 26,000 LP and 360 LP (brief's 13,350/280 superseded by artefact) and speed 77 ticks vs base ring 112.
+sha256 = "4450abfd52cd86c586a7c5bf9c4740a54e5fc461404053529ef45242797fcf5a"
+changelog = """Add the mage altar tier: MAGE layout 37/37 verified against jar JSON, Valid::{Capstone,Pillar}, optional pillars, optional-wrapper matcher, air_tool minTier-2 recipe, carried blood_stained_glass, e2e phase V; found 24*0.2 in f32 = 57,999 LP as upstream casts.
 
-Proven hosted in run 50279715731 at 7ec3f5b: 66 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 (inverted reinforced capacity tank 26000 expected 10000). Package 158,804 B sha256 cbd63aab57406116da2d39a1ab3c94f198adc759608cf9164067639568917804."""
+Proven hosted in run 50296723022 at 7ec3f5b: 72 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 162,785 B sha256 4450abfd52cd86c586a7c5bf9c4740a54e5fc461404053529ef45242797fcf5a."""
 
 [[versions]]
 version = "0.2.10"
