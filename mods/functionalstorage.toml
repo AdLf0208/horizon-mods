@@ -30,6 +30,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "099136103454d34d79e8a498ac20f297a4065c0a92a91d8db4dfab9246c103b1"
+changelog = """Add the dripping and water generator upgrades for fluid drawers: the upgrades insert through the drawer's FLUIDS capability at level_tick_post (moved out of the block entity's own tick so the tank is in-world).
+
+Proven hosted in runs 50239358826 and 50242422982 (fluidgen inversion) and rebuilt in 50245382402 at 7ec3f5b: 100 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (water generator fills 32000/32000 minecraft:water; dripping makes 40/32000 lava; no-upgrade control stays 0/32000 empty) and inverted SELFTEST EXIT:1. Package 268,138 B sha256 099136103454d34d79e8a498ac20f297a4065c0a92a91d8db4dfab9246c103b1."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
