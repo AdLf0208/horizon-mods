@@ -34,6 +34,16 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.55"
+published = "2026-12-17"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "fc45c42907147143d2c317fc7748063b53de28eceeb7099ec3d1f37464b4d67d"
+changelog = """Add the player transmitter's screen and its buttons: menu titled 'Player Transmitter (Starter)', 37 slots with the jar's widget bounds, and redstone/side widget cycles read back through /powah info and /powah side.
+
+Proven hosted in run 50263673061 at 7ec3f5b: 202 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=transmitterbuttons FAIL/EXIT:1. Package 848,097 B sha256 fc45c42907147143d2c317fc7748063b53de28eceeb7099ec3d1f37464b4d67d."""
+
+[[versions]]
 version = "0.2.54"
 published = "2026-12-18"
 game = "26.3"
