@@ -30,14 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.14"
+version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"
 file = "glassential.hmod"
-sha256 = "ba8ca9a0189e85106ff8ac1cbd0b3fee8d4d6b2a78fbce220a06a3f7f320f0ab"
-changelog = """Add gravity-glass fall-distance writes for item/non-mob targets via the pin's EntityRef::run_command + /data merge entity path (item fall_distance=0.0345 vs air 11.957), restoring the saved double with SELFTEST EXIT:1; the interrupted colour-able-shapes-tint slice is parked under var/migration/parked-glassential-shapes-tint.
-
-Proven hosted in run 50272822528 at 7ec3f5b: 71 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 640,244 B sha256 ba8ca9a0189e85106ff8ac1cbd0b3fee8d4d6b2a78fbce220a06a3f7f320f0ab."""
+sha256 = "dffccf97b17ff75ee1f5bb5194a52f9e85d477b98fc9c71aeaf509af87b30897"
+changelog = """Add the colour-able shapes tint half: restored parked bytes, fixed parked generator defect (parts indexed file-ordered form list with insertion-order index; regenerated 168 forms/10 shapes/214 states so matcher reproduces every state), forms_for + standalone_models registration + model_baking_completed resolution into ShapeModels, Colorable::block_entity_submit drawing ten shapes selected models with stored 0xAARRGGBB tint, ten declarations render_shape ENTITYBLOCK_ANIMATED; painted stained double slab reads Color=16711680 patch 68 24 21 red-dominant vs control 66 76 66; fixed README drift hosted.\n\nProven hosted in run 50312640443 at 7ec3f5b: 76 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, named SELFTEST=shapes-tint EXIT:1. Package 650,337 B sha256 dffccf97b17ff75ee1f5bb5194a52f9e85d477b98fc9c71aeaf509af87b30897."""
 
 [[versions]]
 version = "0.2.13"
