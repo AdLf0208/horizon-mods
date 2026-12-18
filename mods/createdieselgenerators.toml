@@ -20,6 +20,14 @@ icon = "icons/createdieselgenerators.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-17"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "8cafc41d26e660a28575e4ce61b89e835f06b2c5aec08e787f801794e7753fb5"
+changelog = """Add the two upstream sprayer items (chemical_sprayer, chemical_sprayer_lighter): SprayerPart {lighter} with 200 mB tank in custom_data, one spray per right-click along view ray (5-block reach), fiery branch for fuels on lighter (ignite + 2 in-fire damage, fire on hit face), plain 0.5 hit otherwise, creative no-spend, /cdg sprayer + /cdg sprayer fill; 25 generated PNGs zero identical to jar textures.\n\nProven hosted in run 50311842716 at 7ec3f5b: 51 unit tests pass (was 36; red run 50296527310 failed 15 compile errors), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (empty cow 10->10 tank 0; plain diesel 10->9.5 tank 99; lighter diesel 10->8.0 Fire=93 tank 99; block face fire placed tank 98 vs none; crude oil Fire=0; creative unchanged; clamp and refusals by name) and inverted SELFTEST FAIL/EXIT:1. Package 76,969 B sha256 8cafc41d26e660a28575e4ce61b89e835f06b2c5aec08e787f801794e7753fb5."""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-12-17"
 game = "26.3"
