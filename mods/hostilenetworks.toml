@@ -33,6 +33,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "86b7b42a2e10397c888ac075bbf6d50111f8b2c7b401fc77f2db1789e3801051"
+changelog = """Add the ghast data model: sim_cost 256, matrix input, nether_prediction base drop and non-optional fabricator rows ghast_tear x16 / gunpowder x32 (optional reliquary row excluded, twilightforest variants not carried).
+
+Proven hosted in run 50274348215 at 7ec3f5b: 57 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (inference spent 239x256 FE per run and rows gave ghast_tear x16 / gunpowder x32) and inverted SELFTEST FAIL/EXIT:1. Package 80,453 B sha256 86b7b42a2e10397c888ac075bbf6d50111f8b2c7b401fc77f2db1789e3801051."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
