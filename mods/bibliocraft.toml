@@ -31,14 +31,12 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
-version = "0.2.15"
+version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
 file = "bibliocraft.hmod"
-sha256 = "bc9949850cad9323cbf272918ae3d8b948a1cc52ffcee59dad8d25ee58bb19a1"
-changelog = """Add the dinner plate family: one-slot food-only DinnerPlateBlockEntity with progress 0..3, cooked beef stored and three bites cycling progress 1->2->0 with food 13->20, break drops plate+beef, bookcase click refused, composter differential, 8/8 states bound and recipe crafted; deviations recorded.
-
-Proven hosted in run 50291962008 at 7ec3f5b: 63 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 1 read-open frame. Package 2,219,982 B sha256 bc9949850cad9323cbf272918ae3d8b948a1cc52ffcee59dad8d25ee58bb19a1."""
+sha256 = "47a6be61ff696734791b12f1c31937fe6f06bbed9ed9bbe213686d768009501c"
+changelog = """Add the sword pedestal (bibliocraft:sword_pedestal): facing+waterlogged block (8 states), one-slot sword-only block entity with click-swap from every face but bottom, comparator 15/0 via signal cache, 16 carried colour recipes, sword tag over #minecraft:swords, pickaxe tag, model + 3 MIT textures, 3 new runtime tests (66 total), e2e phase s and craft_check case; in game sword stored/read back, wire 15->0, empty hand returns it, stone refused while barrel keeps it, break drops pedestal and sword.\n\nProven hosted in run 50308727414 at 7ec3f5b: 66 tests, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST EXIT:1. Package 2,233,483 B sha256 47a6be61ff696734791b12f1c31937fe6f06bbed9ed9bbe213686d768009501c."""
 
 [[versions]]
 version = "0.2.13"
