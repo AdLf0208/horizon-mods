@@ -32,6 +32,16 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "747b8ddd33070fa95f4cba6b503ea0cb80316cb1136b16f6b14aa40ea6dfb395"
+changelog = """Ghost fidelity top-up: whole-plane ghosting driven by the plane computed in dig_tick (ghosts_to_restore diff), canonical block-state text in the ghost payload, exact-property model draw, stage-based shrink and e2e phase P proving nine-cell census, per-axis property-exact release and frame differential; orphan regrow across reload is the next slice.
+
+Proven hosted in run 50280076462 at 7ec3f5b: 81 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1 with 9 read-open frames. Package 188,387 B sha256 747b8ddd33070fa95f4cba6b503ea0cb80316cb1136b16f6b14aa40ea6dfb395."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-15"
 game = "26.3"
