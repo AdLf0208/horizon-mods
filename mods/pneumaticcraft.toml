@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "3b0e0ea072da00d8c61f7f198da7b763d973a566a897532aafb5cdd71d7300fd"
+changelog = """Add the charging station's speed upgrade slot: actualSpeedMult = pow(1.5, min(10, n)), airToTransfer = 10*mult in all three charge branches; in game upgraded station held 2,763 mL vs 1,614 mL control over 100 ticks.
+
+Proven hosted in run 50275193213 at 7ec3f5b: 91 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 343,891 B sha256 3b0e0ea072da00d8c61f7f198da7b763d973a566a897532aafb5cdd71d7300fd."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
