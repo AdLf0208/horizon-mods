@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "055cee2485eb748ddcf74be3c4e05d273d5fbc07e84be2b488cb2f8d2e3758ad"
+changelog = """Fix suffocation rule: SuffocationRule table with true union coverage, tag + extended + shulker/glass/leaves/farmland semantics; glue reads id, tag membership, state and collision boxes via SDK. Union-coverage fallback measured unreachable and exposed real defect.\n\nProven hosted in run 50307583858 at 7ec3f5b: 51 unit tests pass (was 44), clippy/fmt clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (farmland y=70.0 skip, glass/leaves y=67.0 ride, origin abort/control) and inverted SELFTEST=1/SELFTEST=suff EXIT:1 with 4 read-open frames. Package 192,166 B sha256 055cee2485eb748ddcf74be3c4e05d273d5fbc07e84be2b488cb2f8d2e3758ad."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-16"
 game = "26.3"
