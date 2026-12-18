@@ -40,6 +40,16 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "fdd048b7deea4a27b7926111d44dcf527a02d452ef5b250e9e01f98472c74fb8"
+changelog = """Add the twelve brick hopper pots (botanypots:<material>_hopper_botany_pot for brick materials): shared hopper container, jar content per material, self-harvest into storage and chest export.
+
+Proven hosted in run 50261779108 at 7ec3f5b: 43 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 493,707 B sha256 fdd048b7deea4a27b7926111d44dcf527a02d452ef5b250e9e01f98472c74fb8."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-18"
 game = "26.3"
