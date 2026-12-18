@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.14"
+version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"
 file = "transfer_labels.hmod"
-sha256 = "0ea1965305fe2415956a753c0aff5d9c684a11899bccf0748bd233e8eee193b1"
-changelog = """Add the tag extra's scroll (nextTag/previousTag): menu click reaches tag extra through MENU_KIND_SLOT -> MenuTarget::Kind (arm keeps tag); Tags::item_tags/fluid_tags read once per distinct item; upstream wrap at both ends, first/last from no tag, null for no tags, kept tag preserved when service unavailable; caches one read per item. In game kind button scrolled oak-log entry to next tag, label moved oak logs/wood while oak leaf stayed.\n\nProven hosted: red 50371761681 122 passed/9 new failed EXIT:101; green 50384186515 at 7ec3f5b: 131 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1 with 4 read-open frames. Package 87,142 B sha256 0ea1965305fe2415956a753c0aff5d9c684a11899bccf0748bd233e8eee193b1."""
+sha256 = "58d289e895b0421bc94550c56abb77fa6bd91106a9ca031183bfcc2ed5ac91f8"
+changelog = """Add exact_count + components: every real stack carries a token (empty patch ""), menu-made entry from plain stack names exactly that stack; target passed as &[Slot] so regulating destination count counts only stacks the entry names; same_components keeps no-token and empty-token the same patch (fixes phase-M regression first green run exposed); exact_amount gather already component-exact since 0.2.9.\n\nProven hosted: red 50396922732 131 passed/exactly 2 failed EXIT:101; green 50402352801 at 7ec3f5b: 134 tests pass, fmt/clippy 0 warnings, two builds byte-identical 87,866 B sha256 58d289e895b0421bc94550c56abb77fa6bd91106a9ca031183bfcc2ed5ac91f8, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1. Final gates all exit 0."""
 
 [[versions]]
 version = "0.2.10"
