@@ -35,6 +35,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-18"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "8198ee6f6b74ba7f8ce2ffc9086d188f66019b2fa0966d621437aa4da0d58ff7"
+changelog = """- Slice: the altar's analog (comparator) output — upstream `AraVitaeTile.analogSignal` = `Mth.lerpDiscrete(main/capacity, 0, 15)` returned by `AraVitaeBlock.getAnalogOutputSignal` with `hasAnalogOutputSignal` true; the pin's `hud_layout::lerp_discrete` gives 0 at empty, 8 at half, 15 only at full. `runtime::analog_signal(main, capacity)` + `Altar::analog_signal()` + 8 unit tests; `AltarBlock` answers `has_analog_output`/`analog_output` via a dimension+position mirror and wakes comparators with `NeighbourUpdate::OutputSignal` (the hook's `LevelHost` has no `block_entity` accessor, recorded deviation).
+- Hosted TDD: red run 50154969922 ladder `EXIT:101` (`E0425: cannot find function analog_signal` x10); final green run 50164098912 (`backend=github kind=full runner_label=ubuntu-24.04`): 62 passed, fmt/clippy `EXIT:0`, e2e PASS `EXIT:0` (lp 0 -> dust `power=0`, lamp `lit=false`; lp 5000 -> `power=8`, `lit=true`; lp 10000 -> `power=15`, `lit=true`), inverted SELFTEST `FAIL: the inverted half-tank signal is 8, expected 0` `EXIT:1`.
+- Delivered package 0.2.10: 101,626 B, sha256 `8198ee6f...`, built twice `cmp`-identical, check/fits `EXIT:0`; gates check-slice strict0, check-e2e-logs 18/18, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: the altar's digital redstone signal (`is_signal_source`/`block_signal` `PULSE_ON_CRAFTING` pulse)."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-17"
 game = "26.3"

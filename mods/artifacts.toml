@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "53c48032db394773be8e0c49df147f28c117585ca21c169924c1416f57a689c7"
+changelog = """Add the Scarf of Invisibility wearable artifact: worn in the off hand it grants invisibility (amplifier 0, duration 218t parsed) with the carried/taken-off differentials.
+
+Proven hosted in run 50167132167 and rebuilt in 50248548825 at 7ec3f5b: 53 unit tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 86,304 B sha256 53c48032db394773be8e0c49df147f28c117585ca21c169924c1416f57a689c7."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"

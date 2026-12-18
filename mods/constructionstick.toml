@@ -29,6 +29,28 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "5dbcd212e2d3de0fd520de5e145721e30755fee8bd0b5bb8a9dc6624238d3ba2"
+changelog = """Add the direction option's supporting-block property copy: copy_orientation reads facing/rotation/axis/half/shape/slab-type from the support's block_state via block_state_string/id round-trip for each construction cell; direction=player keeps vanilla base state (deviation recorded).
+
+Proven hosted in runs 50272593649 and 50274293845 at 7ec3f5b: 74 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 with read-open frame and named SELFTEST=direction FAIL/EXIT:1. Package 148,596 B sha256 5dbcd212e2d3de0fd520de5e145721e30755fee8bd0b5bb8a9dc6624238d3ba2."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "cf77aa07aa0f5ffc83b0905fa8f10a02c18b63fede71f4a0de48e121da9ac07d"
+changelog = """- Slice 18: config file is read — runtime::Config + parse_config (upstream ConstructionConfig: similar groups, MaxRange, AngelFalling, batteryUsage, tier numbers, BEList/BEWhitelist) with similar rule threaded through planners; glue registers constructionstick-common.toml, loads per use and applies to tier lookup, supply pool/support matching, may_write + plan worlds (MaxRange), angel guard, battery drain.
+- Hosted TDD red fmt 50141792673 -> semantic red 50144008875 (E0425 parse_config x4 within_range x4 is_similar_in pool_order_in E0433 Config E0061 angel_air_allowed x3) -> green delivered 50162207171 (backend=github kind=full runner_label=ubuntu-24.04): 68 passed EXIT:0; 22a default config plane cobblestone 0->64; 22b custom group 3 cobblestone 64->61; 22c limit=5 after 5; 22d MaxRange=1 after 9; PASS EXIT:0; inverted SELFTEST=config FAIL custom-group click placed 3 expected 0 EXIT:1.
+- Package 0.2.21: 144,627 B, sha256 cf77aa07aa0f5ffc83b0905fa8f10a02c18b63fede71f4a0de48e121da9ac07d, built x2 identical, check/fits EXIT:0, mirrored; gates check-slice strict0, e2e 36/36, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open verdict recorded PNGs deleted.
+- BEList placement arm stays blocked(no-has-block-entity-query); angel fall guard on_ground approximation (AngelFalling honoured); direction/write side blocked.
+- Next slice: re-gate BEList placement arm at next pin; if type query or BE-type registry appears filter supply sources and prove chest source blocked by default list; otherwise remaining families stay blocked(no-client-to-server-action / no-placement-state-query)."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-17"
 game = "26.3"

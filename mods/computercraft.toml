@@ -29,6 +29,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.70"
+published = "2026-12-18"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "190791f67779f952161db4be52f72ab93afdca4e1ad956b51b24bd67926c8822"
+changelog = """- Slice 75: a method's non-first multi-return field consumed by a later protected parameter (`table.sort(b.v)`): the pcall function arm now arms `pending_param_fields` from the expanded arguments' field provenances at parameter `index - 1`, and the gate accepts a later argument that carries only a tracked field. Pure `runtime.rs`, no new Horizon API.
+- Manifest trim: collapsed the 0.2.0–0.2.49 history to a pointer line (72,298 → 50,957 B), closing the pre-existing exact-build-only `fits` red.
+- Hosted TDD: red run 50152112904 (`520 passed; 1 failed` at `src/runtime.rs:20818`, left `["true\t3\t1\t2"]` right `["true\t1\t2\t3"]`); final green run 50169520927: 521 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` with every phase-CC line, inverted `SELFTEST=pcallmethodsecond` `FAIL: … expected [true 3 1 2], got [true 1 2 3]` `EXIT:1`.
+- Delivered package 0.2.70: 341,337 B, sha256 `190791f6...`, deployed from the hosted artifact; gates check-slice strict0, check-e2e-logs 135/135, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: a method return's computed key that is a call expression (`return b[pick()]`)."""
+
+[[versions]]
 version = "0.2.69"
 published = "2026-12-17"
 game = "26.3"

@@ -32,6 +32,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "7634ef1baa852732fea726b7781f688f38eeeaea7a8dafa7f26aba79c57032cf"
+changelog = """Carry and prove the HUD fill: 77 fill rows at 400000 FE (77.22 expected), 19 at 100000 FE (18.81), 0 with HUD disabled, preset smoke and stack on/off switching.
+
+Proven hosted in run 50210494293 at 7ec3f5b: 75 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Particle retest and gap 6b remain blocked at this pin. Package 106,921 B sha256 7634ef1baa852732fea726b7781f688f38eeeaea7a8dafa7f26aba79c57032cf."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-16"
 game = "26.3"

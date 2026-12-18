@@ -17,6 +17,29 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.47"
+published = "2026-12-18"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "edab407011522b7fba69fb37dc3274d9e9dc28ce7df80535d0500abc2505e75e"
+changelog = """- Slice 48: decode `parts/building5_1.json` (2,618 B, sha256 `3d6162b3…`, 16x16, 6 slices, 876 non-space cells, census `#` 724, `a` 72, `=` 24, `_` 24, `D` 6, `K` 6, `l` 6, `L` 4, `T` 4, `F` 2, `-` 2, `.` 2) — band 110..115 sharing only 110..111 with `rails_down1` (counted id iron bars, not authored), filling 112..115; re-simulated all 44 existing parts unchanged, ladder rim sim 6+0+0 = 6. Coverage moves to 46 decoded / 161 `blocked(no-city-data-decoder)` (207 part JSON files in the jar).
+- Hosted TDD: red run 50193334430 (14 x `E0425` for new constants, `EXIT:101`, baseline 109 passed); final green run 50194708127 (`backend=github kind=full override=--backend (route said groundbox)`): 112 unit tests, read-backs at (7,110,9)/(7,115,9), fill 6, vanilla control 0, overall PASS `EXIT:0`, generic `SELFTEST=1` `EXIT:1`, `BUILDING51_SELFTEST` (`the part authored 6 ladder(s)`) `EXIT:1`; package x2 `BUILD_CMP=identical` 86,852 B, check/fits `EXIT:0`.
+- Delivered package 0.1.47: 86,852 B, sha256 `edab4070...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 39/39, skills notes/vision/ci, verify-sdk-package 1/1; headless (harness takes no screenshot), no frames, no visual claim.
+- Next slice: decode `parts/building5_2.json`, the second part of the fifth building family (re-measure bytes, dimensions, census at the gate; re-simulate all 45 existing parts)."""
+
+[[versions]]
+version = "0.1.46"
+published = "2026-12-17"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "94f2a793138ac769969847abe79ab20064ebf86712383621bc29eb7b3df55973"
+changelog = """- Slice 47: parts/building4_4.json decoded and embedded byte-identically — 2,618 B sha256 e9ea73e1…, 16x16, 6 slices, 998 non-space (# 707, a 120, S 112, : 38, c 12, d 6, F 2, T 1); merged palette # S c a F : T d by alias from four sources; two-sided differential S at (1,0,0) / # at (0,0,0).
+- Band: 43-part table re-derived (occupied 243/256, free runs 0..3, 97..99, 112..115, 254..255, no six-layer run); BUILDING44_BASE_Y = 0 (0..5), two layers shared with rails_down2 (counted id a rail, not authored), full 42-window re-simulation 0 changed, fewest overwrites 47, rim 18+0+0=18.
+- Hosted TDD red run 50161624449: fmt EXIT:0, unit EXIT:101 10x E0425 missing constants vs 106 baseline; green run 50165356067 (backend=github kind=full override=--backend): fmt/clippy EXIT:0, 109 tests, e2e read-backs Test passed (10,0,13)/(10,1,9), fill count 18, vanilla control 0, SELFTEST=1 EXIT:1, BUILDING44_SELFTEST=1 FAIL authored 18 expected 0 EXIT:1, PASS EXIT:0.
+- Package 0.1.46: 84,017 B, sha256 94f2a793138ac769969847abe79ab20064ebf86712383621bc29eb7b3df55973, built x2 identical, check/fits EXIT:0, deployed by mirror; gates check-slice strict0, e2e 39/39, skills notes/vision/ci, verify-sdk-package 1/1 all0.
+- Next slice: decode parts/building5_1.json — first part of fifth building family (building5_1..building5_4 exist); re-measure bytes/sha256/dims/slices/census at gate; coverage 44->45 decoded of 207 parts (163 blocked no-city-data-decoder); base-y table re-derived; ctl assertion depends on part chars, pattern fill-replace author id inside band, parsed exact count, property-exact read-back, vanilla-noise control 0, BUILDING51_SELFTEST=1 EXIT:1."""
+
+[[versions]]
 version = "0.1.45"
 published = "2026-12-17"
 game = "26.3"

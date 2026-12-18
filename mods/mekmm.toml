@@ -29,6 +29,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-18"
+game = "26.3"
+file = "mekmm.hmod"
+sha256 = "b95d8fa79db0428ec1610c48301c10469403cfa91060d1e13081b784ba3b5a01"
+changelog = """- Slice: the machines carry their state and contents on the broken item — a harvesting break stashes the container aside under `mekmm:carried` (so the engine's spill finds nothing), `block_drops` puts the saved compound on the machine's own drop as `minecraft:block_entity_data`, and placing merges it and restores the slots clamped. New runtime rules `carried_slot_in`/`restored_count`; glue `carried_payload`, the stash, `MachineItem` ItemPart, `MachinePart::on_destroyed_by_player`, `Hooks::block_drops`.
+- Upstream loot table re-derived (`copy_components` of nine `mekanism:*` components); pin surface re-derived (`Hooks::block_drops` v2, `LevelHost`, `on_destroyed_by_player`, `on_block_placed_by`, `Registrar::item_part`).
+- Hosted TDD: red run 50153803459 (`44 passed; 2 failed`, both `not yet implemented`); green runs 50196360905 and final README-synced run 50199144182: 46 tests passed, fmt/clippy `EXIT:0`, package x2 byte-identical, check/fits `EXIT:0`, default e2e PASS `EXIT:0`, inverted carry leg `FAIL` `EXIT:1`. In game: stalled factory (`progress [60, 0, 0]`, 0 FE, one stone) broken in survival drops only the machine item and the place-back reads the identical line; `data get block` shows restored payload (`energy: 0`, `progress: [I; 60, 0, 0]`, stone in `Slot 0b`, `mekmm:carried: []`); never-run machine reads `0/30000 FE` with empty slots.
+- Delivered package 0.2.5: 60,300 B, sha256 `b95d8fa7...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 13/13, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: the carried payload's clamp proved in game from a doctored item (`Slot: 99b`, `count: 200` -> `/mekmm info` reads `in [minecraft:stone x64, empty, empty]` with out-of-range absent, inverted by `SELFTEST=carry`)."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"

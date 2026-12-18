@@ -28,6 +28,19 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-17"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "da6f47ef82d726dd116bb4679bc45953ed5d03137ceeee96507906079a725650"
+changelog = """Re-cut create_hypertube to the campaign pin 7ec3f5b (was 0a875da) as 0.2.2; src is unchanged.
+
+The accelerator family is blocked(no-kinetic-speed-surface): upstream's accelerator is a Create kinetic block whose only behaviour is an rpm-driven travel-speed change, and the pin exposes no rotation/kinetic API, so no inert block was shipped. The existing ride remains `travel_speed(rpm)`-tested.
+
+Hosted run 50208104665 (commit c2928fa) is green: 24 tests, 0 clippy warnings, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package: 39,675 B, sha256 da6f47ef82d726dd116bb4679bc45953ed5d03137ceeee96507906079a725650.
+"""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
