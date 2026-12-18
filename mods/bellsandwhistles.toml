@@ -33,6 +33,16 @@ categories = ["decoration"]
 tags = ["port", "blocks"]
 
 [[versions]]
+version = "0.3.14"
+published = "2026-12-17"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "cfce091b806a42909b50be1680dc61d2891e9ec36254c00425548d4252071d2c"
+changelog = """Add map colour readout via /bellsandwhistles map-colour <pos>: uses stamped HostBlockStates::block_states + BlockStates::map_color + LevelRef::block_state; pure rules with 8 E0425 red errors; all 36 blocks read back their upstream map colour, five template differentials. Gap 9 moves blocked(no map-colour readout)->tested.
+
+Proven hosted: red 50367762913 ladder EXIT:101 exactly 8 E0425; green 50382698023 at 7ec3f5b: 34 unit tests pass, fmt/clippy 0 warnings, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (all 36 blocks read back their upstream map colour, five template differentials), inverted SELFTEST=map-colour FAIL/EXIT:1. Package 211,551 B sha256 cfce091b806a42909b50be1680dc61d2891e9ec36254c00425548d4252071d2c."""
+
+[[versions]]
 version = "0.3.12"
 published = "2026-12-17"
 game = "26.3"
