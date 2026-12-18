@@ -778,8 +778,10 @@ impl Area {
 
 /// Joins `chunks_of`'s chunks (sorted by dimension) into areas, in order.
 pub fn areas_of(chunks: &[(String, i32, i32)]) -> Vec<Area> {
-    let mut left: BTreeSet<(&str, i32, i32)> =
-        chunks.iter().map(|(d, x, z)| (d.as_str(), *x, *z)).collect();
+    let mut left: BTreeSet<(&str, i32, i32)> = chunks
+        .iter()
+        .map(|(d, x, z)| (d.as_str(), *x, *z))
+        .collect();
     let mut out = Vec::new();
     while let Some(&start) = left.iter().next() {
         left.remove(&start);
@@ -957,7 +959,11 @@ mod tests {
             ..Config::default()
         };
         let mut c = Claims::open(&d, config).unwrap();
-        assert_eq!(c.clear_free_zone().len(), 1, "only the one touching x 32..47");
+        assert_eq!(
+            c.clear_free_zone().len(),
+            1,
+            "only the one touching x 32..47"
+        );
         let ow = "minecraft:overworld";
         assert_eq!(c.owner(ow, 40, 4808), None);
         assert_eq!(c.owner(ow, 4808, -56), Some(A));
@@ -974,7 +980,12 @@ mod tests {
             assert!(refused(claim(&mut c, x, z)), "{x} {z}");
         }
         // Just outside on each side: chunk 3 (x 48 to 63) and chunk -4 (x -64 to -49).
-        for (x, z) in [(48.0, 5000.0), (-49.0, 5000.0), (5000.0, 48.0), (5000.0, -49.0)] {
+        for (x, z) in [
+            (48.0, 5000.0),
+            (-49.0, 5000.0),
+            (5000.0, 48.0),
+            (5000.0, -49.0),
+        ] {
             assert!(!refused(claim(&mut c, x, z)), "{x} {z}");
         }
         // Every dimension.

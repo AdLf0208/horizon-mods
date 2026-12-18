@@ -21,6 +21,16 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "626b37e7a16f567ed439b70960d31ad31d508f4217b80dc7a43fd3d77163e9f0"
+changelog = """Add the tier-3 sculk crop family: sculk seeds, sculk crop and sculk essence with the tertium-essence seed recipe and the jar's harvest drops.
+
+Proven hosted in run 50214816978 at 7ec3f5b: 327 carried files checked, 14 runtime tests, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (age 7 -> 1 sculk_essence + 1 sculk_seeds, 0 sculk) and inverted SELFTEST EXIT:1. Package 133,084 B sha256 626b37e7a16f567ed439b70960d31ad31d508f4217b80dc7a43fd3d77163e9f0."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"

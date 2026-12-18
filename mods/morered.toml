@@ -33,6 +33,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-17"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "a7a5ad2c1dd12c94dca58fd57bd1d12471b128e4287f5667bb2d2d34c31f3b07"
+changelog = """Re-cut morered to the campaign pin 7ec3f5b (was 0a875da) and publish it as 0.2.4.
+
+The 7ec3f5b surface is name-additive for this port (no removed or changed members in Hooks, BlockPart, BlockEntityPart, LevelHost; none of the ruled breaking items is used), so no Rust or content behaviour changed. Hosted run 50197705982 (Groundbox) rebuilt the package at the new pin: 84 unit tests pass, clippy 0 warnings, two builds byte-identical, cargo horizon-mod check and fits exit 0, full e2e PASS with the package-free control and inverted SELFTEST exit 1. Package: 239,480 B, sha256 a7a5ad2c1dd12c94dca58fd57bd1d12471b128e4287f5667bb2d2d34c31f3b07.
+"""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-11-10"
 game = "26.3"

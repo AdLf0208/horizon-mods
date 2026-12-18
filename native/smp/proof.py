@@ -582,7 +582,9 @@ def smpadmin(alex, steve, data, port, ctl, resources, root):
     assert not any("is on now" in l for l in r["lastpos"]), r
     r["claims"] = alex.say("/smpadmin claims Alex")
     assert any("Alex's claims: 1 chunk in 1 area" in l for l in r["claims"]), r
-    assert any("(1 chunk, 16x16 blocks)" in l for l in r["claims"]) and any("Trusted: Steve" in l for l in r["claims"]), r
+    assert any(l.strip() == "Overworld:" for l in r["claims"]), r
+    assert any(re.fullmatch(r"x -?\d+ to -?\d+, z -?\d+ to -?\d+ \(1 chunk\)", l.strip()) for l in r["claims"]), r
+    assert any("Trusted: Steve" in l for l in r["claims"]), r
     r["unknown"] = alex.say("/smpadmin homes Herobrine")
     assert any("No player named Herobrine has played here." in l for l in r["unknown"]), r
     steve = Client(ctl, resources, "Steve3", root)
