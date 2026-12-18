@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedtypes.hmod"
+sha256 = "f331a592e0ea1a716968d2263ff898adb8fd4d725e9d2306315db556a610e957"
+changelog = """Fix energizer active block state across offline/restore: add pure rules active_property/property_stale and read block's real property (LevelRef::block_property) before writing, so restore no longer leaves block inactive when payload remembered active=true.\n\nProven hosted: red 50367177126 unit EXIT:101 E0425 both new rules; green 50368051281 at 7ec3f5b: 33 unit tests pass, clippy 0 warnings, two builds byte-identical, check/fits exit 0, full e2e PASS/EXIT:0, SELFTEST=energizer-state FAIL/EXIT:1, 5 read-open frames. Package 300,545 B sha256 f331a592e0ea1a716968d2263ff898adb8fd4d725e9d2306315db556a610e957."""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-11-23"
 game = "26.3"
