@@ -39,15 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
-version = "0.2.16"
+version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
 file = "quarryplus.hmod"
-sha256 = "4020aecd39a5abab8167a296d9ed40a2ee7eec6aae972e65a82d36345fa22e38"
-changelog = """Set the quarry's own working block state: `working=true` while the quarry is active or waiting for FE, reverting to false at WAITING and FINISHED, and follow the machine's own state machine.
+sha256 = "d77fe929f4232c45810c2ce4c78a8fe0828feeb0ebbf6ab504ab12bd47cb6bd5"
+changelog = """Add facing from placement: runtime::placement_facing(yaw) + Facing::name, QuarryBlockPart::state_for_placement registered via Registrar::block_part; phase R item placement facing east adopts its north-cell marker set (mined 0 of 36) while a north-facing /setblock quarry adopts nothing (0 of 13203).
 
-Proven hosted in run 50208352057 at 7ec3f5b: 78 tests pass, fmt/clippy clean, default e2e PASS/EXIT:0 (phase Q asserts false at WAITING, true while active/waiting, false at FINISHED), inverted SELFTEST FAIL/EXIT:1, two builds byte-identical, check/fits exit 0. Package: 68,938 B, sha256 4020aecd39a5abab8167a296d9ed40a2ee7eec6aae972e65a82d36345fa22e38.
-"""
+Proven hosted in run 50300801197 at 7ec3f5b: 79 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 71,015 B sha256 d77fe929f4232c45810c2ce4c78a8fe0828feeb0ebbf6ab504ab12bd47cb6bd5."""
 
 [[versions]]
 version = "0.2.15"
