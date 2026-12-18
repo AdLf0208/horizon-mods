@@ -57,6 +57,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "4234a06a74f9666f978bb86b65129eba7f1017c177d5a4a0a4d46f887c4bb2c3"
+changelog = """Add the time shift family (RitualTimeShift): pure time_shift rule moves the shared day clock once rather than three times on a three-level server, and moves the clock that owns the day time; also fixed harness (goto_spot respawns dead player/tps to End, midnight bloom server-side rotation).\n\nProven hosted: red 50297598395 failed 4 E0425 in new test; green 50303904211 57 tests fmt/clippy clean (0 warnings), package 140,228 B sha256 4234a06a74f9666f978bb86b65129eba7f1017c177d5a4a0a4d46f887c4bb2c3 built twice identical, check/fits exit 0, e2e PASS/EXIT:0 (shared 1002->2414 +1412, End +412), generic SELFTEST EXIT:1; family inversion run 50307071038 EXIT:1 with 5 read-open frames."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"
