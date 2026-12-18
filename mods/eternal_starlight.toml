@@ -33,12 +33,12 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
-version = "0.2.17"
+version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
 file = "eternal_starlight.hmod"
-sha256 = "c7f905446befec060ec5c24d9e915ce3c934e08b411f9a258f470356b5cea210"
-changelog = """Fix ore-stage heightmap gate: carry_content.py writes data/minecraft/tags/block/blocks_motion_in_heightmap.json and no_leaves naming all 17 carried blocks (merged no replace); new unit test every_declared_block_is_motion_blocking; in game permafrost surface snow 129 (was 0), ore census dimslag=74 (was 0), Overworld iron=22.\n\nProven hosted: red 50377589136 35 passed/1 new test failed EXIT:101; green 50382930060 at 7ec3f5b: 36 tests pass, fmt/clippy clean (0 warnings), package 121,180 B sha256 c7f905446befec060ec5c24d9e915ce3c934e08b411f9a258f470356b5cea210 built twice byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1."""
+sha256 = "3f58ec0ce1aadbaccf9e5eaa0ecb598a70f7a57e96eb4e057385db3f4edbacdb"
+changelog = """Add full ore stage: all 14 minecraft:ore configured features, 20 placed features including upper/lower variants, 26 new ore blocks; red 50390800901 failed missing deepsilver_ore (configured) 35 passed/1 failed EXIT:101; green 50393584842 e2e PASS/EXIT:0 SELFTEST=1 FAIL/EXIT:1 and delivered 50395922982 at 7ec3f5b: 36 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0; in game all 26 new ore states censused at least once, glowing differentials 356 (nightfall mud) and 244 (voidstone) where 0.2.16 measured 0. Package 204,382 B sha256 3f58ec0ce1aadbaccf9e5eaa0ecb598a70f7a57e96eb4e057385db3f4edbacdb."""
 
 [[versions]]
 version = "0.2.13"
