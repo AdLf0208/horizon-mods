@@ -20,6 +20,14 @@ tags = ["port", "worldgen", "structures"]
 
 [[versions]]
 version = "0.1.1"
+published = "2026-12-18"
+game = "26.3"
+file = "mostructures.hmod"
+sha256 = "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a"
+changelog = """First publication of the carried structure datapack (21 structures, 17 sets, 67 pools, 119 templates, 58 tags, 17 loot tables). The original 0.1.0 was held unpublished when upstream went 404, so its evidence-only follow-up is folded into this single record rather than creating a second no-op version. Proven in game by four located structures including ice_tower from the restored snowy-biome tag, a counterfactual with that tag deleted where ice_tower cannot be found, a placed ship whose barrel names the carried loot table and rolls a parsed stack count, plus an unmodded control and inverted self-tests. `fits` correctly does not apply to a code-free package."""
+
+[[versions]]
+version = "0.1.1"
 published = "2026-12-15"
 game = "26.3"
 file = "mostructures.hmod"
