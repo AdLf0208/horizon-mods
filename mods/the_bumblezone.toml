@@ -17,14 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.3"
+version = "0.1.4"
 published = "2026-12-17"
 game = "26.3"
 file = "the_bumblezone.hmod"
-sha256 = "9c6cce1a613e305b9fb7cc2f2b664e2cd12c2c448c972dfcfac7f29eb8784b7b"
-changelog = """Add the biome feature-step contract: the jar's nine biomes declare 172 step entries, 49 placed ids and 23 configured types, carried as feature_contract.json -> feature_data.rs with honest feature-type counts and no stand-in data packed (the pin's feature-type registrar now exists, while configured_feature/PlacementModifier remain absent).
-
-Proven hosted in run 50266036567 at 7ec3f5b: 16 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST EXIT:1 and control leg refused. Package 45,787 B sha256 9c6cce1a613e305b9fb7cc2f2b664e2cd12c2c448c972dfcfac7f29eb8784b7b."""
+sha256 = "e7ad42c64e88c3a4f9dd1b98f848df1eda060b6558cdf35f56e4d0cd3b773bba"
+changelog = """Add the nine biome files' climate, effect colours and spawn_costs: /the_bumblezone biome the_bumblezone:hive_pillar prints exact climate line (temperature=1.85 downfall=0.5 sky=16759808 fog=12638463 water=13429759 water_fog=12351267 foliage=7593531 grass=7600187) and five-entry spawn-cost line; unknown biome refused; unmodded control unknown command.\n\nProven hosted: red 50370613422 16 passed/3 new tests failed; green 50373526088 at 7ec3f5b: 19 unit tests pass, fmt/clippy -D warnings 0 warnings, two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1. Package 46,817 B sha256 e7ad42c64e88c3a4f9dd1b98f848df1eda060b6558cdf35f56e4d0cd3b773bba."""
 
 [[versions]]
 version = "0.1.2"
