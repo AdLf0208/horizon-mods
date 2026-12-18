@@ -1,0 +1,26 @@
+id = "apothic_spawners"
+kind = "native-mod"
+name = "Apothic Spawners"
+summary = "A Horizon port of apothic_spawners."
+description = """
+A port of [apothic_spawners](https://github.com/Shadows-of-Fire/Apothic-Spawners).
+
+First publication of Apothic Spawners: a configurable spawner block with its own block entity (delays, counts, ranges, health, echoing, ignore flags, redstone control, no-AI, silent, youthful, burning), modifier items with their quartz inverses, spawn-egg setting, the silk-touch drop that keeps the stats, the in-place vanilla-spawner bridge, and the unstable detonation (a 60-tick countdown, then a radius-8 blast, a cluster of the contained mob and the unstable loot table). Proven hosted in run 50229666552 at 7ec3f5b: 15 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 29,459 B sha256 3c83188c072dcb865022fd99e0298b3fa954aed246eff5ba84bd4ebb56c120ab. All carried assets are regenerated (zero jar-derived asset bytes; code MIT).
+"""
+authors = ["AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/apothic_spawners"
+icon = "icons/apothic_spawners.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-18"
+game = "26.3"
+file = "apothic_spawners.hmod"
+sha256 = "3c83188c072dcb865022fd99e0298b3fa954aed246eff5ba84bd4ebb56c120ab"
+changelog = """First publication of Apothic Spawners: a configurable spawner block with its own block entity (delays, counts, ranges, health, echoing, ignore flags, redstone control, no-AI, silent, youthful, burning), modifier items with their quartz inverses, spawn-egg setting, the silk-touch drop that keeps the stats, the in-place vanilla-spawner bridge, and the unstable detonation (a 60-tick countdown, then a radius-8 blast, a cluster of the contained mob and the unstable loot table). Proven hosted in run 50229666552 at 7ec3f5b: 15 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 29,459 B sha256 3c83188c072dcb865022fd99e0298b3fa954aed246eff5ba84bd4ebb56c120ab. All carried assets are regenerated (zero jar-derived asset bytes; code MIT)."""
