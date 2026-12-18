@@ -31,14 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.21"
+version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
 file = "enderstorage.hmod"
-sha256 = "208eb0275a47984db4e31dda28edca2fedf145f79b4c34aa2b453d6c9e214257"
-changelog = """Add the tank dial's visual swing: the dial's invert flag drives a rotated ring frame (normal frame upright w=18 h=95 vs inverted turned w=99 h=22), with the carry/update tag carrying invert_redstone.
-
-Proven hosted in run 50213017676 at 7ec3f5b: 89 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=dialinvert FAIL/EXIT:1. Package 90,616 B sha256 208eb0275a47984db4e31dda28edca2fedf145f79b4c34aa2b453d6c9e214257."""
+sha256 = "b31f9e326afb4aee9963bb85ac12b2397346f6a9fa806ef0243c5c2d2ed48446"
+changelog = """Add the chest lid animation: runtime::lid_step / lid_x_rot_at (vanilla ChestLidController 0.1/tick + cubic angle from upstream TileEnderChest.getRadianLidAngle), support LidAnim/lid_angle via BlockEntityDrawContext animation_time/partial, mod_container_viewers -> chest open property via set_block_property, e2e lid leg with panorama world views and tealbox classifier, 3 new tests. Lid leg: open=true while menu open / open=false after, teal box closed n=19850 h=187 | open n=29990 h=197 | closed again n=19850 h=187.\n\nProven hosted: red 50368119050 unit EXIT:101 E0425 lid_step x4 + lid_x_rot_at x4; green 50374247222 and final package run 50378946570 at 7ec3f5b: 92 unit tests pass (was 89), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1. Package 92,897 B sha256 b31f9e326afb4aee9963bb85ac12b2397346f6a9fa806ef0243c5c2d2ed48446."""
 
 [[versions]]
 version = "0.2.17"
