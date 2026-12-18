@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.29"
+version = "0.2.30"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "6919d843e4e95eb1d131ced153b339bafcbc190456ae1d2180101dacdb049e8a"
-changelog = """Add the gold_block chisel family: 14 jar styles + vanilla base = 15-member group (brick, cart, coin_heads, coin_tails, crate_dark, crate_light, largeingot, plates, rivets, simple, smallingot, space, spaceblack, star; no pillar/twist), all mineable/pickaxe; package 608,826 B.\n\nProven hosted: red 50378604467 failed E0425 GOLD_BLOCK_FAMILY EXIT:101; green 50379826800 at 7ec3f5b: 108 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (gold -> brick -> cart, star wraps to vanilla), inverted SELFTEST=gold FAIL/EXIT:1. Package 608,826 B sha256 6919d843e4e95eb1d131ced153b339bafcbc190456ae1d2180101dacdb049e8a."""
+sha256 = "f8df4f83c8ef5206e827e251deb5fba36fa769a87ed6e126f4a06459e74548ef"
+changelog = """Add the jungle_planks chisel family: 14 styles carried (content 1579->1728 files, +149, 0 removed; only lang + creative tab changed among pre-slice files); package 675,819 B.\n\nProven hosted: red 50385136271 failed E0425 JUNGLE_PLANKS_FAMILY EXIT:101; green 50386262085 at 7ec3f5b: 111 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST=jungleplanks FAIL/EXIT:1. Package 675,819 B sha256 f8df4f83c8ef5206e827e251deb5fba36fa769a87ed6e126f4a06459e74548ef."""
 
 [[versions]]
 version = "0.2.20"
