@@ -40,14 +40,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
-version = "0.2.54"
+version = "0.2.55"
 published = "2026-12-17"
 game = "26.3"
 file = "actuallyadditions.hmod"
-sha256 = "8e89f3519cfe1572c91c3c2742fbb638e5d43521db6bbecdf67bfa8efc4a4577"
-changelog = """Add the Empowerer Void chain: laser/crystalize_void_crystal (#minecraft:coals -> void_crystal at 60 CF), the void_crystal item, empowering/void -> empowered_void_crystal, plus c:dyes/black and c:stones tags; recipe checker expands game tags.
-
-Proven hosted in run 50275650353 at 7ec3f5b: 245 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=empower EXIT:1. Package 633,123 B sha256 8e89f3519cfe1572c91c3c2742fbb638e5d43521db6bbecdf67bfa8efc4a4577."""
+sha256 = "44d6f880d974a35204bd29dbec982315742081f9c47547b97d62a71b92ee6ab2"
+changelog = """Add the Restonia crystal block family: restonia_crystal_block, empowered_restonia_crystal_block (glint item), restonia_crystal_shard, loot tables, six compress/decompress recipes (9 shards <-> crystal <-> block, empowered pair), c:storage_blocks and crystal_blocks tags; content only (661->691 files).\n\nProven hosted in run 50297462011 at 7ec3f5b: 245 unit tests pass, clippy/fmt clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=restonia EXIT:1 with 5 read-open frames. Package 644,171 B sha256 44d6f880d974a35204bd29dbec982315742081f9c47547b97d62a71b92ee6ab2."""
 
 [[versions]]
 version = "0.2.51"
