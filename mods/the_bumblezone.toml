@@ -17,6 +17,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-17"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "9c6cce1a613e305b9fb7cc2f2b664e2cd12c2c448c972dfcfac7f29eb8784b7b"
+changelog = """Add the biome feature-step contract: the jar's nine biomes declare 172 step entries, 49 placed ids and 23 configured types, carried as feature_contract.json -> feature_data.rs with honest feature-type counts and no stand-in data packed (the pin's feature-type registrar now exists, while configured_feature/PlacementModifier remain absent).
+
+Proven hosted in run 50266036567 at 7ec3f5b: 16 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST EXIT:1 and control leg refused. Package 45,787 B sha256 9c6cce1a613e305b9fb7cc2f2b664e2cd12c2c448c972dfcfac7f29eb8784b7b."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-11-24"
 game = "26.3"
