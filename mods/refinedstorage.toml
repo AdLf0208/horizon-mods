@@ -32,14 +32,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.31"
+version = "0.2.32"
 published = "2026-12-17"
 game = "26.3"
 file = "refinedstorage.hmod"
-sha256 = "e081e7a2fb9959208d8840b17f797d6f01b751a194df57454b3121e22486135e"
-changelog = """Add the 15 dyed grid blocks (16th is the base light_blue model), 137 carried files generated reproducibly by gen_dyed_grids.py --check, the grids tag naming all 16, and 16 recoloring recipes with c:diamond dyes; default e2e PASS with 67/67 recipes and 64 wrong-ingredient controls.
-
-Proven hosted in run 50287851330 at 7ec3f5b: 187 unit tests pass, fmt/clippy clean (0 warnings), check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=dyedgrid EXIT:1. Package 432,742 B sha256 e081e7a2fb9959208d8840b17f797d6f01b751a194df57454b3121e22486135e."""
+sha256 = "ac88e63127120f0cad658f0b8efd50f07ce02259ffb754a977f7a89c7aea6f22"
+changelog = """Add the dyed crafting and pattern grids (0.2.32): DYED_CRAFTING_GRIDS/DYED_PATTERN_GRIDS and Kind::from_block branches (two new tests), keys/kind lookup/block-entity list/matrix containers (9/30 slots)/dyed-item placement recognition, 242 carried content files from reproducible generator (30 blocks, 30 menus data, 32 recoloring recipes, tags, lang, tab, pickaxe), two e2e phases + SELFTEST=dyedcrafting; dyed crafting grid matches processor_binding x8 and base answers identical slot.\n\nProven hosted in run 50314292810 at 7ec3f5b: 189 unit tests pass (red 50297051577 exactly 2 new failed), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (99/99 recipes, 96 controls), family inverted leg EXIT:1 with 2 read-open frames. Package 559,369 B sha256 ac88e63127120f0cad658f0b8efd50f07ce02259ffb754a977f7a89c7aea6f22."""
 
 [[versions]]
 version = "0.2.29"
