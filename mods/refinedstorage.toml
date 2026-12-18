@@ -32,6 +32,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "e081e7a2fb9959208d8840b17f797d6f01b751a194df57454b3121e22486135e"
+changelog = """Add the 15 dyed grid blocks (16th is the base light_blue model), 137 carried files generated reproducibly by gen_dyed_grids.py --check, the grids tag naming all 16, and 16 recoloring recipes with c:diamond dyes; default e2e PASS with 67/67 recipes and 64 wrong-ingredient controls.
+
+Proven hosted in run 50287851330 at 7ec3f5b: 187 unit tests pass, fmt/clippy clean (0 warnings), check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=dyedgrid EXIT:1. Package 432,742 B sha256 e081e7a2fb9959208d8840b17f797d6f01b751a194df57454b3121e22486135e."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-18"
 game = "26.3"
