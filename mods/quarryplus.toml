@@ -39,6 +39,17 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "4020aecd39a5abab8167a296d9ed40a2ee7eec6aae972e65a82d36345fa22e38"
+changelog = """Set the quarry's own working block state: `working=true` while the quarry is active or waiting for FE, reverting to false at WAITING and FINISHED, and follow the machine's own state machine.
+
+Proven hosted in run 50208352057 at 7ec3f5b: 78 tests pass, fmt/clippy clean, default e2e PASS/EXIT:0 (phase Q asserts false at WAITING, true while active/waiting, false at FINISHED), inverted SELFTEST FAIL/EXIT:1, two builds byte-identical, check/fits exit 0. Package: 68,938 B, sha256 4020aecd39a5abab8167a296d9ed40a2ee7eec6aae972e65a82d36345fa22e38.
+"""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"
