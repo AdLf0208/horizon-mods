@@ -19,6 +19,16 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.19"
+published = "2026-12-17"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "c98c3cddd61b66c8942783c4d3bfed8310885643fbfd6e3fc712b525df4ca00c"
+changelog = """Add the first machine, create_reborn:millstone: block entity with 4-slot container meshed from the side as a kinetic terminal, grinding 42 carried milling recipes while turning, insert/take by right-click, craft recipe and generated assets; speed=rev meshed read rpm=-32 class=rev, sugar_cane -> sugar.
+
+Proven hosted in run 50285630657 at 7ec3f5b: 92 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 111,088 B sha256 c98c3cddd61b66c8942783c4d3bfed8310885643fbfd6e3fc712b525df4ca00c."""
+
+[[versions]]
 version = "0.1.18"
 published = "2026-12-17"
 game = "26.3"
