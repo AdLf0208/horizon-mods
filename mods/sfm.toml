@@ -29,6 +29,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "5bf769ad6bcc222ab30635ae89ef4abf985d25547a4fabdfd58bd7b6274841d1"
+changelog = """Add labeled FORGET: Statement::Forget carries a label list and forgets only pending entries whose source block carries a named label (no labels still drops everything); phase Z proves labeled/plain/no-forget behavior.
+
+Proven hosted in run 50271881292 at 7ec3f5b: 128 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 93,670 B sha256 5bf769ad6bcc222ab30635ae89ef4abf985d25547a4fabdfd58bd7b6274841d1."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-18"
 game = "26.3"
