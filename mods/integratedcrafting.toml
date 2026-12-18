@@ -40,6 +40,16 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "548d13a9465af6afc1b85de2f97623eec6e1a52fa11a2e01e7eb44e4fa3bd5c6"
+changelog = """Add the interface's comparator output: Engine::comparator_level (0 idle, 8 active job + 1 per queued job up to 15), a dimension/position COMPARATOR mirror pruned on stop and cleared on lifecycle, and has_analog_output/analog_output.
+
+Proven hosted in run 50272745270 at 7ec3f5b: 110 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (comparator power 8 during job then 0) and inverted SELFTEST FAIL/EXIT:1. Package 87,319 B sha256 548d13a9465af6afc1b85de2f97623eec6e1a52fa11a2e01e7eb44e4fa3bd5c6."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-18"
 game = "26.3"
