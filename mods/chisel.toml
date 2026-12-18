@@ -30,6 +30,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-18"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "5fea6e18a34db33bdcd61a928c92c290c68c401a225b61c8ff28f6a5c12b18c6"
+changelog = """- Slice 20: the yellow_wool family (2 styles: legacy, llama) — the last coloured wool; all 16 wool colours are now carried. Upstream re-derived at the gate (GeneratedRegister.java:1301-1302, EzReg.java:55-56,79); 0 yellow-wool hits in the jar's five block tag files. Content 529 -> 543 files (+14); no mineable tag.
+- Hosted TDD: red run 50158502241 (`E0425: cannot find value YELLOW_WOOL_FAMILY`, `EXIT:101`); final green run 50168002388 (`backend=github kind=full runner_label=ubuntu-24.04`): 81 passed, fmt/clippy/native-build `EXIT:0`, package x2 `BUILD_CMP=identical`, e2e PASS `EXIT:0` (yellow walk legacy -> llama -> vanilla; red wool still converts), inverted `SELFTEST=yellowwool` `FAIL: vanilla yellow_wool became chisel:legacy/yellow_wool, expected minecraft:yellow_wool` `EXIT:1`.
+- Delivered package 0.2.20: 195,639 B, sha256 `5fea6e18...`, built twice byte-identical, check/fits `EXIT:0`; gates check-slice strict0, e2e 5/5 + chisel-e2e 42/42, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: lapis_block (9 styles: chunky, large_tile, masonry, ornate, ornate layer, panel, panel classic, smooth, zelda)."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
