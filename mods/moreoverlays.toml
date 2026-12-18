@@ -20,6 +20,16 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-17"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "bc7ef639896a65f3f156a7a4e91e607bd8b5a591e4241ff6dbae0b637b65b925"
+changelog = """Add the remaining light-overlay vetoes: ignoreLayer skips headroom test (red 0 -> 10698 with ignoreLayer true), spawn-list gate via LevelRef::biome_spawners, simpleCheck narrows to the zombie while the monster-type distinction stays blocked(no-entity-type-dimensions); 3 read-open frames agree.
+
+Proven hosted in run 50288265015 at 7ec3f5b: 46 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 (27 inverted assertions rejected). Package 29,527 B sha256 bc7ef639896a65f3f156a7a4e91e607bd8b5a591e4241ff6dbae0b637b65b925."""
+
+[[versions]]
 version = "0.1.3"
 published = "2026-12-18"
 game = "26.3"
