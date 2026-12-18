@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-17"
+game = "26.3"
+file = "pocketstorage.hmod"
+sha256 = "1bff4ac2667325b2b8d7aaa7fbe13a08e1520ae9cd002ed2adc4eb384264259c"
+changelog = """Add drag clicks (mode 5) over the unit menu: a drag from the 64-cobblestone cursor over a 250/255 matching slot and an empty cell lands 32 in the new 5-entry and drops the cursor by exactly the deposited total, with cursor sync fixed on player-slot pickups.
+
+Proven hosted in runs 50221654725 (red), 50229950756/50232568387 (green + drag inversion) and 50235728183 (README rebuild) at 7ec3f5b: 75 unit tests pass, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST drag EXIT:1. Package 80,666 B sha256 1bff4ac2667325b2b8d7aaa7fbe13a08e1520ae9cd002ed2adc4eb384264259c."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
