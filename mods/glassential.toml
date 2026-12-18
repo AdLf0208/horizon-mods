@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.15"
+version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
 file = "glassential.hmod"
-sha256 = "dffccf97b17ff75ee1f5bb5194a52f9e85d477b98fc9c71aeaf509af87b30897"
-changelog = """Add the colour-able shapes tint half: restored parked bytes, fixed parked generator defect (parts indexed file-ordered form list with insertion-order index; regenerated 168 forms/10 shapes/214 states so matcher reproduces every state), forms_for + standalone_models registration + model_baking_completed resolution into ShapeModels, Colorable::block_entity_submit drawing ten shapes selected models with stored 0xAARRGGBB tint, ten declarations render_shape ENTITYBLOCK_ANIMATED; painted stained double slab reads Color=16711680 patch 68 24 21 red-dominant vs control 66 76 66; fixed README drift hosted.\n\nProven hosted in run 50312640443 at 7ec3f5b: 76 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, named SELFTEST=shapes-tint EXIT:1. Package 650,337 B sha256 dffccf97b17ff75ee1f5bb5194a52f9e85d477b98fc9c71aeaf509af87b30897."""
+sha256 = "3256b7ececb4785e3e3c3172b2563cd458969b57166b353b537e3e76deae3df5"
+changelog = """Add colour-able settings light half: GlassSettings.light mirrored into block entity and answered via light_emission hook; root cause: check_light edit alone is consumed by relight before light-emission ask sees it, lit state mirror (upstream writes it) makes engine ask again; in game before brush block 0 control 0 -> after brush block f (Light=light) control 0. DARK emits nothing (no per-position light blocking), ten shapes have no state property to re-ask from, GUI/eyedropper/redstone mirror/pass-through remain.\n\nProven hosted: red 50384904151 76 passed/4 new light tests failed; green 50403921113 at 7ec3f5b: 80 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical 653,578 B sha256 3256b7ececb4785e3e3c3172b2563cd458969b57166b353b537e3e76deae3df5, check/fits exit 0, e2e PASS/EXIT:0, named SELFTEST light FAIL/EXIT:1. Final gates all exit 0."""
 
 [[versions]]
 version = "0.2.13"
