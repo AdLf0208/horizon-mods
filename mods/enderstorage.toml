@@ -31,29 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.20"
-published = "2026-12-18"
-game = "26.3"
-file = "enderstorage.hmod"
-sha256 = "f9dcfb546c685d3950739a7f95dd052290e6243359f9570d951f430722b6cb88"
-changelog = """- Slice: the tank's comparator output — jar re-derived `TileEnderTank.comparatorOutput = 14 * amount / capacity + (amount > 0 ? 1 : 0)`, `BlockEnderStorage.hasAnalogOutputSignal` true; `runtime::tank_comparator` + `TankPart`'s two BlockPart methods (`has_analog_output`/`analog_output`) reading a position map the tank tick publishes, with `NeighbourUpdate::OutputSignal` on change; chest container comparator untouched.
-- Hosted TDD: red run 50167542725 (`E0425 cannot find function tank_comparator`, `EXIT:101`), fmt-only red 50169978005 kept honestly; green run 50172444055 (`backend=github kind=full runner_label=ubuntu-24.04`): fmt/clippy `EXIT:0`, 88 passed, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST `FAIL` `EXIT:1`.
-- In game: comparator beside the tank unpowered at 0 while empty; `powered=true` and wire 4 / 8 / 15 at the parsed 4,000 / 8,000 / 16,000 mB; vanilla cauldron differential 1 and 3 on the same wire.
-- Delivered package 0.2.20: 89,795 B, sha256 `f9dcfb54...`, 25 entries; gates check-slice strict0, check-e2e-logs 69/69, skills notes/vision/ci, verify-sdk-package 1/1; 16 frames read-open, verdicts recorded, PNGs deleted.
-- Next slice: the dial's visual swing (invert flag rotation in `BlockEntityDrawContext`)."""
-
-[[versions]]
-version = "0.2.19"
+version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
 file = "enderstorage.hmod"
-sha256 = "74d95e6b1f1abc49452440e5e8f33c735d47df78473c99ec425b1347d34a76af"
-changelog = """- Tank redstone control and dial: while pressed ejects up to 100 mB/tick from shared 16-bucket tank into every adjacent fluid handler; sneaking empty-hand click (dial, sub-hit 4 blocked(selection-subhit-region)) inverts pressure. Jar re-derived: upstream never gates bucket capability, it ejects (`PressureState`/`ejectLiquid`/`activate`/`invert`, `invert_redstone` saved in NBT).
-- Hosted red run 50147423505: unit `EXIT:101`, 17× `E0425` missing rules.
-- Hosted green run 50157574996 (`full runner_label=ubuntu-24.04`): fmt/unit 87 passed/clippy/native-build `EXIT:0`, package x2 `CMP_IDENTICAL`, check `EXIT:0`, fits `7ec3f5b made for` `EXIT:0`, default e2e PASS `EXIT:0`, inverted SELFTEST FAIL `EXIT:1`.
-- In game lever differential: off kept 4,000 mB, on ejected into neighbour; same bucket fill stayed unpowered and was ejected powered; dial flip removed and restored eject.
-- Package 0.2.19: 88,042 B, sha256 `74d95e6b1f1abc49452440e5e8f33c735d47df78473c99ec425b1347d34a76af`, deployed from hosted artifact; gates slice strict0 e2e69/69 skills notes/vision/ci verify-sdk1/1 all0; 16 frames read-open, verdicts recorded, PNGs deleted.
-- Next slice: tank comparator output — gate `has_analog_output` + `analog_output` at pin and `TileEnderTank.comparatorOutput()` (`14 * amount / capacity + 1` non-empty); prove comparator beside tank unpowered empty, mid level, higher when fuller, vanilla cauldron differential."""
+sha256 = "208eb0275a47984db4e31dda28edca2fedf145f79b4c34aa2b453d6c9e214257"
+changelog = """Add the tank dial's visual swing: the dial's invert flag drives a rotated ring frame (normal frame upright w=18 h=95 vs inverted turned w=99 h=22), with the carry/update tag carrying invert_redstone.
+
+Proven hosted in run 50213017676 at 7ec3f5b: 89 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=dialinvert FAIL/EXIT:1. Package 90,616 B sha256 208eb0275a47984db4e31dda28edca2fedf145f79b4c34aa2b453d6c9e214257."""
 
 [[versions]]
 version = "0.2.17"
