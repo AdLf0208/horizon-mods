@@ -34,6 +34,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "d0c3020c683bf362422059d99dc986982e1e95c36e8050f9b2f1a911b7709309"
+changelog = """Add the sesame crop: seeds, crop block and harvested sesame, with the jar's content and the cutter/board tooling rows.
+
+Proven hosted in run 50206847737 at 7ec3f5b: 76 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 (plant, speed-0 differential, growth 0->3 and stop, ripe and young harvests), inverted SELFTEST FAIL/EXIT:1. Package: 320,670 B, sha256 d0c3020c683bf362422059d99dc986982e1e95c36e8050f9b2f1a911b7709309.
+"""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-17"
 game = "26.3"
