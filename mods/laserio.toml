@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-17"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "ce87941df064a676f65437c18859fc2740cf34849bb73201a4ed4c45aa8a61f9"
+changelog = """Add multi-card sides: a side holds a card list (max 9, upstream CARDSLOTS=9) saved as cards_<face> beside legacy card_<face> with old-save migration; node-overclocker count per side (/laserio nodeoverclock) admitting n+1 non-insert cards per tick under countCardsHandled > overClocker rule (only successful operations count); [index] on card-editing commands; info lists every card and node-overclocker line.
+
+Proven hosted in run 50306667541 at 7ec3f5b: 67 unit tests pass (was 64), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (no overclocker north 5/south 0, one overclocker north +4/south +4) and inverted SELFTEST_MULTICARD EXIT:1 with 5 read-open frames. Package 115,313 B sha256 ce87941df064a676f65437c18859fc2740cf34849bb73201a4ed4c45aa8a61f9."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
