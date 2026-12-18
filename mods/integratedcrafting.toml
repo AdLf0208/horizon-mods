@@ -40,14 +40,14 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
-version = "0.2.15"
+version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
 file = "integratedcrafting.hmod"
-sha256 = "548d13a9465af6afc1b85de2f97623eec6e1a52fa11a2e01e7eb44e4fa3bd5c6"
-changelog = """Add the interface's comparator output: Engine::comparator_level (0 idle, 8 active job + 1 per queued job up to 15), a dimension/position COMPARATOR mirror pruned on stop and cleared on lifecycle, and has_analog_output/analog_output.
+sha256 = "59b9530c5529606e8d4c85cd1038fa3e554926008b6000cbb734e064f08a7c51"
+changelog = """Add the interface's block state for its job: declared status property (idle/queued/running/blocked), multipart blockstate with one model per value, Engine::status + InterfaceStatus::name in runtime, level-tick-end write via ServerHost::set_block_property; phase V reads status=running during the job and idle after.
 
-Proven hosted in run 50272745270 at 7ec3f5b: 110 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (comparator power 8 during job then 0) and inverted SELFTEST FAIL/EXIT:1. Package 87,319 B sha256 548d13a9465af6afc1b85de2f97623eec6e1a52fa11a2e01e7eb44e4fa3bd5c6."""
+Proven hosted in run 50291746383 at 7ec3f5b: 116 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 5 read-open frames. Package 88,496 B sha256 59b9530c5529606e8d4c85cd1038fa3e554926008b6000cbb734e064f08a7c51."""
 
 [[versions]]
 version = "0.2.14"
