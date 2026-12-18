@@ -28,6 +28,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "ee663f99d4a5d71a7b0a02b7841297496b1429735c6621948d3629053106320e"
+changelog = """Replace the session-only supporting set on rope_and_nail with the declared `supporting` boolean block state, proven in game with the supporting=true hang readback and the named SELFTEST=supporting inversion; the 15 hammock colours and 32 recipes and vertical-refusal evidence were already in 0.2.4.
+
+Proven hosted in runs 50268915774 and 50273950889 at 7ec3f5b: 41 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=supporting FAIL/EXIT:1, frames read-open and deleted. Package 167,904 B sha256 ee663f99d4a5d71a7b0a02b7841297496b1429735c6621948d3629053106320e."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"
