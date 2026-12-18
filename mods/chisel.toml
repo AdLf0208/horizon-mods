@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.30"
+version = "0.2.31"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "f8df4f83c8ef5206e827e251deb5fba36fa769a87ed6e126f4a06459e74548ef"
-changelog = """Add the jungle_planks chisel family: 14 styles carried (content 1579->1728 files, +149, 0 removed; only lang + creative tab changed among pre-slice files); package 675,819 B.\n\nProven hosted: red 50385136271 failed E0425 JUNGLE_PLANKS_FAMILY EXIT:101; green 50386262085 at 7ec3f5b: 111 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST=jungleplanks FAIL/EXIT:1. Package 675,819 B sha256 f8df4f83c8ef5206e827e251deb5fba36fa769a87ed6e126f4a06459e74548ef."""
+sha256 = "d8df72d0beaf7616218bd5f582f9e0be892dc54435a345f1b52aa680f4644912"
+changelog = """Add the oak_planks chisel family: 14 styles (content 1728->1877 files, +149, 0 removed; only lang + creative tab changed among pre-slice files; pickaxe tag byte-identical; package 741,171 B, 1885 entries).\n\nProven hosted: red 50390910728 failed E0425 OAK_PLANKS_FAMILY EXIT:101; green 50392352711 at 7ec3f5b: 114 unit tests pass (111+3), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (oak_planks -> braid -> crude_horizontal; vertical wraps to minecraft:oak_planks), inverted SELFTEST=oakplanks FAIL/EXIT:1. Package 741,171 B sha256 d8df72d0beaf7616218bd5f582f9e0be892dc54435a345f1b52aa680f4644912."""
 
 [[versions]]
 version = "0.2.20"
