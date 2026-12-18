@@ -34,6 +34,18 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.54"
+published = "2026-12-18"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "3b5601c9c75ac0401cb4b9e99d214d5b8962e735e6b82681f332bb1c0ef16011"
+changelog = """- Slice 54: the magmator's screen and its buttons (jar v6.2.10 re-derived: `MagmatorScreen` over `Textures.MAGMATOR` 176x166, `MagmatorContainer` one slot at (4,54) + player inventory (8,84), menu id `powah:magmator`; `MagmatorTile` every face present, transfer `EXTRACT`, so each face press toggles `extract <-> none` and the all widget resets disagreeing faces or advances agreeing ones).
+- Shipped `data/powah/horizon/menu/magmator.json` (`slots: 1`, `data_slots: 0`), `MAGMATOR_MENU` on `magmator_container()`, `magmator_screen()` / `magmator_family_screen`, `MagmatorPart` use/screen/menu_button/screen_click, +4 unit tests and the ladder test's menu assertion.
+- Hosted TDD: red run 50155842219 `FAIL: the magmator's use did not open a container screen: screen 'playing'` `EXIT:1`; final green run 50164755233 (`backend=github kind=full override=--backend`): 198 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical` 846,883 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` (title "Magmator (Starter)", 37 slots container `[300]`, slot-300 at 129,91, slot-9 at 133,121, redstone on/off/ignore, down extract->none->extract, up extract->none, all widget mixed->every face all then agreeing->every face none), inverted `SELFTEST=magmatorbuttons` `EXIT:1`.
+- Delivered package 0.2.54: 846,883 B, sha256 `3b5601c9...`, built twice byte-identical, check/fits `EXIT:0`; gates check-slice strict0, check-e2e-logs 242/242, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: the player transmitter's screen (`PlayerTransmitterScreen` over `PlayerTransmitterContainer`)."""
+
+[[versions]]
 version = "0.2.53"
 published = "2026-12-17"
 game = "26.3"
