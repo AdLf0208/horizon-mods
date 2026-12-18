@@ -34,14 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
-version = "0.1.18"
+version = "0.1.19"
 published = "2026-12-17"
 game = "26.3"
 file = "dynamictrees.hmod"
-sha256 = "862d61ce5320e5ca41bd8e335c30f39aa7cce201f1c02d81e484906aa457dbc0"
-changelog = """Add the last mega species, the mega warped: its own mega_species entry with the warped family and leaves; in game it grows 1 -> 3 blocks with cell dynamictrees:mega_warped_branch while warped and crimson differentials keep their species.
+sha256 = "36c0e522d1af94e1bfe58c5726e71b355c4d52688fd1ba1e42a71fdf5d18a2c2"
+changelog = """Add the rooty soil family: sprouting saplings turn the soil under them into the matching rooty_* block (random tick and bone meal), rooty soil counts as the soil it covers, 29 of the jar's 30 rooty blocks carried with blockstates and roots overlays (rooty_water recorded gap), 69 tests.
 
-Proven hosted in run 50275124048 at 7ec3f5b: 66 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with a read-open frame. Package 131,231 B sha256 862d61ce5320e5ca41bd8e335c30f39aa7cce201f1c02d81e484906aa457dbc0."""
+Proven hosted in run 50287451345 at 7ec3f5b: 69 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with one read-open frame. Package 161,414 B sha256 36c0e522d1af94e1bfe58c5726e71b355c4d52688fd1ba1e42a71fdf5d18a2c2."""
 
 [[versions]]
 version = "0.1.15"
