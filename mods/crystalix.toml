@@ -1,0 +1,26 @@
+id = "crystalix"
+kind = "mod"
+name = "Crystalix"
+summary = "A Horizon port of crystalix."
+description = """
+A port of [crystalix](https://github.com/Satherov/Crystalix) by Satherov.
+
+First publication of a content-only data port: three glass blocks, the wand item, four shaped recipes, three loot tables, eleven tags, four advancements and six languages. The pin's recipe dialect rejects the artefact's c: tags, object-form ingredients and condition shape, so three minimal rewrites were proved from the failure log and applied; the original c: ingredients are recorded blocked(c-tags-unadmitted) rather than silently accepted. Proven by crafting all four recipes in game with every ingredient consumed and a loot table dropping one item, against an unmodded control and an inverted self-test. Kind is mod from 0.1.0 because the tier is data and the code families are not ported; fits correctly does not apply to a code-free package.
+"""
+authors = ["Satherov, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/AdLf0208/crystalix"
+icon = "icons/crystalix.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-18"
+game = "26.3"
+file = "crystalix.hmod"
+sha256 = "22588cd687f18a9b0872a5c560962e3c2f659ca704b9ca03baafae3bed6a7b3d"
+changelog = """First publication of a content-only data port: three glass blocks, the wand item, four shaped recipes, three loot tables, eleven tags, four advancements and six languages. The pin's recipe dialect rejects the artefact's c: tags, object-form ingredients and condition shape, so three minimal rewrites were proved from the failure log and applied; the original c: ingredients are recorded blocked(c-tags-unadmitted) rather than silently accepted. Proven by crafting all four recipes in game with every ingredient consumed and a loot table dropping one item, against an unmodded control and an inverted self-test. Kind is mod from 0.1.0 because the tier is data and the code families are not ported; fits correctly does not apply to a code-free package."""
