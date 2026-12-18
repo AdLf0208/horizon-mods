@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-17"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "6126f61cc4d2e411cb206b846156a3a39ac0e8073f111c6fbec620618b887a58"
+changelog = """Add Greedy's block_mining_speed modifier (c:ores, 0.2/level): block_mining_speed_modifier + speed_with_block_mining pure rules and one unit test; player_break_speed hook checks correct-for-drops and c:ores membership via block_in_tag over Tags::blocks; declares data/c/tags/block/ores.json = #minecraft:ores (26.3 ships no c: tags).\n\nProven hosted: red run 50296757596 failed exactly the new test (7 E0425); green ladder 50298745206 155 tests fmt/clippy clean; in-game MB-only run 50301054260 success (blaze_gold ore ticks:4 vs deepslate ticks:6, iron control 15/15, inverted leg EXIT:1); package run 50307356719 built twice byte-identical 211,545 B sha256 6126f61cc4d2e411cb206b846156a3a39ac0e8073f111c6fbec620618b887a58, check/fits exit 0, verify-sdk-package 1/1."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-16"
 game = "26.3"
