@@ -474,6 +474,30 @@ fn looked_at(host: &mut dyn ServerHost, uuid: u128) -> Option<u128> {
     best.map(|(_, found)| found)
 }
 
+/// For each staff member, when (a rising counter) they last random-teleported to each player.
+static TELEPORT_VISITS: std::sync::Mutex<
+    std::collections::HashMap<u128, std::collections::HashMap<u128, u64>>,
+> = std::sync::Mutex::new(std::collections::HashMap::new());
+
+/// The player visited longest ago; never-visited players come first, ties broken by `tiebreak`.
+fn least_recent(
+    others: &[u128],
+    seen: &std::collections::HashMap<u128, u64>,
+    tiebreak: usize,
+) -> u128 {
+    let oldest = others
+        .iter()
+        .map(|u| seen.get(u).copied().unwrap_or(0))
+        .min()
+        .unwrap_or(0);
+    let pool: Vec<u128> = others
+        .iter()
+        .copied()
+        .filter(|u| seen.get(u).copied().unwrap_or(0) == oldest)
+        .collect();
+    pool[tiebreak % pool.len()]
+}
+
 fn random_teleport(host: &mut dyn ServerHost, actor: &Actor, uuid: u128) {
     let others: Vec<u128> = host
         .players()
@@ -485,10 +509,17 @@ fn random_teleport(host: &mut dyn ServerHost, actor: &Actor, uuid: u128) {
     if others.is_empty() {
         return actor.answer(host, "teleport-nobody", &[]);
     }
-    let pick = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.subsec_nanos() as usize);
-    let target = others[pick % others.len()];
+    let target = {
+        let mut visits = TELEPORT_VISITS.lock().unwrap_or_else(|e| e.into_inner());
+        let seen = visits.entry(uuid).or_default();
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.subsec_nanos() as usize);
+        let target = least_recent(&others, seen, nanos);
+        let stamp = seen.values().max().map_or(1, |m| m + 1);
+        seen.insert(target, stamp);
+        target
+    };
     let line = format!(
         "tp {} {}",
         store::uuid_string(uuid),
@@ -504,6 +535,25 @@ fn random_teleport(host: &mut dyn ServerHost, actor: &Actor, uuid: u128) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn random_teleport_visits_everyone_before_repeating() {
+        let others = [1u128, 2, 3];
+        let mut seen = std::collections::HashMap::new();
+        let mut order = Vec::new();
+        for (i, tiebreak) in [7usize, 0, 5, 2].into_iter().enumerate() {
+            let t = least_recent(&others, &seen, tiebreak);
+            seen.insert(t, i as u64 + 1);
+            order.push(t);
+        }
+        let mut first = order[..3].to_vec();
+        first.sort();
+        assert_eq!(first, [1, 2, 3]);
+        assert_eq!(
+            order[3], order[0],
+            "the one seen longest ago comes round again"
+        );
+    }
     use mod_api::__private::game::{BackendMutRefOf, BackendRefOf};
     use mod_api::__private::parts_installation::{item_key, item_key_slot};
     use mod_api::prelude::{
