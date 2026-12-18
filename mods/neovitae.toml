@@ -35,14 +35,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.13"
+version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"
 file = "neovitae.hmod"
-sha256 = "4450abfd52cd86c586a7c5bf9c4740a54e5fc461404053529ef45242797fcf5a"
-changelog = """Add the mage altar tier: MAGE layout 37/37 verified against jar JSON, Valid::{Capstone,Pillar}, optional pillars, optional-wrapper matcher, air_tool minTier-2 recipe, carried blood_stained_glass, e2e phase V; found 24*0.2 in f32 = 57,999 LP as upstream casts.
-
-Proven hosted in run 50296723022 at 7ec3f5b: 72 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 162,785 B sha256 4450abfd52cd86c586a7c5bf9c4740a54e5fc461404053529ef45242797fcf5a."""
+sha256 = "ea7bafd609d5c189dd298f3e9b063e6d9c689d13bdf750d68f4eb921dafdc72f"
+changelog = """Add the master-tier altar capstone layout: MASTER/CAPSTONE_T4/Valid::CapstoneT4 symbols, phase W in game full ring tier 3 lp 0/10000; 52 capacity runes tier 3 lp 0/113999; one missing bloodstone_brick capstone tier 2 lp 0/57999; one t3 capstone as well tier 1 lp 0/18000.\n\nProven hosted: red 50368570930 unit EXIT:101 only new symbols missing; green 50369955156 at 7ec3f5b: 78 tests pass (72+6), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1 (inverted master tier is 3, expected 0). Package 166,870 B sha256 ea7bafd609d5c189dd298f3e9b063e6d9c689d13bdf750d68f4eb921dafdc72f."""
 
 [[versions]]
 version = "0.2.10"
