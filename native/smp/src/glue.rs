@@ -46,7 +46,7 @@ use std::{
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
-pub const VERSION: &str = "0.38.21";
+pub const VERSION: &str = "0.38.22";
 
 /// `config.json` in `world/horizon-smp/`, written with its defaults the
 /// first time, and again with the keys a newer version adds (values kept).
@@ -6346,12 +6346,14 @@ mod console_tests {
 
     struct ConsoleTestHost {
         inner: FakeHost,
+        world_dir: Option<PathBuf>,
     }
 
     impl ConsoleTestHost {
         fn new() -> Self {
             Self {
                 inner: FakeHost::new(),
+                world_dir: None,
             }
         }
 
@@ -6417,7 +6419,7 @@ mod console_tests {
     mod_api::impl_host_areas!(ConsoleTestHost, except(recipes, players));
     impl mod_api::prelude::ConfigServerHost for ConsoleTestHost {
         fn world_dir(&self) -> Option<PathBuf> {
-            self.inner.world_dir.clone()
+            self.world_dir.clone()
         }
     }
     mod_api::impl_server_host_areas!(ConsoleTestHost, except(services, config));
@@ -6464,7 +6466,7 @@ mod console_tests {
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("config.json"), r#"{"market":{"enabled":true}}"#).unwrap();
         let mut host = ConsoleTestHost::new();
-        host.inner.world_dir = Some(world.clone());
+        host.world_dir = Some(world.clone());
         let disabled = disabled_words(&mut host);
         assert!(disabled.contains(&"order") && disabled.contains(&"orders"));
         assert!(!disabled.contains(&"market"));
