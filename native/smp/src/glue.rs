@@ -46,7 +46,7 @@ use std::{
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
-pub const VERSION: &str = "0.38.21";
+pub const VERSION: &str = "0.38.24";
 
 /// `config.json` in `world/horizon-smp/`, written with its defaults the
 /// first time, and again with the keys a newer version adds (values kept).
@@ -2123,6 +2123,7 @@ pub(crate) fn perform(
         let look = smp_admin::Lookup {
             claims: smp.claims.as_ref().map_err(|_| off("claims.json")),
             places: smp.places.as_ref().map_err(|_| off("places.json")),
+            teams: smp.teams.as_ref().map_err(|_| off("teams.json")),
             find: &find,
             name_of: &name_of,
         };
@@ -2723,11 +2724,13 @@ fn perform_console_in(
             )
             .unwrap_or_default()
         }
-        ["smpadmin"] | ["smpadmin", "claims" | "homes"] => {
+        ["smpadmin"] | ["smpadmin", "claims" | "homes" | "teamhomes"] => {
             let mut line = literals.join(" ");
-            if let Some(player) = arg_str(inv, "player") {
-                line.push(' ');
-                line.push_str(player);
+            for arg in ["player", "team"] {
+                if let Some(value) = arg_str(inv, arg) {
+                    line.push(' ');
+                    line.push_str(value);
+                }
             }
             let economy = smp.economy.as_ref().ok();
             let names = ServerNames::read(&dir, economy);
@@ -2745,6 +2748,7 @@ fn perform_console_in(
             let look = smp_admin::Lookup {
                 claims: smp.claims.as_ref().map_err(|_| off("claims.json")),
                 places: smp.places.as_ref().map_err(|_| off("places.json")),
+                teams: smp.teams.as_ref().map_err(|_| off("teams.json")),
                 find: &find,
                 name_of: &name_of,
             };
@@ -6343,12 +6347,14 @@ mod console_tests {
 
     struct ConsoleTestHost {
         inner: FakeHost,
+        world_dir: Option<PathBuf>,
     }
 
     impl ConsoleTestHost {
         fn new() -> Self {
             Self {
                 inner: FakeHost::new(),
+                world_dir: None,
             }
         }
 
@@ -6414,7 +6420,7 @@ mod console_tests {
     mod_api::impl_host_areas!(ConsoleTestHost, except(recipes, players));
     impl mod_api::prelude::ConfigServerHost for ConsoleTestHost {
         fn world_dir(&self) -> Option<PathBuf> {
-            self.inner.world_dir.clone()
+            self.world_dir.clone()
         }
     }
     mod_api::impl_server_host_areas!(ConsoleTestHost, except(services, config));
@@ -6461,7 +6467,7 @@ mod console_tests {
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("config.json"), r#"{"market":{"enabled":true}}"#).unwrap();
         let mut host = ConsoleTestHost::new();
-        host.inner.world_dir = Some(world.clone());
+        host.world_dir = Some(world.clone());
         let disabled = disabled_words(&mut host);
         assert!(disabled.contains(&"order") && disabled.contains(&"orders"));
         assert!(!disabled.contains(&"market"));

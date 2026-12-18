@@ -32,6 +32,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-18"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "5e199c51cb8a24088c28adfa4be2d485fa5f0c4ff6a7734e64846a3f3c5f9d53"
+changelog = """- Slice 29: the pattern grid's **processing type** — the autocrafting gate re-derived (`autocraft`, `pattern_provider`, `crafting_task`, `task_queue`, `crafting_monitor`, `pattern_type` = 0 hits in the pin SDK), so `blocked(no-autocrafting-system)` stands; the next workable row is upstream `PatternType.PROCESSING` (9 `ResourceAmount` inputs + 9 outputs, encoded only when both are non-empty). The pin draws no buttons, so `/refinedstorage pattern <pos> [type]` carries the type.
+- Hosted TDD: red run 50160752208 (`173 passed; 5 failed`, baseline intact); green run 50168696243: 178 passed, fmt/clippy `EXIT:0`, package x2 byte-identical 365,587 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` (51/51 recipes, 48 wrong-ingredient controls), generic `SELFTEST=1` `EXIT:1`; family inversion run 50192210635 (`selftest_name=processing`): `FAIL: the pattern grid encoded the processing cells (… processing|0=minecraft:string:8;4=minecraft:slime_ball:1|0=refinedstorage:processor_binding:8 …)`, `EXIT:1`.
+- In game (parsed): type read crafting, written processing and read back; processing menu showed 9 input + 9 output cells, a pattern input/output and a 34-entry view; 8 string + 1 slime ball in and 8 bindings out encoded the processing string, consumed the blank, `/refinedstorage info` read it back; take-back kept the cells; no output encoded nothing; view deposit raised the network total.
+- Delivered package 0.2.29: 365,587 B, sha256 `5e199c51...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 140/140, skills notes/vision/ci, verify-sdk-package 1/1; 5 frames read-open, verdicts recorded, PNGs deleted. Deviations: 34 view entries (six-row menu), type switch is a command, processing only, no ingredient alternatives, no decode (`blocked(no-item-id-lookup)`), coloured variants unported.
+- Next slice: the storage-block filter menu (gap line "the storage block's filter menu and fluid storage are the port's gap list"; slice 18 row "the storage-block screen is a nine-slot filter GUI the pin cannot draw") — content/deep machines shape, seed filter via saved compound, gold insert refused while diamond accepted, `SELFTEST=storagefilter` inversion; alternative dyed grid variants if the pin cannot carry a filter write."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-17"
 game = "26.3"
