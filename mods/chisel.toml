@@ -30,6 +30,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "74408f5d74da4657c028f9cf790034ad9a8c16cc28cb94d3e81f5dc6289fd8b2"
+changelog = """Add the diamond_block chisel family (12 styles: bismuth, cells, crushed, embossed, four, fourornate, gem, ornated, pillar, simple, tiles, zelda).
+
+Carried from the jar and proved hosted: 87 unit tests pass (baseline 84 + the family rule + glue), fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=diamond FAIL/EXIT:1 (vanilla diamond_block must not become chisel:bismuth/diamond_block). Package: 246,278 B, sha256 74408f5d74da4657c028f9cf790034ad9a8c16cc28cb94d3e81f5dc6289fd8b2.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-18"
 game = "26.3"
