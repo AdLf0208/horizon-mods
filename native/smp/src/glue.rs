@@ -5329,7 +5329,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         .is_ok_and(|p| !p.pending.is_empty() || p.rtp_searching());
     let need_players = n.is_multiple_of(20)
         || warming
-        || (n.is_multiple_of(4) && !smp.shows.is_empty())
+        || !smp.shows.is_empty()
         || !smp.trades.open.is_empty()
         || !smp.region.trade_escrows.is_empty();
     let players = if need_players {
@@ -5688,7 +5688,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     // `/claim show`: the walls between the claims around the players who turned it on, drawn here for players on
     // this host and queued for the region that owns a far player.
     let mut borders = Vec::new();
-    if n.is_multiple_of(4) && smp.switches.on(Part::Claims) {
+    if smp.switches.on(Part::Claims) {
         for &uuid in &smp.shows {
             let Some(p) = players.iter().find(|p| p.uuid == uuid) else {
                 continue;

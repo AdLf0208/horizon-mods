@@ -55,8 +55,8 @@ pub(crate) enum Colour {
 impl Colour {
     fn argb(self) -> i32 {
         match self {
-            Self::Green => 0x4D55_FF55,
-            Self::Red => 0x4DFF_5555,
+            Self::Green => 0x3355_FF55,
+            Self::Red => 0x33FF_5555,
         }
     }
 }
@@ -406,8 +406,8 @@ mod tests {
         assert_eq!(item(SCALE), floats(&[128.0, 1536.0, 1.0]));
         assert_eq!(item(TRANSLATION), floats(&[-1.6, 0.0, 0.02]));
         assert_eq!(item(TEXT), vec![8, 0, 1, 0x20]);
-        // 0x4D55FF55 as a varint (five bytes: the value needs 31 bits).
-        assert_eq!(item(BACKGROUND), vec![0xD5, 0xFE, 0xD7, 0xEA, 0x04]);
+        // 0x3355FF55 as a varint (five bytes: the value needs 31 bits).
+        assert_eq!(item(BACKGROUND), vec![0xD5, 0xFE, 0xD7, 0x9A, 0x03]);
         // Full block and sky light is 15 << 4 | 15 << 20 = 15_728_880.
         assert_eq!(item(BRIGHTNESS), vec![0xF0, 0x81, 0xC0, 0x07]);
         let along_z = Wall {
