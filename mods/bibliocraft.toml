@@ -31,6 +31,16 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "bc9949850cad9323cbf272918ae3d8b948a1cc52ffcee59dad8d25ee58bb19a1"
+changelog = """Add the dinner plate family: one-slot food-only DinnerPlateBlockEntity with progress 0..3, cooked beef stored and three bites cycling progress 1->2->0 with food 13->20, break drops plate+beef, bookcase click refused, composter differential, 8/8 states bound and recipe crafted; deviations recorded.
+
+Proven hosted in run 50291962008 at 7ec3f5b: 63 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 1 read-open frame. Package 2,219,982 B sha256 bc9949850cad9323cbf272918ae3d8b948a1cc52ffcee59dad8d25ee58bb19a1."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
