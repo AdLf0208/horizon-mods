@@ -29,14 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.72"
+version = "0.2.73"
 published = "2026-12-17"
 game = "26.3"
 file = "computercraft.hmod"
-sha256 = "161958a676353d9f2545b26923131d2b9240026b684b4ea6404a79af7db2b8fb"
-changelog = """Add the call-result-receiver provenance mint: at the method door a call-expression base adopts last_call_return_provenances.first() as the receiver's fields (pure runtime, no new API).
+sha256 = "d9001c5d51492a3753a19e5229b0e65afa3f0ba07b7374a7422ef97128274a02"
+changelog = """Add the tracked-root method-return-field provenance: separate root-snapshot channel PcallTrack.snapshot_fields + parallel return frames consumed only by the method-call-result receiver door, force-registering paths on self; CF phases green including 530 tests.
 
-Proven hosted in run 50271018452 at 7ec3f5b: 527 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 343,477 B sha256 161958a676353d9f2545b26923131d2b9240026b684b4ea6404a79af7db2b8fb."""
+Proven hosted in run 50286759157 at 7ec3f5b: 530 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=pcallmethodtrackedroot FAIL/EXIT:1. Package 346,011 B sha256 d9001c5d51492a3753a19e5229b0e65afa3f0ba07b7374a7422ef97128274a02."""
 
 [[versions]]
 version = "0.2.70"
