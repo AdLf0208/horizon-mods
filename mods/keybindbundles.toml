@@ -20,6 +20,16 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-17"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "0af94ee0bde63c82a484f99976da55f254883c42574f88d7c0084fb56a2f0487"
+changelog = """Add entry icon editing by typed item id (the deferred half of EditKeyScreen): a typed item-id field plus Set icon, `icon=` in the status readout, invalid ids refused with notice=cleared, and the radial frames agreeing with parsed band counts.
+
+Proven hosted in runs 50212876891 (red) and 50213593447 (green) at 7ec3f5b: 42 unit tests pass, clippy 0 warnings, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=icon FAIL/EXIT:1. Package 38,042 B sha256 0af94ee0bde63c82a484f99976da55f254883c42574f88d7c0084fb56a2f0487."""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-15"
 game = "26.3"
