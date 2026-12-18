@@ -29,6 +29,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-17"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "0c13b617eceda8089a31a3bc5a69825521b95aaf6b32aeded4181d4cd11a4b52"
+changelog = """Add the shared redstone gate checkRedstone: every connector entry now carries RSMode (ignored/off/on/pulse) gated on redstone power at the jar's six call sites plus the logic sensor/output; /xnet redstone sets it and /xnet info shows rs <mode>; own emitting faces are skipped to prevent OFF-mode oscillation (measured deviation recorded).
+
+Proven hosted in run 50286828289 at 7ec3f5b: 96 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=redstonegate FAIL/EXIT:1 with 2 read-open frames. Package 169,150 B sha256 0c13b617eceda8089a31a3bc5a69825521b95aaf6b32aeded4181d4cd11a4b52."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-17"
 game = "26.3"
