@@ -31,6 +31,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "d041c12a046f084baca412c8846758625969161b106ab6879f49aeb97259e0df"
+changelog = """Add the chalice item's fluid-handler half: the chalice item is a fluid container over the shared tank, so extractor/pipe routes and container interactions with the item move blood.
+
+The block click now uses fluid_util::interact_with_handler and the runtime handler insert/extract rules are unit-tested. Proven hosted in run 50200441379 at 7ec3f5b: default e2e PASS/EXIT:0 and inverted family SELFTEST FAIL/EXIT:1 (the item gave the 1,000 mB, as it should). The delivered archive was corrected post-mirror to drop the packed Cargo.lock and refresh README/LICENSE-NOTICE (3 entries changed, runtime byte-identical; verify-sdk-package 1/1). Package: 344,063 B, sha256 d041c12a046f084baca412c8846758625969161b106ab6879f49aeb97259e0df.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-17"
 game = "26.3"
