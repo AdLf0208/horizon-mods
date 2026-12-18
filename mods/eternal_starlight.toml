@@ -33,6 +33,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "c7f905446befec060ec5c24d9e915ce3c934e08b411f9a258f470356b5cea210"
+changelog = """Fix ore-stage heightmap gate: carry_content.py writes data/minecraft/tags/block/blocks_motion_in_heightmap.json and no_leaves naming all 17 carried blocks (merged no replace); new unit test every_declared_block_is_motion_blocking; in game permafrost surface snow 129 (was 0), ore census dimslag=74 (was 0), Overworld iron=22.\n\nProven hosted: red 50377589136 35 passed/1 new test failed EXIT:101; green 50382930060 at 7ec3f5b: 36 tests pass, fmt/clippy clean (0 warnings), package 121,180 B sha256 c7f905446befec060ec5c24d9e915ce3c934e08b411f9a258f470356b5cea210 built twice byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
