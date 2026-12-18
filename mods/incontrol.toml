@@ -39,6 +39,16 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "4828f93daed8f3152aa98f15b8fd0bf798a44aeb05479400174bed6746f54150"
+changelog = """Add the weather condition (rule key + phases.json) using the pin's level_is_raining/level_is_thundering: rain rule denies a zombie while clear sky allows, rain switches deny, clear restores allow, and phases.json wet condition appears/disappears even; 127 tests.
+
+Proven hosted in run 50298052109 at 7ec3f5b: 127 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 68,487 B sha256 4828f93daed8f3152aa98f15b8fd0bf798a44aeb05479400174bed6746f54150."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-17"
 game = "26.3"
