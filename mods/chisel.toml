@@ -30,15 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.22"
+version = "0.2.23"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "74408f5d74da4657c028f9cf790034ad9a8c16cc28cb94d3e81f5dc6289fd8b2"
-changelog = """Add the diamond_block chisel family (12 styles: bismuth, cells, crushed, embossed, four, fourornate, gem, ornated, pillar, simple, tiles, zelda).
+sha256 = "a7ecf8c1a309f0813d2224d183bab879f5bc04a8fdd780de2f37562b7b8538ef"
+changelog = """Add the dirt family (12 styles: bricks, bricks2, bricks3, chunky, cobble, happy, horizontal, layer, panel, reinforced, reinforcedcobble, vertical) on the minecraft:dirt template, with the chisel round-trip readbacks.
 
-Carried from the jar and proved hosted: 87 unit tests pass (baseline 84 + the family rule + glue), fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=diamond FAIL/EXIT:1 (vanilla diamond_block must not become chisel:bismuth/diamond_block). Package: 246,278 B, sha256 74408f5d74da4657c028f9cf790034ad9a8c16cc28cb94d3e81f5dc6289fd8b2.
-"""
+Proven hosted in run 50275977799 at 7ec3f5b: 90 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=dirt FAIL/EXIT:1. Package 274,111 B sha256 a7ecf8c1a309f0813d2224d183bab879f5bc04a8fdd780de2f37562b7b8538ef."""
 
 [[versions]]
 version = "0.2.20"
