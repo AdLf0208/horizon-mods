@@ -31,6 +31,16 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.19"
+published = "2026-12-17"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "2a3e8903382ccdac1da54b21a22bdd7bf4bd30b0c447555cade9d7f15b9760da"
+changelog = """Add the crystal quartz slab conversion pair (first slab pair whose counterpart is the jar's own block): phase 128 converts placed securitycraft:crystal_quartz_slab[type=top,waterlogged=true] to securitycraft:reinforced_crystal_quartz_slab[type=top,waterlogged=true], 6 states, menu closed; README drift fixed by branch commit+rerun.
+
+Proven hosted in run 50299989104 at 7ec3f5b: 280 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (phases 1-128) and named SELFTEST=crystal-quartz-slab EXIT:1 with 4 read-open frames. Package 452,970 B sha256 2a3e8903382ccdac1da54b21a22bdd7bf4bd30b0c447555cade9d7f15b9760da."""
+
+[[versions]]
 version = "0.3.16"
 published = "2026-12-17"
 game = "26.3"
