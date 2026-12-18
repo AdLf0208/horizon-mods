@@ -35,6 +35,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "972f1bf928bfc7a997a28678301f4691b961495384607ec10dc39fe7ec93968e"
+changelog = """Add the two remaining altar catalyst recipes carried by the jar: bone -> bone meal x6 (3,000 aura) and apple -> egg (5,000 aura), with their container outputs and exact aura falls.
+
+Proven hosted at 7ec3f5b (run 50192950337): 118 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 with the plain-stone control untouched, and the inverted family SELFTEST leg FAIL/EXIT:1. Package: 172,523 B, sha256 972f1bf928bfc7a997a28678301f4691b961495384607ec10dc39fe7ec93968e.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-17"
 game = "26.3"

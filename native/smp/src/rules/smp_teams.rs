@@ -28,8 +28,8 @@ pub const COMMANDS: [&str; 3] = ["team", "tc", "teamspy"];
 /// How long (ms) a `/team disband` waits for its confirmation.
 const DISBAND_CONFIRM_MS: i64 = 15_000;
 
-/// Teams listed by `/team list` before it says how many more there are.
-const LIST_LINES: usize = 50;
+/// Teams on a page of `/team list`.
+const LIST_PAGE: usize = 10;
 
 /// `config.json`'s `teams`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -340,6 +340,17 @@ impl Teams {
             .saturating_mul(team.members.len())
     }
 
+    /// A team's name, the homes it may hold and its homes (by name), for `/smpadmin teamhomes`.
+    pub fn homes_of(&self, name: &str) -> Option<(String, usize, Vec<(String, Place)>)> {
+        let team = self.data.teams.get(&key(name))?;
+        let homes = team
+            .homes
+            .iter()
+            .map(|(n, h)| (n.clone(), h.place.clone()))
+            .collect();
+        Some((team.name.clone(), self.home_cap(team), homes))
+    }
+
     /// Each tick: invitations nobody answered expire.
     pub fn tick(&mut self, now: i64) -> Vec<Out> {
         let wait = self.config.invite_seconds * 1000;
@@ -373,47 +384,18 @@ impl Teams {
             .collect()
     }
 
-    /// A team's name as `ctx` names its members, for the lines of `/team info`.
+    /// The lines of `/team info`: the team, its owner and its members.
     fn info(&self, team: &Team, ctx: &Ctx) -> Vec<Out> {
-        let online = |u: u128| ctx.bodies.iter().any(|b| b.uuid == u);
-        let members: Vec<String> = team
-            .members
-            .iter()
-            .filter_map(|m| smp_store::parse_uuid(m))
-            .map(|u| {
-                let name = (ctx.name_of)(u);
-                if online(u) {
-                    format!("{name} (online)")
-                } else {
-                    name
-                }
-            })
-            .collect();
-        let owner =
-            smp_store::parse_uuid(&team.owner).map_or_else(String::new, |u| (ctx.name_of)(u));
-        let homes: Vec<&str> = team.homes.keys().map(String::as_str).collect();
+        let name = |m: &String| smp_store::parse_uuid(m).map(|u| (ctx.name_of)(u));
+        let members: Vec<String> = team.members.iter().filter_map(name).collect();
         vec![
-            Out::Reply(format!(
-                "Team {} (PvP between members: {})",
-                team.name,
-                if team.pvp { "on" } else { "off" }
-            )),
-            Out::Reply(format!("Owner: {owner}")),
+            Out::Reply(format!("Team {}", team.name)),
+            Out::Reply(format!("Owner: {}", name(&team.owner).unwrap_or_default())),
             Out::Reply(format!(
                 "Members ({}): {}",
                 members.len(),
                 members.join(", ")
             )),
-            Out::Reply(if homes.is_empty() {
-                format!("Homes (0 of {}): none", self.home_cap(team))
-            } else {
-                format!(
-                    "Homes ({} of {}): {}",
-                    homes.len(),
-                    self.home_cap(team),
-                    homes.join(", ")
-                )
-            }),
         ]
     }
 
@@ -866,21 +848,36 @@ impl Teams {
                     (None, None) => none(),
                 }
             }
-            ("list", []) => {
+            ("list", rest) if rest.len() <= 1 => {
+                let page = match rest.first().map(|p| p.parse::<usize>()) {
+                    None => 1,
+                    Some(Ok(p)) if p >= 1 => p,
+                    Some(_) => return vec![Out::Error("Usage: /team list [page]".into())],
+                };
                 if self.data.teams.is_empty() {
                     return vec![Out::Reply("No teams yet: /team create <name>.".into())];
                 }
-                let mut out = vec![Out::Reply(format!("Teams ({}):", self.data.teams.len()))];
-                for team in self.data.teams.values().take(LIST_LINES) {
-                    let owner = smp_store::parse_uuid(&team.owner).map_or_else(String::new, |u| (ctx.name_of)(u));
+                // The biggest first; teams as big go by name.
+                let mut teams: Vec<&Team> = self.data.teams.values().collect();
+                teams.sort_by_key(|t| (std::cmp::Reverse(t.members.len()), key(&t.name)));
+                let pages = teams.len().div_ceil(LIST_PAGE);
+                let mut out = vec![Out::Reply(format!(
+                    "Teams ({}), page {page}/{pages}:",
+                    teams.len()
+                ))];
+                let first = (page - 1).saturating_mul(LIST_PAGE);
+                for (i, team) in teams.iter().enumerate().skip(first).take(LIST_PAGE) {
+                    let owner = smp_store::parse_uuid(&team.owner)
+                        .map_or_else(String::new, |u| (ctx.name_of)(u));
                     out.push(Out::Reply(format!(
-                        " - {} (owner {owner}, {} members)",
+                        "{}. {} (owner {owner}, {} members)",
+                        i + 1,
                         team.name,
                         team.members.len()
                     )));
                 }
-                if let Some(more) = self.data.teams.len().checked_sub(LIST_LINES).filter(|&m| m > 0) {
-                    out.push(Out::Reply(format!("... and {more} more.")));
+                if page < pages {
+                    out.push(Out::Reply(format!("/team list {} for the next page.", page + 1)));
                 }
                 out
             }
@@ -1393,14 +1390,74 @@ mod tests {
         say(&mut t, STEVE, 2, "team sethome farm");
         say(&mut t, ALEX, 2, "team pvp on");
         say(&mut t, STEVE, 3, "team leave");
-        assert!(say(&mut t, ALEX, 3, "team info").contains("farm"));
+        assert!(say(&mut t, ALEX, 3, "team homes").contains("farm"));
         t.save().expect("saved");
-        smp_store::flush();
-        let again =
-            Teams::open(t.path.parent().expect("a folder"), Config::default()).expect("read back");
+        let dir = t.path.parent().expect("a folder");
+        assert!(smp_store::flush_dir(dir).is_empty());
+        let again = Teams::open(dir, Config::default()).expect("read back");
         assert_eq!(again.team_of(ALEX), Some("Reds"));
         assert_eq!(again.team_of(STEVE), None);
         assert!(!again.friendly_fire_blocked(ALEX, STEVE));
+    }
+
+    #[test]
+    fn team_info_shows_the_owner_and_the_members_only() {
+        let mut t = reds();
+        say(&mut t, ALEX, 2, "team sethome base");
+        say(&mut t, ALEX, 2, "team pvp on");
+        assert_eq!(
+            say(&mut t, STEVE, 3, "team info"),
+            "Team Reds\nOwner: Alex\nMembers (2): Alex, Steve"
+        );
+    }
+
+    #[test]
+    fn team_list_goes_from_the_biggest_team_in_pages_of_ten() {
+        let mut t = open();
+        // Teams "T01" to "T12", the first with one member and so on up to twelve; two more as big as T05.
+        let mut found = |name: String, size: u128| {
+            let members: BTreeSet<String> = (0..size).map(|i| id(100 + i)).collect();
+            let team = Team {
+                name: name.clone(),
+                owner: id(100),
+                members,
+                ..Team::default()
+            };
+            t.data.teams.insert(key(&name), team);
+        };
+        for n in 1..=12 {
+            found(format!("T{n:02}"), n);
+        }
+        found("Beta".into(), 5);
+        found("alpha".into(), 5);
+        let page1 = say(&mut t, ALEX, 0, "team list");
+        let lines: Vec<&str> = page1.lines().collect();
+        assert_eq!(lines[0], "Teams (14), page 1/2:");
+        let names: Vec<&str> = lines[1..11]
+            .iter()
+            .map(|l| l.split(' ').nth(1).unwrap())
+            .collect();
+        assert_eq!(
+            names,
+            [
+                "T12", "T11", "T10", "T09", "T08", "T07", "T06", "alpha", "Beta", "T05"
+            ]
+        );
+        assert_eq!(lines[1], "1. T12 (owner Staff, 12 members)");
+        assert_eq!(lines[11], "/team list 2 for the next page.");
+        let page2 = say(&mut t, ALEX, 0, "team list 2");
+        assert_eq!(
+            page2
+                .lines()
+                .skip(1)
+                .map(|l| l.split(' ').nth(1).unwrap())
+                .collect::<Vec<_>>(),
+            ["T04", "T03", "T02", "T01"]
+        );
+        assert!(page2.starts_with("Teams (14), page 2/2:"));
+        assert!(!page2.contains("next page"));
+        assert!(say(&mut t, ALEX, 0, "team list 0").contains("Usage: /team list [page]"));
+        assert!(say(&mut t, ALEX, 0, "team list x").contains("Usage"));
     }
 
     #[test]

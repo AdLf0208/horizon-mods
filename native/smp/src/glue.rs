@@ -2128,6 +2128,7 @@ pub(crate) fn perform(
         let look = smp_admin::Lookup {
             claims: smp.claims.as_ref().map_err(|_| off("claims.json")),
             places: smp.places.as_ref().map_err(|_| off("places.json")),
+            teams: smp.teams.as_ref().map_err(|_| off("teams.json")),
             find: &find,
             name_of: &name_of,
         };
@@ -2208,12 +2209,14 @@ pub(crate) fn perform(
                     border_glue::clear(game.h, me.uuid);
                 }
                 save_shows(&smp.dir, &smp.shows);
-                vec![Out::Reply(if on {
-                    "Claim walls on: green is yours, red someone else's, white the chunk you stand in. /claim show turns them off."
-                } else {
-                    "Claim walls off."
-                }
-                .into())]
+                vec![Out::Reply(
+                    if on {
+                        "Chunk borders on"
+                    } else {
+                        "Chunk borders off"
+                    }
+                    .into(),
+                )]
             }
             None => vec![Out::Error("You are not in the world.".into())],
         }
@@ -2730,11 +2733,13 @@ fn perform_console_in(
             )
             .unwrap_or_default()
         }
-        ["smpadmin"] | ["smpadmin", "claims" | "homes"] => {
+        ["smpadmin"] | ["smpadmin", "claims" | "homes" | "teamhomes"] => {
             let mut line = literals.join(" ");
-            if let Some(player) = arg_str(inv, "player") {
-                line.push(' ');
-                line.push_str(player);
+            for arg in ["player", "team"] {
+                if let Some(value) = arg_str(inv, arg) {
+                    line.push(' ');
+                    line.push_str(value);
+                }
             }
             let economy = smp.economy.as_ref().ok();
             let names = ServerNames::read(&dir, economy);
@@ -2752,6 +2757,7 @@ fn perform_console_in(
             let look = smp_admin::Lookup {
                 claims: smp.claims.as_ref().map_err(|_| off("claims.json")),
                 places: smp.places.as_ref().map_err(|_| off("places.json")),
+                teams: smp.teams.as_ref().map_err(|_| off("teams.json")),
                 find: &find,
                 name_of: &name_of,
             };
@@ -5474,7 +5480,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         .is_ok_and(|p| !p.pending.is_empty() || p.rtp_searching());
     let need_players = n.is_multiple_of(20)
         || warming
-        || (n.is_multiple_of(10) && !smp.shows.is_empty())
+        || !smp.shows.is_empty()
         || !smp.trades.open.is_empty()
         || !smp.region.trade_escrows.is_empty();
     let players = if need_players {
@@ -5834,7 +5840,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
     // `/claim show`: the walls between the claims around the players who turned it on, drawn here for players on
     // this host and queued for the region that owns a far player.
     let mut borders = Vec::new();
-    if n.is_multiple_of(10) && smp.switches.on(Part::Claims) {
+    if smp.switches.on(Part::Claims) {
         for &uuid in &smp.shows {
             let Some(p) = players.iter().find(|p| p.uuid == uuid) else {
                 continue;
@@ -5966,6 +5972,7 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         || !smp.trades.open.is_empty()
         || !smp.region.trade_escrows.is_empty()
         || !smp.region.sell_returns.is_empty()
+        || !smp.shows.is_empty()
         || smp.casino.animating();
     BUSY.store(busy, Relaxed);
     smp.sync_region_work();
@@ -6488,12 +6495,14 @@ mod console_tests {
 
     struct ConsoleTestHost {
         inner: FakeHost,
+        world_dir: Option<PathBuf>,
     }
 
     impl ConsoleTestHost {
         fn new() -> Self {
             Self {
                 inner: FakeHost::new(),
+                world_dir: None,
             }
         }
 
@@ -6559,7 +6568,7 @@ mod console_tests {
     mod_api::impl_host_areas!(ConsoleTestHost, except(recipes, players));
     impl mod_api::prelude::ConfigServerHost for ConsoleTestHost {
         fn world_dir(&self) -> Option<PathBuf> {
-            self.inner.world_dir.clone()
+            self.world_dir.clone()
         }
     }
     mod_api::impl_server_host_areas!(ConsoleTestHost, except(services, config));
@@ -6606,7 +6615,7 @@ mod console_tests {
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("config.json"), r#"{"market":{"enabled":true}}"#).unwrap();
         let mut host = ConsoleTestHost::new();
-        host.inner.world_dir = Some(world.clone());
+        host.world_dir = Some(world.clone());
         let disabled = disabled_words(&mut host);
         assert!(disabled.contains(&"order") && disabled.contains(&"orders"));
         assert!(!disabled.contains(&"market"));

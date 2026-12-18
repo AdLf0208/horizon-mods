@@ -771,22 +771,27 @@ impl Claims {
                 out
             }
             ("claims", []) => {
-                let mine: Vec<String> = self
-                    .data
-                    .chunks
-                    .iter()
-                    .filter(|(_, o)| **o == me_key)
-                    .map(|(k, _)| {
-                        let w: Vec<&str> = k.split(' ').collect();
-                        let n = |s: &str| s.parse::<i32>().unwrap_or(0) * 16;
-                        format!(
-                            "{} at x {} z {}",
-                            w[0].trim_start_matches("minecraft:"),
-                            n(w[1]),
-                            n(w[2])
-                        )
-                    })
-                    .collect();
+                let chunks = self.chunks_of(me.uuid);
+                let all = areas_of(&chunks);
+                let mut out = vec![Out::Reply(format!(
+                    "Your claims: {} in {} (may hold {}){}",
+                    count(chunks.len(), "chunk"),
+                    count(all.len(), "area"),
+                    self.limit(played),
+                    if chunks.is_empty() {
+                        ": none, /claim where you stand."
+                    } else {
+                        "."
+                    }
+                ))];
+                let mut last = None;
+                for area in &all {
+                    if last != Some(&area.dimension) {
+                        out.push(Out::Reply(heading(&area.dimension)));
+                        last = Some(&area.dimension);
+                    }
+                    out.push(Out::Reply(format!("  {}", area.text())));
+                }
                 let trusted: Vec<String> = self
                     .data
                     .trust
@@ -796,26 +801,15 @@ impl Claims {
                     .filter_map(|u| smp_store::parse_uuid(u))
                     .map(name_of)
                     .collect();
-                vec![
-                    Out::Reply(format!(
-                        "Your chunks ({} of {}): {}",
-                        mine.len(),
-                        self.limit(played),
-                        if mine.is_empty() {
-                            "none, /claim where you stand".into()
-                        } else {
-                            mine.join("; ")
-                        }
-                    )),
-                    Out::Reply(format!(
-                        "Trusted: {}",
-                        if trusted.is_empty() {
-                            "nobody".into()
-                        } else {
-                            trusted.join(", ")
-                        }
-                    )),
-                ]
+                out.push(Out::Reply(format!(
+                    "Trusted: {}",
+                    if trusted.is_empty() {
+                        "nobody".into()
+                    } else {
+                        trusted.join(", ")
+                    }
+                )));
+                out
             }
             ("trust", [name]) | ("untrust", [name]) => match find(name) {
                 None => vec![Out::Error(format!(
@@ -851,6 +845,95 @@ impl Claims {
             )],
         })
     }
+}
+
+/// `1 chunk`, `4 chunks`.
+pub fn count(n: usize, what: &str) -> String {
+    format!("{n} {what}{}", if n == 1 { "" } else { "s" })
+}
+
+/// `minecraft:the_nether` as a heading: `The Nether:`.
+pub fn heading(dimension: &str) -> String {
+    let words: Vec<String> = dimension
+        .trim_start_matches("minecraft:")
+        .split('_')
+        .map(|w| {
+            let mut c = w.chars();
+            c.next()
+                .map(|f| f.to_uppercase().chain(c).collect())
+                .unwrap_or_default()
+        })
+        .collect();
+    format!("{}:", words.join(" "))
+}
+
+/// Claimed chunks touching side by side, as block bounds.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Area {
+    pub dimension: String,
+    pub min_x: i32,
+    pub max_x: i32,
+    pub min_z: i32,
+    pub max_z: i32,
+    pub chunks: usize,
+}
+
+impl Area {
+    /// `x 0 to 31, z 0 to 15 (2 chunks)`.
+    pub fn text(&self) -> String {
+        format!(
+            "x {} to {}, z {} to {} ({})",
+            self.min_x,
+            self.max_x,
+            self.min_z,
+            self.max_z,
+            count(self.chunks, "chunk")
+        )
+    }
+
+    /// The block in the middle.
+    pub fn centre(&self) -> (i32, i32) {
+        (
+            (self.min_x + self.max_x + 1).div_euclid(2),
+            (self.min_z + self.max_z + 1).div_euclid(2),
+        )
+    }
+}
+
+/// Joins `chunks_of`'s chunks (sorted by dimension) into areas, in order.
+pub fn areas_of(chunks: &[(String, i32, i32)]) -> Vec<Area> {
+    let mut left: BTreeSet<(&str, i32, i32)> = chunks
+        .iter()
+        .map(|(d, x, z)| (d.as_str(), *x, *z))
+        .collect();
+    let mut out = Vec::new();
+    while let Some(&start) = left.iter().next() {
+        left.remove(&start);
+        let (dimension, x0, z0) = start;
+        let mut todo = vec![(x0, z0)];
+        let mut area = Area {
+            dimension: dimension.to_owned(),
+            min_x: x0 * 16,
+            max_x: x0 * 16 + 15,
+            min_z: z0 * 16,
+            max_z: z0 * 16 + 15,
+            chunks: 1,
+        };
+        while let Some((x, z)) = todo.pop() {
+            for (nx, nz) in [(x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)] {
+                if left.remove(&(dimension, nx, nz)) {
+                    area.min_x = area.min_x.min(nx * 16);
+                    area.max_x = area.max_x.max(nx * 16 + 15);
+                    area.min_z = area.min_z.min(nz * 16);
+                    area.max_z = area.max_z.max(nz * 16 + 15);
+                    area.chunks += 1;
+                    todo.push((nx, nz));
+                }
+            }
+        }
+        out.push(area);
+    }
+    out
 }
 
 /// How many chunks `/claims map` shows on each side of the player's.
@@ -1465,6 +1548,38 @@ mod tests {
     }
 
     #[test]
+    fn claims_lists_areas_one_line_each_under_a_dimension_heading() {
+        let d = dir();
+        let mut c = Claims::open(&d, Config::default()).unwrap();
+        let me = player(A, 0);
+        for (x, z) in [(5.0, 5.0), (20.0, 5.0), (100.0, -40.0)] {
+            c.command(&me, &at(x, z), 0, &find, &name_of, 0, "claim")
+                .unwrap();
+        }
+        let out = c
+            .command(&me, &at(5.0, 5.0), 0, &find, &name_of, 0, "claims")
+            .unwrap();
+        let texts: Vec<&str> = out
+            .iter()
+            .map(|o| match o {
+                Out::Reply(s) => s.as_str(),
+                other => panic!("{other:?}"),
+            })
+            .collect();
+        assert_eq!(
+            texts,
+            [
+                "Your claims: 3 chunks in 2 areas (may hold 10).",
+                "Overworld:",
+                "  x 0 to 31, z 0 to 15 (2 chunks)",
+                "  x 96 to 111, z -48 to -33 (1 chunk)",
+                "Trusted: nobody",
+            ]
+        );
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
     fn a_boat_aimed_into_a_claim_by_a_stranger_never_joins() {
         let d = dir();
         let mut c = Claims::open(&d, Config::default()).unwrap();
@@ -1592,7 +1707,7 @@ mod tests {
             )
             .unwrap();
         assert!(
-            matches!(&out[0], Out::Reply(s) if s.starts_with("Your chunks (10 of 10)")),
+            matches!(&out[0], Out::Reply(s) if s.starts_with("Your claims: 10 chunks in ")),
             "{out:?}"
         );
         let _ = std::fs::remove_dir_all(d);

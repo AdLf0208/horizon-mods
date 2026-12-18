@@ -40,6 +40,17 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-18"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "1c87191c5108abd9a0b4ab5c5d49900f11c4321784b6021084f08c6b7920b962"
+changelog = """- Slice: the twelve brick-material basic pots (`botanypots:<material>_botany_pot`: bricks, deepslate_bricks, end_stone_bricks, mossy_stone_bricks, mud_bricks, nether_bricks, polished_blackstone_bricks, prismarine_bricks, quartz_bricks, red_nether_bricks, stone_bricks, tuff_bricks) on the shared pot type with basic container/menu, carried blockstate/models/loot/recipe/lang/tags/tab; 1,207 package entries.
+- Hosted TDD: red run 50193040820 (exactly `twelve_brick_pots_are_basic_pots_on_the_shared_type` failed 0 != 12, baseline 41 passed); green run 50194495117 (`ubuntu-24.04`, push-triggered): 42 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` (placed `botanypots:stone_bricks_botany_pot`, `TAG_BRICK`, growth 10/1200, brick growth 16 -> 62 over 40 ticks vs waxed control 0, unknown brick id refused, `stone bricks + flower pot` crafts 1 with ingredients consumed), inverted `SELFTEST=1` `FAIL` `EXIT:1`.
+- Delivered package 0.2.15: 464,999 B, sha256 `1c87191c...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 13/13, skills notes/vision/ci, verify-sdk-package 1/1; 10 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the twelve brick hopper pots (`botanypots:<material>_hopper_botany_pot`) with hopper container/menu, self-harvest into twelve storage slots and downward export."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"

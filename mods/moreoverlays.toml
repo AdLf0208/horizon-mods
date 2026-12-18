@@ -20,6 +20,17 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-18"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "9fa4d8e2d614af5d33d8bae5ead5049ba50faa07a2aa95551ac47115b63dd603"
+changelog = """- Re-cut at the campaign pin `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` (11cd443 -> 7ec3f5b) and slice: the light overlay now honours the parsed `light.uprange`/`downrange`/`hrange` scan box per direction, with the jar's behind-the-player clamp, ground/ceiling rejections, nearest-first offsets, a per-frame budget (`SCAN_CELLS_PER_FRAME = 512`, at most 1,024 light reads/frame, a 45-frame pass over the jar's 22,869-cell default), a double-buffered sample cache, a config-generation restart, and a `MAX_LIGHT_LINES` cap.
+- Hosted TDD: red run 50145117711 (`36 passed; 7 failed`); final green run 50194900583 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): fmt/clippy `EXIT:0`, 43 passed, package x2 `BUILD_CMP=identical` 28,029 B, check/fits `EXIT:0`, default e2e PASS `EXIT:0` (`scan-hrange4` red 0, `cells=81` -> `scan-hrange6` red 274, `cells=156` with the clamp read back as north=5), inverted SELFTEST `FAIL` `EXIT:1`, 23 rejections.
+- Delivered package 0.1.3: 28,029 B, sha256 `9fa4d8e2...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 2/2 (hosted logs hand-audited per the report's scope note), skills notes/vision/ci, verify-sdk-package 1/1; 4 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the remaining light-overlay vetoes `light.ignoreLayer` / `ignoreSpawnList` / `simpleCheck` (gate first on a client biome mob-list read for `shouldCheck`)."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-10"
 game = "26.3"

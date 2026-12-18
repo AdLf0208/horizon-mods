@@ -19,6 +19,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-17"
+game = "26.3"
+file = "utilityvest.hmod"
+sha256 = "9de83e798a94ed722edbe1763605762ea3f389eeda359d20c567f6480e153d52"
+changelog = """Fix the vest icon's item-model resolution: utilityvest:<tier>_utility_vest client item definitions instead of the wrong item/<tier>_utility_vest path, with a gen_content model-chain check.
+
+Proven hosted in runs 50267742603 and 50271926389 at 7ec3f5b: 67 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 with a read-open vest frame (no missing-texture checker) and inverted SELFTEST=vision-model FAIL/EXIT:1. Package 88,423 B sha256 9de83e798a94ed722edbe1763605762ea3f389eeda359d20c567f6480e153d52."""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-16"
 game = "26.3"

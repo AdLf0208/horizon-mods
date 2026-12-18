@@ -20,6 +20,17 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.1"
+published = "2026-12-17"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "42a0ada7d0e87cfe31256496f2640dc8bc2e80114f0e6fea66e621f065281c24"
+changelog = """Add the red-brick base variants: the four red-brick blocks and their stonecutting recipes from the jar's brick blocks.
+
+Proven hosted in run 50206988511 at 7ec3f5b: 11/11 unit tests, fmt/clippy clean (0 warnings), two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 (each variant cut, placed with its facing state, loot drops exactly 1, supports crafted exact; vanilla stone offers no createdeco recipe), inverted SELFTEST FAIL/EXIT:1. Package: 24,129 B, sha256 42a0ada7d0e87cfe31256496f2640dc8bc2e80114f0e6fea66e621f065281c24.
+"""
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-16"
 game = "26.3"

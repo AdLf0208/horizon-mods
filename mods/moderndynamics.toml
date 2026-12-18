@@ -37,6 +37,17 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-17"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "7654e9bae2001c4427577086e9abad53976795843b4fa52112e54e17b1103a1a"
+changelog = """Add the fluid pipe family: pipe, extractor attachment and attractor attachment across the fluid channel.
+
+The extractor drains a fluid source into the pipe network and the attractor pulls a far source into its own side; the no-attachment control moves nothing, the pipe drops itself and the attachment survives a relaunch. Proven hosted in run 50205832788 at 7ec3f5b: 19 new tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package: 47,667 B, sha256 7654e9bae2001c4427577086e9abad53976795843b4fa52112e54e17b1103a1a.
+"""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"

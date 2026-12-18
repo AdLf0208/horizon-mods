@@ -19,6 +19,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-17"
+game = "26.3"
+file = "tectonic.hmod"
+sha256 = "6f93f9e23b57fefc5a1539e3145f3c33543f583c3167091051e6a7894be4ab52"
+changelog = """Re-cut tectonic to the campaign pin 7ec3f5b.
+
+The pin's surface re-verification at 7ec3f5b found no expressible overlay pack: placement-modifier registrar, Lithostitched fast_noise decoder and overlay-condition handling are all still absent, and the one new feature-type surface is not used by Tectonic. Product content is unchanged; this release updates the native manifest and package to the current pin and re-proves the carried worldgen in game.
+
+Hosted run 50203658915 (GitHub ubuntu-24.04): 15/15 unit tests, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check and fits exit 0, full e2e PASS/EXIT:0 with all seven density readouts exact, ice exactly 1, lantern chain id and CENSUS PASS, and the inverted SELFTEST FAIL/EXIT:1. Package: 79,043 B, sha256 6f93f9e23b57fefc5a1539e3145f3c33543f583c3167091051e6a7894be4ab52.
+"""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-12"
 game = "26.3"
