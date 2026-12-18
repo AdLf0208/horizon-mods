@@ -35,6 +35,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "cbd63aab57406116da2d39a1ab3c94f198adc759608cf9164067639568917804"
+changelog = """Add the reinforced (rune_2_*) rune family in 0.2.12: two reinforced-capacity constants and capacity_mod arms, 8 twin blocks/items with 64 generated files; re-derived jar values 26,000 LP and 360 LP (brief's 13,350/280 superseded by artefact) and speed 77 ticks vs base ring 112.
+
+Proven hosted in run 50279715731 at 7ec3f5b: 66 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 (inverted reinforced capacity tank 26000 expected 10000). Package 158,804 B sha256 cbd63aab57406116da2d39a1ab3c94f198adc759608cf9164067639568917804."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-18"
 game = "26.3"
