@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.25"
+version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
 file = "constructionstick.hmod"
-sha256 = "9e2e062528ff124d8b1cf4587df64a07e1ca9c2a02a860f370ee4b19c8cc8c3a"
-changelog = """Add shulker box contents supply through minecraft:container component: ContainerEntry/container_total/container_take pure rules + glue; in game phase 25a shulker stick plane stone before 0 -> after 3, second click 0 -> 0 (bundle phase unchanged); 76 unit tests (was 75).\n\nProven hosted: red 50389549369 failed compile exactly new test (E0422 ContainerEntry x3, E0425 container_total x3, container_take x6 EXIT:101); green 50392335271 at 7ec3f5b (Groundbox runner): 76 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST=1 EXIT:1; family inversion 50394158139 SELFTEST=container FAIL/EXIT:1 (shulker click placed 3 blocks expected 0) with 2 read-open frames. Package 152,561 B sha256 9e2e062528ff124d8b1cf4587df64a07e1ca9c2a02a860f370ee4b19c8cc8c3a."""
+sha256 = "33ddcd16e3bdfb2d36fcc7d22f6c13c1f2770f65a8528d3728faf809dedfc8ed"
+changelog = """Place sound: one SoundType.getPlaceSound() per executed construction job (fill/destruction/replacement), at the player block position, SoundSource.BLOCKS, volume/pitch from the block sound type. In-game e2e 26a asserts heard minecraft:block.stone.place 28 -> 29 (placed 3) and 26b plain stick unchanged 29 -> 29; inverted SELFTEST=sound expects 0 and ends EXIT:1. 77 tests pass; package 154,289 B sha256 33ddcd16e3bdfb2d36fcc7d22f6c13c1f2770f65a8528d3728faf809dedfc8ed; two hosted builds byte-identical; check/fits green."""
 
 [[versions]]
 version = "0.2.21"
