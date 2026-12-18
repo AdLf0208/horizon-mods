@@ -34,14 +34,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.28"
+version = "0.2.29"
 published = "2026-12-17"
 game = "26.3"
 file = "bigreactors.hmod"
-sha256 = "f9231cf3a542448c8bc64a86e6f3a2863e109a47dc0acb90b1bd676470d33c3c"
-changelog = """Add the redstone port's sensor surface: a spinning turbine drives comparator -> wire -> lamp through the output sensor (15 on, 0 above threshold, back below), the input sensor sets the turbine on/off from redstone, and the reinforced port repeats the proof at speed 0.
-
-Proven hosted in run 50223584017 at 7ec3f5b: two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 359,377 B sha256 f9231cf3a542448c8bc64a86e6f3a2863e109a47dc0acb90b1bd676470d33c3c."""
+sha256 = "d8e57919f261761040716b71926278f3c9c7f31e0189de7704ed6fd03d29bbfe"
+changelog = """Carry the redstone port's remaining five sensors: inputEngageCoils, inputFlowRegulator (all five behaviours), outputEnergyAmount, outputCoolantAmount, outputVaporAmount extend RedstoneSensor/RedstoneBehavior with upstream's per-sensor behaviour lists; turbine saves regulator rate (maxintake) clamped to variant hard limit, drives coil/inductor and percentage/tank outputs from machine state. Upstream defect fixed: flow regulator OnPulse behaviours run on rising edge only.\n\nProven hosted in run 50301243861 at 7ec3f5b: 158 unit tests pass, clippy/fmt clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (X4/X5 exact tank bands, coil set/toggle, regulator 200/0, 1000/0, augment 0->300/300->200) and inverted SELFTEST EXIT:1 with 2 read-open frames. Package 362,683 B sha256 d8e57919f261761040716b71926278f3c9c7f31e0189de7704ed6fd03d29bbfe."""
 
 [[versions]]
 version = "0.2.26"
