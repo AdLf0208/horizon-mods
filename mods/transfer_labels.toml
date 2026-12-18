@@ -31,14 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.13"
+version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"
 file = "transfer_labels.hmod"
-sha256 = "ac0a9c7444a0e88ecdecd93c6b676266b87a563194e6fcfd960d5c375d096dfd"
-changelog = """Add the tag kind's item-tag extra for a grid entry: item_tags read via Tags::item_tags, TagFilterExtra initTag keeps the item tag; in game oak-log entry carried minecraft:completes_find_tree_tutorial, moved 16 oak logs + 16 oak woods and left stone; harness S race fixed.
-
-Proven hosted in run 50298474789 at 7ec3f5b: 123 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 4 read-open frames. Package 84,977 B sha256 ac0a9c7444a0e88ecdecd93c6b676266b87a563194e6fcfd960d5c375d096dfd."""
+sha256 = "0ea1965305fe2415956a753c0aff5d9c684a11899bccf0748bd233e8eee193b1"
+changelog = """Add the tag extra's scroll (nextTag/previousTag): menu click reaches tag extra through MENU_KIND_SLOT -> MenuTarget::Kind (arm keeps tag); Tags::item_tags/fluid_tags read once per distinct item; upstream wrap at both ends, first/last from no tag, null for no tags, kept tag preserved when service unavailable; caches one read per item. In game kind button scrolled oak-log entry to next tag, label moved oak logs/wood while oak leaf stayed.\n\nProven hosted: red 50371761681 122 passed/9 new failed EXIT:101; green 50384186515 at 7ec3f5b: 131 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1 with 4 read-open frames. Package 87,142 B sha256 0ea1965305fe2415956a753c0aff5d9c684a11899bccf0748bd233e8eee193b1."""
 
 [[versions]]
 version = "0.2.10"
