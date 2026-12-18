@@ -41,14 +41,12 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
-version = "0.2.17"
+version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
 file = "dimstorage.hmod"
-sha256 = "db2af0c024e7208c906c81dfc99d6ce60148a3d33dbceedcd98713663a4ba5cc"
-changelog = """Add the dimensional tablet: dimstorage:frequency_tablet component, sneak-bind on a chest, autocollect toggle, remote 54-slot menu whose clicks commit to the shared store, autocollect into channel, recipe craft; 3 runtime tests and 2 in-game legs.
-
-Proven hosted in run 50293910153 at 7ec3f5b: 61 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=tablet EXIT:1. Package 111,981 B sha256 db2af0c024e7208c906c81dfc99d6ce60148a3d33dbceedcd98713663a4ba5cc."""
+sha256 = "0cde14039c2a0be195d65e76de7628fe0b2c029c511d50c48cec7e24cec79d47"
+changelog = """Fix tablet menu Swap click (plan_click planned Swap but Swap branch checked place_room against slot about to be emptied -> silent no-op); add runtime::swap_moved all-or-nothing rule + unit test, support::slot_capacity, Swap branch verifies both writes else aborts; remaining click kinds handled.\n\nProven hosted in run 50312741271 at 7ec3f5b: 62 unit tests pass (was 61; red 50301668412 exactly 1 new test failed, in-game red 50309877399 menu[301]=0 expected 4), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST=tabletclick EXIT:1. Package 112,586 B sha256 0cde14039c2a0be195d65e76de7628fe0b2c029c511d50c48cec7e24cec79d47."""
 
 [[versions]]
 version = "0.2.15"
