@@ -30,14 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.26"
+version = "0.2.27"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "7c7d86907e0e404599731171c398fecb4f17599f61a8a0d830d38f7254e17427"
-changelog = """Add the crimson_planks family (14 styles): place chisel:braid/crimson_planks, dig and read back chisel:crude_horizontal/crimson_planks by id, vertical wraps to minecraft:crimson_planks; 1218 package entries, 99 tests.
-
-Proven hosted in runs 50300613805 and 50302319865 at 7ec3f5b: 99 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=crimsonplanks FAIL/EXIT:1. Package 461,725 B sha256 7c7d86907e0e404599731171c398fecb4f17599f61a8a0d830d38f7254e17427."""
+sha256 = "9562f460bb63f25e1a7d4d727820db25af694ceb260b38e2dcbc2523e50cdbea"
+changelog = """Add the dark_oak_planks chisel family: 14 styles, all in mineable/axe only (content 1210->1359 files, +149; only lang/creative tab changed among pre-slice files, pickaxe tag byte-identical).\n\nProven hosted in run 50308191256 at 7ec3f5b: 102 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=darkoakplanks FAIL/EXIT:1. Package 525,141 B sha256 9562f460bb63f25e1a7d4d727820db25af694ceb260b38e2dcbc2523e50cdbea."""
 
 [[versions]]
 version = "0.2.20"
