@@ -38,6 +38,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-18"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "0c547b889c12ae67d3c9b26932319f11afe64781f86efbbeddaf11616522bd3b"
+changelog = """- Slice: the farming template's declared floor block — jar re-derived (`farming` is the only template with a floor: `minecraft:grass_block`, snowy false); `Template::floor()`, `RoomBox::is_floor()` and `build_shell` write the template's declared floor on the interior floor layer while the other seven templates keep `solid_wall`.
+- Hosted TDD: red run 50167642424 (`FAIL: expected minecraft:grass_block at 30008,0,28984; got compactmachines:solid_wall`, ladder green); final green run 50192891430: 57 passed, fmt/clippy/native-build `EXIT:0`, package x2 `BUILD_CMP=identical` 89,035 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` (farming floor grass_block, spawn standing on it, normal-room differential solid_wall), inverted SELFTEST `FAIL` `EXIT:1`.
+- Delivered package 0.2.9: 89,035 B, sha256 `0c547b88...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 31/31, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: out-of-bounds damage in the compact level (`/tp` player outside shell, health drops while inside control keeps it; `SELFTEST=1` inverts)."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-17"
 game = "26.3"
