@@ -30,14 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.25"
+version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "12c87f732946200ff90b7c05c46eb4926b17ac96f41820891e6379b19e557e66"
-changelog = """Add the birch_planks family (14 styles): place chisel:braid/birch_planks, dig and read back chisel:crude_horizontal/birch_planks by id, vertical wraps to minecraft:birch_planks; 912 -> 1061 content files.
+sha256 = "7c7d86907e0e404599731171c398fecb4f17599f61a8a0d830d38f7254e17427"
+changelog = """Add the crimson_planks family (14 styles): place chisel:braid/crimson_planks, dig and read back chisel:crude_horizontal/crimson_planks by id, vertical wraps to minecraft:crimson_planks; 1218 package entries, 99 tests.
 
-Proven hosted in run 50295379081 at 7ec3f5b: 96 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=birchplanks FAIL/EXIT:1. Package 394,189 B sha256 12c87f732946200ff90b7c05c46eb4926b17ac96f41820891e6379b19e557e66."""
+Proven hosted in runs 50300613805 and 50302319865 at 7ec3f5b: 99 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=crimsonplanks FAIL/EXIT:1. Package 461,725 B sha256 7c7d86907e0e404599731171c398fecb4f17599f61a8a0d830d38f7254e17427."""
 
 [[versions]]
 version = "0.2.20"
