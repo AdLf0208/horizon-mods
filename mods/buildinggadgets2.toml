@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "b4f36ddbd92ddc2ad725cc665121370cff162fe1ba2500305331c89fa6a7bf8b"
+changelog = """Open the manager menu: add the content menu type data/buildinggadgets2/horizon/menu/template_manager.json (2 own slots, 36 player) so the declared menu opens with 38 slots.
+
+Proven hosted in runs 50210280274 (red), 50212031187 (green) and 50216324490 (final) at 7ec3f5b: two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (menu slots 38 own 2 player 36) and inverted SELFTEST rejecting all 27 phases EXIT:1. Package 123,376 B sha256 b4f36ddbd92ddc2ad725cc665121370cff162fe1ba2500305331c89fa6a7bf8b."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"
