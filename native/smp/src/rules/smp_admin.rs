@@ -4,11 +4,10 @@
 // No game types. Added to the game as `game::smp_admin`; also a module of
 // this crate, for its tests.
 
-use super::smp_claims::Claims;
+use super::smp_claims::{areas_of, count, heading, Claims};
 use super::smp_economy::Player;
 use super::smp_perm::May;
 use super::smp_places::{Place, Places};
-use std::collections::{BTreeMap, BTreeSet};
 
 pub const COMMANDS: [&str; 1] = ["smpadmin"];
 
@@ -98,32 +97,6 @@ fn where_text(dimension: &str, x: f64, y: f64, z: f64) -> String {
     )
 }
 
-/// `1 chunk`, `4 chunks`.
-fn count(n: usize, what: &str) -> String {
-    format!("{n} {what}{}", if n == 1 { "" } else { "s" })
-}
-
-/// Chunks touching side by side, as areas: each a sorted list of chunks.
-fn areas(chunks: &[(i32, i32)]) -> Vec<Vec<(i32, i32)>> {
-    let mut left: BTreeSet<(i32, i32)> = chunks.iter().copied().collect();
-    let mut out = Vec::new();
-    while let Some(&start) = left.iter().next() {
-        left.remove(&start);
-        let (mut area, mut todo) = (vec![start], vec![start]);
-        while let Some((x, z)) = todo.pop() {
-            for n in [(x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)] {
-                if left.remove(&n) {
-                    area.push(n);
-                    todo.push(n);
-                }
-            }
-        }
-        area.sort_unstable();
-        out.push(area);
-    }
-    out
-}
-
 /// `/smpadmin ...`; None for another command.
 pub fn command(me: &Player, look: &Lookup, line: &str) -> Option<Vec<Line>> {
     let words: Vec<&str> = line.split_whitespace().collect();
@@ -169,37 +142,26 @@ fn claims(look: &Lookup, uuid: u128, name: &str) -> Vec<Line> {
     };
     let chunks = c.chunks_of(uuid);
     let played = look.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
-    let mut by_dimension: BTreeMap<&str, Vec<(i32, i32)>> = BTreeMap::new();
-    for (d, x, z) in &chunks {
-        by_dimension.entry(d).or_default().push((*x, *z));
-    }
-    let all: Vec<(&str, Vec<(i32, i32)>)> = by_dimension
-        .iter()
-        .flat_map(|(d, cs)| areas(cs).into_iter().map(move |a| (*d, a)))
-        .collect();
+    let all = areas_of(&chunks);
     let mut out = vec![Line::say(format!(
         "{name}'s claims: {} in {} (may hold {}).",
         count(chunks.len(), "chunk"),
         count(all.len(), "area"),
         c.limit(played)
     ))];
-    for (dimension, area) in &all {
-        let min_x = area.iter().map(|c| c.0).min().unwrap_or(0) * 16;
-        let max_x = area.iter().map(|c| c.0).max().unwrap_or(0) * 16 + 15;
-        let min_z = area.iter().map(|c| c.1).min().unwrap_or(0) * 16;
-        let max_z = area.iter().map(|c| c.1).max().unwrap_or(0) * 16 + 15;
+    let mut last = None;
+    for area in &all {
+        if last != Some(&area.dimension) {
+            out.push(Line::say(heading(&area.dimension)));
+            last = Some(&area.dimension);
+        }
+        let (x, z) = area.centre();
         out.push(Line::go(
-            format!(
-                "{}: x {min_x} to {max_x}, z {min_z} to {max_z} ({}, {}x{} blocks)",
-                dimension.trim_start_matches("minecraft:"),
-                count(area.len(), "chunk"),
-                max_x - min_x + 1,
-                max_z - min_z + 1
-            ),
+            format!("  {}", area.text()),
             Go::Column {
-                dimension: (*dimension).to_owned(),
-                x: (min_x + max_x + 1).div_euclid(2),
-                z: (min_z + max_z + 1).div_euclid(2),
+                dimension: area.dimension.clone(),
+                x,
+                z,
             },
         ));
     }
@@ -366,18 +328,20 @@ mod tests {
             texts,
             [
                 "Steve's claims: 4 chunks in 3 areas (may hold 10).",
-                "overworld: x 0 to 31, z 0 to 15 (2 chunks, 32x16 blocks)",
-                "overworld: x 96 to 111, z -48 to -33 (1 chunk, 16x16 blocks)",
-                "the_nether: x -16 to -1, z -16 to -1 (1 chunk, 16x16 blocks)",
+                "Overworld:",
+                "  x 0 to 31, z 0 to 15 (2 chunks)",
+                "  x 96 to 111, z -48 to -33 (1 chunk)",
+                "The Nether:",
+                "  x -16 to -1, z -16 to -1 (1 chunk)",
                 "Trusted: Alex",
             ]
         );
         assert_eq!(
-            claims[1].go.as_ref().unwrap().command(),
+            claims[2].go.as_ref().unwrap().command(),
             "/execute in minecraft:overworld run tp @s 16 ~ 8"
         );
         assert_eq!(
-            claims[3].go.as_ref().unwrap().command(),
+            claims[5].go.as_ref().unwrap().command(),
             "/execute in minecraft:the_nether run tp @s -8 ~ -8"
         );
 
@@ -479,14 +443,5 @@ mod tests {
             [Line::error("Claims are off: claims.json can't be read")]
         );
         let _ = std::fs::remove_dir_all(d);
-    }
-
-    #[test]
-    fn touching_chunks_make_one_area() {
-        let a = areas(&[(0, 0), (1, 0), (1, 1), (5, 5), (3, 0)]);
-        assert_eq!(
-            a,
-            vec![vec![(0, 0), (1, 0), (1, 1)], vec![(3, 0)], vec![(5, 5)]]
-        );
     }
 }

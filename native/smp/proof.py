@@ -552,7 +552,7 @@ def claims(server, alex, steve):
     r["trusted"] = [block(lever), block(dirt)]
     assert "powered=true" in r["trusted"][0] and '"block": "minecraft:air"' in r["trusted"][1], r
     r["claims"] = alex.say("/claims")
-    assert any("Your chunks (1 of 4)" in l for l in r["claims"]) and any("Trusted: Steve" in l for l in r["claims"]), r
+    assert any("Your claims: 1 chunk in 1 area (may hold 4)" in l for l in r["claims"]) and any("Trusted: Steve" in l for l in r["claims"]), r
     return r
 
 
