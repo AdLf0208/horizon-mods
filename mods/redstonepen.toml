@@ -30,6 +30,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-18"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "d1c620eff1ae28a643656c7ae87e0df7479c25a08360f896e443623ca119de47"
+changelog = """- Slice: the pen's wear durability — `ItemStack::set_damage`/`damage_component`, `ItemPlace::PlayerHand` edit/extract, `Host::max_damage` and the item declaration's `components` patch are all present at `7ec3f5b`; `runtime::pen_wear`/`PenWear` + glue; `pen.json` gains `max_damage 256, damage 0`. In game: one draw reads `damage 1, max_damage 256`, 254 -> 255, `the pen broke at its maximum: null`, a fresh pen draws again.
+- Upstream defect fixed: `hasEnoughRedstone`'s strict `damage < max - amount` would stall the pen one point short forever; the port spends the last point and breaks it, as `popRedstone` itself is written.
+- Hosted TDD: red run 50088260951 (unit `EXIT:101`, 5x `E0425 pen_wear`, 5x `E0433 PenWear`); intermediate runs 50151538332, 50154365442, 50159809668, 50164970896, 50171604576 each exposed a real harness gap; final green run 50195169944: fmt `EXIT:0`, 71 passed, clippy `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0`, inverted `SELFTEST_PEN_WEAR` `FAIL: expected the pen damage 0, got 1` `EXIT:1`. A README-inclusive re-run was required because README is packed.
+- Delivered package 0.2.9: 93,525 B, sha256 `d1c620ef...`, deployed from `hmod-package-50195169944`; gates check-slice strict0, check-e2e-logs 15/15, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: comparator read for neighbouring blocks (gap 9), gate first on an analog-output hook; if absent record `blocked(no-analog-output-hook)` and re-check at the next pin."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-17"
 game = "26.3"
