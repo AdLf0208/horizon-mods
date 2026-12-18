@@ -34,12 +34,12 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
-version = "0.1.21"
+version = "0.1.22"
 published = "2026-12-17"
 game = "26.3"
 file = "dynamictrees.hmod"
-sha256 = "93013489764e222afc51f1715d26a704c44c2e915acc00b1f8a17ed1f1da803c"
-changelog = """Add the undergrowth species oak_undergrowth/jungle_undergrowth as port-authored dynamictrees:undergrowth feature type (register_feature_type) with two leaves blocks; runtime carries species, one-trunk/five-leaf shape, species config field; glue UndergrowthFeature places bush only on accepted soil into air all-or-nothing.\n\nProven hosted: red 50312341406 76 tests/3 new failed (73 passed, EXIT:101); green 50370063889 at 7ec3f5b: 76 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0 (grass->oak_branch cap oak_undergrowth_leaves; jungle->jungle_undergrowth_leaves; stone->air; leaves #minecraft:leaves, trunk #minecraft:logs; shears drop oak_leaves), inverted SELFTEST FAIL/EXIT:1 with 3 read-open frames. Package 171,613 B sha256 93013489764e222afc51f1715d26a704c44c2e915acc00b1f8a17ed1f1da803c."""
+sha256 = "629fbdecf6636d09adfa3e604bd9dffbe2060249cbeddd227a462e199586eaa0"
+changelog = """Add HugeMushroomUndergrowthGenFeature: re-derived jar shows dark-oak gen_feature (no mushroom species/leaves file; no dendro pouch in jar); cap voxmaps, stem, random.nextInt(6)+5 height, dark-forest 20% attachment; pure rules + clamps (height default 0 range 0..=32); 81 tests (was 76).\n\nProven hosted: red 50399897634 76 passed/5 new tests failed EXIT:101; green 50404593983 at 7ec3f5b: 81 tests pass, clippy 0 warnings, two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0 (feature places air on stone), inverted SELFTEST EXIT:1 with 4 read-open frames. Package 176,647 B sha256 629fbdecf6636d09adfa3e604bd9dffbe2060249cbeddd227a462e199586eaa0."""
 
 [[versions]]
 version = "0.1.15"
