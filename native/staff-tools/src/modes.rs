@@ -474,11 +474,6 @@ fn looked_at(host: &mut dyn ServerHost, uuid: u128) -> Option<u128> {
     best.map(|(_, found)| found)
 }
 
-/// For each staff member, when (a rising counter) they last random-teleported to each player.
-static TELEPORT_VISITS: std::sync::Mutex<
-    std::collections::HashMap<u128, std::collections::HashMap<u128, u64>>,
-> = std::sync::Mutex::new(std::collections::HashMap::new());
-
 /// The player visited longest ago; never-visited players come first, ties broken by `tiebreak`.
 fn least_recent(
     others: &[u128],
@@ -509,16 +504,13 @@ fn random_teleport(host: &mut dyn ServerHost, actor: &Actor, uuid: u128) {
     if others.is_empty() {
         return actor.answer(host, "teleport-nobody", &[]);
     }
-    let target = {
-        let mut visits = TELEPORT_VISITS.lock().unwrap_or_else(|e| e.into_inner());
-        let seen = visits.entry(uuid).or_default();
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map_or(0, |d| d.subsec_nanos() as usize);
-        let target = least_recent(&others, seen, nanos);
-        let stamp = seen.values().max().map_or(1, |m| m + 1);
-        seen.insert(target, stamp);
-        target
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.subsec_nanos() as usize);
+    let Some(target) =
+        state::with(|s| least_recent(&others, s.teleport_visits.entry(uuid).or_default(), nanos))
+    else {
+        return;
     };
     let line = format!(
         "tp {} {}",
@@ -526,6 +518,11 @@ fn random_teleport(host: &mut dyn ServerHost, actor: &Actor, uuid: u128) {
         store::uuid_string(target)
     );
     if host.commands().run_command(&line) {
+        state::with(|s| {
+            let seen = s.teleport_visits.entry(uuid).or_default();
+            let stamp = seen.values().max().map_or(1, |m| m + 1);
+            seen.insert(target, stamp);
+        });
         let name = state::name_of(host, target);
         actor.answer(host, "teleport-done", &[("player", &name)]);
         let _ = record(actor, "random-teleport", Some((target, &name)), "");
@@ -566,6 +563,47 @@ mod tests {
         ItemKey, LevelRef, PlayerAbilities, PlayerDataRefusal, TextFormError, TransactionSeal,
         WorldEpoch,
     };
+
+    #[test]
+    fn failed_teleport_leaves_the_new_player_first_in_line() {
+        let _serial = state::test_serial();
+        let dir = store::scratch("teleport-retry");
+        state::set(Some(state::State::open(
+            &dir,
+            None,
+            Default::default(),
+            Default::default(),
+        )));
+        let mut host = FakeHost::new();
+        let level = host.level.level();
+        let actor = Actor {
+            uuid: Some(10),
+            name: "Staff".into(),
+            bypass: false,
+        };
+        let tp = |target| {
+            format!(
+                "tp {} {}",
+                store::uuid_string(10),
+                store::uuid_string(target)
+            )
+        };
+        host.players.join(20, 2, level);
+        host.commands.known(&tp(20));
+        random_teleport(&mut host, &actor, 10);
+
+        // The new player's first teleport fails. They must still be next when it succeeds.
+        host.players.join(30, 3, level);
+        random_teleport(&mut host, &actor, 10);
+        host.commands.known(&tp(30));
+        random_teleport(&mut host, &actor, 10);
+
+        let rows = state::with(|s| s.log.page(Some(10), 1).rows).unwrap();
+        let targets: Vec<_> = rows.iter().map(|row| row.target_name.as_str()).collect();
+        assert_eq!(targets, ["Player3", "Player2"]);
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     struct RestoreHost {
         fake: FakeHost,
