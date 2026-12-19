@@ -31,12 +31,12 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
-version = "0.3.23"
+version = "0.3.24"
 published = "2026-12-19"
 game = "26.3"
 file = "securitycraft.hmod"
-sha256 = "fcd97d2f078966a24e7b8692c6549f6f32b3b886fb261a08aa7968d06a85d722"
-changelog = """Dark oak slab pair: runtime PAIRS->110, slab arm and 2 tests; support const; item and six carried assets plus 26.3 item definition, horizon/block, loot, creative tab, pickaxe tag, lang; phase 132 e2e; 288 tests. In game place minecraft:dark_oak_slab[type=top,waterlogged=true], owner-interact convert menu-closed screen playing, assert securitycraft:reinforced_dark_oak_slab[type=top,waterlogged=true] parsed ctl block; default phases 1-132 PASS + EXIT:0, inverted SELFTEST=dark-oak-slab EXIT:1 naming waterlogged NOT copied. Red 50455569370 286 passed 2 failed new tests EXIT:101; green 50461046527: 288 passed, clippy 0 warnings, package x2 byte-identical 463,936 B sha256 fcd97d2f078966a24e7b8692c6549f6f32b3b886fb261a08aa7968d06a85d722, check/fits EXIT:0; 2 frames read-open."""
+sha256 = "f2348b85341dc1627c55ae68987ac8e3de9e8a5cb16bf3b564f1b4a83301cc05"
+changelog = """Dark prismarine slab pair: reinforced_dark_prismarine_slab converts to minecraft:dark_prismarine_slab carrying type and waterlogged copied from vanilla templates; 111 pairs; runtime PAIRS 110->111 plus properties arm and 2 tests; six jar-byte content files + item definition + block declaration + lang creative tab pickaxe tag; e2e phase 133; 290 tests. In game minecraft:dark_prismarine_slab[type=top,waterlogged=true] -> securitycraft:reinforced_dark_prismarine_slab[type=top,waterlogged=true] parsed; default PASS + EXIT:0, inverted SELFTEST=dark-prismarine-slab EXIT:1 naming waterlogged NOT copied. Red 50476751203 288 passed 2 failed new tests EXIT:101; green 50484549076: 290 passed, clippy 0 warnings, package x2 byte-identical 466,833 B sha256 f2348b85341dc1627c55ae68987ac8e3de9e8a5cb16bf3b564f1b4a83301cc05, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.3.16"
