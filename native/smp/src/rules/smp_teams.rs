@@ -1066,14 +1066,8 @@ mod tests {
     fn say(t: &mut Teams, who: u128, now: i64, line: &str) -> String {
         let (out, _) = run(t, who, now, line);
         out.iter()
-            .filter_map(|o| match o {
-                Out::Reply(s)
-                | Out::Error(s)
-                | Out::Click(s, _)
-                | Out::All(s)
-                | Out::Styled(s, _) => Some(s.as_str()),
-                Out::Tell(..) => None,
-            })
+            .filter(|o| !matches!(o, Out::Tell(..)))
+            .map(Out::plain)
             .collect::<Vec<_>>()
             .join("\n")
     }
