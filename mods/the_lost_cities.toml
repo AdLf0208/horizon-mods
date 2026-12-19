@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.59"
+published = "2026-12-19"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "caa16cada48da2b2e726d94969e557cbf2192b12002fb103f029286352752208"
+changelog = """Fifty-seventh decoded part library10_3: 2,618 B 16x16 no refpalette 6 slices 727 non-space; palette CENTER00_2 + % common entry; band base 238..243 occupied 256/256, 264 overwritten cells in 19 id pairs sharing layers with rails_horizontal_end and rails_vertical_water; all 56 existing windows unchanged, bookshelf window 0 -> 84, 0 of 63 read-backs broken; runtime constants + tests, lib LIBRARY1003_BASE_Y field/write/decode/chain/ctor; e2e LIBRARY1003 leg; 148 tests. In game read-backs (5,239,4)/(11,239,8)/(11,239,6) Test passed fill 84 vanilla-noise 0; default PASS EXIT:0 naming all 57 parts, inverted LIBRARY1003_SELFTEST authored 84 bookshelf blocks expected 0 EXIT:1. Red 50481478572 six E0425 missing constants EXIT:101; green 50485592300: 148 passed, clippy 0 warnings, package x2 byte-identical 104,901 B sha256 caa16cada48da2b2e726d94969e557cbf2192b12002fb103f029286352752208, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.47"
 published = "2026-12-18"
 game = "26.3"
