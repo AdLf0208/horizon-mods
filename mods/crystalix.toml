@@ -18,10 +18,10 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
-version = "0.2.0"
+version = "0.2.1"
 published = "2026-12-17"
 game = "26.3"
 file = "crystalix.hmod"
-sha256 = "a6ba2500c203487744a3fc8f0b8272265e0d1bc21ccfdfed643409d2f2f67a94"
-changelog = """Fix c: tag ingredients in carried recipes: keep #c:gems/amethyst, #c:glass_blocks etc. as bare 26.3 tag form with c: tag declarations retained (minecraft:glass breaks jar self-referential bootstrap); tag-member grid crafts x4 with 0 cells left, no invalid ingredient line.\n\nProven hosted: red 50298945383 failed at new tag-member craft (produced empty expected crystalix:crystalix_glass); green 50374773860 at 7ec3f5b: tag-member grid crafts x4 with 0 cells left, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1, two builds byte-identical, check/fits exit 0/2, 1 read-open frame. Package 53,129 B sha256 a6ba2500c203487744a3fc8f0b8272265e0d1bc21ccfdfed643409d2f2f67a94."""
+sha256 = "490ce055617084fb43cfdc46e03ce14f69f5d954a496b2c0b195bb2fa0d4b10c"
+changelog = """Tag-membership family and defect fix: carry.py now carries data/minecraft/tags/ (93 files) including the missing mineable/pickaxe entry for crystalix:crystalix_glass; in-game asserts 19 block-tag and 9 item-tag memberships. Red 50406639423 failed before the fix; green 50407834054 PASS + inverted SELFTEST EXIT:1; package 53,346 B sha256 490ce055617084fb43cfdc46e03ce14f69f5d954a496b2c0b195bb2fa0d4b10c."""
 
