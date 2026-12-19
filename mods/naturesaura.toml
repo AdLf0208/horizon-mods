@@ -35,6 +35,33 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "a53cb0c283d4205f0ce3ce703e03f181bff76aa7ef21cce22e024161bc70c1f0"
+changelog = """Gold leaf item and altar gold_powder row: carry naturesaura:gold_leaf item (4 generated content files + creative tab), altar crushing-catalyst row makes gold_powder x4 for 2,000 aura over 20 ticks (container 10,000 -> 8000), plain stone differential leaves leaf and 10,000-aura container untouched; new unit family-rule test; 122 tests. In game phase AM gold leaf -> gold_powder x4 at exact aura cost 2,000 and untouched differential; default PASS + EXIT:0, family SELFTEST=altar-goldleaf EXIT:1 naming output gold_powder x4 vs expected leaf x1. Red 50441240165 e2e failed Unknown item naturesaura:gold_leaf then empty slot EXIT:1 (ladder green 122); green 50459234335: 122 tests, clippy 0 warnings, package x2 byte-identical 182,101 B sha256 a53cb0c283d4205f0ce3ce703e03f181bff76aa7ef21cce22e024161bc70c1f0, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "f987431f08ff87abda9a8b0cb873ad05e7140f47e370ed7fa8494999c6f9a356"
+changelog = """Add the altar's last two recipes (iron block -> naturesaura:infused_iron_block; gold block -> naturesaura:tainted_gold_block) with exact aura drain (200,000->64,900 = 700x193=135,100; 100,000->71,125 = 2,625x11=28,875) and dirt control left at 50,000 untouched.\n\nProven hosted: red 50273711297 118 passed/exactly 3 new tests failed EXIT:101; green 50301644199 at 7ec3f5b 121 tests fmt/clippy clean (0 warnings), package built twice byte-identical check/fits exit 0, default e2e PASS/EXIT:0; family inversion run 50310010289 FAIL/EXIT:1 (infused_iron_block x1 vs expected iron_block x1). Package 180,181 B sha256 f987431f08ff87abda9a8b0cb873ad05e7140f47e370ed7fa8494999c6f9a356."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "972f1bf928bfc7a997a28678301f4691b961495384607ec10dc39fe7ec93968e"
+changelog = """Add the two remaining altar catalyst recipes carried by the jar: bone -> bone meal x6 (3,000 aura) and apple -> egg (5,000 aura), with their container outputs and exact aura falls.
+
+Proven hosted at 7ec3f5b (run 50192950337): 118 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 with the plain-stone control untouched, and the inverted family SELFTEST leg FAIL/EXIT:1. Package: 172,523 B, sha256 972f1bf928bfc7a997a28678301f4691b961495384607ec10dc39fe7ec93968e.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-17"
 game = "26.3"

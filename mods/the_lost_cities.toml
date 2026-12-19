@@ -17,6 +17,25 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.59"
+published = "2026-12-19"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "caa16cada48da2b2e726d94969e557cbf2192b12002fb103f029286352752208"
+changelog = """Fifty-seventh decoded part library10_3: 2,618 B 16x16 no refpalette 6 slices 727 non-space; palette CENTER00_2 + % common entry; band base 238..243 occupied 256/256, 264 overwritten cells in 19 id pairs sharing layers with rails_horizontal_end and rails_vertical_water; all 56 existing windows unchanged, bookshelf window 0 -> 84, 0 of 63 read-backs broken; runtime constants + tests, lib LIBRARY1003_BASE_Y field/write/decode/chain/ctor; e2e LIBRARY1003 leg; 148 tests. In game read-backs (5,239,4)/(11,239,8)/(11,239,6) Test passed fill 84 vanilla-noise 0; default PASS EXIT:0 naming all 57 parts, inverted LIBRARY1003_SELFTEST authored 84 bookshelf blocks expected 0 EXIT:1. Red 50481478572 six E0425 missing constants EXIT:101; green 50485592300: 148 passed, clippy 0 warnings, package x2 byte-identical 104,901 B sha256 caa16cada48da2b2e726d94969e557cbf2192b12002fb103f029286352752208, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.47"
+published = "2026-12-18"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "edab407011522b7fba69fb37dc3274d9e9dc28ce7df80535d0500abc2505e75e"
+changelog = """- Slice 48: decode `parts/building5_1.json` (2,618 B, sha256 `3d6162b3…`, 16x16, 6 slices, 876 non-space cells, census `#` 724, `a` 72, `=` 24, `_` 24, `D` 6, `K` 6, `l` 6, `L` 4, `T` 4, `F` 2, `-` 2, `.` 2) — band 110..115 sharing only 110..111 with `rails_down1` (counted id iron bars, not authored), filling 112..115; re-simulated all 44 existing parts unchanged, ladder rim sim 6+0+0 = 6. Coverage moves to 46 decoded / 161 `blocked(no-city-data-decoder)` (207 part JSON files in the jar).
+- Hosted TDD: red run 50193334430 (14 x `E0425` for new constants, `EXIT:101`, baseline 109 passed); final green run 50194708127 (`backend=github kind=full override=--backend (route said groundbox)`): 112 unit tests, read-backs at (7,110,9)/(7,115,9), fill 6, vanilla control 0, overall PASS `EXIT:0`, generic `SELFTEST=1` `EXIT:1`, `BUILDING51_SELFTEST` (`the part authored 6 ladder(s)`) `EXIT:1`; package x2 `BUILD_CMP=identical` 86,852 B, check/fits `EXIT:0`.
+- Delivered package 0.1.47: 86,852 B, sha256 `edab4070...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 39/39, skills notes/vision/ci, verify-sdk-package 1/1; headless (harness takes no screenshot), no frames, no visual claim.
+- Next slice: decode `parts/building5_2.json`, the second part of the fifth building family (re-measure bytes, dimensions, census at the gate; re-simulate all 45 existing parts)."""
+
+[[versions]]
 version = "0.1.46"
 published = "2026-12-17"
 game = "26.3"

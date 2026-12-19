@@ -19,6 +19,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-17"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "b4b93b7d75c9ed2841ccbb7b11151383f4efd16f7f3522669c6c436df08bc2a5"
+changelog = """Carry and prove the pyrolyse oven's shaped craft recipe (MCM/OHO/BCB -> 1 oven) with the jar's nine ingredients, consumption asserted and a wrong-ingredient differential; the assembler row stays blocked(no-foreign-assembler-recipe-read).
+
+Proven hosted in run 50229084464 at 7ec3f5b: 37 unit tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=craft FAIL/EXIT:1. Package 58,986 B sha256 b4b93b7d75c9ed2841ccbb7b11151383f4efd16f7f3522669c6c436df08bc2a5."""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-16"
 game = "26.3"

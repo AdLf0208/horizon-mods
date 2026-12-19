@@ -35,6 +35,34 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "2b03e75afa08256650b832f8b3e3c50018570cead11a4836319b82a3f4656366"
+changelog = """Delta family in the ink and veil bogs: ink_mushroom_bog and veil_mushroom_bog carried; POINTS 16->18 in BIOMES 12->14 /undergarden status biomes=14 points=18; both keep undergarden:bog_delta at step 4 so undergarden:delta runs in all three mushroom bogs; 52 tests. In game ink bog virulent_mix 92, veil bog 5, Overworld 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected no virulent_mix found 92. Red 50479140012 49 passed 3 failed EXIT:101; green 50486779931: 52 passed, clippy 0 warnings, package x2 byte-identical 258,632 B sha256 2b03e75afa08256650b832f8b3e3c50018570cead11a4836319b82a3f4656366, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "9d68c9d77dca8a41d1d98fc0bc5d86d1f4a799c70aa8e99017f2c3e22330a987"
+changelog = """Glitterkelp family and icy_sea biome: runtime rows 23/25, glitterkelp plan plus 9 tests; features.rs Glitterkelp FeatureType; carry.py icy_sea, two blocks, feature, texture mcmeta; e2e phase N and 12-biome table; 52 tests. In game icy_sea located at 705 -7 576 proved by execute if biome, 2 supported water cells highest 24, glitterkelp 96 (bodies 400) in icy sea and 0 in Overworld, head read back undergarden:glitterkelp[age=20], item in inventory; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected no glitterkelp found 104. Red 50469650284 28 E0425/E0433 missing glitterkelp symbols EXIT:101; green 50473972110: 52 passed, clippy 0 warnings, package x2 byte-identical 257,159 B sha256 9d68c9d77dca8a41d1d98fc0bc5d86d1f4a799c70aa8e99017f2c3e22330a987, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-18"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "06702766d3e5296039a09abe5cf3d80168e5727debb4de9ae95df8a61938c0d9"
+changelog = """- Slice: partial landing of `blood_mushroom_bog` (jar row 8; `POINTS` 12, `BIOMES` 9, status `biomes=9 points=12`), the `undergarden:droopvine`/`droopvine_plant` blocks (jar `glowy` state, light 10, shapes, growing-plant pair) and `droopvine_item`, proven in game by locate/`execute if biome` and setblock/give read-backs.
+- Blocked: `undergarden:droopvine` placed feature → `blocked(undergarden:undergarden_cave)` (measured natural count 0 in a located bog, 0/16 nearest depthrock cells with air below, `/place feature undergarden:droopvine` refused: `Can't find element … in registry 'minecraft:worldgen/feature'`). The carver would unblock it.
+- Hosted TDD: red in game 50145752812 (`FAIL: status does not report 9 biomes`, `EXIT:1`) → unit red 50155668388 (`29 passed; 2 failed`) → final green run 50194254562 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): 27 tests, default e2e PASS `EXIT:0`, inverted SELFTEST `FAIL: SELFTEST expected no droopvine blocks, found undergarden:droopvine…` `EXIT:1`; package x2 `BUILD_CMP=identical` 224,390 B.
+- Delivered package 0.2.7: 224,390 B, sha256 `06702766...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 10/10, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: `undergarden:utherium_growth` (two placed features in the already-carried `depths`, step 4) or the carver unblocking droopvine."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"

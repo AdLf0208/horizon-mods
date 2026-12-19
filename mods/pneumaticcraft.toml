@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "ee44ac3704083f74bae6705040993b04669c460372e073126556f0a9e2724498"
+changelog = """Add the wrench's own air and the canister charging-mode distribution (slice 13): charging station fills the wrench (4020->4260), the wrench spends 50 mL (4260->4210), canister 9000->7000 conserves with manometer 1000->3000 and mode cycles to armor.
+
+Proven hosted in run 50220740707 at 7ec3f5b: 88 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 327,359 B sha256 ee44ac3704083f74bae6705040993b04669c460372e073126556f0a9e2724498."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"

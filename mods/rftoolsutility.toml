@@ -28,6 +28,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.65"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "ed2ca24b03302300f6190c2a49799dda44761665e7c9d39bef3a9d7748829c2a"
+changelog = """Add the button module's channel click (last arm of RedstoneChannelBlock.useItemOn): ChannelItemKind::Button shares both-ways channel arm; click reads/writes module's own rftoolsutility:module_button_data (fixing upstream's dead ITEM_REDSTONECHANNEL_DATA write) through deferred hand queue; sneak arm on item use_on; channel-item reports module/toggle/line; screen-button-held inserts held module into screen and presses it.
+
+Proven hosted: counterfactual red 50304566724 411 passed/2 failed EXIT:101; green run 50313266443 at 7ec3f5b: 413 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, probe PASS/EXIT:0, inverted SELFTEST=channel_button EXIT:1 naming observed readout. Package 467,466 B sha256 ed2ca24b03302300f6190c2a49799dda44761665e7c9d39bef3a9d7748829c2a."""
+
+[[versions]]
 version = "0.2.63"
 published = "2026-12-17"
 game = "26.3"

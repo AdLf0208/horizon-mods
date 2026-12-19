@@ -38,6 +38,25 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd"
+changelog = """Pearl tooltip: tooltip model/builders with 7 tests and one baseline expectation corrected to jar display names; frozen-world e2e tooltip heights. In game unbound 28 px shift 28, endless/blaze 87 px shift 157 (+70 = 7 lines), emerald grove 97 px shift 137 (+40 = 4 lines), frozen-world 0x0; default PASS + EXIT:0, inverted SELFTEST names 70px/7 lines vs expected 6 EXIT:1. Red 50425482711 failed compiling pearl_tooltip; green 50435757315 (groundbox): 111 tests, clippy 0 warnings, package x2 byte-identical 88,355 B sha256 aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd, check/fits EXIT:0; 14 frames read-open."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628"
+changelog = """Carry the gear sets' drop chances: the ranger chainmail/bow set and the brute golden/axe set expose their `drop_chances` on the items, matching the jar's gear definitions.
+
+Proven hosted in run 50204950697 (GitHub ubuntu-24.04) at 7ec3f5b: 104 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 with the vanilla control's equipment carrying no drop_chances, and inverted SELFTEST EXIT:1 on the ranger mainhand chance. Package: 82,684 B, sha256 50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"

@@ -30,6 +30,29 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-18"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "48d4c03c1da412d4a1447a85add01197ec1b36c9d1fc63726523260d735bf7e2"
+changelog = """Add the Resourceful Furnace: 3 one-item inputs, 3 outputs, drain-only 16,000 mB essence tank, 10,000 FE buffer at 40 FE/t, 100-tick shared bar, (int)(experience*20) mB per smelted item; one iron ore -> iron ingot with essence 0->14 mB and buffer 10,000->9,960 FE; three ores -> 48 mB, outputs iron x2 gold x1; full outputs keep ore and spend nothing; 10 mB drained.
+
+Proven hosted in run 50297293866 at 7ec3f5b: 905 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=resourceful FAIL/EXIT:1. Package 867,638 B sha256 48d4c03c1da412d4a1447a85add01197ec1b36c9d1fc63726523260d735bf7e2."""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-18"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "f5df23c78536bfa927e3a31aed48576d0551a6a69bfa11534ae5986a6e0ca0c0"
+changelog = """- Slice 52: the **Biofuel Generator** (`BiofuelGeneratorTile`) that burns `industrialforegoing:biofuel` from the BioReactor — source re-derived: fill-only 4,000 mB tank, extract-only 1,000,000 FE buffer (500 FE/t out), 100-tick counting-down bar, `consumeFuel` = 1 mB -> 4 ticks at 160 FE/t = **640 FE per mB** (config comments are stale, the fields are the artefact).
+- Pure rules in `src/biofuel.rs` (14 tests), glue in `src/biofuelnet.rs`, declared in `src/lib.rs`; content carried by `tools/assemble_biofuel.py`; e2e phase FU + `tools/parse_biofuel.py` + shaped craft case.
+- Hosted TDD: red run 50166878442 (fmt `EXIT:0`, unit `848 passed; 13 failed`, all new failures `not yet implemented`, `EXIT:101`; first fmt red 50163786883 kept); final green run 50171834415 (`backend=github kind=full`): 868 passed, fmt/clippy/native-build `EXIT:0`, e2e PASS `EXIT:0`, inverted `SELFTEST=1` `EXIT:1`; named inversion run 50192063615: `FAIL: the buffer after one mB is 640, expected 641` `EXIT:1`.
+- In game: an empty tank made nothing; one mB made exactly 640 FE over four ticks, emptied the tank and reset the bar to 4; two dry steps changed nothing.
+- Delivered package 0.2.49: 836,457 B, sha256 `f5df23c7...`, two hosted builds identical, check/fits at `7ec3f5b`; gates check-slice strict0, check-e2e-logs 119/119, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted. Slimey stays `blocked(declared-fluid-key:minecraft:milk)`.
+- Next slice: the Pitiful Generator (`PitifulGeneratorTile`), the module's last generator — one slot burning any furnace fuel, 100,000 FE buffer, 30 FE/t, 1,000 FE/t extract limit; prove a coal burn against the source's numbers with an empty slot control and `SELFTEST=pitiful` inversion."""
+
+[[versions]]
 version = "0.2.48"
 published = "2026-12-17"
 game = "26.3"

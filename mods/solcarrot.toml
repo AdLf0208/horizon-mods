@@ -33,6 +33,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "7250f83cd0cc9babe16a00211916a943e066260852208f3875922bdabf4480a2"
+changelog = """Carry the upstream enable toggle and per-line tooltip colours.
+
+The Food Book tooltip now honours the enable toggle (off: no mod lines; on: restored) and parses/renders each line's configured colour, with a health-line and blacklist example. Proven hosted in run 50208667832 at 7ec3f5b: 43 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0, TOOLTIPS segments PASS, and both inverted legs FAIL/EXIT:1. Package: 48,696 B, sha256 7250f83cd0cc9babe16a00211916a943e066260852208f3875922bdabf4480a2.
+"""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-16"
 game = "26.3"
