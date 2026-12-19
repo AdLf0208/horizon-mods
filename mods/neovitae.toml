@@ -35,12 +35,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.17"
+version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
 file = "neovitae.hmod"
-sha256 = "fcf162d01b086c4ec6889545b8d266a1a58b59f1b3f3b1dda7ee571ef47e368f"
-changelog = """bucket_life altar recipe: minecraft:bucket becomes neovitae:essentia_vitae_bucket for 1,000 LP at 5 LP/tick (drainSpeed 0, minTier 0) as fifth row of altar Rust recipe table; crafted bucket use returns 1,000 mB through input tank; 92 tests. In game fresh tier-0 altar lp 1000/10000 slot empty -> after inserting bucket 200 ticks lp 0/10000 slot neovitae:essentia_vitae_bucket x1, take leaves bucket in inventory, use crafted bucket gives in 960 lp 40 and after 100 ticks in 840 lp 160; bare stone differential moves no fluid; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming inverted bucket craft. Red 50460020426 new bucket test failed 91 passed 1 failed EXIT:101; green 50460356265 (groundbox): 92 passed, clippy 0 warnings, package x2 byte-identical 178,454 B sha256 fcf162d01b086c4ec6889545b8d266a1a58b59f1b3f3b1dda7ee571ef47e368f, check/fits EXIT:0."""
+sha256 = "dd4e31f54e5ae00c66b04fbd88cff2573e8cf52fcdbc9f2522c98fc5b7f96df2"
+changelog = """Transcendent orb recipe: blood_orb_archmage? no transcendent_blood_orb recipe crystal_cluster in -> blood_orb_transcendent out 200,000 LP craftSpeed 100 drainSpeed 200 minTier 5; runtime recipe row plus test; assets/items/models/textures/lang blood_orb_transcendent, item JSON, blood_orb_stats data map, creative tab; 93 tests. In game tier-5 altar with 172 capacity runes lp 200000/354000 -> insert crystal_cluster -> after 2000 ticks lp 0/354000 slot neovitae:blood_orb_transcendent x1; tier-4 differential lp 200000/210000 leaves slot crystal_cluster x1 progress 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming inverted tier-4 craft crystal_cluster vs expected blood_orb_transcendent. Red 50465470350 new transcendent recipe test failed 92 passed 1 failed EXIT:101; green delivered 50478664222: 93 passed, clippy 0 warnings, package x2 byte-identical 180,776 B sha256 dd4e31f54e5ae00c66b04fbd88cff2573e8cf52fcdbc9f2522c98fc5b7f96df2, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.10"
