@@ -18,6 +18,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-19"
+game = "26.3"
+file = "crystalix.hmod"
+sha256 = "c453a711773758f15308530ccc225e1b6d45d7e7dc4c4da962743d154992ac3d"
+changelog = """Advancement criteria key fix: 26.3 reads conditions.recipes (not conditions.recipe) so has_the_recipe can pass; tools/carry.py renames key and 93 files regenerate (--check clean), both manifests 0.2.2; harness grants/unknown/already-have and criterion-trigger probes via @s[advancements={id={criterion=true}}], two new inversions. In game four grant lines, four already-have, unknown refused, recipe give Unlocked 1 recipe, has_the_recipe=1 done=1; default PASS + EXIT:0, inverted SELFTEST EXIT:1 7 inversions. Green run 50451647668 (groundbox): package x2 byte-identical 53,354 B sha256 c453a711773758f15308530ccc225e1b6d45d7e7dc4c4da962743d154992ac3d, CHECK_EXIT=0, FITS_EXIT=2; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-12-17"
 game = "26.3"
