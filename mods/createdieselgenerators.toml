@@ -20,6 +20,16 @@ icon = "icons/createdieselgenerators.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-17"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "44dd166a8d0fc6e2a2ab9720be9abb0b9fb54c6f78e7fcdd456ab86529680ea3"
+changelog = """Add the lighter item (max stack 1, ItemPart) with a 200 mB tank and mode in custom_data: air toggle ignites on fuel (1 mB), lights campfires/candles/lighter_lightable blocks, places fire on clicked solid faces, crude oil never ignites, inventory-tick reset, /cdg lighter readout and fill harness write; fixed the client-prediction double-use packet.
+
+Proven hosted in run 50283066405 at 7ec3f5b: 46 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 2 read-open frames. Package 69,676 B sha256 44dd166a8d0fc6e2a2ab9720be9abb0b9fb54c6f78e7fcdd456ab86529680ea3."""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-12-17"
 game = "26.3"
