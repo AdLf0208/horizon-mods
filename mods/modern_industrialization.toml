@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-19"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "c4778998f4d2048e410b5791ccf835be5a3a1241fc7f58707a1578bef7f90f26"
+changelog = """Next component batch: 13 families registered (clean stainless steel and plasma handling iridium machine casings, stainless steel tank, capacitor, cooling cell, not/or gates, quantum circuit board, rubber sheet, singularity, sodium battery, cupronickel and kanthal cables), assembler census 765->801 rows; 213 tests, 0 warnings; hosted runs 50541967734 default PASS EXIT:0 (BU23/24/25 rows 16,000 FE exact, cupronickel 30 mB rubber) and 50545807110 SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,180,164 B, sha256 c4778998f4d2048e410b5791ccf835be5a3a1241fc7f58707a1578bef7f90f26), check/fits EXIT:0; 4 frames read-open and deleted."""
+
+[[versions]]
 version = "0.2.48"
 published = "2026-12-19"
 game = "26.3"
