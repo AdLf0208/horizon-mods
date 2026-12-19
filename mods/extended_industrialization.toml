@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.46"
+published = "2026-12-19"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "08d16b5d386f4fc636f133af4c6485b1858d4d9c74736679082b00ace7312138"
+changelog = """Solar panel auto-output and redstone control: shared RedstoneControl, PanelSaved/PanelConfig, PanelTier cable tier, panel_auto_output logic, saved config words and e2e phase with redstone gate/sky controls; 262 tests, 0 warnings; hosted run 50543199295 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (LV panel 11840 FE over 37 ticks at 320 FE/t; low-signal freezes, resumes; covered sky freezes; MV panel sends nothing to LV) and SELFTEST=solaroutput EXIT:1. Package built twice byte-identical (515,328 B, sha256 08d16b5d386f4fc636f133af4c6485b1858d4d9c74736679082b00ace7312138), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.1.45"
 published = "2026-12-19"
 game = "26.3"
