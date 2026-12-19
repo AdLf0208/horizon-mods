@@ -33,6 +33,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "591b820a81a8e51fd000e54cdcee5f6ce5ce323cefbf73a64d593275b34522f6"
+changelog = """Add the magma_cube data model: sim_cost 256, matrix input, nether_prediction base drop and magma_cream x32 (optional reliquary row excluded).
+
+Proven hosted in run 50263700486 at 7ec3f5b: 56 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (self-aware magma_cube model banked a second nether_prediction and fabricated magma_cream x32 while blaze_rod x16 and earlier outputs stayed unchanged) and inverted SELFTEST EXIT:1. Package 80,286 B sha256 591b820a81a8e51fd000e54cdcee5f6ce5ce323cefbf73a64d593275b34522f6."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
