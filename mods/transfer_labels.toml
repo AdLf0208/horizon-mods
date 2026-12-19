@@ -39,6 +39,16 @@ sha256 = "47a33d96c033d22bd96dc2a0a86a9af7160a8db0b7b45443e9c991a631fbb9a6"
 changelog = """Menu clone, quick-craft and pickup-all click modes: runtime Drag/ClickState, click_menu_state, menu_slot_stack/max/write, clone_click, pickup_all_click, quick_craft_click + 5 new tests (146 total); lib OpenMenu.drag and menu_clicked state build plus keep_item_tags; phase Y e2e. In game pickup-all proved double click gathered 8 stone slot1 emptied and 8 back in slot0; quick craft and clone not exercised in game (recorded, unit-tested) because drag collection over mod menu kept one slot and middle click reached menu as plain pickup; default PASS + EXIT:0, inverted SELFTEST=click-mode EXIT:1 naming gather emptied slot 1 vs expected wrong state. Red 50438285083 141 passed 5 failed new tests EXIT:101; green 50457037494: 146 passed, clippy 0 warnings, package x2 byte-identical 101,459 B sha256 47a33d96c033d22bd96dc2a0a86a9af7160a8db0b7b45443e9c991a631fbb9a6, check/fits EXIT:0; 7 frames read-open."""
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "923f18abb20132a0ef9f9d87b5698b45ba907125c536f041658dd9da907171d5"
+changelog = """Add the tag kind's fluid-tag extra for a bucket entry: FilterEntry.tag saved field, bucket click keeps the fluid's first tag (FluidTagFilterExtra.initTag), the Tag arm asks it before the entry's own name, /info shows @<tag>, fluid_first_tag glue; 103 runtime + 16 glue tests; lava bucket entry 1000@minecraft:lava crossed a whole lava cauldron while a minecraft:water tag entry moved nothing.
+
+Proven hosted in run 50282729173 at 7ec3f5b: 119 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 5 read-open frames. Package 84,074 B sha256 923f18abb20132a0ef9f9d87b5698b45ba907125c536f041658dd9da907171d5."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-17"
 game = "26.3"
