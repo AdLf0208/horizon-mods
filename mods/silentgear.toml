@@ -30,12 +30,12 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
-version = "0.2.34"
+version = "0.2.35"
 published = "2026-12-17"
 game = "26.3"
 file = "silentgear.hmod"
-sha256 = "2178b68135233e0fc024f6676e387db6b0f835e60ab3409015dfde3201cd125d"
-changelog = """Block placer (refractive) + lumium carrier: lumium row and refractive block_placer trait (phantom_light via minecraft:light template, damage_on_use 5), BlockPlacerMod/block_placer_mods/effects/target/can_use with 7 new tests; assembled lumium pickaxe traits malleable=3 refractive=1 flexible=2; PL phase places phantom_light damage 0->4, control air damage 0->0. Red 50426454830 failed 14 E0425 errors exactly new tests; green 50433803984: 163 tests, clippy 0 warnings, package x2 byte-identical 218,460 B sha256 2178b68135233e0fc024f6676e387db6b0f835e60ab3409015dfde3201cd125d, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 3 frames read-open."""
+sha256 = "30dfc18d183b13df5eef0ec1a7a1b5530f2dfb82c7e734451f5375f86c8fd75c"
+changelog = """Block placer second carrier end_rod + sturdy first instance: end_rod material row (rod-only; attack/ranged MULTIPLY_TOTAL 0.1, harvest speed 0.2) with rod trait instances (flexible 4, sturdy 2, refractive 1), sturdy TraitDef (max 5, no conditions) and durable negation firing in game; PL2 end_rod leg; 166 tests. In game assembled silentgear:pickaxe from gold and end_rod reads durability=32/32 harvest_speed=14.4 enchantment_value=22 tier=gold and traits malleable=1 soft=3 flexible=4 sturdy=2 refractive=1; ctl interact places silentgear:phantom_light wear 0->5 within bound 2..5; iron/wood control air and wear 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50444638509 163 passed 3 failed new rod material tests EXIT:101; green 50451846535: 166 passed, clippy 0 warnings, package x2 byte-identical 219,082 B sha256 30dfc18d183b13df5eef0ec1a7a1b5530f2dfb82c7e734451f5375f86c8fd75c, check/fits EXIT:0; 4 frames read-open."""
 
 [[versions]]
 version = "0.2.30"
