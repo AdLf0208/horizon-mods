@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.19"
-published = "2026-12-19"
+version = "0.2.20"
+published = "2026-12-17"
 game = "26.3"
 file = "functionalstorage.hmod"
-sha256 = "c713d32efe3d2796b48d3cad307b73a273824180e8674b611a73988a12c355fc"
-changelog = """Fluid upgrade rules: void overfill stays 32000/32000 and consumes a bucket at the cap; creative keeps 1000/32000 through two takes; a locked drawer drained to 0/32000 refuses lava and takes it unlocked (1000/32000 lava); no-upgrade control empties. Green run 50405388107 + family inversion EXIT:1; 106 tests; package 278,396 B sha256 c713d32efe3d2796b48d3cad307b73a273824180e8674b611a73988a12c355fc."""
+sha256 = "9e3cdd290c826254c08931ccf2859b86c22d7c7bc6a5a4b654b625fe6cc34f2f"
+changelog = """Fluid drawer upgrade carry across break/re-place (defect fix): declares block_container_keeps_contents for the five fluid blocks so the engine no longer scatters upgrades while the stash restores them (one upgrade no longer duplicates). In game dripping upgrade in fluid_1: 120/32000 lava -> 220/32000 after re-place, dripping upgrades in inventory after break 0, empty control 0/32000 twice. Red 50423342482 (106 passed 1 failed exactly new test), green 50423933030 attempt 2 and family inversion 50428246534 EXIT:1: 107 tests, fmt/clippy 0 warnings, package x2 byte-identical 278,961 B sha256 9e3cdd290c826254c08931ccf2859b86c22d7c7bc6a5a4b654b625fe6cc34f2f, check/fits EXIT:0, e2e PASS + EXIT:0; 10 frames read-open."""
 
 [[versions]]
 version = "0.2.17"
