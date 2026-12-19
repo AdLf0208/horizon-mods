@@ -41,12 +41,12 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
-version = "0.2.21"
+version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
 file = "dimstorage.hmod"
-sha256 = "f4020e1faa58b5bf4f9ec8f92a47bc6613c7c4c940a36c7e5e86830843fd0627"
-changelog = """/dimstorage list and removeAll: TabletConfig::clear + test; readout has upstream header and cobblestone line, removeAll empties config file; in game config lists no item after removeAll, channel unchanged and stack still held, held add puts it back and next tick collects held stack; inverted SELFTEST=tabletlist EXIT:1. First green 50439721515 refined PASS summary/inversion, final green 50445022978 on 218f6cc: 65 tests, clippy 0 warnings, package x2 byte-identical 118,068 B sha256 f4020e1faa58b5bf4f9ec8f92a47bc6613c7c4c940a36c7e5e86830843fd0627, check/fits EXIT:0; default PASS + EXIT:0; 2 frames read-open."""
+sha256 = "19adbfe5b4ae67fe74c719af99d75e5e28fb702f0d60e728fca40dc8f62709ca"
+changelog = """/dimtablet alias for /dimstorage command family: COMMAND_ROOTS, canonical_root + test, both roots registered and alias folded in dispatch; 66 tests. In game /dimtablet list printed header and cobblestone line, /dimstorage list same control, /dimtablet removeAll emptied config, add put held cobblestone back, /dimstorage list still names it; default PASS + EXIT:0, SELFTEST=dimtabletalias EXIT:1 naming offered minecraft:cobblestone line. Red 50449935748 new alias test not yet implemented 65 passed 1 failed EXIT:101; green 50457725237: 66 tests, clippy 0 warnings, package x2 byte-identical 118,871 B sha256 19adbfe5b4ae67fe74c719af99d75e5e28fb702f0d60e728fca40dc8f62709ca, check/fits EXIT:0; 3 frames read-open."""
 
 [[versions]]
 version = "0.2.15"
