@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-19"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "c7ab77b02857187224765b62578a033c8077068ab14d0f4c57d9622d78503399"
+changelog = """End stone family (32 styles plus end_stone and end_stone_bricks): runtime END_STONE_FAMILY 34 FAMILIES 42 2 tests; gen_content 4614? files +279; e2e endstone family read back braid/end_stone vs array; 149 tests. In game default PASS + EXIT:0 control, inverted SELFTEST=endstone EXIT:1 naming chisel left chisel:braid/end_stone expected chisel:array/end_stone. Red 50494651424 E0425 END_STONE_FAMILY EXIT:101; green 50499691789: 149 passed, clippy 0 warnings, package x2 byte-identical 1,649,587 B sha256 c7ab77b02857187224765b62578a033c8077068ab14d0f4c57d9622d78503399, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-18"
 game = "26.3"
