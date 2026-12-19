@@ -30,12 +30,12 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
-version = "0.2.35"
+version = "0.2.36"
 published = "2026-12-19"
 game = "26.3"
 file = "silentgear.hmod"
-sha256 = "30dfc18d183b13df5eef0ec1a7a1b5530f2dfb82c7e734451f5375f86c8fd75c"
-changelog = """Block placer second carrier end_rod + sturdy first instance: end_rod material row (rod-only; attack/ranged MULTIPLY_TOTAL 0.1, harvest speed 0.2) with rod trait instances (flexible 4, sturdy 2, refractive 1), sturdy TraitDef (max 5, no conditions) and durable negation firing in game; PL2 end_rod leg; 166 tests. In game assembled silentgear:pickaxe from gold and end_rod reads durability=32/32 harvest_speed=14.4 enchantment_value=22 tier=gold and traits malleable=1 soft=3 flexible=4 sturdy=2 refractive=1; ctl interact places silentgear:phantom_light wear 0->5 within bound 2..5; iron/wood control air and wear 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50444638509 163 passed 3 failed new rod material tests EXIT:101; green 50451846535: 166 passed, clippy 0 warnings, package x2 byte-identical 219,082 B sha256 30dfc18d183b13df5eef0ec1a7a1b5530f2dfb82c7e734451f5375f86c8fd75c, check/fits EXIT:0; 4 frames read-open."""
+sha256 = "0172abd514a6271f3c699618c911804d023eb941faccc11b2517139b4ffdbbb3"
+changelog = """Slime lining and bounce armor capability: runtime slime lining toughness +0.5 bounce 1; bounce armor condition max 1 negate 0.2 off bounce_protects; carried data/silentgear/tags/damage_type/bounce_protects.json with fly_into_wall; SL phase and BOUNCE_ONLY SELFTEST=bounce-negate; 171 tests. In game leather control 20.0->16.0 drop 4, slime lining 20.0->16.799999237060547 drop 3.200000762939453 ratio 0.8000001907348633; default PASS + EXIT:0, inverted SELFTEST=bounce-negate EXIT:1 naming slime-lining helmet dropped 3.200000762939453 expected exactly 4.0. Red 50463650368 11 E0425 new test errors EXIT:101; green 50467447797: 171 passed, clippy 0 warnings, package x2 byte-identical 223,492 B sha256 0172abd514a6271f3c699618c911804d023eb941faccc11b2517139b4ffdbbb3, check/fits EXIT:0; 4 frames read-open."""
 
 [[versions]]
 version = "0.2.30"
