@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.37"
+version = "0.2.38"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "f2deb33ecb431024ef6e3a166ba6e3a7ea1000c9b868fdf7d7e3615e281d640c"
-changelog = """blue_concrete family: BLUE_CONCRETE_FAMILY and FAMILIES 36, 2 runtime + 1 glue tests; 32 styles with pillar/twist axis and vanilla blue_concrete wrap; content +279 files. In game phase 0z11 places/reads all 32 styles pillar[axis=x], twist[axis=z], default axis=y; phase 43 array->braid, minecraft:blue_concrete->array, zag->minecraft:blue_concrete, black_concrete still converts. Red 50448093792 failed E0425 BLUE_CONCRETE_FAMILY EXIT:101; green 50448710301: 132 tests, clippy 0 warnings, package x2 byte-identical 1,127,982 B sha256 f2deb33ecb431024ef6e3a166ba6e3a7ea1000c9b868fdf7d7e3615e281d640c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=blueconcrete EXIT:1."""
+sha256 = "7875a1649658c6e0b1093b71f0878aa71bfc51dac27856f2f775c8f219fed80f"
+changelog = """brown_concrete family: 32 styles carried (pillar/twist axis variants, all pickaxe-tagged), gen_content 3040->3319 files (+279, only lang/creative tab/pickaxe tag changed among pre-existing); runtime family + lib + e2e brownconcrete group walk with blue_concrete still converting; 135 tests total. In game all 32 brown-concrete styles placed and read back, chisel group walked brown_concrete->array->...->zag->brown_concrete while blue_concrete stayed independent; default PASS + EXIT:0, inverted SELFTEST=brownconcrete EXIT:1 naming braid vs array. Red 50453149373 E0425 missing BROWN_CONCRETE_FAMILY EXIT:101; green 50457327390: 135 passed, clippy 0 warnings, package x2 byte-identical 1,216,713 B sha256 7875a1649658c6e0b1093b71f0878aa71bfc51dac27856f2f775c8f219fed80f, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.20"
