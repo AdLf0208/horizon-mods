@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.15"
+version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
 file = "transfer_labels.hmod"
-sha256 = "58d289e895b0421bc94550c56abb77fa6bd91106a9ca031183bfcc2ed5ac91f8"
-changelog = """Add exact_count + components: every real stack carries a token (empty patch ""), menu-made entry from plain stack names exactly that stack; target passed as &[Slot] so regulating destination count counts only stacks the entry names; same_components keeps no-token and empty-token the same patch (fixes phase-M regression first green run exposed); exact_amount gather already component-exact since 0.2.9.\n\nProven hosted: red 50396922732 131 passed/exactly 2 failed EXIT:101; green 50402352801 at 7ec3f5b: 134 tests pass, fmt/clippy 0 warnings, two builds byte-identical 87,866 B sha256 58d289e895b0421bc94550c56abb77fa6bd91106a9ca031183bfcc2ed5ac91f8, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1. Final gates all exit 0."""
+sha256 = "6bd7edf1e10c55b2b9257f33f5473870218523cf789d07e2dc7683cbf6aadcd3"
+changelog = """Exact move retry within one activation: when an exact-transfer gather is refused by a destination slot, the planner continues to the next source slot whose own exact attempt fits (upstream ItemFilter.transferItems continue). In game phase W: refused 32 stone falls through, 16 dirt moves while 32 stone stays; inverse SELFTEST=exact-retry? named leg FAIL + EXIT:1. Red 50416302427 (134 passed 3 failed on exactly the 3 new tests), green 50417479761 and final 50419298274: 137 tests, fmt/clippy 0 warnings, package x2 byte-identical 88,755 B sha256 6bd7edf1e10c55b2b9257f33f5473870218523cf789d07e2dc7683cbf6aadcd3, check/fits EXIT:0, e2e PASS + EXIT:0."""
 
 [[versions]]
 version = "0.2.10"
