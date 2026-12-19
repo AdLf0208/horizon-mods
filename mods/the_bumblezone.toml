@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-19"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "d80b00fb06832a8a5d105da17ef02ab708bc4a3724c218e915f506c504eb3c33"
+changelog = """Biome tag membership: eight carried worldgen/biome tags regenerated from the biome contract and a /the_bumblezone biome-tag readout answering LevelRef::biome_in_tag membership (plus tag_id/biome_tag_line); 26 tests, 0 warnings; hosted run 50530741600 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (58,683 B, sha256 d80b00fb06832a8a5d105da17ef02ab708bc4a3724c218e915f506c504eb3c33), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-19"
 game = "26.3"
