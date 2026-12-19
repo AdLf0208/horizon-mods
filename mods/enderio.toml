@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "d004f2974f5bf1561bc1c3aea185f9f405d85ae9fc313e76e1261031be6f4ed5"
+changelog = """SAG mill: runtime/support/lib SAG machine + powdered coal assets/data, sag_milling coal/stone recipes, alloy_smelting dark steel recipe, tags c:dusts/coal c:obsidians c:stones; 117 tests. In game coal to powdered coal for exactly 2,400 FE from 64,000 FE buffer leaving 61,600, stone to cobblestone exactly 1 leaving 59,200, no-energy mill kept coal; powdered coal travelled by item conduit into alloy smelter and made 2 dark steel ingots for 3,200 FE with iron and obsidian consumed; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming SAG mill ground 1 powdered coal check alive. Red 50480051619 114 passed 3 failed new SAG tests EXIT:101; green accepted 50487814064 after README commit: 117 passed, clippy 0 warnings, package x2 byte-identical 201,026 B sha256 d004f2974f5bf1561bc1c3aea185f9f405d85ae9fc313e76e1261031be6f4ed5, check/fits EXIT:0; 9 frames read-open."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
