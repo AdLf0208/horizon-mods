@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "fdee23a1e6139318e824af2a2b05ff84fc2eeb5248d738af14a69acd1dd16bd1"
+changelog = """Heat generator energy slot: the opened menu exposes an energy slot (slot 301) that charges a tablet in place (4000->8000->12000 FE) from a cube, keeps its 12,000 charge over 40 ticks at a full 160,000 FE buffer, and drains completely into the emptied buffer (tablet 12000->0 while buffer reads exactly 12,000; empty-slot generator 0->0). Adds charge_room/accept_charge pure rules plus drain_energy_slot/menu rule. Red 50418485166 (7 errors only in new test), green 50424317919: 163 tests, fmt/clippy 0 warnings, package x2 byte-identical 254,624 B sha256 fdee23a1e6139318e824af2a2b05ff84fc2eeb5248d738af14a69acd1dd16bd1, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST=heat-energy FAIL + EXIT:1; 6 frames read-open."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
