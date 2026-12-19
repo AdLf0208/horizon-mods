@@ -33,6 +33,14 @@ categories = ["decoration"]
 tags = ["port", "blocks"]
 
 [[versions]]
+version = "0.3.15"
+published = "2026-12-18"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "8012dc5da65f758b89344c82ac221ed80b253a71d9478b2faed26a9f9cc7281e"
+changelog = """Add live creative-tab listing proof (gap 11): ctl ui item pages resolved through creative_screen.shown; pure tab_order_error rule; 35 unit tests, in game exactly one tab (page 2/2 top/0) lists exactly the 36 declared ids while another tab lists none; fix vacuous scan with inventory-tab reset.\n\nProven hosted: red 50393955904 E0425 tab_order_error EXIT:101; green 50397044986 at 7ec3f5b: 35 tests pass, fmt/clippy/check/fits exit 0, two builds byte-identical, default e2e PASS/EXIT:0, generic SELFTEST EXIT:1; named-inversion run 50400022715 SELFTEST=creative-tab FAIL/EXIT:1 (expected 0 tabs listing 36 ids, got 1) with read-open frame deleted. Package 212,628 B sha256 8012dc5da65f758b89344c82ac221ed80b253a71d9478b2faed26a9f9cc7281e."""
+
+[[versions]]
 version = "0.3.13"
 published = "2026-12-17"
 game = "26.3"
