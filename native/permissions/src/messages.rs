@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 
 const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("prefix", "&3Permissions &7| "),
+    ("name-format", crate::affix::DEFAULT_FORMAT),
     ("no-permission", "&cYou don't have permission to do that."),
     (
         "not-running",
