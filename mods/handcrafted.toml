@@ -11,12 +11,10 @@ icon = "icons/handcrafted.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.1.17"
+version = "0.1.18"
 published = "2026-12-17"
 game = "26.3"
 file = "handcrafted.hmod"
-sha256 = "a651359dc9373c85e02413968d3e7bcea4a86ef4b5186f3c7ac13bbd64c3f209"
-changelog = """Add crockery pieces 1..6 stacking state: MAX_PIECES/pieces_next/pieces_name, merge click grows pieces via ServerHost::set_block_property and shrinks held stack (same item, not sneaking, not creative), 6 clicks reach pieces=6, 7th leaves 6, loot table drops count 6; fixed generated loot table 26.3 spellings (modifier/dispatch by type). Couch/fancy_bed families recorded not ported (unshippable cushions/sheets).
-
-Proven hosted in run 50300614138 at 7ec3f5b: 46 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 16 read-open frames. Package 638,734 B sha256 a651359dc9373c85e02413968d3e7bcea4a86ef4b5186f3c7ac13bbd64c3f209."""
+sha256 = "7bee7abca947f9a3ddffe311075ea7f343f59177ae6ab1079a407e2ba76012f1"
+changelog = """27-slot storage container over seven storage-shaped families (77 block ids): runtime storage table, generic_9x3 menu, chest grid with tests; one container block-entity type over 77 blocks, 27-slot container, StoragePart tick/sizes slots, lays out vanilla chest screen and opens menu on click; pickup-delay wait in combo-take leg. In game cupboard container before open 27 slots, barrel screen container, cupboard menu 27 container + 36 player slots, menu slot 300 diamond readback, preserved across close/reopen, oak desk shares container, break drops block + exactly one stored diamond; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50311484405 two storage tests failed EXIT:101; in-game red rounds fixed; green 50448516636 (groundbox): 49 tests, clippy 0 warnings, package x2 byte-identical 646,680 B sha256 7bee7abca947f9a3ddffe311075ea7f343f59177ae6ab1079a407e2ba76012f1, check/fits EXIT:0; 18 frames read-open."""
 
