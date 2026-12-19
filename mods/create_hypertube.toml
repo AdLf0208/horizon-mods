@@ -28,6 +28,14 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-19"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "a1c2fe41d76ecebc7131cb4944803b8ed590184f963c187b61e55aca4374df6d"
+changelog = """Traveller entities tag and entity-list config: EntityListMode four modes, EntityListConfig jar defaults, TRAVELLER_TAG, may_travel_with (spectator always refused), format_entity_list/parse_entity_list, server config create_hypertube-server.toml via ConfigKind::Server, config_loading, tag via KeysHost::registry_entry + registry_entry_in_tag; carried data/create_hypertube/tags/entity_type/traveller_entities.json with optional create:package. In game leg Q WHITELIST villager 199.5->215.38 cow stays 199.5, leg R TAG_WITH_BLACKLIST cow 199.5->213.38 villager/zombie stay 199.5; default PASS + EXIT:0, inverted SELFTEST EXIT:1, family SELFTEST=3 50447639903 EXIT:1. Red 50441682252 failed 27 passed 7 failed exactly seven new tests; green 50446588314: 33 tests, clippy 0 warnings, package x2 byte-identical 45,930 B sha256 a1c2fe41d76ecebc7131cb4944803b8ed590184f963c187b61e55aca4374df6d, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-19"
 game = "26.3"
