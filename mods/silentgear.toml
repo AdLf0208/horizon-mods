@@ -30,12 +30,12 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
-version = "0.2.33"
+version = "0.2.34"
 published = "2026-12-17"
 game = "26.3"
 file = "silentgear.hmod"
-sha256 = "266d6e1307cfc817b42bb3d11a8bac447ac66b9080035db6ee05f03bc0bd7306"
-changelog = """Wielder refresh cadence: the GearWielderEffect glue now uses LevelRef::game_time % 10 instead of the player tick count via a pure wielder_refresh_tick(game_time: i64) rule (the self-repair %20 precedent). Red 50407260543 (8 E0425 in exactly the new test); green 50417604642: 156 tests (was 155), fmt/clippy clean, package x2 byte-identical, check/fits EXIT:0, e2e PASS + EXIT:0 with cadence durations 30 35 30 34 37 and every read speed=2 jump_boost=3 other=0, inverted SELFTEST=ez2-wielder FAIL + EXIT:1. Package 212,068 B sha256 266d6e1307cfc817b42bb3d11a8bac447ac66b9080035db6ee05f03bc0bd7306."""
+sha256 = "2178b68135233e0fc024f6676e387db6b0f835e60ab3409015dfde3201cd125d"
+changelog = """Block placer (refractive) + lumium carrier: lumium row and refractive block_placer trait (phantom_light via minecraft:light template, damage_on_use 5), BlockPlacerMod/block_placer_mods/effects/target/can_use with 7 new tests; assembled lumium pickaxe traits malleable=3 refractive=1 flexible=2; PL phase places phantom_light damage 0->4, control air damage 0->0. Red 50426454830 failed 14 E0425 errors exactly new tests; green 50433803984: 163 tests, clippy 0 warnings, package x2 byte-identical 218,460 B sha256 2178b68135233e0fc024f6676e387db6b0f835e60ab3409015dfde3201cd125d, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 3 frames read-open."""
 
 [[versions]]
 version = "0.2.30"
