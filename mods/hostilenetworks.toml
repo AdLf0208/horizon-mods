@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-19"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "215ca35c5534ad50e5096382bc07df8e12fad1a68598f8a31cb0f285ed29f4b6"
+changelog = """Sheep data model row: hostilenetworks:sheep adds the sheep's overworld_prediction base drop and 17 non-optional fabricator outputs (16 dyed wools x32 and mutton x32); 66 tests, 0 warnings; hosted run 50502037495 default e2e PASS EXIT:0 (FE cost, base drop x1 -> x17, all 16 wools x32 and mutton x32 fabricated) and SELFTEST EXIT:1. Package built twice byte-identical (82,457 B, sha256 215ca35c5534ad50e5096382bc07df8e12fad1a68598f8a31cb0f285ed29f4b6), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-19"
 game = "26.3"
