@@ -39,12 +39,12 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
-version = "0.2.13"
+version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"
 file = "incontrol.hmod"
-sha256 = "cafea2d280a80ce0ccfd3f9c942a0f201c5da9c149285f2d468e834eb2bd7f51"
-changelog = """Local difficulty bounds mindifficulty/maxdifficulty: Rule.min_difficulty/max_difficulty, Spawn.local_difficulty, parse arm skips malformed rule, inclusive >=/<= matches, four tests; local_difficulty_at passed at every spawn moment; phase 27 zombie probe at arena position with 8 bound rows (easy 0.5 denies/0.5 allows, normal 2.0 allows/denies, hard 0.5 denies/allows, 1000 always/never) and phases.json skip row. Red 50308680860 failed EXIT:101 8 E0560 missing Spawn.local_difficulty; green 50447123080 (groundbox): 134 tests, clippy 0 warnings, package x2 byte-identical 71,445 B sha256 cafea2d280a80ce0ccfd3f9c942a0f201c5da9c149285f2d468e834eb2bd7f51, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1."""
+sha256 = "75ceabc97413cb530dab3dd3055fcb6b127907a298d973aba6b231922445bb05"
+changelog = """random condition: Spawn.randoms join-only draws using level stream (upstream uses private Random, recorded deviation; rnd.nextFloat() < r so 0.0 never denies and 1.0 always denies - artefact corrected brief), rule evaluator ANDs checks; 141 tests. In game random 0.0 never denies zombie=1, random 1.0 always denies zombie=0, no rule allows summon zombie=1, phases.json random rule skipped; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50451629386 E0560 Spawn has no field randoms EXIT:101; green 50459354726 (groundbox): 141 passed, clippy 0 warnings, package x2 byte-identical 73,675 B sha256 75ceabc97413cb530dab3dd3055fcb6b127907a298d973aba6b231922445bb05, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.9"
