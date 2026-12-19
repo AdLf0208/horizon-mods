@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "71170c617a711c5560a172fa891ccd4c6d453a5ee9bc0f121f0df692b58a3845"
+changelog = """Turbine blade take-back and rotor drops: sneak-use takes one turbine_blade back with empty hand/blade, use installs up to cap, corrupt counts clamp; rotor drops one ItemDrop of housed blades on break and pickaxe tag added to seven turbine blocks (defect fix); 180 tests, 0 warnings; hosted run 50538872968 default e2e PASS EXIT:0 and SELFTEST=turbine-blade-removal EXIT:1. Package built twice byte-identical (270,226 B, sha256 71170c617a711c5560a172fa891ccd4c6d453a5ee9bc0f121f0df692b58a3845), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
