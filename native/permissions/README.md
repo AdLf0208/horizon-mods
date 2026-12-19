@@ -137,6 +137,17 @@ All in `horizon-mod-data/permissions/` beside the server:
   while its player is offline is dropped, unlogged, when their file is next read (a player is kept in memory only
   while online or asked about).
 
+### Name format
+
+The `name-format` line of `messages.toml` sets how a player's name is written in chat, the Tab list, join and leave
+lines and over their head. `{prefix}`, `{name}` and `{suffix}` are filled in and `&` colour codes work; the default
+is `{prefix}{name}{suffix}`. For example `name-format = "{prefix}&f{name}&8 »&r "` makes chat read
+`[Admin] Steve » hello` (the line is still wrapped as `<name> message`).
+`/perm reload` applies a change.
+
+The format dresses the name only, so the message keeps its signature. The `<` `>` around the name come from the
+`minecraft:chat` chat type, which a mod can't change; a data pack that overrides it does.
+
 Lines players read are in `config/permissions/messages.toml`: any key of the defaults
 ([src/messages.rs](src/messages.rs)) replaces that line; an unknown key is refused so a typo shows.
 

@@ -258,6 +258,10 @@ const DEFAULTS: &[(&str, &str)] = &[
         "&cStaff chat is off now, and your message wasn't sent.",
     ),
     ("spy-format", "&8[Spy] &7{from} → {to}: {message}"),
+    (
+        "spy-proximity-format",
+        "&8[Spy] &7[Nearby] {from}: {message}",
+    ),
     ("spy-on", "&aSocial spy on."),
     ("spy-off", "&eSocial spy off."),
     // Staff mode.

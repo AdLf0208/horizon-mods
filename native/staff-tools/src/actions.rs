@@ -468,6 +468,16 @@ pub fn private_message(command: &str) -> Option<(&str, &str)> {
     Some((to, text.trim_start()))
 }
 
+/// The longest proximity message, in characters: the SMP cuts `/pc` there.
+const PROXIMITY_MAX: usize = 256;
+
+/// The text of the SMP's proximity chat command (`/pc <message>`), cut as the SMP cuts it.
+pub fn proximity_message(command: &str) -> Option<String> {
+    let (root, text) = command.split_once(' ')?;
+    let text = text.trim();
+    (root == "pc" && !text.is_empty()).then(|| text.chars().take(PROXIMITY_MAX).collect())
+}
+
 /// Whether the server runs `purge` under this root: a mod's own command, with such a usage.
 fn has_purge(host: &mut dyn ServerHost, root: &str) -> bool {
     host.commands().command_info(root).is_some_and(|info| {
@@ -568,5 +578,17 @@ mod tests {
         );
         assert_eq!(private_message("tell Bob"), None);
         assert_eq!(private_message("me waves at Bob"), None);
+    }
+
+    #[test]
+    fn proximity_messages_are_pc_with_a_text() {
+        assert_eq!(proximity_message("pc  hello "), Some("hello".into()));
+        assert_eq!(proximity_message("pc"), None);
+        assert_eq!(proximity_message("pc   "), None);
+        assert_eq!(proximity_message("pcx hello"), None);
+        assert_eq!(
+            proximity_message(&format!("pc {}", "a".repeat(300))),
+            Some("a".repeat(256))
+        );
     }
 }
