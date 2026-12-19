@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "31bc671400e08f26c9e3f87372e76515cc7912e630aed1b3203ab2070a3f441d"
+changelog = """Wire spool wear and sagging-wire interruption: link makes wear spool 1 durability (64 max, breaks at last point, link still made), stone-obstructed sagging wire refused without wear and clears stored post, with state clipping and durability data; 88 tests, 0 warnings; hosted run 50535805593 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (posts linked, stone refusal, final break SelectedItem empty) and SELFTEST=1 EXIT:1. Package built twice byte-identical (247,114 B, sha256 31bc671400e08f26c9e3f87372e76515cc7912e630aed1b3203ab2070a3f441d), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-19"
 game = "26.3"
