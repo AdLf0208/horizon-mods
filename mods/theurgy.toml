@@ -30,6 +30,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "71f1f0533d323a561ec02470b378efddb0cbda1ec2ec560117173ac79d1fb278"
+changelog = """Add the jar's remaining crafting-table conversions: crystallized lava/water with a bucket into lava/water buckets and the logistics inserter/extractor conversions between each other.
+
+Proven hosted in run 50198113967 at 7ec3f5b: 161 unit tests pass, fmt/clippy/native-build clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (including AF bucket conversions, lone-bucket control and extractor->inserter) and inverted SELFTEST FAIL/EXIT:1. Package 669,233 B sha256 71f1f0533d323a561ec02470b378efddb0cbda1ec2ec560117173ac79d1fb278."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-17"
 game = "26.3"
