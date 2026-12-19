@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "b82967c84aadd465f57bdd9493fe61772d92c6235bffe6b1ae2b012aa18537f1"
+changelog = """Lapis lazuli crop (tier 4): carries lapis_lazuli_crop/lapis_lazuli_essence/lapis_lazuli_seeds and its tag-/seed-shaped recipes with 359 generated files; in game lapis crop grows age 0->7, mature survival break yields 1 lapis_lazuli_essence + 1 lapis_lazuli_seeds and 0 lapis items, seed recipe crafts with consumed inputs (lapis-block control null), and the 8-essence ring turns into 12 lapis with short-ring control null. Red 50415881269 (cannot give lapis seeds), green 50417218584: 14 tests, fmt/clippy 0 warnings, package x2 byte-identical 143,773 B sha256 b82967c84aadd465f57bdd9493fe61772d92c6235bffe6b1ae2b012aa18537f1, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST EXIT:1; 14 frames read-open."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"

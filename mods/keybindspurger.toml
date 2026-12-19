@@ -21,6 +21,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.9"
+published = "2026-12-17"
+game = "26.3"
+file = "keybindspurger.hmod"
+sha256 = "128857a52c05e306ac7fb6d15c2a4086a5c0a0f8b3eaab31661e3a933b686807"
+changelog = """Re-cut at pin 7ec3f5b (0.1.9): pin-move verdicts re-confirmed (fullbright/smoothCamera/agent-key blocks stand; spectator-outlines consumer closes as surface-limited to blocked(no-second-player-entity)), mapping table unchanged 62=62.
+
+Proven hosted in run 50267417497 at 7ec3f5b: 56 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with four read-open frames. Package 28,301 B sha256 128857a52c05e306ac7fb6d15c2a4086a5c0a0f8b3eaab31661e3a933b686807."""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-12"
 game = "26.3"

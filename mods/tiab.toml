@@ -28,6 +28,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "time", "acceleration"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "d213e5da26f1dda8deadbccc175c3b0db1e773b049bca24a02d05b95522c09b3"
+changelog = """Floating text upstream 0.02 scale: TEXT_SCALE 0.02 / TEXT_SCALE_VECTOR and serializer 39 + scale wire/index-12 on every fake text, fakescale readout in /tiab info. In game fakescale=0.02,0.02,0.02 on placed faces, none on exhausted block; red 50429864978 65 passed 2 failed exactly scale tests; green 50435765482 (groundbox): 67 tests, clippy 0 warnings, package x2 byte-identical 53,832 B sha256 d213e5da26f1dda8deadbccc175c3b0db1e773b049bca24a02d05b95522c09b3, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=10 EXIT:1; 5 frames read-open."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
