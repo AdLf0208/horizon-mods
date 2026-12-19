@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.46"
+version = "0.2.47"
 published = "2026-12-17"
 game = "26.3"
 file = "modern_industrialization.hmod"
-sha256 = "596b57fd5513e1019cc36a707440712a22848c385163f7a7ef8b9ae18d1fb9b4"
-changelog = """Machine components next batch: 97 carried -> 749 rows, 234 blocked; bronze_tank, electronic_circuit_board, electrum_fine_wire, large_advanced_motor, transistor, aluminum_tank, cadmium_battery registered with 4 new tests. In game BU14 bronze_fluid_input_hatch x1 for 16000 FE, BU15 large_advanced_motor x1 for 16000 FE, BU16 transistor x2 for 16000 FE, all inputs consumed; SELFTEST=assembler 50442413076 EXIT:1. Red 50437887707 failed 200 passed 4 failed exactly table pin 741 vs 749 + three new tests; green 50438306505: 204 tests, clippy 0 warnings, package x2 byte-identical 1,098,491 B sha256 596b57fd5513e1019cc36a707440712a22848c385163f7a7ef8b9ae18d1fb9b4, check/fits EXIT:0; default PASS + EXIT:0."""
+sha256 = "037e4d976f5a4fb2aea7a8555f24b629768321a827b9b9280eda1e440ac8710f"
+changelog = """Assembler component batch: seven newly carried assembler rows (digital_circuit_board, inductor, invar_rotary_blade, op_amp, piston, plutonium_battery, processing_unit_board), table pin 749->757, three new unit tests plus pin, generated assets/data (30 files), phase BU17-BU19 e2e; 207 tests. In game BU17 inductor 16,000 FE 4 inductors, BU18 op amp 1, BU19 piston 1, every input consumed, seven items give-accepted; default PASS + EXIT:0, inverted SELFTEST oven EXIT:1 and SELFTEST=assembler run 50461485422 EXIT:1 naming assembler made hatch from tank+casing for 16000 FE. Red 50453503226 203 passed 4 failed table pin 749 vs 757 plus three rows EXIT:101; green 50458962791 (groundbox): 207 passed, clippy 0 warnings, package x2 byte-identical 1,122,025 B sha256 037e4d976f5a4fb2aea7a8555f24b629768321a827b9b9280eda1e440ac8710f, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.33"
