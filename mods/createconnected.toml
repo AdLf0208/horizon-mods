@@ -30,6 +30,16 @@ sha256 = "f524fd5892d674de39e115e15ca23f6fc1b3f7a026ed428286497fa98b57bbd9"
 changelog = """Preferred facing axis for crank wheel: runtime is_cogwheel, nearest_looking, facing_opposite, preferred_axis, placement_shape_preferred; CrankPlacement BlockPart scans six neighbours for cogwheel axis skips sneaking writes facing+axis; 28 tests. In game beside create_reborn:cogwheel[axis=y], crank clicked east face from west look reads [axis=y,facing=up,speed=stop]; sneaking reads [axis=x,facing=east]; stone support [axis=x,facing=east]; floor [axis=y,facing=up]; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed axis y facing up vs inverted facing down. Red 50466586445 22 passed 6 failed new tests EXIT:101; green 50468168724 (groundbox): 28 passed, clippy 0 warnings, package x2 byte-identical 29,270 B sha256 f524fd5892d674de39e115e15ca23f6fc1b3f7a026ed428286497fa98b57bbd9, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
+version = "0.1.2"
+published = "2026-12-17"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "8e5b892800f40f5c0731b1551118cbf3af4918b04511c2c71d49d30f5586b7aa"
+changelog = """Add the crank family: both crank wheels craft from parent items in survival 2x2, turned crank drives its pin speed=fwd with /ccp speed replying rpm=32 class=fwd, control crank stop, release drains, second use re-arms, loot drops itself; 2 read-open frames.
+
+Proven hosted in run 50292297127 at 7ec3f5b: 20 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 24,081 B sha256 8e5b892800f40f5c0731b1551118cbf3af4918b04511c2c71d49d30f5586b7aa."""
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-17"
 game = "26.3"
