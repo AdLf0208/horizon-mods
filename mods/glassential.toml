@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.17"
+version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
 file = "glassential.hmod"
-sha256 = "c1ce3f47a014536d7c341b84fe39d9d7b6008aa88bb803ad324ec0eda3e3d2f9"
-changelog = """Lit state for colour-able shapes: the ten colour-able shapes now declare the lit boolean state property (was missing though upstream ColorableGlass.addProperties adds it), so a light paint makes the engine re-ask; generated table 168 forms/10 shapes/428 states (was 214), blockstates get no duplicate lit=true variant (pin partial matching would double-draw). Red 50414722851 (80 passed 1 failed); green 50415615715: 81 tests, fmt/clippy clean, package x2 byte-identical 655,031 B sha256 c1ce3f47a014536d7c341b84fe39d9d7b6008aa88bb803ad324ec0eda3e3d2f9, check/fits EXIT:0, e2e PASS + EXIT:0 with before shape 0/control 0, after quenched shape f lit=true/control 0, named SELFTEST=light-shape FAIL + EXIT:1."""
+sha256 = "f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81"
+changelog = """Painter settings GUI: painter.rs pure settings/layout/click/command model with 17 tests; brush screen use_item -> mod_screen_open drawn in screen_render_post clicks screen_mouse_button_pressed_pre Apply client_tick_pre via send_chat; registered /glassential painter command writing held brush via ItemPlace::PlayerHand::edit; full-settings paint patch; client use_on guard; 98 tests. In game GUI brush painted block Color=3949738 Light=light, GUI-painted patch RGB 74 77 119, unclicked control brush Color=16711680 Light=none; default PASS + EXIT:0, inverted SELFTEST=painter-gui run 50475230477 EXIT:1 naming unclicked brush kept Color 16711680. Red 50465821705 87 passed 11 failed new painter tests EXIT:101; green 50475230477: 98 passed, clippy 0 warnings, package x2 byte-identical 669,197 B sha256 f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81, check/fits EXIT:0; 16 frames read-open."""
 
 [[versions]]
 version = "0.2.13"
