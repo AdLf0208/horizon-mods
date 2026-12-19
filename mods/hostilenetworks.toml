@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.31"
+version = "0.2.32"
 published = "2026-12-17"
 game = "26.3"
 file = "hostilenetworks.hmod"
-sha256 = "6e18b3a64598673c20a565a68783bbfc59f91a47e3352700a7ea1be59e0891f8"
-changelog = """wither_skeleton model row (29th model): inference runs 3x at exactly 183,552 FE each (239x768), banking nether_prediction x1/x2/x3 and fabricating bone x24, coal x32, wither_skeleton_skull x3. Red run 50402955577, green run 50408426578; 59 tests; package 80,870 B sha256 6e18b3a64598673c20a565a68783bbfc59f91a47e3352700a7ea1be59e0891f8."""
+sha256 = "7bfc31be196c28fc1efe89130ea4f9f26ea74f79589c480fa4c17104972568d8"
+changelog = """Wither model row (30th data model): built-in hostilenetworks:wither table row (sim_cost 2560, Prediction Matrix input, end_prediction base drop x1, nether_star x1 fabricator row). In game self-aware wither model runs twice at exactly 611,840 FE each (239x2560), banks end_prediction x1->x2, and each prediction fabricates nether_star x1 (merged x2) while earlier outputs stay unchanged. Red 50417863738 (59 passed 1 failed), green 50418519266: 60 tests, fmt/clippy 0 warnings, package x2 byte-identical 80,988 B sha256 7bfc31be196c28fc1efe89130ea4f9f26ea74f79589c480fa4c17104972568d8, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.26"
