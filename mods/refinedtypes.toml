@@ -38,6 +38,16 @@ sha256 = "f331a592e0ea1a716968d2263ff898adb8fd4d725e9d2306315db556a610e957"
 changelog = """Fix energizer active block state across offline/restore: add pure rules active_property/property_stale and read block's real property (LevelRef::block_property) before writing, so restore no longer leaves block inactive when payload remembered active=true.\n\nProven hosted: red 50367177126 unit EXIT:101 E0425 both new rules; green 50368051281 at 7ec3f5b: 33 unit tests pass, clippy 0 warnings, two builds byte-identical, check/fits exit 0, full e2e PASS/EXIT:0, SELFTEST=energizer-state FAIL/EXIT:1, 5 read-open frames. Package 300,545 B sha256 f331a592e0ea1a716968d2263ff898adb8fd4d725e9d2306315db556a610e957."""
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedtypes.hmod"
+sha256 = "5367355f3e3a472dea8f04a3842edd3c068493cd21ba06129ec757a902a8eaf2"
+changelog = """Fix the energizer menu's offline readout: offline -> menu_slots(0,0) before buffer fallback (upstream inactive node returns 0/0); online 880/64000, after controller break with buffer still 740/1000 menu reads 8x0 limbs, stored 0/0, bar 0.0 of 70 GUI px filled; MENU_OFFLINE_NEGATIVE=1 ends EXIT:1.
+
+Proven hosted in run 50294995539 at 7ec3f5b: 31 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=menu-offline FAIL/EXIT:1 with 5 read-open frames. Package 300,051 B sha256 5367355f3e3a472dea8f04a3842edd3c068493cd21ba06129ec757a902a8eaf2."""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-11-23"
 game = "26.3"
