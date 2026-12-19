@@ -40,12 +40,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
-version = "0.2.18"
+version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
 file = "botanypots.hmod"
-sha256 = "cab1be5203e2b63e09f2acfe24f452a9c40a866f1f9346c84de0cad201750a80"
-changelog = """Concrete hopper pots and comparator slice (all 183 jar pot variants registered): verified hosted run 50370150835 mirrored, 46 tests, 0 clippy warnings, package x2 byte-identical 525,612 B sha256 cab1be5203e2b63e09f2acfe24f452a9c40a866f1f9346c84de0cad201750a80, check/fits EXIT:0. In game concrete hopper growth/harvest, storage/export to chest, unknown id refused, comparator wire 15 at ready vs vanilla 5->3->0 differential; default PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 12 frames read-open."""
+sha256 = "8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0"
+changelog = """Pot interactions: six carried interaction recipes from jar recipe/minecraft/interaction; runtime rule test the_six_carried_pot_interactions_swap_the_soil_they_name; support pot validation and e2e interaction phase (hoe->farmland required 1090, shovel->dirt_path, lava bucket->stone, water bucket->obsidian; stick control stays dirt; wooden hoe damage 0->1); 47 tests. In game dirt pot needs 1200 ticks, stick control soil dirt required 1200, wooden hoe damage 0->1 then soil farmland required 1090, after shovel dirt_path, lava bucket stone required 1200 with 40-tick growth 0->0, water bucket obsidian; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming ready pot comparator 15 not inverted 0. Red 50460879122 46 passed 1 failed new interaction test not implemented EXIT:101; green 50470304324: 47 passed, clippy 0 warnings, package x2 byte-identical 529,167 B sha256 8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.15"
