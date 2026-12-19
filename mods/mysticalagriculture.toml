@@ -21,6 +21,22 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "445415bca03907de1dae7e810e44598066eee7eda29921fd206bcd75c04c4fca"
+changelog = """Tier-5 diamond crop: diamond_crop/diamond_seeds/diamond_essence carried with blockstate/mature model, seed recipe (4 supremium essence + 4 c:gems/diamond + prosperity base), full 3x3 9->1 diamond essence conversion and c:gems/diamond tag. In game crop age0->7, mature drops 1 diamond_essence + 1 diamond_seeds and 0 diamond items, young control 0 essence + 1 seeds; seeds craft with consumption and diamond-block control null; 9 essence -> 1 minecraft:diamond with one-cell-short control null; default PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1 naming observed drops. Red 50424157608 failed exactly at missing diamond_seeds; green 50430713615 (groundbox): 14 tests, 0 clippy warnings, package x2 byte-identical 149,126 B sha256 445415bca03907de1dae7e810e44598066eee7eda29921fd206bcd75c04c4fca, check/fits EXIT:0; 15 frames read-open."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "b82967c84aadd465f57bdd9493fe61772d92c6235bffe6b1ae2b012aa18537f1"
+changelog = """Lapis lazuli crop (tier 4): carries lapis_lazuli_crop/lapis_lazuli_essence/lapis_lazuli_seeds and its tag-/seed-shaped recipes with 359 generated files; in game lapis crop grows age 0->7, mature survival break yields 1 lapis_lazuli_essence + 1 lapis_lazuli_seeds and 0 lapis items, seed recipe crafts with consumed inputs (lapis-block control null), and the 8-essence ring turns into 12 lapis with short-ring control null. Red 50415881269 (cannot give lapis seeds), green 50417218584: 14 tests, fmt/clippy 0 warnings, package x2 byte-identical 143,773 B sha256 b82967c84aadd465f57bdd9493fe61772d92c6235bffe6b1ae2b012aa18537f1, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST EXIT:1; 14 frames read-open."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
