@@ -34,12 +34,12 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
-version = "0.1.23"
+version = "0.1.24"
 published = "2026-12-17"
 game = "26.3"
 file = "dynamictrees.hmod"
-sha256 = "b824f682f0448b22daecc73e6f12e0ea12254d9ece1d25c9903b4b75330eed56"
-changelog = """Dirt bucket and seed_conversion recipe type: dirt over a bucket crafts dynamictrees:dirt_bucket; a dirt bucket plus a seed converts to that species primitive sapling and back (12 species as jar declares, apple oak only from its apple) with the bucket returned as crafting remainder; stick converts nothing; right-click places dirt leaving an empty bucket. Red 50415405609 (81 passed 5 failed on exactly 5 new tests), green 50424227889: 87 tests, fmt/clippy 0 warnings, package x2 byte-identical 181,808 B sha256 b824f682f0448b22daecc73e6f12e0ea12254d9ece1d25c9903b4b75330eed56, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 5 frames read-open."""
+sha256 = "24c115792684bd0be00244793747171d9937036ca14ce64954543db73853d30f"
+changelog = """Woodland Staff: right-click recorded tree block copies species/seed/progress into custom-data row species;seed;steps, right-click soil pastes (sapling for sapling code else plan up to step, soil rooted, tree recorded), survival paste spends staff; /dynamictrees createstaff <species> level 2 refuses unknown; six new tests, item declaration stick template max stack 1 rare, item definition, handheld model, three textures, lang, creative tab. Red 50429088628 failed 87 passed 6 failed exactly six new tests EXIT:101; green 50451283213 (groundbox): 93 tests, clippy 0 warnings, package x2 byte-identical 188,325 B sha256 24c115792684bd0be00244793747171d9937036ca14ce64954543db73853d30f, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
 
 [[versions]]
 version = "0.1.15"
