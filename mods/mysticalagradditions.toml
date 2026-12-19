@@ -34,6 +34,24 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "2895af52a11a31e63e2152548e1bfb0254a6243b66b4be92827f65d45ceba10e"
+changelog = """Essence apples absorption hearts: absorption_grant(amplifier)=4*(amplifier+1) pure rule + test; grant_absorption after apple absorption effect reads stored amplifier/current amount and writes max via LivingRef::set_absorption; 40-tick absorption leg shows apple still listed after 40 ticks with 8 points (4 hearts) while golden apple differential leaves absorption 0. Red 50440871761 failed 22 passed 1 failed exactly the_absorption_grant_is_four_points_per_level; green 50441592638: 23 tests, clippy 0 warnings, package x2 byte-identical 117,535 B sha256 2895af52a11a31e63e2152548e1bfb0254a6243b66b4be92827f65d45ceba10e, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "c5325c65829d7ada3bc5c3d019b5d06182afc380717268c92c2b094542369439"
+changelog = """Add the six essence apples with their effects at the jar's tiers, stacking and golden-apple differential.
+
+Proven hosted in run 50215110439 at 7ec3f5b: 22 unit tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (six apple PASS tiers, stacking 3552->7076) and inverted SELFTEST EXIT:1. Package 116,761 B sha256 c5325c65829d7ada3bc5c3d019b5d06182afc380717268c92c2b094542369439."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-11"
 game = "26.3"
