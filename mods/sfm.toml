@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.18"
+version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
 file = "sfm.hmod"
-sha256 = "523a30f5ac27ea06ea6019b5de6c29aad9c370c7d77d56baa4310b6060ef75a5"
-changelog = """Fluid resources: the sfm fluid:: syntax moves a cauldron to another cauldron one level at a time (500 mB limit moves exactly one level); item form is the differential and moves nothing. Red/green runs 50397012099, 50402336386 (8 failing tests), final green 50408424227; 145 tests; package 100,416 B sha256 523a30f5ac27ea06ea6019b5de6c29aad9c370c7d77d56baa4310b6060ef75a5."""
+sha256 = "c877433c55ca2bba6f71cd51c6cf054321fb7c8b3a24cc6f02214092319a9786"
+changelog = """Water tank: artefact correction - jar/upstream tank is a drain-only six-way network water source with capacity 2^(n-1) buckets over active tanks, refusing every fill; carried recipe/loot/item form. In game in_water false->true->false, /sfm show tanks 24->30, two buckets drained without emptying, fill refused, inactive tank empty, item form inert, loot drops itself. Red 50419347012 145 passed 2 failed exactly new tests; green 50432836767: 147 tests, clippy 0 warnings, package x2 byte-identical 109,043 B sha256 c877433c55ca2bba6f71cd51c6cf054321fb7c8b3a24cc6f02214092319a9786, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1."""
 
 [[versions]]
 version = "0.2.13"
