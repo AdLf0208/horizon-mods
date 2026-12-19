@@ -24,12 +24,3 @@ game = "26.3"
 file = "crystalix.hmod"
 sha256 = "c453a711773758f15308530ccc225e1b6d45d7e7dc4c4da962743d154992ac3d"
 changelog = """Advancement criteria key fix: 26.3 reads conditions.recipes (not conditions.recipe) so has_the_recipe can pass; tools/carry.py renames key and 93 files regenerate (--check clean), both manifests 0.2.2; harness grants/unknown/already-have and criterion-trigger probes via @s[advancements={id={criterion=true}}], two new inversions. In game four grant lines, four already-have, unknown refused, recipe give Unlocked 1 recipe, has_the_recipe=1 done=1; default PASS + EXIT:0, inverted SELFTEST EXIT:1 7 inversions. Green run 50451647668 (groundbox): package x2 byte-identical 53,354 B sha256 c453a711773758f15308530ccc225e1b6d45d7e7dc4c4da962743d154992ac3d, CHECK_EXIT=0, FITS_EXIT=2; 1 frame read-open."""
-
-[[versions]]
-version = "0.2.1"
-published = "2026-12-19"
-game = "26.3"
-file = "crystalix.hmod"
-sha256 = "490ce055617084fb43cfdc46e03ce14f69f5d954a496b2c0b195bb2fa0d4b10c"
-changelog = """Tag-membership family and defect fix: carry.py now carries data/minecraft/tags/ (93 files) including the missing mineable/pickaxe entry for crystalix:crystalix_glass; in-game asserts 19 block-tag and 9 item-tag memberships. Red 50406639423 failed before the fix; green 50407834054 PASS + inverted SELFTEST EXIT:1; package 53,346 B sha256 490ce055617084fb43cfdc46e03ce14f69f5d954a496b2c0b195bb2fa0d4b10c."""
-
