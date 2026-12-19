@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.23"
+version = "0.2.24"
 published = "2026-12-17"
 game = "26.3"
 file = "laserio.hmod"
-sha256 = "c9d76cb87dc1c71c7625501c0ab18aa4ed1853c31cdd485f2af29fab04ce4036"
-changelog = """Node-menu right-click opens the addressed card menu: right-click on a node side slot opens LaserIO Card at position (west) and an overclocker click changes only that card (card 1 every 15 ticks with 1 overclocker, card 0 unchanged at 20 ticks). Red 50414911066 (17 errors only in new tests), green 50423778025: 73 tests, fmt/clippy 0 warnings, package x2 byte-identical 119,536 B sha256 c9d76cb87dc1c71c7625501c0ab18aa4ed1853c31cdd485f2af29fab04ce4036, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST_NODEMENURIGHT FAIL + EXIT:1; 5 frames read-open."""
+sha256 = "3365c5eb0d46c7814bac437619576e3f34dd2dd3683a32a8d5b9d3f664b08d5d"
+changelog = """Node overclocker item: laserio:overclocker_node model/texture/lang/creative tab/recipe carried; installs on a node side by right-click, side saved count rises by one up to 9th handler slot stack of 8 so n+1 cards operate per tick; upstream LaserNodeContainer SLOTS=25/CARDSLOTS=9 slot 9 limit 8; new tests. In game control north 4/south 0 -> item click west node overclockers 1 -> north +5/south +5; inverted SELFTEST_NODEOVERCLOCK EXIT:1. Red 50441264577 failed 11 E0425 EXIT:101 exactly new test; green 50449772468: 74 tests, clippy 0 warnings, package x2 byte-identical 123,446 B sha256 3365c5eb0d46c7814bac437619576e3f34dd2dd3683a32a8d5b9d3f664b08d5d, check/fits EXIT:0; default PASS + EXIT:0; 5 frames read-open."""
 
 [[versions]]
 version = "0.2.18"
