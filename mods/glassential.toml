@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "8ffaf83d3dc80c3482f12f7bed40a0a492c3493d8766c8fc30a16570608ff7d0"
+changelog = """Whole-panel painter: Colorable::use_item_on with Area flag walks face-connected same-colorable panel up to 1024 cells and paints door's other half via pure src/paint.rs panel/with_door_halves; 108 tests, 0 warnings; hosted run 50542122539 default e2e PASS EXIT:0 (Area 1b cells 77/78/79 Color=16711680, Area 0b only clicked cell, door halves both 16711680) and SELFTEST whole-panel EXIT:1. Package built twice byte-identical (675,588 B, sha256 8ffaf83d3dc80c3482f12f7bed40a0a492c3493d8766c8fc30a16570608ff7d0), check/fits EXIT:0; 16 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-19"
 game = "26.3"
