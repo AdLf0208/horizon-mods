@@ -32,12 +32,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.32"
+version = "0.2.33"
 published = "2026-12-17"
 game = "26.3"
 file = "refinedstorage.hmod"
-sha256 = "ac88e63127120f0cad658f0b8efd50f07ce02259ffb754a977f7a89c7aea6f22"
-changelog = """Add the dyed crafting and pattern grids (0.2.32): DYED_CRAFTING_GRIDS/DYED_PATTERN_GRIDS and Kind::from_block branches (two new tests), keys/kind lookup/block-entity list/matrix containers (9/30 slots)/dyed-item placement recognition, 242 carried content files from reproducible generator (30 blocks, 30 menus data, 32 recoloring recipes, tags, lang, tab, pickaxe), two e2e phases + SELFTEST=dyedcrafting; dyed crafting grid matches processor_binding x8 and base answers identical slot.\n\nProven hosted in run 50314292810 at 7ec3f5b: 189 unit tests pass (red 50297051577 exactly 2 new failed), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (99/99 recipes, 96 controls), family inverted leg EXIT:1 with 2 read-open frames. Package 559,369 B sha256 ac88e63127120f0cad658f0b8efd50f07ce02259ffb754a977f7a89c7aea6f22."""
+sha256 = "0fcb45a195b58890195a2d493495569408d19c3390bc5adf2e5693effc45d792"
+changelog = """Storage block configuration completed: storage access/insert/extract/priority/fuzzy/void command surface proved in game with explicit baselines, take_view helper, two-value priority writes, extract-priority right-click read, view_item_count void check, standalone priority network x50..56; 99 of 99 recipes 96 controls PASS; red 50404878236 harness failure fixed; green 50422847091 (groundbox): 194 tests, clippy 0 warnings, package x2 byte-identical 565,126 B sha256 0fcb45a195b58890195a2d493495569408d19c3390bc5adf2e5693effc45d792, check/fits EXIT:0; default PASS + EXIT:0, SELFTEST=1 EXIT:1, family SELFTEST=storageaccess 50426740059 EXIT:1; 8 frames read-open."""
 
 [[versions]]
 version = "0.2.29"
