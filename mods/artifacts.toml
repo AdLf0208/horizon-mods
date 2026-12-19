@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.25"
+version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
 file = "artifacts.hmod"
-sha256 = "5aad8d978bf546fb57c446ed45e95398dd83e7fe50c053460e39c53d455de641"
-changelog = """obsidian_skull: carried and non-fire hit give no fire_resistance; worn grants fire_resistance amplifier 0 (~595t), and the 60 s item cooldown blocks right-click equip then allows it after the wait. 56 tests; package 96,188 B sha256 5aad8d978bf546fb57c446ed45e95398dd83e7fe50c053460e39c53d455de641; green hosted run 50406720706, SELFTEST inverted EXIT:1."""
+sha256 = "d26282202553332a3fba0ebfea091edc43a5e31935ca9fb0807d833646f115e4"
+changelog = """Panic Necklace: post-damage gives Speed amplifier 0 for ~179 ticks (8 s) with particles+icon on any damage, plus a 2 s post-damage cooldown and 500 durability category; carried control shows no speed effect. Red 50418411418 (20 designed compile errors), green 50419465558: 57 tests, fmt/clippy 0 warnings, package x2 byte-identical 99,086 B sha256 d26282202553332a3fba0ebfea091edc43a5e31935ca9fb0807d833646f115e4, check/fits EXIT:0, e2e PASS + EXIT:0 with carried no-speed differential and cooldown refusal then equip after wait, inverted SELFTEST EXIT:1."""
 
 [[versions]]
 version = "0.2.22"
