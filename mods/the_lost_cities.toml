@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.51"
+version = "0.1.52"
 published = "2026-12-17"
 game = "26.3"
 file = "the_lost_cities.hmod"
-sha256 = "9c667459e3c71c211134133c765c439c24c8bca318bce7be4af1660389bc2e87"
-changelog = """Decode parts/center00_3.json (centre family, 0.1.51): 2,618 B sha256 37672a78..., 16x16, 6 slices, 771 non-space cells (#426 a126 Q107 S97 )12 F2 T1); base 12..17 sharing rails_down2; 48 existing windows unchanged, new quartz-stair window 0->12, rim 0+0; 124 tests (was 121).\n\nProven hosted: red 50395898177 4x E0425 EXIT:101; green 50396863523 at 7ec3f5b: 124 unit tests pass, clippy 0 warnings, two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, generic SELFTEST=1 EXIT:1; family run 50398130485 CENTER003_SELFTEST FAIL/EXIT:1. Package 92,294 B sha256 9c667459e3c71c211134133c765c439c24c8bca318bce7be4af1660389bc2e87."""
+sha256 = "69ac68456a83577a41f13c878c65b968a39b238ddb3169bd2ff82678f3846207"
+changelog = """Fiftieth decoded part center01_1 (2,618 B, 16x16, six slices, 649 non-space cells) added to the structure builder; shares base 18 with rails_3split/rails_down2. New e2e window glass fill goes 0 -> exactly 120 (96 in-chunk + 24 rim), read-backs at (6,18,15)/(8,23,15), vanilla control 0; 127 unit tests (was 124), clippy 0 warnings, e2e PASS + EXIT:0, inverted SELFTEST and CENTER011_SELFTEST both FAIL + EXIT:1. Package 93,945 B sha256 69ac68456a83577a41f13c878c65b968a39b238ddb3169bd2ff82678f3846207; red 50404458980, green 50414819856."""
 
 [[versions]]
 version = "0.1.47"
