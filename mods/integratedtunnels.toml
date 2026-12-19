@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-19"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "1a85af0698b8dbe74d1a5548810e1df89b973b54eb1272cdb72db2699c22a2a1"
+changelog = """Energy Interface and Filtering Energy Interface parts: runtime two parts, EnergyFilter, filtered move/handler rules plus tests; cable part ids, ENERGY handler provider, pass move, range storage, filter command, info line; new assets/data item/block models, two textures, lang, item declarations, creative tab; e2e EB0-EB6; 82 tests. In game EB1 no-interface differential terminal 5000 channel 0 sink 0; EB2 Energy Interface drains terminal: energy 5000 FE (terminal 0 FE); EB3 exporter fills sink terminal 5000; EB4 filter west=6000..7000 leaves terminal 5000 and sink 5000; EB5 cleared filter passes 10000 to sink; EB6 filter refusals and error status on empty face; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming store+sink 6400 vs 6401. Red 50473443854 68 errors on new tests/glue EXIT:101; green 50482994947: 82 passed, clippy 0 warnings, package x2 byte-identical 120,612 B sha256 1a85af0698b8dbe74d1a5548810e1df89b973b54eb1272cdb72db2699c22a2a1, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-18"
 game = "26.3"
