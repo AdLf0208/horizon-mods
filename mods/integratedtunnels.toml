@@ -38,12 +38,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.14"
+version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"
 file = "integratedtunnels.hmod"
-sha256 = "c227e720a4408fc0ae8ae208d709459b48670c81cc6e017685f0a7b653106c1a"
-changelog = """Part settings screen: Part::display_name, settings_title, MenuBacking/SettingsSlot/SettingsClick, plan_settings_click (filter slot sets/clears from cursor and moves nothing; player slots vanilla pickup take whole/half, place all/one, merge to cap, swap; other slots inert), PartMenus open/click/close, filters <face>=<id> info line, empty-hand click opens menu and sneak empty-hand click removes part, menu_clicked/menu_closed hooks; 4 new unit tests. In game phases S0-S4 with --offscreen menu screenshot: parsed screen title Filtering Item Interface (we... truncated, 3-row grid stick in filter slot, Inventory label, slot 300; local stored/sink amounts 6400; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50441499347 80 errors on new tests/glue EXIT:101; green 50457581494 (groundbox): 70 tests, clippy 0 warnings, package x2 byte-identical 103,723 B sha256 c227e720a4408fc0ae8ae208d709459b48670c81cc6e017685f0a7b653106c1a, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "f0484d56223c6c1377bfe31be84f4a936be91acba522bb2382ae6ced9f173f97"
+changelog = """Energy channel and energy parts: Part::ImporterEnergy/ExporterEnergy saved in cable BE, Channel::Energy, 1000 FE/tick move rule, network energy channel saved at root beside item store and fluid channel, cable 1,000,000 FE block_energy terminal, /integratedtunnels energy command, info prints energy <channel> FE (terminal <pos> FE); 76 tests. In game NB1 charged terminal stayed 5000 FE with no part, NB2 importer drained into channel energy 5000 active, NB3 no exporter channel kept 5000 sink 0, NB4 exporter channel 0 sink terminal 5000, NB5 refusals parsed; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming store+sink 6400 vs 6401. Red 50466714462 35 errors on new tests/glue EXIT:101; green 50468166620 (groundbox): 76 passed, clippy 0 warnings, package x2 byte-identical 112,987 B sha256 f0484d56223c6c1377bfe31be84f4a936be91acba522bb2382ae6ced9f173f97, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.11"
