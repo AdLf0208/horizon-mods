@@ -36,12 +36,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.33"
+version = "0.2.34"
 published = "2026-12-19"
 game = "26.3"
 file = "integrateddynamics.hmod"
-sha256 = "ce19464edfe6840a377010c0c6413fd61c7e370fca636378d026ba16d783b2ca"
-changelog = """World Reader time/totaltime long aspects: runtime WorldAspect::Time/TotalTime (ALL eight), WorldLongView day_time/game_time and world_long_reading exact long per aspect None for channel aspect; world_reading returns 0 for long aspects; support world_long_view from per-level day/game time and typed bridge writes first typed reading into touching Variable Store when differs; e2e AR noon long:6000/midnight long:18000 exact clock paused reader channel contribution 0 store clamp 15, AR2 totaltime exact and >= day time; 96 tests. In game long:6000 and long:18000 exact, totaltime 12957 exact / time 6478 / totaltime 13035 >= it, store clamp; default PASS + EXIT:0, inverted SELFTEST=AR FAIL EXIT:1 naming stored variable long:6000 expected long:6001. Red 50460664657 world long aspect test failed 95 passed 1 failed EXIT:101; green 50477025917 and rebuild 50482287161 after README commit: 96 passed, clippy 0 warnings, package x2 byte-identical 232,403 B sha256 ce19464edfe6840a377010c0c6413fd61c7e370fca636378d026ba16d783b2ca, check/fits EXIT:0."""
+sha256 = "36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc"
+changelog = """World Reader daytime integer aspect: LevelRef::day_time through the integer bridge arm; runtime DayTime, MINECRAFT_DAY, world_daytime, WorldView.day_time, world_reading clamp, world_integer_reading plus tests; support integer bridge arm; e2e phase AS; 97 tests. In game store reads integer:1000 at day time 1000 then integer:18000 at 18000, cable channel 15 both; default PASS + EXIT:0, inverted SELFTEST=AS EXIT:1 naming stored variable integer:1000 expected integer:1001. Red 50489571088 19 compile errors new test names EXIT:101; green 50494093313: 97 passed, clippy 0 warnings, package x2 byte-identical 233,192 B sha256 36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.29"
