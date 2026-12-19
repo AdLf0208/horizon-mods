@@ -34,6 +34,15 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.28"
+published = "2026-12-19"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "ec82305f8b5197c005b07add783b83a58b022e98bae669eb651010f199df39fa"
+changelog = """Rooty soil abandonment and rooty water: abandoned_soil + RootySoilPart random_tick decays unwooded rooty soil to its primitive while a living tree keeps it; 30 rooty declarations get random_ticks, rooty_water carried as a seagrass-template cross with jar tag; 104 tests, 0 warnings; hosted run 50531117625 default e2e PASS EXIT:0 (abandoned=grass_block kept=rooty_grass_block, rooty_water) and SELFTEST EXIT:1. Package built twice byte-identical (206,754 B, sha256 ec82305f8b5197c005b07add783b83a58b022e98bae669eb651010f199df39fa), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.1.27"
 published = "2026-12-19"
 game = "26.3"
