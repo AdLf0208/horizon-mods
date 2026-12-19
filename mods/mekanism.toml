@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.63"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "2cbfd3188e3d11eef93587536f06894332038179a563c83bf7cab317ac77c6cf"
+changelog = """Configurator EMPTY mode: runtime ConfiguratorMode::Empty and configurator_empty_slots non-empty slots in order plus unit test; support configurator_empty reads internal slots until holder runs out then one transaction per slot pops stack via LevelRef::pop_resource at pos+face offset and clears it (recorded route vs drop_at BackendMut unavailable); 258 tests. In game configurator-empty frame shows smelter, chat mode empty, ore insert, hopper parsed iron ore; default e2e wrapper PASS + EXIT:0, inverted SELFTEST=empty leg FAIL non-zero. Red 50437002455 exactly new unit test failed 257 passed 1 failed EXIT:101; green 50472916917: 258 passed, clippy 0 warnings, package x2 byte-identical 444,861 B sha256 2cbfd3188e3d11eef93587536f06894332038179a563c83bf7cab317ac77c6cf, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.61"
 published = "2026-12-17"
 game = "26.3"
