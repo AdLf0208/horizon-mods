@@ -36,6 +36,24 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-19"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "63584fbe706adcadf3b8504d3d45d7669bfd7dfd940bd7b924167702a6833d8c"
+changelog = """Entity Reader itemframerotation: Part::EntityReader, EntityAspect readings with four new tests; join-keyed frame registry reading Facing/ItemRotation via entity_nbt, saved entity_<face> and aspect_<face> flags, part_entity_reader models/textures and item definition. Red 50368293342 failed exactly an_entity_reader_keeps_its_cable_active_and_lists_its_face (89 passed 1 failed); green final 50436863588: 90 tests, clippy 0 warnings, package x2 byte-identical 225,718 B sha256 63584fbe706adcadf3b8504d3d45d7669bfd7dfd940bd7b924167702a6833d8c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=O EXIT:1."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-17"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "b598aebee9108e1ede949c91844b7078cb0cca23fdd36fb82133c2dfd461735a"
+changelog = """Add the double typed value (TypedValue::Double(u64) over Tag::Double bits, var_double payload, command type gate, channel contribution 0 and increment/decrement operators).
+
+Proven hosted in runs 50266792530 and 50270433565 at 7ec3f5b: 85 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=AG FAIL/EXIT:1 (double:1.6 expected failed by name). Package 219,927 B sha256 b598aebee9108e1ede949c91844b7078cb0cca23fdd36fb82133c2dfd461735a."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-17"
 game = "26.3"
