@@ -37,6 +37,14 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-19"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "26bd019684f2d06ede673a191b4a219996c049df3f1ed276c982003dcf865c95"
+changelog = """Energy cables and machine extender: 5 LV/MV/HV cable blocks+items, machine extender block, blockstates/models/item definitions/loot/lang/creative tab/extender recipe; four cable tiers clamp/transferable/separate rules. In game E1-E3 line 200->0 machine 0->200, cable remainder 128/256; F2 items move through extender; H3 fluids move; default PASS + EXIT:0, inverted SELFTEST EXIT:1 machine gained 200 FE. Red 50427745842 failed 29 errors on new symbols; green 50438187507: 23 tests, clippy 0 warnings, package x2 byte-identical 76,943 B sha256 26bd019684f2d06ede673a191b4a219996c049df3f1ed276c982003dcf865c95, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-17"
 game = "26.3"
