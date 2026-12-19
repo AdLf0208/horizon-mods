@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.16"
+version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
 file = "little_big_redstone.hmod"
-sha256 = "4ce67fe7303ddb049b5821bd72051e2668152216a52a3cbe8304fb0d9c6fbc24"
-changelog = """Sixteen logic array colours: 16 LOGIC_ARRAYS ids registered with 75 carried array files (item definitions, models, textures, registry declarations, recipes), lang and logic_arrays tag; 16 data-carry families completed. Red 50294038412 failed 125 passed 2 failed exactly two new array-colour tests; accepted run 50438280269 (groundbox): 127 tests, clippy 0 warnings, package x2 byte-identical 319,280 B sha256 4ce67fe7303ddb049b5821bd72051e2668152216a52a3cbe8304fb0d9c6fbc24, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 (expected power=0 got 15); 10 frames read-open."""
+sha256 = "a0e96bd680fe8cdda06e78a8fcb717041548b1a3abb26605da7a7ead5e8f524f"
+changelog = """Logic debugger board view: /lbr circuit <pos> debug one line per component in board order with live signal at each input port and emitted output; runtime Command::Debug parse branch, Circuit::debug_lines plus 3 tests; support evaluated inspect, debug action/usage/readout/help, 1 test, usage-level test extended; debugger phase and SELFTEST=array; 131 tests. In game AND scene both inputs 15 read slot0 input north face in 15 out 15, slot1 input south face in 15 out 15, slot2 AND gate in 15,15 out 15, slot3 output east in 15 out 15; saved data unchanged around it; removing north input reads north 0 gate in 0,15 out 0 east 0 south 15; stone cell replies no microchip; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1 naming expected north face in 0 out 0 missing. Red 50469051277 127 passed 3 failed new debugger tests at todo EXIT:101; green 50483676295: 131 passed, clippy 0 warnings, package x2 byte-identical 320,813 B sha256 a0e96bd680fe8cdda06e78a8fcb717041548b1a3abb26605da7a7ead5e8f524f, check/fits EXIT:0; 11 frames read-open."""
 
 [[versions]]
 version = "0.2.13"
