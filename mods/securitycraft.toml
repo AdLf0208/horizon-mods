@@ -31,12 +31,12 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
-version = "0.3.22"
+version = "0.3.23"
 published = "2026-12-17"
 game = "26.3"
 file = "securitycraft.hmod"
-sha256 = "872bd427e2347d7f533c0f73687f24007e72d51ca547bb1c23a874c0198e0eb5"
-changelog = """Cut sandstone slab pair (109th pair): reinforced_cut_sandstone_slab on minecraft:cut_sandstone_slab with 6 states/2 keys, slab/slab-top/cube/item models, item definition, block declaration, loot, lang/creative-tab/pickaxe tag, blockstate, two new tests. In game phase 131 vanilla cut sandstone slab type=top,waterlogged=true converts copying both -> securitycraft:reinforced_cut_sandstone_slab[type=top,waterlogged=true]; default PASS + EXIT:0, inverted SELFTEST=cut-sandstone-slab EXIT:1 expected waterlogged not copied. Red 50444363173 failed 284 passed 2 failed exactly two new tests; green 50448818010: 286 tests, clippy 0 warnings, package x2 byte-identical 461,293 B sha256 872bd427e2347d7f533c0f73687f24007e72d51ca547bb1c23a874c0198e0eb5, check/fits EXIT:0; 2 frames read-open."""
+sha256 = "fcd97d2f078966a24e7b8692c6549f6f32b3b886fb261a08aa7968d06a85d722"
+changelog = """Dark oak slab pair: runtime PAIRS->110, slab arm and 2 tests; support const; item and six carried assets plus 26.3 item definition, horizon/block, loot, creative tab, pickaxe tag, lang; phase 132 e2e; 288 tests. In game place minecraft:dark_oak_slab[type=top,waterlogged=true], owner-interact convert menu-closed screen playing, assert securitycraft:reinforced_dark_oak_slab[type=top,waterlogged=true] parsed ctl block; default phases 1-132 PASS + EXIT:0, inverted SELFTEST=dark-oak-slab EXIT:1 naming waterlogged NOT copied. Red 50455569370 286 passed 2 failed new tests EXIT:101; green 50461046527: 288 passed, clippy 0 warnings, package x2 byte-identical 463,936 B sha256 fcd97d2f078966a24e7b8692c6549f6f32b3b886fb261a08aa7968d06a85d722, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.3.16"
