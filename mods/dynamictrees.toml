@@ -42,6 +42,16 @@ sha256 = "9eefb06c8347cdc09838c4c9d93864d6aa6c0a3fbb4b6fe0d09b710fd808a8f5"
 changelog = """Soil decayer: decayed_soil rooty->primitive anything else None plus test; prune in pulse reads cell under base and writes primitive soil back when rooty; e2e phase 3g and SELFTEST inversion; 103 tests. In game soil under two sprouted oaks chop=rooty_grass_block kept=rooty_grass_block; after chop chopped=minecraft:grass_block kept=rooty_grass_block; untouched neighbour base oak_branch; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming chopped oaks soil grass_block not rooty. Red 50484087144 102 passed 1 failed pruned tree rooty soil decays EXIT:101; green 50496187386: 103 passed, clippy 0 warnings, package x2 byte-identical 202,537 B sha256 9eefb06c8347cdc09838c4c9d93864d6aa6c0a3fbb4b6fe0d09b710fd808a8f5, check/fits EXIT:0; 6 frames read-open."""
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-17"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "ae51489d7a11e6f3d42d225a367dd47c158df8eac0ce484a660bb8952a375178"
+changelog = """Add the mega crimson species: signal 30, growth 0.9, lowest-branch bound 10, tapering 0, crimson family and leaves, with an in-game cross-species differential (warped, crimson, mega_crimson).
+
+Proven hosted in run 50268993199 at 7ec3f5b: 63 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 125,583 B sha256 ae51489d7a11e6f3d42d225a367dd47c158df8eac0ce484a660bb8952a375178."""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-17"
 game = "26.3"
