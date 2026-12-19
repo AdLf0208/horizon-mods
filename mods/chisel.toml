@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.40"
+version = "0.2.41"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "b62c1661d9f181535ef362ffdc0e3fb50cf292c591becc128f558e8b08b655f9"
-changelog = """Cobblestone family: runtime COBBLESTONE_FAMILY 33, FAMILIES 39, count assert plus 2 runtime tests and 1 glue test; gen_content family plus regenerated assets/data 3877 files (+279, only lang/tab/pickaxe tag changed among pre-slice); e2e phase 0z14 and phase 46 group walk; 140 tests. In game pillar[axis=x], twist[axis=z], pillar default axis=y read back; array->braid, minecraft:cobblestone->array, zag->minecraft:cobblestone wrap, bricks family still converts; default PASS + EXIT:0, inverted SELFTEST=cobblestone EXIT:1 naming chisel:braid/cobblestone vs expected chisel:array/cobblestone. Red 50471274066 E0425 missing COBBLESTONE_FAMILY EXIT:101; green 50474938007: 140 passed, clippy 0 warnings, package x2 byte-identical 1,389,006 B sha256 b62c1661d9f181535ef362ffdc0e3fb50cf292c591becc128f558e8b08b655f9, check/fits EXIT:0."""
+sha256 = "9895ce60871bc208388a40f6dae001403ce72498ef544d758ec0b64944560a4f"
+changelog = """cyan_concrete family: CYAN_CONCRETE_FAMILY 32 styles pillar/twist axis variants, upstream EzReg base minecraft:cyan_concrete, regenerated content + e2e family walk; 143 tests. In game all 32 cyan_concrete styles placed and read back, chisel group walk array->braid->...->wrap minecraft:cyan_concrete, other family controls green; default PASS + EXIT:0, inverted SELFTEST=cyanconcrete EXIT:1 naming chisel:braid/cyan_concrete vs expected chisel:array/cyan_concrete. Red 50478492801 E0425 missing CYAN_CONCRETE_FAMILY EXIT:101; green 50479166920: 143 passed, clippy 0 warnings, package x2 byte-identical 1,477,703 B sha256 9895ce60871bc208388a40f6dae001403ce72498ef544d758ec0b64944560a4f, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.20"
