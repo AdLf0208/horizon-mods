@@ -39,12 +39,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
-version = "0.2.18"
+version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
 file = "quarryplus.hmod"
-sha256 = "413a7da50d5c83107fcc7c1dafc171e7ea6af0609620ff34986a6a498d387232"
-changelog = """Add save-to-item for quarry: Hooks::block_drops stores saved compound on dropped item as minecraft:block_entity_data id quarryplus:quarry; Registrar::block_container_keeps_contents keeps nine slots; ItemPart::on_block_placed_by QuarryItemPart restores state through clamps (pure restored_energy for enchantment capacity, tick fields into range); fixed both carried loot tables to 26.3 type spellings.\n\nProven hosted: red 50367172661 unit EXIT:101 six E0425 restored_energy; green 50394492512 at 7ec3f5b: 81 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0 (Phase S 926 FE + 2 cobblestone restored, plain 0/empty, carried progress 99->3 clamp), inverted SELFTEST=1 FAIL/EXIT:1. Package 73,994 B sha256 413a7da50d5c83107fcc7c1dafc171e7ea6af0609620ff34986a6a498d387232."""
+sha256 = "eb5db9449de5e3a3b94c12c41cfd2f2d93a267e0f2cd8764f5e2b0c69364c9c9"
+changelog = """Custom quarry GUI: nine-slot inventory opens through its own content menu type quarryplus:quarry_menu with a screen laid out on the ModuleContainer geometry (176x166 panel, slots 300..308 in the 5-column grid at 44+18*(i%5),27+18*(i/5)); right_click_block opens it via Player::open_menu. Red 50405585204; green 50414714509 (83 tests, fmt/clippy clean, package x2 byte-identical, check/fits EXIT:0, e2e PASS + EXIT:0 with phase T container title Quarry Plus slots 300..308 clicking cobblestone out, plain stone stays playing; inverted SELFTEST FAIL + EXIT:1). Package 77,363 B sha256 eb5db9449de5e3a3b94c12c41cfd2f2d93a267e0f2cd8764f5e2b0c69364c9c9."""
 
 [[versions]]
 version = "0.2.15"
