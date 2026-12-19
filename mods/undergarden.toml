@@ -35,6 +35,22 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "2b03e75afa08256650b832f8b3e3c50018570cead11a4836319b82a3f4656366"
+changelog = """Delta family in the ink and veil bogs: ink_mushroom_bog and veil_mushroom_bog carried; POINTS 16->18 in BIOMES 12->14 /undergarden status biomes=14 points=18; both keep undergarden:bog_delta at step 4 so undergarden:delta runs in all three mushroom bogs; 52 tests. In game ink bog virulent_mix 92, veil bog 5, Overworld 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected no virulent_mix found 92. Red 50479140012 49 passed 3 failed EXIT:101; green 50486779931: 52 passed, clippy 0 warnings, package x2 byte-identical 258,632 B sha256 2b03e75afa08256650b832f8b3e3c50018570cead11a4836319b82a3f4656366, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "9d68c9d77dca8a41d1d98fc0bc5d86d1f4a799c70aa8e99017f2c3e22330a987"
+changelog = """Glitterkelp family and icy_sea biome: runtime rows 23/25, glitterkelp plan plus 9 tests; features.rs Glitterkelp FeatureType; carry.py icy_sea, two blocks, feature, texture mcmeta; e2e phase N and 12-biome table; 52 tests. In game icy_sea located at 705 -7 576 proved by execute if biome, 2 supported water cells highest 24, glitterkelp 96 (bodies 400) in icy sea and 0 in Overworld, head read back undergarden:glitterkelp[age=20], item in inventory; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected no glitterkelp found 104. Red 50469650284 28 E0425/E0433 missing glitterkelp symbols EXIT:101; green 50473972110: 52 passed, clippy 0 warnings, package x2 byte-identical 257,159 B sha256 9d68c9d77dca8a41d1d98fc0bc5d86d1f4a799c70aa8e99017f2c3e22330a987, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-18"
 game = "26.3"

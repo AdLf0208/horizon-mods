@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "restrictions.hmod"
+sha256 = "adb3bcd1b0879a15f214ac8f0c22af9c04f3a5725bd2738e95f527a7d4746cb7"
+changelog = """One Way block family: content declares empty movement collision (collision_shapes default []) and implements BlockPart::entity_inside shove (east +0.2, west -0.2; in game east 0.5->2.208, west 0.5->-1.208 never east); One Way Wall stays blocked on velocity-dependent collision shape. Red 50421685441 (9 E0425), acceptance 50426915796 and final package 50428817793: 22 tests, fmt/clippy 0 warnings, package x2 byte-identical 42,998 B sha256 adb3bcd1b0879a15f214ac8f0c22af9c04f3a5725bd2738e95f527a7d4746cb7, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-17"
 game = "26.3"

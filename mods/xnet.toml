@@ -29,6 +29,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "70a09e8d881057ed1f57b0f8cd579a6a900abe42aae18506e2bc9683b500b8e9"
+changelog = """Add the logic channel's stateful filters (LATCH, COUNTER, TIMER) and the impulse modifier.
+
+Proven hosted in run 50214807949 at 7ec3f5b: 92 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (latch 1->1->2, counter 0/1/1/2, timer 20 vs 11, impulse lit/dark/retrigger) and inverted SELFTEST=logicstate EXIT:1. Package 164,354 B sha256 70a09e8d881057ed1f57b0f8cd579a6a900abe42aae18506e2bc9683b500b8e9."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-17"
 game = "26.3"
