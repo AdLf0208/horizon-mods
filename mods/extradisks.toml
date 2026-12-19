@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "3e7214493de21635867bfddb99c4756806054e9f0e96d3347b91da0f9dc6cdab"
+changelog = """Jar translations: 12 carried non-English lang files from extradisks jar with carry_lang.py --check, data_shape check_lang and launch-locale Russian e2e assertion (en_us fallback pinned for absent chemical key); 46 tests, 0 warnings; hosted run 50543942175 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (195,253 B, sha256 3e7214493de21635867bfddb99c4756806054e9f0e96d3347b91da0f9dc6cdab), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-19"
 game = "26.3"
