@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.28"
+version = "0.2.29"
 published = "2026-12-17"
 game = "26.3"
 file = "xnet.hmod"
-sha256 = "fb6ccd649a0274e866e2204efd074cb2bce67e037802eb51aabf2a2f30f89b5d"
-changelog = """Item channel extract-mode slot cursor (FIRST/RND/ORDER): ExtractMode rule getStartExtractIndex/rememberExtractIndex, cursor tracked in session map, SplitMix64 RNG deviation, /xnet extractmode and xm readout; phase AR source slots before FIRST 63/64 -> FIRST 53/64 (second untouched), ORDER slots lost 5/5, RND 21 items, counterfactual ORDER drained slot2 by 5 items. Red 50299343398 failed EXIT:101 38 compile errors naming missing surface; green final 50439481644: 100 tests, clippy 0 warnings, package x2 byte-identical 173,743 B sha256 fb6ccd649a0274e866e2204efd074cb2bce67e037802eb51aabf2a2f30f89b5d, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=extractmode EXIT:1; 2 frames read-open."""
+sha256 = "e9f4497542ca1bf6c1aab4382972b7f5619e3eef7aefab4422aed0a75269dd06"
+changelog = """Item filter matching toggles tags/meta/nbt: ItemSettings tags_mode/meta_mode/component_mode saved after extract mode (older saves off), FilterStack facts and ItemFilterCache.match (tags/shared item tag with tagless id fallback, meta/damage, NBT/components, blacklist XOR after), glue filter_tags/filter_stack at all three match sites, /xnet filtermode command, readout flags, phase AS; 103 tests. In game tags off oak 4 birch 0 stone 0, tags on oak 0 birch 11 stone 0, damaged pickaxe meta off 1 -> meta on 0, nbt on 0, fresh pickaxe nbt on 1; default PASS + EXIT:0, SELFTEST=filtermode EXIT:1. Red 50448541330 23 compile errors EXIT:101; green 50455792863: 103 passed, clippy 0 warnings, package x2 byte-identical 177,407 B sha256 e9f4497542ca1bf6c1aab4382972b7f5619e3eef7aefab4422aed0a75269dd06, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.25"
