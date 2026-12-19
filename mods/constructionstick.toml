@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.26"
+version = "0.2.27"
 published = "2026-12-17"
 game = "26.3"
 file = "constructionstick.hmod"
-sha256 = "33ddcd16e3bdfb2d36fcc7d22f6c13c1f2770f65a8528d3728faf809dedfc8ed"
-changelog = """Place sound: one SoundType.getPlaceSound() per executed construction job (fill/destruction/replacement), at the player block position, SoundSource.BLOCKS, volume/pitch from the block sound type. In-game e2e 26a asserts heard minecraft:block.stone.place 28 -> 29 (placed 3) and 26b plain stick unchanged 29 -> 29; inverted SELFTEST=sound expects 0 and ends EXIT:1. 77 tests pass; package 154,289 B sha256 33ddcd16e3bdfb2d36fcc7d22f6c13c1f2770f65a8528d3728faf809dedfc8ed; two hosted builds byte-identical; check/fits green."""
+sha256 = "6816d32a7bfa385730e10fb99dabd092a9a8d5356c5c18e34db05604f40a2066"
+changelog = """Option write side keybind: next_direction rule + tests, key mapping registers via payload_handlers/register_key_mapping/consume_click/client_tick_pre, client sends send_payload_to_server, server receives server_host and writes held stack direction component via ItemPlace::PlayerHand/exchange; in game direction before key target, after key player, after second key target; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1, family SELFTEST=option 50449169468 EXIT:1 (key left direction player expected target). Red 50443261683 failed E0425 next_direction x4 EXIT:101; green 50447429998: 78 tests, clippy 0 warnings, package x2 byte-identical 157,875 B sha256 6816d32a7bfa385730e10fb99dabd092a9a8d5356c5c18e34db05604f40a2066, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.21"
