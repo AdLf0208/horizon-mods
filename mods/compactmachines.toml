@@ -38,28 +38,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.9"
-published = "2026-12-18"
-game = "26.3"
-file = "compactmachines.hmod"
-sha256 = "0c547b889c12ae67d3c9b26932319f11afe64781f86efbbeddaf11616522bd3b"
-changelog = """- Slice: the farming template's declared floor block — jar re-derived (`farming` is the only template with a floor: `minecraft:grass_block`, snowy false); `Template::floor()`, `RoomBox::is_floor()` and `build_shell` write the template's declared floor on the interior floor layer while the other seven templates keep `solid_wall`.
-- Hosted TDD: red run 50167642424 (`FAIL: expected minecraft:grass_block at 30008,0,28984; got compactmachines:solid_wall`, ladder green); final green run 50192891430: 57 passed, fmt/clippy/native-build `EXIT:0`, package x2 `BUILD_CMP=identical` 89,035 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` (farming floor grass_block, spawn standing on it, normal-room differential solid_wall), inverted SELFTEST `FAIL` `EXIT:1`.
-- Delivered package 0.2.9: 89,035 B, sha256 `0c547b88...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 31/31, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
-- Next slice: out-of-bounds damage in the compact level (`/tp` player outside shell, health drops while inside control keeps it; `SELFTEST=1` inverts)."""
-
-[[versions]]
-version = "0.2.8"
+version = "0.2.10"
 published = "2026-12-17"
 game = "26.3"
 file = "compactmachines.hmod"
-sha256 = "ffa6ec8db6ed4050025ab84f323ce59773f57ba91dcb670611f9b7bc6e0a4734"
-changelog = """- Slice: the jar's own compact_world data — carried dimension/compact_world.json (flat generator 48-tall machine_void_air), dimension_type/compact_world.json (height 48, min_y 0, no ceiling, fixed time 18000), worldgen/biome/machine.json; room grid moved to y=1 inside the 48-tall level.
-- Hosted run 50143479978 green then README drift fixed per 2026-12-17 ruling: README committed to test branch, hosted workflow re-run 50157786761 SUCCESS (55 tests, fmt/clippy 0, package x2 identical 88,005 B ffa6ec8d…, check/fits EXIT:0, default e2e PASS EXIT:0, SELFTEST FAIL EXIT:1).
-- In game: machine_void_air fills y=0..47 and y=48 outside; execute if biome machine matched vs plains differential; room grid at y=1 re-entry; 2 frames read-open, verdicts recorded, PNGs deleted.
-- Package 0.2.8: 88,005 B, sha256 ffa6ec8db6ed4050025ab84f323ce59773f57ba91dcb670611f9b7bc6e0a4734, mirrored by gh-slice.sh; gates check-slice strict0, e2e 29/29, skills notes/vision/ci, verify-sdk-package 1/1.
-- Numeric fixed time 18000 not expressible at pin (has_fixed_time flag; day_time readback recorded); /locate biome recorded.
-- Next slice: jar's per-template floor block carried into the room (farming grass_block vs normal solid_wall differential, SELFTEST inverts farming expectation EXIT:1)."""
+sha256 = "7bcd5648712cdcf2ba5956b4d45ce940df0ca92b73145035934787d2af08b0d6"
+changelog = """Out-of-bounds damage in the compact level: registers compactmachines:damage_oob (default true, own player category) + 3 effect keys; player_tick_post applies nausea/slowness/blindness only without nausea and minecraft:out_of_world hurt for health-1 (leaves half a heart) when feet are in the void filler, early-returning creative/spectator. In game inside room 20->20, rule false 20->20, rule true 20->1.0 with three effects; SELFTEST FAIL + EXIT:1. Red e2e 50419627020, green 50427647351: 59 tests, fmt/clippy 0 warnings, package x2 byte-identical 92,186 B sha256 7bcd5648712cdcf2ba5956b4d45ce940df0ca92b73145035934787d2af08b0d6, check/fits EXIT:0, e2e PASS + EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.7"
