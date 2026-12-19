@@ -14,12 +14,12 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.7.0"
+version = "0.8.0"
 published = "2026-12-19"
 game = "26.3"
 file = "fallingleaves.hmod"
-sha256 = "bf6c3bf9a8209dee025934949f4dd0a0b4c729902d024b74c99dc4f125d09055"
-changelog = """leafSpawners extra block states: matches listed state id and properties then spawn chance still spawnRateFactor x base (jungle factor 0.0 is zero-factor differential); Config non-Copy leaf_scale by ref; 33 tests. In game LS0=261->LS1=308 stone listed, LSM0=312->348 matching oak_slab[type=top], LSN0=348->348 property mismatch, LJ0=348->348 jungle zero factor; default PASS + EXIT:0, inverted SELFTEST EXIT:1 with 15 inversions. Red 50473611569 29 passed 4 failed new spawner tests EXIT:101; green 50477208074: 33 passed, clippy 0 warnings, package x2 byte-identical 33,624 B sha256 bf6c3bf9a8209dee025934949f4dd0a0b4c729902d024b74c99dc4f125d09055, check/fits EXIT:0; 3 frames read-open."""
+sha256 = "0b9559e44cc93f309ba15af59d839d551c98dd38d07a08c376be690c0848ac92"
+changelog = """Wind system: runtime wind_step velocity + (wind - velocity) * coefficient / 60 and windless zero branch plus tests; lib client_tick_pre wind publish apply_wind /fallingleaves wind; e2e wind legs; 40 tests. In game The End wind zero, Overworld windEnabled=false zero, Overworld enabled nonzero changing WN0 -0.086429 0.045851 to WN4 -0.078014 0.061928; canopy swept in all three; default PASS + EXIT:0, inverted SELFTEST 17 inverted assertions failed EXIT:1 naming wind end/disabled. Red 50486561580 38 passed 2 failed wind tests EXIT:101; green 50499734956: 40 passed, clippy 0 warnings, package x2 byte-identical 38,493 B sha256 0b9559e44cc93f309ba15af59d839d551c98dd38d07a08c376be690c0848ac92, check/fits EXIT:0; 4 frames read-open."""
 
 [[versions]]
 version = "0.2.0"
