@@ -17,14 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.44"
+version = "0.1.45"
 published = "2026-12-17"
 game = "26.3"
 file = "extended_industrialization.hmod"
-sha256 = "236aa99b0f826e283f0abfa36f80b1a6e1353b8e681807cd8b8e285cee7a2c41"
-changelog = """Add the steam chainsaw's burnt-fuel crafting remainder: insert_remainder/take_fuel pure rules and glue reinserting the remainder through the ignore-filter/lock MI handler, drops overflow; in game lava bucket lights saw and strips log, store parses fuel minecraft:bucket x1 (burn 0), coal refused over it, steamtake empties it, then 2 coal insert; README drift fixed hosted.
-
-Proven hosted in run 50303263289 at 7ec3f5b: 258 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=steamremainder EXIT:1. Package 510,502 B sha256 236aa99b0f826e283f0abfa36f80b1a6e1353b8e681807cd8b8e285cee7a2c41."""
+sha256 = "29f3312c5c6b70529991a8a098f81905b341b8eb0904b8a82ae98bd0360d3f55"
+changelog = """Processing array generated canning/composter families: ArrayRecipeRef gains CanningGenerated/ComposterGenerated; candidate search falls back to generated_canning/generated_compost after jar/manager rows; warm run re-derives generated:... id; RecipeView answers four generated reads for placed canning machine/composter. In game electric canning machine turns 2 tin cans + 1 apple into 2 canned food for exactly 2000 FE (batch 1, active generated:canned_food|minecraft:apple), empty control inert; 4 pumpkin pies into 2 bone meal for 2000 FE (active generated:compost|minecraft:pumpkin_pie), control inert; family SELFTEST=arraycanning EXIT:1. Red 50435055834 failed 258 passed 2 failed exactly new tests; green 50445930544: 260 tests, clippy 0 warnings, package x2 byte-identical 512,110 B sha256 29f3312c5c6b70529991a8a098f81905b341b8eb0904b8a82ae98bd0360d3f55, check/fits EXIT:0; default PASS + EXIT:0."""
 
 [[versions]]
 version = "0.1.42"
