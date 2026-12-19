@@ -41,12 +41,12 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
-version = "0.2.18"
+version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
 file = "dimstorage.hmod"
-sha256 = "0cde14039c2a0be195d65e76de7628fe0b2c029c511d50c48cec7e24cec79d47"
-changelog = """Fix tablet menu Swap click (plan_click planned Swap but Swap branch checked place_room against slot about to be emptied -> silent no-op); add runtime::swap_moved all-or-nothing rule + unit test, support::slot_capacity, Swap branch verifies both writes else aborts; remaining click kinds handled.\n\nProven hosted in run 50312741271 at 7ec3f5b: 62 unit tests pass (was 61; red 50301668412 exactly 1 new test failed, in-game red 50309877399 menu[301]=0 expected 4), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST=tabletclick EXIT:1. Package 112,586 B sha256 0cde14039c2a0be195d65e76de7628fe0b2c029c511d50c48cec7e24cec79d47."""
+sha256 = "92f152da689a6825c81c9e2440c64929ebfef76def8994eb237b247a5a518c8f"
+changelog = """Tablet allow-list config: registers config/dimstorage-server.toml as a Server config via ConfigFiles/register_configs; TabletConfig in runtime.rs parses/formats the upstream ten default ids, caches the delivered text, re-reads on mtime change, and tablet_tick judges slots against it. In game default file collects 4 cobblestone not redstone; after rewriting allow_list to ["minecraft:redstone"] and relaunching collects 4 redstone not cobblestone. Red 50416288394 (62 passed 1 failed), green 50421291036: 63 tests, fmt/clippy 0 warnings, package x2 byte-identical 116,479 B sha256 92f152da689a6825c81c9e2440c64929ebfef76def8994eb237b247a5a518c8f, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST=tabletconfig FAIL + EXIT:1; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.15"
