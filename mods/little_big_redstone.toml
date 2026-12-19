@@ -29,14 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.15"
+version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
 file = "little_big_redstone.hmod"
-sha256 = "5ef83e00cbec0a6cfeff570f110585ba20cff61d26022e445e89a06a6be58b71"
-changelog = """Add the sixteen microchip colours (white..black): white microchip placed and AND circuit read east wire 15, unknown teal_microchip refused, all 16 colours bind [up=true,west=true], craft_check crafts one of every colour from its dye (16/16); block entity id stays red_microchip for save compatibility.
-
-Proven hosted in run 50285287509 at 7ec3f5b: 125 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 10 read-open frames. Package 289,836 B sha256 5ef83e00cbec0a6cfeff570f110585ba20cff61d26022e445e89a06a6be58b71."""
+sha256 = "4ce67fe7303ddb049b5821bd72051e2668152216a52a3cbe8304fb0d9c6fbc24"
+changelog = """Sixteen logic array colours: 16 LOGIC_ARRAYS ids registered with 75 carried array files (item definitions, models, textures, registry declarations, recipes), lang and logic_arrays tag; 16 data-carry families completed. Red 50294038412 failed 125 passed 2 failed exactly two new array-colour tests; accepted run 50438280269 (groundbox): 127 tests, clippy 0 warnings, package x2 byte-identical 319,280 B sha256 4ce67fe7303ddb049b5821bd72051e2668152216a52a3cbe8304fb0d9c6fbc24, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 (expected power=0 got 15); 10 frames read-open."""
 
 [[versions]]
 version = "0.2.13"
