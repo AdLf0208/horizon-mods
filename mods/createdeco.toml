@@ -20,12 +20,12 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.1.5"
+version = "0.1.6"
 published = "2026-12-17"
 game = "26.3"
 file = "createdeco.hmod"
-sha256 = "849c8a7454843b4bfb881dd6733d197147e8c8ad71bd4fbb2314dd903c25d8d8"
-changelog = """Cracked-brick shaped crafting recipes: runtime CrackedCraft, occupied_bounds, craft_cracked + 2 tests; gen_data SHAPED plus 3 recipes cracked_red_brick_slab (XXX->6), stairs (X../XX./XXX->4), wall (XXX/XXX->6); craft_check shaped cases with vanilla-twin controls; generated data --check 141/90 clean; 22 tests. In game bottom-row slab [106,107,108] -> slot 200 createdeco:cracked_red_brick_slab x6 grid empty inventory +6, stairs x4, wall x6; vanilla bricks same cells gave brick_slab x6/brick_stairs x4/brick_wall x6 never createdeco; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming corner_red_brick_slab expected x3 observed x2. Red 50460797548 18 errors in new tests EXIT:101; green 50465203664 (groundbox): 22 passed, clippy 0 warnings, package x2 byte-identical 96,865 B sha256 849c8a7454843b4bfb881dd6733d197147e8c8ad71bd4fbb2314dd903c25d8d8, check/fits EXIT:0; 3 frames read-open."""
+sha256 = "9a0ae16c7ba0dc2c78acf79db83bf37e4412fb65cd52536ca8adf34f87cce27b"
+changelog = """Netherite nugget item: runtime ShapelessCraft, NETHERITE_INGOT/NETHERITE_NUGGET constants, craft_shapeless plus 2 tests; gen_data and gen_assets outputs; craft_check new cases; regenerated data 143 files and assets 93 files; 24 tests. In game slot 200 createdeco:netherite_nugget x9 grid empty inventory +9, netherite scrap control slot 200 empty; default PASS + EXIT:0, inverted STONECUT SELFTEST EXIT:1. Red 50474914753 18 errors all inside two new tests EXIT:101; green 50476774007: 24 passed, clippy 0 warnings, package x2 byte-identical 99,166 B sha256 9a0ae16c7ba0dc2c78acf79db83bf37e4412fb65cd52536ca8adf34f87cce27b, check/fits EXIT:0; 3 frames read-open."""
 
 [[versions]]
 version = "0.1.2"
