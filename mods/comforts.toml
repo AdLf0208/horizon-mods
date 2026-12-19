@@ -28,6 +28,32 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "4c5995bfbf8392c0d548002e2166f45f2433e5c3699447bb9bc32d9081861fc5"
+changelog = """Supporting rope model rope_and_nail_s carried with its nail texture and blockstate rotations; supporting=true now draws upstream model, released rope keeps plain model; H12 variant proof and SELFTEST=supporting-model inversion; no Rust change, 41 tests. In game rope at -13 variant comforts:block/rope_and_nail_s y=270 (supporting), rope at -10 rope_and_nail y=90; after break rope -13 plain y=90 and -10 y=270; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected supporting model not selected. Red 50468546475 e2e H12 selected rope_and_nail y=90 instead of rope_and_nail_s y=270 EXIT:1; green 50476228967: 41 passed, clippy 0 warnings, package x2 byte-identical 169,925 B sha256 4c5995bfbf8392c0d548002e2166f45f2433e5c3699447bb9bc32d9081861fc5, check/fits EXIT:0; 5 frames read-open."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "16fc0e0be9d6127b4611f4f5d0133477334e0eb808cb26f5911d8e866308ad41"
+changelog = """Hammock refusal fix (product change): client prediction cancels (InteractionResult::Fail + Flow::Cancel) when hammock_verdict errs so refused click no longer consumes the hammock stack; H11 phase proves missing-partner, no-space head and no-space foot refusals plus clear-pair control. In game missing partner reply ok=true changed=false inventory_change={} with actionbar convoy message, client and server stacks stay 2->2; head/foot stone gives not enough space; control hangs comforts:white_hammock_bed facing east part foot/head consuming one 2->1 and both ropes supporting=true. Red 50283956029 pre-fix missing-partner click consumed comforts:white_hammock_bed -1 EXIT:1; green 50367425953: 41 tests, clippy 0 warnings, package x2 byte-identical 168,458 B sha256 16fc0e0be9d6127b4611f4f5d0133477334e0eb808cb26f5911d8e866308ad41, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "ee663f99d4a5d71a7b0a02b7841297496b1429735c6621948d3629053106320e"
+changelog = """Replace the session-only supporting set on rope_and_nail with the declared `supporting` boolean block state, proven in game with the supporting=true hang readback and the named SELFTEST=supporting inversion; the 15 hammock colours and 32 recipes and vertical-refusal evidence were already in 0.2.4.
+
+Proven hosted in runs 50268915774 and 50273950889 at 7ec3f5b: 41 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=supporting FAIL/EXIT:1, frames read-open and deleted. Package 167,904 B sha256 ee663f99d4a5d71a7b0a02b7841297496b1429735c6621948d3629053106320e."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"
