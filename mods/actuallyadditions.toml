@@ -40,12 +40,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
-version = "0.2.59"
+version = "0.2.60"
 published = "2026-12-17"
 game = "26.3"
 file = "actuallyadditions.hmod"
-sha256 = "10d2faf6d97fdff7725cdeef6ef5c1965810eb3683660011756d0b9113b1c4aa"
-changelog = """Emeradic crystal block family: emeradic_crystal_block + empowered_emeradic_crystal_block + emeradic_crystal_shard item, two loot tables, six compress/decompress recipes, four c:storage_blocks tags, crystal_blocks subset, pickaxe tag; carried content 778->807 files (29 new), creative tab/crystal_blocks/pickaxe tag rewritten. In game both blocks placed, read back, survival-broken and dropped themselves; six crafting table recipes (nine shards -> one crystal, nine crystals -> block, block -> nine crystals, empowered pair, crystal -> nine shards) consumed every ingredient with grid empty, eight shards + stick control empty; default PASS + EXIT:0, inverted SELFTEST=emeradic EXIT:1. Red 50448286129 e2e six Unknown recipe/failed shard give EXIT:1; acceptance 50449596721: 245 tests, clippy 0 warnings, package x2 byte-identical 686,423 B sha256 10d2faf6d97fdff7725cdeef6ef5c1965810eb3683660011756d0b9113b1c4aa, check/fits EXIT:0; 9 frames read-open."""
+sha256 = "b5765370297a4bba4826273ff1df907fe0d6a8410699354e113dea23646dfe4f"
+changelog = """Enori crystal block family (sixth and last crystal family): enori_crystal_block + empowered_enori_crystal_block + enori_crystal_shard item, loot tables, six compress/decompress recipes, four c:storage_blocks tags and complete c:storage_blocks crystal_blocks tag; carried content 807->836 files; 245 tests. In game both Enori blocks placed/read back/dropped, six-recipe ladder crafted (slab/stairs style nine shards -> crystal -> block -> nine crystals etc) with eight-shard and stick controls empty; default PASS + EXIT:0, inverted SELFTEST=enori EXIT:1 naming nine shards made enori_crystal x1. Red 50459956783 six Unknown recipe + missing shard EXIT:1 (ladder green 245); green 50461920732: 245 passed, clippy 0 warnings, package x2 byte-identical 697,010 B sha256 b5765370297a4bba4826273ff1df907fe0d6a8410699354e113dea23646dfe4f, check/fits EXIT:0; 10 frames read-open."""
 
 [[versions]]
 version = "0.2.51"
