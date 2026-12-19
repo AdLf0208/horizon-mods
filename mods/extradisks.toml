@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "9ceea9467ede0f95ea80afa6bc7d19703244242f214c9b2c1d08a87e4714994f"
+changelog = """Fluid container upgrades via extradisks:upgrade_recipe: eight jar recipes carried 65536b, 262144b, 1048576b, infinite each block and disk, bases own fluid containers; upgrade kind moves fluid block payload and fluid disk component; data_shape 15-entry table; e2e fluid disk phase + differential + fluid block phase; 45 tests. In game grid extradisks:16384b_fluid_storage_disk + 65536b_fluid_storage_part -> extradisks:65536b_fluid_storage_disk with fluid_storage 1000 minecraft:water, fluid disk info 1,000/65,536,000 mB in 1 resources 65,535,000 free; disk alone item null; fluid block carrying 1,000 mB + part -> 65536b fluid block reading 1,000/65,536,000 mB; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming differential furnace output empty. Red 50490098739 44 passed 1 failed carried fluid upgrades test EXIT:101; green 50494983424: 45 passed, clippy 0 warnings, package x2 byte-identical 166,955 B sha256 9ceea9467ede0f95ea80afa6bc7d19703244242f214c9b2c1d08a87e4714994f, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
