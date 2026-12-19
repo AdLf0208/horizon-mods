@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "6cce2b0f5bccba303f657982d5bd0e00f176cb9e25417417baf25efd68764789"
+changelog = """Foundry gem alloy recipes: iron/copper/gold/nickel gem alloy recipes carried (2 gems -> 3 ingots, 80 ticks), platinum not carried (oritech:platinum_ingot absent). In game two iron gems -> 3 iron_ingot exactly 80 ticks for 10240 FE, inputs emptied buffer 0; copper/gold/nickel same; one gem + platinum pair kept 5000 FE made nothing. Red 50419096522 failed 297 passed 1 failed exactly foundry count pin; green 50428761821: 298 tests, clippy 0 warnings, package x2 byte-identical 615,757 B sha256 6cce2b0f5bccba303f657982d5bd0e00f176cb9e25417417baf25efd68764789, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=gemalloy EXIT:1 (ENERGY 0 expected 128)."""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-17"
 game = "26.3"
