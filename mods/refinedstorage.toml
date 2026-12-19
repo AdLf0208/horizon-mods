@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "a974338ab3c243a7bd9220b75abaf4a17488be899efd8f6dc01cb5fa2c8bf829"
+changelog = """Dyed detectors: 15 dyed detector blocks/items generated from the jar palette and tags, with the detector rule reading the dye color and the network; 199 tests, 0 clippy warnings; hosted run 50502245990 default e2e PASS EXIT:0 (147/147 recipes, 144 controls) and SELFTEST=dyeddetector EXIT:1; package built twice byte-identical (746,495 B, sha256 a974338ab3c243a7bd9220b75abaf4a17488be899efd8f6dc01cb5fa2c8bf829), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-19"
 game = "26.3"
