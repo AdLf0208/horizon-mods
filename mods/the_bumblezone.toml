@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.5"
+version = "0.1.6"
 published = "2026-12-19"
 game = "26.3"
 file = "the_bumblezone.hmod"
-sha256 = "d949a8a5aff00b14f8a89f4653ddf59bd1223e97a42acc216adcafa8246a082c"
-changelog = """Headless decoded biome view: runtime DecodedBiome, DecodeGap, pure decoded_line plus 2 tests; lib /the_bumblezone biome-decoded <biome:id> resolves Bumblezone level from host.levels().list_levels and reads LevelRef::biome_properties/biome_effects (BiomeInfo::from_json decode); 21 tests. In game floral_meadow decoded: temperature=1.85 downfall=0.5 sky=16757248 fog=12638463 water=13429759 water_fog=12351267 precipitation=false frozen=false; hive_pillar same sky=16759808; no_such_biome unknown; unmodded control unknown command; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming decoded readout named game decoded values not decoder defaults. Red 50477796339 19 passed 2 failed new tests EXIT:101; green 50481087949: 21 passed, clippy 0 warnings, package x2 byte-identical 49,643 B sha256 d949a8a5aff00b14f8a89f4653ddf59bd1223e97a42acc216adcafa8246a082c, check/fits EXIT:0."""
+sha256 = "9f0470f4c4e1da0ac077beb18336e59dd2e5ca9ab41533868957478e24195743"
+changelog = """Headless decoded spawner table for the nine biomes via LevelRef::biome_spawners (BiomeInfo.spawns decode): runtime DecodedSpawnEntry, DecodedSpawnCategory, spawners_decoded_line plus 3 tests; lib /the_bumblezone spawners-decoded <biome:id> prints the levels decoded table; 24 tests. In game decoded hive_pillar line matched spawner_contract; unmodded control answers Unknown or incomplete command; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming decoded spawner table named entries not an empty vanilla list. Red 50486416568 21 passed 3 failed new tests EXIT:101; green 50488943116: 24 passed, clippy 0 warnings, package x2 byte-identical 54,317 B sha256 9f0470f4c4e1da0ac077beb18336e59dd2e5ca9ab41533868957478e24195743, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.1.2"
