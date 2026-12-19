@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-19"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "05696652369786acede5b05edfbea750e3fe7f013a227dfecf94097b7df747b4"
+changelog = """Item channel indexed filter: filterIndex and ItemConnectorSettings.getIndexFilterMatcher over IControllerContext.getIndexedFilter; runtime with_filter_index/filter_index/matches_with_index/with_indexed_filter, network indexed_filter_for and INDEXED_FILTER_SLOTS plus 5 tests; two new c/tags item files; 108 tests. In game index 1 drained 11 stone and no dirt while entry list empty; index 2 drained 11 dirt and no further stone; own dirt filter + index 1 drained each item on its own window 11/10 OR; index 4 empty slot moved nothing; default PASS + EXIT:0, inverted SELFTEST=filterindex EXIT:1 naming indexed filter drained 10 stone check alive. Red 50464559652 14 compile errors missing with_filter_index/filter_index/matches_with_index/with_indexed_filter EXIT:101; green 50483667960: 108 passed, clippy 0 warnings, package x2 byte-identical 181,211 B sha256 05696652369786acede5b05edfbea750e3fe7f013a227dfecf94097b7df747b4, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
