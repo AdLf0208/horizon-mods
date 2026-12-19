@@ -36,6 +36,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-17"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "b598aebee9108e1ede949c91844b7078cb0cca23fdd36fb82133c2dfd461735a"
+changelog = """Add the double typed value (TypedValue::Double(u64) over Tag::Double bits, var_double payload, command type gate, channel contribution 0 and increment/decrement operators).
+
+Proven hosted in runs 50266792530 and 50270433565 at 7ec3f5b: 85 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=AG FAIL/EXIT:1 (double:1.6 expected failed by name). Package 219,927 B sha256 b598aebee9108e1ede949c91844b7078cb0cca23fdd36fb82133c2dfd461735a."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-17"
 game = "26.3"
