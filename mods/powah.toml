@@ -34,6 +34,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.62"
+published = "2026-12-19"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "fa79f69183b9b7d9d939d5acadd307e01ac0be1a3edd12f2145a4cc6c4656654"
+changelog = """Powah extender energy half: extender's held charge absorbed into Channel::extended, first_charge_slot so /powah item targets slot 1 on ender blocks with two-extend assertion; 224 tests, 0 warnings; hosted run 50537753734 default e2e PASS EXIT:0 (before 0/0 -> 0/4000000 -> 100000/4000000 -> 105000/8000000, extender slot empty) and SELFTEST=batteryenergy EXIT:1. Package built twice byte-identical (859,135 B, sha256 fa79f69183b9b7d9d939d5acadd307e01ac0be1a3edd12f2145a4cc6c4656654), check/fits EXIT:0; 18 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.61"
 published = "2026-12-19"
 game = "26.3"
