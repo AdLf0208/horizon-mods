@@ -38,12 +38,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.13"
+version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"
 file = "integratedtunnels.hmod"
-sha256 = "ecdf2ef707a9f00d804553f00b4374a4b7516ca8db038b5d0fd0c7a0c18e17c6"
-changelog = """Part removal path and part error state: empty-main-hand click removes a part off a face (creative gets nothing), item returns to inventory, filter cleared; status=error when the target behind a face is absent, active on a chest, error on stone. Red 50430885384 failed compiling on new symbols; green 50436256824 (groundbox): 66 tests, clippy 0 warnings, package x2 byte-identical 96,925 B sha256 ecdf2ef707a9f00d804553f00b4374a4b7516ca8db038b5d0fd0c7a0c18e17c6, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; R0-R3/E1-E3 in-game legs."""
+sha256 = "c227e720a4408fc0ae8ae208d709459b48670c81cc6e017685f0a7b653106c1a"
+changelog = """Part settings screen: Part::display_name, settings_title, MenuBacking/SettingsSlot/SettingsClick, plan_settings_click (filter slot sets/clears from cursor and moves nothing; player slots vanilla pickup take whole/half, place all/one, merge to cap, swap; other slots inert), PartMenus open/click/close, filters <face>=<id> info line, empty-hand click opens menu and sneak empty-hand click removes part, menu_clicked/menu_closed hooks; 4 new unit tests. In game phases S0-S4 with --offscreen menu screenshot: parsed screen title Filtering Item Interface (we... truncated, 3-row grid stick in filter slot, Inventory label, slot 300; local stored/sink amounts 6400; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50441499347 80 errors on new tests/glue EXIT:101; green 50457581494 (groundbox): 70 tests, clippy 0 warnings, package x2 byte-identical 103,723 B sha256 c227e720a4408fc0ae8ae208d709459b48670c81cc6e017685f0a7b653106c1a, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.11"
