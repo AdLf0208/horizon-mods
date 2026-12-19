@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.38"
+version = "0.2.39"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "7875a1649658c6e0b1093b71f0878aa71bfc51dac27856f2f775c8f219fed80f"
-changelog = """brown_concrete family: 32 styles carried (pillar/twist axis variants, all pickaxe-tagged), gen_content 3040->3319 files (+279, only lang/creative tab/pickaxe tag changed among pre-existing); runtime family + lib + e2e brownconcrete group walk with blue_concrete still converting; 135 tests total. In game all 32 brown-concrete styles placed and read back, chisel group walked brown_concrete->array->...->zag->brown_concrete while blue_concrete stayed independent; default PASS + EXIT:0, inverted SELFTEST=brownconcrete EXIT:1 naming braid vs array. Red 50453149373 E0425 missing BROWN_CONCRETE_FAMILY EXIT:101; green 50457327390: 135 passed, clippy 0 warnings, package x2 byte-identical 1,216,713 B sha256 7875a1649658c6e0b1093b71f0878aa71bfc51dac27856f2f775c8f219fed80f, check/fits EXIT:0."""
+sha256 = "3773c939dc420d030586edc2f8f60f72f02023fae263636fb3b1c6c92c38129e"
+changelog = """bricks family: BRICKS_FAMILY 33, FAMILIES 38, two runtime tests and one glue test; gen_content bricks family plus regenerated assets/data 3319->3598 files (+279, only lang/tab/pickaxe tag changed among pre-slice); e2e phase 0z13 + phase 45 walk; 138 tests. In game all 32 bricks styles placed (pillar axis x, twist axis z, default axis y), chisel walks array->braid, minecraft:bricks->array, zag->bricks wrap, brown_concrete still converts independently; default PASS + EXIT:0, inverted SELFTEST=bricks EXIT:1 naming chisel:braid/bricks vs expected chisel:array/bricks. Red 50460758337 E0425 missing BRICKS_FAMILY EXIT:101; green 50467631559: 138 passed, clippy 0 warnings, package x2 byte-identical 1,301,766 B sha256 3773c939dc420d030586edc2f8f60f72f02023fae263636fb3b1c6c92c38129e, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.20"
