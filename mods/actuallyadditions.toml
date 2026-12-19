@@ -40,12 +40,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
-version = "0.2.60"
+version = "0.2.61"
 published = "2026-12-19"
 game = "26.3"
 file = "actuallyadditions.hmod"
-sha256 = "b5765370297a4bba4826273ff1df907fe0d6a8410699354e113dea23646dfe4f"
-changelog = """Enori crystal block family (sixth and last crystal family): enori_crystal_block + empowered_enori_crystal_block + enori_crystal_shard item, loot tables, six compress/decompress recipes, four c:storage_blocks tags and complete c:storage_blocks crystal_blocks tag; carried content 807->836 files; 245 tests. In game both Enori blocks placed/read back/dropped, six-recipe ladder crafted (slab/stairs style nine shards -> crystal -> block -> nine crystals etc) with eight-shard and stick controls empty; default PASS + EXIT:0, inverted SELFTEST=enori EXIT:1 naming nine shards made enori_crystal x1. Red 50459956783 six Unknown recipe + missing shard EXIT:1 (ladder green 245); green 50461920732: 245 passed, clippy 0 warnings, package x2 byte-identical 697,010 B sha256 b5765370297a4bba4826273ff1df907fe0d6a8410699354e113dea23646dfe4f, check/fits EXIT:0; 10 frames read-open."""
+sha256 = "55632a2a91f2672704471d40482b612176b2e493a59321d04978167779dd8fb7"
+changelog = """Enori crystal cluster: six-facing block declared on minecraft:amethyst_cluster with upstream multi-box shape per facing light 7 strength 0.25/1.0 amethyst-cluster sounds no tool requirement; loot table silk touch takes block else 2-8 enori_crystal_shard carried; palette model parent template texture; 8 new carried files plus creative tab; 245 tests. In game Enori cluster places at crosshair; silk/break drops 2-8 enori_crystal_shard; default PASS + EXIT:0, inverted SELFTEST=cluster EXIT:1 naming break dropped 8 Enori Crystal Shard(s). Red 50472213947 245 passed e2e FAIL cluster did not place EXIT:1; green 50485004278: 245 passed, clippy 0 warnings, package x2 byte-identical 701,477 B sha256 55632a2a91f2672704471d40482b612176b2e493a59321d04978167779dd8fb7, check/fits EXIT:0; 11 frames read-open."""
 
 [[versions]]
 version = "0.2.51"
