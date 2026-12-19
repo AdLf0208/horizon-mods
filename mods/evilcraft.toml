@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-19"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "66c872667f1fcf5f72c2ccc25a84c829b60f4765b1560b989f687c9e9a3e7030"
+changelog = """Chalice BER fluid render: chalice_surface + 3 tests, block_entity_update_tag/block_entity_submit and client sync, readout surface; phase BC frames show bowl empty at 0 mB, red surface below rim at 2000, higher at 4000; fill-ratio light recorded blocked(no-observable-light-value). Red 50373390317 failed 131 passed 2 failed exactly surface tests; green 50440648490 (groundbox): 133 tests, clippy 0 warnings, hosted package 351,973 B sha 701a2761; post-mirror Cargo.lock removed (R10) delivering 349,318 B sha256 66c872667f1fcf5f72c2ccc25a84c829b60f4765b1560b989f687c9e9a3e7030, runtime byte-identical, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 8 frames read-open."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
