@@ -34,12 +34,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.30"
+version = "0.2.31"
 published = "2026-12-17"
 game = "26.3"
 file = "bigreactors.hmod"
-sha256 = "b81dd51b463f8c5d467eac7b33b7b4977b2316ccde37b572cbd1e6132c4d12a6"
-changelog = """Add the reactor's redstone port: ReactorSensorType whole list through shared model (inputs inputActive, inputSetControlRod 5 behaviours, inputEjectWaste PerformOnPulse; outputs fuel/casing temperature, fuel richness/amount, waste amount, energy %, coolant/vapor above/below/between); both reactorredstoneport variants carried (8 jar files, 172 files byte-verified) with items/block declarations/loot/two steel-free recipes/names/tab/pickaxe tags, Part registered and formation scan answer; reactor wasteeject setting saved Automatic default with /bigreactors waste command; artefact offers PerformOnPulse only (brief wording corrected).\n\nProven hosted: red 50372599523 78 compile errors new API; green 50394823628 at 7ec3f5b: 165 tests, clippy/fmt clean, two builds byte-identical, CHECK/FITS exit 0, e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1; in game fuel 4000 lights comparator above 100000 dark, heat/richness/energy sensors banded, insertion 50/10/100/0 with augment/reduce no falling-edge ops, pulse Manual ejected 3000 mB as 3 cyanite ingots and Automatic resumed, reinforced port drives signal/wrong-variant port hole. Package 373,675 B sha256 b81dd51b463f8c5d467eac7b33b7b4977b2316ccde37b572cbd1e6132c4d12a6."""
+sha256 = "98e3e37ea09f32f5518d7344565baa1ab7c2eb0c54c2bf60272968240e83ef43"
+changelog = """Reactor creative water generator: reinforced_reactorcreativewatergenerator carried with jar blockstate/models/texture, block declaration hardness 6.0, item definition, loot, English name, creative tab and pickaxe tag (no recipe jar has none); while reactor on each one adds 1,000 mB water/tick to master coolant tank capped by shared water/steam capacity after simulation; passive-mode fill recorded deviation; 172 tests. In game default PASS + EXIT:0 phases A-Z, inverted SELFTEST=creativewater EXIT:1 naming coolant sensor drove wire power 15. Red 50449797621 16 compile errors naming missing API EXIT:101; green 50465608847: 172 passed, clippy 0 warnings, package x2 byte-identical 378,174 B sha256 98e3e37ea09f32f5518d7344565baa1ab7c2eb0c54c2bf60272968240e83ef43, check/fits EXIT:0; 3 frames read-open."""
 
 [[versions]]
 version = "0.2.26"
