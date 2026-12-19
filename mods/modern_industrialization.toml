@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.45"
+version = "0.2.46"
 published = "2026-12-17"
 game = "26.3"
 file = "modern_industrialization.hmod"
-sha256 = "fd09b3a335d3a12340c40607d66019217396db864920a2183d667d5e448cf97c"
-changelog = """Assembler component batch: 89 carried / 741 rows / 242 blocked; fire_clay_bricks, steel_tank and five new components registered; bronze furnace and assembler recipes run (16000/32000 FE, exactly 1 bronze_furnace / 1 assembler, all inputs consumed). Red 50425814050 failed exactly on 3 new tests + table pin 736 vs 741; green 50427060025: 201 tests, clippy 0 warnings, package x2 byte-identical 1,078,913 B sha256 fd09b3a335d3a12340c40607d66019217396db864920a2183d667d5e448cf97c, check/fits EXIT:0; SELFTEST=assembler run 50430686029 EXIT:1."""
+sha256 = "596b57fd5513e1019cc36a707440712a22848c385163f7a7ef8b9ae18d1fb9b4"
+changelog = """Machine components next batch: 97 carried -> 749 rows, 234 blocked; bronze_tank, electronic_circuit_board, electrum_fine_wire, large_advanced_motor, transistor, aluminum_tank, cadmium_battery registered with 4 new tests. In game BU14 bronze_fluid_input_hatch x1 for 16000 FE, BU15 large_advanced_motor x1 for 16000 FE, BU16 transistor x2 for 16000 FE, all inputs consumed; SELFTEST=assembler 50442413076 EXIT:1. Red 50437887707 failed 200 passed 4 failed exactly table pin 741 vs 749 + three new tests; green 50438306505: 204 tests, clippy 0 warnings, package x2 byte-identical 1,098,491 B sha256 596b57fd5513e1019cc36a707440712a22848c385163f7a7ef8b9ae18d1fb9b4, check/fits EXIT:0; default PASS + EXIT:0."""
 
 [[versions]]
 version = "0.2.33"
