@@ -39,6 +39,16 @@ sha256 = "7c09da4da34146f7efa2c7649326cdf1e7266ad60ffc3cf1ae9cbfcad603cbee"
 changelog = """Typewriter family: 17 blocks (clear+16 colours) facing x paper enum x waterlogged, 11-box outline and 4-box collision; typewriter block entity paper input/page output with hopper faces; click paper in finished page out; typewriter_page item; typewriter_page_cloning crafting kind serializer; 17 recipes, 17 loot tables, tags, 9 sounds in 5 events, 2 textures, 144 models; /bibliocraft typewriter command, 80 tests. In game placed facing south paper 0 waterlogged false; paper click input minecraft:paper x1; 14 typed lines output bibliocraft:typewriter_page x1 sounds 14/1/1/0; empty hand takes it; cloning result count 3 with LINE0..LINE13 custom_data; lectern control copies nothing; 8 paper stages + 4 states bind; clear and red recipes craft; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming typewriter. Red 50443462495 E0432/E0599 missing seven symbols EXIT:101; green 50462717020: 80 tests, clippy 0 warnings, package x2 byte-identical 3,052,519 B sha256 7c09da4da34146f7efa2c7649326cdf1e7266ad60ffc3cf1ae9cbfcad603cbee, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "2b93e3e8b867715e6596e48b7c6c476f1793d84155d3cfaec41f76943768b6a1"
+changelog = """Add the disc rack family (floor and wall forms): the disc rack slot behaves as upstream, e2e PASS with a read-open frame after the break; the two blocked rows (start_riding_target, count_bookshelves) stand at 7ec3f5b.
+
+Proven hosted in run 50274232621 at 7ec3f5b: 58 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1 naming the disc rack slot. Package 2,212,654 B sha256 2b93e3e8b867715e6596e48b7c6c476f1793d84155d3cfaec41f76943768b6a1."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
