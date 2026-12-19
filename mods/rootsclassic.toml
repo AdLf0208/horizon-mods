@@ -57,12 +57,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
-version = "0.2.11"
+version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
 file = "rootsclassic.hmod"
-sha256 = "7705eaa4e5bfb36feeafe76ce02f2b5ec64f60f14bc7f1f88302fca52b773879"
-changelog = """Staff casts spell in custom_data after 12-tick charge spending cost/(efficiency+1) from a 40/40 mana attachment regenerating one per five ticks and one use; allium and rose damage components dispatch; Imbuer two-slot station turns wooden rod + spell powder into staff with spell and uses efficiency buys, dropped at block. Red 50395525682 failed 48 errors on new symbols; green 50433260062: 67 tests, clippy 0 warnings, package x2 byte-identical 157,037 B sha256 7705eaa4e5bfb36feeafe76ce02f2b5ec64f60f14bc7f1f88302fca52b773879, check/fits EXIT:0; default PASS + EXIT:0, generic SELFTEST EXIT:1, family SELFTEST=staff EXIT:1; 10 frames read-open."""
+sha256 = "f3ac41dbba32454f893dc1c8edbd1695a2084e583c8165b21fdb672643f9209a"
+changelog = """Apple staff component: APPLE_SWAPS eight rows full effect ids, apple_effect(effect,amplifier,potency) -> Option<(&str,i32)>, rule test + spell_cost(apple)==16; cast_apple reads caster effects, remove_all_effects, re-add mapped counterpart same duration amplifier+potency; apple phase four bad effects distinct durations + cow control, potency 1; SELFTEST=apple inversion. Red 50440426949 failed 12 errors apple_effect x11 + APPLE_SWAPS EXIT:101; green ladder/e2e 50440943440, family 50448074323 final: 68 tests, clippy 0 warnings, package x2 byte-identical 158,279 B sha256 f3ac41dbba32454f893dc1c8edbd1695a2084e583c8165b21fdb672643f9209a, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 5 frames read-open."""
 
 [[versions]]
 version = "0.2.6"
