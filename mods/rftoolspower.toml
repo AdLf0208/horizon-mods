@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.37"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "b1b7118efdd36337a2947fbf39ff81d9e25529810f5be0dc143330d3bb814265"
+changelog = """Blazing Infuser GUI: rftoolspower blazing infuser now opens its 180x152 menu with 39 slots, energy bar, rod/catalyst slots and tick logic; 264 tests, 0 warnings; hosted run 50529258700 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (rod+star run quality 60,000 -> 61,125, infuser reads 39,980 -> 39,850, bar 39,968 -> 39,840) and SELFTEST=infuser-gui EXIT:1. Package built twice byte-identical (288,020 B, sha256 b1b7118efdd36337a2947fbf39ff81d9e25529810f5be0dc143330d3bb814265), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.36"
 published = "2026-12-19"
 game = "26.3"
