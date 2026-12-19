@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.21"
+version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
 file = "functionalstorage.hmod"
-sha256 = "01d4172e3951db4dc8cccccf29a74ece09f84acc82553ee620d7089ac4ccd2fb"
-changelog = """Item drawers break with installed upgrades: keeps_contents covers every drawer container (item 1x1/1x2/2x2, compacting, simple compacting, fluid) and block_container_keeps_contents declared for all; stash_bulk packs whole reconciled amount per slot and stash_compacting shared amount whole; new unit test every_drawers_container_keeps_its_contents + reworked a_break_packs_the_whole_reconciled_amount; itemupgrade e2e phase. In game 2x2 restored exactly 10 stone/5 dirt/2 cobblestone/7 planks with 0 spilled views, upgraded oak_1 restored 64/16384 with 0 scattered upgrades, compacting restored 81 nuggets/9 ingots/1 block. Red 50438189912 failed 106 passed 1 failed exactly every_drawers_container_keeps_its_contents; green 50440982479: 107 tests, clippy 0 warnings, package x2 byte-identical 279,054 B sha256 01d4172e3951db4dc8cccccf29a74ece09f84acc82553ee620d7089ac4ccd2fb, check/fits EXIT:0; default PASS + EXIT:0, generic SELFTEST EXIT:1, family SELFTEST=itemupgrade 50445608527 EXIT:1; 10 frames read-open."""
+sha256 = "49a531a35d4d6eb8a3789948deb62a9f37c256693c7a12edc0870fdc9a6b3bfd"
+changelog = """Storage controller and linking tool: runtime/support/lib controller aggregation and menu take reconciliation at controller tick (saves source e<i> and last count v<i>, extracts next tick difference vs last render), linking tool; assets storage_controller blockstate/model/item + linking_tool model, item definitions, textures, lang; data block/item declarations, functionalstorage:controller menu, both recipes, loot, creative tab, pickaxe tag; 117 tests. In game entries stone 10 dirt 5 aggregate 15, right-click take renders 5 and mirrored drawer falls 10->5 (controller readout 10 items in 2 drawers), 3-stone insert raises 5->8, unlinked controller 0 entries, both recipes craft; default PASS + EXIT:0, generic SELFTEST EXIT:1 and family SELFTEST=controller run 50468452902 EXIT:1 naming aggregate 15. Red 50450546938 107 passed 4 failed new controller tests EXIT:101; green 50466377127 (groundbox): 117 passed, clippy 0 warnings, package x2 byte-identical 297,724 B sha256 49a531a35d4d6eb8a3789948deb62a9f37c256693c7a12edc0870fdc9a6b3bfd, check/fits EXIT:0; 11 frames read-open."""
 
 [[versions]]
 version = "0.2.17"
