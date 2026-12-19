@@ -40,14 +40,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
-version = "0.2.17"
+version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
 file = "botanypots.hmod"
-sha256 = "8c4512dded1d4984e8df3cada81e01b72f09cfd2e9f60d4f4a365483f49546ec"
-changelog = """Add the twelve brick waxed pots (stone_bricks/red_nether_bricks/etc waxed variants): waxed growth 0/1200 vs basic 1200, bone meal no-op, unknown id refused, honeycomb+stone bricks pot recipe consumes both ingredients; 12 frames read-open and deleted.
-
-Proven hosted in run 50277839102 at 7ec3f5b: 44 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 522,143 B sha256 8c4512dded1d4984e8df3cada81e01b72f09cfd2e9f60d4f4a365483f49546ec."""
+sha256 = "cab1be5203e2b63e09f2acfe24f452a9c40a866f1f9346c84de0cad201750a80"
+changelog = """Concrete hopper pots and comparator slice (all 183 jar pot variants registered): verified hosted run 50370150835 mirrored, 46 tests, 0 clippy warnings, package x2 byte-identical 525,612 B sha256 cab1be5203e2b63e09f2acfe24f452a9c40a866f1f9346c84de0cad201750a80, check/fits EXIT:0. In game concrete hopper growth/harvest, storage/export to chest, unknown id refused, comparator wire 15 at ready vs vanilla 5->3->0 differential; default PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 12 frames read-open."""
 
 [[versions]]
 version = "0.2.15"
