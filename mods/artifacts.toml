@@ -39,6 +39,14 @@ sha256 = "ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b"
 changelog = """Pickaxe Heater: artifacts:pickaxe_heater AUTO_SMELT enabled durability 256 1 per ore smelts a mined ores raw-material drop through the smelting recipe and multiplies count; runtime PickaxeHeater/smelted_drop/auto_smelted_count/pickaxe_heater_active/pickaxe_heater_enabled plus assets/items/models/textures/lang/item json/creative tab; 69 tests. In game carried raw_iron 1 iron_ingot 0 no smelting, worn raw_iron 0 iron_ingot 1 ore drop smelted, taken off raw_iron 1 no smelting without heater; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming feature chest asserted absent. Red 50474793188 22 designed errors new tests EXIT:101; green 50489767884: 69 passed, clippy 0 warnings, package x2 byte-identical 114,226 B sha256 ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b, check/fits EXIT:0."""
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "8c28cd2002cdd9e4ef53e138dc3aae2413536a513e3f55462e3556c5fdb8ad22"
+changelog = """Add artifacts:snorkel (minecraft:water_breathing amplifier 0, 619-tick refresh while worn and air replenishing, ticking down under water; effect withdrawn only on unequip/disable); content assets/item/horizon item/lang/tab.\n\nProven hosted: red 50311353317 unit EXIT:101 exact 22 errors; green 50313440580 at 7ec3f5b: 54 tests pass (51 runtime + 3 schema), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, in-game carried none / worn 618t / under water 612t / resurfaced 617t / off none with vanilla-give control, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1. Package 89,366 B sha256 8c28cd2002cdd9e4ef53e138dc3aae2413536a513e3f55462e3556c5fdb8ad22."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
