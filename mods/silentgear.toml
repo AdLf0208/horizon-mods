@@ -38,6 +38,16 @@ sha256 = "0172abd514a6271f3c699618c911804d023eb941faccc11b2517139b4ffdbbb3"
 changelog = """Slime lining and bounce armor capability: runtime slime lining toughness +0.5 bounce 1; bounce armor condition max 1 negate 0.2 off bounce_protects; carried data/silentgear/tags/damage_type/bounce_protects.json with fly_into_wall; SL phase and BOUNCE_ONLY SELFTEST=bounce-negate; 171 tests. In game leather control 20.0->16.0 drop 4, slime lining 20.0->16.799999237060547 drop 3.200000762939453 ratio 0.8000001907348633; default PASS + EXIT:0, inverted SELFTEST=bounce-negate EXIT:1 naming slime-lining helmet dropped 3.200000762939453 expected exactly 4.0. Red 50463650368 11 E0425 new test errors EXIT:101; green 50467447797: 171 passed, clippy 0 warnings, package x2 byte-identical 223,492 B sha256 0172abd514a6271f3c699618c911804d023eb941faccc11b2517139b4ffdbbb3, check/fits EXIT:0; 4 frames read-open."""
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-17"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "de551d85addf1e4f5da24f01422b725fd6bef2147c81b6bc3bc44d3d556c735b"
+changelog = """Deliver the item_magnet trait family in 0.2.31 with MA-phase acceptance evidence: player Pos 0.5 101.0 0.5, pull Motion -0.11880000114440917 = 3(1-0.98^k) at k=2, boundary item at 7.55 blocks reads 0.0, stick filtered 0.0, no-magnet control 0.0; inverted SELFTEST leg pulled with EXIT:1; README drift and harness Pos reads fixed.
+
+Proven hosted in run 50267286406 (MA_ONLY) with final gates all exit 0 and package matching the tree. Package 210,202 B sha256 de551d85addf1e4f5da24f01422b725fd6bef2147c81b6bc3bc44d3d556c735b."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-16"
 game = "26.3"
