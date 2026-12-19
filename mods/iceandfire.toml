@@ -30,6 +30,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "7c862e9198482307febd2940d2ace1f2376d843529d6e9a8bcec5ba9fc89da0b"
+changelog = """Riding the dragon: runtime, glue and lib mount/dismount and movement rules; 76 tests. In game empty-hand click mounts dragon, forward movement 6.54 blocks over 0.25s, sneak dismounts and same forward key moves 0.00 blocks; saddle-in-hand differential does not mount; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming sneak-dismount expectation failed as required. Red 50462328306 69 passed 7 failed new tests EXIT:101; green 50468633950: 76 passed, clippy 0 warnings, package x2 byte-identical 148,849 B sha256 7c862e9198482307febd2940d2ace1f2376d843529d6e9a8bcec5ba9fc89da0b, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "aec5b4741ada873af0bb0bcc38b1c65d1b77c9d817a12ad9c1d962dd101c8c0c"
+changelog = """Finishing 0.2.7 harvest/sound slice and 7ec3f5b gap audit: six harvest/sound tests, e2e harvest fix emptying main hand before empty-hand click and inventory count BEFORE snapshot vs item entity, killer cause was picked-up drop in main hand causing Held::Other; jar 75-day corpse emptied to skull stage 15/15. Red 50162596351 failed 63 passed 6 failed, in-game red 50192358815 FAIL closing harvest 8 dropped no item; green 50448049992: 69 tests, clippy 0 warnings, package x2 byte-identical 144,001 B sha256 aec5b4741ada873af0bb0bcc38b1c65d1b77c9d817a12ad9c1d962dd101c8c0c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST nine inversions EXIT:1; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"
