@@ -41,12 +41,12 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
-version = "0.2.22"
+version = "0.2.23"
 published = "2026-12-17"
 game = "26.3"
 file = "dimstorage.hmod"
-sha256 = "19adbfe5b4ae67fe74c719af99d75e5e28fb702f0d60e728fca40dc8f62709ca"
-changelog = """/dimtablet alias for /dimstorage command family: COMMAND_ROOTS, canonical_root + test, both roots registered and alias folded in dispatch; 66 tests. In game /dimtablet list printed header and cobblestone line, /dimstorage list same control, /dimtablet removeAll emptied config, add put held cobblestone back, /dimstorage list still names it; default PASS + EXIT:0, SELFTEST=dimtabletalias EXIT:1 naming offered minecraft:cobblestone line. Red 50449935748 new alias test not yet implemented 65 passed 1 failed EXIT:101; green 50457725237: 66 tests, clippy 0 warnings, package x2 byte-identical 118,871 B sha256 19adbfe5b4ae67fe74c719af99d75e5e28fb702f0d60e728fca40dc8f62709ca, check/fits EXIT:0; 3 frames read-open."""
+sha256 = "e4d0697f0c3b62b62cce5394ee9f661dec834e2316851973b74fc992c502750c"
+changelog = """Waterlogged tank bucket pickup: runtime and support tank bucket precedence, host.block_states()/BlockState facade property/with with LevelRef::set_block, PlayerRef::selected_slot inventory slot; 67 tests. In game empty bucket on waterlogged tank yields minecraft:water_bucket in hand, tank reads waterlogged=false, channel stays 1000/16000 mB water; differential same empty bucket on non-waterlogged tank drains channel; bucket in/out moves 1000 mB each way; default PASS + EXIT:0, inverted SELFTEST=waterpickup EXIT:1 naming expected channel drained and offered tank status. Red 50462697691 new test not yet implemented 66 passed 1 failed EXIT:101; green 50467390526: 67 passed, clippy 0 warnings, package x2 byte-identical 121,419 B sha256 e4d0697f0c3b62b62cce5394ee9f661dec834e2316851973b74fc992c502750c, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.15"
