@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.20"
+version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
 file = "mekanismgenerators.hmod"
-sha256 = "0a8830a6cf349296588db2b741aaf5458854794df452e0dedbeb02db18e98925"
-changelog = """Industrial Turbine saturating condensers and vent water: carries saturating_condenser block (blockstate, block/item models, textures+mcmeta, item definition, block declaration, self-drop loot, lang); formation scan counts interior condensers above rotational complex else invalid_condenser_below_complex refusal; vent tank capacity condensers x 64,000 mB; tick returns exact jar water while steam becomes FE; readout adds condensers N and water N/M mB; 170 tests. In game no-condenser differential water 0/0; with one condenser condensers 1 water 3999->11999 and measured steam/energy/water 7381 749540 11999 over 113-tick bracket matched replay; default PASS + EXIT:0, inverted SELFTEST=turbine-condenser EXIT:1 naming water returned. Red 50452209096 missing Condenser/CondenserBelowComplex symbols EXIT:101; green 50462639140 (groundbox): 170 passed, clippy 0 warnings, package x2 byte-identical 262,796 B sha256 0a8830a6cf349296588db2b741aaf5458854794df452e0dedbeb02db18e98925, check/fits EXIT:0; 6 frames read-open."""
+sha256 = "f45d074583f9eeb5f59d659f7b9cbb336fc937b257fc2cfbe87f53b33ea75fe2"
+changelog = """Turbine vent water output: runtime TURBINE_VENT_TANK 64,000 mB and Turbine::vent_out(room) plus unit test; turbine vent block entity Part with output tank every face drains nothing fills, saved vent list, controller per-tick hand-over to vents, vent emission into adjacent fluid handlers, info vent water field plus two glue tests; lib tank declaration and Part; e2e vent moved west wall condenser recurrence over split-tank total and vent-water leg SELFTEST=turbine-vent-water; 173 tests. In game no-condenser control controller water 0/0 vent water 0 adjacent fusion port 0/2000000 after 80 ticks; with one condenser controller water 0/64000 below cap adjacent port 0->10,237 mB without harness feed, recurrence matched jar 7415/748957/12480 at 113 ticks; default PASS + EXIT:0, inverted SELFTEST=turbine-vent-water EXIT:1 naming vent emitted water 1404->10240 as it should. Red 50468200330 new unit test failed 172 passed 1 failed EXIT:101; green 50469360335: 173 passed, clippy 0 warnings, package x2 byte-identical 264,777 B sha256 f45d074583f9eeb5f59d659f7b9cbb336fc937b257fc2cfbe87f53b33ea75fe2, check/fits EXIT:0; 6 frames read-open."""
 
 [[versions]]
 version = "0.2.16"
