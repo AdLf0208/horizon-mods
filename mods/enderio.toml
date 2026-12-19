@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84"
+changelog = """Alloy smelter menu and screen: data/enderio/horizon/menu/alloy_smelter.json mod menu type with 4 container slots 2 data slots output take-only; runtime ALLOY_MENU data-slot/screen constants alloy_progress_fraction alloy_screen_layout alloy_write_data + 3 tests and compile-time screen bounds; support AlloySmelterClick opens menu on right-click, AlloySmelterScreen screen layout + screen_draw arrow, tick writes data slots; lib part registrations; leg AG; 110 tests. In game screen title Alloy Smelter menu_slots 40; iron/copper into slots 300/301 with 64,000 FE pushed; menu output conductive alloy 2 energy 60800; output clicked into player slot and inventory counts 2; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming alloy smelter menu read 2 conductive alloy. Red 50460763656 107 passed 3 failed new tests EXIT:101; green 50471859464: 110 passed, clippy 0 warnings, package x2 byte-identical 189,388 B sha256 6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84, check/fits EXIT:0; 8 frames read-open."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-19"
 game = "26.3"
