@@ -57,6 +57,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-19"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "d7026cf8c92d9b0f34a0ac830b6946ae4cc41a60fbc2562aac4bc97d93076302"
+changelog = """Peony staff component: ComponentPeony collects flowers/tall flowers/double plants in a 10x10x3 box and heals collected/2 + 2*potency via pure peony_box/peony_counts/peony_heal rules and cast_peony arm; 72 tests, 0 warnings; hosted run 50537466519 default e2e PASS EXIT:0 (14.0 -> 19.0 with 10 flowers, 15.0 -> 17.0 with potency 1) and SELFTEST=peony EXIT:1. Package built twice byte-identical (163,377 B, sha256 d7026cf8c92d9b0f34a0ac830b6946ae4cc41a60fbc2562aac4bc97d93076302), check/fits EXIT:0; 7 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-19"
 game = "26.3"
