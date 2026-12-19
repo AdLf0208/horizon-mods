@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.20"
+version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
 file = "sfm.hmod"
-sha256 = "d11ddc3984cdc2f37f9d209f2bf97f7237057d5ed2fa3f3bd80f0bec24ed4a43"
-changelog = """Water tank recipe and advancement: carried data/sfm/recipe/water_tank.json (gbg/gpg/gbg: 6 iron bars, 2 water buckets, 1 light weighted pressure plate -> 1 water_tank) and advancement in 26.3 dialect; harness --offscreen launch, manager forceload, new phase AE crafting slot by slot, slot 200 = 1 sfm:water_tank, result taken and no ingredient survives (empty bucket remainders 101/107), advancement loads and craft grants it with revoke/grant and unknown id refused. Red 50439480547 failed at AE result null; green final 50448166246: 147 tests, clippy 0 warnings, package x2 byte-identical 109,830 B sha256 d11ddc3984cdc2f37f9d209f2bf97f7237057d5ed2fa3f3bd80f0bec24ed4a43, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 2 frames read-open."""
+sha256 = "0b6947bb452eafd71127ecc4a85c8e92bdb5dc80f63112eb0cb4912a5623f0ce"
+changelog = """Cable family variants: all six cable blocks carried and driven by runtime::CABLE_BLOCKS, fancy cables on chorus_plant template connects_to #sfm:cable_connects thickness 6, tunnelled cables forward ITEMS/FLUIDS to opposite side with recursion guard; 12 recipes and 13 advancements carried. In game all six variants moved 5 diamonds (glass differential 0), each block placed/read back/broke with pickaxe and dropped once, 12 recipes crafted declared count 1 and grid emptied, 13 advancements granted, tunnelled cable passed 5 emeralds through; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50451971967 147 passed 2 failed not implemented EXIT:101; green 50457117817 (groundbox): 149 tests, clippy 0 warnings, package x2 byte-identical 135,275 B sha256 0b6947bb452eafd71127ecc4a85c8e92bdb5dc80f63112eb0cb4912a5623f0ce, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.13"
