@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "3255a99715cb6a5dd28e2b45739cd4de57c94a131c4a18ccfb336e09c042e54c"
+changelog = """Wire item adds a subwire to an existing wire: runtime with_added_subwire(existing, clicked_face) adds clicked_face.opposite() keeps other subwires None when attached plus test; support WireItemPart ItemPart::use_on attached to 18 wire-family items, add_subwire_to_wire player level block_face_sturdy SupportType::Full same-block check property write via write_state keeping block entity wire queued for solve, consume_one shrink(1) unless creative, dir_from_step; e2e phase survival wire [down=true] stone north ctl interact south -> north=true down=true stack 2->1 second click spends nothing stick counterfactual north=false; 85 tests. In game state 0,64,70 down=true north=true wire item consumed 2->1; state 2,64,70 down=true north=false; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming unpowered AND gate lit. Red 50498090102 E0425 with_added_subwire EXIT:101; green 50499399502: 85 passed, clippy 0 warnings, package x2 byte-identical 242,986 B sha256 3255a99715cb6a5dd28e2b45739cd4de57c94a131c4a18ccfb336e09c042e54c, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-17"
 game = "26.3"
