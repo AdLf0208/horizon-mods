@@ -34,12 +34,12 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
-version = "0.1.22"
+version = "0.1.23"
 published = "2026-12-17"
 game = "26.3"
 file = "dynamictrees.hmod"
-sha256 = "629fbdecf6636d09adfa3e604bd9dffbe2060249cbeddd227a462e199586eaa0"
-changelog = """Add HugeMushroomUndergrowthGenFeature: re-derived jar shows dark-oak gen_feature (no mushroom species/leaves file; no dendro pouch in jar); cap voxmaps, stem, random.nextInt(6)+5 height, dark-forest 20% attachment; pure rules + clamps (height default 0 range 0..=32); 81 tests (was 76).\n\nProven hosted: red 50399897634 76 passed/5 new tests failed EXIT:101; green 50404593983 at 7ec3f5b: 81 tests pass, clippy 0 warnings, two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0 (feature places air on stone), inverted SELFTEST EXIT:1 with 4 read-open frames. Package 176,647 B sha256 629fbdecf6636d09adfa3e604bd9dffbe2060249cbeddd227a462e199586eaa0."""
+sha256 = "b824f682f0448b22daecc73e6f12e0ea12254d9ece1d25c9903b4b75330eed56"
+changelog = """Dirt bucket and seed_conversion recipe type: dirt over a bucket crafts dynamictrees:dirt_bucket; a dirt bucket plus a seed converts to that species primitive sapling and back (12 species as jar declares, apple oak only from its apple) with the bucket returned as crafting remainder; stick converts nothing; right-click places dirt leaving an empty bucket. Red 50415405609 (81 passed 5 failed on exactly 5 new tests), green 50424227889: 87 tests, fmt/clippy 0 warnings, package x2 byte-identical 181,808 B sha256 b824f682f0448b22daecc73e6f12e0ea12254d9ece1d25c9903b4b75330eed56, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 5 frames read-open."""
 
 [[versions]]
 version = "0.1.15"
