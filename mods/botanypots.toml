@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "0ac3ccdec9b201d0048629616e1b20aed9d529712e262f2cd87d940a2528f814"
+changelog = """Nether wart crop on soul sand: the crop table now includes minecraft:nether_wart at 1200 default growth ticks on #botanypots:soil/soul_sand; 48 tests, 0 warnings; hosted run 50503046910 default e2e PASS EXIT:0 (growth 12/1200 -> 1200/1200, harvest drops minecraft:nether_wart x1, pot resets) and SELFTEST=1 EXIT:1. Package built twice byte-identical (529,484 B, sha256 0ac3ccdec9b201d0048629616e1b20aed9d529712e262f2cd87d940a2528f814), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-19"
 game = "26.3"
