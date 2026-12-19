@@ -43,6 +43,14 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "e6978f2bde80f82ab59c6a03b7833f7750e290ba1cc4ae4c4b358849c41f56c0"
+changelog = """Mover controller infused level: controller_line 3-arg infused fee from saved infusable level, move_between fee/readout and mover_status infusion readout; 169 tests, 0 warnings; hosted run 50534413306 default e2e PASS EXIT:0 (infusion move 4 ticks, 750 FE vs plain 1000, controller 100000->99250) and SELFTEST=moverinfusion run 50537464868 EXIT:1. Package built twice byte-identical (208,120 B, sha256 e6978f2bde80f82ab59c6a03b7833f7750e290ba1cc4ae4c4b358849c41f56c0), check/fits EXIT:0; 26 frames read-open and deleted."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-19"
 game = "26.3"
