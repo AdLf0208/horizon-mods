@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.44"
+version = "0.2.45"
 published = "2026-12-17"
 game = "26.3"
 file = "modern_industrialization.hmod"
-sha256 = "57cabb98cbe9de41d8312257665bc4fe764fbda3519f51e46ece5ad1b0f5bb7f"
-changelog = """Assembler carry batch: registers the quantum machine hull block, advanced_motor, item_pipe x17 variants, superconductor_cable/pump/hatch components from the jar census; assembler table grew 137 -> 736 rows (331 jar assembler files, 84 carried). New rows BU9-BU11 in game: superconductor_energy_input_hatch x1 from quantum hull + superconductor cable at exactly 16000 FE with inputs consumed, advanced_motor x1, item_pipe x16; SELFTEST=assembler inversion FAIL + EXIT:1. Red 50303851872 (195 passed/3 failed on exactly the 3 new tests), green 50305565324: 198 tests, fmt/clippy 0 warnings, package x2 byte-identical 1,054,701 B sha256 57cabb98cbe9de41d8312257665bc4fe764fbda3519f51e46ece5ad1b0f5bb7f, check/fits EXIT:0, e2e PASS + EXIT:0."""
+sha256 = "fd09b3a335d3a12340c40607d66019217396db864920a2183d667d5e448cf97c"
+changelog = """Assembler component batch: 89 carried / 741 rows / 242 blocked; fire_clay_bricks, steel_tank and five new components registered; bronze furnace and assembler recipes run (16000/32000 FE, exactly 1 bronze_furnace / 1 assembler, all inputs consumed). Red 50425814050 failed exactly on 3 new tests + table pin 736 vs 741; green 50427060025: 201 tests, clippy 0 warnings, package x2 byte-identical 1,078,913 B sha256 fd09b3a335d3a12340c40607d66019217396db864920a2183d667d5e448cf97c, check/fits EXIT:0; SELFTEST=assembler run 50430686029 EXIT:1."""
 
 [[versions]]
 version = "0.2.33"
