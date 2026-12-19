@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.11"
+version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
 file = "minecolonies.hmod"
-sha256 = "fb8a24249ab4bb7448a5ecc96a6ee02e998aebfff615c10d9bf064a858bd99a0"
-changelog = """Cook job (Dining Hall): Job::Cook in colony chest pantry; three minecraft:wheat bake one minecraft:bread back into chest in one transaction at level_tick_post; colony counts Meals optional on read; job info reads N meals baked; blockhutcook block/loot/tag/tab/recipe + 35 regenerated art files (0 jar-derived bytes); 107 tests. In game default PASS + EXIT:0 with cooked bread/counter readout and summary; inverted SELFTEST EXIT:1. Red 50456842922 96 passed 11 failed new expectations EXIT:101; green 50467026418 (groundbox): 107 passed, clippy 0 warnings, package x2 byte-identical 97,129 B sha256 fb8a24249ab4bb7448a5ecc96a6ee02e998aebfff615c10d9bf064a858bd99a0, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "206ab55cfdebc167ccf5e54fba65bc5bd67bbf890d71af882f274a08e0800735"
+changelog = """Sawmill, the crafter family first hut (jar has no blockhutcrafter/job crafter; real first crafter is Sawmill / carpenter): blockhutsawmill, job sawmill, one minecraft:oak_log in colony chest becomes four minecraft:oak_planks via CraftKind rule, job info 1 items crafted; 113 tests. In game without hut assignment refused by name and log stays; with hut Fay carpenter, one log leaves chest, four planks return, job info reads 1 items crafted, emptied workbench waits; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming Ada holds minecolonies:scythe. Red 50477994755 98 passed 15 failed new expectations EXIT:101; final green 50480562567: 113 passed, clippy 0 warnings, package x2 byte-identical 102,018 B sha256 206ab55cfdebc167ccf5e54fba65bc5bd67bbf890d71af882f274a08e0800735, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.8"
