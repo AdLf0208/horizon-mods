@@ -20,6 +20,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.12"
+published = "2026-12-19"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "5d8c02c2182d407a64395b256f1e3b6679a9962177a4d5cbf397bff101230633"
+changelog = """Bundle delete confirmation view: runtime DeleteConfirm open captures active bundle id/name, cancel keeps, confirm deletes exactly captured bundle once, refuses closed/gone, 2 tests; lib DeleteConfirmView state widgets confirm cancel fourth view routed input hooks, Delete opens notice confirm delete name, Confirm/Cancel buttons + Escape, panel render, status confirm=; e2e confirm phase Confirm+Cancel in ctl ui no edit widget, bundles unchanged while open, Cancel keeps, Confirm deletes one; 52 tests. In game status with confirmation open confirm=Zap notice=confirm delete Zap bundles 14 unchanged; after Cancel confirm=- notice=delete cancelled bundles 14; after Confirm bundles=13 selected=Second confirm=- notice=deleted Zap; default PASS + EXIT:0, inverted SELFTEST=confirm EXIT:1 naming confirmation read confirm=- not deleted Zap. Red 50487252084 E0433 cannot find type DeleteConfirm EXIT:101; green 50493040018: 52 passed, clippy 0 warnings, package x2 byte-identical 48,449 B sha256 5d8c02c2182d407a64395b256f1e3b6679a9962177a4d5cbf397bff101230633, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
 version = "0.1.11"
 published = "2026-12-19"
 game = "26.3"
