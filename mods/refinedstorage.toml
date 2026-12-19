@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "d57d61414f0eb065cd8eda0c1ccf2819a534631d3cdff24f3ca6b1be53f016a0"
+changelog = """Detector direction and waterlogged states: declared direction/waterlogged beside powered on 16 detector blocks (384 state variants), jar directional models and textures, detector_node connection rule (back face opposite direction refused) and placement direction=clickedFace.opposite(); 200 tests, 0 warnings; hosted run 50542552146 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (east direction joins east, refuses west, rotated white detector 3/1 vs base 2, waterlogged=true, placed north reads direction=south) and SELFTEST=detectordirection EXIT:1. Package built twice byte-identical (783,598 B, sha256 d57d61414f0eb065cd8eda0c1ccf2819a534631d3cdff24f3ca6b1be53f016a0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-19"
 game = "26.3"
