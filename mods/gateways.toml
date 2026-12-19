@@ -38,6 +38,22 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "d23e58d6c8f113e7527af546018cffe1672325560d8434c4e5cca179d26c33cc"
+changelog = """Pearl size-driven model: gateways:size select property registered via register_select_item_model_property/item_model_select_property selecting small/medium/large textures, unbound draws large; pearl_model + 4 tests. In game parsed model diffs unbound-large 0, medium-medium2 0, small-medium 1008, small-large 1062, medium-large 1071; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50441898602 failed 4 E0425 EXIT:101; green 50442850430 + 50446621143: 113 tests, clippy 0 warnings, package x2 byte-identical 94,764 B sha256 d23e58d6c8f113e7527af546018cffe1672325560d8434c4e5cca179d26c33cc, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd"
+changelog = """Pearl tooltip: tooltip model/builders with 7 tests and one baseline expectation corrected to jar display names; frozen-world e2e tooltip heights. In game unbound 28 px shift 28, endless/blaze 87 px shift 157 (+70 = 7 lines), emerald grove 97 px shift 137 (+40 = 4 lines), frozen-world 0x0; default PASS + EXIT:0, inverted SELFTEST names 70px/7 lines vs expected 6 EXIT:1. Red 50425482711 failed compiling pearl_tooltip; green 50435757315 (groundbox): 111 tests, clippy 0 warnings, package x2 byte-identical 88,355 B sha256 aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd, check/fits EXIT:0; 14 frames read-open."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-17"
 game = "26.3"
