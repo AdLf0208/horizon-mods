@@ -39,6 +39,16 @@ sha256 = "f2348b85341dc1627c55ae68987ac8e3de9e8a5cb16bf3b564f1b4a83301cc05"
 changelog = """Dark prismarine slab pair: reinforced_dark_prismarine_slab converts to minecraft:dark_prismarine_slab carrying type and waterlogged copied from vanilla templates; 111 pairs; runtime PAIRS 110->111 plus properties arm and 2 tests; six jar-byte content files + item definition + block declaration + lang creative tab pickaxe tag; e2e phase 133; 290 tests. In game minecraft:dark_prismarine_slab[type=top,waterlogged=true] -> securitycraft:reinforced_dark_prismarine_slab[type=top,waterlogged=true] parsed; default PASS + EXIT:0, inverted SELFTEST=dark-prismarine-slab EXIT:1 naming waterlogged NOT copied. Red 50476751203 288 passed 2 failed new tests EXIT:101; green 50484549076: 290 passed, clippy 0 warnings, package x2 byte-identical 466,833 B sha256 f2348b85341dc1627c55ae68987ac8e3de9e8a5cb16bf3b564f1b4a83301cc05, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
+version = "0.3.18"
+published = "2026-12-17"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "cc631a84030cb2eec05f5964eeb464e5bcc4966fa8afafdbd71cfbd83f7d0887"
+changelog = """Add the crimson slab conversion pair (105th pair, phase 127): minecraft:crimson_slab[type=top,waterlogged=true] converts to securitycraft:reinforced_crimson_slab[type=top,waterlogged=true], 6 states, with two read-open disguise frames agreeing with parsed pixels.
+
+Proven hosted in run 50274872916 at 7ec3f5b: 278 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (phases 1-127) and named SELFTEST=crimson-slab EXIT:1. Package 447,589 B sha256 cc631a84030cb2eec05f5964eeb464e5bcc4966fa8afafdbd71cfbd83f7d0887."""
+
+[[versions]]
 version = "0.3.16"
 published = "2026-12-17"
 game = "26.3"
