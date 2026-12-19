@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.36"
+version = "0.2.37"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "80ce08003cf64d3c1903397bfcb1c780fdf14922ad5fe1a8be5b00f705054a55"
-changelog = """black_concrete family: BLACK_CONCRETE_FAMILY 33 + FAMILIES 34->35, 2 runtime + 1 glue tests; 32 styles with pillar/twist axis and 33-group wrap; content 2482->2761 files; phase 0z10 32 place/read-back + axis + default, phase 42 array->braid, vanilla->array, zag wrap, redstone cross-check. In game pillar/twist axis round-trip, array->braid, black_concrete->array, zag->black_concrete, redstone_block still converts. Red 50437571306 failed E0425 BLACK_CONCRETE_FAMILY EXIT:101; green 50438661703 + README re-run 50443037864: 129 tests, clippy 0 warnings, package x2 byte-identical 1,039,914 B sha256 80ce08003cf64d3c1903397bfcb1c780fdf14922ad5fe1a8be5b00f705054a55, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=concrete EXIT:1."""
+sha256 = "f2deb33ecb431024ef6e3a166ba6e3a7ea1000c9b868fdf7d7e3615e281d640c"
+changelog = """blue_concrete family: BLUE_CONCRETE_FAMILY and FAMILIES 36, 2 runtime + 1 glue tests; 32 styles with pillar/twist axis and vanilla blue_concrete wrap; content +279 files. In game phase 0z11 places/reads all 32 styles pillar[axis=x], twist[axis=z], default axis=y; phase 43 array->braid, minecraft:blue_concrete->array, zag->minecraft:blue_concrete, black_concrete still converts. Red 50448093792 failed E0425 BLUE_CONCRETE_FAMILY EXIT:101; green 50448710301: 132 tests, clippy 0 warnings, package x2 byte-identical 1,127,982 B sha256 f2deb33ecb431024ef6e3a166ba6e3a7ea1000c9b868fdf7d7e3615e281d640c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=blueconcrete EXIT:1."""
 
 [[versions]]
 version = "0.2.20"
