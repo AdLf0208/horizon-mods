@@ -18,12 +18,10 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
-version = "0.2.1"
-published = "2026-12-18"
+version = "0.2.2"
+published = "2026-12-19"
 game = "26.3"
 file = "apothic_spawners.hmod"
-sha256 = "d179c63cbd09e5f4b64e6f3c5d4e7774800e1144ed73e54626be8a6c0a806e01"
-changelog = """Add vanilla-spawner saved-data decode and modifier clicks: silk-touched vanilla spawner re-placed with min_delay 300/max_delay 900/spawn_count 3/max_nearby 8/player_range 24/spawn_range 5 and zombie; in-place conversion carried 250/850/2/7/20/3 skeleton and consumed one item; sugar 200->190, quartz inverse ->200, chorus no_ai 1b, stick control unchanged; shared decode_vanilla_spawner + consume-only-on-success guard.
-
-Proven hosted in run 50302359893 at 7ec3f5b: 16 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 32,599 B sha256 d179c63cbd09e5f4b64e6f3c5d4e7774800e1144ed73e54626be8a6c0a806e01."""
+sha256 = "e8ad44413b5232fee3c0c85a81b115a9a1af3bd52804972eb8f10f7be85309fe"
+changelog = """Contained mob spinning display: runtime MobDisplay and 90-row MOB_DISPLAYS table (main model layer texture sprite bounding size), mob_display, display_scale, spin_degrees_per_tick; spawner.rs block_entity_submit bakes layer with ClientHost::bake_layer and draws with SpawnerRenderer pose entity model frame converted y-up draw.spin draw.keep, block_entity_update_tag sends client NBT; e2e offscreen display differential empty cage vs zombie fixed 2-block camera; 20 tests. In game display pixels differing zombie vs empty cage 469 (min 80); default PASS + EXIT:0, inverted SELFTEST EXIT:1 265 px. Red 50482775219 17 passed 3 failed new display tests EXIT:101; in-game red 50487978002 0 differing pixels fixed by client tag; green 50494501201: 20 passed, clippy 0 warnings, package x2 byte-identical 38,664 B sha256 e8ad44413b5232fee3c0c85a81b115a9a1af3bd52804972eb8f10f7be85309fe, check/fits EXIT:0; 2 frames read-open."""
 
