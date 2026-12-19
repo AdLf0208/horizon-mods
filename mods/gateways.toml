@@ -38,6 +38,15 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5adb9d7c3e122e0be7cd4c04d16f0218de70d63ee65deacb9b88329b97ad0e19"
+changelog = """Gateway pearl colour tint: gate_pearl item now carries jar tint colors and the runtime computes the pearl tint from the gateway's bound color source; 115 tests, 0 warnings; hosted run 50474265628 default e2e PASS EXIT:0 (tint bound cosine vs alternate; item-mask comparison) and SELFTEST EXIT:1. Package built twice byte-identical (95,962 B, sha256 5adb9d7c3e122e0be7cd4c04d16f0218de70d63ee65deacb9b88329b97ad0e19), check/fits EXIT:0; 5 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-19"
 game = "26.3"
