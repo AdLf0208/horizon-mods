@@ -32,14 +32,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.18"
+version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
 file = "extradisks.hmod"
-sha256 = "525384c86b496c8fa8fcbfe249bf29c3ececcf25dd605dfc0bdcdb492d430e9c"
-changelog = """Add the eight item storage parts (256k ... infinite_item_storage_part): all eight given, read back with count 3 and no extradisks:storage component, /extradisks disk info refuses each by name while the infinite item disk differential carries the component after a 1,000-item insert.
-
-Proven hosted in run 50298841110 at 7ec3f5b: 39 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 148,661 B sha256 525384c86b496c8fa8fcbfe249bf29c3ececcf25dd605dfc0bdcdb492d430e9c."""
+sha256 = "1bce137e9609c8ab0395af28bdbf78bc3c916f4b3332e11beadd8eb07d8713d0"
+changelog = """Two withering processors: raw_withering_processor and withering_processor items registered and never storage; both processors given 2, read back with stack count, /data get entity @s Inventory shows no extradisks:storage/fluid_storage component, /extradisks disk info refuses each by name. Red 50367404018 failed exactly the_processors_are_the_jars_and_are_never_storage (39 passed 1 failed); green 50438584423: 40 tests, clippy 0 warnings, package x2 byte-identical 152,528 B sha256 1bce137e9609c8ab0395af28bdbf78bc3c916f4b3332e11beadd8eb07d8713d0, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1."""
 
 [[versions]]
 version = "0.2.14"
