@@ -32,6 +32,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "c0cace3a5b495f2bb3691e15aa319b6c609868a45ce5e6d03761d15658e8bd13"
+changelog = """Information screen click-through: ScreenClickPart BlockPart on rftoolsbase:information_screen queues the click; screen server tick drains it with fake_player plus perform_action_scoped(PlayerAction::UseOn) using the players exact stack or empty hand, and opens the behind blocks own menu when a menu was the only effect; one-tick delay because fake_player refuses inside the players own click turn; runtime screen_forward and ForwardedUse::ends_click pure rules unit-tested; 93 tests. In game lever powered=false -> click on screen -> powered=true; direct lever click toggles back; chest behind screen opens its menu; stone behind changes nothing and opens nothing; default PASS EXIT:0 A-AN, inverted SELFTEST_S22 FAIL EXIT:1. Red 50462209166 91 passed 2 failed new tests EXIT:101; green 50481710856: 93 passed, clippy 0 warnings, package x2 byte-identical 113,241 B sha256 c0cace3a5b495f2bb3691e15aa319b6c609868a45ce5e6d03761d15658e8bd13, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "750696ea178c24794b9f1cbfa23d5ab98e6bc5f170bcf03b64491300048e2425"
+changelog = """Information screen dynamic readout: ScreenMode/ScreenPower/screen_neighbour/screen_anchor/screen_power_text/screen_bar_fraction/screen_line with 6 new tests; ScreenPart tick/update-tag/submit, ENERGY neighbour read, wrench toggle in right_click_block, /rftoolsbase screen command; 91 tests total. In game screen at 201,101,4 facing west against 600 FE infuser reads energy=600 capacity=60000 mode=power, wrench toggles mode=graph then back power, stone neighbour reads energy=none; drawn power text 600/60000 FE and graph 1% match parsed modes; default PASS + EXIT:0, inverted SELFTEST_S21 EXIT:1. Red 50436748963 failed E0422/E0425/E0433 missing symbols EXIT:101; green 50454640008: 91 tests, clippy 0 warnings, package x2 byte-identical 109,372 B sha256 750696ea178c24794b9f1cbfa23d5ab98e6bc5f170bcf03b64491300048e2425, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-17"
 game = "26.3"

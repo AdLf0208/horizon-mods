@@ -50,8 +50,9 @@ header and footer).
 | `/back` | back to where you died, or where your last teleport took you from (warmup and cooldown as any teleport) |
 | `/playtime [player]` | how long you (or a player who is on) have played here |
 | `/claim`, `/claim info`, `/unclaim` | claims the chunk you stand in (all its height), says whose it is, frees it (`smp.claims.override`: anyone's) |
-| `/claim show` | toggles walls for you only, until you toggle it off: full-height translucent walls (text displays only your client holds) on every border between claims within two chunks of you, and around the chunk you stand in. Green is yours or a trusting owner's, red someone else's, white free land; the chunks of one claim share a single outer wall |
-| `/claims` | your chunks, how many you may hold, and who you trust |
+| `/claim settings` | opens a chest menu of 20 toggles for all your land: click a toggle (or its dye below it) to turn it on or off; saved at once. They apply to visitors only (anyone but you, those you `/trust`, your team when `/claim trust-team` is on, and holders of `smp.claims.override`); members keep full access. See *Claim settings* under Claims |
+| `/claim show` | toggles walls for you only, until you toggle it off: full-height translucent walls (text displays only your client holds) on every border between claims within four chunks of you, seen from far away. Green is yours or a trusting owner's, red someone else's, free land is not drawn; the chunks of one claim share a single outer wall |
+| `/claims` | your claim areas, one line each under a dimension heading, how many chunks you may hold, and who you trust |
 | `/claims map` | the claimed chunks around you in the chat, 11 by 11 chunks with north up: `O` where you stand, `#` yours, `+` an owner who trusts you, `X` someone else's, `-` free |
 | `/pc <message>` | proximity chat: only you and the players within 64 blocks of you, in your dimension, read it (as `[Nearby] name: message`, with your nickname if you have one); you're never told who heard it, and the console logs it. Muted players can't use it and chat-guard checks it by default; a server whose `punishments.toml` or chat-guard settings were written before should add `pc` to `muted-commands` and `commands.messages`. `/smp off chat` turns it off |
 | `/pingsound`, `/pingsound on`, `/pingsound off` | whether you hear a ding when someone names you in chat or `/msg`s you; turns it on or off |
@@ -60,7 +61,7 @@ header and footer).
 | `/team create <name>`, `/team rename <name>` | founds a team and makes you its owner (free; you are in no other); renames yours (owner) |
 | `/team invite <player>`, `/team accept [team]`, `/team deny [team]` | the owner asks a player on (60 s, a clickable chat line like `/tpa`); the invitee answers |
 | `/team leave`, `/team kick <player>`, `/team transfer <player>`, `/team disband` | leave (the owner can't until they transfer or disband); the owner removes a member (offline ones too), hands the team over, or removes it with its homes and claim trust (asks to confirm within 15 s) |
-| `/team info [team]`, `/team list` | members (online or offline), owner, homes and pvp setting of a team; every team |
+| `/team info [team]`, `/team list [page]` | the owner and members of a team; every team, the biggest first, 10 a page |
 | `/team pvp on\|off` | owner: whether teammates' melee hits hurt each other (off by default); applies at once, the team is told |
 | `/team chat <message>`, `/tc`, `/tc <message>` | one message to your team; `/tc` switches your chat between your team and everyone |
 | `/team home [name]`, `/team homes`, `/team sethome <name>`, `/team delhome <name>` | the team's homes: go (warmup, cooldown and `/back` as `/home`), list (click one, "used of cap"), set one where you stand (any member), delete one (the owner any; a member those they set) |
@@ -72,7 +73,7 @@ header and footer).
 | `/sidebar off`, `/sidebar on`, `/sidebar` | hides the scoreboard sidebar for you (remembered), shows it again |
 | `/smp status`, `/smp off [part\|all] [reason]`, `/smp on [part\|all]` | `smp.switch`: the emergency switches (below) |
 | `/ledger [page]`, `/ledger <player> [page]`, `/ledger minted` | `smp.ledger`: the coin ledger (`audit.log`): the newest coin movements (who to whom, how much, why, when), one player's, or the coins the server made and destroyed in each of the last 6 hours and what made most of them. Reads the end of the file (1 MB) only when asked |
-| `/smpadmin claims <player>`, `/smpadmin homes <player>` | `smp.admin.claims`, `smp.admin.homes`: any player's claims (each area of touching chunks: dimension, corners, chunks and size; who they trust), or homes. The player may be offline: found by the server's names (accounts, `usercache.json`) or the name they left with. A click on a home teleports there; on a claim, puts the teleport (at your height) in the chat box. Others get vanilla's unknown command |
+| `/smpadmin claims <player>`, `/smpadmin homes <player>`, `/smpadmin teamhomes <team>` | `smp.admin.claims`, `smp.admin.homes`: any player's claims (each area of touching chunks: dimension, corners, chunks and size; who they trust), or homes, or a team's homes. The player may be offline: found by the server's names (accounts, `usercache.json`) or the name they left with. A click on a home (a player's or a team's) teleports there; on a claim, puts the teleport (at your height) in the chat box. Others get vanilla's unknown command |
 
 **Dedicated server console & RCON.** Read-only inspection and admin commands can also be run directly from the server console or RCON without a logged-in player account: `/bal <player>` / `/balance <player>`, `/baltop [page]`, `/eco stats`, `/eco give` / `/eco take` (and `/money ...`, recorded as `"by": "console"` in `audit.log` without creating a console account), `/worth <item>`, `/market [item]` (text status/movers or item price/base/moves/volume summary instead of a chest menu), `/ledger [player|minted]`, `/smp [status|on|off]`, `/smpadmin claims|homes <player>`, `/realname <nick>`, `/nick <player> <nick>`, `/rules`, `/warps`, `/delwarp <name>`, `/playtime <player>`, `/casino help|top`, `/lottery`, and `/coinflip list`. Player-only commands return a clear error without affecting in-game players.
 
@@ -265,6 +266,30 @@ stopped first; a chunk an operator forced already is used and left forced. `/bac
 
 **Random start.** A player who joins for the first time, with no spawn point (bed, respawn anchor or command), starts at a random spot on `/rtp`'s ring, at once: no warmup, no cooldown, and moving doesn't call it off. The game's join hook (`player_spawn_location`) asks the terrain generator for dry land on the ring and places the player there, so they never appear at the world spawn and no teleport follows; once that chunk is loaded it is checked (trees, lava and cacti come with the decoration), and a spoiled spot is replaced by a regular `/rtp` search. Where the game cannot tell the terrain, the player is placed at the world spawn and sent when the land has loaded. Every death after that sends a player without a spawn point the SMP has seen set to a random spot, including veterans: a bed set before this feature isn't known to it, so it is overridden until the player sleeps in a bed again (or sets an anchor). Players with one it has seen are left where vanilla puts them. A random start happens only in the Overworld. It is not a teleport of the player's own: it leaves `/back` where it was (after a death, the place they died, which the SMP notes as the death happens, even when they respawn before its next look) and starts no teleport cooldown. A newcomer's first start starts no `/rtp` cooldown either; a respawn's does, so dying over and over is no free `/rtp`.
 
+**Claim settings.** `/claim settings` opens a chest menu of 20 toggles, one set for all of an owner's chunks, saved in
+`claims.json`. They apply to visitors only; the owner, players they trust, their team (`/claim trust-team`) and holders of
+`smp.claims.override` keep full access. A block, item or entity that is in no category below stays protected, so a gap
+in the lists never opens land to visitors.
+
+- *Visitors may*, each off by default but trading: break blocks (crops also count for farming); place blocks (a crop also
+  for farming); doors, trapdoors and fence gates; redstone (buttons, levers, pressure plates, repeaters, comparators, note
+  blocks, daylight sensors, tripwire hooks); containers (chests, barrels, shulker boxes, hoppers, dispensers, droppers,
+  furnaces, smokers, blast furnaces, brewing stands, crafters); crafting stations (crafting table, anvil, enchanting
+  table, smithing table, grindstone, loom, stonecutter, cartography table); beds and respawn anchors; farming (harvest
+  or plant crops, bone meal, hoes, seeds, composters, farmland); buckets (fill, empty); animals (hit, breed, feed,
+  shear, milk, leash, name, saddle); item frames, armor stands and paintings; boats and minecarts (ride, place, break);
+  trading with villagers and wandering traders (**on** by default; leading, naming and shearing a villager are the
+  animals').
+- *The world may come in* (off by default: kept out): fluids flowing in from outside (and dispensed water or lava),
+  fire spreading in, lava lighting it and dispensed fire, explosions breaking the claim's blocks (its animals and
+  frames stay spared), projectiles from outside hitting its blocks (a shot at an animal, frame or vehicle follows that
+  toggle instead), pistons pushing blocks in from outside (blocks leaving the claim or broken by a piston stay refused), and mobs that grief (creepers, endermen, ghasts, withers and the
+  like) breaking, taking or placing blocks near it.
+- *PvP* (**on** by default): off, melee hits between players are blocked where the victim stands in the claim, the owner included.
+
+Pressure plates and tripwires stepped on by a visitor can't be told apart from anyone's by the mod API (its step hooks
+fire for mod blocks only), so the redstone toggle covers clicking them, not stepping on them, which stays open as before.
+
 **Claims.** In a claimed chunk, only its owner, the players they trust and holders of `smp.claims.override` (only while in creative) break blocks or right
 click blocks: doors, chests, levers, buttons, placing a block, a bucket or flint on a block. Anyone else's click does
 nothing, and the action bar says whose land it is. The chunks a player may hold grow with the time played here
@@ -432,7 +457,7 @@ folder is untouched until the mod first runs on it; it changes no block and no p
 | `casino.json` | the day's ledger: each player's bets, wins and rounds today (the daily loss cap), the day's biggest wins, each game's totals, the pot's last sweep |
 | `pings.json` | the players who turned chat pings off (`/pingsound off`) |
 | `teams.json` | each team (owner, members, pvp, homes with who set them), the claim owners who trust their team, and the staff who spy on team chat |
-| `claims.json` | each claimed chunk (`<dimension> <chunk x> <chunk z>`) with its owner, and whom each owner trusts |
+| `claims.json` | each claimed chunk (`<dimension> <chunk x> <chunk z>`) with its owner, whom each owner trusts, and `settings`: for each owner (UUID) the toggles of `/claim settings` that differ from their default (`{"<uuid>": {"doors": true}}`); a file without `settings` reads as every default, which is how claims behaved before |
 | `audit.log` | one JSON line per change, written before the change: `time` (ms), `kind` (`open`, `pay`, `grant`, `ah_listing_fee`...), `amount`, `from`/`to` with their balance before, `by` for an operator, `to_pool`/`from_pool` with `pool_before` and `reason` for a pool's movement, `flow` (`minted` or `burned`) for money the server made or destroyed (a market sale or purchase, the daily reward, `/eco give` and `take`); a trade's line (`trade`: both players, their items and money) comes before its swap, `trade_failed` after one that didn't go through |
 
 `economy.json` is written whole to a temporary file, flushed and renamed over the old one, at most once a server tick
@@ -452,7 +477,7 @@ the `permissions` mod or another handler, a role grants a node (Admin holds `smp
 | `smp.switch` | `/smp`, `/smp on\|off\|status` |
 | `smp.nick.others` | `/nick <player> <nick>` |
 | `smp.nick.bypass` | the `ops_only` rule, the first nickname's playtime and the nickname cooldown |
-| `smp.admin.claims`, `smp.admin.homes` | `/smpadmin claims`, `/smpadmin homes` |
+| `smp.admin.claims`, `smp.admin.homes` | `/smpadmin claims`, `/smpadmin homes` and `/smpadmin teamhomes` (homes) |
 | `smp.admin.auction` | `/ah cancel` on another player's listing |
 | `smp.setspawn` | `/setspawn` |
 | `smp.warp.manage` | `/setwarp`, `/delwarp` |
@@ -547,3 +572,19 @@ server is the owners' decision.
   roses), ghasts, blazes, creepers, endermen, ravagers, zombies (doors), silverfish, breezes, and the ender dragon
   cannot break, ignite, or place blocks inside claimed chunks while villager/allay/piglin/sheep/snow-golem farms keep
   vanilla behavior. No mod API change.
+
+### 0.38.23
+
+- Claims: `/claims` and `/smpadmin claims <player>` now list one line per area (`x 0 to 31, z 0 to 15 (2 chunks)`)
+  under a heading per dimension (`Overworld:`, `The Nether:`), so each fits on a chat line instead of wrapping. No
+  mod API change.
+
+### 0.39.0
+
+- Claims: `/claim settings`, a chest menu of 20 per-owner toggles (13 for what visitors may do, 6 for what the world may
+  bring in, and PvP) stored in `claims.json` under `settings`. Defaults are today's behaviour, so existing files and
+  worlds change nothing until an owner flips a toggle. Block, item and entity categories are matched by id; anything
+  uncategorized stays protected. Pressure plate and tripwire stepping is not enforceable (no mod API hook for vanilla
+  blocks) and arrow or other projectile damage to players is not covered by the PvP toggle. Only water and lava buckets
+  in a dispenser count as fluids. Going back to 0.38 or older keeps claims and trust but drops `settings` on that
+  release's next claim save, so every owner is back on the defaults. No mod API change.

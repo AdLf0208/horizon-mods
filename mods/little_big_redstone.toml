@@ -29,6 +29,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "403dbb5fe2f2630e254bbdb8e1f9ba4295a7e5ec0495b424060e9990a57e7740"
+changelog = """Add the logic array (and floppy disk): a saved board travelling between microchips, with the harness fixed to protect the player from the dragon and retry a swallowed use; the red 4 tests at todo!() then green 123 passed.
+
+Proven hosted in run 50273453792 at 7ec3f5b: 123 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 10 read-open frames. Package 107,215 B sha256 403dbb5fe2f2630e254bbdb8e1f9ba4295a7e5ec0495b424060e9990a57e7740."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"

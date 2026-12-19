@@ -39,7 +39,7 @@ pub(super) fn usages(commands: &mut Vec<Usage>) {
         "team disband",
         "team disband confirm",
         "team info [team:word]",
-        "team list",
+        "team list [page:integer]",
         "team pvp on",
         "team pvp off",
         "team chat <message:text>",
