@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc"
+changelog = """World Reader daytime integer aspect: LevelRef::day_time through the integer bridge arm; runtime DayTime, MINECRAFT_DAY, world_daytime, WorldView.day_time, world_reading clamp, world_integer_reading plus tests; support integer bridge arm; e2e phase AS; 97 tests. In game store reads integer:1000 at day time 1000 then integer:18000 at 18000, cable channel 15 both; default PASS + EXIT:0, inverted SELFTEST=AS EXIT:1 naming stored variable integer:1000 expected integer:1001. Red 50489571088 19 compile errors new test names EXIT:101; green 50494093313: 97 passed, clippy 0 warnings, package x2 byte-identical 233,192 B sha256 36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-17"
 game = "26.3"
