@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.27"
+version = "0.2.28"
 published = "2026-12-17"
 game = "26.3"
 file = "artifacts.hmod"
-sha256 = "1553fc13216d883107bc1629862eb96932fa8c0b8b248e29d22ef47cc6836df1"
-changelog = """Vampiric glove: DamageAbsorption heal on landed melee attack; carried glove heals nothing (10.0 stays), worn glove heals capped 1.0 on 10 HP cow (10.0->11.0), cow at 2 HP heals min(cap, 0.2x2)=0.4 (10.0->10.4); unknown-id refusal remains. Red 50425767471 failed EXIT:101 exactly with 35 designed errors (24 E0425 + 2 E0599 + 9 E0609); green 50437403805: 63 tests (60 runtime + 3 schema), clippy 0 warnings, package x2 byte-identical 105,155 B sha256 1553fc13216d883107bc1629862eb96932fa8c0b8b248e29d22ef47cc6836df1, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1."""
+sha256 = "69d9987a513f8db46fb36dd55feb344abd75660102629e15899dd7a8c50e3d68"
+changelog = """Flame Pendant: on hurt from a living attacker roll strikeChance 0.40; if attacker not fire-immune and attackable ignite it fireDuration 10s and grant wearer minecraft:fire_resistance fireDuration*20 ticks amplifier 0 then 2s item cooldown; 66 tests. In game worn pendant grants fire resistance 176t after hit, attacker Fire 0->173t, merely carried no effect, fire-immune attacker no fire resistance, hurt cooldown blocks equip then allows after; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming feature chest absent. Red 50458489803 35 designed errors missing FlamePendant EXIT:101; green 50467742914 (groundbox): 66 passed, clippy 0 warnings, package x2 byte-identical 109,520 B sha256 69d9987a513f8db46fb36dd55feb344abd75660102629e15899dd7a8c50e3d68, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.22"
