@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.35"
+version = "0.2.36"
 published = "2026-12-17"
 game = "26.3"
 file = "hostilenetworks.hmod"
-sha256 = "b0741cb20d29beab2c75747ebcb7227aa88e071a3a454c3cdf9c53cc08f7a0a2"
-changelog = """Warden data model row: runtime WARDEN const + MODELS entry + table test; e2e phase 41. Warden model set at 2,000,000 FE with tier self_aware data 1254; base-drop slot merges end_prediction x6->x7->x8; FE 2000000->1388160->776320 exactly 611,840 per run (239x2560); fabricator rows 0-1 produce echo_shard x2 and sculk_catalyst x4, optional rows excluded, earlier outputs unchanged; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50457670826 warden is carried test failed 62 passed 1 failed EXIT:101; green 50459165699: 63 passed, clippy 0 warnings, package x2 byte-identical 81,652 B sha256 b0741cb20d29beab2c75747ebcb7227aa88e071a3a454c3cdf9c53cc08f7a0a2, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "1d84090d5b70dc24b397a540c1990be469a2d041e47f3d7d8fc3de711beddfb5"
+changelog = """Zombified piglin data model row: runtime ZOMBIFIED_PIGLIN const + MODELS entry + table test; e2e phase 42 and PASS clause; 64 tests. In game model set 2,000,000 FE reads model hostilenetworks:zombified_piglin tier self_aware data 1254; two runs leave 1938816 then 1877632 FE exactly 61,184 = 239x256 each; base slot nether_prediction x1/x2; rows fabricate rotten_flesh x64 then gold_ingot x8; warden rows and earlier outputs unchanged; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected 1 overworld_prediction got 0. Red 50464758404 zombified_piglin is carried test failed 63 passed 1 failed EXIT:101; green 50476531387: 64 passed, clippy 0 warnings, package x2 byte-identical 81,829 B sha256 1d84090d5b70dc24b397a540c1990be469a2d041e47f3d7d8fc3de711beddfb5, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.26"
