@@ -40,12 +40,12 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
-version = "0.2.17"
+version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
 file = "integratedcrafting.hmod"
-sha256 = "59751fc8794a803d870df531e4f963258d776b3a48ea6a6ff7360829908d70e6"
-changelog = """Interface drops what it holds: Hooks::block_drops writes saved compound onto drop as vanilla minecraft:block_entity_data tagged id=integratedcrafting:interface minus container mirror; block declares block_container_keeps_contents so contents are not scattered; MIRROR_KEY/carried_key + 2 tests, INTERFACE_ITEM/TYPE_ID/carried_data/entity_patch/on_block_drops + 1 test. In game W break reply drops part_interface_crafting x1, dropped item block_entity_data ic_slots oak_log x2..oak_planks x4 id integratedcrafting:interface, placed interface restores slots; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1. Red 50435785608 failed EXIT:101 6 errors naming new surface; green final 50445055542 (groundbox): 119 tests, clippy 0 warnings, package x2 byte-identical 91,418 B sha256 59751fc8794a803d870df531e4f963258d776b3a48ea6a6ff7360829908d70e6, check/fits EXIT:0; 5 frames read-open."""
+sha256 = "2747ab02a25ef95a0ccffa7b2eb3c4d69dfb0c2aae5941c24225ab36abf48fa9"
+changelog = """Settings screen priority button: pending-priority ring + third button (layout 226), saved next_priority third data slot, menu-button id 3, request spend-on-accept, priority command; data_slots 3. In game priority button clicked twice, pending priority reached the job (priority 2), status idle, plain request carries no priority, cancel plain job; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming priority 2 vs expected 0. Red 50448820481 failed 28 errors on new surface EXIT:101; green 50455098720 (groundbox): 123 tests, clippy 0 warnings, package x2 byte-identical 93,674 B sha256 2747ab02a25ef95a0ccffa7b2eb3c4d69dfb0c2aae5941c24225ab36abf48fa9, check/fits EXIT:0; 6 frames read-open."""
 
 [[versions]]
 version = "0.2.14"
