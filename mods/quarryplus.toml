@@ -39,12 +39,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
-version = "0.2.24"
+version = "0.2.25"
 published = "2026-12-17"
 game = "26.3"
 file = "quarryplus.hmod"
-sha256 = "cd2030827c2508abdf45d717a16bf469f853f5b34dac524946172429ac7001cc"
-changelog = """Waterlogged frame edge fix: fluid_removal treats any state carrying waterlogged property as upstream BucketPickup branch regardless of value (dry slab no longer replaced with damming frame); 91 tests. In game phase Y chain+edge reads 625/10000 FE, pump 2 cells, tank 2000 mB minecraft:water, slab remains waterlogged=false and no damming frame; default PASS + EXIT:0, SELFTEST=1 EXIT:1 and Y inversion run 50455840996 expected 1000 got 2000 EXIT:1. Red 50452553789 a_dry_waterlogged_block_is_still_a_bucket_pickup failed 90 passed 1 failed EXIT:101; green package run 50457009876: 91 tests, clippy 0 warnings, package x2 byte-identical 84,184 B sha256 cd2030827c2508abdf45d717a16bf469f853f5b34dac524946172429ac7001cc, check/fits EXIT:0; 2 frames read-open."""
+sha256 = "2097ab1538fe177eebee0907ed1fcc0d372c9a1c7762aeba677e3d9812e3fb00"
+changelog = """Pump edge double charge fixed: PumpPlan::new(chain, edge_candidates) dedupes and drops chain-overlapping edges; cost=(chain+kept edges)x125 pure rule no world write; 93 tests. In game phase J reads 750/10000 FE pump 1 cells with corner edge dammed, phase Y reads 750/10000 FE pump 2 cells tank 2000 mB minecraft:water; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and Y inversion run 50476340120 EXIT:1 naming pump charged 750 FE vs expected pre-fix double charge 625. Red 50472155528 2 E0599 PumpPlan::new EXIT:101; green 50473351828: 93 passed, clippy 0 warnings, package x2 byte-identical 85,038 B sha256 2097ab15b2c3930c0c1fb53ecb199dab5a3bdb64dd2c02fde43f60e91dc3b03a, check/fits EXIT:0; 6 frames read-open."""
 
 [[versions]]
 version = "0.2.15"
