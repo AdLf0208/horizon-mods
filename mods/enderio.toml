@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.21"
+version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
 file = "enderio.hmod"
-sha256 = "ba8acd795e672c7b405596a85706ced61a43ac1e7f891f615f6605446810b784"
-changelog = """Alloy ingots and alloy smelting: 8 alloy ingot items, 6 alloy_smelting recipes carried (pulsating x2/4800 FE, redstone x1/3200, energetic x2/4800, vibrant x2/5600, soularium x1/5600, conductive), object-shaped ingredient decoder now walks neoforge:compound to children (fixing real port defect where alloy smelter made 0 soularium_ingot); 19 c: tags, 24 asset files, lang + creative tab. In game all six recipes smelted exact output, consumed every input and spent exact FE; conductive alloy travelled conduit -> chest -> chest menu -> hotbar -> item conduit recipe x8; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50451681072 104 passed 3 failed census tests EXIT:101; green attempt 50454565208 failed e2e 0 soularium; green 50456204569: 107 tests, clippy 0 warnings, package x2 byte-identical 184,935 B sha256 ba8acd795e672c7b405596a85706ced61a43ac1e7f891f615f6605446810b784, check/fits EXIT:0; 7 frames read-open."""
+sha256 = "6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84"
+changelog = """Alloy smelter menu and screen: data/enderio/horizon/menu/alloy_smelter.json mod menu type with 4 container slots 2 data slots output take-only; runtime ALLOY_MENU data-slot/screen constants alloy_progress_fraction alloy_screen_layout alloy_write_data + 3 tests and compile-time screen bounds; support AlloySmelterClick opens menu on right-click, AlloySmelterScreen screen layout + screen_draw arrow, tick writes data slots; lib part registrations; leg AG; 110 tests. In game screen title Alloy Smelter menu_slots 40; iron/copper into slots 300/301 with 64,000 FE pushed; menu output conductive alloy 2 energy 60800; output clicked into player slot and inventory counts 2; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming alloy smelter menu read 2 conductive alloy. Red 50460763656 107 passed 3 failed new tests EXIT:101; green 50471859464: 110 passed, clippy 0 warnings, package x2 byte-identical 189,388 B sha256 6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84, check/fits EXIT:0; 8 frames read-open."""
 
 [[versions]]
 version = "0.2.20"
