@@ -33,14 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.30"
+version = "0.2.31"
 published = "2026-12-17"
 game = "26.3"
 file = "hostilenetworks.hmod"
-sha256 = "e7ec446c9b31d6b4c5ab0f6c265acb45407026f4e58ea8c0b081e29adee91e1d"
-changelog = """Add the shulker data model: sim_cost 512, matrix input, end_prediction base drop and fabricator rows shulker_shell x8 / end_rod x4 (no optional row, no variants); infer twice costs 239*512 FE each and banks end_prediction while outputs stay independent.
-
-Proven hosted in run 50283839036 at 7ec3f5b: 58 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 80,640 B sha256 e7ec446c9b31d6b4c5ab0f6c265acb45407026f4e58ea8c0b081e29adee91e1d."""
+sha256 = "6e18b3a64598673c20a565a68783bbfc59f91a47e3352700a7ea1be59e0891f8"
+changelog = """wither_skeleton model row (29th model): inference runs 3x at exactly 183,552 FE each (239x768), banking nether_prediction x1/x2/x3 and fabricating bone x24, coal x32, wither_skeleton_skull x3. Red run 50402955577, green run 50408426578; 59 tests; package 80,870 B sha256 6e18b3a64598673c20a565a68783bbfc59f91a47e3352700a7ea1be59e0891f8."""
 
 [[versions]]
 version = "0.2.26"
