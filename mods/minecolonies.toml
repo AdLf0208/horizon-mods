@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.10"
+version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
 file = "minecolonies.hmod"
-sha256 = "460b99539904a9ce7dac6ec2e58ec197dcc3c5f02e3c952c9b0486e5e0053831"
-changelog = """Guard job: Job::Guard, four huts, GUARD_TOOL/GUARD_*, Step::Attack, MobSighting, guard_target, guard_step, colony killed counter with optional saved Killed field; guard tower block entity, guard_work via LevelRef::entities_in + MobCategory::Monster + EntityRef::hurt/mob_attack, nearby_mobs, N mobs killed in job/colony info; guard tower art/block/loot/tag/tab/recipe. In game phase Q without tower assignment refused by name; Dee Guard with tower holding nothing request iron_sword; unarmed mob untouched; sword leaves chest request clears; guard kills mob, job info reads 1 mobs killed, saturation 50/60; default PASS + EXIT:0, inverted guard SELFTEST EXIT:1 hostile mob must still stand. Red 50445210399 failed 86 passed 16 failed exactly new expectations; green 50450772432: 102 tests, clippy 0 warnings, package x2 byte-identical 92,918 B sha256 460b99539904a9ce7dac6ec2e58ec197dcc3c5f02e3c952c9b0486e5e0053831, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "fb8a24249ab4bb7448a5ecc96a6ee02e998aebfff615c10d9bf064a858bd99a0"
+changelog = """Cook job (Dining Hall): Job::Cook in colony chest pantry; three minecraft:wheat bake one minecraft:bread back into chest in one transaction at level_tick_post; colony counts Meals optional on read; job info reads N meals baked; blockhutcook block/loot/tag/tab/recipe + 35 regenerated art files (0 jar-derived bytes); 107 tests. In game default PASS + EXIT:0 with cooked bread/counter readout and summary; inverted SELFTEST EXIT:1. Red 50456842922 96 passed 11 failed new expectations EXIT:101; green 50467026418 (groundbox): 107 passed, clippy 0 warnings, package x2 byte-identical 97,129 B sha256 fb8a24249ab4bb7448a5ecc96a6ee02e998aebfff615c10d9bf064a858bd99a0, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.8"
