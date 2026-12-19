@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-19"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "3906af6c1e59a3692aa5b3a976ebe70d5d6fc56367435d16c8e0e9664cf8db22"
+changelog = """Assembler next component batch: registered titanium tank, superconductor coil blocks/items plus redstone battery, silicon battery, small heat exchanger, and gate and arithmetic logic unit items; assembler census 757->765 rows, 210 tests, 0 warnings; hosted run 50532655793 default e2e PASS EXIT:0 (BU20/21/22 16,000 FE rows, exact counts, inputs consumed) and SELFTEST=assembler run 50529188264 EXIT:1. Package built twice byte-identical (1,143,256 B, sha256 3906af6c1e59a3692aa5b3a976ebe70d5d6fc56367435d16c8e0e9664cf8db22), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
 version = "0.2.47"
 published = "2026-12-19"
 game = "26.3"
