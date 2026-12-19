@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-19"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "b0f818718878d8df4ec4849ebd6d5242429e831e78c2462f731a8b469703b9c9"
+changelog = """Locked copper door: createdeco locked copper door item/block, door tags, lower-half-only loot, pickaxe tag, generated assets and shapeless copper door + redstone torch recipe; 26 unit tests, 0 warnings; hosted run 50529247382 default e2e PASS EXIT:0 (craft, place, lower-half loot drops 1, upper-half differential 1, stonecut/support checks) and SELFTEST EXIT:1. Package built twice byte-identical (106,087 B, sha256 b0f818718878d8df4ec4849ebd6d5242429e831e78c2462f731a8b469703b9c9), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-19"
 game = "26.3"
