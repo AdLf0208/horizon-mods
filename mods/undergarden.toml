@@ -35,6 +35,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "2b03e75afa08256650b832f8b3e3c50018570cead11a4836319b82a3f4656366"
+changelog = """Delta family in the ink and veil bogs: ink_mushroom_bog and veil_mushroom_bog carried; POINTS 16->18 in BIOMES 12->14 /undergarden status biomes=14 points=18; both keep undergarden:bog_delta at step 4 so undergarden:delta runs in all three mushroom bogs; 52 tests. In game ink bog virulent_mix 92, veil bog 5, Overworld 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected no virulent_mix found 92. Red 50479140012 49 passed 3 failed EXIT:101; green 50486779931: 52 passed, clippy 0 warnings, package x2 byte-identical 258,632 B sha256 2b03e75afa08256650b832f8b3e3c50018570cead11a4836319b82a3f4656366, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-19"
 game = "26.3"
