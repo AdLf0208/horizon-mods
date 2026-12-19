@@ -32,12 +32,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.20"
+version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
 file = "extradisks.hmod"
-sha256 = "71787184349fc7c296bf91914b61eeb8569860892e30447f6147dde1426a5219"
-changelog = """Withering processor smelting recipe: SmeltingRecipe + withering_smelting() + test; data/extradisks/recipe/withering_processor.json smelts raw_withering_processor to withering_processor (200 ticks, 0.5 xp), data_shape check_recipes. In game furnace phase input raw x1 output empty at ~160 ticks then input empty output withering_processor x1 at ~220, withering processor differential stays unsmeltable; default PASS + EXIT:0, inverted SELFTEST EXIT:1 asserting unsmeltable differential output empty. Red 50458291077 new test not yet implemented 40 passed 1 failed EXIT:101; green 50458913301 (groundbox): 41 passed, clippy 0 warnings, package x2 byte-identical 153,892 B sha256 71787184349fc7c296bf91914b61eeb8569860892e30447f6147dde1426a5219, check/fits EXIT:0."""
+sha256 = "b15893320a0f34f16b2b7aee36b26419459b15e3e10e0f05543632e2ef4cff19"
+changelog = """extradisks:upgrade_recipe crafting kind registered and 7 own-block upgrade recipes carried: item block upgrades whose base list names this ports own blocks move stored resources onto the upgraded result; 44 tests. In game seven grids 256k+1024k part -> 1024k through 1048576k+infinite part -> infinite each result taken with part consumed and placed block reading moved 100 stone at its own capacity from 100/1,048,576 up to 100/18,446,744,073,709,551,615; differential grid(extradisks:1024k_item_storage_block alone) -> slot 200 item null; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50465833586 41 passed 3 failed new tests at todo EXIT:101; green 504843762... run 50484376062: 44 passed, clippy 0 warnings, package x2 byte-identical 162,507 B sha256 b15893320a0f34f16b2b7aee36b26419459b15e3e10e0f05543632e2ef4cff19, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.14"
