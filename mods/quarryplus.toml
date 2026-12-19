@@ -39,12 +39,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
-version = "0.2.19"
+version = "0.2.20"
 published = "2026-12-17"
 game = "26.3"
 file = "quarryplus.hmod"
-sha256 = "eb5db9449de5e3a3b94c12c41cfd2f2d93a267e0f2cd8764f5e2b0c69364c9c9"
-changelog = """Custom quarry GUI: nine-slot inventory opens through its own content menu type quarryplus:quarry_menu with a screen laid out on the ModuleContainer geometry (176x166 panel, slots 300..308 in the 5-column grid at 44+18*(i%5),27+18*(i/5)); right_click_block opens it via Player::open_menu. Red 50405585204; green 50414714509 (83 tests, fmt/clippy clean, package x2 byte-identical, check/fits EXIT:0, e2e PASS + EXIT:0 with phase T container title Quarry Plus slots 300..308 clicking cobblestone out, plain stone stays playing; inverted SELFTEST FAIL + EXIT:1). Package 77,363 B sha256 eb5db9449de5e3a3b94c12c41cfd2f2d93a267e0f2cd8764f5e2b0c69364c9c9."""
+sha256 = "495aee9eecbf5e0b245f24aee2d9e802656ed63f6f2ac95ae01d093ca6b992b3"
+changelog = """Automation faces for the quarry nine-slot container: exposes every face and slot to item automation (faces all slots, inputs/outputs open), with hopper-above feed 3 diamonds, hopper-below pull 3 back, side hopper feed 2 emeralds, and hopper facing away unchanged 2 gold; default PASS + EXIT:0 and inverted SELFTEST=1 FAIL + EXIT:1 naming pulled 3 diamonds expected 0. Red 50420198551 (83 passed 1 failed on exactly new test), green 50427168022: 84 tests, fmt/clippy 0 warnings, package x2 byte-identical 77,903 B sha256 495aee9eecbf5e0b245f24aee2d9e802656ed63f6f2ac95ae01d093ca6b992b3, check/fits EXIT:0, e2e PASS + EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.15"
