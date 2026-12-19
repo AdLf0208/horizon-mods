@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-19"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "3444ace6e6fc3e4193a06a682006d0290131e8326107f81858630c1b03c55845"
+changelog = """Spawn colours in game: canonical_key accepts jar TOML paths rendersettings.spawn_always_color/spawn_night_color/spawn_safe_color beside flat keys, support prints all three; 61 tests, 0 warnings; hosted run 50545548956 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (always blue 2316 / red 0; night blue 9912 / yellow 0; default controls) and SELFTEST EXIT:1 (65 inversions). Package built twice byte-identical (35,961 B, sha256 3444ace6e6fc3e4193a06a682006d0290131e8326107f81858630c1b03c55845), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-19"
 game = "26.3"
