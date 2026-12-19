@@ -877,6 +877,12 @@ mod tests {
                         .get(&r.inputs[0].0[0])
                         .is_some_and(|p| p.buy > 0)
                     && !config.items.contains_key(&r.result)
+                    // The listed unit price must really be the acquisition cost.
+                    // Exclude inputs made more cheaply via another recipe.
+                    && !recipes.iter().any(|other| {
+                        other.result == r.inputs[0].0[0]
+                            && !other.inputs.iter().all(|(choices, _)| choices.as_slice() == std::slice::from_ref(&r.result))
+                    })
             })
             .expect("local data has a single-input recipe from a priced item");
         let unit = config.items[&compression.inputs[0].0[0]].buy;
