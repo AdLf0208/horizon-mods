@@ -43,12 +43,12 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
-version = "0.2.29"
+version = "0.2.30"
 published = "2026-12-17"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
-sha256 = "f06e5f0f91cde4f3d2e1d544505a351d198a3462d0c593ec1ce39159bb519f1f"
-changelog = """Per-block hardness multiplier on Builder energy cost: quarry_cell cost rule multiplies base by (int)((hardness+1)*2) (stone x5, obsidian x102) then infusion factor; in game 27-cell quarry over stone spends exactly 40,500 FE (27x300x5), void quarry 33,750, obsidian 826,200; SELFTEST=hardness expects 8,100 and exits 1. Red 50419593937 (13 compile errors in new API), green 50421689360 and hardness inversion 50428433872: 159 tests (was 155), fmt/clippy 0 warnings, package x2 byte-identical 203,132 B sha256 f06e5f0f91cde4f3d2e1d544505a351d198a3462d0c593ec1ce39159bb519f1f, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 26 frames read-open."""
+sha256 = "7fb7a5ae7c95e0d64bd3a4e3bee1b8a3793bb700c22ab8c9465dfbc107cd30d6"
+changelog = """Silk/fortune quarry cost factors: jar ShapeCardType.getRfNeeded confirmed plain 300, silk 300x3=900, fortune 300x2=600 before hardness x5; SILK_QUARRY_FACTOR, FORTUNE_QUARRY_FACTOR, Quarry::base_cost with 2 tests; silk/fortune rigs. In game 27 stone cells spend 121500 FE silk, 81000 FE fortune, plain 40500 in same run; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1, family SELFTEST=silk 50447066159 FAIL expected 40500 EXIT:1. Red 50437888648 failed 10 errors exactly missing SILK/FORTUNE constants + base_cost; green 50441791562 (github): 161 tests, clippy 0 warnings, package x2 byte-identical 203,947 B sha256 7fb7a5ae7c95e0d64bd3a4e3bee1b8a3793bb700c22ab8c9465dfbc107cd30d6, check/fits EXIT:0; 26 frames read-open."""
 
 [[versions]]
 version = "0.2.25"
