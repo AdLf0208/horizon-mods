@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.28"
+version = "0.2.29"
 published = "2026-12-17"
 game = "26.3"
 file = "constructionstick.hmod"
-sha256 = "7a972d2f353139f633c5c24fd786fd42f8b803fec75ff4d6796880bbffcba63a"
-changelog = """Remaining option keys lock/match/replace/random: runtime next_lock/next_match/next_replace/next_random + support key bindings and option writes; 81 tests. In game option-lock-write frames show held-stack chat lines constructionstick:lock nolock -> horizontal -> vertical and parsed assertions; default PASS + EXIT:0, SELFTEST=optionlock EXIT:1 naming expected vertical. Red 50451620834 16 E0425 missing next_lock/match/replace/random EXIT:101; green 50457663794 (github): 81 tests, clippy 0 warnings, package x2 byte-identical 159,194 B sha256 7a972d2f353139f633c5c24fd786fd42f8b803fec75ff4d6796880bbffcba63a, check/fits EXIT:0; 2 frames read-open."""
+sha256 = "0e2f275aa4b9820a50afb59cbeb06c915a33a6edbdcc689f57e74fefc82bd0c3"
+changelog = """Upgrade-cycle key change_upgrade: runtime next_upgrade rotation + unit test; support CHANGE_UPGRADE_MAPPING, UPGRADE_OPTION, sixth OPTION_KEYS row U, apply_option branch writing rotated list via ItemResource::with_component and ItemPlace::exchange; phase 29 e2e; 82 tests. In game copper stick [angel, destruction] -> U -> [destruction, angel], click empties 3-block wall and far cell stays air; default PASS + EXIT:0, inverted SELFTEST=optionupgrade EXIT:1 naming left upgrades destruction,angel vs expected angel. Red 50462127601 E0425 missing next_upgrade EXIT:101; e2e red 50464135599 fixed copper stick; green delivered 50468093937 (groundbox): 82 passed, clippy 0 warnings, package x2 byte-identical 159,864 B sha256 0e2f275aa4b9820a50afb59cbeb06c915a33a6edbdcc689f57e74fefc82bd0c3, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.21"
