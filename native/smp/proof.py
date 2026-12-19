@@ -552,7 +552,7 @@ def claims(server, alex, steve):
     r["trusted"] = [block(lever), block(dirt)]
     assert "powered=true" in r["trusted"][0] and '"block": "minecraft:air"' in r["trusted"][1], r
     r["claims"] = alex.say("/claims")
-    assert any("Your chunks (1 of 4)" in l for l in r["claims"]) and any("Trusted: Steve" in l for l in r["claims"]), r
+    assert any("Your claims: 1 chunk in 1 area (may hold 4)" in l for l in r["claims"]) and any("Trusted: Steve" in l for l in r["claims"]), r
     return r
 
 
@@ -582,7 +582,9 @@ def smpadmin(alex, steve, data, port, ctl, resources, root):
     assert not any("is on now" in l for l in r["lastpos"]), r
     r["claims"] = alex.say("/smpadmin claims Alex")
     assert any("Alex's claims: 1 chunk in 1 area" in l for l in r["claims"]), r
-    assert any("(1 chunk, 16x16 blocks)" in l for l in r["claims"]) and any("Trusted: Steve" in l for l in r["claims"]), r
+    assert any(l.strip() == "Overworld:" for l in r["claims"]), r
+    assert any(re.fullmatch(r"x -?\d+ to -?\d+, z -?\d+ to -?\d+ \(1 chunk\)", l.strip()) for l in r["claims"]), r
+    assert any("Trusted: Steve" in l for l in r["claims"]), r
     r["unknown"] = alex.say("/smpadmin homes Herobrine")
     assert any("No player named Herobrine has played here." in l for l in r["unknown"]), r
     steve = Client(ctl, resources, "Steve3", root)
@@ -724,7 +726,7 @@ def polish(server, alex, steve, out):
     r["playtime_alex"] = steve.say("/playtime Alex")
     assert any("Alex has played here for" in l for l in r["playtime_alex"]), r
     r["show"] = alex.say("/claim show")
-    assert any("This chunk's border, for 10 s" in l for l in r["show"]), r
+    assert any("Chunk borders on" in l for l in r["show"]), r
     time.sleep(2)
     alex.run("screenshot", str(Path(out).resolve() / "claim-show.png"))
     return r
