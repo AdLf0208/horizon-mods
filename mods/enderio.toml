@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "5761c4c21ade81e68018b4481765b7d0ed384817009d9b1c241316cec7dbc78d"
+changelog = """SAG Mill menu and screen: enderio SAG Mill block entity now exposes a 41-slot menu with its 5 machine slots and emits 4 data slots; screen opens and renders; 120 tests, 0 warnings; hosted run 50528721822 default e2e PASS EXIT:0 (coal into input, 64,000 FE pushed, powdered coal x1 output, energy 64000 -> 61600, input left 0) and SELFTEST EXIT:1. Package built twice byte-identical (202,420 B, sha256 5761c4c21ade81e68018b4481765b7d0ed384817009d9b1c241316cec7dbc78d), check/fits EXIT:0; 10 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-19"
 game = "26.3"
