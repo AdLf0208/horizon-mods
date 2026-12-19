@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "16fc0e0be9d6127b4611f4f5d0133477334e0eb808cb26f5911d8e866308ad41"
+changelog = """Hammock refusal fix (product change): client prediction cancels (InteractionResult::Fail + Flow::Cancel) when hammock_verdict errs so refused click no longer consumes the hammock stack; H11 phase proves missing-partner, no-space head and no-space foot refusals plus clear-pair control. In game missing partner reply ok=true changed=false inventory_change={} with actionbar convoy message, client and server stacks stay 2->2; head/foot stone gives not enough space; control hangs comforts:white_hammock_bed facing east part foot/head consuming one 2->1 and both ropes supporting=true. Red 50283956029 pre-fix missing-partner click consumed comforts:white_hammock_bed -1 EXIT:1; green 50367425953: 41 tests, clippy 0 warnings, package x2 byte-identical 168,458 B sha256 16fc0e0be9d6127b4611f4f5d0133477334e0eb808cb26f5911d8e866308ad41, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-17"
 game = "26.3"
