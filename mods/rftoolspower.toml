@@ -17,6 +17,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.33"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "92ad788c530a4050fe5b91161cc0d98af5bf39d0a0da22028dbf7e98449b78ee"
+changelog = """Add the power monitor GUI: menu, screen and clickable band sliders with the alarm at 50% inside 20..100 and edge/between-row click semantics.
+
+Proven hosted in run 50217788387 at 7ec3f5b: 245 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=monitor-gui EXIT:1. Package 272,075 B sha256 92ad788c530a4050fe5b91161cc0d98af5bf39d0a0da22028dbf7e98449b78ee."""
+
+[[versions]]
 version = "0.1.32"
 published = "2026-12-17"
 game = "26.3"
