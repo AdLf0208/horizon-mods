@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "dd4e31f54e5ae00c66b04fbd88cff2573e8cf52fcdbc9f2522c98fc5b7f96df2"
+changelog = """Transcendent orb recipe: blood_orb_archmage? no transcendent_blood_orb recipe crystal_cluster in -> blood_orb_transcendent out 200,000 LP craftSpeed 100 drainSpeed 200 minTier 5; runtime recipe row plus test; assets/items/models/textures/lang blood_orb_transcendent, item JSON, blood_orb_stats data map, creative tab; 93 tests. In game tier-5 altar with 172 capacity runes lp 200000/354000 -> insert crystal_cluster -> after 2000 ticks lp 0/354000 slot neovitae:blood_orb_transcendent x1; tier-4 differential lp 200000/210000 leaves slot crystal_cluster x1 progress 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming inverted tier-4 craft crystal_cluster vs expected blood_orb_transcendent. Red 50465470350 new transcendent recipe test failed 92 passed 1 failed EXIT:101; green delivered 50478664222: 93 passed, clippy 0 warnings, package x2 byte-identical 180,776 B sha256 dd4e31f54e5ae00c66b04fbd88cff2573e8cf52fcdbc9f2522c98fc5b7f96df2, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-18"
 game = "26.3"
