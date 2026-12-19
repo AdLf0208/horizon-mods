@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.16"
+version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
 file = "glassential.hmod"
-sha256 = "3256b7ececb4785e3e3c3172b2563cd458969b57166b353b537e3e76deae3df5"
-changelog = """Add colour-able settings light half: GlassSettings.light mirrored into block entity and answered via light_emission hook; root cause: check_light edit alone is consumed by relight before light-emission ask sees it, lit state mirror (upstream writes it) makes engine ask again; in game before brush block 0 control 0 -> after brush block f (Light=light) control 0. DARK emits nothing (no per-position light blocking), ten shapes have no state property to re-ask from, GUI/eyedropper/redstone mirror/pass-through remain.\n\nProven hosted: red 50384904151 76 passed/4 new light tests failed; green 50403921113 at 7ec3f5b: 80 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical 653,578 B sha256 3256b7ececb4785e3e3c3172b2563cd458969b57166b353b537e3e76deae3df5, check/fits exit 0, e2e PASS/EXIT:0, named SELFTEST light FAIL/EXIT:1. Final gates all exit 0."""
+sha256 = "c1ce3f47a014536d7c341b84fe39d9d7b6008aa88bb803ad324ec0eda3e3d2f9"
+changelog = """Lit state for colour-able shapes: the ten colour-able shapes now declare the lit boolean state property (was missing though upstream ColorableGlass.addProperties adds it), so a light paint makes the engine re-ask; generated table 168 forms/10 shapes/428 states (was 214), blockstates get no duplicate lit=true variant (pin partial matching would double-draw). Red 50414722851 (80 passed 1 failed); green 50415615715: 81 tests, fmt/clippy clean, package x2 byte-identical 655,031 B sha256 c1ce3f47a014536d7c341b84fe39d9d7b6008aa88bb803ad324ec0eda3e3d2f9, check/fits EXIT:0, e2e PASS + EXIT:0 with before shape 0/control 0, after quenched shape f lit=true/control 0, named SELFTEST=light-shape FAIL + EXIT:1."""
 
 [[versions]]
 version = "0.2.13"
