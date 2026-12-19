@@ -22,12 +22,12 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.1.3"
+version = "0.1.4"
 published = "2026-12-17"
 game = "26.3"
 file = "createconnected.hmod"
-sha256 = "b33190b5b979f714befc2f93a51adeae2441a1ea21547aaa45fe490355b50bee"
-changelog = """Add the crank handle side (facing): both crank wheels carry facing (six values default north), CrankPlacement BlockPart derives facing and axis from clicked face at placement, blockstates regenerated (54 variants/wheel); in game east-face placement reads [axis=x,facing=east,speed=stop], floor reads [axis=y,facing=up,speed=stop], turned pin still answers ccp_speed rpm=32 class=fwd. Parent create_reborn 0.1.20 re-check: brake and mechanical saw still absent.\n\nProven hosted in run 50306643427 at 7ec3f5b: 22/22 tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 2 read-open frames. Package 26,576 B sha256 b33190b5b979f714befc2f93a51adeae2441a1ea21547aaa45fe490355b50bee."""
+sha256 = "f524fd5892d674de39e115e15ca23f6fc1b3f7a026ed428286497fa98b57bbd9"
+changelog = """Preferred facing axis for crank wheel: runtime is_cogwheel, nearest_looking, facing_opposite, preferred_axis, placement_shape_preferred; CrankPlacement BlockPart scans six neighbours for cogwheel axis skips sneaking writes facing+axis; 28 tests. In game beside create_reborn:cogwheel[axis=y], crank clicked east face from west look reads [axis=y,facing=up,speed=stop]; sneaking reads [axis=x,facing=east]; stone support [axis=x,facing=east]; floor [axis=y,facing=up]; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed axis y facing up vs inverted facing down. Red 50466586445 22 passed 6 failed new tests EXIT:101; green 50468168724 (groundbox): 28 passed, clippy 0 warnings, package x2 byte-identical 29,270 B sha256 f524fd5892d674de39e115e15ca23f6fc1b3f7a026ed428286497fa98b57bbd9, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.1.1"
