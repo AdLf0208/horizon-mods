@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-19"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "a2606a10ce8e2e46e6c4546b1e74d8526dd74061aef36061caa87c33230641ab"
+changelog = """Distance spawn family: Rule.min_dist/max_dist, Spawn.nearest_player, block_distance_sqr and the inclusive min/max distance checks in runtime/lib; 160 tests, 0 warnings; hosted run 50531945389 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (maxdist 3 denies at 2 blocks/allows at 10; mindist 3 allows at 2/denies at 10; inclusive bound rows) and SELFTEST=1 EXIT:1. Package built twice byte-identical (84,183 B, sha256 a2606a10ce8e2e46e6c4546b1e74d8526dd74061aef36061caa87c33230641ab), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-19"
 game = "26.3"
