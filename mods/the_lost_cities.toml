@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.52"
+version = "0.1.53"
 published = "2026-12-17"
 game = "26.3"
 file = "the_lost_cities.hmod"
-sha256 = "69ac68456a83577a41f13c878c65b968a39b238ddb3169bd2ff82678f3846207"
-changelog = """Fiftieth decoded part center01_1 (2,618 B, 16x16, six slices, 649 non-space cells) added to the structure builder; shares base 18 with rails_3split/rails_down2. New e2e window glass fill goes 0 -> exactly 120 (96 in-chunk + 24 rim), read-backs at (6,18,15)/(8,23,15), vanilla control 0; 127 unit tests (was 124), clippy 0 warnings, e2e PASS + EXIT:0, inverted SELFTEST and CENTER011_SELFTEST both FAIL + EXIT:1. Package 93,945 B sha256 69ac68456a83577a41f13c878c65b968a39b238ddb3169bd2ff82678f3846207; red 50404458980, green 50414819856."""
+sha256 = "941ddb5e8bc00eeff698e38549149ef36c0a71d9fe6e1fc481f90811cb3fdb1b"
+changelog = """Fifty-first decoded part center01_2 (2,618 B, 16x16, six slices, 975 non-space cells; palette adds +->glass and :->iron_bars) at base 188 (188..193), chosen by full re-simulation (fewest overwritten cells 90; all 50 existing windows unchanged +0). New iron-bars window moves 0 -> exactly 72 (72 in-chunk + 0 rim); read-backs at (8,189,1)/(12,192,11) iron bars and (2,188,0) double slab, vanilla-noise control 0; 130 tests (was 127), fmt/clippy 0 warnings, package x2 byte-identical 96,145 B sha256 941ddb5e8bc00eeff698e38549149ef36c0a71d9fe6e1fc481f90811cb3fdb1b, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST and CENTER012_SELFTEST both FAIL + EXIT:1."""
 
 [[versions]]
 version = "0.1.47"
