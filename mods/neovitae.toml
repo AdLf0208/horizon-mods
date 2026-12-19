@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "af0305d3cd8b9b77541e8f1a6bb0648f91d0df8dafe2b9918265b9322284dc1d"
+changelog = """Apprentice blood orb recipe: eighth RECIPES row apprentice_blood_orb (redstone block tag -> blood_orb_apprentice x1, 5000 LP, tier 1) with carried orb item/model/texture/lang/tab and c:storage_blocks/redstone tag; 95 tests, 0 warnings; hosted run 50541786943 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (tier 1 lp 0/18000 orb crafted, weak altar differential keeps redstone) and SELFTEST EXIT:1. Package built twice byte-identical (184,363 B, sha256 af0305d3cd8b9b77541e8f1a6bb0648f91d0df8dafe2b9918265b9322284dc1d), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-19"
 game = "26.3"
