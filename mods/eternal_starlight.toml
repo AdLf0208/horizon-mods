@@ -33,12 +33,12 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
-version = "0.2.19"
+version = "0.2.20"
 published = "2026-12-17"
 game = "26.3"
 file = "eternal_starlight.hmod"
-sha256 = "24b2591d6b4e23d74d29ac07c880c52e9f1aa17d9ba5dabb71aab9cb318f4cc3"
-changelog = """Ore resource items and loot: carries deepsilver/malarite/saltpeter/starcore/starlit diamond items plus 26 ore loot tables upgraded to the 26.3 shape (silk touch via minecraft:tool/can_silk_touch); ice family blocks gain minecraft:glass sound and map_color 5. Red 50405869769 (2 new tests fail), green 50414264855: 38 tests, fmt/clippy clean, package x2 byte-identical, check/fits EXIT:0, e2e PASS + EXIT:0 (drops x1/x3/x1/x1/x1/x6, stone control x1, silk block x1), inverted SELFTEST EXIT:1. Package 215,154 B sha256 24b2591d6b4e23d74d29ac07c880c52e9f1aa17d9ba5dabb71aab9cb318f4cc3."""
+sha256 = "29fd80436951719b771db8a76f2c791765b162ed9cd44bd86d41725e6cbbb570"
+changelog = """Bonus loot items: carries deepsilver_nugget, oxidized_golem_steel_nugget and dusted_shard as plain items so dimslag table_bonus/random_chance nugget rows and dusted_gravel shard row drop (dimslag -> deepsilver_nugget x1, dusted_gravel -> dusted_shard x1 with fortune-3 probe). Red 50419007630 (38 passed 1 failed on exactly new test), forced-failure e2e 50419640978, final green 50425627902: 39 tests, fmt/clippy 0 warnings, package x2 byte-identical 219,748 B sha256 29fd80436951719b771db8a76f2c791765b162ed9cd44bd86d41725e6cbbb570, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST EXIT:1."""
 
 [[versions]]
 version = "0.2.13"
