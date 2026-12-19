@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-19"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "303c757b8a9960967ca33b234dcd235e5ba58bd1e70d8aab7b44a267f84ac109"
+changelog = """Cutting board block-entity renderer: board.rs display patch, pose, tick/update-tag/submit half plus two unit tests; lib attaches BoardPart via block_entity_part; e2e F2 screenshot differential and SELFTEST=renderer; changed_pixels.py PIL region diff; 85 tests. In game F2 baseline changed=0 and cucumber frame changed=1715 over region 560,200,160,135 threshold 30; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming combine_amount result 350 expected 351. Red 50467248043 83 passed 2 failed new tests on todo EXIT:101; green 50469134443: 85 passed, clippy 0 warnings, package x2 byte-identical 366,354 B sha256 303c757b8a9960967ca33b234dcd235e5ba58bd1e70d8aab7b44a267f84ac109, check/fits EXIT:0; 7 frames read-open."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
