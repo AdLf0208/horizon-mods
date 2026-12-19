@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.29"
-published = "2026-12-19"
+version = "0.2.30"
+published = "2026-12-17"
 game = "26.3"
 file = "theurgy.hmod"
-sha256 = "f497d70ca995402d2c4c9e2631d1255b7c5e17c07cfec06dbb6d23af6e8b89b4"
-changelog = """StandardAttributes trait filter: stack-level is_damaged/damage/max_damage/max_stack_size/item_burn_time/item_compost_chance reads, StandardTrait applies modes, attribute filter passes damaged pickaxe into far chest while fresh stays; standard trait modes + enchant/name tests. Red 50429367953 failed 163 passed 3 failed exactly new tests; green 50437400461: 166 tests, clippy 0 warnings, package x2 byte-identical 675,648 B sha256 f497d70ca995402d2c4c9e2631d1255b7c5e17c07cfec06dbb6d23af6e8b89b4, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 4 frames read-open."""
+sha256 = "05201f168b007c36affc6481572433d3d931f137931441199d7a9c481cd24a2c"
+changelog = """Attribute-filter recipe traits: smeltable/smokable/blastable shipped via LevelRef::recipe_for + RecipeInput::Single, three new tests; max_enchanted blocked(no-server-enchantment-registry-read) because Host::enchantments is client-side; AH phase proves each trait refuses an item another leg trait takes (smeltable raw iron vs dirt, smokable beef vs raw iron, blastable raw iron vs beef). Red 50442941376 failed 167 passed 1 failed exactly recipe_traits_read_the_recipe_facts EXIT:101; green 50444034838: 168 tests, clippy 0 warnings, package x2 byte-identical 676,535 B sha256 05201f168b007c36affc6481572433d3d931f137931441199d7a9c481cd24a2c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 4 frames read-open."""
 
 [[versions]]
 version = "0.2.28"
