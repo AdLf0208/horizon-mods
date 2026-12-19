@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.21"
+version = "0.2.23"
 published = "2026-12-17"
 game = "26.3"
 file = "laserio.hmod"
-sha256 = "7166825f3315df525e3778ae752e576905b3b55b2a574a04af4471bc66b4e1e5"
-changelog = """Add per-card settings (PERCARD): CardSettings/settings_for_cards split filter/cap/stock/count/card-overclocker per card; red 50316025177 failed 9 compile errors in new tests; green 50390995878 at 7ec3f5b: 69 unit tests pass (67+2), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, full e2e PASS/EXIT:0 including PERCARD (north dirt 6 stone 0; south stone 6 dirt 0; source gravel 20; one-filter control south stone 6 dirt 3; restored south stone 10), inverted SELFTEST_PERCARD EXIT:1 with 5 read-open frames. Package 117,925 B sha256 7166825f3315df525e3778ae752e576905b3b55b2a574a04af4471bc66b4e1e5."""
+sha256 = "c9d76cb87dc1c71c7625501c0ab18aa4ed1853c31cdd485f2af29fab04ce4036"
+changelog = """Node-menu right-click opens the addressed card menu: right-click on a node side slot opens LaserIO Card at position (west) and an overclocker click changes only that card (card 1 every 15 ticks with 1 overclocker, card 0 unchanged at 20 ticks). Red 50414911066 (17 errors only in new tests), green 50423778025: 73 tests, fmt/clippy 0 warnings, package x2 byte-identical 119,536 B sha256 c9d76cb87dc1c71c7625501c0ab18aa4ed1853c31cdd485f2af29fab04ce4036, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST_NODEMENURIGHT FAIL + EXIT:1; 5 frames read-open."""
 
 [[versions]]
 version = "0.2.18"
