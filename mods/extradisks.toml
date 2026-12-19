@@ -32,12 +32,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.19"
+version = "0.2.20"
 published = "2026-12-17"
 game = "26.3"
 file = "extradisks.hmod"
-sha256 = "1bce137e9609c8ab0395af28bdbf78bc3c916f4b3332e11beadd8eb07d8713d0"
-changelog = """Two withering processors: raw_withering_processor and withering_processor items registered and never storage; both processors given 2, read back with stack count, /data get entity @s Inventory shows no extradisks:storage/fluid_storage component, /extradisks disk info refuses each by name. Red 50367404018 failed exactly the_processors_are_the_jars_and_are_never_storage (39 passed 1 failed); green 50438584423: 40 tests, clippy 0 warnings, package x2 byte-identical 152,528 B sha256 1bce137e9609c8ab0395af28bdbf78bc3c916f4b3332e11beadd8eb07d8713d0, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1."""
+sha256 = "71787184349fc7c296bf91914b61eeb8569860892e30447f6147dde1426a5219"
+changelog = """Withering processor smelting recipe: SmeltingRecipe + withering_smelting() + test; data/extradisks/recipe/withering_processor.json smelts raw_withering_processor to withering_processor (200 ticks, 0.5 xp), data_shape check_recipes. In game furnace phase input raw x1 output empty at ~160 ticks then input empty output withering_processor x1 at ~220, withering processor differential stays unsmeltable; default PASS + EXIT:0, inverted SELFTEST EXIT:1 asserting unsmeltable differential output empty. Red 50458291077 new test not yet implemented 40 passed 1 failed EXIT:101; green 50458913301 (groundbox): 41 passed, clippy 0 warnings, package x2 byte-identical 153,892 B sha256 71787184349fc7c296bf91914b61eeb8569860892e30447f6147dde1426a5219, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.14"
