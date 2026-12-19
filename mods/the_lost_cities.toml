@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.55"
+version = "0.1.56"
 published = "2026-12-17"
 game = "26.3"
 file = "the_lost_cities.hmod"
-sha256 = "1b49a2e90d3f7c096f6d73b1c91caaa947f8badf9ad434ddd724a61942cc94be"
-changelog = """53rd decoded part center10_2: part literal, palette alias to CENTER01_2_PALETTE_JSON, 3 tests; CENTER102_BASE_Y 48 field/decode/registration/write; band base 48 overwrites 98 cells, all 52 existing windows unchanged, 53rd slab window unchanged 109, new spawner window 0->2. In game read-backs (5,49,7)/(7,49,8) test passed, fill 2 authored blocks, vanilla control 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1, family CENTER102 counterfactual 50446054236 EXIT:1. Red 50437964998 failed 4 E0425 missing CENTER10_2 constants EXIT:101; green final 50442866698: 136 tests, clippy 0 warnings, package x2 byte-identical 98,590 B sha256 1b49a2e90d3f7c096f6d73b1c91caaa947f8badf9ad434ddd724a61942cc94be, check/fits EXIT:0."""
+sha256 = "c4a14e85e1e96de016c00e3d365513e05883151d85325c72de5655e955fe2eaf"
+changelog = """54th decoded part center10_3: part literal, palette alias to CENTER01_2_PALETTE_JSON, three tests; CENTER103_BASE_Y 48 field/decode/block registration/write; band 48 overwrites 133 partner cells in 7 id pairs no counted id, 0 changed existing windows, new iron-bars window 0->64. In game read-backs (3,50,4)/(9,50,4) wall_torch facing north test passed, fill 64 authored blocks, vanilla noise control 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1, family CENTER103 counterfactual 50452145291 EXIT:1. Red 50449845364 failed 4 E0425 missing CENTER10_3 constants EXIT:101; green 50450695373: 139 tests, clippy 0 warnings, package x2 byte-identical 99,547 B sha256 c4a14e85e1e96de016c00e3d365513e05883151d85325c72de5655e955fe2eaf, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.1.47"
