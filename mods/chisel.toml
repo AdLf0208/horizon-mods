@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.34"
+version = "0.2.35"
 published = "2026-12-17"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "42936053d93487749048c7a217ebe8aeaa7aa069d5190934ad8940e3486da053"
-changelog = """Glass family: 19 glass styles registered as a 20-member group [minecraft:glass + 19 styles] with TransparentBlock/Blocks.GLASS semantics and silk-touch-gated loot tables (26.3 minecraft:tool/can_silk_touch predicate); 33 families now, content 2286 files. In game vanilla glass -> chisel:bubble/glass -> chinese -> ... -> thin -> wrap to minecraft:glass, andesite isolation intact; plain pickaxe drops 0 and silk-touch pickaxe drops 1. Red 50417495397 (121 passed 2 failed on exactly the 2 new tests), green 50423355990: 123 tests, fmt/clippy 0 warnings, package x2 byte-identical 891,957 B sha256 42936053d93487749048c7a217ebe8aeaa7aa069d5190934ad8940e3486da053, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST=glass FAIL + EXIT:1."""
+sha256 = "4b83d88f1916523f02da41329cf9ff0b9e043aa2fa178e45ecce50f7226cdacf"
+changelog = """Redstone block family: 27 redstone_block styles registered as a 28-member group with minecraft:redstone_block base; pillar/twist carry axis=x/y/z and power 15. In game vanilla redstone_block -> array -> braid -> ... -> twist -> wraps to minecraft:redstone_block, 33->34 families and 2482 content files; 126 tests. Red 50428583667 (cannot find REDSTONE_BLOCK_FAMILY), green 50430363614: fmt/clippy 0 warnings, package x2 byte-identical 953,289 B sha256 4b83d88f1916523f02da41329cf9ff0b9e043aa2fa178e45ecce50f7226cdacf, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST=redstone FAIL + EXIT:1."""
 
 [[versions]]
 version = "0.2.20"
