@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.11"
+version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
 file = "redstonepen.hmod"
-sha256 = "c87a57a69b05c33026b587f1d6d07fafa4b837c6d6b9e47e9f78915be4478f08"
-changelog = """Fix comparator feed direction into the track/relay solve: neighbour_signal reads the level with ReadSide::TowardSource and the port's own model with ReadSide::TowardReader (SignalGetter.getSignal direction is from reader to block read; comparator pointing at a track now answers its signal).\n\nProven hosted in run 50307248207 at 7ec3f5b: 74 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (rigs H 15, I 9, K relay on then off) and inverted SELFTEST_COMPARATOR_INTO EXIT:1 with 2 read-open frames. Package 95,873 B sha256 c87a57a69b05c33026b587f1d6d07fafa4b837c6d6b9e47e9f78915be4478f08."""
+sha256 = "3bf71d2c2c6a650a1e684a16277d3129077143f065676a7e6a4ee9b4531abda2"
+changelog = """Pen dust return on track erase: runtime material_value, returned_material, MaterialReturn and pen_return(damage,max_damage,amount) + two tests; support credit_return, give_redstone, set_hand_damage shared with wear, erase/narrow click credits return after write; e2e return phase and SELFTEST_PEN_RETURN; 76 tests. In game erase leaves pen count 1 durability_left 256, setblock track returned dust 0 -> 1 with pen damage 0; default PASS + EXIT:0, inverted SELFTEST_PEN_RETURN EXIT:1 naming expected pen damage 1 after erase got 0. Red 50466598944 E0425 missing material_value/returned_material/pen_return and E0433 MaterialReturn EXIT:101; green 50467473311: 76 passed, clippy 0 warnings, package x2 byte-identical 98,309 B sha256 3bf71d2c2c6a650a1e684a16277d3129077143f065676a7e6a4ee9b4531abda2, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.8"
