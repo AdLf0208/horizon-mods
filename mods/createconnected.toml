@@ -22,6 +22,16 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.2"
+published = "2026-12-17"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "8e5b892800f40f5c0731b1551118cbf3af4918b04511c2c71d49d30f5586b7aa"
+changelog = """Add the crank family: both crank wheels craft from parent items in survival 2x2, turned crank drives its pin speed=fwd with /ccp speed replying rpm=32 class=fwd, control crank stop, release drains, second use re-arms, loot drops itself; 2 read-open frames.
+
+Proven hosted in run 50292297127 at 7ec3f5b: 20 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 24,081 B sha256 8e5b892800f40f5c0731b1551118cbf3af4918b04511c2c71d49d30f5586b7aa."""
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-17"
 game = "26.3"

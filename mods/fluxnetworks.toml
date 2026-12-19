@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-19"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "378e92e92e8cf3597d187c14f405cae378860739a3303815f73ca047c21a2c42"
+changelog = """Surge toggle command: /fluxnetworks surge on|off <x y z> toggles controller surge mode; in game surge on gives info priority 100000 and receiver A +8,760,000 FE in 73 ticks while priority-9999 receiver B gets 0; surge off parses -9999 and B +8,880,000 while A gets 0. Green hosted run 50407854345; 130 tests; package 224,150 B sha256 378e92e92e8cf3597d187c14f405cae378860739a3303815f73ca047c21a2c42."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-17"
 game = "26.3"

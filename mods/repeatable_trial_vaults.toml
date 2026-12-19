@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-19"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "e99670eb2f58e6565095b0ccc2a4a2ff892ba65e3dde61db3d1145b993216f5c"
+changelog = """Datapack-added reset key resets the vault: reset tests #repeatable_trial_vaults:can_reset_trial_vaults via host tag service in_reset_tag == Some(true), old RESET_KEYS path removed; pure rule + test. In game pack-added minecraft:stick consumed exactly one stick, ejected no loot, inactive -> active exact; pack disabled same click inert. Red 50441112756 failed exactly a_tag_member_resets_even_when_it_is_not_a_vanilla_key (15 passed 1 failed) EXIT:101; green 50444876081: 15 tests, clippy 0 warnings, package x2 byte-identical 13,799 B sha256 e99670eb2f58e6565095b0ccc2a4a2ff892ba65e3dde61db3d1145b993216f5c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST tagkey=held(1 consumed) EXIT:1; 4 frames read-open."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"
