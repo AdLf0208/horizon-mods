@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.9"
+published = "2026-12-19"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "40fd59c1fe0958d93be90c7062331112a7249629ee2113e1f47ec390555b48f4"
+changelog = """Netherite nugget round trip: 9 createdeco:netherite_nugget in 3x3 -> minecraft:netherite_ingot x1 with 8 nuggets+scrap control empty, pure NuggetCraft rules and generated recipe; 29 tests, 0 warnings; hosted run 50546713447 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (111,653 B, sha256 40fd59c1fe0958d93be90c7062331112a7249629ee2113e1f47ec390555b48f4), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-19"
 game = "26.3"
