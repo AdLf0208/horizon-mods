@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "6498455c502ef67eb8d5454c41d5e71a32d29bb1aabd6a08f848981201e2926f"
+changelog = """Archmage orb recipe: hellforged_block in -> blood_orb_archmage out 80,000 LP craftSpeed 50 drainSpeed 100 minTier 4 (1,600 ticks); runtime BLOOD_ORB_ARCHMAGE seventh RECIPES row plus test; content blood_orb_archmage item definition model jar texture lang Dominus Orb of Vitae creative tab; e2e phase AA plus master-ring differential; 94 tests. In game tier-4 ring lp 80000/210000 -> after 1600 ticks tier 4 lp 0/210000 slot neovitae:blood_orb_archmage x1; tier-3 differential leaves hellforged_block progress 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming inverted tier-3 craft hellforged_block expected blood_orb_archmage. Red 50486938734 93 passed 1 failed archmage orb recipe is carried EXIT:101; green 50495522420: 94 passed, clippy 0 warnings, package x2 byte-identical 182,457 B sha256 6498455c502ef67eb8d5454c41d5e71a32d29bb1aabd6a08f848981201e2926f, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"
