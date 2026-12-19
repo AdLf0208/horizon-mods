@@ -31,12 +31,12 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
-version = "0.2.16"
+version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
 file = "bibliocraft.hmod"
-sha256 = "47a6be61ff696734791b12f1c31937fe6f06bbed9ed9bbe213686d768009501c"
-changelog = """Add the sword pedestal (bibliocraft:sword_pedestal): facing+waterlogged block (8 states), one-slot sword-only block entity with click-swap from every face but bottom, comparator 15/0 via signal cache, 16 carried colour recipes, sword tag over #minecraft:swords, pickaxe tag, model + 3 MIT textures, 3 new runtime tests (66 total), e2e phase s and craft_check case; in game sword stored/read back, wire 15->0, empty hand returns it, stone refused while barrel keeps it, break drops pedestal and sword.\n\nProven hosted in run 50308727414 at 7ec3f5b: 66 tests, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST EXIT:1. Package 2,233,483 B sha256 47a6be61ff696734791b12f1c31937fe6f06bbed9ed9bbe213686d768009501c."""
+sha256 = "c2e2ccf7825db95322aa9c66756cc6e0b71af9b762de3ab29e09517801247ed9"
+changelog = """Clock family: fancy, wall fancy and grandfather clocks (36 blocks, 24 items, 12 woods x 3 forms, ClockBlockEntity, shapes/models/blockstates/recipes/loot/11 sounds, /bibliocraft clock readout+trigger editor). In game time 9000/18000/6000/3000 readouts, clock hands follow time (3000 -270.00), ticking sounds 0->1, 12:00 trigger chimes and drives comparator 15, wall clock side-click placement, grandfather upper-half read/drop, 24 states bound, recipes craft; default PASS + EXIT:0, inverted SELFTEST EXIT:1 midnight/noon repeat assertion. Red 50420531666 failed compiling new clock symbols; green 50437648879: 78 tests, clippy 0 warnings, package x2 byte-identical 2,489,791 B sha256 c2e2ccf7825db95322aa9c66756cc6e0b71af9b762de3ab29e09517801247ed9, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.13"
