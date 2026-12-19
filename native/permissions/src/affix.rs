@@ -9,10 +9,55 @@ use mod_api::Text;
 
 use crate::{resolve, store, text};
 
+/// The `name-format` message's default: the player's name between their prefix and suffix.
+pub const DEFAULT_FORMAT: &str = "{prefix}{name}{suffix}";
+
 #[derive(Clone, Debug, Default, PartialEq)]
 struct Affix {
     prefix: Option<Text>,
     suffix: Option<Text>,
+    /// The `name-format` message; empty before the first `update`.
+    format: String,
+}
+
+/// One piece of a `name-format`: a placeholder, or text with `&` colour codes.
+#[derive(Debug, PartialEq)]
+enum Piece<'a> {
+    Prefix,
+    Name,
+    Suffix,
+    Literal(&'a str),
+}
+
+/// Splits `format` at its `{prefix}`, `{name}` and `{suffix}`; any other `{...}` stays text.
+fn pieces(format: &str) -> Vec<Piece<'_>> {
+    const HOLES: [(&str, Piece<'static>); 3] = [
+        ("{prefix}", Piece::Prefix),
+        ("{name}", Piece::Name),
+        ("{suffix}", Piece::Suffix),
+    ];
+    let mut out = Vec::new();
+    let mut rest = format;
+    while !rest.is_empty() {
+        let next = HOLES
+            .iter()
+            .filter_map(|(hole, piece)| rest.find(hole).map(|at| (at, hole.len(), piece)))
+            .min_by_key(|(at, ..)| *at);
+        let Some((at, len, piece)) = next else {
+            out.push(Piece::Literal(rest));
+            break;
+        };
+        if at > 0 {
+            out.push(Piece::Literal(&rest[..at]));
+        }
+        out.push(match piece {
+            Piece::Prefix => Piece::Prefix,
+            Piece::Name => Piece::Name,
+            _ => Piece::Suffix,
+        });
+        rest = &rest[at + len..];
+    }
+    out
 }
 
 static BY_UUID: RwLock<Option<HashMap<u128, Affix>>> = RwLock::new(None);
@@ -22,6 +67,7 @@ static BY_NAME: RwLock<Option<HashMap<String, u128>>> = RwLock::new(None);
 pub fn update(uuid: u128, name: &str) -> bool {
     let now = resolve::now();
     let affix = store::with(|s| {
+        let format = s.messages.get("name-format", &[]);
         let (config, user) = s.view(uuid);
         let one = |suffix| {
             resolve::affix(&config.roles, Some(user), suffix, now)
@@ -31,6 +77,7 @@ pub fn update(uuid: u128, name: &str) -> bool {
         Affix {
             prefix: one(false),
             suffix: one(true),
+            format,
         }
     })
     .unwrap_or_default();
@@ -72,20 +119,32 @@ pub fn ensure(uuid: u128, name: &str) {
     }
 }
 
-/// `name` with the player's prefix before it and suffix after, or None when they have neither.
+/// `name` set in the player's `name-format` (their prefix and suffix around it by default), or
+/// None when that leaves it as it is.
 pub fn dress(uuid: u128, name: &Text) -> Option<Text> {
     let guard = BY_UUID.read().unwrap_or_else(|e| e.into_inner());
     let affix = guard.as_ref()?.get(&uuid)?;
-    if affix.prefix.is_none() && affix.suffix.is_none() {
+    if affix.format == DEFAULT_FORMAT && affix.prefix.is_none() && affix.suffix.is_none() {
         return None;
     }
     let mut out = Text::literal("");
-    if let Some(prefix) = &affix.prefix {
-        out = out.append(prefix.clone());
-    }
-    out = out.append(name.clone());
-    if let Some(suffix) = &affix.suffix {
-        out = out.append(suffix.clone());
+    let mut colour = None;
+    for piece in pieces(&affix.format) {
+        let part = match piece {
+            Piece::Prefix => affix.prefix.clone(),
+            Piece::Suffix => affix.suffix.clone(),
+            Piece::Name => Some(name.clone()),
+            Piece::Literal(text) => {
+                out = out.append(text::fragment(text, &mut colour));
+                continue;
+            }
+        };
+        if let Some(mut part) = part {
+            if part.style.color.is_none() {
+                part.style.color = colour.map(str::to_owned);
+            }
+            out = out.append(part);
+        }
     }
     Some(out)
 }
@@ -137,6 +196,57 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_format_splits_at_its_placeholders() {
+        assert_eq!(
+            pieces("{prefix}{name}&8 » &r{message}{suffix}"),
+            [
+                Piece::Prefix,
+                Piece::Name,
+                Piece::Literal("&8 » &r{message}"),
+                Piece::Suffix
+            ]
+        );
+        assert_eq!(pieces(""), []);
+    }
+
+    #[test]
+    fn a_name_format_dresses_the_name_and_the_default_leaves_it() {
+        let _serial = store::SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let dir = std::env::temp_dir().join(format!("permissions-affix-{}", std::process::id()));
+        let uuid = 0x5eed_0003_u128;
+        let name = Text::literal("Steve");
+        let flat = |t: &Text| format!("{t:?}");
+        store::load(Box::new(store::FsDisk(dir.clone())), Default::default());
+        update(uuid, "Steve");
+        assert_eq!(
+            dress(uuid, &name),
+            None,
+            "no prefix or suffix, default format"
+        );
+        let custom = crate::messages::Messages::parse("name-format = \"[{name}] &8» &r\"").unwrap();
+        store::load(Box::new(store::FsDisk(dir.clone())), custom);
+        update(uuid, "Steve");
+        let dressed = dress(uuid, &name).expect("a custom format always dresses");
+        let shown = flat(&dressed);
+        assert!(shown.contains("Steve") && shown.contains("» "), "{shown}");
+        let red = crate::messages::Messages::parse(r#"name-format = "&c{name}" "#).unwrap();
+        store::load(Box::new(store::FsDisk(dir.clone())), red);
+        update(uuid, "Steve");
+        let red_name = dress(uuid, &name).unwrap();
+        let displayed = red_name
+            .children
+            .iter()
+            .find(|c| c.content == name.content)
+            .unwrap();
+        assert_eq!(displayed.style.color.as_deref(), Some("red"));
+        let mut explicit = name.clone();
+        explicit.style.color = Some("gold".into());
+        assert!(dress(uuid, &explicit).unwrap().children.contains(&explicit));
+        forget(uuid);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn a_player_who_left_is_forgotten() {
         let uuid = 0x5eed_0001_u128;
         update(uuid, "LeftAlready");
@@ -144,6 +254,10 @@ mod tests {
         let by_uuid = BY_UUID.read().unwrap_or_else(|e| e.into_inner());
         assert!(!by_uuid.as_ref().is_some_and(|m| m.contains_key(&uuid)));
         let by_name = BY_NAME.read().unwrap_or_else(|e| e.into_inner());
-        assert!(!by_name.as_ref().is_some_and(|m| m.values().any(|u| *u == uuid)));
+        assert!(
+            !by_name
+                .as_ref()
+                .is_some_and(|m| m.values().any(|u| *u == uuid))
+        );
     }
 }
