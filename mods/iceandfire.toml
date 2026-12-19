@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "848722b19ba0171116d4263ae125f78282242afb3463df1b7902e3eab45d8a94"
+changelog = """Rider fire charge: iceandfire fire charge charge entity motion and damage path now spawns, flies and strikes for 6.0 damage, is spent on impact, and a riderless strike spawns no charge; 82 tests, 0 warnings; hosted run 50500313680 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (153,752 B, sha256 848722b19ba0171116d4263ae125f78282242afb3463df1b7902e3eab45d8a94), check/fits EXIT:0; 4 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-19"
 game = "26.3"
