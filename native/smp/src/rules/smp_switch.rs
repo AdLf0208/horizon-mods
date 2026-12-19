@@ -46,7 +46,7 @@ pub enum Part {
 }
 
 impl Part {
-    pub const ALL: [Part; 11] = [
+    pub const ALL: [Part; 12] = [
         Part::Economy,
         Part::Market,
         Part::Auction,

@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-17"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "5cf437637aef45974cc742f667093da710679a1e3cb67adb8b407ecf7d3d88ff"
+changelog = """Add the client-half slice (beam, wrench highlight, flow particle): 64 unit tests, package x2 identical, full e2e PASS/EXIT:0 and inverted SELFTEST_BEAM FAIL/EXIT:1; harness chat newest-first read fixed.
+
+Proven hosted in run 50286101781 at 7ec3f5b. Package 111,368 B sha256 5cf437637aef45974cc742f667093da710679a1e3cb67adb8b407ecf7d3d88ff."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
