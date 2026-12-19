@@ -47,12 +47,13 @@ can't be saved in the mod's file isn't made; a ban already in vanilla's list who
 ## Mutes
 
 A muted player's chat lines are not sent, and the commands in `muted-commands` (default `msg`, `tell`, `w`, `me`,
-`teammsg`, `tm`, `say`) are refused; they are told how long the mute has left. A mute ends on time by itself.
+`teammsg`, `tm`, `say`, and the SMP's `pc`, team chat `tc` and `team chat`) are refused; they are told how long the mute has left. A mute ends on time by itself.
 
-Limits: a mute stops chat and the commands listed, by the command's first word. It does not reach a command run
+Limits: a mute stops chat and the commands listed, by the command's first word (or first words: `team chat`
+stops `/team chat ...` but not `/team invite`). It does not reach a command run
 through another (`/execute run say ...`, `/execute run msg ...`), commands that talk without being on the list
 (`/tellraw`, aliases such as `/r` or `/reply`), or anything a datapack function or another mod sends in a player's
-name. Add the first words you want stopped to `muted-commands`; wrappers such as `execute` are best kept for staff
+name. Add the commands you want stopped to `muted-commands`; wrappers such as `execute` are best kept for staff
 only with permissions.
 
 ## Templates and ladders

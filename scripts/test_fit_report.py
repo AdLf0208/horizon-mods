@@ -1,0 +1,91 @@
+import importlib.util
+import pathlib
+import unittest
+
+# Loaded by path: `python3 -I` leaves this folder off sys.path.
+spec = importlib.util.spec_from_file_location("fit_report", pathlib.Path(__file__).with_name("fit_report.py"))
+fit_report = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fit_report)
+
+BUILD = "f1bb66f353cf67f2aa4665293fc75c8d91186fc7"
+
+
+class Classify(unittest.TestCase):
+    # The texts are what cargo-horizon-mod's `fits` printed for real packages.
+    def test_fits(self):
+        self.assertEqual(fit_report.classify(0, "Accelerated Decay:\nf1bb66f  fits\n"), ("fits", []))
+
+    def test_the_build_it_was_made_for_is_not_a_fit(self):
+        self.assertEqual(fit_report.classify(0, "Hotbar Keys:\nf1bb66f  made for\n"), ("made-for", []))
+
+    def test_changed_items_are_kept(self):
+        text = (
+            "Dungeons:\nf1bb66f  does not fit: 2 items changed\n"
+            "    the type `Config` can no longer be built with a literal, and `src/runtime.rs:2470` builds it\n"
+            "    the method `Tags::name` (removed)\n"
+        )
+        status, items = fit_report.classify(1, text)
+        self.assertEqual(status, "does-not-fit")
+        self.assertEqual(len(items), 2)
+        self.assertTrue(items[1].endswith("(removed)"))
+
+    def test_mods_the_check_cannot_judge(self):
+        cases = {
+            "Accurate Placement is made for exactly one build (it has a [native.mixin] table), so `fits` doesn't apply.": "exact",
+            "Xtones is a content mod, with no code to check against a build; `fits` doesn't apply.": "content",
+            "VeinSweep's package was made by an older tool and doesn't say what it uses, so it works on the build it was made for only.": "no-uses",
+        }
+        for text, status in cases.items():
+            self.assertEqual(fit_report.classify(2, text + "\n"), (status, []))
+
+    def test_an_unreadable_sdk_is_an_error_with_its_message(self):
+        status, items = fit_report.classify(2, "Mod:\nerror: sdk-1: calls.json: unknown asset kind \"calls\"\n")
+        self.assertEqual(status, "error")
+        self.assertIn("unknown asset kind", items[0])
+
+
+class Items(unittest.TestCase):
+    def test_one_change_counts_once_whichever_line_a_mod_builds_it_on(self):
+        a = "the type `Config` can no longer be built with a literal, and `src/a.rs:12` builds it"
+        b = "the type `Config` can no longer be built with a literal, and `src/lib/b.rs:3402` builds it"
+        self.assertEqual(fit_report.item_key(a), fit_report.item_key(b))
+        self.assertEqual(fit_report.item_key(a), "the type `Config` can no longer be built with a literal")
+
+    def test_other_items_keep_their_names(self):
+        self.assertEqual(fit_report.item_key("the method `Tags::name` (removed)"), "the method `Tags::name` (removed)")
+
+
+class Latest(unittest.TestCase):
+    def test_newest_version_of_each_code_mod_only(self):
+        sha = lambda n: f"{n:064x}"
+        listing = "\n".join(
+            [
+                f"{sha(1)} a 0.2.0 a.hmod",
+                f"{sha(2)} a 0.1.0 a.hmod",
+                f"{sha(3)} pack 1.0.0 pack.zip",
+                f"{sha(4)} b 1.0.0 b.hmod",
+                f"{sha(5)} shader 1.0.0 shader.hmod",
+            ]
+        )
+        kinds = {"a": "native-mod", "pack": "mod", "b": "mod", "shader": "shader"}
+        got = fit_report.latest(listing, kinds)
+        self.assertEqual([(g[1], g[2]) for g in got], [("a", "0.2.0"), ("b", "1.0.0")])
+
+
+class Report(unittest.TestCase):
+    def test_counts_mods_by_outcome_and_ranks_changes_by_mods_not_mentions(self):
+        results = {
+            "a": {"version": "1", "kind": "native-mod", "status": "does-not-fit",
+                  "items": ["the type `Config` can no longer be built with a literal, and `x.rs:1` builds it",
+                            "the type `Config` can no longer be built with a literal, and `x.rs:9` builds it"]},
+            "b": {"version": "1", "kind": "native-mod", "status": "does-not-fit",
+                  "items": ["the type `Config` can no longer be built with a literal, and `y.rs:4` builds it"]},
+            "c": {"version": "1", "kind": "native-mod", "status": "fits", "items": []},
+        }
+        text = fit_report.report(results, BUILD)
+        self.assertIn("| 2 | the type `Config` can no longer be built with a literal |", text)
+        self.assertIn("**1** fit (33%)", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

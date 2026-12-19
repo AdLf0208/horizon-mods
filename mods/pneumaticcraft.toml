@@ -31,6 +31,45 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "ee44ac3704083f74bae6705040993b04669c460372e073126556f0a9e2724498"
+changelog = """Add the wrench's own air and the canister charging-mode distribution (slice 13): charging station fills the wrench (4020->4260), the wrench spends 50 mL (4260->4210), canister 9000->7000 conserves with manometer 1000->3000 and mode cycles to armor.
+
+Proven hosted in run 50220740707 at 7ec3f5b: 88 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 327,359 B sha256 ee44ac3704083f74bae6705040993b04669c460372e073126556f0a9e2724498."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "4731c9ed954f56e421ac65c2d92b07ab756e980a7decee5c34eb03b74fcaec81"
+changelog = """- Slice: the charging station and the air canister — pure `src/charging.rs` (upstream charge/discharge/drain branches with caps and >15 bar boost; manometer 30 mL gate); glue for charging_station block entity saved air + one charge slot (`ModContainer`), connection rules (facing/down), dispersion, overpressure, vent, charge loop, `slot=`/`slot_air=` readout, `item_air` on `minecraft:custom_data`, manometer survival-only 30 mL spend via `ItemPlace::edit`; station block and air canister content; e2e phase R with SELFTEST inversion.
+- Hosted TDD red run 50120050219: `test result: FAILED. 76 passed; 6 failed` (`not yet implemented: the charging station's charge rule` / `the manometer's air use`) `EXIT:101`.
+- Hosted green run 50150282131 (Groundbox `groundbox-2vcpu-ubuntu-2404`): fmt `EXIT:0`, 82 passed, clippy clean, package x2 byte-identical, check/fits `EXIT:0`, e2e PASS `EXIT:0`, selftest FAIL `EXIT:1`.
+- In game: slot 192 → exactly 30,000 mL; held stack `{"pneumaticcraft:air": 30000}`; survival click `Pressure: 2.0 bar` and stack fell to 29,970; drained printed `The Manometer is out of air!`; canister charged to 1,250 mL; no-air differential stayed 0.
+- Delivered package 0.2.11: 321,597 B, sha256 `4731c9ed954f56e421ac65c2d92b07ab756e980a7decee5c34eb03b74fcaec81`, verify-sdk-package 1/1; gates all 0. Deviations recorded: no menu (click fills slot), item air on custom_data, only manometer/basic canister chargeable, canister modes/tooltips and station GUI/upgrades/redstone/charge pad not carried; discharge/drain/boost unit-tested only; vent not asserted.
+- Next slice: pneumatic_wrench air / canister charge-mode distribution or station speed upgrade."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "1e28ca0adeef19ee032d53c4bc8d1710de1fc3e05e70c75c97eb31a6a58dcb73"
+changelog = """PneumaticCraft 0.2.10 manometer slice @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.5 PR #2678 branch head 0.2.9 (0.2.9+0.2.8+0.2.7+0.2.6 on PR #2678): notes tail named pressure_gauge as handheld gauge but jar registers tool as manometer ManometerItem and pressure_gauge is plain crafting component; manometer ported component not carried; product pneumaticcraft:manometer with ItemPart::on_item_use_first prints clicked block name and for an air handler flux compressor dynamo any tube junction its pressure as Pressure: X bar rounded one decimal upstream BigDecimal HALF_DOWN src/manometer.rs 4 tests; content model texture 26.3 item definition declaration creative-tab entry 81 carried files; deviations no item air no canister/charging station no module-info lines no temperature lines no ambient use or entity measurement. TDD hosted red run 50040575842 four manometer tests panicked not yet implemented 71 passed 4 failed EXIT:101; green 50092127974 first full green sengi and 50108188498 final harness bytes groundbox ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 75 passed fmt/clippy0 package BUILD_CMP=identical check/fits0 e2e PASS EXIT:0 inverted SELFTEST FAIL selftest manometer read tube pressure selftest must fail EXIT:1; phase Q in game tube air=2000 bar=2.000 links=0 -> Pressure Tube + Pressure: 2.0 bar emptied -> 0.5 bar stone -> Stone only dynamo -> Pneumatic Dynamo + Pressure: 0.3 bar empty hand no manometer line. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404); first tried github -> failed harness click flakes at P6/P4/L3/M/N runs 50082504792 50074327690 50076103635; fallback groundbox. Visual: headless (harness --headless no screenshots no --offscreen/ctl screenshot), no frames, no visual claim. Package 296,392 B sha 1e28ca0adeef19ee032d53c4bc8d1710de1fc3e05e70c75c97eb31a6a58dcb73 0.2.10 deployed mirror verify-sdk1/1; gates slice strict0 e2e strict0 skills notes vision ci verify-sdk all0. Next charging station and air canister pneumaticcraft:charging_station pneumaticcraft:air_canister first item-air family restores manometer 30 mL use and out of air message deviation47; gap Upgrades and their items; machines one block + item BE saved air item slot charge rule no renderer/GUI needed basic half; in-game manometer in station slot station filled by /pneumaticcraft air manometer air component rises to 30,000 mL max right-click reads pressure again drained prints out of air differential same station with no air."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "285631cda6a877593f42a93beb442b438fd80eeabb836cf9153ab977bc7ff349"
+changelog = """PneumaticCraft 0.2.5 safety-valve tube module @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.3 (0.2.4 on open PR #2613): safety-valve tube module. TDD red Circle 0945621a 50 passed 4 failed four new safety_valve tests not yet implemented EXIT:101 -> green GH run 49861949534 SUCCESS 54/54 unit clippy clean e2e PASS EXIT:0 inverted SELFTEST FAIL selftest safety-valve tube did not explode as expected EXIT:1 at L1 new assertion; in game 9 bar module tube survived at 4,698 mL while same fill without module exploded, advanced tube settled 19.541 bar (19.9 threshold), sneak wrench detached module drop 1->2 keeping tube. Package 249,039 B sha 285631cd x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e8/8 strict skills PASS vision PASS. Visual: headless no frames no visual claim. Next pressure-gauge tube module."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"

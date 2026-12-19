@@ -39,6 +39,55 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "d92b0d430be2e7492aadab429737d1d70d5ff8e09d809eaaed28455bd1e4fbee"
+changelog = """Add the phase rule actions setphase/clearphase/togglephase (PhaseAction/PhaseMode, Rule.phase_changes, parse arms, ActedDecision.phases applied at join/position), proven in game by rules that deny summon, then clear/remove/re-add phases through /incontrol phases.
+
+Proven hosted in run 50277623450 at 7ec3f5b: 123 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 66,168 B sha256 d92b0d430be2e7492aadab429737d1d70d5ff8e09d809eaaed28455bd1e4fbee."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "6bdd0bb7ee222fd483cfd1394d2c7da291d184d4ad69d2971349ee62fec287ab"
+changelog = """Add phases.json automatic phases: day floor/strict cap swaps on driven day edges, time windows appear by day and clear at night with the gated deny flipping, the manual phase survives an empty rule file, and the time expression follows the clock.
+
+Proven hosted in run 50244038228 at 7ec3f5b: 117 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 64,844 B sha256 6bdd0bb7ee222fd483cfd1394d2c7da291d184d4ad69d2971349ee62fec287ab."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-17"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "46ba831db83991958390d710c24b611f2410b1963c8392c0ef3379874f725b09"
+changelog = """- Numbers family landed: `number` rule condition plus `/incontrol numbers` / `/incontrol setnumber`, using named port state like phases (`DataStorage.numbers` is a `Map<String,Integer>`); operator forms added as a documented extension.
+- Upstream re-derived at `9b95c726` (upstream grammar uses named functions; the brief's `">=2"` is not upstream grammar).
+- Hosted TDD: red-first run 50106674117 ladder failed with 14 compile errors (`E0560 numbers`, `E0425 parse_expression`, `EXIT:101`, baseline 96); green run 50117977722 on `test/github-actions-incontrol` @ `d8e0c8f`: fmt `EXIT:0`, 101 passed, clippy `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST FAIL `EXIT:1`.
+- Delivered package 0.2.7: 51,775 B, sha256 `46ba831d...5b09`, built twice byte-identical, version 0.2.7 inside, check/fits `EXIT:0`.
+- Gates: check-slice, check-e2e-logs, check-skills notes/vision/ci PASS; verify-sdk-package has one known FAIL (`README.md` differs; author repo main README vs port README, recorded for orchestrator).
+- Next slice: `changenumber` action side (`NumberAction`)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "6d11ada2ed7e0a5d5505c6ed7f993975973e86049b00a0d647c38f5ca536acaa"
+changelog = """InControl 0.2.6 phases family slice 8 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.5+0.2.4+0.2.3 on PR #2659): upstream pinned 9b95c726 phases named set in world data rule key phase one name number or list rule applies only when all names active commands /incontrol phases /incontrol setphase <name> /incontrol clearphase <name> level2 brief numeric sketch maps phase 2 name 2; landed Rule.phases/LootRule.phases active set in Spawn/LootQuery phase_list gating both matchers 4 new runtime tests 96 total glue keeps set across reloads registers three commands prints phases: in /incontrol status; deviations session-only not world-saved no phases.json no phase rule actions. TDD red hosted run 49956218433 E0560/E0609 missing fields EXIT:101 baseline 92; green hosted run 50094989611 e42c466 ROUTE_DECISION backend=sengi kind=e2e runner_label=sengi-basic-4-ubuntu-2404 fmt0 96 passed clippy0 native-build0 e2e PASS EXIT:0 inverted SELFTEST FAIL selftest must fail EXIT:1; phase rows off=1 on=0 two-name needs both cleared=1 plus loot-gated rows commands and status read set back. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=e2e runner_label=sengi-basic-4-ubuntu-2404 run=50094989611); single backend: no other backend tried. Visual: headless (tools/e2e.sh --headless no screenshots), no frames, no visual claim. Package 50,489 B sha 6d11ada2ed7e0a5d5505c6ed7f993975973e86049b00a0d647c38f5ca536acaa 0.2.6 x2 byte-identical from tree check/fits0 hosted artifact carried author README could not match tree recorded; gates slice strict0 e2e strict skills notes vision ci verify-sdk all0. Next numbers family number condition + /incontrol numbers/setnumber same named port state as phases DataStorage.numbers Map<String,Integer> condition {"name":"<key>","expression":">=2"}; in-game /incontrol setnumber wave 2 + number rule denies zombie 0 while wave 1 stays 1 /incontrol numbers reads {wave=2} back."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "0c9bfc8abc6eaf620c26ef3ffe032ab5ebf236b2ebf1433f5031ab6b3d503259"
+changelog = """InControl 0.2.3 finalize moment @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 no recut: finalize moment rules equipment attributes custom name tags via When::Finalize/FinalizeDecision; TDD red Circle 66b7248e 13 new runtime tests 40 errors E0599 When::Finalize E0609 finalize E0433 EquipSlot/AttrChange/FinalizeDecision E0425 decide_finalize EXIT:101 baseline 75; GREEN Circle 13fef38e pipeline 14 branch 978e47a ROUTE_DECISION backend=circle kind=full spend-Circle-first remaining 12184: fmt0 88 passed 0 failed clippy0 native-7ec3f5b-4e98537fca9d0 e2e PASS EXIT:0 inverted SELFTEST=1 EXIT:1; in-game finalize equipment head diamond_helmet custom name RuleZombie tags incontrol-rule max health 40.0 rule survives 30 hit zombie=1; control Found no elements matching equipment max health 20.0 control dies zombie=0; Health topped to 40f because pin has no current-health write 40/40 sticks under rule control clamps 19/20. Package 45,034 B sha 0c9bfc8a x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e4/4 strict skills PASS. Next pre-join veto redesign entity_join_level + mob_spawn_position_check."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"

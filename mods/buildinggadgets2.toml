@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "5b44c221c5fcad22cb1dcf835d0408ed615e3315dfef036712eb882a756680b9"
+changelog = """BuildingGadgets2 0.2.15 slice 13 redprint world store @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.13: RedprintStore name->payload upstream uniqueness rule redprint list|remove|give commands op level2 attachment buildinggadgets2:redprints on Holder::Level NBT codec manager save registering name redprint loads store; TDD red 91 passed 6 failed EXIT:101 green 99 passed; hosted GH run 49962963169 ROUTE_DECISION backend=github kind=full SUCCESS default e2e PASS EXIT:0 27 phases duplicate refused remove fails give 3 cells read inventory NBT load cut 3 cells inverted SELFTEST FAIL EXIT:1 64 assertions. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s), sha256 228c798d4b87fbed27e7d2864d74dc4200101eb42ad0b3ab04db8e75e2dc5ba9,69113bef2f67aaf827cc8072586b542a883acf61a6bf7582ea4debbafc77df41, verdict recorded, PNGs deleted. Package 122,989 B sha 5b44c221c5fcad22cb1dcf835d0408ed615e3315dfef036712eb882a756680b9 version 0.2.15 x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e35/35 strict skills PASS vision PASS ci PASS check-recipe-types ok. Next none implementable at pin (manager GUI blocked(mod-menu-open-refused), paste write blocked(no-cancellable-placement), preview blocked(no-client-held-stack-components)); next pin audit."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-16"
 game = "26.3"

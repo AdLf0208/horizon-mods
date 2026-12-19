@@ -35,12 +35,20 @@ categories = ["storage"]
 tags = ["port", "storage"]
 
 [[versions]]
-version = "0.2.0"
-published = "2026-11-18"
+version = "0.2.5"
+published = "2026-12-17"
 game = "26.3"
 file = "storagedelight.hmod"
-sha256 = "991ffada5cf8b646226b4cf9db74a336a72ae4b1967d692c1867db398737869d"
-changelog = "First publication in the SDK format."
+sha256 = "be2f7ebec31a677038b628e2ebcf16c1c863dbfc2ba5c66873f0bd2b87f29085"
+changelog = """StorageDelight 0.2.5 horizontal-only placement + piglin recheck @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 (0.2.4+0.2.3 on PR #2652): notes-tail goal followed dispatched brief stale 0.2.3 OPEN_BARREL slice recorded; piglin anger rechecked at pin only enderman_anger hook is_piglin_currency/makes_piglins_neutral item behaviour row stays blocked(no piglin-anger surface); vertical placement pin exposes BlockPart::state_for_placement StoragePart answers it vertical click takes placer horizontal facing horizontal_facing(yaw) vanilla fromYRot horizontal click keeps face runtime 24->28 tests. TDD red GH run 49991637761 13x E0425 cannot find horizontal_facing ladder EXIT:101; green GH run 50026028884 ROUTE_DECISION backend=github kind=full fmt/clippy0 unit 28 passed e2e PASS EXIT:0 inverted SELFTEST=1 FAIL EXIT:1; in game vanilla barrel on up face facing=up differential drawer same click facing=west horizontal side click keeps west. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 6 frame(s) sha256 c8c0090a cc02e624 c9f6549f 547ba3a9 16526e59 98be84f5 verdict recorded PNGs deleted. Package 890,391 B sha be2f7ebec31a677038b628e2ebcf16c1c863dbfc2ba5c66873f0bd2b87f29085 0.2.5 x2 cmp-identical delivered check/fits0 verify-sdk 1/1; gates slice strict0 e2e8/8 strict skills PASS vision PASS ci PASS. Next piglin anger re-check next pin grep piglin/anger over new SDK if anger hook appears open oak_drawer beside piglin read anger/attack target ctl entities vanilla barrel differential; else remaining deviation ctl screen title setter recheck pin menu/screen API assert container.storagedelight.drawer."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "storagedelight.hmod"
+sha256 = "41b633236f1c19624cb8bfe3d82d992904866aa086255ca3e46959a864391b25"
+changelog = """StorageDelight 0.2.2 recut 7ec3f5b + comparator output tested @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.1 recut from retired 0a875da via repin-port --bump patch 0.2.1->0.2.2, no source change; coverage next workable row redstone comparator output not ported proven: 169/169 blocks fuel comparator empty 0 one stack 1 all 27 slots 15 vanilla-barrel differential 1 all 169 recipes; no glue engine computes mod container signal via pin has_analog_output/analog_output; two harness defects fixed survival reach + comparator recompute on neighbour change (vanilla barrel read 0 before poke) and earlier vacuous SELFTEST run rejected. Hosted GH run 49834193381 ROUTE_DECISION backend=github after CircleCI 401 on suspended token: 15 passed clippy0 fmt native-7ec3f5b-f116d2345869 package build0 e2e PASS EXIT:0 inverted SELFTEST FAIL observed {"block":"minecraft:air"} at 2,100,0 EXIT:1. Package 881,591 B sha 41b63323 x4 byte-identical no Cargo.lock deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e7/7 strict skills PASS. Next open/close sound + OPEN_BARREL stat via right_click_block/play_level_sound_at_position/player_stat_award scoreboard objective assertion."""
 
 [[versions]]
 version = "0.2.1"
@@ -49,3 +57,12 @@ game = "26.3"
 file = "storagedelight.hmod"
 sha256 = "719980df2786c78cf1a239f6c3884ddb61a7187a9ce39d4df9d45b43af973ca3"
 changelog = """Slice 2, the remaining eleven wood families: every one of the 169 blocks upstream registers — the oak family the port already carried plus twelve more — each the same barrel template with one 27-slot container, its menu and its screen, plus the furnace-fuel data those blocks carry. Proven in game: 169 of 169 blocks place, open a 27-slot menu whose title is the block's own English name, show `open` while viewed and clear it when closed, and break with an axe for their drop; 141 wooden blocks burn as 300-tick fuel while a crimson stem does not; and all 169 carried recipes craft, consume their ingredients and empty the grid. Two upstream data defects were found and fixed: `pale_oak_cabinet` is the one registered block with no translation key (168 keys for 169 blocks) and the one wooden block missing from the fuel data map while its fourteen siblings burn 300 ticks — both one-line fixes worth an upstream report. A 0.2.0 note was also corrected by measurement: the menu title is the block's own name at this pin, not vanilla's, and that is now asserted for all 169."""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-18"
+game = "26.3"
+file = "storagedelight.hmod"
+sha256 = "991ffada5cf8b646226b4cf9db74a336a72ae4b1967d692c1867db398737869d"
+changelog = "First publication in the SDK format."
+

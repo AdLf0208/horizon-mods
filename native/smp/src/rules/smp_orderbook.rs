@@ -668,7 +668,11 @@ impl Market {
             }
             while !buy && npc_left > 0 && left > 0 {
                 let next = self.value_on(book, item, npc + 1, false).0;
-                if next - q.npc_coins <= maker_net {
+                // Tax rounds once per fill. Compare the next NPC unit to the
+                // average net bid for the remaining fill, keeping ties on book.
+                let fill = i64::from(left.min(o.remaining_qty));
+                let payout = net_unit_price(o.unit_price * fill, self.config.orders.tax_percent);
+                if (next - q.npc_coins).saturating_mul(fill) <= payout {
                     break;
                 }
                 npc += 1;
@@ -1647,6 +1651,22 @@ mod tests {
         assert_eq!(items.count("minecraft:coal"), 3);
         assert_eq!(e.balance(2), 100_000);
         assert_eq!(m.book.factor(ITEM), 1.0);
+    }
+
+    #[test]
+    fn tax_rounds_once_for_the_whole_bid_fill() {
+        let (mut m, mut e, _) = setup("batch-tax");
+        m.config.dynamic.enabled = false;
+        m.config
+            .items
+            .insert(ITEM.into(), Price { buy: 0, sell: 18 });
+        post(&mut m, &mut e, 1, true, 3, 18);
+        let mut items = Counts::default();
+        items.give(ITEM, 1);
+        let one = m.sale_quote(&e, 2, &items, 0, None);
+        assert_eq!(one.lines[0].players[0].qty, 1);
+        items.give(ITEM, 1);
+        assert_eq!(m.sale_quote(&e, 2, &items, 0, None).total, 36);
     }
 
     #[test]

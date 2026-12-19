@@ -22,6 +22,26 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.2"
+published = "2026-12-17"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "8e5b892800f40f5c0731b1551118cbf3af4918b04511c2c71d49d30f5586b7aa"
+changelog = """Add the crank family: both crank wheels craft from parent items in survival 2x2, turned crank drives its pin speed=fwd with /ccp speed replying rpm=32 class=fwd, control crank stop, release drains, second use re-arms, loot drops itself; 2 read-open frames.
+
+Proven hosted in run 50292297127 at 7ec3f5b: 20 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 24,081 B sha256 8e5b892800f40f5c0731b1551118cbf3af4918b04511c2c71d49d30f5586b7aa."""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-17"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "35e445ea11fcb168527c258df75f3b36f97867940b6df8296d9328b62792fd04"
+changelog = """Bind every landed create_reborn kinetic block (23 kinetic nodes: 15 axial, 5 facing, 3 belt/chain runs) in parent_axis, excluding the water-wheel frame filler exactly as the parent does.
+
+Re-cut and proven hosted in run 50213841527 at 7ec3f5b: 16 unit tests pass, clippy 0 warnings, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 16,354 B sha256 35e445ea11fcb168527c258df75f3b36f97867940b6df8296d9328b62792fd04."""
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-16"
 game = "26.3"

@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "7d89e41ded9ec15489107e4e199222c5f6913b767ee2fb7c10816212975f8e09"
+changelog = """DimStorage 0.2.15 info readout under owner rule slice 17 @7ec3f5b AGPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.9 (0.2.14+0.2.13+0.2.12+0.2.11+0.2.10 on PR #2685): upstream 9.1.1 0c7cd55 Frequency.canAccess public-or-owner no operator exception chest menu tank useItemOn break path all gate on it; src/support.rs info now resolves target block_frequency applies may_manage(false, player uuid, frequency) before any readout answering That frequency belongs to another player. on foreign frequency chest and tank no new hook/part/runtime. TDD red hosted run 50089040581 ed650a8 harness only info(0,100,38) refusals 2->2 readouts 0->1 FAIL foreign chest info not refused EXIT:1; green hosted run 50093431229 c2ccdf9 ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 fmt/clippy0 57 passed native-build native-7ec3f5b-3c1854f5ae42 default e2e PASS EXIT:0 inverted SELFTEST=infogate EXIT:1; in game foreign chest refusals 2->3 readouts 0->0 foreign tank 3->4 0->0 store read from compound Amount:0 owner chest printed <player>/41 (0/54 slots, 0 items); older ownerclick/ownput legs moved to data get block. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: headless (harness --offscreen no screenshot command no e2e-shots), no frames, no visual claim. Package 0.2.15 hosted x2 BUILD1=BUILD2 7d89e41d check/fits0 mirror verified deployed 100,269 B; gates slice strict0 dimstorage 7/7 + dimstorage-e2e 44/44 strict skills notes vision ci verify-sdk1/1. Next apply owner rule to block break path DimBlockBase.onDestroyedByPlayer refuses non-owner break creative excepted but Hooks::break_block never asks who broke block; re-gate whether pin break hook can cancel else blocked(no-cancellable-break-hook); concrete assertion foreign-owned chest survival stays in place when player breaks owner own chest drops frequency item differential SELFTEST=ownbreak inverts refusal exits1 naming offered block state."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-16"
 game = "26.3"

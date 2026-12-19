@@ -36,6 +36,24 @@ fn stack(host: &dyn ServerHost, item: &str, name: &str, lore: &[String]) -> Opti
         "minecraft:lore".into(),
         Tag::List(lore.iter().map(|l| component(l)).collect()),
     );
+    patch.insert(
+        "minecraft:tooltip_display".into(),
+        Tag::compound(vec![(
+            "hidden_components",
+            Tag::List(
+                [
+                    "minecraft:attribute_modifiers",
+                    "minecraft:potion_contents",
+                    "minecraft:dyed_color",
+                    "minecraft:jukebox_playable",
+                    "minecraft:written_book_content",
+                ]
+                .into_iter()
+                .map(|c| Tag::String(c.into()))
+                .collect(),
+            ),
+        )]),
+    );
     let _ = stack.apply_components(&patch);
     Some(stack)
 }
@@ -88,7 +106,7 @@ pub fn open(host: &mut dyn ServerHost, viewer: u128, who: Who) {
     let (items, rows) = items(host, who.uuid);
     let title = text::line(&message("menu-title", &[("player", &who.name)]));
     let window = host
-        .open_menu(viewer, rows, title, items, MenuReplace::CloseFirst)
+        .open_menu(viewer, rows, title, items, MenuReplace::InPlace)
         .ok()
         .flatten();
     if let Some(window) = window {

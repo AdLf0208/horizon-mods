@@ -31,6 +31,26 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-18"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "b2e1a9d919d5b5a91b971b4b7d4f0461790a06416ace991ce6bf62d754d604f6"
+changelog = """- Slice 13: the generators' push-out (`providePowerAdjacent`) — `runtime::push_out` (pure planner, `fePerTick x 10` per face, drains in `Direction::ALL` order, receiver-room limited) + `persists` carrying the pushed amount; glue `push_to_neighbours` (one `HostTransaction`, deducts only what was taken) and `receives_from` (the facing stand-in: an external push lands only on a `both` face since the pin has no `facing` property on a content block). In game: `generator=0 west=20000 east=0 total=20000`, off-face control `west=0 east=0`, empty control `0/0/0`, equal split `rooms of 1,000 each: generator=18000 west=1000000 east=1000000`, Fuel Generator `fuel=0 sink=5000`.
+- Also carries the previously unpublished 0.2.12 Energy Transmitter slice in the same package (54+ tests, conservation `total=10000`, `SELFTEST=energy` `EXIT:1`, e2e run 50132913049); main head was 0.2.11 so 0.2.13 is the first published record after it.
+- Hosted TDD: red run 50149244059 (`FAIL: the push did not drain the generator: ... 20000/1000000 FE`, `EXIT:1`); final green run 50167075865 (`backend=github kind=full runner_label=ubuntu-24.04`): fmt/clippy/unit (60 passed)/native-build `EXIT:0`, e2e PASS `EXIT:0`, inverted `SELFTEST=1` `EXIT:1`; family inversion run 50192391833 (`selftest_name=pushout`) `FAIL: SELFTEST flipped: the buffers still total 20000 FE, pushed and conserved as they should be (selftest: must fail)` `EXIT:1`.
+- README-sync rebuild run 50195873350: package x2 `BUILD_CMP=identical` **115,199 B**, sha256 `b2e1a9d9...`, check/fits `EXIT:0`, ladder+e2e success; gates check-slice strict0, check-e2e-logs 8/8, skills notes/vision/ci, verify-sdk-package 1/1; 2 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the machines' break behaviour (gap 11) — a broken machine drops its contents and saves its settings into the block item, and placing it restores them (`block_drops` + `on_block_placed_by`); fuel a generator and give it FE, break it in survival, assert dropped item carries saved `energy`/`feRemaining`/fuel and placing restores them, setblock-placed empty, broken transmitter keeps its six face modes; `SELFTEST=breakdrop` inversion."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "3e13763364e4897906e49289d7517716b31d5f2283fe8d634a758030f09e619c"
+changelog = """JustDireThings 0.2.11 Voidflame and Eclipse Ember world fluids @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.6 (0.2.10+0.2.9+0.2.8+0.2.7+0.2.6+0.2.1 on PR #2668): T3/T4 world fluids refined_t3_fluid Voidflame refined_t4_fluid Eclipse Ember with buckets rest of fuel fluids row; TDD hosted red run 50066497365 failed absent feature FAIL game does not know justdirethings:refined_t3_fluid_bucket EXIT:1 ladder green 41 tests; green hosted run 50069914547 SUCCESS sengi-basic-4-ubuntu-2404 ROUTE_DECISION backend=sengi kind=full rationale active 28>=20 Sengi third ready 7/8 GH core 88% fmt/clippy/native-build0 41 passed e2e PASS EXIT:0 SELFTEST EXIT:1; in game T3 bucket tank refined_t3_fluid 1000/4000 empty bucket left burnt 26 mB -> 33800 FE (1300x26) T4 1000/4000 burnt 28 mB -> 112000 FE (4000x28) water control 0 FE; implementation declare_fuel_fluid helper registers T2/T3/T4 declare_world_fluid + item_capability each two new look files 0xFF40C7C7 0xFF1B2027 four lang keys. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404; Sengi third queue GH active 28>=20); single backend: no other backend tried. Visual: headless (exported PNG arrives as image part cannot view), no frames, no visual claim. Package hosted x2 BUILD_CMP=identical 102,506 B sha 3e13763364e4897906e49289d7517716b31d5f2283fe8d634a758030f09e619c check/fits0 mirror deployed; verify-sdk all ok except known README.md tree-drift precedent slice9 12/13; gates slice strict0 e2e justdirethings-e2e 24/24 strict skills PASS vision PASS ci PASS. Next Energy Transmitter energytransmitter gap4 network per-side settings GUI native_move_energy moves; in-game generator beside transmitter beside receiver pull/push move equal FE conserved no dupe configured-off side moves nothing empty network nothing SELFTEST=energy inverts conserved amount."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-16"
 game = "26.3"

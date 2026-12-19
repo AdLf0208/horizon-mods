@@ -35,6 +35,46 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "f987431f08ff87abda9a8b0cb873ad05e7140f47e370ed7fa8494999c6f9a356"
+changelog = """Add the altar's last two recipes (iron block -> naturesaura:infused_iron_block; gold block -> naturesaura:tainted_gold_block) with exact aura drain (200,000->64,900 = 700x193=135,100; 100,000->71,125 = 2,625x11=28,875) and dirt control left at 50,000 untouched.\n\nProven hosted: red 50273711297 118 passed/exactly 3 new tests failed EXIT:101; green 50301644199 at 7ec3f5b 121 tests fmt/clippy clean (0 warnings), package built twice byte-identical check/fits exit 0, default e2e PASS/EXIT:0; family inversion run 50310010289 FAIL/EXIT:1 (infused_iron_block x1 vs expected iron_block x1). Package 180,181 B sha256 f987431f08ff87abda9a8b0cb873ad05e7140f47e370ed7fa8494999c6f9a356."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "972f1bf928bfc7a997a28678301f4691b961495384607ec10dc39fe7ec93968e"
+changelog = """Add the two remaining altar catalyst recipes carried by the jar: bone -> bone meal x6 (3,000 aura) and apple -> egg (5,000 aura), with their container outputs and exact aura falls.
+
+Proven hosted at 7ec3f5b (run 50192950337): 118 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 with the plain-stone control untouched, and the inverted family SELFTEST leg FAIL/EXIT:1. Package: 172,523 B, sha256 972f1bf928bfc7a997a28678301f4691b961495384607ec10dc39fe7ec93968e.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "965d17377960362fd4c4f15e899af3c24b35d69e1c193a2aa6c4d6400cbb50d7"
+changelog = """- Aura cache recharge family (`ItemAuraCache.inventoryTick` at tag 41.10): a sneaking player's aura cache repairs one carried rechargeable item by one damage point for exactly 300 aura, once per tick. Re-reading artefact corrected the brief's "second container": no aura container implements `IAuraRecharge`; capability is on mod's own armour (any slot) and tools (selected slot). No rechargeable item was carried, so `naturesaura:infused_iron_pickaxe` was carried as target (recipe needs uncarried `ancient_stick`, so no recipe).
+- Blocked families re-checked at `7ec3f5b`: all three stay blocked (0 BushBlock hits; no love setter; ctl attacks mobs only) — evidence `blocked-recheck-7ec3f5b.log`.
+- Hosted TDD: red run 50080623278 (`EXIT:101`, 31 errors missing `CACHE_RECHARGE_COST` etc); green run 50099235380 default PASS `EXIT:0` (phase AJ cache 600→0, pickaxe damage 10→8 while sneaking+selected; untouched with shift released and tool unselected); family `SELFTEST=cache-item` FAIL `the repaired tool is 8, expected 10` `EXIT:1`; 110 unit tests, fmt/clippy0. Final run on final bytes 50126003229 same legs green; package mirrored/deployed.
+- Delivered package 0.2.31: 163,822 B, sha256 `965d17377960362fd4c4f15e899af3c24b35d69e1c193a2aa6c4d6400cbb50d7`, BUILD_CMP identical, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: altar catalyst recipes (31 altar recipes matching catalyst block against four non-gold pillars at altar ± (2,0,±2)), carrying `crushing_catalyst` and `conversion_catalyst`."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "06ca777c879686ff911cf1ae86c4ded38fba07584ca405035eb6f9d05abb26ba"
+changelog = """NaturesAura 0.2.30 — the altar's aura-container fill. Three blocked families re-checked at 7ec3f5b and stay blocked (bush target set: 0 BushBlock hits; breed handle: 0 set_in_love; player attack targeting: pin ctl cannot expose mob attack target). Carried the altar aura-container branch: upstream BlockEntityNatureAltar.tick drains 1,000/tick from its own container into a slot's IAuraContainer item, else runs the recipe; runtime::fill_container + ALTAR_FILL_PER_TICK/AURA_CACHE_MAX, altar_tick fills aura_cache and skips recipe tick. Red-first compile fail -> 107 tests passed; hosted run 50034934716 green: default PASS EXIT:0 phase AI 401000 -> 1000 slot=naturesaura:aura_cache x1 area=-210800, family leg FAIL 1000 expected 401000 EXIT:1 (attempt 3; prior two flaked on unrelated races, AD race now bounded poll). Package 159,278 B sha256 06ca777c879686ff911cf1ae86c4ded38fba07584ca405035eb6f9d05abb26ba, 148 entries, x2 byte-identical, check/fits green. Gates: check-slice strict, e2e 33/33+16/16, skills notes/vision/ci, verify-sdk-package 1/1. Note given brief predates hosted-only lint and fails check-skills --brief (reported, not rewritten).
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-16"
 game = "26.3"

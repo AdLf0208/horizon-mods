@@ -24,6 +24,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "enchanting", "machines", "utility"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "disenchanting_table.hmod"
+sha256 = "3a7e9a85fcc5cd9151d99832f3c210ddaf2247ac5a4f6dc5a0085835cb9721b1"
+changelog = """DisenchantingTable 0.2.12 hopper push mode gate @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.8 (0.2.11+0.2.10+0.2.9 on PR #2674): upstream :72-79 canPlaceItem false manual; runtime::hopper_push_refused + inventory_move_item now cancels manual move touching table from either side source or destination. TDD hosted red run 50035993758 unit EXIT:101 E0425 e2e FAIL hopper pushed a book into table in manual mode EXIT:1; three harness iterations kept 50030927675 config-leg click after server tp 50045075234 chat-order bug 50048573485 chest y; green run 50062659194 fmt0 unit 45 passed clippy0 native-build native-7ec3f5b-8489ac4e0cfb PASS EXIT:0 inverted SELFTEST EXIT:1 naming hopper-push-book=none. CI: backend=github (run 50062659194 push-triggered ubuntu-24.04; earlier dispatch run 50056028284 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 both green); single backend: no other backend tried. Visual: screenshots read-open 4 frame(s) sha256 3d48be11 223c2042 4524ebec 6824a5bd verdict recorded PNGs deleted. Package 70,484 B sha 3a7e9a85fcc5cd9151d99832f3c210ddaf2247ac5a4f6dc5a0085835cb9721b1 x2 byte-identical hosted run check/fits0 deployed by gh-slice mirror; gates slice/e2e/skills notes vision ci verify-sdk all0. Next automatic-mode menu type re-gated at pin gap blocked(no block-entity-backed mod menu; ModContainer.menu static) PlayerRef::open_mod_menu exists but MenuSlotPlace has no block-entity-backed variant re-grep SDK next repin; assertion if opens automatic-mode ctl screen replies container three slots readout mode=automatic SELFTEST=1 expects manual menu type FAIL EXIT:1 naming menu/slots."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-16"
 game = "26.3"

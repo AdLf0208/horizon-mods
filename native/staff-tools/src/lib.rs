@@ -34,10 +34,11 @@ mod store;
 mod text;
 mod vanish;
 mod whispers;
+mod xray;
 
 use mod_api::{
-    Flow, Hand, Hooks, HostSide, InteractionResult, LevelSide, ServerHost, ServerTickPhase,
-    TriState,
+    Flow, Hand, Hooks, HostSide, InteractionResult, LevelHost, LevelSide, ServerHost,
+    ServerTickPhase, TriState,
 };
 
 use crate::lastpos::LastPosition;
@@ -85,6 +86,28 @@ fn online_player_uuid(host: &dyn ServerHost, name: &str) -> Option<u128> {
         .map(|p| p.uuid())
 }
 
+/// The SMP's `/pc`: social spy shows it to every spy but the sender, as typed. Who else hears it is the
+/// SMP's to decide (and it may refuse it), so the spy copy doesn't depend on that.
+fn spy_on_proximity(s: &mut State, from: u128, name: &str, text: &str) {
+    let line = s
+        .messages
+        .text("spy-proximity-format", &[("from", name), ("message", text)]);
+    let spies: Vec<u128> = s
+        .toggles
+        .socialspy
+        .iter()
+        .filter_map(|k| store::parse_uuid(k))
+        .filter(|&u| u != from)
+        .filter(|&u| s.entities.values().any(|&on| on == u))
+        .collect();
+    s.outbox.extend(spies.into_iter().map(|u| Queued {
+        to: u,
+        node: Some(perm::SOCIALSPY),
+        skip: None,
+        line: line.clone(),
+    }));
+}
+
 fn acting_held(host: &dyn ServerHost) -> Flow {
     cancel(acting(host).is_some_and(held))
 }
@@ -122,8 +145,25 @@ fn load(host: &dyn ServerHost) -> State {
 
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
+    fn register(&self, r: &mut dyn mod_api::Registrar, _: &mod_api::RegistrationContext) {
+        r.register_command_argument(
+            "chunk_filter",
+            mod_api::ChoiceArgument::new([
+                "all", "items", "xp", "mobs", "passive", "hostile", "vehicles", "blocks", "hoppers",
+            ]),
+        );
+    }
+
     fn permission_gather_nodes(&self, event: &mut mod_api::PermissionGatherNodesEvent<'_>) {
         perm::declare(event.nodes);
+    }
+
+    fn register_commands(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::RegisterCommandsEvent<'_>,
+    ) {
+        command::help_usages(event.commands);
     }
 
     fn register_node_commands(
@@ -142,7 +182,107 @@ impl Hooks for Mod {
         cancel(command::run(host, event.source, event.command))
     }
 
-    /// The mod runs on dedicated servers only.
+    /// Track player underground mining for the live Buried-Vein Wald CUSUM detector.
+    fn block_changed_by(
+        &self,
+        level: &dyn LevelHost,
+        event: &mut mod_api::BlockChangedByEvent<'_>,
+    ) {
+        let uuid = match event.cause {
+            mod_api::BlockChangeCause::Player { uuid } => *uuid,
+            _ => return,
+        };
+        let Some(dim) = crate::xray::Dimension::from_id(event.dimension.key().id()) else {
+            return;
+        };
+        let pos = [event.pos.x, event.pos.y, event.pos.z];
+        if pos[1] > dim.y_max() {
+            return;
+        }
+        let Some((enabled, thresholds, old_str, new_str)) = state::with(|s| {
+            let mut resolve = |st: mod_api::BlockState| -> Option<std::sync::Arc<str>> {
+                if let Some(cached) = s.block_states.get(&st) {
+                    return Some(cached.clone());
+                }
+                let text: std::sync::Arc<str> = level.state_string(st)?.into();
+                s.block_states.insert(st, text.clone());
+                Some(text)
+            };
+            let old = resolve(event.old)?;
+            let new = resolve(event.new)?;
+            let cfg = &s.config.xray;
+            Some((
+                cfg.enabled,
+                crate::xray::Thresholds {
+                    alert_threshold: cfg.alert_threshold,
+                    repeat_step: cfg.repeat_step,
+                    cooldown_ms: cfg.cooldown_seconds.saturating_mul(1000),
+                },
+                old,
+                new,
+            ))
+        })
+        .flatten() else {
+            return;
+        };
+        if !enabled {
+            return;
+        }
+        let old_id = crate::xray::block_id(&old_str);
+        let new_id = crate::xray::block_id(&new_str);
+        if old_id == new_id {
+            return;
+        }
+        // Player placed a target ore (Silk Touch / build) -> ignore it for future scoring.
+        if crate::xray::is_target_ore(dim, new_id) {
+            state::with(|s| {
+                s.xray.mark_target_placed(dim, pos);
+                s.xray_dirty = true;
+            });
+            return;
+        }
+        if !crate::xray::is_air(new_id) {
+            return;
+        }
+        // Fast local block reader using LevelHost (no State lock held while inspecting chunks).
+        let mut local_cache: std::collections::HashMap<mod_api::BlockState, String> =
+            std::collections::HashMap::new();
+        let mut read_block = |p: [i32; 3]| -> Option<String> {
+            let st = level.block_state(p)?;
+            if let Some(id) = local_cache.get(&st) {
+                return Some(id.clone());
+            }
+            let full = level.state_string(st)?;
+            let id = crate::xray::block_id(&full).to_owned();
+            local_cache.insert(st, id.clone());
+            Some(id)
+        };
+        if crate::xray::is_target_ore(dim, old_id) {
+            let vein = crate::xray::flood_vein(dim, pos, &mut read_block);
+            state::with(|s| {
+                s.xray.direct_target_break(dim, &vein);
+                s.xray_dirty = true;
+            });
+            return;
+        }
+        if crate::xray::is_underground_rock(dim, old_id) {
+            let veins = crate::xray::discover_adjacent_veins(dim, pos, &mut read_block);
+            let now = crate::store::now_ms();
+            state::with(|s| {
+                let alert = s.xray.rock_break(uuid, dim, pos, now, &veins, thresholds);
+                if let Some(name) = s.online_names.get(&uuid).cloned() {
+                    s.xray.set_name(uuid, &name);
+                }
+                if let Some(alert) = alert {
+                    s.xray_alerts.push(alert);
+                    s.save_xray();
+                } else {
+                    s.xray_dirty = true;
+                }
+            });
+        }
+    }
+
     fn server_started(&self, host: &mut dyn ServerHost, event: &mut mod_api::ServerStartedEvent) {
         state::set(event.dedicated.then(|| load(host)));
     }
@@ -237,16 +377,70 @@ impl Hooks for Mod {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
-        let Some((ticks, second, lines)) = state::with(|s| {
+        let Some((ticks, second, lines, xray_alerts)) = state::with(|s| {
             s.ticks += 1;
             let second = s.ticks % 20 == 0;
             if second {
                 s.second_epoch = s.second_epoch.wrapping_add(1);
             }
-            (s.ticks, second, std::mem::take(&mut s.outbox))
+            if s.ticks % 600 == 0 && s.xray_dirty {
+                s.save_xray();
+            }
+            (
+                s.ticks,
+                second,
+                std::mem::take(&mut s.outbox),
+                std::mem::take(&mut s.xray_alerts),
+            )
         }) else {
             return;
         };
+        for alert in xray_alerts {
+            let name = state::name_of(host, alert.player);
+            let rpb = if alert.buried_veins > 0 {
+                format!(
+                    "{:.1}",
+                    alert.rock_broken as f64 / alert.buried_veins as f64
+                )
+            } else {
+                "-".into()
+            };
+            let [x, y, z] = alert.position;
+            let detail = format!(
+                "{} CUSUM {:.1} (peak {:.1}), {} buried veins, {} blk/vein at {} {} {}",
+                alert.dimension.short(),
+                alert.cusum,
+                alert.max_cusum,
+                alert.buried_veins,
+                rpb,
+                x,
+                y,
+                z
+            );
+            state::with(|s| {
+                s.xray.set_name(alert.player, &name);
+                let _ = s.log.append(&crate::log::Entry {
+                    time: store::now_ms(),
+                    by: String::new(),
+                    by_name: "xray".into(),
+                    action: "xray-alert".into(),
+                    target: store::uuid_string(alert.player),
+                    target_name: name.clone(),
+                    detail: detail.clone(),
+                });
+            });
+            for staff_uuid in perm::holders(host, perm::XRAY) {
+                if staff_uuid == alert.player {
+                    continue;
+                }
+                let same_dim = host
+                    .player(staff_uuid)
+                    .and_then(|p| p.dimension(host))
+                    .is_some_and(|d| d.to_string() == alert.dimension.id());
+                let line = command::xray_alert_text(&name, &alert, &rpb, same_dim);
+                tell(host, staff_uuid, line);
+            }
+        }
         for q in lines {
             let theirs = q
                 .skip
@@ -363,6 +557,8 @@ impl Hooks for Mod {
         let Some((vanished, frozen)) = state::with(|s| {
             s.entities.retain(|_, u| *u != uuid);
             s.entities.insert(entity, uuid);
+            s.online_names.insert(uuid, name.to_owned());
+            s.xray.set_name(uuid, name);
             (s.vanished(uuid), s.frozen(uuid))
         }) else {
             return;
@@ -420,6 +616,9 @@ impl Hooks for Mod {
             {
                 eprintln!("[staff-tools] {e}");
             }
+            if s.xray_dirty {
+                s.save_xray();
+            }
             s.frozen(uuid)
         });
         if frozen == Some(true) {
@@ -436,11 +635,16 @@ impl Hooks for Mod {
         let uuid = event.player;
         state::with(|s| {
             s.entities.retain(|_, u| *u != uuid);
+            s.online_names.remove(&uuid);
             s.in_mode.remove(&uuid);
             s.restores.remove(&uuid);
             s.restock_due.remove(&uuid);
             s.player_second.remove(&uuid);
             s.kit_used.remove(&uuid);
+            s.teleport_visits.remove(&uuid);
+            for visits in s.teleport_visits.values_mut() {
+                visits.remove(&uuid);
+            }
             s.report_menus.remove(&uuid);
             s.anchors.remove(&uuid);
         });
@@ -512,6 +716,7 @@ impl Hooks for Mod {
             event.replies.push(none);
             return Flow::Cancel;
         }
+        let proximity = actions::proximity_message(line);
         let refused = state::with(|s| {
             if s.frozen(uuid) && !freeze::command_allowed(line, &s.config.freeze.allowed_commands) {
                 return Some(s.messages.text("frozen-command", &[]));
@@ -551,6 +756,9 @@ impl Hooks for Mod {
                         eprintln!("[staff-tools] whispers.log: {e}");
                     }
                 }
+            }
+            if let Some(text) = &proximity {
+                spy_on_proximity(s, uuid, name, text);
             }
             None
         })
@@ -1776,6 +1984,35 @@ mod tests {
             "last_positions must still be purged even when whispers.log fails"
         );
 
+        state::set(None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn social_spy_shows_proximity_chat_to_every_spy_but_the_sender() {
+        let _serial = serial();
+        let dir = store::scratch("spy-proximity");
+        start(&dir);
+        let queued = state::with(|s| {
+            for uuid in [10, 30, 40, 50] {
+                s.entities.insert(uuid as i32, uuid);
+            }
+            // 10 says it, 30 and 40 are spies, 50 is no spy.
+            for uuid in [10, 30, 40] {
+                s.toggles.socialspy.insert(store::uuid_string(uuid));
+            }
+            spy_on_proximity(s, 10, "Alice", "hello there");
+            let line = s.messages.text(
+                "spy-proximity-format",
+                &[("from", "Alice"), ("message", "hello there")],
+            );
+            (
+                s.outbox.iter().map(|q| q.to).collect::<Vec<_>>(),
+                s.outbox.iter().all(|q| q.line == line),
+            )
+        })
+        .unwrap();
+        assert_eq!(queued, (vec![30, 40], true));
         state::set(None);
         let _ = std::fs::remove_dir_all(&dir);
     }

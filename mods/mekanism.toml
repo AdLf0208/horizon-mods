@@ -30,6 +30,35 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.61"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "8174c7009e1089d28a47f72d2fc52e2d1cdf117b3bf67ca680fd1d1a98cba587"
+changelog = """- Slice 62: the Configurator item's side-config cycling — carried `mekanism:configurator` item (declaration, item/handheld model, jar texture, lang, `mekanism:configurators` tag, shaped stand-in recipe, tab) + `runtime::ConfiguratorAction`/`configurator_click` + support `EJECTOR_BLOCKS`, `configurator_patch`/`configurator_apply`, `ConfiguratorClick` block Part on every ejector block and `ConfiguratorItem` item Part. Plain click cycles saved side map (`output`↔`none`) on `use_item_on`; sneak click flips `machine_eject` on item `use_on` (vanilla sneak gate skips block phase).
+- Hosted TDD red run 50117806538 @`dec2362`: ladder FAILED as intended E0425 x11 / E0433 x4 `EXIT:101`; attempts 50126335790 (E0308 glue test), 50136175124 (ladder green; leg K1 line of sight).
+- Hosted green run 50145219647 @`8338943` SUCCESS: fmt `EXIT:0`, 254 tests `EXIT:0`, clippy `-D warnings` `EXIT:0`, package x2 `EXIT:0`, check `EXIT:0`, fits `EXIT:0`, legs 1-44 green; package deployed by mirror 440,555 B 0.2.61.
+- In-game K1-K5: map `{south: "output"}` then `{south: "none"}`, `machine_eject: 1b`, info `, eject`, chest parsed smelted ingot with output slot empty, non-ejector block unchanged; PASS `EXIT:0`; inverted `SELFTEST=configurator` `FAIL: expected south none after first click, read '{south: "output"}'` `EXIT:1`; 1 frame read-open, verdict recorded, PNGs deleted.
+- Delivered package 0.2.61: 440,555 B, sha256 `8174c7009e1089d28a47f72d2fc52e2d1cdf117b3bf67ca680fd1d1a98cba587`, HOSTED_CHECK/FITS `EXIT:0`, verify-sdk-package 1/1; gates all exit 0.
+- Next slice: Configurator ROTATE mode on shipped machines (`ConfiguratorMode.ROTATE`: setFacing clicked side, opposite when sneaking) — writes existing facing block property via LevelRef::set_block."""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "b7b580048cb09e6615d8079cd98398f1c48321ca632d317c04b7020aa5a990cc"
+changelog = """Mekanism 0.2.60 ejector per-side output configuration slice 61 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.52 PR #2649 branch head 0.2.59 (0.2.59+0.2.58+... on PR #2649): upstream TileComponentEjector.getSidesForData:332-345 sides from DataType map RelativeSide.getDirection(facing) outputItems:269-330 :329 delay reload capability at pos.relative(side) asked side.getOpposite() tickServer:141-160 DataType.canOutput:61-63 ConfigInfo.isEjecting:57 TileEntityConfigurableMachine.onUpdateServer:53-56; pin 7ec3f5b ITEMS capability LevelRef::capability ResourceHandler::insert_any LevelRef::block_property present no EjectorComponent registry/per-side config type so saved per-side map is stand-in. TDD hosted red run 50088774518 9cef2e2 ladder failed E0425/E0433 x39 EXIT:101; first green attempt 50093523854 own compile errors fixed; green run 50095769409 ede2edd SUCCESS ROUTE_DECISION backend=github kind=full override=--backend route said github fmt0 250 tests 0 (was 246) clippy -D warnings0 native build0 package x2 cmp0 check0 fits0 e2e legs1-42 green; in-game S1 eject side south output eject side north none map {south:output,north:none} info eject south output slot empty south chest iron_ingot count1 north chest empty; S2 eject-off S3 none-side controls keep ingot; inverted leg41 FAIL selftest expected eject to leave smelted stack in machine but output slot empty south chest took it, leg42 FAIL selftest north none chest stayed empty per-side config works inverted assertion fails EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend); single backend: no other backend tried (Circle token /me 401 invalid; slice 54 Circle full attempt failed E2E_HOME unbound variable pipeline 6f8b144e-8069-4fd4-90d3-b224dd44c7fe). Visual: screenshots read-open 1 frame sha256 5d76cc56 verdict recorded placed smelter chest beside second chest opposite face layout matches parsed no contradiction PNGs deleted. Package 435,080 B sha b7b580048cb09e6615d8079cd98398f1c48321ca632d317c04b7020aa5a990cc 0.2.60 deployed mirror HOSTED_CHECK_EXIT=0 HOSTED_FITS_EXIT=0; gates slice strict0 mekanism+e2e 354/354 strict skills notes vision ci verify-sdk1/1. Next Configurator item side-config cycling on shipped machines use_item_on route binding saved map; smelter facing north mekanism:configurator right-click south face machine_eject_sides parses south:output second click south:none sneak-click flips machine_eject on /mekanism info agrees SELFTEST=configurator inversion fails first mode read; gate upstream ConfiguratorItem mode table and pin clicked-face/held-stack delivery to use_item_on."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "0caee0eba199650b7d13d1f158bfbd1946c9df81ee1288a28e46655a55697cfc"
+changelog = """Mekanism 0.2.52 slice 53 redstone control modes on Metallurgic Infuser @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.51 no recut: infuser tick lands gate after saved reads before energy-slot drain infuse draw and process tick; red Circle pipeline 8 FAIL mekanism:metallurgic_infuser should be configurable 230 passed 1 failed EXIT:101; Circle green attempt killed by 10-min no-output limit mid-e2e recorded -> GH override run 49846418971 SUCCESS: 231 passed 0 failed fmt/clippy/native build/package build 0, all 24 bounded legs PASS; new leg frozen window byte-identical in high mode neighbour tank untouched disabled differential exact 200-tick row 10,000 FE alloy out neighbour emptied inverted SELFTEST=metalred fails with observed window. Package 419,061 B sha 0caee0eb 615 entries x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e352/352 strict skills PASS. Next redstone modes extended to Digital Miner."""
+
+[[versions]]
 version = "0.2.51"
 published = "2026-12-16"
 game = "26.3"

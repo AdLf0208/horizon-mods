@@ -25,6 +25,7 @@ use crate::reports::Reports;
 use crate::staffmode::Modes;
 use crate::vanish::Vanish;
 use crate::whispers::WhisperLog;
+use crate::xray::XrayState;
 use crate::{migrate, perm, store};
 
 /// The toggles that outlast a restart, in `toggles.json`, by UUID.
@@ -69,6 +70,8 @@ pub struct State {
     pub restock_due: BTreeSet<u128>,
     /// The tick of each player's last kit use: one click can arrive as two packets.
     pub kit_used: HashMap<u128, u64>,
+    /// Staff UUID → online target UUID → order of the last successful random teleport.
+    pub teleport_visits: HashMap<u128, HashMap<u128, u64>>,
     /// Staff chat and social spy lines for the tick's end: a hook can't always reach players.
     pub outbox: Vec<Queued>,
     pub invsee: Invsee<Held>,
@@ -95,6 +98,11 @@ pub struct State {
     /// Frozen players to put back at their anchor at the tick's end.
     pub pull_back: Vec<u128>,
     pub lag: LagState,
+    pub xray: XrayState,
+    pub xray_dirty: bool,
+    pub xray_alerts: Vec<crate::xray::Alert>,
+    pub online_names: HashMap<u128, String>,
+    pub block_states: HashMap<mod_api::BlockState, std::sync::Arc<str>>,
     pub ticks: u64,
     /// Incremented once a second on the global tick; each player's region runs its per-second
     /// housekeeping (lost powers, staff-mode restore retry, vanish fire/air) once per epoch.
@@ -142,6 +150,7 @@ impl State {
             restores: BTreeSet::new(),
             restock_due: BTreeSet::new(),
             kit_used: HashMap::new(),
+            teleport_visits: HashMap::new(),
             outbox: Vec::new(),
             invsee: Invsee::default(),
             invsee_pending: Vec::new(),
@@ -156,6 +165,14 @@ impl State {
             anchors: HashMap::new(),
             pull_back: Vec::new(),
             lag: LagState::default(),
+            xray: store::read_json(&dir.join("xray.json")).unwrap_or_else(|e| {
+                eprintln!("[staff-tools] {e}");
+                XrayState::default()
+            }),
+            xray_dirty: false,
+            xray_alerts: Vec::new(),
+            online_names: HashMap::new(),
+            block_states: HashMap::new(),
             ticks: 0,
             second_epoch: 0,
             player_second: HashMap::new(),
@@ -168,6 +185,13 @@ impl State {
 
     pub fn vanished(&self, uuid: u128) -> bool {
         self.vanish.as_ref().is_ok_and(|v| v.is(uuid))
+    }
+
+    pub fn save_xray(&mut self) {
+        self.xray_dirty = false;
+        if let Err(e) = store::write_json(&self.dir.join("xray.json"), &self.xray) {
+            eprintln!("[staff-tools] xray.json: {e}");
+        }
     }
 
     pub fn save_toggles(&self) {

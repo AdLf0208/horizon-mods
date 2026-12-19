@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "rangedpumps.hmod"
+sha256 = "28ab647b2dacd02a0ff177c45c456c0a245ae89dc78def7f6af445eb8bc104f2"
+changelog = """RangedPumps 0.2.10 carried-content locale parity @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.8 (0.2.9 on PR #2687): eight upstream lang files zh_cn tr_tr ru_ru pt_br ko_kr it_it hu_hu fr_fr carried byte-identical beside en_us version 0.2.9->0.2.10 no Rust change; tools/e2e.sh phase P L offscreen launch runs lang:zh_cn pre-written scratch options.txt hotbar name ink bounding box measured zh_cn vs en_us reference after synchronous options-set lang en_us must narrow missing file renders Pump fallback can fail. TDD red GH run 49933587849 ROUTE_DECISION backend=github kind=full hotbar name ink width zh_cn=46 en_us=46 FAIL zh_cn name ink width 46 not narrower than en_us 46 zh_cn.json missing or not loaded EXIT:1; green GH run 49986444277 f74637e SUCCESS ROUTE_DECISION backend=github kind=full GH core95 unit 33 passed0 fmt/clippy0 default e2e hotbar name ink width zh_cn=12 en_us=48 gauge empty=0 half=420 full=3611 stone-control=0 PASS EXIT:0 inverted SELFTEST selftest must fail FAIL pump spent energy 400 FE left of 500 assertion alive EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full run=49986444277); single backend: no other backend tried. Visual: headless (model cannot read images; frames programmatically checked zh ink12 px vs en48 px sha256 recorded PNGs deleted), no frames, no visual claim. Package 37,927 B sha 28ab647b2dacd02a0ff177c45c456c0a245ae89dc78def7f6af445eb8bc104f2 0.2.10 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e95 logs strict skills PASS vision PASS ci PASS. Next no behaviour family remains open: repin re-verification at next campaign pin (audit+full ladder+A-P re-proof on new bytes); capacity row re-checked only when pin moves."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-16"
 game = "26.3"

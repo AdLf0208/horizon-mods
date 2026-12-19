@@ -31,6 +31,12 @@ const EXPIRY_TICKS: u64 = 20;
 
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
+    fn register(&self, r: &mut dyn mod_api::Registrar, _: &mod_api::RegistrationContext) {
+        r.register_command_argument("node", command::NodeArgument);
+        r.register_command_argument("set_spec", command::SetSpecArgument);
+        r.register_command_argument("settemp_spec", command::SetTempSpecArgument);
+    }
+
     fn permission_gather_nodes(&self, event: &mut mod_api::PermissionGatherNodesEvent<'_>) {
         command::gather(event.nodes);
     }

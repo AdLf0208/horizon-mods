@@ -38,6 +38,37 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628"
+changelog = """Carry the gear sets' drop chances: the ranger chainmail/bow set and the brute golden/axe set expose their `drop_chances` on the items, matching the jar's gear definitions.
+
+Proven hosted in run 50204950697 (GitHub ubuntu-24.04) at 7ec3f5b: 104 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 with the vanilla control's equipment carrying no drop_chances, and inverted SELFTEST EXIT:1 on the ranger mainhand chance. Package: 82,684 B, sha256 50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "0a3acf4f4c67229d30451ed41077e7c8dbc80d2cbe1d09867e9ef83afb10cf87"
+changelog = """- Slice 0.2.22: endless gateway's plate bar rows now carry gateway's own colour as background row (upstream barColor = 0xFF000000 | color), title/status lines stay backgroundless; portal-plane colour tint stays blocked (no block-display colour setter); 0.2.21 centring not redone.
+- Hosted TDD red run 50141020870: E0609 no field color on Gateway x2, E0599 no method bar_background x3, EXIT:101. Green run 50157227308 (backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404): fmt/clippy EXIT:0, 101 passed (99 baseline + 2), package x2 identical 81,118 B 0a3acf4f…cf87, check/fits EXIT:0, e2e PASS EXIT:0 (in-game background read back -124 = 0xFFFFFF84 for both bars, title 0, text default rejected; all seven gateways green), inverted SELFTEST FAIL EXIT:1 naming [-124].
+- First green 50142751074 failed clippy too_many_arguments fixed with PlateLine semantic type. README drift fixed via branch commit + hosted rerun.
+- Package 0.2.22: 81,118 B, sha256 0a3acf4f4c67229d30451ed41077e7c8dbc80d2cbe1d09867e9ef83afb10cf87, verify-sdk-package 1/1; gates check-slice strict0, e2e 7/7, skills notes/vision/ci all0; 2 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: gear sets' drop chances."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "59779e18d69ff8720db64929b8208060f5cc8ded7ac2c3cdcd749656c844f193"
+changelog = """Gateways 0.2.21 centring gateway display model on its box @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.12 PR #2647 branch head 0.2.20 (0.2.20+0.2.19+... on PR #2647): upstream GatewayRenderer.java:167-171,199-206 draws portal about box centre pin surface Transformation.translation public DisplayRef::set_transformation renderer composition. TDD red first hosted new runtime test missing Size::display_translation run 50090791835 backend=github kind=ladder unit error E0599 no method named display_translation x3 EXIT:101; green hosted run 50101396939 SUCCESS ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (GH queued 35 active >=20 Cloudflare ineligible Sengi 8/8 Groundbox 5/4 BuildPulse 401 Circle token invalid) fmt/clippy0 99 passed package x2 BUILD_CMP=identical 79,534 B sha 59779e18d69ff8720db64929b8208060f5cc8ded7ac2c3cdcd749656c844f193 check/fits0 e2e default PASS EXIT:0 inverted SELFTEST EXIT:1 gateway display translation read [-2.0f,-2.0f,-0.5f] after all seven gateways ran green; parsed leg translation [-2.0f,-2.0f,-0.5f] scale [4.0f,4.0f,1.0f] Pos [0.5d,102.0d,-12.5d] block_state minecraft:nether_portal. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 d8609353 8b2580ec verdict recorded PNGs deleted. Package 79,534 B 59779e18 0.2.21 deployed mirror verify-sdk1/1 provenance run-50101396939 99 tests clippy0; gates slice strict0 e2e7/7 strict skills notes vision ci verify-sdk all0. Next plate/bar background row gap plate/bar background row and gateway-colour tint set text-display background via DisplayRef::set_background mod_api_generated_host.rs:458 read back data get entity text_display gateways_name_plate_bar_top assert carried ARGB SELFTEST=1 inverting parsed value EXIT:1 all seven gateways green same run; gateway-colour tint blocked no block-display colour setter pin."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-16"
 game = "26.3"

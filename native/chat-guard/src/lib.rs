@@ -61,6 +61,98 @@ fn red(text: impl Into<String>) -> Text {
     coloured(text, "red")
 }
 
+fn green(text: impl Into<String>) -> Text {
+    coloured(text, "green")
+}
+
+fn gray(text: impl Into<String>) -> Text {
+    coloured(text, "gray")
+}
+
+fn parts(spans: &[(&str, &str)]) -> Text {
+    let mut root = Text::literal("");
+    for (colour, text) in spans {
+        root = root.append(coloured(*text, colour));
+    }
+    root
+}
+
+fn send_lines(host: &mut dyn ServerHost, lines: &[Text]) {
+    for line in lines {
+        let _ = host.commands().feedback(line.clone());
+    }
+}
+
+fn bold_gold(text: impl Into<String>) -> Text {
+    let mut style = TextStyle::default();
+    style.color = Some("gold".into());
+    style.bold = Some(true);
+    Text::literal(text.into()).with_style(style)
+}
+
+fn help_row(syntax: &str, cmd: &str, run: bool, desc: &str) -> Text {
+    let mut cmd_style = TextStyle::default();
+    cmd_style.color = Some("white".into());
+    cmd_style.click = Some(if run {
+        mod_api::text::TextClick::RunCommand(cmd.into())
+    } else {
+        mod_api::text::TextClick::SuggestCommand(cmd.into())
+    });
+    cmd_style.hover = Some(mod_api::text::TextHover::Text(Box::new(Text::literal(
+        if run {
+            "Click to run"
+        } else {
+            "Click to pre-fill"
+        },
+    ))));
+    Text::literal("  ")
+        .append(Text::literal(syntax).with_style(cmd_style))
+        .append(coloured(" — ", "dark_gray"))
+        .append(coloured(desc, "gray"))
+}
+
+fn help_lines(staff: bool) -> Vec<Text> {
+    let mut lines = vec![
+        bold_gold("Chat Guard"),
+        help_row(
+            "/ignore [player]",
+            "/ignore ",
+            false,
+            "hide a player's messages or list ignored players",
+        ),
+        help_row(
+            "/unignore <player>",
+            "/unignore ",
+            false,
+            "stop ignoring a player",
+        ),
+    ];
+    if staff {
+        lines.extend([
+            help_row(
+                "/slowmode [seconds]",
+                "/slowmode ",
+                false,
+                "show or set chat slow mode (0 disables)",
+            ),
+            help_row("/chatlock", "/chatlock", false, "toggle global chat lock"),
+            help_row(
+                "/clearchat",
+                "/clearchat",
+                false,
+                "clear chat for online players",
+            ),
+            help_row(
+                "/chatguard reload",
+                "/chatguard reload",
+                false,
+                "reload chat_guard.toml",
+            ),
+        ]);
+    }
+    lines
+}
+
 fn console(host: &mut dyn ServerHost, level: ConsoleLevel, line: &str) {
     let _ = host.messages().console_log(ID, level, line);
 }
@@ -687,7 +779,7 @@ impl ChatGuard {
         player: u128,
         literal: &str,
         target: Option<&CommandArgumentValue>,
-    ) -> String {
+    ) -> Text {
         let other = match target {
             Some(CommandArgumentValue::Player(other)) => {
                 other.name(&*host).map(|name| (other.uuid(), name))
@@ -701,17 +793,17 @@ impl ChatGuard {
         let Some((line, staged)) = self.with(|g| {
             if g.ignores_broken.is_some() {
                 return (
-                    "Ignore lists can't change right now: the server couldn't read them. Staff have been told in the log.".to_owned(),
+                    red("Ignore lists can't change right now: the server couldn't read them. Staff have been told in the log."),
                     None,
                 );
             }
             ignore_change(&g.ignores, player, literal, unignored, other.as_ref())
         }) else {
-            return "Chat Guard is off.".into();
+            return red("Chat Guard is off.");
         };
         if let Some(staged) = staged {
             if !Self::save_ignores(host, &staged.to_json()) {
-                return "Your ignore list couldn't be saved, so it is unchanged.".to_owned();
+                return red("Your ignore list couldn't be saved, so it is unchanged.");
             }
             self.with(|g| g.ignores = staged);
         }
@@ -728,34 +820,51 @@ fn ignore_change(
     literal: &str,
     unignored: Option<&str>,
     other: Option<&(u128, String)>,
-) -> (String, Option<Ignores>) {
+) -> (Text, Option<Ignores>) {
     let mut staged = ignores.clone();
     if literal == "unignore" {
         let Some(name) = unignored else {
-            return ("Usage: /unignore <player>".to_owned(), None);
+            return (
+                help_row(
+                    "/unignore <player>",
+                    "/unignore ",
+                    false,
+                    "stop ignoring a player",
+                ),
+                None,
+            );
         };
         return match staged.remove(player, name) {
-            Some(name) => (format!("You see {name}'s messages again."), Some(staged)),
-            None => (format!("You weren't ignoring {name}."), None),
+            Some(name) => (
+                green(format!("You see {name}'s messages again.")),
+                Some(staged),
+            ),
+            None => (red(format!("You weren't ignoring {name}.")), None),
         };
     }
     let Some((uuid, name)) = other else {
         let names = ignores.names(player);
         return if names.is_empty() {
-            ("You aren't ignoring anyone.".to_owned(), None)
+            (gray("You aren't ignoring anyone."), None)
         } else {
-            (format!("You're ignoring: {}", names.join(", ")), None)
+            let joined = names.join(", ");
+            (
+                parts(&[("gray", "Ignored players: "), ("white", &joined)]),
+                None,
+            )
         };
     };
     if *uuid == player {
-        ("You can't ignore yourself.".to_owned(), None)
+        (red("You can't ignore yourself."), None)
     } else if staged.add(player, *uuid, name) {
+        let undo = format!("/unignore {name}");
+        let msg = format!("You won't see {name}'s messages. ");
         (
-            format!("You won't see {name}'s messages. /unignore {name} undoes it."),
+            parts(&[("green", &msg), ("white", &undo), ("gray", " undoes it.")]),
             Some(staged),
         )
     } else {
-        ("Your ignore list is full.".to_owned(), None)
+        (red("Your ignore list is full."), None)
     }
 }
 
@@ -1082,7 +1191,10 @@ impl Hooks for ChatGuard {
     }
 
     fn register_commands(&self, _: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
+        event.commands.push(Command::new("chatguard"));
+        event.commands.push(Command::new("chatguard help"));
         event.commands.push(Command::new("ignore [player:player]"));
+        event.commands.push(Command::new("unignore"));
         event
             .commands
             .push(Command::new("unignore <player:player_name>"));
@@ -1096,6 +1208,19 @@ impl Hooks for ChatGuard {
         let Some(literal) = event.command.literals.first() else {
             return Flow::Continue;
         };
+        let sub = event.command.literals.get(1).map(String::as_str);
+        if literal == "chatguard" && matches!(sub, None | Some("help")) {
+            let staff = [
+                perm::SLOWMODE,
+                perm::CHATLOCK,
+                perm::CLEARCHAT,
+                perm::RELOAD,
+            ]
+            .into_iter()
+            .any(|node| perm::allowed(host, event.source, node));
+            send_lines(host, &help_lines(staff));
+            return Flow::Cancel;
+        }
         // The server gates these by their nodes already; the console and a handler that failed
         // are checked here too.
         if let Some(node) = command::node_of(literal)
@@ -1108,18 +1233,40 @@ impl Hooks for ChatGuard {
         }
         let reply = match literal.as_str() {
             "chatguard" => match self.configure(host) {
-                Ok(summary) => format!("Chat Guard reloaded: {summary}"),
-                Err(error) => format!("Chat Guard kept the previous configuration: {error}"),
+                Ok(summary) => green(format!("Chat Guard reloaded: {summary}")),
+                Err(error) => red(format!(
+                    "Chat Guard kept the previous configuration: {error}"
+                )),
             },
             "slowmode" => {
                 let Some(CommandArgumentValue::Integer(seconds)) =
                     event.command.argument("seconds")
                 else {
-                    return Flow::Continue;
+                    let reply = match self.with(|g| g.state.slow_seconds) {
+                        None => red("Chat Guard is off."),
+                        Some(0) => parts(&[
+                            ("gray", "Slow mode: "),
+                            ("red", "off"),
+                            ("dark_gray", " — "),
+                            ("white", "/slowmode <seconds>"),
+                        ]),
+                        Some(s) => {
+                            let val = format!("1 message / {s}s");
+                            parts(&[
+                                ("gray", "Slow mode: "),
+                                ("green", &val),
+                                ("dark_gray", " — "),
+                                ("white", "/slowmode 0"),
+                                ("gray", " to disable"),
+                            ])
+                        }
+                    };
+                    let _ = host.commands().feedback(reply);
+                    return Flow::Cancel;
                 };
                 let seconds = u32::try_from(*seconds).unwrap_or(0).min(3600);
                 if self.with(|g| g.state.slow_seconds = seconds).is_none() {
-                    "Chat Guard is off.".into()
+                    red("Chat Guard is off.")
                 } else if seconds == 0 {
                     return announce(host, event.source, "Slow mode is off.");
                 } else {
@@ -1131,13 +1278,13 @@ impl Hooks for ChatGuard {
                 g.state.locked = !g.state.locked;
                 g.state.locked
             }) {
-                None => "Chat Guard is off.".into(),
+                None => red("Chat Guard is off."),
                 Some(true) => return announce(host, event.source, "Chat is locked."),
                 Some(false) => return announce(host, event.source, "Chat is open again."),
             },
             "clearchat" => {
                 if self.with(|_| ()).is_none() {
-                    "Chat Guard is off.".into()
+                    red("Chat Guard is off.")
                 } else {
                     for player in host.players().server_players() {
                         for _ in 0..CLEAR_LINES {
@@ -1163,7 +1310,7 @@ impl Hooks for ChatGuard {
             }
             _ => return Flow::Continue,
         };
-        let _ = host.commands().feedback(Text::literal(reply));
+        let _ = host.commands().feedback(reply);
         Flow::Cancel
     }
 }

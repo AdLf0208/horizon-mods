@@ -4,6 +4,10 @@
 use std::collections::BTreeMap;
 
 const DEFAULT_MESSAGES: &[(&str, &str)] = &[
+    (
+        "help",
+        "&6Punishments Commands\n&e/punish <player> [template] [-s] &7· open menu or apply ladder template\n&e/ban <player> [reason] &7/ &e/tempban <player> <duration> [reason] &7· ban a player\n&e/ban-ip <player|ip> [reason] &7/ &e/pardon-ip <ip> &7· IP bans\n&e/unban <player> [reason] &7/ &e/pardon <player> &7· lift a ban\n&e/mute <player> [reason] &7/ &e/tempmute <player> <duration> [reason] &7/ &e/unmute <player> &7· mutes\n&e/warn <player> [reason] &7/ &e/kick <player> [reason] &7· warn or kick\n&e/history <player> [page] &7· &e/banlist [players|ips] &7· &e/mutelist &7· &e/punishments purge <player>",
+    ),
     ("no-permission", "&cYou don't have permission to do that."),
     (
         "no-silent",
@@ -27,7 +31,7 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
         "bad-address",
         "&c{address} is neither an IP address nor a player with a known address.",
     ),
-    ("usage", "&cUsage: {usage}"),
+    ("usage", "&6Usage: &e{usage}"),
     ("self", "&cYou can't punish yourself."),
     (
         "rank",

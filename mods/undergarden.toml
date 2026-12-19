@@ -35,6 +35,39 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-18"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "06702766d3e5296039a09abe5cf3d80168e5727debb4de9ae95df8a61938c0d9"
+changelog = """- Slice: partial landing of `blood_mushroom_bog` (jar row 8; `POINTS` 12, `BIOMES` 9, status `biomes=9 points=12`), the `undergarden:droopvine`/`droopvine_plant` blocks (jar `glowy` state, light 10, shapes, growing-plant pair) and `droopvine_item`, proven in game by locate/`execute if biome` and setblock/give read-backs.
+- Blocked: `undergarden:droopvine` placed feature → `blocked(undergarden:undergarden_cave)` (measured natural count 0 in a located bog, 0/16 nearest depthrock cells with air below, `/place feature undergarden:droopvine` refused: `Can't find element … in registry 'minecraft:worldgen/feature'`). The carver would unblock it.
+- Hosted TDD: red in game 50145752812 (`FAIL: status does not report 9 biomes`, `EXIT:1`) → unit red 50155668388 (`29 passed; 2 failed`) → final green run 50194254562 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): 27 tests, default e2e PASS `EXIT:0`, inverted SELFTEST `FAIL: SELFTEST expected no droopvine blocks, found undergarden:droopvine…` `EXIT:1`; package x2 `BUILD_CMP=identical` 224,390 B.
+- Delivered package 0.2.7: 224,390 B, sha256 `06702766...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 10/10, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: `undergarden:utherium_growth` (two placed features in the already-carried `depths`, step 4) or the carver unblocking droopvine."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "453f29405b795f810d5abacbf9dfbfb959e9b95a1a1828649f2df7115f305830"
+changelog = """- Slice: delta family — `undergarden:delta` feature type (rim 0.9 draw, manhattan walk, shifted contents, no-replace + air-ring rules, pure geometry in `runtime.rs` with 4 new tests), `bog_delta` (`count_on_every_layer 40`), biome `undergarden:indigo_mushroom_bog` row 4, and `undergarden:virulent_mix` world fluid on water behaviour (bucket/effect/cauldron recorded gaps).
+- Jar re-derived: `indigo_mushroom_bog` row 4 (continentalness -0.2, erosion 0.85, weirdness -0.65, depth 0); `UGDeltaFeature` vanilla delta with no-replace list.
+- Hosted TDD: red in-game run 50092378250 (`FAIL: locate biome undergarden:indigo_mushroom_bog found no cell` `EXIT:1`); final run 50128833207 SUCCESS (27 unit tests; default `PASS: undergarden — the level exists, generates the mod's surface, and answers its table` `EXIT:0`; inverted SELFTEST `FAIL: expected no virulent_mix, found 223 (selftest, must fail)` `EXIT:1`; bog count 217, Overworld 0, `setblock` read back `undergarden:virulent_mix[level=0]`).
+- Delivered package 0.2.6: 217,244 B, sha256 `453f29405b795f810d5abacbf9dfbfb959e9b95a1a1828649f2df7115f305830`, built twice byte-identical, check/fits `EXIT:0`.
+- All final gates exit 0: check-slice, check-e2e-logs 8/8, check-skills notes/vision/ci, verify-sdk-package 1/1.
+- Next slice: `undergarden:droopvine` in a newly carried bog (`blood_mushroom_bog` or `veil_mushroom_bog`)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "cadf306e21ce8d39a78ee597def2209e7a41158b92b1a70470af555ab6776bf7"
+changelog = """Undergarden 0.2.5 boulder mod feature-type biomes @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.4 on PR #2692): shipped one family deep tier undergarden:boulder Rust FeatureType src/features.rs reproducing jar UGBlockBlobFeature pure geometry runtime.rs +4 tests 23 total clippy0; two boulder features carried into dense_forest forgotten_field smogstem_forest 369 carry files --check green; stale manifest description five biomes corrected seven; root-cause carry.py fix 0.2.4 package minecraft:short_grass sound ids fixed only generated output rebuild reverted them game refused pack generator now derives them. Hosted GH ROUTE_DECISION backend=github kind=full six red runs found fixed real problems sound crash control teleport surface tight position assertion 44 control leaks depth -1 band missing SELFTEST marker ditchbulb random-tick flake; final GH run 49978674340 green default PASS undergarden level exists generates mod surface answers table EXIT:0 H shiverstone 9358 in dense_forest 0 in depth-band control inverted FAIL SELFTEST expected no shiverstone found 9358 selftest must fail EXIT:1 control leg refused level; ladder 23 unit tests native-build0. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame(s) sha256 226f1c8190a94b351391c3d458ed977f1fead59c72af0e97b0b2e1de27c20759 verdict recorded PNGs deleted. Package 191,371 B sha cadf306e21ce8d39a78ee597def2209e7a41158b92b1a70470af555ab6776bf7 380 files 0.2.5 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e8/8 strict skills PASS vision PASS ci PASS carry.py --check. Next undergarden:ancient_root depths biome find-block >0 Undergarden 0 Overworld SELFTEST=1; if depths lacks air pockets take undergarden:delta with carried mushroom-bog biome."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"

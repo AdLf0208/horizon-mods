@@ -268,8 +268,18 @@ impl Audit {
             self.file = Some(file);
         }
         let file = self.file.as_mut().expect("opened above");
-        file.write_all(line.as_bytes())
-            .map_err(|e| format!("{}: {e}", path.display()))?;
+        // The state lock serializes writers. Undo even complete lines of a short
+        // batch before the ledger can read events for an aborted settlement.
+        let start = file
+            .metadata()
+            .map_err(|e| format!("{}: {e}", path.display()))?
+            .len();
+        if let Err(error) = file.write_all(line.as_bytes()) {
+            file.set_len(start).map_err(|rollback| {
+                format!("{}: {error}; rollback failed: {rollback}", path.display())
+            })?;
+            return Err(format!("{}: {error}", path.display()));
+        }
         self.unsynced = true;
         Ok(())
     }

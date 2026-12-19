@@ -1,24 +1,25 @@
 // Staff lookups of any player, on the server or not: `/smpadmin claims
 // <player>` (their chunks, joined into areas, and who they trust) and
-// `/smpadmin homes <player>`. Each place is a line to click to go there.
+// `/smpadmin homes <player>`, and `/smpadmin teamhomes <team>`. Each place is a line to click to go there.
 // No game types. Added to the game as `game::smp_admin`; also a module of
 // this crate, for its tests.
 
-use super::smp_claims::Claims;
+use super::smp_claims::{Claims, areas_of, count, heading};
 use super::smp_economy::Player;
 use super::smp_perm::May;
 use super::smp_places::{Place, Places};
 use super::smp_style;
-use std::collections::{BTreeMap, BTreeSet};
+use super::smp_teams::Teams;
 
 pub const COMMANDS: [&str; 1] = ["smpadmin"];
 
 /// The usages, for the command tree, each behind its node.
-pub const USAGES: [(&str, May); 4] = [
+pub const USAGES: [(&str, May); 5] = [
     ("smpadmin", May::AdminClaims),
     ("smpadmin help", May::AdminClaims),
     ("smpadmin claims <player:player_name>", May::AdminClaims),
     ("smpadmin homes <player:player_name>", May::AdminHomes),
+    ("smpadmin teamhomes <team:word>", May::AdminHomes),
 ];
 
 /// Where a click takes the operator.
@@ -106,6 +107,7 @@ impl Line {
 pub struct Lookup<'a> {
     pub claims: Result<&'a Claims, String>,
     pub places: Result<&'a Places, String>,
+    pub teams: Result<&'a Teams, String>,
     /// A player by name (any case): on now, then everyone the server knows
     /// (accounts, `usercache.json`).
     pub find: &'a dyn Fn(&str) -> Option<(u128, String)>,
@@ -122,32 +124,6 @@ fn where_text(dimension: &str, x: f64, y: f64, z: f64) -> String {
         y.floor() as i64,
         z.floor() as i64
     )
-}
-
-/// `1 chunk`, `4 chunks`.
-fn count(n: usize, what: &str) -> String {
-    format!("{n} {what}{}", if n == 1 { "" } else { "s" })
-}
-
-/// Chunks touching side by side, as areas: each a sorted list of chunks.
-fn areas(chunks: &[(i32, i32)]) -> Vec<Vec<(i32, i32)>> {
-    let mut left: BTreeSet<(i32, i32)> = chunks.iter().copied().collect();
-    let mut out = Vec::new();
-    while let Some(&start) = left.iter().next() {
-        left.remove(&start);
-        let (mut area, mut todo) = (vec![start], vec![start]);
-        while let Some((x, z)) = todo.pop() {
-            for n in [(x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)] {
-                if left.remove(&n) {
-                    area.push(n);
-                    todo.push(n);
-                }
-            }
-        }
-        area.sort_unstable();
-        out.push(area);
-    }
-    out
 }
 
 /// `/smpadmin ...`; None for another command.
@@ -175,6 +151,11 @@ pub fn command(me: &Player, look: &Lookup, line: &str) -> Option<Vec<Line>> {
                 "/smpadmin homes ",
                 "Inspect a player's homes.",
             ));
+            lines.push(Line::help_cmd(
+                "/smpadmin teamhomes <team>",
+                "/smpadmin teamhomes ",
+                "Inspect a team's homes.",
+            ));
         }
         lines.push(Line::say("  Click any returned area or home to teleport."));
         lines
@@ -187,11 +168,14 @@ pub fn command(me: &Player, look: &Lookup, line: &str) -> Option<Vec<Line>> {
     };
     let node = match what {
         "claims" => May::AdminClaims,
-        "homes" => May::AdminHomes,
+        "homes" | "teamhomes" => May::AdminHomes,
         _ => return Some(help()),
     };
     if !me.may.has(node) {
         return Some(refused());
+    }
+    if what == "teamhomes" {
+        return Some(team_homes(look, name));
     }
     let Some((uuid, name)) = (look.find)(name) else {
         return Some(vec![Line::error(format!(
@@ -212,37 +196,26 @@ fn claims(look: &Lookup, uuid: u128, name: &str) -> Vec<Line> {
     };
     let chunks = c.chunks_of(uuid);
     let played = look.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
-    let mut by_dimension: BTreeMap<&str, Vec<(i32, i32)>> = BTreeMap::new();
-    for (d, x, z) in &chunks {
-        by_dimension.entry(d).or_default().push((*x, *z));
-    }
-    let all: Vec<(&str, Vec<(i32, i32)>)> = by_dimension
-        .iter()
-        .flat_map(|(d, cs)| areas(cs).into_iter().map(move |a| (*d, a)))
-        .collect();
+    let all = areas_of(&chunks);
     let mut out = vec![Line::header(format!(
         "{name}'s claims: {} in {} (may hold {}).",
         count(chunks.len(), "chunk"),
         count(all.len(), "area"),
         c.limit(played)
     ))];
-    for (dimension, area) in &all {
-        let min_x = area.iter().map(|c| c.0).min().unwrap_or(0) * 16;
-        let max_x = area.iter().map(|c| c.0).max().unwrap_or(0) * 16 + 15;
-        let min_z = area.iter().map(|c| c.1).min().unwrap_or(0) * 16;
-        let max_z = area.iter().map(|c| c.1).max().unwrap_or(0) * 16 + 15;
+    let mut last = None;
+    for area in &all {
+        if last != Some(&area.dimension) {
+            out.push(Line::say(heading(&area.dimension)));
+            last = Some(&area.dimension);
+        }
+        let (x, z) = area.centre();
         out.push(Line::go(
-            format!(
-                "{}: x {min_x} to {max_x}, z {min_z} to {max_z} ({}, {}x{} blocks)",
-                dimension.trim_start_matches("minecraft:"),
-                count(area.len(), "chunk"),
-                max_x - min_x + 1,
-                max_z - min_z + 1
-            ),
+            format!("  {}", area.text()),
             Go::Column {
-                dimension: (*dimension).to_owned(),
-                x: (min_x + max_x + 1).div_euclid(2),
-                z: (min_z + max_z + 1).div_euclid(2),
+                dimension: area.dimension.clone(),
+                x,
+                z,
             },
         ));
     }
@@ -283,10 +256,32 @@ fn homes(look: &Lookup, uuid: u128, name: &str) -> Vec<Line> {
     out
 }
 
+fn team_homes(look: &Lookup, name: &str) -> Vec<Line> {
+    let teams = match &look.teams {
+        Ok(t) => t,
+        Err(e) => return vec![Line::error(format!("Teams are off: {e}"))],
+    };
+    let Some((team, cap, homes)) = teams.homes_of(name) else {
+        return vec![Line::error(format!("No team called {name}."))];
+    };
+    let mut out = vec![Line::header(format!(
+        "{team}'s homes ({} of {cap}){}",
+        homes.len(),
+        if homes.is_empty() { ": none." } else { ":" }
+    ))];
+    for (home, at) in homes {
+        out.push(Line::go(
+            format!("{home}: {}", where_text(&at.dimension, at.x, at.y, at.z)),
+            Go::Exact(at),
+        ));
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::smp_perm::Grants;
-    use super::super::{smp_claims, smp_places};
+    use super::super::{smp_claims, smp_places, smp_teams};
     use super::*;
     use std::path::{Path, PathBuf};
     use std::sync::atomic::{AtomicU32, Ordering};
@@ -347,8 +342,8 @@ mod tests {
     }
 
     /// Steve's world: two touching chunks and one apart in the Overworld,
-    /// one in the Nether, Alex trusted, two homes.
-    fn steve_world(d: &Path) -> (Claims, Places) {
+    /// one in the Nether, Alex trusted, two homes, and the team Reds he founded with one home.
+    fn steve_world(d: &Path) -> (Claims, Places, Teams) {
         let mut c = Claims::open(d, smp_claims::Config::default()).unwrap();
         let mut p = Places::open(d, homes3()).unwrap();
         let steve = player(STEVE, 0);
@@ -386,7 +381,26 @@ mod tests {
             p.command(&steve, &[me], NOW, &format!("sethome {name}"))
                 .unwrap();
         }
-        (c, p)
+        let mut teams = Teams::open(d, smp_teams::Config::default()).unwrap();
+        let me = smp_places::Body {
+            uuid: STEVE,
+            name: "Steve".into(),
+            at: at("minecraft:the_nether", 8.0, 70.0, -9.0),
+            health: 20.0,
+        };
+        let bodies = [me];
+        let refused = |_: &str| None;
+        let ctx = smp_teams::Ctx {
+            bodies: &bodies,
+            find: &find,
+            name_of: &name_of,
+            refused: &refused,
+            now: NOW,
+        };
+        for line in ["team create Reds", "team sethome gate"] {
+            teams.command(&steve, &ctx, line).unwrap();
+        }
+        (c, p, teams)
     }
 
     fn run(look: &Lookup, level: u8, line: &str) -> Vec<Line> {
@@ -396,10 +410,11 @@ mod tests {
     #[test]
     fn an_operator_sees_an_offline_players_claims_and_homes() {
         let d = dir();
-        let (c, p) = steve_world(&d);
+        let (c, p, teams) = steve_world(&d);
         let look = Lookup {
             claims: Ok(&c),
             places: Ok(&p),
+            teams: Ok(&teams),
             find: &find,
             name_of: &name_of,
         };
@@ -409,18 +424,20 @@ mod tests {
             texts,
             [
                 "Steve's claims: 4 chunks in 3 areas (may hold 10).",
-                "overworld: x 0 to 31, z 0 to 15 (2 chunks, 32x16 blocks)",
-                "overworld: x 96 to 111, z -48 to -33 (1 chunk, 16x16 blocks)",
-                "the_nether: x -16 to -1, z -16 to -1 (1 chunk, 16x16 blocks)",
+                "Overworld:",
+                "  x 0 to 31, z 0 to 15 (2 chunks)",
+                "  x 96 to 111, z -48 to -33 (1 chunk)",
+                "The Nether:",
+                "  x -16 to -1, z -16 to -1 (1 chunk)",
                 "Trusted: Alex",
             ]
         );
         assert_eq!(
-            claims[1].go.as_ref().unwrap().command(),
+            claims[2].go.as_ref().unwrap().command(),
             "/execute in minecraft:overworld run tp @s 16 ~ 8"
         );
         assert_eq!(
-            claims[3].go.as_ref().unwrap().command(),
+            claims[5].go.as_ref().unwrap().command(),
             "/execute in minecraft:the_nether run tp @s -8 ~ -8"
         );
 
@@ -449,12 +466,54 @@ mod tests {
     }
 
     #[test]
-    fn only_operators_look_players_up() {
+    fn an_operator_sees_a_teams_homes_to_click() {
         let d = dir();
-        let (c, p) = steve_world(&d);
+        let (c, p, teams) = steve_world(&d);
         let look = Lookup {
             claims: Ok(&c),
             places: Ok(&p),
+            teams: Ok(&teams),
+            find: &find,
+            name_of: &name_of,
+        };
+        let out = run(&look, 3, "smpadmin teamhomes reds");
+        assert_eq!(out.len(), 2);
+        assert_eq!(out[0].text, "Reds's homes (1 of 2):");
+        assert_eq!(out[1].text, "gate: the_nether 8 70 -9");
+        assert_eq!(
+            out[1].go.as_ref().unwrap().command(),
+            "/execute in minecraft:the_nether run tp @s 8.000 70.000 -9.000"
+        );
+        assert_eq!(
+            run(&look, 3, "smpadmin teamhomes Blues"),
+            [Line::error("No team called Blues.")]
+        );
+        // The node of homes opens it; a level alone below the operators' doesn't.
+        let homes_only = Player {
+            may: Grants::NONE.with(May::AdminHomes),
+            ..player(OP, 0)
+        };
+        assert_eq!(
+            command(&homes_only, &look, "smpadmin teamhomes Reds")
+                .unwrap()
+                .len(),
+            2
+        );
+        assert_eq!(
+            run(&look, 2, "smpadmin teamhomes Reds"),
+            [Line::error("Only operators may use /smpadmin.")]
+        );
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn only_operators_look_players_up() {
+        let d = dir();
+        let (c, p, teams) = steve_world(&d);
+        let look = Lookup {
+            claims: Ok(&c),
+            places: Ok(&p),
+            teams: Ok(&teams),
             find: &find,
             name_of: &name_of,
         };
@@ -485,10 +544,11 @@ mod tests {
     #[test]
     fn an_unknown_player_or_a_wrong_usage_is_refused() {
         let d = dir();
-        let (c, p) = steve_world(&d);
+        let (c, p, teams) = steve_world(&d);
         let look = Lookup {
             claims: Ok(&c),
             places: Ok(&p),
+            teams: Ok(&teams),
             find: &find,
             name_of: &name_of,
         };
@@ -524,14 +584,5 @@ mod tests {
             [Line::error("Claims are off: claims.json can't be read")]
         );
         let _ = std::fs::remove_dir_all(d);
-    }
-
-    #[test]
-    fn touching_chunks_make_one_area() {
-        let a = areas(&[(0, 0), (1, 0), (1, 1), (5, 5), (3, 0)]);
-        assert_eq!(
-            a,
-            vec![vec![(0, 0), (1, 0), (1, 1)], vec![(3, 0)], vec![(5, 5)]]
-        );
     }
 }

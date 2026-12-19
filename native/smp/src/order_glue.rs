@@ -196,6 +196,7 @@ fn market_switch(market: &MarketPage) -> (usize, String, Action) {
     let label = match market {
         MarketPage::Item(id, ..) => format!("Back to {}", title_name(id)),
         MarketPage::Category(..) => "Back to category".into(),
+        MarketPage::Search(_) => "Back to search".into(),
         MarketPage::Main => "Market".into(),
     };
     (EXCHANGE, label, Action::Market(market.clone()))
@@ -569,9 +570,6 @@ pub(super) fn help(topic: &str, enabled: bool) -> Vec<Out> {
 }
 
 fn check_access(g: &Game<'_>, smp: &Smp, me: &Player, trades: bool) -> Result<(), String> {
-    if !smp.market.config.enabled || !smp.market.config.orders.enabled {
-        return Err("Orders are closed.".into());
-    }
     if !trades || smp.in_trade(me.uuid) || !g.is_local_player(me.uuid) {
         return Err(
             "Use orders in survival or adventure after finishing your trade or transfer.".into(),
@@ -587,6 +585,9 @@ pub(super) fn start(
     trades: bool,
     market: MarketPage,
 ) -> Result<(), String> {
+    if !smp.market.config.enabled || !smp.market.config.orders.enabled {
+        return Err("Orders are closed.".into());
+    }
     check_access(g, smp, me, trades)?;
     let e = smp.economy.as_mut().map_err(|_| "Economy unavailable.")?;
     e.seen(me.uuid, &me.name);
@@ -600,10 +601,12 @@ pub(super) fn command(
     trades: bool,
     line: &str,
 ) -> Result<Vec<Out>, String> {
-    if !smp.market.config.enabled || !smp.market.config.orders.enabled {
+    let words: Vec<_> = line.split_whitespace().collect();
+    if words != ["order", "claim"]
+        && (!smp.market.config.enabled || !smp.market.config.orders.enabled)
+    {
         return Err("Orders are closed.".into());
     }
-    let words: Vec<_> = line.split_whitespace().collect();
     match words.as_slice() {
         ["orders"] => {
             start(g, smp, me, trades, MarketPage::Main)?;
@@ -733,15 +736,16 @@ mod tests {
 
     #[test]
     fn slot_50_round_trips_the_exact_market_page() {
-        use crate::smp_market_menu::{Click, Menus};
+        use crate::smp_market_menu::{Click, Menus, Origin};
         let shop = Default::default();
-        let mut market = crate::smp_market::Config::default();
-        market.orders.enabled = true;
+        let mut config = crate::smp_market::Config::default();
+        config.orders.enabled = true;
+        let market = Market::new(config, &[]);
         let mut menus = Menus::default();
         for page in [
             MarketPage::Main,
-            MarketPage::Category(2, 1),
-            MarketPage::Item("minecraft:diamond".into(), 2, 1),
+            MarketPage::Item("minecraft:diamond".into(), Origin::Category(2), 1),
+            MarketPage::Item("minecraft:diamond".into(), Origin::Search, 1),
         ] {
             menus.views.insert(1, (Some(9), page.clone()));
             let Click::Orders(from) = menus.click(&shop, &market, 1, 50) else {
@@ -753,6 +757,18 @@ mod tests {
             if matches!(page, MarketPage::Item(..)) {
                 assert_eq!(label, "Back to Diamond");
             }
+        }
+        // Lists use slot 50 for sorting. An orders view can still return to either list.
+        for (page, expected) in [
+            (MarketPage::Category(2, 1), "Back to category"),
+            (MarketPage::Search(1), "Back to search"),
+        ] {
+            menus.views.insert(1, (Some(9), page.clone()));
+            assert!(matches!(menus.layout(&shop, &market, 1)[50], Cell::Sort(_)));
+            let (slot, label, action) = market_switch(&page);
+            assert_eq!(slot, 50);
+            assert_eq!(label, expected);
+            assert!(action == Action::Market(page));
         }
     }
 

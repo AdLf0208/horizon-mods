@@ -1,0 +1,39 @@
+id = "kungfukitty"
+kind = "native-mod"
+name = "Kung Fu Kitty"
+summary = "Cats fight back when hurt, and tamed cats can come to their owner's defense."
+description = """
+**Little paws. Big backup.**
+
+Cats retaliate when directly hurt. Your tamed, standing cats can defend you or join a fight you start. Sitting cats stay put.
+
+Owner assistance is on by default. For self-defense only, set wolfLikeCats to false in kungfukitty-server.toml.
+
+Works on its own in Horizon 26.3. PlayfulCats is optional.
+
+Independently reimplemented in Rust for Horizon, based on [Kung Fu Kitty by WagenBoi](https://www.curseforge.com/minecraft/mc-mods/kung-fu-kitty). [Original screenshots and animated clip](https://www.curseforge.com/minecraft/mc-mods/kung-fu-kitty/gallery) show the Java Edition mod.
+"""
+authors = ["All The Vibes port contributors"]
+owners = ["TustMeImLying"]
+owner_ids = [3452615]
+license = "MIT"
+source = "https://github.com/TustMeImLying/kungfukitty-horizon"
+categories = ["mobs"]
+tags = ["cats", "animals"]
+icon = "icons/kungfukitty.png"
+
+[[versions]]
+version = "0.0.3"
+published = "2026-12-16"
+game = "26.3"
+file = "kungfukitty-0.0.3.hmod"
+sha256 = "c3351d1ddaf3560ac7975106c6289602af9edf1c2fbd640a1940300170ddb0d7"
+changelog = "Support the December 13 Horizon Nightly (7ec3f5b); retain the previous build as a separate download."
+
+[[versions]]
+version = "0.0.2"
+published = "2026-12-16"
+game = "26.3"
+file = "kungfukitty-0.0.2.hmod"
+sha256 = "5bd4d1b9c8a6b99b049263af5222988266f311e5691d631ef0a95fa8d007b802"
+changelog = "First Horizon release: cat retaliation and optional owner assistance."

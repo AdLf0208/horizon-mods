@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-17"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "7fce341357464efc18205f454f6135466376c38c66e845988129f9f6401515ca"
+changelog = """ActuallyAdditions 0.2.51 Empowerer Diamatine chain @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.46 (0.2.50+0.2.49+0.2.48+0.2.47 on PR #2663): dimataine_crystal + empowered_diamatine_crystal items jar assets declarations creative tab laser/crystalize_diamatine_crystal 60 CF #c:gems/diamond c:gems/diamond + c:dyes/light_blue tags third carried_empowering_recipes row first repeated modifier two clay balls proved by unit one clay ball not enough src/runtime.rs only Rust changed. TDD content red 14 failures green 612->624 carried files tab only moved pre-existing file; Rust red exit101 green 242 passed check_recipe_keys 28 recipes 64 craftable 0 failures; hosted red run 50044500300 ladder SUCCESS e2e FAIL powered loaded empowerer should produce one empowered diamatine crystal recipe none EXIT:1; green run 50067749532 workflow_dispatch selftest_name=empower ladder EXIT:0 242 tests clippy/fmt clean native-build0 e2e PASS EXIT:0 inverted SELFTEST=empower FAIL selftest must fail EXIT:1; intermediate green 50055240958 superseded branch README stale packed; in game diamond->diamatine 60 CF + gate four-stand ring progress 0/50 produced empowered_diamatine_crystal x1 every stand drained swapping one clay ball for stick kept modifiers timer 0/0 no FE. CI: backend=github (ROUTE_DECISION backend=github kind=full; rationale GH queued active 34>=20 Cloudflare ineligible Sengi 8/8 Groundbox 5/4 BuildPulse fifth unavailable API status probe failed HTTP 401 CircleCI invalid/suspended); single backend: no other backend tried. Visual: screenshots read-open 4 frame(s) sha256 8a83e536 e7e68db4 793a45ac ec1e3ca8 verdict recorded crafting-table/rice/crush frames none renders Diamatine rig parsed transcript primary PNGs deleted. Package x2 byte-identical 619,703 B sha 7fce341357464efc18205f454f6135466376c38c66e845988129f9f6401515ca 656 entries 0.2.51 check/fits0 verify-sdk1/1 deployed at port root hosted artifact not uploaded because branch workflow predates template package-upload run 50067749532; gates slice strict0 e2e50/50 strict skills notes vision ci verify-sdk1/1. Gaps only three ring items ship diamatine blocks/compress recipes not carried. Next Palis chain #c:gems/lapis -> palis_crystal 40 CF empowering/palis cyan dye + three prismarine shards -> empowered_palis_crystal first row repeating modifier three times; in-game beam converts dropped lapis at 1,040 CF four-stand ring finishes empowered_palis_crystal x1 stands drained wrong-ring differential keeps modifiers SELFTEST=empower inverts."""
+
+[[versions]]
 version = "0.2.46"
 published = "2026-12-16"
 game = "26.3"

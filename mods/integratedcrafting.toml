@@ -40,6 +40,46 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-18"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "2570e05d02c3b5a6782b313947e3c1608f63dc0ac55780173f6d8605de284f03"
+changelog = """- Settings screen's target button: a second button beside the blocking one draws `Target: auto` / `Target: <side>` from menu data slot 1, cycles the saved target through the game's six sides and clears back to the adjacency scan via the server menu-button path; the target key is removed from the saved compound when cleared.
+- Engine/glue: `SETTINGS_TARGET`, `SETTINGS_TARGET_BUTTON`, `target_label`/`target_cycle`/`target_code`/`target_from_code`, `Layout.settings_target`, `cycle_saved_target`; menu `data_slots: 2`.
+- Hosted TDD: red runs 50143323446 (in-game `FAIL: M the target button advances the saved side ... target west`, `EXIT:1`) and 50148480943 (unit `EXIT:101`, 18 errors naming the missing surface); green final run 50167586240 (`backend=github kind=full runner_label=ubuntu-24.04`) SUCCESS: 102 passed, fmt/clippy/native-build `EXIT:0`, e2e PASS `EXIT:0`, inverted `SELFTEST=1` `FAIL: M selftest: expected the old target ... target east (selftest, must fail)` `EXIT:1`.
+- Delivered package 0.2.14: 83,116 B, sha256 `2570e05d...`, built twice byte-identical (`BUILD_CMP=identical`), check/fits `EXIT:0`; gates check-slice strict0, e2e 22/22, skills notes/vision/ci, verify-sdk-package 1/1; 2 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: comparator output (`analog_output` hook)."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "0b1f310fcc4c2cd8338b62ff162cbc75832199c2374cb96e9f5f367334f24ce2"
+changelog = """- Bound-container/bound-machine bridge now talks to a configured target side instead of the first horizontal neighbour: `/integratedcrafting target <pos> <side>` saves it, the readout names it, both bridges use it, and an unsaved interface keeps the old scan.
+- `SELFTEST=1` now inverts phase T (phase S moved to `SELFTEST=cancel`); no redo of 0.2.12 cancel or 0.2.11 priorities.
+- Hosted TDD: red runs 50090018139 (fmt) and 50091921877 (unit `EXIT:101`, 28 errors), green final run 50119677658 SUCCESS (96 passed, fmt/clippy/native0, e2e PASS/`EXIT:0`, inverted `EXIT:1`).
+- Delivered package 0.2.13: 81,153 B, sha256 `0b1f310f...`, check/fits0, verify-sdk-package 1/1; check-slice/e2e/skills/vision/ci all exit 0.
+- Next slice: settings screen's target button."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "f5a8fd4b913c39f0f025ea3f1d78cbcd49d27efa6a249071b90737f61e74ee0c"
+changelog = """IntegratedCrafting 0.2.12 per-job cancel @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.5 (0.2.11+0.2.10+0.2.9+0.2.8+0.2.7+0.2.6 on PR #2653): /integratedcrafting cancel <pos> <job> drops one job by id upstream ICraftingInterface.cancelCraftingJob keeps others releases reservation cancel <pos> still drops all; upstream ICraftingInterface.java:80 CraftingNetwork.java:289-311 per-job false when absent dependencies first PartTypeInterfaceCraftingBase.java:429-431. TDD hosted red run 50043994537 unit EXIT:101 4x E0599 cancel_job in-game FAIL S cancel job 1 Incorrect argument EXIT:1 baseline 85 passed; one lint-red iteration 50047188110 clippy cloned_ref_to_slice_refs; green final run 50070137138 Groundbox SUCCESS 90 passed0 fmt/clippy/native-build0 default e2e PASS EXIT:0 two jobs reserve every log third refused job 1 cancelled readout names only job2 running freed log accepted job3 inverted SELFTEST=1 FAIL S selftest expected job1 still queued selftest must fail EXIT:1. Routes red/first green github intermediate green sengi active22>=20 final ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 active27>=20 sengi9/8 groundbox3/4 no backend failed. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404); single backend: no other backend tried. Visual: headless (cannot read image content 4 frames hashed deleted), no frames, no visual claim. Package hosted duty x2 byte-identical deployed by mirror 78,321 B sha f5a8fd4b913c39f0f025ea3f1d78cbcd49d27efa6a249071b90737f61e74ee0c 0.2.12 check/fits0 verify-sdk1/1; gates slice strict0 e2e22/22 strict skills PASS vision PASS ci PASS. Next configured target side for bound-container/bound-machine bridge saved target facing instead of first horizontal neighbour gap6 deviation bound container adjacency not configured machine facing; in-game chest west furnace east target west two logs chest request 8 planks accepted chest ends 8 planks furnace Items empty unset furnace source differential SELFTEST=1 expects furnace fails naming chest."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "abaea03863624d59c2ab91b0372c23bee5f4b0595abf9bd5e6a34229ea23ddf4"
+changelog = """IntegratedCrafting 0.2.5 interface menu and screen @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4: content menu integratedcrafting:interface_menu (13 slots, results 9-12 take-only) named by block ModContainer; right-click opens via BlockPart::use_item_on/use_without_item -> PlayerRef::open_menu (sneak lets held item act); BlockEntityPart::screen lays out 13 slots (3x3 grid + 2x2 results) with player inventory from pure runtime::interface_screen() +4 tests. Hosted Circle: RED 37add53c unit EXIT:101 12 errors in-game FAIL interface did not open container menu EXIT:1; one compile iteration E0599 player_open_menu fixed to PlayerRef::open_menu; GREEN e1254453 54 passed 0 failed fmt/clippy0 e2e PASS EXIT:0 L screen Crafting Interface 13 container slots click round-trip through ic_slots inverted SELFTEST=1 FAIL 13 container slots expected 12 EXIT:1 native-build0; screenshot mirrored read-opened matches parsed 13 slots/title sha recorded PNG deleted. Package 58,797 B sha abaea038 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e15/15 strict skills PASS. Next interface settings screen blocking-mode engine setting."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"

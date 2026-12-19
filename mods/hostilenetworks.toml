@@ -33,6 +33,37 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "591b820a81a8e51fd000e54cdcee5f6ce5ce323cefbf73a64d593275b34522f6"
+changelog = """Add the magma_cube data model: sim_cost 256, matrix input, nether_prediction base drop and magma_cream x32 (optional reliquary row excluded).
+
+Proven hosted in run 50263700486 at 7ec3f5b: 56 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (self-aware magma_cube model banked a second nether_prediction and fabricated magma_cream x32 while blaze_rod x16 and earlier outputs stayed unchanged) and inverted SELFTEST EXIT:1. Package 80,286 B sha256 591b820a81a8e51fd000e54cdcee5f6ce5ce323cefbf73a64d593275b34522f6."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "e893a8b8cba0350a96e485dda0433032bd75a8f6cde2aa6e347071f030952e17"
+changelog = """- Rabbit model row (24th data model): `hostilenetworks:rabbit`, sim_cost 64, Prediction Matrix input, `overworld_prediction` base drop x1, three non-optional fabricator rows rabbit_hide x32 / rabbit x32 / rabbit_foot x8; `twilightforest:dwarf_rabbit` variant not carried, attunement stays blocked. No content file changed; manifest 0.2.25→0.2.26.
+- Hosted TDD red run 50139698948 (`kind=full`): 54 tests, `rabbit is carried` FAILED, 53 passed / 1 failed, unit `EXIT:101`; attempted green 50140995305 failed only copied closing-inventory check (fixed).
+- Hosted green run 50146815293: fmt/clippy `EXIT:0`, 54 passed, package x2 byte-identical, check/fits `EXIT:0`, e2e PASS `EXIT:0`, SELFTEST FAIL `EXIT:1` naming observed slots.
+- In game: rabbit runs drained exactly 15,296 FE each (2,000,000 → 1,984,704 → 1,969,408 → 1,954,112), fabricated rows 0–2 while every earlier output stayed unchanged.
+- Delivered package 0.2.26: 68,850 B, sha256 `e893a8b8cba0350a96e485dda0433032bd75a8f6cde2aa6e347071f030952e17`, version inside 0.2.26 at 7ec3f5b, mirrored/deployed; verify-sdk-package 1/1; all gates exit 0.
+- Next slice: blaze model row (`blaze.json`: variants [], sim_cost 256, matrix input, overworld base drop x1, one non-optional row blaze_rod x16; reliquary row optional excluded)."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "d84ffc9212197b792e5bdfb54749bde6664b523e5806e9b9a11b456321485cfd"
+changelog = """HostileNetworks 0.2.25 elder_guardian model row gap3 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.13 PR #2620 branch head 0.2.24 (0.2.24+0.2.23+... on PR #2620): jar elder_guardian.json L2-L52 variants [] no conditions sim_cost 1024 matrix input overworld base drop seven non-optional rows cod x16 salmon x2 pufferfish x2 tropical_fish x2 prismarine_crystals x8 prismarine_shard x24 wet_sponge x32. TDD hosted red run 50087876206 sengi elder_guardian is carried FAILED 52 passed 1 failed EXIT:101 baseline 0.2.24 52; green run 50107384967 github ubuntu-24.04 success fmt/clippy0 53 unit tests package x2 byte-identical 68,680 B sha d84ffc9212197b792e5bdfb54749bde6664b523e5806e9b9a11b456321485cfd check/fits0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1 naming observed slots; in game seven runs drained exactly 244,736 FE each 2,000,000 -> 286,848 fabricated all seven rows earlier outputs unchanged guardian stacks parked inventory first; attempts 50095637727 failed cargo fmt MODELS line packing, 50101337805 flaked vanilla stone differential 0->0 after ladder/package/e2e-elder passed retried manual gh workflow run fallback. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 bbbda4e1 verdict recorded PNGs deleted. Package 68,680 B 0.2.25 gates slice strict0 e2e strict0 skills notes vision ci verify-sdk all0. Next rabbit."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-16"
 game = "26.3"

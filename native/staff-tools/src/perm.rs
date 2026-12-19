@@ -20,9 +20,10 @@ pub const SOCIALSPY: &str = "staff-tools.socialspy";
 pub const LOG: &str = "staff-tools.log";
 pub const PURGE: &str = "staff-tools.purge";
 pub const LAG: &str = "staff-tools.lag";
+pub const XRAY: &str = "staff-tools.xray";
 
 /// Every node with the operator level that holds it without a permission handler.
-pub const NODES: [(&str, u8); 15] = [
+pub const NODES: [(&str, u8); 16] = [
     (VANISH, 3),
     (VANISH_SEE, 3),
     (INVSEE, 3),
@@ -38,6 +39,7 @@ pub const NODES: [(&str, u8); 15] = [
     (LOG, 3),
     (PURGE, 4),
     (LAG, 3),
+    (XRAY, 3),
 ];
 
 pub fn level(name: &str) -> u8 {

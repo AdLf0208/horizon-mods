@@ -30,6 +30,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "restrictions.hmod"
+sha256 = "adb3bcd1b0879a15f214ac8f0c22af9c04f3a5725bd2738e95f527a7d4746cb7"
+changelog = """One Way block family: content declares empty movement collision (collision_shapes default []) and implements BlockPart::entity_inside shove (east +0.2, west -0.2; in game east 0.5->2.208, west 0.5->-1.208 never east); One Way Wall stays blocked on velocity-dependent collision shape. Red 50421685441 (9 E0425), acceptance 50426915796 and final package 50428817793: 22 tests, fmt/clippy 0 warnings, package x2 byte-identical 42,998 B sha256 adb3bcd1b0879a15f214ac8f0c22af9c04f3a5725bd2738e95f527a7d4746cb7, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "restrictions.hmod"
+sha256 = "cd8b3f6108c84d2d2bc3878fabd551c39bd5e57e13f2774425ed9862bb036db9"
+changelog = """Restrictions 0.2.5 player push + Glass Boots slice 4 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main: player-push + Glass Boots code is_player player_push_allowed GLASSBOOTS PlayerRef::set_velocity relay and e2e player phase; respawn adopted partial work finish-only; prior hosted run 49900231809 failed harness bug player_lane always called power_at unpowered lane actually powered fixed player_lane Z WANT_MOVED [POWER]. Green GH run 49911491427 ROUTE_DECISION backend=github kind=full 19 passed e2e PASS EXIT:0 lanes 3.5->1.3 powered, 3.5 Glass Boots, 3.5 unpowered inverted SELFTEST FAIL min=1.3 EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 55f4d54e verdict recorded PNGs deleted (recipe-pusher.json.png pusher.json count 1 item restrictions:pusher slot 200). Package 40,119 B sha cd8b3f61 x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e7/7 strict skills PASS vision PASS ci PASS. Audit-closed at pin; next pin re-gate One Way/One Way Wall."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"

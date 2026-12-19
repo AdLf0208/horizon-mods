@@ -21,6 +21,55 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "b82967c84aadd465f57bdd9493fe61772d92c6235bffe6b1ae2b012aa18537f1"
+changelog = """Lapis lazuli crop (tier 4): carries lapis_lazuli_crop/lapis_lazuli_essence/lapis_lazuli_seeds and its tag-/seed-shaped recipes with 359 generated files; in game lapis crop grows age 0->7, mature survival break yields 1 lapis_lazuli_essence + 1 lapis_lazuli_seeds and 0 lapis items, seed recipe crafts with consumed inputs (lapis-block control null), and the 8-essence ring turns into 12 lapis with short-ring control null. Red 50415881269 (cannot give lapis seeds), green 50417218584: 14 tests, fmt/clippy 0 warnings, package x2 byte-identical 143,773 B sha256 b82967c84aadd465f57bdd9493fe61772d92c6235bffe6b1ae2b012aa18537f1, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST EXIT:1; 14 frames read-open."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "626b37e7a16f567ed439b70960d31ad31d508f4217b80dc7a43fd3d77163e9f0"
+changelog = """Add the tier-3 sculk crop family: sculk seeds, sculk crop and sculk essence with the tertium-essence seed recipe and the jar's harvest drops.
+
+Proven hosted in run 50214816978 at 7ec3f5b: 327 carried files checked, 14 runtime tests, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (age 7 -> 1 sculk_essence + 1 sculk_seeds, 0 sculk) and inverted SELFTEST EXIT:1. Package 133,084 B sha256 626b37e7a16f567ed439b70960d31ad31d508f4217b80dc7a43fd3d77163e9f0."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "c2e6622a7b476c37b26a4ff4286d4d9482754dd60820b20c513180b4ea46523f"
+changelog = """- Slice 20: tier-3 redstone crop — ModCrops.java:56 REDSTONE tier THREE LazyIngredient.tag(c:dusts/redstone), E tertium_essence, CropRegistry default MysticalCropBlock, CropComponentIngredient E=essence S=prosperity_seed_base M=material items, crop hat/essence/seeds + recipe/seed/crafting/redstone.json (MEM/ESE/MEM) + recipe/essence/minecraft/redstone.json ring 8->12 redstone; no redstone_crop loot table (68 checked) fallback generated; 17 carried files re-check 0 pending jar sha1 4a774506…; no upstream defect.
+- Hosted red carry_content --check exit1 308 files 17 pending; green run 50158436523 (backend=github kind=full runner_label=ubuntu-24.04): ladder all EXIT:0 package x2 BUILD_CMP=identical check/fits0, redstone_seeds on farmland -> redstone_crop[age=0], grow 0->7 after 380 ticks, age7 loot 1 essence + 1 seeds 0 dust, young 0 essence +1 seeds, 4 tertium essence +4 redstone +1 prosperity seed base -> redstone_seeds, redstone-block control null, 8 essence -> 12 minecraft:redstone, short-ring control null, default EXIT:0, inverted SELFTEST FAIL expected 0 redstone_essence observed 1 EXIT:1.
+- Package 0.2.18: 126,091 B, sha256 c2e6622a7b476c37b26a4ff4286d4d9482754dd60820b20c513180b4ea46523f, 317 entries, deployed by mirror; verify-sdk-package 1/1 (no README drift); gates check-slice strict0, e2e 28/28, skills notes/vision/ci all0; 11 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: next plain-item tier-3 crop sculk_crop/sculk_essence/sculk_seeds (ModCrops SCULK tier THREE LazyIngredient.item(minecraft:sculk)); plant sculk_seeds farmland moisture7, grow age7, break drops sculk_essence>=1 sculk_seeds>=1 0 sculk; craft 4 tertium essence +4 sculk +1 prosperity seed base -> sculk_seeds with consumption and wrong-material control empty; SELFTEST=1 expects 0 sculk essence FAIL EXIT:1."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "05a1dd05e443193635ca42cff8fe67ad06a9bd29ba61146579ffb0d59d0bacdf"
+changelog = """- Tier-3 glowstone crop family: jar re-derived at `ce1a5aba` (`ModCrops.java:55` GLOWSTONE tier THREE `LazyIngredient.tag("c:dusts/glowstone")`, default `MysticalCropBlock`, E = `tertium_essence` `ModCorePlugin.java:43`); jar carries crop assets, seed recipe, essence ring → 12 `minecraft:glowstone_dust`, no crop loot table (fallback generated).
+- Carry `--check` red (17 pending) → green (292 files, 0 pending); data shape 63/63; Rust glue only (id constants, Part, `age_in`, `harvest_resource` branch) — 14 runtime tests unchanged.
+- Hosted green run 50141949222 (`ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04`): ladder `EXIT:0` (14 unit tests, clippy clean), package x2 byte-identical, check/fits `EXIT:0`, e2e PASS `EXIT:0` (`glowstone loot PASS: age 7 -> 1 glowstone_essence + 1 glowstone_seeds, 0 glowstone dust items`; young 0+1; seed recipe consumed with `#c:dusts/glowstone`; glowstone-block control empty; 8 essence → 12 dust); inverted SELFTEST `FAIL: the glowstone age-7 crop dropped 1 glowstone_essence …` `EXIT:1`.
+- Delivered package 0.2.17: 120,782 B, sha256 `05a1dd05e443193635ca42cff8fe67ad06a9bd29ba61146579ffb0d59d0bacdf`, 301 entries, inner manifest+Cargo at 0.2.17; README drift avoided via branch docs sync before dispatch (no host rebuild); verify-sdk-package 1/1; all gates exit 0.
+- Next: redstone_crop/redstone_essence/redstone_seeds (`ModCrops.java:56` tier THREE, `c:dusts/redstone`, ring 8 → 12 redstone)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "e09dad85f473c09bfda701ade82f274fe59304c632af924986060077efaf9eb4"
+changelog = """MysticalAgriculture 0.2.16 tier-3 nether quartz crop slice 18 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.7 PR #2722 branch head 0.2.15 (0.2.15+0.2.14+... on PR #2722): jar ModCrops.java:54 NETHER_QUARTZ tier THREE LazyIngredient.tag c:gems/quartz default MysticalCropBlock E tertium_essence ModCorePlugin.java:43 essence ring 8->12 quartz no crop loot table fallback generated; carry_content red 17 pending green 276 files 0 pending data shape 60/60 Rust glue only id constants harvest_resource routing 14 runtime tests unchanged. Hosted green run 50105819724 ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (GH queued 42 active Cloudflare ineligible Sengi/Groundbox at capacity BuildPulse 401 Circle token invalid) ladder all0 package x2 byte-identical 8d078133 check/fits0 e2e PASS EXIT:0 crop grew 0->7 1 essence+1 seed 0 quartz items young 1 seed seed recipe with #c:gems/quartz tag crafted consumed 8 essence -> 12 quartz wrong-material and short-ring controls empty inverted SELFTEST=1 EXIT:1 naming observed drops; package hosted mirror 115,164 B then README-only drift LOCAL-FALLBACK-LICENSED rebuilt twice final tree cmp-identical 0.2.16 115,396 B sha e09dad85f473c09bfda701ade82f274fe59304c632af924986060077efaf9eb4 check/fits0 made for verify-sdk1/1. CI: backend=github (ROUTE_DECISION backend=github kind=full run=50105819724); single backend: no other backend tried. Visual: screenshots read-open 9 frame(s) sha256 1a2e3085 86d7efae fa8ddbd4 e0ac9c42 b31402e9 135b1a44 d08651d2 ee4f88eb e9ce76fe verdict recorded End-arena crops age7 parsed primary PNGs deleted. Gates slice strict0 e2e24/24 strict skills notes vision ci verify-sdk0. Next tier-3 glowstone_crop/glowstone_essence/glowstone_seeds ModCrops.java:55 GLOWSTONE tier THREE LazyIngredient.tag c:dusts/glowstone E tertium_essence already carried gap Cruxes remaining crops seed-crafting recipes twelve crops carried; in-game plant glowstone_seeds farmland moisture7 grow age7 survival-break glowstone_essence>=1 glowstone_seeds>=1 0 minecraft:glowstone_dust craft seed recipe 4 tertium essence + 4 glowstone dust + 1 prosperity seed base consumption wrong-material control empty SELFTEST=1 fail EXIT:1 naming drops."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-16"
 game = "26.3"
