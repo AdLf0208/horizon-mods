@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.54"
+version = "0.1.55"
 published = "2026-12-17"
 game = "26.3"
 file = "the_lost_cities.hmod"
-sha256 = "5da67a3f75c10a2b02e0f4131ca8703e4584c3eb4db63b8fa0546bd3249dc691"
-changelog = """Decoded the 52nd part, center10_1: the first part of the third centre family (parts/center10_1.json, 2,618 B, 16x16, 6 slices, palette alias). Band base-y 48 (48..53) overwrites 275 cells, 0 existing windows changed, new double-slab window 0->109 (102 in-chunk + 7 rim). Red 50427652813 failed exactly on CENTER10_1 constants; green 50428645966: 133 unit tests, clippy 0 warnings, package x2 byte-identical 97,259 B sha256 5da67a3f75c10a2b02e0f4131ca8703e4584c3eb4db63b8fa0546bd3249dc691; family counterfactual CENTER101 50431368314 PASS + EXIT:1 inverted; read-backs (7,48,1)/(13,48,15), fill 109, vanilla control 0."""
+sha256 = "1b49a2e90d3f7c096f6d73b1c91caaa947f8badf9ad434ddd724a61942cc94be"
+changelog = """53rd decoded part center10_2: part literal, palette alias to CENTER01_2_PALETTE_JSON, 3 tests; CENTER102_BASE_Y 48 field/decode/registration/write; band base 48 overwrites 98 cells, all 52 existing windows unchanged, 53rd slab window unchanged 109, new spawner window 0->2. In game read-backs (5,49,7)/(7,49,8) test passed, fill 2 authored blocks, vanilla control 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1, family CENTER102 counterfactual 50446054236 EXIT:1. Red 50437964998 failed 4 E0425 missing CENTER10_2 constants EXIT:101; green final 50442866698: 136 tests, clippy 0 warnings, package x2 byte-identical 98,590 B sha256 1b49a2e90d3f7c096f6d73b1c91caaa947f8badf9ad434ddd724a61942cc94be, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.1.47"
