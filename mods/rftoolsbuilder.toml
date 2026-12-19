@@ -43,12 +43,12 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
-version = "0.2.30"
+version = "0.2.31"
 published = "2026-12-17"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
-sha256 = "7fb7a5ae7c95e0d64bd3a4e3bee1b8a3793bb700c22ab8c9465dfbc107cd30d6"
-changelog = """Silk/fortune quarry cost factors: jar ShapeCardType.getRfNeeded confirmed plain 300, silk 300x3=900, fortune 300x2=600 before hardness x5; SILK_QUARRY_FACTOR, FORTUNE_QUARRY_FACTOR, Quarry::base_cost with 2 tests; silk/fortune rigs. In game 27 stone cells spend 121500 FE silk, 81000 FE fortune, plain 40500 in same run; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1, family SELFTEST=silk 50447066159 FAIL expected 40500 EXIT:1. Red 50437888648 failed 10 errors exactly missing SILK/FORTUNE constants + base_cost; green 50441791562 (github): 161 tests, clippy 0 warnings, package x2 byte-identical 203,947 B sha256 7fb7a5ae7c95e0d64bd3a4e3bee1b8a3793bb700c22ab8c9465dfbc107cd30d6, check/fits EXIT:0; 26 frames read-open."""
+sha256 = "4b6d60971b072aac5d8e2faf69f65e9b611253452f8c0036975717e0255ed7c5"
+changelog = """Builder infusion factor: runtime/support infusion factor cost and speed multipliers plus infuser feed; 166 tests. In game infusion 0.5, spent 33750 FE, buffer 966250; speed differential 125 quarried/complete vs 64 quarried; GUI/hud/hilight/projector frames read-open; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and family SELFTEST=infusion run 50469361899 naming infused quarry spent 33750 FE expected 40500. Red 50455718307 missing MAX_INFUSE/infusion_factor/cells_per_tick/EnergyStatus.infused EXIT:101; green 50473122556: 166 passed, clippy 0 warnings, package x2 byte-identical 206,708 B sha256 4b6d60971b072aac5d8e2faf69f65e9b611253452f8c0036975717e0255ed7c5, check/fits EXIT:0; 39 frames read-open."""
 
 [[versions]]
 version = "0.2.25"
