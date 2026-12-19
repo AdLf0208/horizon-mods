@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.20"
+version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
 file = "functionalstorage.hmod"
-sha256 = "9e3cdd290c826254c08931ccf2859b86c22d7c7bc6a5a4b654b625fe6cc34f2f"
-changelog = """Fluid drawer upgrade carry across break/re-place (defect fix): declares block_container_keeps_contents for the five fluid blocks so the engine no longer scatters upgrades while the stash restores them (one upgrade no longer duplicates). In game dripping upgrade in fluid_1: 120/32000 lava -> 220/32000 after re-place, dripping upgrades in inventory after break 0, empty control 0/32000 twice. Red 50423342482 (106 passed 1 failed exactly new test), green 50423933030 attempt 2 and family inversion 50428246534 EXIT:1: 107 tests, fmt/clippy 0 warnings, package x2 byte-identical 278,961 B sha256 9e3cdd290c826254c08931ccf2859b86c22d7c7bc6a5a4b654b625fe6cc34f2f, check/fits EXIT:0, e2e PASS + EXIT:0; 10 frames read-open."""
+sha256 = "01d4172e3951db4dc8cccccf29a74ece09f84acc82553ee620d7089ac4ccd2fb"
+changelog = """Item drawers break with installed upgrades: keeps_contents covers every drawer container (item 1x1/1x2/2x2, compacting, simple compacting, fluid) and block_container_keeps_contents declared for all; stash_bulk packs whole reconciled amount per slot and stash_compacting shared amount whole; new unit test every_drawers_container_keeps_its_contents + reworked a_break_packs_the_whole_reconciled_amount; itemupgrade e2e phase. In game 2x2 restored exactly 10 stone/5 dirt/2 cobblestone/7 planks with 0 spilled views, upgraded oak_1 restored 64/16384 with 0 scattered upgrades, compacting restored 81 nuggets/9 ingots/1 block. Red 50438189912 failed 106 passed 1 failed exactly every_drawers_container_keeps_its_contents; green 50440982479: 107 tests, clippy 0 warnings, package x2 byte-identical 279,054 B sha256 01d4172e3951db4dc8cccccf29a74ece09f84acc82553ee620d7089ac4ccd2fb, check/fits EXIT:0; default PASS + EXIT:0, generic SELFTEST EXIT:1, family SELFTEST=itemupgrade 50445608527 EXIT:1; 10 frames read-open."""
 
 [[versions]]
 version = "0.2.17"
