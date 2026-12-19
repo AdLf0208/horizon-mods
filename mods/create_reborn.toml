@@ -19,6 +19,14 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.20"
+published = "2026-12-17"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "5816cfa15d8647212da0493006e4659e68e0ed115a3b0ac09401679b805eeb8b"
+changelog = """Fan family: runtime/runtime/fan.rs, machine.rs, lib.rs rules with 107 tests; encased_fan blockstate facing x6, self loot, shaped S/A/P recipe, fan processing recipes (17 carried), data/assets; airflow solid block check; /crb fan readout. In game fan driven from back shaft facing east speed fwd exact crb_speed rpm=32 class=fwd; item pushed east 14.41->16.53; /crb fan progress 32 mid-cycle then 0; sealed water-catalyst cell washed magma_block to obsidian x1; unpowered fan left item stack and position unchanged; default PASS + EXIT:0, inverted SELFTEST EXIT:1 expected minecraft:not_obsidian got minecraft:obsidian. Red 50456813756 exactly a_solid_block_stops_the_airflow failed 105 passed 1 failed EXIT:101; green 50478612955: 107 passed, clippy 0 warnings, package x2 byte-identical 122,269 B sha256 5816cfa15d8647212da0493006e4659e68e0ed115a3b0ac09401679b805eeb8b, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.1.19"
 published = "2026-12-17"
 game = "26.3"
