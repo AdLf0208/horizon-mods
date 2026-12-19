@@ -36,12 +36,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.30"
-published = "2026-12-19"
+version = "0.2.31"
+published = "2026-12-17"
 game = "26.3"
 file = "integrateddynamics.hmod"
-sha256 = "63584fbe706adcadf3b8504d3d45d7669bfd7dfd940bd7b924167702a6833d8c"
-changelog = """Entity Reader itemframerotation: Part::EntityReader, EntityAspect readings with four new tests; join-keyed frame registry reading Facing/ItemRotation via entity_nbt, saved entity_<face> and aspect_<face> flags, part_entity_reader models/textures and item definition. Red 50368293342 failed exactly an_entity_reader_keeps_its_cable_active_and_lists_its_face (89 passed 1 failed); green final 50436863588: 90 tests, clippy 0 warnings, package x2 byte-identical 225,718 B sha256 63584fbe706adcadf3b8504d3d45d7669bfd7dfd940bd7b924167702a6833d8c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=O EXIT:1."""
+sha256 = "b78ef4066b4026b59e9677f3f13e2d2a776aa4c373bf8f829b8f270626cf0454"
+changelog = """Block Reader: Part::BlockReader, PartSlots::block_reader_faces, BlockAspect posx/posy/posz/light/block, BlockView, block_reading, block_redstone_level clamp + 4 tests; saved-flag blockreader_<face>, block_aspect, block_view position/getMaxLocalRawBrightness/non-air, blocks info line east=posx:201,posy:102,posz:202,light:15,block:15; AO item click, AP aspects/differentials/refusal. Red 50444636359 failed exactly a_block_reads_its_position_light_and_presence_exact_and_carries_the_clamp (93 passed 1 failed); green 50446752548: 94 tests, clippy 0 warnings, package x2 byte-identical 229,849 B sha256 b78ef4066b4026b59e9677f3f13e2d2a776aa4c373bf8f829b8f270626cf0454, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=AP EXIT:1 (posy 102 expected 103)."""
 
 [[versions]]
 version = "0.2.29"
