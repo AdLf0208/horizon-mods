@@ -39,6 +39,16 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "d92b0d430be2e7492aadab429737d1d70d5ff8e09d809eaaed28455bd1e4fbee"
+changelog = """Add the phase rule actions setphase/clearphase/togglephase (PhaseAction/PhaseMode, Rule.phase_changes, parse arms, ActedDecision.phases applied at join/position), proven in game by rules that deny summon, then clear/remove/re-add phases through /incontrol phases.
+
+Proven hosted in run 50277623450 at 7ec3f5b: 123 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 66,168 B sha256 d92b0d430be2e7492aadab429737d1d70d5ff8e09d809eaaed28455bd1e4fbee."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-17"
 game = "26.3"

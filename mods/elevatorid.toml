@@ -30,6 +30,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "e336666b875bf94e9c61c983ab287d3f543c25822632bf9fa786586cda29126d"
+changelog = """Close the opaque-stone-template noOcclusion gap: properties.occludes: false on all 16 block declarations, with a template-fidelity harness phase and SELFTEST=template.
+
+Proven hosted in runs 50197596877 (red), 50236579151/50238421757 (green + inversion) and 50243884716 (final) at 7ec3f5b: two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 189,605 B sha256 e336666b875bf94e9c61c983ab287d3f543c25822632bf9fa786586cda29126d."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-16"
 game = "26.3"
