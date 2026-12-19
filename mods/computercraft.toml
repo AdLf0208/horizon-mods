@@ -29,14 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.73"
+version = "0.2.74"
 published = "2026-12-17"
 game = "26.3"
 file = "computercraft.hmod"
-sha256 = "d9001c5d51492a3753a19e5229b0e65afa3f0ba07b7374a7422ef97128274a02"
-changelog = """Add the tracked-root method-return-field provenance: separate root-snapshot channel PcallTrack.snapshot_fields + parallel return frames consumed only by the method-call-result receiver door, force-registering paths on self; CF phases green including 530 tests.
-
-Proven hosted in run 50286759157 at 7ec3f5b: 530 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=pcallmethodtrackedroot FAIL/EXIT:1. Package 346,011 B sha256 d9001c5d51492a3753a19e5229b0e65afa3f0ba07b7374a7422ef97128274a02."""
+sha256 = "69712a32e8ed2190a6efe89f02e8aab0f5f7f3fa1d9f9321c9ffb1f4f1052629"
+changelog = """A root forwarded through a call in the return slot: runtime Return forwards last-slot call snapshot fields into return snapshot slot value-index aligned retained only while path stands as table; plain named call door mirrors Name/Index argument root-snapshot paths onto parameter via pending_param_snapshot_ordinary; 3 tests; e2e phase CH eight programs; 533 tests. In game CH lines true 1 2 3, insert true 3 1 2 4, snapshot-field true 1 2 3, twin/rebound/fresh true 3 1 2, before error false 1 2 3, third computer unchanged; default PASS + EXIT:0, inverted SELFTEST=pcallmethodforwardedroot EXIT:1 expected [true 3 1 2] got [true 1 2 3]. Red 50464060779 531 passed 2 failed exactly new tests EXIT:101; green 50474545210: 533 passed, clippy 0 warnings, package x2 byte-identical 347,373 B sha256 69712a32e8ed2190a6efe89f02e8aab0f5f7f3fa1d9f9321c9ffb1f4f1052629, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.70"
