@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "dd8c63d1de17f5b4e7a76e0401f63c4f40db1a94bae7a5c61ceeeb8e72073f74"
+changelog = """Transfer_labels label screen client half: fluid entries drawn with millibuckets, entry numbers, ctl ui step button, wheel-over-slot scroll via /transfer_labels step editing in place preserving components/tag, and menu follows editing commands; 154 tests, 0 warnings; hosted run 50539236480 default e2e PASS EXIT:0 (wheel 4->5->4, fluid entry 5868 pixels) and SELFTEST wheel EXIT:1. Package built twice byte-identical (107,233 B, sha256 dd8c63d1de17f5b4e7a76e0401f63c4f40db1a94bae7a5c61ceeeb8e72073f74), check/fits EXIT:0; 9 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"
