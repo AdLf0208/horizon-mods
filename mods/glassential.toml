@@ -30,6 +30,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b047ca399e1eacee9160c36502b6329e7a72823a64008b0dca51ca3a3bd6308b"
+changelog = """Glass painter brush eyedropper: shift right-click on colour-able glass copies whole GlassSettings into brush keeping wholePanel; painter::eyedropped plus 2 tests; support eyedrop on brush ItemPart use_on server half with backend_of entity_is_shift_key_down, player_level, block entity data, ItemPlace::PlayerHand::edit in transaction, sneak guard in use_item; e2e phase sneak_at inversion; 100 tests. In game after eyedropper Color=255 Light=light Redstone=7 Pass=players Area=1b, after control sneak click Color=255; default PASS + EXIT=0, inverted SELFTEST=eyedropper EXIT:1 naming brush read Color=255 after sneak click. Red 50483884308 98 passed 2 failed new painter tests EXIT:101; green 50492148128: 100 passed, clippy 0 warnings, package x2 byte-identical 670,567 B sha256 b047ca399e1eacee9160c36502b6329e7a72823a64008b0dca51ca3a3bd6308b, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81"
+changelog = """Painter settings GUI: painter.rs pure settings/layout/click/command model with 17 tests; brush screen use_item -> mod_screen_open drawn in screen_render_post clicks screen_mouse_button_pressed_pre Apply client_tick_pre via send_chat; registered /glassential painter command writing held brush via ItemPlace::PlayerHand::edit; full-settings paint patch; client use_on guard; 98 tests. In game GUI brush painted block Color=3949738 Light=light, GUI-painted patch RGB 74 77 119, unclicked control brush Color=16711680 Light=none; default PASS + EXIT:0, inverted SELFTEST=painter-gui run 50475230477 EXIT:1 naming unclicked brush kept Color 16711680. Red 50465821705 87 passed 11 failed new painter tests EXIT:101; green 50475230477: 98 passed, clippy 0 warnings, package x2 byte-identical 669,197 B sha256 f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-18"
 game = "26.3"
