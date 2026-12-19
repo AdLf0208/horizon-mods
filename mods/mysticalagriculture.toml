@@ -21,6 +21,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "3acb098cf4b7182ba06bee07397e95abd249ef65f2752c0515b2567204e901a3"
+changelog = """Dye crop family and tier-2 secondary chance fix: dye resource crop with age-7 growth/harvest drops, agglomeratio/seed/conversion recipes, plus secondary_chance(crop_tier) applied to resource crops; 16 tests, 0 warnings; hosted run 50530222612 default e2e PASS EXIT:0 (dye_essence 1 + dye_seeds 1 at age 7, young crop 0+1, all recipes/controls) and SELFTEST EXIT:1. Package built twice byte-identical (193,413 B, sha256 3acb098cf4b7182ba06bee07397e95abd249ef65f2752c0515b2567204e901a3), check/fits EXIT:0; 20 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-19"
 game = "26.3"
