@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "d9ea1aefe0e185feffa3000235c86a8dd8a5389662cda2f2a61889015d4a7f60"
+changelog = """Cactus crop row: botanypots sixth crop row (seed/produce/block minecraft:cactus, mature_age 0, 1200 ticks, botanypots:soil/sand, yield 1.0) with unit test and e2e cactus phase; 49 tests, 0 warnings; hosted run 50541870234 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (growth 18->63 over 40 ticks, harvest inventory 1 pot reset) and SELFTEST=1 EXIT:1. Package built twice byte-identical (529,719 B, sha256 d9ea1aefe0e185feffa3000235c86a8dd8a5389662cda2f2a61889015d4a7f60), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-19"
 game = "26.3"
