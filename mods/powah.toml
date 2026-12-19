@@ -34,12 +34,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
-version = "0.2.58"
+version = "0.2.59"
 published = "2026-12-17"
 game = "26.3"
 file = "powah.hmod"
-sha256 = "97d39a85d544896fcf3058da7f5089830a90b6382d55d7ccbd27f440dab9e681"
-changelog = """Ender gate screen: gate joins ender_cell_family_screen with EnderPart menu button, side config reads/writes (wrench CONFIG), energy_faces_at/side_types_on/energy_screen_button_faces, two new tests; in game container titled Ender Gate (Starter) 39 slots, slot-301 (4,4), slot-302 (4,29), slot-9 (8,82), north all -> extract, down none, redstone ignore -> on; default PASS + EXIT:0, inverted SELFTEST=endergategui EXIT:1. Red 50440499454 failed 209 passed 2 failed exactly the ender cell/gate screen tests; green 50441890522 (groundbox): 212 tests, clippy 0 warnings, package x2 byte-identical 852,678 B sha256 97d39a85d544896fcf3058da7f5089830a90b6382d55d7ccbd27f440dab9e681, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "94695d0764dc2356fd02889c4d9ade7a4df5f583c192c3e434ac8ea3065478ce"
+changelog = """Reactor gen-mode widget: runtime gen_mode/generate, tick gate, check_gen_mode, BUTTON_GEN_MODE, gen_mode_button, 3 tests; saved keys/read/write/info line/widget press/gate-else check + 3 tests; preserves upstream defect fix where toggling gen mode off at full buffer left generate false forever (now restores). In game press at 118,51 -> gen mode on generate false with fuel window frozen 0->0; mode off generate true window 400000->800000; on again drained to 101,150 FE generate true running true window 799727->798481; default PASS + EXIT:0, inverted SELFTEST=reactorgenmode EXIT:1. Red 50447917874 210 passed 5 failed EXIT:101; green 50455741136: 218 tests, clippy 0 warnings, package x2 byte-identical 856,310 B sha256 94695d0764dc2356fd02889c4d9ade7a4df5f583c192c3e434ac8ea3065478ce, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.54"
