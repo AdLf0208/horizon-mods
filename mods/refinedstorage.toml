@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "015ea1a14eff0b834b64a99568b02c1392b9571233485b2137b60568aec97d8a"
+changelog = """Dyed cables: 15 dyed cable blocks + base cable read back, colour as separate blocks per jar inventory (#refinedstorage:cables 16 members); DYED_CABLES/cable_color/from_block/Node.color/colored/colour rule in links + 2 tests; cable connection cache removed (position-only cache defect) and bits now from same links network fill uses; 137 content files, creative tab, lang. In game 15 dyed cables read back, white cable between controller/drive carried same six bits and 54-slot grid view, emerald deposited/listed/taken through it, black cable beside refused on both sides, second white then default joined (5 nodes 1 grid), survival break dropped white cable. Red 50444469718 failed 194 passed 1 failed exactly a_dyed_cable_is_a_cable; green 50449327416: 196 tests, clippy 0 warnings, package x2 byte-identical 628,336 B sha256 015ea1a14eff0b834b64a99568b02c1392b9571233485b2137b60568aec97d8a, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 9 frames read-open."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-18"
 game = "26.3"
