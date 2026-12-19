@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-19"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "c508f6853ae37571d5916d4ac867c850e1148e2f7b43d38b42ed5a1a748bbbc6"
+changelog = """Stonemason, second crafter hut: Job::Stonemason and seven-hut list; stonemason_craft cobblestone+sand -> sandstone; CraftKind::Stonemason with input list and multi-input level-end transaction; generated art/block/loot/tag/tab/recipe 45 asset files 0 jar-derived bytes; e2e phase T plus ninth recipe and control; 115 tests. In game stonemason assigned crafts 1 cobblestone+1 sand -> 1 sandstone, job info one item crafted, empty-store wait; default PASS + EXIT:0 phases A-T, inverted SELFTEST EXIT:1 naming Ada must read holding nothing although she holds minecolonies:scythe. Red 50487101019 113 passed 2 failed pair rule/shared crafter queue EXIT:101; green 50495328363: 115 passed, clippy 0 warnings, package x2 byte-identical 106,052 B sha256 c508f6853ae37571d5916d4ac867c850e1148e2f7b43d38b42ed5a1a748bbbc6, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-19"
 game = "26.3"
