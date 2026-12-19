@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.19"
+published = "2026-12-19"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "1d366c2aaa8bbc12202d9adaea563b1f013e102bbfce9837b152b29887858bac"
+changelog = """Sonorous staff sonic boom: sonorous staff formulas and area damage (44 damage at the first overlapped cell; off-axis and stone-wall controls unaffected) with new staff/warden-smithing/sculk-jaw frames; 31 tests, 0 warnings; hosted run 50495400074 default e2e PASS EXIT:0 and SELFTEST=soundstaff run 50534567801 EXIT:1. Package built twice byte-identical (637,621 B, sha256 1d366c2aaa8bbc12202d9adaea563b1f013e102bbfce9837b152b29887858bac), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.1.18"
 published = "2026-12-19"
 game = "26.3"
