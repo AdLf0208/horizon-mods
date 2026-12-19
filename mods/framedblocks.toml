@@ -30,16 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.30"
-published = "2026-12-18"
+version = "0.2.31"
+published = "2026-12-17"
 game = "26.3"
 file = "framedblocks.hmod"
-sha256 = "c2e22319a7915ea67a9453d2d00afc3bc8d660ab20fff4e10631717a087b72ec"
-changelog = """- Slice: the framed vertical double stairs (`FBContent.java:204`), deep tier — placement/wrench turn/break and two independent camo slots (gold up-face click, diamond north-face click, 1 consumed each; readout `gold / diamond`), east-view band split (cyan upper 10,377 / lower 0), cube control 19,090, union 17,348; break drops vertical double stairs 1 + diamond 1 + gold 1.
-- Engine/content: constant, `FRAMES` 24, frame-boxes arm, `vertical_stairs`, `vertical_double_stairs_halves`/`half`/`placement`, wrench turn, 6 tests; block declaration, loot, axe tag, creative tab, blockstate, models, item definition, en_us/pt_br.
-- Hosted TDD: red run 50090075306 (33 `E0425`, `EXIT:101`); green run 50161042391 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): 173 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical` 189,444 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` (phase 42), inverted SELFTEST `FAIL` `EXIT:1`.
-- Delivered package 0.2.30: 189,444 B, sha256 `c2e22319...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 107/107, skills notes/vision/ci, verify-sdk-package 1/1; 2 frames read-open, verdicts recorded, PNGs deleted.
-- Next slice: the framed vertical stairs (`FBContent.java:203`)."""
+sha256 = "619afe40543bbc5bf5e984b0029abc6e3b91731f5075fcc3183fd15f7d6deef9"
+changelog = """Framed vertical stairs: runtime vertical stairs type/context rule + tests; lib block entity, camo getter, update-shape/placement reads, wrench; content block declaration, loot, axe tag, creative tab, blockstate, models, recipe, lang; phase 43 e2e (six framed cubes recipe, band boxes fixed). In game phases 1-43 PASS including vertical stairs; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50197816912 24 E0425/E0432/E0433 missing new symbols EXIT:101; green 50456442984 (github): 178 passed, clippy 0 warnings, package x2 byte-identical 195,873 B sha256 619afe40543bbc5bf5e984b0029abc6e3b91731f5075fcc3183fd15f7d6deef9, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.29"
