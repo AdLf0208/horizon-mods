@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.62"
+published = "2026-12-19"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "bb49e375ef34b6670e1abd0affc0aa4b4c140cc40926f0222e15dd1288429f3d"
+changelog = """Restonia crystal cluster: carried CrystalClusterBlock content for restonia_crystal_cluster (blockstate/items/models/palette texture, loot table and recipe-chain key); 245 tests, 0 warnings; hosted run 50501990091 default e2e PASS EXIT:0 (placement, silk/drop 6 Restonia shards on break) and SELFTEST=restonia-cluster EXIT:1. Package built twice byte-identical (704,831 B, sha256 bb49e375ef34b6670e1abd0affc0aa4b4c140cc40926f0222e15dd1288429f3d), check/fits EXIT:0; 12 frames read-open and deleted."""
+
+[[versions]]
 version = "0.2.61"
 published = "2026-12-19"
 game = "26.3"
