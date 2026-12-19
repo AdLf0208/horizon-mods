@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.31"
+version = "0.2.32"
 published = "2026-12-17"
 game = "26.3"
 file = "framedblocks.hmod"
-sha256 = "619afe40543bbc5bf5e984b0029abc6e3b91731f5075fcc3183fd15f7d6deef9"
-changelog = """Framed vertical stairs: runtime vertical stairs type/context rule + tests; lib block entity, camo getter, update-shape/placement reads, wrench; content block declaration, loot, axe tag, creative tab, blockstate, models, recipe, lang; phase 43 e2e (six framed cubes recipe, band boxes fixed). In game phases 1-43 PASS including vertical stairs; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50197816912 24 E0425/E0432/E0433 missing new symbols EXIT:101; green 50456442984 (github): 178 passed, clippy 0 warnings, package x2 byte-identical 195,873 B sha256 619afe40543bbc5bf5e984b0029abc6e3b91731f5075fcc3183fd15f7d6deef9, check/fits EXIT:0; 2 frames read-open."""
+sha256 = "e03dd83763af2590e41a050c61d64e09255f841bacecc7b55da99eff648e22c5"
+changelog = """Framed vertical double stairs recipe: carries data/framedblocks/recipe/framed_vertical_double_stairs.json shaped ["SE"] vertical stairs + corner pillar -> 1 double stairs; phase-42 recipe leg plus SELFTEST_VERTICALDOUBLESTAIRS_RECIPE guard; 178 tests. In game grid result framedblocks:framed_vertical_double_stairs 1 with both ingredients consumed output +1, unchanged legs gold/none -> gold/diamond, verticaldoublestairs-both.png gold 3902 cyan 13446 upper band cyan 10377 vs lower 0, wrench north->east->north keeps both camos, break drops double stairs + diamond + gold, cube control gold 19090 cyan 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50462981869 e2e failed new leg result null expected 1 EXIT:1 (ladder green); green 50469677129: 178 passed, clippy 0 warnings, package x2 byte-identical 196,232 B sha256 e03dd83763af2590e41a050c61d64e09255f841bacecc7b55da99eff648e22c5, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.29"
