@@ -4,7 +4,15 @@
 // the frames and animals a blast reaches in it. Rules in smp_claims.rs.
 // Added to the game as `game::smp_claims_glue`.
 
-use crate::{glue as smp_glue, host::Game, perm_glue, smp_claims::Source, smp_perm::May};
+use crate::{
+    glue::{self as smp_glue, Need},
+    host::Game,
+    perm_glue,
+    smp_claim_settings::{self, Toggle},
+    smp_claims::Source,
+    smp_perm::May,
+    text::{self, Text, TextExt},
+};
 use mod_api::{Dispensed, EntityRef, ItemStack};
 use std::collections::HashMap;
 use std::sync::Mutex;
@@ -15,6 +23,33 @@ fn block_of(p: [f64; 3]) -> [i32; 3] {
 
 fn same_chunk(a: [i32; 3], b: [i32; 3]) -> bool {
     (a[0] >> 4, a[2] >> 4) == (b[0] >> 4, b[2] >> 4)
+}
+
+/// A player right clicks the block at `pos` holding `stack`: kept in a claim of someone who doesn't trust them
+/// unless the owner lets visitors use that block, or what the item does (`native_right_click_block`).
+pub(crate) fn right_click(
+    game: &mut Game<'_>,
+    stack: Option<&ItemStack>,
+    pos: [i32; 3],
+    canceled: &mut bool,
+) {
+    smp_glue::guard(game, pos, Need::Click(stack), canceled);
+}
+
+/// A player hits the player at `pos` (`native_attack_entity`): kept when it is on land whose owner turned PvP
+/// off, for the owner and everyone else.
+pub(crate) fn pvp(game: &mut Game<'_>, pos: [f64; 3], canceled: &mut bool) {
+    let Some(who) = game.native_acting_player() else {
+        return;
+    };
+    let at = block_of(pos);
+    if smp_glue::with_claims(|c| c.pvp_off(&who.dimension, at[0], at[2])) == Some(true) {
+        *canceled = true;
+        game.native_action_bar(
+            who.uuid,
+            Text::literal("PvP is off on this land.").with_color(text::RED),
+        );
+    }
 }
 
 /// Whether using `stack` on a block puts something in the block beside it
@@ -44,7 +79,8 @@ fn places_beside(game: &Game<'_>, stack: &ItemStack) -> bool {
 /// A player uses `stack` on the block at `pos`, on its side `face`: kept
 /// when that puts something in another's claim from outside it (a block or
 /// fire placed against the border; the block clicked itself is
-/// `native_right_click_block`'s) (`native_use_item_on`).
+/// `native_right_click_block`'s), unless the owner lets visitors do what
+/// the item does (`native_use_item_on`).
 pub(crate) fn use_item_on(
     game: &mut Game<'_>,
     stack: &ItemStack,
@@ -56,13 +92,12 @@ pub(crate) fn use_item_on(
     if *claimed || same_chunk(pos, beside) || !places_beside(game, stack) {
         return;
     }
-    smp_glue::guard(game, beside, claimed);
+    let need: Vec<Toggle> = smp_glue::item_use(game, stack).into_iter().collect();
+    smp_glue::guard(game, beside, Need::Toggles(&need), claimed);
 }
 
-/// Whether interacting with `kind` holding `item_id` is exempt from claim
-/// protection: trading with villagers/wandering traders stays open, while
-/// mutating/moving items (lead, name tag, shears, spawn eggs) still require
-/// claim permission.
+/// Whether interacting with `kind` holding `item_id` is a trade (the Trading toggle's): trading with villagers
+/// and wandering traders, while mutating or moving them (lead, name tag, shears, spawn eggs) is the animals'.
 fn trader_exempt(kind: &str, item_id: Option<&str>) -> bool {
     matches!(kind, "minecraft:villager" | "minecraft:wandering_trader")
         && !item_id.is_some_and(|id| {
@@ -84,27 +119,37 @@ pub(crate) fn interact_entity(
     stack: Option<&ItemStack>,
     claimed: &mut bool,
 ) {
-    let held_id = stack.map(|s| game.item_id(s));
-    if *claimed || trader_exempt(kind, held_id.as_deref()) {
+    if *claimed {
         return;
     }
+    let held_id = stack.map(|s| game.item_id(s));
     if smp_glue::with_claims(|c| c.protects(kind)) != Some(true) {
         return;
     }
+    // Trading is its own toggle; leading, naming and shearing a trader are the animals'.
+    let need: Vec<Toggle> = if trader_exempt(kind, held_id.as_deref()) {
+        vec![Toggle::Trading]
+    } else {
+        smp_claim_settings::entity_toggle(kind)
+            .into_iter()
+            .collect()
+    };
     let at = u32::try_from(entity)
         .ok()
         .and_then(|id| game.h.entity(id))
         .and_then(|e| e.position(&*game.h));
     if let Some(at) = at {
-        smp_glue::guard(game, block_of(at), claimed);
+        smp_glue::guard(game, block_of(at), Need::Toggles(&need), claimed);
     }
 }
 
 /// A dispenser at `pos` facing `front` is about to act on the block in
 /// front: it fails (as an empty one clicks) when that block is in a claim
 /// of someone other than the dispenser's land's owner: no water, lava,
-/// fire, TNT or shulker box put in from outside (`native_dispense_item`).
+/// fire, TNT or shulker box put in from outside, unless its owner lets fluids
+/// or fire in (`native_dispense_item`).
 pub(crate) fn dispense(
+    game: &Game<'_>,
     dimension: &str,
     pos: [i32; 3],
     front: [i32; 3],
@@ -115,7 +160,22 @@ pub(crate) fn dispense(
     if answer.is_some() || same_chunk(pos, to) {
         return;
     }
-    if !smp_glue::world_allows(dimension, pos, &[to]) {
+    // Water and lava go in when the owner lets fluids in, fire when it lets fire in; TNT and the rest stay out.
+    let id = game.item_id(stack);
+    let via = if matches!(
+        id.as_str(),
+        "minecraft:water_bucket" | "minecraft:lava_bucket"
+    ) {
+        Some(Toggle::Fluids)
+    } else if matches!(
+        id.as_str(),
+        "minecraft:flint_and_steel" | "minecraft:fire_charge"
+    ) {
+        Some(Toggle::Fire)
+    } else {
+        None
+    };
+    if !smp_glue::world_allows(dimension, pos, &[to], via) {
         *answer = Some((Some(stack.clone()), 1001));
     }
 }
@@ -279,7 +339,7 @@ const REACH: f64 = 16.0;
 /// from every claim.
 pub(crate) fn blast(dimension: &str, center: [f64; 3]) {
     let c = block_of(center);
-    if smp_glue::with_claims(|cl| cl.near(dimension, c, REACH as i32)) != Some(true) {
+    if smp_glue::with_claims(|cl| cl.near(dimension, c, REACH as i32, None)) != Some(true) {
         return;
     }
     let now = smp_glue::ticks();
@@ -320,7 +380,7 @@ pub(crate) fn hanging_break(
         return;
     }
     if player.is_some() {
-        smp_glue::guard(game, pos, cancel);
+        smp_glue::guard(game, pos, Need::Toggles(&[Toggle::Frames]), cancel);
         return;
     }
     let mut dimension = String::new();
@@ -362,12 +422,13 @@ pub(crate) fn trample(pos: [i32; 3], cancel: &mut bool) {
 /// A mob is about to break or pick up a block (`living_destroy_block`):
 /// withers breaking blocks around them, ender dragons breaking walls,
 /// endermen taking blocks, ravagers breaking leaves, zombies breaking doors,
-/// and silverfish waking infested blocks are all spared inside claimed land.
+/// and silverfish waking infested blocks are all spared inside claimed land,
+/// unless its owner lets mob griefing in.
 pub(crate) fn living_destroy(dimension: &str, pos: [i32; 3], cancel: &mut bool) {
     if *cancel {
         return;
     }
-    if smp_glue::with_claims(|c| c.owner(dimension, pos[0], pos[2]).is_some()) == Some(true) {
+    if smp_glue::with_claims(|c| !c.mob_may_grief(dimension, pos[0], pos[2])) == Some(true) {
         *cancel = true;
     }
 }
@@ -413,7 +474,9 @@ pub(crate) fn mob_griefing(host: &dyn mod_api::Host, entity: EntityRef, can_grie
         return;
     };
     let dimension = host.dimension();
-    if smp_glue::with_claims(|c| c.near(dimension, block_of(at), radius)) == Some(true) {
+    if smp_glue::with_claims(|c| c.near(dimension, block_of(at), radius, Some(Toggle::MobGriefing)))
+        == Some(true)
+    {
         *can_grief = false;
     }
 }
@@ -423,13 +486,15 @@ pub(crate) fn mob_griefing(host: &dyn mod_api::Host, entity: EntityRef, can_grie
 /// they are trusted on), and hostile griefing mobs (endermen, withers,
 /// silverfish) place nothing in claimed land. A snow golem's trail and
 /// dispensers (already refused across a border by `dispense`) keep
-/// vanilla behavior. The placer is the acting player of the action
+/// vanilla behavior. A visitor places where the owner lets visitors place
+/// (or farm, for a crop `block`). The placer is the acting player of the action
 /// placing it, else the placer entity matched among the online players;
 /// their dimension is their record's.
 pub(crate) fn entity_place(
     game: &mut Game<'_>,
     placer: Option<EntityRef>,
     positions: &[[i32; 3]],
+    state: mod_api::BlockState,
     claimed: &mut bool,
 ) {
     if *claimed || positions.is_empty() {
@@ -460,7 +525,7 @@ pub(crate) fn entity_place(
             if smp_glue::with_claims(|c| {
                 positions
                     .iter()
-                    .any(|&p| c.owner(dimension, p[0], p[2]).is_some())
+                    .any(|&p| !c.mob_may_grief(dimension, p[0], p[2]))
             }) == Some(true)
             {
                 *claimed = true;
@@ -474,17 +539,19 @@ pub(crate) fn entity_place(
     let Some(info) = game.player_info(uuid) else {
         return;
     };
+    let block = state.block().id(&*game.h);
+    let need = smp_claim_settings::place_need(Some(&block));
     let blocked = smp_glue::with_claims(|c| {
         positions
             .iter()
-            .any(|&p| c.foreign(uuid, &info.dimension, p))
+            .any(|&p| c.foreign(uuid, &info.dimension, p, &need))
     }) == Some(true);
     if blocked {
         *claimed = true;
         // Tell them whose land, as the click guards do: the acting
         // player's guard refuses the first position and names the owner.
         let mut again = false;
-        smp_glue::guard(game, positions[0], &mut again);
+        smp_glue::guard(game, positions[0], Need::Toggles(&need), &mut again);
     }
 }
 
@@ -607,7 +674,13 @@ fn join_refused(
         .iter()
         .map(|&u| (u, perm_glue::has(host, u, May::ClaimsOverride)))
         .collect();
-    smp_glue::with_claims(|c| c.join_blocked(dimension, at[0], at[2], &who)) == Some(true)
+    // A boat is the vehicles' toggle; the mob an egg brings is never let in.
+    let need: &[Toggle] = if egg_kind.is_none() {
+        &[Toggle::Vehicles]
+    } else {
+        &[]
+    };
+    smp_glue::with_claims(|c| c.join_blocked(dimension, at[0], at[2], &who, need)) == Some(true)
 }
 
 /// A boat of `kind` is joining at `pos` (`entity_join_level`): refused
