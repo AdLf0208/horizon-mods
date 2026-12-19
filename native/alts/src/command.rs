@@ -1,18 +1,26 @@
 //! `/alts <player> [page]`, `/iphistory <player> [page]` and `/alts purge <player>`.
 
+use mod_api::text::{TextClick, TextHover, TextStyle};
 use mod_api::{
-    Command, CommandArgumentValue, CommandInvocation, CommandSource, NodeCommand, ServerHost,
+    Command, CommandArgumentValue, CommandInvocation, CommandSource, NodeCommand, ServerHost, Text,
 };
 
 use crate::history::{self, now};
 use crate::messages::{self, Messages};
 use crate::{perm, report, with};
 
-const USAGES: [(&str, &str); 3] = [
+const USAGES: [(&str, &str); 7] = [
+    (perm::LOOKUP, "alts"),
+    (perm::LOOKUP, "alts help"),
     (perm::LOOKUP, "alts <player:player_name> [page:integer]"),
     // staff-tools' `/staff purge` runs this one from the console.
     (perm::PURGE, "alts purge <player:player_name>"),
-    (perm::LOOKUP, "iphistory <player:player_name> [page:integer]"),
+    (perm::LOOKUP, "iphistory"),
+    (perm::LOOKUP, "iphistory help"),
+    (
+        perm::LOOKUP,
+        "iphistory <player:player_name> [page:integer]",
+    ),
 ];
 
 /// Each usage behind its node and, for the built-in handler, the node's default level.
@@ -22,8 +30,65 @@ pub fn usages(commands: &mut Vec<NodeCommand>) {
     }
 }
 
+fn help_row(syntax: &str, cmd: &str, desc: &str) -> Text {
+    let mut cmd_style = TextStyle::default();
+    cmd_style.color = Some("white".into());
+    cmd_style.click = Some(TextClick::SuggestCommand(cmd.into()));
+    cmd_style.hover = Some(TextHover::Text(Box::new(Text::literal(
+        "Click to pre-fill",
+    ))));
+    let mut sep_style = TextStyle::default();
+    sep_style.color = Some("dark_gray".into());
+    let mut desc_style = TextStyle::default();
+    desc_style.color = Some("gray".into());
+    Text::literal("  ")
+        .append(Text::literal(syntax).with_style(cmd_style))
+        .append(Text::literal(" — ").with_style(sep_style))
+        .append(Text::literal(desc).with_style(desc_style))
+}
+
+fn send_help(host: &mut dyn ServerHost) {
+    let mut title_style = TextStyle::default();
+    title_style.color = Some("gold".into());
+    title_style.bold = Some(true);
+    let _ = host
+        .commands()
+        .feedback(Text::literal("Alts").with_style(title_style));
+    let _ = host.commands().feedback(help_row(
+        "/alts <player> [page]",
+        "/alts ",
+        "list accounts sharing an IP with a player",
+    ));
+    let _ = host.commands().feedback(help_row(
+        "/iphistory <player> [page]",
+        "/iphistory ",
+        "view recorded IP history for a player",
+    ));
+    let _ = host.commands().feedback(help_row(
+        "/alts purge <player|uuid>",
+        "/alts purge ",
+        "delete a player's recorded address history",
+    ));
+}
+
+fn send_iphistory_usage(host: &mut dyn ServerHost) {
+    let mut title_style = TextStyle::default();
+    title_style.color = Some("gold".into());
+    title_style.bold = Some(true);
+    let _ = host
+        .commands()
+        .feedback(Text::literal("Usage").with_style(title_style));
+    let _ = host.commands().feedback(help_row(
+        "/iphistory <player> [page]",
+        "/iphistory ",
+        "view recorded IP history for a player",
+    ));
+}
+
 fn reply(host: &mut dyn ServerHost, line: &str) {
-    let _ = host.commands().feedback(messages::text(line));
+    for l in line.lines() {
+        let _ = host.commands().feedback(messages::text(l));
+    }
 }
 
 fn say(host: &mut dyn ServerHost, m: &Messages, key: &str, args: &[(&str, &str)]) {
@@ -48,7 +113,9 @@ pub fn run(host: &mut dyn ServerHost, source: &CommandSource, inv: &CommandInvoc
     let literals: Vec<&str> = inv.literals.iter().map(String::as_str).collect();
     let (node, what) = match literals.as_slice() {
         ["alts", "purge"] => (perm::PURGE, "purge"),
+        ["alts", "help"] => (perm::LOOKUP, "help"),
         ["alts"] => (perm::LOOKUP, "alts"),
+        ["iphistory", "help"] => (perm::LOOKUP, "iphistory-help"),
         ["iphistory"] => (perm::LOOKUP, "iphistory"),
         _ => return false,
     };
@@ -62,7 +129,20 @@ pub fn run(host: &mut dyn ServerHost, source: &CommandSource, inv: &CommandInvoc
         say(host, &m, "no-permission", &[]);
         return true;
     }
+    if what == "help" {
+        send_help(host);
+        return true;
+    }
+    if what == "iphistory-help" {
+        send_iphistory_usage(host);
+        return true;
+    }
     let Some(CommandArgumentValue::String(name)) = inv.argument("player") else {
+        if what == "iphistory" {
+            send_iphistory_usage(host);
+        } else {
+            send_help(host);
+        }
         return true;
     };
     if what == "purge" {

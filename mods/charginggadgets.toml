@@ -29,6 +29,14 @@ categories = ["technology", "utility"]
 tags = ["port", "energy", "charging", "machines"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "charginggadgets.hmod"
+sha256 = "e54e78b795dc52963e49b99a88f59d57de3ab6ee8ee973f86ad6a613164f299b"
+changelog = """ChargingGadgets 0.2.15 lang carry ko_kr pt_br @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.14: jar lang files en_us 290 B ko_kr 296 B pt_br 328 B byte-identical in assets/charginggadgets/lang/; parsed readback route derived from pin pre-validated unmodded shared pair Crafting -> 제작 -> Crafting. TDD red GH 49917923398 86df8fc no lang files e2e V FAIL ko_kr title Charging Station equals en_us fallback EXIT:1; green GH run 49923487010 e87f4c8 ROUTE_DECISION backend=github kind=full fmt/clippy0 38 passed native-build0 e2e PASS EXIT:0 menu title by locale en_us Charging Station ko_kr 충전소 pt_br Estação de Carregamento restored Charging Station inverted SELFTEST EXIT:1 stops at E SELFTEST_LANG coded named. CI: backend=github (ROUTE_DECISION backend=github kind=full run=49923487010); single backend: no other backend tried. Visual: screenshots read-open 8 frames sha256 8b23f2fa 77870b0f 3c528d19 b1969119 339fc5e7 5dd8d797 3f931e30 a0a93388 verdict recorded PNGs deleted. Package 62,485 B sha e54e78b7 33 entries x2 byte-identical deployed verify-sdk 1/1; gates slice strict0 e2e57/57 strict skills PASS vision PASS ci PASS. Audit-closed at pin (tooltip pin-gated)."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-16"
 game = "26.3"

@@ -159,13 +159,13 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("needs-player", "&cOnly a player can do this."),
     (
         "help",
-        "&7/co inspect &f- click blocks to see their history\n&7/co lookup u:<player> t:<time> r:<radius> a:<action> b:<blocks> e:<exclude> &f- search the log\n&7/co lookup <page> &f- another page of the last lookup\n&7/co menu [page] &f- the last lookup as a chest menu\n&7/co rollback u:<player> t:<time> r:<radius> a:<action> b:<blocks> e:<exclude> [#preview] [#confirm] [#items] &f- undo changes\n&7/co restore <same parameters> &f- redo what a rollback undid\n&7/co apply &f/ &7/co cancel &f- apply or cancel a preview\n&7/co undo &f- revert your last rollback or restore\n&7/co purge t:<time> u:<player> &f- delete what is older, or a player's rows",
+        "&6Block Log Commands\n&e/co inspect &7· click blocks to see their history\n&e/co lookup u:<player> t:<time> r:<radius> a:<action> b:<blocks> e:<exclude> &7· search the log\n&e/co lookup <page> &7· another page of the last lookup\n&e/co menu [page] &7· the last lookup as a chest menu\n&e/co rollback u:<player> t:<time> r:<radius> a:<action> b:<blocks> e:<exclude> [#preview] [#confirm] [#items] &7· undo changes\n&e/co restore <same parameters> &7· redo what a rollback undid\n&e/co apply &7/ &e/co cancel &7· apply or cancel a preview\n&e/co undo &7· revert your last rollback or restore\n&e/co purge t:<time> u:<player> &7· delete what is older, or a player's rows",
     ),
     (
         "inspect-on",
-        "Inspector enabled. Click a block to see its history.",
+        "&aInspector enabled. &7Click a block to see its history.",
     ),
-    ("inspect-off", "Inspector disabled."),
+    ("inspect-off", "&cInspector disabled."),
     (
         "inspect-header",
         "&f----- &3Block Log &7({x} {y} {z}) &f-----",
@@ -319,8 +319,8 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
         "&cThere is no rollback or restore of yours to undo.",
     ),
     ("menu-title", "Block Log {page}/{pages}"),
-    ("menu-previous", "&ePrevious page"),
-    ("menu-next", "&eNext page"),
+    ("menu-previous", "&fPrevious page"),
+    ("menu-next", "&fNext page"),
     ("menu-close", "&cClose"),
 ];
 
@@ -437,7 +437,7 @@ mod tests {
             messages.get("inspect-on", &[("user", "Alex")]),
             "Inspecting, Alex"
         );
-        assert_eq!(messages.get("inspect-off", &[]), "Inspector disabled.");
+        assert_eq!(messages.get("inspect-off", &[]), "&cInspector disabled.");
         assert!(Messages::parse("inspect-of = \"x\"").is_err());
     }
 }

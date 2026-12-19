@@ -32,6 +32,40 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-18"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "5e199c51cb8a24088c28adfa4be2d485fa5f0c4ff6a7734e64846a3f3c5f9d53"
+changelog = """- Slice 29: the pattern grid's **processing type** — the autocrafting gate re-derived (`autocraft`, `pattern_provider`, `crafting_task`, `task_queue`, `crafting_monitor`, `pattern_type` = 0 hits in the pin SDK), so `blocked(no-autocrafting-system)` stands; the next workable row is upstream `PatternType.PROCESSING` (9 `ResourceAmount` inputs + 9 outputs, encoded only when both are non-empty). The pin draws no buttons, so `/refinedstorage pattern <pos> [type]` carries the type.
+- Hosted TDD: red run 50160752208 (`173 passed; 5 failed`, baseline intact); green run 50168696243: 178 passed, fmt/clippy `EXIT:0`, package x2 byte-identical 365,587 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` (51/51 recipes, 48 wrong-ingredient controls), generic `SELFTEST=1` `EXIT:1`; family inversion run 50192210635 (`selftest_name=processing`): `FAIL: the pattern grid encoded the processing cells (… processing|0=minecraft:string:8;4=minecraft:slime_ball:1|0=refinedstorage:processor_binding:8 …)`, `EXIT:1`.
+- In game (parsed): type read crafting, written processing and read back; processing menu showed 9 input + 9 output cells, a pattern input/output and a 34-entry view; 8 string + 1 slime ball in and 8 bindings out encoded the processing string, consumed the blank, `/refinedstorage info` read it back; take-back kept the cells; no output encoded nothing; view deposit raised the network total.
+- Delivered package 0.2.29: 365,587 B, sha256 `5e199c51...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 140/140, skills notes/vision/ci, verify-sdk-package 1/1; 5 frames read-open, verdicts recorded, PNGs deleted. Deviations: 34 view entries (six-row menu), type switch is a command, processing only, no ingredient alternatives, no decode (`blocked(no-item-id-lookup)`), coloured variants unported.
+- Next slice: the storage-block filter menu (gap line "the storage block's filter menu and fluid storage are the port's gap list"; slice 18 row "the storage-block screen is a nine-slot filter GUI the pin cannot draw") — content/deep machines shape, seed filter via saved compound, gold insert refused while diamond accepted, `SELFTEST=storagefilter` inversion; alternative dyed grid variants if the pin cannot carry a filter write."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "8aa88319c6176d169fc69a72ca53bca9cebc20411c148c02e0e0b0e4031555e1"
+changelog = """- Slice 28: the pattern grid's own half (autocrafting stays `blocked(no-autocrafting-system)`; pin re-checked: no pattern type/task queue/pattern provider/crafting monitor).
+- `runtime.rs`: `Kind::PatternGrid`, `PATTERN_GRID_USAGE = 14`, menu slot map (matrix 9, result 9, input 10, output 11, view 42), `EncodedPattern` encode/decode/summary/to_state/from_state, `pattern_action`, `Place::PatternGrid`.
+- `support.rs`: 12-slot block container, 9×6 chest menu, encode rule (blank pattern → encoded pattern, consumed), network view with promises, 14 FE/tick tick, `active` state, info line, census, right-click open.
+- Content from jar: block declaration, 24 blockstate variants, models/textures, item definitions, loot (26.3 shape), `pattern` item + both recipes (26.3 string form), `#refinedstorage:pattern_grids` tag, pickaxe tag, lang, creative tab.
+- Hosted evidence: red run 50109269624 (`168 passed; 5 failed`); green full run 50120814026 (173 passed, fmt/clippy 0, e2e PASS `EXIT:0` 51/51 recipes, package x2 identical); inverted `SELFTEST=patterngrid` run 50128344608 `EXIT:1` naming the encoded pattern.
+- Delivered package 0.2.28: 361,716 B, sha256 `8aa88319c6176d169fc69a72ca53bca9cebc20411c148c02e0e0b0e4031555e1`, check/fits green, verify-sdk-package 1/1.
+- Recorded gaps: decode into matrix `blocked(no-item-id-lookup)`; autocrafting `blocked(no-autocrafting-system)`; processing/stonecutter/smithing types and fuzzy mode not carried; coloured variants not ported."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "9d5166ce11717a8ad15ff7b9279519181ec8c47bb587211218c6917e1b4bdf21"
+changelog = """RefinedStorage 0.2.27 crafting grid slice 27 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.16 (0.2.26+0.2.25+0.2.24 on PR #2723): refinedstorage:crafting_grid network block 9x6 menu 3x3 matrix 0..8 result matched through engine LevelRef::recipe_for slot 9 44-entry network view 10..53 taking result consumes one item per occupied cell cell itself or network when cell holds one and network has it single-item templates craft straight out of network stay recipe template 14 FE/tick node charge active state matrix kept across menu closes jar content block/model/textures/loot/tag/recipe. TDD hosted red run 50033734394 163 passed 5 failed EXIT:101; green run 50091908138 SUCCESS ROUTE_DECISION backend=github kind=full 168 passed 163 baseline+5 new fmt/clippy/native0 package x2 byte-identical 343,416 B sha 9d5166ce11717a8ad15ff7b9279519181ec8c47bb587211218c6917e1b4bdf21 CHECK/FITS0 e2e PASS EXIT:0 49 of 49 carried recipes 46 controls inverted SELFTEST=craftinggrid EXIT:1 FAIL crafting grid took 3 ingredients from network total 4->1 old empty-matrix answer gone. Measured jar 1.21.1 recipe uses item object ingredients not load 26.3 migrated string form proven recipe driver c:player_workstations/crafting_tables tag not ours recipe names minecraft:crafting_table directly recorded deviations 44 view slots no GUI extras view gated last tick remainder refusal. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 bb90af55…fe5 verdict recorded offscreen capture shows End around grid no GUI layer no visible disagreement parsed assertions PNGs deleted. Gates slice strict0 e2e134/134 strict skills notes vision ci verify-sdk1/1 brief PASS. Next pattern grid refinedstorage:pattern_grid encoded pattern saved on block opened at network inverted SELFTEST honest half while blocked(no-autocrafting-system) stands; if shut dyed grids content-only or grid filter/sort GUI next workable rows."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-16"
 game = "26.3"

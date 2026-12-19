@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-17"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "f0c5c34a3ee77426c0c090a1031ae84f5d6af0f9ef40f0f6d12ec40ec5d363ee"
+changelog = """FramedBlocks 0.2.29 framed double stairs @7ec3f5b LGPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.24 (0.2.28+0.2.27+0.2.26+0.2.25 on PR #2700): upstream 26.1 clone d048526f calculateParts :87-121 framed stairs + slab edge/corner/vertical-half-stairs by shape full-cube shape :62-64 BlockType.java:92 camo getter :131-225 BE hit routing hitSecondary:249-275 jar recipe SE; FBContent.java:193 FramedDoubleStairsBlock. TDD red hosted 49936932809 24x E0425 EXIT:101; seven further hosted attempts fixed missing occludes false camo drawn unlit unverified ctl tp pre-aim rotation click packet SELFTEST marker contract two pre-existing harness flakes ground_count transient merged leftover ground stack; pre-existing vertical_half_stairs 180 convention corrected VerticalHalfStairsShapes.java:31. Final green run 50062572734 GitHub ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 fmt0 166 tests clippy0 package x2 byte-identical 184,086 B sha f0c5c34a3ee77426c0c090a1031ae84f5d6af0f9ef40f0f6d12ec40ec5d363ee CHECK_EXIT:0 FITS_EXIT:0 e2e PASS EXIT:0 phases1-41 inverted SELFTEST FAIL EXIT:1 hosted deployed by mirror. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: screenshots read-open 4 frame(s) sha256 9019b2b0 9782d307 4e4f6a7c 60cd2961 verdict recorded double gold stairs diamond slab-edge full-cube silhouette each control only own colour PNGs deleted. Gates slice strict0 e2e107/107 strict skills notes vision ci verify-sdk1/1 all0. Next framed vertical double stairs FBContent.java:204 FramedVerticalDoubleStairsBlock deep two parts vertical half stairs craft/state/two-camo/wrench/band assertions SELFTEST_VERTICALDOUBLESTAIRS bump 0.2.30."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-16"
 game = "26.3"

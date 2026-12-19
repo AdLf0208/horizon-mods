@@ -33,6 +33,27 @@ categories = ["decoration"]
 tags = ["port", "blocks"]
 
 [[versions]]
+version = "0.3.13"
+published = "2026-12-17"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "4dfdcb6359d30e9e442ffab1a2ea5a4c172e9f1fb96a19982f312b124edd1a9c"
+changelog = """Add the south-vs-up headlight face ordering: south (301,102,1) and up (301,103,0) both publish in a two-mod game, with source line read back.
+
+Proven hosted in run 50272253080 at 7ec3f5b: 33 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=headlight-face-order-up FAIL/EXIT:1. Package 209,401 B sha256 4dfdcb6359d30e9e442ffab1a2ea5a4c172e9f1fb96a19982f312b124edd1a9c."""
+
+[[versions]]
+version = "0.3.12"
+published = "2026-12-17"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "97df0c5a95383a8779328cec529c16ac7d36b93e2d4b37236c73142c13f0a767"
+changelog = """Prove the headlight's north-vs-south face pair in a real two-mod game: a bellsandwhistles headlight reading a Create shaft's published NetworkStatus prefers north over south, and only-south publishing flips the source to south.
+
+The 7ec3f5b crossmod gate is now possible because both ports are at the pin; the hosted workflow native-builds bellsandwhistles + create (1 of 2, 2 of 2) and asserts source=301,102,-1 with both shafts publishing, source=301,102,1 with only south publishing (red), and the SELFTEST=headlight-face-order-s inversion. Run 50209619894: 32 tests, fmt/clippy clean, two builds byte-identical, check/fits exit 0. Package: 209,072 B, sha256 97df0c5a95383a8779328cec529c16ac7d36b93e2d4b37236c73142c13f0a767.
+"""
+
+[[versions]]
 version = "0.3.11"
 published = "2026-12-16"
 game = "26.3"

@@ -20,6 +20,17 @@ icon = "icons/createnewage.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.1"
+published = "2026-12-17"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "7c46abfacd318d164bdf2e049c33070f75414c176429f1f57e806b3f73441ff9"
+changelog = """Add the redstone magnet family: 8 redstone nuggets + 1 redstone block craft 2 magnets, with the ingot chain carried and tags/blockstates/models/loot/lang.
+
+Proven hosted in run 50206695160 at 7ec3f5b: 9 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 (craft/consume, placement/readback, tags, pickaxe drop 1 and bare-hand no drop), inverted SELFTEST EXIT:1. Package: 13,326 B, sha256 7c46abfacd318d164bdf2e049c33070f75414c176429f1f57e806b3f73441ff9.
+"""
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-16"
 game = "26.3"

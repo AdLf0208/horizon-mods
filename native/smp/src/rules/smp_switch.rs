@@ -40,10 +40,14 @@ pub enum Part {
     Presence,
     /// Nicknames.
     Nicks,
+    /// `/team`, `/tc`, `/teamspy`: teams, their chat, homes and trust.
+    Teams,
+    /// `/pc`, proximity chat.
+    Chat,
 }
 
 impl Part {
-    pub const ALL: [Part; 10] = [
+    pub const ALL: [Part; 12] = [
         Part::Economy,
         Part::Market,
         Part::Auction,
@@ -54,6 +58,8 @@ impl Part {
         Part::Board,
         Part::Presence,
         Part::Nicks,
+        Part::Teams,
+        Part::Chat,
     ];
 
     pub fn name(self) -> &'static str {
@@ -68,6 +74,8 @@ impl Part {
             Part::Board => "board",
             Part::Presence => "presence",
             Part::Nicks => "nicks",
+            Part::Teams => "teams",
+            Part::Chat => "chat",
         }
     }
 
@@ -89,6 +97,8 @@ impl Part {
             "claim" | "unclaim" | "claims" | "trust" | "untrust" => Part::Claims,
             "sidebar" => Part::Board,
             "nick" | "realname" => Part::Nicks,
+            "team" | "tc" | "teamspy" => Part::Teams,
+            "pc" => Part::Chat,
             "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "warp" | "warps"
             | "setwarp" | "delwarp" | "tpa" | "tpahere" | "tpaccept" | "tpdeny" | "rules"
             | "back" | "playtime" | "rtp" | "wild" => Part::Places,
@@ -313,6 +323,8 @@ pub fn refusal(part: Part) -> Out {
             Part::Board => "The sidebar",
             Part::Presence => "AFK",
             Part::Nicks => "Nicknames",
+            Part::Teams => "Teams",
+            Part::Chat => "Proximity chat",
         }
     ))
 }
@@ -359,6 +371,7 @@ mod tests {
             &super::super::smp_claims::COMMANDS,
             &super::super::smp_board::COMMANDS,
             &super::super::smp_nick::COMMANDS,
+            &super::super::smp_proximity::COMMANDS,
         ];
         for word in glue.into_iter().chain(parts.into_iter().flatten().copied()) {
             assert!(Part::of_command(word).is_some(), "{word}");

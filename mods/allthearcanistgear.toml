@@ -17,6 +17,19 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-17"
+game = "26.3"
+file = "allthearcanistgear.hmod"
+sha256 = "0c9a6771e84ca6a541e59f43097831b95b565f9eb7f38b10f5e58f680bae0250"
+changelog = """Re-cut allthearcanistgear to the campaign pin 7ec3f5b (the delivered 0.1.3 named the retired 11cd443 pin, whose SDK returns 404).
+
+The re-gate at 7ec3f5b found no new surface for the perk/spell-book/apparatus families (slot_level, PerkUtil/countForPerk, perk, apparatus, spell_book, ars_nouveau and caster are all absent; the named slot group remains storage-only), so behaviour is unchanged. The product change is the required recut: manifest/Cargo at 7ec3f5b and package re-proved hosted.
+
+Hosted run 50204423607: 13/13 unit tests, 0 clippy warnings, package x2 byte-identical, cargo horizon-mod check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1, native build native-7ec3f5b-e10945974a3e. Package: 52,771 B, sha256 0c9a6771e84ca6a541e59f43097831b95b565f9eb7f38b10f5e58f680bae0250.
+"""
+
+[[versions]]
 version = "0.1.3"
 published = "2026-12-12"
 game = "26.3"

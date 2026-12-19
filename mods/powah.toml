@@ -34,6 +34,40 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.54"
+published = "2026-12-18"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "3b5601c9c75ac0401cb4b9e99d214d5b8962e735e6b82681f332bb1c0ef16011"
+changelog = """- Slice 54: the magmator's screen and its buttons (jar v6.2.10 re-derived: `MagmatorScreen` over `Textures.MAGMATOR` 176x166, `MagmatorContainer` one slot at (4,54) + player inventory (8,84), menu id `powah:magmator`; `MagmatorTile` every face present, transfer `EXTRACT`, so each face press toggles `extract <-> none` and the all widget resets disagreeing faces or advances agreeing ones).
+- Shipped `data/powah/horizon/menu/magmator.json` (`slots: 1`, `data_slots: 0`), `MAGMATOR_MENU` on `magmator_container()`, `magmator_screen()` / `magmator_family_screen`, `MagmatorPart` use/screen/menu_button/screen_click, +4 unit tests and the ladder test's menu assertion.
+- Hosted TDD: red run 50155842219 `FAIL: the magmator's use did not open a container screen: screen 'playing'` `EXIT:1`; final green run 50164755233 (`backend=github kind=full override=--backend`): 198 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical` 846,883 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` (title "Magmator (Starter)", 37 slots container `[300]`, slot-300 at 129,91, slot-9 at 133,121, redstone on/off/ignore, down extract->none->extract, up extract->none, all widget mixed->every face all then agreeing->every face none), inverted `SELFTEST=magmatorbuttons` `EXIT:1`.
+- Delivered package 0.2.54: 846,883 B, sha256 `3b5601c9...`, built twice byte-identical, check/fits `EXIT:0`; gates check-slice strict0, check-e2e-logs 242/242, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: the player transmitter's screen (`PlayerTransmitterScreen` over `PlayerTransmitterContainer`)."""
+
+[[versions]]
+version = "0.2.53"
+published = "2026-12-17"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "5896ab2dad7fc4f7eb97647461ec44e6d5368bfeac08775d3fa18b3b62cd432e"
+changelog = """- Slice 53: the thermo generator's screen and its buttons (jar v6.2.10 re-derived: `ThermoTile extends AbstractEnergyProvider`, `isEnergyPresent` all-face default, `getTransferType()` = `EXTRACT`, so each face press toggles `extract <-> none`; all widget over agreeing set steps `all -> none`; `ThermoScreen` 176x166, `ThermoContainer` one slot at (4,54), player inventory at (8,84), menu id `powah:thermo`).
+- Hosted TDD red run 50114529599 (`9a91e2f`): new phase failed `the thermo generator's use did not open a container screen: screen 'playing'` `EXIT:1`.
+- Hosted green run 50142969638 (`a171102`, `ROUTE_DECISION backend=github kind=full override=--backend`): fmt `EXIT:0`, **194 passed, 0 failed**, clippy `EXIT:0`, package x2 `BUILD_CMP=identical` 845,995 B, check/fits `EXIT:0`, e2e PASS `EXIT:0`; inverted `SELFTEST=thermobuttons` `FAIL: the thermo's redstone button set the mode to on, as it should (selftest: must fail)` `EXIT:1`.
+- Parsed in game: title "Thermo Generator (Starter)" 37 slots container `[300]`, slot-300 at 129,91 (= origin 125,37 + 4,54), slot-9 at 133,121 (= + 8,84); redstone on/off/ignore; down extract→none→extract; up extract→none; all widget mixed→every face all, agreeing→every face none.
+- Frame read-open `powah-thermobuttons.png` sha256 `bf3fcbb5…4823`, verdict recorded, PNGs deleted.
+- Delivered package 0.2.53: 845,995 B, sha256 `5896ab2dad7fc4f7eb97647461ec44e6d5368bfeac08775d3fa18b3b62cd432e`, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: magmator's screen (`MagmatorScreen` over its container), then buttons."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-17"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "c1dedc2c034d51a0e048c20e08f2bf68e90557ed62f31975a9e2f52dd6e36a22"
+changelog = """Powah 0.2.52 solar panel screen and buttons slice 52 @7ec3f5b LGPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.42 PR #2666 branch head 0.2.51 (0.2.51+0.2.50+... on PR #2666): upstream SolarScreen/SolarContainer/SolarTile/SideConfig/AbstractEnergyScreen/AbstractTileScreen/Containers; red hosted run 50090376646 a26fde6 Groundbox ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 FAIL solar panel use did not open container screen screen playing EXIT:1; green run 50097965520 e21fe2e ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (queue GH queued 50 active, Sengi 12/8, Groundbox 4/4, BuildPulse HTTP 401, Circle token invalid) fmt0 190 passed0 clippy0 package x2 BUILD_CMP=identical check/fits0 e2e PASS EXIT:0 inverted SELFTEST=solarbuttons EXIT:1; in game use opened screen container title Solar Panel (Starter) slots36 container[] slot-9 at 133,108 panel origin 125,49+8,59 redstone on/off/ignore down face extract->none->extract up refused twice isEnergyPresent down only all widget toggling down; earlier attempt 50095216807 failed fmt gate glued doc comment fixed. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 afe7b9fb verdict recorded PNGs deleted. Package 844,985 B sha c1dedc2c034d51a0e048c20e08f2bf68e90557ed62f31975a9e2f52dd6e36a22 x2 byte-identical deployed mirror verify-sdk1/1 190 passed check fits; gates slice strict0 e2e242/242 strict skills notes vision ci verify-sdk1/1 all0. Next thermo generator screen ThermoScreen over its container then buttons gap other machine screens thermo magmator transmitter ender cell reactor not ported one per slice; machines thermo Part owns BE tank saved compound menu one content declaration one container press pair slices 44/46/47/49/51/52 proved storage-like tile with tank every face energy side side press walks four-type cycle; in-game empty-handed use of placed thermo generator opens screen titled by block parsed slots jar bounds redstone widget cycles mode /powah info side widget walks face /powah side read-open frame agrees SELFTEST inverts cycle EXIT:1."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-16"
 game = "26.3"

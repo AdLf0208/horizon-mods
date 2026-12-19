@@ -28,6 +28,47 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.65"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "ed2ca24b03302300f6190c2a49799dda44761665e7c9d39bef3a9d7748829c2a"
+changelog = """Add the button module's channel click (last arm of RedstoneChannelBlock.useItemOn): ChannelItemKind::Button shares both-ways channel arm; click reads/writes module's own rftoolsutility:module_button_data (fixing upstream's dead ITEM_REDSTONECHANNEL_DATA write) through deferred hand queue; sneak arm on item use_on; channel-item reports module/toggle/line; screen-button-held inserts held module into screen and presses it.
+
+Proven hosted: counterfactual red 50304566724 411 passed/2 failed EXIT:101; green run 50313266443 at 7ec3f5b: 413 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, probe PASS/EXIT:0, inverted SELFTEST=channel_button EXIT:1 naming observed readout. Package 467,466 B sha256 ed2ca24b03302300f6190c2a49799dda44761665e7c9d39bef3a9d7748829c2a."""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "205659525bf0021fa6d053c3961039d1a6d72b9d3139345f34547f34a7c66671"
+changelog = """- Slice 62: inventory plus screen module — jar re-derivation found `InventoryPlusModuleItem` + model/texture/recipe/advancement; upstream `InventoryPlusModuleItem extends InventoryModuleItem` overriding only `isPlusModule() = true`, `InventoryScreenModule.validate` answers `withActive(true)` for isPlus before 64-block check; one carried module item plus established plus flag, no new block/renderer.
+- Hosted TDD: red run 50142063783 unit `E0425 cannot find function screen_set_inventoryplus`, e2e red at far-crafter placement (no arena floor); green run 50148237362 (Groundbox `groundbox-2vcpu-ubuntu-2404`): fmt/clippy `EXIT:0`, 407 tests, e2e PASS `EXIT:0`; family SELFTEST run 50151353275 `SELFTEST screen_inventoryplus` `EXIT:1` naming observed plus readout (workflow input selftest_name default "1" overrides branch default recorded trap); final package run 50157020208 after pushing drifted README to branch: SUCCESS same verdicts.
+- In game: plain module at 65 blocks `active=false slots=0`; plus module at same target `plus=true active=true slots=41 [0]=minecraft:stick x1 …`; re-taught shears grid follows; controller floors 200 (plus, 400/pass) then 40 (plain, 80/pass); slot 11 refused unchanged.
+- Package 0.2.63: 455,094 B, sha256 `205659525bf0…` (exact in release), 603 entries, version 0.2.63 inside, built x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, mirrored to port root; verify-sdk-package 1/1; all gates exit 0.
+- Next slice: `tablet_redstone` item (`TabletItem` registered in LogicBlockModule, returned by RedstoneInformationItem.getTablet(); jar carries model/texture only); gate first: redstone-information GUI half blocked(no-information-oracle), tablet link half proven screenlink_data {dim,pos} component of slice 50; in-game link to screen by command/click, `/rftoolsutility tablet` parses referenced pos+first text line, unlink none, unknown pos refused; if GUI half only record blocked(no-information-oracle)."""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "c830c8cd66055c0296ee2b42c84b20034143cc77b519d5d2d885a84d95ea29e2"
+changelog = """- Re-gated `machineinformationplus_module`: class absent from the 1.21-7.0.13 jar and upstream `f799314`; took the next Screens row, the **counter plus screen module** (`CounterPlusModuleItem extends CounterModuleItem`, `isPlusModule() = true`).
+- Implemented `screen_set_counterplus`, `counterplus_module_active` (always active), 5× pass cost (400 vs 80), `plus=true` readout suffix (plain line unchanged), shared `screen-counterplus` command, and carried content (model, texture, re-encoded recipe, advancement, item declarations, creative tab, five lang keys) with CNP harness legs and `screen_counterplus` SELFTEST family.
+- Hosted TDD: red run 50101117418 (8 unit failures at `not yet implemented` + e2e `no screen-counterplus reply`); green 50117266745; final package run 50124095114 SUCCESS (399 tests, e2e PASS/`EXIT:0`, inverted SELFTEST `EXIT:1`, fmt/clippy/check/fits `EXIT:0`).
+- Delivered package 0.2.62: 452,282 B, sha256 `c830c8cd...29e2`, 597 entries, deployed from `hmod-package-50124095114`; check-slice/e2e 59/59/skills/vision/ci/verify-sdk 1/1 all green."""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "ca0219b66d40f0cb5868d309a1af3c1287f4bbbbda64fa9db9cd8eb0a5bd2d8c"
+changelog = """RFToolsUtility 0.2.61 fluid plus screen module slice 60 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.52 (0.2.60+0.2.59+0.2.58+0.2.57+0.2.56+0.2.55 on PR #2702): notes tail fluidplus_module brief stale counter module/0.2.54 notes/dispatch/registry governed; FluidPlusModuleItem extends FluidModuleItem ScreenTileEntity.java:660-663; TDD red hosted run 50077499621 FAILED 384 passed 7 failed new fluidplus tests not yet implemented FLP0 read [0]=fluid Far target 266,101,18 active=false amount=0 max=0 at 65 blocks screen-fluidplus Incorrect argument FAIL no screen-fluidplus reply nonce 1302 EXIT:1; two earlier attempts rustfmt-only red 50075572920 50080916409; green run 50083350706 SUCCESS push-triggered d5f8cdc ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 fmt/clippy0 391 passed native0 package x2 BUILD_CMP=identical check/fits0 e2e PASS EXIT:0 inverted SELFTEST_AT=screen_fluidplus EXIT:1; FLP legs plain 65 blocks inactive/0 -> plus plus=true active=true amount=5000 max=32000 -> drain 2500 -> controller floors 200 400/pass then 40 80/pass -> slot11 refused unchanged. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04; push-triggered run 50083350706 runner ubuntu-24.04); single backend: no other backend tried. Visual: headless (tools/e2e-probe.sh --headless fluid plus no ported client renderer no e2e-shots), no frames, no visual claim. Package deployed by mirror 449,726 B sha ca0219b66d40f0cb5868d309a1af3c1287f4bbbbda64fa9db9cd8eb0a5bd2d8c 591 entries 0.2.61; gates slice/e2e/skills notes vision ci verify-sdk all0. Next machineinformationplus_module plus variant machine information screen module re-gated jar first charged crafter 65 blocks away active=false energy=0 max=0 plain active=true energy known max capacity progress percent plus drain follows controller floors 200 then 40 inverted SELFTEST_AT=screen_machineinfoplus."""
+
+[[versions]]
 version = "0.2.52"
 published = "2026-12-16"
 game = "26.3"

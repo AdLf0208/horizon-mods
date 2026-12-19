@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-17"
+game = "26.3"
+file = "gmut.hmod"
+sha256 = "5dc434b7466731a6122e2aaf240f116452e475dc3d176410e7f54c5cfbe6a7be"
+changelog = """GMut 0.2.3 keybind slice @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2: keybind implemented 18 unit tests manifest 0.2.3; respawn adopted tree finish-only diagnosed run 49900253585 harness seeded horizon-mods.txt in HORIZON_HOME while game runs in SCRATCH fixed one line tools/e2e.sh. Green GH run 49912312537 ROUTE_DECISION backend=github kind=full fmt/clippy/test/native0 18 passed e2e PASS EXIT:0 phase K press->off shift+press->ultra no-unit Hold the unit first. inverted SELFTEST FAIL the mode is low expected high EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 541e4ed5 verdict PASS-visual PNG deleted (HUD gmut held mode=ultra info line unit hotbar no flight). Package 23,933 B sha 5dc434b7 15 entries x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e strict skills PASS vision PASS ci PASS. Audit-closed at pin (no workable gap; blocked no-mekasuit/ctl-hover)."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"

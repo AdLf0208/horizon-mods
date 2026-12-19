@@ -29,6 +29,45 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "70a09e8d881057ed1f57b0f8cd579a6a900abe42aae18506e2bc9683b500b8e9"
+changelog = """Add the logic channel's stateful filters (LATCH, COUNTER, TIMER) and the impulse modifier.
+
+Proven hosted in run 50214807949 at 7ec3f5b: 92 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (latch 1->1->2, counter 0/1/1/2, timer 20 vs 11, impulse lit/dark/retrigger) and inverted SELFTEST=logicstate EXIT:1. Package 164,354 B sha256 70a09e8d881057ed1f57b0f8cd579a6a900abe42aae18506e2bc9683b500b8e9."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "1bae2d714d68aa83e78d50711a13460e436a32593dff86db526d884634667ce5"
+changelog = """- Slice: the logic channel's sixteen colour bits and non-DIRECT boolean output filters — upstream re-derived at both commits (`LogicChannelSettings.java:105/106`, `:126-128`; `RSOutput.java:25-28`; `LogicOperations.java:8-17,75-102`; `Color.java` ordinal order = bit index).
+- Hosted TDD: baseline 84 passed; RED reconstructed and hosted run 50153340288 (`EXIT:101`, 96 compile errors from three new tests against 0.2.24 sources); GREEN run 50142794599 — 87 passed, fmt/clippy `EXIT:0`.
+- In game (AO): red sensor bit set → DIRECT drove 7, INVERTED 0; AND 0 / OR 7 with input2 unset; AND 7 / XOR 0 with both set; DIRECT 0 on unset colour; `SELFTEST=logicfilter` inverted `FAIL … drove parsed level 7 where the inverted assertion demanded 0` `EXIT:1`; default e2e PASS `EXIT:0`.
+- Package 0.2.25: 159,612 B, sha256 `1bae2d714d68aa83e78d50711a13460e436a32593dff86db526d884634667ce5`, builds x2 identical, check/fits `EXIT:0`, deployed by mirror, verify-sdk-package 1/1; all gates exit 0; 2 frames read-open, verdict recorded, PNGs deleted.
+- Coverage gaps: colour bits + seven stateless filters tested; STATIC carried but not asserted in game; LATCH/COUNTER/TIMER, impulse, redstone gates not ported.
+- Next slice: stateful filters LATCH/COUNTER/TIMER and impulse modifier (`LogicOperations.java:18-73,75-102`, `RSOutput.java:37-41`)."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-17"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "dcac2472c2db32c71a22a1c7b1a4a01df08e4c036bb48b98ed08898d90d71287"
+changelog = """XNet 0.2.24 logic channel item and fluid sensors @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.19 (0.2.23+0.2.22+0.2.21+0.2.20 on PR #2679): upstream RSSensor.java:149-170 identical 4873d52/559b1d9 item mode counts ITEMS handler on connector access side countItem:204-226 fluid mode FLUIDS tanks countFluid:228-255 both through ghost filter :44,154-160 no new hook/capability. TDD hosted red run 50043946225 15 compile errors EXIT:101 baseline 83 passed 0.2.23; green runs 50056634321 item and 50066371592 fluid 84 passed fmt/clippy0 package/native-build0; in game PASS EXIT:0 both runs item sensor over 10-stone chest drove 7 at gt5 0 at gt15 fluid sensor over 4,000 mB rancher tank drove 7 at gt3000 0 at gt5000 each parsed from reader cable each with filter differential 0 filtered vs 7 cleared SELFTEST=logicsitem and logicsfluid inverted EXIT:1 2 screenshots read-open hashes recorded PNGs deleted; intermediate 50047307271 failed pre-existing AB lane new fixture touched network row fixed relocating lane recorded. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 843b20c0…f609 e284ccba…9078 verdict recorded PNGs deleted. Package 155,037 B sha dcac2472c2db32c71a22a1c7b1a4a01df08e4c036bb48b98ed08898d90d71287 164 entries no packed Cargo.lock x2 byte-identical deployed check/fits0 verify-sdk1/1; gates slice strict0 e2e105/105 strict skills PASS vision PASS ci PASS. Next logic channel sixteen colour bits and non-DIRECT boolean filters LogicChannelSettings.java:103-110 RSOutput.java proven by non-DIRECT output filter flipping reader cable parsed level against same sensor state SELFTEST=logicfilter inverting."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-16"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "ee00c5962ab9eaaf70d7ce09dc908cfd7bd4c178a24cfb7bfb4d8d405832e79e"
+changelog = """XNet 0.2.19 fluid channel round-robin + /xnet speed @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.17 (0.2.18 on open PR #2610): upstream FluidChannelSettings.java:49 fluid defaults round robin (item stays priority), rotates destination plan by shared per-channel session offset, /xnet speed edits fluid entries via fluid screen tick list FluidConnectorSettings.java:169-178,219-231. TDD red hosted 13 compile errors EXIT:101 baseline 69 -> green GH run 49857720470 SUCCESS: 72 passed fmt/clippy0 package build0 native-build0 e2e PASS EXIT:0 roundrobin window 2,000/2,000 mB vs priority window 4,000/0 speed-40 window 1 operation where default pays 2 inverted SELFTEST=fluidroundrobin FAIL naming split EXIT:1; Circle tried first ROUTE_DECISION backend=circle full workflow 11da41bc failed compiling intermediate bytes E0502 fixed, final legs --backend github. Package 146,397 B sha ee00c596 x2 byte-identical check/fits0; gates slice strict0 e2e91/91 strict skills PASS vision PASS. Visual: headless (round-robin split and speed interval are machine state with no rendered surface; identical blocks render in both modes; only oracle parsed readout), no frames, no visual claim. Next fluid filter and minmax stock levels."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-16"
 game = "26.3"

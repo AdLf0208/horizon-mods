@@ -28,7 +28,7 @@ It is on as soon as it is installed. `config/chat_guard.toml` changes or turns o
 | Zalgo, direction overrides, private-use characters | chat and signs (stripped), message commands (refused) | |
 | Newcomers | chat and message commands for 3 s; any address for 60 s | refused |
 
-The message commands are `/msg`, `/tell`, `/w`, `/me`, `/say`, `/teammsg` and `/tm` (`commands.messages` changes the
+The message commands are `/msg`, `/tell`, `/w`, `/me`, `/say`, `/teammsg`, `/tm` and the SMP's proximity chat `/pc` (`commands.messages` changes the
 list). Whoever holds `chat-guard.bypass` skips every check but the words (see Permissions).
 
 ## Hits

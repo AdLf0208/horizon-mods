@@ -48,11 +48,12 @@ impl Hooks for Mod {
 
     fn dispenser_acts(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::DispenserActsEvent<'_>,
     ) -> Option<Dispensed> {
         let mut answer = None;
         claims_glue::dispense(
+            &Game::new(host),
             event.dimension,
             event.pos,
             event.facing.normal(),
@@ -78,7 +79,7 @@ impl Hooks for Mod {
         let off = glue::disabled_words(host);
         event
             .commands
-            .retain(|c| !command_line::is_one_of(&c.usage, &off));
+            .retain(|c| c.usage == "order claim" || !command_line::is_one_of(&c.usage, &off));
     }
 
     /// The commands a permission node decides.
@@ -92,6 +93,18 @@ impl Hooks for Mod {
         event
             .commands
             .retain(|c| !command_line::is_one_of(&c.command.usage, &off));
+    }
+
+    /// `/team` is the SMP's, in place of vanilla's scoreboard teams (a server rejects a mod usage whose root
+    /// is a vanilla command nobody claimed). Left to vanilla while `/smp off teams` is on.
+    fn replace_vanilla_commands(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::ReplaceVanillaCommandsEvent<'_>,
+    ) {
+        if !glue::disabled_words(host).contains(&"team") {
+            event.roots.push("team".to_owned());
+        }
     }
 
     /// A command a player typed, the SMP's own when it is one.
@@ -145,12 +158,22 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    /// A player's chat line: queued for the SMP's pings, read at the tick's end.
+    /// A player's chat line: queued for the SMP's pings, read at the tick's end. After the punishments mod and
+    /// chat-guard, so a muted player's line or a refused one never reaches their team or pings anyone.
+    #[listener(priority = -200)]
     fn server_chat(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::ServerChatEvent<'_>,
     ) -> Flow {
+        // A line typed for the market's search is that and nothing else.
+        if glue::search_heard(&mut Game::new(host), event.player, event.raw_text) {
+            return Flow::Cancel;
+        }
+        // A player whose chat goes to their team: the line is theirs alone, no ping and no public line.
+        if glue::team_chat_heard(event.player, event.raw_text, event.replies) {
+            return Flow::Cancel;
+        }
         smp_chat::heard(event.player, event.raw_text);
         Flow::Continue
     }
@@ -235,7 +258,12 @@ impl Hooks for Mod {
         event: &mut mod_api::BreakBlockEvent<'_>,
     ) -> Flow {
         let mut canceled = event.cancelled;
-        glue::guard(&mut Game::new(host), event.pos, &mut canceled);
+        glue::guard(
+            &mut Game::new(host),
+            event.pos,
+            glue::Need::Break,
+            &mut canceled,
+        );
         cancel(canceled && !event.cancelled)
     }
 
@@ -249,7 +277,12 @@ impl Hooks for Mod {
             return Flow::Continue;
         };
         let mut canceled = event.cancelled;
-        glue::guard(&mut Game::new(host), event.click.pos, &mut canceled);
+        claims_glue::right_click(
+            &mut Game::new(host),
+            event.click.stack,
+            event.click.pos,
+            &mut canceled,
+        );
         cancel(canceled && !event.cancelled)
     }
 
@@ -260,7 +293,12 @@ impl Hooks for Mod {
         event: &mut mod_api::FillBucketEvent<'_>,
     ) -> Flow {
         let mut canceled = event.cancelled;
-        glue::guard(&mut Game::new(host), event.pos, &mut canceled);
+        glue::guard(
+            &mut Game::new(host),
+            event.pos,
+            glue::Need::Toggles(&[smp_claim_settings::Toggle::Buckets]),
+            &mut canceled,
+        );
         cancel(canceled && !event.cancelled)
     }
 
@@ -272,7 +310,13 @@ impl Hooks for Mod {
         event: &mut mod_api::AttackEntityEvent<'_>,
     ) -> Flow {
         let mut canceled = event.cancelled;
-        glue::attack(&mut Game::new(host), event.kind, event.pos, &mut canceled);
+        glue::attack(
+            &mut Game::new(host),
+            event.kind,
+            event.entity,
+            event.pos,
+            &mut canceled,
+        );
         cancel(canceled && !event.cancelled)
     }
 
@@ -314,7 +358,13 @@ impl Hooks for Mod {
         }
         let mut game = Game::new(host);
         let mut claimed = event.cancelled;
-        claims_glue::entity_place(&mut game, event.placer, &positions, &mut claimed);
+        claims_glue::entity_place(
+            &mut game,
+            event.placer,
+            &positions,
+            event.state,
+            &mut claimed,
+        );
         cancel(claimed && !event.cancelled)
     }
 
@@ -402,7 +452,12 @@ impl Hooks for Mod {
             [event.from.x, event.from.y, event.from.z],
             [event.to.x, event.to.y, event.to.z],
         );
-        cancel(!glue::world_allows(&dimension, from, &[to]))
+        let via = match event.kind {
+            "fluid" => Some(smp_claim_settings::Toggle::Fluids),
+            "fire" => Some(smp_claim_settings::Toggle::Fire),
+            _ => None,
+        };
+        cancel(!glue::world_allows(&dimension, from, &[to], via))
     }
 
     /// A piston pushes, pulls or destroys blocks: kept out of the land others claimed.
@@ -414,14 +469,24 @@ impl Hooks for Mod {
         let dimension = glue::dimension_id(event.dimension);
         let d = event.direction;
         let step = |p: &mod_api::BlockPos| [p.x + d[0], p.y + d[1], p.z + d[2]];
-        let touched: Vec<[i32; 3]> = event
+        // The Pistons toggle only lets blocks in: where a block lands, not where it leaves or what is destroyed.
+        let kept: Vec<[i32; 3]> = event
             .push
             .iter()
-            .flat_map(|p| [[p.x, p.y, p.z], step(p)])
+            .map(|p| [p.x, p.y, p.z])
             .chain(event.destroy.iter().map(|p| [p.x, p.y, p.z]))
             .collect();
+        let landing: Vec<[i32; 3]> = event.push.iter().map(step).collect();
         let piston = [event.piston.x, event.piston.y, event.piston.z];
-        cancel(!glue::world_allows(&dimension, piston, &touched))
+        cancel(
+            !glue::world_allows(&dimension, piston, &kept, None)
+                || !glue::world_allows(
+                    &dimension,
+                    piston,
+                    &landing,
+                    Some(smp_claim_settings::Toggle::Pistons),
+                ),
+        )
     }
 
     /// An explosion's blocks: claimed land is spared, and so are the animals and frames there it would reach.
@@ -434,6 +499,29 @@ impl Hooks for Mod {
         glue::explosion(event.dimension, event.blocks);
         claims_glue::blast(event.dimension, event.center);
         claims_glue::spare(&game, event.dimension, event.entities);
+    }
+
+    /// A mob is about to break or take a block: claimed land is spared
+    /// (withers, endermen, ravagers, zombies on doors, silverfish, ender dragon).
+    fn living_destroy_block(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::LivingDestroyBlockEvent<'_>,
+    ) -> Flow {
+        let mut cancel_it = event.cancelled;
+        claims_glue::living_destroy(host.dimension(), event.pos, &mut cancel_it);
+        cancel(cancel_it && !event.cancelled)
+    }
+
+    /// A mob asks whether it may grief the world: hostile griefers (withers,
+    /// ghasts, blazes, creepers, endermen, ravagers, silverfish, breezes, ender
+    /// dragons) are denied near claimed land while farm mobs keep vanilla rules.
+    fn entity_mob_griefing(
+        &self,
+        host: &dyn mod_api::Host,
+        event: &mut mod_api::EntityMobGriefingEvent,
+    ) {
+        claims_glue::mob_griefing(host, event.entity, &mut event.can_grief);
     }
 
     /// An entity joins the level: where a projectile left from, and a boat
@@ -559,6 +647,7 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerRespawnedEvent<'_>,
     ) {
         glue::spawn_news(event.player, "respawn");
+        border_glue::respawned(event.player);
     }
 
     /// A spawn point is set (a bed, an anchor, a command) or reset: a player with one never starts at a random
@@ -594,6 +683,8 @@ pub mod smp_casino_crash;
 pub mod smp_casino_roulette;
 #[path = "rules/smp_casino_slots.rs"]
 pub mod smp_casino_slots;
+#[path = "rules/smp_claim_settings.rs"]
+pub mod smp_claim_settings;
 #[path = "rules/smp_claims.rs"]
 pub mod smp_claims;
 #[path = "rules/smp_economy.rs"]
@@ -624,6 +715,8 @@ pub mod smp_ping;
 pub mod smp_places;
 #[path = "rules/smp_presence.rs"]
 pub mod smp_presence;
+#[path = "rules/smp_proximity.rs"]
+pub mod smp_proximity;
 #[path = "rules/smp_recipes.rs"]
 pub mod smp_recipes;
 #[path = "rules/smp_report.rs"]
@@ -636,5 +729,7 @@ pub mod smp_store;
 pub mod smp_style;
 #[path = "rules/smp_switch.rs"]
 pub mod smp_switch;
+#[path = "rules/smp_teams.rs"]
+pub mod smp_teams;
 #[path = "rules/smp_trade.rs"]
 pub mod smp_trade;

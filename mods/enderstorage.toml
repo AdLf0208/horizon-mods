@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "4931ecea13fcb7992373b6e708b778dae768283c2687fb46d7eef66dd93e6f36"
+changelog = """EnderStorage 0.2.17 chest renderer and frequency bands @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.12 (0.2.16+0.2.15+0.2.14+0.2.13 on PR #2705): gap5 family gate GREEN BlockEntitySubmitEvent pos/block/state/entity/draw gives Part both BE state and draw context; measured chest block model empty minecraft:block/ender_chest particle-only so chest invisible; port now draws whole chest like upstream ChestRenderer subclass vanilla minecraft:chest#main layer via model_part entity/chest/ender turned by facing y-rotation lid/lock x_rot from open state plus frequency three wool bands; three pin facts fixed vanilla atlas sprites namespace-less block/white_wool not minecraft:block/... mod BE sends no client tag unless mod answers block_entity_update_tag frequency change needs host.block_entity_sync(pos). TDD red hosted run 50040339664 fe2cfab unit EXIT:101 E0599 rgb E0425 chest_render/state_property E0433 Face new e2e leg red FAIL blue chest frame carries no blue band pixels 0 EXIT:1; green run 50090078409 SUCCESS ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 GH primary saturated 36 active fmt/unit/clippy/native0 80 tests package x2 byte-identical check/fits0 default e2e PASS EXIT:0 inverted SELFTEST FAIL EXIT:1; in-frame blue chest blue=6431 white=0 white chest blue=0 vanilla chest blue=0 model teal 12637 vs 3606 lid open 19461 vs closed 12295 recolour red=3296. CI: backend=github (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404; GitHub Actions workflow on Sengi managed runners GH primary saturated 36 active); single backend: no other backend tried. Visual: headless (cannot read images numeric frame analysis against parsed assertions no frames viewed), no visual claim. Package hosted mirror deployed 83,408 B sha 4931ecea13fcb7992373b6e708b778dae768283c2687fb46d7eef66dd93e6f36 0.2.17; gates slice strict0 e2e69/69 strict skills notes vision ci verify-sdk1/1. Recorded chest open state never flips in game engine opener counter matches vanilla barrel/lid/shulker names only so lid static in practice. Next tank renderer gap5 tank half TankEntity no block_entity_submit tank cauldron template no frequency visible; gate first same Part surface for tank BE then draw three wool bands and fluid level from declared fluids compound same wool-family proof blue tank frame blue band pixels white/default tank and vanilla cauldron differentials."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-16"
 game = "26.3"

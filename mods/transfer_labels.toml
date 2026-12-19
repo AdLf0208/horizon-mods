@@ -31,6 +31,37 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "923f18abb20132a0ef9f9d87b5698b45ba907125c536f041658dd9da907171d5"
+changelog = """Add the tag kind's fluid-tag extra for a bucket entry: FilterEntry.tag saved field, bucket click keeps the fluid's first tag (FluidTagFilterExtra.initTag), the Tag arm asks it before the entry's own name, /info shows @<tag>, fluid_first_tag glue; 103 runtime + 16 glue tests; lava bucket entry 1000@minecraft:lava crossed a whole lava cauldron while a minecraft:water tag entry moved nothing.
+
+Proven hosted in run 50282729173 at 7ec3f5b: 119 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 5 read-open frames. Package 84,074 B sha256 923f18abb20132a0ef9f9d87b5698b45ba907125c536f041658dd9da907171d5."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "a1189a65985e41f58f035256006f628aaeaf0b46cd9fd6fefd3228ac7e4ad790"
+changelog = """- Slice 12: fluid filter's menu entry path — upstream FluidFilter.setFilter stores getFluidInTank(0), amount into exact/regulating extras; ITEM_FLUIDS / bucket handler 1000 mB exists (fluid_capability.rs:305,:386,:342); ItemPlace::capability reads it at PlayerCursor; native menu click queued for mod and menu+cursor resent (lan/containers.rs:842-853) so ghost click cannot lose bucket.
+- Hosted TDD red run 50147151604: fmt EXIT:0, 107 passed 4 failed + EXIT:101 (not yet implemented at runtime.rs:1098); e2e skipped by ladder gate. Green run 50157459589 then final 50163413277 (backend=github kind=full runner_label=ubuntu-24.04): fmt/clippy EXIT:0 0 warnings, 111 passed, package x2 identical, check/fits EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1; earlier 50151716303 fmt red, 50155081812 clippy red fixed.
+- In game phase R: water bucket in grid entry reads minecraft:water,1000; water-bucket entry nothing moved 60 ticks; lava-bucket entry whole lava level crossed face; inverted FAIL fluid entry selftest EXIT:1.
+- Package 0.2.10: 81,820 B, sha256 a1189a65985e41f58f035256006f628aaeaf0b46cd9fd6fefd3228ac7e4ad790, deployed by mirror; verify-sdk-package 1/1 (README drift fixed via branch push + hosted rerun); gates check-slice strict0, e2e 27/27, skills notes/vision/ci all0; 2 frames read-open, verdict recorded, PNGs deleted.
+- Deviations: fluid entry displays empty grid slot (upstream draws fluid icon); non-fluid stack clears slot; tag kind lacks fluid's own tags; shift/swap into fluid slot still write raw items; fluid components remain blocked per slice 11.
+- Next slice: fluid entry display in menu (read filter slot from ctl screen after bucket click, empty after clearing, inverted leg first); gate FluidKey bucket naming or carry source item; second candidate tag kind fluid-tag extra."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "fd1228a4c99e25d4287d30fabaff6c87cbb9ff9cdb4ac7fe3e178a29323f04d1"
+changelog = """TransferLabels 0.2.9 components in the filter @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.8+0.2.7+0.2.6+0.2.5+0.2.4 on PR #2656): pin exposes components ItemResource::component/value/matches/as_stack same_item/same_components/is_stackable_with set_components Tag network bytes; upstream internally inconsistent ItemFilter compares ItemStack.isSameItem item only per yarn javadoc while FluidFilter compares FluidStack.isFluidEqual fluid and components -> per inconsistent-artefact rule port adopts corrected behaviour entry made from real stack names exactly that stack tokenless entry keeps item rule existing world/command unchanged; corrects old gap-7 claim. TDD hosted red run 50046765725 unit 100 passed 7 failed EXIT:101 e2e FAIL named entry moved 32 items expected only 16 named EXIT:1; green hosted run 50057463496 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 (GH saturated 52 jobs) fmt/clippy0 107 passed package x2 identical check/fits0 e2e PASS EXIT:0 named entry 16 named moved 16 plain stayed plain entry 32 moved both stones match inverted leg FAIL component selftest 16 items moved expected wrong count EXIT:1. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 run=50057463496); single backend: no other backend tried (GitHub saturated 52 active >=20 queue picked Sengi; Cloudflare ineligible; Circle not tried). Visual: screenshots read-open 3 frame(s) sha256 73b50bb5 62954eee 12ef6bd2 verdict recorded PNGs deleted. Package 80,024 B sha fd1228a4c99e25d4287d30fabaff6c87cbb9ff9cdb4ac7fe3e178a29323f04d1 0.2.9 deployed by mirror; caveat verify-sdk-package 0/1 all green except package matches tree differs README.md prepare does not copy README author main stale README same class artifacts/little_big_redstone; gates slice ok e2e21/21 skills notes vision ci brief PASS. Next fluid filter tag and exact_count kinds in game coverage not exercised in game: lava in two cauldrons type tag entry naming minecraft:lava moves level at amount 9 non-member tag moves nothing exact_count 1000 mB moves exactly one level 1500 nothing inverted leg flips first tag assertion; gate TagsHost::fluid_in_tag and fluid exact gather."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"

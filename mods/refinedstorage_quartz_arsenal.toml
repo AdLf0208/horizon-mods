@@ -39,6 +39,18 @@ categories = ["technology", "utility"]
 tags = ["port", "storage", "wireless", "crafting"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedstorage_quartz_arsenal.hmod"
+sha256 = "86f8f8d0d686b984d39cffda7b4f48c6efcdd208414a1c030bcc35efcbbf5a00"
+changelog = """- Top-up at 7ec3f5b (0.2.2): re-gated parent refinedstorage 0.2.28 — `#refinedstorage:crafting_grids` present, but `network_bound` absent (0 hits parent/SDK) and parent crafting menu is block-right-click-only with no item-reachable id → recorded `blocked(network_bound)` + `blocked(crafting-grid menu id)`; no inert grid scaffolded.
+- Forced re-cut: recorded pin 11cd443 has no signed SDK (404), so re-cut via `repin-port.sh --bump patch` to 7ec3f5b (version 0.2.1→0.2.2 and horizon pin only; mixins unchanged; `src/runtime.rs` untouched byte-identical `0aa2460a…`).
+- Hosted evidence (test branch): 50143966491 (Groundbox) ladder failure on old pin; 50145933988 (GitHub) e2e PASS `EXIT:0` + SELFTEST `EXIT:1` but job red due missing template marker fixed in tools/e2e.sh (not packed); 50152876785 (Groundbox) green; final 50155178448 (GitHub) green after README sync to branch: 13 tests, fmt/clippy0, package x2 `BUILD_CMP=identical`, check/fits0 (`7ec3f5b made for`), e2e PASS `EXIT:0`, inverted SELFTEST `EXIT:1`; released launcher 0.2.110, native-7ec3f5b-db03396362c2.
+- Package 0.2.2: 29,799 B, sha256 `86f8f8d0d686b984d39cffda7b4f48c6efcdd208414a1c030bcc35efcbbf5a00`, 37 entries, no packed Cargo.lock; verify-sdk-package 1/1; all gates exit 0.
+- Next slice remains gated on `blocked(network_bound)` + `blocked(crafting-grid menu id)`; re-grep at parent updates."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-12-12"
 game = "26.3"

@@ -40,6 +40,52 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-18"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "1c87191c5108abd9a0b4ab5c5d49900f11c4321784b6021084f08c6b7920b962"
+changelog = """- Slice: the twelve brick-material basic pots (`botanypots:<material>_botany_pot`: bricks, deepslate_bricks, end_stone_bricks, mossy_stone_bricks, mud_bricks, nether_bricks, polished_blackstone_bricks, prismarine_bricks, quartz_bricks, red_nether_bricks, stone_bricks, tuff_bricks) on the shared pot type with basic container/menu, carried blockstate/models/loot/recipe/lang/tags/tab; 1,207 package entries.
+- Hosted TDD: red run 50193040820 (exactly `twelve_brick_pots_are_basic_pots_on_the_shared_type` failed 0 != 12, baseline 41 passed); green run 50194495117 (`ubuntu-24.04`, push-triggered): 42 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` (placed `botanypots:stone_bricks_botany_pot`, `TAG_BRICK`, growth 10/1200, brick growth 16 -> 62 over 40 ticks vs waxed control 0, unknown brick id refused, `stone bricks + flower pot` crafts 1 with ingredients consumed), inverted `SELFTEST=1` `FAIL` `EXIT:1`.
+- Delivered package 0.2.15: 464,999 B, sha256 `1c87191c...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 13/13, skills notes/vision/ci, verify-sdk-package 1/1; 10 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the twelve brick hopper pots (`botanypots:<material>_hopper_botany_pot`) with hopper container/menu, self-harvest into twelve storage slots and downward export."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "c1d331f2ac5c7de72995498cc8fcedac575dd9410f2f798c881c9e418baf91af"
+changelog = """- Slice: sixteen glazed terracotta waxed pots (GLAZED_WAXED_PATHS in src/pot.rs, 112 carried jar content files, blockstate/models/loot/shaped recipe/lang/tags/tab) — 147 of 183 jar pot variants now registered; 36 left = twelve brick materials x 3 basic/hopper/waxed.
+- Hosted TDD red run 50154009802: exactly `sixteen_glazed_waxed_pots_are_waxed_pots_on_the_shared_type` failed (40 passed 1 failed), fmt EXIT:0, e2e skipped by ladder gate. First green 50155403155 superseded because README embedded in package edited after; final green 50163109951 (backend=github kind=full runner_label=ubuntu-24.04): 41 passed, fmt/clippy EXIT:0, package x2 BUILD_CMP=identical, check/fits EXIT:0; e2e PASS EXIT:0 (`glazed waxed growth after 200 ticks: 0 (basic control beside it: 1200)`, craft output+consumed, glazed-basic-pot-alone control null, unknown id refused); inverted SELFTEST FAIL waxed pot stayed at growth 0 (selftest must fail) EXIT:1.
+- Package 0.2.14: 433,321 B, sha256 c1d331f2ac5c7de72995498cc8fcedac575dd9410f2f798c881c9e418baf91af, deployed by mirror; gates check-slice strict0, e2e 11/11, skills notes/vision/ci, verify-sdk-package 1/1; 9 frames read-open, verdicts recorded, PNGs deleted.
+- Gaps: 36 brick-material pots remain (bricks, deepslate_bricks, end_stone_bricks, mossy_stone_bricks, mud_bricks, nether_bricks, polished_blackstone_bricks, prismarine_bricks, quartz_bricks, red_nether_bricks, stone_bricks, tuff_bricks; each basic/hopper/waxed); comparator blocked(dispatch_analog_output never reached from comparator refresh at pin 7ec3f5b).
+- Next slice: twelve brick basic pots (botanypots:<material>_botany_pot); in-game place stone_bricks_botany_pot assert ctl block id and #botanypots:botany_pots membership, plant dirt+wheat seeds, growth_of rises over 40 ticks while waxed control beside stays 0; craft jar recipe assert output id/count and ingredients consumed; unknown brick pot id refused by give and setblock."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "0ce063cf6a361fa59897b2a0874ecd19ed0152b89ff5cf389a5146b58acf1aae"
+changelog = """- Coloured waxed pots (16): `botanypots:<colour>_terracotta_waxed_botany_pot` from coverage row other 52/68 pot variants; shared pot type block list + basic container/menu + jar content.
+- Hosted TDD red run 50140922419 (`kind=full runner_label=ubuntu-24.04`): exactly `sixteen_coloured_waxed_pots_are_waxed_pots_on_the_shared_type` failed, 39 baseline passed; e2e skipped by `needs: ladder`. In-game red run 50142101867: content-load refusal `botanypots:white_terracotta_waxed_botany_pot is not a block` `EXIT:3`.
+- Hosted green run 50146053443 (head `569c8ff`): 40 tests, fmt/clippy `EXIT:0`, package x2 byte-identical, check/fits `EXIT:0`; e2e PASS `EXIT:0`; inverted `SELFTEST=1` `FAIL: the waxed pot stayed at growth 0 (the check is alive) (selftest, must fail)` `EXIT:1`.
+- In game: `coloured waxed readout: …white_terracotta_waxed_botany_pot: growth=0/1200 soil=minecraft:dirt seed=minecraft:wheat_seeds ready=false`; growth after 200 ticks 0 vs basic control 1200; bone meal left 0; unknown id refused; craft honeycomb + white terracotta pot -> 1 white terracotta waxed pot both consumed, control null.
+- 8 frames read-open, hashes recorded, verdict recorded, PNGs deleted.
+- Delivered package 0.2.13: 392,899 B, sha256 `0ce063cf6a361fa59897b2a0874ecd19ed0152b89ff5cf389a5146b58acf1aae`, deployed by mirror; verify-sdk-package 1/1 (40 tests); all gates exit 0.
+- Remaining gaps: 52 of 183 pot variants; comparator blocked on `dispatch_analog_output` until next pin re-gate.
+- Next slice: sixteen glazed terracotta waxed pots."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "999375f4e3e9cb51358d37a7a110bdb710f686f0a942ac274712801e969c3db8"
+changelog = """BotanyPots 0.2.12 sixteen coloured terracotta hopper pots @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update main0.2.5 PR #2691 branch head 0.2.11 (0.2.11+0.2.10+0.2.9+... on PR #2691): jar fcb58dfa 16 variants x5 files = 80 entries coloured hopper pots on shared pot type. TDD hosted red run 50109203620 ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 exactly new test sixteen_coloured_hopper_pots_are_hopper_pots_on_the_shared_type failed 38 baseline passed e2e failed only new phase FAIL cannot give botanypots:white_terracotta_hopper_botany_pot EXIT:1; green run 50117584679 ROUTE_DECISION backend=github kind=full branch head ab734ca after README carried by hand unit 39 passed fmt/clippy0 package x2 identical check/fits0 e2e PASS EXIT:0 tag fifteen-slot menu self-harvest wheat1 no click export into chest below unknown id refused craft consumed hopper + white terracotta pot inverted SELFTEST=1 EXIT:1 marker selftest must fail. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: screenshots read-open 7 frame(s) sha256 3c9219c0 db3de058 49f69942 cba021ad 1be02dd0 76bf6981 c56196b6 verdict recorded PNGs deleted. Package 354,619 B sha 999375f4e3e9cb51358d37a7a110bdb710f686f0a942ac274712801e969c3db8 0.2.12 mirror deployed verify-sdk1/1 package matches tree; gates slice strict0 e2e11/11 strict skills notes vision ci verify-sdk all0. Gaps 68 of 183 pot variants remain comparator blocked dispatch_analog_output re-gate next pin. Next coloured waxed pots botanypots:<colour>_terracotta_waxed_botany_pot 16 coverage row other 68 pot variants; machines same shape as concrete waxed; in-game white_terracotta_waxed_botany_pot dirt+wheat seeds 200 ticks growth_of 0 while basic control >0 bone meal leaves 0 craft honeycomb + white terracotta basic pot -> 1 waxed pot both consumed basic pot alone empty unknown coloured waxed id refused give/setblock."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-16"
 game = "26.3"

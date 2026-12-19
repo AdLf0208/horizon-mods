@@ -6,7 +6,7 @@ description = """
 An unofficial native Horizon port of [DrZhark's Mo' Creatures](https://www.curseforge.com/minecraft/mc-mods/mo-creatures), based in part on [Mo' Creatures Extended](https://github.com/Elite-Modding-Team/MoCreaturesExtended/tree/d98aa8773c25026e404421168d5e53280aef2ba6). The 289 living mob and form IDs include variants and alternate forms. Standalone uses the default spawn weights; All The Vibes is not required.
 
 
-Targets the exact Horizon 26.3 engine revision 8f83e5c85ae3b9a117f742e8d91170c5c9080a06. The package contains native source for the matching SDK, not a Java mod JAR. Native code runs with your permissions.
+Choose the release for your Horizon 26.3 build: **0.11.1** for the December 13 Nightly (7ec3f5b), or **0.11.0** for the November 21 Nightly (8f83e5c). The package contains native source for the matching SDK, not a Java mod JAR. Native code runs with your permissions.
 
 
 [Ten in-game screenshots and the roster](https://github.com/TustMeImLying/mocreatures-horizon/tree/v0.11.0/gallery). The source includes upstream credits, GPLv3 and the separate CC BY 4.0 notice. See the release notes for test coverage and known differences.
@@ -20,6 +20,14 @@ categories = ["mobs"]
 tags = ["wildlife", "animals", "mounts"]
 icon = "icons/mocreatures_horizon.png"
 
+
+[[versions]]
+version = "0.11.1"
+published = "2026-12-17"
+game = "26.3"
+file = "mocreatures_horizon-0.11.1.hmod"
+sha256 = "524456d4b255ef71849d76130671c9fbf294c38c5fe0ffb6129fd051afc85989"
+changelog = "Supports the December 13 Horizon Nightly (7ec3f5b)."
 
 [[versions]]
 version = "0.11.0"

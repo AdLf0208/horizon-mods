@@ -30,6 +30,48 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "71f1f0533d323a561ec02470b378efddb0cbda1ec2ec560117173ac79d1fb278"
+changelog = """Add the jar's remaining crafting-table conversions: crystallized lava/water with a bucket into lava/water buckets and the logistics inserter/extractor conversions between each other.
+
+Proven hosted in run 50198113967 at 7ec3f5b: 161 unit tests pass, fmt/clippy/native-build clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (including AF bucket conversions, lone-bucket control and extractor->inserter) and inverted SELFTEST FAIL/EXIT:1. Package 669,233 B sha256 71f1f0533d323a561ec02470b378efddb0cbda1ec2ec560117173ac79d1fb278."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "b1928fd2326a8e80cb8f6b5182f9d0eefb4bfc75b4c2234cbb87ca4602ba3f72"
+changelog = """- Slice: mercury crystal reverse recipe — jar `crafting/shapeless/mercury_shard.json` = 1 `theurgy:mercury_crystal` -> 4 `theurgy:mercury_shard`; carried as `data/theurgy/recipe/mercury_shard.json` (26.3 dialect, assemble_content --check 1114 files).
+- Hosted TDD red run 50149175949 (backend=github): AE failed on previous package `FAIL: one mercury crystal crafted 'empty', expected theurgy:mercury_shard x4` EXIT:1.
+- Green run 50159543338 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): 161 passed, fmt/clippy/native-build EXIT:0, package x2 BUILD_CMP=identical 668,429 B, check/fits EXIT:0; e2e PASS EXIT:0 with control grid no result -> one crystal result theurgy:mercury_shard x4 -> craft taken crystal consumed 4 shards grid emptied; SELFTEST FAIL EXIT:1.
+- Package 0.2.27: 668,429 B, sha256 b1928fd2326a8e80cb8f6b5182f9d0eefb4bfc75b4c2234cbb87ca4602ba3f72, check/fits 0; gates check-slice strict0, e2e 115/115, skills notes/vision/ci, verify-sdk-package 1/1; 3 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: remaining crafting-table conversions (crystallized_lava/water + bucket, logistics_item_inserter_from_extractor/extractor_from_inserter pair); in-game craft + one-bucket control + SELFTEST inversion EXIT:1."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "c29d55128f31f3a9b09b73954d0e3d4f0b40956245393b1acd9fbb74a9b05787"
+changelog = """- Mercury crystal shapeless compression recipe carried: `tools/assemble_content.py` now writes the jar's `crafting/shapeless/mercury_crystal.json` as `data/theurgy/recipe/mercury_crystal.json` in the 26.3 dialect (`assemble_content.py --check` 1113 files); version 0.2.26, no Rust change (`src/runtime.rs` `0d88a37d…`).
+- Hosted TDD red run 50121274677 reached phase AD on package without recipe: `four mercury shards crafted 'empty', expected theurgy:mercury_crystal x1` + `EXIT:1`.
+- Hosted green run 50138710769 (`ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04`): 161 tests, fmt/clippy `EXIT:0`, native-build `EXIT:0`, package x2 identical 668,099 B, check/fits `EXIT:0`; e2e PASS `EXIT:0` (`control grid (3 shards + 1 stone): no result` → `four shards: result slot theurgy:mercury_crystal x1` → `craft taken: four shards consumed, 1 crystal(s), grid emptied`); inverted `SELFTEST=1` FAIL `EXIT:1`.
+- Delivered package 0.2.26: 668,099 B, sha256 `c29d55128f31f3a9b09b73954d0e3d4f0b40956245393b1acd9fbb74a9b05787`, verify-sdk-package 1/1; all gates exit 0.
+- Docs on test branch only; no PR touched. Next slice: mercury crystal reverse shapeless recipe (1 crystal → 4 shards)."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "390f7fa6fa29247ad5f2d6b4b6fb61aaa89835cf11ef66c231da307d7d03fd38"
+changelog = """Theurgy 0.2.25 nine advancements data carry @7ec3f5b MIT? rank0 dispatch0 OURS-on-main Update main0.2.19 PR #2648 branch head 0.2.24 (0.2.24+0.2.23+... on PR #2648): all nine jar advancements use only vanilla triggers minecraft:tick for book_root minecraft:inventory_changed for other eight with 10 criteria -> no blocked trigger; no has_t1_rod file (t1 criterion of has_basic_rod) no display so no chat line proof reads saved progress file after ctl save; tools/assemble_content.py carries nine files byte-for-byte under data/theurgy/advancement 1112 content files --check green refuses advancement naming unregistered item; phase AC added to tools/e2e.sh all nine earned tick+inventory_changed has_t3_rod revoked with rod cleared then re-granted by obtaining rod again while has_t4_rod stays done zero advancement load errors SELFTEST inverts re-grant expectation phase E fails first by design. Hosted red-first run 50043988290 FAIL theurgy:book_root is not done after ticks tick trigger did not fire EXIT:1; green run 50098303991 493390c exact final bytes ROUTE_DECISION backend=github kind=full override=--backend ladder green 161 passed fmt/clippy0 hosted package x2 identical 667,791 B sha 390f7fa6fa29247ad5f2d6b4b6fb61aaa89835cf11ef66c231da307d7d03fd38 check/fits0 default e2e PASS EXIT:0 inverted SELFTEST FAIL EXIT:1; Sengi attempt 50068980344 failed pre-existing-phase timing flakes recorded. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend run=50098303991); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 849b9092 7013243b verdict recorded PNGs deleted. Package 667,791 B 1137 entries 0.2.25 verify-sdk1/1; gates slice strict0 e2e115/115 strict skills notes vision ci 0. Next mercury crystal shapeless compression recipe gap 0.2.5 section Not ported mercury_crystal and two shapeless compression recipes item registered since 0.2.9 jar crafting/shapeless/mercury_crystal.json 4 mercury shards -> 1 crystal absent 0.2.25 package; data carry no code; in-game give 4 theurgy:mercury_shard craft crafting table result slot theurgy:mercury_crystal x1 grid emptied 4 shards consumed 3-shards+1-stone control empty SELFTEST inverts expected crystal count EXIT:1."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-16"
 game = "26.3"

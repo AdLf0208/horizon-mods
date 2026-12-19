@@ -30,6 +30,39 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-18"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "f5df23c78536bfa927e3a31aed48576d0551a6a69bfa11534ae5986a6e0ca0c0"
+changelog = """- Slice 52: the **Biofuel Generator** (`BiofuelGeneratorTile`) that burns `industrialforegoing:biofuel` from the BioReactor — source re-derived: fill-only 4,000 mB tank, extract-only 1,000,000 FE buffer (500 FE/t out), 100-tick counting-down bar, `consumeFuel` = 1 mB -> 4 ticks at 160 FE/t = **640 FE per mB** (config comments are stale, the fields are the artefact).
+- Pure rules in `src/biofuel.rs` (14 tests), glue in `src/biofuelnet.rs`, declared in `src/lib.rs`; content carried by `tools/assemble_biofuel.py`; e2e phase FU + `tools/parse_biofuel.py` + shaped craft case.
+- Hosted TDD: red run 50166878442 (fmt `EXIT:0`, unit `848 passed; 13 failed`, all new failures `not yet implemented`, `EXIT:101`; first fmt red 50163786883 kept); final green run 50171834415 (`backend=github kind=full`): 868 passed, fmt/clippy/native-build `EXIT:0`, e2e PASS `EXIT:0`, inverted `SELFTEST=1` `EXIT:1`; named inversion run 50192063615: `FAIL: the buffer after one mB is 640, expected 641` `EXIT:1`.
+- In game: an empty tank made nothing; one mB made exactly 640 FE over four ticks, emptied the tank and reset the bar to 4; two dry steps changed nothing.
+- Delivered package 0.2.49: 836,457 B, sha256 `f5df23c7...`, two hosted builds identical, check/fits at `7ec3f5b`; gates check-slice strict0, check-e2e-logs 119/119, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted. Slimey stays `blocked(declared-fluid-key:minecraft:milk)`.
+- Next slice: the Pitiful Generator (`PitifulGeneratorTile`), the module's last generator — one slot burning any furnace fuel, 100,000 FE buffer, 30 FE/t, 1,000 FE/t extract limit; prove a coal burn against the source's numbers with an empty slot control and `SELFTEST=pitiful` inversion."""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-17"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "d165d73e6160235b4b77f89653b143d8bb9ea00981d3547e0e88babb2fbdcbb1"
+changelog = """- Slice 51: the BioReactor (jar re-derived at `ce2852db`): 9 slots, 10,000 FE, 16,000 mB water fill + 16,000 mB biofuel drain, 100-tick countdown bar, 400 FE per operation, `((slots-1)*40+93)*slots+2` mB, seven input tags; `industrialforegoing:bioreactor` recipe type is JEI display grouping (jar recipe/bioreactor.json is block crafting recipe; input tag sweet berries). Brief's 8 slots/100,000 FE/recipe-type corrected from artefact.
+- Hosted TDD: reds 50110126926 then 50115739797 (fmt0, 824 passed/13 failed, all `not yet implemented`); first full run 50124389251 red on own e2e assertion (readout efficiency counts non-empty slots) corrected to 1 not weakened; green full run 50134352491, named `SELFTEST=bioreactor` run 50139580670 (`FAIL: the biofuel after one two-slot operation is 268, expected 267` `EXIT:1`), README-synced final run 50149935202.
+- In game FT: two tagged inputs → 268 mB biofuel for exactly 400 FE, slots consumed; unlisted stone no change (slot kept); valid input without water not consumed; one slot 95 mB; bioreactor crafting recipe also crafted in shared craft leg.
+- Package 0.2.48: 823,653 B, sha256 `d165d73e6160235b4b77f89653b143d8bb9ea00981d3547e0e88babb2fbdcbb1`, two hosted builds identical, check/fits `EXIT:0`, deployed by mirror; verify-sdk-package 1/1; all gates exit 0; 2 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: Biofuel Generator (`BiofuelGeneratorTile`) burns industrialforegoing:biofuel this bioreactor makes."""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-17"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "35dcb409392b2ca8887c8ad024083bfd179d45e35a9a1279e7f5eb582707c8b0"
+changelog = """IndustrialForegoing 0.2.47 Mycelial Reactor controller and network slice 50 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.45 (0.2.46+0.2.45 on PR #2699): re-derived reactor not structural multiblock MycelialReactorBlock four-way block MycelialReactorTile controller multiblock validator MycelialDataManager.getReactorAvailable over generator network one running instance per type five-tick lastTracked/lastRun window consumed on complete answer complete network latches canWork five-tick bar adds 25,000,000 FE/tick to 100,000,000 FE buffer; delivered src/reactor.rs pure rule 16 tests src/reactornet.rs per-level registry reactor Part latch shared neighbour push energy buffer carry readout harness command one note_running in each fifteen generator ticks reactor block/item/content blockstate models textures loot chamber recipe advancement lang tab pickaxe tag 0.2.47; deviations network counts fifteen shipped types Slimey blocked keyed by level not owner one-tick registration edge saved can_work. Hosted final run 50090736076 test/github-actions-industrialforegoing ROUTE_DECISION backend=github kind=full run=50090736076 runner_label=ubuntu-24.04 fmt/clippy0 unit 823 passed0 native-build0 default e2e PASS EXIT:0 phase FS 14 generators -> network 14/15 unlatched 0 FE fifteenth -> latched one bar tick 25,000,000 FE inverted SELFTEST=1 EXIT:1 named SELFTEST=reactor FAIL buffer after one producing tick is 25000000 expected 25000001 EXIT:1; eight earlier runs recorded. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 6e87620d…8e02 verdict recorded PASS-VISUAL rendered End-arena scene reactor and generator row ahead no GUI open no contradiction parsed readouts PNGs deleted. Package 808,189 B sha 35dcb409392b2ca8887c8ad024083bfd179d45e35a9a1279e7f5eb582707c8b0 0.2.47 x2 byte-identical ladder mirror deployed check/fits0 verify-sdk1/1; gates slice strict0 e2e119/119 strict skills notes vision ci verify-sdk1/1 brief PASS docs 18d7fb7. Next BioReactor other generator BioReactorTile + industrialforegoing:bioreactor recipe type re-derived gate jar recipe/bioreactor.json and tags/item/bioreactor.json; place insert inputs tick one operation assert buffer and output unlisted input control SELFTEST=bioreactor inverting output count."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-16"
 game = "26.3"
