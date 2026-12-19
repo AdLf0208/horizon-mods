@@ -36,6 +36,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-19"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "32517eae944db7ca953a32412f9c68cfd15b75533250f616b073fa8693f4bb07"
+changelog = """Energy Battery auto-export ticker: battery_export_amount rule and auto-export on redstone signal transferring 2000 FE/tick from source to adjacent receiver; 98 tests, 0 warnings; hosted run 50543353732 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (500000->498000, receiver 998000->1000000, unpowered control holds 500000) and SELFTEST=AU EXIT:1. Package built twice byte-identical (234,521 B, sha256 32517eae944db7ca953a32412f9c68cfd15b75533250f616b073fa8693f4bb07), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-19"
 game = "26.3"
