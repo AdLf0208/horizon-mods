@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-19"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "67a30b64c7a3a832a084bea9a599de83a0677664b952f44d9767f6fa481e28df"
+changelog = """Connector colour mask (context.matchColor): xnet settings/connectors now carry color masks and seven redstone/entry call sites derive the controller color mask; 112 tests, 0 warnings; hosted run 50504454746 default e2e PASS EXIT:0 (red-mask inserter moved 8 stone, blue 0; blue mask moved 13 to blue; empty moved nothing) and SELFTEST=colourmask EXIT:1. Package built twice byte-identical (186,151 B, sha256 67a30b64c7a3a832a084bea9a599de83a0677664b952f44d9767f6fa481e28df), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-19"
 game = "26.3"
