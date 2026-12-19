@@ -33,14 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.43"
+version = "0.2.44"
 published = "2026-12-17"
 game = "26.3"
 file = "modern_industrialization.hmod"
-sha256 = "309d1db222e498ff795b383e80bac5faf074cc30996a6e4f97f513741cd3bba2"
-changelog = """Add the assembler's next carried component batch (EV energy input hatch and bronze casing etc): 195 unit tests, package x2 identical; BU7 EV energy input hatch built (hull alone takes nothing -> exactly 16,000 FE, 1 hatch, both inputs consumed) and BU8 bronze casing (exactly 16,000 FE, 1 casing, inputs consumed); census 75 carried files / 119 rows / 256 blocked.
-
-Proven hosted in run 50293290069 with named SELFTEST=assembler FAIL/EXIT:1 at 7ec3f5b: 195 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0. Package 1,000,153 B sha256 309d1db222e498ff795b383e80bac5faf074cc30996a6e4f97f513741cd3bba2."""
+sha256 = "57cabb98cbe9de41d8312257665bc4fe764fbda3519f51e46ece5ad1b0f5bb7f"
+changelog = """Assembler carry batch: registers the quantum machine hull block, advanced_motor, item_pipe x17 variants, superconductor_cable/pump/hatch components from the jar census; assembler table grew 137 -> 736 rows (331 jar assembler files, 84 carried). New rows BU9-BU11 in game: superconductor_energy_input_hatch x1 from quantum hull + superconductor cable at exactly 16000 FE with inputs consumed, advanced_motor x1, item_pipe x16; SELFTEST=assembler inversion FAIL + EXIT:1. Red 50303851872 (195 passed/3 failed on exactly the 3 new tests), green 50305565324: 198 tests, fmt/clippy 0 warnings, package x2 byte-identical 1,054,701 B sha256 57cabb98cbe9de41d8312257665bc4fe764fbda3519f51e46ece5ad1b0f5bb7f, check/fits EXIT:0, e2e PASS + EXIT:0."""
 
 [[versions]]
 version = "0.2.33"
