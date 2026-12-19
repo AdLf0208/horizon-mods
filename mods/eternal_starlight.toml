@@ -41,6 +41,16 @@ sha256 = "c4756997bfcdcb774579b22de6cb72024e8bc16d916d0a358a8b6106fbd5fa1a"
 changelog = """Carried blocks in the jars other vanilla block tags: carry_content.py carries seven vanilla tags filtered to carried blocks (dirt, sand, animals_spawnable_on, smelts_to_glass, mushroom_grow_block, mangrove_logs_can_grow_through, mangrove_roots_can_grow_through) with dirt also riding world pack; lib test exact members per tag in jar order every id declared; e2e tag-predicate phase sugar-cane vanilla control and mod block survives and grows grimstone pops, cactus survives twilight_sand pops on grimstone, huge-mushroom bone meal over #dirt changes true; 44 tests. In game carried tag predicate yes for carried member and no for grimstone; cane on minecraft:dirt vanilla and on eternal_starlight:nightfall_grass_block both minecraft:sugar_cane; sugar cane survived and grew height 2 on nightfall_grass_block; sugar cane on grimstone popped air; cactus survived on twilight_sand and popped on grimstone; bone meal over grimstone changed false no mushroom; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1. E2e red 50461428874 FAIL nightfall_grass_block no in #minecraft:dirt EXIT:1; unit red 50458540740 43 passed 1 failed vanilla tag dirt not carried EXIT:101; green 50484510311: 44 passed, clippy 0 warnings, package x2 byte-identical 228,843 B sha256 c4756997bfcdcb774579b22de6cb72024e8bc16d916d0a358a8b6106fbd5fa1a, check/fits EXIT:0."""
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "7567273646a4a6043f5ebe5037f956c518230a93319830986894dfd1b3314b91"
+changelog = """Add the ore stage's five one-block ores (dimslag, glowing_grimstone, glowing_nightfall_mud, glowing_voidstone, sand) as 26.3 configured/placed features, biome step-6 entries, pruned base_stone_starlight tag (radianite defect fixed) and four new ore blocks with assets/items/loot/declarations; carry_content check OK 142 files.
+
+Proven hosted in run 50296021129 at 7ec3f5b: 35 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1; in-game server census found decoration blocked (recorded). Package 119,526 B sha256 7567273646a4a6043f5ebe5037f956c518230a93319830986894dfd1b3314b91."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
