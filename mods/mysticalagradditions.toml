@@ -34,12 +34,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.5"
+version = "0.2.6"
 published = "2026-12-19"
 game = "26.3"
 file = "mysticalagradditions.hmod"
-sha256 = "287cdf8b14dd9d45c91c1317a9d56e823102932db289000e98de7a43043508de"
-changelog = """Six molten fluids and buckets: runtime MoltenFluid table with six tiers and jar tints 0xFF748E00/0xFF008C23/0xFFB74900/0xFF007FDB/0xFFC40000/0xFF8C563C plus two tests; carry_content emits six horizon/fluid/molten_<tier>.json sprite/tint/world rules, bucket item defs/models/generated icons, still/flowing textures+mcmeta, six blockstates/block models/lang (326 files 0 pending); e2e fluid phase six blocks and buckets bind, hand pour read fill-back, water differential; 27 tests. In game registry PASS 6 molten fluid blocks bind, 6 molten buckets bind, water differential poured minecraft:water[level=0] filled back to water_bucket, molten inferium poured mysticalagradditions:molten_inferium[level=0] filled back to bucket; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming no-crux crop grew. Red 50465154172 25 passed 1 failed new molten table test not implemented EXIT:101; green 50477814525: 27 passed, clippy 0 warnings, package x2 byte-identical 184,623 B sha256 287cdf8b14dd9d45c91c1317a9d56e823102932db289000e98de7a43043508de, check/fits EXIT:0; 3 frames read-open."""
+sha256 = "cc235ca07d4a9fb08d5e401ebbf4820393b6f45cd2cdd3ab6593112482a6470f"
+changelog = """Six paxels (jar has inferium, prudentium, tertium, imperium, supremium, awakened supremium; no insanium): runtime PaxelTier/PAXEL_TIERS plus two tests exact tier table and declarations; six content item declarations minecraft:tool pickaxe/axe/shovel correct-for-drops, enchantable, attack modifiers, durability; e2e phase; 29 tests. In game registry PASS 6 paxels bind; breaking stone with paxel gave minecraft:cobblestone 1 while stick gave {}, inferium paxel read minecraft:damage 1 after one block; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50486672844 27 passed 2 failed paxel tier table not yet implemented EXIT:101; green 50498108695: 29 passed, clippy 0 warnings, package x2 byte-identical 196,639 B sha256 cc235ca07d4a9fb08d5e401ebbf4820393b6f45cd2cdd3ab6593112482a6470f, check/fits EXIT:0; 4 frames read-open."""
 
 [[versions]]
 version = "0.2.2"
