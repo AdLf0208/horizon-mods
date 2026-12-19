@@ -34,12 +34,12 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
-version = "0.1.24"
+version = "0.1.25"
 published = "2026-12-17"
 game = "26.3"
 file = "dynamictrees.hmod"
-sha256 = "24c115792684bd0be00244793747171d9937036ca14ce64954543db73853d30f"
-changelog = """Woodland Staff: right-click recorded tree block copies species/seed/progress into custom-data row species;seed;steps, right-click soil pastes (sapling for sapling code else plan up to step, soil rooted, tree recorded), survival paste spends staff; /dynamictrees createstaff <species> level 2 refuses unknown; six new tests, item declaration stick template max stack 1 rare, item definition, handheld model, three textures, lang, creative tab. Red 50429088628 failed 87 passed 6 failed exactly six new tests EXIT:101; green 50451283213 (groundbox): 93 tests, clippy 0 warnings, package x2 byte-identical 188,325 B sha256 24c115792684bd0be00244793747171d9937036ca14ce64954543db73853d30f, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
+sha256 = "56683ba1a87113db1fe9edac2375b31d7a56648521c1ea702e7d574bc34d397a"
+changelog = """Dendro potions: runtime, glue and lib potion rules; dendro_potion item/model/textures/lang/creative tab, four brewing recipes (biochar/depletion/mega/burgeoning); 99 tests. In game four agents brewed at stand and collected; biochar inert unspent; depletion sets depleted=15 oak stays step 6 while control oak 6->7 survival leaves glass bottle; mega makes spruce species=mega_spruce and refused on oak; burgeoning sets burgeoning=15 gained steps == spent points; non-biochar base and inactive harvest reagent do not brew; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming depleted oak stayed step 6. Red 50457597613 93 passed 6 failed new potion tests EXIT:101; green 50466962891 (groundbox): 99 passed, clippy 0 warnings, package x2 byte-identical 196,315 B sha256 56683ba1a87113db1fe9edac2375b31d7a56648521c1ea702e7d574bc34d397a, check/fits EXIT:0; 6 frames read-open."""
 
 [[versions]]
 version = "0.1.15"
