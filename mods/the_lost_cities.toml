@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.56"
+version = "0.1.57"
 published = "2026-12-17"
 game = "26.3"
 file = "the_lost_cities.hmod"
-sha256 = "c4a14e85e1e96de016c00e3d365513e05883151d85325c72de5655e955fe2eaf"
-changelog = """54th decoded part center10_3: part literal, palette alias to CENTER01_2_PALETTE_JSON, three tests; CENTER103_BASE_Y 48 field/decode/block registration/write; band 48 overwrites 133 partner cells in 7 id pairs no counted id, 0 changed existing windows, new iron-bars window 0->64. In game read-backs (3,50,4)/(9,50,4) wall_torch facing north test passed, fill 64 authored blocks, vanilla noise control 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1, family CENTER103 counterfactual 50452145291 EXIT:1. Red 50449845364 failed 4 E0425 missing CENTER10_3 constants EXIT:101; green 50450695373: 139 tests, clippy 0 warnings, package x2 byte-identical 99,547 B sha256 c4a14e85e1e96de016c00e3d365513e05883151d85325c72de5655e955fe2eaf, check/fits EXIT:0."""
+sha256 = "5d11b4bf9fb804c629b605149dfb54b03183995c943a6191ae7389aedcf6ab63"
+changelog = """55th decoded part center10_4: part literal plus palette alias to CENTER01_2_PALETTE_JSON with three tests; band base 158..163 (327 overwritten partner cells, counted ids not authored; new quartz window 0->109); 142 tests. In game read-backs at (6,158,1) quartz, (7,160,4) wall_torch facing north, (8,159,6) chest facing north, (7,159,6) spawner all Test passed; fill 109 authored blocks; vanilla-noise control 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and CENTER104 counterfactual run 50462611429 EXIT:1. Red 50458660709 10 E0425 missing CENTER10_4 constants EXIT:101; green 50460937062: 142 passed, clippy 0 warnings, package x2 byte-identical 101,529 B sha256 5d11b4bf9fb804c629b605149dfb54b03183995c943a6191ae7389aedcf6ab63, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.1.47"
