@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.21"
+version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
 file = "mekanismgenerators.hmod"
-sha256 = "f45d074583f9eeb5f59d659f7b9cbb336fc937b257fc2cfbe87f53b33ea75fe2"
-changelog = """Turbine vent water output: runtime TURBINE_VENT_TANK 64,000 mB and Turbine::vent_out(room) plus unit test; turbine vent block entity Part with output tank every face drains nothing fills, saved vent list, controller per-tick hand-over to vents, vent emission into adjacent fluid handlers, info vent water field plus two glue tests; lib tank declaration and Part; e2e vent moved west wall condenser recurrence over split-tank total and vent-water leg SELFTEST=turbine-vent-water; 173 tests. In game no-condenser control controller water 0/0 vent water 0 adjacent fusion port 0/2000000 after 80 ticks; with one condenser controller water 0/64000 below cap adjacent port 0->10,237 mB without harness feed, recurrence matched jar 7415/748957/12480 at 113 ticks; default PASS + EXIT:0, inverted SELFTEST=turbine-vent-water EXIT:1 naming vent emitted water 1404->10240 as it should. Red 50468200330 new unit test failed 172 passed 1 failed EXIT:101; green 50469360335: 173 passed, clippy 0 warnings, package x2 byte-identical 264,777 B sha256 f45d074583f9eeb5f59d659f7b9cbb336fc937b257fc2cfbe87f53b33ea75fe2, check/fits EXIT:0; 6 frames read-open."""
+sha256 = "1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f"
+changelog = """Turbine Blades item and rotor installation: src lib/runtime/turbine rotor cell with housed blades, blade_install, validator summing saved counts, TurbineRotorPart use_item_on, rotor block entity and registration; content blade item model texture lang horizon item declaration; e2e blade phase; 177 tests. In game empty rotor refuses with jars no blades, saved data {blades:1} -> {blades:2}, turbine formed at blades 1 recurrence matched 112 ticks and blades 2 113 ticks, third use left blades 2; default PASS + EXIT:0, inverted SELFTEST=turbine-blades EXIT:1 naming blade installed on rotor saved blades 2 and turbine formed. Red 50485716769 E0425 blade_install x4 and E0559 Rotor no field blades EXIT:101; green final package 50499049027: 177 passed, clippy 0 warnings, package x2 byte-identical 268,141 B sha256 1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f, check/fits EXIT:0; 6 frames read-open."""
 
 [[versions]]
 version = "0.2.16"
