@@ -33,6 +33,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "4d16908de2dd1fc6c38e0d4f26cbac5c6caec34d3e1eea7d7e446f7a6cb44418"
+changelog = """Add the fission reactor port's output modes: heated coolant and waste out of fission_reactor_port, with the mode property and its tank read/write paths.
+
+Proven hosted in run 50216429973 at 7ec3f5b: 162 unit tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=port FAIL/EXIT:1. Package 251,597 B sha256 4d16908de2dd1fc6c38e0d4f26cbac5c6caec34d3e1eea7d7e446f7a6cb44418."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"

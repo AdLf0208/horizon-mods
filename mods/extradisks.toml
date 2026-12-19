@@ -32,6 +32,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "5a11622417f82ee4a8fef315ca1be6d2c473d83e197fa8ea0f73071a48906a59"
+changelog = """Add the five fluid storage parts (16384b/65536b/etc) with their item models, loot tables and refusal-by-name readback; data shape reports 31 item models bound / 5 fluid storage parts carried / 13 loot tables.
+
+Proven hosted in run 50270561509 at 7ec3f5b: 37 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 126,081 B sha256 5a11622417f82ee4a8fef315ca1be6d2c473d83e197fa8ea0f73071a48906a59."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"
