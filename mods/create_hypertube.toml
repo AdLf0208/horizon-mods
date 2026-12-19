@@ -28,6 +28,22 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-19"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "a1c2fe41d76ecebc7131cb4944803b8ed590184f963c187b61e55aca4374df6d"
+changelog = """Traveller entities tag and entity-list config: EntityListMode four modes, EntityListConfig jar defaults, TRAVELLER_TAG, may_travel_with (spectator always refused), format_entity_list/parse_entity_list, server config create_hypertube-server.toml via ConfigKind::Server, config_loading, tag via KeysHost::registry_entry + registry_entry_in_tag; carried data/create_hypertube/tags/entity_type/traveller_entities.json with optional create:package. In game leg Q WHITELIST villager 199.5->215.38 cow stays 199.5, leg R TAG_WITH_BLACKLIST cow 199.5->213.38 villager/zombie stay 199.5; default PASS + EXIT:0, inverted SELFTEST EXIT:1, family SELFTEST=3 50447639903 EXIT:1. Red 50441682252 failed 27 passed 7 failed exactly seven new tests; green 50446588314: 33 tests, clippy 0 warnings, package x2 byte-identical 45,930 B sha256 a1c2fe41d76ecebc7131cb4944803b8ed590184f963c187b61e55aca4374df6d, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-19"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "f01e484d26a108e6708f7b4e428ecb75d5170d6064b796fca767596cb95b67c7"
+changelog = """Multi-axis runs (corners): runtime::plan follows each tube state axis (Cell::Tube(Axis), first unvisited face of axis, jar TravelPathData/getConnectedFaces loop) instead of one straight line, and the exit follows last travel direction; lib reads axis booleans via LevelRef::block_property. In game L run arrives at x=207.5 z=9.0, control (corner removed) ends x=207.0 z=0.5 never reaching far entrance; default PASS + EXIT:0 and inverted SELFTEST FLIP FAIL + EXIT:1. Red 50430471585 (25 passed 1 failed exactly new corner test), green 50430950269: 27 tests, fmt/clippy 0 warnings, package x2 byte-identical 41,097 B sha256 f01e484d26a108e6708f7b4e428ecb75d5170d6064b796fca767596cb95b67c7, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-17"
 game = "26.3"
