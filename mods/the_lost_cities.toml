@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.57"
+version = "0.1.58"
 published = "2026-12-17"
 game = "26.3"
 file = "the_lost_cities.hmod"
-sha256 = "5d11b4bf9fb804c629b605149dfb54b03183995c943a6191ae7389aedcf6ab63"
-changelog = """55th decoded part center10_4: part literal plus palette alias to CENTER01_2_PALETTE_JSON with three tests; band base 158..163 (327 overwritten partner cells, counted ids not authored; new quartz window 0->109); 142 tests. In game read-backs at (6,158,1) quartz, (7,160,4) wall_torch facing north, (8,159,6) chest facing north, (7,159,6) spawner all Test passed; fill 109 authored blocks; vanilla-noise control 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and CENTER104 counterfactual run 50462611429 EXIT:1. Red 50458660709 10 E0425 missing CENTER10_4 constants EXIT:101; green 50460937062: 142 passed, clippy 0 warnings, package x2 byte-identical 101,529 B sha256 5d11b4bf9fb804c629b605149dfb54b03183995c943a6191ae7389aedcf6ab63, check/fits EXIT:0."""
+sha256 = "0a6fc57bb5c8ada924e47628637984666d6923fa0051b50eab5744d487b9e39e"
+changelog = """56th decoded part center11_1: part JSON embedded byte-identical to jar sha, palette alias CENTER01_2_PALETTE_JSON verbatim with unit pin, three tests; CENTER111_BASE_Y 165 band (0 changed existing windows, own iron-bars window 0->69 = 44 in-chunk + 12 x=0 + 12 z=0 + 1 corner; 27 shared cells; 56-leg crosscheck 0 mismatches); 145 tests. In game read-backs (0,166,0) iron bars, (1,165,0) quartz, (0,165,0) smooth_stone_slab[type=double], (15,165,6) glass all Test passed; fill 69 authored blocks; vanilla-noise control 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and CENTER111 counterfactual run 50474962870 EXIT:1 naming part authored 69 iron bars vs expected 0. Red 50465499379 four E0425 missing CENTER11_1 constants EXIT:101; green 50467521863: 145 passed, clippy 0 warnings, package x2 byte-identical 102,789 B sha256 0a6fc57bb5c8ada924e47628637984666d6923fa0051b50eab5744d487b9e39e, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.1.47"
