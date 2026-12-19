@@ -28,6 +28,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-19"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "127fcc2378dd3c5378f0ff6d546b299891416190169f84c1e64f2c2b94095257"
+changelog = """restMultiplier server config: tired window timeSlept/restMultiplier with both spellings parsed and clamp 1.0-20.0 (default 2.0), replacing hardcoded REST_MULTIPLIER; 43 tests, 0 warnings; hosted run 50540967069 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=rest-multiplier run 50544195371 EXIT:1 (at 2.0 click refused, at 20.0 sleeps). Package built twice byte-identical (171,100 B, sha256 127fcc2378dd3c5378f0ff6d546b299891416190169f84c1e64f2c2b94095257), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-19"
 game = "26.3"
