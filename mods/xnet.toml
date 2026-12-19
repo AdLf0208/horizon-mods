@@ -29,14 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.27"
+version = "0.2.28"
 published = "2026-12-17"
 game = "26.3"
 file = "xnet.hmod"
-sha256 = "0c13b617eceda8089a31a3bc5a69825521b95aaf6b32aeded4181d4cd11a4b52"
-changelog = """Add the shared redstone gate checkRedstone: every connector entry now carries RSMode (ignored/off/on/pulse) gated on redstone power at the jar's six call sites plus the logic sensor/output; /xnet redstone sets it and /xnet info shows rs <mode>; own emitting faces are skipped to prevent OFF-mode oscillation (measured deviation recorded).
-
-Proven hosted in run 50286828289 at 7ec3f5b: 96 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=redstonegate FAIL/EXIT:1 with 2 read-open frames. Package 169,150 B sha256 0c13b617eceda8089a31a3bc5a69825521b95aaf6b32aeded4181d4cd11a4b52."""
+sha256 = "fb6ccd649a0274e866e2204efd074cb2bce67e037802eb51aabf2a2f30f89b5d"
+changelog = """Item channel extract-mode slot cursor (FIRST/RND/ORDER): ExtractMode rule getStartExtractIndex/rememberExtractIndex, cursor tracked in session map, SplitMix64 RNG deviation, /xnet extractmode and xm readout; phase AR source slots before FIRST 63/64 -> FIRST 53/64 (second untouched), ORDER slots lost 5/5, RND 21 items, counterfactual ORDER drained slot2 by 5 items. Red 50299343398 failed EXIT:101 38 compile errors naming missing surface; green final 50439481644: 100 tests, clippy 0 warnings, package x2 byte-identical 173,743 B sha256 fb6ccd649a0274e866e2204efd074cb2bce67e037802eb51aabf2a2f30f89b5d, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=extractmode EXIT:1; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.25"
