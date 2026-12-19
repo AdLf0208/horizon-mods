@@ -35,12 +35,12 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
-version = "0.2.9"
+version = "0.2.10"
 published = "2026-12-17"
 game = "26.3"
 file = "undergarden.hmod"
-sha256 = "ad5466eb0b6ad6a6b4257e2f5f788c71c53de05801b612151bf5d0230511e9bc"
-changelog = """Smog vent / smog spires: carries the smog_spires biome and undergarden:smog_vent feature+block+loot+lang, implements SmogVentFeature (count_on_every_layer 8 + biome + would_survive oak_sapling, disc radius rule) and registers the feature type. In game smog_spires located at -1247 88 -1504 with 41 smog_vent blocks in the biome vs 0 Overworld differential; setblock/give read back; control refuses level. Red 50429088734 (36 passed 2 failed), green 50430735816: 38 tests, fmt/clippy 0 warnings, package x2 byte-identical 242,637 B sha256 ad5466eb0b6ad6a6b4257e2f5f788c71c53de05801b612151bf5d0230511e9bc, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 1 frame read-open."""
+sha256 = "622697b47bb02a0b816e56c12d2e55fe0a59a9726710aae30db4ad442164629b"
+changelog = """Undergarden ice pillar: undergarden:ice_pillar FeatureType (ceiling-hung packed-ice column, side hang-offs, base ring, 7x7 pad) with carried configured+placed features, frostfields biome row 24 (POINTS 13->14, BIOMES 10->11), frost material-rule branch model. In game locate frostfields -255 121 -1280 surface 120, execute if biome hit, 417 packed_ice vs Overworld 0; default PASS + EXIT:0, inverted SELFTEST expected no packed_ice found 417 EXIT:1. Red 50443381190 failed 14 E0425 exactly new ice_pillar_*; green 50445438595 (groundbox): 43 tests, clippy 0 warnings, package x2 byte-identical 246,334 B sha256 622697b47bb02a0b816e56c12d2e55fe0a59a9726710aae30db4ad442164629b, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.7"
