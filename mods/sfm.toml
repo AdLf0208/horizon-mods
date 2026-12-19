@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.17"
+version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
 file = "sfm.hmod"
-sha256 = "4bdccdbd54ebb02d9041b7cae726fd90e4c3f761b0d101e4e9de94473937f110"
-changelog = """Add SIDE forms LEFT/RIGHT/FRONT/BACK resolving through the labelled block's own facing state (upstream Side.resolve): LevelRef::block_property over LevelHost::state_property/block_state; furnace facing north reads fuel by FRONT/BACK/LEFT/RIGHT and input by TOP, chest FRONT reads chest, brewing stand no-facing moves nothing by FRONT and all by plain form.\n\nProven hosted: red 50372960542 133 passed/3 new relative-side tests failed EXIT:101; green 50385128806 at 7ec3f5b: 136 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1. Package 96,542 B sha256 4bdccdbd54ebb02d9041b7cae726fd90e4c3f761b0d101e4e9de94473937f110."""
+sha256 = "523a30f5ac27ea06ea6019b5de6c29aad9c370c7d77d56baa4310b6060ef75a5"
+changelog = """Fluid resources: the sfm fluid:: syntax moves a cauldron to another cauldron one level at a time (500 mB limit moves exactly one level); item form is the differential and moves nothing. Red/green runs 50397012099, 50402336386 (8 failing tests), final green 50408424227; 145 tests; package 100,416 B sha256 523a30f5ac27ea06ea6019b5de6c29aad9c370c7d77d56baa4310b6060ef75a5."""
 
 [[versions]]
 version = "0.2.13"
