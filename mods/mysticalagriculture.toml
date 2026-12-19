@@ -21,12 +21,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
-version = "0.2.23"
+version = "0.2.24"
 published = "2026-12-17"
 game = "26.3"
 file = "mysticalagriculture.hmod"
-sha256 = "1259ecfd27b96c3e356f7a580cccd3c9237e49f5af330e5d06708756a6c7ff28"
-changelog = """Tier-5 emerald crop: crop/crop blockstate/mature model, essence and seeds models/textures, flower texture, seed recipe 4 supremium essence + 4 emeralds + prosperity base, full 3x3 9 essence -> 1 emerald conversion, c:gems/emerald tag; carried 391 files 0 pending. In game growth age 0->7 after 300 ticks, mature drops emerald_essence x1 + emerald_seeds x1 and 0 emerald items, young control 0 essence + 1 seed; seed recipe crafts with consumption and emerald-block control nothing; 9 essence -> 1 emerald with one-cell-short control nothing; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed drops. Red 50437563065 failed at cannot give emerald_seeds; green 50446256220 (groundbox): 15 tests, clippy 0 warnings, package x2 byte-identical 154,508 B sha256 1259ecfd27b96c3e356f7a580cccd3c9237e49f5af330e5d06708756a6c7ff28, check/fits EXIT:0; 16 frames read-open."""
+sha256 = "a6cc4a3bac505eec0e279ca1f73c60845be46961efde8cde5e2009e7e3759ee2"
+changelog = """Tier-5 netherite crop family: netherite_crop/netherite_essence/netherite_seeds carried with blockstate/mature model, seed recipe (4 supremium essence + 4 netherite ingots + prosperity base; item material no new tag), 8-ring 8 essence -> 1 netherite ingot conversion; 16 generated content files. In game growth age 0->7 after 380 ticks, mature drops netherite_essence x1 + netherite_seeds x1 and 0 netherite items, young 1 seed, seed recipe with control, 8-ring conversion with short-ring control empty; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed drops. Red 50450773220 failed at cannot give netherite_seeds; green 50453842102 (groundbox): 15 tests, clippy 0 warnings, package x2 byte-identical 159,936 B sha256 a6cc4a3bac505eec0e279ca1f73c60845be46961efde8cde5e2009e7e3759ee2, check/fits EXIT:0; 17 frames read-open."""
 
 [[versions]]
 version = "0.2.21"
