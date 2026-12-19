@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.54"
+version = "0.2.55"
 published = "2026-12-17"
 game = "26.3"
 file = "oritech.hmod"
-sha256 = "ae67f5fd04686ec8a44a58a79d6b2930ff1b3237557960d37c635bed405b8867"
-changelog = """Platinum ingot: oritech:platinum_ingot carried (model+texture, 26.3 definition, declaration, lang), c:ingots/platinum tag, five recipes (smelting platinum_gem/platinum_dust/raw_platinum, pulverizer dust/platinum, foundry alloy gem/platinum); carry_content 747 files 0 differ; three runtime derivation pins and support pins 49 engine recipes and 9 foundry alloys; e2e phases GC/OD4/OD5/FF and SELFTEST=platinum; 303 tests. In game platinum gem/dust/raw -> ingot x1 at 3,200 FE, ingot -> dust 3,200 FE, two gems -> three ingots in 80 ticks for 10,240 FE inputs emptied buffer 0, one-gem control nothing; default PASS + EXIT:0, inverted SELFTEST=platinum EXIT:1 naming ENERGY 0 expected 128. Red 50456954986 301 passed 2 failed carried pins 8 vs 9 and 46 vs 49 EXIT:101; green 50457524041: 303 passed, clippy 0 warnings, package x2 byte-identical 625,061 B sha256 ae67f5fd04686ec8a44a58a79d6b2930ff1b3237557960d37c635bed405b8867, check/fits EXIT:0."""
+sha256 = "f885be89f70adb2d7b9ef789d6cf2c441e74f355f05dfd968d17a8767788cd97"
+changelog = """Fragment Forge dust files: five grinder/dust recipes iron/copper/gold/nickel/platinum taking c:ingots/<metal> -> dust in 40 ticks 10,240 FE; runtime dust derivation pin, support grinder count pin 17->22 plus five-file shape pin; carry_content 752 files 0 differ; GH/GI e2e phases and SELFTEST=grinderdust; 304 tests. In game each of five ingots -> its dust x1 in exactly 40 ticks for 10,240 FE input emptied buffer 0 byproduct slots empty; cobblestone refused with all 10,240 FE kept; default PASS + EXIT:0, inverted SELFTEST=grinderdust EXIT:1 naming ENERGY 0 expected 256. Red 50471020697 303 passed 1 failed grinder count pin 17 vs 22 EXIT:101; green 50472251369: 304 passed, clippy 0 warnings, package x2 byte-identical 627,048 B sha256 f885be89f70adb2d7b9ef789d6cf2c441e74f355f05dfd968d17a8767788cd97, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.52"
