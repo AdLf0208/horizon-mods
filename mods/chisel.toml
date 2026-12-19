@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.41"
+version = "0.2.42"
 published = "2026-12-19"
 game = "26.3"
 file = "chisel.hmod"
-sha256 = "9895ce60871bc208388a40f6dae001403ce72498ef544d758ec0b64944560a4f"
-changelog = """cyan_concrete family: CYAN_CONCRETE_FAMILY 32 styles pillar/twist axis variants, upstream EzReg base minecraft:cyan_concrete, regenerated content + e2e family walk; 143 tests. In game all 32 cyan_concrete styles placed and read back, chisel group walk array->braid->...->wrap minecraft:cyan_concrete, other family controls green; default PASS + EXIT:0, inverted SELFTEST=cyanconcrete EXIT:1 naming chisel:braid/cyan_concrete vs expected chisel:array/cyan_concrete. Red 50478492801 E0425 missing CYAN_CONCRETE_FAMILY EXIT:101; green 50479166920: 143 passed, clippy 0 warnings, package x2 byte-identical 1,477,703 B sha256 9895ce60871bc208388a40f6dae001403ce72498ef544d758ec0b64944560a4f, check/fits EXIT:0."""
+sha256 = "1d35a43ee6eef35b7d87635c72cdcf7bdbf7bbbbef76e5636f316670c16ee498"
+changelog = """Diorite family (34 members: 32 styles plus diorite and polished_diorite): runtime DIORITE_FAMILY entry FAMILIES 41 count assert header plus 2 tests, lib 1 glue test; gen_content 4435 files +279; e2e phases 0z16 all 32 styles read back pillar[axis=x] kept twist[axis=z] kept pillar default axis=y, phase 48 array/diorite -> braid/diorite with chisel items 0->0 diorite -> polished_diorite -> array/diorite zag/diorite -> diorite bricks still converting; 146 tests. In game default PASS + EXIT:0 control, inverted SELFTEST=diorite FAIL naming chisel left chisel:braid/diorite expected chisel:array/diorite EXIT:1. Red 50483677294 E0425 cannot find DIORITE_FAMILY EXIT:101; green 50485528407: 146 passed, clippy 0 warnings, package x2 byte-identical 1,562,914 B sha256 1d35a43ee6eef35b7d87635c72cdcf7bdbf7bbbbef76e5636f316670c16ee498, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.20"
