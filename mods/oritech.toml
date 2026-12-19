@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.56"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "60e8f38d4d80ef1527e01dd338df587fc6efb99c7d2d5aa7cd6ef81b23abb7c0"
+changelog = """Fragment Forge small-dust files: the five carried grinder recipes (iron, gold, copper, nickel and platinum nuggets -> one small dust in exactly 40 ticks for exactly 10,240 FE) now run in game with output slot assertions, input consumed and byproduct slots empty; cobblestone is refused and keeps its FE. Carried grinder count pin 22 -> 27; 305 tests, 0 clippy warnings; hosted run 50497863840 default e2e PASS EXIT:0, SELFTEST=grindersmalldust EXIT:1; package built twice byte-identical (628,842 B, sha256 60e8f38d…abb7c0), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.55"
 published = "2026-12-19"
 game = "26.3"
