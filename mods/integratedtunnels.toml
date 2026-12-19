@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-19"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "eca02cb458437f8f0f7190e2ab81588ef967927baa100b814657137f90da7192"
+changelog = """World Energy Importer/Exporter parts: Part::ImporterWorldEnergy/ExporterWorldEnergy world and saved parts energy channel jar names/ids; pass moves import before export one transaction per network; face-aware /integratedtunnels energy <pos> <face> <amount> using Direction::ALL[face] so Energy Interface answers ahead of terminal; jar models/textures/item definitions/lang/tab entries; 83 tests. In game WE0-WE3 FC1-FC3 world energy parts move channel energy; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming store+sink 6400 expected 6401 nothing may be lost. Red 50487272983 16 E0599 missing ImporterWorldEnergy/ExporterWorldEnergy EXIT:101; green 50499512727: 83 passed, clippy 0 warnings, package x2 byte-identical 125,508 B sha256 eca02cb458437f8f0f7190e2ab81588ef967927baa100b814657137f90da7192, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-19"
 game = "26.3"
