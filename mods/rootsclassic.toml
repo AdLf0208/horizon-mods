@@ -57,12 +57,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
-version = "0.2.13"
+version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"
 file = "rootsclassic.hmod"
-sha256 = "9d4c33236ca5e5776c3eb45bf220e98e80f9035b32e5ef53ee188cdad79ff70c"
-changelog = """Nether wart staff component: runtime nether_wart_damage (5 + 3*potency), nether_wart_fire_seconds (4 + 3*potency), nether_wart_targets with disablePVP from [magic] default false, new test; lib cast_spell rootsclassic:nether_wart arm hurts box with rootsclassic:fire, skips players, sets remaining fire ticks; carried fire damage type and is_fire/bypasses_armor tags (245 files, 0 pending); 69 tests. In game nether wart PASS cow 1000.0 -> 992.0 (8), Fire 134, control untouched; default PASS + EXIT:0, generic SELFTEST EXIT:1 and family SELFTEST=nether_wart run 50457521073 EXIT:1 naming cow ignited. Red 50455715233 missing functions/method EXIT:101; green 50456135206: 69 passed, clippy 0 warnings, package x2 byte-identical 160,037 B sha256 9d4c33236ca5e5776c3eb45bf220e98e80f9035b32e5ef53ee188cdad79ff70c, check/fits EXIT:0; 15 frames read-open."""
+sha256 = "f22e11757cbb80b3feeb819554c6145582c40adafb45f5a984acdb04f8bed65f"
+changelog = """Dandelion staff component: runtime dandelion_velocity plus rule test; lib dandelion arm using LevelRef::online_players, PlayerRef::set_velocity for players and EntityRef::set_velocity for mobs; phase 31 e2e; 70 tests. In game target cow Motion [0,0,0] -> [0,1.0,0.988] at potency 0 and [0,1.5,0.988] at potency 1 while control stays still; default PASS + EXIT:0, inverted SELFTEST=dandelion EXIT:1 naming cow launched. Red 50463066946 4 E0425 missing dandelion_velocity EXIT:101; green 50465329083 (groundbox): 70 passed, clippy 0 warnings, package x2 byte-identical 160,991 B sha256 f22e11757cbb80b3feeb819554c6145582c40adafb45f5a984acdb04f8bed65f, check/fits EXIT:0; 5 frames read-open."""
 
 [[versions]]
 version = "0.2.6"
