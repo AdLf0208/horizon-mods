@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.4"
+version = "0.1.5"
 published = "2026-12-17"
 game = "26.3"
 file = "the_bumblezone.hmod"
-sha256 = "e7ad42c64e88c3a4f9dd1b98f848df1eda060b6558cdf35f56e4d0cd3b773bba"
-changelog = """Add the nine biome files' climate, effect colours and spawn_costs: /the_bumblezone biome the_bumblezone:hive_pillar prints exact climate line (temperature=1.85 downfall=0.5 sky=16759808 fog=12638463 water=13429759 water_fog=12351267 foliage=7593531 grass=7600187) and five-entry spawn-cost line; unknown biome refused; unmodded control unknown command.\n\nProven hosted: red 50370613422 16 passed/3 new tests failed; green 50373526088 at 7ec3f5b: 19 unit tests pass, fmt/clippy -D warnings 0 warnings, two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0, inverted SELFTEST EXIT:1. Package 46,817 B sha256 e7ad42c64e88c3a4f9dd1b98f848df1eda060b6558cdf35f56e4d0cd3b773bba."""
+sha256 = "d949a8a5aff00b14f8a89f4653ddf59bd1223e97a42acc216adcafa8246a082c"
+changelog = """Headless decoded biome view: runtime DecodedBiome, DecodeGap, pure decoded_line plus 2 tests; lib /the_bumblezone biome-decoded <biome:id> resolves Bumblezone level from host.levels().list_levels and reads LevelRef::biome_properties/biome_effects (BiomeInfo::from_json decode); 21 tests. In game floral_meadow decoded: temperature=1.85 downfall=0.5 sky=16757248 fog=12638463 water=13429759 water_fog=12351267 precipitation=false frozen=false; hive_pillar same sky=16759808; no_such_biome unknown; unmodded control unknown command; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming decoded readout named game decoded values not decoder defaults. Red 50477796339 19 passed 2 failed new tests EXIT:101; green 50481087949: 21 passed, clippy 0 warnings, package x2 byte-identical 49,643 B sha256 d949a8a5aff00b14f8a89f4653ddf59bd1223e97a42acc216adcafa8246a082c, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.1.2"
