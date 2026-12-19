@@ -27,8 +27,14 @@ fn colour(code: char) -> Option<&'static str> {
 
 /// The runs of one line: each piece of text and the colour before it (`r` resets to none).
 pub fn runs(line: &str) -> Vec<(Option<&'static str>, String)> {
-    let mut out: Vec<(Option<&'static str>, String)> = Vec::new();
-    let mut current = None;
+    coloured_runs(line, &mut None)
+}
+
+fn coloured_runs(
+    line: &str,
+    current: &mut Option<&'static str>,
+) -> Vec<(Option<&'static str>, String)> {
+    let mut out = Vec::new();
     let mut text = String::new();
     let mut chars = line.chars().peekable();
     while let Some(c) = chars.next() {
@@ -38,15 +44,15 @@ pub fn runs(line: &str) -> Vec<(Option<&'static str>, String)> {
         {
             chars.next();
             if !text.is_empty() {
-                out.push((current, std::mem::take(&mut text)));
+                out.push((*current, std::mem::take(&mut text)));
             }
-            current = colour(next);
+            *current = colour(next);
             continue;
         }
         text.push(c);
     }
     if !text.is_empty() {
-        out.push((current, text));
+        out.push((*current, text));
     }
     out
 }
@@ -58,8 +64,12 @@ pub fn plain(line: &str) -> String {
 
 /// One chat line.
 pub fn line(line: &str) -> Text {
+    fragment(line, &mut None)
+}
+
+pub fn fragment(line: &str, current: &mut Option<&'static str>) -> Text {
     let mut root = Text::literal("");
-    for (colour, text) in runs(line) {
+    for (colour, text) in coloured_runs(line, current) {
         let mut child = Text::literal(text);
         // Each run states its own colour, so one doesn't inherit the last.
         child.style.color = Some(colour.unwrap_or("white").to_owned());

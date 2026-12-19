@@ -40,6 +40,25 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0"
+changelog = """Pot interactions: six carried interaction recipes from jar recipe/minecraft/interaction; runtime rule test the_six_carried_pot_interactions_swap_the_soil_they_name; support pot validation and e2e interaction phase (hoe->farmland required 1090, shovel->dirt_path, lava bucket->stone, water bucket->obsidian; stick control stays dirt; wooden hoe damage 0->1); 47 tests. In game dirt pot needs 1200 ticks, stick control soil dirt required 1200, wooden hoe damage 0->1 then soil farmland required 1090, after shovel dirt_path, lava bucket stone required 1200 with 40-tick growth 0->0, water bucket obsidian; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming ready pot comparator 15 not inverted 0. Red 50460879122 46 passed 1 failed new interaction test not implemented EXIT:101; green 50470304324: 47 passed, clippy 0 warnings, package x2 byte-identical 529,167 B sha256 8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-18"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "1c87191c5108abd9a0b4ab5c5d49900f11c4321784b6021084f08c6b7920b962"
+changelog = """- Slice: the twelve brick-material basic pots (`botanypots:<material>_botany_pot`: bricks, deepslate_bricks, end_stone_bricks, mossy_stone_bricks, mud_bricks, nether_bricks, polished_blackstone_bricks, prismarine_bricks, quartz_bricks, red_nether_bricks, stone_bricks, tuff_bricks) on the shared pot type with basic container/menu, carried blockstate/models/loot/recipe/lang/tags/tab; 1,207 package entries.
+- Hosted TDD: red run 50193040820 (exactly `twelve_brick_pots_are_basic_pots_on_the_shared_type` failed 0 != 12, baseline 41 passed); green run 50194495117 (`ubuntu-24.04`, push-triggered): 42 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` (placed `botanypots:stone_bricks_botany_pot`, `TAG_BRICK`, growth 10/1200, brick growth 16 -> 62 over 40 ticks vs waxed control 0, unknown brick id refused, `stone bricks + flower pot` crafts 1 with ingredients consumed), inverted `SELFTEST=1` `FAIL` `EXIT:1`.
+- Delivered package 0.2.15: 464,999 B, sha256 `1c87191c...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 13/13, skills notes/vision/ci, verify-sdk-package 1/1; 10 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the twelve brick hopper pots (`botanypots:<material>_hopper_botany_pot`) with hopper container/menu, self-harvest into twelve storage slots and downward export."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"

@@ -30,6 +30,33 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b047ca399e1eacee9160c36502b6329e7a72823a64008b0dca51ca3a3bd6308b"
+changelog = """Glass painter brush eyedropper: shift right-click on colour-able glass copies whole GlassSettings into brush keeping wholePanel; painter::eyedropped plus 2 tests; support eyedrop on brush ItemPart use_on server half with backend_of entity_is_shift_key_down, player_level, block entity data, ItemPlace::PlayerHand::edit in transaction, sneak guard in use_item; e2e phase sneak_at inversion; 100 tests. In game after eyedropper Color=255 Light=light Redstone=7 Pass=players Area=1b, after control sneak click Color=255; default PASS + EXIT=0, inverted SELFTEST=eyedropper EXIT:1 naming brush read Color=255 after sneak click. Red 50483884308 98 passed 2 failed new painter tests EXIT:101; green 50492148128: 100 passed, clippy 0 warnings, package x2 byte-identical 670,567 B sha256 b047ca399e1eacee9160c36502b6329e7a72823a64008b0dca51ca3a3bd6308b, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81"
+changelog = """Painter settings GUI: painter.rs pure settings/layout/click/command model with 17 tests; brush screen use_item -> mod_screen_open drawn in screen_render_post clicks screen_mouse_button_pressed_pre Apply client_tick_pre via send_chat; registered /glassential painter command writing held brush via ItemPlace::PlayerHand::edit; full-settings paint patch; client use_on guard; 98 tests. In game GUI brush painted block Color=3949738 Light=light, GUI-painted patch RGB 74 77 119, unclicked control brush Color=16711680 Light=none; default PASS + EXIT:0, inverted SELFTEST=painter-gui run 50475230477 EXIT:1 naming unclicked brush kept Color 16711680. Red 50465821705 87 passed 11 failed new painter tests EXIT:101; green 50475230477: 98 passed, clippy 0 warnings, package x2 byte-identical 669,197 B sha256 f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-18"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "8408f09b6eddca44e6c585390f9511eb21a04ab2311c1075a81838775b04b3fc"
+changelog = """- Slice 14: gravity glass's exact fall cut — upstream's `fallDistance * 0.2` is restored at the entity's tick post via `EntityRef::set_fall_distance` for mobs, players and guests (the sweep's fall reset stays for anything the pin writes; item entities keep the reset and are recorded as a gap, `native_entity_motion.rs:285-310`). `Mod` owns the `cuts` table, passed into `declare`, `entity_tick_post` and `player_tick_post`.
+- Hosted proof run 50192603325 (`backend=github kind=full runner_label=ubuntu-24.04`): 70 tests, default e2e PASS `EXIT:0` with cow `0.020000000298` vs air `9.667` and player `0.004311282336711884` vs air `6.593821108341217`; inverted `SELFTEST=gravity-cut` `FAIL: … read 0.004311282336711884, not the reset to 0; the inverted assertion did not observe its false premise` `EXIT:1`; package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`.
+- Delivered package 0.2.13: 639,489 B, sha256 `8408f09b...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 12/12 + glassential-e2e 17/17, skills notes/vision/ci, verify-sdk-package 1/1; 11 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the ten colour-able non-cube shapes' `block_entity_submit` tint via `BlockEntityDrawContext::model(ModelRef, tint)`."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"

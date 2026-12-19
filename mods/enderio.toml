@@ -31,6 +31,30 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "d004f2974f5bf1561bc1c3aea185f9f405d85ae9fc313e76e1261031be6f4ed5"
+changelog = """SAG mill: runtime/support/lib SAG machine + powdered coal assets/data, sag_milling coal/stone recipes, alloy_smelting dark steel recipe, tags c:dusts/coal c:obsidians c:stones; 117 tests. In game coal to powdered coal for exactly 2,400 FE from 64,000 FE buffer leaving 61,600, stone to cobblestone exactly 1 leaving 59,200, no-energy mill kept coal; powdered coal travelled by item conduit into alloy smelter and made 2 dark steel ingots for 3,200 FE with iron and obsidian consumed; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming SAG mill ground 1 powdered coal check alive. Red 50480051619 114 passed 3 failed new SAG tests EXIT:101; green accepted 50487814064 after README commit: 117 passed, clippy 0 warnings, package x2 byte-identical 201,026 B sha256 d004f2974f5bf1561bc1c3aea185f9f405d85ae9fc313e76e1261031be6f4ed5, check/fits EXIT:0; 9 frames read-open."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84"
+changelog = """Alloy smelter menu and screen: data/enderio/horizon/menu/alloy_smelter.json mod menu type with 4 container slots 2 data slots output take-only; runtime ALLOY_MENU data-slot/screen constants alloy_progress_fraction alloy_screen_layout alloy_write_data + 3 tests and compile-time screen bounds; support AlloySmelterClick opens menu on right-click, AlloySmelterScreen screen layout + screen_draw arrow, tick writes data slots; lib part registrations; leg AG; 110 tests. In game screen title Alloy Smelter menu_slots 40; iron/copper into slots 300/301 with 64,000 FE pushed; menu output conductive alloy 2 energy 60800; output clicked into player slot and inventory counts 2; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming alloy smelter menu read 2 conductive alloy. Red 50460763656 107 passed 3 failed new tests EXIT:101; green 50471859464: 110 passed, clippy 0 warnings, package x2 byte-identical 189,388 B sha256 6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84, check/fits EXIT:0; 8 frames read-open."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "b51859650c9197c9aa36e2429e557a8485bd005b4a0d46bc19bf67ee0b63aef1"
+changelog = """Alloy smelter first machine: recipe_ingredient JSON string decoder fixed for item id/tag, facing hook split into own BlockPart, ticking part empty supertrait impl, fmt fixed. In game red dye 12 from a pushed 64000 FE buffer, all inputs consumed exactly 1600 FE spent, no-energy control kept inputs; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50266396579 failed EXIT:101 43 errors missing surface; green acceptance 50446692907: 104 tests, clippy 0 warnings, package x2 byte-identical 158,565 B sha256 b51859650c9197c9aa36e2429e557a8485bd005b4a0d46bc19bf67ee0b63aef1, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"

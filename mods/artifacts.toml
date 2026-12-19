@@ -31,6 +31,24 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "8c28cd2002cdd9e4ef53e138dc3aae2413536a513e3f55462e3556c5fdb8ad22"
+changelog = """Add artifacts:snorkel (minecraft:water_breathing amplifier 0, 619-tick refresh while worn and air replenishing, ticking down under water; effect withdrawn only on unequip/disable); content assets/item/horizon item/lang/tab.\n\nProven hosted: red 50311353317 unit EXIT:101 exact 22 errors; green 50313440580 at 7ec3f5b: 54 tests pass (51 runtime + 3 schema), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, in-game carried none / worn 618t / under water 612t / resurfaced 617t / off none with vanilla-give control, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1. Package 89,366 B sha256 8c28cd2002cdd9e4ef53e138dc3aae2413536a513e3f55462e3556c5fdb8ad22."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "53c48032db394773be8e0c49df147f28c117585ca21c169924c1416f57a689c7"
+changelog = """Add the Scarf of Invisibility wearable artifact: worn in the off hand it grants invisibility (amplifier 0, duration 218t parsed) with the carried/taken-off differentials.
+
+Proven hosted in run 50167132167 and rebuilt in 50248548825 at 7ec3f5b: 53 unit tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 86,304 B sha256 53c48032db394773be8e0c49df147f28c117585ca21c169924c1416f57a689c7."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"

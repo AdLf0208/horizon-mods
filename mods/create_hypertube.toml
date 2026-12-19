@@ -28,6 +28,27 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-19"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "f01e484d26a108e6708f7b4e428ecb75d5170d6064b796fca767596cb95b67c7"
+changelog = """Multi-axis runs (corners): runtime::plan follows each tube state axis (Cell::Tube(Axis), first unvisited face of axis, jar TravelPathData/getConnectedFaces loop) instead of one straight line, and the exit follows last travel direction; lib reads axis booleans via LevelRef::block_property. In game L run arrives at x=207.5 z=9.0, control (corner removed) ends x=207.0 z=0.5 never reaching far entrance; default PASS + EXIT:0 and inverted SELFTEST FLIP FAIL + EXIT:1. Red 50430471585 (25 passed 1 failed exactly new corner test), green 50430950269: 27 tests, fmt/clippy 0 warnings, package x2 byte-identical 41,097 B sha256 f01e484d26a108e6708f7b4e428ecb75d5170d6064b796fca767596cb95b67c7, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-17"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "da6f47ef82d726dd116bb4679bc45953ed5d03137ceeee96507906079a725650"
+changelog = """Re-cut create_hypertube to the campaign pin 7ec3f5b (was 0a875da) as 0.2.2; src is unchanged.
+
+The accelerator family is blocked(no-kinetic-speed-surface): upstream's accelerator is a Create kinetic block whose only behaviour is an rpm-driven travel-speed change, and the pin exposes no rotation/kinetic API, so no inert block was shipped. The existing ride remains `travel_speed(rpm)`-tested.
+
+Hosted run 50208104665 (commit c2928fa) is green: 24 tests, 0 clippy warnings, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package: 39,675 B, sha256 da6f47ef82d726dd116bb4679bc45953ed5d03137ceeee96507906079a725650.
+"""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"

@@ -20,6 +20,25 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.2"
+published = "2026-12-19"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "629064216be0dd396a1dbf87680f4f574c9ba0842c72834f64b83bb3ed4dddb4"
+changelog = """Derived shapes: 12 red-brick shapes and 96 shape stonecutting recipes plus supports; 26.3 loot-table shape fixed so blocks drop, bare-stem offer ids, drained hotbar, give/select race as recorded. All 100 shipped red-brick stonecut recipes cut in game (offer->cell->result/count->input consumed->inventory +count), 12 shapes placed with exact state and looted 1 (double slab 2), supports crafted and placed facing. Red 50315538001 failed on new symbols; green 50436656065 (groundbox): 16 tests, clippy 0 warnings, package x2 byte-identical 83,316 B sha256 629064216be0dd396a1dbf87680f4f574c9ba0842c72834f64b83bb3ed4dddb4, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 3 frames read-open."""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-17"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "42a0ada7d0e87cfe31256496f2640dc8bc2e80114f0e6fea66e621f065281c24"
+changelog = """Add the red-brick base variants: the four red-brick blocks and their stonecutting recipes from the jar's brick blocks.
+
+Proven hosted in run 50206988511 at 7ec3f5b: 11/11 unit tests, fmt/clippy clean (0 warnings), two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 (each variant cut, placed with its facing state, loot drops exactly 1, supports crafted exact; vanilla stone offers no createdeco recipe), inverted SELFTEST FAIL/EXIT:1. Package: 24,129 B, sha256 42a0ada7d0e87cfe31256496f2640dc8bc2e80114f0e6fea66e621f065281c24.
+"""
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-16"
 game = "26.3"
