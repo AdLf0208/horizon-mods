@@ -35,6 +35,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "8c09aa40564f222c698f83f7fd3786478790c666c62629c9bcd703c774a854ca"
+changelog = """Puff mushroom forest biome: carried undergarden biome JSON/data with utherium_growth placed at the Japanese-located forest cell and Overworld control; 53 tests, 0 warnings; hosted run 50538305320 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (forest located, utherium_growth 2 at proved cell, Overworld 0) and SELFTEST EXIT:1. Package built twice byte-identical (259,675 B, sha256 8c09aa40564f222c698f83f7fd3786478790c666c62629c9bcd703c774a854ca), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-19"
 game = "26.3"
