@@ -30,6 +30,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-17"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "38afff7b2768e34a8b618a7743b6b2b7e7e1ff91efbf3fa9d718de1b774f51b8"
+changelog = """Add the multi-tank fluid drawers (fluid_1/2/4, tanks 32,000/16,000/8,000 mB): FLUID_BLOCKS carries fluid_1/2/4, block paths join DRAWER_PATHS, fluid_menu_data reports total capacity, content/recipes/lang/creative/pickaxe tag and multi-tank e2e phase with fluid2 SELFTEST; fluid_2 reads 1000/16000 water, generator 16000/16000, control empty.
+
+Proven hosted in run 50288391585 and named SELFTEST=fluid2 FAIL/EXIT:1 at 7ec3f5b: 102 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0. Package 273,386 B sha256 38afff7b2768e34a8b618a7743b6b2b7e7e1ff91efbf3fa9d718de1b774f51b8."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"

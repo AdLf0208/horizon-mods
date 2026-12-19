@@ -30,6 +30,16 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-17"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "de551d85addf1e4f5da24f01422b725fd6bef2147c81b6bc3bc44d3d556c735b"
+changelog = """Deliver the item_magnet trait family in 0.2.31 with MA-phase acceptance evidence: player Pos 0.5 101.0 0.5, pull Motion -0.11880000114440917 = 3(1-0.98^k) at k=2, boundary item at 7.55 blocks reads 0.0, stick filtered 0.0, no-magnet control 0.0; inverted SELFTEST leg pulled with EXIT:1; README drift and harness Pos reads fixed.
+
+Proven hosted in run 50267286406 (MA_ONLY) with final gates all exit 0 and package matching the tree. Package 210,202 B sha256 de551d85addf1e4f5da24f01422b725fd6bef2147c81b6bc3bc44d3d556c735b."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-16"
 game = "26.3"
