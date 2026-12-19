@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "a861e99a3144737c15298c651ce1b28adbee4ded15db2c4ee00d9b0d98ee5264"
+changelog = """Energy Transmitter area scan with per-block loss: runtime radius field + clamp, area_positions, loss, charge plus 4 tests; lib area save key info field /justdirethings area tick charge_area with rolled-back canReceive probe one transaction per receiver; e2e slice-17 phase SELFTEST=areascan; 78 tests. In game radius 2 source=0 near=980 far=0, radius 4 source=0 far=960; default PASS + EXIT:0, inverted SELFTEST=areascan EXIT:1 naming far receiver got 960 FE its lossy amount. Red 50461530376 74 passed 4 failed new tests EXIT:101; green 50478805368: 78 passed, clippy 0 warnings, package x2 byte-identical 130,868 B sha256 a861e99a3144737c15298c651ce1b28adbee4ded15db2c4ee00d9b0d98ee5264, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-18"
 game = "26.3"
