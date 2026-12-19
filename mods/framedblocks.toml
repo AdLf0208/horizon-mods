@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.32"
-published = "2026-12-17"
+version = "0.2.33"
+published = "2026-12-19"
 game = "26.3"
 file = "framedblocks.hmod"
-sha256 = "e03dd83763af2590e41a050c61d64e09255f841bacecc7b55da99eff648e22c5"
-changelog = """Framed vertical double stairs recipe: carries data/framedblocks/recipe/framed_vertical_double_stairs.json shaped ["SE"] vertical stairs + corner pillar -> 1 double stairs; phase-42 recipe leg plus SELFTEST_VERTICALDOUBLESTAIRS_RECIPE guard; 178 tests. In game grid result framedblocks:framed_vertical_double_stairs 1 with both ingredients consumed output +1, unchanged legs gold/none -> gold/diamond, verticaldoublestairs-both.png gold 3902 cyan 13446 upper band cyan 10377 vs lower 0, wrench north->east->north keeps both camos, break drops double stairs + diamond + gold, cube control gold 19090 cyan 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50462981869 e2e failed new leg result null expected 1 EXIT:1 (ladder green); green 50469677129: 178 passed, clippy 0 warnings, package x2 byte-identical 196,232 B sha256 e03dd83763af2590e41a050c61d64e09255f841bacecc7b55da99eff648e22c5, check/fits EXIT:0; 2 frames read-open."""
+sha256 = "5c8c463ff6114a6869616b904bd48590d62993f82c09fe78139db71683434a6f"
+changelog = """Framed centered panel: recipe pair forward craft framed_centered_panel 1 panel 1->0 hammer 0 centered 0->1 and reverse framed_panel 1; placed state [facing=north] exact; camo right click consumes one gold block readout minecraft:gold_block; wrench north->east->north keeps camo; from east centered band gold=10102 vs panel control 9040 vs cube 19090; break drops framed_centered_panel 1 and minecraft:gold_block 1; 181 tests. In game default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming applied camo must read minecraft:diamond_block. Red 50481350299 178 passed 3 failed new tests EXIT:101; green 50483098741: 181 passed, clippy 0 warnings, package x2 byte-identical 200,314 B sha256 5c8c463ff6114a6869616b904bd48590d62993f82c09fe78139db71683434a6f, check/fits EXIT:0; 3 frames read-open."""
 
 [[versions]]
 version = "0.2.29"
