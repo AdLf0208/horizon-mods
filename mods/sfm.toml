@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.19"
+version = "0.2.20"
 published = "2026-12-17"
 game = "26.3"
 file = "sfm.hmod"
-sha256 = "c877433c55ca2bba6f71cd51c6cf054321fb7c8b3a24cc6f02214092319a9786"
-changelog = """Water tank: artefact correction - jar/upstream tank is a drain-only six-way network water source with capacity 2^(n-1) buckets over active tanks, refusing every fill; carried recipe/loot/item form. In game in_water false->true->false, /sfm show tanks 24->30, two buckets drained without emptying, fill refused, inactive tank empty, item form inert, loot drops itself. Red 50419347012 145 passed 2 failed exactly new tests; green 50432836767: 147 tests, clippy 0 warnings, package x2 byte-identical 109,043 B sha256 c877433c55ca2bba6f71cd51c6cf054321fb7c8b3a24cc6f02214092319a9786, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1."""
+sha256 = "d11ddc3984cdc2f37f9d209f2bf97f7237057d5ed2fa3f3bd80f0bec24ed4a43"
+changelog = """Water tank recipe and advancement: carried data/sfm/recipe/water_tank.json (gbg/gpg/gbg: 6 iron bars, 2 water buckets, 1 light weighted pressure plate -> 1 water_tank) and advancement in 26.3 dialect; harness --offscreen launch, manager forceload, new phase AE crafting slot by slot, slot 200 = 1 sfm:water_tank, result taken and no ingredient survives (empty bucket remainders 101/107), advancement loads and craft grants it with revoke/grant and unknown id refused. Red 50439480547 failed at AE result null; green final 50448166246: 147 tests, clippy 0 warnings, package x2 byte-identical 109,830 B sha256 d11ddc3984cdc2f37f9d209f2bf97f7237057d5ed2fa3f3bd80f0bec24ed4a43, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.13"
