@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.17"
+version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
 file = "buildinggadgets2.hmod"
-sha256 = "6545eeb6b26b01ea15eaf98a58ae5d64f3cdd5b03f79b19828a07fa48c604eb3"
-changelog = """Building gadget FE energy: adds gadget_energy int component + horizon:item_energy capability for the building gadget, EnergyView/energy_cost/clamp_energy runtime rules (500000 max, 50/cell, not enough energy), /buildinggadgets2 energy [n], and energy-capped build/status replies. In game 0 FE -> 0 cells + not enough energy, 100 -> 2, 250 -> 5, full -> 8, creative free; SELFTEST rejects all 28 phases with EXIT:1. Red 50419446182 (100 passed 4 failed), green 50427852334: 105 tests, fmt/clippy 0 warnings, package x2 byte-identical 128,572 B sha256 6545eeb6b26b01ea15eaf98a58ae5d64f3cdd5b03f79b19828a07fa48c604eb3, check/fits EXIT:0, e2e PASS + EXIT:0; 2 frames read-open. Known dormant per-placed-cell charge under no-cancellable-placement."""
+sha256 = "0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9"
+changelog = """Per-gadget upstream FE buffers registered as horizon:item_energy capability and read by plans/status: exchange 500,000 FE at 100/cell, Cut/Paste 5,000,000 at 50, Copy/Paste 1,000,000 (Copy free), destruction 2,000,000 at 50; destination plan stores affordable prefix and names not enough energy when short; /buildinggadgets2 energy [n] works on all five clamped to each capacity. Red 50435431043 failed 109 passed 3 failed exactly new tests; green 50437564288 (groundbox): 112 tests, clippy 0 warnings, package x2 byte-identical 132,109 B sha256 0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST 28/28 phases rejected (82 assertions) EXIT:1; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.15"
