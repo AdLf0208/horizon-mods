@@ -14,6 +14,14 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.2.0"
+published = "2026-12-19"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "452d0c2c681411cb0ee14d7ebc9c07131767b191ea5d9d3ccfb5aaa417ee482c"
+changelog = """Exact room check landed: MINIMUM_FREE_SPACE_BELOW 1.0, probe_box normalised upstream AABB [x-0.1,y-0.5,z-0.1,x+0.1,y,z+0.1], has_room refuses when a leaf is below or LevelRef::has_collisions finds anything; block_animate_tick uses world-space collision instead of block-local approximation. In game room leg stone floor under canopy keeps count flat; default PASS + EXIT:0, inverted SELFTEST (ambient shed + probe column) EXIT:1. Red 50423254542 failed 11 passed 2 failed exactly new tests; green 50436704583: 13 tests, clippy 0 warnings, package x2 byte-identical 19,293 B sha256 452d0c2c681411cb0ee14d7ebc9c07131767b191ea5d9d3ccfb5aaa417ee482c, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-16"
 game = "26.3"
