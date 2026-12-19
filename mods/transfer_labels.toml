@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.16"
+version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
 file = "transfer_labels.hmod"
-sha256 = "6bd7edf1e10c55b2b9257f33f5473870218523cf789d07e2dc7683cbf6aadcd3"
-changelog = """Exact move retry within one activation: when an exact-transfer gather is refused by a destination slot, the planner continues to the next source slot whose own exact attempt fits (upstream ItemFilter.transferItems continue). In game phase W: refused 32 stone falls through, 16 dirt moves while 32 stone stays; inverse SELFTEST=exact-retry? named leg FAIL + EXIT:1. Red 50416302427 (134 passed 3 failed on exactly the 3 new tests), green 50417479761 and final 50419298274: 137 tests, fmt/clippy 0 warnings, package x2 byte-identical 88,755 B sha256 6bd7edf1e10c55b2b9257f33f5473870218523cf789d07e2dc7683cbf6aadcd3, check/fits EXIT:0, e2e PASS + EXIT:0."""
+sha256 = "5419d700c611dfb6ec2b194f40a3d964ba86f5a7b38310590abfedbefe720e0f"
+changelog = """Label client billboard: implements a world-drawn billboard for labels via submit_custom_geometry/render_level_stage with standalone models + runtime sprites (client Tick sync, four icon models) at the label block face; no click shape route at pin (blocked). In game the billboard icon draws over the chest west face at 202,101,8, absent after removal and in control frames; 4 menu frames match parsed replies; SELFTEST inversion FAIL + EXIT:1. Red 50427230306 (137 passed 3 failed on exactly 3 new tests), final package 50431560487: 141 tests, fmt/clippy 0 warnings, package x2 byte-identical 96,452 B sha256 5419d700c611dfb6ec2b194f40a3d964ba86f5a7b38310590abfedbefe720e0f, check/fits EXIT:0, e2e PASS + EXIT:0; 10 frames read-open."""
 
 [[versions]]
 version = "0.2.10"
