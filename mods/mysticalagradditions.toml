@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "b06c84274072663f7bcf0c9bb99904167f355b380e56241296d7c1cfec444d00"
+changelog = """Paxel axe action: all six paxels now carry the minecraft:axe block_transformer so useOn strips logs before trying shovel actions; 30 tests, 0 warnings; hosted run 50529737937 default e2e PASS EXIT:0 (oak log -> stripped_oak_log by paxel click, stick control unchanged) and SELFTEST=1 EXIT:1. Package built twice byte-identical (197,369 B, sha256 b06c84274072663f7bcf0c9bb99904167f355b380e56241296d7c1cfec444d00), check/fits EXIT:0; 5 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-19"
 game = "26.3"
