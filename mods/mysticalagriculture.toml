@@ -21,12 +21,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
-version = "0.2.24"
+version = "0.2.25"
 published = "2026-12-17"
 game = "26.3"
 file = "mysticalagriculture.hmod"
-sha256 = "a6cc4a3bac505eec0e279ca1f73c60845be46961efde8cde5e2009e7e3759ee2"
-changelog = """Tier-5 netherite crop family: netherite_crop/netherite_essence/netherite_seeds carried with blockstate/mature model, seed recipe (4 supremium essence + 4 netherite ingots + prosperity base; item material no new tag), 8-ring 8 essence -> 1 netherite ingot conversion; 16 generated content files. In game growth age 0->7 after 380 ticks, mature drops netherite_essence x1 + netherite_seeds x1 and 0 netherite items, young 1 seed, seed recipe with control, 8-ring conversion with short-ring control empty; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed drops. Red 50450773220 failed at cannot give netherite_seeds; green 50453842102 (groundbox): 15 tests, clippy 0 warnings, package x2 byte-identical 159,936 B sha256 a6cc4a3bac505eec0e279ca1f73c60845be46961efde8cde5e2009e7e3759ee2, check/fits EXIT:0; 17 frames read-open."""
+sha256 = "c18cc3c19be04d5f8969019646bd91768f6e7a23fed30037468e8f588c8cb842"
+changelog = """Tier-3 prismarine crop family: prismarine_crop/prismarine_essence/prismarine_seeds carried with 22 generated assets/data files, prismarine_agglomeratio recipe (2 prismarine crystals + 2 prismarine shards), seed recipe and essence conversion; tests. In game prismarine growth PASS after 400 ticks, age 7 drops 1 prismarine_essence + 1 prismarine_seeds and 0 prismarine shards, young drops 1 seed, craft cases pass; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming age-7 crop dropped 1 prismarine_essence vs expected 0. Red 50461183033 e2e failed cannot give prismarine_seeds EXIT:1 (ladder green 15); green 50462924249: 15 passed, clippy 0 warnings, package x2 byte-identical 167,289 B sha256 c18cc3c19be04d5f8969019646bd91768f6e7a23fed30037468e8f588c8cb842, check/fits EXIT:0; 18 frames read-open."""
 
 [[versions]]
 version = "0.2.21"
