@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "b43732ad8bdea3e9e2dfe763a3838db19a22c1e7a20891b221616ea6582a3d84"
+changelog = """Node-menu overclocker slot: item-backed slot 9 accepts laserio:overclocker_node up to eight; click with carried item inserts one, empty-hand click removes one, /laserio info follows; two west extract cards both move with one installed while removal leaves second idle; 77 tests. In game phase NODEOVERCLOCKMENU: item absent north 5 south 0, readout after menu click west node overclockers 1, menu slot laserio:overclocker_node x1, item installed north +6 south +5, removal click lines 0, after removal north +4 south +0; default PASS + EXIT:0, inverted SELFTEST_NODEOVERCLOCKMENU EXIT:1 naming readout west node overclockers 1 after click cards moved north +6 south +5. Red 50455796576 compile 33 errors in new test block EXIT:101; green 50483352180: 77 passed, clippy 0 warnings, package x2 byte-identical 124,600 B sha256 b43732ad8bdea3e9e2dfe763a3838db19a22c1e7a20891b221616ea6582a3d84, check/fits EXIT:0; 5 frames read-open."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
