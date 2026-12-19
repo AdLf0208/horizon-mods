@@ -70,6 +70,8 @@ pub struct State {
     pub restock_due: BTreeSet<u128>,
     /// The tick of each player's last kit use: one click can arrive as two packets.
     pub kit_used: HashMap<u128, u64>,
+    /// Staff UUID → online target UUID → order of the last successful random teleport.
+    pub teleport_visits: HashMap<u128, HashMap<u128, u64>>,
     /// Staff chat and social spy lines for the tick's end: a hook can't always reach players.
     pub outbox: Vec<Queued>,
     pub invsee: Invsee<Held>,
@@ -148,6 +150,7 @@ impl State {
             restores: BTreeSet::new(),
             restock_due: BTreeSet::new(),
             kit_used: HashMap::new(),
+            teleport_visits: HashMap::new(),
             outbox: Vec::new(),
             invsee: Invsee::default(),
             invsee_pending: Vec::new(),

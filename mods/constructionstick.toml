@@ -29,6 +29,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "5dbcd212e2d3de0fd520de5e145721e30755fee8bd0b5bb8a9dc6624238d3ba2"
+changelog = """Add the direction option's supporting-block property copy: copy_orientation reads facing/rotation/axis/half/shape/slab-type from the support's block_state via block_state_string/id round-trip for each construction cell; direction=player keeps vanilla base state (deviation recorded).
+
+Proven hosted in runs 50272593649 and 50274293845 at 7ec3f5b: 74 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 with read-open frame and named SELFTEST=direction FAIL/EXIT:1. Package 148,596 B sha256 5dbcd212e2d3de0fd520de5e145721e30755fee8bd0b5bb8a9dc6624238d3ba2."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
