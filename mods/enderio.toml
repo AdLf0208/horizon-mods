@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "b51859650c9197c9aa36e2429e557a8485bd005b4a0d46bc19bf67ee0b63aef1"
+changelog = """Alloy smelter first machine: recipe_ingredient JSON string decoder fixed for item id/tag, facing hook split into own BlockPart, ticking part empty supertrait impl, fmt fixed. In game red dye 12 from a pushed 64000 FE buffer, all inputs consumed exactly 1600 FE spent, no-energy control kept inputs; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50266396579 failed EXIT:101 43 errors missing surface; green acceptance 50446692907: 104 tests, clippy 0 warnings, package x2 byte-identical 158,565 B sha256 b51859650c9197c9aa36e2429e557a8485bd005b4a0d46bc19bf67ee0b63aef1, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
