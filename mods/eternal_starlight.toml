@@ -33,12 +33,12 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
-version = "0.2.18"
+version = "0.2.19"
 published = "2026-12-17"
 game = "26.3"
 file = "eternal_starlight.hmod"
-sha256 = "3f58ec0ce1aadbaccf9e5eaa0ecb598a70f7a57e96eb4e057385db3f4edbacdb"
-changelog = """Add full ore stage: all 14 minecraft:ore configured features, 20 placed features including upper/lower variants, 26 new ore blocks; red 50390800901 failed missing deepsilver_ore (configured) 35 passed/1 failed EXIT:101; green 50393584842 e2e PASS/EXIT:0 SELFTEST=1 FAIL/EXIT:1 and delivered 50395922982 at 7ec3f5b: 36 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0; in game all 26 new ore states censused at least once, glowing differentials 356 (nightfall mud) and 244 (voidstone) where 0.2.16 measured 0. Package 204,382 B sha256 3f58ec0ce1aadbaccf9e5eaa0ecb598a70f7a57e96eb4e057385db3f4edbacdb."""
+sha256 = "24b2591d6b4e23d74d29ac07c880c52e9f1aa17d9ba5dabb71aab9cb318f4cc3"
+changelog = """Ore resource items and loot: carries deepsilver/malarite/saltpeter/starcore/starlit diamond items plus 26 ore loot tables upgraded to the 26.3 shape (silk touch via minecraft:tool/can_silk_touch); ice family blocks gain minecraft:glass sound and map_color 5. Red 50405869769 (2 new tests fail), green 50414264855: 38 tests, fmt/clippy clean, package x2 byte-identical, check/fits EXIT:0, e2e PASS + EXIT:0 (drops x1/x3/x1/x1/x1/x6, stone control x1, silk block x1), inverted SELFTEST EXIT:1. Package 215,154 B sha256 24b2591d6b4e23d74d29ac07c880c52e9f1aa17d9ba5dabb71aab9cb318f4cc3."""
 
 [[versions]]
 version = "0.2.13"
