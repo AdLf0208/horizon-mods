@@ -36,12 +36,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.31"
+version = "0.2.32"
 published = "2026-12-17"
 game = "26.3"
 file = "integrateddynamics.hmod"
-sha256 = "b78ef4066b4026b59e9677f3f13e2d2a776aa4c373bf8f829b8f270626cf0454"
-changelog = """Block Reader: Part::BlockReader, PartSlots::block_reader_faces, BlockAspect posx/posy/posz/light/block, BlockView, block_reading, block_redstone_level clamp + 4 tests; saved-flag blockreader_<face>, block_aspect, block_view position/getMaxLocalRawBrightness/non-air, blocks info line east=posx:201,posy:102,posz:202,light:15,block:15; AO item click, AP aspects/differentials/refusal. Red 50444636359 failed exactly a_block_reads_its_position_light_and_presence_exact_and_carries_the_clamp (93 passed 1 failed); green 50446752548: 94 tests, clippy 0 warnings, package x2 byte-identical 229,849 B sha256 b78ef4066b4026b59e9677f3f13e2d2a776aa4c373bf8f829b8f270626cf0454, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=AP EXIT:1 (posy 102 expected 103)."""
+sha256 = "7f80ce0078c624a94f6cc98637634ea436c33ead50dc28d93d18657a06c835db"
+changelog = """Block Reader string aspects: BlockAspect Dimension/Biome added to ALL seven; block_reading returns 0 for strings; BlockTextView + block_text_reading exact text (None for channel aspects, empty for absent biome); block_text_view uses level.dimension().id + level.biome_at; recompute carries first string-aspect reading into every Variable Store touching network; blocks info line lists all seven aspects; new unit test + round-trip. In game AQ/AQ2: Block Reader east face above End store, dimension exact string:minecraft:the_end into store channel 0, biome natural -> fillbiome plains -> desert; default PASS + EXIT:0, SELFTEST=AQ EXIT:1 naming stored string:minecraft:the_end vs expected the_nether. Red 50452543220 new test not yet implemented 94 passed 1 failed EXIT:101; green 50454216833: 95 tests, clippy 0 warnings, package x2 byte-identical 231,514 B sha256 7f80ce0078c624a94f6cc98637634ea436c33ead50dc28d93d18657a06c835db, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.29"
