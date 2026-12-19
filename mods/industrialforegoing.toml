@@ -30,6 +30,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-18"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "48d4c03c1da412d4a1447a85add01197ec1b36c9d1fc63726523260d735bf7e2"
+changelog = """Add the Resourceful Furnace: 3 one-item inputs, 3 outputs, drain-only 16,000 mB essence tank, 10,000 FE buffer at 40 FE/t, 100-tick shared bar, (int)(experience*20) mB per smelted item; one iron ore -> iron ingot with essence 0->14 mB and buffer 10,000->9,960 FE; three ores -> 48 mB, outputs iron x2 gold x1; full outputs keep ore and spend nothing; 10 mB drained.
+
+Proven hosted in run 50297293866 at 7ec3f5b: 905 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=resourceful FAIL/EXIT:1. Package 867,638 B sha256 48d4c03c1da412d4a1447a85add01197ec1b36c9d1fc63726523260d735bf7e2."""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-18"
 game = "26.3"

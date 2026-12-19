@@ -17,6 +17,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.43"
+published = "2026-12-17"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "677e932dae776071d72da46a36bb17afbdd4fda04bcf24fc92445dda5cb203f7"
+changelog = """Add the robot auto feeder's nested container extraction: feeder_first_source (loose inventory first, then nested rows in read order), glue extracts canned food from a bundle transaction and returns the tin can; Curios and shulker containers stay blocked as recorded.
+
+Proven hosted in run 50277909592 at 7ec3f5b: 257 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (food 10 -> 12, exactly 2,560 FE, bundle [tin_can, canned_food x1]) and inverted SELFTEST EXIT:1. Package 509,045 B sha256 677e932dae776071d72da46a36bb17afbdd4fda04bcf24fc92445dda5cb203f7."""
+
+[[versions]]
 version = "0.1.42"
 published = "2026-12-16"
 game = "26.3"
