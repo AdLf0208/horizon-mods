@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.34"
+version = "0.2.35"
 published = "2026-12-17"
 game = "26.3"
 file = "hostilenetworks.hmod"
-sha256 = "590777dcee074b810e1c029b2217541ed42067808c898a984b6dafb4e7ef2600"
-changelog = """Ender dragon data model row: 32nd data model ender_dragon re-derived from jar (sim_cost 4096, Prediction Matrix input, end_prediction base drop x1, fabricator rows dragon_breath x16 and dragon_egg x1, no optional row). In game model readout data 1254; chamber runs read 1021056 then 42112 FE exact 239x4096 each; base slot x5 then x6; fabricator outputs dragon_breath x16 and dragon_egg x1 while enderman rows unchanged; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50437547582 failed 61 passed 1 failed exactly the_ender_dragon_model_carries_upstreams_table; green 50438263960 (groundbox): 62 tests, clippy 0 warnings, package x2 byte-identical 81,390 B sha256 590777dcee074b810e1c029b2217541ed42067808c898a984b6dafb4e7ef2600, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "b0741cb20d29beab2c75747ebcb7227aa88e071a3a454c3cdf9c53cc08f7a0a2"
+changelog = """Warden data model row: runtime WARDEN const + MODELS entry + table test; e2e phase 41. Warden model set at 2,000,000 FE with tier self_aware data 1254; base-drop slot merges end_prediction x6->x7->x8; FE 2000000->1388160->776320 exactly 611,840 per run (239x2560); fabricator rows 0-1 produce echo_shard x2 and sculk_catalyst x4, optional rows excluded, earlier outputs unchanged; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50457670826 warden is carried test failed 62 passed 1 failed EXIT:101; green 50459165699: 63 passed, clippy 0 warnings, package x2 byte-identical 81,652 B sha256 b0741cb20d29beab2c75747ebcb7227aa88e071a3a454c3cdf9c53cc08f7a0a2, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.26"
