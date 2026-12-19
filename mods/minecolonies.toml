@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "9aff46eaa5a01952d1ae64dd39d6c9da480094b00bafbcf90dc00212a1555b13"
+changelog = """Stonemason multi-count recipe: the stonemason now plans its end_stone recipe from the jar (8 sandstone + 1 ender pearl -> 8 end_stone) with a transaction-shaped CraftPlan and a job info crafted count; 117 tests, 0 warnings; hosted run 50531357585 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (7 sandstone + 1 pearl unchanged, +1 sandstone -> 8 end stone, job info 3 items crafted +1) and SELFTEST EXIT:1. Package built twice byte-identical (108,087 B, sha256 9aff46eaa5a01952d1ae64dd39d6c9da480094b00bafbcf90dc00212a1555b13), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-19"
 game = "26.3"
