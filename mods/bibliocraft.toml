@@ -31,6 +31,16 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "2b93e3e8b867715e6596e48b7c6c476f1793d84155d3cfaec41f76943768b6a1"
+changelog = """Add the disc rack family (floor and wall forms): the disc rack slot behaves as upstream, e2e PASS with a read-open frame after the break; the two blocked rows (start_riding_target, count_bookshelves) stand at 7ec3f5b.
+
+Proven hosted in run 50274232621 at 7ec3f5b: 58 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1 naming the disc rack slot. Package 2,212,654 B sha256 2b93e3e8b867715e6596e48b7c6c476f1793d84155d3cfaec41f76943768b6a1."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
