@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "cc235ca07d4a9fb08d5e401ebbf4820393b6f45cd2cdd3ab6593112482a6470f"
+changelog = """Six paxels (jar has inferium, prudentium, tertium, imperium, supremium, awakened supremium; no insanium): runtime PaxelTier/PAXEL_TIERS plus two tests exact tier table and declarations; six content item declarations minecraft:tool pickaxe/axe/shovel correct-for-drops, enchantable, attack modifiers, durability; e2e phase; 29 tests. In game registry PASS 6 paxels bind; breaking stone with paxel gave minecraft:cobblestone 1 while stick gave {}, inferium paxel read minecraft:damage 1 after one block; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50486672844 27 passed 2 failed paxel tier table not yet implemented EXIT:101; green 50498108695: 29 passed, clippy 0 warnings, package x2 byte-identical 196,639 B sha256 cc235ca07d4a9fb08d5e401ebbf4820393b6f45cd2cdd3ab6593112482a6470f, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-17"
 game = "26.3"
