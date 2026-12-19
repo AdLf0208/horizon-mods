@@ -14,12 +14,12 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.5.0"
+version = "0.6.0"
 published = "2026-12-17"
 game = "26.3"
 file = "fallingleaves.hmod"
-sha256 = "07f3928bcd97c884c2a63ab334409f7a50f1ac3d608eef89ec3a879790b88b78"
-changelog = """Config file + native settings: register_configs creates config/fallingleaves-common.toml with 19 upstream 1.17.1 keys/defaults; config_loading/config_reloading parse into cell with live mtime reload; 8 native settings on Options > Mods persisting back to file; every landed route reads live config; /fallingleaves config readout; corrected rate formula to 1.17.1 rate/10/75 (leaf 0.01333, snow 0.02, persistent sheds by default); 27 tests. In game snowflakeSpawnRate 0 flat 44/44 vs 30 grows 51/95, enabled=false flat, persistent canopy flat at dropFromPlayerPlacedBlocks=false and grows true, settings toggle persists to file; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50452785571 17 passed 11 failed new config tests EXIT:101; green 50461099099: 27 tests, clippy 0 warnings, package x2 byte-identical 30,278 B sha256 07f3928bcd97c884c2a63ab334409f7a50f1ac3d608eef89ec3a879790b88b78, check/fits EXIT:0; 3 frames read-open."""
+sha256 = "e7baf3ceb81e5f1d832f448eeeae82fcc2d04e931142278373cd3df677c281a6"
+changelog = """startingSpawnRadius client radius gate: runtime Chebyshev maximum_distance + inside_spawn_radius (strict <, 0 disables), readout shows startingSpawnRadius, two new tests; lib block_animate_tick runs radius gate first using local_player and entity position reading config; e2e legs 2j/2k with random_tick_speed 0; 29 tests. In game radius 23 flat CR0=254->CR1=254 under canopy with rate doubled, after tp 30 blocks away CR2=254->CR3=257; default PASS + EXIT:0, inverted SELFTEST EXIT:1 with 11 inversions. Red 50463981546 27 passed 2 failed new tests EXIT:101; green 50467908157: 29 passed, clippy 0 warnings, package x2 byte-identical 31,435 B sha256 e7baf3ceb81e5f1d832f448eeeae82fcc2d04e931142278373cd3df677c281a6, check/fits EXIT:0; 4 frames read-open."""
 
 [[versions]]
 version = "0.2.0"
