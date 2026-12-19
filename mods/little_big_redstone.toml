@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.17"
-published = "2026-12-17"
+version = "0.2.18"
+published = "2026-12-19"
 game = "26.3"
 file = "little_big_redstone.hmod"
-sha256 = "a0e96bd680fe8cdda06e78a8fcb717041548b1a3abb26605da7a7ead5e8f524f"
-changelog = """Logic debugger board view: /lbr circuit <pos> debug one line per component in board order with live signal at each input port and emitted output; runtime Command::Debug parse branch, Circuit::debug_lines plus 3 tests; support evaluated inspect, debug action/usage/readout/help, 1 test, usage-level test extended; debugger phase and SELFTEST=array; 131 tests. In game AND scene both inputs 15 read slot0 input north face in 15 out 15, slot1 input south face in 15 out 15, slot2 AND gate in 15,15 out 15, slot3 output east in 15 out 15; saved data unchanged around it; removing north input reads north 0 gate in 0,15 out 0 east 0 south 15; stone cell replies no microchip; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1 naming expected north face in 0 out 0 missing. Red 50469051277 127 passed 3 failed new debugger tests at todo EXIT:101; green 50483676295: 131 passed, clippy 0 warnings, package x2 byte-identical 320,813 B sha256 a0e96bd680fe8cdda06e78a8fcb717041548b1a3abb26605da7a7ead5e8f524f, check/fits EXIT:0; 11 frames read-open."""
+sha256 = "3734e165e56906c1cd9272daf27512338e7fb010ede07412195fab4e5be109cb"
+changelog = """Logic component items plus redstone bit: 19 logic_components items plus redstone_bit (20 new ids) carried and given in game; support constants and 3 tests; 103 new content files via carry_components.py --check clean; craft_check bit + 18 component recipes + control; e2e component phase SELFTEST reassigned and debugger moved to SELFTEST=debugger; 134 tests. In game all 20 ids arrive and unknown id red_gate refused, and_gate crafts from jar shaped recipe with ingredients consumed, component on microchip changes nothing; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming little_big_redstone:and_gate item is in inventory. Red 50488138148 131 passed 3 failed new family tests EXIT:101; green 50488763864: 134 passed, clippy 0 warnings, package x2 byte-identical 352,329 B sha256 3734e165e56906c1cd9272daf27512338e7fb010ede07412195fab4e5be109cb, check/fits EXIT:0; 11 frames read-open."""
 
 [[versions]]
 version = "0.2.13"
