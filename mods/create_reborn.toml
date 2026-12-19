@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.21"
+published = "2026-12-19"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "b4978516b547f05225330a6bbfb063f5d01de1438b38d0b0307e5115f9bb19ff"
+changelog = """Mechanical saw: create_reborn mechanical_saw block entity with SawingRecipe table (2 carried cutting recipes), shaft-driven speed class, container insert/take, cutting progress and generated assets (31 PNGs, 0 not identical to jar); 118 tests, 0 warnings; hosted run 50537284345 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (shaft driven, alloy -> 6 shafts, bamboo mosaic cut, craft) and SELFTEST EXIT:1. Package built twice byte-identical (127,495 B, sha256 b4978516b547f05225330a6bbfb063f5d01de1438b38d0b0307e5115f9bb19ff), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.1.20"
 published = "2026-12-17"
 game = "26.3"
