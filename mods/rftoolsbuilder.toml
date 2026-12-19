@@ -43,12 +43,12 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
-version = "0.2.31"
+version = "0.2.32"
 published = "2026-12-19"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
-sha256 = "4b6d60971b072aac5d8e2faf69f65e9b611253452f8c0036975717e0255ed7c5"
-changelog = """Builder infusion factor: runtime/support infusion factor cost and speed multipliers plus infuser feed; 166 tests. In game infusion 0.5, spent 33750 FE, buffer 966250; speed differential 125 quarried/complete vs 64 quarried; GUI/hud/hilight/projector frames read-open; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and family SELFTEST=infusion run 50469361899 naming infused quarry spent 33750 FE expected 40500. Red 50455718307 missing MAX_INFUSE/infusion_factor/cells_per_tick/EnergyStatus.infused EXIT:101; green 50473122556: 166 passed, clippy 0 warnings, package x2 byte-identical 206,708 B sha256 4b6d60971b072aac5d8e2faf69f65e9b611253452f8c0036975717e0255ed7c5, check/fits EXIT:0; 39 frames read-open."""
+sha256 = "3264cf1c43946ca920b2e091782f217c30421c6c2a309fcbab4919aa2e7030a2"
+changelog = """Shield projector own infused level: ShieldStatus.infused and infusion factor on shieldstatus; support shield_spike(infused, mode), shield_tick reads saved level via infused_of; e2e phase SELFTEST=shieldinfusion; 168 tests. In game infusion 0.5 renders 1 hits x 6.2, 125/200000 FE, cow 3.75 vs plain 1 hits x 5.0, 0/200000 FE, cow 5.0; spent on two spikes infused 1750 FE vs plain 2000 FE; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming infused shield spent 1750 FE expected plain 2000. Red 50479984010 E0560 ShieldStatus.infused and E0425 shield_spike EXIT:101; green 50488541433: 168 passed, clippy 0 warnings, package x2 byte-identical 207,612 B sha256 3264cf1c43946ca920b2e091782f217c30421c6c2a309fcbab4919aa2e7030a2, check/fits EXIT:0; 26 frames read-open."""
 
 [[versions]]
 version = "0.2.25"
