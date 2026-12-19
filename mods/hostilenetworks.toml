@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.33"
+version = "0.2.34"
 published = "2026-12-17"
 game = "26.3"
 file = "hostilenetworks.hmod"
-sha256 = "a35fc42187397b9ad7efb28109789977f1b890aa31235e0c5ac9cdd46de071eb"
-changelog = """Enderman model row (31st data model): built-in hostilenetworks:enderman table row (sim_cost 512, Prediction Matrix input, end_prediction base drop x1, ender_pearl x16 and end_crystal x1 fabricator rows; 18 endermanoverhaul variants not carried). In game self-aware enderman model runs twice at exactly 122,368 FE each (239x512), merges end_prediction into base slot x3->x4, and recursions fabricate ender_pearl x16 (row 0) and end_crystal x1 (row 1) with earlier outputs unchanged. Red 50424164858 (60 passed 1 failed), green 50425790396: 61 tests, fmt/clippy 0 warnings, package x2 byte-identical 81,191 B sha256 a35fc42187397b9ad7efb28109789977f1b890aa31235e0c5ac9cdd46de071eb, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
+sha256 = "590777dcee074b810e1c029b2217541ed42067808c898a984b6dafb4e7ef2600"
+changelog = """Ender dragon data model row: 32nd data model ender_dragon re-derived from jar (sim_cost 4096, Prediction Matrix input, end_prediction base drop x1, fabricator rows dragon_breath x16 and dragon_egg x1, no optional row). In game model readout data 1254; chamber runs read 1021056 then 42112 FE exact 239x4096 each; base slot x5 then x6; fabricator outputs dragon_breath x16 and dragon_egg x1 while enderman rows unchanged; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50437547582 failed 61 passed 1 failed exactly the_ender_dragon_model_carries_upstreams_table; green 50438263960 (groundbox): 62 tests, clippy 0 warnings, package x2 byte-identical 81,390 B sha256 590777dcee074b810e1c029b2217541ed42067808c898a984b6dafb4e7ef2600, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.26"
