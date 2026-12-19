@@ -14,12 +14,12 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.3.0"
-published = "2026-12-19"
+version = "0.4.0"
+published = "2026-12-17"
 game = "26.3"
 file = "fallingleaves.hmod"
-sha256 = "d20e2f2bc0774fbf2bcbe856e64738b2ae6fc99a3839de3f6e031f42b2c4a700"
-changelog = """Snow particles: SNOWFLAKE_SPAWN_CHANCE 0.015, should_spawn_snow, is_snowy_top/is_snowy, FallingSnow provider and jar falling_snow sprite set, /fallingleaves spawned-snow; villager branch approximated via #minecraft:spawns_snow_foxes, decay/hit bursts not ported. Red 50440151698 failed 14 passed 3 failed exactly snow tests; green 50444249869: 17 tests, clippy 0 warnings, package x2 byte-identical 22,287 B sha256 d20e2f2bc0774fbf2bcbe856e64738b2ae6fc99a3839de3f6e031f42b2c4a700, check/fits EXIT:0; default PASS + EXIT:0 (SN0=0->SN1=23, differential SN2=25->SN3=25), inverted SELFTEST EXIT:1 4 assertions; 2 frames read-open."""
+sha256 = "35212d2b384df6218b7724eb42735105a63bc49e3fb93bffb1c4521c5016b7cb"
+changelog = """Snow burst on break path: hit_snow_burst pure rule binomial 6 trials capped at 6 only when snowy; break_snow runs after leaf burst on every leaf break, snowy = #minecraft:spawns_snow_foxes OR snow at column top via surface_heights + block_state, biome via biome_at/biome_in_tag, shared room_below probe, counted only when send_particles accepts. Red 50447475110 failed 17 passed 1 failed exactly hit_snow_burst_is_six_trials_and_only_when_snowy; green 50448479397 (groundbox): 18 tests, clippy 0 warnings, package x2 byte-identical 23,417 B sha256 35212d2b384df6218b7724eb42735105a63bc49e3fb93bffb1c4521c5016b7cb, check/fits EXIT:0; default PASS + EXIT:0 (snow-break try 1 PRE=20 POST=26, differential PRE=26 POST=26), inverted SELFTEST 6 assertions EXIT:1; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.0"
