@@ -20,12 +20,12 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
-version = "0.1.5"
+version = "0.1.6"
 published = "2026-12-17"
 game = "26.3"
 file = "moreoverlays.hmod"
-sha256 = "42b27f2cc980d639b10b68d0aad84fccb6139a436543a179ebde0e58fcf91eec"
-changelog = """Add the exact collision + liquid test from the jar's checkCollision branch (TEST_BB AABB(0.3,0,0.3,0.7,1,0.7) plus vanilla inclusive floored liquid endpoints); collision reads has_collisions/collision_boxes/block_collision and fluid_shape.\n\nProven hosted: red 50296937897 47 passed/10 new failed EXIT:101; green delivered run 50369750402 at 7ec3f5b: 57 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, e2e PASS/EXIT:0 (holes dry red 640 -> water red 314 parsed liquid=1 -> slab red 314 parsed collide=1; control leg draws nothing), inverted SELFTEST EXIT:1 rejecting all six collision assertions, 5 read-open frames. Package 33,271 B sha256 42b27f2cc980d639b10b68d0aad84fccb6139a436543a179ebde0e58fcf91eec."""
+sha256 = "95eb97ab1f01bf7ebdc8328c4fd3e81e4b866b8db03377035c7a5751687d1116"
+changelog = """getSpawnModeAt below-block tests: runtime below_box_cells eight inclusive floored cells (x..=x+1,y-1..=y,z..=z+1) and spawn_candidate cell_replaceable && !below_empty && !below_liquid; glue sums LevelRef::fluid_shape over cells into parsed below counter skips non-replaceable cells; 59 tests. In game collision-belowLiquid red 314 vs both-dry 640, parsed moreoverlays light pass veto collide=0 liquid=0 below=1; water/slab legs 314 unchanged; sunset inverted SELFTEST EXIT:1 with 37 inverted assertions rejected naming wet-below cross 314/640 and belowLiquid log below=1. Red 50469002828 56 passed 3 failed new below-box tests EXIT:101; green 50480477088: 59 passed, clippy 0 warnings, package x2 byte-identical 34,576 B sha256 95eb97ab1f01bf7ebdc8328c4fd3e81e4b866b8db03377035c7a5751687d1116, check/fits EXIT:0; 4 frames read-open."""
 
 [[versions]]
 version = "0.1.3"
