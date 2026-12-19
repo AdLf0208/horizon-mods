@@ -20,6 +20,14 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.6"
+published = "2026-12-19"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "9a0ae16c7ba0dc2c78acf79db83bf37e4412fb65cd52536ca8adf34f87cce27b"
+changelog = """Netherite nugget item: runtime ShapelessCraft, NETHERITE_INGOT/NETHERITE_NUGGET constants, craft_shapeless plus 2 tests; gen_data and gen_assets outputs; craft_check new cases; regenerated data 143 files and assets 93 files; 24 tests. In game slot 200 createdeco:netherite_nugget x9 grid empty inventory +9, netherite scrap control slot 200 empty; default PASS + EXIT:0, inverted STONECUT SELFTEST EXIT:1. Red 50474914753 18 errors all inside two new tests EXIT:101; green 50476774007: 24 passed, clippy 0 warnings, package x2 byte-identical 99,166 B sha256 9a0ae16c7ba0dc2c78acf79db83bf37e4412fb65cd52536ca8adf34f87cce27b, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-19"
 game = "26.3"
