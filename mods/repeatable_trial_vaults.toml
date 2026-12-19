@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-19"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "231152f9e87d66ef922355b9b97c327dbd96dfaf9406aef6f19bc4a3cd172e47"
+changelog = """Carried pt_br translation in gold tooltip line: assets/repeatable_trial_vaults/lang/pt_br.json from jar plus unit test the_carried_lang_files_translate_the_tooltip_key; 16 tests, 0 warnings; hosted run 50544749826 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (pt_br hover shows Pode Resetar os Cofres de Teste vs en_us Can Reset Trial Vaults; 18 inversions) and SELFTEST EXIT:1. Package built twice byte-identical (14,561 B, sha256 231152f9e87d66ef922355b9b97c327dbd96dfaf9406aef6f19bc4a3cd172e47), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-19"
 game = "26.3"
