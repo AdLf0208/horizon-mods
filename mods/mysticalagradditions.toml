@@ -34,12 +34,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.3"
-published = "2026-12-19"
+version = "0.2.4"
+published = "2026-12-17"
 game = "26.3"
 file = "mysticalagradditions.hmod"
-sha256 = "2895af52a11a31e63e2152548e1bfb0254a6243b66b4be92827f65d45ceba10e"
-changelog = """Essence apples absorption hearts: absorption_grant(amplifier)=4*(amplifier+1) pure rule + test; grant_absorption after apple absorption effect reads stored amplifier/current amount and writes max via LivingRef::set_absorption; 40-tick absorption leg shows apple still listed after 40 ticks with 8 points (4 hearts) while golden apple differential leaves absorption 0. Red 50440871761 failed 22 passed 1 failed exactly the_absorption_grant_is_four_points_per_level; green 50441592638: 23 tests, clippy 0 warnings, package x2 byte-identical 117,535 B sha256 2895af52a11a31e63e2152548e1bfb0254a6243b66b4be92827f65d45ceba10e, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
+sha256 = "6823ac5b81b22c4624b297d8b8edeb7c1a300eca847f4ac96c1b7b211d639e23"
+changelog = """Essence-coal family: six essence coals and six coal blocks carried with minecraft:cooking_fuel declarations at jar burn times (2400/4800/9600/19200/38400/76800, blocks 9x), models/textures/lang/loot/tags, 12 block/uncraft recipes plus insanium_coal, runtime EssenceCoal table with exact-value and carried-declaration tests, 3 craft_check cases and furnace phase; 25 tests. In game inferium coal lit_total_time 2400 vs vanilla coal 1600, inferium coal block 21600, smelt baked_potato, block loot dropped 1, insanium_coal/inferium coal block/uncraft recipe craft; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50450224179 23 passed 2 failed new tests EXIT:101; green 50461758190: 25 passed, clippy 0 warnings, package x2 byte-identical 149,747 B sha256 6823ac5b81b22c4624b297d8b8edeb7c1a300eca847f4ac96c1b7b211d639e23, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.2"
