@@ -37,6 +37,14 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-19"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "0a7ff9604cdf51a1bc528c51ff66a139300a21acbdf91fb381b3c77df9f74510"
+changelog = """Filter and inhibitor attachments: three new unit rules plus 27 tests; filter/inhibitor attachment item declarations, models/textures/recipes, saved side masks and item/fluid routing filter checks; phase with filter SELFTEST. In game energy rig and fluid rig frames read-open match parsed checks; default PASS + EXIT:0, family SELFTEST=filter EXIT:1 naming whitelist kept dirt out. Red 50443800161 23 passed exactly 3 new tests failed not yet implemented EXIT:101; green 50464468463: 27 passed, clippy 0 warnings, package x2 byte-identical 85,984 B sha256 0a7ff9604cdf51a1bc528c51ff66a139300a21acbdf91fb381b3c77df9f74510, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-19"
 game = "26.3"
