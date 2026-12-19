@@ -57,12 +57,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
-version = "0.2.14"
+version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"
 file = "rootsclassic.hmod"
-sha256 = "f22e11757cbb80b3feeb819554c6145582c40adafb45f5a984acdb04f8bed65f"
-changelog = """Dandelion staff component: runtime dandelion_velocity plus rule test; lib dandelion arm using LevelRef::online_players, PlayerRef::set_velocity for players and EntityRef::set_velocity for mobs; phase 31 e2e; 70 tests. In game target cow Motion [0,0,0] -> [0,1.0,0.988] at potency 0 and [0,1.5,0.988] at potency 1 while control stays still; default PASS + EXIT:0, inverted SELFTEST=dandelion EXIT:1 naming cow launched. Red 50463066946 4 E0425 missing dandelion_velocity EXIT:101; green 50465329083 (groundbox): 70 passed, clippy 0 warnings, package x2 byte-identical 160,991 B sha256 f22e11757cbb80b3feeb819554c6145582c40adafb45f5a984acdb04f8bed65f, check/fits EXIT:0; 5 frames read-open."""
+sha256 = "af631896f09d4cc8a606062262b4551a4e2483d7a462c53987bd41d778dac9f4"
+changelog = """Chorus staff component: runtime chorus_target plus test; lib chorus arm of cast_spell using EntityRef::teleport_to keeping motion; phase 32 e2e and goto_spot hardening; 71 tests. In game chorus cast moved [40.5,120,30.5] -> [40.5,120,22.5] dx0 dy0 dz-8; potency 1 moved dz-16; y kept; default PASS + EXIT:0, inverted SELFTEST=chorus EXIT:1 naming chorus staff moved caster. Red 50469113478 4 E0425 missing chorus_target EXIT:101; green 50475506889: 71 passed, clippy 0 warnings, package x2 byte-identical 161,674 B sha256 af631896f09d4cc8a606062262b4551a4e2483d7a462c53987bd41d778dac9f4, check/fits EXIT:0; 6 frames read-open."""
 
 [[versions]]
 version = "0.2.6"
