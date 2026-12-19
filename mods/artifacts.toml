@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-19"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "d8c11281a6fc625de405d8cbff4a3d110fc8cdb7a4d470db0d109ffd109b93b5"
+changelog = """Rooted Boots: artifacts rooted boots item/Ticker with grass tag, texturing and wornTick replenishment (food +5, saturation +5 over 100 ticks on grass, full-stay and stone-floor controls); 70 tests, 0 warnings; hosted run 50538680586 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (118,770 B, sha256 d8c11281a6fc625de405d8cbff4a3d110fc8cdb7a4d470db0d109ffd109b93b5), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-19"
 game = "26.3"
