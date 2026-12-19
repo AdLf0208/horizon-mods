@@ -14,12 +14,12 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.4.0"
+version = "0.5.0"
 published = "2026-12-17"
 game = "26.3"
 file = "fallingleaves.hmod"
-sha256 = "35212d2b384df6218b7724eb42735105a63bc49e3fb93bffb1c4521c5016b7cb"
-changelog = """Snow burst on break path: hit_snow_burst pure rule binomial 6 trials capped at 6 only when snowy; break_snow runs after leaf burst on every leaf break, snowy = #minecraft:spawns_snow_foxes OR snow at column top via surface_heights + block_state, biome via biome_at/biome_in_tag, shared room_below probe, counted only when send_particles accepts. Red 50447475110 failed 17 passed 1 failed exactly hit_snow_burst_is_six_trials_and_only_when_snowy; green 50448479397 (groundbox): 18 tests, clippy 0 warnings, package x2 byte-identical 23,417 B sha256 35212d2b384df6218b7724eb42735105a63bc49e3fb93bffb1c4521c5016b7cb, check/fits EXIT:0; default PASS + EXIT:0 (snow-break try 1 PRE=20 POST=26, differential PRE=26 POST=26), inverted SELFTEST 6 assertions EXIT:1; 2 frames read-open."""
+sha256 = "07f3928bcd97c884c2a63ab334409f7a50f1ac3d608eef89ec3a879790b88b78"
+changelog = """Config file + native settings: register_configs creates config/fallingleaves-common.toml with 19 upstream 1.17.1 keys/defaults; config_loading/config_reloading parse into cell with live mtime reload; 8 native settings on Options > Mods persisting back to file; every landed route reads live config; /fallingleaves config readout; corrected rate formula to 1.17.1 rate/10/75 (leaf 0.01333, snow 0.02, persistent sheds by default); 27 tests. In game snowflakeSpawnRate 0 flat 44/44 vs 30 grows 51/95, enabled=false flat, persistent canopy flat at dropFromPlayerPlacedBlocks=false and grows true, settings toggle persists to file; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50452785571 17 passed 11 failed new config tests EXIT:101; green 50461099099: 27 tests, clippy 0 warnings, package x2 byte-identical 30,278 B sha256 07f3928bcd97c884c2a63ab334409f7a50f1ac3d608eef89ec3a879790b88b78, check/fits EXIT:0; 3 frames read-open."""
 
 [[versions]]
 version = "0.2.0"
