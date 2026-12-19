@@ -29,6 +29,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "mekmm.hmod"
+sha256 = "5d078a952a7152244b6ab3ade9c6337d629c8c70884b2e0d6197feb15148000c"
+changelog = """Silver furnace chain: four cooking recipes (silver ore/raw silver -> ingot_silver x1, smelting and blasting) carried in 26.3 dialect via carry_silver.py (53 files, 0 problems). In game furnace/blast furnace at 0,64,12 and 2,64,12 with silver ore, 18,64,12 and 20,64,12 with raw silver each consume input and output mekmm:ingot_silver x1; default PASS + EXIT:0, inverted SELFTEST=smelt EXIT:1. Red 50437579764 failed at first furnace leg input not consumed; green 50438704392: 46 tests, clippy 0 warnings, package x2 byte-identical 80,143 B sha256 5d078a952a7152244b6ab3ade9c6337d629c8c70884b2e0d6197feb15148000c, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "mekmm.hmod"
+sha256 = "35e89f00907d60230882a6be389bb1150eb21c285fe1d631c2b35dd5e84d6fe8"
+changelog = """Silver set: silver_ore/deepslate_silver_ore/block_silver/block_raw_silver blocks and ingot/nugget/raw items, ore/storage loot tables, 15 c: tags, needs_iron_tool, six 9-to-1 recipes, two ore features as minecraft:ore over jar targets; chemistry items stay blocked(chemical-system) and refused. Red 50414340404 failed on missing ore_silver_small feature; green 50431246100: 46 tests, clippy 0 warnings, fmt EXIT:0, package x2 byte-identical 78,692 B sha256 35e89f00907d60230882a6be389bb1150eb21c285fe1d631c2b35dd5e84d6fe8, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=silver EXIT:1."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-18"
 game = "26.3"
