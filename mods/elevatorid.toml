@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-18"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "33310ad6724790fc355c16187a7974f76c2ce3eed12c6f8491434a00aa99ef11"
+changelog = """Add GUI remainder: pure rule gui_slot_visible (hide-arrow + facing widgets exist only while directional, upstream ElevatorScreen:64-70) wired into gui_items; e2e phase with clicks proving directional toggle off/on, slots 1-5 empty then restored, hidden-widget clicks inert, south facing slot, inert reset-camo slot + screenshot; 52 tests (was 51). Re-gates at 7ec3f5b: camouflage blocked(BlockPart no shape override), mobSpawn blocked(no deterministic spawn census route), upstream widget set blocked(menu_button needs mod block entity/mod-menu screen hooks BE-gated).\n\nProven hosted: red 50386845295 51 passed/1 failed EXIT:101; green 50399385886 at 7ec3f5b: 52 tests pass, 0 warnings, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, SELFTEST=gui FAIL/EXIT:1 naming observed state/slot1=none with 5 read-open frames. Package 192,565 B sha256 33310ad6724790fc355c16187a7974f76c2ce3eed12c6f8491434a00aa99ef11."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"
