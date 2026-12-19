@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.13"
+published = "2026-12-19"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "4f60581feee1b3893826afbba1b3c8b00b5361ebd836963f4b688ee0353ec534"
+changelog = """Radial menu per-wedge labels/icons and font size: RadialMenu::font_size_tenths clamp 0.1-2, label/wrap_lines layout, gui_layer_draw draws band/icon/scaled title lines, ClientOptions persists font_size and /keybindbundles font-size command; 57 tests, 0 warnings; hosted run 50532608849 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (labels-first 506/70 vs labels-second 70/472; font heights 34/64/0) and SELFTEST=font EXIT:1. Package built twice byte-identical (53,375 B, sha256 4f60581feee1b3893826afbba1b3c8b00b5361ebd836963f4b688ee0353ec534), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.12"
 published = "2026-12-19"
 game = "26.3"
