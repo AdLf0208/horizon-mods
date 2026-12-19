@@ -43,12 +43,12 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
-version = "0.2.27"
+version = "0.2.28"
 published = "2026-12-17"
 game = "26.3"
 file = "rftoolsbuilder.hmod"
-sha256 = "3d653c389ab95cc546c87df25438c7f81fc93cd4bf6b6322d7876c2fa36a0fea"
-changelog = """Add the Builder's card-edit screen (CardEdit pure rules: shape cycle, solid toggle, field parsing/clamping, validation, wire round-trip, summary with 7 tests) plus screen/widget input/payload handler; also fixed clippy chunks_exact red, HUD pixel counter exact fill colour, evidence-dir mkdir and craft phase skipping single-package frame recipes.\n\nProven hosted in run 50302790981 at 7ec3f5b: 152 unit tests pass (was 145), clippy/fmt clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (card screen mod screen JSON; Builder Top Dome Solid 5x5x5) and inverted SELFTEST/SELFTEST=cardscreen EXIT:1 with 13 read-open frames. Package 200,047 B sha256 3d653c389ab95cc546c87df25438c7f81fc93cd4bf6b6322d7876c2fa36a0fea."""
+sha256 = "1f75d81c93f8be24aea11a998da62697ceb69cc69952d93cb1be17777fdae637"
+changelog = """Fake-player placement: the Builder writes each cell in a fake actor turn via PlayerRef::place_block so the block's own setPlacedBy runs. In game a bed placed at 108 101 -32 has foot minecraft:white_bed[facing=north,occupied=false,part=foot] and head part=head, with the chest losing exactly one bed. Red 50397529760; green 50406714032 (155 tests, fmt/clippy clean, package x2 byte-identical, check/fits EXIT:0, e2e PASS + EXIT:0, SELFTEST=placedby FAIL + EXIT:1). Package 201,884 B sha256 1f75d81c93f8be24aea11a998da62697ceb69cc69952d93cb1be17777fdae637."""
 
 [[versions]]
 version = "0.2.25"
