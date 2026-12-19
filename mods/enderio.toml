@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "ba8acd795e672c7b405596a85706ced61a43ac1e7f891f615f6605446810b784"
+changelog = """Alloy ingots and alloy smelting: 8 alloy ingot items, 6 alloy_smelting recipes carried (pulsating x2/4800 FE, redstone x1/3200, energetic x2/4800, vibrant x2/5600, soularium x1/5600, conductive), object-shaped ingredient decoder now walks neoforge:compound to children (fixing real port defect where alloy smelter made 0 soularium_ingot); 19 c: tags, 24 asset files, lang + creative tab. In game all six recipes smelted exact output, consumed every input and spent exact FE; conductive alloy travelled conduit -> chest -> chest menu -> hotbar -> item conduit recipe x8; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50451681072 104 passed 3 failed census tests EXIT:101; green attempt 50454565208 failed e2e 0 soularium; green 50456204569: 107 tests, clippy 0 warnings, package x2 byte-identical 184,935 B sha256 ba8acd795e672c7b405596a85706ced61a43ac1e7f891f615f6605446810b784, check/fits EXIT:0; 7 frames read-open."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-19"
 game = "26.3"
