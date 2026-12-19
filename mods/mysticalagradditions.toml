@@ -34,6 +34,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-17"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "c5325c65829d7ada3bc5c3d019b5d06182afc380717268c92c2b094542369439"
+changelog = """Add the six essence apples with their effects at the jar's tiers, stacking and golden-apple differential.
+
+Proven hosted in run 50215110439 at 7ec3f5b: 22 unit tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (six apple PASS tiers, stacking 3552->7076) and inverted SELFTEST EXIT:1. Package 116,761 B sha256 c5325c65829d7ada3bc5c3d019b5d06182afc380717268c92c2b094542369439."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-11"
 game = "26.3"

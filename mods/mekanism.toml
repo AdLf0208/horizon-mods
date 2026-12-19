@@ -30,6 +30,22 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.64"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "5cbcd6568e2ed64e7356c646ef4c7056f106030f6db6cba7e3896f84d007a481"
+changelog = """Configurator fluids/chemicals/energy configurating modes: runtime ConfiguratorMode::{Fluids,Chemicals,Energy}, transmission() and configurator_toggle_face pure rule plus test; support side_energy_blocked, MachineEnergy insert gate, configurator_configurate toggled list deep merge other maps untouched on both Configurator Parts, unknown-mode list; e2e-gh leg and e2e-configurator-modes; 259 tests. In game fluid list east -> [] -> east across two clicks; chemicals click wrote side_chemical_blocked while side_fluid_blocked stayed; blocked east moved 0 mB while west 500 and reopened east 250; tank without Configurator untouched; blocked energy face kept 0 FE beside charged cube while reopened charged to 8,000; heat refused by name; default PASS + EXIT:0, inverted selftest FAIL naming FLUIDS mode works. Red 50483889774 258 passed 1 failed a_configurating_click_toggles_one_transmission_face EXIT:101; green 50491387654: 259 passed, clippy 0 warnings, package x2 byte-identical 446,530 B sha256 5cbcd6568e2ed64e7356c646ef4c7056f106030f6db6cba7e3896f84d007a481, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "2cbfd3188e3d11eef93587536f06894332038179a563c83bf7cab317ac77c6cf"
+changelog = """Configurator EMPTY mode: runtime ConfiguratorMode::Empty and configurator_empty_slots non-empty slots in order plus unit test; support configurator_empty reads internal slots until holder runs out then one transaction per slot pops stack via LevelRef::pop_resource at pos+face offset and clears it (recorded route vs drop_at BackendMut unavailable); 258 tests. In game configurator-empty frame shows smelter, chat mode empty, ore insert, hopper parsed iron ore; default e2e wrapper PASS + EXIT:0, inverted SELFTEST=empty leg FAIL non-zero. Red 50437002455 exactly new unit test failed 257 passed 1 failed EXIT:101; green 50472916917: 258 passed, clippy 0 warnings, package x2 byte-identical 444,861 B sha256 2cbfd3188e3d11eef93587536f06894332038179a563c83bf7cab317ac77c6cf, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.61"
 published = "2026-12-17"
 game = "26.3"

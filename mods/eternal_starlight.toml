@@ -33,6 +33,16 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "7567273646a4a6043f5ebe5037f956c518230a93319830986894dfd1b3314b91"
+changelog = """Add the ore stage's five one-block ores (dimslag, glowing_grimstone, glowing_nightfall_mud, glowing_voidstone, sand) as 26.3 configured/placed features, biome step-6 entries, pruned base_stone_starlight tag (radianite defect fixed) and four new ore blocks with assets/items/loot/declarations; carry_content check OK 142 files.
+
+Proven hosted in run 50296021129 at 7ec3f5b: 35 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1; in-game server census found decoration blocked (recorded). Package 119,526 B sha256 7567273646a4a6043f5ebe5037f956c518230a93319830986894dfd1b3314b91."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"

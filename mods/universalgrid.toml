@@ -16,6 +16,16 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-17"
+game = "26.3"
+file = "universalgrid.hmod"
+sha256 = "7af10eca2a4ee03612b634acb335862e99c412e088b03387b836b9b26c312859"
+changelog = """Add the open keybind: a Controls entry (default J), a client tick consuming the click and sending the negotiated universalgrid:open_grid payload, and a server handler opening the held bound grid's view (main hand first, then off hand).
+
+Proven hosted in run 50216226388 at 7ec3f5b: 13 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (the open keybind opened the held bound grid's 54-slot view while an unbound grid opened nothing) and inverted SELFTEST EXIT:1. Package 34,571 B sha256 7af10eca2a4ee03612b634acb335862e99c412e088b03387b836b9b26c312859."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"

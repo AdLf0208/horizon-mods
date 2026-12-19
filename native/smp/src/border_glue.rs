@@ -3,12 +3,11 @@
 //! nothing saved, no other player sees them). A text display whose text is one space is a plain
 //! background rectangle; stretched to the length of a border and the height of the level it is a
 //! translucent wall. It has no collision, so the player walks through it, and it shows from far
-//! away in the colour of the claim: green yours, red someone else's, white free.
+//! away in the colour of the claim: green yours, red someone else's.
 //!
 //! A wall is drawn where two neighbouring chunks have different holders, so a claim of many chunks
 //! gets one barrier around it, not a grid of chunk borders, and along each border the chunks'
-//! edges are joined into one long wall. The chunk the player stands in always shows its edges,
-//! also against free land, so `/claim show` in the wild still draws the chunk.
+//! edges are joined into one long wall. Free land is never drawn.
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Mutex, OnceLock};
@@ -16,7 +15,7 @@ use std::sync::{Mutex, OnceLock};
 use mod_api::{ClientEntitySpec, EntityDataItem, Identifier, ServerHost};
 
 /// How many chunks around the player's are looked at for walls.
-const RADIUS: i32 = 2;
+const RADIUS: i32 = 4;
 /// The walls are spawned again this often, beside the old ones and with no gap between, in case
 /// the client lost them without the server knowing.
 const REFRESH_MS: i64 = 30_000;
@@ -24,7 +23,7 @@ const REFRESH_MS: i64 = 30_000;
 /// not fight the faces of the blocks that stand in the plane.
 const LIFT: f32 = 0.02;
 /// The display's render distance, as a multiple of the default 64 blocks.
-const VIEW_RANGE: f32 = 2.0;
+const VIEW_RANGE: f32 = 4.0;
 
 // `EntityDataSerializers` ids and the data indices of `Display` and `TextDisplay`.
 const BYTE: i32 = 0;
@@ -51,15 +50,13 @@ const FULL_BRIGHT: i32 = 15 << 4 | 15 << 20;
 pub(crate) enum Colour {
     Green,
     Red,
-    White,
 }
 
 impl Colour {
     fn argb(self) -> i32 {
         match self {
-            Self::Green => 0x6655_FF55,
-            Self::Red => 0x66FF_5555,
-            Self::White => 0x66FF_FFFF,
+            Self::Green => 0x3355_FF55,
+            Self::Red => 0x33FF_5555,
         }
     }
 }
@@ -78,11 +75,10 @@ pub(crate) struct Wall {
 /// Who holds a chunk: its owner, and whether that is the viewer or someone who trusts them.
 pub(crate) type Holder = Option<(u128, bool)>;
 
-/// The colour of the wall between two chunks, if there is one. `near` is whether one of them is
-/// the chunk the player stands in.
-fn edge(a: Holder, b: Holder, near: bool) -> Option<Colour> {
+/// The colour of the wall between two chunks, if there is one.
+fn edge(a: Holder, b: Holder) -> Option<Colour> {
     if a.map(|h| h.0) == b.map(|h| h.0) {
-        return (a.is_none() && near).then_some(Colour::White);
+        return None;
     }
     let mine = |h: Holder| h.is_some_and(|h| h.1);
     Some(if mine(a) || mine(b) {
@@ -109,11 +105,7 @@ pub(crate) fn walls(holder: impl Fn(i32, i32) -> Holder, cx: i32, cz: i32) -> Ve
             let mut run: Option<(Colour, i32)> = None;
             for along in (c_along - RADIUS)..=(c_along + RADIUS + 1) {
                 let colour = (along <= c_along + RADIUS)
-                    .then(|| {
-                        let near =
-                            along == c_along && (across == c_across || across == c_across + 1);
-                        edge(chunk(across - 1, along), chunk(across, along), near)
-                    })
+                    .then(|| edge(chunk(across - 1, along), chunk(across, along)))
                     .flatten();
                 match (run, colour) {
                     (Some((c, _)), Some(now)) if c == now => {}
@@ -363,22 +355,12 @@ mod tests {
     }
 
     #[test]
-    fn standing_in_free_land_draws_only_that_chunk_in_white() {
-        let got = sorted(walls(grid(&[], &[]), 3, -2));
-        // Chunk (3, -2): x 48..64, z -32..-16.
-        assert_eq!(
-            got,
-            vec![
-                (false, 48, -32, -16, Colour::White),
-                (false, 64, -32, -16, Colour::White),
-                (true, -32, 48, 64, Colour::White),
-                (true, -16, 48, 64, Colour::White),
-            ]
-        );
+    fn free_land_draws_no_walls() {
+        assert!(walls(grid(&[], &[]), 3, -2).is_empty());
     }
 
     #[test]
-    fn a_stranger_is_red_my_claim_green_and_the_players_own_free_chunk_white() {
+    fn a_stranger_is_red_and_my_claim_green_with_nothing_drawn_around_free_land() {
         // The player stands in free chunk (0,0). I hold (-1,0); a stranger holds (1,0) and (1,1).
         let got = sorted(walls(grid(&[(-1, 0)], &[(1, 0), (1, 1)]), 0, 0));
         assert_eq!(
@@ -388,13 +370,11 @@ mod tests {
                 (false, 0, 0, 16, Colour::Green),
                 (false, 16, 0, 32, Colour::Red),
                 (false, 32, 0, 32, Colour::Red),
-                // Along z = 0: mine, then the player's free chunk, then the stranger's.
+                // Along z = 0: mine, then free land (no wall), then the stranger's.
                 (true, 0, -16, 0, Colour::Green),
-                (true, 0, 0, 16, Colour::White),
                 (true, 0, 16, 32, Colour::Red),
-                // Along z = 16: nothing between the stranger's two chunks, so none under them.
+                // Along z = 16: nothing between the stranger's two chunks.
                 (true, 16, -16, 0, Colour::Green),
-                (true, 16, 0, 16, Colour::White),
                 (true, 32, 16, 32, Colour::Red),
             ]
         );
@@ -426,8 +406,8 @@ mod tests {
         assert_eq!(item(SCALE), floats(&[128.0, 1536.0, 1.0]));
         assert_eq!(item(TRANSLATION), floats(&[-1.6, 0.0, 0.02]));
         assert_eq!(item(TEXT), vec![8, 0, 1, 0x20]);
-        // 0x6655FF55 as a varint (five bytes: the value needs 31 bits).
-        assert_eq!(item(BACKGROUND), vec![0xD5, 0xFE, 0xD7, 0xB2, 0x06]);
+        // 0x3355FF55 as a varint (five bytes: the value needs 31 bits).
+        assert_eq!(item(BACKGROUND), vec![0xD5, 0xFE, 0xD7, 0x9A, 0x03]);
         // Full block and sky light is 15 << 4 | 15 << 20 = 15_728_880.
         assert_eq!(item(BRIGHTNESS), vec![0xF0, 0x81, 0xC0, 0x07]);
         let along_z = Wall {
