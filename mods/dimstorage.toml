@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "e984bd52b5a2eb1d77335c39a5f19660c3fd37a9b80e0766f55ebdb987bf4306"
+changelog = """Tank screen buttons: TankButton model, menu data pack/unpack, screen_draw buttons and screen_click/menu_button tank lock, auto-eject and owner controls; 72 tests, 0 warnings; hosted run 50533707879 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (lock refused bucket then unlocked took it, eject/owner toggles with parsed info lines) and SELFTEST=tanklock EXIT:1. Package built twice byte-identical (131,649 B, sha256 e984bd52b5a2eb1d77335c39a5f19660c3fd37a9b80e0766f55ebdb987bf4306), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-19"
 game = "26.3"
