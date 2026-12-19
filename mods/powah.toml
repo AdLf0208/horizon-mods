@@ -34,14 +34,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
-version = "0.2.55"
+version = "0.2.56"
 published = "2026-12-17"
 game = "26.3"
 file = "powah.hmod"
-sha256 = "fc45c42907147143d2c317fc7748063b53de28eceeb7099ec3d1f37464b4d67d"
-changelog = """Add the player transmitter's screen and its buttons: menu titled 'Player Transmitter (Starter)', 37 slots with the jar's widget bounds, and redstone/side widget cycles read back through /powah info and /powah side.
-
-Proven hosted in run 50263673061 at 7ec3f5b: 202 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=transmitterbuttons FAIL/EXIT:1. Package 848,097 B sha256 fc45c42907147143d2c317fc7748063b53de28eceeb7099ec3d1f37464b4d67d."""
+sha256 = "9c090f1464acc1c31c9d5f28566d9909093082e383f205b8f52ed46816d0f923"
+changelog = """Ender cell screen and buttons: interact opens Ender Cell (Starter) container screen with 39 slots, redstone widgets on/off/ignore, face modes all/extract/receive/none/all, and an off-panel extender widget at (0,1000); default PASS + EXIT:0 and named SELFTEST=endercellbuttons FAIL + EXIT:1. Red 50283450751 (screen playing), 50368224060 (harness assertion), green 50418894091: 206 tests, fmt/clippy 0 warnings, package x2 byte-identical 849,823 B sha256 9c090f1464acc1c31c9d5f28566d9909093082e383f205b8f52ed46816d0f923, check/fits EXIT:0, e2e PASS + EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.54"
