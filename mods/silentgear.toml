@@ -30,12 +30,12 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
-version = "0.2.32"
+version = "0.2.33"
 published = "2026-12-17"
 game = "26.3"
 file = "silentgear.hmod"
-sha256 = "6126f61cc4d2e411cb206b846156a3a39ac0e8073f111c6fbec620618b887a58"
-changelog = """Add Greedy's block_mining_speed modifier (c:ores, 0.2/level): block_mining_speed_modifier + speed_with_block_mining pure rules and one unit test; player_break_speed hook checks correct-for-drops and c:ores membership via block_in_tag over Tags::blocks; declares data/c/tags/block/ores.json = #minecraft:ores (26.3 ships no c: tags).\n\nProven hosted: red run 50296757596 failed exactly the new test (7 E0425); green ladder 50298745206 155 tests fmt/clippy clean; in-game MB-only run 50301054260 success (blaze_gold ore ticks:4 vs deepslate ticks:6, iron control 15/15, inverted leg EXIT:1); package run 50307356719 built twice byte-identical 211,545 B sha256 6126f61cc4d2e411cb206b846156a3a39ac0e8073f111c6fbec620618b887a58, check/fits exit 0, verify-sdk-package 1/1."""
+sha256 = "266d6e1307cfc817b42bb3d11a8bac447ac66b9080035db6ee05f03bc0bd7306"
+changelog = """Wielder refresh cadence: the GearWielderEffect glue now uses LevelRef::game_time % 10 instead of the player tick count via a pure wielder_refresh_tick(game_time: i64) rule (the self-repair %20 precedent). Red 50407260543 (8 E0425 in exactly the new test); green 50417604642: 156 tests (was 155), fmt/clippy clean, package x2 byte-identical, check/fits EXIT:0, e2e PASS + EXIT:0 with cadence durations 30 35 30 34 37 and every read speed=2 jump_boost=3 other=0, inverted SELFTEST=ez2-wielder FAIL + EXIT:1. Package 212,068 B sha256 266d6e1307cfc817b42bb3d11a8bac447ac66b9080035db6ee05f03bc0bd7306."""
 
 [[versions]]
 version = "0.2.30"
