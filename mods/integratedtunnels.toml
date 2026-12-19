@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "74dea6ac0a55612eb5151fcf6d03e020a42bd490d4d136223e12b654db1ada85"
+changelog = """Settings-menu quick-move and right-click: CLICK_QUICK_MOVE/SettingsClick::SetFilterAndReturn plus cable click_part_menu returning cursor through shared player_return_place; 85 tests, 0 warnings; hosted run 50542595950 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (126,388 B, sha256 74dea6ac0a55612eb5151fcf6d03e020a42bd490d4d136223e12b654db1ada85), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-19"
 game = "26.3"
