@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-19"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "76544a2cf39eab1c33872d9588cbd307da2aaa8b05d217704c42a96278a9171b"
+changelog = """Create Hypertube suction particles: runtime suction_step provider ticks particle emission for occupied tubes (22 emitted/seen, census 23) with Particles setting fixed in harness; 35 tests, 0 warnings; hosted run 50543910033 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 and SELFTEST=4 run 50545351904 EXIT:1. Package built twice byte-identical (54,087 B, sha256 76544a2cf39eab1c33872d9588cbd307da2aaa8b05d217704c42a96278a9171b), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-19"
 game = "26.3"
