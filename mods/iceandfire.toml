@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "7c862e9198482307febd2940d2ace1f2376d843529d6e9a8bcec5ba9fc89da0b"
+changelog = """Riding the dragon: runtime, glue and lib mount/dismount and movement rules; 76 tests. In game empty-hand click mounts dragon, forward movement 6.54 blocks over 0.25s, sneak dismounts and same forward key moves 0.00 blocks; saddle-in-hand differential does not mount; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming sneak-dismount expectation failed as required. Red 50462328306 69 passed 7 failed new tests EXIT:101; green 50468633950: 76 passed, clippy 0 warnings, package x2 byte-identical 148,849 B sha256 7c862e9198482307febd2940d2ace1f2376d843529d6e9a8bcec5ba9fc89da0b, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-19"
 game = "26.3"
