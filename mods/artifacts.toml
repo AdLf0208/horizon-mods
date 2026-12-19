@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-19"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b"
+changelog = """Pickaxe Heater: artifacts:pickaxe_heater AUTO_SMELT enabled durability 256 1 per ore smelts a mined ores raw-material drop through the smelting recipe and multiplies count; runtime PickaxeHeater/smelted_drop/auto_smelted_count/pickaxe_heater_active/pickaxe_heater_enabled plus assets/items/models/textures/lang/item json/creative tab; 69 tests. In game carried raw_iron 1 iron_ingot 0 no smelting, worn raw_iron 0 iron_ingot 1 ore drop smelted, taken off raw_iron 1 no smelting without heater; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming feature chest asserted absent. Red 50474793188 22 designed errors new tests EXIT:101; green 50489767884: 69 passed, clippy 0 warnings, package x2 byte-identical 114,226 B sha256 ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-17"
 game = "26.3"
