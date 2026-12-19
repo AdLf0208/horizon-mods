@@ -57,12 +57,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
-version = "0.2.12"
+version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
 file = "rootsclassic.hmod"
-sha256 = "f3ac41dbba32454f893dc1c8edbd1695a2084e583c8165b21fdb672643f9209a"
-changelog = """Apple staff component: APPLE_SWAPS eight rows full effect ids, apple_effect(effect,amplifier,potency) -> Option<(&str,i32)>, rule test + spell_cost(apple)==16; cast_apple reads caster effects, remove_all_effects, re-add mapped counterpart same duration amplifier+potency; apple phase four bad effects distinct durations + cow control, potency 1; SELFTEST=apple inversion. Red 50440426949 failed 12 errors apple_effect x11 + APPLE_SWAPS EXIT:101; green ladder/e2e 50440943440, family 50448074323 final: 68 tests, clippy 0 warnings, package x2 byte-identical 158,279 B sha256 f3ac41dbba32454f893dc1c8edbd1695a2084e583c8165b21fdb672643f9209a, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 5 frames read-open."""
+sha256 = "9d4c33236ca5e5776c3eb45bf220e98e80f9035b32e5ef53ee188cdad79ff70c"
+changelog = """Nether wart staff component: runtime nether_wart_damage (5 + 3*potency), nether_wart_fire_seconds (4 + 3*potency), nether_wart_targets with disablePVP from [magic] default false, new test; lib cast_spell rootsclassic:nether_wart arm hurts box with rootsclassic:fire, skips players, sets remaining fire ticks; carried fire damage type and is_fire/bypasses_armor tags (245 files, 0 pending); 69 tests. In game nether wart PASS cow 1000.0 -> 992.0 (8), Fire 134, control untouched; default PASS + EXIT:0, generic SELFTEST EXIT:1 and family SELFTEST=nether_wart run 50457521073 EXIT:1 naming cow ignited. Red 50455715233 missing functions/method EXIT:101; green 50456135206: 69 passed, clippy 0 warnings, package x2 byte-identical 160,037 B sha256 9d4c33236ca5e5776c3eb45bf220e98e80f9035b32e5ef53ee188cdad79ff70c, check/fits EXIT:0; 15 frames read-open."""
 
 [[versions]]
 version = "0.2.6"
