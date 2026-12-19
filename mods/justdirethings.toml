@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "e50bb7ae24acb187619583adfc6d10a07a579a585f115f982c3cad0635165c31"
+changelog = """Energy Transmitter filter: FilterEntry/FilterSettings accept/describe and Transmitter filter state, 10-slot menu with nine filter slots and saved allowlist/compareNBT keys, filter checks each scanned block's clone item; 82 tests, 0 warnings; hosted run 50531286912 default e2e PASS EXIT:0 (empty/blocklisted/allowlist/other-item cases; filter slots hold one) and SELFTEST=filter EXIT:1. Package built twice byte-identical (134,623 B, sha256 e50bb7ae24acb187619583adfc6d10a07a579a585f115f982c3cad0635165c31), check/fits EXIT:0, SHOT_GATE=PASS frames=22; 3 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"
