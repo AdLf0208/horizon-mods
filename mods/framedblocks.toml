@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "907a19b4fd2321d34743233761bdbf611297daba22164ba6cefd95a2e2b6dc1d"
+changelog = """Framed centered slab: FRAMED_CENTERED_SLAB 8-texel middle band with both crafting recipes and survival placement/drop, measured top-face band above image middle (17111 above / 0 below) vs bottom-slab control straddling; 182 tests, 0 warnings; hosted run 50530056695 SHOT_GATE=PASS frames=89, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (203,311 B, sha256 907a19b4fd2321d34743233761bdbf611297daba22164ba6cefd95a2e2b6dc1d), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-19"
 game = "26.3"
