@@ -35,12 +35,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.16"
+version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
 file = "neovitae.hmod"
-sha256 = "964d8debce2f516e2f836fc62fcbdc1098d9b26e649e8cd3d47ec7b2c9426406"
-changelog = """Transcendent altar tier 5: 225-component TRANSCENDENT layout (1 altar, 172 runes, 36 optional pillars, 4 each t3/t4/t5 capstones, 4 t6_capstones at y+3 on radius-12 axes; crystal_cluster + crystal_cluster_brick), Valid::CapstoneT6, capstone_t6, enchant_power_bonus 15 per crystal block; both crystal blocks carried with blockstate/models/textures, registrations, loot, lang, pickaxe/needs_stone_tool tags, creative tab; tier_layout.py --check all six constants match jar. In game tier 5 lp 0/10000 full ring, tier 5 lp 0/354000 with 172 runes, tier 4 lp 0/210000 after one t6 capstone removed, tier 3 lp 0/113999 after a t5 capstone too; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50448557201 89 passed 2 failed EXIT:101; green 50451834773: 91 tests, clippy 0 warnings, package x2 byte-identical 178,076 B sha256 964d8debce2f516e2f836fc62fcbdc1098d9b26e649e8cd3d47ec7b2c9426406, check/fits EXIT:0."""
+sha256 = "fcf162d01b086c4ec6889545b8d266a1a58b59f1b3f3b1dda7ee571ef47e368f"
+changelog = """bucket_life altar recipe: minecraft:bucket becomes neovitae:essentia_vitae_bucket for 1,000 LP at 5 LP/tick (drainSpeed 0, minTier 0) as fifth row of altar Rust recipe table; crafted bucket use returns 1,000 mB through input tank; 92 tests. In game fresh tier-0 altar lp 1000/10000 slot empty -> after inserting bucket 200 ticks lp 0/10000 slot neovitae:essentia_vitae_bucket x1, take leaves bucket in inventory, use crafted bucket gives in 960 lp 40 and after 100 ticks in 840 lp 160; bare stone differential moves no fluid; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming inverted bucket craft. Red 50460020426 new bucket test failed 91 passed 1 failed EXIT:101; green 50460356265 (groundbox): 92 passed, clippy 0 warnings, package x2 byte-identical 178,454 B sha256 fcf162d01b086c4ec6889545b8d266a1a58b59f1b3f3b1dda7ee571ef47e368f, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.10"
