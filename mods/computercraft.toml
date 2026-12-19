@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.76"
+published = "2026-12-19"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "c005c526ea97d67df2a6a06e2e90a13298e7ee9a46d47c4de690bd499b8e9002"
+changelog = """Pcall table writeback method non-last return: Stmt::Return now forwards TrackedList.snapshot_fields for every call expression so a returned root forwarded through a non-last return slot is consumed correctly; 539 tests, 0 warnings; hosted run 50532472172 default e2e PASS EXIT:0 (true 1 2 3, insert 3 1 2 4, before-error false 1 2 3; twin/rebound/fresh unchanged) and SELFTEST=pcallmethodnonlastreturn EXIT:1. Package built twice byte-identical (348,165 B, sha256 c005c526ea97d67df2a6a06e2e90a13298e7ee9a46d47c4de690bd499b8e9002), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
 version = "0.2.75"
 published = "2026-12-19"
 game = "26.3"
