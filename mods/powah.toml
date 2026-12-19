@@ -34,12 +34,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
-version = "0.2.57"
+version = "0.2.58"
 published = "2026-12-17"
 game = "26.3"
 file = "powah.hmod"
-sha256 = "7edec4421b5ce96fb40ad332f34422db966c6a2edefce4a47380b27b2a5a7bc1"
-changelog = """Reactor screen and buttons: ReactorScreen over ReactorContainer on 176x166 REACTOR panel, five slots at (4,54)/(73,29)/(31,6)/(31,52)/(120,52), player inventory at (8,84); redstone on->off->ignore, down extract->none->extract, up extract->none, all mixed->all then agreeing->none, no-button press changes nothing. Red 50425624698 failed 207 passed 3 failed exactly reactor screen/rectangles/menu-button tests; green 50432423485: 210 tests, clippy 0 warnings, package x2 byte-identical 851,545 B sha256 7edec4421b5ce96fb40ad332f34422db966c6a2edefce4a47380b27b2a5a7bc1, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=reactorbuttons EXIT:1; 1 frame read-open."""
+sha256 = "97d39a85d544896fcf3058da7f5089830a90b6382d55d7ccbd27f440dab9e681"
+changelog = """Ender gate screen: gate joins ender_cell_family_screen with EnderPart menu button, side config reads/writes (wrench CONFIG), energy_faces_at/side_types_on/energy_screen_button_faces, two new tests; in game container titled Ender Gate (Starter) 39 slots, slot-301 (4,4), slot-302 (4,29), slot-9 (8,82), north all -> extract, down none, redstone ignore -> on; default PASS + EXIT:0, inverted SELFTEST=endergategui EXIT:1. Red 50440499454 failed 209 passed 2 failed exactly the ender cell/gate screen tests; green 50441890522 (groundbox): 212 tests, clippy 0 warnings, package x2 byte-identical 852,678 B sha256 97d39a85d544896fcf3058da7f5089830a90b6382d55d7ccbd27f440dab9e681, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.54"
