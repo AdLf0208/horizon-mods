@@ -20,12 +20,12 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.1.3"
-published = "2026-12-19"
+version = "0.1.4"
+published = "2026-12-17"
 game = "26.3"
 file = "createdeco.hmod"
-sha256 = "87bdf872a73f21f4de9f4f7b146fba8c6de4eae41935b086e72b7b8f828668a9"
-changelog = """Cracked red bricks: smelting (200 ticks) and blasting (100 ticks) recipes from minecraft:bricks, 0.1 exp, loot table, cube_all model; CookKind/COOK_INPUT/cook/cook_recipe_id rules + 2 tests. In game furnace and blast furnace cook createdeco:cracked_red_bricks x1 from bricks with input consumed and result taken, stone control outputs no createdeco, place/readback, survival break drops 1. Red 50440504884 failed EXIT:101 8 errors exactly new tests; green 50446361692 (groundbox): 18 tests, clippy 0 warnings, package x2 byte-identical 86,722 B sha256 87bdf872a73f21f4de9f4f7b146fba8c6de4eae41935b086e72b7b8f828668a9, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 3 frames read-open."""
+sha256 = "fd7f658b23b5b9bcb626bbd6441ff65d05a37c837877c8ceb838b2610ba06032"
+changelog = """Cracked-brick shapes: three shaped/stonecut cracked red brick slab/stairs/wall recipes (x6/x4/x6) from cracked_red_bricks, Shape::cracked_output/cracked_stem, cut_cracked, cracked_recipe_id with two tests; generated data (138 files) and assets (90 files) --check clean. In game 103 shipped red-brick recipes stonecut with input consumed including three cracked cuts x2/x1/x1; shapes placed with exact state and looted 1; default PASS + EXIT:0, inverted STONECUT SELFTEST EXIT:1. Red 50449393074 failed 7 E0425/E0599 in new tests EXIT:101; green 50455553205: 20 tests, clippy 0 warnings, package x2 byte-identical 94,073 B sha256 fd7f658b23b5b9bcb626bbd6441ff65d05a37c837877c8ceb838b2610ba06032, check/fits EXIT:0; 3 frames read-open."""
 
 [[versions]]
 version = "0.1.2"
