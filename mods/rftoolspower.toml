@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.35"
-published = "2026-12-19"
+version = "0.1.36"
+published = "2026-12-17"
 game = "26.3"
 file = "rftoolspower.hmod"
-sha256 = "66fcde92c739fd5c67fe8107213bbc8077a6b1680b9dc7a6130ffe0c38f749ab"
-changelog = """Blazing generator GUI: blazing_menu_data/blazing_rates/blazing_screen/blaze_ui_text + 4 tests; menu 180x152 energy bar hint(165,7,8,38), gen0..gen3 labels at (30,7)/(102,7)/(30,43)/(102,43), four rod slots (10,7)/(82,7)/(10,43)/(82,43), playerSlots(10,70), four rate short-listeners; redstone widget not carried. In game phase FI empty-hand right click opens 40-slot menu, two rods ceilings 60/10 accepted while stone refused, labels 60/10/0/0 equal blazing readout, bar grew 30944->33312 vs store 31446->33826; default PASS + EXIT:0, inverted SELFTEST=blazing-gui EXIT:1. Red 50440823713 failed 252 passed 4 failed exactly four new tests; green 50447070493: 256 tests, clippy 0 warnings, package x2 byte-identical 282,139 B sha256 66fcde92c739fd5c67fe8107213bbc8077a6b1680b9dc7a6130ffe0c38f749ab, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "10b0dffc1722cad7ddc20dcaa6a54ce0fe97740b7f5f6ddfc58d3b2e0154e8cd"
+changelog = """Blazing agitator GUI: menu type rftoolspower:blazing_agitator_menu with 9 rod-in + 9 rod-out slots and 12 data slots; 180x152 screen bar (10,7,8,38), nine lockXY toggles (83+11x,29+11y), redstone widget (6,44,16,16), inventory (10,70); presses as menu buttons server applies to saved locks including rs_mode cycling; saved redstone mode gates tick (McJitty isMachineEnabled default Ignored); /rftoolspower agitateui; empty-hand click opens menu; menu JSON and parse_agitateui tool; 261 tests. In game default PASS + EXIT:0 with locks/redstone/widget parsed lines and frame; inverted SELFTEST=agitator-gui EXIT:1 naming lock00 reads 0 assertion alive. Red 50455744184 256 passed 3 failed new tests not implemented EXIT:101; green 50478334901: 261 passed, clippy 0 warnings, package x2 byte-identical 286,700 B sha256 10b0dffc1722cad7ddc20dcaa6a54ce0fe97740b7f5f6ddfc58d3b2e0154e8cd, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.1.33"
