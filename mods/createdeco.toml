@@ -20,12 +20,12 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.1.4"
+version = "0.1.5"
 published = "2026-12-17"
 game = "26.3"
 file = "createdeco.hmod"
-sha256 = "fd7f658b23b5b9bcb626bbd6441ff65d05a37c837877c8ceb838b2610ba06032"
-changelog = """Cracked-brick shapes: three shaped/stonecut cracked red brick slab/stairs/wall recipes (x6/x4/x6) from cracked_red_bricks, Shape::cracked_output/cracked_stem, cut_cracked, cracked_recipe_id with two tests; generated data (138 files) and assets (90 files) --check clean. In game 103 shipped red-brick recipes stonecut with input consumed including three cracked cuts x2/x1/x1; shapes placed with exact state and looted 1; default PASS + EXIT:0, inverted STONECUT SELFTEST EXIT:1. Red 50449393074 failed 7 E0425/E0599 in new tests EXIT:101; green 50455553205: 20 tests, clippy 0 warnings, package x2 byte-identical 94,073 B sha256 fd7f658b23b5b9bcb626bbd6441ff65d05a37c837877c8ceb838b2610ba06032, check/fits EXIT:0; 3 frames read-open."""
+sha256 = "849c8a7454843b4bfb881dd6733d197147e8c8ad71bd4fbb2314dd903c25d8d8"
+changelog = """Cracked-brick shaped crafting recipes: runtime CrackedCraft, occupied_bounds, craft_cracked + 2 tests; gen_data SHAPED plus 3 recipes cracked_red_brick_slab (XXX->6), stairs (X../XX./XXX->4), wall (XXX/XXX->6); craft_check shaped cases with vanilla-twin controls; generated data --check 141/90 clean; 22 tests. In game bottom-row slab [106,107,108] -> slot 200 createdeco:cracked_red_brick_slab x6 grid empty inventory +6, stairs x4, wall x6; vanilla bricks same cells gave brick_slab x6/brick_stairs x4/brick_wall x6 never createdeco; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming corner_red_brick_slab expected x3 observed x2. Red 50460797548 18 errors in new tests EXIT:101; green 50465203664 (groundbox): 22 passed, clippy 0 warnings, package x2 byte-identical 96,865 B sha256 849c8a7454843b4bfb881dd6733d197147e8c8ad71bd4fbb2314dd903c25d8d8, check/fits EXIT:0; 3 frames read-open."""
 
 [[versions]]
 version = "0.1.2"
