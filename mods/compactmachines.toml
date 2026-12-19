@@ -38,12 +38,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.13"
+version = "0.2.14"
 published = "2026-12-19"
 game = "26.3"
 file = "compactmachines.hmod"
-sha256 = "e1baed877bf815d98d088b317193a61cce46c0134d6bfe2b9a9e7a2e45418197"
-changelog = """Join-time room attachment: runtime RoomDebugInfo code/owner from_room/is_set and attachment_line(code,debug) plus two tests; support two jar-named AttachmentTypes with NBT codecs written by player_logged_in on join inside room and removed on join outside every room, /compactmachines info prints Attachment: room <code>, owner <uuid>; deviation clears attachments on join outside every room unlike jar; 63 tests. In game attachment named room K1QP-VY7W-K2LY owner 8e8319ab-741a-3bd3-89e0-64e2785069c4; joined outside every room no attachment line; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming room 3AHY-HH5R-H0XX vs expected 0000-0000-0000. Red 50457509713 61 passed 2 failed new tests EXIT:101; green 50469208245: 63 passed, clippy 0 warnings, package x2 byte-identical 99,221 B sha256 e1baed877bf815d98d088b317193a61cce46c0134d6bfe2b9a9e7a2e45418197, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "54d00099c0f46d687c0a20f33651510bdd9bac752fbc95267a78721ab856d9c0"
+changelog = """Entry history reset on dimension change: runtime Store::current_room(player) room at top of entry chain plus 1 test; support finish_entry writes CURRENT_ROOM_CODE and LAST_ROOM_ENTRYPOINT and CURRENT_ROOM_DEBUG_INFO on successful entry, leave_room rewrites from parent room after pop or removes on last exit; fresh-world entry/exit phase and SELFTEST inversion on after-first-exit assertion; 64 tests. In game room A KYZW-86PW-4Q1T entered from Overworld attachment named it, nested room B 1SL4-Q4W1-Q370 entered attachment named it, left nested attachment named KYZW-86PW-4Q1T again, left room A no attachment line; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming after leaving nested room attachment named 0000-0000-0000. Red 50475469982 63 passed 1 failed the_attachment_names_the_room_the_entry_chain_is_in EXIT:101; green 50487692700: 64 passed, clippy 0 warnings, package x2 byte-identical 99,923 B sha256 54d00099c0f46d687c0a20f33651510bdd9bac752fbc95267a78721ab856d9c0, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.7"
