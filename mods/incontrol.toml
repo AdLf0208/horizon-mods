@@ -39,14 +39,12 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
-version = "0.2.12"
+version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
 file = "incontrol.hmod"
-sha256 = "4c1a293e7e3f44a7028acd31c494a0e3243b47d71a792aef31e6c2094aebdd44"
-changelog = """Add the difficulty condition (easy|normal|hard|peaceful on spawn rules and phases.json) using Host::level_difficulty: hard-gated deny inert at normal, denies at hard, inert after return; phases.json adds/removes brutal; 130 tests with phase 26.
-
-Proven hosted in run 50303892745 at 7ec3f5b: 130 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 70,060 B sha256 4c1a293e...dd44 (full hash from ports file)."""
+sha256 = "cafea2d280a80ce0ccfd3f9c942a0f201c5da9c149285f2d468e834eb2bd7f51"
+changelog = """Local difficulty bounds mindifficulty/maxdifficulty: Rule.min_difficulty/max_difficulty, Spawn.local_difficulty, parse arm skips malformed rule, inclusive >=/<= matches, four tests; local_difficulty_at passed at every spawn moment; phase 27 zombie probe at arena position with 8 bound rows (easy 0.5 denies/0.5 allows, normal 2.0 allows/denies, hard 0.5 denies/allows, 1000 always/never) and phases.json skip row. Red 50308680860 failed EXIT:101 8 E0560 missing Spawn.local_difficulty; green 50447123080 (groundbox): 134 tests, clippy 0 warnings, package x2 byte-identical 71,445 B sha256 cafea2d280a80ce0ccfd3f9c942a0f201c5da9c149285f2d468e834eb2bd7f51, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1."""
 
 [[versions]]
 version = "0.2.9"
