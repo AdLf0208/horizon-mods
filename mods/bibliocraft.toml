@@ -31,6 +31,15 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "a94f92435a69643c25dcf5bd235041e89fae35ecaa341dff8af95ac1a371b693"
+changelog = """Printing table family: bibliocraft printing_table and iron_printing_table blocks share a block entity with an 11-slot menu, bibliocraft:printing_table recipe type/page-binding serializer, and written typewriter pages in the 3x3 grid plus leather -> written book after 200 ticks; upstream line-break defect fixed; 85 tests, 0 warnings; hosted run 50529607124 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (3,075,695 B, sha256 a94f92435a69643c25dcf5bd235041e89fae35ecaa341dff8af95ac1a371b693), check/fits EXIT:0; 1 frame read-open, 15 frames hashed and PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"
