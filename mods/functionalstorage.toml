@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "c713d32efe3d2796b48d3cad307b73a273824180e8674b611a73988a12c355fc"
+changelog = """Fluid upgrade rules: void overfill stays 32000/32000 and consumes a bucket at the cap; creative keeps 1000/32000 through two takes; a locked drawer drained to 0/32000 refuses lava and takes it unlocked (1000/32000 lava); no-upgrade control empties. Green run 50405388107 + family inversion EXIT:1; 106 tests; package 278,396 B sha256 c713d32efe3d2796b48d3cad307b73a273824180e8674b611a73988a12c355fc."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
