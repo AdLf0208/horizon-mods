@@ -34,6 +34,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "movement", "server", "elytra"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-19"
+game = "26.3"
+file = "imfast.hmod"
+sha256 = "dea58d1f648c986c300e3f24ecb4c2803428262269a09af96156f9b22cd91605"
+changelog = """Player moved-wrongly allow: the_moved_wrongly_check_is_the_one_let_stand rule + test; transport proven first with air platform y=200, render distance 2 chunks, host stone vs guest air loaded=false, movement_speed modifier crossing blind distance; host lines attributed by log position. In game hooked wall server before -52.5 after 197.26 wall 27 host=stone guest=air loaded=false moved wrongly 0 -> PASS + EXIT:0; unmodified host control server stays -56.5 wall 23 moved wrongly 1 Guest moved wrongly!; inverted SELFTEST EXIT:1 guest not sent back. Red 50436092205 failed exactly the_moved_wrongly_check_is_the_one_let_stand (9 passed 1 failed); green 50446826999: 10 tests, clippy 0 warnings, package x2 byte-identical 10,890 B sha256 dea58d1f648c986c300e3f24ecb4c2803428262269a09af96156f9b22cd91605, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-09"
 game = "26.3"
