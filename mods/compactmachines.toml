@@ -38,12 +38,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.12"
+version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"
 file = "compactmachines.hmod"
-sha256 = "7df7a55b31bde20f400d59f05f1f26614adb4ebaba29ae18e8eaf0c5a91c0758"
-changelog = """Join-time escape half of OOB handler: runtime oob_join_escapes + test; support escape_rules factored and player_logged_in (compact level, feet position in registry, outside every room -> same mode/rule decision -> escape_player); player_logged_in hook; water column outside rooms avoids filler tick confound. In game survival allow_survival_oob=false moves to overworld 12 100 4, creative stays 30028 23 30028 compact_world, survival allow_survival_oob=true stays; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50444743334 failed 60 passed 1 failed exactly the_join_escape_runs_only_outside_a_room_and_only_when_the_mode_is_not_allowed; green 50449651141: 61 tests, clippy 0 warnings, package x2 byte-identical 95,919 B sha256 7df7a55b31bde20f400d59f05f1f26614adb4ebaba29ae18e8eaf0c5a91c0758, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "e1baed877bf815d98d088b317193a61cce46c0134d6bfe2b9a9e7a2e45418197"
+changelog = """Join-time room attachment: runtime RoomDebugInfo code/owner from_room/is_set and attachment_line(code,debug) plus two tests; support two jar-named AttachmentTypes with NBT codecs written by player_logged_in on join inside room and removed on join outside every room, /compactmachines info prints Attachment: room <code>, owner <uuid>; deviation clears attachments on join outside every room unlike jar; 63 tests. In game attachment named room K1QP-VY7W-K2LY owner 8e8319ab-741a-3bd3-89e0-64e2785069c4; joined outside every room no attachment line; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming room 3AHY-HH5R-H0XX vs expected 0000-0000-0000. Red 50457509713 61 passed 2 failed new tests EXIT:101; green 50469208245: 63 passed, clippy 0 warnings, package x2 byte-identical 99,221 B sha256 e1baed877bf815d98d088b317193a61cce46c0134d6bfe2b9a9e7a2e45418197, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.7"
