@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.53"
-published = "2026-12-19"
+version = "0.2.54"
+published = "2026-12-17"
 game = "26.3"
 file = "oritech.hmod"
-sha256 = "0c51956694a0c0de4bcef0f7a889750f5e89198d5bd99b0c94b351b4f26ac882"
-changelog = """Fluid table clump branch: five centrifuge/fluid/clump files carried (water default 1000 mB, c:clumps/<metal>, metal_gem x2, 150 ticks platinum 225); carry_content --check 737 files 0 differ; two derivation pins; support centrifuge count pin 7->12 + iron file shape. In game iron/copper/gold/nickel + 1000 mB water -> gem x2 exactly 150 ticks 9600 FE tank emptied; platinum gem x2 225 ticks 14400 FE; water-less control falls back item file x1 + 3 small nickel dust 100 ticks 6400 FE; dirt nothing keeping 10000 FE. Red 50445211065 failed 299 passed 1 failed exactly centrifuge count pin 12 found expected 7; green 50445769052: 300 tests, clippy 0 warnings, package x2 byte-identical 618,249 B sha256 0c51956694a0c0de4bcef0f7a889750f5e89198d5bd99b0c94b351b4f26ac882, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=fluidclump EXIT:1."""
+sha256 = "ae67f5fd04686ec8a44a58a79d6b2930ff1b3237557960d37c635bed405b8867"
+changelog = """Platinum ingot: oritech:platinum_ingot carried (model+texture, 26.3 definition, declaration, lang), c:ingots/platinum tag, five recipes (smelting platinum_gem/platinum_dust/raw_platinum, pulverizer dust/platinum, foundry alloy gem/platinum); carry_content 747 files 0 differ; three runtime derivation pins and support pins 49 engine recipes and 9 foundry alloys; e2e phases GC/OD4/OD5/FF and SELFTEST=platinum; 303 tests. In game platinum gem/dust/raw -> ingot x1 at 3,200 FE, ingot -> dust 3,200 FE, two gems -> three ingots in 80 ticks for 10,240 FE inputs emptied buffer 0, one-gem control nothing; default PASS + EXIT:0, inverted SELFTEST=platinum EXIT:1 naming ENERGY 0 expected 128. Red 50456954986 301 passed 2 failed carried pins 8 vs 9 and 46 vs 49 EXIT:101; green 50457524041: 303 passed, clippy 0 warnings, package x2 byte-identical 625,061 B sha256 ae67f5fd04686ec8a44a58a79d6b2930ff1b3237557960d37c635bed405b8867, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.52"
