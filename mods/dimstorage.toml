@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "e065088ceab93533f147146f138676aac9ecb43f600032fa4b834b56b1c266e9"
+changelog = """Tank frequency field and Change button: typed channel parsing (valid/invalid), channel words in tank menu state, retune via change button showing target channel without moving fluid (channel 7 kept 1000 mB, channel 9 empty, back to 7 restores); 74 tests, 0 warnings; hosted run 50546316663 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=tankfreqfield EXIT:1. Package built twice byte-identical (137,026 B, sha256 e065088ceab93533f147146f138676aac9ecb43f600032fa4b834b56b1c266e9), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-19"
 game = "26.3"
