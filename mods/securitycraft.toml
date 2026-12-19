@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.26"
+published = "2026-12-19"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "ba4c9c0ef4a81c10121dd504bbc176dcdd3018ceed70a64200cd84efc52c551a"
+changelog = """Deepslate tile slab pair (113th reinforced slab conversion): reinforced_deepslate_tile_slab from minecraft:deepslate_tile_slab copying both slab type and waterlogged; 294 tests, 0 warnings; hosted run 50545772851 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0; scoped inversion 50548345073 EXIT:1 (waterlogged not copied at expectation). Package built twice byte-identical (472,361 B, sha256 ba4c9c0ef4a81c10121dd504bbc176dcdd3018ceed70a64200cd84efc52c551a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.25"
 published = "2026-12-19"
 game = "26.3"
