@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.29"
-published = "2026-12-17"
+version = "0.2.30"
+published = "2026-12-19"
 game = "26.3"
 file = "xnet.hmod"
-sha256 = "e9f4497542ca1bf6c1aab4382972b7f5619e3eef7aefab4422aed0a75269dd06"
-changelog = """Item filter matching toggles tags/meta/nbt: ItemSettings tags_mode/meta_mode/component_mode saved after extract mode (older saves off), FilterStack facts and ItemFilterCache.match (tags/shared item tag with tagless id fallback, meta/damage, NBT/components, blacklist XOR after), glue filter_tags/filter_stack at all three match sites, /xnet filtermode command, readout flags, phase AS; 103 tests. In game tags off oak 4 birch 0 stone 0, tags on oak 0 birch 11 stone 0, damaged pickaxe meta off 1 -> meta on 0, nbt on 0, fresh pickaxe nbt on 1; default PASS + EXIT:0, SELFTEST=filtermode EXIT:1. Red 50448541330 23 compile errors EXIT:101; green 50455792863: 103 passed, clippy 0 warnings, package x2 byte-identical 177,407 B sha256 e9f4497542ca1bf6c1aab4382972b7f5619e3eef7aefab4422aed0a75269dd06, check/fits EXIT:0; 2 frames read-open."""
+sha256 = "05696652369786acede5b05edfbea750e3fe7f013a227dfecf94097b7df747b4"
+changelog = """Item channel indexed filter: filterIndex and ItemConnectorSettings.getIndexFilterMatcher over IControllerContext.getIndexedFilter; runtime with_filter_index/filter_index/matches_with_index/with_indexed_filter, network indexed_filter_for and INDEXED_FILTER_SLOTS plus 5 tests; two new c/tags item files; 108 tests. In game index 1 drained 11 stone and no dirt while entry list empty; index 2 drained 11 dirt and no further stone; own dirt filter + index 1 drained each item on its own window 11/10 OR; index 4 empty slot moved nothing; default PASS + EXIT:0, inverted SELFTEST=filterindex EXIT:1 naming indexed filter drained 10 stone check alive. Red 50464559652 14 compile errors missing with_filter_index/filter_index/matches_with_index/with_indexed_filter EXIT:101; green 50483667960: 108 passed, clippy 0 warnings, package x2 byte-identical 181,211 B sha256 05696652369786acede5b05edfbea750e3fe7f013a227dfecf94097b7df747b4, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.25"
