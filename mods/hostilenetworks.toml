@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.32"
+version = "0.2.33"
 published = "2026-12-17"
 game = "26.3"
 file = "hostilenetworks.hmod"
-sha256 = "7bfc31be196c28fc1efe89130ea4f9f26ea74f79589c480fa4c17104972568d8"
-changelog = """Wither model row (30th data model): built-in hostilenetworks:wither table row (sim_cost 2560, Prediction Matrix input, end_prediction base drop x1, nether_star x1 fabricator row). In game self-aware wither model runs twice at exactly 611,840 FE each (239x2560), banks end_prediction x1->x2, and each prediction fabricates nether_star x1 (merged x2) while earlier outputs stay unchanged. Red 50417863738 (59 passed 1 failed), green 50418519266: 60 tests, fmt/clippy 0 warnings, package x2 byte-identical 80,988 B sha256 7bfc31be196c28fc1efe89130ea4f9f26ea74f79589c480fa4c17104972568d8, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
+sha256 = "a35fc42187397b9ad7efb28109789977f1b890aa31235e0c5ac9cdd46de071eb"
+changelog = """Enderman model row (31st data model): built-in hostilenetworks:enderman table row (sim_cost 512, Prediction Matrix input, end_prediction base drop x1, ender_pearl x16 and end_crystal x1 fabricator rows; 18 endermanoverhaul variants not carried). In game self-aware enderman model runs twice at exactly 122,368 FE each (239x512), merges end_prediction into base slot x3->x4, and recursions fabricate ender_pearl x16 (row 0) and end_crystal x1 (row 1) with earlier outputs unchanged. Red 50424164858 (60 passed 1 failed), green 50425790396: 61 tests, fmt/clippy 0 warnings, package x2 byte-identical 81,191 B sha256 a35fc42187397b9ad7efb28109789977f1b890aa31235e0c5ac9cdd46de071eb, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.26"
