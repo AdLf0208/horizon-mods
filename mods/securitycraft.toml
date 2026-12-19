@@ -31,12 +31,12 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
-version = "0.3.20"
+version = "0.3.21"
 published = "2026-12-17"
 game = "26.3"
 file = "securitycraft.hmod"
-sha256 = "1ca15f195008ecdcf45545c538667fd8c705a47ce2b292cbc3dcb6ae2cec2168"
-changelog = """Add the cut copper slab pair: reinforced_cut_copper_slab -> vanilla minecraft:cut_copper_slab (PAIRS 107, SLAB_PROPERTIES arm, support const + ReinforcedItem registration, carried blockstate/slab/slab-top/cube/item models and loot, 26.3 item definition, block declaration hardness 3.0, lang/tab/pickaxe tag), phase 129 converts minecraft:cut_copper_slab[type=top,waterlogged=true] -> securitycraft:reinforced_cut_copper_slab[type=top,waterlogged=true].\n\nProven hosted in run 50313016883 at 7ec3f5b: 282 unit tests pass (red 50307483629 280 passed/2 new failed), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 phases 1-129, inverted SELFTEST=cut-copper-slab EXIT:1 with 2 read-open frames. Package 455,672 B sha256 1ca15f195008ecdcf45545c538667fd8c705a47ce2b292cbc3dcb6ae2cec2168."""
+sha256 = "7cd051c5fd735b65deb2bd05d1228ed38341bfc58ae54229f61fc055a684e9f7"
+changelog = """Cut red sandstone slab pair (108th pair): reinforced_cut_red_sandstone_slab on minecraft:cut_red_sandstone_slab with 6 states/2 keys, cut red sandstone cube, item model/definition, loot, lang/tab/pickaxe tag, blockstate, parents, double variant, two new tests. In game phase 130 vanilla cut red sandstone slab before -> reinforcer conversion copies type/waterlogged -> securitycraft:reinforced_cut_red_sandstone_slab[type=top,waterlogged=true]; SELFTEST=cut-red-sandstone-slab inverts waterlogged EXIT:1. Red 50435380179 failed 282 passed 2 failed exactly pair/state tests; green 50437128537: 284 tests, clippy 0 warnings, package x2 byte-identical 458,562 B sha256 7cd051c5fd735b65deb2bd05d1228ed38341bfc58ae54229f61fc055a684e9f7, check/fits EXIT:0; default PASS + EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.3.16"
