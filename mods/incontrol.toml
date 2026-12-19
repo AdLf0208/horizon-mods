@@ -47,6 +47,16 @@ sha256 = "9192007415f29a17f527b48ac969dccded1556185f770d2f61a12a475050d16d"
 changelog = """Counts family mincount/maxcount: runtime CountSpec/Counts/CountNeeds/count_needs/parse_count_spec, Rule.min_count/max_count, Spawn.counts plus 13 tests; lib nearby/player/chunk reads, counts_at and counts at every moment; e2e phase 29 and break-recovery harness fix; 154 tests. In game four bound rows min 3 denies / 100 allows and max 3 allows / 100 denies, exact-bound pair split min 4 denied / max 4 allowed (joining mob already in level list pin fact), mob list and hostile class counted three zombies while passive counted none, phases.json count key skipped; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50464795761 13 compile errors naming missing count API EXIT:101; green 50469620091: 154 passed, clippy 0 warnings, package x2 byte-identical 81,188 B sha256 9192007415f29a17f527b48ac969dccded1556185f770d2f61a12a475050d16d, check/fits EXIT:0."""
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "d92b0d430be2e7492aadab429737d1d70d5ff8e09d809eaaed28455bd1e4fbee"
+changelog = """Add the phase rule actions setphase/clearphase/togglephase (PhaseAction/PhaseMode, Rule.phase_changes, parse arms, ActedDecision.phases applied at join/position), proven in game by rules that deny summon, then clear/remove/re-add phases through /incontrol phases.
+
+Proven hosted in run 50277623450 at 7ec3f5b: 123 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 66,168 B sha256 d92b0d430be2e7492aadab429737d1d70d5ff8e09d809eaaed28455bd1e4fbee."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-17"
 game = "26.3"
