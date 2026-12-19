@@ -17,6 +17,14 @@ icon = "icons/handcrafted.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.19"
+published = "2026-12-19"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "586f1e7553a76ae4d009941382b3ed0a38ef106809d599f087b4ef11dbafe7a8"
+changelog = """Storage blocks open state follows viewer count: ContainerBlockEntity open state now tracks viewers (host and guest) and drives the cupboard/barrel open model state; 50 tests, 0 warnings; hosted run 50496097956 default e2e PASS EXIT:0 (barrel/cupboard open true with viewer, guest close leaves host open, last close false) and SELFTEST EXIT:1. Package built twice byte-identical (648,007 B, sha256 586f1e7553a76ae4d009941382b3ed0a38ef106809d599f087b4ef11dbafe7a8), check/fits EXIT:0; 17 frames read-open and deleted."""
+
+[[versions]]
 version = "0.1.18"
 published = "2026-12-19"
 game = "26.3"
