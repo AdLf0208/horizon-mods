@@ -33,12 +33,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.18"
-published = "2026-12-19"
+version = "0.2.19"
+published = "2026-12-17"
 game = "26.3"
 file = "mekanismgenerators.hmod"
-sha256 = "fdee23a1e6139318e824af2a2b05ff84fc2eeb5248d738af14a69acd1dd16bd1"
-changelog = """Heat generator energy slot: the opened menu exposes an energy slot (slot 301) that charges a tablet in place (4000->8000->12000 FE) from a cube, keeps its 12,000 charge over 40 ticks at a full 160,000 FE buffer, and drains completely into the emptied buffer (tablet 12000->0 while buffer reads exactly 12,000; empty-slot generator 0->0). Adds charge_room/accept_charge pure rules plus drain_energy_slot/menu rule. Red 50418485166 (7 errors only in new test), green 50424317919: 163 tests, fmt/clippy 0 warnings, package x2 byte-identical 254,624 B sha256 fdee23a1e6139318e824af2a2b05ff84fc2eeb5248d738af14a69acd1dd16bd1, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST=heat-energy FAIL + EXIT:1; 6 frames read-open."""
+sha256 = "52da76f6f9f0552ea0e45093665110b6bd71141e27fee7392b107b62df603c01"
+changelog = """Industrial Turbine steam as a real fluid tank: valve owns horizon:fluids steam tank 1,600,000 mB every face with block entity declaration, controller saves valve positions at formation/revalidation and drains them into steam store (steam only, clamped, remainder written back) before jar conversion; fission steam harness control. In game unfed 5x5x5 turbine 0 steam/flow/FE with empty valve tank; after flip to output_coolant and seeded turbine reads 567,784 mB steam and 8,276 FE/t with no harness feed, 114-tick recurrence matches, adjacent cube charged 44,000 -> 508,000 FE. Red 50429342042 failed EXIT:101 22 errors exactly new symbols; green 50439614343: 167 tests, clippy 0 warnings, package x2 byte-identical 257,104 B sha256 52da76f6…3c01 (full in report), check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=turbine-steam EXIT:1; 6 frames read-open."""
 
 [[versions]]
 version = "0.2.16"
