@@ -29,12 +29,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.27"
+version = "0.2.28"
 published = "2026-12-17"
 game = "26.3"
 file = "constructionstick.hmod"
-sha256 = "6816d32a7bfa385730e10fb99dabd092a9a8d5356c5c18e34db05604f40a2066"
-changelog = """Option write side keybind: next_direction rule + tests, key mapping registers via payload_handlers/register_key_mapping/consume_click/client_tick_pre, client sends send_payload_to_server, server receives server_host and writes held stack direction component via ItemPlace::PlayerHand/exchange; in game direction before key target, after key player, after second key target; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1, family SELFTEST=option 50449169468 EXIT:1 (key left direction player expected target). Red 50443261683 failed E0425 next_direction x4 EXIT:101; green 50447429998: 78 tests, clippy 0 warnings, package x2 byte-identical 157,875 B sha256 6816d32a7bfa385730e10fb99dabd092a9a8d5356c5c18e34db05604f40a2066, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "7a972d2f353139f633c5c24fd786fd42f8b803fec75ff4d6796880bbffcba63a"
+changelog = """Remaining option keys lock/match/replace/random: runtime next_lock/next_match/next_replace/next_random + support key bindings and option writes; 81 tests. In game option-lock-write frames show held-stack chat lines constructionstick:lock nolock -> horizontal -> vertical and parsed assertions; default PASS + EXIT:0, SELFTEST=optionlock EXIT:1 naming expected vertical. Red 50451620834 16 E0425 missing next_lock/match/replace/random EXIT:101; green 50457663794 (github): 81 tests, clippy 0 warnings, package x2 byte-identical 159,194 B sha256 7a972d2f353139f633c5c24fd786fd42f8b803fec75ff4d6796880bbffcba63a, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.21"
