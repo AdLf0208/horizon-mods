@@ -20,12 +20,12 @@ icon = "icons/createdieselgenerators.png"
 categories = ["utility"]
 
 [[versions]]
-version = "0.1.9"
+version = "0.1.10"
 published = "2026-12-17"
 game = "26.3"
 file = "createdieselgenerators.hmod"
-sha256 = "9a0ec4c4c8ed44155a3c7ab9e9b1179bda476d514f09363134d1690d3dbcb5d3"
-changelog = """Add the cement family: 16 cement world fluids (12/7/1 rules, bucket true), FluidKind::Cement(CementColour) over shared 22-fluid table (canister/barrel/lighter/sprayer accept cement; engines/burner fuel-only), CementPart per block arms scheduled block tick from neighbour updates and rolls upstream 1/30 to set minecraft:<colour>_concrete; /cdg cement reads back. Generated 41 PNGs, 0 identical to jar textures.\n\nProven hosted: red 50385305530 failed 38 compile errors only in new cement tests EXIT:101; green 50395360078 at 7ec3f5b: 56 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (diesel differential; white cement bucket->block createdieselgenerators:white_cement[level=0]; /cdg cement reading fluid amount=8 source=true; out-of-range refused; after window minecraft:white_concrete), inverted SELFTEST FAIL/EXIT:1 with 2 read-open frames. Package 110,793 B sha256 9a0ec4c4c8ed44155a3c7ab9e9b1179bda476d514f09363134d1690d3dbcb5d3."""
+sha256 = "0f4d71e72022fc71e4ce57c2e1b38d61de3847269b5e9211789b797ef37c2783"
+changelog = """Standalone decorative content set: nine template-backed blocks (asphalt slab/stairs/block, chip wood block/beam/slab/stairs, sheet metal panel, andesite girder) carry their blockstates, loot and the jar asphalt recipe (8 blocks from sand, stick control empty). In game 11 setblock variants bind every declared property; panel roll only follows a vertical x-axis look; 9 loot breaks drop 1 each (double slabs 2 via slab_drop_count pin workaround); 59 tests. Red 50404955407 (9 compile errors in exactly the new test), green 50420750098: fmt/clippy 0 warnings, package x2 byte-identical 139,518 B sha256 0f4d71e72022fc71e4ce57c2e1b38d61de3847269b5e9211789b797ef37c2783, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 2 frames read-open."""
 
 [[versions]]
 version = "0.1.5"
