@@ -21,12 +21,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
-version = "0.2.22"
-published = "2026-12-19"
+version = "0.2.23"
+published = "2026-12-17"
 game = "26.3"
 file = "mysticalagriculture.hmod"
-sha256 = "445415bca03907de1dae7e810e44598066eee7eda29921fd206bcd75c04c4fca"
-changelog = """Tier-5 diamond crop: diamond_crop/diamond_seeds/diamond_essence carried with blockstate/mature model, seed recipe (4 supremium essence + 4 c:gems/diamond + prosperity base), full 3x3 9->1 diamond essence conversion and c:gems/diamond tag. In game crop age0->7, mature drops 1 diamond_essence + 1 diamond_seeds and 0 diamond items, young control 0 essence + 1 seeds; seeds craft with consumption and diamond-block control null; 9 essence -> 1 minecraft:diamond with one-cell-short control null; default PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1 naming observed drops. Red 50424157608 failed exactly at missing diamond_seeds; green 50430713615 (groundbox): 14 tests, 0 clippy warnings, package x2 byte-identical 149,126 B sha256 445415bca03907de1dae7e810e44598066eee7eda29921fd206bcd75c04c4fca, check/fits EXIT:0; 15 frames read-open."""
+sha256 = "1259ecfd27b96c3e356f7a580cccd3c9237e49f5af330e5d06708756a6c7ff28"
+changelog = """Tier-5 emerald crop: crop/crop blockstate/mature model, essence and seeds models/textures, flower texture, seed recipe 4 supremium essence + 4 emeralds + prosperity base, full 3x3 9 essence -> 1 emerald conversion, c:gems/emerald tag; carried 391 files 0 pending. In game growth age 0->7 after 300 ticks, mature drops emerald_essence x1 + emerald_seeds x1 and 0 emerald items, young control 0 essence + 1 seed; seed recipe crafts with consumption and emerald-block control nothing; 9 essence -> 1 emerald with one-cell-short control nothing; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed drops. Red 50437563065 failed at cannot give emerald_seeds; green 50446256220 (groundbox): 15 tests, clippy 0 warnings, package x2 byte-identical 154,508 B sha256 1259ecfd27b96c3e356f7a580cccd3c9237e49f5af330e5d06708756a6c7ff28, check/fits EXIT:0; 16 frames read-open."""
 
 [[versions]]
 version = "0.2.21"
