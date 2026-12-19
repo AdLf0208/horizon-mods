@@ -25,6 +25,16 @@ sha256 = "9a2a0d89831a63b14ed9f35900d7a0ca52bc44b6a55181ad3277a46a52fb8466"
 changelog = """Warden/resonarium gear family: warden chestplate and resonarium chestplate smithing recipes with template/base/addition slots 600-602 and result 650, armor attributes carried; carry_wardengear and verify_wardengear tools; 29 tests. In game both chestplates smithed reading deeperdarker:warden_chestplate 1 and deeperdarker:resonarium_chestplate 1 with all three inputs consumed; worn /attribute armor get 9+toughness 4 warden then 8+2 resonarium; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and family SELFTEST=wardengear run 50476873090 EXIT:1 naming base unchanged but result warden_chestplate 1. Red 50467481546 wardengear_census_matches_the_jar_inventory failed 28 passed 1 failed EXIT:101; green 50470185646: 29 passed, clippy 0 warnings, package x2 byte-identical 631,486 B sha256 9a2a0d89831a63b14ed9f35900d7a0ca52bc44b6a55181ad3277a46a52fb8466, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
+version = "0.1.16"
+published = "2026-12-17"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "cde53aa4c4b802116c6a9c1667fb70a822c51666f24f57d17f6897f2619de0fc"
+changelog = """Recut the port at pin 7ec3f5b (0.1.15 -> 0.1.16) after the current-pin re-verdict: blocked(no-portal-cross-level-passage) and blocked(no-entity-type-registration) stand, the feature-type registration symbol is present while the 10 custom feature types stay blocked(no-feature-type-derivation), and the carried 149/149 blockstates are unchanged.
+
+Proven hosted in runs 50268933909 (and 50267004639) at 7ec3f5b: 25 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 578,918 B sha256 cde53aa4c4b802116c6a9c1667fb70a822c51666f24f57d17f6897f2619de0fc."""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-12"
 game = "26.3"
