@@ -14,6 +14,14 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.8.0"
+published = "2026-12-19"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "0b9559e44cc93f309ba15af59d839d551c98dd38d07a08c376be690c0848ac92"
+changelog = """Wind system: runtime wind_step velocity + (wind - velocity) * coefficient / 60 and windless zero branch plus tests; lib client_tick_pre wind publish apply_wind /fallingleaves wind; e2e wind legs; 40 tests. In game The End wind zero, Overworld windEnabled=false zero, Overworld enabled nonzero changing WN0 -0.086429 0.045851 to WN4 -0.078014 0.061928; canopy swept in all three; default PASS + EXIT:0, inverted SELFTEST 17 inverted assertions failed EXIT:1 naming wind end/disabled. Red 50486561580 38 passed 2 failed wind tests EXIT:101; green 50499734956: 40 passed, clippy 0 warnings, package x2 byte-identical 38,493 B sha256 0b9559e44cc93f309ba15af59d839d551c98dd38d07a08c376be690c0848ac92, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-12-19"
 game = "26.3"
