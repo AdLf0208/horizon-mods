@@ -40,6 +40,14 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "9da2f1f979916baaf5a31cb4e567050b55445c597d6b008cc71564ccab427e7b"
+changelog = """Bound container mid-run refill proved: runtime family-rule test a_blocked_job_resumes_when_the_missing_ingredient_returns; e2e phase Y removes one log mid-run -> blocked job 1 missing 1 x (have 0), one log refilled from adjacent chest -> idle with chest exactly 8 planks no logs; X inversion renamed SELFTEST=prioritybutton, W auto-pickup race hardened; 125 tests. Default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed idle state; green run 50464333412, package x2 byte-identical 93,963 B sha256 9da2f1f9...427e7b, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-18"
 game = "26.3"

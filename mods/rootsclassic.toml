@@ -57,6 +57,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "05f5611d1b75ec4a7fc50f3083cfa87ef6b4c546ad894e2d7700e750371d89bd"
+changelog = """Add the life-drain ritual family: life_drain_box 45x17x45 AABB, LIFE_DRAIN_HIT 9, life_drain_heal drained/(players*2.5); in game near zombie 20->11, far zombie 20, player 10->13.6; harness fixed for creative hurt, dragon-eye void respawn and armor."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"
