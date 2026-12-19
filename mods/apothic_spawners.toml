@@ -18,6 +18,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-19"
+game = "26.3"
+file = "apothic_spawners.hmod"
+sha256 = "437f1eca80d58c40cccca36d998c6723813e75fdef37cabfdcac197456e11d7d"
+changelog = """Baby variants of the spawner display: MOB_BABIES table, MobAge, mob_display(mob, age) and youthful age selection in block_entity_submit with baby silhouette/layer rendering; 21 tests, 0 warnings; hosted run 50503994439 default e2e PASS EXIT:0 (adult 53x73 vs baby 66x65, baby-vs-empty 402 px, adult-vs-empty 580 px, baby-vs-adult 981 px) and SELFTEST EXIT:1. Package built twice byte-identical (40,192 B, sha256 437f1eca80d58c40cccca36d998c6723813e75fdef37cabfdcac197456e11d7d), check/fits EXIT:0; 3 frames read-open and deleted."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-19"
 game = "26.3"
