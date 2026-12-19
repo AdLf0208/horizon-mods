@@ -32,12 +32,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.21"
+version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
 file = "extradisks.hmod"
-sha256 = "b15893320a0f34f16b2b7aee36b26419459b15e3e10e0f05543632e2ef4cff19"
-changelog = """extradisks:upgrade_recipe crafting kind registered and 7 own-block upgrade recipes carried: item block upgrades whose base list names this ports own blocks move stored resources onto the upgraded result; 44 tests. In game seven grids 256k+1024k part -> 1024k through 1048576k+infinite part -> infinite each result taken with part consumed and placed block reading moved 100 stone at its own capacity from 100/1,048,576 up to 100/18,446,744,073,709,551,615; differential grid(extradisks:1024k_item_storage_block alone) -> slot 200 item null; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50465833586 41 passed 3 failed new tests at todo EXIT:101; green 504843762... run 50484376062: 44 passed, clippy 0 warnings, package x2 byte-identical 162,507 B sha256 b15893320a0f34f16b2b7aee36b26419459b15e3e10e0f05543632e2ef4cff19, check/fits EXIT:0; 2 frames read-open."""
+sha256 = "9ceea9467ede0f95ea80afa6bc7d19703244242f214c9b2c1d08a87e4714994f"
+changelog = """Fluid container upgrades via extradisks:upgrade_recipe: eight jar recipes carried 65536b, 262144b, 1048576b, infinite each block and disk, bases own fluid containers; upgrade kind moves fluid block payload and fluid disk component; data_shape 15-entry table; e2e fluid disk phase + differential + fluid block phase; 45 tests. In game grid extradisks:16384b_fluid_storage_disk + 65536b_fluid_storage_part -> extradisks:65536b_fluid_storage_disk with fluid_storage 1000 minecraft:water, fluid disk info 1,000/65,536,000 mB in 1 resources 65,535,000 free; disk alone item null; fluid block carrying 1,000 mB + part -> 65536b fluid block reading 1,000/65,536,000 mB; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming differential furnace output empty. Red 50490098739 44 passed 1 failed carried fluid upgrades test EXIT:101; green 50494983424: 45 passed, clippy 0 warnings, package x2 byte-identical 166,955 B sha256 9ceea9467ede0f95ea80afa6bc7d19703244242f214c9b2c1d08a87e4714994f, check/fits EXIT:0; 4 frames read-open."""
 
 [[versions]]
 version = "0.2.14"
