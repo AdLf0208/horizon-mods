@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "62b7505bb709c0ef39237e5eaec6050f1867fdf0150a0ebbe1b2cd2ee5403781"
+changelog = """Nature crop (tier 2): nature_crop/nature_seeds/nature_essence/nature_agglomeratio + flower/stem assets, agglomeratio craft 2x2 pumpkin/potato/cactus/sugar cane, prudentium seed recipe, 14 nature-only essence conversions, fallback loot table; runtime NATURE_* constants, support loot branch + bone-meal Part + age_in; 34 new files, carry --check 460 files 0 pending, data_shape 110/110; 15 tests. In game nature growth PASS after 280 ticks age 0->7; age-7 loot 1 nature_essence + 1 nature_seeds 0 agglomeratio; young crop 1 seed; agglomeratio craft, seed recipe and all 14 conversions crafted with consumption asserted controls empty; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming nature age-7 crop dropped 1 essence vs expected 0. Red 50471114217 e2e failed cannot give nature_seeds EXIT:1; green 50476585184: 15 passed, clippy 0 warnings, package x2 byte-identical 178,571 B sha256 62b7505bb709c0ef39237e5eaec6050f1867fdf0150a0ebbe1b2cd2ee5403781, check/fits EXIT:0; 19 frames read-open. Recorded defect not fixed: Ground::secondary_chance applies +0.1 farmland bonus only on tier-1 ground instead of crop tier farmland; next slice dye crop."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-19"
 game = "26.3"
