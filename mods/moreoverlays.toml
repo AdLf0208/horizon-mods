@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-19"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "7483ac36c789506e90d6ded8529df88ed270bc5fe233cccf26d5cb2004172109"
+changelog = """Early Safe mode: early_mode(block, save_level) now implements the jar's first getSpawnModeAt test (block light >= saveLevel returns Safe before below/collision/placement vetoes); 60 tests, 0 warnings; hosted run 50504668105 default e2e PASS EXIT:0 (early-lit-over-liquid 805 safe=2 with below=1, early-dark 0, control 805) and SELFTEST=1 EXIT:1. Package built twice byte-identical (35,290 B, sha256 7483ac36c789506e90d6ded8529df88ed270bc5fe233cccf26d5cb2004172109), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-19"
 game = "26.3"
