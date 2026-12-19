@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.14"
+published = "2026-12-19"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "3c5ad7527d2e3b1da1dc533821450d106db7d7135fedbac811cb03a0010881ed"
+changelog = """Radial wedge palette: SEGMENT_BLUE/TEAL/INDIGO/HOVERED/BOOKMARKED and pure RadialMenu::segment_color precedence (hover, bookmark, odd last wedge indigo, blue/teal alternation) with ARGB wedge fill and palette counters; 59 tests, 0 warnings; hosted run 50541755725 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 and SELFTEST=palette run 50542866287 EXIT:1. Package built twice byte-identical (54,714 B, sha256 3c5ad7527d2e3b1da1dc533821450d106db7d7135fedbac811cb03a0010881ed), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.13"
 published = "2026-12-19"
 game = "26.3"
