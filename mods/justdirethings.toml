@@ -31,14 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.15"
+version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
 file = "justdirethings.hmod"
-sha256 = "7d1eb6dfaece5fc87ec1c1124435f82ba262fb01d37af2b53fac08046cd630d8"
-changelog = """Add the Simple Coal Generator's menu (gap 2): right-click opens menu titled Simple Coal Generator with slots 0-35 + fuel slot 300, shift-click coal lands in 300 while diamond refused by slot rule, buffer 1980->5040 FE while burn 368->317 and data slots [5040,0,317,400]; e2e SELFTEST=menu inversion.
-
-Proven hosted in run 50300628384 at 7ec3f5b: 68 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=menu FAIL/EXIT:1 with 4 read-open frames. Package 124,440 B sha256 7d1eb6df...630d8."""
+sha256 = "6ecadbb0ae6cff1028ce94504c19847e842cbf96d125abc6d1e2f8631e5c79f6"
+changelog = """Simple Fuel Generator menu: fuel-menu tests, tank/burn state slots, menu phase, family SELFTEST=fluidmenu. In game menu opens with burn/tank state, tank falls while menu burns; red 50435063994 failed 68 passed 3 failed exactly new fuel-menu tests; green 50447796242: 71 tests, clippy 0 warnings, package x2 byte-identical 126,259 B sha256 6ecadbb0ae6cff1028ce94504c19847e842cbf96d125abc6d1e2f8631e5c79f6, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1, family SELFTEST=fluidmenu 50444689798 EXIT:1; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.11"
