@@ -31,6 +31,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-19"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "f1b41e31828ed2ccfe4afbbebeb004aff1403881f40c34cf5ab07bd0214725c4"
+changelog = """Scythe own use behaviour: SCYTHE_REACH/SCYTHE_WEAR, ray_target, ScytheCut, scythe_cut with 8 new tests; ScytheHarvest ItemPart registered on scythe using living.hurt_and_break damage_item; in game immature crop age3 unworn, mature right-click harvest replants age0 and wears damage 1, second use wears nothing, 6-block-away crop untouched/unworn. Red 50438960259 failed 86 passed 8 failed exactly new tests; green 50440900794 (groundbox): 94 tests, clippy 0 warnings, package x2 byte-identical 87,231 B sha256 f1b41e31828ed2ccfe4afbbebeb004aff1403881f40c34cf5ab07bd0214725c4, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-19"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "d360e18a5878fea6fca843415f329b2d0ae015a066d33d4d0076b5b1dca8b699"
+changelog = """Re-cut to 7ec3f5b and colony index at level scope: COLONY_INDEX saved attachment merges saved rows under loaded halls so a second colony founded 200 blocks away is refused. In game phase E refusal observed; red 50423407833 in-game and 50426350351 unit; green 50433196031: 86 tests, clippy 0 warnings, package x2 byte-identical 83,788 B sha256 d360e18a5878fea6fca843415f329b2d0ae015a066d33d4d0076b5b1dca8b699, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1, 2 frames read-open."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-11-22"
 game = "26.3"
