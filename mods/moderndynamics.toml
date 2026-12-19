@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "c6754c0390a14fc9f3d03fad5ca9d164d9c4d446d6f2d55a3343b34e9ffcb0b0"
+changelog = """Wrench item and six-side connection blacklist: pipe connection blacklist saved and respected by neighbor lookups, wrench right-click removes an attachment first then toggles the side, off-hand wrench blacklists the clicked side and starts a whitelist filter; 30 tests, 0 warnings; hosted run 50502655862 default e2e PASS EXIT:0 (W/W2/O phases: blacklist east -> links west, attachment removed, off-hand placement) and SELFTEST=wrench EXIT:1. Package built twice byte-identical (91,222 B, sha256 c6754c0390a14fc9f3d03fad5ca9d164d9c4d446d6f2d55a3343b34e9ffcb0b0), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-19"
 game = "26.3"
