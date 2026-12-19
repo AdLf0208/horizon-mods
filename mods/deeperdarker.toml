@@ -17,12 +17,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.1.17"
+version = "0.1.18"
 published = "2026-12-17"
 game = "26.3"
 file = "deeperdarker.hmod"
-sha256 = "47f2e3ff3595f70ca336c049f3c5ac8b2c76c944186c983edb86124883ebbc00"
-changelog = """Add sculk_jaw block entity: default_state + per-biting collision table, declared block entity with saved experience store, entity-inside 3-damage bite and scheduled-tick re-arm (native Part), four pure rules with red-first tests; blocked rows recorded for step-on/xp-steal/player-total-xp-setter/on-remove.\n\nProven hosted in run 50315813729 at 7ec3f5b: 28 unit tests pass (red 50300269002 25 passed/3 new failed), clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST EXIT:1; in game BE experience 0->7->0, feet y=201 vs 200 biting collision, health 20->17 vs stone control 20. Package 584,258 B sha256 47f2e3ff3595f70ca336c049f3c5ac8b2c76c944186c983edb86124883ebbc00."""
+sha256 = "9a2a0d89831a63b14ed9f35900d7a0ca52bc44b6a55181ad3277a46a52fb8466"
+changelog = """Warden/resonarium gear family: warden chestplate and resonarium chestplate smithing recipes with template/base/addition slots 600-602 and result 650, armor attributes carried; carry_wardengear and verify_wardengear tools; 29 tests. In game both chestplates smithed reading deeperdarker:warden_chestplate 1 and deeperdarker:resonarium_chestplate 1 with all three inputs consumed; worn /attribute armor get 9+toughness 4 warden then 8+2 resonarium; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and family SELFTEST=wardengear run 50476873090 EXIT:1 naming base unchanged but result warden_chestplate 1. Red 50467481546 wardengear_census_matches_the_jar_inventory failed 28 passed 1 failed EXIT:101; green 50470185646: 29 passed, clippy 0 warnings, package x2 byte-identical 631,486 B sha256 9a2a0d89831a63b14ed9f35900d7a0ca52bc44b6a55181ad3277a46a52fb8466, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.1.15"
