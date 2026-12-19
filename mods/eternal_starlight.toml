@@ -33,12 +33,12 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
-version = "0.2.20"
+version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
 file = "eternal_starlight.hmod"
-sha256 = "29fd80436951719b771db8a76f2c791765b162ed9cd44bd86d41725e6cbbb570"
-changelog = """Bonus loot items: carries deepsilver_nugget, oxidized_golem_steel_nugget and dusted_shard as plain items so dimslag table_bonus/random_chance nugget rows and dusted_gravel shard row drop (dimslag -> deepsilver_nugget x1, dusted_gravel -> dusted_shard x1 with fortune-3 probe). Red 50419007630 (38 passed 1 failed on exactly new test), forced-failure e2e 50419640978, final green 50425627902: 39 tests, fmt/clippy 0 warnings, package x2 byte-identical 219,748 B sha256 29fd80436951719b771db8a76f2c791765b162ed9cd44bd86d41725e6cbbb570, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST EXIT:1."""
+sha256 = "7750c83d84c8563f4307f6bc1706fffa07e06958bb956e4e4dbe486c3e7eeafd"
+changelog = """Ore experience drops + mining tags: src/ore_xp.rs BlockPart::exp_drop attached to all 26 carried ores answering jar UniformInt ranges (starcore/malarite/saltpeter 0..2, starlit diamond 3..7, two stone redstone ores 1..5, deepsilver and ice redstone 0) from runtime::ORE_EXPERIENCE splitmix64 uniform draw; carry_content.py carries jar mineable/<tool>/needs_*_tool entries into passive data/ tree fixing defect where ores joined no mining tag (broke 306 ticks, dropped nothing). In game stone +0, deepsilver +0, redstone +1 (1..5), diamond +3 (3..7), each break 17 ticks with loot; red 50429580862 failed 39 passed 2 failed exactly two new tests; forced-failure e2e 50437648591 ores 306 ticks drops {} EXIT:1; green final 50452784070: 43 tests, clippy 0 warnings, package x2 byte-identical 225,974 B sha256 7750c83d84c8563f4307f6bc1706fffa07e06958bb956e4e4dbe486c3e7eeafd, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1."""
 
 [[versions]]
 version = "0.2.13"
