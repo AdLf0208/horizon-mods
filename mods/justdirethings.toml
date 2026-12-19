@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.16"
+version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"
 file = "justdirethings.hmod"
-sha256 = "6ecadbb0ae6cff1028ce94504c19847e842cbf96d125abc6d1e2f8631e5c79f6"
-changelog = """Simple Fuel Generator menu: fuel-menu tests, tank/burn state slots, menu phase, family SELFTEST=fluidmenu. In game menu opens with burn/tank state, tank falls while menu burns; red 50435063994 failed 68 passed 3 failed exactly new fuel-menu tests; green 50447796242: 71 tests, clippy 0 warnings, package x2 byte-identical 126,259 B sha256 6ecadbb0ae6cff1028ce94504c19847e842cbf96d125abc6d1e2f8631e5c79f6, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1, family SELFTEST=fluidmenu 50444689798 EXIT:1; 1 frame read-open."""
+sha256 = "f28a3f20622b5a0fcb39bde31a091be442d6701e4555edcd4b59111758c342d7"
+changelog = """Energy Transmitter menu: Transmitter::menu_data seven data slots (six faces in Direction::ALL order then redstone mode ordinal) with 3 new tests; energy_transmitter menu type, one-slot container + keeps-contents, tick data write with Unchanged guard, screen/screen_draw, is_machine widened, fuel_slot renamed machine_slot; data/justdirethings/horizon/menu/energy_transmitter.json slots 1 data_slots 7. In game right-click reads screen container title Energy Transmitter slots 0..35,300; west face off and redstone mode high update data slots [0 0 0 0 3 0 2]; default PASS + EXIT:0, inverted SELFTEST and family SELFTEST=transmittermenu EXIT:1; red 50454219433 71 passed 3 failed new tests EXIT:101; green 50454620361 (groundbox): 74 tests, clippy 0 warnings, package x2 byte-identical 127,643 B sha256 f28a3f20622b5a0fcb39bde31a091be442d6701e4555edcd4b59111758c342d7, check/fits EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.11"
