@@ -38,12 +38,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.10"
+version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
 file = "compactmachines.hmod"
-sha256 = "7bcd5648712cdcf2ba5956b4d45ce940df0ca92b73145035934787d2af08b0d6"
-changelog = """Out-of-bounds damage in the compact level: registers compactmachines:damage_oob (default true, own player category) + 3 effect keys; player_tick_post applies nausea/slowness/blindness only without nausea and minecraft:out_of_world hurt for health-1 (leaves half a heart) when feet are in the void filler, early-returning creative/spectator. In game inside room 20->20, rule false 20->20, rule true 20->1.0 with three effects; SELFTEST FAIL + EXIT:1. Red e2e 50419627020, green 50427647351: 59 tests, fmt/clippy 0 warnings, package x2 byte-identical 92,186 B sha256 7bcd5648712cdcf2ba5956b4d45ce940df0ca92b73145035934787d2af08b0d6, check/fits EXIT:0, e2e PASS + EXIT:0; 1 frame read-open."""
+sha256 = "a05d276321af2efcd84812677f1afc6a033888c3f8baa565ad335792fe1031d0"
+changelog = """OOB escape teleport half: per-mode allow_*_oob rules from upstream PlayerUtil.handlePlayerMaybeEscaped; survival allow_survival_oob false teleports to overworld spawn 12 100 4, creative allow_creative_oob true stays 30028 20 30028 in compact_world, survival allow_survival_oob true stays. Red 50432885492 failed 59 passed 1 failed exactly the_oob_escape_follows_the_game_modes_own_rule; green 50437144676: 60 tests, clippy 0 warnings, package x2 byte-identical 94,646 B sha256 a05d276321af2efcd84812677f1afc6a033888c3f8baa565ad335792fe1031d0, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.7"
