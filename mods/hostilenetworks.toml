@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-19"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "5a40d60f93520557ab6c1e74ea88edf65242e3267383d92e94458b42fd103b5f"
+changelog = """Coal-ore block model row: hostilenetworks:coal_ore data model with sim_cost 256, matrix input, cobblestone x1 base drop and coal x16 fabricator row; 67 tests, 0 warnings; hosted run 50540546031 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (FE -61,184 per inference, base drop x1 -> x2, coal x16 then x32) and SELFTEST=1 EXIT:1. Package built twice byte-identical (82,717 B, sha256 5a40d60f93520557ab6c1e74ea88edf65242e3267383d92e94458b42fd103b5f), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-19"
 game = "26.3"
