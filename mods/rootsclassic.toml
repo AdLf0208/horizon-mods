@@ -57,12 +57,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
-version = "0.2.10"
+version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
 file = "rootsclassic.hmod"
-sha256 = "2d32bf0dbbda227965adf111a35b77cbf01d84cb0c2cf67246fcd3ee8c439aa3"
-changelog = """Add brazier empty-hand clicks (drop, inspect, extinguish, pass) folded into tested brace_empty_hand; corrected jar behavior: plain click takes back only from unlit brazier, sneak click puts out burning one (incense stays) or inspects unlit, plain click on burning passes; fixed unlit-sneak branch that dropped incense. Also fixed goto_spot fractional-y floor probe and pushed README drift.\n\nProven hosted: red 50369242780 unit EXIT:101 cannot find function brazier_empty_hand/type BrazierAction; green 50370792034 at 7ec3f5b: 58 tests pass, fmt/clippy 0 warnings, two builds byte-identical, e2e PASS/EXIT:0, generic SELFTEST EXIT:1; family counterfactual 50379174587 SELFTEST=brazier FAIL/EXIT:1; delivered package run 50383571710 141,189 B sha256 2d32bf0dbbda227965adf111a35b77cbf01d84cb0c2cf67246fcd3ee8c439aa3 check/fits exit 0. Final gates all exit 0."""
+sha256 = "7705eaa4e5bfb36feeafe76ce02f2b5ec64f60f14bc7f1f88302fca52b773879"
+changelog = """Staff casts spell in custom_data after 12-tick charge spending cost/(efficiency+1) from a 40/40 mana attachment regenerating one per five ticks and one use; allium and rose damage components dispatch; Imbuer two-slot station turns wooden rod + spell powder into staff with spell and uses efficiency buys, dropped at block. Red 50395525682 failed 48 errors on new symbols; green 50433260062: 67 tests, clippy 0 warnings, package x2 byte-identical 157,037 B sha256 7705eaa4e5bfb36feeafe76ce02f2b5ec64f60f14bc7f1f88302fca52b773879, check/fits EXIT:0; default PASS + EXIT:0, generic SELFTEST EXIT:1, family SELFTEST=staff EXIT:1; 10 frames read-open."""
 
 [[versions]]
 version = "0.2.6"
