@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "7ffb5c86d6911bee66b09e81f04a8dfa7570e6258aba5a5c950271abeb7319b0"
+changelog = """Five chemical storage parts: 65536b, 262144b, 1048576b, 8388608b and infinite chemical storage parts carried as inert items with jar ids, models, textures, lang and creative-tab entries, refused by disk info; 46 tests, 0 warnings; hosted run 50529322656 default e2e PASS EXIT:0 (all five given/read back and refused; item disk differential) and SELFTEST EXIT:1. Package built twice byte-identical (184,619 B, sha256 7ffb5c86d6911bee66b09e81f04a8dfa7570e6258aba5a5c950271abeb7319b0), check/fits EXIT:0; 4 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
