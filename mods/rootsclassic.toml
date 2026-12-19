@@ -57,6 +57,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-19"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "af631896f09d4cc8a606062262b4551a4e2483d7a462c53987bd41d778dac9f4"
+changelog = """Chorus staff component: runtime chorus_target plus test; lib chorus arm of cast_spell using EntityRef::teleport_to keeping motion; phase 32 e2e and goto_spot hardening; 71 tests. In game chorus cast moved [40.5,120,30.5] -> [40.5,120,22.5] dx0 dy0 dz-8; potency 1 moved dz-16; y kept; default PASS + EXIT:0, inverted SELFTEST=chorus EXIT:1 naming chorus staff moved caster. Red 50469113478 4 E0425 missing chorus_target EXIT:101; green 50475506889: 71 passed, clippy 0 warnings, package x2 byte-identical 161,674 B sha256 af631896f09d4cc8a606062262b4551a4e2483d7a462c53987bd41d778dac9f4, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-17"
 game = "26.3"
