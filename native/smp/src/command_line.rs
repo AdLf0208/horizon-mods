@@ -134,6 +134,11 @@ mod tests {
         assert!(with("nick Steve Sunny", Grants::NONE.with(May::NickOthers)));
         let homes = Grants::NONE.with(May::AdminHomes);
         assert!(with("smpadmin homes Steve", homes));
+        assert!(with("smpadmin teamhomes Reds", homes));
+        assert!(!with(
+            "smpadmin teamhomes Reds",
+            Grants::NONE.with(May::AdminClaims)
+        ));
         assert!(!with("smpadmin claims Steve", homes));
         assert!(!with("ledger", homes) && !with("smp off", homes));
         assert!(with("smp off", Grants::NONE.with(May::Switch)));

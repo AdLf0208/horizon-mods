@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "d2903b1e57903a2b3d3c0aac641ed9a1f141fc6ae0b81480bd7329c85be1dc2a"
+changelog = """Cable facades: runtime CABLE_FACADES, facade/cable mapping, is_cable_block includes facades, face names, FacadeTextureMode, FacadeData saved round trip, FacadeTransparency, FacadeSpread, FacadePlan, FacadeWorld view, facade_plan spread positions; support six facade block entity types with FacadePart, facades in cable key set, tunnelled facade capability proxy, sfm:facade saved data, /sfm facade commands and apply/clear/change plan; content six blockstates, loot tables, block declarations with facade_transparency state, tag/pickaxe/lang; 154 tests. In game facade on 41 wraps fancy_cable state stone direction north texture FILL transparency opaque moves source 0 destination 5; glass -> translucent; clear -> plain cable state none still moves glass control source 5 destination 0; repaint -> tough_cable_facade wraps tough_cable state stone; tunnelled facade chest 0 destination 5; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming chest B gained diamonds. Red 50463501631 149 passed 5 failed new tests not implemented EXIT:101; green 50474531464: 154 passed, clippy 0 warnings, package x2 byte-identical 152,075 B sha256 d2903b1e57903a2b3d3c0aac641ed9a1f141fc6ae0b81480bd7329c85be1dc2a, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-18"
 game = "26.3"
