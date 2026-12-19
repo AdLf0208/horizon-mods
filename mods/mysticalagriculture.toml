@@ -21,12 +21,12 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
-version = "0.2.25"
+version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
 file = "mysticalagriculture.hmod"
-sha256 = "c18cc3c19be04d5f8969019646bd91768f6e7a23fed30037468e8f588c8cb842"
-changelog = """Tier-3 prismarine crop family: prismarine_crop/prismarine_essence/prismarine_seeds carried with 22 generated assets/data files, prismarine_agglomeratio recipe (2 prismarine crystals + 2 prismarine shards), seed recipe and essence conversion; tests. In game prismarine growth PASS after 400 ticks, age 7 drops 1 prismarine_essence + 1 prismarine_seeds and 0 prismarine shards, young drops 1 seed, craft cases pass; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming age-7 crop dropped 1 prismarine_essence vs expected 0. Red 50461183033 e2e failed cannot give prismarine_seeds EXIT:1 (ladder green 15); green 50462924249: 15 passed, clippy 0 warnings, package x2 byte-identical 167,289 B sha256 c18cc3c19be04d5f8969019646bd91768f6e7a23fed30037468e8f588c8cb842, check/fits EXIT:0; 18 frames read-open."""
+sha256 = "62b7505bb709c0ef39237e5eaec6050f1867fdf0150a0ebbe1b2cd2ee5403781"
+changelog = """Nature crop (tier 2): nature_crop/nature_seeds/nature_essence/nature_agglomeratio + flower/stem assets, agglomeratio craft 2x2 pumpkin/potato/cactus/sugar cane, prudentium seed recipe, 14 nature-only essence conversions, fallback loot table; runtime NATURE_* constants, support loot branch + bone-meal Part + age_in; 34 new files, carry --check 460 files 0 pending, data_shape 110/110; 15 tests. In game nature growth PASS after 280 ticks age 0->7; age-7 loot 1 nature_essence + 1 nature_seeds 0 agglomeratio; young crop 1 seed; agglomeratio craft, seed recipe and all 14 conversions crafted with consumption asserted controls empty; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming nature age-7 crop dropped 1 essence vs expected 0. Red 50471114217 e2e failed cannot give nature_seeds EXIT:1; green 50476585184: 15 passed, clippy 0 warnings, package x2 byte-identical 178,571 B sha256 62b7505bb709c0ef39237e5eaec6050f1867fdf0150a0ebbe1b2cd2ee5403781, check/fits EXIT:0; 19 frames read-open. Recorded defect not fixed: Ground::secondary_chance applies +0.1 farmland bonus only on tier-1 ground instead of crop tier farmland; next slice dye crop."""
 
 [[versions]]
 version = "0.2.21"
