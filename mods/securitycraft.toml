@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.25"
+published = "2026-12-19"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "83f596d506ed109620c1ad7af6f816b626f1c6665fbc03fa68ab6d3965052297"
+changelog = """Deepslate brick slab conversion pair (112th): securitycraft reinforced_deepslate_brick_slab <-> minecraft:deepslate_brick_slab including type x waterlogged state copy; 292 tests, 0 warnings; hosted run 50529174312 default e2e PASS EXIT:0 and SELFTEST=deepslate-brick-slab EXIT:1. Package built twice byte-identical (469,594 B, sha256 83f596d506ed109620c1ad7af6f816b626f1c6665fbc03fa68ab6d3965052297), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.3.24"
 published = "2026-12-19"
 game = "26.3"
