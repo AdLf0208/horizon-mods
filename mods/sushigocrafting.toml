@@ -34,12 +34,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.13"
-published = "2026-12-19"
+version = "0.2.14"
+published = "2026-12-17"
 game = "26.3"
 file = "sushigocrafting.hmod"
-sha256 = "24dcd4cde2fbc4b7f8325a10e5b0ac90cd2b93ce7e5095dc90c47c12386169e7"
-changelog = """Avocado tree slice delivered: rustfmt/compile fixes (RandomSource import, BlockPos [i32;3] x2, i32->u32 roll) and harness fixes for the avocado legs BK-BM; hosted green run 50421464607: 80 tests, fmt/clippy 0 warnings, package x2 byte-identical 358,731 B sha256 24dcd4cde2fbc4b7f8325a10e5b0ac90cd2b93ce7e5095dc90c47c12386169e7, check/fits EXIT:0, e2e PASS + EXIT:0 (avocado legs BH-BM), inverted SELFTEST EXIT:1; 3 frames read-open (cooler/cooker/roller menus); slice 13 evidence filled in."""
+sha256 = "ce4590ac9dfa9d4eff804fdc1318806424e209272e77d3fcf9109f0f321e9cde"
+changelog = """Combine_amount crafting recipe: distributed code-defined CustomRecipe ported as CraftingRecipeKind registered under minecraft:crafting via register_crafting_recipe_serializer; grid_combine pure rule shared with cooler tick, cap table resolved to ItemKeys; combines two matching AmountItem stacks into capped sum (cheese 150 + 200 = 350) while mismatched/over-cap pairs give nothing; SELFTEST inverts result 350 vs 351. Red 50430003228 failed 80 passed 2 failed exactly two grid tests; green 50441905008 (groundbox): 83 tests, clippy 0 warnings, package x2 byte-identical 362,746 B sha256 ce4590ac9dfa9d4eff804fdc1318806424e209272e77d3fcf9109f0f321e9cde, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 4 frames read-open."""
 
 [[versions]]
 version = "0.2.11"
