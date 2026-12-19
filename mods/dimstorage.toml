@@ -41,12 +41,12 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
-version = "0.2.20"
+version = "0.2.21"
 published = "2026-12-17"
 game = "26.3"
 file = "dimstorage.hmod"
-sha256 = "1de9535a70d243bc0fc7d3115868037b2290f81f5081e0a0e732ccf97bf85153"
-changelog = """Tablet allow-list editing: /dimstorage add and /dimstorage remove edit the allow-list in config/dimstorage-server.toml without relaunch. In game holding redstone and /dimstorage add wrote it into config and the running tablet collected 4 redstone immediately; remove dropped it and next redstone stayed in inventory while listed cobblestone still collected. Red 50427690281 failed exactly at the allow-list edit; green 50432845139: 64 tests, 0 clippy warnings, package x2 byte-identical 117,552 B sha256 1de9535a70d243bc0fc7d3115868037b2290f81f5081e0a0e732ccf97bf85153, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "f4020e1faa58b5bf4f9ec8f92a47bc6613c7c4c940a36c7e5e86830843fd0627"
+changelog = """/dimstorage list and removeAll: TabletConfig::clear + test; readout has upstream header and cobblestone line, removeAll empties config file; in game config lists no item after removeAll, channel unchanged and stack still held, held add puts it back and next tick collects held stack; inverted SELFTEST=tabletlist EXIT:1. First green 50439721515 refined PASS summary/inversion, final green 50445022978 on 218f6cc: 65 tests, clippy 0 warnings, package x2 byte-identical 118,068 B sha256 f4020e1faa58b5bf4f9ec8f92a47bc6613c7c4c940a36c7e5e86830843fd0627, check/fits EXIT:0; default PASS + EXIT:0; 2 frames read-open."""
 
 [[versions]]
 version = "0.2.15"
