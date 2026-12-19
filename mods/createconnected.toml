@@ -22,6 +22,14 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-19"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "f524fd5892d674de39e115e15ca23f6fc1b3f7a026ed428286497fa98b57bbd9"
+changelog = """Preferred facing axis for crank wheel: runtime is_cogwheel, nearest_looking, facing_opposite, preferred_axis, placement_shape_preferred; CrankPlacement BlockPart scans six neighbours for cogwheel axis skips sneaking writes facing+axis; 28 tests. In game beside create_reborn:cogwheel[axis=y], crank clicked east face from west look reads [axis=y,facing=up,speed=stop]; sneaking reads [axis=x,facing=east]; stone support [axis=x,facing=east]; floor [axis=y,facing=up]; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed axis y facing up vs inverted facing down. Red 50466586445 22 passed 6 failed new tests EXIT:101; green 50468168724 (groundbox): 28 passed, clippy 0 warnings, package x2 byte-identical 29,270 B sha256 f524fd5892d674de39e115e15ca23f6fc1b3f7a026ed428286497fa98b57bbd9, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-17"
 game = "26.3"
