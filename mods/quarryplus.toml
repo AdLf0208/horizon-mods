@@ -39,12 +39,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
-version = "0.2.21"
+version = "0.2.22"
 published = "2026-12-17"
 game = "26.3"
 file = "quarryplus.hmod"
-sha256 = "67f08e47b8bc2698e31766c5b7ddfb8c4b3e1f0c933e46da54829b5fca13a6e2"
-changelog = """Storage push-out: quarry block-entity tick pushes items into neighbouring hopper/chest inventories via transaction and horizon:storage capability, MAX_TRANSFER 4 applied (upstream off-by-one recorded), oriented by PUSH_FACES; six chest directions and hoppers above/below/east/facing north proven in game with seeded transfers and full-chest left 3. Red 50431409917 failed exactly on new symbols; green 50432976320: 87 tests, clippy 0 warnings, package x2 byte-identical 80,776 B sha256 67f08e47b8bc2698e31766c5b7ddfb8c4b3e1f0c933e46da54829b5fca13a6e2, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "19f7f2599dddab51daaa898599d4dd1307723feeeb367ccf1b0a4e8a3627dacf"
+changelog = """Fluid push-out: pure drain_tank rule + unit test; push_fluids neighbour FLUIDS handler over six faces in upstream order with shared four-transfer budget, transaction-protected insert, tank written back only on a move, wired into quarry_tick after item push. In game Phase W cauldron above tank 2000->1000 mB pushed 1000, full cauldron tank kept 1000 mB, cauldron away minecraft:cauldron; default PASS + EXIT:0, inverted SELFTEST EXIT:1 (pushed 1000 expected 0). Red 50439025659 failed EXIT:101 exactly four drain_tank errors; green 50441487847: 88 tests, clippy 0 warnings, package x2 byte-identical 82,173 B sha256 19f7f2599dddab51daaa898599d4dd1307723feeeb367ccf1b0a4e8a3627dacf, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.15"
