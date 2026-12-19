@@ -20,6 +20,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.11"
+published = "2026-12-19"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "9d1c425a4a6a9b63ee3610caddc53a234113d9e97c5b11db96eed224702c1716"
+changelog = """EditBoxScreen / New bundle dialog: one field + Commit plus Enter handling EnterEditBox runs field action; artifact correction jar creates bundle by name (no rename exists) counts 11->12->13 with notice added Fresh and added Second; 50 tests. In game default PASS + EXIT:0, named inversion SELFTEST=editbox run 50478591537 EXIT:1 naming edit box added bundle 11->12 so count assertion alive. Red 50472919749 3 E0433 NameEditor at new tests EXIT:101; green 50476212126: 50 passed, clippy 0 warnings, package x2 byte-identical 46,587 B sha256 9d1c425a4a6a9b63ee3610caddc53a234113d9e97c5b11db96eed224702c1716, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-19"
 game = "26.3"
