@@ -38,12 +38,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.11"
+version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
 file = "compactmachines.hmod"
-sha256 = "a05d276321af2efcd84812677f1afc6a033888c3f8baa565ad335792fe1031d0"
-changelog = """OOB escape teleport half: per-mode allow_*_oob rules from upstream PlayerUtil.handlePlayerMaybeEscaped; survival allow_survival_oob false teleports to overworld spawn 12 100 4, creative allow_creative_oob true stays 30028 20 30028 in compact_world, survival allow_survival_oob true stays. Red 50432885492 failed 59 passed 1 failed exactly the_oob_escape_follows_the_game_modes_own_rule; green 50437144676: 60 tests, clippy 0 warnings, package x2 byte-identical 94,646 B sha256 a05d276321af2efcd84812677f1afc6a033888c3f8baa565ad335792fe1031d0, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 1 frame read-open."""
+sha256 = "7df7a55b31bde20f400d59f05f1f26614adb4ebaba29ae18e8eaf0c5a91c0758"
+changelog = """Join-time escape half of OOB handler: runtime oob_join_escapes + test; support escape_rules factored and player_logged_in (compact level, feet position in registry, outside every room -> same mode/rule decision -> escape_player); player_logged_in hook; water column outside rooms avoids filler tick confound. In game survival allow_survival_oob=false moves to overworld 12 100 4, creative stays 30028 23 30028 compact_world, survival allow_survival_oob=true stays; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50444743334 failed 60 passed 1 failed exactly the_join_escape_runs_only_outside_a_room_and_only_when_the_mode_is_not_allowed; green 50449651141: 61 tests, clippy 0 warnings, package x2 byte-identical 95,919 B sha256 7df7a55b31bde20f400d59f05f1f26614adb4ebaba29ae18e8eaf0c5a91c0758, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.7"
