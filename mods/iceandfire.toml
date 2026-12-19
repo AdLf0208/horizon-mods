@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "aec5b4741ada873af0bb0bcc38b1c65d1b77c9d817a12ad9c1d962dd101c8c0c"
+changelog = """Finishing 0.2.7 harvest/sound slice and 7ec3f5b gap audit: six harvest/sound tests, e2e harvest fix emptying main hand before empty-hand click and inventory count BEFORE snapshot vs item entity, killer cause was picked-up drop in main hand causing Held::Other; jar 75-day corpse emptied to skull stage 15/15. Red 50162596351 failed 63 passed 6 failed, in-game red 50192358815 FAIL closing harvest 8 dropped no item; green 50448049992: 69 tests, clippy 0 warnings, package x2 byte-identical 144,001 B sha256 aec5b4741ada873af0bb0bcc38b1c65d1b77c9d817a12ad9c1d962dd101c8c0c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST nine inversions EXIT:1; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"
