@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-19"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "dadb3d4ac996aeb1fe0a3d5b65e763654d1da530e6b1ffda7a587b6489f8e249"
+changelog = """Compact machine dimension-change reset: Store::reset_history cleared on player_changed_dimension when leaving the compact level; 65 tests, 0 warnings; hosted run 50499286609 default e2e PASS EXIT:0 (entry history kept inside, entries=0 and no history lines after leaving) and SELFTEST EXIT:1. Package built twice byte-identical (100,931 B, sha256 dadb3d4ac996aeb1fe0a3d5b65e763654d1da530e6b1ffda7a587b6489f8e249), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-19"
 game = "26.3"
