@@ -17,6 +17,24 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.35"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "66fcde92c739fd5c67fe8107213bbc8077a6b1680b9dc7a6130ffe0c38f749ab"
+changelog = """Blazing generator GUI: blazing_menu_data/blazing_rates/blazing_screen/blaze_ui_text + 4 tests; menu 180x152 energy bar hint(165,7,8,38), gen0..gen3 labels at (30,7)/(102,7)/(30,43)/(102,43), four rod slots (10,7)/(82,7)/(10,43)/(82,43), playerSlots(10,70), four rate short-listeners; redstone widget not carried. In game phase FI empty-hand right click opens 40-slot menu, two rods ceilings 60/10 accepted while stone refused, labels 60/10/0/0 equal blazing readout, bar grew 30944->33312 vs store 31446->33826; default PASS + EXIT:0, inverted SELFTEST=blazing-gui EXIT:1. Red 50440823713 failed 252 passed 4 failed exactly four new tests; green 50447070493: 256 tests, clippy 0 warnings, package x2 byte-identical 282,139 B sha256 66fcde92c739fd5c67fe8107213bbc8077a6b1680b9dc7a6130ffe0c38f749ab, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.1.33"
+published = "2026-12-17"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "92ad788c530a4050fe5b91161cc0d98af5bf39d0a0da22028dbf7e98449b78ee"
+changelog = """Add the power monitor GUI: menu, screen and clickable band sliders with the alarm at 50% inside 20..100 and edge/between-row click semantics.
+
+Proven hosted in run 50217788387 at 7ec3f5b: 245 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=monitor-gui EXIT:1. Package 272,075 B sha256 92ad788c530a4050fe5b91161cc0d98af5bf39d0a0da22028dbf7e98449b78ee."""
+
+[[versions]]
 version = "0.1.32"
 published = "2026-12-17"
 game = "26.3"
