@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "fbb29314eb2cde4a88ea1a27d7ffa5c453a681ead4e0841309bd9ab62cb7bb32"
+changelog = """Dispenser upgrade charge pad: charging station with dispenser upgrade charges a player manometer standing on its pad and a dropped one, station without upgrade charges neither; one upgrade item, saved count, entity-scan branch, charging.rs logic; 102 carried files rerun byte-identical. In game phase U pad station true/control false, standing manometer 731 mL vs 0 on control, dropped 731 mL; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming charged manometer 460. Red 50295202294 91 passed 3 failed not yet implemented EXIT:101; green 50453197579: 95 tests, clippy 0 warnings, package x2 byte-identical 351,510 B sha256 fbb29314eb2cde4a88ea1a27d7ffa5c453a681ead4e0841309bd9ab62cb7bb32, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"
