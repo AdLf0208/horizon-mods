@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.45"
+published = "2026-12-19"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "29f3312c5c6b70529991a8a098f81905b341b8eb0904b8a82ae98bd0360d3f55"
+changelog = """Processing array generated canning/composter families: ArrayRecipeRef gains CanningGenerated/ComposterGenerated; candidate search falls back to generated_canning/generated_compost after jar/manager rows; warm run re-derives generated:... id; RecipeView answers four generated reads for placed canning machine/composter. In game electric canning machine turns 2 tin cans + 1 apple into 2 canned food for exactly 2000 FE (batch 1, active generated:canned_food|minecraft:apple), empty control inert; 4 pumpkin pies into 2 bone meal for 2000 FE (active generated:compost|minecraft:pumpkin_pie), control inert; family SELFTEST=arraycanning EXIT:1. Red 50435055834 failed 258 passed 2 failed exactly new tests; green 50445930544: 260 tests, clippy 0 warnings, package x2 byte-identical 512,110 B sha256 29f3312c5c6b70529991a8a098f81905b341b8eb0904b8a82ae98bd0360d3f55, check/fits EXIT:0; default PASS + EXIT:0."""
+
+[[versions]]
 version = "0.1.43"
 published = "2026-12-17"
 game = "26.3"
