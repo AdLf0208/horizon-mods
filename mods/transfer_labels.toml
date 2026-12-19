@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "923f18abb20132a0ef9f9d87b5698b45ba907125c536f041658dd9da907171d5"
+changelog = """Add the tag kind's fluid-tag extra for a bucket entry: FilterEntry.tag saved field, bucket click keeps the fluid's first tag (FluidTagFilterExtra.initTag), the Tag arm asks it before the entry's own name, /info shows @<tag>, fluid_first_tag glue; 103 runtime + 16 glue tests; lava bucket entry 1000@minecraft:lava crossed a whole lava cauldron while a minecraft:water tag entry moved nothing.
+
+Proven hosted in run 50282729173 at 7ec3f5b: 119 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 5 read-open frames. Package 84,074 B sha256 923f18abb20132a0ef9f9d87b5698b45ba907125c536f041658dd9da907171d5."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-17"
 game = "26.3"

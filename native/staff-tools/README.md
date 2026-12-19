@@ -16,7 +16,7 @@ with operator levels, and with a permission handler such as `permissions` when o
 | `/staff lastpos <player>` | `staff-tools.lastpos` | op 3 | where they left; click to go there |
 | `/freeze <player>`, `/freeze list`, `/unfreeze <player>` | `staff-tools.freeze` | op 3 | see below |
 | `/sc <message>`, `/sc` | `staff-tools.chat` | op 3 | staff chat: one line, or everything you say until `/sc` again |
-| `/socialspy` | `staff-tools.socialspy` | op 3 | shows you others' `/msg`, `/tell` and `/w` |
+| `/socialspy` | `staff-tools.socialspy` | op 3 | shows you others' `/msg`, `/tell` and `/w`, and the SMP's `/pc` proximity chat, as typed (also what `/smp off chat` or a later mod stops) |
 | `/staffmode` | `staff-tools.mode` | op 3 | see below |
 | `/staff log [player] [page]` | `staff-tools.log` | op 3 | what staff did, to whom and when |
 | `/staff purge <player>` | `staff-tools.purge` | op 4 | see below |

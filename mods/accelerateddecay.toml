@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-19"
+game = "26.3"
+file = "accelerateddecay.hmod"
+sha256 = "50347a323109273a329cdbedab09bf47a2a295946c31b6c3666ad24ff67fd917"
+changelog = """Dead-breaker cancel: leaf decay now checks breaker liveness (PlayersHost::player, LivingRef::alive, PlayerRef::uuid/entity) before destroying; a dead player leaves all five ready leaves standing (minecraft:oak_leaves[distance=7,...]). Red 50427005295 (liveness neutralised; 26 passed, e2e FAIL 5 of 5 leaves removed), green 50428713737: 26 tests, fmt/clippy 0 warnings, package x2 byte-identical 35,657 B sha256 50347a323109273a329cdbedab09bf47a2a295946c31b6c3666ad24ff67fd917, check/fits EXIT:0, e2e PASS + EXIT:0 with dead-breaker leaves standing, inverted SELFTEST FAIL + EXIT:1."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
