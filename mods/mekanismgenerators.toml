@@ -41,6 +41,16 @@ sha256 = "1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f"
 changelog = """Turbine Blades item and rotor installation: src lib/runtime/turbine rotor cell with housed blades, blade_install, validator summing saved counts, TurbineRotorPart use_item_on, rotor block entity and registration; content blade item model texture lang horizon item declaration; e2e blade phase; 177 tests. In game empty rotor refuses with jars no blades, saved data {blades:1} -> {blades:2}, turbine formed at blades 1 recurrence matched 112 ticks and blades 2 113 ticks, third use left blades 2; default PASS + EXIT:0, inverted SELFTEST=turbine-blades EXIT:1 naming blade installed on rotor saved blades 2 and turbine formed. Red 50485716769 E0425 blade_install x4 and E0559 Rotor no field blades EXIT:101; green final package 50499049027: 177 passed, clippy 0 warnings, package x2 byte-identical 268,141 B sha256 1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f, check/fits EXIT:0; 6 frames read-open."""
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "4d16908de2dd1fc6c38e0d4f26cbac5c6caec34d3e1eea7d7e446f7a6cb44418"
+changelog = """Add the fission reactor port's output modes: heated coolant and waste out of fission_reactor_port, with the mode property and its tank read/write paths.
+
+Proven hosted in run 50216429973 at 7ec3f5b: 162 unit tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=port FAIL/EXIT:1. Package 251,597 B sha256 4d16908de2dd1fc6c38e0d4f26cbac5c6caec34d3e1eea7d7e446f7a6cb44418."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"
