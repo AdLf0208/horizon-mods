@@ -31,12 +31,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.28"
+version = "0.2.29"
 published = "2026-12-19"
 game = "26.3"
 file = "artifacts.hmod"
-sha256 = "69d9987a513f8db46fb36dd55feb344abd75660102629e15899dd7a8c50e3d68"
-changelog = """Flame Pendant: on hurt from a living attacker roll strikeChance 0.40; if attacker not fire-immune and attackable ignite it fireDuration 10s and grant wearer minecraft:fire_resistance fireDuration*20 ticks amplifier 0 then 2s item cooldown; 66 tests. In game worn pendant grants fire resistance 176t after hit, attacker Fire 0->173t, merely carried no effect, fire-immune attacker no fire resistance, hurt cooldown blocks equip then allows after; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming feature chest absent. Red 50458489803 35 designed errors missing FlamePendant EXIT:101; green 50467742914 (groundbox): 66 passed, clippy 0 warnings, package x2 byte-identical 109,520 B sha256 69d9987a513f8db46fb36dd55feb344abd75660102629e15899dd7a8c50e3d68, check/fits EXIT:0."""
+sha256 = "ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b"
+changelog = """Pickaxe Heater: artifacts:pickaxe_heater AUTO_SMELT enabled durability 256 1 per ore smelts a mined ores raw-material drop through the smelting recipe and multiplies count; runtime PickaxeHeater/smelted_drop/auto_smelted_count/pickaxe_heater_active/pickaxe_heater_enabled plus assets/items/models/textures/lang/item json/creative tab; 69 tests. In game carried raw_iron 1 iron_ingot 0 no smelting, worn raw_iron 0 iron_ingot 1 ore drop smelted, taken off raw_iron 1 no smelting without heater; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming feature chest asserted absent. Red 50474793188 22 designed errors new tests EXIT:101; green 50489767884: 69 passed, clippy 0 warnings, package x2 byte-identical 114,226 B sha256 ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b, check/fits EXIT:0."""
 
 [[versions]]
 version = "0.2.22"
