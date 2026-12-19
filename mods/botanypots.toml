@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0"
+changelog = """Pot interactions: six carried interaction recipes from jar recipe/minecraft/interaction; runtime rule test the_six_carried_pot_interactions_swap_the_soil_they_name; support pot validation and e2e interaction phase (hoe->farmland required 1090, shovel->dirt_path, lava bucket->stone, water bucket->obsidian; stick control stays dirt; wooden hoe damage 0->1); 47 tests. In game dirt pot needs 1200 ticks, stick control soil dirt required 1200, wooden hoe damage 0->1 then soil farmland required 1090, after shovel dirt_path, lava bucket stone required 1200 with 40-tick growth 0->0, water bucket obsidian; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming ready pot comparator 15 not inverted 0. Red 50460879122 46 passed 1 failed new interaction test not implemented EXIT:101; green 50470304324: 47 passed, clippy 0 warnings, package x2 byte-identical 529,167 B sha256 8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-18"
 game = "26.3"

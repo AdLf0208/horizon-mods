@@ -29,6 +29,16 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "dysoncubeproject.hmod"
+sha256 = "ecc0171feacd660634ae46aac88a721c047999c0da794270e477e4400f78df0e"
+changelog = """Add the advancement tree at the pin's new advancement APIs: root done at join, 5% granted only after 6%, 15% only after 18%, milestones independent and earned entries persisted in the player file on quit.
+
+Proven hosted in run 50273477512 at 7ec3f5b: 81 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 92,526 B sha256 ecc0171feacd660634ae46aac88a721c047999c0da794270e477e4400f78df0e."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-17"
 game = "26.3"

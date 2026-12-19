@@ -34,6 +34,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "dcf40f35d7b5343bd8007d89ec7273f9a81bd33539d1d373f3770999332c3ceb"
+changelog = """Add the wasabi crop (last of five): wasabi_crop on beetroots template with four ages, wasabi_seeds item, jar loot table (root at age 3, seeds otherwise, age-3 fortune pool), c/seeds/wasabi tag, harvested root cuts on board into wasabi_paste; 16 content files added, 346/351 prior entries byte-identical.
+
+Proven hosted in run 50301059470 at 7ec3f5b: 76 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 3 read-open frames. Package 332,006 B sha256 dcf40f35d7b5343bd8007d89ec7273f9a81bd33539d1d373f3770999332c3ceb."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
