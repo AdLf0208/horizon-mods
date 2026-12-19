@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-19"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "63d1045a4856c7a574eb39fbdd5a736b88ac2cb815f7b5b52890873f2479ffa6"
+changelog = """Fluxnetworks device owner: saved player_uuid owner answered on a device the guest owns after being blocked on private network 7001, while same guest refused on other's device, owner answered, third recordless refused; 133 tests, 0 warnings; hosted run 50544315079 default e2e PASS EXIT:0 and SELFTEST=device-owner EXIT:1. Package built twice byte-identical (226,622 B, sha256 63d1045a4856c7a574eb39fbdd5a736b88ac2cb815f7b5b52890873f2479ffa6), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-19"
 game = "26.3"
