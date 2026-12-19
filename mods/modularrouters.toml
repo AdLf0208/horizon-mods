@@ -30,12 +30,12 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "0.2.36"
-published = "2026-12-19"
+version = "0.2.37"
+published = "2026-12-17"
 game = "26.3"
 file = "modularrouters.hmod"
-sha256 = "09a69064cfdc26f11b0063df17e014aac80d48d1f9373b13a59b853492518ed8"
-changelog = """Fast Pickup Augment: fast_pickup_augment item/augment registered; FastPickupAugment.getMaxAugments 1 on Vacuum Module, 0 elsewhere; vacuum candidate test skips delayed drop unless augment installed; PickupDelayRule and 6-arg VacuumOp::start; in game plain vacuum buffer 0 (1 left) vs fast pickup buffer 1 (0 left), after delay plain vacuum buffer 1; AQ phase + README re-cut. Red 50384985770 failed 8 compile errors naming only new symbols; green final 50435707481: 178 tests, clippy 0 warnings, package x2 byte-identical 317,078 B sha256 09a69064cfdc26f11b0063df17e014aac80d48d1f9373b13a59b853492518ed8, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1, named SELFTEST=fast_pickup 50394694922 EXIT:1; 8 frames read-open."""
+sha256 = "22654222a258e469e058285b1794df59120a73f71bffb9602be749431f22ad8e"
+changelog = """XP Vacuum Augment: AugmentKind::XpVacuum (limit 1, Vacuum only), pure XpVacuumOp (7 XP per bottle, upstream strict >, remainder kept, per-orb rate, buffer cap excess dropped), glue reading orbs via experience_orbs writing buffer and shortening/removing orbs, saved XpBuffer remainder; item, model, texture, recipe, tag, lang, creative tab; 185 tests. In game 8-point orb yields bottle and leaves 1 point proven by following 7-point orb; default PASS + EXIT:0, SELFTEST=xp_vacuum run 50459362884 EXIT:1 naming vacuum turned orb into bottle. Red 50448699793 34 compile errors on new symbols EXIT:101; green 50451731216 / final 50459362884: 185 passed, clippy 0 warnings, package x2 byte-identical 325,355 B sha256 22654222a258e469e058285b1794df59120a73f71bffb9602be749431f22ad8e, check/fits EXIT:0; 9 frames read-open."""
 
 [[versions]]
 version = "0.2.35"
