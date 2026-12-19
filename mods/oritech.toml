@@ -29,6 +29,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.53"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "0c51956694a0c0de4bcef0f7a889750f5e89198d5bd99b0c94b351b4f26ac882"
+changelog = """Fluid table clump branch: five centrifuge/fluid/clump files carried (water default 1000 mB, c:clumps/<metal>, metal_gem x2, 150 ticks platinum 225); carry_content --check 737 files 0 differ; two derivation pins; support centrifuge count pin 7->12 + iron file shape. In game iron/copper/gold/nickel + 1000 mB water -> gem x2 exactly 150 ticks 9600 FE tank emptied; platinum gem x2 225 ticks 14400 FE; water-less control falls back item file x1 + 3 small nickel dust 100 ticks 6400 FE; dirt nothing keeping 10000 FE. Red 50445211065 failed 299 passed 1 failed exactly centrifuge count pin 12 found expected 7; green 50445769052: 300 tests, clippy 0 warnings, package x2 byte-identical 618,249 B sha256 0c51956694a0c0de4bcef0f7a889750f5e89198d5bd99b0c94b351b4f26ac882, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=fluidclump EXIT:1."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "6cce2b0f5bccba303f657982d5bd0e00f176cb9e25417417baf25efd68764789"
+changelog = """Foundry gem alloy recipes: iron/copper/gold/nickel gem alloy recipes carried (2 gems -> 3 ingots, 80 ticks), platinum not carried (oritech:platinum_ingot absent). In game two iron gems -> 3 iron_ingot exactly 80 ticks for 10240 FE, inputs emptied buffer 0; copper/gold/nickel same; one gem + platinum pair kept 5000 FE made nothing. Red 50419096522 failed 297 passed 1 failed exactly foundry count pin; green 50428761821: 298 tests, clippy 0 warnings, package x2 byte-identical 615,757 B sha256 6cce2b0f5bccba303f657982d5bd0e00f176cb9e25417417baf25efd68764789, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=gemalloy EXIT:1 (ENERGY 0 expected 128)."""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-17"
 game = "26.3"
