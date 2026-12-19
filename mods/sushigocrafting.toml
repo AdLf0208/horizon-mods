@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-19"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "3a5481fb683e9e37aaba4357d8d4ee82cb393ff40e95ccbf76f71d45ff51e63d"
+changelog = """Barrel and rice-cooker screen gauges: both machine screens draw their tank gauge and progress arrow through screen_draw with four data slots (bar, total, mB, fluid ordinal), pure gauge geometry helpers and five new tests (85 -> 90); hosted run 50495999278 default e2e PASS EXIT:0 and SELFTEST=1 EXIT:1, plus SELFTEST=screen run 50502966711 EXIT:1. Package built twice byte-identical (370,101 B, sha256 3a5481fb683e9e37aaba4357d8d4ee82cb393ff40e95ccbf76f71d45ff51e63d), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-19"
 game = "26.3"
