@@ -35,12 +35,12 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
-version = "0.2.10"
+version = "0.2.11"
 published = "2026-12-17"
 game = "26.3"
 file = "undergarden.hmod"
-sha256 = "622697b47bb02a0b816e56c12d2e55fe0a59a9726710aae30db4ad442164629b"
-changelog = """Undergarden ice pillar: undergarden:ice_pillar FeatureType (ceiling-hung packed-ice column, side hang-offs, base ring, 7x7 pad) with carried configured+placed features, frostfields biome row 24 (POINTS 13->14, BIOMES 10->11), frost material-rule branch model. In game locate frostfields -255 121 -1280 surface 120, execute if biome hit, 417 packed_ice vs Overworld 0; default PASS + EXIT:0, inverted SELFTEST expected no packed_ice found 417 EXIT:1. Red 50443381190 failed 14 E0425 exactly new ice_pillar_*; green 50445438595 (groundbox): 43 tests, clippy 0 warnings, package x2 byte-identical 246,334 B sha256 622697b47bb02a0b816e56c12d2e55fe0a59a9726710aae30db4ad442164629b, check/fits EXIT:0; 1 frame read-open."""
+sha256 = "9d68c9d77dca8a41d1d98fc0bc5d86d1f4a799c70aa8e99017f2c3e22330a987"
+changelog = """Glitterkelp family and icy_sea biome: runtime rows 23/25, glitterkelp plan plus 9 tests; features.rs Glitterkelp FeatureType; carry.py icy_sea, two blocks, feature, texture mcmeta; e2e phase N and 12-biome table; 52 tests. In game icy_sea located at 705 -7 576 proved by execute if biome, 2 supported water cells highest 24, glitterkelp 96 (bodies 400) in icy sea and 0 in Overworld, head read back undergarden:glitterkelp[age=20], item in inventory; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected no glitterkelp found 104. Red 50469650284 28 E0425/E0433 missing glitterkelp symbols EXIT:101; green 50473972110: 52 passed, clippy 0 warnings, package x2 byte-identical 257,159 B sha256 9d68c9d77dca8a41d1d98fc0bc5d86d1f4a799c70aa8e99017f2c3e22330a987, check/fits EXIT:0; 1 frame read-open."""
 
 [[versions]]
 version = "0.2.7"
