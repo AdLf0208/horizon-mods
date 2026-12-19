@@ -30,6 +30,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-19"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "09a69064cfdc26f11b0063df17e014aac80d48d1f9373b13a59b853492518ed8"
+changelog = """Fast Pickup Augment: fast_pickup_augment item/augment registered; FastPickupAugment.getMaxAugments 1 on Vacuum Module, 0 elsewhere; vacuum candidate test skips delayed drop unless augment installed; PickupDelayRule and 6-arg VacuumOp::start; in game plain vacuum buffer 0 (1 left) vs fast pickup buffer 1 (0 left), after delay plain vacuum buffer 1; AQ phase + README re-cut. Red 50384985770 failed 8 compile errors naming only new symbols; green final 50435707481: 178 tests, clippy 0 warnings, package x2 byte-identical 317,078 B sha256 09a69064cfdc26f11b0063df17e014aac80d48d1f9373b13a59b853492518ed8, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1, named SELFTEST=fast_pickup 50394694922 EXIT:1; 8 frames read-open."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-17"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "bf159a41711215dc0670b2763dbe1e84f3a6f563afadc389974f7ff05f66c511"
+changelog = """Add the Pickup Delay Augment: AugmentKind::PickupDelay with TICKS_PER_PICKUP_AUGMENT=10 and PICKUP_DELAY_LIMIT=20 (limit 20 on Dropper/Flinger, 0 elsewhere), Module::pickup_delay() = count x 10, drop_from_buffer passes it to LevelRef::spawn_item_with_motion (setPickUpDelay); item/model/texture/template/recipe/tag/lang/tab.\n\nProven hosted in run 50311518813 at 7ec3f5b: 177 unit tests pass (red 50285672080 6 compile errors), clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, full e2e PASS/EXIT:0 (augmented drop PickupDelay 156 + Age 44 = 200 vs plain 0; ten ticks after player stood in plain collected and augmented not; 220 ticks later collected), generic SELFTEST=1 EXIT:1 and named SELFTEST=pickup_delay EXIT:1 with 7 read-open frames. Package 313,339 B sha256 bf159a41711215dc0670b2763dbe1e84f3a6f563afadc389974f7ff05f66c511."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-17"
 game = "26.3"
