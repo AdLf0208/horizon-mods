@@ -40,12 +40,12 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
-version = "0.2.58"
+version = "0.2.59"
 published = "2026-12-17"
 game = "26.3"
 file = "actuallyadditions.hmod"
-sha256 = "50bd8c3ed66de1495c37766f1223e2ee14220006c72207abcbc22c19f62dab17"
-changelog = """Void crystal block family: void_crystal_block, empowered_void_crystal_block, void_crystal_shard with loot and six recipes (9 shards -> 1 void_crystal, 8 leaves result null), c:storage_blocks tags; 8 new frames read-open; default PASS names Void family + EXIT:0, inverted SELFTEST=void EXIT:1. Red 50407263925 failed at new phase unknown void_crystal compress recipes; green acceptance 50434864342: 245 tests, clippy 0 warnings, package x2 byte-identical 675,749 B sha256 50bd8c3e…ab17 (full in report), check/fits EXIT:0."""
+sha256 = "10d2faf6d97fdff7725cdeef6ef5c1965810eb3683660011756d0b9113b1c4aa"
+changelog = """Emeradic crystal block family: emeradic_crystal_block + empowered_emeradic_crystal_block + emeradic_crystal_shard item, two loot tables, six compress/decompress recipes, four c:storage_blocks tags, crystal_blocks subset, pickaxe tag; carried content 778->807 files (29 new), creative tab/crystal_blocks/pickaxe tag rewritten. In game both blocks placed, read back, survival-broken and dropped themselves; six crafting table recipes (nine shards -> one crystal, nine crystals -> block, block -> nine crystals, empowered pair, crystal -> nine shards) consumed every ingredient with grid empty, eight shards + stick control empty; default PASS + EXIT:0, inverted SELFTEST=emeradic EXIT:1. Red 50448286129 e2e six Unknown recipe/failed shard give EXIT:1; acceptance 50449596721: 245 tests, clippy 0 warnings, package x2 byte-identical 686,423 B sha256 10d2faf6d97fdff7725cdeef6ef5c1965810eb3683660011756d0b9113b1c4aa, check/fits EXIT:0; 9 frames read-open."""
 
 [[versions]]
 version = "0.2.51"
