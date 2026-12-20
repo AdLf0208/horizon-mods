@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "4537c441634bd1b6e01859924cffb154e202e2a75f90c20ffc44fca519503ba6"
+changelog = """Vanilla-input metal leftovers: 14 stonecutting recipes from iron/copper ingots (catwalk/stairs/railing/mesh fence/bars overlay/ladder/copper bars/support wedge) + 2 mossy_red_bricks recipes, 15 blocks placed/read back/looted exact and 2 mossy cases with bricks control; 41 tests, 0 warnings; hosted red 50614993538 (31 errors), green 50620742846 SHOT_GATE=PASS frames=9 default e2e PASS EXIT:0 (stonecut 117 red-brick recipes, leftovers exact, mossy vine/moss-block exact) and SELFTEST EXIT:1. Package built twice byte-identical (244,367 B, sha256 4537c441634bd1b6e01859924cffb154e202e2a75f90c20ffc44fca519503ba6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.14"
 published = "2026-12-20"
 game = "26.3"
