@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "4fe3c1fbd7c596ef417ffd10b287c63f71dc8c27b1884c69ebe5327d51bb304f"
+changelog = """Assembler census + 28 machine-block rows (172 carried, 872 rows): fusion chamber, titanium/stainless casings, pipes, barrel, forge hammer, nuclear plate, air intake, aluminum drill, advanced/turbo/highly advanced item+fluid input hatches; BU29-31 assemble from full LV buffer; 219 tests, 0 warnings; hosted runs 50578535138/50582494775 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (casing 16000/32000 FE count 1, forge hammer 16000 FE count 2, advanced hatch 32000/16000 FE count 1) and SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,278,009 B, sha256 4fe3c1fbd7c596ef417ffd10b287c63f71dc8c27b1884c69ebe5327d51bb304f), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-20"
 game = "26.3"
