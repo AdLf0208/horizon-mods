@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "f4bbe2d3f9d0d38a42437465bb85ff2fa5cf756966a53a0f9aef1b99340bd432"
+changelog = """Spikes block behaviour: entityInside stick + 2.0 hurt (items skipped) and neighbour retract via SpikesBlock part (entity_inside queues StuckIn then Hurt, neighbor_changed+tick_block retract); spikes constants SPIKES_STUCK/SPIKES_DAMAGE/spike_contact/spike_anchor/spike_retracts; 103 tests, 0 warnings; hosted red 50595155547 (100 passed 3 failed), green 50614101757 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (cow health 10->8 first contact, stone control 10, dropped item survives, anchor removed retracts spikes backed one stays) and SELFTEST EXIT:1. Package built twice byte-identical (200,401 B, sha256 f4bbe2d3f9d0d38a42437465bb85ff2fa5cf756966a53a0f9aef1b99340bd432), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"
