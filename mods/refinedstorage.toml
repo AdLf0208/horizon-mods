@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "6e3468ea9473fe5567064dab49e963c27f1210a1d1b7908cc87e03552bfd1fea"
+changelog = """Detector menu and screen: content menu detector.json with filter slot 300, amount field (typed digits + Set, +1/+10/+64/-1/-10/-64 increments), mode button UNDER/EQUAL/ABOVE cycle stored in data slots, own open_menu from use_item_on/use_without_item; 208 tests, 0 warnings; hosted run 50589416966 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (filter slot diamond -> resource diamond 4 under network 5 unpowered; mode button walk with lamp lit only ABOVE; typed 10 Set; increments 10/20/10/0) and SELFTEST=detectormenu EXIT:1. Package built twice byte-identical (795,220 B, sha256 6e3468ea9473fe5567064dab49e963c27f1210a1d1b7908cc87e03552bfd1fea), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-20"
 game = "26.3"
