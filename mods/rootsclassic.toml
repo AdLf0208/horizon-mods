@@ -57,6 +57,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "85bf3321056ccd9857c66dd089431dd9cf37d59edb03c71ea8d99bda53b7aa17"
+changelog = """Azure bluet component: ComponentAzureBluet cast ray-traces 4 + 2*size blocks and destroys aimed block when harvest tier not above 2+potency and destroy speed != -1, plus six neighbours at 50% chance; 75 tests, 0 warnings; hosted runs 50588673671/50591512428 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (obsidian kept at potency 0, destroyed at potency 2, bedrock kept at potency 3) and SELFTEST=azure_bluet EXIT:1. Package built twice byte-identical (168,723 B, sha256 85bf3321056ccd9857c66dd089431dd9cf37d59edb03c71ea8d99bda53b7aa17), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-20"
 game = "26.3"
