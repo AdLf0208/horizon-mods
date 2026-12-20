@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "4686933df2ef985cb0bfda73ac2d26d765e4f3be6ed067f67bde062c37ee9ac3"
+changelog = """Routing modes: RoutingMode (CLOSEST/FURTHEST/RANDOM/ROUND_ROBIN) saved per side + round-robin cursor, route_order rule used by extractor/attractor destination order; 38 tests, 0 warnings; hosted run 50602929896 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (V phase closest source 0 near 4 far 0; furthest near 4 far 4; round robin near 8 far 8 cursor advances) and SELFTEST=route EXIT:1. Package built twice byte-identical (106,030 B, sha256 4686933df2ef985cb0bfda73ac2d26d765e4f3be6ed067f67bde062c37ee9ac3), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-20"
 game = "26.3"
