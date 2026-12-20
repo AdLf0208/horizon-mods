@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.55"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "c67e222caa83d5326949794e95fed8cce281110786329faf0943ab6c0e48a9e5"
+changelog = """LV farmer tilling task: TillingFarmerTask runs first at interval (1,1), only when saved tilling toggle is on and has 50 mB water simulate check (spends no water), applies vanilla hoe transform to first dirt-tag tile (turns_into_farmland with air above -> farmland; coarse dirt -> dirt), then hydrating waters new farmland; 281 tests, 0 warnings; hosted red 50656130930 (280 passed 1 failed), green 50662551291 SHOT_GATE=PASS frames=9 (read-open/deleted), default e2e PASS EXIT:0 (tilling on water 450 -> farmland[moisture=7] at 10880/32000 FE; toggle-off tile dirt; water-less tile dirt) and SELFTEST EXIT:1. Package built twice byte-identical (537,323 B, sha256 c67e222caa83d5326949794e95fed8cce281110786329faf0943ab6c0e48a9e5), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.54"
 published = "2026-12-20"
 game = "26.3"
