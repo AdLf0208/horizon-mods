@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "884b0e21742cfef408e5c8e96b191edeb60c2b6c9d4f4b466a67407ef1a87afe"
+changelog = """Torchflower crop: Crop.seeds slice accepts torchflower_seeds or torchflower; crop_for_seed accepts any member; torchflower row seeds both, block/produce minecraft:torchflower, age 0, 1200 ticks, dirt tag; CROPS 16; 59 tests, 0 warnings; hosted red 50670177767 (58 passed 1 failed), green 50677116808 SHOT_GATE=PASS frames=26 (1 read-open/deleted), default e2e PASS EXIT:0 (torchflower_seeds pot grows/harvests, torchflower flower grows same crop, stone soil control 0) and SELFTEST EXIT:1. Package built twice byte-identical (533,811 B, sha256 884b0e21742cfef408e5c8e96b191edeb60c2b6c9d4f4b466a67407ef1a87afe), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
