@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-20"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "ca9f5b932b96f8b28ea9d1351e5229359917bcdce629e869e9f2c86e1e84cdbb"
+changelog = """Hive temple structure: data-defined the_bumblezone:hive_temple structure type generic_optimized_structure, has_structure biome tag and regenerated 13x13x5 honey temple template; 31 tests, 0 warnings; hosted run 50550892079 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (structure placed at 8,8,8, floor/wall/roof/pillar checks, tag row 9/9, unmodded control refused) and SELFTEST EXIT:1. Package built twice byte-identical (67,468 B, sha256 ca9f5b93...), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-19"
 game = "26.3"
