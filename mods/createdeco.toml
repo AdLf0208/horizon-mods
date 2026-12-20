@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.11"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "1709358bcdd8186e54384b44c25b9f0f90037c89e35ef7b9f6365b39b052ce80"
+changelog = """Remaining four coin piles (iron/zinc/brass/industrial_iron): CoinMetal seven entries, coin/coinstack shapeless round-trips, layered loot 4 coins/layer, generated data/assets 7 metals; 33 tests, 0 warnings; hosted run 50569889227 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (iron 4 coins->coinstack->4; all seven; loot/break 4 and 32 coins; vanilla snow layers=8 gives 8 snowballs) and SELFTEST EXIT:1. Package built twice byte-identical (169,456 B, sha256 1709358bcdd8186e54384b44c25b9f0f90037c89e35ef7b9f6365b39b052ce80), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.10"
 published = "2026-12-20"
 game = "26.3"
