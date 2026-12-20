@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "e9ef57eef763469ea60ac8989336357afe1d49420183a3e333930f930193ad45"
+changelog = """Remaining room commands eject/rebind/unbind ported and proven: machine A opens room A, rebind opens room B mapped to target pos and size, unbind returns new_machine and next click makes fresh room, eject lands at Overworld spawn (entries=0) and at respawn point for eject @s, refusals no-op; 73 tests, 0 warnings; hosted red 50615278459 (70 passed 3 failed), green 50620031035 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (110,776 B, sha256 e9ef57eef763469ea60ac8989336357afe1d49420183a3e333930f930193ad45), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
