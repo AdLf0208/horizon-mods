@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "493f34726d30674ae721d4d9cf737cf68f13d888114d4c74f7d837468807dd32"
+changelog = """Storage list menu (55 slots): insert + 9x6 list slots each showing one stack of one stored resource, tick keeps one slot per resource and fills emptied slot with next unoffered, insert reserves all offers' room, offers return on close; bound 54 listed of 256 resources (paging not yet ported). 52 tests, 0 warnings; hosted in-game red 50652241113 (second list slot missing dirt), unit red 50654735666 (51 passed 1 failed), green 50656815486 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (slots stone301 dirt302 diamond303; info 150/1048576 items in 2 resources) and SELFTEST EXIT:1. Package built twice byte-identical (204,662 B, sha256 493f34726d30674ae721d4d9cf737cf68f13d888114d4c74f7d837468807dd32), check/fits EXIT:0; PNGs deleted. Notes truncation reconstructed with marker.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
