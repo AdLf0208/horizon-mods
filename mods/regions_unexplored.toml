@@ -31,6 +31,15 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.5.11"
+published = "2026-12-20"
+game = "26.3"
+file = "regions_unexplored.hmod"
+sha256 = "496ea9be956673c4a3bbf6c3e5ec7f768f43b783824558c6636589c63d657183"
+changelog = """Blockstate state audit and salmonberry renders: added audit_states.py/test suite, fixed salmonberry_bush age=0..3 declaration so patch_salmonberry_bush renders; 66 python tests; hosted run 50551356004 default e2e PASS EXIT:0 (setblock [age=3] accepted, find-block count 2, cross bush frames) and SELFTEST EXIT:1 (no diamond_block). Package built twice byte-identical (4,685,214 B, sha256 496ea9be956673c4a3bbf6c3e5ec7f768f43b783824558c6636589c63d657183), check/fits EXIT:2 content-only, verify 1/1; 2 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.5.10"
 published = "2026-12-16"
 game = "26.3"
