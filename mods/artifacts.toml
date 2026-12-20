@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "f48588728251a3918585e3041ed345998736fcd2d5e060af8f4387837bd46732"
+changelog = """Warp Drive (29th artifact): thrown ender pearl kept while worn with min(20, hungerCost) food taken, drive enters cooldown, pearl teleport damage (minecraft:ender_pearl) cancelled while nullifyEnderPearlDamage on; 78 tests, 0 warnings; hosted red 50605384333 (39 errors), green 50618612036 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (pearl kept, hunger 5->3, /damage carried 15 vs worn 20, cooldown refused then allowed) and SELFTEST EXIT:1. Package built twice byte-identical (149,227 B, sha256 f48588728251a3918585e3041ed345998736fcd2d5e060af8f4387837bd46732), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-20"
 game = "26.3"
