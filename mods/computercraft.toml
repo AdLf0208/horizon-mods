@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.79"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "ac31c1d2d4705f84a7c8b8f35d6ec58992a48f5d98f0d7d7a2e44d3eea640d1b"
+changelog = """Computed-key indexed receiver returning itself: method door captures arming flag at entry and resolves indexed receiver path after read, method_receiver_returns carries BTreeMap<usize, ReceiverTarget> with stored path, write-back uses assign_index_path extracted from assign_target plus registered-field snapshot sync; key rebound inside method/argument call stays copy-local, twin field untouched; 548 tests, 0 warnings; hosted red 50655765005 (546 passed 2 failed), green 50666137839 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (CM lines 1 2 3|true, insert 3 1 2 9|true, twin field 1 3|true, rebound key 1 9|true) and SELFTEST=pcallmethodcomputedreceiver EXIT:1. Package built twice byte-identical (353,349 B, sha256 ac31c1d2d4705f84a7c8b8f35d6ec58992a48f5d98f0d7d7a2e44d3eea640d1b), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.78"
 published = "2026-12-20"
 game = "26.3"
