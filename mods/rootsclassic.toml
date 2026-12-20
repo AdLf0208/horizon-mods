@@ -57,6 +57,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "acca6fc25ae45928e7aa3b0863724eb1454acc189f43577b0bc85f194302b3a9"
+changelog = """Lily pad staff component: lily_pad_reach/LILY_PAD_OFFSETS/LILY_PAD_WATER/lily_pad_replaces rules, cast_lily_pad ray-traces reach and writes minecraft:water[level=15] above and four sides where replaceable; 79 tests, 0 warnings; hosted red 50639662164 (10 missing symbols), green 50646372523 SHOT_GATE=PASS frames=28 (14+14 deleted) and family 50651965445, default e2e PASS EXIT:0 (above/west/east/north/south water[level=15], control air read in one ctl script) and SELFTEST=lily_pad EXIT:1. Package built twice byte-identical (173,248 B, sha256 acca6fc25ae45928e7aa3b0863724eb1454acc189f43577b0bc85f194302b3a9), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
