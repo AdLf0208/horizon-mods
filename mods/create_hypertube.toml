@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "b7674c503998694518aa400cd8a34767198606a9e653cee65e6a9bfbc52178fd"
+changelog = """Entrance extra block states: has_block_in_front collision opposite FACING, WATERLOGGED when placed by water fluid, LOCKED default true flipped on redstone edge with POWERED tracking edge; locked entrance pulls only sneaking traveller while unlocked refuses sneak; entrance template now minecraft:mangrove_roots with new properties; 52 tests, 0 warnings; hosted red 50656381829 (49 passed 3 failed) and 50679251405 (lock test), green 50672458896 PASS EXIT:0 and inversion 50675835638 SHOT_GATE=PASS frames=12 (read-open/deleted) SELFTEST=12 EXIT:1. Package built twice byte-identical (169,494 B, sha256 b7674c503998694518aa400cd8a34767198606a9e653cee65e6a9bfbc52178fd), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-20"
 game = "26.3"
