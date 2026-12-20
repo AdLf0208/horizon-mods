@@ -43,7 +43,7 @@ The fog is applied per frame from the values the game computed, so another mod t
 
 Port by ez-ok, after [SimpleFogControl](https://github.com/Draradech/SimpleFogControl) by Manuel Kasten. MIT licensed; the upstream copyright notice is kept verbatim in `LICENSE`, and the package's `horizon-mod.toml` declares `license = "MIT"`.
 
-Built and tested against Horizon Nightly 2026-12-06 (`11cd4438`). Native code runs with the player's permissions; the source is in the linked repository, and this page's file is made from it."""
+Built and tested against Horizon Nightly 2026-12-13 (`7ec3f5b`). Native code runs with the player's permissions; the source is in the linked repository, and this page's file is made from it."""
 authors = ["ez-ok"]
 owners = ["ez-ok"]
 owner_ids = [130765794]
@@ -60,3 +60,11 @@ game = "26.3"
 file = "fog_control-2.0.1.hmod"
 sha256 = "6fe335c518c1c0881cccb8db2bc093e944fb829b1636dbc7e199d1d86e3288e5"
 changelog = "Re-pinned to Horizon Nightly 2026-12-06 (11cd4438), the registry's current engine revision; the manifest's authors now say ez-ok. Settings, defaults and code are unchanged from 2.0.0."
+
+[[versions]]
+version = "2.0.2"
+published = "2026-12-17"
+game = "26.3"
+file = "fog_control-2.0.2.hmod"
+sha256 = "44148f8a5546470dfe39f16efdde2a87448398f5711acd5827b0d1e6af1a2463"
+changelog = "Updated for Horizon Nightly 2026-12-13 (7ec3f5b). Settings, defaults and code are unchanged from 2.0.1."
