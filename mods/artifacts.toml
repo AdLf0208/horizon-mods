@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "87b525d72454b3d03e17d94cb57ee4fc50b98d8d7b537a479ded666f7d098eb6"
+changelog = """Umbrella glide half: UmbrellaHelper.shouldGlide condition (airborne descending, no slow falling, not in water unless sinking component, umbrella held upright in hand not being used), player_tick_post glue entity_reset_fall_distance, umbrella_is_glider config; 80 tests, 0 warnings; hosted red 50637153179 (18 errors), green 50638666663 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (fall 10 blocks: health 13 no umbrella, 13 carried while stick held, 20 held umbrella, 13 stick control) and SELFTEST EXIT:1. Package built twice byte-identical (155,088 B, sha256 87b525d72454b3d03e17d94cb57ee4fc50b98d8d7b537a479ded666f7d098eb6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-20"
 game = "26.3"
