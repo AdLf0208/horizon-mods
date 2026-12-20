@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "34474f51ebdfdff5d157fa957231f1647b3c629c104f5d570cede30c20bd46a4"
+changelog = """Chorus Totem: 22nd artifact slot, equippable totem death protection with death cancel, clear effects, up to 16 random teleports diameter 32, heal restored default 9 (health 10), totem consume, config keys/tooltip/loot; 71 tests, 0 warnings; hosted run 50551189166 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (fatal hit saved at health 10.0 with effects cleared, position moved, totem consumed) and SELFTEST EXIT:1. Package built twice byte-identical (123,499 B, sha256 34474f51ebdfdff5d157fa957231f1647b3c629c104f5d570cede30c20bd46a4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-19"
 game = "26.3"
