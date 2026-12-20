@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.49"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "fb44a57dcdf029f07de6455313ea1bb4072f8c2bc44e363b7fd152b5dafbdff8"
+changelog = """Electric farmer redstone control: Farmer.redstone saved fmRs word + electric-only gate at has_signal, live signal readout redstone/signal/allowed, farmerrs command; 265 tests, 0 warnings; hosted run 50581324204 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (blocked farmer process 0/1200 and 3200 FE unchanged 40 ticks, after block leaves process 5/1200 sugar cane x2 costing 320 EU; no-module twin harvested) and SELFTEST=farmerrs EXIT:1. Package built twice byte-identical (518,700 B, sha256 fb44a57dcdf029f07de6455313ea1bb4072f8c2bc44e363b7fd152b5dafbdff8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.48"
 published = "2026-12-20"
 game = "26.3"
