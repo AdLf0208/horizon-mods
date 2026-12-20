@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "440cd1b27356ed13d8fe89a80cd09f89fcc4347f6a3512f5495a1aaeb0e38c06"
+changelog = """Upstream translated components: FailureReason::key() with 4 error.gateways.* keys replacing literal text; say_text/note_text, failure_message/open_error_text send translatable components for gate failures, both pearl refusals and command refusals; 123 tests, 0 warnings; hosted red 50679410587 (E0599 key x4, E0425 open_error_text x2/failure_message, 7 errors), green 50680308122 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (English Wave Timer Expired before resource pack; GATEWAYS-E2E-MARKER after pack override) and SELFTEST EXIT:1. Package built twice byte-identical (102,945 B, sha256 440cd1b27356ed13d8fe89a80cd09f89fcc4347f6a3512f5495a1aaeb0e38c06), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"
