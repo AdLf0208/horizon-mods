@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.60"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "8b50202e9e904dabb4bbf0251790c6260581463b23acd6549a5e17735d1aaf45"
+changelog = """white_concrete family (32 styles): 32 blockstates/declarations/loot/item defs/models/textures/optifine entries carried with EzReg base minecraft:white_concrete, pillar/twist axis states, mineable/pickaxe; census corrected to 65 materials (59 carried, 6 remain); 200 tests, 0 warnings; hosted red 50644136537 (E0425 WHITE_CONCRETE_FAMILY), green 50650423493 SHOT_GATE=PASS frames=16 default e2e PASS EXIT:0 (phase 0z34 all places + axis; phase 68 array->braid, walk white_concrete->array, zag wraps, quartz isolation; control refusal) and SELFTEST=whiteconcrete EXIT:1. Package built twice byte-identical (3,139,301 B, sha256 8b50202e9e904dabb4bbf0251790c6260581463b23acd6549a5e17735d1aaf45), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.59"
 published = "2026-12-20"
 game = "26.3"
