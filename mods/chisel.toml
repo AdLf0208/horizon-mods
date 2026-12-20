@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "2c8794442ed23115339b9905b397aed811215f1c6ca4ad89d77b1d0d66e0cf02"
+changelog = """Light gray concrete family (49th material): 32 styles + base group, regenerated content (6340->6619 files +279), phases 0z24/58; 170 tests, 0 warnings; hosted run 50582111270 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (array->braid, vanilla->array, zag wraps to vanilla) and SELFTEST=lightgrayconcrete EXIT:1. Package built twice byte-identical (2,254,792 B, sha256 2c8794442ed23115339b9905b397aed811215f1c6ca4ad89d77b1d0d66e0cf02), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-20"
 game = "26.3"
