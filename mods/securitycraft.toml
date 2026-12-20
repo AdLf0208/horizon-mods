@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.31"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "3a3fefe4606cb0f9ba79ac6f2f693217097f8e6e7416616a27ec4bd3c5ff7bc9"
+changelog = """Jungle slab conversion pair (118th): reinforced_jungle_slab <-> minecraft:jungle_slab with waterlogged copy, carried blockstate/models/item/loot; 304 tests, 0 warnings; hosted runs 50595986204/50598509409 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 140 converts type=top,waterlogged=true readback exact) and SELFTEST=jungle-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (485,775 B, sha256 3a3fefe4606cb0f9ba79ac6f2f693217097f8e6e7416616a27ec4bd3c5ff7bc9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.30"
 published = "2026-12-20"
 game = "26.3"
