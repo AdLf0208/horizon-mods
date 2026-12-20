@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "dd3a96f273212300d45258c8558b720ffa2e7deca80344263d2a0cb09ff9ea4a"
+changelog = """Drive priorities and filter mode through the command: StorageFilter::with_mode and DriveConfig::with_setting for access/void/fuzzy/priority/filter; /refinedstorage drive <pos> priority <i> [e]|filter <allow|block> applies and writes am/ve/pri/epri/fm + StorageFilterMode, readout names both priorities and filter mode; 212 tests, 0 warnings; hosted red 50641992524 (211 passed 1 failed), green 50653217063 SHOT_GATE=PASS frames=21, default e2e PASS EXIT:0 (two drives priority 5/0 deposit A, reversed 0/10 deposit B, withdrawal empties A first; filter block refuses emerald stored by allow drive) and SELFTEST=drivepriority EXIT:1. Package built twice byte-identical (800,085 B, sha256 dd3a96f273212300d45258c8558b720ffa2e7deca80344263d2a0cb09ff9ea4a), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-20"
 game = "26.3"
