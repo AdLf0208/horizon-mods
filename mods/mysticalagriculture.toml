@@ -21,6 +21,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "4ee555e377dd473341a7b58c172fba440c092822d4778e43769b928b137cbce5"
+changelog = """Tier-2 honey crop: honey_seeds/honey_essence, honey_agglomeratio, seed recipe (prudentium essence + prosperity seed base), essence conversions, age-7 harvest 1 honey_essence + 1 honey_seeds and young-crop seed drop; 16 tests, 0 warnings; hosted red 50661398210 (honey_seeds missing), green 50664876200 SHOT_GATE=PASS frames=23 (all read-open/deleted), default e2e PASS EXIT:0 (growth age 0->7 after 520 ticks, harvest drops, young drops, agglomeratio/seed/conversions crafted with controls) and SELFTEST EXIT:1 naming observed drops. Package built twice byte-identical (224,127 B, sha256 4ee555e377dd473341a7b58c172fba440c092822d4778e43769b928b137cbce5), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
