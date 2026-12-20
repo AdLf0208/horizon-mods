@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "b93a1ed59f0e1030b0b80f5fa3a9890e30cdc831d8862bbb73f474b2c5fb05c8"
+changelog = """InControl seesky rule condition: Spawn.seesky/Rule.seesky parsing and match, canSeeSkyFromBelowWater read at five hook moments; 163 tests, 0 warnings; hosted run 50562794334 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (true denies open sky zombie 0, allows sealed roof 1; false reversed; no-rule allows 1; phases rule skipped) and SELFTEST EXIT:1. Package built twice byte-identical (85,435 B, sha256 b93a1ed59f0e1030b0b80f5fa3a9890e30cdc831d8862bbb73f474b2c5fb05c8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-19"
 game = "26.3"
