@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "56b916fcc4c8ac75f524946d5eaf765b990e7da12a03133fe7905b4af1bcf2b5"
+changelog = """Stirling generator powered block state + active front: stirling_powered rule (canAct && burnTime > 0), tick writes powered, powered boolean in block declaration + 8-variant blockstate + active model/texture; 145 tests, 0 warnings; hosted run 50597504091 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (leg AN ctl block powered=false -> true after ignition -> false after 480-tick burn) and SELFTEST EXIT:1. Package built twice byte-identical (252,552 B, sha256 56b916fcc4c8ac75f524946d5eaf765b990e7da12a03133fe7905b4af1bcf2b5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"
