@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.52"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "fac874f48d1fbb752fadbc3c375a22c9c4a98ca7a3970e5d7ce1217721ef7d48"
+changelog = """Electric farmer fertilizing + enchantment module: wheat grows to age 3 on 10th paid tick with fertilizer 470 mB (500-30) while fertilizer-less stays age 0; looting_module fitted by farmerenchant reads enchant level 1 +32 EU and 960-FE tick banks 96 EU vs 64 plain twin, eight harvests parse 24 drops vs 16; 272 tests, 0 warnings; hosted red 50605076162 (268 passed 3 failed), green 50613899458 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=fertilize EXIT:1. Package built twice byte-identical (528,941 B, sha256 fac874f48d1fbb752fadbc3c375a22c9c4a98ca7a3970e5d7ce1217721ef7d48), check/fits EXIT:0; PNGs deleted. Note: notes.md was accidentally truncated and repaired with loss note.
+"""
+
+[[versions]]
 version = "0.1.51"
 published = "2026-12-20"
 game = "26.3"
