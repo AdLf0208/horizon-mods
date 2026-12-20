@@ -31,6 +31,15 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "c6004064cc5e490c5999e532950b4aac6c3cfdc41a39f6e8944d1acabd9d90db"
+changelog = """Bibliocraft labels: 12 wooden label blocks (facing shape, occludes false, dynamic_light), shared label block entity with 3 one-capacity slots, label menu upstream layout, sneak-click open, plain-click forward to block behind, /bibliocraft label readout; 91 tests, 0 warnings; hosted run 50568911736 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (menu slot read/write, stone->written_book conflict, forward to chest) and SELFTEST EXIT:1 (slot 0 held written_book not stone). Package built twice byte-identical (3,107,932 B, sha256 c6004064cc5e490c5999e532950b4aac6c3cfdc41a39f6e8944d1acabd9d90db), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-19"
 game = "26.3"
