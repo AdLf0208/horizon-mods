@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.21"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "e7090ba61b459a6a7849d732a3bf7af759a5ff9c9afb7509390266cdb354db66"
+changelog = """Title box Enter focus move: EditField enum + enter_focus_target rule, Screen::{field_of,widget_of}, submit_field moves focus from title to icon field (title unchanged, icon= applied, notice=iconed <key>); 79 tests, 0 warnings; hosted runs 50606761560/50608308111 SHOT_GATE=PASS frames=34 (17+17), default e2e PASS EXIT:0 (title field Enter leaves title unchanged icon stone notice added; icon field Enter sets icon diamond notice iconed) and SELFTEST=enterfocus EXIT:1. Package built twice byte-identical (66,332 B, sha256 e7090ba61b459a6a7849d732a3bf7af759a5ff9c9afb7509390266cdb354db66), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.20"
 published = "2026-12-20"
 game = "26.3"
