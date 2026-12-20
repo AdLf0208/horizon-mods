@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "11afe5ad7bbe3621bb71ddbb254f861e00ef083e2e31b9cb90e9e7e954168f4e"
+changelog = """Machine blocks piston push reaction IGNORE_ENTITY: data/compactmachines/horizon/block/{machine,new_machine}.json set push_reaction IGNORE_ENTITY and support unit declaration test; 79 tests, 0 warnings; hosted red 50683038620 (78 passed 1 failed), green 50684269573 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (stone moved to piston_head, machine at 11,100,10 stayed) and SELFTEST EXIT:1 (expected machine to move, stayed); COW_BELL instrument remains unexpressible (0 hits in content declarations). Package built twice byte-identical (117,100 B, sha256 11afe5ad7bbe3621bb71ddbb254f861e00ef083e2e31b9cb90e9e7e954168f4e), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-20"
 game = "26.3"
