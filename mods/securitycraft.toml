@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.32"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "19b35356e9d682722c633fa230663bf66c86eb657208bc108672059382819658"
+changelog = """Mangrove slab conversion pair (119th): reinforced_mangrove_slab <-> minecraft:mangrove_slab with waterlogged copy, carried blockstate/models/item/loot; 306 tests, 0 warnings; hosted runs 50604550048/50608756643 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 141 converts type=top,waterlogged=true readback exact) and SELFTEST=mangrove-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (488,435 B, sha256 19b35356e9d682722c633fa230663bf66c86eb657208bc108672059382819658), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.31"
 published = "2026-12-20"
 game = "26.3"
