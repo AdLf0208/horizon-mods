@@ -8,6 +8,7 @@
 // also a module of this crate, for its tests.
 
 use super::smp_economy::{DAY_MS, Economy, Out};
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -192,7 +193,7 @@ impl Report {
             .collect();
         let flows = economy.flows().clone();
         Some(vec![
-            Out::Reply(format!(
+            smp_style::header(format!(
                 "Money supply: {}{}. Players hold {} (of it in pools: {}), the casino's pot {}.",
                 economy.money(d.supply),
                 since.map_or(String::new(), |s| format!(
@@ -208,14 +209,14 @@ impl Report {
                 },
                 economy.money(d.supply - d.players)
             )),
-            Out::Reply(format!(
+            smp_style::info(format!(
                 "Today the server made {} ({}) and destroyed {} ({}).",
                 economy.money(sum(&flows.minted)),
                 list(economy, &flows.minted, 3),
                 economy.money(sum(&flows.burned)),
                 list(economy, &flows.burned, 3)
             )),
-            Out::Reply(format!(
+            smp_style::info(format!(
                 "Spread: Gini {}.{:03} (0 equal, 1 one player has all), the richest ten hold {}%.",
                 d.gini_milli / 1000,
                 d.gini_milli % 1000,
@@ -352,13 +353,7 @@ mod tests {
         e.adjust("buy 5 minecraft:torch", A, -100, "").unwrap();
         e.to_pool("ah_bid", A, "auction", 25, "").unwrap();
         let out = r.command(&mut e, "eco stats").unwrap();
-        let text: Vec<String> = out
-            .iter()
-            .map(|o| match o {
-                Out::Reply(s) => s.clone(),
-                o => panic!("{o:?}"),
-            })
-            .collect();
+        let text: Vec<String> = out.iter().map(Out::plain).collect();
         assert_eq!(
             text[0],
             "Money supply: 550 coins. Players hold 550 coins (of it in pools: auction 25 coins), the casino's pot 0 coins."

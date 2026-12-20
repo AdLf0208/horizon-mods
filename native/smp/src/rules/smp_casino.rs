@@ -22,6 +22,7 @@ use super::smp_casino_roulette::{self as roulette, Roulette};
 use super::smp_casino_slots::{self as slots, Slots};
 use super::smp_economy::{Economy, Out, Player};
 use super::smp_store::{read_json, save_json, uuid_string};
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
@@ -435,8 +436,6 @@ pub struct Casino {
     boss_reset: bool,
 }
 
-const USAGE: &str = "Usage: /casino [help|top|stats|roulette|slots|crash|blackjack]";
-
 impl Casino {
     /// The casino of the world in `dir`; an unreadable `casino.json` is
     /// logged and left alone, the day starting again (the money is in
@@ -772,32 +771,77 @@ impl Casino {
             ["slots"] => (Vec::new(), Some(View::Slots)),
             ["crash"] => (Vec::new(), Some(View::Crash)),
             ["blackjack"] => (Vec::new(), Some(View::Blackjack)),
-            ["help"] => (
-                self.help(economy).into_iter().map(Out::Reply).collect(),
-                None,
-            ),
+            ["help"] => {
+                let mut out = smp_style::help(
+                    "Casino",
+                    &[
+                        ("/casino", "Open the casino lobby."),
+                        (
+                            "/casino roulette|slots|crash|blackjack",
+                            "Jump straight into a table.",
+                        ),
+                        ("/casino top", "Show today's biggest wins."),
+                        ("/casino stats", "Show your session totals and daily cap."),
+                    ],
+                    None,
+                );
+                let info = self.help(economy);
+                if let Some((first, rest)) = info.split_first() {
+                    out.push(smp_style::warn(first.clone()));
+                    out.extend(rest.iter().cloned().map(smp_style::info));
+                }
+                (out, None)
+            }
             ["top"] => {
-                let mut out = vec![Out::Reply("Today's biggest wins:".into())];
-                out.extend(self.top_lines(economy, now).into_iter().map(Out::Reply));
+                let mut out = vec![smp_style::header("Today's biggest wins:")];
+                for (i, line) in self.top_lines(economy, now).into_iter().enumerate() {
+                    let color = if i == 0 && !line.starts_with("No ") {
+                        smp_style::GOLD
+                    } else {
+                        smp_style::GRAY
+                    };
+                    out.push(Out::Styled(line, color));
+                }
                 (out, None)
             }
             ["stats"] => {
                 let d = self.day(me.uuid, now);
                 let net = d.paid - d.wagered;
                 (
-                    vec![Out::Reply(format!(
-                        "Today: {} round(s), {} bet, {} won back, net {}{}. You may lose {} more today.",
-                        d.rounds,
-                        economy.money(d.wagered),
-                        economy.money(d.paid),
-                        if net > 0 { "+" } else { "" },
-                        economy.money(net),
-                        economy.money(self.loss_left(me.uuid, now))
-                    ))],
+                    vec![
+                        smp_style::header(format!(
+                            "Today: {} round(s), {} bet, {} won back, net {}{}.",
+                            d.rounds,
+                            economy.money(d.wagered),
+                            economy.money(d.paid),
+                            if net > 0 { "+" } else { "" },
+                            economy.money(net),
+                        )),
+                        smp_style::info(format!(
+                            "You may lose {} more today.",
+                            economy.money(self.loss_left(me.uuid, now))
+                        )),
+                    ],
                     None,
                 )
             }
-            _ => (vec![Out::Error(USAGE.into())], None),
+            _ => (
+                smp_style::help(
+                    "Casino",
+                    &[
+                        ("/casino", "Open the casino lobby."),
+                        (
+                            "/casino roulette|slots|crash|blackjack",
+                            "Jump straight into a table.",
+                        ),
+                        ("/casino top", "Show today's biggest wins."),
+                        ("/casino stats", "Show your session totals."),
+                        ("/casino help", "Show odds, limits, and house edge."),
+                    ],
+                    None,
+                ),
+                None,
+            ),
         })
     }
 

@@ -13,6 +13,7 @@
 use super::smp_economy::{Out, Player};
 use super::smp_perm::May;
 use super::smp_store;
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -576,7 +577,7 @@ impl Places {
             rtp_cooldown: true,
         });
         if self.config.warmup_seconds > 0 {
-            vec![Out::Reply(format!(
+            vec![smp_style::warn(format!(
                 "Teleporting in {} s: don't move.",
                 self.config.warmup_seconds
             ))]
@@ -1104,11 +1105,71 @@ impl Places {
             return None;
         }
         let named = |n: &str| bodies.iter().find(|b| b.name.eq_ignore_ascii_case(n));
+        let places_help = |cmd: &str| match cmd {
+            "home" | "sethome" | "delhome" | "homes" => smp_style::help(
+                "Homes",
+                &[
+                    ("/sethome [name]", "Save a home where you stand."),
+                    ("/home [name]", "Teleport to a saved home."),
+                    ("/homes", "List your homes (click to teleport)."),
+                    ("/delhome [name]", "Delete a saved home."),
+                ],
+                None,
+            ),
+            "warp" | "warps" | "setwarp" | "delwarp" => {
+                let mut entries = vec![
+                    ("/warps", "List available server warps."),
+                    ("/warp <name>", "Teleport to a server warp."),
+                ];
+                if me.may.has(May::WarpManage) {
+                    entries.push(("/setwarp <name>", "Create or move a warp here."));
+                    entries.push(("/delwarp <name>", "Delete a warp."));
+                }
+                smp_style::help("Warps", &entries, None)
+            }
+            "tpa" | "tpahere" | "tpaccept" | "tpdeny" => smp_style::help(
+                "Teleport Requests",
+                &[
+                    ("/tpa <player>", "Ask to teleport to a player."),
+                    ("/tpahere <player>", "Ask a player to teleport to you."),
+                    ("/tpaccept [player]", "Accept an incoming request."),
+                    ("/tpdeny [player]", "Decline an incoming request."),
+                ],
+                None,
+            ),
+            "playtime" => smp_style::help(
+                "Playtime",
+                &[
+                    ("/playtime", "Show your total playtime."),
+                    ("/playtime <player>", "Show an online player's playtime."),
+                ],
+                None,
+            ),
+            "rtp" | "wild" => smp_style::help_rows(
+                "Random Teleport",
+                &[smp_style::HelpRow::suggest(
+                    "/rtp",
+                    "/rtp",
+                    "Teleport to a random safe spot in the Overworld.",
+                )],
+                Some("Alias: /wild"),
+            ),
+            _ => vec![Out::Error("You may not use this command.".into())],
+        };
         // Read-only and non-positional commands work without an in-world body (including console).
         match (command, &words[1..]) {
+            (
+                "home" | "sethome" | "delhome" | "homes" | "warp" | "warps" | "setwarp" | "delwarp"
+                | "tpa" | "tpahere" | "tpaccept" | "tpdeny" | "playtime" | "rtp" | "wild",
+                ["help"],
+            ) => return Some(places_help(command)),
+            ("warp" | "tpa" | "tpahere", []) => return Some(places_help(command)),
+            ("setwarp" | "delwarp", []) if me.may.has(May::WarpManage) => {
+                return Some(places_help(command));
+            }
             ("playtime", [name]) => {
                 return Some(match named(name) {
-                    Some(b) => vec![Out::Reply(format!(
+                    Some(b) => vec![smp_style::header(format!(
                         "{} has played here for {}.",
                         b.name,
                         duration(self.played_seconds(b.uuid))
@@ -1117,25 +1178,25 @@ impl Places {
                 });
             }
             ("rules", []) => {
-                let mut out = vec![Out::Reply("Rules of this server:".into())];
+                let mut out = vec![smp_style::header("Rules of this server:")];
                 for (i, r) in self.config.rules.iter().enumerate() {
-                    out.push(Out::Reply(format!("{}. {r}", i + 1)));
+                    out.push(smp_style::info(format!("{}. {r}", i + 1)));
                 }
                 return Some(out);
             }
             ("warps", []) => {
                 let names: Vec<&str> = self.data.warps.keys().map(String::as_str).collect();
-                return Some(vec![Out::Reply(if names.is_empty() {
-                    "No warps yet.".into()
+                return Some(if names.is_empty() {
+                    vec![smp_style::info("No warps yet.")]
                 } else {
-                    format!("Warps: {}", names.join(", "))
-                })]);
+                    vec![smp_style::header(format!("Warps: {}", names.join(", ")))]
+                });
             }
             ("delwarp", [name]) if me.may.has(May::WarpManage) => {
                 return Some(
                     if self.data.warps.remove(&name.to_ascii_lowercase()).is_some() {
                         self.changed = true;
-                        vec![Out::Reply(format!("Warp \"{name}\" deleted."))]
+                        vec![smp_style::ok(format!("Warp \"{name}\" deleted."))]
                     } else {
                         vec![Out::Error(format!("No warp \"{name}\"."))]
                     },
@@ -1161,7 +1222,7 @@ impl Places {
                     "Nowhere to go back to yet: /back follows a death or a teleport.".into(),
                 )],
             },
-            ("playtime", []) => vec![Out::Reply(format!(
+            ("playtime", []) => vec![smp_style::header(format!(
                 "You have played here for {}.",
                 duration(self.played_seconds(me.uuid))
             ))],
@@ -1176,7 +1237,7 @@ impl Places {
             ("setspawn", []) if me.may.has(May::SetSpawn) => {
                 self.data.spawn = Some(body.at.clone());
                 self.changed = true;
-                vec![Out::Reply("The spawn is here now.".into())]
+                vec![smp_style::ok("The spawn is here now.")]
             }
             ("homes", []) => {
                 let homes = self.data.homes.get(&key);
@@ -1187,11 +1248,11 @@ impl Places {
                     .collect();
                 let limit = self.home_limit(me.uuid);
                 if names.is_empty() {
-                    return Some(vec![Out::Reply(format!(
+                    return Some(vec![smp_style::info(format!(
                         "Your homes (0 of {limit}): none yet, /sethome [name]"
                     ))]);
                 }
-                let mut out = vec![Out::Reply(format!(
+                let mut out = vec![smp_style::header(format!(
                     "Your homes ({} of {limit}), click one to go there:",
                     names.len()
                 ))];
@@ -1234,7 +1295,7 @@ impl Places {
                                 .or_default()
                                 .insert(name.clone(), body.at.clone());
                             self.changed = true;
-                            vec![Out::Reply(format!("Home \"{name}\" set here."))]
+                            vec![smp_style::ok(format!("Home \"{name}\" set here."))]
                         }
                     }
                     _ if has => {
@@ -1245,7 +1306,7 @@ impl Places {
                             }
                         }
                         self.changed = true;
-                        vec![Out::Reply(format!("Home \"{name}\" deleted."))]
+                        vec![smp_style::ok(format!("Home \"{name}\" deleted."))]
                     }
                     _ => vec![Out::Error(format!("No home \"{name}\"."))],
                 }
@@ -1269,7 +1330,7 @@ impl Places {
                 }
                 self.data.warps.insert(name.clone(), body.at.clone());
                 self.changed = true;
-                vec![Out::Reply(format!("Warp \"{name}\" set here."))]
+                vec![smp_style::ok(format!("Warp \"{name}\" set here."))]
             }
             ("tpa", [name]) | ("tpahere", [name]) => match named(name) {
                 None => vec![Out::Error(format!("{name} is not on."))],
@@ -1290,7 +1351,7 @@ impl Places {
                         ("to teleport to them", "asks to teleport to you")
                     };
                     vec![
-                        Out::Reply(format!(
+                        smp_style::ok(format!(
                             "Asked {} {asked} ({} s to answer).",
                             t.name, self.config.request_seconds
                         )),
@@ -1314,7 +1375,7 @@ impl Places {
                 let r = self.requests.remove(i);
                 if command == "tpdeny" {
                     return Some(vec![
-                        Out::Reply(format!("You turned down {}'s request.", r.from_name)),
+                        smp_style::warn(format!("You turned down {}'s request.", r.from_name)),
                         Out::Tell(r.from, format!("{} turned down your request.", me.name)),
                     ]);
                 }
@@ -1346,29 +1407,17 @@ impl Places {
                     self.requests.insert(i, r);
                     return Some(vec![Out::Error(error)]);
                 }
-                let mut out = vec![Out::Reply(format!("{} is on the way.", r.from_name))];
+                let mut out = vec![smp_style::ok(format!("{} is on the way.", r.from_name))];
                 let start = self.start(from, To::Player(me.uuid, me.name.clone()), now);
                 // The warmup's lines are for the one who moves.
                 out.extend(start.into_iter().map(|o| match o {
-                    Out::Reply(s) | Out::Error(s) => Out::Tell(r.from, s),
+                    Out::Reply(s) | Out::Styled(s, _) | Out::Error(s) => Out::Tell(r.from, s),
+                    o @ Out::Rich(_) => Out::Tell(r.from, o.plain()),
                     o => o,
                 }));
                 out
             }
-            _ => vec![Out::Error(
-                match command {
-                    "home" | "sethome" | "delhome" => {
-                        "Usage: /home, /sethome, /delhome [name]; /homes"
-                    }
-                    "warp" | "setwarp" | "delwarp" => "Usage: /warp <name>; /warps",
-                    "tpa" => "Usage: /tpa <player>",
-                    "tpahere" => "Usage: /tpahere <player>",
-                    "tpaccept" | "tpdeny" => "Usage: /tpaccept [player], /tpdeny [player]",
-                    "rtp" | "wild" => "Usage: /rtp [near|spread]",
-                    _ => "You may not use this command.",
-                }
-                .into(),
-            )],
+            _ => places_help(command),
         })
     }
 
@@ -1601,7 +1650,10 @@ mod tests {
         let mut p = Places::open(&d, Config::default()).unwrap();
         let here = [body(A, 10.0)];
         let out = p.command(&player(A, 0), &here, 0, "sethome base").unwrap();
-        assert_eq!(out, vec![Out::Reply("Home \"base\" set here.".into())]);
+        assert_eq!(
+            out,
+            vec![Out::Styled("Home \"base\" set here.".into(), "green")]
+        );
         let there = [body(A, 500.0)];
         p.command(&player(A, 0), &there, 0, "home base").unwrap();
         assert!(p.tick(&there, 2_999).1.is_empty(), "the warmup");
@@ -1664,7 +1716,7 @@ mod tests {
         let out = p.command(&player(A, 0), &there, 0, "playtime").unwrap();
         assert_eq!(
             out,
-            vec![Out::Reply("You have played here for 0 min.".into())]
+            vec![smp_style::header("You have played here for 0 min.")]
         );
         assert_eq!(duration(7_500), "2 h 05 min");
         let _ = std::fs::remove_dir_all(d);
@@ -1693,7 +1745,7 @@ mod tests {
         );
         // Moving a home is always allowed.
         let out = p.command(&player(A, 0), &here, 0, "sethome home").unwrap();
-        assert!(matches!(&out[0], Out::Reply(_)));
+        assert!(!matches!(&out[0], Out::Error(_)));
         p.save(0).unwrap();
         for _ in 0..10 * 3600 {
             p.played(&[A], 0);
@@ -1707,7 +1759,7 @@ mod tests {
         );
         p.save(60_000).unwrap();
         let out = p.command(&player(A, 0), &here, 0, "sethome three").unwrap();
-        assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+        assert!(!matches!(&out[0], Out::Error(_)), "{out:?}");
         let again = Places::open(&d, Config::default()).unwrap();
         assert_eq!(again.home_limit(A), 3);
         std::fs::remove_dir_all(d).unwrap();
@@ -1774,7 +1826,7 @@ mod tests {
             out,
             vec![
                 Out::Tell(A, "Steve is on the way.".into()),
-                Out::Reply("Teleporting in 3 s: don't move.".into())
+                Out::Styled("Teleporting in 3 s: don't move.".into(), "gold")
             ]
         );
         // Alex walked on meanwhile: Steve lands where Alex is then.
@@ -1852,7 +1904,7 @@ mod tests {
         assert_eq!(
             out,
             vec![
-                Out::Reply("Alex is on the way.".into()),
+                Out::Styled("Alex is on the way.".into(), "green"),
                 Out::Tell(A, "Teleporting in 3 s: don't move.".into())
             ]
         );
@@ -1870,7 +1922,10 @@ mod tests {
         let out = p.command(&player(A, 0), &alive, 1_000, "back").unwrap();
         assert_eq!(
             out,
-            vec![Out::Reply("Teleporting in 3 s: don't move.".into())]
+            vec![Out::Styled(
+                "Teleporting in 3 s: don't move.".into(),
+                "gold"
+            )]
         );
         let (_, go) = p.tick(&alive, 4_000);
         assert_eq!(go[0].what, "where you died");
@@ -1894,7 +1949,7 @@ mod tests {
         p.command(&player(A, 3), &here, 0, "setspawn").unwrap();
         p.command(&player(A, 3), &here, 0, "setwarp Shop").unwrap();
         let out = p.command(&player(A, 0), &here, 0, "warps").unwrap();
-        assert_eq!(out, vec![Out::Reply("Warps: shop".into())]);
+        assert_eq!(out, vec![smp_style::header("Warps: shop")]);
         p.command(&player(A, 0), &[body(A, 50.0)], 0, "spawn")
             .unwrap();
         let (_, go) = p.tick(&[body(A, 50.0)], 3_000);
@@ -1994,7 +2049,10 @@ mod tests {
         let out = p.command(&player(A, 0), here, now, line).unwrap();
         assert_eq!(
             out,
-            vec![Out::Reply("Teleporting in 3 s: don't move.".into())]
+            vec![Out::Styled(
+                "Teleporting in 3 s: don't move.".into(),
+                "gold"
+            )]
         );
         // The game cannot say what the terrain is: every column counts.
         p.rtp_screen(&mut |_| None);
@@ -2142,7 +2200,7 @@ mod tests {
         p.command(&player(A, 3), &here, 20_000, "sethome").unwrap();
         let out = p.command(&player(A, 0), &here, 20_000, "home").unwrap();
         assert!(
-            matches!(&out[0], Out::Reply(s) if s.starts_with("Teleporting")),
+            matches!(&out[0], Out::Styled(s, _) if s.starts_with("Teleporting")),
             "{out:?}"
         );
         p.tick(&[body(A, 1.0)], 20_500);
@@ -2167,14 +2225,14 @@ mod tests {
         );
         let out = again.command(&player(A, 0), &here, 13_000, "rtp").unwrap();
         assert!(
-            matches!(&out[0], Out::Reply(_)),
+            !matches!(&out[0], Out::Error(_)),
             "allowed after it: {out:?}"
         );
         // Someone else isn't held up by it.
         let out = again
             .command(&player(B, 0), &[body(B, 0.0)], 3_000, "rtp")
             .unwrap();
-        assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+        assert!(!matches!(&out[0], Out::Error(_)), "{out:?}");
         let _ = std::fs::remove_dir_all(d);
     }
 
@@ -2218,7 +2276,7 @@ mod tests {
                 "/rtp: {out:?}"
             );
             let out = p.command(&player(who, 0), &there, 1_100, "back").unwrap();
-            assert!(matches!(&out[0], Out::Reply(_)), "/back: {out:?}");
+            assert!(!matches!(&out[0], Out::Error(_)), "/back: {out:?}");
             let (_, back) = p.tick(&there, 4_100);
             assert_eq!(back.len(), 1);
             assert_eq!(back[0].to, place(died_at));
@@ -2813,7 +2871,7 @@ mod tests {
         );
         assert!(p.rtp_wanted(4_000).is_empty(), "its chunk is let go");
         let out = p.command(&player(A, 0), &here, 5_000, "rtp").unwrap();
-        assert!(matches!(&out[0], Out::Reply(_)), "no cooldown: {out:?}");
+        assert!(!matches!(&out[0], Out::Error(_)), "no cooldown: {out:?}");
         let _ = std::fs::remove_dir_all(d);
     }
 }

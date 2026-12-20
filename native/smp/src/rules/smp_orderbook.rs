@@ -2,9 +2,10 @@
 //! inventory checks and settlement. Only the NPC leg advances the market curve.
 use crate::{
     smp_economy::{DAY_MS, Economy, MAX_AMOUNT, Out, Player},
-    smp_market::{Bag, Counts, Market, item_name, valid_id},
+    smp_market::{Bag, Counts, Market, item_name, title_name, valid_id},
     smp_market_prices::{Book, base_mid},
     smp_store::{parse_uuid, uuid_string},
+    smp_style,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -148,6 +149,10 @@ impl Orders {
             .sum()
     }
 
+    pub fn mail_of(&self, who: u128) -> &[OrderMail] {
+        self.mail.get(&uuid_string(who)).map_or(&[], Vec::as_slice)
+    }
+
     fn deliver(&mut self, owner: &str, item: &str, qty: u32) {
         if qty == 0 {
             return;
@@ -182,6 +187,7 @@ pub struct Fill {
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Quote {
+    pub buy: bool,
     pub item: String,
     pub requested_qty: u32,
     pub players: Vec<Fill>,
@@ -206,7 +212,7 @@ impl Quote {
             ));
         }
         let tax: i64 = self.players.iter().map(|f| f.tax).sum();
-        if tax > 0 {
+        if !self.buy && tax > 0 {
             lines.push((format!("Seller tax: {}", economy.money(tax)), "gold"));
         }
         if self.npc_qty > 0 {
@@ -327,6 +333,18 @@ impl Settlement {
 
 impl Economy {
     pub fn cancel_order(&mut self, who: u128, id: u64) -> Result<String, String> {
+        self.cancel_order_to_bag(who, id, None).map(|o| o.plain())
+    }
+
+    /// Cancels `who`'s order `#id`. When `bag` is provided (online local player),
+    /// unsold sell-order items return directly to their inventory first, with only
+    /// overflow stored in unclaimed pickup storage.
+    pub fn cancel_order_to_bag(
+        &mut self,
+        who: u128,
+        id: u64,
+        bag: Option<&mut dyn Bag>,
+    ) -> Result<Out, String> {
         let (bid, o) = self
             .orders
             .get(id)
@@ -334,17 +352,72 @@ impl Economy {
         if o.owner != uuid_string(who) {
             return Err("You can only cancel your own orders.".into());
         }
+        let item = o.item.clone();
+        let qty = o.remaining_qty;
+        let refund = o.unit_price.saturating_mul(i64::from(qty));
+        let owner = o.owner.clone();
         let mut next = self.orders.clone();
         let mut changes = Settlement::default();
-        next.release(id, &mut changes);
-        changes.events.push(serde_json::json!({"kind":"order_cancel","id":id,"to":o.owner,"amount":if bid {o.unit_price*i64::from(o.remaining_qty)} else {0}}));
-        self.settle_orders(next, changes)?;
-        Ok(if bid {
-            "Order cancelled. Coins refunded."
+        if bid {
+            next.release(id, &mut changes);
         } else {
-            "Offer cancelled. Items in /order claim."
+            next.asks.remove(&id);
+            if bag.is_none() {
+                next.deliver(&owner, &item, qty);
+            }
         }
-        .into())
+        changes.events.push(serde_json::json!({"kind":"order_cancel","id":id,"to":owner,"amount":if bid {refund} else {0}}));
+        self.settle_orders(next, changes)?;
+        if bid {
+            return Ok(smp_style::ok(format!(
+                "Order cancelled. Refunded {}.",
+                self.money(refund)
+            )));
+        }
+        let name = title_name(&item);
+        if let Some(bag) = bag {
+            let room = bag.room(&item);
+            let to_give = qty.min(room);
+            let given = if to_give > 0 {
+                bag.give(&item, to_give).min(to_give)
+            } else {
+                0
+            };
+            let left = qty.saturating_sub(given);
+            if left > 0 {
+                self.orders.deliver(&owner, &item, left);
+                self.orders_changed();
+            }
+            if left == 0 {
+                Ok(smp_style::ok(format!(
+                    "Offer cancelled. Returned {given}× {name}."
+                )))
+            } else if given > 0 {
+                Ok(smp_style::line_with_button(
+                    format!("Offer cancelled. Returned {given}× {name} ({left} left)."),
+                    smp_style::GREEN,
+                    "Claim",
+                    "/order claim",
+                    "Click to claim waiting items",
+                ))
+            } else {
+                Ok(smp_style::line_with_button(
+                    format!("Offer cancelled. {left}× {name} waiting to claim."),
+                    smp_style::GOLD,
+                    "Claim",
+                    "/order claim",
+                    "Click to claim waiting items",
+                ))
+            }
+        } else {
+            Ok(smp_style::line_with_button(
+                format!("Offer cancelled. {qty}× {name} waiting to claim."),
+                smp_style::GOLD,
+                "Claim",
+                "/order claim",
+                "Click to claim waiting items",
+            ))
+        }
     }
 
     pub fn expire_orders(&mut self) -> Result<(), String> {
@@ -378,31 +451,62 @@ impl Economy {
     }
 
     pub fn claim_orders(&mut self, who: u128, bag: &mut dyn Bag) -> String {
+        self.claim_orders_out(who, bag).plain()
+    }
+
+    pub fn claim_orders_out(&mut self, who: u128, bag: &mut dyn Bag) -> Out {
         let owner = uuid_string(who);
         let Some(mail) = self.orders.mail.get_mut(&owner) else {
-            return "No order mail waiting.".into();
+            return smp_style::info("Nothing waiting to claim.");
         };
-        let mut claimed = 0u64;
+        let mut claimed_items: Vec<String> = Vec::new();
+        let mut claimed_total = 0u64;
         for m in mail.iter_mut() {
             let room = bag.room(&m.item);
             let n = m.qty.min(u64::from(room)) as u32;
             if n > 0 {
                 let given = bag.give(&m.item, n).min(n);
-                m.qty -= u64::from(given);
-                claimed += u64::from(given);
+                if given > 0 {
+                    m.qty -= u64::from(given);
+                    claimed_total += u64::from(given);
+                    claimed_items.push(format!("{given}× {}", title_name(&m.item)));
+                }
             }
         }
         mail.retain(|m| m.qty > 0);
         if mail.is_empty() {
             self.orders.mail.remove(&owner);
         }
-        if claimed > 0 {
+        if claimed_total > 0 {
             self.orders_changed();
         }
-        format!(
-            "Claimed {claimed} items. {} waiting in order mail.",
-            self.orders.waiting(who)
-        )
+        let remaining = self.orders.waiting(who);
+        if claimed_items.is_empty() {
+            if remaining == 0 {
+                smp_style::info("Nothing waiting to claim.")
+            } else {
+                smp_style::line_with_button(
+                    format!("Your inventory is full ({remaining} waiting to claim)."),
+                    smp_style::GOLD,
+                    "Claim",
+                    "/order claim",
+                    "Click to claim waiting items",
+                )
+            }
+        } else if remaining == 0 {
+            smp_style::ok(format!("Claimed {}.", claimed_items.join(", ")))
+        } else {
+            smp_style::line_with_button(
+                format!(
+                    "Claimed {} ({remaining} left — free space to claim the rest).",
+                    claimed_items.join(", ")
+                ),
+                smp_style::GREEN,
+                "Claim",
+                "/order claim",
+                "Click to claim waiting items",
+            )
+        }
     }
 
     /// A failed inventory operation may have moved only part of a stack.
@@ -505,6 +609,7 @@ impl Market {
             route,
         } = r;
         let mut q = Quote {
+            buy,
             item: item.to_owned(),
             requested_qty: qty,
             ..Default::default()
@@ -563,7 +668,11 @@ impl Market {
             }
             while !buy && npc_left > 0 && left > 0 {
                 let next = self.value_on(book, item, npc + 1, false).0;
-                if next - q.npc_coins <= maker_net {
+                // Tax rounds once per fill. Compare the next NPC unit to the
+                // average net bid for the remaining fill, keeping ties on book.
+                let fill = i64::from(left.min(o.remaining_qty));
+                let payout = net_unit_price(o.unit_price * fill, self.config.orders.tax_percent);
+                if (next - q.npc_coins).saturating_mul(fill) <= payout {
                     break;
                 }
                 npc += 1;
@@ -1048,9 +1157,12 @@ impl Confirmation {
                 "gray",
             ));
         }
-        out.push(Out::Styled(
+        out.push(smp_style::line_with_button(
             format!("Repeat /{} within 15s to confirm.", self.command),
-            "yellow",
+            smp_style::GRAY,
+            "Confirm",
+            format!("/{}", self.command),
+            "Click to confirm",
         ));
         out
     }
@@ -1207,13 +1319,19 @@ mod tests {
             )
             .unwrap();
         assert_eq!(out.len(), 4);
-        assert_eq!(out[0], Out::Styled("diamond:".into(), "gold"));
+        assert_eq!(out[0], smp_style::subject("Diamond"));
         for (i, (text, color)) in prices.into_iter().enumerate() {
-            assert_eq!(out[i + 1], Out::Styled(text, color));
+            let plain = out[i + 1].plain();
+            let (label, rest) = text.split_once(": ").unwrap();
+            assert!(
+                plain.contains(label) && plain.contains(rest),
+                "{plain} vs {text}"
+            );
+            assert!(
+                matches!(&out[i + 1], Out::Rich(spans) if spans.iter().any(|s| s.color == color))
+            );
         }
-        assert!(
-            matches!(&out[3], Out::Styled(s, "gray") if s.contains("1h") && s.contains("24h volume"))
-        );
+        assert!(out[3].plain().contains("1h") && out[3].plain().contains("traded"));
         assert_eq!(m.price_lines(Some(&e), ITEM, 3, e.now)[1], npc[1]);
         assert_eq!(m.price_lines(Some(&e), ITEM, 4, 72 * 3_600_000), npc);
     }
@@ -1228,8 +1346,10 @@ mod tests {
                 .unwrap()
         };
         let first = place(&mut m, &mut e, &mut bag, ITEM);
+        let confirm = first.last().unwrap().plain();
         assert!(
-            matches!(first.last(), Some(Out::Styled(t, "yellow")) if t.contains(cmd) && t.contains("15s"))
+            confirm.contains(cmd) && confirm.contains("15s") && confirm.contains("[Confirm]"),
+            "{first:?}"
         );
         place(&mut m, &mut e, &mut bag, STONE);
         place(&mut m, &mut e, &mut bag, ITEM);
@@ -1534,6 +1654,22 @@ mod tests {
     }
 
     #[test]
+    fn tax_rounds_once_for_the_whole_bid_fill() {
+        let (mut m, mut e, _) = setup("batch-tax");
+        m.config.dynamic.enabled = false;
+        m.config
+            .items
+            .insert(ITEM.into(), Price { buy: 0, sell: 18 });
+        post(&mut m, &mut e, 1, true, 3, 18);
+        let mut items = Counts::default();
+        items.give(ITEM, 1);
+        let one = m.sale_quote(&e, 2, &items, 0, None);
+        assert_eq!(one.lines[0].players[0].qty, 1);
+        items.give(ITEM, 1);
+        assert_eq!(m.sale_quote(&e, 2, &items, 0, None).total, 36);
+    }
+
+    #[test]
     fn sell_uses_the_tax_adjusted_bid_against_the_npc_curve() {
         let (mut m, mut e, _) = setup("tax-vs-npc");
         m.config.items.insert(
@@ -1701,5 +1837,87 @@ mod tests {
         );
         assert_eq!(bag.count, 5);
         assert_eq!(e.balance(1), 99_820);
+    }
+
+    #[test]
+    fn buy_quote_lore_omits_seller_tax_while_sell_quote_shows_it() {
+        let (mut m, mut e, _dir) = setup("quote_lore");
+        post(&mut m, &mut e, 2, false, 4, 200);
+        let buy = m.buy_quote(&e, 1, ITEM, 2);
+        assert!(buy.players.iter().any(|f| f.tax > 0));
+        let buy_lore = buy.lore(&e);
+        assert!(
+            buy_lore
+                .iter()
+                .all(|(line, _)| !line.contains("Seller tax")),
+            "{buy_lore:?}"
+        );
+
+        post(&mut m, &mut e, 2, true, 4, 190);
+        let mut counts = Counts::default();
+        counts.give(ITEM, 2);
+        let sale = m.sale_quote(&e, 1, &counts, 0, None);
+        let sell_lore: Vec<_> = sale.lines.iter().flat_map(|q| q.lore(&e)).collect();
+        assert!(
+            sell_lore
+                .iter()
+                .any(|(line, color)| line.contains("Seller tax:") && *color == "gold"),
+            "{sell_lore:?}"
+        );
+    }
+
+    #[test]
+    fn claim_orders_lists_claimed_items_and_omits_zero_waiting() {
+        let (_m, mut e, _dir) = setup("claim_clean");
+        let mut bag = Inventory::new(0);
+        assert_eq!(
+            e.claim_orders_out(1, &mut bag).plain(),
+            "Nothing waiting to claim."
+        );
+
+        e.mail_plain(1, "minecraft:iron_ingot", 50);
+        let mut iron_bag = Inventory::new(0);
+        let out = e.claim_orders_out(1, &mut iron_bag);
+        let text = out.plain();
+        assert_eq!(text, "Claimed 50× Iron Ingot.");
+        assert!(!text.contains("0 waiting"));
+        assert!(!text.contains("minecraft:"));
+
+        // Partial claim when inventory is tight includes remaining count and clickable [Claim].
+        e.mail_plain(1, "minecraft:iron_ingot", 100);
+        let mut small_bag = Inventory::new(0);
+        small_bag.space = 64;
+        let partial = e.claim_orders_out(1, &mut small_bag);
+        assert!(
+            partial.plain().contains("Claimed 64× Iron Ingot"),
+            "{partial:?}"
+        );
+        assert!(partial.plain().contains("36 left"), "{partial:?}");
+        assert!(partial.plain().contains("[Claim]"), "{partial:?}");
+    }
+
+    #[test]
+    fn online_sell_order_cancel_returns_items_to_inventory_first() {
+        let (mut m, mut e, _dir) = setup("cancel_direct");
+        post(&mut m, &mut e, 1, false, 10, 220);
+        let id = e.orders.entries(e.now).next().unwrap().1.id;
+
+        let mut bag = Inventory::new(0);
+        bag.space = 6;
+        let out = e.cancel_order_to_bag(1, id, Some(&mut bag)).unwrap();
+        assert_eq!(bag.count, 6);
+        assert_eq!(e.orders.waiting(1), 4);
+        assert!(out.plain().contains("Returned 6× Diamond"), "{out:?}");
+        assert!(out.plain().contains("4 left"), "{out:?}");
+        assert!(out.plain().contains("[Claim]"), "{out:?}");
+
+        // Full inventory room returns everything directly with zero mail waiting.
+        post(&mut m, &mut e, 1, false, 5, 220);
+        let id2 = e.orders.entries(e.now).next().unwrap().1.id;
+        let mut roomy = Inventory::new(0);
+        let out2 = e.cancel_order_to_bag(1, id2, Some(&mut roomy)).unwrap();
+        assert_eq!(roomy.count, 5);
+        assert_eq!(e.orders.waiting(1), 4); // only the earlier 4 overflow
+        assert_eq!(out2.plain(), "Offer cancelled. Returned 5× Diamond.");
     }
 }

@@ -24,6 +24,7 @@
 use super::smp_economy::{Out, Player};
 use super::smp_perm::May;
 use super::smp_store::{parse_uuid, read_json, save_json, uuid_string};
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};
 
@@ -364,36 +365,75 @@ impl Nicks {
         if !self.config.enabled {
             return Some(vec![Out::Error("Nicknames are off on this server.".into())]);
         }
+        let nick_help = || {
+            use smp_style::HelpRow;
+            let mut rows = vec![
+                HelpRow::suggest(
+                    "/nick <name>",
+                    "/nick ",
+                    "Pick a nickname (shown as ~name).",
+                ),
+                HelpRow::suggest("/nick off", "/nick off", "Remove your nickname."),
+                HelpRow::suggest(
+                    "/realname <nick>",
+                    "/realname ",
+                    "Find the player behind a nickname.",
+                ),
+            ];
+            if me.may.has(May::NickOthers) {
+                rows.push(HelpRow::suggest(
+                    "/nick <player> <nick|off>",
+                    "/nick ",
+                    "Set or clear another player's nickname.",
+                ));
+            }
+            smp_style::help_rows("Nicknames", &rows, None)
+        };
         Some(match (name, args) {
+            ("nick", ["help"]) => nick_help(),
             ("nick", []) => {
                 let picks = !self.config.ops_only || me.may.has(May::NickBypass);
-                vec![Out::Reply(match (self.nick_of(me.uuid), picks) {
-                    (Some(n), true) => {
-                        format!(
-                            "You go by ~{n}. /nick off takes it off; /nick <name> picks another."
-                        )
-                    }
-                    (Some(n), false) => format!("You go by ~{n}. /nick off takes it off."),
-                    (None, true) => {
-                        "/nick <name> picks a nickname (shown as ~name); /nick off takes it off."
-                            .into()
-                    }
-                    (None, false) => {
-                        "Setting a nickname on this server needs smp.nick.bypass.".into()
-                    }
-                })]
+                match (self.nick_of(me.uuid), picks) {
+                    (Some(n), true) => vec![
+                        smp_style::header(format!("You go by ~{n}.")),
+                        smp_style::info("/nick off takes it off · /nick <name> picks another."),
+                    ],
+                    (Some(n), false) => vec![
+                        smp_style::header(format!("You go by ~{n}.")),
+                        smp_style::info("/nick off takes it off."),
+                    ],
+                    (None, true) => nick_help(),
+                    (None, false) => vec![smp_style::info(
+                        "Setting a nickname on this server needs smp.nick.bypass.",
+                    )],
+                }
             }
+            ("realname", [] | ["help"]) => smp_style::help(
+                "Real Name",
+                &[(
+                    "/realname <nickname>",
+                    "See which player goes by a nickname.",
+                )],
+                None,
+            ),
             ("realname", [nick]) => match self
                 .owner(nick)
                 .and_then(|u| Some((u, self.nick_of(u)?.to_owned())))
             {
                 Some((u, n)) => {
                     let real = names.name_of(u).unwrap_or_else(|| uuid_string(u));
-                    vec![Out::Reply(format!("~{n} is {real}."))]
+                    vec![smp_style::header(format!("~{n} is {real}."))]
                 }
                 None => vec![Out::Error(format!("Nobody goes by {nick}."))],
             },
-            ("realname", _) => vec![Out::Error("Usage: /realname <nickname>".into())],
+            ("realname", _) => smp_style::help(
+                "Real Name",
+                &[(
+                    "/realname <nickname>",
+                    "See which player goes by a nickname.",
+                )],
+                None,
+            ),
             ("nick", [new])
                 if self.config.ops_only
                     && !me.may.has(May::NickBypass)
@@ -426,7 +466,7 @@ impl Nicks {
             ("nick", [_, _]) => vec![Out::Error(
                 "Setting another player's nickname needs smp.nick.others.".into(),
             )],
-            _ => vec![Out::Error("Usage: /nick <name>, /nick off".into())],
+            _ => nick_help(),
         })
     }
 
@@ -785,7 +825,10 @@ mod tests {
         );
         // `/nick` alone says how it works; a `~` typed is not part of it.
         assert!(
-            matches!(&n.command(&alex, &k, 0, 0, "nick").unwrap()[0], Out::Reply(r) if r.contains("/nick off"))
+            n.command(&alex, &k, 0, 0, "nick")
+                .unwrap()
+                .iter()
+                .any(|o| o.plain().contains("/nick off"))
         );
         assert_eq!(n.command(&alex, &k, HOUR, 0, "nick ~Sunny").unwrap(), []);
         let c = n.pending.remove(0);
@@ -798,7 +841,9 @@ mod tests {
             )]
         );
         assert!(
-            matches!(&n.command(&alex, &k, HOUR, 2000, "nick").unwrap()[0], Out::Reply(r) if r.starts_with("You go by ~Sunny."))
+            n.command(&alex, &k, HOUR, 2000, "nick").unwrap()[0]
+                .plain()
+                .starts_with("You go by ~Sunny.")
         );
         assert_eq!(
             n.command(&alex, &k, HOUR, 60_000, "nick off").unwrap(),
@@ -817,8 +862,13 @@ mod tests {
         let steve = player(STEVE, "Steve", 0);
         for asked in ["realname Sunny", "realname ~sunny"] {
             assert_eq!(
-                again.command(&steve, &k, 0, 0, asked).unwrap(),
-                [Out::Reply("~Sunny is Alex.".into())]
+                again
+                    .command(&steve, &k, 0, 0, asked)
+                    .unwrap()
+                    .iter()
+                    .map(Out::plain)
+                    .collect::<Vec<_>>(),
+                ["~Sunny is Alex."]
             );
         }
         fs::remove_dir_all(dir).unwrap();
@@ -972,8 +1022,9 @@ mod tests {
                 "Setting a nickname on this server needs smp.nick.bypass.".into()
             )]
         );
-        assert!(
-            matches!(&n.command(&alex, &k, 0, 0, "nick").unwrap()[0], Out::Reply(r) if r == "Setting a nickname on this server needs smp.nick.bypass.")
+        assert_eq!(
+            n.command(&alex, &k, 0, 0, "nick").unwrap()[0].plain(),
+            "Setting a nickname on this server needs smp.nick.bypass."
         );
         // An operator's own, and one an operator gives a player.
         assert_eq!(n.command(&op, &k, 0, 0, "nick Chief").unwrap(), []);
@@ -992,9 +1043,9 @@ mod tests {
         );
         // The player may take off the one given to them.
         let steve = player(STEVE, "Steve", 0);
-        assert!(
-            matches!(&n.command(&steve, &k, 0, 9, "nick").unwrap()[0], Out::Reply(r) if r == "You go by ~Rocky. /nick off takes it off.")
-        );
+        let steve_nick = n.command(&steve, &k, 0, 9, "nick").unwrap();
+        assert_eq!(steve_nick[0].plain(), "You go by ~Rocky.");
+        assert_eq!(steve_nick[1].plain(), "/nick off takes it off.");
         n.save().unwrap();
         let mut again = Nicks::open(&dir, Config::default()).unwrap();
         let gone = again.purge(&k, &|u| u == OP);

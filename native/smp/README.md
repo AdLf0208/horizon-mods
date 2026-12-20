@@ -588,3 +588,10 @@ server is the owners' decision.
   blocks) and arrow or other projectile damage to players is not covered by the PvP toggle. Only water and lava buckets
   in a dispenser count as fluids. Going back to 0.38 or older keeps claims and trust but drops `settings` on that
   release's next claim save, so every owner is back on the defaults. No mod API change.
+
+### 0.39.1
+
+- SMP commands now offer clickable help and typed suggestions. Cancelling a sell order returns items to inventory
+  first. Use `/order claim` for overflow, even while orders are closed.
+- The sell box flags stale quotes and keeps the original payout protection until you change its contents.
+  Order routing accounts for seller tax on the fill, and failed settlements roll back partial audit writes.

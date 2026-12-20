@@ -12,6 +12,7 @@
 
 use super::smp_economy::{Out, Player};
 use super::smp_store;
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -322,13 +323,23 @@ impl Board {
             ));
         }
         let key = smp_store::uuid_string(me.uuid);
+        let help = || {
+            smp_style::help(
+                "Sidebar",
+                &[
+                    ("/sidebar", "Toggle the sidebar."),
+                    ("/sidebar on", "Show the sidebar."),
+                    ("/sidebar off", "Hide the sidebar."),
+                ],
+                None,
+            )
+        };
         let show = match words[1..] {
             [] => self.hidden(me.uuid),
+            ["help"] => return Some((help(), None)),
             ["on"] => true,
             ["off"] => false,
-            _ => {
-                return Some((vec![Out::Error("Usage: /sidebar [on|off]".into())], None));
-            }
+            _ => return Some((help(), None)),
         };
         if show {
             self.changed |= self.data.hidden.remove(&key);
@@ -337,11 +348,11 @@ impl Board {
             self.changed |= self.data.hidden.insert(key);
         }
         let reply = if show {
-            "The sidebar is on. /sidebar off hides it."
+            smp_style::ok("The sidebar is on. /sidebar off hides it.")
         } else {
-            "The sidebar is off. /sidebar on shows it again."
+            smp_style::warn("The sidebar is off. /sidebar on shows it again.")
         };
-        Some((vec![Out::Reply(reply.into())], Some(show)))
+        Some((vec![reply], Some(show)))
     }
 }
 
@@ -516,7 +527,7 @@ mod tests {
         b.rebuild(accounts(3), 0, 1);
         let (out, show) = b.command(&me(1), "sidebar off").unwrap();
         assert_eq!(show, Some(false));
-        assert!(matches!(&out[0], Out::Reply(s) if s.contains("off")));
+        assert!(out[0].plain().contains("off"), "{out:?}");
         assert_eq!(b.updates(0, &[1, 2], me_of).len(), 1, "only player 2");
         b.save().unwrap();
         let mut b = Board::open(&d, Config::default()).unwrap();

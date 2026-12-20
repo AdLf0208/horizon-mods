@@ -10,6 +10,7 @@
 // of this crate, for its tests.
 
 use super::smp_economy::{Economy, Out, Player, parse_amount};
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -66,7 +67,31 @@ pub struct Games {
     last: HashMap<u128, i64>,
 }
 
-const USAGE: &str = "Usage: /coinflip <amount> [player], /coinflip accept <player>, /coinflip cancel, /coinflip list";
+fn coinflip_help() -> Vec<Out> {
+    use smp_style::HelpRow;
+    smp_style::help_rows(
+        "Coinflip",
+        &[
+            HelpRow::suggest(
+                "/coinflip <amount> [player]",
+                "/coinflip ",
+                "Offer a 50/50 coinflip wager.",
+            ),
+            HelpRow::suggest(
+                "/coinflip accept <player>",
+                "/coinflip accept ",
+                "Accept a waiting coinflip.",
+            ),
+            HelpRow::run("/coinflip list", "Show open coinflips."),
+            HelpRow::suggest(
+                "/coinflip cancel",
+                "/coinflip cancel",
+                "Cancel your waiting coinflip.",
+            ),
+        ],
+        None,
+    )
+}
 
 impl Games {
     pub fn new(config: Config) -> Self {
@@ -140,6 +165,7 @@ impl Games {
         }
         let mut out = self.expire(economy, now);
         let result = match words[1..] {
+            [] | ["help"] => coinflip_help(),
             ["list"] => {
                 let open: Vec<String> = self
                     .offers
@@ -148,9 +174,9 @@ impl Games {
                     .map(|o| format!("{}: {}", o.from_name, economy.money(o.amount)))
                     .collect();
                 if open.is_empty() {
-                    vec![Out::Reply("No coinflip is waiting.".into())]
+                    vec![smp_style::info("No coinflip is waiting.")]
                 } else {
-                    vec![Out::Reply(format!(
+                    vec![smp_style::header(format!(
                         "Coinflips waiting: {}",
                         open.join(", ")
                     ))]
@@ -161,7 +187,7 @@ impl Games {
                 Some(i) => {
                     let o = self.offers.remove(i);
                     match economy.release("coinflip_cancel", o.from, o.amount) {
-                        Ok(()) => vec![Out::Reply(format!(
+                        Ok(()) => vec![smp_style::warn(format!(
                             "Coinflip cancelled: {} back.",
                             economy.money(o.amount)
                         ))],
@@ -185,11 +211,11 @@ impl Games {
                     },
                 };
                 match parse_amount(amount) {
-                    None => vec![Out::Error(USAGE.into())],
+                    None => coinflip_help(),
                     Some(a) => self.offer(economy, me, to, a, now),
                 }
             }
-            _ => vec![Out::Error(USAGE.into())],
+            _ => coinflip_help(),
         };
         out.extend(result);
         Some(out)
@@ -237,7 +263,7 @@ impl Games {
         let secs = self.config.offer_seconds;
         match to {
             Some((uuid, name)) => vec![
-                Out::Reply(format!("Coinflip of {money} offered to {name} ({secs} s).")),
+                smp_style::ok(format!("Coinflip of {money} offered to {name} ({secs} s).")),
                 Out::Tell(
                     uuid,
                     format!(
@@ -246,7 +272,7 @@ impl Games {
                     ),
                 ),
             ],
-            None => vec![Out::Reply(format!(
+            None => vec![smp_style::ok(format!(
                 "Coinflip of {money} offered ({secs} s): /coinflip accept {}",
                 me.name
             ))],
@@ -395,13 +421,17 @@ mod tests {
             "coinflip 1001",
             "coinflip 100 alex",
             "coinflip 100 nobody",
-            "coinflip x",
         ] {
             assert!(
                 matches!(&run(&mut e, &mut g, A, 0, true, line)[0], Out::Error(_)),
                 "{line}"
             );
         }
+        let help = run(&mut e, &mut g, A, 0, true, "coinflip x");
+        assert!(
+            help.iter()
+                .any(|o| o.plain().contains("/coinflip <amount>"))
+        );
         assert_eq!(total(&e), 1000);
         assert_eq!(e.held(A), 0);
         // More than the balance.
@@ -423,7 +453,7 @@ mod tests {
         );
         assert!(matches!(
             &run(&mut e, &mut g, A, 30_000, true, "coinflip 10")[0],
-            Out::Reply(_)
+            Out::Styled(_, "green")
         ));
         std::fs::remove_dir_all(dir).unwrap();
     }
@@ -433,7 +463,7 @@ mod tests {
         let (mut e, mut g, dir) = setup("list");
         run(&mut e, &mut g, A, 0, true, "coinflip 50 steve");
         let waiting = |out: Vec<Out>| match out.as_slice() {
-            [Out::Reply(s)] => s.clone(),
+            [o @ (Out::Reply(_) | Out::Styled(_, _) | Out::Rich(_))] => o.plain(),
             other => panic!("{other:?}"),
         };
         // The one who offered holds the stake, so they must see the offer.

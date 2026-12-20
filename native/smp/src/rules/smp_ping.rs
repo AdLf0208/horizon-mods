@@ -8,6 +8,7 @@
 
 use super::smp_economy::Out;
 use super::smp_store;
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
@@ -131,15 +132,23 @@ impl Pings {
         }
         let key = smp_store::uuid_string(uuid);
         Some(match words.get(1..) {
+            Some(["help"]) => smp_style::help(
+                "Ping Sound",
+                &[
+                    ("/pingsound", "Check your ping sound status."),
+                    ("/pingsound on", "Hear a ding on chat mentions and /msg."),
+                    ("/pingsound off", "Mute chat mention and /msg dings."),
+                ],
+                None,
+            ),
             Some(["on"]) => {
                 self.off.remove(&uuid);
                 self.data.off.remove(&key);
                 if let Err(e) = self.write() {
                     return Some(vec![Out::Error(e)]);
                 }
-                vec![Out::Reply(
-                    "Ping sound on: you hear a ding when someone names you in chat or /msg's you."
-                        .into(),
+                vec![smp_style::ok(
+                    "Ping sound on: you hear a ding when someone names you in chat or /msg's you.",
                 )]
             }
             Some(["off"]) => {
@@ -148,19 +157,26 @@ impl Pings {
                 if let Err(e) = self.write() {
                     return Some(vec![Out::Error(e)]);
                 }
-                vec![Out::Reply(
-                    "Ping sound off. /pingsound on turns it back on.".into(),
+                vec![smp_style::warn(
+                    "Ping sound off. /pingsound on turns it back on.",
                 )]
             }
-            Some([]) => vec![Out::Reply(format!(
-                "Ping sound is {}. /pingsound on|off",
+            Some([]) => {
                 if self.off.contains(&uuid) {
-                    "off"
+                    vec![smp_style::info("Ping sound is off · /pingsound on")]
                 } else {
-                    "on"
+                    vec![smp_style::ok("Ping sound is on · /pingsound off")]
                 }
-            ))],
-            _ => vec![Out::Error("Usage: /pingsound on|off".into())],
+            }
+            _ => smp_style::help(
+                "Ping Sound",
+                &[
+                    ("/pingsound", "Check your ping sound status."),
+                    ("/pingsound on", "Hear a ding on chat mentions and /msg."),
+                    ("/pingsound off", "Mute chat mention and /msg dings."),
+                ],
+                None,
+            ),
         })
     }
 
@@ -216,17 +232,15 @@ mod tests {
         // Off, then kept across a restart.
         assert!(matches!(
             &p.command(B, "pingsound off").unwrap()[0],
-            Out::Reply(_)
+            Out::Styled(_, "gold")
         ));
         assert!(p.pinged(A, &chat("steve_99"), &online(), 60_000).is_empty());
         let mut again = Pings::open(&dir).unwrap();
         assert!(again.pinged(A, &chat("steve_99"), &online(), 0).is_empty());
         again.command(B, "pingsound on").unwrap();
         assert_eq!(again.pinged(A, &chat("steve_99"), &online(), 0), vec![B]);
-        assert!(matches!(
-            &again.command(B, "pingsound maybe").unwrap()[0],
-            Out::Error(_)
-        ));
+        let bad = again.command(B, "pingsound maybe").unwrap();
+        assert!(bad.iter().any(|o| o.plain().contains("/pingsound on")));
         assert!(again.command(B, "ping").is_none());
         let _ = std::fs::remove_dir_all(dir);
     }

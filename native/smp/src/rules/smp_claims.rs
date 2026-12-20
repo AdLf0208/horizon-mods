@@ -14,6 +14,7 @@ use super::smp_economy::{Out, Player};
 use super::smp_perm::May;
 use super::smp_places::Place;
 use super::smp_store;
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -689,7 +690,53 @@ impl Claims {
             cz * 16 + 15
         );
         let me_key = smp_store::uuid_string(me.uuid);
+        let claims_help = || {
+            use smp_style::HelpRow;
+            smp_style::help_rows(
+                "Land Claims",
+                &[
+                    HelpRow::suggest("/claim", "/claim", "Claim the chunk you stand in."),
+                    HelpRow::run("/claim info", "Check who owns this chunk."),
+                    HelpRow::run("/claim show", "Toggle nearby claim borders."),
+                    HelpRow::run(
+                        "/claim settings",
+                        "Manage visitor, world and PvP permissions.",
+                    ),
+                    HelpRow::suggest("/unclaim", "/unclaim", "Release your claim on this chunk."),
+                    HelpRow::run("/claims", "List your claimed chunks and trusted players."),
+                    HelpRow::run("/claims map", "Show a chunk map around you."),
+                    HelpRow::suggest(
+                        "/trust <player>",
+                        "/trust ",
+                        "Allow a friend to build on your claims.",
+                    ),
+                    HelpRow::suggest(
+                        "/untrust <player>",
+                        "/untrust ",
+                        "Remove a player's build access.",
+                    ),
+                ],
+                None,
+            )
+        };
         Some(match (command, &words[1..]) {
+            ("claim" | "claims" | "unclaim", ["help"]) => claims_help(),
+            ("trust", [] | ["help"]) => smp_style::help(
+                "Trust a player",
+                &[(
+                    "/trust <player>",
+                    "Allow a friend to build and open containers on your claims.",
+                )],
+                None,
+            ),
+            ("untrust", [] | ["help"]) => smp_style::help(
+                "Untrust a player",
+                &[(
+                    "/untrust <player>",
+                    "Remove a player's access to your claims.",
+                )],
+                None,
+            ),
             ("claim", []) => match self.chunk_owner(here, cx, cz) {
                 Some(u) if u == me.uuid => vec![Out::Error("This chunk is already yours.".into())],
                 Some(u) => vec![Out::Error(format!("This chunk is {}'s.", name_of(u)))],
@@ -716,17 +763,17 @@ impl Claims {
                         let chunks = self.owners.entry(here.to_owned()).or_default();
                         chunks.insert((cx, cz), me.uuid);
                         self.changed = true;
-                        vec![Out::Reply(format!(
+                        vec![smp_style::ok(format!(
                             "Claimed this chunk ({blocks}), {} of {limit}. /trust <player> lets a friend build.",
                             held + 1
                         ))]
                     }
                 }
             },
-            ("claim", ["info"]) => vec![Out::Reply(match self.chunk_owner(here, cx, cz) {
-                Some(u) => format!("This chunk ({blocks}) is {}'s.", name_of(u)),
-                None => format!("This chunk ({blocks}) is free: /claim it."),
-            })],
+            ("claim", ["info"]) => vec![match self.chunk_owner(here, cx, cz) {
+                Some(u) => smp_style::header(format!("This chunk ({blocks}) is {}'s.", name_of(u))),
+                None => smp_style::ok(format!("This chunk ({blocks}) is free: /claim it.")),
+            }],
             ("unclaim", []) => match self.chunk_owner(here, cx, cz) {
                 Some(u) if u == me.uuid || me.may.has(May::ClaimsOverride) => {
                     let needs_confirm = u == me.uuid
@@ -734,19 +781,18 @@ impl Claims {
                         && !self.in_free_zone(cx, cz)
                         && !self.on_free_axis(cx, cz);
                     let confirmed = !needs_confirm
-                        || self
-                            .pending_unclaim
-                            .get(&me.uuid)
-                            .is_some_and(|((d, pcx, pcz), at_ms)| {
+                        || self.pending_unclaim.get(&me.uuid).is_some_and(
+                            |((d, pcx, pcz), at_ms)| {
                                 d == here
                                     && (*pcx, *pcz) == (cx, cz)
                                     && now >= *at_ms
                                     && now - *at_ms <= UNCLAIM_CONFIRM_MS
-                            });
+                            },
+                        );
                     if !confirmed {
                         self.pending_unclaim
                             .insert(me.uuid, ((here.to_owned(), cx, cz), now));
-                        vec![Out::Reply(format!(
+                        vec![smp_style::warn(format!(
                             "This chunk is inside the no-new-claims zone ({} blocks). If you unclaim it, nobody can claim it again. Run /unclaim again within 15s to confirm.",
                             self.config.no_new_claims_radius
                         ))]
@@ -757,17 +803,21 @@ impl Claims {
                         }
                         self.data.chunks.remove(&key(here, cx, cz));
                         self.changed = true;
-                        vec![Out::Reply(format!("Unclaimed this chunk ({blocks})."))]
+                        vec![smp_style::ok(format!("Unclaimed this chunk ({blocks})."))]
                     }
                 }
                 Some(u) => vec![Out::Error(format!("This chunk is {}'s.", name_of(u)))],
                 None => vec![Out::Error("This chunk isn't claimed.".into())],
             },
             ("claims", ["map"]) => {
-                let mut out = vec![Out::Reply(format!(
+                let mut out = vec![smp_style::header(format!(
                     "Claims around chunk {cx} {cz}, north up (O you, # yours, + trusts you, X someone else's, - free):"
                 ))];
-                out.extend(self.map(here, cx, cz, me.uuid).into_iter().map(Out::Reply));
+                out.extend(
+                    self.map(here, cx, cz, me.uuid)
+                        .into_iter()
+                        .map(smp_style::info),
+                );
                 out
             }
             ("claims", []) => {
@@ -829,20 +879,19 @@ impl Claims {
                         self.data.trust.remove(&me_key);
                     }
                     self.changed |= changed;
-                    vec![Out::Reply(match (command, changed) {
-                        ("trust", true) => {
-                            format!("{name} may now build and open things on your land.")
+                    vec![match (command, changed) {
+                        ("trust", true) => smp_style::ok(format!(
+                            "{name} may now build and open things on your land."
+                        )),
+                        ("trust", false) => smp_style::info(format!("You already trust {name}.")),
+                        (_, true) => {
+                            smp_style::ok(format!("{name} no longer may build on your land."))
                         }
-                        ("trust", false) => format!("You already trust {name}."),
-                        (_, true) => format!("{name} no longer may build on your land."),
-                        _ => format!("You didn't trust {name}."),
-                    })]
+                        _ => smp_style::info(format!("You didn't trust {name}.")),
+                    }]
                 }
             },
-            _ => vec![Out::Error(
-                "Usage: /claim, /claim info, /claim show, /claim settings, /unclaim, /claims, /claims map, /trust <player>, /untrust <player>"
-                    .into(),
-            )],
+            _ => claims_help(),
         })
     }
 }
@@ -1273,7 +1322,8 @@ mod tests {
             )
             .unwrap();
         assert!(
-            matches!(&out[0], Out::Reply(s) if s.contains("x -16 to -1, z 16 to 31")),
+            (!matches!(&out[0], Out::Error(_))
+                && out[0].plain().contains("x -16 to -1, z 16 to 31")),
             "{out:?}"
         );
         let ow = "minecraft:overworld";
@@ -1378,14 +1428,15 @@ mod tests {
         // Standing in chunk 0 0: a header, then 11 rows of 11 chunks, north
         // (chunk z -5) first, west (chunk x -5) on the left.
         let out = ask(&mut c, &alex, 8.0, 8.0);
-        let Out::Reply(header) = &out[0] else {
+        let header = out[0].plain();
+        if matches!(&out[0], Out::Error(_)) {
             panic!("{out:?}")
         };
         assert!(header.contains("chunk 0 0"), "{header}");
         let rows: Vec<&str> = out[1..]
             .iter()
             .map(|o| match o {
-                Out::Reply(r) => r.as_str(),
+                Out::Styled(r, _) | Out::Reply(r) => r.as_str(),
                 other => panic!("{other:?}"),
             })
             .collect();
@@ -1404,21 +1455,12 @@ mod tests {
         c.command(&steve, &at(8.0, -24.0), 0, &find, &name_of, 0, "trust alex")
             .unwrap();
         let out = ask(&mut c, &alex, 8.0, 8.0);
-        assert!(
-            matches!(&out[4], Out::Reply(r) if r == "-----+-----"),
-            "{out:?}"
-        );
+        assert!(out[4].plain() == "-----+-----", "{out:?}");
         // From the chunk next door the same claims shift one column left, and
         // Steve sees Alex's chunks as someone else's.
         let out = ask(&mut c, &steve, 24.0, 8.0);
-        assert!(
-            matches!(&out[6], Out::Reply(r) if r == "----XO-----"),
-            "{out:?}"
-        );
-        assert!(
-            matches!(&out[4], Out::Reply(r) if r == "----#------"),
-            "{out:?}"
-        );
+        assert!(out[6].plain() == "----XO-----", "{out:?}");
+        assert!(out[4].plain() == "----#------", "{out:?}");
         // The Nether holds none of them; the map is all free but its center.
         let nether = Place {
             dimension: "minecraft:the_nether".into(),
@@ -1427,20 +1469,14 @@ mod tests {
         let out = c
             .command(&alex, &nether, 0, &find, &name_of, 0, "claims map")
             .unwrap();
-        assert!(
-            matches!(&out[6], Out::Reply(r) if r == "-----O-----"),
-            "{out:?}"
-        );
-        assert!(
-            matches!(&out[1], Out::Reply(r) if r == "-----------"),
-            "{out:?}"
-        );
+        assert!(out[6].plain() == "-----O-----", "{out:?}");
+        assert!(out[1].plain() == "-----------", "{out:?}");
         // Far from every claim the map is empty, and with claims off it says so.
         let out = ask(&mut c, &alex, 8000.0, 8000.0);
         assert!(
             out[1..]
                 .iter()
-                .all(|o| matches!(o, Out::Reply(r) if r.chars().all(|ch| ch == '-' || ch == 'O')))
+                .all(|o| o.plain().chars().all(|ch| ch == '-' || ch == 'O'))
         );
         c.config.enabled = false;
         let out = ask(&mut c, &alex, 8.0, 8.0);
@@ -1467,7 +1503,7 @@ mod tests {
             let out = c
                 .command(&steve, &place, played, &find, &name_of, 0, "claim")
                 .unwrap();
-            assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+            assert!(!matches!(&out[0], Out::Error(_)), "{out:?}");
         }
         let rows = |c: &mut Claims, x, z| -> Vec<String> {
             let out = c
@@ -1476,7 +1512,7 @@ mod tests {
             out[1..]
                 .iter()
                 .map(|o| match o {
-                    Out::Reply(r) => r.clone(),
+                    o @ (Out::Styled(..) | Out::Reply(_) | Out::Rich(_)) => o.plain(),
                     other => panic!("{other:?}"),
                 })
                 .collect()
@@ -1646,7 +1682,7 @@ mod tests {
                     "claim",
                 )
                 .unwrap();
-            assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+            assert!(!matches!(&out[0], Out::Error(_)), "{out:?}");
         }
         let out = c
             .command(
@@ -1675,7 +1711,7 @@ mod tests {
             )
             .unwrap();
         assert!(
-            matches!(&out[0], Out::Reply(s) if s.contains("11 of 11")),
+            (!matches!(&out[0], Out::Error(_)) && out[0].plain().contains("11 of 11")),
             "{out:?}"
         );
         let out = c
@@ -1694,7 +1730,7 @@ mod tests {
                 "unclaim",
             )
             .unwrap();
-        assert!(matches!(&out[0], Out::Reply(_)));
+        assert!(!matches!(&out[0], Out::Error(_)));
         let out = c
             .command(
                 &player(A, 0),
@@ -1737,7 +1773,7 @@ mod tests {
             let out = c
                 .command(&alex, &at(x, z), 1_000_000, &find, &name_of, 0, "claim")
                 .unwrap();
-            assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+            assert!(!matches!(&out[0], Out::Error(_)), "{out:?}");
         }
         c.save().unwrap();
 
@@ -1778,7 +1814,7 @@ mod tests {
             let out = c
                 .command(&alex, &at(x, z), 1_000_000, &find, &name_of, 0, "claim")
                 .unwrap();
-            assert!(matches!(&out[0], Out::Reply(_)), "{x} {z}: {out:?}");
+            assert!(!matches!(&out[0], Out::Error(_)), "{x} {z}: {out:?}");
         }
         // Default dimensions cover Overworld only: Nether past free_radius stays claimable.
         let nether = Place {
@@ -1788,7 +1824,7 @@ mod tests {
         let out = c
             .command(&alex, &nether, 1_000_000, &find, &name_of, 0, "claim")
             .unwrap();
-        assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+        assert!(!matches!(&out[0], Out::Error(_)), "{out:?}");
 
         // Adding the Nether to no_new_claims_dimensions blocks new Nether claims in the ring.
         c.config
@@ -1827,7 +1863,7 @@ mod tests {
             let out = c
                 .command(&alex, place, 1_000_000, &find, &name_of, 0, "claim")
                 .unwrap();
-            assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+            assert!(!matches!(&out[0], Out::Error(_)), "{out:?}");
         }
         c.save().unwrap();
 
@@ -1843,28 +1879,28 @@ mod tests {
         let out = c
             .command(&alex, &p1, 1_000_000, &find, &name_of, 10_000, "unclaim")
             .unwrap();
-        assert_eq!(out, vec![Out::Reply(expected_warn.into())]);
+        assert_eq!(out, vec![Out::Styled(expected_warn.into(), "gold")]);
         assert_eq!(c.owner(ow, 1500, 1500), Some(A));
 
         // After >15s (15_001 ms), treats as a fresh warning and still does not unclaim.
         let out = c
             .command(&alex, &p1, 1_000_000, &find, &name_of, 25_001, "unclaim")
             .unwrap();
-        assert_eq!(out, vec![Out::Reply(expected_warn.into())]);
+        assert_eq!(out, vec![Out::Styled(expected_warn.into(), "gold")]);
         assert_eq!(c.owner(ow, 1500, 1500), Some(A));
 
         // Moving to a different chunk in the zone gives a fresh warning and replaces p1.
         let out = c
             .command(&alex, &p2, 1_000_000, &find, &name_of, 26_000, "unclaim")
             .unwrap();
-        assert_eq!(out, vec![Out::Reply(expected_warn.into())]);
+        assert_eq!(out, vec![Out::Styled(expected_warn.into(), "gold")]);
         assert_eq!(c.owner(ow, 1600, 1600), Some(A));
 
         // Returning to p1 now requires a fresh warning again.
         let out = c
             .command(&alex, &p1, 1_000_000, &find, &name_of, 27_000, "unclaim")
             .unwrap();
-        assert_eq!(out, vec![Out::Reply(expected_warn.into())]);
+        assert_eq!(out, vec![Out::Styled(expected_warn.into(), "gold")]);
         assert_eq!(c.owner(ow, 1500, 1500), Some(A));
 
         // Second /unclaim on p1 within 15s (at 27_000 + 15_000 = 42_000) succeeds.
@@ -1872,7 +1908,8 @@ mod tests {
             .command(&alex, &p1, 1_000_000, &find, &name_of, 42_000, "unclaim")
             .unwrap();
         assert!(
-            matches!(&out[0], Out::Reply(r) if r.starts_with("Unclaimed this chunk")),
+            (!matches!(&out[0], Out::Error(_))
+                && out[0].plain().starts_with("Unclaimed this chunk")),
             "{out:?}"
         );
         assert_eq!(c.owner(ow, 1500, 1500), None);
@@ -1888,7 +1925,10 @@ mod tests {
                 &alex, &outside, 1_000_000, &find, &name_of, 50_000, "unclaim",
             )
             .unwrap();
-        assert!(matches!(&out[0], Out::Reply(r) if r.starts_with("Unclaimed this chunk")));
+        assert!(
+            (!matches!(&out[0], Out::Error(_))
+                && out[0].plain().starts_with("Unclaimed this chunk"))
+        );
         assert_eq!(c.owner(ow, 3000, 3000), None);
 
         // Uncovered dimension (Nether): unclaims immediately on first call.
@@ -1897,14 +1937,20 @@ mod tests {
                 &alex, &nether, 1_000_000, &find, &name_of, 51_000, "unclaim",
             )
             .unwrap();
-        assert!(matches!(&out[0], Out::Reply(r) if r.starts_with("Unclaimed this chunk")));
+        assert!(
+            (!matches!(&out[0], Out::Error(_))
+                && out[0].plain().starts_with("Unclaimed this chunk"))
+        );
         assert_eq!(c.owner(nether_dim, 1500, 1500), None);
 
         // Staff using smp.claims.override on someone else's grandfathered chunk unclaims immediately.
         let out = c
             .command(&staff, &p2, 1_000_000, &find, &name_of, 52_000, "unclaim")
             .unwrap();
-        assert!(matches!(&out[0], Out::Reply(r) if r.starts_with("Unclaimed this chunk")));
+        assert!(
+            (!matches!(&out[0], Out::Error(_))
+                && out[0].plain().starts_with("Unclaimed this chunk"))
+        );
         assert_eq!(c.owner(ow, 1600, 1600), None);
 
         let _ = std::fs::remove_dir_all(d);
@@ -2321,7 +2367,10 @@ mod tests {
                 "claim bogus",
             )
             .unwrap();
-        assert!(matches!(&out[0], Out::Error(e) if e.contains("/claim settings")));
+        assert!(
+            out.iter()
+                .any(|line| line.plain().contains("/claim settings"))
+        );
         let _ = std::fs::remove_dir_all(d);
     }
 }

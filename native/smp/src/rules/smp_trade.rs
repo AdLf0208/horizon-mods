@@ -7,6 +7,7 @@
 // as `game::smp_trade`; also a module of this crate, for its tests.
 
 use super::smp_economy::{Economy, MAX_AMOUNT, Out, Player, parse_amount};
+use super::smp_style;
 
 /// How long a request waits for an answer.
 pub const REQUEST_MS: i64 = 60_000;
@@ -175,11 +176,47 @@ impl<S: Clone + PartialEq> Trades<S> {
         }
         self.requests.retain(|r| now - r.at < REQUEST_MS);
         let err = |s: &str| Some((vec![Out::Error(s.to_owned())], Vec::new()));
-        let usage = "Usage: /trade <player>, /trade accept|deny [player], /trade cancel, /trade money <amount>";
+        let help = || {
+            use smp_style::HelpRow;
+            Some((
+                smp_style::help_rows(
+                    "Player Trading",
+                    &[
+                        HelpRow::suggest(
+                            "/trade <player>",
+                            "/trade ",
+                            "Request a trade with a nearby player.",
+                        ),
+                        HelpRow::suggest(
+                            "/trade accept [player]",
+                            "/trade accept ",
+                            "Accept an incoming trade request.",
+                        ),
+                        HelpRow::suggest(
+                            "/trade deny [player]",
+                            "/trade deny ",
+                            "Decline an incoming trade request.",
+                        ),
+                        HelpRow::suggest(
+                            "/trade money <amount>",
+                            "/trade money ",
+                            "Set your coin offer in an open trade.",
+                        ),
+                        HelpRow::suggest(
+                            "/trade cancel",
+                            "/trade cancel",
+                            "Cancel your trade or pending request.",
+                        ),
+                    ],
+                    None,
+                ),
+                Vec::new(),
+            ))
+        };
         let arg = words.next();
         let rest = words.next();
         match arg {
-            None => err(usage),
+            None | Some("help") => help(),
             Some("cancel") => {
                 if self.index_of(me.uuid).is_some() {
                     return Some(self.end(me.uuid, &format!("{} cancelled", me.name)));
@@ -188,7 +225,7 @@ impl<S: Clone + PartialEq> Trades<S> {
                 self.requests.retain(|r| r.from != me.uuid);
                 if self.requests.len() < before {
                     Some((
-                        vec![Out::Reply("Your trade request is withdrawn.".into())],
+                        vec![smp_style::warn("Your trade request is withdrawn.")],
                         Vec::new(),
                     ))
                 } else {
@@ -218,7 +255,7 @@ impl<S: Clone + PartialEq> Trades<S> {
                 let other = t.sides[1 - side].uuid;
                 Some((
                     vec![
-                        Out::Reply(format!("You offer {}.", economy.money(amount))),
+                        smp_style::ok(format!("You offer {}.", economy.money(amount))),
                         Out::Tell(
                             other,
                             format!("{} offers {}.", me.name, economy.money(amount)),
@@ -240,7 +277,7 @@ impl<S: Clone + PartialEq> Trades<S> {
                 if verb == "deny" {
                     return Some((
                         vec![
-                            Out::Reply(format!("You refused {from_name}'s trade.")),
+                            smp_style::warn(format!("You refused {from_name}'s trade.")),
                             Out::Tell(from, format!("{} refused your trade.", me.name)),
                         ],
                         Vec::new(),
@@ -268,7 +305,7 @@ impl<S: Clone + PartialEq> Trades<S> {
             }
             Some(name) => {
                 if rest.is_some() {
-                    return err(usage);
+                    return help();
                 }
                 if !may_trade {
                     return err("You can trade only in survival or adventure mode.");
@@ -309,7 +346,7 @@ impl<S: Clone + PartialEq> Trades<S> {
                 });
                 Some((
                     vec![
-                        Out::Reply(format!("Trade request sent to {to_name}.")),
+                        smp_style::ok(format!("Trade request sent to {to_name}.")),
                         Out::Tell(
                             to,
                             format!(

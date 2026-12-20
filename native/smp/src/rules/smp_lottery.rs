@@ -11,6 +11,7 @@
 
 use super::smp_economy::{Economy, Out, Player, parse_amount};
 use super::smp_games::Config;
+use super::smp_style;
 
 /// The round being sold.
 #[derive(Default)]
@@ -50,21 +51,41 @@ impl Lottery {
             .iter()
             .find(|t| t.0 == me.uuid)
             .map_or(0, |t| t.2);
+        let help = || {
+            smp_style::help(
+                "Lottery",
+                &[
+                    ("/lottery", "Check the current pot and draw timer."),
+                    ("/lottery buy <tickets>", "Buy tickets for the next draw."),
+                ],
+                Some(&format!(
+                    "Tickets cost {} each (up to {} per draw).",
+                    economy.money(price),
+                    config.max_tickets
+                )),
+            )
+        };
         Some(match words[1..] {
+            ["help"] => help(),
             [] => {
                 let when = match self.draw_at {
                     Some(t) => format!("draws in {} s", ((t - now).max(0) + 999) / 1000),
                     None => "draws once tickets are bought".into(),
                 };
-                vec![Out::Reply(format!(
-                    "Lottery: pot {}, {} ticket(s) of yours, {when}. A ticket costs {}: /lottery buy <tickets>",
-                    economy.money(self.pot(price)),
-                    mine,
-                    economy.money(price)
-                ))]
+                vec![
+                    smp_style::header(format!(
+                        "Lottery: pot {}, {} ticket(s) of yours, {when}.",
+                        economy.money(self.pot(price)),
+                        mine,
+                    )),
+                    smp_style::info(format!(
+                        "A ticket costs {} · /lottery buy <tickets>",
+                        economy.money(price)
+                    )),
+                ]
             }
             ["buy", n] => match parse_amount(n) {
-                None => vec![Out::Error("Usage: /lottery buy <tickets>".into())],
+                None => help(),
                 Some(n) if mine + n > config.max_tickets => vec![Out::Error(format!(
                     "{} tickets a draw at most; you have {mine}.",
                     config.max_tickets
@@ -79,7 +100,7 @@ impl Lottery {
                         let draw = *self
                             .draw_at
                             .get_or_insert(now + config.lottery_seconds * 1000);
-                        vec![Out::Reply(format!(
+                        vec![smp_style::ok(format!(
                             "You bought {n} ticket(s) for {}; the pot is {}, drawn in {} s.",
                             economy.money(n * price),
                             economy.money(self.pot(price)),
@@ -88,7 +109,7 @@ impl Lottery {
                     }
                 },
             },
-            _ => vec![Out::Error("Usage: /lottery, /lottery buy <tickets>".into())],
+            _ => help(),
         })
     }
 
@@ -266,7 +287,7 @@ mod tests {
             l.command(&c, &mut e, &player(who), 0, &format!("lottery buy {n}"))
                 .unwrap()
         };
-        assert!(matches!(&buy(&mut l, A, 60)[0], Out::Reply(_)));
+        assert!(matches!(&buy(&mut l, A, 60)[0], Out::Styled(_, "green")));
         // The tickets already held count: 60 and 41 are 101.
         let out = buy(&mut l, A, 41);
         assert!(
@@ -274,7 +295,7 @@ mod tests {
             "{out:?}"
         );
         assert!(
-            matches!(&buy(&mut l, A, 40)[0], Out::Reply(_)),
+            matches!(&buy(&mut l, A, 40)[0], Out::Styled(_, "green")),
             "the 100th is allowed"
         );
         let out = buy(&mut l, A, 1);
@@ -283,7 +304,7 @@ mod tests {
             "{out:?}"
         );
         // The limit is each player's own.
-        assert!(matches!(&buy(&mut l, B, 100)[0], Out::Reply(_)));
+        assert!(matches!(&buy(&mut l, B, 100)[0], Out::Styled(_, "green")));
         assert_eq!(
             l.tickets.iter().map(|t| t.2).collect::<Vec<_>>(),
             [100, 100]

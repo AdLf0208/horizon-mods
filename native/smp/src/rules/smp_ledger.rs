@@ -9,6 +9,7 @@
 use super::smp_economy::{Out, Player};
 use super::smp_perm::May;
 use super::smp_store;
+use super::smp_style;
 use serde_json::Value;
 use std::path::Path;
 
@@ -50,6 +51,17 @@ pub fn command(
         .filter_map(|l| serde_json::from_str::<Value>(l).ok());
     let page = |w: Option<&&str>| w.and_then(|p| p.parse::<usize>().ok()).unwrap_or(1).max(1);
     let (who, page) = match words[1..] {
+        ["help"] => {
+            return Some(smp_style::help(
+                "Coin Ledger",
+                &[
+                    ("/ledger [page]", "Recent coin movements."),
+                    ("/ledger <player> [page]", "One player's coin movements."),
+                    ("/ledger minted", "Coins minted and burned by hour (UTC)."),
+                ],
+                None,
+            ));
+        }
         ["minted"] => {
             let (mut out, covered) = minted(newest, money, now);
             // The end read didn't reach the window's start: the oldest
@@ -57,9 +69,8 @@ pub fn command(
             if !covered && audit.metadata().is_ok_and(|m| m.len() > TAIL) {
                 out.insert(
                     1,
-                    Out::Reply(
-                        "Partial totals: only the newest 1 MiB of the ledger was read; older movements may be missing."
-                            .into(),
+                    smp_style::warn(
+                        "Partial totals: only the newest 1 MiB of the ledger was read; older movements may be missing.",
                     ),
                 );
             }
@@ -91,14 +102,14 @@ pub fn command(
         format!("{n}'s coin movements")
     });
     if rows.is_empty() {
-        return Some(vec![Out::Reply(format!(
+        return Some(vec![smp_style::info(format!(
             "{whose}: none in the newest part of the ledger (page {page})."
         ))]);
     }
-    let mut out = vec![Out::Reply(format!(
+    let mut out = vec![smp_style::header(format!(
         "{whose}, newest first (page {page}, UTC):"
     ))];
-    out.extend(rows.into_iter().map(Out::Reply));
+    out.extend(rows.into_iter().map(smp_style::info));
     Some(out)
 }
 
@@ -174,8 +185,8 @@ fn minted(
             _ => {}
         }
     }
-    let mut out = vec![Out::Reply(
-        "Coins the server made and destroyed, by hour (UTC):".into(),
+    let mut out = vec![smp_style::header(
+        "Coins the server made and destroyed, by hour (UTC):",
     )];
     for (i, (made, gone, kinds)) in hours.iter().enumerate().rev() {
         let start = smp_store::utc_minute(first + i as i64 * HOUR_MS);
@@ -184,7 +195,7 @@ fn minted(
             .max_by_key(|k| k.1)
             .map(|(k, _)| format!(", mostly {k}"))
             .unwrap_or_default();
-        out.push(Out::Reply(format!(
+        out.push(smp_style::info(format!(
             "{}: made {}{top}, destroyed {}",
             start.get(11..).unwrap_or(&start),
             money(*made),
@@ -255,25 +266,21 @@ mod tests {
         let run =
             |line: &str| command(&op(), &audit, &find, &name_of, &money, e.now, line).unwrap();
         assert_eq!(
-            run("ledger"),
+            run("ledger").iter().map(Out::plain).collect::<Vec<_>>(),
             vec![
-                Out::Reply("Coin movements, newest first (page 1, UTC):".into()),
-                Out::Reply(
-                    "11-05 12:02 buy 1 minecraft:cooked_beef: Steve → the server, 7 coins".into()
-                ),
-                Out::Reply("11-05 12:01 pay: Alex → Steve, 300 coins".into()),
-                Out::Reply(
-                    "11-05 12:00 sell 11 minecraft:birch_log: the server → Alex, 500 coins".into()
-                ),
+                "Coin movements, newest first (page 1, UTC):",
+                "11-05 12:02 buy 1 minecraft:cooked_beef: Steve → the server, 7 coins",
+                "11-05 12:01 pay: Alex → Steve, 300 coins",
+                "11-05 12:00 sell 11 minecraft:birch_log: the server → Alex, 500 coins",
             ]
         );
         let alex = run("ledger alex");
         assert_eq!(alex.len(), 3, "the sale and the payment: {alex:?}");
         assert_eq!(
-            alex[0],
-            Out::Reply("Alex's coin movements, newest first (page 1, UTC):".into())
+            alex[0].plain(),
+            "Alex's coin movements, newest first (page 1, UTC):"
         );
-        assert!(matches!(&run("ledger alex 2")[0], Out::Reply(s) if s.contains("none")));
+        assert!(run("ledger alex 2")[0].plain().contains("none"));
         assert_eq!(
             run("ledger nobody"),
             vec![Out::Error("No player was found".into())]
@@ -281,13 +288,10 @@ mod tests {
         let minted = run("ledger minted");
         assert_eq!(minted.len(), 1 + HOURS as usize);
         assert_eq!(
-            minted[1],
-            Out::Reply("12:00: made 500 coins, mostly sell, destroyed 7 coins".into())
+            minted[1].plain(),
+            "12:00: made 500 coins, mostly sell, destroyed 7 coins"
         );
-        assert_eq!(
-            minted[2],
-            Out::Reply("11:00: made 0 coins, destroyed 0 coins".into())
-        );
+        assert_eq!(minted[2].plain(), "11:00: made 0 coins, destroyed 0 coins");
         // Not for players.
         let player = Player {
             uuid: ALEX,
@@ -332,11 +336,7 @@ mod tests {
             )
             .unwrap()
         };
-        assert!(
-            run()
-                .iter()
-                .any(|o| matches!(o, Out::Reply(s) if s.contains("made 150 coins")))
-        );
+        assert!(run().iter().any(|o| o.plain().contains("made 150 coins")));
         use std::io::Write;
         let mut file = std::fs::OpenOptions::new()
             .append(true)
@@ -346,7 +346,7 @@ mod tests {
         assert!(
             run()
                 .iter()
-                .any(|o| matches!(o, Out::Reply(s) if s.starts_with("Partial totals:")))
+                .any(|o| o.plain().starts_with("Partial totals:"))
         );
         let _ = std::fs::remove_dir_all(d);
     }
@@ -367,13 +367,12 @@ mod tests {
         std::fs::write(&audit, text).unwrap();
         let out = command(&op(), &audit, &find, &name_of, &money, now, "ledger minted").unwrap();
         assert!(
-            !out.iter()
-                .any(|o| matches!(o, Out::Reply(s) if s.starts_with("Partial"))),
+            !out.iter().any(|o| o.plain().starts_with("Partial")),
             "{out:?}"
         );
         assert_eq!(
-            out[1],
-            Out::Reply("12:00: made 42 coins, mostly sell, destroyed 0 coins".into())
+            out[1].plain(),
+            "12:00: made 42 coins, mostly sell, destroyed 0 coins"
         );
         let _ = std::fs::remove_dir_all(d);
     }
@@ -411,15 +410,12 @@ mod tests {
             "the opened account (0 coins) isn't a movement"
         );
         assert_eq!(
-            first[1],
-            Out::Reply("11-05 12:00 market_tax (sell 4 minecraft:diamond): Alex → the treasury pool, 25 coins".into())
+            first[1].plain(),
+            "11-05 12:00 market_tax (sell 4 minecraft:diamond): Alex → the treasury pool, 25 coins"
         );
         let third = run("ledger 3");
         assert_eq!(third.len(), 1 + 5);
-        assert!(
-            matches!(&third[5], Out::Reply(s) if s.ends_with(", 1 coins")),
-            "{third:?}"
-        );
+        assert!(third[5].plain().ends_with(", 1 coins"), "{third:?}");
         let _ = std::fs::remove_dir_all(d);
     }
 
@@ -451,10 +447,10 @@ mod tests {
             )
             .unwrap();
             assert_eq!(
-                out,
-                [Out::Reply(format!(
+                out.iter().map(Out::plain).collect::<Vec<_>>(),
+                [format!(
                     "Coin movements: none in the newest part of the ledger (page {page})."
-                ))]
+                )]
             );
         }
         let _ = std::fs::remove_dir_all(d);

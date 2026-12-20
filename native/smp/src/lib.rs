@@ -79,7 +79,7 @@ impl Hooks for Mod {
         let off = glue::disabled_words(host);
         event
             .commands
-            .retain(|c| !command_line::is_one_of(&c.usage, &off));
+            .retain(|c| c.usage == "order claim" || !command_line::is_one_of(&c.usage, &off));
     }
 
     /// The commands a permission node decides.
@@ -725,6 +725,8 @@ pub mod smp_report;
 pub mod smp_shop;
 #[path = "rules/smp_store.rs"]
 pub mod smp_store;
+#[path = "rules/smp_style.rs"]
+pub mod smp_style;
 #[path = "rules/smp_switch.rs"]
 pub mod smp_switch;
 #[path = "rules/smp_teams.rs"]
