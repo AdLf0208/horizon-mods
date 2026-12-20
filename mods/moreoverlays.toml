@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.18"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "c737337aa719207a41e6db6b469d8f87ef05a8b85135cbca8e17600389d7122a"
+changelog = """Light overlay scan update cadence: scan_due and yaw_turned rules (interval=max(1, light_UpdateIntervalFrames); update when crossing block position, yaw delta >15 or NaN, or counter reaches interval; enabling triggers immediate update), LIGHT_TICKS/LIGHT_PENDING/Scan::updating gating; 104 tests, 0 warnings; hosted red 50645637005 (100 passed 4 failed), green 50653750857 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (interval=1 safe 0->79; interval=200 baseline 0 +30 ticks still 0 then converged 79; player stable) and inverted SELFTEST EXIT:1 with 152 assertions rejected. Package built twice byte-identical (62,356 B, sha256 c737337aa719207a41e6db6b469d8f87ef05a8b85135cbca8e17600389d7122a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.17"
 published = "2026-12-20"
 game = "26.3"
