@@ -40,6 +40,54 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.66"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "54ed533cd3e6156874455a8b07600f2e5fe34875397669a44fa424f3d350d82c"
+changelog = """Emeradic crystal cluster: sixth and last CrystalClusterBlock colour carried through assembler/checker (declaration, loot, five assets, tab row; tree 872->879 files), recipe check 28 recipes/67 craftable; 245 tests, 0 warnings; hosted red 50603392673 (Unknown block type, EXIT:1), green 50605696701 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (Emeradic break drops 5 shards, control cell air, silk touch block) and SELFTEST=emeradic-cluster EXIT:1. Package built twice byte-identical (718,246 B, sha256 54ed533cd3e6156874455a8b07600f2e5fe34875397669a44fa424f3d350d82c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "272842b4c640543c7bbb21e032976a25bcd3fea72ea8655ea1a1a9a77be1f9be"
+changelog = """Void crystal cluster: carried blockstate/models/texture/block declaration/loot (2-8 void_crystal_shard, silk touch drops block), creative tab; in-game placed/read back, survival break drops 7 shards, silk touch block, control cell air; 245 tests, 0 warnings; hosted run 50593780491 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 and SELFTEST=void-cluster EXIT:1. Package built twice byte-identical (714,861 B, sha256 272842b4c640543c7bbb21e032976a25bcd3fea72ea8655ea1a1a9a77be1f9be), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.64"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "b95d7f1c3283ec6ccc23bef07c78362ba5666df8875b6a4f9e814f09e041ec06"
+changelog = """Diamatine crystal cluster: carried 5 assets + declaration + loot (2-8 diamatine shards, silk touch drops block), creative tab; in-game placed/read back, survival break drops 4 shards, silk touch block, control air; 245 tests, 0 warnings; hosted run 50576630080 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 and SELFTEST=diamatine-cluster EXIT:1. Package built twice byte-identical (711,579 B, sha256 b95d7f1c3283ec6ccc23bef07c78362ba5666df8875b6a4f9e814f09e041ec06), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "e4deffef2ca125b4b9db9703dce24c624b07db2c67c92838c5b30591591aeda8"
+changelog = """Palis crystal cluster: six-facing cluster block, carried model/texture, loot table (silk touch block, else 2-8 Palis Crystal Shards), creative tab; 245 tests, 0 warnings; hosted run 50564324533 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 (cluster placed, break drops 2-8 shards, silk touch drops block, control air) and SELFTEST=palis-cluster EXIT:1 (break dropped 5 shards). Package built twice byte-identical (708,165 B, sha256 e4deffef2ca125b4b9db9703dce24c624b07db2c67c92838c5b30591591aeda8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-19"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "bb49e375ef34b6670e1abd0affc0aa4b4c140cc40926f0222e15dd1288429f3d"
+changelog = """Restonia crystal cluster: carried CrystalClusterBlock content for restonia_crystal_cluster (blockstate/items/models/palette texture, loot table and recipe-chain key); 245 tests, 0 warnings; hosted run 50501990091 default e2e PASS EXIT:0 (placement, silk/drop 6 Restonia shards on break) and SELFTEST=restonia-cluster EXIT:1. Package built twice byte-identical (704,831 B, sha256 bb49e375ef34b6670e1abd0affc0aa4b4c140cc40926f0222e15dd1288429f3d), check/fits EXIT:0; 12 frames read-open and deleted."""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-19"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "55632a2a91f2672704471d40482b612176b2e493a59321d04978167779dd8fb7"
+changelog = """Enori crystal cluster: six-facing block declared on minecraft:amethyst_cluster with upstream multi-box shape per facing light 7 strength 0.25/1.0 amethyst-cluster sounds no tool requirement; loot table silk touch takes block else 2-8 enori_crystal_shard carried; palette model parent template texture; 8 new carried files plus creative tab; 245 tests. In game Enori cluster places at crosshair; silk/break drops 2-8 enori_crystal_shard; default PASS + EXIT:0, inverted SELFTEST=cluster EXIT:1 naming break dropped 8 Enori Crystal Shard(s). Red 50472213947 245 passed e2e FAIL cluster did not place EXIT:1; green 50485004278: 245 passed, clippy 0 warnings, package x2 byte-identical 701,477 B sha256 55632a2a91f2672704471d40482b612176b2e493a59321d04978167779dd8fb7, check/fits EXIT:0; 11 frames read-open."""
+
+[[versions]]
 version = "0.2.51"
 published = "2026-12-17"
 game = "26.3"
