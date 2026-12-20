@@ -34,6 +34,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.63"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "be643139fe2637976d4bbb328b9f59d19694502a699013c0c266490062ef971f"
+changelog = """Energy cell screen drawn FE gauge and text: gauge_columns/num_format/add_commas/cell_stored_line/cell_transfer_line/cell_data rules, cell_screen_draw gauge sprite + two text lines, menu data_slots 0->6, carried energy_cell.png; 230 tests, 0 warnings; hosted run 50559848395 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (cell 500,000/1,000,000 FE -> gauge_gui=69 of 139 columns, text_px=250, backdrop_px=121446; creative Unlimited Powah) and SELFTEST=cellgauge EXIT:1. Package built twice byte-identical (865,967 B, sha256 be643139fe2637976d4bbb328b9f59d19694502a699013c0c266490062ef971f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.62"
 published = "2026-12-19"
 game = "26.3"
