@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "ca149d245a7aa2d122a562af5383372790c58145a843a14c3947a2ddcf2717bd"
+changelog = """Builder job and hut build model: Job::Builder, Progress saved on hut marker beside Level, BUILD_STEPS 8/BUILD_RING/ring_pos/build_step/builder_status/builder_step rules, Build queue applied at level_tick_post one wall block per step from colony chest with give-back on failure, claim re-derived at new level radius; 144 tests, 0 warnings; hosted run 50610378240 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phase W 0/8 built level 1 empty chest ring air -> 4/8 built level 1 -> 8/8 built level 2, chest emptied, ring standing, colony 96->112 blocks 7 chunks) and SELFTEST=builder EXIT:1. Package built twice byte-identical (120,054 B, sha256 ca149d245a7aa2d122a562af5383372790c58145a843a14c3947a2ddcf2717bd), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-20"
 game = "26.3"
