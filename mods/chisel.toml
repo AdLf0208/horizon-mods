@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "58ec49199afdb9e27293518c5340536070080fe4b77c1965f6be7811ea1c4a5c"
+changelog = """Magenta concrete family (51st material): 32 styles + base group, regenerated content 6898->7177 files (+279), phases 0z26/60; 176 tests, 0 warnings; hosted run 50591919852 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (array->braid, vanilla->array, zag wraps to vanilla, lime still converts) and SELFTEST=magentaconcrete EXIT:1. Package built twice byte-identical (2,432,893 B, sha256 58ec49199afdb9e27293518c5340536070080fe4b77c1965f6be7811ea1c4a5c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.51"
 published = "2026-12-20"
 game = "26.3"
