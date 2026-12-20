@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "f6a439f5c6e4ecd1180bbcc9b3c783595b3026c7144c0a508a4c58d29b81422e"
+changelog = """Controller channel enabled toggle: right-click on reduced controller screen channel slot flips channel.enabled via pure ScreenClick/screen_click/toggled_channel (keeps kind/name/entries, None unused); 126 tests, 0 warnings; hosted red 50605560344 (E0425/E0433), green 50613185210 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phase BA: first right click channel disabled, 0 enabled, disabled over 100 ticks destination +0 source 4->4; charge 95024->99024 FE; second right click 1 enabled destination +5) and SELFTEST=screentoggle EXIT:1. Package built twice byte-identical (201,748 B, sha256 f6a439f5c6e4ecd1180bbcc9b3c783595b3026c7144c0a508a4c58d29b81422e), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-20"
 game = "26.3"
