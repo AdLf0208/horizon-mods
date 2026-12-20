@@ -111,7 +111,7 @@ fn help_row(syntax: &str, cmd: &str, run: bool, desc: &str) -> Text {
         .append(coloured(desc, "gray"))
 }
 
-fn help_lines(staff: bool) -> Vec<Text> {
+fn help_lines(mut allowed: impl FnMut(&str) -> bool) -> Vec<Text> {
     let mut lines = vec![
         bold_gold("Chat Guard"),
         help_row(
@@ -126,29 +126,42 @@ fn help_lines(staff: bool) -> Vec<Text> {
             false,
             "stop ignoring a player",
         ),
+        help_row(
+            "/chatguard ignores",
+            "/chatguard ignores",
+            true,
+            "list players you ignore",
+        ),
     ];
-    if staff {
-        lines.extend([
-            help_row(
-                "/slowmode [seconds]",
-                "/slowmode ",
-                false,
-                "show or set chat slow mode (0 disables)",
-            ),
-            help_row("/chatlock", "/chatlock", false, "toggle global chat lock"),
-            help_row(
-                "/clearchat",
-                "/clearchat",
-                false,
-                "clear chat for online players",
-            ),
-            help_row(
-                "/chatguard reload",
-                "/chatguard reload",
-                false,
-                "reload chat_guard.toml",
-            ),
-        ]);
+    for (node, syntax, cmd, desc) in [
+        (
+            perm::SLOWMODE,
+            "/slowmode [seconds]",
+            "/slowmode ",
+            "show or set chat slow mode (0 disables)",
+        ),
+        (
+            perm::CHATLOCK,
+            "/chatlock",
+            "/chatlock",
+            "toggle global chat lock",
+        ),
+        (
+            perm::CLEARCHAT,
+            "/clearchat",
+            "/clearchat",
+            "clear chat for online players",
+        ),
+        (
+            perm::RELOAD,
+            "/chatguard reload",
+            "/chatguard reload",
+            "reload chat_guard.toml",
+        ),
+    ] {
+        if allowed(node) {
+            lines.push(help_row(syntax, cmd, false, desc));
+        }
     }
     lines
 }
@@ -1193,6 +1206,7 @@ impl Hooks for ChatGuard {
     fn register_commands(&self, _: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         event.commands.push(Command::new("chatguard"));
         event.commands.push(Command::new("chatguard help"));
+        event.commands.push(Command::new("chatguard ignores"));
         event.commands.push(Command::new("ignore [player:player]"));
         event.commands.push(Command::new("unignore"));
         event
@@ -1209,18 +1223,17 @@ impl Hooks for ChatGuard {
             return Flow::Continue;
         };
         let sub = event.command.literals.get(1).map(String::as_str);
-        if literal == "chatguard" && matches!(sub, None | Some("help")) {
-            let staff = [
-                perm::SLOWMODE,
-                perm::CHATLOCK,
-                perm::CLEARCHAT,
-                perm::RELOAD,
-            ]
-            .into_iter()
-            .any(|node| perm::allowed(host, event.source, node));
-            send_lines(host, &help_lines(staff));
-            return Flow::Cancel;
-        }
+        let literal = match (literal.as_str(), sub) {
+            ("chatguard", None | Some("help")) => {
+                let lines = help_lines(|node| perm::allowed(host, event.source, node));
+                send_lines(host, &lines);
+                return Flow::Cancel;
+            }
+            ("chatguard", Some("ignores")) => "ignore",
+            ("chatguard", Some("reload")) => "chatguard",
+            ("chatguard", _) => return Flow::Continue,
+            (root, _) => root,
+        };
         // The server gates these by their nodes already; the console and a handler that failed
         // are checked here too.
         if let Some(node) = command::node_of(literal)
@@ -1231,7 +1244,7 @@ impl Hooks for ChatGuard {
                 .feedback(red("You don't have permission to do that."));
             return Flow::Cancel;
         }
-        let reply = match literal.as_str() {
+        let reply = match literal {
             "chatguard" => match self.configure(host) {
                 Ok(summary) => green(format!("Chat Guard reloaded: {summary}")),
                 Err(error) => red(format!(
@@ -1326,6 +1339,62 @@ impl ChatGuard {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn chatlock_access_only_adds_chatlock_to_public_help() {
+        let host = mod_api::testing::FakeHost::new();
+        let rows = help_lines(|node| node == perm::CHATLOCK);
+        let commands: Vec<_> = rows
+            .iter()
+            .skip(1)
+            .map(|row| row.children[0].render(&host))
+            .collect();
+        assert_eq!(
+            commands,
+            [
+                "/ignore [player]",
+                "/unignore <player>",
+                "/chatguard ignores",
+                "/chatlock"
+            ]
+        );
+    }
+
+    #[test]
+    fn ignores_alias_lists_only_the_callers_ignored_players() {
+        let mut host = mod_api::testing::FakeHost::new();
+        host.join(1, 100);
+        let source = CommandSource::Player {
+            player: (&host as &dyn ServerHost).player(1).unwrap(),
+            permission: mod_api::PermissionLevel::from_level(0),
+        };
+        let mut ignores = Ignores::default();
+        ignores.add(1, 2, "Bob");
+        ignores.add(2, 3, "Eve");
+        let guard = ChatGuard::default();
+        *guard.lock() = Some(Guard::new(
+            Settings::default(),
+            Lists::new(false, &[]),
+            Ok(ignores),
+            PathBuf::new(),
+        ));
+        let command = mod_api::CommandInvocation::new(
+            vec!["chatguard".into(), "ignores".into()],
+            vec![],
+            mod_api::DimensionKey::OVERWORLD,
+            [0.0; 3],
+        );
+        let mut event = RunModCommandEvent {
+            source: &source,
+            command: &command,
+            cancelled: false,
+        };
+        assert_eq!(guard.run_mod_command(&mut host, &mut event), Flow::Cancel);
+        assert_eq!(
+            host.commands.feedback[0].render(&host),
+            "Ignored players: Bob"
+        );
+    }
 
     #[test]
     fn a_word_list_past_the_cap_is_refused_unread() {
