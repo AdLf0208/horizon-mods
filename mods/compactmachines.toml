@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "a105455242dd6b87157e17b18bcd561b2a01f24945fca118b1b723db5f12221c"
+changelog = """Pre-spawn veto: Store::spawn_vetoes(pos, dim) finalized via spawn_cancelled in finalize_spawn, mob outside every room cancelled while inside room spawns; 68 tests, 0 warnings; hosted run 50576902496 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (spawner inside room spawned 1 cow, outside every room spawned 0) and SELFTEST EXIT:1 (outside spawned 0 expected 1). Package built twice byte-identical (104,434 B, sha256 a105455242dd6b87157e17b18bcd561b2a01f24945fca118b1b723db5f12221c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-20"
 game = "26.3"
