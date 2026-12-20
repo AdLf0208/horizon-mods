@@ -57,6 +57,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "8256e2b021849940d76adaf73f812a8a047efd375d23862765da535916c194a2"
+changelog = """Pink tulip staff component: pink_tulip_damage/heal rules, hurts each living target except caster for 3+2*potency and heals caster targets.size()*(1+0.5*potency) once (upstream loop defect fixed); 78 tests, 0 warnings; hosted red 50627630966 (9 E0425), green 50628804070 SHOT_GATE=PASS frames=26, family 50632145226, default e2e PASS EXIT:0 (player 14->16, cows 10->7, control 10->10) and SELFTEST=pink_tulip EXIT:1. Package built twice byte-identical (172,089 B, sha256 8256e2b021849940d76adaf73f812a8a047efd375d23862765da535916c194a2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
