@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a2bed5540b79e4af510fb210ddd38fc5a0fe12a124e4ad76ca14ae128a5bc167"
+changelog = """Pumpkin crop row: 15th compiled crop with stem block minecraft:pumpkin_stem, display pumpkin, seed pumpkin_seeds, 1200 ticks and explicit harvest override to loot table minecraft:blocks/pumpkin (first crop not dropping planted block's own table); 58 tests, 0 warnings; hosted red 50658584260 (57 passed 1 failed), green 50662888913 SHOT_GATE=PASS frames=1 (1 read-open/deleted), default e2e PASS EXIT:0 (growth 16->60 +44, stone control 0, bone meal ready 1200/1200, one click harvests 1 pumpkin, pot reset 43/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (533,369 B, sha256 a2bed5540b79e4af510fb210ddd38fc5a0fe12a124e4ad76ca14ae128a5bc167), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"
