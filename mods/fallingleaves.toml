@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.12.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "1711e09e4a471d73787189c85d09fe22efc77b43daaa6969802a6504bf3b3252"
+changelog = """Conifer leaf kind proven in game: kind-tagged spawn counters (spawned regular / spawned-conifer) with SpawnCounter rule and readout counted at ambient/decay/break routes; 53 tests, 0 warnings; hosted run 50580225535 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (rate 20: conifer 3->74, regular flat 351; rate 0: conifer 80->80, regular flat) and SELFTEST EXIT:1 (27 inversions). Package built twice byte-identical (48,769 B, sha256 1711e09e4a471d73787189c85d09fe22efc77b43daaa6969802a6504bf3b3252), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.11.0"
 published = "2026-12-20"
 game = "26.3"
