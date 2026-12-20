@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "00ff629fab2e5a95da9047b5ddff99e8c56fe0d1be78b634bb0a20f25a423e31"
+changelog = """Umbrella durability: umbrella item now carries minecraft:max_damage 672, minecraft:damage 0 (needed for engine wear), minecraft:weapon item_damage_per_attack 1; runtime UMBRELLA_MAX_DAMAGE/UMBRELLA_DAMAGE_PER_ATTACK/umbrella_damage_after_attacks/umbrella_breaks_after_attack + test; 83 tests, 0 warnings; hosted red 50671511653 (10 E0425), green 50686170981 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (stick control 0; three umbrella hits damage 3/672; hit at 671 leaves hand empty) and SELFTEST EXIT:1. Package built twice byte-identical (158,908 B, sha256 00ff629fab2e5a95da9047b5ddff99e8c56fe0d1be78b634bb0a20f25a423e31), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-20"
 game = "26.3"
