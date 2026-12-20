@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "3b7f91e1fe31f2772d7af969f49bdba9bba73cad95538916fd4300ab87732da5"
+changelog = """rooms subcommands: summary, find chunk, find connected_to, find player (@s) parse arms + room_in_chunk/room_of_machine rules, usages declared, shared machine_room_line; 77 tests, 0 warnings; hosted red 50642028545 (74 passed 3 failed), green 50647863828 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (two rooms summary 2; find chunk A/B names; connected_to machine names room; player inside names room; unknown/non-machine refused) and SELFTEST EXIT:1. Package built twice byte-identical (114,609 B, sha256 3b7f91e1fe31f2772d7af969f49bdba9bba73cad95538916fd4300ab87732da5), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
