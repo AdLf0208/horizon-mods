@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.81"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "2751bd014e6051fdd5f5bd29ee6513a5f777900e690fbb3cf9694f38d1be8569"
+changelog = """Pcall-return call-index minted: after local ok2,y = pcall(...), y[1] picks the table and sorts the caller's table; minted by registering expanded value's published field path under receiving local in Stmt::Local and Stmt::Assign; 554 tests, 0 warnings; hosted red 50679790828 (552 passed 2 failed), green 50681506621 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (CO: sort true 1 2 3, insert true 4 9, twin true 3 1 2, fresh true 3 1 2, truncated status false 3 1 2, third computer unchanged) and SELFTEST=pcallreturncallindex EXIT:1. Package built twice byte-identical (355,857 B, sha256 2751bd014e6051fdd5f5bd29ee6513a5f777900e690fbb3cf9694f38d1be8569), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.80"
 published = "2026-12-20"
 game = "26.3"
