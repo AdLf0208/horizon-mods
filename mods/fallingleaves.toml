@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.16.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "3e7982575b43cdc8418e41dee349de7dcf3a6ce10bc4be2e72b5058fa6e847f6"
+changelog = """Decay spawn factor consumed: is_leaf_block/decay_factor/modified_chance/describe_chance rules multiply ambient leaf chance by decaySpawnRateFactor (skipped at 1.0), describe prints factor, /fallingleaves chance readout; 67 tests, 0 warnings; hosted run 50605637022 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (8e base 0.026667 factor 1.0 chance 0.026667, factor 2.6 chance 0.069333; 8f CF0=1529 CF1=1594, CF2=1611 CF3=1813) and SELFTEST EXIT:1 (36 inversions). Package built twice byte-identical (55,280 B, sha256 3e7982575b43cdc8418e41dee349de7dcf3a6ce10bc4be2e72b5058fa6e847f6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.15.0"
 published = "2026-12-20"
 game = "26.3"
