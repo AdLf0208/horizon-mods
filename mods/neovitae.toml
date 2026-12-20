@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "c1fab4b69337cea43124c447485ad41fa4724c871e7c3f36dd4143da938e7807"
+changelog = """Spike trap + kill credit: neovitae:spike_trap block+BE ACTIVE follows redstone, extends/retracts neovitae:spikes into faced block; spikes hit taking health credits sacrifice EV (entity_sacrifice_value x0.325) to Ara Vitae within 16 blocks via contact mark + living_damage_post + altar drain; 108 tests, 0 warnings; hosted red 50625575390 (103 passed 5 failed), green 50640114986 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 (AI: trap inactive true with redstone, spikes extended; chicken killed on spikes altar lp 18 = 2 hits x 9 EV; inactive lp 0; no trap lp 0) and SELFTEST EXIT:1. Package built twice byte-identical (213,271 B, sha256 c1fab4b69337cea43124c447485ad41fa4724c871e7c3f36dd4143da938e7807), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-20"
 game = "26.3"
