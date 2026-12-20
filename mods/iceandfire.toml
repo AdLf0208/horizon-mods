@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "0c0a66c84ef5d09f9fd4ea65af595e70a8b80931bb0f5e4764dcfd35ac449582"
+changelog = """Ice dragon entity kind and renderer: FIRE_DRAGON/ICE_DRAGON constants + is_dragon_kind, kind gates opened in glue (breath/charge/harvest remain fire-gated), ICE_PARTS 110-box model_data, IceDragonRenderer, entity type data, icedragon/blue_1.png texture and lang; 99 tests, 0 warnings; hosted red 50635090939 (97 passed 2 failed), green 50679849304 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (224,617 B, sha256 0c0a66c84ef5d09f9fd4ea65af595e70a8b80931bb0f5e4764dcfd35ac449582), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-20"
 game = "26.3"
