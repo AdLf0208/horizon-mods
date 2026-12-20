@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.22"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "13ccd909ce039450718dc4d1024d7cdbc821fcd5ffdb1ca69b084efd1466b169"
+changelog = """Deployer kinetic terminal: one-slot hand with item_application table and casing rules, DeployerState/DeployerTick/tick_deployer, deployer registration/command/container/click/readout; 122 tests, 0 warnings; hosted run 50563988030 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (driven from back hand andesite_casing, stone converted to andesite_encased_cogwheel[axis=x,bottom_shaft=false,speed=rev,top_shaft=false], casing consumed, unpowered left target alone, control still holds casing) and SELFTEST EXIT:1. Package built twice byte-identical (134,671 B, sha256 13ccd909ce039450718dc4d1024d7cdbc821fcd5ffdb1ca69b084efd1466b169), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.21"
 published = "2026-12-19"
 game = "26.3"
