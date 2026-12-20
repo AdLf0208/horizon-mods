@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.15.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "3979050a811087752cc3eb6464fb5bb0a5bc7135faf2e56dfd3b376b571b2017"
+changelog = """Per-block leafSettings config: per-block map spawnRateFactor/isConiferBlock/spawnBreakingLeaves keyed by block id, ambient shed uses kind+factor, decay/break bursts honour spawnBreakingLeaves, /fallingleaves config prints leafSettings=id|factor|conifer|breaking; 63 tests, 0 warnings; hosted run 50597296841 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (2r LR0=360->401, 2r2 LR2=403->403, 2s conifer 5->85 regular 403->403, 4b gated 1635->1635 differential ->1636) and SELFTEST EXIT:1 (34 inversions). Package built twice byte-identical (53,808 B, sha256 3979050a811087752cc3eb6464fb5bb0a5bc7135faf2e56dfd3b376b571b2017), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.14.0"
 published = "2026-12-20"
 game = "26.3"
