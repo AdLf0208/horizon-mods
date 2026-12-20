@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.14"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "2440c34a69bac9ac0e43e881385594e20c1f12111e622199ea575ea8a296ec72"
+changelog = """Config screen: mod screen (mod_screen_open/close, screen hooks) with category navigation, Show Mid Point toggle, Save writes chunkbounds.middle=false to config/moreoverlays/config.cfg and parsed config loaded line follows, Escape returns to world; 89 tests, 0 warnings; hosted run 50589921200 SHOT_GATE=PASS frames=96, default e2e PASS EXIT:0 (screen mod buttons 10; toggle draft; save writes middle=false; exit playing) and SELFTEST EXIT:1 (114 inversions). Package built twice byte-identical (55,063 B, sha256 2440c34a69bac9ac0e43e881385594e20c1f12111e622199ea575ea8a296ec72), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.13"
 published = "2026-12-20"
 game = "26.3"
