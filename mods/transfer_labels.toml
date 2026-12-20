@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "270ec9b7633e5f34afc0a0624377cff01651e6a8e175e5c09a3348c3a8d004e7"
+changelog = """Label mod menu + mod screen: content menu type transfer_labels:label_menu (54 slots) opened via open_mod_menu with label key extra, MenuPart::menu_screen layout, filter grid backed by label storage via player_back_mod_menu_slots + ITEM_ITEMS capability; 158 tests, 0 warnings; hosted run 50588034828 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (112,531 B, sha256 270ec9b7633e5f34afc0a0624377cff01651e6a8e175e5c09a3348c3a8d004e7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-19"
 game = "26.3"
