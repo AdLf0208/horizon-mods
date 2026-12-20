@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.59"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "81d98e69d6ce56845ffad6ea90399750a4d37fbf16fed32979b5ed0e151f50cc"
+changelog = """Fragment Forge alloy dusts: adamant, electrum and steel grinder files carried (adamant uses carried oritech:adamant_ingot item per jar, electrum/steel c:ingots tags) with dust models/textures, 15 new files, carried grinder count 45->48; 310 tests, 0 warnings; hosted red 50603742629 (left 45 right 48), green 50604539148 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (GM: each alloy ingot -> one dust in 40 ticks for 10,240 FE, buffer 0) and SELFTEST=grinderalloy EXIT:1 (ENERGY 0 expected 256). Package built twice byte-identical (647,866 B, sha256 81d98e69d6ce56845ffad6ea90399750a4d37fbf16fed32979b5ed0e151f50cc), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.58"
 published = "2026-12-20"
 game = "26.3"
