@@ -36,6 +36,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6f9fc84681363eb3c939f36ccdbee51059059c2af4f7906792ef5038ab42881d"
+changelog = """Network Reader cable-count aspect: NetworkReader part + NetworkAspect rule, network_reading/network_redstone_level, saved flags and info readout; 109 tests, 0 warnings; hosted runs 50584937467/50589023005 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (six-cable line networks east=cables:6 channel 6, broken -> cables:5, 17-cable clamped channel 15, energy aspect refused) and SELFTEST=AX EXIT:1. Package built twice byte-identical (247,666 B, sha256 6f9fc84681363eb3c939f36ccdbee51059059c2af4f7906792ef5038ab42881d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-20"
 game = "26.3"
