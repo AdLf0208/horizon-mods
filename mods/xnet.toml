@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "5286d4d2b6c29a740e3270c11f1b2806cf1fb7b77ccbfd1765516a3f56057cfb"
+changelog = """Channel own name: Channel.name save/read with /xnet channel name command, ", named <name>" suffix in summary and readback; 120 tests, 0 warnings; hosted run 50576936421 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (named Intake read back after relaunch, cleared by name -, channel 1 unaffected) and SELFTEST=channelname EXIT:1. Package built twice byte-identical (190,948 B, sha256 5286d4d2b6c29a740e3270c11f1b2806cf1fb7b77ccbfd1765516a3f56057cfb), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-20"
 game = "26.3"
