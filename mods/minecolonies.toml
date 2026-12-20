@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "53d3dfa1bab620779237e7c2fb2134fe59b775eb8ab2b849d71daf11c854bfe4"
+changelog = """Stonemason remaining recipes table: prismarine, prismarine bricks, red sandstone rows appended to STONEMASON_RECIPES with store-read union and phase T3; 127 tests, 0 warnings; hosted run 50571089026 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (lone shard waits; prismarine craft 4, bricks 5, red sandstone 6) and SELFTEST EXIT:1 (Ada holding scythe). Package built twice byte-identical (111,062 B, sha256 53d3dfa1bab620779237e7c2fb2134fe59b775eb8ab2b849d71daf11c854bfe4), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-20"
 game = "26.3"
