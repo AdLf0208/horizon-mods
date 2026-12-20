@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "97788252d04ae32213cd0119a73d3dd2cb69695713e86def5a15b522480af04c"
+changelog = """Dragon skull trophy + stage component: iceandfire:dragon_skull content entity (box 0.9x0.65), DragonSkullComponent item with harvest stage/age and jar defaults 4/75, placement one block along clicked face, break returns dragon_skull_fire item, sneak turn yaw, head-only renderer; 97 tests, 0 warnings; hosted red 50619112556 (88 passed 7 failed), green 50628480587 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (50-day corpse skull placed on wall reads DragonStage 3/DragonAge 50, sneak turn, break returns dragon_skull_fire, plain wall none) and SELFTEST EXIT:1. Package built twice byte-identical (187,339 B, sha256 97788252d04ae32213cd0119a73d3dd2cb69695713e86def5a15b522480af04c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-20"
 game = "26.3"
