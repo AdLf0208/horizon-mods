@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "f68385f2678b9f22ec79f64bfd8410d8010a0df5d3669367ae34861f96520ba1"
+changelog = """Detector fuzzy mode: fuzzy button toggles detector match between exact resource and fuzzy stack compare (damage matches only when fuzzy on); 210 tests, 0 warnings; hosted red 50605095111 (209 passed 1 failed), green 50610234720 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (network 0 unpowered fuzzy off -> 1 powered fuzzy on -> 0 fuzzy off) and SELFTEST=fuzzydetector EXIT:1. Package built twice byte-identical (796,527 B, sha256 f68385f2678b9f22ec79f64bfd8410d8010a0df5d3669367ae34861f96520ba1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-20"
 game = "26.3"
