@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.70"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "20ef64ae35d5c5eeb063edfcf2e2edefed342623b85b217570ba16abd32b3b98"
+changelog = """street_full 68th decoded part: 16x16 single-slice street part with its own brick palette (B 196/S 60, S ring 17x17 window = 93 slabs); exact four-chunk simulation over 68 positions x 251 bases found 497 clean pairs, selected (67,204) last-writer sparsest layer, postcheck baseline fails and new fill 0 -> 93 with no other changed fill. 180 tests, 0 warnings; hosted red 50653340615 (six E0425 constants), green 50654918300 PASS EXIT:0 and family SELFTEST 50657210982 EXIT:1. Package built twice byte-identical (122,552 B, sha256 20ef64ae35d5c5eeb063edfcf2e2edefed342623b85b217570ba16abd32b3b98), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.1.69"
 published = "2026-12-20"
 game = "26.3"
