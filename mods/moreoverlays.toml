@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.19"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "0696c5cd4238924e5eb1766be5e7e7f4f80b56034d298c02ab33ff836a79dcc8"
+changelog = """Spawn-list gate: monster_entries, biome_has_monsters, spawn_list_readback rules; support reads LevelRef::client_biome + biome_spawners at scan restart, prints moreoverlays: biome=<id> monsters=<n> shouldCheck=<bool>, gates pass on should_check; 107 tests, 0 warnings; hosted red 50660558673 (104 passed 3 failed), green 50667190584 SHOT_GATE=PASS frames=134 (6 read-open/deleted), default e2e PASS EXIT:0 (plains monsters=9 shouldCheck=true; ignoreSpawnList/simpleCheck phases) and inverted SELFTEST EXIT:1 (163 assertions rejected). Package built twice byte-identical (64,354 B, sha256 0696c5cd4238924e5eb1766be5e7e7f4f80b56034d298c02ab33ff836a79dcc8), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.18"
 published = "2026-12-20"
 game = "26.3"
