@@ -36,6 +36,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "4f01433166b3bf30109f8f4eb231af5a0c76ff886c51ba74347c79443149f649"
+changelog = """Charge-preserving Energy Battery drop: block_drops carries saved charge as minecraft:block_entity_data, battery item on_block_placed_by clamps to 1,000,000 FE; battery_carried_energy/battery_restored_energy rules; 100 tests, 0 warnings; hosted run 50567039948 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (charged 500000 break/pickup/place reads energy 500000; empty/fresh read 0; doctored 2000000 clamps to 1000000) and SELFTEST=AV EXIT:1 (holds 500000 expected 499999). Package built twice byte-identical (237,329 B, sha256 4f014331...), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-19"
 game = "26.3"
