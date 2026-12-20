@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "2f4dc83234906e1b315818b6335f4ae322e9d9d04187fcd58467fac531948d5b"
+changelog = """/incontrol area command: runtime area_at(areas, dimension, at) matches first configured area in file order by dimension and shape, Mod::current_area registered at level 2, player source uses dimension + block_position and answers Current area: <name> or Not in any area, non-player sources refused instead of null crash; 202 tests, 0 warnings; hosted red 50653948426 (E0425 area_at x5), green 50655342077 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (inside spawn; 20 blocks away none; cross-dimension none; Overworld box only there; overlapping inner then outer after reorder) and SELFTEST EXIT:1. Package built twice byte-identical (114,842 B, sha256 2f4dc83234906e1b315818b6335f4ae322e9d9d04187fcd58467fac531948d5b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-20"
 game = "26.3"
