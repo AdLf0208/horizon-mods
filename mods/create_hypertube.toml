@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "13282fca944dec2e0a5f7f283932a17e517cd3072f9a2d52ebe4508fd7d9fcce"
+changelog = """Escape keybind (client half): registered Left Shift in-game mapping key.hypertube.tube_escape, hold charge rule runtime::escape_step read from ClientInputClientHost::is_down in client tick, completed hold queued as ESCAPE_REQUESTS applied by server tick release_escaped (ride removed, 2000ms guard); 43 tests, 0 warnings; hosted runs 50603900525/50604952425 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (no-ride hold inert; mid-ride hold leaves player at 232.9 101.0 10.5 camera=off) and SELFTEST=8 EXIT:1 (camera reads off expected pose). Package built twice byte-identical (157,454 B, sha256 13282fca944dec2e0a5f7f283932a17e517cd3072f9a2d52ebe4508fd7d9fcce), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-20"
 game = "26.3"
