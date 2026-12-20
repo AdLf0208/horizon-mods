@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "5c848e625dcc2fa67e4946e3c147994b6ed57a489242da4c22a6f122cbb231b6"
+changelog = """structuretags condition: any-of structure tag membership via registry_entry + registry_entry_in_tag, Rule.structure_tags/Spawn.structure_tags wired at all five moments; 194 tests, 0 warnings; hosted red 50625037056 (E0560/E0609), green 50629014538 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (end city eye tag allows zombie 1; stronghold probe 0; eye tag at stronghold denies 0; village tag allows 1; list second entry 0; no rule 1; phases skip) and SELFTEST EXIT:1. Package built twice byte-identical (107,630 B, sha256 5c848e625dcc2fa67e4946e3c147994b6ed57a489242da4c22a6f122cbb231b6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
