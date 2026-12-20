@@ -33,6 +33,54 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "37ee3696c5f57af148a4049b1ba98584b32245482ab32eeb8f14d31dcbec362e"
+changelog = """Seven machine-loader machines: bronze_boiler, large/advanced/high_pressure steam boilers, hv_steam_turbine, hv_diesel_generator, steam_quarry registered as content blocks (casing + front/top overlays, declarations, self-drop loot, tags, tab, lang); assembler census 872->911 rows, 152 blocked; 220 tests, 0 warnings; hosted runs 50600431699/50604391304 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (BU32 assembles bronze_boiler x1 for 16000 FE progress 0/1000 inputs consumed) and SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,301,405 B, sha256 37ee3696c5f57af148a4049b1ba98584b32245482ab32eeb8f14d31dcbec362e), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "4fe3c1fbd7c596ef417ffd10b287c63f71dc8c27b1884c69ebe5327d51bb304f"
+changelog = """Assembler census + 28 machine-block rows (172 carried, 872 rows): fusion chamber, titanium/stainless casings, pipes, barrel, forge hammer, nuclear plate, air intake, aluminum drill, advanced/turbo/highly advanced item+fluid input hatches; BU29-31 assemble from full LV buffer; 219 tests, 0 warnings; hosted runs 50578535138/50582494775 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (casing 16000/32000 FE count 1, forge hammer 16000 FE count 2, advanced hatch 32000/16000 FE count 1) and SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,278,009 B, sha256 4fe3c1fbd7c596ef417ffd10b287c63f71dc8c27b1884c69ebe5327d51bb304f), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.50"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "799a9a6361187ef4f3702db354584b08d874104b6a94c39b960abac787bf3a4d"
+changelog = """Next assembler component batch: 16 families (advanced/highly advanced/quantum/turbo machine casings, copper/platinum/silver cables, basic..quantum upgrades, memory management unit, qubit, cadmium control rod, large heat exchanger), census 801->824 rows; 216 tests, 0 warnings; hosted run 50566206680 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (BU26 advanced casing 16000 FE, BU27 basic upgrade x4, BU28 copper cable rubber 30000 FE) and SELFTEST=assembler 50569763795 EXIT:1 (redstone_battery 16000 FE). Package built twice byte-identical (1,225,441 B, sha256 799a9a6361187ef4f3702db354584b08d874104b6a94c39b960abac787bf3a4d), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-19"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "c4778998f4d2048e410b5791ccf835be5a3a1241fc7f58707a1578bef7f90f26"
+changelog = """Next component batch: 13 families registered (clean stainless steel and plasma handling iridium machine casings, stainless steel tank, capacitor, cooling cell, not/or gates, quantum circuit board, rubber sheet, singularity, sodium battery, cupronickel and kanthal cables), assembler census 765->801 rows; 213 tests, 0 warnings; hosted runs 50541967734 default PASS EXIT:0 (BU23/24/25 rows 16,000 FE exact, cupronickel 30 mB rubber) and 50545807110 SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,180,164 B, sha256 c4778998f4d2048e410b5791ccf835be5a3a1241fc7f58707a1578bef7f90f26), check/fits EXIT:0; 4 frames read-open and deleted."""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-19"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "3906af6c1e59a3692aa5b3a976ebe70d5d6fc56367435d16c8e0e9664cf8db22"
+changelog = """Assembler next component batch: registered titanium tank, superconductor coil blocks/items plus redstone battery, silicon battery, small heat exchanger, and gate and arithmetic logic unit items; assembler census 757->765 rows, 210 tests, 0 warnings; hosted run 50532655793 default e2e PASS EXIT:0 (BU20/21/22 16,000 FE rows, exact counts, inputs consumed) and SELFTEST=assembler run 50529188264 EXIT:1. Package built twice byte-identical (1,143,256 B, sha256 3906af6c1e59a3692aa5b3a976ebe70d5d6fc56367435d16c8e0e9664cf8db22), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-19"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "037e4d976f5a4fb2aea7a8555f24b629768321a827b9b9280eda1e440ac8710f"
+changelog = """Assembler component batch: seven newly carried assembler rows (digital_circuit_board, inductor, invar_rotary_blade, op_amp, piston, plutonium_battery, processing_unit_board), table pin 749->757, three new unit tests plus pin, generated assets/data (30 files), phase BU17-BU19 e2e; 207 tests. In game BU17 inductor 16,000 FE 4 inductors, BU18 op amp 1, BU19 piston 1, every input consumed, seven items give-accepted; default PASS + EXIT:0, inverted SELFTEST oven EXIT:1 and SELFTEST=assembler run 50461485422 EXIT:1 naming assembler made hatch from tank+casing for 16000 FE. Red 50453503226 203 passed 4 failed table pin 749 vs 757 plus three rows EXIT:101; green 50458962791 (groundbox): 207 passed, clippy 0 warnings, package x2 byte-identical 1,122,025 B sha256 037e4d976f5a4fb2aea7a8555f24b629768321a827b9b9280eda1e440ac8710f, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-15"
 game = "26.3"
