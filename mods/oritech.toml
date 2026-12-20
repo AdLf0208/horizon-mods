@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.57"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "242acf3ef773d50403074f6c322e7869cda428df2eb6181900a54283f41484c6"
+changelog = """Fragment Forge raw-ore grinder recipes: iron/copper/gold/nickel raw ores (clump x1 + small clumps x3/x3 or nickel x2, 40 ticks, 10,240 FE) carried; 306 tests, 0 warnings; hosted run 50559984001 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (all four raw ore rows yield declared outputs in exactly 40 ticks for exactly 10,240 FE with buffer 0) and SELFTEST=grinderraw EXIT:1 (ENERGY 0 expected 256). Package built twice byte-identical (630,791 B, sha256 242acf3ef773d50403074f6c322e7869cda428df2eb6181900a54283f41484c6), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.56"
 published = "2026-12-19"
 game = "26.3"
