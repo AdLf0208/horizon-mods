@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "a0722036af6c9c2bc76c21d92f0ac1c05c3d247ca9c681928dacbf52d062b9fc"
+changelog = """Broken root cable hands channels to surviving network: Removed<D>, shared merge_channels, adopt_removed_channels unit rule; block_changed_by captures removed block entity's save before removal into bounded queue and tick drains/restores, pass adopts captured channels with commit-gated consumption, dimension matched via Dimension::key().id vs DimensionKey::id; 99 tests, 0 warnings; hosted in-game red 50680857998 (survivor read 0 expected 8) and unit 50683387060 (E0422/E0425), green 50686550656 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (BR0 root 8 items/1000 mB, BR1 survivor same after root setblock air, BR2 exporter chest 8 + store 0) and SELFTEST=B EXIT:1. Package built twice byte-identical (143,226 B, sha256 a0722036af6c9c2bc76c21d92f0ac1c05c3d247ca9c681928dacbf52d062b9fc), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-20"
 game = "26.3"
