@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.77"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "3b8c6ba6727bb11cb19ea17aabe4a05dee2845a443ea5c77e817d5ff94fecf36"
+changelog = """pcall table write-back method receiver: runtime pcall door records AST address of method-call target when protected callable is statically table.sort/table.insert (Index of library table or stored local); method door arms one receiver track for plain-name base, registers param0, reads first return tracks, proves return self in method_receiver_returns, pops track; builtin write-back writes mutated copy into receiver slot via writeback_table_arg; 542 tests, 0 warnings; hosted red 50638207703 (539 passed 3 failed), green 50642912739 SHOT_GATE=PASS frames=2 (CK lines: sort 1 2 3 true; insert 3 1 2 9 true; twin unchanged; rebound sorts; third computer unchanged) and SELFTEST=pcallmethodreceiverwriteback EXIT:1. Package built twice byte-identical (350,276 B, sha256 3b8c6ba6727bb11cb19ea17aabe4a05dee2845a443ea5c77e817d5ff94fecf36), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.76"
 published = "2026-12-19"
 game = "26.3"
