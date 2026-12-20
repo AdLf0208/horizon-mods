@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "0152b484a31c750d3bb2d2eca7d9fcbc851563a0c18930971c50c55b7f4e4306"
+changelog = """Painter continuous HSV picker: Hsv conversions, field/hue layout and hit test, Picker state, PainterUi gradient field/hue wheel/markers/preview; 113 tests, 0 warnings; hosted run 50550881089 SHOT_GATE=PASS frames=16 and named inversion 50559910822 SELFTEST=painter-hsv EXIT:1 (default e2e PASS EXIT:0: Color=7529957 Light=light, GUI RGB 97 145 145; inverted Color=16711680). Package built twice byte-identical (678,551 B, sha256 0152b484a31c750d3bb2d2eca7d9fcbc851563a0c18930971c50c55b7f4e4306), check/fits EXIT:0; 32 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-19"
 game = "26.3"
