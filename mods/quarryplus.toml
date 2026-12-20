@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "1e98f68fbc3dfc3f96c52fb901d3a015686f60aa9cddbef31a1f896a7b4375de"
+changelog = """Advanced quarry falling-block sweep and experience-orb sweep: CarriedState/carried_block_id pure rules, sweep_falling_blocks reads BlockState through EntityRef::nbt, resolves block_key+block_item and stores whole before discarding; 132 tests, 0 warnings; hosted red 50647466128 (missing CarriedState symbols), green 50651585979 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (AF6 falling stone stored as 1 stone after 500 FE, 0 FE none; AF7 orb gives 7 exp), inversions 50655962191 and 50658800879 both EXIT:1. Package built twice byte-identical (130,338 B, sha256 1e98f68fbc3dfc3f96c52fb901d3a015686f60aa9cddbef31a1f896a7b4375de), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-20"
 game = "26.3"
