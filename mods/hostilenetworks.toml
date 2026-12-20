@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b7694dcd99b3c3f6ed3dd05ad47d546d392f192b8e578229acef5d51e3064c94"
+changelog = """Iron ore block model row: IRON_ORE const + MODELS entry (sim_cost 256, matrix input, cobblestone x1 base drop, raw_iron x12), model readout and fabricator outputs; 72 tests, 0 warnings; hosted run 50594642276 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (hostilenetworks:iron_ore tier self_aware data 1254 FE 2000000->1938816->1877632 base x11/x12 fabricator raw_iron x12 then x24 with earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (83,536 B, sha256 b7694dcd99b3c3f6ed3dd05ad47d546d392f192b8e578229acef5d51e3064c94), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.43"
 published = "2026-12-20"
 game = "26.3"
