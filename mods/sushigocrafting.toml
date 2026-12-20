@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "6124a5a68c0535ac98e8d4b5fac2a50fc9482261aea635df2411435bf9e49968"
+changelog = """Crops' compiled halves: CustomCropBlock SHAPE_BY_AGE boxes 2/6/12/16 px outline heights 0.125/0.375/0.75/1.0, rice WaterCropBlock plants only in full water over dirt and farmland click plants nothing, ripe crop non-colliding; 94 tests, 0 warnings; hosted run 50592598264 SHOT_GATE=PASS frames=22, default e2e PASS EXIT:0 (age 0..3 outline heights; ripe no collide; paddy rice placement) and SELFTEST EXIT:1. Package built twice byte-identical (375,250 B, sha256 6124a5a68c0535ac98e8d4b5fac2a50fc9482261aea635df2411435bf9e49968), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-20"
 game = "26.3"
