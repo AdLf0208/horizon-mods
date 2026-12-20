@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.12"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "7c12f4cbd8f9b2db75fb274ffeaa3abca5ea365d3895868db751a8ab8868fad7"
+changelog = """Chunk boundary colours config applied in game: ChunkConfig edge/grid/middle colors parsed and drawn in plan_lines, glue opaque() parity, config loaded readout names render_chunkEdgeColor/GridColor/MiddleColor; 72 tests, 0 warnings; hosted run 50577136161 SHOT_GATE=PASS frames=82, default e2e PASS EXIT:0 (edge blue red 3586->0 blue 84->3467; middle blue yellow 806->84 crosshair residue blue->824; grid blue green 3068->0 blue->3212; parsed render_chunk*Color=0x0000FF) and SELFTEST EXIT:1 (102 inversions). Package built twice byte-identical (40,921 B, sha256 7c12f4cbd8f9b2db75fb274ffeaa3abca5ea365d3895868db751a8ab8868fad7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.11"
 published = "2026-12-20"
 game = "26.3"
