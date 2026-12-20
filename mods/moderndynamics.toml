@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "ce2112bcca6dd3587b4e85d04ce619d52a0c333b81705e52e4635d85b1732434"
+changelog = """Max items per operation setting: per-side saved MaxItems budget (default 4, clamp, range) stored max_<side> in pipe compound, read by extractor/attractor operation budgets, /moderndynamics max command and info readout; 35 tests, 0 warnings; hosted run 50585665386 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (steps 4 unset, 4x2 with max 2, 4 with max 4 per operation) and SELFTEST=max EXIT:1. Package built twice byte-identical (101,096 B, sha256 ce2112bcca6dd3587b4e85d04ce619d52a0c333b81705e52e4635d85b1732434), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-20"
 game = "26.3"
