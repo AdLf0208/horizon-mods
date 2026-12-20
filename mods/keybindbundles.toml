@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.20"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "d6dcc855cd4b59a9827b1155b2b35dcaf864779907ec17e3f924524fca248674"
+changelog = """Edit-list remove path clears bookmark: Manager::remove_entry sets bookmark None when removed entry was bookmarked (jar -1) while other removals keep clamped bookmark; 78 tests, 0 warnings; hosted runs 50600432013/50602286117 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (remove -> wedge=-, re-add -> wedge=-, move -> wedge=1, remove moved -> wedge=-, re-bookmark -> dispatched key.sprint, saved bookmark=-1) and SELFTEST=removeclear EXIT:1. Package built twice byte-identical (65,444 B, sha256 d6dcc855cd4b59a9827b1155b2b35dcaf864779907ec17e3f924524fca248674), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.19"
 published = "2026-12-20"
 game = "26.3"
