@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "cf17b82717362561af3e9749ca0d2d7efe5fd6a28c30c31fa2b98647a8475a3d"
+changelog = """Attachment redstone mode: RedstoneMode parsed/saved per side and gates extractor/attractor by pipe signal (HIGH runs powered/stops unpowered, IGNORED always), command path writes modes; 33 tests, 0 warnings; hosted run 50572933365 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (HIGH+powered moves, unpowered stops, IGNORED moves) and SELFTEST=redstone EXIT:1 (unpowered extractor moved nothing). Package built twice byte-identical (99,100 B, sha256 cf17b82717362561af3e9749ca0d2d7efe5fd6a28c30c31fa2b98647a8475a3d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-20"
 game = "26.3"
