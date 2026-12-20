@@ -34,6 +34,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.69"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "3d9594ae33c842f10dc877934786d3080eae65ba84cc707a16750aedd7fbd637"
+changelog = """Magmator screen drawn gauges: magmator screen constants/data values, magmator_gauge_rows (14x39 FE gauge), magmator_tank_rows (14x65 lava tank), publish_magmator_data, magmator_tick redstone-gated per-tick data publish and MagmatorPart::screen_draw with jar texture; data_slots 0->8; 246 tests, 0 warnings; hosted red 50656970201 (244 passed 2 failed), green 50657617650 SHOT_GATE=PASS frames=27 (read-open/deleted), default e2e PASS EXIT:0 (frozen at 5,000/20,000 FE and 900 mB lava: fe_rows=9 of 39, tank_rows=14 of 65, buffer_px=105) and SELFTEST=magmatorgauge EXIT:1. Package built twice byte-identical (883,088 B, sha256 3d9594ae33c842f10dc877934786d3080eae65ba84cc707a16750aedd7fbd637), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.68"
 published = "2026-12-20"
 game = "26.3"
