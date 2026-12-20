@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.16"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "88c4e8b2702dd4e30cf0d7c1061654cb47c68951c31ab7f606de2f10ca481fe2"
+changelog = """Mossy red-brick shapes + catwalk-stairs corners: 3 mossy stonecut (slab x2, stairs x1, wall x1) + 3 shaped (slab x6, stairs x4, wall x6) plus iron/copper catwalk corner -> 2 stairs using createdeco:copper_bars for copper; 43 tests, 0 warnings; hosted red 50626451793 (20 compile errors), green 50627755310 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (stonecut 120 recipes, three mossy cuts, shaped slab/stairs/wall with vanilla brick controls, corners -> 2 stairs, shapes placed/looted) and SELFTEST EXIT:1. Package built twice byte-identical (254,680 B, sha256 88c4e8b2702dd4e30cf0d7c1061654cb47c68951c31ab7f606de2f10ca481fe2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-20"
 game = "26.3"
