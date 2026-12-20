@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "419006132defa2c1d63e37dff00e81751a75ac41d53e3b22a4aa179caf6b1614"
+changelog = """InControl cave condition: Rule.cave/Spawn.cave and check_cave six-ray 50-block scan through air/water/lava for incontrol:cave_block tag, open sky never cave, cave_at reuses seesky moment; 168 tests, 0 warnings; hosted run 50571638445 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (stone box deny 0, open sky allow 1, glass box not cave 1, cave:false flips both, phases rule skipped) and SELFTEST EXIT:1. Package built twice byte-identical (89,129 B, sha256 419006132defa2c1d63e37dff00e81751a75ac41d53e3b22a4aa179caf6b1614), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-20"
 game = "26.3"
