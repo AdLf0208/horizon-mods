@@ -25,6 +25,14 @@ categories = ["utility"]
 tags = ["coordinates", "hud", "position"]
 
 [[versions]]
+version = "3.0.1"
+published = "2026-12-20"
+game = "26.3"
+file = "coords_hud-3.0.1.hmod"
+sha256 = "f0efd2ad843f2266db642c81ed0dce55fac5349c479be56fec0eeb2055c4390d"
+changelog = "Rebuilt against Mod SDK 7ec3f5b (Nightly 2026-12-13) so the Wasm module no longer imports the disallowed ClientHost::clipboard_text calls. Compatible with Nightly 7ec3f5b, Nightly c666da0, and newer builds. No feature changes."
+
+[[versions]]
 version = "3.0.0"
 published = "2026-11-21"
 game = "26.3"

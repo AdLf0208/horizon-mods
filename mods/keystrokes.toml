@@ -25,6 +25,14 @@ categories = ["utility"]
 tags = ["keystrokes", "hud", "cps", "pvp"]
 
 [[versions]]
+version = "3.0.2"
+published = "2026-12-20"
+game = "26.3"
+file = "keystrokes-3.0.2.hmod"
+sha256 = "2107c417a9ede9f93ea33ffdd30b1086f29d6e05ffbfc73a0820125ca16eb29a"
+changelog = "Rebuilt against Mod SDK 7ec3f5b (Nightly 2026-12-13) so the Wasm module no longer imports the disallowed ClientHost::clipboard_text calls. Compatible with Nightly 7ec3f5b, Nightly c666da0, and newer builds. No feature changes."
+
+[[versions]]
 version = "3.0.1"
 published = "2026-11-21"
 game = "26.3"
