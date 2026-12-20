@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.53"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a434b782673cf2d00350d17d48217cb576a3273ecda2c2d7e9eec8fa5c30029d"
+changelog = """Farmer planting mode: PlantingMode pure (ALTERNATING_LINES line % plantables.size() electric default, AS_NEEDED first-suitable steam default), FarmerTier defaults/can_choose, FarmerTileCell/farmer_tile_line, saved planting_mode and farmerplanting <pos> <mode> command, planting readout field; 278 tests, 0 warnings; hosted red 50625372866 (275 passed 3 failed), green 50628523620 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (alternating_lines: oak sapling on line 340, sugar cane on 341; as_needed both saplings, cane kept; single type first tile only; steam refuses change) and SELFTEST=plantingmode EXIT:1. Package built twice byte-identical (532,696 B, sha256 a434b782673cf2d00350d17d48217cb576a3273ecda2c2d7e9eec8fa5c30029d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.52"
 published = "2026-12-20"
 game = "26.3"
