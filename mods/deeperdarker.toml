@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.25"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "d5fc5d4c6acae4042e6eee7b96abdcb17c7ac521e25f0f22d6da64cf6fe936e9"
+changelog = """Gloomslate pot block entity: one-slot container stores a survival-use item and consumes the hand, empty-hand click keeps it (artefact wobble only), hopper can pull items out and hopper menu can return them, hopper pushes items in, break spills stored stack, comparator signal rides generic mod-container signal; 43 tests, 0 warnings; hosted red 50644738262 (missing pot symbols), green 50659397829 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (664,297 B, sha256 d5fc5d4c6acae4042e6eee7b96abdcb17c7ac521e25f0f22d6da64cf6fe936e9), check/fits EXIT:0; PNGs deleted. Gaps: blocked(no-block-event-receiver, no-pot-decoration-source, no-pre-break-state-write).
+"""
+
+[[versions]]
 version = "0.1.24"
 published = "2026-12-20"
 game = "26.3"
