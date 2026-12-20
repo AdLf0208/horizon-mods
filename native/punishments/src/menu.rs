@@ -5,7 +5,6 @@
 use mod_api::{CommandSource, Compound, ItemStack, MenuReplace, PermissionLevel, ServerHost, Tag};
 
 use crate::command::{self, Who, message};
-use crate::config::Template;
 use crate::store::{self, MenuView};
 use crate::{model, perm, text};
 
@@ -58,29 +57,53 @@ fn stack(host: &dyn ServerHost, item: &str, name: &str, lore: &[String]) -> Opti
     Some(stack)
 }
 
-/// The templates in menu order, with the player's offences under each.
-fn templates(target: u128) -> Vec<(String, Template, usize)> {
-    store::with(|s| {
-        s.config
+const PER_PAGE: usize = 45;
+const PREVIOUS: usize = 2;
+const NEXT: usize = 6;
+
+/// The first slot of the footer, including when no templates are configured.
+fn footer(count: usize) -> usize {
+    count.div_ceil(9).clamp(1, 5) * 9
+}
+
+fn destination(button: usize, page: usize, count: usize) -> Option<usize> {
+    let pages = count.div_ceil(PER_PAGE);
+    if pages <= 1 {
+        return None;
+    }
+    match button {
+        PREVIOUS => Some(if page == 0 { pages - 1 } else { page - 1 }),
+        NEXT => Some((page + 1) % pages),
+        _ => None,
+    }
+}
+
+/// Opens the menu for `viewer` to punish `who`.
+pub fn open(host: &mut dyn ServerHost, viewer: u128, who: Who) {
+    open_page(host, viewer, who.uuid, who.name, 0);
+}
+
+fn open_page(host: &mut dyn ServerHost, viewer: u128, target: u128, name: String, page: usize) {
+    let Some((count, page, entries)) = store::with(|s| {
+        let count = s.config.templates.len();
+        let page = page.min(count.saturating_sub(1) / PER_PAGE);
+        let entries = s
+            .config
             .templates
             .iter()
-            .map(|(name, t)| (name.clone(), t.clone(), s.data.offences(target, name)))
-            .collect()
-    })
-    .unwrap_or_default()
-}
-
-/// Rows: enough for the templates (at most five rows of them) and one for the close button.
-fn rows(count: usize) -> u8 {
-    (count.div_ceil(9).clamp(1, 5) + 1) as u8
-}
-
-fn items(host: &dyn ServerHost, target: u128) -> (Vec<Option<ItemStack>>, u8) {
-    let all = templates(target);
-    let rows = rows(all.len());
-    let mut out: Vec<Option<ItemStack>> = vec![None; usize::from(rows) * 9];
-    for (slot, (name, t, offences)) in all.iter().take(45).enumerate() {
-        let step = model::ladder_step(&t.ladder, *offences)
+            .skip(page * PER_PAGE)
+            .take(PER_PAGE)
+            .map(|(key, t)| (key.clone(), t.clone(), s.data.offences(target, key)))
+            .collect::<Vec<_>>();
+        (count, page, entries)
+    }) else {
+        return;
+    };
+    let back = footer(count);
+    let mut items = vec![None; back + 9];
+    let mut shown = Vec::new();
+    for (slot, (key, t, offences)) in entries.into_iter().enumerate() {
+        let step = model::ladder_step(&t.ladder, offences)
             .map(command::step_text)
             .unwrap_or_default();
         let lore = [
@@ -89,22 +112,23 @@ fn items(host: &dyn ServerHost, target: u128) -> (Vec<Option<ItemStack>>, u8) {
             message("menu-next", &[("step", &step)]),
             message("menu-click", &[]),
         ];
-        out[slot] = stack(
+        items[slot] = stack(
             host,
             &t.icon,
-            &message("menu-template", &[("template", name)]),
+            &message("menu-template", &[("template", &key)]),
             &lore,
         );
+        shown.push(key);
     }
-    let close = usize::from(rows) * 9 - 5;
-    out[close] = stack(host, "minecraft:barrier", &message("menu-close", &[]), &[]);
-    (out, rows)
-}
-
-/// Opens the menu for `viewer` to punish `who`.
-pub fn open(host: &mut dyn ServerHost, viewer: u128, who: Who) {
-    let (items, rows) = items(host, who.uuid);
-    let title = text::line(&message("menu-title", &[("player", &who.name)]));
+    items[back] = stack(host, "minecraft:arrow", &message("menu-close", &[]), &[]);
+    for (button, key) in [(PREVIOUS, "menu-previous-page"), (NEXT, "menu-next-page")] {
+        if let Some(dest) = destination(button, page, count) {
+            let label = message(key, &[("page", &(dest + 1).to_string())]);
+            items[back + button] = stack(host, "minecraft:spectral_arrow", &label, &[]);
+        }
+    }
+    let rows = (items.len() / 9) as u8;
+    let title = mod_api::Text::literal(text::plain(&message("menu-title", &[("player", &name)])));
     let window = host
         .open_menu(viewer, rows, title, items, MenuReplace::InPlace)
         .ok()
@@ -115,8 +139,11 @@ pub fn open(host: &mut dyn ServerHost, viewer: u128, who: Who) {
                 viewer,
                 MenuView {
                     window,
-                    target: who.uuid,
-                    name: who.name,
+                    target,
+                    name,
+                    page,
+                    count,
+                    shown,
                 },
             )
         });
@@ -130,15 +157,20 @@ pub fn clicked(host: &mut dyn ServerHost, uuid: u128, window: i32, slot: i32) {
     else {
         return;
     };
-    let all = templates(view.target);
-    let close = i32::from(rows(all.len())) * 9 - 5;
-    if slot == close {
+    let Ok(slot) = usize::try_from(slot) else {
+        return;
+    };
+    let back = footer(view.count);
+    if slot == back {
         host.close_menu(uuid);
         return;
     }
-    let Some((name, _, _)) = usize::try_from(slot).ok().and_then(|i| all.get(i)) else {
+    let turn = slot
+        .checked_sub(back)
+        .and_then(|button| destination(button, view.page, view.count));
+    if turn.is_none() && slot >= view.shown.len() {
         return;
-    };
+    }
     let Some(player) = host.player(uuid) else {
         return;
     };
@@ -147,15 +179,23 @@ pub fn clicked(host: &mut dyn ServerHost, uuid: u128, window: i32, slot: i32) {
         player,
         permission: PermissionLevel::from_level(i32::from(level)),
     };
-    let target = command::find(host, &view.name).unwrap_or(Who {
-        uuid: view.target,
-        name: view.name.clone(),
-        online: None,
-    });
-    host.close_menu(uuid);
     command::answer_player(Some(uuid), || {
         if !perm::allowed(host, &source, perm::PUNISH) {
+            host.close_menu(uuid);
             command::reply(host, &message("no-permission", &[]));
+            return;
+        }
+        if let Some(page) = turn {
+            return open_page(host, uuid, view.target, view.name, page);
+        }
+        let name = &view.shown[slot];
+        let target = command::find(host, &view.name).unwrap_or(Who {
+            uuid: view.target,
+            name: view.name,
+            online: None,
+        });
+        host.close_menu(uuid);
+        if target.uuid != view.target {
             return;
         }
         if let Err(line) = command::apply_template(host, &source, target, name, false) {
@@ -170,4 +210,21 @@ pub fn closed(uuid: u128, window: i32) {
             s.menus.remove(&uuid);
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn short_last_page_keeps_navigation_out_of_template_slots() {
+        assert_eq!(footer(0), 9);
+        assert_eq!(footer(10), 18);
+        assert_eq!(destination(6, 0, 45), None);
+        assert_eq!(footer(91), 45);
+        assert_eq!(destination(2, 0, 91), Some(2));
+        assert_eq!(destination(6, 2, 91), Some(0));
+        assert_eq!(destination(2, 2, 91), Some(1));
+        assert_eq!(destination(1, 2, 91), None);
+    }
 }

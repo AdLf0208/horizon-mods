@@ -713,6 +713,9 @@ mod tests {
             window: 3,
             target: 8,
             name: "Alex".into(),
+            page: 0,
+            count: 0,
+            shown: Vec::new(),
         };
         store::with(|s| s.menus.insert(7, menu));
         let mut logout = mod_api::PlayerLoggedOutEvent {
