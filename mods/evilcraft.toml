@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "1edc23b4de00dea6bcd6a558e3d63acb109801a2e9c7fd6c67212cc67b0e43a9"
+changelog = """Spirit Reanimator: evilcraft:spirit_reanimator (furnace template, 10,000 mB tank, 4 machine + 4 upgrade slots, 8-slot menu/3 data slots, screen), 500-tick clock at 5 mB/tick turns boxed spirit + egg into mob spawn egg with entity_data and clears box, carried spirit_spawn_egg, /evilcraft reanimator readout, tank-on-break integration, mineable/pickaxe fix for both spirit blocks; 166 tests, 0 warnings; hosted red 50594966974 (162 passed 4 failed), green 50622572979 and family inversion 50608478920 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (zombie box+egg+2500mB -> spawn egg entity zombie, tank 0, box none, egg empty; egg spawns zombie; chicken box -> chicken; no egg spends 0 over 70 ticks; survival drops) and SELFTEST EXIT:1. Package built twice byte-identical (413,406 B delivered, sha256 1edc23b4de00dea6bcd6a558e3d63acb109801a2e9c7fd6c67212cc67b0e43a9), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-20"
 game = "26.3"
