@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "7331459c53a4b34f9e8172b66f209209771ae1fc3ce601b6bbd68fec7ed253cd"
+changelog = """Common config: register_configs declares jar's 8 defaults/comments (config/mysticalagradditions-common.toml), config_loading/reloading live table, essenceAppleDuration/witheringSoulChance/dragonScalesAmount drive apple/Wither hooks, fertilizableTier6Crops + worldgen toggles parsed; 42 tests, 0 warnings; hosted run 50610187350 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (defaults written; essenceAppleDuration 10 -> haste 164 ticks, 180 -> 3563 server/client agree; witheringSoulChance 0.0 3 kills none, 1.0 1 kill 1) and SELFTEST EXIT:1. Package built twice byte-identical (223,068 B, sha256 7331459c53a4b34f9e8172b66f209209771ae1fc3ce601b6bbd68fec7ed253cd), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-20"
 game = "26.3"
