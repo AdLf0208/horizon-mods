@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "58d8de0fa6fe61823c7305695f4f37f516f586b65b2bd6b76fe66568cde1ee64"
+changelog = """Area condition: Area/AreaShape BOX/SPHERE/CYLINDER engine + parse/load from config areas.json (bad file keeps previous, unknown area warns + rule inert), Rule.area + Spawn.areas checks passed across all five moments; 192 tests, 0 warnings; hosted red 50617575041 (19 compile errors), green 50619886355 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (inside zombie 0; 20 blocks away 1; other dimension 1; unknown area 1; phases skip) and SELFTEST EXIT:1. Package built twice byte-identical (105,725 B, sha256 58d8de0fa6fe61823c7305695f4f37f516f586b65b2bd6b76fe66568cde1ee64), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
