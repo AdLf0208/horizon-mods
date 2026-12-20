@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "f2261dc305178383e1632696cae8b25ab44c25721cb3790df642b2e87b287378"
+changelog = """Framed double slab (28th frame): framedblocks:framed_double_slab with one camo per half (down/up faces, sides by hit point), shaped F/F recipe, two-pool framed-slab loot, property-less stone template occludes=false; 186 tests, 0 warnings; hosted red 50595190440 (184 passed 2 failed), green 50609373960 SHOT_GATE=PASS frames=93, default e2e PASS EXIT:0 (phase 48: readout none/none -> gold/none -> gold/diamond, east view upper gold=0 cyan=11235 lower gold=12160 cyan=0, break drops framed_slab 2 + diamond_block 1 + gold_block 1) and SELFTEST EXIT:1. Package built twice byte-identical (207,471 B, sha256 f2261dc305178383e1632696cae8b25ab44c25721cb3790df642b2e87b287378), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-20"
 game = "26.3"
