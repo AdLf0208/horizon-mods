@@ -30,6 +30,15 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "21bc65750f7c66e6826836071ef3c5e204082f385aff2bb5a7c40772c4514e47"
+changelog = """Weapon attack fold: held stack attribute_modifiers replace template's, folding sword 5.0/6.0 and dagger 3.0/3.5 attack damage onto material base; 176 tests, 0 warnings; hosted red 50650947337 (six E0425 missing symbols), green 50661778430 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (ATK drops iron sword 5.904, diamond sword 6.888, iron dagger 3.936, diamond dagger 4.428 on 2-armour zombie 0.984) and SELFTEST=attack-fold EXIT:1 naming folded 6.0 vs template 5.0. Package built twice byte-identical (227,724 B, sha256 21bc65750f7c66e6826836071ef3c5e204082f385aff2bb5a7c40772c4514e47), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-20"
 game = "26.3"
