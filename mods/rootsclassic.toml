@@ -57,6 +57,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "df05f3e31abd27329d7f2af03b7c29735a5f2bef560e59b416f395011211f7d4"
+changelog = """Lilac staff component: ComponentLilac (mana 14, reach 4+2*size, potency chance nextInt(5-potency)<2 guaranteed at 3) grows aimed block and four horizontal neighbours, nether wart age or bonemealable; 73 tests, 0 warnings; hosted run 50564935494 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (aimed wart age 0->1, four neighbours 1, control at +2 age0, wheat 0->5, wart beside stone age1) and SELFTEST=lilac 50567336520 EXIT:1. Package built twice byte-identical (165,136 B, sha256 df05f3e31abd27329d7f2af03b7c29735a5f2bef560e59b416f395011211f7d4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-19"
 game = "26.3"
