@@ -38,6 +38,15 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "e7e13b51a248a2b2027115b7ac0665421b283ab234977b12ae8657f01bdf6fa1"
+changelog = """gates_defeated statistic and finish_gateway advancement trigger: registered custom stat minecraft.custom:gateways.gates_defeated, trigger criterion hooks and completion box 2x3 inflated 10 + leash_range; 118 tests, 0 warnings; hosted run 50549888272 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 (objective created on custom stat, gates_defeated 0->1, e2e_finish_gateway 0->1) and SELFTEST EXIT:1. Package built twice byte-identical (99,361 B, sha256 e7e13b51a248a2b2027115b7ac0665421b283ab234977b12ae8657f01bdf6fa1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-19"
 game = "26.3"
