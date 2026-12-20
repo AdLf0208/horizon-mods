@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "7046b3166aad08a7f6bcaacdb5ffbf4339feb4caa493d810f111314f577aeee6"
+changelog = """Diamond ore block model row: DIAMOND_ORE const (sim_cost 256, cobblestone x1 base drop, diamond x6 row) added to MODELS table; 69 tests, 0 warnings; hosted run 50565241547 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (base cobblestone x4->x5->x6, FE 2000000->1938816->1877632 = 61184 each, fabricator coal x32 raw_copper x32 diamond x6->x12) and SELFTEST EXIT:1. Package built twice byte-identical (83,122 B, sha256 7046b3166aad08a7f6bcaacdb5ffbf4339feb4caa493d810f111314f577aeee6), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-20"
 game = "26.3"
