@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.35"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "1ec00052200b875a51cf8aae886ba58e3661835b2f0527f9d100513585510d0d"
+changelog = """Mud brick slab pair (122nd): reinforced_mud_brick_slab <-> minecraft:mud_brick_slab copying type+waterlogged, carried blockstate/models/item/loot/tag/lang/tab; 312 tests, 0 warnings; hosted red 50632393261 (310 passed 2 failed), green 50640530613 SHOT_GATE=PASS frames=4 + counterfactual 50643051734, default e2e PASS EXIT:0 (phase 144 converts type=top,waterlogged=true exact readback) and SELFTEST=mud-brick-slab EXIT:1. Package built twice byte-identical (496,717 B, sha256 1ec00052200b875a51cf8aae886ba58e3661835b2f0527f9d100513585510d0d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.34"
 published = "2026-12-20"
 game = "26.3"
