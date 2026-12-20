@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.10.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "ddadbf9d2e7dc9a321dd40c92690d10a2662cdd3ef2bd181aecd6b5863259377"
+changelog = """Leaf-size jitter: leaf_size(leaf_scale, jitter)=leaf_scale*(1.5 or 1.0), xorshift64* per-particle state and /fallingleaves particle-size readout; 46 tests, 0 warnings; hosted run 50566965149 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (sizes 0.100000/0.150000; leafSize=10 scales to 0.200000/0.300000) and SELFTEST EXIT:1 (21 inversions). Package built twice byte-identical (44,742 B, sha256 ddadbf9d2e7dc9a321dd40c92690d10a2662cdd3ef2bd181aecd6b5863259377), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.9.0"
 published = "2026-12-20"
 game = "26.3"
