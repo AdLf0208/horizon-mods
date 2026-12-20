@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "3712f09ee6165e556e40cb3e945f6a218d24571a0340b1aad526171f4c05bb36"
+changelog = """Spirit Furnace multiblock + spirit cook: 3x3x3/4x4x4 hollow cube forms (size 2x2x2 inner 1x1x1), ten-slot menu, Box of Eternal Closure captured spirit cooks to mob loot in 40 ticks for 1,000 mB (chicken box drops 2 chicken; zombie fits=false spends nothing in small cube, cooks in 4x4x4 duration 220 armour 2); 161 tests, 0 warnings; hosted runs 50585097267/50576697534 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST=furnace EXIT:1. Package built twice byte-identical (400,908 B after Cargo.lock/LICENSE-NOTICE corrections, sha256 3712f09ee6165e556e40cb3e945f6a218d24571a0340b1aad526171f4c05bb36), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
