@@ -1,0 +1,62 @@
+id = "proximity_voice"
+kind = "native-mod"
+name = "Proximity Voice"
+summary = "Unofficial Plasmo Voice 2.x client for Horizon: proximity voice, groups, push-to-talk and voice activation."
+description = """
+An unofficial native client for the [Plasmo Voice](https://github.com/plasmoapp/plasmo-voice) 2.x protocol on Horizon. Join a server that runs the Plasmo Voice plugin and talk with the players near you, whether they play Horizon or Java Edition with Plasmo Voice. Not made or endorsed by the Plasmo Voice authors (plasmoapp): report bugs to this project, not to them.
+
+## Features
+
+- Proximity voice: quieter the farther a player is (linear or exponential falloff), optional left/right panning, voices muffled by blocks in between.
+- Every activation the server offers: proximity, groups and other add-ons. Push-to-talk, voice activation or "as proximity", a key that is held or toggles, and the distance for each.
+- Settings screen in Plasmo Voice's layout (V): input and output devices, activation threshold with a microphone test, volume for each source and each player (with mute and search), noise gate, compressor and limiter, and key binds (keyboard or mouse buttons).
+- Plasmo Voice's icons over players' heads: who is speaking, and who is muted or has voice chat off. Microphone state over the hotbar.
+- `/vc` shows the status; `/vc mute|unmute|deafen|undeafen`, `/vc mute <player>`, `/vc menu`.
+- English and Russian.
+
+## Keys
+
+| Action | Default |
+|---|---|
+| Voice settings | V |
+| Push to talk | Left Alt |
+| Mute microphone | M |
+| Voice chat on/off, distance up/down, other activations | not bound |
+
+Rebind them on the settings screen or in Options > Controls > Proximity Voice. Talk keys release when the window loses focus (Alt+Tab).
+
+## Requirements
+
+- The server must run Plasmo Voice 2.x (the plugin or the mod). On servers without it, the mod does nothing.
+- Client only.
+
+## Network and privacy
+
+- **Microphone:** opened only on a server whose Plasmo Voice sets up voice chat, and closed when you leave. Never opened if you turn on "Disable input device".
+- **Network:** UDP to the voice server that the game server names, plus plugin messages on `plasmo:voice/v2` over the game connection. Audio is sent only while you are talking. Nothing else is contacted.
+- **Files:** settings in `horizon-mod-data/proximity_voice/settings.txt`.
+
+## Credits and licence
+
+A port of the Plasmo Voice client by [plasmoapp](https://github.com/plasmoapp/plasmo-voice) (LGPL-3.0-only), including its icons, published under the same licence. Opus codec: [rusty-opus](https://crates.io/crates/rusty-opus) / Xiph.Org (BSD-3-Clause). RSA from Horizon (LGPL-3.0-or-later). The original copyright and licence notices are kept in the file (`NOTICE`, `LICENSE`, `COPYING`).
+
+Differences from Plasmo Voice: Horizon has no skin textures or HRTF, so the overlay has no player heads, there is no 3D HRTF audio and no stereo capture, and a noise gate stands in for RNNoise.
+
+No Minecraft code is included.
+"""
+authors = ["valkdz", "plasmoapp"]
+owners = ["valkdzx"]
+owner_ids = [212910440]
+license = "LGPL-3.0-only AND BSD-3-Clause"
+source = "https://github.com/valkdzx/plasmo-voice"
+icon = "icons/proximity_voice.png"
+categories = ["social", "utility"]
+tags = ["voice", "voice-chat", "proximity", "plasmo-voice", "push-to-talk", "groups", "client-side", "port"]
+
+[[versions]]
+version = "0.5.2"
+published = "2026-12-19"
+game = "26.3"
+file = "proximity_voice-0.5.2.hmod"
+sha256 = "09b34f290187991e38270c996764776e8c7abbde9b1e048b8cb7647937ae9215"
+changelog = "First release: Plasmo Voice 2.x client on Horizon's mod API (no mixins); proximity, groups and add-ons' activations, push-to-talk and voice activation, settings screen (V), mouse binds, icons over heads. Built for Nightly 2026-12-13 (7ec3f5b)."
