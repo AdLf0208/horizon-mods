@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.30"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "0a8f4815a3a29c236e0bb4f40a99f11cc82d0cd17209090350570cc88b4458b0"
+changelog = """Granite slab conversion pair (117th): reinforced_granite_slab <-> minecraft:granite_slab with waterlogged copy, carried blockstate/models/item/loot; 302 tests, 0 warnings; hosted runs 50587793641/50591302222 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 139 converts type=top,waterlogged=true readback exact) and SELFTEST=granite-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (483,149 B, sha256 0a8f4815a3a29c236e0bb4f40a99f11cc82d0cd17209090350570cc88b4458b0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.29"
 published = "2026-12-20"
 game = "26.3"
