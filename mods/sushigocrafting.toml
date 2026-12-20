@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "6c930af0449d3e16200b8bff39dc2c58e35f8ef32152d946c6c1467e0eda49dc"
+changelog = """Crops' bonemeal half: BonemealPart is_valid_bonemeal_target (unripe crop), is_bonemeal_success, perform_bonemeal (2..5 random draw /3 capped 3, flags 2) for five crops; bonemeal_age_increase/crop_takes_bonemeal/bonemeal_age rules; rice water-gated target blocked(no fluid state); 96 tests, 0 warnings; hosted run 50600207308 SHOT_GATE=PASS frames=23, default e2e PASS EXIT:0 (bone meal 1 age 0->1) and SELFTEST EXIT:1 (age 1 expected 2). Package built twice byte-identical (378,608 B, sha256 6c930af0449d3e16200b8bff39dc2c58e35f8ef32152d946c6c1467e0eda49dc), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-20"
 game = "26.3"
