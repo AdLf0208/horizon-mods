@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "e08dd603471f484cdde4127d1a54da447284545233ab9a33b14022633acec405"
+changelog = """Pocket Generator crafting recipe carried and proven in game: carried recipe unlocks and crafts pocket_generator in the pocket grid; crafted generator opens its menu with coal in container slot 300; 98 tests, 0 warnings; hosted red 50648970972 (recipe unknown / output missing), iterations 50652854210 and 50655182500 harness fixes, green 50658958251 SHOT_GATE=PASS frames=27 (2 read-open/deleted) default e2e PASS EXIT:0 and SELFTEST=pocketrecipe 50666878765 EXIT:1. Package built twice byte-identical (148,389 B, sha256 e08dd603471f484cdde4127d1a54da447284545233ab9a33b14022633acec405), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
