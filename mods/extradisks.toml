@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "37296a1ec2e4b69807dcd231be7c330d64d7f4fab3ef9ff08be0231f27c6bd48"
+changelog = """Menu slot rules: MenuPart on extradisks:storage with menu_slot_rules refusing insert slot when menu_may_place false, menu_slot_pickup keeping take-all take, pure menu_insert_room/menu_may_place rules, bridge reserves take-all offer room; 51 tests, 0 warnings; hosted red 50639971368 (50 passed 1 failed todo), green 50647072979 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (take-all offer 64 slot301, info 1,048,512/1,048,576 64 free; refused click leaves full 1,048,576 0 free; take-all gives stack; next click lands; after close reset 0) and SELFTEST EXIT:1. Package built twice byte-identical (203,450 B, sha256 37296a1ec2e4b69807dcd231be7c330d64d7f4fab3ef9ff08be0231f27c6bd48), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-20"
 game = "26.3"
