@@ -35,6 +35,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "9d0fa894e8fa20b90708c476d4eb6ddb0df8d23f13387dbe4815d999e1c7b16c"
+changelog = """Wigglewood forest biome (18th biome, 22nd table row): row 16 (-0.2, 0.0, 0.0, 0.0, 0.45, depth 0) with carried features; 64 tests, 0 warnings; hosted run 50593226617 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (execute if biome hits wigglewood_forest at -32 121 -32; droopvine 257 there, 0 Overworld; shiverstone 19328 smoke) and SELFTEST EXIT:1 (found 257 must fail). Package built twice byte-identical (279,454 B, sha256 9d0fa894e8fa20b90708c476d4eb6ddb0df8d23f13387dbe4815d999e1c7b16c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-20"
 game = "26.3"
