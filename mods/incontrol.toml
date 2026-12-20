@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "f009f6f84385e8e87c625ddbd46da40ab71c929edfa244826112eee110c7c0e3"
+changelog = """Held-item family: helditem/offhanditem/bothhandsitem and lack* variants resolve nearest player's hands (perPlayerRadius 100, upstream artifact-corrected) at all five moments; 197 tests, 0 warnings; hosted red 50636026903 (8 errors E0422/E0560/E0609), green 50638948534 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (13 rows: helditem diamond 0, stick 1, ignores offhand; offhanditem matches; bothhands matches either; lack* variants) and SELFTEST EXIT:1. Package built twice byte-identical (111,491 B, sha256 f009f6f84385e8e87c625ddbd46da40ab71c929edfa244826112eee110c7c0e3), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-20"
 game = "26.3"
