@@ -35,6 +35,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "a76eac856debac9619fe0ea91d648f4df6488ec8b4654205d7438af5e13593d5"
+changelog = """Infected depths biome: table row 27 (erosion 0.7-1.0, depth -2), step-4 utherium_growth_extra + ceiling_utherium_growth, step-6 utherium_ore, is_depths_biome membership; 63 tests, 0 warnings; hosted run 50586915994 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (R locates infected_depths -576 -28 -352, biome hit, utherium_growth 136, Overworld 0) and SELFTEST EXIT:1 (found 136 must fail). Package built twice byte-identical (278,427 B, sha256 a76eac856debac9619fe0ea91d648f4df6488ec8b4654205d7438af5e13593d5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-20"
 game = "26.3"
