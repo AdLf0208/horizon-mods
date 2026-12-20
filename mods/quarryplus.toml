@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "9b5cf8960bae52a740c159a1d43d4a13586aaed7844bd14e2dc999d4e0969724"
+changelog = """Advanced Pump: fluid-tank block entity with 512,000 mB tank (512 buckets corrected from brief), AdvPumpTarget per-layer source BFS, 1024 FE / 125 FE per source, delete-switch + frame/searchDownward command; 127 tests, 0 warnings; hosted runs 50589440144/50591480929 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (Phase AP sealed 3x3 pocket drained: 124/1024 FE tank 9000 mB/512000 mB, nine cells air; delete-switch 924/1024 FE tank 0) and SELFTEST=AP EXIT:1. Package built twice byte-identical (124,965 B, sha256 9b5cf8960bae52a740c159a1d43d4a13586aaed7844bd14e2dc999d4e0969724), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"
