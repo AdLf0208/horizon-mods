@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "c39405160bda05998b56710ba0717b29bbc3c347b3ad37ffbb1df4b2bc6b2300"
+changelog = """Machine Writer energy insert: Part::MachineWriter (part_machine_writer item), saved as machine_writer_<face>, network recompute tops ENERGY storage on face up to channel FE count via energy_insert_amount(channel,present) in transaction (channel 0 writes nothing); info reads energies east=inserted:N, aspect command notes no Machine Writer aspects at 1.38.2; 123 tests, 0 warnings; hosted red 50656409735 (E0599/E0425 missing symbols), green 50659996008 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (energies east=inserted:5 after 5 FE) and SELFTEST=BD EXIT:1. Package built twice byte-identical (263,719 B, sha256 c39405160bda05998b56710ba0717b29bbc3c347b3ad37ffbb1df4b2bc6b2300), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.43"
 published = "2026-12-20"
 game = "26.3"
