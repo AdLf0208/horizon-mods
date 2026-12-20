@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "38d6b9dd1d977aa0b5c825637075f8c0e14520207dfa425aa641f0ec9a459556"
+changelog = """SAG mill grinding-ball durability widget: SAG_DATA_BALL wear per-mille slot 4 and SAG_DATA_BALL_KIND slot 5 (6 data slots), ball kind/tooltip, top-down bar at (142,39) 4x16 with offset ceil(height*(1-durability)), tick passes saved ball into menu data; 164 tests, 0 warnings; hosted red 50655587109 (161 passed 3 failed), green 50662632260 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (ball worn 1680/125000 -> bar rows=15 top=1 vs no-ball rows=0) and SELFTEST EXIT:1. Package built twice byte-identical (268,730 B, sha256 38d6b9dd1d977aa0b5c825637075f8c0e14520207dfa425aa641f0ec9a459556), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-20"
 game = "26.3"
