@@ -35,6 +35,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "c59390d150b76c14c30450eb5e9ca2349fb1c75b461f957e152ad45bace35921"
+changelog = """Remaining patch plants + underbean bush: 5 blocks (shimmerweed, tall_shimmerweed, amorous_bristle, miserabell, underbean_bush age 0-3), underbeans item, 5 patch features into carried biomes (594 carry files; blocks 48->53, items 4->5, patches 8->13), UnderbeanPart growth/bonemeal and ShimmerweedPart tall bonemeal; 71 tests, 0 warnings; hosted red 50615548928 (67 passed 4 failed), green 50622708103 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (dense_forest tall shimmerweed 262; smogstem_forest shimmerweed 168, amorous bristle 39, miserabell 43, underbean 98; Overworld 0; bonemeal tall transform; underbean age 0->3) and SELFTEST EXIT:1. Package built twice byte-identical (318,898 B, sha256 c59390d150b76c14c30450eb5e9ca2349fb1c75b461f957e152ad45bace35921), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
