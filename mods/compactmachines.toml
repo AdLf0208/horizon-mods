@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "62fa7c33837351ce2278ff859304fb6d32ab76a3215f37da0e6187cc59c2c55b"
+changelog = """Non-player join veto: Store::join_vetoes and entity_join_level hook cancels non-player joining compact level outside every room; 67 tests, 0 warnings; hosted run 50567463193 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (/summon inside room B: 1 cow allowed; outside every room: 0 cow vetoed) and SELFTEST EXIT:1 (after summon outside expected 1 got 0). Package built twice byte-identical (103,045 B, sha256 62fa7c33837351ce2278ff859304fb6d32ab76a3215f37da0e6187cc59c2c55b), check/fits EXIT:0; PNG deleted."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-20"
 game = "26.3"
