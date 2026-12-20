@@ -36,6 +36,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6b3cd0ecea750d833d05e0475c7036735c11a55c6403336439e7e2f0ae38fb0b"
+changelog = """Effect Writer speed aspect: Part::EffectWriter with effect_<face> saved flags and EffectAspect::Speed (minecraft:speed), ECA 200 ticks per level (channel*200, amplifier 0) applied via living_add_effect in network recompute, info reads effects east=speed:<ticks> / speed:absent via living_potion_affected/living_effect; 112 tests, 0 warnings; hosted run 50601549673 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (channel 0 absent, channel 1 speed:200 readback true, slowness refused) and SELFTEST=AY EXIT:1. Package built twice byte-identical (252,824 B, sha256 6b3cd0ecea750d833d05e0475c7036735c11a55c6403336439e7e2f0ae38fb0b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-20"
 game = "26.3"
