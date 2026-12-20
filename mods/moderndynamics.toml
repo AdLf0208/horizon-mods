@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "5bf05a32dddb6bd771f6f0c4fe32243bc5b935769125007989d087a0637bcf2f"
+changelog = """Max items in inventory setting: MaxInInventory rule, save/load maxinv_<side>, item_total allowance caps move_resources in run_extractors/run_attractors, /moderndynamics maxinv command and info readout; 36 tests, 0 warnings; hosted run 50591779155 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (unset 2 ops of 4 target 8; maxinv 3 -> target 3 source 17; infinite -> target 7 source 13) and SELFTEST=maxinv EXIT:1. Upstream defect fixed: 0.9.6 saves/shows maxItemsInInventory but never consults it. Package built twice byte-identical (102,866 B, sha256 5bf05a32dddb6bd771f6f0c4fe32243bc5b935769125007989d087a0637bcf2f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-20"
 game = "26.3"
