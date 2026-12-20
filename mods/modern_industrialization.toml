@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.53"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "3b46b6790b4d05fe67aafff574fbc2e76ec78def2fec37b1e37afc6a65198718"
+changelog = """Machine-loader batch + single-file components: 58 new families registered (33 blocks + 25 items) covering steel boiler, HP advanced large steam boiler, steel/output hatches, transformers, storage units, iron/quantum/large/configurable tanks, barrels, drills, nuclear alloy plate, 17 ME wires; census carried 179->213 files (911->1857 rows), blocked 152->118; 223 tests, 0 warnings; hosted red 50611916898 (219 passed 4 failed table 911 vs 1857), green 50612849098 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (BU33 steel_boiler from four inputs for 16000 FE, BU34 BU35 exact; all x0 inputs) and SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,447,239 B, sha256 3b46b6790b4d05fe67aafff574fbc2e76ec78def2fec37b1e37afc6a65198718), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.52"
 published = "2026-12-20"
 game = "26.3"
