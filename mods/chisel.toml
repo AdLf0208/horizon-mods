@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.61"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "2734373bf71b5cfe00159358b6f909e1c9edf8b3b3f58d376fb868a9ff0788df"
+changelog = """yellow_concrete family (32 styles): 32 blockstates/items/models/loot/textures/optifine entries with EzReg base minecraft:yellow_concrete, pillar/twist axis states, mineable/pickaxe; FAMILIES 59->60, content 9409->9688 files; census now coal_block 33 left, stone/sandstone/red_sandstone/deepslate 35 each; 203 tests, 0 warnings; hosted red 50656896606 (E0425 YELLOW_CONCRETE_FAMILY), green 50667924751 SHOT_GATE=PASS frames=17 (read-open/deleted), default e2e PASS EXIT:0 (array->braid, minecraft:yellow_concrete->array, zag wraps, control, 32 place/axis) and SELFTEST=yellowconcrete EXIT:1. Package built twice byte-identical (3,228,576 B, sha256 2734373bf71b5cfe00159358b6f909e1c9edf8b3b3f58d376fb868a9ff0788df), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.60"
 published = "2026-12-20"
 game = "26.3"
