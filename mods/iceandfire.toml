@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "3b72f02c770ac4f47de8ddf7b7cc51f3b9a5df1ade425561fbbfdae72b64030e"
+changelog = """Other eleven egg colours: dragonegg_<colour> items/models/textures/data carried (12 colours total), placement part attaches to every colour so each places the dragon_egg block with age state, unknown colour refused; 88 tests, 0 warnings; hosted run 50595660621 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (12 egg colours each gave/placed/read age) and SELFTEST EXIT:1. Package built twice byte-identical (173,347 B, sha256 3b72f02c770ac4f47de8ddf7b7cc51f3b9a5df1ade425561fbbfdae72b64030e), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-20"
 game = "26.3"
