@@ -30,6 +30,21 @@ icon = "icons/jei_horizon.png"
 categories = ["optimization", "library", "management"]
 
 [[versions]]
+version = "0.4.9"
+published = "2026-12-19"
+game = "26.3"
+file = "jei_horizon-0.4.9.hmod"
+sha256 = "30e9d7532e99ca50617d391f623fb956cc17bcabd3e4d0fdce14eedcd81e309f"
+changelog = """
+Recipe transfer into other mods' menus: a mod can now declare its own menus for the + button with a small JSON file at assets/<namespace>/jei_horizon/transfer_targets.json (menu type ID + accepted JEI categories). JEI shows + there and sends the recipe ID and the Shift/max flag through transfer_recipe_id; the mod's server handler checks the ingredients and fills the grid from its own storage. See the README section "Recipe transfer targets for mod authors". Thanks to @gtlux34 for the idea
+
+AE2 Horizon: a declaration for the ME Crafting Terminal (ae2:crafting_terminal, crafting recipes) is included. It needs an AE2 Horizon build with the terminal's server-side transfer handler.
+
+For these mod menus + is always active, because only the server can see the mod's storage. Vanilla menus work as before.
+
+Still built for Horizon Nightly 2026-12-13 (7ec3f5b)."""
+
+[[versions]]
 version = "0.4.8"
 published = "2026-12-14"
 game = "26.3"
