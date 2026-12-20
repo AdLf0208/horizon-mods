@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.18"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "15142e1a2f268c9a76821d2d6ca2ce2dc1b6b67b55ec4055a4b3e10e2ba32955"
+changelog = """toggleMenu close-on-pick: RadialMenu::release_picked rule takes hold once and closes an open toggled ring returning (key,closed), mouse_button_pre clears hover on close; 73 tests, 0 warnings; hosted runs 50583107809/50585042714 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (toggled pick closes ring, second trigger reopens, toggle off pick leaves open) and SELFTEST=toggleclose EXIT:1. Package built twice byte-identical (63,124 B, sha256 15142e1a2f268c9a76821d2d6ca2ce2dc1b6b67b55ec4055a4b3e10e2ba32955), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.17"
 published = "2026-12-20"
 game = "26.3"
