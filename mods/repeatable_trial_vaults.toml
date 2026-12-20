@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-20"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "2335f3840c832a55bd22330a7b424ac3bf1a75b35058f15683c9de0ff6c54980"
+changelog = """tr_tr translation: carried assets/repeatable_trial_vaults/lang/tr_tr.json and extended carried-lang unit test; 16 tests, 0 warnings; hosted run 50549980924 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (options-set lang tr_tr hover gold Sınama Zindanlarını Sıfırlar vs en_us Can Reset Trial Vaults; pt_br retained) and SELFTEST EXIT:1 (18 inversions). Package built twice byte-identical (14,887 B, sha256 2335f3840c832a55bd22330a7b424ac3bf1a75b35058f15683c9de0ff6c54980), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-19"
 game = "26.3"
