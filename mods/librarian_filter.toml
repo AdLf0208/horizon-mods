@@ -1,0 +1,53 @@
+id = "librarian_filter"
+kind = "mod"
+name = "Librarian Filter"
+summary = "Filter a librarian's enchanted book trades to the enchantment you want."
+description = """
+A librarian sells enchanted books, and most of them are not the one you want.
+This mod lets a sign next to a lectern name the enchantment you are after;
+right-clicking the lectern rewrites that librarian's book trade into one selling
+exactly that enchantment, at the original's lowest price.
+
+No commands, no saved data: the wish lives on the sign, as in the original.
+
+A port of the Fabric mod [librarian-filter](https://github.com/gulab9762/Librarian-filter) (Easy librarian trade mod) by IGxxD!
+(https://github.com/gulab9762/Librarian-filter), behaviour for behaviour: the lectern/sign discovery, the villager lookup, the
+traded-at-this-level check, the offer slot, the price table, the double-price
+treasure tag, the happy and angry particles, the yes/no sound and the 200-tick glow all follow `LibrarianCore`.
+
+Their feedback goes to a player, so a console or command block running `/reroll`
+gets the game's unknown-command line instead.
+
+The original's `/reroll` family is ported too: the help line, `setup` (a trapped
+booth built from your position and facing), `list` (seven enchantments a page),
+`find` (glow the villagers selling one) and `clear`.
+
+This mod changes villagers on the server, so on a multiplayer server every player
+sees the new trade and `/reroll setup` hands out stacks and builds a booth.
+Check the server's rules before using it, and only run it where the operator
+allows it; on a shared world, take a backup first.
+
+One thing the server side cannot read is an enchantment's own `max_level`, so a
+sign that names an enchantment without a level asks for one instead of assuming
+its maximum, and `list` shows the level and price as `?`.
+The original is CC0-1.0.
+The Horizon port was written by an AI coding agent (Capy) from the original's
+CC0 source, and tested in game.
+"""
+authors = ["IGxxD! (original librarian-filter)", "jiaozhu114 (Horizon port)"]
+owners = ["jiaozhu114"]
+owner_ids = [291204502]
+license = "CC0-1.0"
+source = "https://github.com/jiaozhu114/librarian-filter-horizon"
+icon = "icons/librarian_filter.png"
+categories = ["utility"]
+
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-18"
+game = "26.3"
+file = "librarian_filter.hmod"
+sha256 = "cd7d765f4ce39daa3e3c9b6896c84f9e7b4b93171a153dc0ff4c44004b7822dc"
+changelog = "First release. Sign + right-click lectern workflow ported function for function from LibrarianCore: level parsing, matching priority, the original's 42-entry price table, the double_trade_price tag, happy/angry particles, yes/no sounds, 200-tick glow, and the /reroll family (help, setup, list, find, clear). Localised names are read at run time through host.translate (datapack max_level does not answer, so a sign without a level asks for one instead of guessing)."
