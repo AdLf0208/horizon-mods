@@ -21,6 +21,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "cebdd2e02f18d63d051dc4e804f069f1d5a3c9a2e8b1fc9c3f0f34d2a131b23b"
+changelog = """Tier-2 nether crop + essence + seeds: nether agglomeratio, nether seeds recipe (4 prudentium essence + 4 agglomeratio + prosperity seed base), three essence conversions (8 nether bricks / 24 netherrack / 8 nether wart), nether_crop on farmland ages 0-7, tier-2 loot branch (age7 1 essence + 1 seed, 0 agglomeratio; young 0 essence + 1 seed); 16 tests, 0 warnings; hosted red 50632976651 (e2e red cannot give nether_seeds), green 50641911155 SHOT_GATE=PASS frames=21 (1 new read-open/deleted), default e2e PASS EXIT:0 (nether crop age 0->7 after 340 ticks; drops essence x1 seeds x1; agglomeratio/seed recipes and conversions crafted with controls empty) and SELFTEST EXIT:1. Package built twice byte-identical (201,286 B, sha256 cebdd2e02f18d63d051dc4e804f069f1d5a3c9a2e8b1fc9c3f0f34d2a131b23b), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-19"
 game = "26.3"
