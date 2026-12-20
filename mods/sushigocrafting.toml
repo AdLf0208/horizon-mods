@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "1dd88b10a027f15b7f1bb3c995cfcb7471bedc0dd3848c15052cfa30f1b32516"
+changelog = """Avocado tree natural generation: placed_feature trees_avocado + neoforge biome_modifier avocado.json carried byte-for-byte (411 content files, regeneration deterministic); e2e BT /place feature avocado_tree -> avocado_log[axis=y] vs oak differential, BU /locate biome plains + find-block avocado_log=3, inverted SELFTEST; 98 tests, 0 warnings; hosted red 50617175285 (97 passed 1 failed), green 50622632678 SHOT_GATE=PASS frames=25, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (382,735 B, sha256 1dd88b10a027f15b7f1bb3c995cfcb7471bedc0dd3848c15052cfa30f1b32516), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
