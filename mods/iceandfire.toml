@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "c9e5c7bc53d0d60cea532b9054d8c53f3b04510b325b2789360d3aa4bb82081d"
+changelog = """Fire dragon charge block-area destruction: charge_area/charge_destroys/charge_attacks rules, destroy_area_charge on projectile_impact with attack_block_state; 87 tests, 0 warnings; hosted run 50581206182 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (box around platform stone 139->133, fire 6, bedrock stays 1; dragon egg survives; riderless strike unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (156,319 B, sha256 c9e5c7bc53d0d60cea532b9054d8c53f3b04510b325b2789360d3aa4bb82081d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-19"
 game = "26.3"
