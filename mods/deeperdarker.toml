@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.22"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "4bf4ace821e516bcf54dac518ed6c7b7336ebb72c4e0f276abc19c8cba0bcc65"
+changelog = """Resonarium armor no-durability rule: armor_hurt_new_damage rule + Hooks::armor_hurt zeroing new_damage for worn resonarium pieces; 37 tests, 0 warnings; hosted runs 50605161310/50607245166 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (survival /damage @s 4: resonarium chestplate damage 0->0 durability 480->480; diamond control 0->1 528->527) and SELFTEST=resonariumhurt EXIT:1 (damage stayed 0). Package built twice byte-identical (645,948 B, sha256 4bf4ace821e516bcf54dac518ed6c7b7336ebb72c4e0f276abc19c8cba0bcc65), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.21"
 published = "2026-12-20"
 game = "26.3"
