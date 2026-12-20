@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "122d76cfe275ff999a9710a353cb1345e57aa49092e93d80ac08b2707f2d426a"
+changelog = """Apple-consume read fix: AppleTier::amplifier_of(effect) rule + test, e2e reads 26.3 active_effects field (not ActiveEffects), dead-player guard, End dragon killed at arena setup, craft_check menu convergence; 34 tests, 0 warnings; hosted run 50597085050 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (inferium -> absorption II ~3600 ticks server/client agree; insanium -> absorption speed resistance regeneration strength haste II; stacking haste 3531->7053; golden apple differential) and SELFTEST EXIT:1. Package built twice byte-identical (218,780 B, sha256 122d76cfe275ff999a9710a353cb1345e57aa49092e93d80ac08b2707f2d426a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-20"
 game = "26.3"
