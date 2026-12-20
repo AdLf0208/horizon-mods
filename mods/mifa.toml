@@ -19,6 +19,17 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-18"
+game = "26.3"
+file = "mifa.hmod"
+sha256 = "8e7ee2441dbb129d7030b3ccd3714951a156055ba78caef86ccd57eb6b38aae2"
+changelog = """Carry the three tier-6 chamber recipes: {efficiency,processing,speed}_addon_6 from industrialforegoing:biofuel (6,000 mB, 1,200 ticks), and raise the dependency floor to >=0.2.48.
+
+The parent's published 0.2.48 package declares industrialforegoing:biofuel, so the slice became a real product change. Hosted run 50209190542: chamber table 39/39 (26 parent + 13 carried), each tier-6 recipe matched/ran/consumed, default PASS/EXIT:0, inverted SELFTEST EXIT:1, NEGATIVE control EXIT:1, dependency refusal PASS and its counterfactual EXIT:1; two builds byte-identical, check 0, fits 2 (content-only). Package: 65,006 B, sha256 8e7ee2441dbb129d7030b3ccd3714951a156055ba78caef86ccd57eb6b38aae2.
+"""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-11-23"
 game = "26.3"
