@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.16"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "ba4cefa41c11e1ddcc259ec974325267c30db09736cc9832efeb8c0860691fa8"
+changelog = """Radial mouse half: cursor/millis read from ClientInputClientHost, hovered wedge and hoverGrows, mouse-button click selection via click_mapping/dispatch, status hover/grow/ring readouts, hover torus; 69 tests, 0 warnings; hosted run 50568731088 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (hover=1 grow=3 -> grow=10, hovered palette bookmarked/hovered, ring_fill 105 0.41, right click wedge=1, left click dispatch key.sprint triggers=9) and named inversion 50571869994 SELFTEST=hover EXIT:1. Package built twice byte-identical (61,482 B, sha256 ba4cefa41c11e1ddcc259ec974325267c30db09736cc9832efeb8c0860691fa8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-20"
 game = "26.3"
