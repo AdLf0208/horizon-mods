@@ -34,6 +34,15 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.30"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "90c956707b28b46d7b1eeb32d4fa31c0c8f6b4345ab294de2bd0043d647e957d"
+changelog = """Falling tree crush damage: carried damage_type falling_tree and falling_tree_damage_immune tag, fall_immune/fall_reach/fall_box/crush_damage/crushes rules, landing tick EntityRef::hurt over entities_in box skipping immune/self, trunk_height/wood_blocks; 111 tests, 0 warnings; hosted run 50572661002 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (trunk 5 reach 5.5; cows beside=10.0->dead, outside=10.0) and SELFTEST EXIT:1 (cow beside felled oak hurt). Package built twice byte-identical (214,817 B, sha256 90c956707b28b46d7b1eeb32d4fa31c0c8f6b4345ab294de2bd0043d647e957d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.29"
 published = "2026-12-20"
 game = "26.3"
