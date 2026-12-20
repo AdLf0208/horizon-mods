@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.13"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "71d3fad44a3ac3fad11f6f67186ecfe22d67ee35c488e4309e90293136091610"
+changelog = """Unconditional chunk lattice and middle cross: plan_lines draws radius lattice and middle cross in every mode before mode dispatch, four-mode phases; 75 tests, 0 warnings; hosted run 50580870960 SHOT_GATE=PASS frames=92, default e2e PASS EXIT:0 (corners-r0 red 3109 -> r1 6631 yellow 806; midOff yellow 0; regions same; corners/regions frames byte-identical) and SELFTEST EXIT:1 (112 inversions). Package built twice byte-identical (41,683 B, sha256 71d3fad44a3ac3fad11f6f67186ecfe22d67ee35c488e4309e90293136091610), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.12"
 published = "2026-12-20"
 game = "26.3"
