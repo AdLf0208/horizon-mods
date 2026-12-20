@@ -168,6 +168,8 @@ struct RegionQueue {
     market_refreshes: HashSet<u128>,
     /// Open `/sell` menus waiting to refresh their live payout preview in each player's owning region.
     sell_refreshes: HashSet<u128>,
+    /// Far players whose carried market chart maps need a refresh after a market minute.
+    chart_refreshes: HashSet<u128>,
     /// Incremented every market minute so each region refreshes carried chart maps once per minute.
     market_chart_epoch: u64,
     market_chart_now: i64,
@@ -203,7 +205,7 @@ impl RegionQueue {
             || !self.border_clears.is_empty()
             || !self.sell_returns.is_empty()
             || !self.trade_escrows.is_empty()
-            || self.market_chart_epoch > 0
+            || !self.chart_refreshes.is_empty()
     }
 }
 
@@ -1373,20 +1375,24 @@ fn process_region_work(
     }
 
     // 6. Refresh carried market chart maps for local players once per market minute.
-    let chart_info = {
+    let chart_pending: Option<(u64, i64, Vec<u128>)> = {
         let mut guard = state(smp_dir.to_path_buf(), &*game.h);
         let Some(smp) = guard.as_mut() else {
             return;
         };
-        (smp.region.market_chart_epoch, smp.region.market_chart_now)
+        if smp.region.chart_refreshes.is_empty() {
+            None
+        } else {
+            Some((
+                smp.region.market_chart_epoch,
+                smp.region.market_chart_now,
+                smp.region.chart_refreshes.iter().copied().collect(),
+            ))
+        }
     };
-    if chart_info.0 > 0 {
-        let local_players: Vec<u128> = game
-            .h
-            .players()
-            .server_players()
+    if let Some((chart_epoch, chart_now, candidates)) = chart_pending {
+        let local_players: Vec<u128> = candidates
             .into_iter()
-            .map(|p| p.uuid())
             .filter(|&u| game.is_local_in_level(u, level))
             .collect();
         let mut need_maps = Vec::new();
@@ -1394,8 +1400,9 @@ fn process_region_work(
             let mut guard = state(smp_dir.to_path_buf(), &*game.h);
             if let Some(smp) = guard.as_mut() {
                 for u in local_players {
-                    if smp.region.player_chart_epoch.get(&u) != Some(&chart_info.0) {
-                        smp.region.player_chart_epoch.insert(u, chart_info.0);
+                    smp.region.chart_refreshes.remove(&u);
+                    if smp.region.player_chart_epoch.get(&u) != Some(&chart_epoch) {
+                        smp.region.player_chart_epoch.insert(u, chart_epoch);
                         need_maps.push(u);
                     }
                 }
@@ -1431,7 +1438,7 @@ fn process_region_work(
                         };
                         let pic = cache
                             .entry(m)
-                            .or_insert_with(|| chart_picture(smp, &id, chart, chart_info.1));
+                            .or_insert_with(|| chart_picture(smp, &id, chart, chart_now));
                         out.push((u, m, pic.clone()));
                     }
                 }
@@ -4965,6 +4972,7 @@ fn market_minute(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlay
     }
     smp.region.market_chart_epoch = smp.region.market_chart_epoch.wrapping_add(1).max(1);
     smp.region.market_chart_now = now;
+    smp.region.chart_refreshes.clear();
     let chart_epoch = smp.region.market_chart_epoch;
     // Charts carried by local players (single-threaded servers / players on global host);
     // far players' carried charts refresh in their owning region's `level_tick_post`.
@@ -4973,6 +4981,7 @@ fn market_minute(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlay
             std::collections::HashMap::new();
         for p in players {
             if !game.is_local_player(p.uuid) {
+                smp.region.chart_refreshes.insert(p.uuid);
                 continue;
             }
             smp.region.player_chart_epoch.insert(p.uuid, chart_epoch);
@@ -5766,6 +5775,9 @@ pub(crate) fn tick(game: &mut Game<'_>) {
             .market_refreshes
             .retain(|u| online_set.contains(u));
         smp.region.sell_refreshes.retain(|u| online_set.contains(u));
+        smp.region
+            .chart_refreshes
+            .retain(|u| online_set.contains(u));
         smp.region
             .casino_menus
             .retain(|u, _| online_set.contains(u));
@@ -6903,5 +6915,27 @@ mod console_tests {
 
         closed();
         let _ = std::fs::remove_dir_all(&world);
+    }
+
+    #[test]
+    fn region_queue_clears_busy_once_chart_refreshes_drain() {
+        let mut queue = RegionQueue {
+            market_chart_epoch: 3,
+            market_chart_now: 60_000,
+            ..Default::default()
+        };
+        assert!(
+            !queue.has_pending_work(false),
+            "nonzero market_chart_epoch alone must not keep region work permanently busy"
+        );
+
+        queue.chart_refreshes.insert(42);
+        assert!(queue.has_pending_work(false));
+
+        queue.chart_refreshes.remove(&42);
+        assert!(
+            !queue.has_pending_work(false),
+            "queue returns to idle once queued far players are drained"
+        );
     }
 }
