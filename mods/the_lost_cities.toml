@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.68"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "1f1e3af4f0dedf1ad3ff1ae25ef62ed71f38c58d9fbf61cff51ba7789d49c516"
+changelog = """library01_3 decoded (66th part, library family complete 11/11): 16x16x6, 726 cells (395 bricks/144 quartz/75 glass/56 slabs/36+18 bookshelves/1 cobweb/1 torch), merged palette verbatim; band saturated 256/256 with 0 clean pairs over 66 positions x 251 bases -> approved single fill-count update third building family ladder 6->5, position 65/base 231, all 726 cells survive, new bookshelf fill 0->18; 175 tests, 0 warnings; hosted red 50631732384 (7 E0425), green 50633845888 SHOT_GATE=PASS frames=18 (8+8? 9+9 deleted) and counterfactual 50635988227, default e2e PASS EXIT:0 and SELFTEST=LIBRARY0103 EXIT:1. Package built twice byte-identical (119,143 B, sha256 1f1e3af4f0dedf1ad3ff1ae25ef62ed71f38c58d9fbf61cff51ba7789d49c516), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.67"
 published = "2026-12-20"
 game = "26.3"
