@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.21"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "1b94b72d2ad87e8f658da8e978e9b1ac33957956b0c22e4c73fc9e0b1f8bd701"
+changelog = """Soul elytra boost key: key U mapping + client payload + server boost using rocket formula (v + look*0.1 + (look*1.5 - v)*0.5) with 600-tick item cooldown while gliding wearing soul elytra; velocity-write deviation recorded; 36 tests, 0 warnings; hosted runs 50595271526/50596710901 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (soul boost 0.610->1.164 delta +0.553 vs drift 0.106, cooldown presses +0.034/+0.031, plain elytra 0.327->0.460 delta +0.133; glide vy -0.246 vs falling -1.554) and SELFTEST=soulelytra EXIT:1. Package built twice byte-identical (644,717 B, sha256 1b94b72d2ad87e8f658da8e978e9b1ac33957956b0c22e4c73fc9e0b1f8bd701), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.20"
 published = "2026-12-20"
 game = "26.3"
