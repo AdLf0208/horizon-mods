@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.62"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "91bb8c769246c35ce22437952d6444057f9d91394e24d0c2465d74894d75e061"
+changelog = """coal_block family: 33 jar styles plus minecraft:coal_block = 34 members (census corrected from 32 styles), EzReg base minecraft:coal_block, pillar/twist axis states, mineable/pickaxe; FAMILIES 60->61, content 9688->9998 files; remaining stone/sandstone/red_sandstone/deepslate 35 styles each; 206 tests, 0 warnings; hosted red 50673792453 (E0425 COAL_BLOCK_FAMILY), green 50675555731 SHOT_GATE=PASS frames=18 (read-open/deleted), default e2e PASS EXIT:0 (0z36 placements/axis, phase 70 array->braid, minecraft:coal_block->array, zag wraps, quartz control) and SELFTEST=coalblock EXIT:1. Package built twice byte-identical (3,325,508 B, sha256 91bb8c769246c35ce22437952d6444057f9d91394e24d0c2465d74894d75e061), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.61"
 published = "2026-12-20"
 game = "26.3"
