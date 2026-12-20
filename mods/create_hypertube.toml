@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "8d2411888d25b062e089b0bedc29500fb408573270529c401900b98092e614e2"
+changelog = """Suction sound loop: runtime suction_sound rule (entrance occupied loops create_hypertube:suction), sound_census from ctl status, carried sounds.json/suction.ogg/wind_tunnel.ogg/subtitles; 37 tests, 0 warnings; hosted run 50573558896 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (occupied plays 1->2 census suction:1; empty plays 2->2 census 1->0) and family inversion 50574614608 SELFTEST=5 EXIT:1 (empty delta 0 expected 1). Package built twice byte-identical (150,482 B, sha256 8d2411888d25b062e089b0bedc29500fb408573270529c401900b98092e614e2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-19"
 game = "26.3"
