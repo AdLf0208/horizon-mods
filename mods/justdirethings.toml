@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "3ebf4aeb87a11d6f05205c8e8e2a669c0f21cde1db91ad69197e24e41141d675"
+changelog = """Transmitter network energy balance: runtime balanced_network (average, remainder first, already-balanced unchanged) + balance_network collects area-scan transmitters self first nearest first reading peers saved energy and writing targets in one transaction merge_data; scanned transmitter balanced not area-charged; 91 tests, 0 warnings; hosted red 50616848560 (88 passed 3 failed), green 50617913403 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (two adjacent transmitters balance 10,000/0 -> 5,000 each total conserved while generator keeps 2,000 FE) and SELFTEST=balance EXIT:1. Package built twice byte-identical (139,848 B, sha256 3ebf4aeb87a11d6f05205c8e8e2a669c0f21cde1db91ad69197e24e41141d675), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
