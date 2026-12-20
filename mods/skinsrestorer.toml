@@ -11,7 +11,7 @@ SkinsRestorer lets players on a Horizon server change their skin. A stored skin 
 
 The lookup runs in the background on the server tick, so the server never waits on Mojang. Skins are stored in `config/skinsrestorer/skins.json`.
 
-This is a server-side native mod for the Horizon mod API. It is made for Nightly `11cd443` (2026-12-06), the first signed build with the `player_login_profile` hook and the `profiles` service from horizon-rust/horizon#18587. It is based on SkinsRestorer and licensed under GPL-3.0.
+This is a server-side native mod for the Horizon mod API. It is made for Nightly `7ec3f5b` (2026-12-13), a signed build with the `player_login_profile` hook and the `profiles` service from horizon-rust/horizon#18587. It is based on SkinsRestorer and licensed under GPL-3.0.
 """
 authors = ["cakePhone"]
 owners = ["cakePhone"]
@@ -48,3 +48,16 @@ RURHsQhWQuIBjAgj5Har+TKUsZyHjySiX7NEmVps1Ss/pqGaToBuudSeWoHZNGMSjhXkgozHp8cBA4gm
 trusted comment: timestamp:1796817644	file:skinsrestorer-1.0.2.hmod	hashed
 bjQoOvG6IK3ov+a5pBhxx6kkVSnT/YdkDms6JQ2fzltcJvMM1TX/3V+ojFUzcuaVBIgoBg8hFOaZkLxSgPTyBQ=="""
 changelog = "Rebuilt against Nightly 11cd443 (2026-12-06). No code changes: same /skin commands and login-time skin replacement. The package now carries the repository NOTICE and is signed with the project's minisign key."
+
+[[versions]]
+version = "1.0.3"
+published = "2026-12-19"
+game = "26.3"
+file = "skinsrestorer-1.0.3.hmod"
+sha256 = "4a7a869dfb342004c5c3f5d97ff45af2df5a309ad88ef5fa0ce19e57192f4e77"
+signature = """
+untrusted comment: signature from minisign secret key
+RURHsQhWQuIBjDwxeeSWZkjvbhU4yUXm6pJWbXmzC+DWYVP03utJHG9a/ugyIW95ZLhZA4pyxxB0WIJvvEE7/KKOzReo5XYMkg4=
+trusted comment: timestamp:1797639752	file:skinsrestorer-1.0.3.hmod	hashed
+RlXUZae/ydQt+kaLcDpjoxQYl8GB6RYS/q8AKaZCBlQR5PDk27sNupd/ZtfloN99ej5rWeTUOVclmuSUuq/rAA=="""
+changelog = "Rebuilt against Nightly 7ec3f5b (2026-12-13). Relaxes exact dependency pins so yanked crates no longer block lock updates, refreshes Cargo.lock to match the Nightly's dependency graph, and pins the new SDK. Same /skin commands and login-time skin replacement."
