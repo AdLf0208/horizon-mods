@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.27"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "93a2ed8cc468445aa079a49e59f69a285bb95ddec6ab0e89bdbf09701ceacae0"
+changelog = """Diorite slab pair (114th conversion): reinforced_diorite_slab from minecraft:diorite_slab copying type and waterlogged, carried jar models/loot and 26.3 declarations; 296 tests, 0 warnings; hosted run 50564847912 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (diorite_slab[type=top,waterlogged=true] -> reinforced_diorite_slab[type=top,waterlogged=true]) and scoped inversion 50567586938 SELFTEST=diorite-slab EXIT:1 (waterlogged not copied). Package built twice byte-identical (474,964 B, sha256 93a2ed8cc468445aa079a49e59f69a285bb95ddec6ab0e89bdbf09701ceacae0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.26"
 published = "2026-12-19"
 game = "26.3"
