@@ -31,6 +31,15 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "794422404b7374416c4f117c80a401115d067a57f7e18c4410019824b0248a93"
+changelog = """Tool racks: 12 tool-rack blocks (facing wall mount) with 4-slot capacity-one tool_rack_tools container, 2x2 hit-grid clicks, access only from facing side, carried #c:tools tag (10 entries), menu 4 slots, 8/8 states bound, recipes/loot/models; 100 tests, 0 warnings; hosted run 50604225281 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (axe stored via menu, sword cell slot 3 vs slot 0 axe, stone refused, back-side stores nothing, barrel differential) and SELFTEST EXIT:1. Package built twice byte-identical (3,192,824 B, sha256 794422404b7374416c4f117c80a401115d067a57f7e18c4410019824b0248a93), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
