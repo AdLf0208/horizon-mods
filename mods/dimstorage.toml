@@ -41,6 +41,15 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "ea95f3fae16c3fe3e54bcc50375dcc80ef63061f8157fd0861e098c198231cf6"
+changelog = """Chest screen settings toggle (PanelScreen): SettingsPanel slide state Closed/Opening/Opened/Closing rules + SETTINGS_BUTTON_RECT [176,16,20,20], client static resets per screen open, draws sliding strip/arrow from carried GUI with widgets only while out, ignores hidden presses, advances one step per client tick; 80 tests, 0 warnings; hosted red 50585758700 (79 passed 1 failed todo), green 50621876028 SHOT_GATE=PASS 17 frames (4 new read-open/deleted), default e2e PASS EXIT:0 (closed no widgets; open strip Owner public/field 82/Change/Lock off; pressed Lock on; hidden press stays locked) and SELFTEST=chestpaneltoggle EXIT:1. Package built twice byte-identical (146,592 B, sha256 ea95f3fae16c3fe3e54bcc50375dcc80ef63061f8157fd0861e098c198231cf6), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
