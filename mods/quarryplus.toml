@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "8876879e9bb649f69c235ccd4cb1c27d4ad5130bc2b605b18d4338c4093620f1"
+changelog = """Advanced Pump fluid-cell fidelity: PumpReplace/pump_replace rule (getStateForReplace) with flowing-water family via fluid_in_tag minecraft:water; AP2 picks up waterlogged slab for 1000 mB leaving waterlogged=false, AP3 flowing cell leaves placeholder for free; 128 tests, 0 warnings; hosted runs 50596295792/50598043243 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=AP2 EXIT:1 (tank 1000 expected 0). Package built twice byte-identical (125,626 B, sha256 8876879e9bb649f69c235ccd4cb1c27d4ad5130bc2b605b18d4338c4093620f1), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
