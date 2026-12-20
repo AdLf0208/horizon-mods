@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "d3af5ad5d11d1726838e24fede72366a67b534bb396bb2ea5adeed8c53511025"
+changelog = """Device owner carried through break: carry_patch writes saved player_uuid into minecraft:block_entity_data of broken device drop (DeviceCarry.owner, carried_device owner carry-worthy), block_drops reads owner_of(saved); player placement still resets owner from placer; 136 tests, 0 warnings; hosted red 50617222423 (7 compile errors), green 50622519444 SHOT_GATE=PASS frames=18 and family 50626098191, default e2e PASS EXIT:0 (OW4 drop parsed player_uuid a93fd262 host; saved owner read before break 7001) and SELFTEST=device-owner-carry EXIT:1. Package built twice byte-identical (228,596 B, sha256 d3af5ad5d11d1726838e24fede72366a67b534bb396bb2ea5adeed8c53511025), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-20"
 game = "26.3"
