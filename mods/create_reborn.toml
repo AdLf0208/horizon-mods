@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.28"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "8dd7b02dd1045319c31c5f56798c1ba8f5fcdc87165114e6245585f67d3630d9"
+changelog = """Deployer redstone pause: tick_deployer takes powered from level.has_neighbor_signal and waits after overflow sweep before start; /crb deployer prints live powered=true|false; 132 tests, 0 warnings; hosted red 50642853724 (131 passed 1 failed), green 50651224966 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (powered waits keeping oak_log[axis=y]; unpowered strips; controls stop) and SELFTEST EXIT:1. Package built twice byte-identical (143,764 B, sha256 8dd7b02dd1045319c31c5f56798c1ba8f5fcdc87165114e6245585f67d3630d9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.27"
 published = "2026-12-20"
 game = "26.3"
