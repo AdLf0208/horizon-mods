@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "fb230491ccaee23dd36c00de91ffa503aaf63da2ad5c5748db7777d305a233bd"
+changelog = """Sacrifice Rune family: rune_sacrifice and rune_2_sacrifice carried (blockstates/models/textures, item/block/loot/lang/tag/creative tab, twin via gen_reinforced_runes.py 9 twins); runtime sacrifice_mod 0.1/0.2 sums into RuneStats/Altar, add_sacrifice credits (int)((1+mod)*ev) with saved sacrifice key; 111 tests, 0 warnings; hosted red 50653757333 (18 missing sacrifice symbols), green 50660994755 SHOT_GATE=PASS frames=17 (read-open/deleted), default e2e PASS EXIT:0 (4 sacrifice runes lp 24/10000, blank ring 18/10000, spike trap held+looted) and SELFTEST EXIT:1 naming 24 vs 18. Package built twice byte-identical (225,005 B, sha256 fb230491ccaee23dd36c00de91ffa503aaf63da2ad5c5748db7777d305a233bd), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
