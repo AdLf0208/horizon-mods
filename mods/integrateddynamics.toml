@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "1eea70da18ce2093c40b7f44683003dd744dbd9558179360fd5c5c29a9ee99ac"
+changelog = """Inventory Writer extract direction: saved writer aspect insert|extract (set via /integrateddynamics aspect <pos> <face>), InventoryDirection/inventory_extract_amount rules, extract pulls min(channel, container count) menril chunk via extract_any in host.transaction once per applied channel value, info reads inventories east=extracted:N; 116 tests, 0 warnings; hosted red 50619481708 (15 compile errors), green 50623284196 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (BA chest 5 chunks -> store 2 -> extracted 2 chest left 3; reader differential) and SELFTEST=BA EXIT:1. Package built twice byte-identical (258,411 B, sha256 1eea70da18ce2093c40b7f44683003dd744dbd9558179360fd5c5c29a9ee99ac), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-20"
 game = "26.3"
