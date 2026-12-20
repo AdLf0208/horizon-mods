@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "125431cf3673b415485f7e455044265ba171dff98196c5332a7f1bedb0968a86"
+changelog = """Slime condition: Rule/Spawn slime boolean with addSlimeChunkCheck via Host::chunk + ChunkRef::is_slime_chunk at all five moments, parser arm and match; 184 tests, 0 warnings; hosted run 50584095242 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (slime true denies, false allows in chunks (0,0) and (-1,0); exactly one denies) and SELFTEST EXIT:1. Package built twice byte-identical (98,338 B, sha256 125431cf3673b415485f7e455044265ba171dff98196c5332a7f1bedb0968a86), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-20"
 game = "26.3"
