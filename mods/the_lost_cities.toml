@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.71"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "f1f37e55843550f2f40fe0ff219b8f969a233d9c5b948ae5bcadd6a3f8fd20c4"
+changelog = """street_stair 69th decoded part: 16x16 7-slice stair with merged smooth-stone palette (512 S double slabs + 48 bottom slabs); saturated 256/256 band, exact four-chunk simulation 69 positions x 251 bases found 0 clean pairs so approved fill-count update chosen position 68 base y=219 with b31 ladder fill 6->1; postcheck 0 failures, fills only (38,6->1),(69,58->616), 616 slab blocks, vanilla-noise control 0; 183 tests, 0 warnings; hosted red 50665100211 (seven E0425), green 50667474980 PASS EXIT:0 and STREETSTAIR_SELFTEST 50669648259 EXIT:1. Package built twice byte-identical (124,854 B, sha256 f1f37e55843550f2f40fe0ff219b8f969a233d9c5b948ae5bcadd6a3f8fd20c4), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.1.70"
 published = "2026-12-20"
 game = "26.3"
