@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "1c01bc66a691aa56ce2358d9b6e7580ba77a92d0506d5f56d5de5dcfa5bccdd5"
+changelog = """Colony happiness: MAX_HAPPINESS 10, CitizenHappinessHandler/HappinessRegistry/town-hall key, starving citizen costs one happiness over 200 ticks and bread meal restores it; 125 tests, 0 warnings; hosted run 50564076552 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (10/10 fed working -> 9/10 starving over 200 ticks -> bread left chest, 10/10 again) and SELFTEST EXIT:1. Package built twice byte-identical (109,758 B, sha256 1c01bc66a691aa56ce2358d9b6e7580ba77a92d0506d5f56d5de5dcfa5bccdd5), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-19"
 game = "26.3"
