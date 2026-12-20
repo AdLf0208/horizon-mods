@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "011cb0375b41ea0393ef55e57d30dc34bef6e4db0ed1e4c67e7a105d3ff53998"
+changelog = """SAG mill powered state + active front: powered blockstate set from isActive (canAct && hasEnergy && hasTask) every 5 ticks, sag_has_task/sag_powered rules, sag_mill_tick with level binding/redstone can_act/powered writes, 8-variant blockstate + active model and jar active front texture; 160 tests, 0 warnings; hosted red 50635909325 (159 passed 1 failed), green 50637014832 SHOT_GATE=PASS frames=20, default e2e PASS EXIT:0 (leg AH idle powered=false; grinding powered=true, powdered coal 1, 64000->61600, coal 0; after craft powered=false; no input/no energy powered=false) and SELFTEST EXIT:1. Package built twice byte-identical (266,359 B, sha256 011cb0375b41ea0393ef55e57d30dc34bef6e4db0ed1e4c67e7a105d3ff53998), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-20"
 game = "26.3"
