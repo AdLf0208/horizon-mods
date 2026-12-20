@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "8fa35c9672c66cf3cc30fff7eca05fccaf29d10bff766fad214fca3bf68547d9"
+changelog = """Storage list paging: menu pages list resources (page 1 slot 301 stone label 1 next arrow at 292 27; page 2 slot 301 obsidian label 2 prev arrow at 249 27; back restores stone), 14-slot list allows all 256 resources; 53 tests, 0 warnings; hosted red 50668470899 (51 passed 2 failed), green 50682672443 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (page click moved list, not first slot); failures kept honestly; harness arena floor extended x=64. Package built twice byte-identical (209,140 B, sha256 8fa35c9672c66cf3cc30fff7eca05fccaf29d10bff766fad214fca3bf68547d9), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"
