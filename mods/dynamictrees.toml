@@ -34,6 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.35"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "20d958cea489593f643201172a608e04e24eb7b3f72745b7892abc5885c18a27"
+changelog = """Branch stripping: Species.stripped_branch for 19 species plus strip_branch/is_species_branch; BranchPart strips with #minecraft:axes, wears axe by 1 via ItemPlace::PlayerHand::edit (none in creative), plays minecraft:item.axe.strip; pulse/felling accept stripped branch; 19 stripped branch blocks with blockstates/models/loot/3 tags/minecraft:logs_that_burn; carry 545 files; 136 tests, 0 warnings; hosted red 50669423390 (133 passed 3 failed), green 50675049782 SHOT_GATE=PASS frames=9 (read-open/deleted), default e2e PASS EXIT:0 (axe -> stripped_oak_branch with axe damage 0->1; empty hand/stick leave branch; stripped base keeps species record; tagged stripped branch and drops stripped log) and SELFTEST EXIT:1. Package built twice byte-identical (1,091,563 B, sha256 20d958cea489593f643201172a608e04e24eb7b3f72745b7892abc5885c18a27), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.34"
 published = "2026-12-20"
 game = "26.3"
