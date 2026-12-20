@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "31a99cb589e25d8f091a8441b1dc7f033b5c2f4a9047a6be29e81582f37027b8"
+changelog = """PSD after-use on successful room exit: AfterUseEffect + after_use_effect rule, damage_psd_on_exit rule default off, BREAK consumes one PSD via equip_slot/hand write, DAMAGE no-op (PSD has no durability), creative exempt; 69 tests, 0 warnings; hosted run 50598018567 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (rule off keeps PSD; after_use=break consumes -> 0 PSD; do_nothing keeps) and SELFTEST EXIT:1 (expected 1 got 0). Package built twice byte-identical (106,552 B, sha256 31a99cb589e25d8f091a8441b1dc7f033b5c2f4a9047a6be29e81582f37027b8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-20"
 game = "26.3"
