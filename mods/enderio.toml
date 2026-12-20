@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "afcd6fc46dad8b231e9d27e0f5eca15a553e2c672fefa480d59905d90cf7c7d1"
+changelog = """Capacitor family: octadic/double-layer capacitor items + recipes and Stirling slot 301 capacitor install; generation modifier 140% (120 FE/t), capacity 576,000 FE and burn 840 -> bank exactly 100,800 FE vs control 19,200; 144 tests, 0 warnings; hosted run 50589616457 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (248,900 B, sha256 afcd6fc46dad8b231e9d27e0f5eca15a553e2c672fefa480d59905d90cf7c7d1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
