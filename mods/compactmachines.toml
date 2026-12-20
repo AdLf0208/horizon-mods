@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "cb5a1bf141319943dbc05d4cddc365905e16611785923e2f985f408dd93720b8"
+changelog = """Jar player-target forms of give and teleport: typed player argument branches give <player> new|existing and teleport <player> <room> (argument name room sorts after player to avoid greedy text swallowing selector); 78 tests, 0 warnings; hosted red 50657133230 (77 passed 1 failed), green 50672583578 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (give @s new tiny, give @s existing A, teleport @s into A, unknown room refused, @p[tag=...] No player was found) and SELFTEST EXIT:1 (teleport @s arrived in room 30008 1 30008 instead of staying Overworld). Package built twice byte-identical (116,356 B, sha256 cb5a1bf141319943dbc05d4cddc365905e16611785923e2f985f408dd93720b8), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
