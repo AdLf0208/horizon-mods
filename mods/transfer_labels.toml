@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "f4f0d36d415747e92e5098ed5ef54455e619f60aa17493821b4fcb60d9505e83"
+changelog = """Honest X billboard comparison: Camera/Billboard::screen_rect rules, face-cropped still control (two unlabelled frames differ 0 px) vs labelled frame differs 18,815 px, flake gate disproves atlas/model ordering; 163 tests, 0 warnings; hosted run 50595817038 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 and SELFTEST EXIT:1 (X inversion first). Package built twice byte-identical (115,268 B, sha256 f4f0d36d415747e92e5098ed5ef54455e619f60aa17493821b4fcb60d9505e83), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
