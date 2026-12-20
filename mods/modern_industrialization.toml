@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.57"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "496df1875b7da5664bff4f8bb6cc96ff0dbddbe25bbf3ee94ede62db69409db9"
+changelog = """Nuclear components batch: nuclear_alloy_machine_casing_pipe cube-all block, nuclear_item_hatch/nuclear_fluid_hatch casing cubes with hatch overlays, five fuel rods (uranium/le_uranium/he_uranium/le_mox/he_mox) items, c:plates/nuclear_alloy tag and 9 regenerated assembler rows (1987 total; 3107 recipes); 229 tests, 0 warnings; hosted red 50673960407 (227 passed 2 failed), green 50675774826 SHOT_GATE=PASS frames=9 (read-open/deleted), default e2e PASS EXIT:0 (BU39 nuclear item hatch made 1 from 8 plates + 1 hatch for exactly 16000/32000 FE, inputs consumed) and SELFTEST=assembler 50681855887 EXIT:1 (BU39 inverts first). Package built twice byte-identical (1,545,468 B, sha256 496df1875b7da5664bff4f8bb6cc96ff0dbddbe25bbf3ee94ede62db69409db9), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.56"
 published = "2026-12-20"
 game = "26.3"
