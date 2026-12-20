@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "313ebf4da03f606da5746d4746276511c8fe0b28aeb35105cf96f45fabd7b9f4"
+changelog = """Travelling sound: create_hypertube:traveling event loops while local player rides (client tick move with traveller, stop at ride end), generalized loop_action shared with suction loop, sounds_state readout; 41 tests, 0 warnings; hosted runs 50593225724/50596901886 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (leg V state=playing/census 1 mid-ride, state=none/census 0 after) and SELFTEST=7 EXIT:1 (after ride names none expected playing). Package built twice byte-identical (154,875 B, sha256 313ebf4da03f606da5746d4746276511c8fe0b28aeb35105cf96f45fabd7b9f4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-20"
 game = "26.3"
