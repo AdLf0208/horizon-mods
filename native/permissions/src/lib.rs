@@ -32,6 +32,11 @@ const EXPIRY_TICKS: u64 = 20;
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
     fn register(&self, r: &mut dyn mod_api::Registrar, _: &mod_api::RegistrationContext) {
+        r.register_command_argument("filter", command::NameArgument::Tree);
+        r.register_command_argument("role", command::NameArgument::Role);
+        r.register_command_argument("track", command::NameArgument::Track);
+        r.register_command_argument("role_ref", command::NameArgument::RoleRef);
+        r.register_command_argument("track_ref", command::NameArgument::TrackRef);
         r.register_command_argument("node", command::NodeArgument);
         r.register_command_argument("set_spec", command::SetSpecArgument);
         r.register_command_argument("settemp_spec", command::SetTempSpecArgument);
@@ -218,6 +223,7 @@ mod tests {
             window: 3,
             subject: store::Subject::Role("mod".into()),
             page: 0,
+            pages: 1,
             shown: Vec::new(),
         };
         store::with(|s| s.menus.insert(uuid, menu));

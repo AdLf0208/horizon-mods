@@ -95,7 +95,7 @@ default to operator level 3, the level vanilla needs for `/op`, so operators can
 | `/perm role <role> permission set\|settemp\|unset ...`, `parent add\|remove <role>`, `meta ...` | A role's nodes, parents and values, as for players |
 | `/perm track <track> create`, `delete`, `info`, `append <role>`, `insert <role> <position>`, `remove <role>` | Tracks, lowest role first |
 | `/perm roles`, `/perm tracks` | The lists |
-| `/perm tree [prefix]` | The declared nodes the server has asked about, with their types and defaults |
+| `/perm tree [filter]` | The declared nodes the server has asked about, with their types and defaults. Search any part of a name, ignoring case |
 | `/perm log [page]` | The audit log, newest first |
 | `/perm info` | Whether the mod is the selected handler, and counts |
 | `/perm reload` | Read `permissions.toml` and `messages.toml` again |
