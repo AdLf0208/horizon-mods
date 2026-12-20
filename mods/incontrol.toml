@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "f53592f140a7ef9ad364780f1dd42455a903eaa583b794d8d5ec839721f86eb7"
+changelog = """/incontrol days command: set_day_counter writes the shared phase clock day counters, /incontrol days prints Current day is N, /incontrol days <n> sets silently; 203 tests, 0 warnings; hosted red 50661416604 (E0599 missing set_day_counter), green 50666199219 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (days 0 -> phase dc absent; days 5 silent -> reads 5; mindaycount:5 phase dc present; set back removes) and SELFTEST EXIT:1. Package built twice byte-identical (115,624 B, sha256 f53592f140a7ef9ad364780f1dd42455a903eaa583b794d8d5ec839721f86eb7), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
