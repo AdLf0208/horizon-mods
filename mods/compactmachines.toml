@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "ede9c4b852fcd645ed1ce1aa2dee5666a867450110f322225d5db25ef574c268"
+changelog = """PSD real item cooldown: PSD_COOLDOWN_TICKS/device_on_cooldown/cooldown_line rules, PlayerRef::set_item_cooldown on item's own group replacing in-memory timer, /compactmachines info prints Cooldown percent/ticks or none; 71 tests, 0 warnings; hosted run 50607792345 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (cooldown 0.96 24/25 after exit; click inside cooldown stays at 2 100 2; after 30 ticks none; same click enters room) and SELFTEST EXIT:1 (expected a move). Package built twice byte-identical (107,941 B, sha256 ede9c4b852fcd645ed1ce1aa2dee5666a867450110f322225d5db25ef574c268), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-20"
 game = "26.3"
