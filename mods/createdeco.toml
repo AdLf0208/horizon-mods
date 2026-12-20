@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.14"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "bdce091b300b136a54453f8678c21600cbb8be11f267173d74b2e1a17fad7423"
+changelog = """Pane connection states: PaneSide/PaneNeighbour/PaneConnections rules compute 16 connection subsets; e2e proves all 16 exact for iron, copper and minecraft:glass_pane (48 arrangements, vanilla booleans equal), run/corner states, stone attaches east only; 39 tests, 0 warnings; hosted run 50602923573 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (187,619 B, sha256 bdce091b300b136a54453f8678c21600cbb8be11f267173d74b2e1a17fad7423), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.13"
 published = "2026-12-20"
 game = "26.3"
