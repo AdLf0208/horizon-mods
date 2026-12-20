@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "652b82466c328caa721e72236172d9383643a26110f2a7abbc191796532eb492"
+changelog = """Chunk/light toggle action-bar messages: chunk_action_bar/light_action_bar rules + styled Text show_action_bar at F9/F7 hooks with light action-bar log readback; 100 tests, 0 warnings; hosted red 50629005996 (98 passed 2 failed), green 50635381986 SHOT_GATE=PASS frames=122 (12 read-open/deleted), default e2e PASS EXIT:0 (F9 red delta 3105 parsed Chunk Border Overlay: CORNERS; F7 yellow delta 2151 Light Overlay Enabled; again 2223 Disabled) and SELFTEST EXIT:1 (147 inversions). Package built twice byte-identical (60,347 B, sha256 652b82466c328caa721e72236172d9383643a26110f2a7abbc191796532eb492), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-20"
 game = "26.3"
