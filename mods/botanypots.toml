@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "39e60936068d0739eb6f81e220209cf6c3869b5bfaf14a8aa37c87bd4bed0fc8"
+changelog = """Sugar cane crop with either soil tag (#minecraft:sand or #minecraft:dirt): Crop.soil Tag|AnyOf seventh CROPS row and pot growth gate; 50 tests, 0 warnings; hosted run 50560037518 SHOT_GATE=PASS frames=1 read-open, default e2e PASS EXIT:0 (sugar cane 15->59 on sand, 15->60 on dirt, required 1200, harvest 1, pot reset, seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (530,340 B, sha256 39e60936068d0739eb6f81e220209cf6c3869b5bfaf14a8aa37c87bd4bed0fc8), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-19"
 game = "26.3"
