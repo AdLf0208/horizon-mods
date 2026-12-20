@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.37"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "3c535631cbea085dc3811407116a183dd7058aef7364fbf112fb93ca32fc1abd"
+changelog = """Reinforced normal stone slab pair (124th pair): converts minecraft:stone_slab to securitycraft:reinforced_normal_stone_slab copying type + waterlogged (6 states), vanilla hardness 2.0, item/block/lang/tag; 316 tests, 0 warnings; hosted red 50666536652 (314 passed 2 failed), green 50671016549 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 phase 146 (stone_slab[type=top,waterlogged=true] -> reinforced_normal_stone_slab[type=top,waterlogged=true]) and SELFTEST=normal-stone-slab 50678834360 EXIT:1. Package built twice byte-identical (501,836 B, sha256 3c535631cbea085dc3811407116a183dd7058aef7364fbf112fb93ca32fc1abd), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.3.36"
 published = "2026-12-20"
 game = "26.3"
