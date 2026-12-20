@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "36f9ca5b2ae55cc777b3f292bf33069a373202b5fdeb5169f96cdcdb95e3ce1f"
+changelog = """Rice-seed click keeps its seed: RiceSeedPart answers use_on on both sides with rice_seed_plants rule (full water source over dirt) via InteractionResult::Fail before consumption; 97 tests, 0 warnings; hosted run 50608478192 SHOT_GATE=PASS frames=23, default e2e PASS EXIT:0 (before seeds=2; farmland click changed=false inventory_change={} seeds=2 above air ground farmland 0 items within 8; paddy leg plants and spends one) and SELFTEST EXIT:1 (seeds 2 expected 1). Package built twice byte-identical (380,727 B, sha256 36f9ca5b2ae55cc777b3f292bf33069a373202b5fdeb5169f96cdcdb95e3ce1f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-20"
 game = "26.3"
