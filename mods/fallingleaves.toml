@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.13.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "2063208f58a0f36394d4325dd0d8fad73babd3425447228e2fb1a2fab0e3630c"
+changelog = """Per-kind leaf frame count: CONIFER_FRAMES/leaf_frames, kind-tagged MotionSample/MotionWindow, FallingLeaf kind per provider; 55 tests, 0 warnings; hosted run 50585294996 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (conifer window kind=conifer samples=7958 frames=0,1,2 never 3/4; regular oak frames=0..4) and SELFTEST EXIT:1 (29 inversions). Package built twice byte-identical (49,840 B, sha256 2063208f58a0f36394d4325dd0d8fad73babd3425447228e2fb1a2fab0e3630c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.12.0"
 published = "2026-12-20"
 game = "26.3"
