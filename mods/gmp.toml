@@ -1,0 +1,41 @@
+id = "gmp"
+kind = "native-mod"
+name = "GothenMusicPlayer"
+summary = "游戏内音乐播放器：本地曲库与歌单、10 段均衡与音效预设、3D 歌词、32 槽封面墙、灵动岛与五套主题。In-game music player: equalizer, 3D lyrics, cover wall."
+description = """An in-game music player for [Horizon](https://github.com/horizon-rust/horizon), written in Rust as a native mod. It is a rewrite of the author's own Java mod, Gothen Music Player; no code or assets from other players are taken.
+
+## What it does
+
+- **Library and playlists**: reads a folder of local music through the mod's own library index, with per-track LRC lyrics and embedded cover art.
+- **Audio chain**, five presets plus per-band control: a 10-band equalizer, bass boost, stereo widening, reverb and a limiter, applied in the mod's decode-to-stream path.
+- **3D lyrics**: lyric lines laid out in the world in front of the camera, with a per-line depth and fade policy that keeps the current line readable and the next ones receding.
+- **Cover wall**: a 32-slot texture pool holding the current and upcoming covers, so switching tracks does not stall on a texture upload.
+- **Dynamic island**: a compact now-playing strip that shows the track, progress and the lyric line without covering the HUD.
+- **Themes**: five colour themes, all drawn from one theme table.
+
+## Requirements and limits
+
+- Horizon 26.3, API 0.2, side client. Native mod, so it compiles on first launch.
+- This build is pinned to Horizon `5633501b` / mixins `ddd9700b`, which is older than the current registry engine; the `[native] http` permission is not declared, so the online playlist JSON (`gmp/online.json`) is unavailable in this build. Local folders, the equalizer, 3D lyrics and the cover wall are unaffected.
+- Native code runs with the player's permissions; the source is in the linked repository and this page's file is that source.
+
+Package: gothenmusicplayer-0.3.0.hmod, 77,815 B, SHA-256 1232287d6bb44b826df16825c40a6642b19100ce0851594a50061eb59895f7d0, direct release asset: https://github.com/GothenX/GothenMusicPlayer-rust/releases/download/v0.3.0/gothenmusicplayer-0.3.0.hmod
+
+Source: https://github.com/GothenX/GothenMusicPlayer-rust (MIT)
+"""
+authors = ["Gothen"]
+owners = ["GothenX"]
+owner_ids = [195327794]
+license = "MIT"
+source = "https://github.com/GothenX/GothenMusicPlayer-rust"
+icon = "icons/gmp.png"
+categories = ["utility"]
+tags = ["music", "audio", "player", "lyrics", "equalizer", "hud", "library"]
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-20"
+game = "26.3"
+file = "gothenmusicplayer-0.3.0.hmod"
+sha256 = "1232287d6bb44b826df16825c40a6642b19100ce0851594a50061eb59895f7d0"
+changelog = "首个提交：本地曲库与歌单、10 段均衡与音效预设、3D 歌词、32 槽封面墙、灵动岛、五套主题。First submission of the Rust rewrite: library, equalizer presets, 3D lyrics, cover wall, dynamic island and five themes."
