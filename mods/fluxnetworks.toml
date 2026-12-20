@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "bf90ecc2e37413de0df50b4c0ffdfeabcb66b34d1e181105c33eb812a1094309"
+changelog = """Device menu surface: every device and controller declares one-slot block container with content menu type fluxnetworks:device_menu; DeviceMenuPart::menu_slot_rules governs cell (menu_cell_limit: mod items engine limit, others 0); block entity part lays out screen and right_click_block opens it via Player::open_menu; 137 tests, 0 warnings; hosted red 50634996961 (four E0425 menu_cell_limit), green 50667664286 SHOT_GATE=PASS frames=19 default e2e PASS EXIT:0 and SELFTEST=menu-surface 50672625190 EXIT:1. Package built twice byte-identical (233,010 B, sha256 bf90ecc2e37413de0df50b4c0ffdfeabcb66b34d1e181105c33eb812a1094309), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-20"
 game = "26.3"
