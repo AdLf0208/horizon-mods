@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.58"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "26a0161dc4f7482f126504989070de9c5126015352a29c29a5f79a0a4cfbc353"
+changelog = """Fragment Forge grinder family sweep: 45 resolved grinder recipes (31 carried + 14 new: ten dye files, ore/nickel, three recycle files), JAR_TAG_FILES/carried_tag, 28 generated data files, grinder_tag_case phase GL + SELFTEST=grindertag; 309 tests, 0 warnings; hosted run 50590839715 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (GL cases incl. dye/nickel/recycle with energy 256) and SELFTEST=grindertag EXIT:1 (ENERGY 0 expected 256). Package built twice byte-identical (639,713 B, sha256 26a0161dc4f7482f126504989070de9c5126015352a29c29a5f79a0a4cfbc353), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.57"
 published = "2026-12-20"
 game = "26.3"
