@@ -35,6 +35,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "e52a51f7e1e610c6fa6f7bbd8e1f0e4fbc974cad0c95f15cbe0ff985eece76be"
+changelog = """Droopvine feature type: undergarden:droopvine FeatureType (origin air + base stone, 100 attempts, length/plan rules, glowy per segment, aged head), droopvine/droopvine_patch carried into seven biomes; 62 tests, 0 warnings; hosted runs 50576897900/50580379976 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (J droopvine 132, Overworld 0) and SELFTEST EXIT:1 (found 132 must fail). Package built twice byte-identical (276,450 B, sha256 e52a51f7e1e610c6fa6f7bbd8e1f0e4fbc974cad0c95f15cbe0ff985eece76be), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-20"
 game = "26.3"
