@@ -1,0 +1,26 @@
+id = "crystalix"
+kind = "mod"
+name = "Crystalix"
+summary = "A Horizon port of crystalix."
+description = """
+A port of [crystalix](https://github.com/Satherov/Crystalix) by Satherov.
+
+First publication of a content-only data port: three glass blocks, the wand item, four shaped recipes, three loot tables, eleven tags, four advancements and six languages. The pin's recipe dialect rejects the artefact's c: tags, object-form ingredients and condition shape, so three minimal rewrites were proved from the failure log and applied; the original c: ingredients are recorded blocked(c-tags-unadmitted) rather than silently accepted. Proven by crafting all four recipes in game with every ingredient consumed and a loot table dropping one item, against an unmodded control and an inverted self-test. Kind is mod from 0.1.0 because the tier is data and the code families are not ported; fits correctly does not apply to a code-free package.
+"""
+authors = ["Satherov, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/AdLf0208/crystalix"
+icon = "icons/crystalix.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-19"
+game = "26.3"
+file = "crystalix.hmod"
+sha256 = "c453a711773758f15308530ccc225e1b6d45d7e7dc4c4da962743d154992ac3d"
+changelog = """Advancement criteria key fix: 26.3 reads conditions.recipes (not conditions.recipe) so has_the_recipe can pass; tools/carry.py renames key and 93 files regenerate (--check clean), both manifests 0.2.2; harness grants/unknown/already-have and criterion-trigger probes via @s[advancements={id={criterion=true}}], two new inversions. In game four grant lines, four already-have, unknown refused, recipe give Unlocked 1 recipe, has_the_recipe=1 done=1; default PASS + EXIT:0, inverted SELFTEST EXIT:1 7 inversions. Green run 50451647668 (groundbox): package x2 byte-identical 53,354 B sha256 c453a711773758f15308530ccc225e1b6d45d7e7dc4c4da962743d154992ac3d, CHECK_EXIT=0, FITS_EXIT=2; 1 frame read-open."""
