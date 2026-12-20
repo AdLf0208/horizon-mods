@@ -1,5 +1,5 @@
 //! The server half of proximity voice chat on Horizon: it answers the voice
-//! chat clients' handshake (sent over Horizon's mod messages) and relays their
+//! chat clients' handshake (sent over `voicechat:` plugin channels) and relays their
 //! voices over UDP to the players who should hear them, by distance and
 //! group. Players without a voice chat client never hear of it: nothing is
 //! sent to a player until their client asks.
@@ -19,7 +19,7 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-/// `config/voicechat-server.json`.
+/// `config/voicechat_server.toml`.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(default)]
 pub struct Config {
@@ -66,6 +66,16 @@ pub struct Player {
     pub name: String,
     pub dimension: String,
     pub position: [f64; 3],
+}
+
+/// Counts for `/voicechat status`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Stats {
+    /// Players whose client asked for a secret.
+    pub clients: usize,
+    /// Of those, the ones whose voice connection answers.
+    pub connected: usize,
+    pub groups: usize,
 }
 
 /// A message for a player's client: (player, channel, data).
@@ -299,6 +309,16 @@ impl Server {
             if let Some(s) = st.player_state(uuid) {
                 st.tell_all(proto::STATE, proto::state(&s));
             }
+        }
+    }
+
+    /// What the relay holds now, for `/voicechat status`.
+    pub fn stats(&self) -> Stats {
+        let st = lock(&self.shared.state);
+        Stats {
+            clients: st.clients.len(),
+            connected: st.clients.values().filter(|c| c.connected).count(),
+            groups: st.groups.len(),
         }
     }
 
