@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "c8f88592bdaef61fc03551aad1771f6f7183ac25cbeaa2f4853057572ed7dfb6"
+changelog = """Request system pickup family: dropped item entity inside the colony opens a Pickup request, colony courier (town hall, one round per 40-tick work interval) waits out vanilla pickup delay then carries item into colony chest and clears request, item outside colony opens no request; 159 tests, 0 warnings; hosted red 50649619132 (154 passed 5 failed), green 50660093570 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (1 pickup request iron_ingot, courier carries into chest, outside-colony ingot remains and opens no request) and SELFTEST EXIT:1. Package built twice byte-identical (132,795 B, sha256 c8f88592bdaef61fc03551aad1771f6f7183ac25cbeaa2f4853057572ed7dfb6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
