@@ -20,6 +20,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.21"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "59dd6e6707b6a6373e29bb85c05f4d0100e128213da8833559434e6b71b92ec5"
+changelog = """Pause-gate tick counter readback: runtime tick_counter_advances(enabled, screen) and pause_readback(screen, pauses, ticks); LIGHT_TICKS advances only after enabled and non-pause screen checks, readback prints ticks=<n>; 113 tests, 0 warnings; hosted red 50682320600 (111 passed 2 failed), green 50683097643 SHOT_GATE=PASS frames=140 (6 read-open/deleted), default e2e PASS EXIT:0 (pause entry/exit ticks=24 == 24 frozen; inventory ticks 75 -> 124 rise) and inverted SELFTEST EXIT:1 with 173 rejected assertions. Package built twice byte-identical (66,992 B, sha256 59dd6e6707b6a6373e29bb85c05f4d0100e128213da8833559434e6b71b92ec5), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.20"
 published = "2026-12-20"
 game = "26.3"
