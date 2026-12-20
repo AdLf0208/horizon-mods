@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "f4fa95e5050c1d6472da6df094918c2139f4b3d553cc47ac4db4815b3ccf7547"
+changelog = """Saved network state across world reload: restore_player pure rule seeds only an empty live simulated inventory from saved_player (nonempty inventory remains truth), restore_player_slots reads saved_player beside the fluid/energy stores and restores the player before moves; bucket_click now waits two ticks after aim. 96 tests, 0 warnings; hosted red 50646185536 (player 0 items after relaunch) and unit 50650397735 (E0425 restore_player), green 50654983557 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (PS3 0 -> PS4 player cobblestone x8 -> PS5 fluids 1000 mB -> PS6 energy 5000 FE -> PS7 all three after save+quit+relaunch -> PS8 chest exports cobblestone x8) and SELFTEST=B EXIT:1. Package built twice byte-identical (136,631 B, sha256 f4fa95e5050c1d6472da6df094918c2139f4b3d553cc47ac4db4815b3ccf7547), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
