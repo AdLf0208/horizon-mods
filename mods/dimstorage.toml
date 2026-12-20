@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "e73b24e71d6571dc312e9141aea8bc5ab9e362cad84761945c3918dbbdb366aa"
+changelog = """Tank in-world fluid renderer: runtime tank_fluid_box(amount) geometry (upstream DimTankRenderer), TankBlock block_entity_update_tag sends fluids, block_entity_submit draws full-bright fluid_box, tick_tank re-syncs when shown contents change; 82 tests, 0 warnings; hosted red 50639979741 (81 passed 1 failed), green 50658690486 SHOT_GATE=PASS frames=30 (4 read-open/deleted), default e2e PASS EXIT:0 (empty 0, 8,000 mB 3259 px, 16,000 mB 2468 px, drained 0; water bucket HUD icon 216) and SELFTEST=tankrenderer EXIT:1. Package built twice byte-identical (150,538 B, sha256 e73b24e71d6571dc312e9141aea8bc5ab9e362cad84761945c3918dbbdb366aa), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-20"
 game = "26.3"
