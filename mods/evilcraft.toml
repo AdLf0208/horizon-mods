@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "f699204cc582c478c61e0f08ba5154a32d07369138f6260cd031a21ced45d225"
+changelog = """Sanguinary Environmental Accumulator: block/entity/menu/screen, virtual tank over eight blood tanks, rain recipe 60,000 mB over 100 ticks (1200x50), clear-weather CLEAR output, self-break with pickaxe; 148 tests, 0 warnings; hosted run 50543869131 default e2e PASS EXIT:0 and family inversion 50559832029 SELFTEST=sanguinary EXIT:1 (spent 60000 mB, expected 0; tank 128000->68000). Package built twice byte-identical (384,172 B delivered, sha256 f699204cc582c478c61e0f08ba5154a32d07369138f6260cd031a21ced45d225), check/fits EXIT:0; 11 frames read-open deleted.
+"""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-19"
 game = "26.3"
