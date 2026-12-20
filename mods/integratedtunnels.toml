@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "124ff08a7d1ee2a9894bfb03091f3f0eac0ba3422a23d6a7971cf0a91f0343c8"
+changelog = """Component fidelity in settings menu click stacks: MenuClick carries stack state and same_stack (item + state) drives merge/gather plans, cable fills state with store Patch (stack_shape/player_slot_stacks) while drag keeps id shape; 94 tests, 0 warnings; hosted red 50616760039 (93 passed 1 failed PickupAll), green 50617882112 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (S16 marked stick gathered alone plain stick stayed; S17 equal components gathered both) and SELFTEST EXIT:1. Package built twice byte-identical (135,203 B, sha256 124ff08a7d1ee2a9894bfb03091f3f0eac0ba3422a23d6a7971cf0a91f0343c8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
