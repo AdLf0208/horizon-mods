@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "4c61c6661ce08314775e10cd94ad403437e72acbfc8cd7ae1fc5dee66559611c"
+changelog = """Wraith model row + twilight_prediction item carry: WRAITH 11th model (sim_cost 512, matrix input, twilight_prediction x1 base drop, glowstone_dust x32 fab row) and twilight_prediction item assets/lang/tab; 76 tests, 0 warnings; hosted red 50628085679 (75 passed 1 failed), green 50629202118 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (wraith runs twice 2,000,000->1,877,632->1,755,264 FE (-122,368=239x512 each), base drop twilight_prediction x1/x2, predictions fab glowstone_dust x32/x64, earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (85,827 B, sha256 4c61c6661ce08314775e10cd94ad403437e72acbfc8cd7ae1fc5dee66559611c), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.47"
 published = "2026-12-20"
 game = "26.3"
