@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "643fe515b37f2afbf30ce383770858ca291c9e37ca933540407ea2df3429bc93"
+changelog = """Detached camera while riding: Ride::point_behind/CAMERA_BEHIND/CameraPose/detached_camera rules write drawn camera at a run point behind traveller during ride, off after; 40 tests, 0 warnings; hosted runs 50583554322/50585060597 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (leg U camera off -> pose at [204.5,101.5,10.5] ride/player [208.4,...] -> off back on player; ctl camera active=false control) and SELFTEST=6 EXIT:1. Package built twice byte-identical (153,502 B, sha256 643fe515b37f2afbf30ce383770858ca291c9e37ca933540407ea2df3429bc93), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-20"
 game = "26.3"
