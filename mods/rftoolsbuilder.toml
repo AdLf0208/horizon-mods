@@ -43,6 +43,30 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "cc523ea9dd649c5fa9672b6bda0d2e5f48a3bd3b7c48d8ee703603b2f6c4e103"
+changelog = """Space chamber infusion factor: ChamberStatus.infused from saved infusible level, chamber_cost and 27-cell pass pricing, infusion readout; 171 tests, 0 warnings; hosted run 50547437841 SHOT_GATE=PASS frames=26 across two runs, default e2e PASS EXIT:0 and SELFTEST=chamberinfusion run 50551095118 EXIT:1 (infused spent 11799 FE vs plain 13500). Package built twice byte-identical (208,375 B, sha256 cc523ea9dd649c5fa9672b6bda0d2e5f48a3bd3b7c48d8ee703603b2f6c4e103), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "e6978f2bde80f82ab59c6a03b7833f7750e290ba1cc4ae4c4b358849c41f56c0"
+changelog = """Mover controller infused level: controller_line 3-arg infused fee from saved infusable level, move_between fee/readout and mover_status infusion readout; 169 tests, 0 warnings; hosted run 50534413306 default e2e PASS EXIT:0 (infusion move 4 ticks, 750 FE vs plain 1000, controller 100000->99250) and SELFTEST=moverinfusion run 50537464868 EXIT:1. Package built twice byte-identical (208,120 B, sha256 e6978f2bde80f82ab59c6a03b7833f7750e290ba1cc4ae4c4b358849c41f56c0), check/fits EXIT:0; 26 frames read-open and deleted."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "3264cf1c43946ca920b2e091782f217c30421c6c2a309fcbab4919aa2e7030a2"
+changelog = """Shield projector own infused level: ShieldStatus.infused and infusion factor on shieldstatus; support shield_spike(infused, mode), shield_tick reads saved level via infused_of; e2e phase SELFTEST=shieldinfusion; 168 tests. In game infusion 0.5 renders 1 hits x 6.2, 125/200000 FE, cow 3.75 vs plain 1 hits x 5.0, 0/200000 FE, cow 5.0; spent on two spikes infused 1750 FE vs plain 2000 FE; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming infused shield spent 1750 FE expected plain 2000. Red 50479984010 E0560 ShieldStatus.infused and E0425 shield_spike EXIT:101; green 50488541433: 168 passed, clippy 0 warnings, package x2 byte-identical 207,612 B sha256 3264cf1c43946ca920b2e091782f217c30421c6c2a309fcbab4919aa2e7030a2, check/fits EXIT:0; 26 frames read-open."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-14"
 game = "26.3"
