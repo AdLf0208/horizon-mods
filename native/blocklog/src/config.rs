@@ -26,6 +26,16 @@ pub struct Config {
     pub log_sessions: bool,
     /// Sign text as players write it.
     pub log_signs: bool,
+    /// Items players drop and pick up.
+    pub log_items: bool,
+    /// Fires and TNT players light.
+    pub log_ignitions: bool,
+    /// What players swap with `/trade`.
+    pub log_trades: bool,
+    /// Players' deaths.
+    pub log_deaths: bool,
+    /// Teleports, portals and changes of world, respawns and spawn points.
+    pub log_movement: bool,
     /// Block changes that aren't a player's, by cause (`#creeper`, `#fire`, `#water`...).
     pub log_explosions: bool,
     pub log_fire: bool,
@@ -78,6 +88,11 @@ impl Default for Config {
             log_commands: true,
             log_sessions: true,
             log_signs: true,
+            log_items: true,
+            log_ignitions: true,
+            log_trades: true,
+            log_deaths: true,
+            log_movement: true,
             log_explosions: true,
             log_fire: true,
             log_fluids: true,
@@ -207,6 +222,10 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("line-chat", "&7{ago} &f- &3{user}&f: {message}"),
     ("line-command", "&7{ago} &f- &3{user}&f ran &7/{message}"),
     (
+        "line-event",
+        "&7{ago} &f- &3{user} &f{verb} &7{message} &7({x} {y} {z}{world})",
+    ),
+    (
         "line-sign",
         "&7{ago} &f- &3{user}&f {verb} &7\"{message}\" &7({x} {y} {z}{world})",
     ),
@@ -223,6 +242,13 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("verb-login", "logged in"),
     ("verb-logout", "logged out"),
     ("verb-sign", "wrote"),
+    ("verb-drop", "dropped"),
+    ("verb-pickup", "picked up"),
+    ("verb-ignite", "lit"),
+    ("verb-trade", "traded"),
+    ("verb-death", "died"),
+    ("verb-teleport", "teleported"),
+    ("verb-respawn", "respawned"),
     (
         "bad-action",
         "&cUnknown action \"{word}\". Use block, +block, -block, container, +container, -container, click, kill, chat, command, session or sign.",
