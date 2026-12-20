@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "6e438384581d67e4e89a97b8085a923b1655925f112fbb5f4ba75c43dc17c28c"
+changelog = """Controller facing block state: facing enum property on controller declaration with horizontal getFacingFromEntity placement rule (opposite of placer horizontal direction), blockstate variants and carried/copied models; 124 tests, 0 warnings; hosted runs 50597280486/50601595477 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (AZ placed from south -> facing=south, from east -> facing=east) and SELFTEST=controllerfacing EXIT:1. Package built twice byte-identical (200,409 B, sha256 6e438384581d67e4e89a97b8085a923b1655925f112fbb5f4ba75c43dc17c28c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-20"
 game = "26.3"
