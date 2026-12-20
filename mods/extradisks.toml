@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "a1616d4b97a3686ba688477990e65a4f0087a28a64463a36f58d3cf8c40d2347"
+changelog = """Storage block item capability: StorageItems handler registered via block_entity_capability(ITEMS), capability_slots/capacity rules; 48 tests, 0 warnings; hosted run 50560639083 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (hopper above moved 64 stone -> 63, /extradisks info 64/1,048,576 items in 1 resources 1,048,512 free, hopper below drains to 0; vanilla barrel differential 8 stone down and back) and inverted SELFTEST EXIT:1. Package built twice byte-identical (196,821 B, sha256 a1616d4b97a3686ba688477990e65a4f0087a28a64463a36f58d3cf8c40d2347), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-19"
 game = "26.3"
