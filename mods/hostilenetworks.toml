@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "2d308c8d8e27690a271e6a730fb3e39fb2541b19849ecfb9ddcc15e231ec2926"
+changelog = """nether_quartz_ore model row: NETHER_QUARTZ_ORE const + MODELS entry + runtime test (jackpot row gemstone x8, self_aware); phase 52 e2e double loop (2,000,000 -> 1,938,816 -> 1,877,632 FE decrement 239x256, netherrack x1/x2, fab quartz x12/x24); 74 tests, 0 warnings; hosted red 50608899998 (73 passed 1 failed), green 50610268484 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (83,901 B, sha256 2d308c8d8e27690a271e6a730fb3e39fb2541b19849ecfb9ddcc15e231ec2926), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-20"
 game = "26.3"
