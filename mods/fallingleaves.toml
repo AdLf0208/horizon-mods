@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.17.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "6728eb0e851d3f4bac2fd04ac58890dd6b84b74ec10e674fb0253fe1b58ebf74"
+changelog = """Decay snow burst on client: random_tick queues decaying leaf and client_tick_pre runs upstream 2*maxDecayLeaves binomial on client level via on_block_state_change/server->client handoff, host reads via ClientHost; 70 tests, 0 warnings; hosted red 50611278166 (67 passed 3 failed), green 50619134921 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (DSN0=326->DSN1=333 snow-topped decaying leaf; no-snow stays 333; 38 inversions) and SELFTEST EXIT:1. Package built twice byte-identical (56,876 B, sha256 6728eb0e851d3f4bac2fd04ac58890dd6b84b74ec10e674fb0253fe1b58ebf74), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.16.0"
 published = "2026-12-20"
 game = "26.3"
