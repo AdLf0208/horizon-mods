@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "ab73d7e09982c783968a7bf380087dba144c7e51abafde83769462cd44d3505d"
+changelog = """Alloy smelter mode widget: AlloyCraft/alloy_craft, mode type/rules and 4th menu data slot, /enderio info reports mode, real click cycles all->alloys->furnace, 1500 FE vanilla constant, mode-filtered tick and smelting conversion; 157 tests, 0 warnings; hosted red 50612234031 (72 errors), green 50618652099 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (leg AP: mode all -> click alloys -> raw iron 1 iron ingot 0 64000 FE/100 ticks -> click furnace -> output iron_ingot x1, energy 62500, raw iron 0) and SELFTEST EXIT:1. Package built twice byte-identical (262,223 B, sha256 ab73d7e09982c783968a7bf380087dba144c7e51abafde83769462cd44d3505d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-20"
 game = "26.3"
