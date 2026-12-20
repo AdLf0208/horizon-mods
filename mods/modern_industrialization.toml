@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "37ee3696c5f57af148a4049b1ba98584b32245482ab32eeb8f14d31dcbec362e"
+changelog = """Seven machine-loader machines: bronze_boiler, large/advanced/high_pressure steam boilers, hv_steam_turbine, hv_diesel_generator, steam_quarry registered as content blocks (casing + front/top overlays, declarations, self-drop loot, tags, tab, lang); assembler census 872->911 rows, 152 blocked; 220 tests, 0 warnings; hosted runs 50600431699/50604391304 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (BU32 assembles bronze_boiler x1 for 16000 FE progress 0/1000 inputs consumed) and SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,301,405 B, sha256 37ee3696c5f57af148a4049b1ba98584b32245482ab32eeb8f14d31dcbec362e), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.51"
 published = "2026-12-20"
 game = "26.3"
