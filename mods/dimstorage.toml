@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "73cd65b24d57ba200a4c592f3875488e4f20f8ce50fedeeeb9f32f2aa7bf75b3"
+changelog = """Tank screen settings toggle: texture-parameterised toggle shared in both screens, PanelPress/panel_press rule + hidden panel swallows presses, tank panel reset/draw wheel leg; 81 tests, 0 warnings; hosted red 50627604232 (80 passed 1 failed todo), green 50632906233 SHOT_GATE=PASS frames=20, default e2e PASS EXIT:0 (tank-panel closed no widgets and arrow open; open strip Owner public/field 3/Change/Lock off/Eject off; locked press hides widgets and keeps locked) and SELFTEST=tankpaneltoggle EXIT:1. Package built twice byte-identical (147,655 B, sha256 73cd65b24d57ba200a4c592f3875488e4f20f8ce50fedeeeb9f32f2aa7bf75b3), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-20"
 game = "26.3"
