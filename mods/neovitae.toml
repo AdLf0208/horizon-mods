@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "912c828fc0b2b8b21e45af82dfc29a7905a6ee5e3049fe31e08e7fe978c88d87"
+changelog = """Blood pearl recipe: 11th RECIPES row (blood pearl needs apprentice tier, 4,000 LP), carried pearl item/model/texture/lang/creative tab; 98 tests, 0 warnings; hosted run 50572357405 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (apprentice ring 500 LP ender pearl -> blood_pearl x1 after 100 ticks; weak altar differential tier 0 progress 0 keeps ender_pearl) and SELFTEST=AE EXIT:1. Package built twice byte-identical (190,544 B, sha256 912c828fc0b2b8b21e45af82dfc29a7905a6ee5e3049fe31e08e7fe978c88d87), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
