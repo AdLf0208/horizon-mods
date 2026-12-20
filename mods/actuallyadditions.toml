@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.63"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "e4deffef2ca125b4b9db9703dce24c624b07db2c67c92838c5b30591591aeda8"
+changelog = """Palis crystal cluster: six-facing cluster block, carried model/texture, loot table (silk touch block, else 2-8 Palis Crystal Shards), creative tab; 245 tests, 0 warnings; hosted run 50564324533 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 (cluster placed, break drops 2-8 shards, silk touch drops block, control air) and SELFTEST=palis-cluster EXIT:1 (break dropped 5 shards). Package built twice byte-identical (708,165 B, sha256 e4deffef2ca125b4b9db9703dce24c624b07db2c67c92838c5b30591591aeda8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.62"
 published = "2026-12-19"
 game = "26.3"
