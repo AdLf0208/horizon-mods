@@ -31,6 +31,15 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "1d3e135f30b7e778d4e6ead7326ad6d0204714c53621aa885095926f4887eaaa"
+changelog = """Fancy armour stands: 13 stand blocks (12 woods + iron, half/facing/waterlogged), lower-half block entity with 4 equipment-filtered slots + menu, two-block placement/orphan/survival rules, click-to-menu and hand-swap, label support rule; 96 tests, 0 warnings; hosted run 50590736260 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (both halves place/read back, menu opens, helmet stored/taken, chestplate handed back, hand fills, lower break drops stand + chestplate, 16/16 states bind, label removed with support) and SELFTEST EXIT:1. Package built twice byte-identical (3,158,541 B, sha256 1d3e135f30b7e778d4e6ead7326ad6d0204714c53621aa885095926f4887eaaa), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
