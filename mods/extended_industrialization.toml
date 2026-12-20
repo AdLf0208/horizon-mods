@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.54"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "ba717b5409cf679f8be509a3531070342e1d82acaf1ba2a8c34e2c12a5f7e98d"
+changelog = """Farmer QUADRANTS planting mode: PlantingMode quadrant % plantables.size() with FarmerBlockMap quadrant assignment 0-3 around block behind controller, FarmerTile quadrant field, from_word("quadrants"); 279 tests, 0 warnings; hosted red 50635348932 (277 passed 1 failed), green 50637174623 and final 50644403130 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (same-line quadrants 2/3 under alternating both birch sapling; after farmerplanting quadrants readback planting quadrants: quadrant-2 oak sapling, quadrant-3 birch sapling) and SELFTEST=quadrants EXIT:1. Package built twice byte-identical (534,132 B, sha256 ba717b5409cf679f8be509a3531070342e1d82acaf1ba2a8c34e2c12a5f7e98d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.53"
 published = "2026-12-20"
 game = "26.3"
