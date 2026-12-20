@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.47"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "ef47c0364ef6c8c35e1b56ac32eaa6f4807880c2486510cc824f251e1ef26160"
+changelog = """redstone_ore model row: 10th block model, sim_cost 256, matrix input, cobblestone x1 base drop, deepslate variant, three fab rows redstone x16/repeater x4/comparator x4; Two predictions FE 2000000->1938816->1877632 (-61184=239x256 each), base drop cobblestone x1/x2, predictions fabricated rows exact x32/x8/x8 with earlier outputs unchanged; 75 tests, 0 warnings; hosted red 50618064013 (74 passed 1 failed), green 50618812734 SHOT_GATE=1 frame, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (84,090 B, sha256 ef47c0364ef6c8c35e1b56ac32eaa6f4807880c2486510cc824f251e1ef26160), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.46"
 published = "2026-12-20"
 game = "26.3"
