@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.27"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "3a5bec7dd8ad5b1e3a2132d376b65122370c42b30ff57ea411475e52de8167da"
+changelog = """Deployer overflow ejection: overflow slot holds non-matching hand under set filter (DeployerTick::Eject), deployer inactive while full, every face exposes [overflow, hand] take-only overflow/hand-only insert, /crb deployer reads overflow; 131 tests, 0 warnings; hosted red 50630617796 (130 passed 1 failed), green 50637720479 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 and SELFTEST EXIT:1 naming observed hand; package built twice byte-identical (143,091 B, sha256 3a5bec7dd8ad5b1e3a2132d376b65122370c42b30ff57ea411475e52de8167da), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.26"
 published = "2026-12-20"
 game = "26.3"
