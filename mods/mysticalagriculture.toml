@@ -21,6 +21,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "e7fd2d8c4c0ab2f3a7fb3cbdc51f6fd5b15f027e9281f9050a88020ae2c13e38"
+changelog = """Tier-2 coral crop: coral_seeds/essence, coral_agglomeratio 2x2 recipe, seed recipe (prudentium essence + prosperity seed base), 15 essence conversions centered on c:dyes, age-7 harvest 1 coral_essence + 1 coral_seeds and young-crop seed drop; 19 new craft_check cases including short-pattern/white-dye controls; 16 tests, 0 warnings; hosted red 50649842876 (coral_seeds missing), green 50653588708 SHOT_GATE=PASS frames=22 (all read-open/deleted), default e2e PASS EXIT:0 (growth 0->7, harvest drops, young drop, conversions) and SELFTEST EXIT:1 naming observed drops. Package built twice byte-identical (216,682 B, sha256 e7fd2d8c4c0ab2f3a7fb3cbdc51f6fd5b15f027e9281f9050a88020ae2c13e38), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"
