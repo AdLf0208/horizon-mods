@@ -30,6 +30,15 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "62c962a177aa131fa5cd70875459c733097e0c32c4baf198672622c2d6c20151"
+changelog = """Bounce fall half (living_fall): worn_bounce_level and fall_cancelled rules on living_fall, cached sneak/glide flags and player tick state; 173 tests, 0 warnings; hosted run 50535377649 default e2e PASS EXIT:0 (slime-lining fall drop 0 vs leather control drop 6) and family inversion 50559868753 SELFTEST=bounce-fall EXIT:1. Package built twice byte-identical (225,367 B, sha256 62c962a177aa131fa5cd70875459c733097e0c32c4baf198672622c2d6c20151), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-19"
 game = "26.3"
