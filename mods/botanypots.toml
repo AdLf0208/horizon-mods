@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "b7436441c350edde1e058a214887a556cfd0c0c80c979c48b34318119feb785b"
+changelog = """Sweet berry bush crop row: 10th compiled Crop for minecraft:sweet_berry_bush (seed/produce sweet_berries, age 3, 1200 ticks, dirt tag, yield 1); 53 tests, 0 warnings; hosted red 50620977058 (52 passed 1 failed), green 50622058609 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (readout growth 8/1200 required 1200, growth 16->60 +44 over 40 ticks, stone control 0, harvest inventory 1 ground 0, growth 41/1200 stored) and SELFTEST EXIT:1. Package built twice byte-identical (531,364 B, sha256 b7436441c350edde1e058a214887a556cfd0c0c80c979c48b34318119feb785b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
