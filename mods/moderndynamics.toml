@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "6f5d7c01ecaa0ffa2bd0d9ca78972dd2129e9421f755278a19d32a3665a6d4ff"
+changelog = """Stuffed-item retry: per-side saved buffer on pipe block entity keeps batch a failed insert pulled; next operation retries it first (extractor into network, attractor into inventory), info prints stuffed <side>: <n> <id>, wrench / detach hands it back; 39 tests, 0 warnings; hosted run 50612214886 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (stuffed west 4 stone, target full until slot freed then stone 4, stuffed line gone) and SELFTEST=stuffed EXIT:1 (inverted empty-into-freed chest). Package built twice byte-identical (110,060 B, sha256 6f5d7c01ecaa0ffa2bd0d9ca78972dd2129e9421f755278a19d32a3665a6d4ff), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-20"
 game = "26.3"
