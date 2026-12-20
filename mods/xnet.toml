@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "cc47b16bde5e36f0d07237ce56203d32d9cceb551a791c641851a5a5450470ee"
+changelog = """Channel enabled toggle: ChannelInfo.enabled saved field/codec, /xnet channel [on|off] syntax, controller tick gates disabled channels and ORs only enabled colours; 118 tests, 0 warnings; hosted run 50568814592 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (disabled 100 ticks destination +0, source 9->9, operations 187->187, buffer 98961->98961; re-enabled moves +9) and SELFTEST=channelenabled EXIT:1. Package built twice byte-identical (190,024 B, sha256 cc47b16bde5e36f0d07237ce56203d32d9cceb551a791c641851a5a5450470ee), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-20"
 game = "26.3"
