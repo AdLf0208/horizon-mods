@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.23"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "efee98fe33ed06402002dbbebc22a3d1a102b73f228b7630f08ece09d00eacba"
+changelog = """Deployer click modes: place block item into replaceable target, use held item through level_use_item_on_block (axe strips log, lever toggles), harvest via level_destroy_block with drop, /crb deployer mode use|harvest saved under Mode and readout mode=; 126 tests, 0 warnings; hosted run 50572992118 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (placed oak_planks, stripped log, lever powered=true, harvested stone drops cobblestone x1, unpowered placed nothing, control held planks) and SELFTEST EXIT:1. Package built twice byte-identical (137,929 B, sha256 efee98fe33ed06402002dbbebc22a3d1a102b73f228b7630f08ece09d00eacba), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.22"
 published = "2026-12-20"
 game = "26.3"
