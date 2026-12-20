@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.10"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "5117735ecf78d86c28e2dc416e1ab9bd81784a86d73d8de5e1878aceb60bcb1f"
+changelog = """Coin round trip (copper/gold/netherite): four coins press into coinstack and unpack to four coins, layered coinstack block on snow template layers=1..8 with loot 4 coins/layer, requires_tool false/random_ticks false; 32 tests, 0 warnings; hosted run 50565477772 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (loot/break 4 and 32 coins; vanilla snow layers=8 gives 8 snowballs) and SELFTEST EXIT:1. Package built twice byte-identical (137,195 B, sha256 5117735ecf78d86c28e2dc416e1ab9bd81784a86d73d8de5e1878aceb60bcb1f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-19"
 game = "26.3"
