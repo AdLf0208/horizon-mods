@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "f3ccd5d97b9527aaf8accf0a3f2c1fb360658756e65080d21ca9cb1365fec16e"
+changelog = """Copper ore block model row: hostilenetworks copper_ore data model (sim_cost 256, cobblestone base drop, raw_copper x16 row); 68 tests, 0 warnings; hosted run 50547367769 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (inference twice -61,184 FE each, base x3/x4, fabricator coal x32+raw_copper x16 -> x32) and SELFTEST EXIT:1. Package built twice byte-identical (82,834 B, sha256 f3ccd5d97b9527aaf8accf0a3f2c1fb360658756e65080d21ca9cb1365fec16e), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-19"
 game = "26.3"
