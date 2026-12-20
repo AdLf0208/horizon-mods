@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.23"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "537cfd00017553fb40752f32c2fec1e842772f7b8bfc53bb761a1b35c95fa25c"
+changelog = """Resonarium armor damage reduction: resonarium_reduced_damage/resonarium_pieces pure rules, living_damage_pre handoff + armor_hurt counted pieces; one 8-damage hit: bare 8.000, diamond 6.464, resonarium 4.848 (exact 3/4 of diamond drop); 38 tests, 0 warnings; hosted red 50612875177 (E0425), green 50620033237 SHOT_GATE=PASS frames=9, inversion 50621959894 EXIT:1, default e2e PASS EXIT:0. Package built twice byte-identical (648,017 B, sha256 537cfd00017553fb40752f32c2fec1e842772f7b8bfc53bb761a1b35c95fa25c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.22"
 published = "2026-12-20"
 game = "26.3"
