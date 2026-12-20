@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "177709646d35cd391be8d97c32a55927889c91b1faf97a8fb57e7f2037ebc8ad"
+changelog = """Advanced quarry per-broken-block edge check: adv_block_edge_cells rule and breakOneBlock area.getEdgeForPos check; sealed water source at an edge of a broken column block charges extra 125 FE and sets quarryplus:frame[damming=true], no-source scene unchanged; 133 tests, 0 warnings; hosted red 50666148658 (four E0425 adv_block_edge_cells), green 50668713893 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (AF8: no source 488/50000 FE mined 9 of 9 done; sealed source 363/50000 FE = 1512+125 and frame[damming=true]) and SELFTEST=1 EXIT:1; AF8 inversion 50674582864 EXIT:1. Package built twice byte-identical (131,329 B, sha256 177709646d35cd391be8d97c32a55927889c91b1faf97a8fb57e7f2037ebc8ad), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-20"
 game = "26.3"
