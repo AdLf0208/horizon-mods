@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "da80f6a3a5bdbf90758b1fbe5c8765f44081b89cfb03c33a14d8c81690b2c452"
+changelog = """SAG mill grinding ball: 9 ball entries incl flint, cost = energy*powerUse, outputMultiplier passes scaled by bonusMultiplier, claim and wear at craft end; 130 tests, 0 warnings; hosted run 50562659322 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (24 balls in slot 305, first grind 2400 FE claims ball, second 1680 FE = 2400*0.7, worn 1680/125000 123320 FE left; no-ball control 2400; 6 sugar-cane crafts >=4 sugar; final wear 11760) and SELFTEST EXIT:1. Package built twice byte-identical (228,645 B, sha256 da80f6a3...c452), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-19"
 game = "26.3"
