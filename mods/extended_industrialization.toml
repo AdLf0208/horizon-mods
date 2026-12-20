@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.47"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "8ba419c27c255ed855af99682378fe09e36cbf45f50b1d4fd7aab27cd01c21ae"
+changelog = """Electric honey extractor redstone control: Extractor.redstone shared RedstoneControl, with_redstone, tick gate before payment, exRs saved module, has_neighbor_signal read and readout fields, extractorrs command; 263 tests, 0 warnings; hosted run 50566258916 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (redstone low signal high allowed no, pumping 0/100 over 120 ticks holding 4000 FE, hive honey_level=3, tank 0; after block removed harvested 400 mB for 4000 FE, hive 3->2; no-module twin harvested) and SELFTEST=extractorrs EXIT:1. Package built twice byte-identical (516,423 B, sha256 8ba419c27c255ed855af99682378fe09e36cbf45f50b1d4fd7aab27cd01c21ae), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.46"
 published = "2026-12-19"
 game = "26.3"
