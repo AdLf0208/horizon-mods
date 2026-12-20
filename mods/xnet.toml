@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "a63c472714835505b9ad15b3aebbe17310dd97f2e5d89250a1f41fb247cede7b"
+changelog = """Controller distribution-mode switch via shift-click: ScreenClick::ToggleMode + screen_click(button, mode) + toggled_mode pure rules, network passes event.mode, quick-move mode1 toggles priority<->roundrobin through edit_channel saving controller_data and resetting rr offset; 128 tests, 0 warnings; hosted red 50619351821 (12 compile errors), green 50620904803 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (phase BB first shift click roundrobin window east +10 south +9; second priority window east +0 south +19) and SELFTEST=screenmode EXIT:1. Package built twice byte-identical (202,382 B, sha256 a63c472714835505b9ad15b3aebbe17310dd97f2e5d89250a1f41fb247cede7b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-20"
 game = "26.3"
