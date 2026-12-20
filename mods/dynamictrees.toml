@@ -34,6 +34,15 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.32"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "6ae3605b3a3d39d615a57349ca23dbcf534b3f582899b1183adf702fad626c8a"
+changelog = """Apple oak fruit: FruitBlock/FruitGenFeature parity for dynamictrees:apple[age=0..3] with four age models/texture and age-3-only loot; forced random ticks age fruit, ripe drops 1 apple on break and hand harvest, age-0 drops 0; 122 tests, 0 warnings; hosted red 50601043716 (115 passed 7 failed), green 50615010436 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 and SELFTEST EXIT:1 (age-0 fruit dropped no apple). Package built twice byte-identical (1,057,937 B, sha256 6ae3605b3a3d39d615a57349ca23dbcf534b3f582899b1183adf702fad626c8a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.31"
 published = "2026-12-20"
 game = "26.3"
