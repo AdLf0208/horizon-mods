@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.65"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "272842b4c640543c7bbb21e032976a25bcd3fea72ea8655ea1a1a9a77be1f9be"
+changelog = """Void crystal cluster: carried blockstate/models/texture/block declaration/loot (2-8 void_crystal_shard, silk touch drops block), creative tab; in-game placed/read back, survival break drops 7 shards, silk touch block, control cell air; 245 tests, 0 warnings; hosted run 50593780491 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 and SELFTEST=void-cluster EXIT:1. Package built twice byte-identical (714,861 B, sha256 272842b4c640543c7bbb21e032976a25bcd3fea72ea8655ea1a1a9a77be1f9be), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.64"
 published = "2026-12-20"
 game = "26.3"
