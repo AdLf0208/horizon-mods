@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "fd167f382f778380b74492e4047f1fa9a121dc26315e1ea1e6681f092c173239"
+changelog = """Controller error block state: controller_error rule (second controller on same blob sets error=true, freezes ticking), carried error model/texture and blockstate property; 122 tests, 0 warnings; hosted runs 50586238079/50588650722 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (one controller error=false moves 7 stone; two controllers error=true frozen 100 ticks source 12->12; removed moves 1) and SELFTEST=controllererror EXIT:1. Package built twice byte-identical (198,019 B, sha256 fd167f382f778380b74492e4047f1fa9a121dc26315e1ea1e6681f092c173239), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-20"
 game = "26.3"
