@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "19b45d85975d9539be767ae01076d35cf3650c00d0bff1b84da6a0d15e13e428"
+changelog = """Device join re-sets owner: device_owner_after_join on valid different target network with player joining, re_set_device_owner_on_join in Subcommand::Network, saved player_uuid updated; 134 tests, 0 warnings; hosted run 50551272132 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (guest plug uuid 404198aa -> host 11246a8d after join; guest refused after block, host answered) and family inversion 50560088719 SELFTEST=device-owner-join EXIT:1. Package built twice byte-identical (227,538 B, sha256 19b45d85975d9539be767ae01076d35cf3650c00d0bff1b84da6a0d15e13e428), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-19"
 game = "26.3"
