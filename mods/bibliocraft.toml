@@ -31,6 +31,15 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "e17956beac56e97951ae269daa6050a44df4113d6127c410da70eda61a846816"
+changelog = """Fancy crafters: 12 <wood>_fancy_crafter blocks (white glazed terracotta template plus powered+waterlogged 16 states, seven-box facing shape, MIT template/wood models, blockstates/items/recipes/loot/tags/lang/creative tab); fancy_crafter block entity 18 slots (3x3 grid/result/8 storage) and menu with pin crafting semantics; comparator filled-cell signal; powered binds from neighbor change and placement; auto-craft while powered every 6 ticks matches recipe and moves whole result to facing container/drop consuming grid with storage paid first; fixes upstream multi-count result duplication defect. 114 tests, 0 warnings; hosted red 50664527973 (14 E0432 + E0599), green 50666950913 SHOT_GATE=PASS frames=21 (1 read-open/deleted), default e2e PASS EXIT:0 (18-slot menu, 8-plank ring -> chest, stone -> none, powered binds, comparator power 8, auto-push chest) and SELFTEST EXIT:1. Package built twice byte-identical (3,299,054 B, sha256 e17956beac56e97951ae269daa6050a44df4113d6127c410da70eda61a846816), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
