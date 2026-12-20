@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "1a3fcff1f8dfdde430a358c6af580cf42d45bbc4f2a34d91c8518d23b363df05"
+changelog = """Quill item: second RedstonePenItem with durability 0, pays from inventory dust via PenWear::None; runtime is_pen_family and pen_attack plus test; support quill spend one dust / no dust no draw; content quill item json recipe creative tab items model lang; 78 tests. In game quill spent one dust 2 -> 1, no dust no draw minecraft:air; default PASS + EXIT:0, inverted SELFTEST_QUILL EXIT:1 naming expected dust 2 after draw got 1. Red 50485561405 E0425 is_pen_family + E0061 pen_attack new test EXIT:101; green 50494424801: 78 passed, clippy 0 warnings, package x2 byte-identical 103,040 B sha256 1a3fcff1f8dfdde430a358c6af580cf42d45bbc4f2a34d91c8518d23b363df05, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-17"
 game = "26.3"
