@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "78fa32b1ba9236830e13ae9d1a19d42e5145a19b74969c63a422dfb86cd2db96"
+changelog = """Cocoa crop row: 11th compiled Crop for minecraft:cocoa (seed/produce cocoa_beans, block cocoa age 2, 1200 ticks, Soil::AnyOf(minecraft:jungle_logs, botanypots:soil/jungle_log), yield 1); 54 tests, 0 warnings; hosted red 50627348285 (53 passed 1 failed), green 50627897708 SHOT_GATE=PASS frames=21 (1 new read-open/deleted), default e2e PASS EXIT:0 (cocoa on jungle_log growth 8/1200 required 1200, +44 over 40 ticks, stone control 0, bonemeal ready 1200/1200, harvest ground 1 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (531,675 B, sha256 78fa32b1ba9236830e13ae9d1a19d42e5145a19b74969c63a422dfb86cd2db96), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-20"
 game = "26.3"
