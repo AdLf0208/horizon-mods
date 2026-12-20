@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.29"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "773a49d434bd5280edc2967970663faf603a3b19bc4165059503c591930a0996"
+changelog = """Exposed cut copper slab conversion pair (116th): reinforced_exposed_cut_copper_slab <-> minecraft:exposed_cut_copper_slab with waterlogged copy, carried blockstate/models/item/loot; 300 tests, 0 warnings; hosted runs 50581548626/50583420689 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 138 converts type=top,waterlogged=true readback exact) and SELFTEST=exposed-cut-copper-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (480,562 B, sha256 773a49d434bd5280edc2967970663faf603a3b19bc4165059503c591930a0996), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.28"
 published = "2026-12-20"
 game = "26.3"
