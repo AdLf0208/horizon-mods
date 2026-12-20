@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "1a331318cdbce872a395dca021d9b83d00a6f31f5ff17f3175ededc0e698e3a7"
+changelog = """Multi-cable network store adoption: Store::merge and adopt_network_store make the network root adopt each cable's saved store in position order and clear other holders in the same transaction, so a cable joining below the old root never strands items and a bridge merges stores; in game MC0-MC5 prove both cables read the same root store, far exporter hands it on, breaking root leaves 8 on survivor while other piece reads 0 then 5, bridge merges to 13; 98 tests, 0 warnings; hosted red 50659680457 in-game and 50662889155 unit (E0425 adopt_network_store), green 50663742848 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 and SELFTEST=B EXIT:1. Package built twice byte-identical (138,215 B, sha256 1a331318cdbce872a395dca021d9b83d00a6f31f5ff17f3175ededc0e698e3a7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-20"
 game = "26.3"
