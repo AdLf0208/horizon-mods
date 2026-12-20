@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "9adc5bf4ecf70f7ebe32900da681b463d0fa214c48f1c06364d593a513073650"
+changelog = """Upgrade slots paid by drag: plain upgrade-slot display, capped-slot limit + no-room guard in runtime, drag over upgrade slots pays 4 amount while capped drag pays 63; 165 tests, 0 warnings; hosted red 50625885917 (2 failed) and in-game red 50627287012 (amount 1 vs expected 4), green 50628401414 SHOT_GATE=PASS frames=31 (2 runs) + family SELFTEST=dragup 50631301146, default e2e PASS EXIT:0 (upgrade drag amount 1->4 speed 3; capped drag amount 63 speed 4) and SELFTEST EXIT:1. Package built twice byte-identical (116,661 B, sha256 9adc5bf4ecf70f7ebe32900da681b463d0fa214c48f1c06364d593a513073650), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
