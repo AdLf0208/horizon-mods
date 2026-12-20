@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "1acb8f63b0e6d7b83e45d7a231e5bce51f2238992c0179ae9bfaf76cafb5cc49"
+changelog = """Flexible marker variant: block entity range/direction data, /quarryplus flexible readout, movement and direction semantics, quarry adoption of mined totals; 100 tests, 0 warnings; hosted run 50545359939 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (direction west minX 410..420, move west->409, north turn->minZ -6, quarry mined 0 of 400) and inversions 50548644741/50551099389 EXIT:1. Package built twice byte-identical (92,969 B, sha256 1acb8f63b0e6d7b83e45d7a231e5bce51f2238992c0179ae9bfaf76cafb5cc49), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-19"
 game = "26.3"
