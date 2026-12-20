@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "d010e7b11b3960f10a992049d1f8647d9c3b7f52818b930e34263f527074d26e"
+changelog = """Dandelion crop row: 14th compiled Crop for minecraft:dandelion on default dirt tag, seed dandelion, 1200 ticks, single-state block, own loot table harvest; 57 tests, 0 warnings; hosted red 50648795064 (56 passed 1 failed), green 50651424689 SHOT_GATE=PASS frames=24 (1 new read-open/deleted), default e2e PASS EXIT:0 (readout dirt/dandelion required 1200, growth 24->71 +47, stone control 0, harvest ground 1, pot reset 56/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (532,349 B, sha256 d010e7b11b3960f10a992049d1f8647d9c3b7f52818b930e34263f527074d26e), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
