@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.25"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "c763e2c147388f5c9e577cb9460c0b478baee6dddf6fe8c24a752915281f2612"
+changelog = """Deployer filter slot: filter slot (no face reaches it), /crb deployer filter sets from held stack / clears empty, filter= readout, activation narrowed to matching hand, non-matching insertion refused via can_place_item + click path and hopper leg proves both refusal and admission; extraction half recorded not ported; 129 tests, 0 warnings; hosted run 50603539899 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (141,398 B, sha256 c763e2c147388f5c9e577cb9460c0b478baee6dddf6fe8c24a752915281f2612), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.24"
 published = "2026-12-20"
 game = "26.3"
