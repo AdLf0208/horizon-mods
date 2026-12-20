@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "fcc9ae0f68fa5e69f71c557c5cfc725da97ebc21c7190fbafc8df504298c6459"
+changelog = """Lime concrete family (50th material): 32 styles + base group, regenerated content 6619->6898 files (+279), phases 0z25/59; 173 tests, 0 warnings; hosted run 50587411278 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (array->braid, vanilla->array, zag wraps to vanilla, light_gray still converting) and SELFTEST=limeconcrete EXIT:1. Package built twice byte-identical (2,342,918 B, sha256 fcc9ae0f68fa5e69f71c557c5cfc725da97ebc21c7190fbafc8df504298c6459), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-20"
 game = "26.3"
