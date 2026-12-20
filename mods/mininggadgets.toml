@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-19"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "e173113ac9b2ccddfe8b87b4bcd6074539e3180c5eeea6667a28b5f019646ec1"
+changelog = """Creative battery fill-on-install: energy_after_insert/energy_after_extract rules and tests plus energy writes on every upgrade-list route; no-battery control 10000/1000000 FE; install reply exact battery_creative per block 0 range 1 of 1; buffer and capacity 2147483647/2147483647 FE; after clear 1000000/1000000 FE and 10000 reads back. Red 50435285565 failed 81 passed 2 failed exactly inserting_the_creative_battery_fills_the_buffer and removing_a_battery_clamps_the_buffer_to_the_restored_capacity; green 50444872999 (groundbox): 83 tests, clippy 0 warnings, package x2 byte-identical 189,171 B sha256 e173113ac9b2ccddfe8b87b4bcd6074539e3180c5eeea6667a28b5f019646ec1, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 buffer 2147483647 expected 10000; 11 frames read-open."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-15"
 game = "26.3"
