@@ -34,6 +34,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.67"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "b508b244d26dd1f39c5aba0b1f9bc717f879b8a4a6e2d5dbd0127d638676c317"
+changelog = """Solar panel screen drawn FE gauge + text: solar constants (tier0 20000 FE capacity, 80 FE/t), solar_gauge_columns/solar_lines/shared energy_lines, solar_screen_draw + data-slot publishing, 164x37 wide gauge and 2 text lines; 241 tests, 0 warnings; hosted red 50626235828 (239 passed 2 failed), green 50627313248 SHOT_GATE=PASS frames=25, default e2e PASS EXIT:0 (10,000/20,000 FE half draws 82 columns and 10,000/20k FE + 80 FE/t lines, gauge_gui=82 text_px=256) and SELFTEST=solargauge EXIT:1. Package built twice byte-identical (876,310 B, sha256 b508b244d26dd1f39c5aba0b1f9bc717f879b8a4a6e2d5dbd0127d638676c317), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.66"
 published = "2026-12-20"
 game = "26.3"
