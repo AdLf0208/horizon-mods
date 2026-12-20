@@ -31,6 +31,15 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "c8dda52337f754fa825b29793ff52c541a4505344d989f40561a0ab70f321a6f"
+changelog = """Fancy signs: oak fancy sign block/item with facing, wall and hanging forms, waxing/unwaxing, Dinnerbone flip, line-16 refusal, /bibliocraft sign read/write both faces, saved block entity compound, wall-sign break drop, tags and state matrix; editor screen replaced by /bibliocraft sign. 108 tests, 0 warnings; hosted red 50609774951 (missing sign symbols), green 50654729554 SHOT_GATE=PASS frames=20 (1 read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (3,259,986 B, sha256 c8dda52337f754fa825b29793ff52c541a4505344d989f40561a0ab70f321a6f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
