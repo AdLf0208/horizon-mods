@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "217edc8db5fbffeb03537c7454bdb1ff010d63c16c0d14e2e002217af93fd4b0"
+changelog = """Store persistence across world reload: store_from_tag split out of store_at and tested, saved store survives save/quit/relaunch and exports named stick + plain stick differential; 95 tests, 0 warnings; hosted red 50624285852 (4 E0425 store_from_tag), green 50624928884 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (PS0 store 2 stacks with custom_name + plain; PS1 after save/quit/relaunch same line; PS2 sink Items[0] named stick, Items[1] plain stick, store 0) and SELFTEST EXIT:1. Package built twice byte-identical (135,823 B, sha256 217edc8db5fbffeb03537c7454bdb1ff010d63c16c0d14e2e002217af93fd4b0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
