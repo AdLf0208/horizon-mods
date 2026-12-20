@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "cc1b6a62abb979af15efc8e87f606030ec82ad11397ec7bda448c1a9ae7661bd"
+changelog = """Advanced quarry column sweeps: adv_sweep_box pure rule + every column target sweeps item entities, XP orbs (exp module) and chest minecarts in column box [x-5,floorY-5,z-5]..[x+5,machineY-1,z+5]; shared sweep helpers with plain quarry; falling-block sweep recorded gap; 131 tests, 0 warnings; hosted red 50636301706 (2 E0425 adv_sweep_box), green 50637581919 SHOT_GATE=PASS frames=12 (12+12 deleted) and AF5 inversion 50640366632, default e2e PASS EXIT:0 (at x=500 not %3, 3-diamond entity stored/removed -> 287/50000 FE mined 1 of 1 done inventory diamond x3 cobblestone x2; 6-block entity stays; chest cart 2 diamonds stored cart removed) and SELFTEST EXIT:1. Package built twice byte-identical (128,757 B, sha256 cc1b6a62abb979af15efc8e87f606030ec82ad11397ec7bda448c1a9ae7661bd), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-20"
 game = "26.3"
