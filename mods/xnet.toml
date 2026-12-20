@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "4f80c0eb0d2c0b0506a0ff842ac12e97630782ac0b11c71728b877425a9386c9"
+changelog = """Controller screen filter ghost slots: second menu row with one filter slot per channel showing the first saved filter entry; left click writes carried or selected held item to every item side of the channel, empty/right click clears all item sides using saved ItemSettings filters that /xnet filter also edits; 132 tests, 0 warnings; hosted red 50628933759 (16 missing filter symbols), green 50644933760 SHOT_GATE=PASS frames=2 default e2e PASS EXIT:0 (filter slot dirt -> filter dirt on all three item sides; filtered window delta 0+0; right click clears; 5 destinations), counterfactual 50653525487 SELFTEST=screenfilter EXIT:1. Package built twice byte-identical (204,900 B, sha256 4f80c0eb0d2c0b0506a0ff842ac12e97630782ac0b11c71728b877425a9386c9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-20"
 game = "26.3"
