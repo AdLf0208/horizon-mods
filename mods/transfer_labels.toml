@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "ddbc9b25a42a383231f752cf3baa74f976c2511994e75f838923652373d031b5"
+changelog = """Label accessor recipe + copper tag: declared c:ingots/copper tag and carried label_accessor shaped recipe (RCR/R/R, 4 copper ingots + label -> 1), recipes census 9 carried + 9 advancements explained; 163 tests, 0 warnings; hosted run 50601103435 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (crafts 1 transfer_labels:label_accessor, ingredients consumed; iron-in-R control null; RECIPES PASS 9 recipes) and SELFTEST EXIT:1. Package built twice byte-identical (115,839 B, sha256 ddbc9b25a42a383231f752cf3baa74f976c2511994e75f838923652373d031b5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
