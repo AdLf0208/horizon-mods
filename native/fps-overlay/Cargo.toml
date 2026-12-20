@@ -1,6 +1,6 @@
 [package]
 name = "mod-fps-overlay"
-version = "3.0.2"
+version = "3.0.3"
 edition = "2024"
 license = "MIT"
 publish = false
@@ -11,4 +11,4 @@ horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
 
 # The SDK build this mod is made for: `cargo horizon-mod update` moves it.
 [package.metadata.horizon]
-sdk = "0a875da91dbb0fdcb7ba8c42c11341aa229af51a"
+sdk = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
