@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "d2c6a352e3d22277078ea9a9810fb950f4271a9d9a3ed42be7c4989861a8b7e7"
+changelog = """Gray concrete family: 32 chisel styles added as GRAY_CONCRETE_FAMILY (33 members, FAMILIES 45), regenerated assets/data, harness phase 0z20/53 with SELFTEST=grayconcrete; 158 tests, 0 warnings; hosted run 50549813498 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (braid/gray_concrete -> array/gray_concrete, control refusal, counterfactual loot) and SELFTEST EXIT:1. Package built twice byte-identical (1,896,362 B, sha256 d2c6a352e3d22277078ea9a9810fb950f4271a9d9a3ed42be7c4989861a8b7e7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-19"
 game = "26.3"
