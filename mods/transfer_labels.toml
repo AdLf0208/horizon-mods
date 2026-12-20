@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "175614b66f9dfc6a573a93a75de8d144a2946c6644778657bbd928d14dbeb8fd"
+changelog = """Wheel step multiplier per-menu reset: runtime multiplier_after_screen rule plus three lines of client_tick_post glue reset step multiplier to x1 when label menu opens; 170 tests, 0 warnings; hosted red 50670843031 (166 passed 4 failed), green 50671873203 SHOT_GATE=PASS default e2e PASS EXIT:0, family inversion SELFTEST=stepreset 50676440941 EXIT:1 (button reads x1 after reopen, expected wrong state). Package built twice byte-identical (117,617 B, sha256 175614b66f9dfc6a573a93a75de8d144a2946c6644778657bbd928d14dbeb8fd), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"
