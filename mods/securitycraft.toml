@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.33"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "03e4dce58441f24905500aa876be720f49449cb5abc19128c34b34b554757a5f"
+changelog = """Mossy cobblestone slab conversion pair (120th): reinforced_mossy_cobblestone_slab <-> minecraft:mossy_cobblestone_slab copying type+waterlogged, carried blockstate/models/item/loot/tag/lang/tab; 308 tests, 0 warnings; hosted red 50615011271 (306 passed 2 failed), green 50616859831 SHOT_GATE=PASS frames=1 + counterfactual 50619842762, default e2e PASS EXIT:0 (phase 142 converts type=top,waterlogged=true exact readback) and SELFTEST=mossy-cobblestone-slab EXIT:1. Package built twice byte-identical (491,266 B, sha256 03e4dce58441f24905500aa876be720f49449cb5abc19128c34b34b554757a5f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.32"
 published = "2026-12-20"
 game = "26.3"
