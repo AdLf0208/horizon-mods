@@ -124,6 +124,7 @@ pub fn capture_death(host: &mut dyn ServerHost, uuid: u128, cause: Option<&str>)
         unencoded_slots,
         restored_by: None,
         restored_at: None,
+        restores: Vec::new(),
     };
     if let Err(e) = deaths.record(uuid, snapshot) {
         eprintln!("[staff-tools] death snapshot for {uuid:032x}: {e}");
@@ -194,6 +195,57 @@ pub fn list(host: &mut dyn ServerHost, actor: &Actor, target: u128, name: &str) 
             lastpos::teleport_command(&snap.dimension, snap.pos[0], snap.pos[1], snap.pos[2]),
         );
         actor.say(host, line);
+    }
+}
+
+/// `/invrestore <player> history`: lists every restore of the player's saved snapshots, newest
+/// first, so staff can see whether someone already restored the same inventory.
+pub fn history(host: &mut dyn ServerHost, actor: &Actor, target: u128, name: &str) {
+    if actor.uuid != Some(target) && !actor.may_act_on(host, target) {
+        return actor.answer(host, "rank", &[("player", name)]);
+    }
+    let Some(deaths) = state::with(|s| s.deaths.clone()) else {
+        return;
+    };
+    let snapshots = match deaths.list(target) {
+        Ok(list) => list,
+        Err(e) => {
+            eprintln!("[staff-tools] invrestore history: {e}");
+            return actor.answer(host, "invrestore-failed", &[("error", &e)]);
+        }
+    };
+    let mut rows: Vec<(i64, u64, crate::deaths::RestoreRecord)> = Vec::new();
+    for (i, snap) in snapshots.iter().enumerate() {
+        let id = if snap.id > 0 { snap.id } else { (i + 1) as u64 };
+        rows.extend(snap.restore_history().into_iter().map(|r| (r.at, id, r)));
+    }
+    if rows.is_empty() {
+        return actor.answer(host, "invrestore-history-none", &[("player", name)]);
+    }
+    rows.sort_by(|a, b| b.0.cmp(&a.0));
+    let count = rows.len().to_string();
+    actor.answer(
+        host,
+        "invrestore-history-header",
+        &[("player", name), ("count", &count)],
+    );
+    let now = store::now_ms();
+    for (at, id, rec) in rows {
+        let index = id.to_string();
+        let time = store::utc_minute(at);
+        let ago = lastpos::ago(now.saturating_sub(at));
+        let force = if rec.force { " [force]" } else { "" };
+        actor.answer(
+            host,
+            "invrestore-history-row",
+            &[
+                ("index", &index),
+                ("staff", &rec.by),
+                ("time", &time),
+                ("ago", &ago),
+                ("force", force),
+            ],
+        );
     }
 }
 
@@ -691,7 +743,8 @@ fn apply_restore(
     }
 
     if snapshot.id > 0
-        && let Err(e) = deaths.mark_restored(target, snapshot.id, &actor.name, store::now_ms())
+        && let Err(e) =
+            deaths.mark_restored(target, snapshot.id, &actor.name, store::now_ms(), force)
     {
         eprintln!("[staff-tools] mark_restored for {target:032x} #{snapshot_id}: {e}");
     }
@@ -994,7 +1047,7 @@ mod tests {
             .iter()
             .filter(|c| c.command.usage.starts_with("invrestore "))
             .collect();
-        assert_eq!(invrestore_cmds.len(), 5);
+        assert_eq!(invrestore_cmds.len(), 6);
         for cmd in invrestore_cmds {
             assert_eq!(cmd.node.name.as_str(), perm::INVRESTORE);
             assert_eq!(cmd.command.level, 3);
@@ -1024,6 +1077,7 @@ mod tests {
             unencoded_slots: Vec::new(),
             restored_by: None,
             restored_at: None,
+            restores: Vec::new(),
         };
         let id = state::with(|s| s.deaths.record(target, snap).unwrap()).unwrap();
         assert_eq!(id, 1);
@@ -1099,6 +1153,7 @@ mod tests {
             unencoded_slots: Vec::new(),
             restored_by: None,
             restored_at: None,
+            restores: Vec::new(),
         }
     }
 
@@ -1367,7 +1422,11 @@ mod tests {
                 .unwrap()
         })
         .unwrap();
-        state::with(|s| s.deaths.mark_restored(target, id, "Admin", 2000).unwrap());
+        state::with(|s| {
+            s.deaths
+                .mark_restored(target, id, "Admin", 2000, false)
+                .unwrap()
+        });
 
         let console = Actor::of(
             &host,

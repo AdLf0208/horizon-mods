@@ -8,7 +8,7 @@ use mod_api::Text;
 const DEFAULTS: &[(&str, &str)] = &[
     (
         "help",
-        "&6Staff Tools Commands\n&e/vanish [list] &7· hide from non-staff players\n&e/invsee <player> &7/ &e/endersee <player> &7· inspect and edit inventories\n&e/invrestore <player> [list|<index>] [force] &7· restore a pre-death snapshot\n&e/reports [menu|<page>] &7· view player reports\n&e/freeze <player> &7/ &e/unfreeze <player> &7/ &e/freeze list &7· hold a player in place\n&e/sc [message] &7· staff chat &7· &e/socialspy &7· &e/staffmode\n&e/hotchunks [filter] &7/ &e/staff lag [chunks|profile|report|stop] &7· lag diagnostics\n&e/staff lastpos <player> &7· &e/staff log [player] [page] &7· &e/staff purge <player>",
+        "&6Staff Tools Commands\n&e/vanish [list] &7· hide from non-staff players\n&e/invsee <player> &7/ &e/endersee <player> &7· inspect and edit inventories\n&e/invrestore <player> [list|history|<index>] [force] &7· restore a pre-death snapshot\n&e/reports [menu|<page>] &7· view player reports\n&e/freeze <player> &7/ &e/unfreeze <player> &7/ &e/freeze list &7· hold a player in place\n&e/sc [message] &7· staff chat &7· &e/socialspy &7· &e/staffmode\n&e/hotchunks [filter] &7/ &e/staff lag [chunks|profile|report|stop] &7· lag diagnostics\n&e/staff lastpos <player> &7· &e/staff log [player] [page] &7· &e/staff purge <player>",
     ),
     (
         "usage-invsee",
@@ -20,7 +20,7 @@ const DEFAULTS: &[(&str, &str)] = &[
     ),
     (
         "usage-invrestore",
-        "&6Usage: &e/invrestore <player> [list|<index>] [force] &7· restore a pre-death snapshot",
+        "&6Usage: &e/invrestore <player> [list|history|<index>] [force] &7· restore a pre-death snapshot",
     ),
     (
         "usage-freeze",
@@ -96,6 +96,18 @@ const DEFAULTS: &[(&str, &str)] = &[
     (
         "invrestore-list-row",
         "&e#{index} &7{time} UTC ({ago} ago) &f{items} items, lvl {xp}{cause}{status} &bat {where} &7(click)",
+    ),
+    (
+        "invrestore-history-none",
+        "&7No restores recorded for {player}.",
+    ),
+    (
+        "invrestore-history-header",
+        "&6Restore history for {player}, newest first ({count} total):",
+    ),
+    (
+        "invrestore-history-row",
+        "&e#{index} &7restored by &f{staff}&7 at {time} UTC ({ago} ago){force}",
     ),
     (
         "invrestore-not-found",
