@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "c72790ed64c3cbbefbf765caaba1b4cd1190bc36fd6a83ff91e4ade8deb13d65"
+changelog = """Iron and copper hulls: stonecutting recipes from minecraft:iron_block and minecraft:copper_block (c:storage_blocks/iron, c:storage_blocks/copper) plus the two hull blocks with all six facing states, survival drops, and vanilla stone control refusal; shaped hull twins stay blocked(parent-surface: c:plates/*) and the other four hull metals await create_reborn items. 45 tests, 0 warnings; hosted red 50649753022 (19 missing hull test symbols), green 50652892857 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (261,019 B, sha256 c72790ed64c3cbbefbf765caaba1b4cd1190bc36fd6a83ff91e4ade8deb13d65), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-20"
 game = "26.3"
