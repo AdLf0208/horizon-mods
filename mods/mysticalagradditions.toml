@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "877b9a07bfc2fcae94f8b750b2f0b4a17ebcbc777d38f283a9a447e2a60ed3a5"
+changelog = """Creative tab: carried data/mysticalagradditions/horizon/creative_tab/creative_tab.json (title Mystical Agradditions, insanium-essence icon, 56 items blocks/items/buckets order), family-rule test tab items equal registered items; 33 tests, 0 warnings; hosted run 50584777172 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (creative screen 427x240 origin 116,52; first page = declaration's first 45 items; building-blocks tab lists none) and SELFTEST EXIT:1. Package built twice byte-identical (218,360 B, sha256 877b9a07bfc2fcae94f8b750b2f0b4a17ebcbc777d38f283a9a447e2a60ed3a5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-20"
 game = "26.3"
