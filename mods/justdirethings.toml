@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "7bbe6aea0d1601d57ccb9b5ba0e1919647609ac6de3e81cfbe49936b09b2cd97"
+changelog = """Pocket Generator generation: runtime::Pocket rules (fe_per_tick, worth, try_burn, load, normalise), burn_pocket over minecraft:container slot0 + forge_energy/pocket_burn components on inventory_tick and drain_machine_slot before drain, use_item/menu chest menu; coal 400 ticks x60=24,000 FE; 98 tests, 0 warnings; hosted red 50625214550 (91 passed 7 failed), green 50631760365 and family 50640824953 SHOT_GATE=PASS frames=26 (2 read-open/deleted), default e2e PASS EXIT:0 (pocket menu coal slot300; burn 344/400 mult1 worth24000; after burn 24000 FE; full buffer still burns item kept 24000) and SELFTEST=pocket EXIT:1. Package built twice byte-identical (147,935 B, sha256 7bbe6aea0d1601d57ccb9b5ba0e1919647609ac6de3e81cfbe49936b09b2cd97), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
