@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "328c76f0a49dccd5610cbcc03ffbb5961e7e8498555e3de34bedd325368b6133"
+changelog = """Inventory Writer slot-addressed extract: /integrateddynamics slot <pos> <face> <any|0..127> saves/clears inventory_slot_<face> selector re-arming one-shot, extract uses indexed ResourceHandler<ItemResource>::extract on slot (extract_any when unset), rules inventory_extract_slot_amount/inventory_slot/inventory_extract_readout; 119 tests, 0 warnings; hosted red 50632002463 (15 E0425), green 50635725186 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (BB chest slot0 5 slot1 4, selector slot1 pulls 2 -> east=extracted:2 slot1 reads 2 slot0 stays 5 via reader) and SELFTEST=BB EXIT:1. Package built twice byte-identical (260,496 B, sha256 328c76f0a49dccd5610cbcc03ffbb5961e7e8498555e3de34bedd325368b6133), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-20"
 game = "26.3"
