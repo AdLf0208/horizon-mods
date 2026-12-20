@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.66"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "54ed533cd3e6156874455a8b07600f2e5fe34875397669a44fa424f3d350d82c"
+changelog = """Emeradic crystal cluster: sixth and last CrystalClusterBlock colour carried through assembler/checker (declaration, loot, five assets, tab row; tree 872->879 files), recipe check 28 recipes/67 craftable; 245 tests, 0 warnings; hosted red 50603392673 (Unknown block type, EXIT:1), green 50605696701 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (Emeradic break drops 5 shards, control cell air, silk touch block) and SELFTEST=emeradic-cluster EXIT:1. Package built twice byte-identical (718,246 B, sha256 54ed533cd3e6156874455a8b07600f2e5fe34875397669a44fa424f3d350d82c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.65"
 published = "2026-12-20"
 game = "26.3"
