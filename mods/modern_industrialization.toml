@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.56"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "da885e2df01d909627446ab9283af5f03472889c679839aec66b78e1b041b68e"
+changelog = """Assembler recipe lock: Assembler.locked + Assembler::lock, start scan considers only locked row while set (still requires inputs and eu <= MAX_EU) and never falls back; /modern_industrialization lock <recipe:id> <pos> merges lockedRecipe and refuses non-assemblers/unknown recipes with position, readout shows ", locked <id>"; 228 tests, 0 warnings; hosted red 50655933776 (226 passed 2 failed), green 50657392515 SHOT_GATE=PASS frames=8 (read-open/deleted), default e2e PASS EXIT:0 (BU38 locked black pipe assembles 16 from dyed row for 16000 FE, inputs consumed) and SELFTEST=assembler 50663693545 EXIT:1. Package built twice byte-identical (1,529,928 B, sha256 da885e2df01d909627446ab9283af5f03472889c679839aec66b78e1b041b68e), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.55"
 published = "2026-12-20"
 game = "26.3"
