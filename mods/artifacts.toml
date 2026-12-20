@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "5239351a8c52c6bb153e6d8da07cfb9a75b4ba10c2af1344e09804d5715e9e37"
+changelog = """Superstitious Hat (28th artifact): looting level bonus rule/config/tooltip, enchanted_entity_loot branch adds Looting for wearer's kills; 77 tests, 0 warnings; hosted run 50597715620 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (carried max per roll 2 vs worn max 93 over 8 cow-table rolls) and SELFTEST EXIT:1. Package built twice byte-identical (144,445 B, sha256 5239351a8c52c6bb153e6d8da07cfb9a75b4ba10c2af1344e09804d5715e9e37), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-20"
 game = "26.3"
