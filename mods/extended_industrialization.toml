@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.50"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a3d182fcaa3f863017629eed5ed7f2fed92e5b26ee9c1f28c169219e9e1b9b4f"
+changelog = """Electric farmer hydrating task: HYDRATE_WATER_MB/FARMLAND_MAX_MOISTURE, hydrating_interval/max_hydrate_ops rules, FarmerTick.hydrated and Farmer::hydrate before harvest, tier water tank -> farmland moisture=7 50 mB per paid tick; 266 tests, 0 warnings; hosted run 50589074407 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (A water 450 mB process 21/1200 18560 FE farmland moisture=7; water-less twin water 0 moisture=0) and SELFTEST=hydrate EXIT:1. Package built twice byte-identical (520,609 B, sha256 a3d182fcaa3f863017629eed5ed7f2fed92e5b26ee9c1f28c169219e9e1b9b4f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.49"
 published = "2026-12-20"
 game = "26.3"
