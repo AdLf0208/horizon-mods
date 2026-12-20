@@ -35,6 +35,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "d3fdcd7de0fc4b5141da025e5bee1a8472a42d541c2774b8e4abd12dbadf8495"
+changelog = """Gronglegrowth biome + water delta: table row 10 (-0.3,-0.6,0.0,0.2,0.75), POINTS 22->23 BIOMES 18->19, gronglegrowth_delta carried (water + sediment DELTA_STATES 4) at count_on_every_layer 40, carry 495 files; 65 tests, 0 warnings; hosted runs 50600252762/50604675874 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (T droopvine 361 in gronglegrowth, Overworld 0; delta probe counts recorded) and SELFTEST EXIT:1 (found 388 must fail). Package built twice byte-identical (281,419 B, sha256 d3fdcd7de0fc4b5141da025e5bee1a8472a42d541c2774b8e4abd12dbadf8495), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-20"
 game = "26.3"
