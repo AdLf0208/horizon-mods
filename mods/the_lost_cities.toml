@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.62"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "48656c7dd03c91941303903a0cf675a9668a74831417e3cceca845eee08b841b"
+changelog = """Library10_1 part decoded (60th city part): parts/library10_1.json 2,618 B sha256 c26cdd14…862d0c, 16x16, 6 slices, 676 non-space; authored last at base 212 after sequential harness simulation; 157 tests, 0 warnings; hosted run 50567049154 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (bookshelf window 0->36, smooth_stone_slab double read-back, weighted air cell, vanilla-noise 0) and counterfactual 50568548980 LIBRARY1001_SELFTEST=1 EXIT:1. Package built twice byte-identical (110,130 B, sha256 48656c7dd03c91941303903a0cf675a9668a74831417e3cceca845eee08b841b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.61"
 published = "2026-12-19"
 game = "26.3"
