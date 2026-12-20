@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "cd0de67d02bb568e2cedd55fb89d277a460fbbe8fedfe6c05450c37a63fd7b2b"
+changelog = """Master orb recipe: BLOOD_ORB_MASTER tenth altar recipe (weak_blood_shard -> blood_orb_master, 40,000 LP, speed 30, drain 50, minTier 3), two items/models/textures/lang/creative tab; 97 tests, 0 warnings; hosted run 50565347615 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (master altar tier 3 lp 0/113999 slot blood_orb_master x1 after 40,000 LP; mage ring tier 2 keeps weak_blood_shard progress 0) and SELFTEST EXIT:1. Package built twice byte-identical (189,098 B, sha256 cd0de67d02bb568e2cedd55fb89d277a460fbbe8fedfe6c05450c37a63fd7b2b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
