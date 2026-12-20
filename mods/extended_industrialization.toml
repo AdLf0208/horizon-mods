@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.48"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "2c69bd97eeeef5d18e46a3acdcf67245d3ee453ab3cc5458ae0152ae91a94b59"
+changelog = """Electric waste collector redstone control: shared gating type wired to the collector (redstone low signal high allowed, pump gated while blocked); 264 tests, 0 warnings; hosted run 50574719942 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (blocked collector pumping 0/300 manure 0 with 12,000 FE held, no-module twin harvested 2,000 mB for 12,000 FE, unpowered control inert) and SELFTEST=wastecollectorrs EXIT:1. Package built twice byte-identical (517,433 B, sha256 2c69bd97eeeef5d18e46a3acdcf67245d3ee453ab3cc5458ae0152ae91a94b59), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.47"
 published = "2026-12-20"
 game = "26.3"
