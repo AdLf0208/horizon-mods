@@ -35,6 +35,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "c210c92ed50a1ff2c3f95b9360a84cb5da77aa98bbf989b61ce66c0c10a214b9"
+changelog = """Gloomgourd + patch: undergarden:gloomgourd on minecraft:pumpkin template + item, gloomgourd_patch reshaped to 26.3 placement modifiers in nine carried biomes, GloomgourdPart use_item_on refusing shears carve; blocks 53->54, carry 594->604 files; 72 tests, 0 warnings; hosted red 50634941979 (71 passed 1 failed), green 50644123845 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (smogstem_forest count 12, Overworld 0; template shears carves pumpkin while undergarden:gloomgourd unchanged) and SELFTEST EXIT:1 (8 markers). Package built twice byte-identical (324,003 B, sha256 c210c92ed50a1ff2c3f95b9360a84cb5da77aa98bbf989b61ce66c0c10a214b9), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
