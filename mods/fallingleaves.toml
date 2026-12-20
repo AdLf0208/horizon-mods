@@ -14,6 +14,14 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.21.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "bcf1d5cc37dbd761334a117e57bdc534b4e775461d810009c455aeb6708b56a7"
+changelog = """registerParticles consumed: spawn_allowed = enabled && register_particles gates should_spawn/decay_trials/hit_burst_enabled, describe prints registerParticles; ambient leaf and snow routes gate on spawn_allowed; 75 tests, 0 warnings; hosted red 50677040138 (74 passed 1 failed), green 50678016496 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (registerParticles=false counts flat C_R0=1159 S_R0=276 -> C_R1=1159 S_R1=276; restored true grows C_R2=1160 S_R2=278 -> C_R3=1228 S_R3=357) and SELFTEST EXIT:1 with 44 inversions. Package built twice byte-identical (59,253 B, sha256 bcf1d5cc37dbd761334a117e57bdc534b4e775461d810009c455aeb6708b56a7), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.20.0"
 published = "2026-12-20"
 game = "26.3"
