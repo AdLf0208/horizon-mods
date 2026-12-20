@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.9"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "a332644f198b8d25622c799376ac6f6d87b9ea8caf3c44b6e41a6c06ae016aa1"
+changelog = """Jar config paths for lightoverlay and rendersettings: canonical_key/section-aware parse_config accept jar TOML spellings (lightoverlay.hrange/saveLevel, rendersettings chunk colours and section headers); 64 tests, 0 warnings; hosted run 50551386589 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (flat/jar hrange4 cells=81, hrange6 cells=156, saveLevel0) and SELFTEST EXIT:1 (71 inverted assertions). Package built twice byte-identical (37,524 B, sha256 a332644f198b8d25622c799376ac6f6d87b9ea8caf3c44b6e41a6c06ae016aa1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-19"
 game = "26.3"
