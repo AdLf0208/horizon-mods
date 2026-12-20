@@ -19,6 +19,16 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "structures"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-18"
+game = "26.3"
+file = "betterfortresses.hmod"
+sha256 = "3c10a6d2063f91ef210902e86ea910d27a8fb5780d707044dfb2e16f41c1daee"
+changelog = """Fix the five carried spawn entries to the pin's count shape (uniform 2-3 blaze; 4/5/5/4) with exit0 verify_content assertion, retire blocked(no-spawn-overrides-pack-overlay) as the mod structure entry is carried, and re-gate the wither-group row to blocked(no-wither-group-sample) with measured evidence.
+
+Proven hosted in run 50290087685 at 7ec3f5b: all final gates exit 0, default e2e PASS/EXIT:0, SELFTEST EXIT:1 and NO_SPAWNS EXIT:0, raw builds byte-identical. Package 422,875 B sha256 3c10a6d2063f91ef210902e86ea910d27a8fb5780d707044dfb2e16f41c1daee."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"
