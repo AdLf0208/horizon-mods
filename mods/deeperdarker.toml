@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.24"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "9c8339006b273c2aa5b55c3adb1c2afeba15c49e57afb3da3f211983eac2f863"
+changelog = """Crystallized amber block entity + fossil rule: block_pos_as_long, XoroshiroRandom (Xoroshiro128PlusPlus), amber_first_float, amber_is_leech (first float <0.2), AMBER_LOOT_TABLE, amber leech chance; CrystallizedAmber part tick/update/destroyed + block_drops, BE type, fossilized property, amber loot table, four gloomsherd items; 41 tests, 0 warnings; hosted red 50627770709 (E0425), green 50638415345 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (112,200,110 leech=1b; 110,200,110 leech=0b item iron_ingot x1; survival break drops stored ingot) and SELFTEST EXIT:1. Package built twice byte-identical (658,392 B, sha256 9c8339006b273c2aa5b55c3adb1c2afeba15c49e57afb3da3f211983eac2f863), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.23"
 published = "2026-12-20"
 game = "26.3"
