@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "c682a26d52f4c26dbb0edbe645059ef1ff919221bf903476d97b37172bba738a"
+changelog = """Offhand swap click kind: OFFHAND_BUTTON 40, OFFHAND_INVENTORY_SLOT, MenuClick::offhand_stack, SettingsClick::SwapWithOffhand and cable OFFHAND_PLACE_SLOT -106 offhand place/stack exchanging via exchange; 93 tests, 0 warnings; hosted run 50611772732 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (phases S14/S15 offhand F swap, inert-slot differential) and SELFTEST EXIT:1 (B store+sink 6400 expected 6401). Package built twice byte-identical (134,237 B, sha256 c682a26d52f4c26dbb0edbe645059ef1ff919221bf903476d97b37172bba738a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
