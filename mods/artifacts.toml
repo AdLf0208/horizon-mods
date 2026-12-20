@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "e65448d6553220f42b621411b9af947f7ba91546527a90b6281a075489a0bbc2"
+changelog = """Lucky Scarf (27th artifact): fortune level bonus rules (default/min/max 1/0/100), config fields, tooltip, enchanted_block_loot branch adds Fortune to block loot for wearer; 76 tests, 0 warnings; hosted run 50591847237 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (carried 12 gravel rolls -> flint 4/gravel 8; worn -> flint 12/gravel 0) and SELFTEST EXIT:1. Package built twice byte-identical (140,069 B, sha256 e65448d6553220f42b621411b9af947f7ba91546527a90b6281a075489a0bbc2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-20"
 game = "26.3"
