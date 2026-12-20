@@ -43,6 +43,14 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "cc523ea9dd649c5fa9672b6bda0d2e5f48a3bd3b7c48d8ee703603b2f6c4e103"
+changelog = """Space chamber infusion factor: ChamberStatus.infused from saved infusible level, chamber_cost and 27-cell pass pricing, infusion readout; 171 tests, 0 warnings; hosted run 50547437841 SHOT_GATE=PASS frames=26 across two runs, default e2e PASS EXIT:0 and SELFTEST=chamberinfusion run 50551095118 EXIT:1 (infused spent 11799 FE vs plain 13500). Package built twice byte-identical (208,375 B, sha256 cc523ea9dd649c5fa9672b6bda0d2e5f48a3bd3b7c48d8ee703603b2f6c4e103), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-19"
 game = "26.3"
