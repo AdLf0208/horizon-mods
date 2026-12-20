@@ -31,6 +31,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-18"
+game = "26.3"
+file = "pocketstorage.hmod"
+sha256 = "56ae11c67a4c8a8c1f0d04b3ee0d6f9ae74549276ac31232d55cae5eebfede6f"
+changelog = """Add the player-inventory drag remainder: drags crossing the player's own menu cells distribute exactly (unit cell 250->255, player cell 32, cursor 64->27), title 267 items; 7 read-open frames.
+
+Proven hosted in run 50285636994 at 7ec3f5b: 77 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=dragplayer EXIT:1. Package 82,328 B sha256 56ae11c67a4c8a8c1f0d04b3ee0d6f9ae74549276ac31232d55cae5eebfede6f."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"
