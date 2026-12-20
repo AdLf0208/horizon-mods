@@ -36,6 +36,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "5209a39adb0cdbd4e187b5a41d4313078112dea5fcab809d9a3ae0529308baf6"
+changelog = """Audio Reader integer note aspects: Part::AudioReader, 27 AUDIO_INSTRUMENTS, AudioAspect/NotePlay/audio_reading rules + note_block_play hook, audio_<face> saved flags and info aspect readout; 105 tests, 0 warnings; hosted run 50575187914 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (AW phase: harp -1/0, harp:12 after play, snare:5 keeps harp 12, newest wins 7, bell -1 channel 0, theremin refused) and SELFTEST EXIT:1. Package built twice byte-identical (243,836 B, sha256 5209a39adb0cdbd4e187b5a41d4313078112dea5fcab809d9a3ae0529308baf6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-20"
 game = "26.3"
