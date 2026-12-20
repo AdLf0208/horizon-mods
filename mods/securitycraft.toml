@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.34"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "c418ca4994c7c42d1350f0bb20533e2f31531cb4d7c5a6512360399ff31a096d"
+changelog = """Mossy stone brick slab pair (121st): reinforced_mossy_stone_brick_slab <-> minecraft:mossy_stone_brick_slab copying type+waterlogged, carried blockstate/models/item/loot/tag/lang/tab; 310 tests, 0 warnings; hosted red 50625283054 (308 passed 2 failed), green 50625971271 SHOT_GATE=PASS frames=4 + counterfactual 50628008773, default e2e PASS EXIT:0 (phase 143 converts type=top,waterlogged=true exact readback) and SELFTEST=mossy-stone-brick-slab EXIT:1. Package built twice byte-identical (494,078 B, sha256 c418ca4994c7c42d1350f0bb20533e2f31531cb4d7c5a6512360399ff31a096d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.33"
 published = "2026-12-20"
 game = "26.3"
