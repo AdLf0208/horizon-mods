@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "d5d925784037329667efd08ade0c71eed44d3eae9f006dae1bce6eda84d4300c"
+changelog = """Chunk marker + quarry chunk ticket: chunk marker block entity with bounds, quarry chunk-loader ticketing while working; 106 tests, 0 warnings; hosted run 50567324238 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 and inversions AD 50569218434 / AE 50571004875 EXIT:1 (mined 0 of 400 vs 0 of 64; finished quarry chunk tickets none). Package built twice byte-identical (102,323 B, sha256 d5d925784037329667efd08ade0c71eed44d3eae9f006dae1bce6eda84d4300c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-20"
 game = "26.3"
