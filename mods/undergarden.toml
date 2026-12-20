@@ -35,6 +35,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "6c8ecd21b81efc0ae4cad17b85cf38c18cfb66945a208ae744c5b480b82d3de0"
+changelog = """Rogdorium grove biome + smogstem blocks/bush: table row 29, POINTS 23->24 BIOMES 19->20, carried log/wood/leaves/sapling and smogstem_bush feature (samogstem_tree/wide blocked(undergarden:smogstem_trunk_placer)), carry 532 files; 66 tests, 0 warnings; hosted run 50610361394 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (smogstem_log 82 in rogdorium_grove, 0 Overworld; rogdorium_grove located 96 -7 -1184 proved 96 -50 -1184; bush 0 recorded; blocks placed/read back) and SELFTEST EXIT:1 (found 82 must fail). Package built twice byte-identical (294,500 B, sha256 6c8ecd21b81efc0ae4cad17b85cf38c18cfb66945a208ae744c5b480b82d3de0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-20"
 game = "26.3"
