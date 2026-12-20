@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "153e3666cb4f6c1b52a264f1914133d9b9a1652dd1d8bfa2ddd7f1c298f36c36"
+changelog = """Fire Gauntlet: 24th artifact slot, worn melee hit sets non-fire-immune victim remaining fire ticks to fireDuration (8s) via attack_entity; 73 tests, 0 warnings; hosted run 50572993200 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (carried cow Fire 0; worn cow ignited Fire 154t of 160; fire-immune blaze Fire 0) and SELFTEST EXIT:1. Package built twice byte-identical (129,002 B, sha256 153e3666cb4f6c1b52a264f1914133d9b9a1652dd1d8bfa2ddd7f1c298f36c36), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-20"
 game = "26.3"
