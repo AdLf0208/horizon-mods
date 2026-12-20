@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "f776c7f64d12632ac19340fbb444ccbb7dc65380a8f6ef0bc2cb7c8bebf146b7"
+changelog = """Advanced quarry bucket pickup of column fluids: fluid_removal classifies cell, BucketPickup (waterlogged slab) picked up via LevelRef::pickup_fluid in transaction and bucket stored as item (bucket_items whole water/lava) in nine slots instead of air; 130 tests, 0 warnings; hosted red 50627350517 (6 E0425 bucket_items), green 50628018612 SHOT_GATE=PASS frames=22 (11+11) and AF4 inversion 50630733658, default e2e PASS EXIT:0 (AF4 207/50000 FE mined 1 of 1 done inventory cobblestone x1 water_bucket x1; slab stays oak_slab waterlogged=false) and SELFTEST EXIT:1. Package built twice byte-identical (127,806 B, sha256 f776c7f64d12632ac19340fbb444ccbb7dc65380a8f6ef0bc2cb7c8bebf146b7), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-20"
 game = "26.3"
