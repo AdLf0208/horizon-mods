@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "538562bc9a5fbb5cf6a9ec07b7ddcc4050a77e8c6567e109962117febe47f77b"
+changelog = """Lapis ore block model row: LAPIS_ORE const + MODELS entry (sim_cost 256, matrix input, cobblestone x1 base drop, lapis_lazuli x16), model readout and fabricator outputs; 73 tests, 0 warnings; hosted run 50601263155 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (hostilenetworks:lapis_ore tier self_aware data 1254 FE 2000000->1938816->1877632 base x13/x14 fabricator lapis_lazuli x16 then x32 with earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (83,700 B, sha256 538562bc9a5fbb5cf6a9ec07b7ddcc4050a77e8c6567e109962117febe47f77b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.44"
 published = "2026-12-20"
 game = "26.3"
