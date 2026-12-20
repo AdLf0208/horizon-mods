@@ -34,6 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.34"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "18f3b40e13fa19193e0f5d529ff825214a79ba6b48e022e22f8f94dface58058"
+changelog = """Fruit feature quantity and place chance: coord_hash_code, place_chance_passes, should_place_fruit and gated_fruit_sites rules plus Plan tips/fruit_sites; fruit-only at passing coord-hash tips, refused tip untouched, ripe fruit drops apple on break/hand harvest, unripe drops none; 133 tests, 0 warnings; hosted red 50642048904 (128 passed 5 failed), green 50659755685 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (1,063,150 B, sha256 18f3b40e13fa19193e0f5d529ff825214a79ba6b48e022e22f8f94dface58058), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.1.33"
 published = "2026-12-20"
 game = "26.3"
