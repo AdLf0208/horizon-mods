@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "6fdcb976278e7a68ea570b243766c1c5371b7cfd0be836c595ed5920447b7bfc"
+changelog = """Colony size growth from buildings: claim_range (1, guard tower 2), claimed_size (hut chunk +- range, squared chunk distance max, square to farthest claimed chunk, clamp_size applied), job_of_building and size_change_line; hut completion writes grown record to hall and sends land claim message; 133 tests, 0 warnings; hosted run 50584046188 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phase V 64->80 blocks after hut at chunk 4; hut 20 chunks out stops at exactly 320 with hall loaded) and SELFTEST=radius EXIT:1. Package built twice byte-identical (113,104 B, sha256 6fdcb976278e7a68ea570b243766c1c5371b7cfd0be836c595ed5920447b7bfc), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-20"
 game = "26.3"
