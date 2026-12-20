@@ -38,6 +38,15 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "538006d8ec8456dc516099f8fae24d0046345941d02e1289ef65192e4aa4abbe"
+changelog = """Discard/dim pruning distinction: wave mobs pruned by rule via two listeners and rules fields (death always; dimension change per allow_dim_change; other removals per allow_discarding, else held until wave timer) with three new unit tests; exact DISCARDED vs UNLOADED reason remains blocked (EntityLeaveLevelEvent has no reason; RemovalReason write-only). 121 tests, 0 warnings; hosted red 50648415019 (missing mark_killed/mark_left_dimension/allow_dim_change), green 50668398447 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (dimension-changed zombie stayed enemy and wave paid nothing; peaceful discard held on emerald_grove but completed overworldian_nights) and SELFTEST EXIT:1 (gates_defeated moved by 1 not 0). Package built twice byte-identical (102,208 B, sha256 538006d8ec8456dc516099f8fae24d0046345941d02e1289ef65192e4aa4abbe), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
