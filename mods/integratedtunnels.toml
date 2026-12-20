@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "776df51d9eb6c3694ac027a660088e4792c8504c62a8e021d280c3d6adf6c71d"
+changelog = """Settings-menu swap and throw clicks: CLICK_SWAP/CLICK_CLONE/CLICK_THROW/CLICK_QUICK_CRAFT ids, SettingsSlot::Player, MenuClick + plan_settings_click rules (swap, throw, clone, pickup/quick-move), QuickCraftDrag/spread_drag, exchange/throw_from_slot/quick_craft_click/move_between; 91 tests, 0 warnings; hosted run 50588166698 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phases S8-S11 swap, swap differential, throw differential, throw) and SELFTEST EXIT:1. Package built twice byte-identical (131,688 B, sha256 776df51d9eb6c3694ac027a660088e4792c8504c62a8e021d280c3d6adf6c71d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"
