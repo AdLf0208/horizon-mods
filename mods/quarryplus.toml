@@ -39,6 +39,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "b882b267d025eb46b1ca07c82577a442c686d76d3a2d5dae928f8fb1afe9412b"
+changelog = """Advanced quarry frame-edge fluids: adv_edge_cells eight XZ cells around each target column and extended adv_column_charge (125 FE per edge fluid), adv_machine_tick sweeps strict y>floor and dams with quarryplus:frame[damming=true]; 129 tests, 0 warnings; hosted red 50616333398 (E0061/E0425), green 50618701697 SHOT_GATE=PASS frames=10, AF3 inversion 50620934932 EXIT:1, default e2e PASS EXIT:0 (no-edge 332/50000 FE; edge scene 207/50000 FE = 500-123-45-125 with frame damming=true and floor water untouched). Package built twice byte-identical (126,935 B, sha256 b882b267d025eb46b1ca07c82577a442c686d76d3a2d5dae928f8fb1afe9412b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-20"
 game = "26.3"
