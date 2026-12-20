@@ -1,6 +1,6 @@
 [package]
 name = "mod-zoom"
-version = "3.0.3"
+version = "3.0.4"
 edition = "2024"
 license = "MIT"
 publish = false
@@ -11,4 +11,4 @@ horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
 
 # The SDK build this mod is made for: `cargo horizon-mod update` moves it.
 [package.metadata.horizon]
-sdk = "f00125f61f794aaa3d4e950d301f353b35b6ee3d"
+sdk = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
