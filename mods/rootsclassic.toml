@@ -57,6 +57,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "da5b598a2c7e0c725d5c8ea7f339b4567a9f7c8a1fc98de5624884cfade79a62"
+changelog = """Sunflower staff component: sunflower_damage(potency,undead) (5+4p / 3+2p), fire seconds, amplifier 2+potency, cast arm undead fire/weakness/slowness vs others in_fire; fixed never-reset damage total and undead double hit; 74 tests, 0 warnings; hosted runs 50576893376/50581416748 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (zombie 20->15 fire 94 weaknesses amp 2; cow1 10->7, cow2 10->7, control 10->10) and SELFTEST=sunflower EXIT:1. Package built twice byte-identical (166,693 B, sha256 da5b598a2c7e0c725d5c8ea7f339b4567a9f7c8a1fc98de5624884cfade79a62), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-20"
 game = "26.3"
