@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "cbae55b855fbc30410362def1092be729ae90f6ed94bfdafc23fcaa34cab5ad8"
+changelog = """Inventory Writer slot-addressed insert: inventory_insert_slot_amount cap rule, insert_into_inventory_slot uses indexed ResourceHandler insert in transaction, Insert direction honours saved selector, fixed clear_saved_tag to use replace_data (was merge_data union unable to remove key) so slot any works; 120 tests, 0 warnings; hosted red 50643430900 (E0425 inventory_insert_slot_amount), green 50649529851 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (BC any/slot1 replies; inserted:3 then store 5 -> inserted:8 reader 8 then clear -> reader 3) and SELFTEST=BC EXIT:1. Package built twice byte-identical (260,960 B, sha256 cbae55b855fbc30410362def1092be729ae90f6ed94bfdafc23fcaa34cab5ad8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-20"
 game = "26.3"
