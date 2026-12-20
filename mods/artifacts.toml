@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "65a20003a88c1c4cd397351c3ec9036921e718949d9e2634536d9c810968b45f"
+changelog = """Umbrella shield half: carried umbrella item + pure rule on living_shield_block forcing block while worn off-hand (port treats worn as raised); 79 tests, 0 warnings; hosted red 50624022408 (27 errors), green 50629857420 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (health 20 umbrella block baseline; 15 stick control; 15 carried umbrella; worn health 20) and SELFTEST EXIT:1. Package built twice byte-identical (152,938 B, sha256 65a20003a88c1c4cd397351c3ec9036921e718949d9e2634536d9c810968b45f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-20"
 game = "26.3"
