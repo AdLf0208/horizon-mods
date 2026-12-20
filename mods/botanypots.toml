@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "6b9c468314fd811999d4f8a7ae937ba73daa9aeaf35f59d9fb42d713eb174cf2"
+changelog = """Mushroom crops: brown_mushroom and red_mushroom compiled Crop rows (CROPS 7->9) with declared minecraft:mushroom_grow_block item tag (4 members) since 26.3 ships no such block tag; required 1200 on netherrack/mycelium/netherrack, growth +44 over 40 ticks, stone control 0, harvest drops 1; 52 tests, 0 warnings; hosted red 50616796326 (50 passed 2 failed), green 50617309185 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (531,146 B, sha256 6b9c468314fd811999d4f8a7ae937ba73daa9aeaf35f59d9fb42d713eb174cf2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
