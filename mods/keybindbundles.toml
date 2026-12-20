@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "588a304689c40d02df730880029c2acced09aedc452f631efacd0830d1bb8806"
+changelog = """Radial torus geometry and alpha: TORUS_*/WEDGE_ALPHA rules, wedge_span/torus_quads/sector_contains/wedge_alpha/band, gui_layer_draw quads at jar alpha, status gui=WxH, torus classifier; 65 tests, 0 warnings; hosted run 50561379617 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (rings/ring_fill sectors 45/70/95, wedge_share [1,1], alpha [0.700,0.603], palette bookmarked/teal) and named inversion 50562657649 SELFTEST=torus EXIT:1. Package built twice byte-identical (57,688 B, sha256 588a304689c40d02df730880029c2acced09aedc452f631efacd0830d1bb8806), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.14"
 published = "2026-12-19"
 game = "26.3"
