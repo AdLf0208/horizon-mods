@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.28"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "46c02eab993aaaf1706d0a752872d11e2f04d96f049ba27cfdfaa61b63815794"
+changelog = """End stone brick slab conversion pair (115th): reinforced_end_stone_brick_slab <-> minecraft:end_stone_brick_slab with waterlogged copy, carried blockstate/models/item/loot; 298 tests, 0 warnings; hosted runs 50573390668/50576486562 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phases 1-137) and SELFTEST=end-stone-brick-slab EXIT:1 (waterlogged not copied inversion). Package built twice byte-identical (477,739 B, sha256 46c02eab993aaaf1706d0a752872d11e2f04d96f049ba27cfdfaa61b63815794), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.27"
 published = "2026-12-20"
 game = "26.3"
