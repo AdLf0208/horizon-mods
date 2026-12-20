@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "98a4b437593e324b4077539c32b9af9daa6887a2616482302e61d280d28c9ccb"
+changelog = """Withered bracelet (26th artifact): AttackEffect MobEffectProvider WITHER level 2 (amplifier 1) 8s duration 179 ticks behind witherChance 0.3 and cooldown 2s; 75 tests, 0 warnings; hosted run 50586073065 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (worn cow withered amplifier 1 duration 172t of 179 at hit; carried no wither) and SELFTEST EXIT:1. Package built twice byte-identical (136,426 B, sha256 98a4b437593e324b4077539c32b9af9daa6887a2616482302e61d280d28c9ccb), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-20"
 game = "26.3"
