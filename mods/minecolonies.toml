@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "267f02ad463c33b06cfedcddb387edae22818f989eb21ba967c45580590f338c"
+changelog = """Request GUI: minecolonies:requests content menu type (27 slots, data/minecolonies/horizon/menu/requests.json), MenuPart menu_screen layout (client half), /minecolonies requests open via open_mod_menu + menu_set_items rows, menu_clicked cancels a row and refreshes, menu_closed forgets, optional Dismissed list on colony record persists cancel; 154 tests, 0 warnings; hosted red 50639767247 (150 passed 4 failed), green 50643084900 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (phase Y title Requests slot300 minecolonies:scythe, click -> requests: none, empty titled menu) and SELFTEST EXIT:1. Package built twice byte-identical (129,115 B, sha256 267f02ad463c33b06cfedcddb387edae22818f989eb21ba967c45580590f338c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
