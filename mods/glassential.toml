@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "ad67aff41e5b863a714dc63bc103679e9a185d6abed9fd40b66a84c2b6967537"
+changelog = """Painter picker drag: Drag state plus Picker::drag/release and shared field_at/hue_at, PainterUi drag/release wired to screen_mouse_dragged_pre and screen_mouse_button_released_pre so a held click keeps painting hue/field continuously; 119 tests, 0 warnings; hosted red 50654026187 (115 passed 4 failed), green 50654949047 SHOT_GATE=PASS frames=20 (17 + 3 named inversion), default e2e PASS EXIT:0 (hue drag Color=65535, field drag Color=7529957, picked/painted/slab/water/mimic/tooltip legs) and SELFTEST=painter-drag 50658187783 EXIT:1. Package built twice byte-identical (680,315 B, sha256 ad67aff41e5b863a714dc63bc103679e9a185d6abed9fd40b66a84c2b6967537), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
