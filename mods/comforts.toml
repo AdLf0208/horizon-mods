@@ -28,6 +28,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "f9a05271866c93d16a351341d4256997fa126d79a659029a5da5773e06f67d39"
+changelog = """Wake effects and luck multiplier: sleepingBagEffects parser (effect;duration(secs);power clamped 1..1600s and 1..4 power-1) applied on waking from >500-tick bag sleep, sleepingBagBreakChanceLuckMultiplier clamped -1..1; 46 tests, 0 warnings; hosted run 50563785146 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (speed duration 188 amplifier 0 after wake; luck 1.0; 100% break cancelled at luck1, broke at luck0) and family inversion 50566745229 SELFTEST=wake-effects EXIT:1. Package built twice byte-identical (173,980 B, sha256 f9a05271866c93d16a351341d4256997fa126d79a659029a5da5773e06f67d39), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-19"
 game = "26.3"
