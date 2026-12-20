@@ -20,6 +20,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.20"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "11428fb067bb15c96706244734889e19e2a7490e41b97ee4d91ac939e9dd577c"
+changelog = """Light overlay pause gate: runtime is_pause_screen(Option<&str>) with pin 26.3 NON_PAUSING_SCREENS table (default true, unknown ids pause); support replaces host.is_paused() with host.current_screen identity and prints moreoverlays: light pause screen=<id|none> paused=<bool> on change; 110 tests, 0 warnings; hosted red 50672986793 (108 passed 2 failed), green 50675838049 SHOT_GATE=PASS frames=140 (6 read-open/deleted), default e2e PASS EXIT:0 (baseline safe 0 -> Escape paused=true placement deferred safe 0 -> close safe 81 -> inventory creative paused=false same placement safe 81) and inverted SELFTEST EXIT:1 with 169 rejected assertions. Package built twice byte-identical (66,139 B, sha256 11428fb067bb15c96706244734889e19e2a7490e41b97ee4d91ac939e9dd577c), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.19"
 published = "2026-12-20"
 game = "26.3"
