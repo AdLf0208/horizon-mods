@@ -40,6 +40,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.67"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "85a6c74280f70989c1e465174c6cd2d04857b3eae6fe38a1848ecdad87f9845c"
+changelog = """Energizer and Enervator item-charging pair: two-slot block entities with 50,000 FE buffers (Energizer 1000 in/0 out, Enervator 0/1000) using horizon:item_energy on single_battery (200,000 FE, 1000 transfer) and block energy capability; Energizer moves FE into item and outputs full battery, Enervator drains battery into buffer and shares FE to sides; 253 tests, 0 warnings; hosted red 50618612496 (245 passed 5 failed), green 50652136298 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (stick energizer 4000/50000 -> single_battery 4000/200000 and buffer 0; Enervator drains battery to buffer then feeds crusher 4000/60000; generator-fed stable energizer -> battery 1000) and SELFTEST=energizer EXIT:1. Package built twice byte-identical (737,712 B, sha256 85a6c74280f70989c1e465174c6cd2d04857b3eae6fe38a1848ecdad87f9845c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.66"
 published = "2026-12-20"
 game = "26.3"
