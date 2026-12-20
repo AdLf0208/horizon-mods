@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "9094d812f67e15aa377cd094db15ba2d12471d965628de6c4b5673950cf9a8f0"
+changelog = """fire_beetle model row: 12th model (sim_cost 512, matrix input, twilight_prediction x1 base drop, gunpowder x32 fab row; optional reliquary row excluded); 77 tests, 0 warnings; hosted red 50638108704 (76 passed 1 failed), green 50639349303 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (runs 2,000,000->1,877,632->1,755,264 FE (-122,368=239x512 each); base slot x3 then x4; gunpowder x32 then x64 with earlier outputs unchanged (13 checked)) and SELFTEST EXIT:1. Package built twice byte-identical (86,059 B, sha256 9094d812f67e15aa377cd094db15ba2d12471d965628de6c4b5673950cf9a8f0), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.48"
 published = "2026-12-20"
 game = "26.3"
