@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "971e75cce132c76ab0c351b8e51682f05d954de2a866a3dae9d09fd4fec4aec9"
+changelog = """Radial press-and-hold: hold/let_go/holding/hold_count rules on mouse press-and-release, close restore, held= in status; 71 tests, 0 warnings; hosted runs 50577680766/50578892969 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (hold messages held=1 then released held=0, dispatch triggers 9->10->11) and SELFTEST=hold EXIT:1. Package built twice byte-identical (62,450 B, sha256 971e75cce132c76ab0c351b8e51682f05d954de2a866a3dae9d09fd4fec4aec9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-20"
 game = "26.3"
