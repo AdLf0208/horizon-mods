@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.58"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "41a43eeb33b6872963ef5915a2160f00f2822cfa1627f3da6af49ba75abb49e7"
+changelog = """quartz family (32 styles): 32 blockstates/declarations/loot/item defs/90 models/61 textures carried with group 37 (base quartz_block + 5 vanilla forms + 32 styles), pillar/twist axis states, mineable/pickaxe; 194 tests, 0 warnings; hosted red 50626422629 (E0425 QUARTZ_FAMILY), green 50627752280 SHOT_GATE=PASS frames=14 default e2e PASS EXIT:0 (phase 0z32 all place/readback + axis; phase 66 array->braid; quartz_block walk chiseled/quartz_bricks/quartz_pillar/smooth_quartz/array; zag wraps; control refusal) and SELFTEST=quartz EXIT:1. Package built twice byte-identical (2,962,603 B, sha256 41a43eeb33b6872963ef5915a2160f00f2822cfa1627f3da6af49ba75abb49e7), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.57"
 published = "2026-12-20"
 game = "26.3"
