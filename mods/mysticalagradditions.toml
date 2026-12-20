@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "3c293ed231831067696562b47b33ded55e7f0dd43a32d760ec47df5c08624a1d"
+changelog = """Infused farmland block tint: TIER_SIX_COLOR 0x40005E, block_tint + FarmlandTint BlockTintSource registered once via register_block_tint_sources; 0.2.15 jar only registers farmland (no crop flower colours exist; crop tint no-op recorded); 45 tests, 0 warnings; hosted red 50616669627 (42 passed 3 failed), green 50622387823 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (23919 sampled pixels = vanilla farmland * 0x40005E +/-2) and SELFTEST EXIT:1. Package built twice byte-identical (224,921 B, sha256 3c293ed231831067696562b47b33ded55e7f0dd43a32d760ec47df5c08624a1d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-20"
 game = "26.3"
