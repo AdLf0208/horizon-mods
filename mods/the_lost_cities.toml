@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.72"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "b561259fde2e4b7a86b3609f0ba0be5c61b82ed319072ea660416c509b0f974c"
+changelog = """street_large_none 70th decoded part: 16x16 single-slice part with refpalette street_large (b60/l192/q4, 256 non-space), 17x17 window exactly 192 l cells at position 69 base y=103 (36 partner cells); postcheck: baseline read-back fails/new fill 0, with part 0 failures and only new fill 0->192, 192 slab blocks, vanilla-noise control 0; 186 tests, 0 warnings; hosted red 50674996901 (eight E0425), green 50679287928 PASS EXIT:0 and SELFTEST=STREETLARGENONE 50681970216 EXIT:1. Package built twice byte-identical (127,923 B, sha256 b561259fde2e4b7a86b3609f0ba0be5c61b82ed319072ea660416c509b0f974c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.1.71"
 published = "2026-12-20"
 game = "26.3"
