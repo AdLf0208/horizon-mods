@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "e6264505226d05785b24ac7b3b65d96248ce9fb878d9f393957f772cf3e3be19"
+changelog = """Disk drive configuration: DriveConfig (StorageConfig + StorageFilter) applies filter first so saved fuzzy flag governs entries, shared storage_filter_of/drive_config_of loaded from saved am/ve/pri/epri/fm + filter, applied to every disk in live_disks and grid deposit/withdraw, /refinedstorage drive <pos> [access|void|fuzzy <value>] with Disk drive readout; 211 tests, 0 warnings; hosted red 50624603721 (210 passed 1 failed), green 50630209134 SHOT_GATE=PASS frames=20, default e2e PASS EXIT:0 (access extract refuses deposit; void on destroys excess; fuzzy on accepts damaged sword) and SELFTEST=driveconfig EXIT:1. Package built twice byte-identical (798,603 B, sha256 e6264505226d05785b24ac7b3b65d96248ce9fb878d9f393957f772cf3e3be19), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-20"
 game = "26.3"
