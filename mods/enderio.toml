@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "a0f702b12edbd9903f9b3c8fa6e792b08a415e8149c0aed474e16e5d43af0106"
+changelog = """SAG mill redstone picker: RedstoneControlPicker at (154,61), menu data slot + /enderio info Redstone line, 4-slot sag_mill menu content, picker cycles four modes and hits its square; 162 tests, 0 warnings; hosted red 50644431668 (159 passed 2 failed), green 50646936380 SHOT_GATE=PASS frames=21, default e2e PASS EXIT:0 (leg AR never_active: powered=false over 100 ticks, powdered coal 0, energy 64000; left-click always_active: powered=true mid-grind, powdered coal 1, energy 61600 = exactly 2400 FE spent) and SELFTEST EXIT:1. Package built twice byte-identical (266,298 B, sha256 a0f702b12edbd9903f9b3c8fa6e792b08a415e8149c0aed474e16e5d43af0106), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-20"
 game = "26.3"
