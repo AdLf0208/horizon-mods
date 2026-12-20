@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "4124475075bf2f666d2ae60d8ad6300c1502b99a6417de000f1f2548e64016b8"
+changelog = """Detector redstone signal: DetectorRedstone rule (always signal source, weak/analog 15 while powered, strong 0), Network Part wiring for detector family; 201 tests, 0 warnings; hosted run 50567242133 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (powered detector dust power=15, lamp lit, comparator powered, ABOVE 10 zeroes) and SELFTEST=detectorsignal EXIT:1. Package built twice byte-identical (786,068 B, sha256 4124475075bf2f666d2ae60d8ad6300c1502b99a6417de000f1f2548e64016b8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-19"
 game = "26.3"
