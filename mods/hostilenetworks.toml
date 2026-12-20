@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "d598d37d21c42f24a5d3bd6e2e6f1a2d7ddd7a951541615492dc36185c6b3954"
+changelog = """redcap model row: 14th built-in model table row (twilightforest/redcap.json variants[] uncarried, sim_cost 512, prediction_matrix input, twilight_prediction x1 base drop, non-optional rows coal x32 and iron_pickaxe x1); 79 tests, 0 warnings; hosted red 50657466274 (78 passed 1 failed), green 50672747982 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (model 2,000,000 FE data 1254; runs -122,368 FE = 239x512 each, 2,000,000->1,877,632->1,755,264; base slot x6->x7->x8; predictions coal x32/x64/x96 and typed iron_pickaxe x1/x2 in separate slots; earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (86,474 B, sha256 d598d37d21c42f24a5d3bd6e2e6f1a2d7ddd7a951541615492dc36185c6b3954), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-20"
 game = "26.3"
