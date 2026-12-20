@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "c2d53d14db6ba03ff313874657805a1c84535f4e3e1b83ae264e45f5e84bbd61"
+changelog = """Connector enabled sides: ConnectorData 6-bit mask saved under enabled, /xnet side and screen toggle wiring, entry-create gate and info sides line; 116 tests, 0 warnings; hosted run 50550900868 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (west off arm/info false, entry creation refused, existing entry moves 4, re-enable moves 4, D relaunch west=false) and SELFTEST EXIT:1 (connectorside). Package built twice byte-identical (188,523 B, sha256 c2d53d14db6ba03ff313874657805a1c84535f4e3e1b83ae264e45f5e84bbd61), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-19"
 game = "26.3"
