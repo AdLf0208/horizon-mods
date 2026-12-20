@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "be1703bc341b9a16309a0693333c56a8d753b6ecb3bc3ee19e20c11f57ae14bf"
+changelog = """Tier-4 end crop: end_seeds/end_essence, end_agglomeratio, seed recipe (4 imperium essence + 4 agglomeratio + prosperity seed base), essence conversions, age-7 harvest 1 end_essence + 1 end_seeds and young-crop seed drop; 16 tests, 0 warnings; hosted red 50675103704 (cannot give end_seeds), green 50676550539 SHOT_GATE=PASS frames=24 (all read-open/deleted), default e2e PASS EXIT:0 (growth age 0->7 after 180 ticks, harvest drops, young drops, agglomeratio/seed/conversions with controls) and SELFTEST EXIT:1 naming observed drops. Package built twice byte-identical (231,102 B, sha256 be1703bc341b9a16309a0693333c56a8d753b6ecb3bc3ee19e20c11f57ae14bf), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-20"
 game = "26.3"
