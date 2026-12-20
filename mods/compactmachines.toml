@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "11fc9689413421167291056d19c8fd8c05829be7f7d8ba40875d3567804441b3"
+changelog = """Last command words: upgrades add|remove <id> op-2 refusal (No room upgrades are registered; nothing changed, held components untouched) and enable_basic_templates op-2 readout (all 8 room templates built in); upgrade registry/room processing recorded blocked(no-room-upgrade-registry), basic_templates enable branch not ported; 74 tests, 0 warnings; hosted red 50627563352 (73 passed 1 failed), green 50633556367 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (112,033 B, sha256 11fc9689413421167291056d19c8fd8c05829be7f7d8ba40875d3567804441b3), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
