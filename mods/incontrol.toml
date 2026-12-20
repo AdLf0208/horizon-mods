@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "e4e3542a22fad3ede06f1f29026c8932a6aea29a171de2b356bf6f0a1023d737"
+changelog = """hasstructure condition: structure check parsed against carried structure ids/names with onjoin/deny rule proof; 188 tests, 0 warnings; hosted red 50609685819 (E0609 no has_structure, EXIT:101), green 50613186713 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (100,960 B, sha256 e4e3542a22fad3ede06f1f29026c8932a6aea29a171de2b356bf6f0a1023d737), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"
