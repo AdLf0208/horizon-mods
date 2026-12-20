@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "fdcde9c63dd33b144648582dbe05b17b29bdcac42d89077f1c34257c4cb6abac"
+changelog = """kobold model row: 13th model (sim_cost 512, matrix input, twilight_prediction x1 base drop, rows wheat x32 / gold_nugget x16 / candle x8); 78 tests, 0 warnings; hosted red 50647133704 (77 passed 1 failed), green 50648960276 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (runs 2,000,000->1,877,632->1,755,264 FE -122,368=239x512 each; base slot x4->x5->x6 asserted base+row+1; predictions wheat x32/x64, typed rows gold_nugget x16/x32 and candle x8/x16, all 16 fabricator stacks unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (86,285 B, sha256 fdcde9c63dd33b144648582dbe05b17b29bdcac42d89077f1c34257c4cb6abac), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-20"
 game = "26.3"
