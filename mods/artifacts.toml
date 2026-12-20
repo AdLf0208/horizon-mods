@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "038870660402410f2ee797966a21767ef04b34e320cf07826555168ab24afe27"
+changelog = """Strider Shoes: 23rd Artifact slot, is_hot_floor/strider_shoes_active rules using living_incoming_damage cancel, item/model/texture/lang/creative tab; 72 tests, 0 warnings; hosted run 50568029539 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (carried health 20->17 on hot floor, worn stayed 20, magic hit still hurts 20->17, worn on magma stayed 20) and SELFTEST EXIT:1. Package built twice byte-identical (125,978 B, sha256 038870660402410f2ee797966a21767ef04b34e320cf07826555168ab24afe27), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-20"
 game = "26.3"
