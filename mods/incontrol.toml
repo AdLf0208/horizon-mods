@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "c9808a660a12cef4b1dc48b4c535e9a222ed594e5ca0ab4db33f6757c662d3c4"
+changelog = """scoreboardtags conditions: scoreboardtags_all (containsAll) and scoreboardtags_any (anyMatch) for living entities only (non-living entity false), Rule/Spawn fields wired at join/position/despawn/finalize, None at placement; 201 tests, 0 warnings; hosted red 50644922231 (E0560/E0609), green 50646840923 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (all/any rows, extra tag, item entity survives tag-only deny, phases skip) and SELFTEST EXIT:1. Package built twice byte-identical (113,461 B, sha256 c9808a660a12cef4b1dc48b4c535e9a222ed594e5ca0ab4db33f6757c662d3c4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"
