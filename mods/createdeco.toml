@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.12"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "86f42555d5d5bfd6d71c4843c3f76743cdebffd82d2a50b2dd7c8cbfcc4ff260"
+changelog = """Iron and copper windows: c:ingots/iron, c:ingots/copper, c:glass_blocks/colorless item tags declared + c:glass_blocks block tag and minecraft:impermeable, createdeco:iron_window/copper_window on glass template with silk-touch-only loot and shaped recipes (3 ingots + 1 glass -> 2), WindowMetal/craft_window rules; 36 tests, 0 warnings; hosted run 50590811954 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (slot 200 iron/copper window x2, take empties grid, place/readback exact, plain drops {} vs silk 1, vanilla glass differential) and SELFTEST EXIT:1. Package built twice byte-identical (176,453 B, sha256 86f42555d5d5bfd6d71c4843c3f76743cdebffd82d2a50b2dd7c8cbfcc4ff260), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.11"
 published = "2026-12-20"
 game = "26.3"
