@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "9e26280e438c4cfa112a794257604f64318194d983a2c9d78c416bb2d4f3e5f9"
+changelog = """Umbrella main-hand weapon half: ATTACK_DAMAGE +1.0 (stone bonus 4.0-3.0) and ATTACK_SPEED (1/0.75)-4 = -2.666666666666667 ADD_VALUE modifiers, UMBRELLA_ATTACK_DAMAGE_BONUS/UMBRELLA_ATTACK_SPEED_MODIFIER/umbrella_weapon_effects, apply_umbrella_weapon on player_tick_post + player_inventory_changed; 81 tests, 0 warnings; hosted red 50644315482 (5 E0425), green 50646825663 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (stick attack_damage 1.0 speed 4.0; held umbrella 2.0 and 1.333333333333333) and SELFTEST EXIT:1. Package built twice byte-identical (156,610 B, sha256 9e26280e438c4cfa112a794257604f64318194d983a2c9d78c416bb2d4f3e5f9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-20"
 game = "26.3"
