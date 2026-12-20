@@ -1,0 +1,28 @@
+id = "simple_music_control"
+kind = "native-mod"
+name = "simple_music_control"
+summary = "A Horizon port of Simple Music Control."
+description = """Simple Music Control ported to Horizon as a native mod. Slice 1: config, situational music picker, jukebox tracker, keybinds, music-note color tick, and sound-engine pause control. 1:1 from pajicadvance/simple-music-control commit d59f4b9 (MIT (c) 2026 pajic).  Game-facing calls (music manager start/stop, sound engine channels, key input, screens, level state) sit behind the `MusicManager` trait and `ClientView` snapshot; Horizon surfaces for those are tracked in the repo README and the horizon-rust/horizon degradation issue.
+
+Port by sparticle. Upstream: https://github.com/pajicadvance/simple-music-control (MIT).
+
+Full-source .hmod built on the current SDK (Horizon f00125f61f, mixins e59da909, mod api 0.2): the package ships src/lib.rs with the real mod API entry (#[mod_api::horizon_mod] impl Hooks) plus the full runtime source and a Cargo.lock; no native.module splice. Honest status: nothing in game yet - the client mod API has no input/keybind hook, no sound-engine or music-player surface and no client tick hook.
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-simple-music-control
+"""
+authors = ["pajicadvance", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-simple-music-control"
+icon = "icons/simple_music_control.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.3"
+file = "simple_music_control-1.0.0.hmod"
+sha256 = "b1ddca13172850a563e8194ef19511601a3d91a0ba76665798354444d2f3cd43"
+changelog = "Initial registry submission"
