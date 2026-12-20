@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "419f029b27ce67bedd64f8355aeceb434ee3f84aeae89507977b33dded21f7c4"
+changelog = """Rice cooker burn flame: runtime flame_rect (inner column bottom rows over 1600-tick coal) + cooker_data fifth data slot clamped 16-bit, rice_cooker reads/writes slot and draws flame beside fuel, menu data_slots 5; 102 tests, 0 warnings; hosted red 50642126588 (99 passed 3 failed), green 50650974503 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (half coal flame 18 of 36 pixels; full coal 36 pixels) and SELFTEST EXIT:1 (inverted flame height). Package built twice byte-identical (385,341 B, sha256 419f029b27ce67bedd64f8355aeceb434ee3f84aeae89507977b33dded21f7c4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
