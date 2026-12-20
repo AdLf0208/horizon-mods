@@ -36,6 +36,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6b92d30facebc2459a137d3020b37e6981be42ce12c9c1edf435b0841f11de15"
+changelog = """Inventory Writer insert: Part::InventoryWriter with inventory_writer_faces/inventory_insert_amount rules, saved face flag/overlay and ITEMS container helpers, network channel count of menril chunk inserts and clamps at 15, info reads inventories east=inserted:<count>; 114 tests, 0 warnings; hosted red 50608164788 (14 errors E0599/E0425), green 50614084783 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (channel 0 writes nothing, 3 inserts three, clamp at 15) and SELFTEST=AZ EXIT:1. Package built twice byte-identical (256,587 B, sha256 6b92d30facebc2459a137d3020b37e6981be42ce12c9c1edf435b0841f11de15), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-20"
 game = "26.3"
