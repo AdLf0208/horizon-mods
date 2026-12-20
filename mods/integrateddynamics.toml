@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "a5a8b4686239986d9a66d6bb5b8417a698f4372c3cb0984411cacb2360e195db"
+changelog = """Entity Writer item-frame rotation: Part::EntityWriter (part_entity_writer item) saved as entity_writer_<face>; network recompute writes channel%8 as item-frame rotation of every frame in target cell via EntityRef::set_item_frame_rotation; Entity Reader on second cable reads entities east=itemframerotation:N; item model/front texture/lang carried; no aspects reply; 126 tests, 0 warnings; hosted red 50672470426 (E0425/E0599 missing symbols), green 50679075308 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (west=written:0/3/0 wrap, reader east=itemframerotation:0/3/0, store 8 wraps to 0) and SELFTEST=BE EXIT:1 (3 vs expected 4). Package built twice byte-identical (266,514 B, sha256 a5a8b4686239986d9a66d6bb5b8417a698f4372c3cb0984411cacb2360e195db), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.44"
 published = "2026-12-20"
 game = "26.3"
