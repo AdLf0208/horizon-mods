@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "3ee2deae08be175a63d3f3f10c2218a4cce02ce78ac23c59b2e77122a66cb567"
+changelog = """Curved tube renderer: runtime corner_at/Corner::path/tube_quads/ring builds four-sided tube at radius 0.7 along BezierConnection, Hooks::submit_custom_geometry draws corners found by bounded 17x5x17 cached client walk, /create_hypertube renderer readout; 49 tests, 0 warnings; hosted red 50637133642 (47 passed 2 failed), green 50648355289 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (corner frame 18,867 curve pixels vs straight control 0; corners=1 vertices=48; 4 samples max distance 0.0001) and SELFTEST=11 EXIT:1. Package built twice byte-identical (166,355 B, sha256 3ee2deae08be175a63d3f3f10c2218a4cce02ce78ac23c59b2e77122a66cb567), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-20"
 game = "26.3"
