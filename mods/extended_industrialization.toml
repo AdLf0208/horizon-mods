@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.51"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "fc8a4bef489af339140edff56b18311ea9be96ed43bb80385524e6654817f0c6"
+changelog = """Extractor/collector fluid auto-extract: DEFAULT_OUTPUT_FACE, auto_extract_moved/tank_after_push rules, saved output faces exOut/wsOut, push_tank_into_neighbour transaction on neighbour fluid capability each tick, output face info/commands; 268 tests, 0 warnings; hosted run 50597622554 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (extractor pushes 400 mB honey to north canning machine with no drain command, no-neighbour twin keeps 400; waste collector pushes 2000 mB manure; steel waste output redirected south) and SELFTEST=extractorauto EXIT:1. Package built twice byte-identical (522,766 B, sha256 fc8a4bef489af339140edff56b18311ea9be96ed43bb80385524e6654817f0c6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.50"
 published = "2026-12-20"
 game = "26.3"
