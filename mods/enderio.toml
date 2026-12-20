@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "2ae2faac77cbcfef290b48e31fe4613f53804ed4469b724c4e38d8d588828d01"
+changelog = """Stirling generator: stirling_burn_ticks floor(burnTime*0.375*0.8), 40 FE/burning tick, 64,000 FE output buffer, stirling_tick/energy_share rules and push_energy evenly to adjacent handlers; 135 tests, 0 warnings; hosted run 50569021796 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (bank 0 -> 4160 at 100 ticks -> 19200 after coal; coal left 0; buffer 0; no-fuel control 0; 100 ticks later 19200) and SELFTEST EXIT:1. Package built twice byte-identical (235,604 B, sha256 2ae2faac77cbcfef290b48e31fe4613f53804ed4469b724c4e38d8d588828d01), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"
