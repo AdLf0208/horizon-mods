@@ -1,0 +1,51 @@
+id = "first_person_model"
+kind = "native-mod"
+name = "first_person_model"
+summary = "A Horizon port of First-person Model."
+description = """A 1:1 Rust port of [First-person Model](https://modrinth.com/mod/first-person-model)
+(upstream tr7zw/FirstPersonModel, MIT, @6b5859f, fabric >= 1.21.9 / 26.3
+variant paths). Renders the player model in first person instead of the
+vanilla floating hands.
+
+Upstream sources the port carries 1:1:
+
+- `FirstPersonBase` (camera entity handoff, `getOffset`)
+- `Constants` (body offsets: sneak 0.27, swim up 0.60, swim down 0.50, vehicle 0.20)
+- `config` (`FirstPersonSettings`, `ConfigUpgrader` v0 -> v2, vanilla hands and toggles)
+- `mixinbase` (`ModelPartBase` z=5000 body-hide trick)
+- `InventoryUtil`, `KeybindHolder`
+- `LogicHandler` (offset state machine: swim/crawl/vehicle/inventory states, dynamic hands)
+- `FirstPersonModelCore` (init, tick, render hooks, avatar renderer handoff)
+- `access`, `api` (`FirstPersonAPI`, activation and offset handlers)
+- `modsupport` (activators, `PlayerAnimatorSupport` compatibility hook)
+- all 19 upstream mixins (model parts, render dispatch, held item, fishing bobber, elytra)
+
+Minecraft/Fabric types Horizon does not expose are host seams with the same
+shapes and semantics (`seams`). The config is registered as mod API settings
+(same defaults; the three string sets stay compiled-in, the pinned API has no
+string-list kind) and the core runs from the client tick and player render
+hooks. The first-person body render waits on a first-person player-model
+surface, tracked as a mod API issue and linked from the PR.
+
+Credited to sparticle; carries the upstream MIT license and credit.
+
+Source-only .hmod built on the current SDK (Horizon f00125f)
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-first-person-model
+"""
+authors = ["sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-first-person-model"
+icon = "icons/first_person_model.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.3"
+file = "first_person_model-1.0.0.hmod"
+sha256 = "187cde6055735b03317a32240b71ff4883fa2de91cd0e2865add6d35af206753"
+changelog = "Rebuilt on the pinned SDK: the config is wired as mod API settings and the core runs from the client hooks"
