@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "45641c87c6d465da94ce2566bf9be5f681472c74f5691a0970a226575ad3cc45"
+changelog = """Lily pad crop row: 13th compiled Crop for minecraft:lily_pad on Soil::Tag water (water_bucket first), seed lily_pad, 1200 ticks, single-state block; 56 tests, 0 warnings; hosted red 50641560021 (55 passed 1 failed), green 50642520180 SHOT_GATE=PASS frames=23 (1 new read-open/deleted), default e2e PASS EXIT:0 (readout water_bucket/lily_pad required 1200, growth 19->64 +45, stone control 0, ready 1200/1200, click harvest 1 lily pad ground, pot reset 45/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (532,148 B, sha256 45641c87c6d465da94ce2566bf9be5f681472c74f5691a0970a226575ad3cc45), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-20"
 game = "26.3"
