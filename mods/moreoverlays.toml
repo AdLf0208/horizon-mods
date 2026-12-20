@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.16"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "2a1e160659acefdde982d766e35aec47cb90bba6cb299c03c9babf3a6b1130aa"
+changelog = """Number renderer's own cell set: iterates unclamped hrange box (169 cells vs scanner clamped 156), sturdy top face and non-full cell requirements, draws when block light nonzero or scanner cached cell; 98 tests, 0 warnings; hosted red 50609555368 (93 passed 5 failed), green 50621409728 SHOT_GATE=PASS frames=110 (4 read-open/deleted), default e2e PASS EXIT:0 (number scan cells=169 vs 156, cached dark zero=79 red=2939, lit glyphs 79->158 red 3953) and SELFTEST EXIT:1. Package built twice byte-identical (59,227 B, sha256 2a1e160659acefdde982d766e35aec47cb90bba6cb299c03c9babf3a6b1130aa), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-20"
 game = "26.3"
