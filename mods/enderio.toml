@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "9dc71a7036ed03f7cd886675ed650c31d766e4127ab9abeebcb9ee8fe91732de"
+changelog = """Alloy smelter redstone picker: RedstoneControlPicker at (154,43), canAcceptTask = hasEnergy && !isRedstoneBlocked, server tick gated by canAct, picker cycles never_active/always_active with /enderio info mode readout; 159 tests, 0 warnings; hosted red 50625600412 (156 passed 3 failed), green 50629174169 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (leg AQ never_active keeps red dye 0, beetroot 1, 64000 FE for 100 ticks; always_active makes 12 red dye for 1600 FE leaving 62400) and SELFTEST EXIT:1. Package built twice byte-identical (264,151 B, sha256 9dc71a7036ed03f7cd886675ed650c31d766e4127ab9abeebcb9ee8fe91732de), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-20"
 game = "26.3"
