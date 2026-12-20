@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.10"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "64b9bf1d1f0efd42a30412138942caa25651d0107b7f07b38b9e03fdd6ff0168"
+changelog = """Spawn number scale and line width: spawn_number_scale default 0.07 range 0.005..0.5, spawn_line_width default 2.0 clamped 0.1..16.0, parse_float, number_glyph_scale and plan_light spending; 69 tests, 0 warnings; hosted run 50566661808 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (scale pixels 908->3395, width red 640->2402, config loaded names values) and SELFTEST EXIT:1 (77 inversions). Package built twice byte-identical (39,299 B, sha256 64b9bf1d1f0efd42a30412138942caa25651d0107b7f07b38b9e03fdd6ff0168), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-20"
 game = "26.3"
