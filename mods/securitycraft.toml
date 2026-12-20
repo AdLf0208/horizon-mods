@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.36"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "70b3c1d46e1a3b6beba4400f981cbd828e1459267bebdb5a389a6c65fa648ca7"
+changelog = """Reinforced nether brick slab pair: 123rd pair converts minecraft:nether_brick_slab to securitycraft:reinforced_nether_brick_slab carrying waterlogged and type top with six-state declaration, vanilla hardness 2.0, item/block/lang/tag; 314 tests, 0 warnings; hosted red 50651896887 (312 passed 2 failed), green 50653327373 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 phase 145 and named SELFTEST=nether-brick-slab 50655822953 EXIT:1. Package built twice byte-identical (499,417 B, sha256 70b3c1d46e1a3b6beba4400f981cbd828e1459267bebdb5a389a6c65fa648ca7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.3.35"
 published = "2026-12-20"
 game = "26.3"
