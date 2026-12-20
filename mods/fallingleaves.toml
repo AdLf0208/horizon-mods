@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.14.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "39ac7e3b07fe4cf7e73bb28eb2bcb9afaba0e363678b9b9e0c5701e889962a7e"
+changelog = """Per-particle wind coefficient: wind_coefficient rule (0.6 + draw*0.4) in state[1] per particle, apply_wind(velocity, coefficient), /fallingleaves wind-coefficient readout; 57 tests, 0 warnings; hosted run 50590020326 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (leg 7d 30 reads 0.631124..0.979542 distinct=28 out-of-range=0) and SELFTEST EXIT:1. Package built twice byte-identical (50,778 B, sha256 39ac7e3b07fe4cf7e73bb28eb2bcb9afaba0e363678b9b9e0c5701e889962a7e), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.13.0"
 published = "2026-12-20"
 game = "26.3"
