@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "d3039f89da6b77c3aa84abfbda567fc3e6253859d8eac4584cb492edd7c607c8"
+changelog = """Waterlogging on the five waterloggable templates: placed_waterlogged rule clears the double-stairs template waterlogged (upstream declares no WATERLOGGED) while framed_slab/stairs/fence/fence_gate hold water; phase 47 slab in water -> waterlogged=true camo applied/returned, break leaves water, slab in air false, double stairs false; 184 tests, 0 warnings; hosted run 50587490546 SHOT_GATE=PASS frames=92, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (204,718 B, sha256 d3039f89da6b77c3aa84abfbda567fc3e6253859d8eac4584cb492edd7c607c8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-19"
 game = "26.3"
