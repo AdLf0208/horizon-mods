@@ -1,0 +1,55 @@
+id = "realistic_survival"
+kind = "native-mod"
+name = "Realistic Survival"
+summary = "A more demanding survival: seasons, body temperature, thirst, clothing, and farming, husbandry and food storage that follow the climate."
+description = """
+**Alpha.** Expect bugs and balance changes; use a new world. Realistic Survival makes Minecraft harder on purpose. The climate, the seasons, thirst and food all push back, so every winter you get through, every herd you keep alive and every full cellar feels earned. Where you build, what you wear and what you store start to matter.
+
+**What it does**
+
+- **Body temperature.** Biome, altitude, time of day, weather and wind set the air temperature. Clothes, wetness and shelter decide how you feel it. You acclimatize over time.
+- **Clothing.** Linen, straw and fur, each with its own warmth and its own breathability. Sew a wool or fur lining into any piece, coat it against rain.
+- **Seasons.** Seasons last 28 days. Day length, the sun's path, light and foliage colors change smoothly through the year: oaks turn russet and birches golden in autumn. Snow falls and stays in winter.
+- **Wind.** In a windstorm, from 90 km/h, gusts push you when you are out in the open, mostly in exposed biomes and at altitude. Dust tinted by the ground warns you before the storm, and a storm makes the cold bite harder.
+- **Thirst.** Drink from rivers, rain or a flask. Raw water can make you sick: boil it or filter it.
+- **Farming.** Each crop has its own temperature range and season. Frost kills, heat scorches; mulch, fleece and shade cloth protect.
+- **Husbandry.** Each animal has its own comfort range. Stressed animals stop breeding, give less milk, eggs and wool, then lose health; they do not spawn where the climate would kill them.
+- **Shelter and heat.** Heat spreads block by block. A fireplace or a stove warms a room; air goes bad deep underground.
+- **Food storage.** Food spoils. Salt it, dry it, smoke it or put it in jars; keep it cool in a cellar or a blue ice fridge, where food freezes below 0 °C.
+- **Title screen and music.** Custom title screen with a dedicated theme, plus 26 situational ambient tracks included in the mod.
+
+Every value can be read: the HUD and the `/survie` command tell you why you are cold, thirsty or sick. Full English and French localization (items, blocks, title screen, HUD, notebook, tooltips, messages and `/survie` command; the command itself remains `/survie`).
+
+**Files and network**
+
+- No network access, no `unsafe` code, no process launched.
+- Reads `horizon-graphics.txt` in the game folder, to see whether a shader pack is active (the sky is then left to it).
+- Writes two diagnostic logs in `logs/`: `realistic_survival-ecran-titre.txt` (title screen) and `realistic_survival-musique.txt` (music state transitions, capped at 2,000 lines per session). An opt-in birch diagnostic log (`logs/realistic_survival-bouleau.txt`, capped at 64 KiB) is disabled by default and only written if `REALISTIC_SURVIVAL_JOURNAL_BOULEAU=1` is set. Nothing else is written outside the world's own data.
+
+**Made with AI, directed by a human**
+
+The aesthetic and artistic choices, and the aim of a demanding gameplay, come first and are the author's. To meet that bar, AI is used to build the mod (code, textures, artwork, music), never inside the game.
+
+**Screenshots**
+
+Shown with the author's 128 px PBR texture pack (not included) and the *Galaxie* shader pack by Hipped. The mod works with any texture pack.
+
+License: GPL-3.0-only for the code, CC BY-SA 4.0 for the textures, artwork and sounds. Source: the linked repository.
+"""
+authors = ["Kolann"]
+owners = ["kolann-rusty"]
+owner_ids = [369885191]
+license = "GPL-3.0-only AND CC-BY-SA-4.0"
+source = "https://github.com/kolann-rusty/realistic-survival"
+icon = "icons/realistic_survival.png"
+categories = ["game-mechanics", "food"]
+tags = ["survival", "seasons", "temperature", "thirst", "climate", "weather", "farming", "animals", "realistic", "hardcore"]
+screenshots = ["screenshots/realistic_survival/1.jpg", "screenshots/realistic_survival/2.jpg", "screenshots/realistic_survival/3.jpg", "screenshots/realistic_survival/4.jpg", "screenshots/realistic_survival/5.jpg", "screenshots/realistic_survival/6.jpg", "screenshots/realistic_survival/7.jpg", "screenshots/realistic_survival/8.jpg"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-18"
+game = "26.3"
+file = "realistic_survival-0.1.0-alpha.1.hmod"
+sha256 = "c153de0e24c5c32918624d647b15ecf0c4d75ae9208cf2500fdb3b7ccf3b944e"
+changelog = "First alpha"
