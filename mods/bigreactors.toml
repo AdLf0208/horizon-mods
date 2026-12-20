@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-19"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "98e3e37ea09f32f5518d7344565baa1ab7c2eb0c54c2bf60272968240e83ef43"
+changelog = """Reactor creative water generator: reinforced_reactorcreativewatergenerator carried with jar blockstate/models/texture, block declaration hardness 6.0, item definition, loot, English name, creative tab and pickaxe tag (no recipe jar has none); while reactor on each one adds 1,000 mB water/tick to master coolant tank capped by shared water/steam capacity after simulation; passive-mode fill recorded deviation; 172 tests. In game default PASS + EXIT:0 phases A-Z, inverted SELFTEST=creativewater EXIT:1 naming coolant sensor drove wire power 15. Red 50449797621 16 compile errors naming missing API EXIT:101; green 50465608847: 172 passed, clippy 0 warnings, package x2 byte-identical 378,174 B sha256 98e3e37ea09f32f5518d7344565baa1ab7c2eb0c54c2bf60272968240e83ef43, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"
