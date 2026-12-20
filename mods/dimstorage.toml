@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "f1995c0934069e2714d3f4d9c4027ef8157ff53e0b1c0ffc0693f736cfa037da"
+changelog = """Chest screen buttons: ChestButton state codec + menu data slots, chest screen/menu_button hooks with settings panel widgets (owner public, field 80, Change, Lock off), button clicks toggle lock/change owner; 79 tests, 0 warnings; hosted run 50580308867 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (chest buttons open/deposit/lock refused/menu reopened after unlock) and SELFTEST=chestlockbutton EXIT:1. Package built twice byte-identical (143,381 B, sha256 f1995c0934069e2714d3f4d9c4027ef8157ff53e0b1c0ffc0693f736cfa037da), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"
