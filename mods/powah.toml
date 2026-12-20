@@ -34,6 +34,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.66"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "28ec451f99281c4186c26df47c8ae536b41c25284cd16cb416e5feeeaf73bb09"
+changelog = """Hopper screen drawn FE gauge + text: 164x37 WIDE_ENERGY_GAUGE at panel (6,6) cropped by drawScalableW plus two text lines at (12,13)/(12,27), half-full hopper drew 82/164 columns with both text lines (gauge_gui=82 text_px=253 backdrop_px=83610); 239 tests, 0 warnings; hosted red 50613257722 (237 passed 2 failed), green 50614819882 SHOT_GATE=PASS frames=24, default e2e PASS EXIT:0 and SELFTEST=hoppergauge EXIT:1. Package built twice byte-identical (875,750 B, sha256 28ec451f99281c4186c26df47c8ae536b41c25284cd16cb416e5feeeaf73bb09), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.65"
 published = "2026-12-20"
 game = "26.3"
