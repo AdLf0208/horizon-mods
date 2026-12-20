@@ -34,6 +34,15 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.31"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "2fe5e6528f361a1347575ee40ad229124882dba5578efd1c2e47e142eef61854"
+changelog = """Falling tree sounds: carried 11 falling_tree sound events + 29 ogg samples (30 files), runtime rules big/medium threshold 20, fungus overrides, pitch formulas and water event, glue plays at chop/landing; measured deviation /playsound accepts any name at pin so resolution proved via client loaded sound events (known medium_end true, not_a_sound false); 115 tests, 0 warnings; hosted run 50594988879 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST EXIT:1 (not_a_sound does not resolve). Package built twice byte-identical (1,049,163 B, sha256 2fe5e6528f361a1347575ee40ad229124882dba5578efd1c2e47e142eef61854), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.30"
 published = "2026-12-20"
 game = "26.3"
