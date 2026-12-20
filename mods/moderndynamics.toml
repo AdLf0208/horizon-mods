@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "e0d81a5fdd6b6a4ef4874a15bd5440f849b1b0fd863d3a6864d949e8146b9de5"
+changelog = """Attachment screen: right-click pipe with attachment opens menu (18 container slots = six sides x 3 filters, 6 data slots modes), filter slots migrated/read back via /moderndynamics info, Pipe::screen/screen_draw rows and side filter gating; 32 tests, 0 warnings; hosted run 50563775049 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 and SELFTEST=screen EXIT:1 (filter slot holds moderndynamics:filter). Package built twice byte-identical (97,324 B, sha256 e0d81a5fdd6b6a4ef4874a15bd5440f849b1b0fd863d3a6864d949e8146b9de5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-19"
 game = "26.3"
