@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "885876f5a3331893eb54c2c83c3f3a646ea6fc823989ab7cc3b39eca70c84b24"
+changelog = """Structure condition: Rule.structures/Spawn.structures list parsed and matched (isInAnyStructure) via LevelRef::structures_at at all five moments (position-based mapping deviation recorded); 186 tests, 0 warnings; hosted run 50604710786 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (arena allows; end city y=60 end_city 0 stronghold 1; inside zombie=0; no-rule differential zombie=1; phases skipped) and SELFTEST EXIT:1. Package built twice byte-identical (100,141 B, sha256 885876f5a3331893eb54c2c83c3f3a646ea6fc823989ab7cc3b39eca70c84b24), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
