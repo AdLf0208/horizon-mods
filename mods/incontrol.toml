@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "29785a2a6ba80dbd076d19556ca11537c5d3c566e5b6a183a483c6ffa099ef7a"
+changelog = """block/blocktest conditions: BlockFacts/BlockNeeds/block_needs/block_tags and Spawn.block_column scan -distbelow..=distabove over the block below (properties exact state match, tag/id, onlyair stop); 181 tests, 0 warnings; hosted run 50577897819 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (stone denies/glass allows, tag follows, exact facing=east,half=bottom matches refuses top/west, distbelow 1 matches stone and allows on air, phases skip) and SELFTEST EXIT:1. Package built twice byte-identical (97,066 B, sha256 29785a2a6ba80dbd076d19556ca11537c5d3c566e5b6a183a483c6ffa099ef7a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-20"
 game = "26.3"
