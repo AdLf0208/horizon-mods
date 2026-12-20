@@ -20,6 +20,15 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.13"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "ae6407abd3ff1149faa73757a4739b76d39308d06d0ab298c80ce2e062a7dbaa"
+changelog = """Iron and copper window panes: 2 pane blocks on glass_pane template with silk-touch loot, 2 shaped recipes (6 windows -> 16 panes), c:glass_panes tag, generated textures/models/blockstates, 16-state multipart, WindowMetal pane rules + craft_window_pane; 38 tests, 0 warnings; hosted run 50595633940 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (slot 200 iron/copper pane x16, place/readback all-false, plain drops {} vs silk 1, vanilla glass pane differential) and SELFTEST EXIT:1. Package built twice byte-identical (185,569 B, sha256 ae6407abd3ff1149faa73757a4739b76d39308d06d0ab298c80ce2e062a7dbaa), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.12"
 published = "2026-12-20"
 game = "26.3"
