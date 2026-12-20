@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.55"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "b84d926efcc5fb2fc24f3eb9dfffe1b8e3e2d4f9b1724da00be81d3e9eb8e16b"
+changelog = """Coloured item pipe rows: 16 c:dyes/<colour> tag resolution in carry_recipes (minecraft:<colour>_dye) + 16 dyes/<colour>/assembler/item_pipe_direct rows; assembler 238->254 files, 1962->1978 rows, blocked 93->77; first-match finding recorded blocked(assembler-first-match) as plain item_pipe row matches first; 225 tests, 0 warnings; hosted red 50636889535 (223 passed 2 failed), green 50640817965 SHOT_GATE=PASS frames=8 and SELFTEST=assembler 50645056273, default e2e PASS EXIT:0 (BU37 plain item_pipe 16, black_item_pipe 0, black_dye x1 kept, plates/gears 0) and SELFTEST EXIT:1. Package built twice byte-identical (1,528,518 B, sha256 b84d926efcc5fb2fc24f3eb9dfffe1b8e3e2d4f9b1724da00be81d3e9eb8e16b), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.54"
 published = "2026-12-20"
 game = "26.3"
