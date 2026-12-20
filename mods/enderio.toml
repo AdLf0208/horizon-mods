@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "7d713aff8399fbdb51f946512fa687e76ca14ae5e81164a25112c767ae557d28"
+changelog = """Stirling generator redstone picker: STIRLING_REDSTONE_KEY/DEFAULT, stirling_redstone/can_act/powered rules, canAct gate on fuel intake (burn in progress continues), picker widget 16x16 left/right cycle saving RedstoneControl + data slot 4, /enderio info Redstone line; 150 tests, 0 warnings; hosted runs 50606403962 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (AO panel origin 125,37 always_active -> right click never_active powered=false bank 0 coal left 1 over 100 ticks -> left click always_active powered=true bank 2360 FE) and SELFTEST EXIT:1. Package built twice byte-identical (257,298 B, sha256 7d713aff8399fbdb51f946512fa687e76ca14ae5e81164a25112c767ae557d28), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
