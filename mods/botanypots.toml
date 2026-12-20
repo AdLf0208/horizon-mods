@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "e255f4ff53bf58fd60389213626b363a88ef95cfde5f7ed338fcac4841b73cde"
+changelog = """Kelp crop row: 12th compiled Crop for minecraft:kelp on Soil::Tag water (water_bucket first), seed kelp, grow time 1200, harvest state age 25 from pin plant_head_bonemeal; 55 tests, 0 warnings; hosted red 50631819869 (54 passed 1 failed), green 50632364875 SHOT_GATE=PASS frames=22 (1 new read-open/deleted), default e2e PASS EXIT:0 (water bucket + kelp growth 17->61 +44 required 1200, stone control 0, bonemeal ready 1200/1200, click harvest kelp ground 1 pot reset 53/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (531,945 B, sha256 e255f4ff53bf58fd60389213626b363a88ef95cfde5f7ed338fcac4841b73cde), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"
