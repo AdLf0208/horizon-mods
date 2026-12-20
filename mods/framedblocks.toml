@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "26c9c746adb2f7a0878b0ba2e430f19e1b5ebbe5e56cac41b7e3e6f0df943c36"
+changelog = """Framed adjustable double slab: block entity stores firstHeight 1..15 default 8 and one camo per part cut at that height; runtime adjustable_double_slab_halves/half, split_axis_face, deform_first_height, clamp_first_height; hammer left-click on split-axis face moves split one texel via new left_click_block hook and readout keeps both camos; 189 tests, 0 warnings; hosted red 50619566690 (186 passed 3 failed), green 50666951149 SHOT_GATE=PASS frames=95 (2 read-open/deleted), default e2e PASS EXIT:0 (first_height 8->9 on bottom hammer click, two camos, boundary 594->573 per mille, drop 1 slab + gold + diamond) and SELFTEST_ADJDOUBLESLAB EXIT:1. Package built twice byte-identical (212,030 B, sha256 26c9c746adb2f7a0878b0ba2e430f19e1b5ebbe5e56cac41b7e3e6f0df943c36), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-20"
 game = "26.3"
