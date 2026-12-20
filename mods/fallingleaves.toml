@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.9.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "ad399ff1a2e71fa6391a7f27a771c151726b0e0605ab098a08d67ed9f4257f05"
+changelog = """Texture-average leaf tinting: average_texture_color/tinted_color/describe_tint rules, LeafColor cache, leaf_face/leaf_color/leaf_tint and spawn colour queue, /fallingleaves tint readout; 44 tests, 0 warnings; hosted run 50562086493 default e2e PASS EXIT:0 (oak avg 0.565641/0.565276/0.565641 tint 0x71a74d color 0.250656,0.370200,0.170801; stone avg 0.492341 tint 0xffffff; unknown refused; particle colour matches) and SELFTEST EXIT:1 (19 inversions). Package built twice byte-identical (43,911 B, sha256 ad399ff1a2e71fa6391a7f27a771c151726b0e0605ab098a08d67ed9f4257f05), check/fits EXIT:0; 4 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.8.0"
 published = "2026-12-19"
 game = "26.3"
