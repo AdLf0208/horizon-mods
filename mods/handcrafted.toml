@@ -1,0 +1,42 @@
+id = "handcrafted"
+kind = "native-mod"
+name = "Handcrafted"
+summary = "Handcrafted furniture for Horizon (assets regenerated, 0 jar bytes)."
+description = """
+Handcrafted storage furniture for Horizon: a 27-slot storage container over seven
+storage-shaped families (77 block ids), with the generic 9x3 menu and the chest
+grid. Use the storage blocks like a chest; the inventory screen shows the 27
+slots. Assets are regenerated (0 jar-derived art bytes).
+"""
+authors = ["Terrarium", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/handcrafted"
+icon = "icons/handcrafted.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.20"
+published = "2026-12-20"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "8db2c4e940daf054ba29ba6207adc73230f06ab7f8c81411cf62e2b866f0e85e"
+changelog = """Storage block comparator output: has_analog_output/analog_output for 77 storage blocks via block-entity tick publishing vanilla container_signal mirror and neighbor signal update; 51 tests, 0 warnings; hosted run 50550045874 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (empty cupboard power0, loaded cupboard power1, barrel matches, emptied power0) and SELFTEST EXIT:1. Package built twice byte-identical (650,980 B, sha256 8db2c4e940daf054ba29ba6207adc73230f06ab7f8c81411cf62e2b866f0e85e), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.1.19"
+published = "2026-12-19"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "586f1e7553a76ae4d009941382b3ed0a38ef106809d599f087b4ef11dbafe7a8"
+changelog = """Storage blocks open state follows viewer count: ContainerBlockEntity open state now tracks viewers (host and guest) and drives the cupboard/barrel open model state; 50 tests, 0 warnings; hosted run 50496097956 default e2e PASS EXIT:0 (barrel/cupboard open true with viewer, guest close leaves host open, last close false) and SELFTEST EXIT:1. Package built twice byte-identical (648,007 B, sha256 586f1e7553a76ae4d009941382b3ed0a38ef106809d599f087b4ef11dbafe7a8), check/fits EXIT:0; 17 frames read-open and deleted."""
+
+[[versions]]
+version = "0.1.18"
+published = "2026-12-19"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "7bee7abca947f9a3ddffe311075ea7f343f59177ae6ab1079a407e2ba76012f1"
+changelog = """27-slot storage container over seven storage-shaped families (77 block ids): runtime storage table, generic_9x3 menu, chest grid with tests; one container block-entity type over 77 blocks, 27-slot container, StoragePart tick/sizes slots, lays out vanilla chest screen and opens menu on click; pickup-delay wait in combo-take leg. In game cupboard container before open 27 slots, barrel screen container, cupboard menu 27 container + 36 player slots, menu slot 300 diamond readback, preserved across close/reopen, oak desk shares container, break drops block + exactly one stored diamond; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50311484405 two storage tests failed EXIT:101; in-game red rounds fixed; green 50448516636 (groundbox): 49 tests, clippy 0 warnings, package x2 byte-identical 646,680 B sha256 7bee7abca947f9a3ddffe311075ea7f343f59177ae6ab1079a407e2ba76012f1, check/fits EXIT:0; 18 frames read-open."""
+
