@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.11.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "8296457091f201ebde0ce1bb891133f4ed663a5b6016ee90fc99a5e5b3910d3c"
+changelog = """Particle motion asserted from particle state: leaf_frame/fade_alpha/leaf_gravity_step/MotionSample/MotionWindow rules, per-tick provider recording, /fallingleaves particle-motion readout, snow shares fade_alpha; 51 tests, 0 warnings; hosted run 50573655371 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (samples=5264 dy-max=-0.004 frames 0..4 max-age=200 lifetime=200 alpha-pre-fade 1.000000 alpha-fade 0.000000; dying tail 2705; quiet window 0) and SELFTEST EXIT:1 (23 inversions incl motion dy/fade). Package built twice byte-identical (47,820 B, sha256 8296457091f201ebde0ce1bb891133f4ed663a5b6016ee90fc99a5e5b3910d3c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.10.0"
 published = "2026-12-20"
 game = "26.3"
