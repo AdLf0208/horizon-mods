@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "e14a9fa8886fd6e721757db6b881f9d5eff048751f821d7125c2b5e38c3cf8d0"
+changelog = """Nether/end ores and worldgen: four ore blocks, loot tables, configured/placed features, biome modifiers and c: tags carried; 32 tests, 0 warnings; hosted run 50569372831 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (4 ores bind; End feature placed 5, nether 2; generated columns nether 91 inferium + 53 prosperity, end 86 + 56, other dimension 0; silk touch drops block) and SELFTEST EXIT:1. Package built twice byte-identical (216,740 B, sha256 e14a9fa8886fd6e721757db6b881f9d5eff048751f821d7125c2b5e38c3cf8d0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-19"
 game = "26.3"
