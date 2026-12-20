@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "01ba15355786e3e937562c865f072d2d2b89a39095533527aa6b5ee16dbef1cd"
+changelog = """Attachment LOW mode + destination-side redstone gate: destination_allows rule gates insertion by endpoint mode/signal, run_extractors resolves per-endpoint masks via redstone_at, e2e T proves LOW (unpowered moves, powered stops) and U proves destination high+powered moves low+powered stops ignored moves; 34 tests, 0 warnings; hosted run 50578498828 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 and SELFTEST=redstone EXIT:1. Package built twice byte-identical (99,653 B, sha256 01ba15355786e3e937562c865f072d2d2b89a39095533527aa6b5ee16dbef1cd), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-20"
 game = "26.3"
