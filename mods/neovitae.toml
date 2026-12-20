@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "c5f4fb526e0ff0dfc5f7bf34da3ce00b3ebbf71855f049fa5c7a4cddf3fb4889"
+changelog = """Magician orb recipe: ninth altar recipe row, blood_orb_magician item/model/texture, gold storage-block tag, magician_blood_orb rules and tier-2 LP craft; 96 tests, 0 warnings; hosted run 50548783269 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (mage altar 25000 LP -> blood_orb_magician x1 in 1250 ticks; apprentice differential keeps gold_block) and SELFTEST EXIT:1. Package built twice byte-identical (186,259 B, sha256 c5f4fb526e0ff0dfc5f7bf34da3ce00b3ebbf71855f049fa5c7a4cddf3fb4889), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-19"
 game = "26.3"
