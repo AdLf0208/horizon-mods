@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.29"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "fc6800e59feb4caa16b5d3b3b1417bd66eca28a68ee9a7368df5d6a93bd947ce"
+changelog = """Deployer wrench mode toggle: create_reborn:wrench real item (iron_ingot template, generated texture/model/items/lang, creative tab, shaped recipe GG/GP/S with gold_ingot/stick substituting c:plates/gold and c:rods/wooden); held wrench right-click on deployer flips saved Mode between use and harvest via DeployerMode::toggled and toggle_deployer_mode instead of entering hand; /crb deployer mode aid kept; 133 tests, 0 warnings; hosted red 50657895038 (mode=use not harvest after wrench click), green 50670176172 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (click1 hand=empty mode=harvest, click2 mode=use, stick mode=use) and SELFTEST EXIT:1 naming mode=harvest. Package built twice byte-identical (145,658 B, sha256 fc6800e59feb4caa16b5d3b3b1417bd66eca28a68ee9a7368df5d6a93bd947ce), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.28"
 published = "2026-12-20"
 game = "26.3"
