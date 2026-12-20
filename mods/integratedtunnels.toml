@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "74409353b23262ecb4915985d016e36117ee4251d0c5725c4d776091368214a3"
+changelog = """Other channels adopted across a join: Channels struct + adopt_network_channels and Fluids::merge; pass adopts store, fluids, network_energy and player records on root then clears other holders, fake player shared guest merged as first non-empty never summed; 98 tests, 0 warnings; hosted red 50669619535 (15 compile errors on new Channels), green 50671345382 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (far network 1000 mB/5000 FE; root reads 13 items/1000 mB/5000 FE; survives break; refill 1000/2000 stays separate) and SELFTEST B EXIT:1. Package built twice byte-identical (139,376 B, sha256 74409353b23262ecb4915985d016e36117ee4251d0c5725c4d776091368214a3), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"
