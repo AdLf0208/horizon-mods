@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "87d4dd15d54fbff0d9c1de593e2c30a54ee14518c1239ee67ba9f9baafba01f4"
+changelog = """Pickup-all click kind: CLICK_PICKUP_ALL, MenuClick::player_slots, SettingsClick::PickupAll{from}, gather_plan rule and cable player_slot_stacks/move_between arm; 92 tests, 0 warnings; hosted run 50599886190 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (phases S12/S13: double click gathers both matching stacks onto cursor 6 sources empty; inert slot gathers nothing) and SELFTEST EXIT:1. Package built twice byte-identical (133,434 B, sha256 87d4dd15d54fbff0d9c1de593e2c30a54ee14518c1239ee67ba9f9baafba01f4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-20"
 game = "26.3"
