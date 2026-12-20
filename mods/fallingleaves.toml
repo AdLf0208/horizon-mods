@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.18.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "95741f5d57999ec43978fd99b2f2d29ca9877f2b6b6f805e2e5227303cc2c187"
+changelog = """Decay leaf burst on client with tinted colour: decay_leaf_burst binomial (breaking only), DecayLeaf queue cap 64, decay_leaf_tick in client_tick_pre resolves state/kind/colour and spawns inside block with ParticleOptions::color and position-seeded stream; 71 tests, 0 warnings; hosted red 50625088830 (70 passed 1 failed), green 50630560695 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (PC0 white -> PC1 white no-decay -> PC2 0.250656,0.370200,0.170801 decay tinted) and SELFTEST EXIT:1 (40 inversions). Package built twice byte-identical (57,652 B, sha256 95741f5d57999ec43978fd99b2f2d29ca9877f2b6b6f805e2e5227303cc2c187), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.17.0"
 published = "2026-12-20"
 game = "26.3"
