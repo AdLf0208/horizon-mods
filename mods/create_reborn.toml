@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.24"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "c1b63f58a81f31dae86f798c3ccbd34b53d4fd68a49d3aafda2f22e05b8433d9"
+changelog = """Deployer attack mode: DEPLOYER_ATTACK_DAMAGE 2.0, DeployerEntity/DeployerTick::Attack rule, target-cell entity query via PLAYER_ATTACK hurt arm; 128 tests, 0 warnings; hosted run 50589155873 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (chicken health 4.0->2.0 attacked, unpowered control 4.0 unchanged, invulnerable not attacked; readout mode=harvest) and SELFTEST EXIT:1 (expected 4.0 got 2.0). Package built twice byte-identical (139,329 B, sha256 c1b63f58a81f31dae86f798c3ccbd34b53d4fd68a49d3aafda2f22e05b8433d9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.23"
 published = "2026-12-20"
 game = "26.3"
