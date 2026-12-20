@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "f9394d8190240c753f1b9f0ebfeab712878ec8b720ba087244bbbfa2005e2ae0"
+changelog = """Level-join attachment write: RoomEventHandler.entityJoined equivalent sets CURRENT_ROOM_CODE/debug info attachment on player joining a compact room; 66 tests, 0 warnings; hosted run 50551395712 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (room A W1KD-9RAK-0VBJ, owner uuid, room B NNH0-86QS-9HSM) and SELFTEST EXIT:1. Package built twice byte-identical (101,946 B, sha256 f9394d8190240c753f1b9f0ebfeab712878ec8b720ba087244bbbfa2005e2ae0), check/fits EXIT:0; PNG deleted."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-19"
 game = "26.3"
