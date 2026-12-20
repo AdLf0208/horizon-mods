@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b95e3bc6d46e079fd98c7c1ec14c79e6fa7f574777630189396bbc2c12ae54b6"
+changelog = """Emerald ore block model row: carried model row (sim_cost 256, matrix input, cobblestone x1 base drop, emerald x6), data model row readout and fabricator outputs; 70 tests, 0 warnings; hosted run 50571732176 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (base slot cobblestone x6, model set readout tier self_aware data 1254, FE drops 2000000->1938816->1877632, base x7/x8, fabricator outputs coal x32 raw_copper x32 diamond x12 emerald x6 then x12) and SELFTEST EXIT:1. Package built twice byte-identical (83,250 B, sha256 b95e3bc6d46e079fd98c7c1ec14c79e6fa7f574777630189396bbc2c12ae54b6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-20"
 game = "26.3"
