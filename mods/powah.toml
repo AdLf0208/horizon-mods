@@ -34,6 +34,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.70"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "1dbfcecf3a9d73635e22255c4865eb1dfb121807b6bb0ce9aaab9e40d41c77bc"
+changelog = """Player transmitter screen drawn FE gauge/card icon/text: 7 screen constants/functions/tests, transmitter_screen_draw, publish_transmitter_data, TransmitterPart::screen_draw, tick publishes 7 data slots, menu data_slots 0->7, jar player_transmitter.png texture; frozen starter transmitter at 500000/1000000 FE: gauge_gui=69 columns, no-card icon_px=0 vs card icon_px=24, text_px=250; 249 tests, 0 warnings; hosted red 50670582062 (246 passed 3 failed), green 50673497701 SHOT_GATE=PASS frames=29 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=transmittergauge EXIT:1. Package built twice byte-identical (885,973 B, sha256 1dbfcecf3a9d73635e22255c4865eb1dfb121807b6bb0ce9aaab9e40d41c77bc), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.69"
 published = "2026-12-20"
 game = "26.3"
