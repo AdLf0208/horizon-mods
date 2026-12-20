@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "ad8cb2486e1e095a92b530b561feae0578466353f5eb2b695d4599b31aab3d43"
+changelog = """Stirling generator menu and screen: 37-slot menu (fuel + player), coal fuel burn 478/480->274/480 over 200 ticks, bank 12,920 FE (323x40), fuel slot readback; 138 tests, 0 warnings; hosted run 50577401889 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (237,379 B, sha256 ad8cb2486e1e095a92b530b561feae0578466353f5eb2b695d4599b31aab3d43), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-20"
 game = "26.3"
