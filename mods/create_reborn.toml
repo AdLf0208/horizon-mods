@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.26"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "865b5e2397b75d19cab3a6cedf28ffa8ba240541992f99dabf3b71a39d26faed"
+changelog = """Deployer filter extraction half: deployer_extract_refused pure rule, inventory_move_item hook cancels hopper move from deployer when filter refuses matching item; 130 tests, 0 warnings; hosted red 50607365221 (129 passed 1 failed), green 50626350812 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (matching axe not extracted, hopper stays empty, non-matching axe extracted to hopper via item predicate; hand=empty filter=oak_planks) and SELFTEST EXIT:1. Package built twice byte-identical (142,441 B, sha256 865b5e2397b75d19cab3a6cedf28ffa8ba240541992f99dabf3b71a39d26faed), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.25"
 published = "2026-12-20"
 game = "26.3"
