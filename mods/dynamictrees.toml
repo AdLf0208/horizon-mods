@@ -34,6 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.33"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "7f75546fec7e789f56d57bcfe12d46b702939345222408dffa0f2237b7abf483"
+changelog = """Fruit growth chance + harvest agent fruit effect: FRUIT_GROWTH_CHANCE (random.nextFloat()<0.2), fruit_tick roll using LevelRandomHost; HARVEST_DURATION 20, HARVEST_GROWTH_PULSE/HARVEST_SPAWN_PULSE, harvest_growth_pulses, harvest/effector handling (replaces missing fruit, ripens with forced pulses, drops unsupported fruit, leaves ripe fruit); 128 tests, 0 warnings; hosted red 50620903376 (122 passed 6 failed), green 50635392420 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (1,060,762 B, sha256 7f75546fec7e789f56d57bcfe12d46b702939345222408dffa0f2237b7abf483), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.1.32"
 published = "2026-12-20"
 game = "26.3"
