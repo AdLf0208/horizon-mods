@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "4abda0faf29b91a7da4cdd960e41c7c2342e887228e3b6c89536b088c152ec33"
+changelog = """Speed multiplier: ServerConfig.speedMultiplier (default 1.0 range 0.5..99) read/written and applied before the speed curve per jar; ride_speed/parse/format rules; 45 tests, 0 warnings; hosted red 50609302270 (43 passed 2 failed), green 50614131720 and family inversion 50615221898 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (leg X: multiplier 1.0000 speed 0.5000 ride 0.5000 sampled 0.5/tick; multiplier 2.0000 speed 0.5666 ride 0.5666 sampled 0.5666/tick) and SELFTEST=9 EXIT:1. Package built twice byte-identical (159,184 B, sha256 4abda0faf29b91a7da4cdd960e41c7c2342e887228e3b6c89536b088c152ec33), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-20"
 game = "26.3"
