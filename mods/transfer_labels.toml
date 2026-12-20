@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "f8fe5c0dcaa9feccdf4cb3b4788bff65bdd3d61af337b4a37d0ac38f68ddc3d2"
+changelog = """Drop key over backed grid slot: menu_clicked re-backs filter slots after committed label-changing click so game re-mirrors them (stale screen mirror fix); 163 tests, 0 warnings; hosted run 50608200863 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (drop key over backed grid: screen 4 left of 5, one dirt item entity, info [slot0=minecraft:dirt,4@minecraft:dirt]) and SELFTEST EXIT:1. Package built twice byte-identical (115,976 B, sha256 f8fe5c0dcaa9feccdf4cb3b4788bff65bdd3d61af337b4a37d0ac38f68ddc3d2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
