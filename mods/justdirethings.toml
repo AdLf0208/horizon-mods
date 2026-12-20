@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "2a994d6714353d635e10b7d28d57725e9425ca2fe4d55d5e038757734b378e20"
+changelog = """Energy Transmitter machine-slot battery drain: item energy capability on pocket generator, drain_machine_slot transmitPower/credit rules and slot info line; 86 tests, 0 warnings; hosted run 50550882438 default e2e PASS EXIT:0 (item 200000->158000 FE, buffer 42000; full buffer keeps 5000; unpowered drains nothing; coal 0) and SELFTEST=itemslot 50559837992 EXIT:1. Package built twice byte-identical (138,233 B, sha256 2a994d6714353d635e10b7d28d57725e9425ca2fe4d55d5e038757734b378e20), check/fits EXIT:0; frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-19"
 game = "26.3"
