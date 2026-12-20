@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "41494db54d6de1ffeb3fb9389ef63fd5a0f3a951a1e709077ac55c6e1f40e1be"
+changelog = """Spikes recipe + block: 13th RECIPES row (iron bars -> neovitae:spikes, 500 LP, minTier 1, 100 ticks), carried block declaration (end-rod template six-way facing, per-face shapes/collisions, hardness 2/blast 5), blockstate/models/texture/lang/creative tab; 100 tests, 0 warnings; hosted run 50586662991 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (AG apprentice ring slot spikes x1 lp 0; weak altar tier 0 progress 0 iron_bars remains; block placed/read back) and SELFTEST=AG EXIT:1. Package built twice byte-identical (195,994 B, sha256 41494db54d6de1ffeb3fb9389ef63fd5a0f3a951a1e709077ac55c6e1f40e1be), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-20"
 game = "26.3"
