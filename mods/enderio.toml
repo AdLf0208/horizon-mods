@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "274d3d5c32957d2b976fd86990878699daa2b90f8103329904eafb2180c42255"
+changelog = """SAG mill activity indicator: highest-priority machine state (ACTIVE 0 / IDLE 1 / ERROR 2 / DISABLED 3 with ACTIVE/EMPTY_INPUT/NO_POWER/FULL_OUTPUT/REDSTONE) computed from can_act/buffer/task/input matching/output room, crosses menu data slot 7 as mask, 16x16 framed colour square at (153,89) with state initial and upstream en_us tooltip, idle when none; 170 tests, 0 warnings; hosted red 50670648572 (165 passed 5 failed), green 50680409311 SHOT_GATE=PASS frames=24 (read-open/deleted), default e2e PASS EXIT:0 (active count=1602 while grinding; 100 ticks later active count=0, idle count=1665; coal consumed powered=false) and SELFTEST EXIT:1. Package built twice byte-identical (273,833 B, sha256 274d3d5c32957d2b976fd86990878699daa2b90f8103329904eafb2180c42255), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-20"
 game = "26.3"
