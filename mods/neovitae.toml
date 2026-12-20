@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "be9f0019432b66f8b0d5f273cb0c4f96e6928a1ac4dc27037416155c4bd62203"
+changelog = """Alchemy flask altar recipe (12th RECIPES row): glass bottle in, neovitae:alchemy_flask out, 4,000 LP, minTier 1, 800 ticks; carried flask item/model/textures/lang/creative tab; 99 tests, 0 warnings; hosted run 50578782465 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (apprentice ring tier 1 lp 0 slot flask x1; weak altar differential tier 0 lp 4000 progress 0 glass_bottle remains) and SELFTEST=AF EXIT:1. Package built twice byte-identical (193,911 B, sha256 be9f0019432b66f8b0d5f273cb0c4f96e6928a1ac4dc27037416155c4bd62203), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
