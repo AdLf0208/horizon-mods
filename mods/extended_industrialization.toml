@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.56"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "2d5499e0bec48516c1b13bb85eebbb1c89ceebe5fb875cd657e471a41c5bb2da"
+changelog = """LV farmer growing-plant harvest: FarmerHarvestKind::GrowingPlant with farmer_growing_plant/farmer_growing_column (scan cap 26, top-down, 2+ blocks), mature_crop arm and remove_block leaves fluid block under kelp instead of air; 283 tests, 0 warnings; hosted red 50673407626 (281 passed 2 failed), green 50680276658 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (two-block kelp_plant/kelp column harvested after one paid interval -> water/water, 1-high control remains kelp, output slot 2 kelp x2, FE 32000-640/process tick, unpowered 40 ticks unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (538,996 B, sha256 2d5499e0bec48516c1b13bb85eebbb1c89ceebe5fb875cd657e471a41c5bb2da), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.55"
 published = "2026-12-20"
 game = "26.3"
