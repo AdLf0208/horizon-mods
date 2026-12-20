@@ -17,6 +17,14 @@ icon = "icons/handcrafted.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.20"
+published = "2026-12-20"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "8db2c4e940daf054ba29ba6207adc73230f06ab7f8c81411cf62e2b866f0e85e"
+changelog = """Storage block comparator output: has_analog_output/analog_output for 77 storage blocks via block-entity tick publishing vanilla container_signal mirror and neighbor signal update; 51 tests, 0 warnings; hosted run 50550045874 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (empty cupboard power0, loaded cupboard power1, barrel matches, emptied power0) and SELFTEST EXIT:1. Package built twice byte-identical (650,980 B, sha256 8db2c4e940daf054ba29ba6207adc73230f06ab7f8c81411cf62e2b866f0e85e), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.1.19"
 published = "2026-12-19"
 game = "26.3"
