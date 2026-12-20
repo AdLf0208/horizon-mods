@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "1aedc1e71878e9041d43204a46e1fc6d84647f6dcf55cfb1fe1aa5c1c9fe0f35"
+changelog = """Light overlay single flag and spawn_numbers renderer choice: LightOverlay model key cycles OFF<->CROSS/NUMBER by one enabled flag, spawn_numbers picks renderer; 92 tests, 0 warnings; hosted run 50594760868 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (cross 2309 red, off 0; spawn_numbers=true green digits 2368 no red cross, off 0) and SELFTEST EXIT:1 (120 inversions). Package built twice byte-identical (55,799 B, sha256 1aedc1e71878e9041d43204a46e1fc6d84647f6dcf55cfb1fe1aa5c1c9fe0f35), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.14"
 published = "2026-12-20"
 game = "26.3"
