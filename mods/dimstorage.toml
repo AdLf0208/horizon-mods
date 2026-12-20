@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "5de9da0c04815a8574ba58672b2cbf0626abc180b0ade5be70d43c3882067784"
+changelog = """Chest lock: menu_refusal(player,frequency,locked,block) enforces owner then lock refusal; locked chest refuses menu with message while locked tank keeps screen, /dimstorage lock serves chest/tank via shared locked tag merge_data, info shows [locked]; 76 tests, 0 warnings; hosted run 50572896454 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (lock on -> 1b, interact refused screen playing message, lock off -> 0b, menu opened and emerald x2 deposit read back) and SELFTEST=chestlock EXIT:1. Package built twice byte-identical (139,383 B, sha256 5de9da0c04815a8574ba58672b2cbf0626abc180b0ade5be70d43c3882067784), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
