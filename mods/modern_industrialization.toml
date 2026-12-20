@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "799a9a6361187ef4f3702db354584b08d874104b6a94c39b960abac787bf3a4d"
+changelog = """Next assembler component batch: 16 families (advanced/highly advanced/quantum/turbo machine casings, copper/platinum/silver cables, basic..quantum upgrades, memory management unit, qubit, cadmium control rod, large heat exchanger), census 801->824 rows; 216 tests, 0 warnings; hosted run 50566206680 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (BU26 advanced casing 16000 FE, BU27 basic upgrade x4, BU28 copper cable rubber 30000 FE) and SELFTEST=assembler 50569763795 EXIT:1 (redstone_battery 16000 FE). Package built twice byte-identical (1,225,441 B, sha256 799a9a6361187ef4f3702db354584b08d874104b6a94c39b960abac787bf3a4d), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-19"
 game = "26.3"
