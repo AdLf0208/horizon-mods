@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "e64e4c28ebe0dca551f3458fcdf5f87ee850bfe54d3c91474a4653b8cc74d9aa"
+changelog = """Umbrella spear components: add minecraft:attack_range (0/3.5, creative 0/5.5, margin 0.25, mob factor 0.5) and minecraft:damage_type minecraft:spear to umbrella, plus UmbrellaAttackRange::reaches runtime rule/test; spear attack animation and piercing weapon remain blocked(no attack_animation/piercing_weapon component read). 82 tests, 0 warnings; hosted red 50654890960 (two E0425), green 50665830122 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (cow 3.4 blocks: stick 10.0->10.0 no hit, umbrella 10.0->8.0 hit; hit motion 0.4 stick vs 0.0 spear-typed) and SELFTEST EXIT:1. Package built twice byte-identical (158,007 B, sha256 e64e4c28ebe0dca551f3458fcdf5f87ee850bfe54d3c91474a4653b8cc74d9aa), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-20"
 game = "26.3"
