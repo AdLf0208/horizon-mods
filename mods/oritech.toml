@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.60"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "9a10faa454d0724b9cc9545d354f719a466494f3c9ecadc186dea225aea0e195"
+changelog = """Control Unit Addon comparator modes: RedstoneMode and four jar comparator ratios in runtime, saved mode/monitored slot, mode-aware gates (only input gates), analog mirror updated by machine tick, publishing across nine addon-tick machines plus lava generator/laser arm with has_analog_output/analog_output/is_signal_source parts; mode selected via op /oritech mode stand-in (no GUI). 315 tests, 0 warnings; hosted red 50622557335 (311 passed 4 failed), green 50652594312 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 and SELFTEST=comparator EXIT:1 (POWER 6 vs expected 7). Package built twice byte-identical (655,382 B, sha256 9a10faa454d0724b9cc9545d354f719a466494f3c9ecadc186dea225aea0e195), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.59"
 published = "2026-12-20"
 game = "26.3"
