@@ -57,6 +57,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "78edb187836bf824386963a00712d8300436c7827ff7c5331ddcaa74df251f53"
+changelog = """Blue orchid staff component: blue_orchid_soil/lift/reach + BLUE_ORCHID_DECOR rules, ray-traced cast on soil family turns grass to dirt copies above, lifts living target to 0.65+nextDouble+0.25*potency in +/-size box, writes decoration ring; 77 tests, 0 warnings; hosted red 50613454089 (19 missing symbols), green 50616388076 SHOT_GATE=PASS frames=24, family 50619499811, default e2e PASS EXIT:0 (cow lifted to 1.570956780572872, control at rest) and SELFTEST=blue_orchid EXIT:1. Package built twice byte-identical (171,199 B, sha256 78edb187836bf824386963a00712d8300436c7827ff7c5331ddcaa74df251f53), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"
