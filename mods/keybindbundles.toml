@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.19"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "aaf7bb862ba510b40f6e33f4098c7759c6765162266c7834640015737451599f"
+changelog = """Bookmark -1 (none): Bundle.bookmark Option<usize>, Manager::toggle_bookmark overlay right-click clears/moves, RadialMenu press/opens/highlight with optional bookmark + paint one-wedge ring, PriorityKeys.bookmark Option and signed JSON -1 write/read; 77 tests, 0 warnings; hosted runs 50593095130/50595253176 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (right-click clears wedge=-, re-trigger opens radial with triggers unchanged, wedge 0 re-bookmarks, single-entry ring opens and dispatches once bookmarked, saved bookmark=-1) and SELFTEST=bookmarknone EXIT:1. Package built twice byte-identical (65,052 B, sha256 aaf7bb862ba510b40f6e33f4098c7759c6765162266c7834640015737451599f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.18"
 published = "2026-12-20"
 game = "26.3"
