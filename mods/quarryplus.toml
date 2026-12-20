@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "a8bb88ed336fd6a23da6963b7832959c219701198f32f13b94ac8c1f283cd2f8"
+changelog = """Advanced Quarry: 50,000 FE buffer, 30 FE break base (stone 45), whole column per target y-1 to DigMinY, 1.25 FE/Y search, 125 FE/fluid, North/ChunkByChunk orders, WorkConfig saved/read, /quarryplus floor + info/energy/area; 116 tests, 0 warnings; hosted run 50578715166 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (0/50000 FE -> /energy 500 -> 287/50000 FE, mined 1 of 1, cobblestone x2, column air, below floor stone; recipe crafted) and SELFTEST EXIT:1. Upstream defect fixed: search energy double cast to long charged (1 FE/Y) replaced with floor(1.25*y). Package built twice byte-identical (113,582 B, sha256 a8bb88ed336fd6a23da6963b7832959c219701198f32f13b94ac8c1f283cd2f8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
