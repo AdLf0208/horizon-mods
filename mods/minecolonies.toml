@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "a14c3a21c95666cf0bfe40b10f68d1e783bac87be985e8236804bf817c1f2693"
+changelog = """Colony building levels: MAX_BUILDING_LEVEL, claim_range_at, upgraded_level, level_suffix, hut_for rules, Level saved on markers and level-aware grow_colony, /minecolonies building upgrade command; 139 tests, 0 warnings; hosted run 50594071152 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phase V farmer hut 4 chunks -> 80 blocks, levels 2-3 keep 80, level 4 96 blocks with range-2 message, far hut capped 320 blocks) and SELFTEST=level EXIT:1. Package built twice byte-identical (115,951 B, sha256 a14c3a21c95666cf0bfe40b10f68d1e783bac87be985e8236804bf817c1f2693), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-20"
 game = "26.3"
