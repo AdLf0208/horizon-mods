@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "948bb80892697ed2a453011ba7b21ed1b108c28c5fca9c92c1c1c6423cd11125"
+changelog = """Thorn Pendant retaliation damage: 25th artifact slot, worn attackable attacker takes min+nextInt(max-min+1) thorns damage (4 observed at min/max 4); 74 tests, 0 warnings; hosted run 50578828443 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (carried golem health 100 no retaliation; worn golem 100->96 exactly 4) and SELFTEST EXIT:1. Package built twice byte-identical (133,000 B, sha256 948bb80892697ed2a453011ba7b21ed1b108c28c5fca9c92c1c1c6423cd11125), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-20"
 game = "26.3"
