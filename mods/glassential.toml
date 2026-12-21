@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "0e81c08580e63cd341f1696ec61f3963a39734851576d6b0206c2ba95847b71c"
+changelog = """Fusion connected textures simple layout: pure fusion.rs tile/frame rule, layout grids, declaration tests reading 20 carried sheets and 22 models; in-game 2x2 glass_ethereal run vs lone block; 126 tests, 0 warnings; hosted red 50670525310 (123 passed 3 failed), green 50682698219 SHOT_GATE=PASS default e2e PASS EXIT:0 (run seam 0 vs outer edge 110, lone edge 103) and SELFTEST=fusion 50689513586 EXIT:1. Package built twice byte-identical (684,283 B, sha256 0e81c08580e63cd341f1696ec61f3963a39734851576d6b0206c2ba95847b71c), check/fits EXIT:0; 91 frames read-open/deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
