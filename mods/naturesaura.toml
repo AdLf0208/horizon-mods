@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-21"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "8df842cfa99d1735604fae2925e3029b706bae9a35c5684649051bf5c9d4a81f"
+changelog = """ItemGoldFiber.useOn -> BlockGoldenLeaves.convert: runtime GoldFiberUse/gold_fiber_use (leaf rule, copied distance/persistent, one fiber) + unit test; lib.rs GoldFiberPart on naturesaura:gold_fiber writes golden-leaves state and extracts one fiber in one transaction; e2e phase AQ (survival conversion, fiber 2->1, stone control, one frame). In game naturesaura:golden_leaves[distance=7,persistent=true,stage=0,waterlogged=false], fiber count 2->1, stone control kept both fibers; inverted SELFTEST=goldfiber FAIL EXIT:1. Red hosted 50789123664 (127 tests 1 failed EXIT:101); green 50830302871 (127 passed 0 failed, clippy 0 warnings, package x2 identical 191,756 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 8df842cfa99d1735604fae2925e3029b706bae9a35c5684649051bf5c9d4a81f. Deviations: creative hand extraction does not shrink stack (upstream shrink(1)); vanilla LeavesBlock tick recalculates distance to 7 right after write so copy pinned by unit test."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-21"
 game = "26.3"
