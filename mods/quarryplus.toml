@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-21"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "f62d40bbc1d329cc66a391ea1998a6fa2bde3049c0580c91d252ba5b620cf130"
+changelog = """Advanced quarry CLEAN_UP pass: after last dig column re-walks area clearing soft block, stone, cobblestone and non-source fluid from Y-1 down to DigMinY floor, 32 successful columns per tick, free, keeps source fluids, done only when walk ends; /quarryplus info appends cleaned N; 135 tests, 0 warnings; hosted red 50684628492 (33 errors), green 50712382601 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (AF9: 0/50000 FE, mined 9 of 9, done, inventory cobblestone x8, cleaned 2, both cells air, source kept) and SELFTEST=AF9 50714845588 EXIT:1. Package built twice byte-identical (133,981 B, sha256 f62d40bbc1d329cc66a391ea1998a6fa2bde3049c0580c91d252ba5b620cf130), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-20"
 game = "26.3"
