@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.64"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "0cecb9ef017090a0e87fb4b644ac988f3e4275dbcd84dd1803acc20dc0989cc4"
+changelog = """Sandstone family (35 styles): VanillaChisel registration order 4 vanilla forms first (group 39), 35 blockstates/item defs/models/plain loot tables, pillar/twist axis states, mineable/pickaxe; regenerated assets/data 10298->10598 files (+300, 0 removed); 212 tests, 0 warnings; hosted red 50712614766 (E0425 SANDSTONE_FAMILY), green 50714689815 SHOT_GATE=PASS frames=20 (read-open/deleted), default e2e PASS EXIT:0 (all 35 styles placed, pillar/twist axis bind/default, array->bevel_creeper, four vanilla forms walking into array, zag wrap, quartz still converting, red_sandstone left alone, control refuses) and SELFTEST=sandstone EXIT:1. Package built twice byte-identical (3,511,495 B, sha256 0cecb9ef017090a0e87fb4b644ac988f3e4275dbcd84dd1803acc20dc0989cc4), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.63"
 published = "2026-12-21"
 game = "26.3"
