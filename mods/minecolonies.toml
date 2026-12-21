@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "91a915061bd8b690c82dd18eaa157fba988c415185b48d5a7a4cf56d4bf9b809"
+changelog = """Citizen's own request window: runtime citizen_requests rows by roster id, menu type minecolonies:citizen_requests, /minecolonies citizen open <name> command, shared RequestsWindow.only keeps filter on click-refresh; 160 tests, 0 warnings; hosted red 50668599771 (159 passed 1 failed), green 50711446440 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (farmer holding no scythe window row minecolonies:scythe; click cancels -> requests none; no-request citizen empty menu) and SELFTEST EXIT:1 (Ada holds scythe, hand written). Package built twice byte-identical (133,925 B, sha256 91a915061bd8b690c82dd18eaa157fba988c415185b48d5a7a4cf56d4bf9b809), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
