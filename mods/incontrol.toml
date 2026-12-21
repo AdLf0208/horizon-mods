@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "8f8d59ec4d24e181a71dc60c7551446befe5065263f84df9ca1eb93fc34c1b1b"
+changelog = """Armor-item rule conditions: helmet/chestplate/leggings/boots plus lack* forms via the nearest player's equipment slots (LivingRef::equipment API 382); lacking for a null player, empty stack or no match. Red hosted run 50783279022 (EXIT:101 missing ArmorItems/Spawn.armor/Rule.armor, baseline 214 passed); green 50788872509 (217 passed 0 failed, clippy 0 warnings, package x2 identical 126,241 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 18 frames read-open/deleted). Package sha256 8f8d59ec4d24e181a71dc60c7551446befe5065263f84df9ca1eb93fc34c1b1b."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-21"
 game = "26.3"
