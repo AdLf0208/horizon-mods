@@ -28,6 +28,14 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-21"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "78a477a65958555cc669017d323e300e4a87b28251c03504c0c32c3d9ddccd74"
+changelog = """Tube collision: thin solid tube per axis via collision_shapes (outline whole cell), empty for a riding player using pin collision exclusions on both halves (server EntityRef::set_collision_exclusions, client ClientHost::set_collision_exclusions) covering remaining run cells ahead and cleared when ride ends; /create_hypertube collision readout; 55 tests, 0 warnings; hosted red 50688538690 (52 passed 3 failed), green 50709329081 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (walker stopped x=201.0125 against west face 201.3125; readout boxes=[[0.3125,0,0,0.75,1,1]]; ridden median 0.5 blocks/tick; sets=23/12 err=none) and SELFTEST=13 EXIT:1 (50711451659). Package built twice byte-identical (174,827 B, sha256 78a477a65958555cc669017d323e300e4a87b28251c03504c0c32c3d9ddccd74), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-20"
 game = "26.3"
