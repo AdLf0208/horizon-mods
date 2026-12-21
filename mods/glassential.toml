@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "793f0259f87c74b6c1d897225e9caa322c42c9a14e2f563df909f83292175097"
+changelog = """Fusion pieced layout: quarters rule + 3 tests in src/fusion.rs; gravity/ice/iron glass 5-tile layout asserted in game (run seam=63@29, run outer edge=161@-248, lone edge=192@103; the 2x2 run draws its outer frame with no line at the shared seam while the lone block is framed on all four sides); named inversion SELFTEST=fusion-pieced run 50808520614 FAIL EXIT:1 (seam showed no frame, premise false). Red hosted 50745117440 (128 passed 3 failed EXIT:101; fmt-only 50749194538); green 50788405769 (131 passed 0 failed, clippy 0 warnings, package x2 identical 679,746 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 793f0259f87c74b6c1d897225e9caa322c42c9a14e2f563df909f83292175097."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-21"
 game = "26.3"
