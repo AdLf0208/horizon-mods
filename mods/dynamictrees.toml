@@ -34,6 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.37"
+published = "2026-12-21"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "b84709fe239d31ca73ed3a5783542b35836431cef97a8ebb756726d92a2d8205"
+changelog = """Voluntary seed drops: Species.getVoluntaryDrops chance (rarity 1.0 x voluntarySeedDropRate 0.01 x min(seasonal + 0.0, 1.0)), seeded per-pulse roll, branch-end site, natural-pulse-only spawn via LevelRef::spawn_item; pulse/vol_pass/vol_refuse/vol_chance in /dynamictrees info; fertility passed to loot params but no carried table reads it (drop not fertility-gated, recorded); 147 tests, 0 warnings; hosted red 50715800400 (142 passed 5 failed), green 50733876772 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (refused voluntary pulse dropped no seed). Package built twice byte-identical (1,099,709 B, sha256 b84709fe239d31ca73ed3a5783542b35836431cef97a8ebb756726d92a2d8205), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.36"
 published = "2026-12-21"
 game = "26.3"
