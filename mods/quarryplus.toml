@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-21"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "5fef57305dbe9121757c92004c3879592bc5a2a3899293a39b2977c2d98a4b3f"
+changelog = """Advanced quarry fluid storage: bounded 16,000 mB fluid tank saved as engine fluids list; column/frame-edge/per-block edge drains route through pump's remove_fluid_at into tank; per-tick push ticker offers to neighbours; /quarryplus info appends tank N mB <fluid> or tank empty; tank_summary shared with plain quarry pump; 136 tests, 0 warnings; hosted red 50724569477 (E0425/E0061), green 50732700908 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (AF2 tank 1000 mB water; AF3 frame damming true, floor water, tank 1000 mB; AF4 waterlogged slab false, inventory cobblestone 1, water buckets 0, tank 1000 mB) and SELFTEST=1 + AF3TANK inversion EXIT:1 (50742864906). Package built twice byte-identical (133,939 B, sha256 5fef57305dbe9121757c92004c3879592bc5a2a3899293a39b2977c2d98a4b3f), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-21"
 game = "26.3"
