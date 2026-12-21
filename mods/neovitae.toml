@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "88952821853498485ef6ae15c4772ed8dddeb3344ad01ff485472ad9e66425ca"
+changelog = """Blood Lantern carried output: the tier-0 altar crafts minecraft:soul_lantern into neovitae:blood_lantern after 320 ticks at 1,500 LP (lp 0/10000, progress 0, slot neovitae:blood_lantern x1); second altar differential with 500 LP shows progress 286->238 over 24 ticks (lost 48) and slot unchanged minecraft:soul_lantern x1. Red hosted 50766612613 (EXIT:101 missing BLOOD_LANTERN); first green 50770624029 red at harness unbound $4 (fixed reset_tanks arg); green 50784208205 (124 passed 0 failed, clippy 0 warnings, package x2 identical 245,614 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 22 frames read-open/deleted). Package sha256 88952821853498485ef6ae15c4772ed8dddeb3344ad01ff485472ad9e66425ca."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-21"
 game = "26.3"
