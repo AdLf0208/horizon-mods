@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "3135a4c9b3e1a53bc744f5412267ba9b7d45b0327aced1fd3d541a5f10193eba"
+changelog = """Wire neighbour-became-air materialisation: AbstractWireBlock.neighborChanged's remaining half via update_shape hook; runtime rematerialises_on_shape_update + test; support RedstonePart::update_shape, State.materialise/mark_materialise with standard eviction, apply_materialise re-running materialise_empty_wires after the wire solve; 91 tests, 0 warnings; hosted red 50714998587 (90 passed 1 failed), green 50731900555 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (wire beside a cell that just became air refills an empty corner wire, no-diagonal control stays air) and SELFTEST=1 EXIT:1. Package built twice byte-identical (251,341 B, sha256 3135a4c9b3e1a53bc744f5412267ba9b7d45b0327aced1fd3d541a5f10193eba), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-21"
 game = "26.3"
