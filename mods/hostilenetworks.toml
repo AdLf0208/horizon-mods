@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "9519dd1de29d9e3e71107c872aa3a95e5d954379f39a4bb1cff9b025f3ece571"
+changelog = """stable_ice_core model row: 15th built-in table row (variants ice_crystal/unstable_ice_core uncarried, sim_cost 256, matrix input, twilight_prediction x1 base drop, rows snowball x32 and ice x8); 80 tests, 0 warnings; hosted red 50681508296 (79 passed 1 failed), green 50698624199 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (model 2,000,000 FE data 1254; runs -61,184 FE = 239x256 each; base slot x9/x10; predictions snowball x32/x64 and ice x8/x16; earlier stacks unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (86,771 B, sha256 9519dd1de29d9e3e71107c872aa3a95e5d954379f39a4bb1cff9b025f3ece571), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.51"
 published = "2026-12-20"
 game = "26.3"
