@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-21"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "11cd2e5750c84cfe0668dbbc1b4e6f76a2795865653ae86e6f9a9e2c3cefca66"
+changelog = """Screen index filter: controller menu gains a three-row layout (MENU_ROWS, INDEX_SLOT_START, screen_index_slot, indexed_filter_after) with an indexed filter row; phase BF in game: stone in indexed slot 0 via screen click reads minecraft:stone, readout "indexed filter 1: minecraft:stone" / "filter all, idx 1, single", destination +10, source 16->6; right click clears; dirt in slot 0 gives destination +0, source 6->6. 2 new runtime tests (137 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50754485733 (16x E0425 EXIT:101), fmt attempt 50755737838, green 50759228483 (137 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=1 read-open/deleted, generic SELFTEST=1 FAIL EXIT:1, family SELFTEST 50773216772 selftest_name=screenindex FAIL EXIT:1). Package 208,699 B sha256 11cd2e5750c84cfe0668dbbc1b4e6f76a2795865653ae86e6f9a9e2c3cefca66."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-21"
 game = "26.3"
