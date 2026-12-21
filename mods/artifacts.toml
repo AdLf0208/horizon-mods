@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "d2d0682f3235e0cceb02e34b0cc096540658f56f38774eac39c97c45ab3899a9"
+changelog = """Onion Ring wear: onion_ring.json gains minecraft:max_damage 640 + minecraft:damage 0; runtime ONION_RING_MAX_DAMAGE, ONION_RING_DAMAGE_PER_ACTIVATION, onion_ring_damage_after_wear, onion_ring_breaks_after_wear; use-finish glue wears the worn off-hand ring by 1 per haste application and empties the slot at 640. 86 tests, 0 clippy warnings; hosted red 50755359622 (8 E0425 EXIT:101), green 50763166724 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 (worn ring after the apple: offhand damage 1/640 slot 504; eat at ring damage 639: offhand item null, broken), inverted SELFTEST EXIT:1. Package built twice byte-identical (164,894 B, sha256 d2d0682f3235e0cceb02e34b0cc096540658f56f38774eac39c97c45ab3899a9), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-21"
 game = "26.3"
