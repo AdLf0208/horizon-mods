@@ -58,9 +58,40 @@ pub struct DeathSnapshot {
     /// UTC epoch milliseconds when this snapshot was last restored.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub restored_at: Option<i64>,
+    /// Every restore of this snapshot, oldest first (capped at [`MAX_RESTORES`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub restores: Vec<RestoreRecord>,
 }
 
+/// One restore of a death snapshot, kept so staff can see who already restored a player.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RestoreRecord {
+    pub by: String,
+    /// UTC epoch milliseconds.
+    pub at: i64,
+    pub force: bool,
+}
+
+/// Maximum restore records kept per snapshot.
+pub const MAX_RESTORES: usize = 20;
+
 impl DeathSnapshot {
+    /// Restores of this snapshot, oldest first. Files written before the history existed only
+    /// carry `restored_by`/`restored_at`, which stand in as a single entry.
+    pub fn restore_history(&self) -> Vec<RestoreRecord> {
+        if !self.restores.is_empty() {
+            return self.restores.clone();
+        }
+        match (&self.restored_by, self.restored_at) {
+            (Some(by), Some(at)) => vec![RestoreRecord {
+                by: by.clone(),
+                at,
+                force: false,
+            }],
+            _ => Vec::new(),
+        }
+    }
+
     /// Number of non-empty item stacks saved in this snapshot.
     pub fn item_count(&self) -> usize {
         self.slots.len()
@@ -168,13 +199,30 @@ impl Deaths {
 
     /// Marks snapshot `id` as restored by `staff` at `at` (UTC ms) so future restores without
     /// `force` are refused.
-    pub fn mark_restored(&self, uuid: u128, id: u64, staff: &str, at: i64) -> Result<bool, String> {
+    pub fn mark_restored(
+        &self,
+        uuid: u128,
+        id: u64,
+        staff: &str,
+        at: i64,
+        force: bool,
+    ) -> Result<bool, String> {
         let _guard = self.inner.lock().unwrap_or_else(|e| e.into_inner());
         let path = self.path(uuid);
         let mut snapshots: Vec<DeathSnapshot> = store::read_json(&path)?;
         let Some(entry) = snapshots.iter_mut().find(|s| s.id == id) else {
             return Ok(false);
         };
+        let mut history = entry.restore_history();
+        history.push(RestoreRecord {
+            by: staff.to_owned(),
+            at,
+            force,
+        });
+        if history.len() > MAX_RESTORES {
+            history.remove(0);
+        }
+        entry.restores = history;
         entry.restored_by = Some(staff.to_owned());
         entry.restored_at = Some(at);
         write_json_unique(&path, &snapshots)?;
@@ -294,6 +342,7 @@ mod tests {
             unencoded_slots: Vec::new(),
             restored_by: None,
             restored_at: None,
+            restores: Vec::new(),
         }
     }
 
@@ -368,6 +417,7 @@ mod tests {
             unencoded_slots: vec![5],
             restored_by: None,
             restored_at: None,
+            restores: Vec::new(),
         };
         let assigned = deaths.record(99, original.clone()).unwrap();
         original.id = assigned;
@@ -379,12 +429,31 @@ mod tests {
 
         assert!(
             deaths
-                .mark_restored(99, assigned, "Admin", 1_765_850_010_000)
+                .mark_restored(99, assigned, "Admin", 1_765_850_010_000, false)
+                .unwrap()
+        );
+        assert!(
+            deaths
+                .mark_restored(99, assigned, "Mod", 1_765_850_020_000, true)
                 .unwrap()
         );
         let marked = Deaths::new(&dir).get(99, assigned).unwrap().unwrap();
-        assert_eq!(marked.restored_by.as_deref(), Some("Admin"));
-        assert_eq!(marked.restored_at, Some(1_765_850_010_000));
+        assert_eq!(marked.restored_by.as_deref(), Some("Mod"));
+        assert_eq!(
+            marked.restore_history(),
+            vec![
+                RestoreRecord {
+                    by: "Admin".into(),
+                    at: 1_765_850_010_000,
+                    force: false
+                },
+                RestoreRecord {
+                    by: "Mod".into(),
+                    at: 1_765_850_020_000,
+                    force: true
+                },
+            ]
+        );
 
         let removed = deaths.purge(99).unwrap();
         assert_eq!(removed, 1);

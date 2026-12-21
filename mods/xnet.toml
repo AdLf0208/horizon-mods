@@ -29,6 +29,95 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "4f80c0eb0d2c0b0506a0ff842ac12e97630782ac0b11c71728b877425a9386c9"
+changelog = """Controller screen filter ghost slots: second menu row with one filter slot per channel showing the first saved filter entry; left click writes carried or selected held item to every item side of the channel, empty/right click clears all item sides using saved ItemSettings filters that /xnet filter also edits; 132 tests, 0 warnings; hosted red 50628933759 (16 missing filter symbols), green 50644933760 SHOT_GATE=PASS frames=2 default e2e PASS EXIT:0 (filter slot dirt -> filter dirt on all three item sides; filtered window delta 0+0; right click clears; 5 destinations), counterfactual 50653525487 SELFTEST=screenfilter EXIT:1. Package built twice byte-identical (204,900 B, sha256 4f80c0eb0d2c0b0506a0ff842ac12e97630782ac0b11c71728b877425a9386c9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "a63c472714835505b9ad15b3aebbe17310dd97f2e5d89250a1f41fb247cede7b"
+changelog = """Controller distribution-mode switch via shift-click: ScreenClick::ToggleMode + screen_click(button, mode) + toggled_mode pure rules, network passes event.mode, quick-move mode1 toggles priority<->roundrobin through edit_channel saving controller_data and resetting rr offset; 128 tests, 0 warnings; hosted red 50619351821 (12 compile errors), green 50620904803 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (phase BB first shift click roundrobin window east +10 south +9; second priority window east +0 south +19) and SELFTEST=screenmode EXIT:1. Package built twice byte-identical (202,382 B, sha256 a63c472714835505b9ad15b3aebbe17310dd97f2e5d89250a1f41fb247cede7b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "f6a439f5c6e4ecd1180bbcc9b3c783595b3026c7144c0a508a4c58d29b81422e"
+changelog = """Controller channel enabled toggle: right-click on reduced controller screen channel slot flips channel.enabled via pure ScreenClick/screen_click/toggled_channel (keeps kind/name/entries, None unused); 126 tests, 0 warnings; hosted red 50605560344 (E0425/E0433), green 50613185210 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phase BA: first right click channel disabled, 0 enabled, disabled over 100 ticks destination +0 source 4->4; charge 95024->99024 FE; second right click 1 enabled destination +5) and SELFTEST=screentoggle EXIT:1. Package built twice byte-identical (201,748 B, sha256 f6a439f5c6e4ecd1180bbcc9b3c783595b3026c7144c0a508a4c58d29b81422e), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "6e438384581d67e4e89a97b8085a923b1655925f112fbb5f4ba75c43dc17c28c"
+changelog = """Controller facing block state: facing enum property on controller declaration with horizontal getFacingFromEntity placement rule (opposite of placer horizontal direction), blockstate variants and carried/copied models; 124 tests, 0 warnings; hosted runs 50597280486/50601595477 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (AZ placed from south -> facing=south, from east -> facing=east) and SELFTEST=controllerfacing EXIT:1. Package built twice byte-identical (200,409 B, sha256 6e438384581d67e4e89a97b8085a923b1655925f112fbb5f4ba75c43dc17c28c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "fd167f382f778380b74492e4047f1fa9a121dc26315e1ea1e6681f092c173239"
+changelog = """Controller error block state: controller_error rule (second controller on same blob sets error=true, freezes ticking), carried error model/texture and blockstate property; 122 tests, 0 warnings; hosted runs 50586238079/50588650722 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (one controller error=false moves 7 stone; two controllers error=true frozen 100 ticks source 12->12; removed moves 1) and SELFTEST=controllererror EXIT:1. Package built twice byte-identical (198,019 B, sha256 fd167f382f778380b74492e4047f1fa9a121dc26315e1ea1e6681f092c173239), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "5286d4d2b6c29a740e3270c11f1b2806cf1fb7b77ccbfd1765516a3f56057cfb"
+changelog = """Channel own name: Channel.name save/read with /xnet channel name command, ", named <name>" suffix in summary and readback; 120 tests, 0 warnings; hosted run 50576936421 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (named Intake read back after relaunch, cleared by name -, channel 1 unaffected) and SELFTEST=channelname EXIT:1. Package built twice byte-identical (190,948 B, sha256 5286d4d2b6c29a740e3270c11f1b2806cf1fb7b77ccbfd1765516a3f56057cfb), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "cc47b16bde5e36f0d07237ce56203d32d9cceb551a791c641851a5a5450470ee"
+changelog = """Channel enabled toggle: ChannelInfo.enabled saved field/codec, /xnet channel [on|off] syntax, controller tick gates disabled channels and ORs only enabled colours; 118 tests, 0 warnings; hosted run 50568814592 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (disabled 100 ticks destination +0, source 9->9, operations 187->187, buffer 98961->98961; re-enabled moves +9) and SELFTEST=channelenabled EXIT:1. Package built twice byte-identical (190,024 B, sha256 cc47b16bde5e36f0d07237ce56203d32d9cceb551a791c641851a5a5450470ee), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "c2d53d14db6ba03ff313874657805a1c84535f4e3e1b83ae264e45f5e84bbd61"
+changelog = """Connector enabled sides: ConnectorData 6-bit mask saved under enabled, /xnet side and screen toggle wiring, entry-create gate and info sides line; 116 tests, 0 warnings; hosted run 50550900868 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (west off arm/info false, entry creation refused, existing entry moves 4, re-enable moves 4, D relaunch west=false) and SELFTEST EXIT:1 (connectorside). Package built twice byte-identical (188,523 B, sha256 c2d53d14db6ba03ff313874657805a1c84535f4e3e1b83ae264e45f5e84bbd61), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-19"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "67a30b64c7a3a832a084bea9a599de83a0677664b952f44d9767f6fa481e28df"
+changelog = """Connector colour mask (context.matchColor): xnet settings/connectors now carry color masks and seven redstone/entry call sites derive the controller color mask; 112 tests, 0 warnings; hosted run 50504454746 default e2e PASS EXIT:0 (red-mask inserter moved 8 stone, blue 0; blue mask moved 13 to blue; empty moved nothing) and SELFTEST=colourmask EXIT:1. Package built twice byte-identical (186,151 B, sha256 67a30b64c7a3a832a084bea9a599de83a0677664b952f44d9767f6fa481e28df), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-19"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "05696652369786acede5b05edfbea750e3fe7f013a227dfecf94097b7df747b4"
+changelog = """Item channel indexed filter: filterIndex and ItemConnectorSettings.getIndexFilterMatcher over IControllerContext.getIndexedFilter; runtime with_filter_index/filter_index/matches_with_index/with_indexed_filter, network indexed_filter_for and INDEXED_FILTER_SLOTS plus 5 tests; two new c/tags item files; 108 tests. In game index 1 drained 11 stone and no dirt while entry list empty; index 2 drained 11 dirt and no further stone; own dirt filter + index 1 drained each item on its own window 11/10 OR; index 4 empty slot moved nothing; default PASS + EXIT:0, inverted SELFTEST=filterindex EXIT:1 naming indexed filter drained 10 stone check alive. Red 50464559652 14 compile errors missing with_filter_index/filter_index/matches_with_index/with_indexed_filter EXIT:101; green 50483667960: 108 passed, clippy 0 warnings, package x2 byte-identical 181,211 B sha256 05696652369786acede5b05edfbea750e3fe7f013a227dfecf94097b7df747b4, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"

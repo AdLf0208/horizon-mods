@@ -30,6 +30,39 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "f2261dc305178383e1632696cae8b25ab44c25721cb3790df642b2e87b287378"
+changelog = """Framed double slab (28th frame): framedblocks:framed_double_slab with one camo per half (down/up faces, sides by hit point), shaped F/F recipe, two-pool framed-slab loot, property-less stone template occludes=false; 186 tests, 0 warnings; hosted red 50595190440 (184 passed 2 failed), green 50609373960 SHOT_GATE=PASS frames=93, default e2e PASS EXIT:0 (phase 48: readout none/none -> gold/none -> gold/diamond, east view upper gold=0 cyan=11235 lower gold=12160 cyan=0, break drops framed_slab 2 + diamond_block 1 + gold_block 1) and SELFTEST EXIT:1. Package built twice byte-identical (207,471 B, sha256 f2261dc305178383e1632696cae8b25ab44c25721cb3790df642b2e87b287378), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "d3039f89da6b77c3aa84abfbda567fc3e6253859d8eac4584cb492edd7c607c8"
+changelog = """Waterlogging on the five waterloggable templates: placed_waterlogged rule clears the double-stairs template waterlogged (upstream declares no WATERLOGGED) while framed_slab/stairs/fence/fence_gate hold water; phase 47 slab in water -> waterlogged=true camo applied/returned, break leaves water, slab in air false, double stairs false; 184 tests, 0 warnings; hosted run 50587490546 SHOT_GATE=PASS frames=92, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (204,718 B, sha256 d3039f89da6b77c3aa84abfbda567fc3e6253859d8eac4584cb492edd7c607c8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "907a19b4fd2321d34743233761bdbf611297daba22164ba6cefd95a2e2b6dc1d"
+changelog = """Framed centered slab: FRAMED_CENTERED_SLAB 8-texel middle band with both crafting recipes and survival placement/drop, measured top-face band above image middle (17111 above / 0 below) vs bottom-slab control straddling; 182 tests, 0 warnings; hosted run 50530056695 SHOT_GATE=PASS frames=89, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (203,311 B, sha256 907a19b4fd2321d34743233761bdbf611297daba22164ba6cefd95a2e2b6dc1d), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-19"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "5c8c463ff6114a6869616b904bd48590d62993f82c09fe78139db71683434a6f"
+changelog = """Framed centered panel: recipe pair forward craft framed_centered_panel 1 panel 1->0 hammer 0 centered 0->1 and reverse framed_panel 1; placed state [facing=north] exact; camo right click consumes one gold block readout minecraft:gold_block; wrench north->east->north keeps camo; from east centered band gold=10102 vs panel control 9040 vs cube 19090; break drops framed_centered_panel 1 and minecraft:gold_block 1; 181 tests. In game default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming applied camo must read minecraft:diamond_block. Red 50481350299 178 passed 3 failed new tests EXIT:101; green 50483098741: 181 passed, clippy 0 warnings, package x2 byte-identical 200,314 B sha256 5c8c463ff6114a6869616b904bd48590d62993f82c09fe78139db71683434a6f, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-17"
 game = "26.3"

@@ -30,6 +30,57 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "ad67aff41e5b863a714dc63bc103679e9a185d6abed9fd40b66a84c2b6967537"
+changelog = """Painter picker drag: Drag state plus Picker::drag/release and shared field_at/hue_at, PainterUi drag/release wired to screen_mouse_dragged_pre and screen_mouse_button_released_pre so a held click keeps painting hue/field continuously; 119 tests, 0 warnings; hosted red 50654026187 (115 passed 4 failed), green 50654949047 SHOT_GATE=PASS frames=20 (17 + 3 named inversion), default e2e PASS EXIT:0 (hue drag Color=65535, field drag Color=7529957, picked/painted/slab/water/mimic/tooltip legs) and SELFTEST=painter-drag 50658187783 EXIT:1. Package built twice byte-identical (680,315 B, sha256 ad67aff41e5b863a714dc63bc103679e9a185d6abed9fd40b66a84c2b6967537), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "0152b484a31c750d3bb2d2eca7d9fcbc851563a0c18930971c50c55b7f4e4306"
+changelog = """Painter continuous HSV picker: Hsv conversions, field/hue layout and hit test, Picker state, PainterUi gradient field/hue wheel/markers/preview; 113 tests, 0 warnings; hosted run 50550881089 SHOT_GATE=PASS frames=16 and named inversion 50559910822 SELFTEST=painter-hsv EXIT:1 (default e2e PASS EXIT:0: Color=7529957 Light=light, GUI RGB 97 145 145; inverted Color=16711680). Package built twice byte-identical (678,551 B, sha256 0152b484a31c750d3bb2d2eca7d9fcbc851563a0c18930971c50c55b7f4e4306), check/fits EXIT:0; 32 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "8ffaf83d3dc80c3482f12f7bed40a0a492c3493d8766c8fc30a16570608ff7d0"
+changelog = """Whole-panel painter: Colorable::use_item_on with Area flag walks face-connected same-colorable panel up to 1024 cells and paints door's other half via pure src/paint.rs panel/with_door_halves; 108 tests, 0 warnings; hosted run 50542122539 default e2e PASS EXIT:0 (Area 1b cells 77/78/79 Color=16711680, Area 0b only clicked cell, door halves both 16711680) and SELFTEST whole-panel EXIT:1. Package built twice byte-identical (675,588 B, sha256 8ffaf83d3dc80c3482f12f7bed40a0a492c3493d8766c8fc30a16570608ff7d0), check/fits EXIT:0; 16 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "440460ff5b222a9fdff69929813b0e190d0aec95e8857fdcbcdb5dd2a444a21b"
+changelog = """Painter redstone mirror: ColorableGlassBlock hasAnalogOutputSignal/getAnalogOutputSignal over GlassSettings.redstone via BlockPart hooks; Part keeps handle from block_entity_on_load and paint click ColorableRefs, reads live saved data, paint requests OutputSignal neighbor update; pure analog rule 3 tests; 103 tests. In game after painting Redstone:7 block Redstone=7 comparator OutputSignal=7 unpainted control=0; repainting Redstone:3 comparator OutputSignal=3; default PASS + EXIT:0, inverted SELFTEST redstone-mirror EXIT:1 naming unpainted control read 0 not painted 7. Red 50497724968 101 passed 2 failed new analog tests EXIT:101; green 50498670219: 103 passed, clippy 0 warnings, package x2 byte-identical 673,362 B sha256 440460ff5b222a9fdff69929813b0e190d0aec95e8857fdcbcdb5dd2a444a21b, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b047ca399e1eacee9160c36502b6329e7a72823a64008b0dca51ca3a3bd6308b"
+changelog = """Glass painter brush eyedropper: shift right-click on colour-able glass copies whole GlassSettings into brush keeping wholePanel; painter::eyedropped plus 2 tests; support eyedrop on brush ItemPart use_on server half with backend_of entity_is_shift_key_down, player_level, block entity data, ItemPlace::PlayerHand::edit in transaction, sneak guard in use_item; e2e phase sneak_at inversion; 100 tests. In game after eyedropper Color=255 Light=light Redstone=7 Pass=players Area=1b, after control sneak click Color=255; default PASS + EXIT=0, inverted SELFTEST=eyedropper EXIT:1 naming brush read Color=255 after sneak click. Red 50483884308 98 passed 2 failed new painter tests EXIT:101; green 50492148128: 100 passed, clippy 0 warnings, package x2 byte-identical 670,567 B sha256 b047ca399e1eacee9160c36502b6329e7a72823a64008b0dca51ca3a3bd6308b, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81"
+changelog = """Painter settings GUI: painter.rs pure settings/layout/click/command model with 17 tests; brush screen use_item -> mod_screen_open drawn in screen_render_post clicks screen_mouse_button_pressed_pre Apply client_tick_pre via send_chat; registered /glassential painter command writing held brush via ItemPlace::PlayerHand::edit; full-settings paint patch; client use_on guard; 98 tests. In game GUI brush painted block Color=3949738 Light=light, GUI-painted patch RGB 74 77 119, unclicked control brush Color=16711680 Light=none; default PASS + EXIT:0, inverted SELFTEST=painter-gui run 50475230477 EXIT:1 naming unclicked brush kept Color 16711680. Red 50465821705 87 passed 11 failed new painter tests EXIT:101; green 50475230477: 98 passed, clippy 0 warnings, package x2 byte-identical 669,197 B sha256 f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-18"
 game = "26.3"

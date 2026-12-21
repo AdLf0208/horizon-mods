@@ -17,6 +17,77 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.25"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "d5fc5d4c6acae4042e6eee7b96abdcb17c7ac521e25f0f22d6da64cf6fe936e9"
+changelog = """Gloomslate pot block entity: one-slot container stores a survival-use item and consumes the hand, empty-hand click keeps it (artefact wobble only), hopper can pull items out and hopper menu can return them, hopper pushes items in, break spills stored stack, comparator signal rides generic mod-container signal; 43 tests, 0 warnings; hosted red 50644738262 (missing pot symbols), green 50659397829 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (664,297 B, sha256 d5fc5d4c6acae4042e6eee7b96abdcb17c7ac521e25f0f22d6da64cf6fe936e9), check/fits EXIT:0; PNGs deleted. Gaps: blocked(no-block-event-receiver, no-pot-decoration-source, no-pre-break-state-write).
+"""
+
+[[versions]]
+version = "0.1.24"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "9c8339006b273c2aa5b55c3adb1c2afeba15c49e57afb3da3f211983eac2f863"
+changelog = """Crystallized amber block entity + fossil rule: block_pos_as_long, XoroshiroRandom (Xoroshiro128PlusPlus), amber_first_float, amber_is_leech (first float <0.2), AMBER_LOOT_TABLE, amber leech chance; CrystallizedAmber part tick/update/destroyed + block_drops, BE type, fossilized property, amber loot table, four gloomsherd items; 41 tests, 0 warnings; hosted red 50627770709 (E0425), green 50638415345 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (112,200,110 leech=1b; 110,200,110 leech=0b item iron_ingot x1; survival break drops stored ingot) and SELFTEST EXIT:1. Package built twice byte-identical (658,392 B, sha256 9c8339006b273c2aa5b55c3adb1c2afeba15c49e57afb3da3f211983eac2f863), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.23"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "537cfd00017553fb40752f32c2fec1e842772f7b8bfc53bb761a1b35c95fa25c"
+changelog = """Resonarium armor damage reduction: resonarium_reduced_damage/resonarium_pieces pure rules, living_damage_pre handoff + armor_hurt counted pieces; one 8-damage hit: bare 8.000, diamond 6.464, resonarium 4.848 (exact 3/4 of diamond drop); 38 tests, 0 warnings; hosted red 50612875177 (E0425), green 50620033237 SHOT_GATE=PASS frames=9, inversion 50621959894 EXIT:1, default e2e PASS EXIT:0. Package built twice byte-identical (648,017 B, sha256 537cfd00017553fb40752f32c2fec1e842772f7b8bfc53bb761a1b35c95fa25c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.22"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "4bf4ace821e516bcf54dac518ed6c7b7336ebb72c4e0f276abc19c8cba0bcc65"
+changelog = """Resonarium armor no-durability rule: armor_hurt_new_damage rule + Hooks::armor_hurt zeroing new_damage for worn resonarium pieces; 37 tests, 0 warnings; hosted runs 50605161310/50607245166 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (survival /damage @s 4: resonarium chestplate damage 0->0 durability 480->480; diamond control 0->1 528->527) and SELFTEST=resonariumhurt EXIT:1 (damage stayed 0). Package built twice byte-identical (645,948 B, sha256 4bf4ace821e516bcf54dac518ed6c7b7336ebb72c4e0f276abc19c8cba0bcc65), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.21"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "1b94b72d2ad87e8f658da8e978e9b1ac33957956b0c22e4c73fc9e0b1f8bd701"
+changelog = """Soul elytra boost key: key U mapping + client payload + server boost using rocket formula (v + look*0.1 + (look*1.5 - v)*0.5) with 600-tick item cooldown while gliding wearing soul elytra; velocity-write deviation recorded; 36 tests, 0 warnings; hosted runs 50595271526/50596710901 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (soul boost 0.610->1.164 delta +0.553 vs drift 0.106, cooldown presses +0.034/+0.031, plain elytra 0.327->0.460 delta +0.133; glide vy -0.246 vs falling -1.554) and SELFTEST=soulelytra EXIT:1. Package built twice byte-identical (644,717 B, sha256 1b94b72d2ad87e8f658da8e978e9b1ac33957956b0c22e4c73fc9e0b1f8bd701), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.20"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "82c242d28942eb4b65a4fa7551d46706eb4c75479c14eaf5c1d73ef9e13c3cdd"
+changelog = """Warden helmet effect clearing + resonarium enchant exclusion: inventory_tick head rule clears blindness/darkness while worn, resonarium armor drops enchantable component and zeroes excluded enchantment levels; 33 tests, 0 warnings; hosted runs 50572706214/50576364518 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (blindness kept without helmet cleared with it, resonarium table [0,0,0] vs diamond [1,3,3], protection 4 no magic damage change 10.0 vs diamond 8.4) and SELFTEST=wardenhelmet EXIT:1. Package built twice byte-identical (640,874 B, sha256 82c242d28942eb4b65a4fa7551d46706eb4c75479c14eaf5c1d73ef9e13c3cdd), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.19"
+published = "2026-12-19"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "1d366c2aaa8bbc12202d9adaea563b1f013e102bbfce9837b152b29887858bac"
+changelog = """Sonorous staff sonic boom: sonorous staff formulas and area damage (44 damage at the first overlapped cell; off-axis and stone-wall controls unaffected) with new staff/warden-smithing/sculk-jaw frames; 31 tests, 0 warnings; hosted run 50495400074 default e2e PASS EXIT:0 and SELFTEST=soundstaff run 50534567801 EXIT:1. Package built twice byte-identical (637,621 B, sha256 1d366c2aaa8bbc12202d9adaea563b1f013e102bbfce9837b152b29887858bac), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.1.18"
+published = "2026-12-19"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "9a2a0d89831a63b14ed9f35900d7a0ca52bc44b6a55181ad3277a46a52fb8466"
+changelog = """Warden/resonarium gear family: warden chestplate and resonarium chestplate smithing recipes with template/base/addition slots 600-602 and result 650, armor attributes carried; carry_wardengear and verify_wardengear tools; 29 tests. In game both chestplates smithed reading deeperdarker:warden_chestplate 1 and deeperdarker:resonarium_chestplate 1 with all three inputs consumed; worn /attribute armor get 9+toughness 4 warden then 8+2 resonarium; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and family SELFTEST=wardengear run 50476873090 EXIT:1 naming base unchanged but result warden_chestplate 1. Red 50467481546 wardengear_census_matches_the_jar_inventory failed 28 passed 1 failed EXIT:101; green 50470185646: 29 passed, clippy 0 warnings, package x2 byte-identical 631,486 B sha256 9a2a0d89831a63b14ed9f35900d7a0ca52bc44b6a55181ad3277a46a52fb8466, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-17"
 game = "26.3"

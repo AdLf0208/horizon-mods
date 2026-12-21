@@ -20,6 +20,122 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.18"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "c737337aa719207a41e6db6b469d8f87ef05a8b85135cbca8e17600389d7122a"
+changelog = """Light overlay scan update cadence: scan_due and yaw_turned rules (interval=max(1, light_UpdateIntervalFrames); update when crossing block position, yaw delta >15 or NaN, or counter reaches interval; enabling triggers immediate update), LIGHT_TICKS/LIGHT_PENDING/Scan::updating gating; 104 tests, 0 warnings; hosted red 50645637005 (100 passed 4 failed), green 50653750857 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (interval=1 safe 0->79; interval=200 baseline 0 +30 ticks still 0 then converged 79; player stable) and inverted SELFTEST EXIT:1 with 152 assertions rejected. Package built twice byte-identical (62,356 B, sha256 c737337aa719207a41e6db6b469d8f87ef05a8b85135cbca8e17600389d7122a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.17"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "652b82466c328caa721e72236172d9383643a26110f2a7abbc191796532eb492"
+changelog = """Chunk/light toggle action-bar messages: chunk_action_bar/light_action_bar rules + styled Text show_action_bar at F9/F7 hooks with light action-bar log readback; 100 tests, 0 warnings; hosted red 50629005996 (98 passed 2 failed), green 50635381986 SHOT_GATE=PASS frames=122 (12 read-open/deleted), default e2e PASS EXIT:0 (F9 red delta 3105 parsed Chunk Border Overlay: CORNERS; F7 yellow delta 2151 Light Overlay Enabled; again 2223 Disabled) and SELFTEST EXIT:1 (147 inversions). Package built twice byte-identical (60,347 B, sha256 652b82466c328caa721e72236172d9383643a26110f2a7abbc191796532eb492), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.16"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "2a1e160659acefdde982d766e35aec47cb90bba6cb299c03c9babf3a6b1130aa"
+changelog = """Number renderer's own cell set: iterates unclamped hrange box (169 cells vs scanner clamped 156), sturdy top face and non-full cell requirements, draws when block light nonzero or scanner cached cell; 98 tests, 0 warnings; hosted red 50609555368 (93 passed 5 failed), green 50621409728 SHOT_GATE=PASS frames=110 (4 read-open/deleted), default e2e PASS EXIT:0 (number scan cells=169 vs 156, cached dark zero=79 red=2939, lit glyphs 79->158 red 3953) and SELFTEST EXIT:1. Package built twice byte-identical (59,227 B, sha256 2a1e160659acefdde982d766e35aec47cb90bba6cb299c03c9babf3a6b1130aa), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.15"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "1aedc1e71878e9041d43204a46e1fc6d84647f6dcf55cfb1fe1aa5c1c9fe0f35"
+changelog = """Light overlay single flag and spawn_numbers renderer choice: LightOverlay model key cycles OFF<->CROSS/NUMBER by one enabled flag, spawn_numbers picks renderer; 92 tests, 0 warnings; hosted run 50594760868 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (cross 2309 red, off 0; spawn_numbers=true green digits 2368 no red cross, off 0) and SELFTEST EXIT:1 (120 inversions). Package built twice byte-identical (55,799 B, sha256 1aedc1e71878e9041d43204a46e1fc6d84647f6dcf55cfb1fe1aa5c1c9fe0f35), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.14"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "2440c34a69bac9ac0e43e881385594e20c1f12111e622199ea575ea8a296ec72"
+changelog = """Config screen: mod screen (mod_screen_open/close, screen hooks) with category navigation, Show Mid Point toggle, Save writes chunkbounds.middle=false to config/moreoverlays/config.cfg and parsed config loaded line follows, Escape returns to world; 89 tests, 0 warnings; hosted run 50589921200 SHOT_GATE=PASS frames=96, default e2e PASS EXIT:0 (screen mod buttons 10; toggle draft; save writes middle=false; exit playing) and SELFTEST EXIT:1 (114 inversions). Package built twice byte-identical (55,063 B, sha256 2440c34a69bac9ac0e43e881385594e20c1f12111e622199ea575ea8a296ec72), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.13"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "71d3fad44a3ac3fad11f6f67186ecfe22d67ee35c488e4309e90293136091610"
+changelog = """Unconditional chunk lattice and middle cross: plan_lines draws radius lattice and middle cross in every mode before mode dispatch, four-mode phases; 75 tests, 0 warnings; hosted run 50580870960 SHOT_GATE=PASS frames=92, default e2e PASS EXIT:0 (corners-r0 red 3109 -> r1 6631 yellow 806; midOff yellow 0; regions same; corners/regions frames byte-identical) and SELFTEST EXIT:1 (112 inversions). Package built twice byte-identical (41,683 B, sha256 71d3fad44a3ac3fad11f6f67186ecfe22d67ee35c488e4309e90293136091610), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.12"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "7c12f4cbd8f9b2db75fb274ffeaa3abca5ea365d3895868db751a8ab8868fad7"
+changelog = """Chunk boundary colours config applied in game: ChunkConfig edge/grid/middle colors parsed and drawn in plan_lines, glue opaque() parity, config loaded readout names render_chunkEdgeColor/GridColor/MiddleColor; 72 tests, 0 warnings; hosted run 50577136161 SHOT_GATE=PASS frames=82, default e2e PASS EXIT:0 (edge blue red 3586->0 blue 84->3467; middle blue yellow 806->84 crosshair residue blue->824; grid blue green 3068->0 blue->3212; parsed render_chunk*Color=0x0000FF) and SELFTEST EXIT:1 (102 inversions). Package built twice byte-identical (40,921 B, sha256 7c12f4cbd8f9b2db75fb274ffeaa3abca5ea365d3895868db751a8ab8868fad7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.11"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "9b3d72f04ecff3e3f72a2d7af9281ac2734179310d7ccfb67e5a3cb6f84bfc42"
+changelog = """Chunk boundary config in game + colour correction: chunkbounds.radius/middle and rendersettings.chunk_line_thick parsed and applied in plan_lines; corrected render_chunkEdgeColor red lattice vs render_chunkGridColor green current chunk; 71 tests, 0 warnings; hosted run 50572134364 SHOT_GATE=PASS frames=74, default e2e PASS EXIT:0 (radius1->2 red 3578->5653, middle=false yellow 805->0, thick=true red 5672->7584; config loaded names values) and SELFTEST EXIT:1 (90 inversions). Package built twice byte-identical (40,432 B, sha256 9b3d72f04ecff3e3f72a2d7af9281ac2734179310d7ccfb67e5a3cb6f84bfc42), check/fits EXIT:0; 8 new frames read-open deleted.
+"""
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "64b9bf1d1f0efd42a30412138942caa25651d0107b7f07b38b9e03fdd6ff0168"
+changelog = """Spawn number scale and line width: spawn_number_scale default 0.07 range 0.005..0.5, spawn_line_width default 2.0 clamped 0.1..16.0, parse_float, number_glyph_scale and plan_light spending; 69 tests, 0 warnings; hosted run 50566661808 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (scale pixels 908->3395, width red 640->2402, config loaded names values) and SELFTEST EXIT:1 (77 inversions). Package built twice byte-identical (39,299 B, sha256 64b9bf1d1f0efd42a30412138942caa25651d0107b7f07b38b9e03fdd6ff0168), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.9"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "a332644f198b8d25622c799376ac6f6d87b9ea8caf3c44b6e41a6c06ae016aa1"
+changelog = """Jar config paths for lightoverlay and rendersettings: canonical_key/section-aware parse_config accept jar TOML spellings (lightoverlay.hrange/saveLevel, rendersettings chunk colours and section headers); 64 tests, 0 warnings; hosted run 50551386589 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (flat/jar hrange4 cells=81, hrange6 cells=156, saveLevel0) and SELFTEST EXIT:1 (71 inverted assertions). Package built twice byte-identical (37,524 B, sha256 a332644f198b8d25622c799376ac6f6d87b9ea8caf3c44b6e41a6c06ae016aa1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.8"
+published = "2026-12-19"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "3444ace6e6fc3e4193a06a682006d0290131e8326107f81858630c1b03c55845"
+changelog = """Spawn colours in game: canonical_key accepts jar TOML paths rendersettings.spawn_always_color/spawn_night_color/spawn_safe_color beside flat keys, support prints all three; 61 tests, 0 warnings; hosted run 50545548956 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (always blue 2316 / red 0; night blue 9912 / yellow 0; default controls) and SELFTEST EXIT:1 (65 inversions). Package built twice byte-identical (35,961 B, sha256 3444ace6e6fc3e4193a06a682006d0290131e8326107f81858630c1b03c55845), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-19"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "7483ac36c789506e90d6ded8529df88ed270bc5fe233cccf26d5cb2004172109"
+changelog = """Early Safe mode: early_mode(block, save_level) now implements the jar's first getSpawnModeAt test (block light >= saveLevel returns Safe before below/collision/placement vetoes); 60 tests, 0 warnings; hosted run 50504668105 default e2e PASS EXIT:0 (early-lit-over-liquid 805 safe=2 with below=1, early-dark 0, control 805) and SELFTEST=1 EXIT:1. Package built twice byte-identical (35,290 B, sha256 7483ac36c789506e90d6ded8529df88ed270bc5fe233cccf26d5cb2004172109), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-19"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "95eb97ab1f01bf7ebdc8328c4fd3e81e4b866b8db03377035c7a5751687d1116"
+changelog = """getSpawnModeAt below-block tests: runtime below_box_cells eight inclusive floored cells (x..=x+1,y-1..=y,z..=z+1) and spawn_candidate cell_replaceable && !below_empty && !below_liquid; glue sums LevelRef::fluid_shape over cells into parsed below counter skips non-replaceable cells; 59 tests. In game collision-belowLiquid red 314 vs both-dry 640, parsed moreoverlays light pass veto collide=0 liquid=0 below=1; water/slab legs 314 unchanged; sunset inverted SELFTEST EXIT:1 with 37 inverted assertions rejected naming wet-below cross 314/640 and belowLiquid log below=1. Red 50469002828 56 passed 3 failed new below-box tests EXIT:101; green 50480477088: 59 passed, clippy 0 warnings, package x2 byte-identical 34,576 B sha256 95eb97ab1f01bf7ebdc8328c4fd3e81e4b866b8db03377035c7a5751687d1116, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
 version = "0.1.3"
 published = "2026-12-18"
 game = "26.3"

@@ -32,6 +32,68 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "493f34726d30674ae721d4d9cf737cf68f13d888114d4c74f7d837468807dd32"
+changelog = """Storage list menu (55 slots): insert + 9x6 list slots each showing one stack of one stored resource, tick keeps one slot per resource and fills emptied slot with next unoffered, insert reserves all offers' room, offers return on close; bound 54 listed of 256 resources (paging not yet ported). 52 tests, 0 warnings; hosted in-game red 50652241113 (second list slot missing dirt), unit red 50654735666 (51 passed 1 failed), green 50656815486 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (slots stone301 dirt302 diamond303; info 150/1048576 items in 2 resources) and SELFTEST EXIT:1. Package built twice byte-identical (204,662 B, sha256 493f34726d30674ae721d4d9cf737cf68f13d888114d4c74f7d837468807dd32), check/fits EXIT:0; PNGs deleted. Notes truncation reconstructed with marker.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "37296a1ec2e4b69807dcd231be7c330d64d7f4fab3ef9ff08be0231f27c6bd48"
+changelog = """Menu slot rules: MenuPart on extradisks:storage with menu_slot_rules refusing insert slot when menu_may_place false, menu_slot_pickup keeping take-all take, pure menu_insert_room/menu_may_place rules, bridge reserves take-all offer room; 51 tests, 0 warnings; hosted red 50639971368 (50 passed 1 failed todo), green 50647072979 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (take-all offer 64 slot301, info 1,048,512/1,048,576 64 free; refused click leaves full 1,048,576 0 free; take-all gives stack; next click lands; after close reset 0) and SELFTEST EXIT:1. Package built twice byte-identical (203,450 B, sha256 37296a1ec2e4b69807dcd231be7c330d64d7f4fab3ef9ff08be0231f27c6bd48), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "fca84a264129d65dcf2c4c684516b2370179453eba1aec787970f4f2fda4f0f6"
+changelog = """Storage block menu: block declares 2-slot container menu extradisks:storage opened on right-click, block entity tick moves insert slot into same Storage engine and offers one stack in take-all slot only while menu viewed (re-absorbed on close), results:[1] fences take-all, screen lays menu out, old right-click shortcut removed, ITEMS capability provider moved to block_entity_capability_before_game to keep hoppers working; 50 tests, 0 warnings; hosted red 50618096147 (48 passed 2 failed todo), green 50625131512 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (insert 64 stone -> info 64/1,048,576 in 1 resources 1,048,512 free; take-all returns 64; hopper phase green) and SELFTEST EXIT:1. Package built twice byte-identical (200,988 B, sha256 fca84a264129d65dcf2c4c684516b2370179453eba1aec787970f4f2fda4f0f6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "a1616d4b97a3686ba688477990e65a4f0087a28a64463a36f58d3cf8c40d2347"
+changelog = """Storage block item capability: StorageItems handler registered via block_entity_capability(ITEMS), capability_slots/capacity rules; 48 tests, 0 warnings; hosted run 50560639083 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (hopper above moved 64 stone -> 63, /extradisks info 64/1,048,576 items in 1 resources 1,048,512 free, hopper below drains to 0; vanilla barrel differential 8 stone down and back) and inverted SELFTEST EXIT:1. Package built twice byte-identical (196,821 B, sha256 a1616d4b97a3686ba688477990e65a4f0087a28a64463a36f58d3cf8c40d2347), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "3e7214493de21635867bfddb99c4756806054e9f0e96d3347b91da0f9dc6cdab"
+changelog = """Jar translations: 12 carried non-English lang files from extradisks jar with carry_lang.py --check, data_shape check_lang and launch-locale Russian e2e assertion (en_us fallback pinned for absent chemical key); 46 tests, 0 warnings; hosted run 50543942175 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (195,253 B, sha256 3e7214493de21635867bfddb99c4756806054e9f0e96d3347b91da0f9dc6cdab), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "7ffb5c86d6911bee66b09e81f04a8dfa7570e6258aba5a5c950271abeb7319b0"
+changelog = """Five chemical storage parts: 65536b, 262144b, 1048576b, 8388608b and infinite chemical storage parts carried as inert items with jar ids, models, textures, lang and creative-tab entries, refused by disk info; 46 tests, 0 warnings; hosted run 50529322656 default e2e PASS EXIT:0 (all five given/read back and refused; item disk differential) and SELFTEST EXIT:1. Package built twice byte-identical (184,619 B, sha256 7ffb5c86d6911bee66b09e81f04a8dfa7570e6258aba5a5c950271abeb7319b0), check/fits EXIT:0; 4 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "9ceea9467ede0f95ea80afa6bc7d19703244242f214c9b2c1d08a87e4714994f"
+changelog = """Fluid container upgrades via extradisks:upgrade_recipe: eight jar recipes carried 65536b, 262144b, 1048576b, infinite each block and disk, bases own fluid containers; upgrade kind moves fluid block payload and fluid disk component; data_shape 15-entry table; e2e fluid disk phase + differential + fluid block phase; 45 tests. In game grid extradisks:16384b_fluid_storage_disk + 65536b_fluid_storage_part -> extradisks:65536b_fluid_storage_disk with fluid_storage 1000 minecraft:water, fluid disk info 1,000/65,536,000 mB in 1 resources 65,535,000 free; disk alone item null; fluid block carrying 1,000 mB + part -> 65536b fluid block reading 1,000/65,536,000 mB; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming differential furnace output empty. Red 50490098739 44 passed 1 failed carried fluid upgrades test EXIT:101; green 50494983424: 45 passed, clippy 0 warnings, package x2 byte-identical 166,955 B sha256 9ceea9467ede0f95ea80afa6bc7d19703244242f214c9b2c1d08a87e4714994f, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"

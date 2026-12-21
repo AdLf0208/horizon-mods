@@ -1,0 +1,28 @@
+id = "screenshot_viewer"
+kind = "native-mod"
+name = "screenshot_viewer"
+summary = "A Horizon port of Screenshot Viewer."
+description = """screenshot-viewer (Horizon Rust port), slice 1: the gallery model. NOTE: the master repo keeps this port as src/lib.rs + modules; this bundle inlines the modules into one runtime.rs file, compile-equivalent, for the single-module .hnmod format.  1:1 port of the upstream logic core (MIT): screenshots are listed from the screenshot folder newest-first, paged through a fixed-size grid, and the selected one can be deleted or copied to the clipboard. The image render surface and clipboard OS hook land in the next slice.
+
+Port by sparticle. Upstream: https://github.com/LGatodu47/ScreenshotViewer (MIT).
+
+Source-only .hmod built on the current SDK (Horizon f00125f)
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-screenshot-viewer
+"""
+authors = ["LGatodu47", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-screenshot-viewer"
+icon = "icons/screenshot_viewer.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.3"
+file = "screenshot_viewer-1.0.0.hmod"
+sha256 = "f2304fa916190a97d1c57212d6cc06dba40e7f41abe2a72a86aca3b52ab495cf"
+changelog = "Review r2: the package ships the full modular source with the launcher-facing mod API entry (no [[native.module]] mount), upstream's MIT LICENSE (LGatodu47, 2026) carried verbatim, the slice-1 description now says exactly what the version does (the model holds the delete action; the screen, disk delete and clipboard write are slice 2), and the empty-gallery test name matches its assertion. 5 tests green on the pinned SDK."

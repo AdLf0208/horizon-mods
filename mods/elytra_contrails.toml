@@ -1,0 +1,40 @@
+id = "elytra_contrails"
+kind = "native-mod"
+name = "Elytra Contrails"
+summary = "Contrails from your elytra's wingtips, shaped and coloured as you like, and twirls in flight. A port of Elytra Contrails by dbrighthd."
+description = """
+Trails from the wingtips of every player gliding on elytra, and twirls in flight.
+
+A Horizon port of [Elytra Contrails](https://modrinth.com/mod/elytra-contrails-mod) by dbrighthd ([source](https://github.com/dbrighthd/elytratrails)). The trail mechanics, presets and twirls are translated from the original's Java source (version 1.6.9) to Rust; the trail textures and the icon are the original's. MPL-2.0, as the original.
+
+This port is separate from the archived ElytraTrails by soufied. For multiplayer trail sharing, use the new ID on both client and server.
+
+**What it does**
+
+- Two trails follow the wingtips, taper in and out, fade with age and curve smoothly; the wingtips move as the wings spread and as the angle of attack changes.
+- Every setting of the original on Options > Mods, for your trail and for others': width, duration, colour and opacity per side, flag textures, glow, wireframe, fades, speed and angle-of-attack effects, wind, and twelve presets. In English and Russian.
+- Twirls on your own keys (Options > Controls), with seven ease types; the camera can roll with them.
+- Optional flight particles, and trails behind arrows, experience orbs and allays.
+
+**Multiplayer.** Install it on the server too and everyone sees each player's trail as they set it, within each viewer's limits. Game rules `elytra_contrails:enable_trails` and `elytra_contrails:enable_twirls`.
+
+**Differences from the original:** the player model does not spin during a twirl (the trails and camera do), the camera rolls only with Y-axis twirls, settings are on Horizon's mod page (no preset files), and there is no EMF, CPM, Iris or Flashback support.
+
+Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning.
+"""
+authors = ["OrangeRosee"]
+owners = ["OrangeRosee"]
+owner_ids = [365007340]
+license = "MPL-2.0"
+source = "https://github.com/OrangeRosee/elytratrails"
+icon = "icons/elytra_contrails.png"
+categories = ["decoration", "transportation", "social"]
+tags = ["elytra", "trails", "port"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-18"
+game = "26.3"
+file = "elytra_contrails-0.1.1.hmod"
+sha256 = "e23a1f627acf6d7117bd8d37461e274c2248bc958ce4d1ebbb0c9ac7068396d3"
+changelog = "New project ID elytra_contrails for a port of Elytra Contrails 1.6.9. Pinned to Horizon 8c40222 and Horizon Mixins e59da90."

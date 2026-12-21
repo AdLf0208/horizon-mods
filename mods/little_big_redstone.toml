@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "3734e165e56906c1cd9272daf27512338e7fb010ede07412195fab4e5be109cb"
+changelog = """Logic component items plus redstone bit: 19 logic_components items plus redstone_bit (20 new ids) carried and given in game; support constants and 3 tests; 103 new content files via carry_components.py --check clean; craft_check bit + 18 component recipes + control; e2e component phase SELFTEST reassigned and debugger moved to SELFTEST=debugger; 134 tests. In game all 20 ids arrive and unknown id red_gate refused, and_gate crafts from jar shaped recipe with ingredients consumed, component on microchip changes nothing; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming little_big_redstone:and_gate item is in inventory. Red 50488138148 131 passed 3 failed new family tests EXIT:101; green 50488763864: 134 passed, clippy 0 warnings, package x2 byte-identical 352,329 B sha256 3734e165e56906c1cd9272daf27512338e7fb010ede07412195fab4e5be109cb, check/fits EXIT:0; 11 frames read-open."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"

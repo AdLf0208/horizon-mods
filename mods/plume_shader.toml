@@ -1,16 +1,22 @@
 id = "plume_shader"
 kind = "shader"
 name = "Plume Shader"
-summary = "Raster-only Horizon shader with golden-hour sunlight, volumetric clouds, waving foliage, colored dynamic lighting, and planar water reflections."
+summary = "Golden light through leaves and stained glass, shifting cloud layers, rainbows and clear water. Four raster presets for Horizon."
 description = """
-Plume Shader (Beta) is a raster-only shader pack for Horizon (Shader API 0.2).
+Plume Shader brings warm sunlight, soft shadows and clear water to Horizon. It works with ordinary Minecraft textures on Shader API 0.2, with no ray tracing required.
 
-## Features
-- **Sun, Sky & Clouds:** Golden-hour sunlight, directional sky palette, aerial perspective haze, crepuscular sun shafts, and volumetric clouds with altitude-based shapes and weather transitions.
-- **Colored & Dynamic Lighting:** Colored volumetric block light (torches, lava, glowstone, and more) plus dynamic lighting from held and dropped light items.
-- **Water & Reflections:** Clear water with depth tint, ripples, planar mirror reflections, and screen-space reflections (SSR) on water and wet/polished surfaces.
-- **Foliage & Weather:** Waving foliage with shadow alignment and cave/distance attenuation, plus custom translucent rain and snow.
-- **Post-Processing & Presets:** Linear-light bloom, optional spatial edge smoothing, and four tuned quality presets (**Lite**, **Balanced**, **High**, **Ultra**) with no slider clutter.
+## What's new in 0.8
+
+- **Light through the canopy.** Turn toward the sun to see it glow through leaves, grass and flower petals. In the shade, the original greens come through.
+- **Skies that change with the weather.** Wisps drift above the lower clouds. As rain clears, look away from the sun for a rainbow while the ground dries.
+- **Water from both sides.** Ripples catch reflected clouds and the low sun. Dive underwater to see the sky bend through the surface and moving patterns of light on the riverbed.
+- **Colored light.** Stained glass casts tinted light on nearby surfaces. Lanterns, torches and soul lights keep their own colors at night. Turn on Horizon's **Dynamic Lights** for light from held and dropped items.
+
+## Choose a preset
+
+Start with **Balanced**. **Lite** trades volumetric clouds and several surface effects for speed. **High** adds adaptive exposure, steadier contact shadows and colored light shafts. **Ultra** extends the beams and increases shadow and reflection detail.
+
+Use one copy of Plume Shader at a time. The gallery shows the **Ultra** preset.
 """
 authors = ["coke"]
 owners = ["coke11221"]
@@ -21,15 +27,31 @@ icon = "icons/plume_shader.png"
 categories = ["semi-realistic", "colored-lighting", "atmosphere"]
 tags = ["shadows", "water", "reflections", "volumetric", "clouds", "wind", "bloom", "sun-rays", "rain"]
 screenshots = [
-  "screenshots/plume_shader/main-cover.jpg",
-  "screenshots/plume_shader/world-lighting.jpg",
-  "screenshots/plume_shader/water-sunset.jpg",
-  "screenshots/plume_shader/clouds.jpg",
-  "screenshots/plume_shader/biomes.jpg",
-  "screenshots/plume_shader/weather.jpg",
-  "screenshots/plume_shader/night-lighting.jpg",
-  "screenshots/plume_shader/cave-lighting.jpg",
+  "screenshots/plume_shader/v8-01.jpg",
+  "screenshots/plume_shader/v8-02.jpg",
+  "screenshots/plume_shader/v8-03.jpg",
+  "screenshots/plume_shader/v8-04.jpg",
+  "screenshots/plume_shader/v8-05.jpg",
+  "screenshots/plume_shader/v8-06.jpg",
+  "screenshots/plume_shader/v8-07.jpg",
+  "screenshots/plume_shader/v8-08.jpg",
 ]
+
+[[versions]]
+version = "0.8.1"
+published = "2026-12-18"
+game = "26.3"
+file = "plume_shader-0.8.1.hshader"
+sha256 = "3abcf2a4d447866dc63a82f26f617ad0f9b344aec223112c7de5d48b3d67d91e"
+changelog = """
+Plume Shader 0.8.1 rebuilds the lighting, sky and water systems while keeping the four quality presets.
+
+- Sunlight now filters through foliage and stained glass. Nearby shadows soften with distance from the object casting them.
+- Clouds vary across days, high clouds break into wisps, and the sky stays steadier while walking.
+- The sky remains visible through open water as you surface. Underwater light moves across the riverbed, and distant shorelines blend more naturally into deep water.
+- Wet surfaces dry gradually after rain. A rainbow can appear opposite the sun as the sky clears.
+- High and Ultra adapt exposure when you move between sun and shade and stabilize contact shadows as you move.
+"""
 
 [[versions]]
 version = "0.7.8"

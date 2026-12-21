@@ -29,6 +29,14 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "dysoncubeproject.hmod"
+sha256 = "695d8d23b864c140dc6e64ce412c41328a9d145c657e8985042a16e903a01cd6"
+changelog = """Ejector menu data slots on the server: Ejector::menu_data() = [progress, energy/1000] (MENU_POWER_SCALE for the 16-bit wire slot), written to ModBlockEntityFields.data by the ejector tick and declared as data_slots: 2; /dysoncubeproject status reads data [bar, kFE]. Red 50298384915 (84 passed 1 failed), green 50419479702: 85 tests, fmt/clippy 0 warnings, package x2 byte-identical 97,070 B sha256 695d8d23b864c140dc6e64ce412c41328a9d145c657e8985042a16e903a01cd6, check/fits EXIT:0, e2e PASS + EXIT:0 with data slots [2,399] tracking bar 2->27 and buffer 399->398, inverted SELFTEST=menu-data FAIL + EXIT:1; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-17"
 game = "26.3"

@@ -30,6 +30,49 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "3b72f02c770ac4f47de8ddf7b7cc51f3b9a5df1ade425561fbbfdae72b64030e"
+changelog = """Other eleven egg colours: dragonegg_<colour> items/models/textures/data carried (12 colours total), placement part attaches to every colour so each places the dragon_egg block with age state, unknown colour refused; 88 tests, 0 warnings; hosted run 50595660621 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (12 egg colours each gave/placed/read age) and SELFTEST EXIT:1. Package built twice byte-identical (173,347 B, sha256 3b72f02c770ac4f47de8ddf7b7cc51f3b9a5df1ade425561fbbfdae72b64030e), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "c9e5c7bc53d0d60cea532b9054d8c53f3b04510b325b2789360d3aa4bb82081d"
+changelog = """Fire dragon charge block-area destruction: charge_area/charge_destroys/charge_attacks rules, destroy_area_charge on projectile_impact with attack_block_state; 87 tests, 0 warnings; hosted run 50581206182 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (box around platform stone 139->133, fire 6, bedrock stays 1; dragon egg survives; riderless strike unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (156,319 B, sha256 c9e5c7bc53d0d60cea532b9054d8c53f3b04510b325b2789360d3aa4bb82081d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "848722b19ba0171116d4263ae125f78282242afb3463df1b7902e3eab45d8a94"
+changelog = """Rider fire charge: iceandfire fire charge charge entity motion and damage path now spawns, flies and strikes for 6.0 damage, is spent on impact, and a riderless strike spawns no charge; 82 tests, 0 warnings; hosted run 50500313680 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (153,752 B, sha256 848722b19ba0171116d4263ae125f78282242afb3463df1b7902e3eab45d8a94), check/fits EXIT:0; 4 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "7c862e9198482307febd2940d2ace1f2376d843529d6e9a8bcec5ba9fc89da0b"
+changelog = """Riding the dragon: runtime, glue and lib mount/dismount and movement rules; 76 tests. In game empty-hand click mounts dragon, forward movement 6.54 blocks over 0.25s, sneak dismounts and same forward key moves 0.00 blocks; saddle-in-hand differential does not mount; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming sneak-dismount expectation failed as required. Red 50462328306 69 passed 7 failed new tests EXIT:101; green 50468633950: 76 passed, clippy 0 warnings, package x2 byte-identical 148,849 B sha256 7c862e9198482307febd2940d2ace1f2376d843529d6e9a8bcec5ba9fc89da0b, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "aec5b4741ada873af0bb0bcc38b1c65d1b77c9d817a12ad9c1d962dd101c8c0c"
+changelog = """Finishing 0.2.7 harvest/sound slice and 7ec3f5b gap audit: six harvest/sound tests, e2e harvest fix emptying main hand before empty-hand click and inventory count BEFORE snapshot vs item entity, killer cause was picked-up drop in main hand causing Held::Other; jar 75-day corpse emptied to skull stage 15/15. Red 50162596351 failed 63 passed 6 failed, in-game red 50192358815 FAIL closing harvest 8 dropped no item; green 50448049992: 69 tests, clippy 0 warnings, package x2 byte-identical 144,001 B sha256 aec5b4741ada873af0bb0bcc38b1c65d1b77c9d817a12ad9c1d962dd101c8c0c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST nine inversions EXIT:1; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-17"
 game = "26.3"

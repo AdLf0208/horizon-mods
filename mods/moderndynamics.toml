@@ -37,6 +37,94 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "6f5d7c01ecaa0ffa2bd0d9ca78972dd2129e9421f755278a19d32a3665a6d4ff"
+changelog = """Stuffed-item retry: per-side saved buffer on pipe block entity keeps batch a failed insert pulled; next operation retries it first (extractor into network, attractor into inventory), info prints stuffed <side>: <n> <id>, wrench / detach hands it back; 39 tests, 0 warnings; hosted run 50612214886 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (stuffed west 4 stone, target full until slot freed then stone 4, stuffed line gone) and SELFTEST=stuffed EXIT:1 (inverted empty-into-freed chest). Package built twice byte-identical (110,060 B, sha256 6f5d7c01ecaa0ffa2bd0d9ca78972dd2129e9421f755278a19d32a3665a6d4ff), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "4686933df2ef985cb0bfda73ac2d26d765e4f3be6ed067f67bde062c37ee9ac3"
+changelog = """Routing modes: RoutingMode (CLOSEST/FURTHEST/RANDOM/ROUND_ROBIN) saved per side + round-robin cursor, route_order rule used by extractor/attractor destination order; 38 tests, 0 warnings; hosted run 50602929896 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (V phase closest source 0 near 4 far 0; furthest near 4 far 4; round robin near 8 far 8 cursor advances) and SELFTEST=route EXIT:1. Package built twice byte-identical (106,030 B, sha256 4686933df2ef985cb0bfda73ac2d26d765e4f3be6ed067f67bde062c37ee9ac3), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "5bf05a32dddb6bd771f6f0c4fe32243bc5b935769125007989d087a0637bcf2f"
+changelog = """Max items in inventory setting: MaxInInventory rule, save/load maxinv_<side>, item_total allowance caps move_resources in run_extractors/run_attractors, /moderndynamics maxinv command and info readout; 36 tests, 0 warnings; hosted run 50591779155 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (unset 2 ops of 4 target 8; maxinv 3 -> target 3 source 17; infinite -> target 7 source 13) and SELFTEST=maxinv EXIT:1. Upstream defect fixed: 0.9.6 saves/shows maxItemsInInventory but never consults it. Package built twice byte-identical (102,866 B, sha256 5bf05a32dddb6bd771f6f0c4fe32243bc5b935769125007989d087a0637bcf2f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "ce2112bcca6dd3587b4e85d04ce619d52a0c333b81705e52e4635d85b1732434"
+changelog = """Max items per operation setting: per-side saved MaxItems budget (default 4, clamp, range) stored max_<side> in pipe compound, read by extractor/attractor operation budgets, /moderndynamics max command and info readout; 35 tests, 0 warnings; hosted run 50585665386 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (steps 4 unset, 4x2 with max 2, 4 with max 4 per operation) and SELFTEST=max EXIT:1. Package built twice byte-identical (101,096 B, sha256 ce2112bcca6dd3587b4e85d04ce619d52a0c333b81705e52e4635d85b1732434), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "01ba15355786e3e937562c865f072d2d2b89a39095533527aa6b5ee16dbef1cd"
+changelog = """Attachment LOW mode + destination-side redstone gate: destination_allows rule gates insertion by endpoint mode/signal, run_extractors resolves per-endpoint masks via redstone_at, e2e T proves LOW (unpowered moves, powered stops) and U proves destination high+powered moves low+powered stops ignored moves; 34 tests, 0 warnings; hosted run 50578498828 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 and SELFTEST=redstone EXIT:1. Package built twice byte-identical (99,653 B, sha256 01ba15355786e3e937562c865f072d2d2b89a39095533527aa6b5ee16dbef1cd), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "cf17b82717362561af3e9749ca0d2d7efe5fd6a28c30c31fa2b98647a8475a3d"
+changelog = """Attachment redstone mode: RedstoneMode parsed/saved per side and gates extractor/attractor by pipe signal (HIGH runs powered/stops unpowered, IGNORED always), command path writes modes; 33 tests, 0 warnings; hosted run 50572933365 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (HIGH+powered moves, unpowered stops, IGNORED moves) and SELFTEST=redstone EXIT:1 (unpowered extractor moved nothing). Package built twice byte-identical (99,100 B, sha256 cf17b82717362561af3e9749ca0d2d7efe5fd6a28c30c31fa2b98647a8475a3d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-20"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "e0d81a5fdd6b6a4ef4874a15bd5440f849b1b0fd863d3a6864d949e8146b9de5"
+changelog = """Attachment screen: right-click pipe with attachment opens menu (18 container slots = six sides x 3 filters, 6 data slots modes), filter slots migrated/read back via /moderndynamics info, Pipe::screen/screen_draw rows and side filter gating; 32 tests, 0 warnings; hosted run 50563775049 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 and SELFTEST=screen EXIT:1 (filter slot holds moderndynamics:filter). Package built twice byte-identical (97,324 B, sha256 e0d81a5fdd6b6a4ef4874a15bd5440f849b1b0fd863d3a6864d949e8146b9de5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "c6754c0390a14fc9f3d03fad5ca9d164d9c4d446d6f2d55a3343b34e9ffcb0b0"
+changelog = """Wrench item and six-side connection blacklist: pipe connection blacklist saved and respected by neighbor lookups, wrench right-click removes an attachment first then toggles the side, off-hand wrench blacklists the clicked side and starts a whitelist filter; 30 tests, 0 warnings; hosted run 50502655862 default e2e PASS EXIT:0 (W/W2/O phases: blacklist east -> links west, attachment removed, off-hand placement) and SELFTEST=wrench EXIT:1. Package built twice byte-identical (91,222 B, sha256 c6754c0390a14fc9f3d03fad5ca9d164d9c4d446d6f2d55a3343b34e9ffcb0b0), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-19"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "0a7ff9604cdf51a1bc528c51ff66a139300a21acbdf91fb381b3c77df9f74510"
+changelog = """Filter and inhibitor attachments: three new unit rules plus 27 tests; filter/inhibitor attachment item declarations, models/textures/recipes, saved side masks and item/fluid routing filter checks; phase with filter SELFTEST. In game energy rig and fluid rig frames read-open match parsed checks; default PASS + EXIT:0, family SELFTEST=filter EXIT:1 naming whitelist kept dirt out. Red 50443800161 23 passed exactly 3 new tests failed not yet implemented EXIT:101; green 50464468463: 27 passed, clippy 0 warnings, package x2 byte-identical 85,984 B sha256 0a7ff9604cdf51a1bc528c51ff66a139300a21acbdf91fb381b3c77df9f74510, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-19"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "26bd019684f2d06ede673a191b4a219996c049df3f1ed276c982003dcf865c95"
+changelog = """Energy cables and machine extender: 5 LV/MV/HV cable blocks+items, machine extender block, blockstates/models/item definitions/loot/lang/creative tab/extender recipe; four cable tiers clamp/transferable/separate rules. In game E1-E3 line 200->0 machine 0->200, cable remainder 128/256; F2 items move through extender; H3 fluids move; default PASS + EXIT:0, inverted SELFTEST EXIT:1 machine gained 200 FE. Red 50427745842 failed 29 errors on new symbols; green 50438187507: 23 tests, clippy 0 warnings, package x2 byte-identical 76,943 B sha256 26bd019684f2d06ede673a191b4a219996c049df3f1ed276c982003dcf865c95, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-17"
 game = "26.3"

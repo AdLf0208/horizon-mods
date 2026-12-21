@@ -38,6 +38,94 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "1a331318cdbce872a395dca021d9b83d00a6f31f5ff17f3175ededc0e698e3a7"
+changelog = """Multi-cable network store adoption: Store::merge and adopt_network_store make the network root adopt each cable's saved store in position order and clear other holders in the same transaction, so a cable joining below the old root never strands items and a bridge merges stores; in game MC0-MC5 prove both cables read the same root store, far exporter hands it on, breaking root leaves 8 on survivor while other piece reads 0 then 5, bridge merges to 13; 98 tests, 0 warnings; hosted red 50659680457 in-game and 50662889155 unit (E0425 adopt_network_store), green 50663742848 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 and SELFTEST=B EXIT:1. Package built twice byte-identical (138,215 B, sha256 1a331318cdbce872a395dca021d9b83d00a6f31f5ff17f3175ededc0e698e3a7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "f4fa95e5050c1d6472da6df094918c2139f4b3d553cc47ac4db4815b3ccf7547"
+changelog = """Saved network state across world reload: restore_player pure rule seeds only an empty live simulated inventory from saved_player (nonempty inventory remains truth), restore_player_slots reads saved_player beside the fluid/energy stores and restores the player before moves; bucket_click now waits two ticks after aim. 96 tests, 0 warnings; hosted red 50646185536 (player 0 items after relaunch) and unit 50650397735 (E0425 restore_player), green 50654983557 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (PS3 0 -> PS4 player cobblestone x8 -> PS5 fluids 1000 mB -> PS6 energy 5000 FE -> PS7 all three after save+quit+relaunch -> PS8 chest exports cobblestone x8) and SELFTEST=B EXIT:1. Package built twice byte-identical (136,631 B, sha256 f4fa95e5050c1d6472da6df094918c2139f4b3d553cc47ac4db4815b3ccf7547), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "217edc8db5fbffeb03537c7454bdb1ff010d63c16c0d14e2e002217af93fd4b0"
+changelog = """Store persistence across world reload: store_from_tag split out of store_at and tested, saved store survives save/quit/relaunch and exports named stick + plain stick differential; 95 tests, 0 warnings; hosted red 50624285852 (4 E0425 store_from_tag), green 50624928884 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (PS0 store 2 stacks with custom_name + plain; PS1 after save/quit/relaunch same line; PS2 sink Items[0] named stick, Items[1] plain stick, store 0) and SELFTEST EXIT:1. Package built twice byte-identical (135,823 B, sha256 217edc8db5fbffeb03537c7454bdb1ff010d63c16c0d14e2e002217af93fd4b0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "124ff08a7d1ee2a9894bfb03091f3f0eac0ba3422a23d6a7971cf0a91f0343c8"
+changelog = """Component fidelity in settings menu click stacks: MenuClick carries stack state and same_stack (item + state) drives merge/gather plans, cable fills state with store Patch (stack_shape/player_slot_stacks) while drag keeps id shape; 94 tests, 0 warnings; hosted red 50616760039 (93 passed 1 failed PickupAll), green 50617882112 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (S16 marked stick gathered alone plain stick stayed; S17 equal components gathered both) and SELFTEST EXIT:1. Package built twice byte-identical (135,203 B, sha256 124ff08a7d1ee2a9894bfb03091f3f0eac0ba3422a23d6a7971cf0a91f0343c8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "c682a26d52f4c26dbb0edbe645059ef1ff919221bf903476d97b37172bba738a"
+changelog = """Offhand swap click kind: OFFHAND_BUTTON 40, OFFHAND_INVENTORY_SLOT, MenuClick::offhand_stack, SettingsClick::SwapWithOffhand and cable OFFHAND_PLACE_SLOT -106 offhand place/stack exchanging via exchange; 93 tests, 0 warnings; hosted run 50611772732 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (phases S14/S15 offhand F swap, inert-slot differential) and SELFTEST EXIT:1 (B store+sink 6400 expected 6401). Package built twice byte-identical (134,237 B, sha256 c682a26d52f4c26dbb0edbe645059ef1ff919221bf903476d97b37172bba738a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "87d4dd15d54fbff0d9c1de593e2c30a54ee14518c1239ee67ba9f9baafba01f4"
+changelog = """Pickup-all click kind: CLICK_PICKUP_ALL, MenuClick::player_slots, SettingsClick::PickupAll{from}, gather_plan rule and cable player_slot_stacks/move_between arm; 92 tests, 0 warnings; hosted run 50599886190 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (phases S12/S13: double click gathers both matching stacks onto cursor 6 sources empty; inert slot gathers nothing) and SELFTEST EXIT:1. Package built twice byte-identical (133,434 B, sha256 87d4dd15d54fbff0d9c1de593e2c30a54ee14518c1239ee67ba9f9baafba01f4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "776df51d9eb6c3694ac027a660088e4792c8504c62a8e021d280c3d6adf6c71d"
+changelog = """Settings-menu swap and throw clicks: CLICK_SWAP/CLICK_CLONE/CLICK_THROW/CLICK_QUICK_CRAFT ids, SettingsSlot::Player, MenuClick + plan_settings_click rules (swap, throw, clone, pickup/quick-move), QuickCraftDrag/spread_drag, exchange/throw_from_slot/quick_craft_click/move_between; 91 tests, 0 warnings; hosted run 50588166698 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phases S8-S11 swap, swap differential, throw differential, throw) and SELFTEST EXIT:1. Package built twice byte-identical (131,688 B, sha256 776df51d9eb6c3694ac027a660088e4792c8504c62a8e021d280c3d6adf6c71d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "74dea6ac0a55612eb5151fcf6d03e020a42bd490d4d136223e12b654db1ada85"
+changelog = """Settings-menu quick-move and right-click: CLICK_QUICK_MOVE/SettingsClick::SetFilterAndReturn plus cable click_part_menu returning cursor through shared player_return_place; 85 tests, 0 warnings; hosted run 50542595950 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (126,388 B, sha256 74dea6ac0a55612eb5151fcf6d03e020a42bd490d4d136223e12b654db1ada85), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-19"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "eca02cb458437f8f0f7190e2ab81588ef967927baa100b814657137f90da7192"
+changelog = """World Energy Importer/Exporter parts: Part::ImporterWorldEnergy/ExporterWorldEnergy world and saved parts energy channel jar names/ids; pass moves import before export one transaction per network; face-aware /integratedtunnels energy <pos> <face> <amount> using Direction::ALL[face] so Energy Interface answers ahead of terminal; jar models/textures/item definitions/lang/tab entries; 83 tests. In game WE0-WE3 FC1-FC3 world energy parts move channel energy; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming store+sink 6400 expected 6401 nothing may be lost. Red 50487272983 16 E0599 missing ImporterWorldEnergy/ExporterWorldEnergy EXIT:101; green 50499512727: 83 passed, clippy 0 warnings, package x2 byte-identical 125,508 B sha256 eca02cb458437f8f0f7190e2ab81588ef967927baa100b814657137f90da7192, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-19"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "1a85af0698b8dbe74d1a5548810e1df89b973b54eb1272cdb72db2699c22a2a1"
+changelog = """Energy Interface and Filtering Energy Interface parts: runtime two parts, EnergyFilter, filtered move/handler rules plus tests; cable part ids, ENERGY handler provider, pass move, range storage, filter command, info line; new assets/data item/block models, two textures, lang, item declarations, creative tab; e2e EB0-EB6; 82 tests. In game EB1 no-interface differential terminal 5000 channel 0 sink 0; EB2 Energy Interface drains terminal: energy 5000 FE (terminal 0 FE); EB3 exporter fills sink terminal 5000; EB4 filter west=6000..7000 leaves terminal 5000 and sink 5000; EB5 cleared filter passes 10000 to sink; EB6 filter refusals and error status on empty face; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming store+sink 6400 vs 6401. Red 50473443854 68 errors on new tests/glue EXIT:101; green 50482994947: 82 passed, clippy 0 warnings, package x2 byte-identical 120,612 B sha256 1a85af0698b8dbe74d1a5548810e1df89b973b54eb1272cdb72db2699c22a2a1, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-18"
 game = "26.3"

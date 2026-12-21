@@ -117,15 +117,16 @@ pub fn allowed(host: &mut dyn ServerHost, source: &CommandSource, name: &str) ->
     }
 }
 
-/// Whether the online player `uuid` holds the node `name`. Without a permission service nothing can
-/// have changed since the command that opened the menu checked the operator level, so it holds.
+/// Check the current grant again because the query may outlive an operator change.
 fn player_allowed(host: &mut dyn ServerHost, uuid: u128, name: &str) -> bool {
     let Some(player) = host.player(uuid) else {
         return false;
     };
     match player.permission_bool(host, &node(name)) {
         Ok(granted) => granted,
-        Err(PermissionError::NotInitialized | PermissionError::Unregistered) => true,
+        Err(PermissionError::NotInitialized | PermissionError::Unregistered) => host
+            .operator_level(uuid)
+            .is_some_and(|level| level_holds(level, name)),
         Err(_) => false,
     }
 }
@@ -276,77 +277,94 @@ fn send_help(host: &mut dyn ServerHost) {
         (
             "/co inspect",
             "/co inspect",
+            Some("/co i"),
             true,
             "toggle block history inspector",
         ),
         (
             "/co lookup <params>",
             "/co lookup ",
+            Some("/co l "),
             false,
             "search block, container, and chat logs",
         ),
         (
             "/co menu [page]",
             "/co menu",
+            None,
             true,
             "open the last lookup as a chest menu",
         ),
         (
             "/co rollback <params>",
             "/co rollback ",
+            Some("/co rb "),
             false,
             "undo logged changes (add #preview to preview)",
         ),
         (
             "/co restore <params>",
             "/co restore ",
+            Some("/co rs "),
             false,
             "redo what a rollback undid",
         ),
         (
             "/co apply",
             "/co apply",
+            None,
             false,
             "apply your active rollback preview",
         ),
         (
             "/co cancel",
             "/co cancel",
+            None,
             false,
             "cancel your active rollback preview",
         ),
         (
             "/co undo",
             "/co undo",
+            None,
             false,
             "revert your last rollback or restore",
         ),
         (
             "/co purge <params>",
             "/co purge ",
+            None,
             false,
             "delete old rows or a player's log entries",
         ),
     ];
-    for (syntax, cmd, run, desc) in rows {
-        let mut cmd_style = TextStyle::default();
-        cmd_style.color = Some("white".into());
-        cmd_style.click = Some(if run {
-            TextClick::RunCommand(cmd.into())
-        } else {
-            TextClick::SuggestCommand(cmd.into())
-        });
-        cmd_style.hover = Some(TextHover::Text(Box::new(Text::literal(if run {
-            "Click to run"
-        } else {
-            "Click to pre-fill"
-        }))));
+    for (syntax, cmd, alias, run, desc) in rows {
+        let link = |label: &str, cmd: &str| {
+            let mut cmd_style = TextStyle::default();
+            cmd_style.color = Some("white".into());
+            cmd_style.click = Some(if run {
+                TextClick::RunCommand(cmd.into())
+            } else {
+                TextClick::SuggestCommand(cmd.into())
+            });
+            cmd_style.hover = Some(TextHover::Text(Box::new(Text::literal(if run {
+                "Click to run"
+            } else {
+                "Click to pre-fill"
+            }))));
+            Text::literal(label).with_style(cmd_style)
+        };
         let mut sep_style = TextStyle::default();
         sep_style.color = Some("dark_gray".into());
         let mut desc_style = TextStyle::default();
         desc_style.color = Some("gray".into());
-        let line = Text::literal("  ")
-            .append(Text::literal(syntax).with_style(cmd_style))
+        let mut line = Text::literal("  ").append(link(syntax, cmd));
+        if let Some(alias) = alias {
+            line = line
+                .append(Text::literal(" | ").with_style(sep_style.clone()))
+                .append(link(alias.trim_end(), alias));
+        }
+        let line = line
             .append(Text::literal(" — ").with_style(sep_style))
             .append(Text::literal(desc).with_style(desc_style));
         let _ = host.commands().feedback(line);
@@ -469,10 +487,10 @@ fn lookup(host: &mut dyn ServerHost, source: &CommandSource, words: &str) {
 /// server log). A lookup never runs on the server thread: one over the whole log can take seconds.
 fn ask(host: &mut dyn ServerHost, to: Asker, shown: Shown, filter: Filter, page: u32) {
     let per_page = match shown {
-        Shown::Menu => MENU_ROWS,
+        Shown::Menu(_) => MENU_ROWS,
         _ => glue::with(|s| s.config.lines_per_page).unwrap_or(7),
     };
-    if shown != Shown::Menu || matches!(to, Asker::Console) {
+    if !matches!(shown, Shown::Menu(_)) || matches!(to, Asker::Console) {
         glue::with(|s| s.last.insert(to, filter.clone()));
     }
     let sent = glue::with(|s| {
@@ -585,9 +603,8 @@ fn purge(host: &mut dyn ServerHost, source: &CommandSource, words: &str) {
 
 /// Results a menu page shows: five rows, the sixth for its buttons.
 const MENU_ROWS: u32 = 45;
-const PREVIOUS: i32 = 45;
-const CLOSE: i32 = 49;
-const NEXT: i32 = 53;
+const PREVIOUS: i32 = 47;
+const NEXT: i32 = 51;
 
 fn menu(host: &mut dyn ServerHost, source: &CommandSource, page: Option<i32>) {
     let CommandSource::Player { player, .. } = source else {
@@ -604,7 +621,7 @@ fn menu(host: &mut dyn ServerHost, source: &CommandSource, page: Option<i32>) {
         reply(host, &message("lookup-chat-needs-permission", &[]));
         return;
     }
-    ask(host, to, Shown::Menu, filter, page);
+    ask(host, to, Shown::Menu(None), filter, page);
 }
 
 /// A name or lore line: not in italics, in `color`.
@@ -663,9 +680,50 @@ fn icon(row: &Row) -> String {
     }
 }
 
-fn open_menu(host: &mut dyn ServerHost, uuid: u128, page: &Page) {
+struct PendingMenu {
+    uuid: u128,
+    from: Option<i32>,
+    filter: Filter,
+    page: Page,
+}
+
+fn can_view(host: &mut dyn ServerHost, uuid: u128, filter: &Filter) -> bool {
+    player_allowed(host, uuid, LOOKUP)
+        && (filter.texts.is_empty() || player_allowed(host, uuid, LOOKUP_CHAT))
+}
+
+fn current_window(uuid: u128, window: i32) -> bool {
+    glue::with(|s| s.menus.get(&uuid).is_some_and(|m| m.window == window)) == Some(true)
+}
+
+fn open_menu(host: &mut dyn ServerHost, menu: PendingMenu) {
+    let PendingMenu {
+        uuid,
+        from,
+        filter,
+        page,
+    } = menu;
+    // The viewer may have closed or replaced the menu while the query was running.
+    if let Some(window) = from
+        && !current_window(uuid, window)
+    {
+        return;
+    }
+    if !can_view(host, uuid, &filter) {
+        return;
+    }
+    let previous = (page.pages > 1).then_some(if page.page == 1 {
+        page.pages
+    } else {
+        page.page - 1
+    });
+    let next = (page.pages > 1).then_some(if page.page == page.pages {
+        1
+    } else {
+        page.page + 1
+    });
     let now = now();
-    let Some((title, rows, buttons)) = glue::with(|s| {
+    let Some((title, rows)) = glue::with(|s| {
         let rows: Vec<(String, String, String)> = page
             .rows
             .iter()
@@ -682,37 +740,55 @@ fn open_menu(host: &mut dyn ServerHost, uuid: u128, page: &Page) {
             .collect();
         let [p, n] = [page.page, page.pages].map(|v| v.to_string());
         let title = text::plain(&s.messages.get("menu-title", &[("page", &p), ("pages", &n)]));
-        let buttons = ["menu-previous", "menu-close", "menu-next"]
-            .map(|k| text::plain(&s.messages.get(k, &[])));
-        (title, rows, buttons)
+        (title, rows)
     }) else {
         return;
     };
-    let mut items: Vec<Option<ItemStack>> = vec![None; 54];
+    let back = if page.pages > 1 {
+        MENU_ROWS as usize
+    } else {
+        rows.len().max(1).next_multiple_of(9)
+    };
+    let mut items: Vec<Option<ItemStack>> = vec![None; back + 9];
     for (slot, (item, name, at)) in rows.into_iter().enumerate().take(MENU_ROWS as usize) {
         items[slot] = stack(host, &item, &name, &[at]);
     }
-    if page.page > 1 {
-        items[PREVIOUS as usize] = stack(host, "minecraft:arrow", &buttons[0], &[]);
-    }
-    items[CLOSE as usize] = stack(host, "minecraft:barrier", &buttons[1], &[]);
-    if page.page < page.pages {
-        items[NEXT as usize] = stack(host, "minecraft:arrow", &buttons[2], &[]);
+    items[back] = stack(
+        host,
+        "minecraft:arrow",
+        &text::plain(&message("menu-close", &[])),
+        &[],
+    );
+    for (slot, key, dest) in [
+        (PREVIOUS, "menu-previous", previous),
+        (NEXT, "menu-next", next),
+    ] {
+        if let Some(dest) = dest {
+            let label = text::plain(&message(key, &[("page", &dest.to_string())]));
+            items[slot as usize] = stack(host, "minecraft:spectral_arrow", &label, &[]);
+        }
     }
     // The old page's menu closes inside this call: its state is replaced after.
     let window = host
-        .open_menu(uuid, 6, text::line(&title), items, MenuReplace::InPlace)
+        .open_menu(
+            uuid,
+            (items.len() / 9) as u8,
+            Text::literal(title),
+            items,
+            MenuReplace::InPlace,
+        )
         .ok()
         .flatten();
-    let filter = glue::with(|s| s.last.get(&Asker::Player(uuid)).cloned()).flatten();
-    if let (Some(window), Some(filter)) = (window, filter) {
+    if let Some(window) = window {
         glue::with(|s| {
             s.menus.insert(
                 uuid,
                 MenuView {
                     window,
+                    back: back as i32,
                     filter,
-                    page: page.page,
+                    previous,
+                    next,
                 },
             )
         });
@@ -721,22 +797,29 @@ fn open_menu(host: &mut dyn ServerHost, uuid: u128, page: &Page) {
 
 /// A click in a menu: a page button of ours.
 pub fn menu_clicked(host: &mut dyn ServerHost, uuid: u128, window: i32, slot: i32) {
-    let Some(Some((filter, page))) = glue::with(|s| {
-        s.menus
-            .get(&uuid)
-            .filter(|m| m.window == window)
-            .map(|m| (m.filter.clone(), m.page))
+    let Some(Some((filter, page, back))) = glue::with(|s| {
+        let view = s.menus.get(&uuid).filter(|m| m.window == window)?;
+        let page = match slot {
+            PREVIOUS => view.previous,
+            NEXT => view.next,
+            _ => None,
+        };
+        Some((view.filter.clone(), page, view.back))
     }) else {
         return;
     };
-    if !filter.texts.is_empty() && !player_allowed(host, uuid, LOOKUP_CHAT) {
-        return;
-    }
-    match slot {
-        PREVIOUS if page > 1 => ask(host, Asker::Player(uuid), Shown::Menu, filter, page - 1),
-        NEXT => ask(host, Asker::Player(uuid), Shown::Menu, filter, page + 1),
-        CLOSE => host.close_menu(uuid),
-        _ => {}
+    if slot == back {
+        host.close_menu(uuid);
+    } else if let Some(page) = page
+        && can_view(host, uuid, &filter)
+    {
+        ask(
+            host,
+            Asker::Player(uuid),
+            Shown::Menu(Some(window)),
+            filter,
+            page,
+        );
     }
 }
 
@@ -749,7 +832,7 @@ pub fn menu_closed(uuid: u128, window: i32) {
 }
 
 /// `/co menu` pages waiting for the viewer's owning region to tick (`level_tick_post`).
-static PENDING_MENUS: Mutex<Vec<(u128, Page)>> = Mutex::new(Vec::new());
+static PENDING_MENUS: Mutex<Vec<PendingMenu>> = Mutex::new(Vec::new());
 
 /// Clears queued cross-region menu opens (world closed).
 pub fn reset_menus() {
@@ -765,20 +848,20 @@ pub fn level_ticked(host: &mut dyn ServerHost, level: LevelRef) {
     {
         let mut pending = PENDING_MENUS.lock().unwrap_or_else(|e| e.into_inner());
         let mut keep = Vec::new();
-        for (uuid, page) in pending.drain(..) {
-            if let Some(player) = host.player(uuid)
+        for menu in pending.drain(..) {
+            if let Some(player) = host.player(menu.uuid)
                 && rollback::is_local_player(&*host, player)
                 && player.level(&*host) == Some(level)
             {
-                ready.push((uuid, page));
+                ready.push(menu);
             } else {
-                keep.push((uuid, page));
+                keep.push(menu);
             }
         }
         *pending = keep;
     }
-    for (uuid, page) in ready {
-        open_menu(host, uuid, &page);
+    for menu in ready {
+        open_menu(host, menu);
     }
 }
 
@@ -787,28 +870,44 @@ pub fn deliver(host: &mut dyn ServerHost) {
     // Drop queued menus for players who disconnected before their region opened them.
     {
         let mut pending = PENDING_MENUS.lock().unwrap_or_else(|e| e.into_inner());
-        pending.retain(|(uuid, _)| host.player(*uuid).is_some());
+        pending.retain(|menu| host.player(menu.uuid).is_some());
     }
     let answers =
         glue::with(|s| s.worker().map(|w| w.answers()).unwrap_or_default()).unwrap_or_default();
     for answer in answers {
         match answer {
-            Answer::Page { to, shown, result } => {
-                if let (Shown::Menu, Asker::Player(uuid), Ok(page)) = (shown, to, &result)
-                    && !page.rows.is_empty()
+            // Discard stale turns before queuing a page or reporting empty results and errors.
+            Answer::Page {
+                to: Asker::Player(uuid),
+                shown: Shown::Menu(Some(window)),
+                ..
+            } if !current_window(uuid, window) => continue,
+            Answer::Page {
+                to: Asker::Player(uuid),
+                shown: Shown::Menu(from),
+                filter,
+                result: Ok(page),
+            } if !page.rows.is_empty() => {
+                let menu = PendingMenu {
+                    uuid,
+                    from,
+                    filter,
+                    page,
+                };
+                if host
+                    .player(uuid)
+                    .is_some_and(|p| rollback::is_local_player(&*host, p))
                 {
-                    if host
-                        .player(uuid)
-                        .is_some_and(|p| rollback::is_local_player(&*host, p))
-                    {
-                        open_menu(host, uuid, page);
-                    } else if host.player(uuid).is_some() {
-                        let mut pending = PENDING_MENUS.lock().unwrap_or_else(|e| e.into_inner());
-                        pending.retain(|(u, _)| *u != uuid);
-                        pending.push((uuid, page.clone()));
-                    }
-                    continue;
+                    open_menu(host, menu);
+                } else if host.player(uuid).is_some() {
+                    let mut pending = PENDING_MENUS.lock().unwrap_or_else(|e| e.into_inner());
+                    pending.retain(|old| old.uuid != uuid);
+                    pending.push(menu);
                 }
+            }
+            Answer::Page {
+                to, shown, result, ..
+            } => {
                 for line in page_lines(&result, shown) {
                     tell(host, to, &line);
                 }
@@ -1257,6 +1356,36 @@ pub fn inspecting(host: &mut dyn ServerHost, player: u128) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn help_links_offer_shortcuts_and_only_run_inspection_and_menu() {
+        let mut host = mod_api::testing::FakeHost::new();
+        send_help(&mut host);
+        let clicks: Vec<_> = host
+            .commands
+            .feedback
+            .iter()
+            .flat_map(|line| &line.children)
+            .filter_map(|part| part.style.click.as_ref())
+            .collect();
+        assert!(clicks.contains(&&TextClick::RunCommand("/co i".into())));
+        for cmd in [
+            "/co l ",
+            "/co rb ",
+            "/co rs ",
+            "/co apply",
+            "/co cancel",
+            "/co undo",
+            "/co purge ",
+        ] {
+            assert!(clicks.contains(&&TextClick::SuggestCommand(cmd.into())));
+        }
+        for click in clicks {
+            if let TextClick::RunCommand(cmd) = click {
+                assert!(matches!(cmd.as_str(), "/co inspect" | "/co i" | "/co menu"));
+            }
+        }
+    }
 
     #[test]
     fn no_operator_level_holds_items_but_owners_keep_the_other_nodes() {

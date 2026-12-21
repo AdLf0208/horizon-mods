@@ -21,6 +21,41 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "e7fd2d8c4c0ab2f3a7fb3cbdc51f6fd5b15f027e9281f9050a88020ae2c13e38"
+changelog = """Tier-2 coral crop: coral_seeds/essence, coral_agglomeratio 2x2 recipe, seed recipe (prudentium essence + prosperity seed base), 15 essence conversions centered on c:dyes, age-7 harvest 1 coral_essence + 1 coral_seeds and young-crop seed drop; 19 new craft_check cases including short-pattern/white-dye controls; 16 tests, 0 warnings; hosted red 50649842876 (coral_seeds missing), green 50653588708 SHOT_GATE=PASS frames=22 (all read-open/deleted), default e2e PASS EXIT:0 (growth 0->7, harvest drops, young drop, conversions) and SELFTEST EXIT:1 naming observed drops. Package built twice byte-identical (216,682 B, sha256 e7fd2d8c4c0ab2f3a7fb3cbdc51f6fd5b15f027e9281f9050a88020ae2c13e38), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "cebdd2e02f18d63d051dc4e804f069f1d5a3c9a2e8b1fc9c3f0f34d2a131b23b"
+changelog = """Tier-2 nether crop + essence + seeds: nether agglomeratio, nether seeds recipe (4 prudentium essence + 4 agglomeratio + prosperity seed base), three essence conversions (8 nether bricks / 24 netherrack / 8 nether wart), nether_crop on farmland ages 0-7, tier-2 loot branch (age7 1 essence + 1 seed, 0 agglomeratio; young 0 essence + 1 seed); 16 tests, 0 warnings; hosted red 50632976651 (e2e red cannot give nether_seeds), green 50641911155 SHOT_GATE=PASS frames=21 (1 new read-open/deleted), default e2e PASS EXIT:0 (nether crop age 0->7 after 340 ticks; drops essence x1 seeds x1; agglomeratio/seed recipes and conversions crafted with controls empty) and SELFTEST EXIT:1. Package built twice byte-identical (201,286 B, sha256 cebdd2e02f18d63d051dc4e804f069f1d5a3c9a2e8b1fc9c3f0f34d2a131b23b), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "3acb098cf4b7182ba06bee07397e95abd249ef65f2752c0515b2567204e901a3"
+changelog = """Dye crop family and tier-2 secondary chance fix: dye resource crop with age-7 growth/harvest drops, agglomeratio/seed/conversion recipes, plus secondary_chance(crop_tier) applied to resource crops; 16 tests, 0 warnings; hosted run 50530222612 default e2e PASS EXIT:0 (dye_essence 1 + dye_seeds 1 at age 7, young crop 0+1, all recipes/controls) and SELFTEST EXIT:1. Package built twice byte-identical (193,413 B, sha256 3acb098cf4b7182ba06bee07397e95abd249ef65f2752c0515b2567204e901a3), check/fits EXIT:0; 20 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "62b7505bb709c0ef39237e5eaec6050f1867fdf0150a0ebbe1b2cd2ee5403781"
+changelog = """Nature crop (tier 2): nature_crop/nature_seeds/nature_essence/nature_agglomeratio + flower/stem assets, agglomeratio craft 2x2 pumpkin/potato/cactus/sugar cane, prudentium seed recipe, 14 nature-only essence conversions, fallback loot table; runtime NATURE_* constants, support loot branch + bone-meal Part + age_in; 34 new files, carry --check 460 files 0 pending, data_shape 110/110; 15 tests. In game nature growth PASS after 280 ticks age 0->7; age-7 loot 1 nature_essence + 1 nature_seeds 0 agglomeratio; young crop 1 seed; agglomeratio craft, seed recipe and all 14 conversions crafted with consumption asserted controls empty; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming nature age-7 crop dropped 1 essence vs expected 0. Red 50471114217 e2e failed cannot give nature_seeds EXIT:1; green 50476585184: 15 passed, clippy 0 warnings, package x2 byte-identical 178,571 B sha256 62b7505bb709c0ef39237e5eaec6050f1867fdf0150a0ebbe1b2cd2ee5403781, check/fits EXIT:0; 19 frames read-open. Recorded defect not fixed: Ground::secondary_chance applies +0.1 farmland bonus only on tier-1 ground instead of crop tier farmland; next slice dye crop."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-19"
 game = "26.3"

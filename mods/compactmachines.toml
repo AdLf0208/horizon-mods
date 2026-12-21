@@ -38,6 +38,62 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "ede9c4b852fcd645ed1ce1aa2dee5666a867450110f322225d5db25ef574c268"
+changelog = """PSD real item cooldown: PSD_COOLDOWN_TICKS/device_on_cooldown/cooldown_line rules, PlayerRef::set_item_cooldown on item's own group replacing in-memory timer, /compactmachines info prints Cooldown percent/ticks or none; 71 tests, 0 warnings; hosted run 50607792345 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (cooldown 0.96 24/25 after exit; click inside cooldown stays at 2 100 2; after 30 ticks none; same click enters room) and SELFTEST EXIT:1 (expected a move). Package built twice byte-identical (107,941 B, sha256 ede9c4b852fcd645ed1ce1aa2dee5666a867450110f322225d5db25ef574c268), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "31a99cb589e25d8f091a8441b1dc7f033b5c2f4a9047a6be29e81582f37027b8"
+changelog = """PSD after-use on successful room exit: AfterUseEffect + after_use_effect rule, damage_psd_on_exit rule default off, BREAK consumes one PSD via equip_slot/hand write, DAMAGE no-op (PSD has no durability), creative exempt; 69 tests, 0 warnings; hosted run 50598018567 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (rule off keeps PSD; after_use=break consumes -> 0 PSD; do_nothing keeps) and SELFTEST EXIT:1 (expected 1 got 0). Package built twice byte-identical (106,552 B, sha256 31a99cb589e25d8f091a8441b1dc7f033b5c2f4a9047a6be29e81582f37027b8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "a105455242dd6b87157e17b18bcd561b2a01f24945fca118b1b723db5f12221c"
+changelog = """Pre-spawn veto: Store::spawn_vetoes(pos, dim) finalized via spawn_cancelled in finalize_spawn, mob outside every room cancelled while inside room spawns; 68 tests, 0 warnings; hosted run 50576902496 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (spawner inside room spawned 1 cow, outside every room spawned 0) and SELFTEST EXIT:1 (outside spawned 0 expected 1). Package built twice byte-identical (104,434 B, sha256 a105455242dd6b87157e17b18bcd561b2a01f24945fca118b1b723db5f12221c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "62fa7c33837351ce2278ff859304fb6d32ab76a3215f37da0e6187cc59c2c55b"
+changelog = """Non-player join veto: Store::join_vetoes and entity_join_level hook cancels non-player joining compact level outside every room; 67 tests, 0 warnings; hosted run 50567463193 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (/summon inside room B: 1 cow allowed; outside every room: 0 cow vetoed) and SELFTEST EXIT:1 (after summon outside expected 1 got 0). Package built twice byte-identical (103,045 B, sha256 62fa7c33837351ce2278ff859304fb6d32ab76a3215f37da0e6187cc59c2c55b), check/fits EXIT:0; PNG deleted."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "f9394d8190240c753f1b9f0ebfeab712878ec8b720ba087244bbbfa2005e2ae0"
+changelog = """Level-join attachment write: RoomEventHandler.entityJoined equivalent sets CURRENT_ROOM_CODE/debug info attachment on player joining a compact room; 66 tests, 0 warnings; hosted run 50551395712 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (room A W1KD-9RAK-0VBJ, owner uuid, room B NNH0-86QS-9HSM) and SELFTEST EXIT:1. Package built twice byte-identical (101,946 B, sha256 f9394d8190240c753f1b9f0ebfeab712878ec8b720ba087244bbbfa2005e2ae0), check/fits EXIT:0; PNG deleted."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-19"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "dadb3d4ac996aeb1fe0a3d5b65e763654d1da530e6b1ffda7a587b6489f8e249"
+changelog = """Compact machine dimension-change reset: Store::reset_history cleared on player_changed_dimension when leaving the compact level; 65 tests, 0 warnings; hosted run 50499286609 default e2e PASS EXIT:0 (entry history kept inside, entries=0 and no history lines after leaving) and SELFTEST EXIT:1. Package built twice byte-identical (100,931 B, sha256 dadb3d4ac996aeb1fe0a3d5b65e763654d1da530e6b1ffda7a587b6489f8e249), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "54d00099c0f46d687c0a20f33651510bdd9bac752fbc95267a78721ab856d9c0"
+changelog = """Entry history reset on dimension change: runtime Store::current_room(player) room at top of entry chain plus 1 test; support finish_entry writes CURRENT_ROOM_CODE and LAST_ROOM_ENTRYPOINT and CURRENT_ROOM_DEBUG_INFO on successful entry, leave_room rewrites from parent room after pop or removes on last exit; fresh-world entry/exit phase and SELFTEST inversion on after-first-exit assertion; 64 tests. In game room A KYZW-86PW-4Q1T entered from Overworld attachment named it, nested room B 1SL4-Q4W1-Q370 entered attachment named it, left nested attachment named KYZW-86PW-4Q1T again, left room A no attachment line; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming after leaving nested room attachment named 0000-0000-0000. Red 50475469982 63 passed 1 failed the_attachment_names_the_room_the_entry_chain_is_in EXIT:101; green 50487692700: 64 passed, clippy 0 warnings, package x2 byte-identical 99,923 B sha256 54d00099c0f46d687c0a20f33651510bdd9bac752fbc95267a78721ab856d9c0, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-17"
 game = "26.3"

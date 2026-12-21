@@ -1,0 +1,30 @@
+id = "terraforged"
+kind = "native-mod"
+name = "TerraForged for Horizon"
+summary = "Shape continents, rivers and mountains, or explore 17 Classic biome variants with terracotta and stone spires."
+description = """
+Choose **Singleplayer → Create New World → World** and cycle the world type.
+
+- **TerraForged** keeps the usual biome selection. Select **Customize** to adjust the terrain for that world.
+- **TerraForged Classic** has a fixed climate and terrain preset with 17 biome variants. Look for banded terracotta towers in Bryce, spires in Stone Forest and shallow pools in Marshland. Try seed `8675309`.
+
+**Fresh singleplayer worlds only.** This native preview targets Minecraft Java 26.3 on Horizon Nightly `7ec3f5b`. Tested on Windows x64 with Vulkan. The launcher compiles the source locally. Keep older worlds with their original game and mod. Classic locations differ from earlier previews. Distant terrain and stronghold searches can take time. Wait for the title screen after Save and Quit.
+
+An unofficial port of [TerraForged](https://github.com/TerraForged/TerraForged) by dags, Won-Ton and contributors, with [ReTerraForged](https://github.com/racoonman2/ReTerraForged) by racoonman2 and contributors. [Licences and credits](https://github.com/TheApple05/TerraForged-Horizon/tree/v0.2.0-preview.1/licenses)
+"""
+authors = ["TheApple05", "TerraForged Revival contributors", "dags", "Won-Ton", "racoonman2"]
+owners = ["TheApple05"]
+owner_ids = [75060304]
+license = "MIT"
+source = "https://github.com/TheApple05/TerraForged-Horizon/tree/v0.2.0-preview.1"
+icon = "icons/terraforged.png"
+categories = ["worldgen"]
+tags = ["terrain", "biomes", "singleplayer", "port"]
+
+[[versions]]
+version = "0.2.0-preview.1"
+published = "2026-12-19"
+game = "26.3"
+file = "terraforged-0.2.0-preview.1.hmod"
+sha256 = "24444f69f76f251b7848cf20ed113334615ab69bba2101a8ede5c1e70564090b"
+changelog = "First registry preview with editable terrain, a fixed Classic preset, 17 biome variants and a continent-based spawn search."

@@ -1,0 +1,75 @@
+id = "create_rs"
+kind = "native-mod"
+name = "Create (Rust)"
+summary = "Create's rotating machines, logistics, contraptions and trains, rewritten from scratch in Rust for Horizon. Beta."
+description = """
+A from-scratch Rust rewrite of [Create](https://github.com/Creators-of-Create/Create) for Horizon. Horizon has no Java
+runtime, so Create's jar can't run here: this ports Create 6.0.10's gameplay rules to Horizon's native mod API, block
+by block. Its blocks and items keep Create's own `create:` ids (the mod's id is `create_rs`).
+**It's a beta: expect bugs, and use a throwaway world.** A world opened later without the mod loses its
+Create blocks.
+
+**What's in it**
+
+Every block and item Create registers is declared (243 of 243 in `AllBlocks` and `AllItems`), with behaviour at
+different depths. What works and every known difference from Create are listed, block by block, in the
+[wiki pages](https://github.com/leanwrldd/Create-Horizon/blob/main/docs/wiki/Home.md).
+
+- **Kinetics:** shafts, cogwheels, gearboxes, belts, motors, water wheels, windmills and the stress network.
+- **Processing:** Mechanical Press, Mixer, Millstone, Crushing Wheels, Saw, Drill, Deployer, Encased Fan processing,
+  Blaze Burner heat, basins and Create's recipe types.
+- **Logistics:** Depots, belts, chutes, funnels, tunnels, the Mechanical Arm, vaults, packages and the Stock Ticker.
+- **Fluids:** tanks, pipes, pumps, the Hose Pulley, Spout, Item Drain and valves.
+- **Contraptions:** pistons, bearings, chassis, glue, pulleys, gantries, actors and minecart contraptions.
+- **Trains:** track, stations, glued bogeys, assembly, driving from the controls, schedules, cargo and signals.
+- **Also:** redstone parts, Display Links and boards, Nixie Tubes, goggles, the Wand of Symmetry, schematics and the
+  Schematicannon, Create's sounds with subtitles, and Ponder scenes.
+
+**Create's art comes from your own copy of Create.** The package carries none of Create's textures, models, sounds,
+language text or Ponder scene structures. On the first launch the launcher downloads Create 6.0.10's jar from Modrinth,
+with your consent (`--allow-jar-downloads`, or the launcher's prompt), checks it against its SHA-512 and layers its
+assets under the mod's files. The mod reads Create's words and Ponder structures from that jar by key and by path.
+
+**Played in game for this version:** Create's blocks textured from the jar, the goggles' overlay, Water Wheels in
+their wood, the Ponder library and scenes with Create's titles and captions. Earlier versions: trains, Blaze Burner,
+Encased Fan air flow, bells, Depot and Press, minecart contraptions.
+
+**Known limits**
+
+- The first build downloads Rust and takes about 20 to 30 minutes.
+- The first launch downloads Create's jar (about 19 MB) from Modrinth, once, with your consent.
+- In Ponder scenes, shafts, cogwheels, gearboxes, belts and the Hose Pulley don't draw (they do in the world).
+- One native mixin (`local_player_solid`, at `remote_send_state`): it collides the local player with moving
+  contraptions before its movement goes to the server, which nothing on the mod API can do yet.
+
+**Credit and licence**
+
+Create is by simibubi and the Creators of Create. Its code is MIT, and its gameplay rules are ported from that source
+with the copyright notice kept. This port's code is MIT. Create's artwork (models, textures, sounds, language text) is
+All Rights Reserved and isn't in this package: it is read from the player's own copy of Create's jar.
+
+Bugs: [the bug form](https://github.com/leanwrldd/Create-Horizon/issues/new/choose), with what you did, what you
+expected and `logs/latest.log`.
+"""
+authors = ["The Creators of Create", "leanwrldd"]
+owners = ["leanwrldd"]
+owner_ids = [136717263]
+license = "MIT"
+source = "https://github.com/leanwrldd/Create-Horizon"
+icon = "icons/create_rs.png"
+categories = ["technology", "transportation", "storage"]
+tags = ["create", "port", "kinetics", "machines", "automation", "contraptions", "trains", "beta"]
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-19"
+game = "26.3"
+file = "create_rs.hmod"
+sha256 = "12640c12afcc3acaf0adfb72b7c9734b443db5593533b990cbe0c44b2526c076"
+changelog = """GitHub release v0.1.0-beta4, built for Horizon Nightly 2026-12-06 (11cd443) and horizon-mixins e59da90. Create's
+art now comes from the player's own copy of Create: the manifest's [[jar]] table has the launcher download Create
+6.0.10's jar from Modrinth (by its SHA-512, with the player's consent) and layer its assets/create under the mod's files.
+The package no longer carries Create's textures, models, sounds, language text or Ponder scene structures: the mod reads
+Create's words by key (goggles, names, Ponder captions) and Ponder's .nbt structures from the jar at run time. Also:
+processors placed two blocks above a Depot, Basin, Ejector or belt, as in Create; Cargo.toml's version now matches
+the manifest. Known: shafts, cogwheels, gearboxes, belts and the Hose Pulley don't draw in Ponder scenes."""

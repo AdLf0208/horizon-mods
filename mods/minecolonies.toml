@@ -31,6 +31,95 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "c8f88592bdaef61fc03551aad1771f6f7183ac25cbeaa2f4853057572ed7dfb6"
+changelog = """Request system pickup family: dropped item entity inside the colony opens a Pickup request, colony courier (town hall, one round per 40-tick work interval) waits out vanilla pickup delay then carries item into colony chest and clears request, item outside colony opens no request; 159 tests, 0 warnings; hosted red 50649619132 (154 passed 5 failed), green 50660093570 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (1 pickup request iron_ingot, courier carries into chest, outside-colony ingot remains and opens no request) and SELFTEST EXIT:1. Package built twice byte-identical (132,795 B, sha256 c8f88592bdaef61fc03551aad1771f6f7183ac25cbeaa2f4853057572ed7dfb6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "267f02ad463c33b06cfedcddb387edae22818f989eb21ba967c45580590f338c"
+changelog = """Request GUI: minecolonies:requests content menu type (27 slots, data/minecolonies/horizon/menu/requests.json), MenuPart menu_screen layout (client half), /minecolonies requests open via open_mod_menu + menu_set_items rows, menu_clicked cancels a row and refreshes, menu_closed forgets, optional Dismissed list on colony record persists cancel; 154 tests, 0 warnings; hosted red 50639767247 (150 passed 4 failed), green 50643084900 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (phase Y title Requests slot300 minecolonies:scythe, click -> requests: none, empty titled menu) and SELFTEST EXIT:1. Package built twice byte-identical (129,115 B, sha256 267f02ad463c33b06cfedcddb387edae22818f989eb21ba967c45580590f338c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "de6fc7143f2aef734a7b5d1c086a0612573465491d0a28b7c091fa2a351039ad"
+changelog = """Colony raid: /minecolonies colony raid starts 3 waves of 3 minecraft:zombie raiders around town hall, colony info reads raid 1/3...3/3, guard fights and counts kills, next wave on clear, last raider ends raid (no raid) costing exactly one happiness, RaidWave/RaidRaiders saved on colony record across relaunch; 151 tests, 0 warnings; hosted red 50619553874 (143 passed 8 failed), green 50630304918 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (124,025 B, sha256 de6fc7143f2aef734a7b5d1c086a0612573465491d0a28b7c091fa2a351039ad), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "ca149d245a7aa2d122a562af5383372790c58145a843a14c3947a2ddcf2717bd"
+changelog = """Builder job and hut build model: Job::Builder, Progress saved on hut marker beside Level, BUILD_STEPS 8/BUILD_RING/ring_pos/build_step/builder_status/builder_step rules, Build queue applied at level_tick_post one wall block per step from colony chest with give-back on failure, claim re-derived at new level radius; 144 tests, 0 warnings; hosted run 50610378240 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phase W 0/8 built level 1 empty chest ring air -> 4/8 built level 1 -> 8/8 built level 2, chest emptied, ring standing, colony 96->112 blocks 7 chunks) and SELFTEST=builder EXIT:1. Package built twice byte-identical (120,054 B, sha256 ca149d245a7aa2d122a562af5383372790c58145a843a14c3947a2ddcf2717bd), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "a14c3a21c95666cf0bfe40b10f68d1e783bac87be985e8236804bf817c1f2693"
+changelog = """Colony building levels: MAX_BUILDING_LEVEL, claim_range_at, upgraded_level, level_suffix, hut_for rules, Level saved on markers and level-aware grow_colony, /minecolonies building upgrade command; 139 tests, 0 warnings; hosted run 50594071152 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phase V farmer hut 4 chunks -> 80 blocks, levels 2-3 keep 80, level 4 96 blocks with range-2 message, far hut capped 320 blocks) and SELFTEST=level EXIT:1. Package built twice byte-identical (115,951 B, sha256 a14c3a21c95666cf0bfe40b10f68d1e783bac87be985e8236804bf817c1f2693), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "6fdcb976278e7a68ea570b243766c1c5371b7cfd0be836c595ed5920447b7bfc"
+changelog = """Colony size growth from buildings: claim_range (1, guard tower 2), claimed_size (hut chunk +- range, squared chunk distance max, square to farthest claimed chunk, clamp_size applied), job_of_building and size_change_line; hut completion writes grown record to hall and sends land claim message; 133 tests, 0 warnings; hosted run 50584046188 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (phase V 64->80 blocks after hut at chunk 4; hut 20 chunks out stops at exactly 320 with hall loaded) and SELFTEST=radius EXIT:1. Package built twice byte-identical (113,104 B, sha256 6fdcb976278e7a68ea570b243766c1c5371b7cfd0be836c595ed5920447b7bfc), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "53d3dfa1bab620779237e7c2fb2134fe59b775eb8ab2b849d71daf11c854bfe4"
+changelog = """Stonemason remaining recipes table: prismarine, prismarine bricks, red sandstone rows appended to STONEMASON_RECIPES with store-read union and phase T3; 127 tests, 0 warnings; hosted run 50571089026 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (lone shard waits; prismarine craft 4, bricks 5, red sandstone 6) and SELFTEST EXIT:1 (Ada holding scythe). Package built twice byte-identical (111,062 B, sha256 53d3dfa1bab620779237e7c2fb2134fe59b775eb8ab2b849d71daf11c854bfe4), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-20"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "1c01bc66a691aa56ce2358d9b6e7580ba77a92d0506d5f56d5de5dcfa5bccdd5"
+changelog = """Colony happiness: MAX_HAPPINESS 10, CitizenHappinessHandler/HappinessRegistry/town-hall key, starving citizen costs one happiness over 200 ticks and bread meal restores it; 125 tests, 0 warnings; hosted run 50564076552 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (10/10 fed working -> 9/10 starving over 200 ticks -> bread left chest, 10/10 again) and SELFTEST EXIT:1. Package built twice byte-identical (109,758 B, sha256 1c01bc66a691aa56ce2358d9b6e7580ba77a92d0506d5f56d5de5dcfa5bccdd5), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "9aff46eaa5a01952d1ae64dd39d6c9da480094b00bafbcf90dc00212a1555b13"
+changelog = """Stonemason multi-count recipe: the stonemason now plans its end_stone recipe from the jar (8 sandstone + 1 ender pearl -> 8 end_stone) with a transaction-shaped CraftPlan and a job info crafted count; 117 tests, 0 warnings; hosted run 50531357585 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (7 sandstone + 1 pearl unchanged, +1 sandstone -> 8 end stone, job info 3 items crafted +1) and SELFTEST EXIT:1. Package built twice byte-identical (108,087 B, sha256 9aff46eaa5a01952d1ae64dd39d6c9da480094b00bafbcf90dc00212a1555b13), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-19"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "c508f6853ae37571d5916d4ac867c850e1148e2f7b43d38b42ed5a1a748bbbc6"
+changelog = """Stonemason, second crafter hut: Job::Stonemason and seven-hut list; stonemason_craft cobblestone+sand -> sandstone; CraftKind::Stonemason with input list and multi-input level-end transaction; generated art/block/loot/tag/tab/recipe 45 asset files 0 jar-derived bytes; e2e phase T plus ninth recipe and control; 115 tests. In game stonemason assigned crafts 1 cobblestone+1 sand -> 1 sandstone, job info one item crafted, empty-store wait; default PASS + EXIT:0 phases A-T, inverted SELFTEST EXIT:1 naming Ada must read holding nothing although she holds minecolonies:scythe. Red 50487101019 113 passed 2 failed pair rule/shared crafter queue EXIT:101; green 50495328363: 115 passed, clippy 0 warnings, package x2 byte-identical 106,052 B sha256 c508f6853ae37571d5916d4ac867c850e1148e2f7b43d38b42ed5a1a748bbbc6, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-19"
 game = "26.3"

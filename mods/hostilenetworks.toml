@@ -33,6 +33,131 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "fdcde9c63dd33b144648582dbe05b17b29bdcac42d89077f1c34257c4cb6abac"
+changelog = """kobold model row: 13th model (sim_cost 512, matrix input, twilight_prediction x1 base drop, rows wheat x32 / gold_nugget x16 / candle x8); 78 tests, 0 warnings; hosted red 50647133704 (77 passed 1 failed), green 50648960276 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (runs 2,000,000->1,877,632->1,755,264 FE -122,368=239x512 each; base slot x4->x5->x6 asserted base+row+1; predictions wheat x32/x64, typed rows gold_nugget x16/x32 and candle x8/x16, all 16 fabricator stacks unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (86,285 B, sha256 fdcde9c63dd33b144648582dbe05b17b29bdcac42d89077f1c34257c4cb6abac), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "9094d812f67e15aa377cd094db15ba2d12471d965628de6c4b5673950cf9a8f0"
+changelog = """fire_beetle model row: 12th model (sim_cost 512, matrix input, twilight_prediction x1 base drop, gunpowder x32 fab row; optional reliquary row excluded); 77 tests, 0 warnings; hosted red 50638108704 (76 passed 1 failed), green 50639349303 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (runs 2,000,000->1,877,632->1,755,264 FE (-122,368=239x512 each); base slot x3 then x4; gunpowder x32 then x64 with earlier outputs unchanged (13 checked)) and SELFTEST EXIT:1. Package built twice byte-identical (86,059 B, sha256 9094d812f67e15aa377cd094db15ba2d12471d965628de6c4b5673950cf9a8f0), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "4c61c6661ce08314775e10cd94ad403437e72acbfc8cd7ae1fc5dee66559611c"
+changelog = """Wraith model row + twilight_prediction item carry: WRAITH 11th model (sim_cost 512, matrix input, twilight_prediction x1 base drop, glowstone_dust x32 fab row) and twilight_prediction item assets/lang/tab; 76 tests, 0 warnings; hosted red 50628085679 (75 passed 1 failed), green 50629202118 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (wraith runs twice 2,000,000->1,877,632->1,755,264 FE (-122,368=239x512 each), base drop twilight_prediction x1/x2, predictions fab glowstone_dust x32/x64, earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (85,827 B, sha256 4c61c6661ce08314775e10cd94ad403437e72acbfc8cd7ae1fc5dee66559611c), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "ef47c0364ef6c8c35e1b56ac32eaa6f4807880c2486510cc824f251e1ef26160"
+changelog = """redstone_ore model row: 10th block model, sim_cost 256, matrix input, cobblestone x1 base drop, deepslate variant, three fab rows redstone x16/repeater x4/comparator x4; Two predictions FE 2000000->1938816->1877632 (-61184=239x256 each), base drop cobblestone x1/x2, predictions fabricated rows exact x32/x8/x8 with earlier outputs unchanged; 75 tests, 0 warnings; hosted red 50618064013 (74 passed 1 failed), green 50618812734 SHOT_GATE=1 frame, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (84,090 B, sha256 ef47c0364ef6c8c35e1b56ac32eaa6f4807880c2486510cc824f251e1ef26160), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "2d308c8d8e27690a271e6a730fb3e39fb2541b19849ecfb9ddcc15e231ec2926"
+changelog = """nether_quartz_ore model row: NETHER_QUARTZ_ORE const + MODELS entry + runtime test (jackpot row gemstone x8, self_aware); phase 52 e2e double loop (2,000,000 -> 1,938,816 -> 1,877,632 FE decrement 239x256, netherrack x1/x2, fab quartz x12/x24); 74 tests, 0 warnings; hosted red 50608899998 (73 passed 1 failed), green 50610268484 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (83,901 B, sha256 2d308c8d8e27690a271e6a730fb3e39fb2541b19849ecfb9ddcc15e231ec2926), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "538562bc9a5fbb5cf6a9ec07b7ddcc4050a77e8c6567e109962117febe47f77b"
+changelog = """Lapis ore block model row: LAPIS_ORE const + MODELS entry (sim_cost 256, matrix input, cobblestone x1 base drop, lapis_lazuli x16), model readout and fabricator outputs; 73 tests, 0 warnings; hosted run 50601263155 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (hostilenetworks:lapis_ore tier self_aware data 1254 FE 2000000->1938816->1877632 base x13/x14 fabricator lapis_lazuli x16 then x32 with earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (83,700 B, sha256 538562bc9a5fbb5cf6a9ec07b7ddcc4050a77e8c6567e109962117febe47f77b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b7694dcd99b3c3f6ed3dd05ad47d546d392f192b8e578229acef5d51e3064c94"
+changelog = """Iron ore block model row: IRON_ORE const + MODELS entry (sim_cost 256, matrix input, cobblestone x1 base drop, raw_iron x12), model readout and fabricator outputs; 72 tests, 0 warnings; hosted run 50594642276 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (hostilenetworks:iron_ore tier self_aware data 1254 FE 2000000->1938816->1877632 base x11/x12 fabricator raw_iron x12 then x24 with earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (83,536 B, sha256 b7694dcd99b3c3f6ed3dd05ad47d546d392f192b8e578229acef5d51e3064c94), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "635af0f2f35b6c1664c01403a0677e690e39b1dc04baf8839c47a50cb079d0ab"
+changelog = """Gold ore block model row: GOLD_ORE const + MODELS entry (sim_cost 256, matrix input, cobblestone x1 base drop, raw_gold x12), model readout and fabricator outputs; 71 tests, 0 warnings; hosted run 50587585253 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (model hostilenetworks:gold_ore tier self_aware data 1254 FE 2000000->1938816->1877632 base x9/x10 fabricator raw_gold x12 then x24 with earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (83,403 B, sha256 635af0f2f35b6c1664c01403a0677e690e39b1dc04baf8839c47a50cb079d0ab), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b95e3bc6d46e079fd98c7c1ec14c79e6fa7f574777630189396bbc2c12ae54b6"
+changelog = """Emerald ore block model row: carried model row (sim_cost 256, matrix input, cobblestone x1 base drop, emerald x6), data model row readout and fabricator outputs; 70 tests, 0 warnings; hosted run 50571732176 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (base slot cobblestone x6, model set readout tier self_aware data 1254, FE drops 2000000->1938816->1877632, base x7/x8, fabricator outputs coal x32 raw_copper x32 diamond x12 emerald x6 then x12) and SELFTEST EXIT:1. Package built twice byte-identical (83,250 B, sha256 b95e3bc6d46e079fd98c7c1ec14c79e6fa7f574777630189396bbc2c12ae54b6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "7046b3166aad08a7f6bcaacdb5ffbf4339feb4caa493d810f111314f577aeee6"
+changelog = """Diamond ore block model row: DIAMOND_ORE const (sim_cost 256, cobblestone x1 base drop, diamond x6 row) added to MODELS table; 69 tests, 0 warnings; hosted run 50565241547 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (base cobblestone x4->x5->x6, FE 2000000->1938816->1877632 = 61184 each, fabricator coal x32 raw_copper x32 diamond x6->x12) and SELFTEST EXIT:1. Package built twice byte-identical (83,122 B, sha256 7046b3166aad08a7f6bcaacdb5ffbf4339feb4caa493d810f111314f577aeee6), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "f3ccd5d97b9527aaf8accf0a3f2c1fb360658756e65080d21ca9cb1365fec16e"
+changelog = """Copper ore block model row: hostilenetworks copper_ore data model (sim_cost 256, cobblestone base drop, raw_copper x16 row); 68 tests, 0 warnings; hosted run 50547367769 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (inference twice -61,184 FE each, base x3/x4, fabricator coal x32+raw_copper x16 -> x32) and SELFTEST EXIT:1. Package built twice byte-identical (82,834 B, sha256 f3ccd5d97b9527aaf8accf0a3f2c1fb360658756e65080d21ca9cb1365fec16e), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-19"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "5a40d60f93520557ab6c1e74ea88edf65242e3267383d92e94458b42fd103b5f"
+changelog = """Coal-ore block model row: hostilenetworks:coal_ore data model with sim_cost 256, matrix input, cobblestone x1 base drop and coal x16 fabricator row; 67 tests, 0 warnings; hosted run 50540546031 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (FE -61,184 per inference, base drop x1 -> x2, coal x16 then x32) and SELFTEST=1 EXIT:1. Package built twice byte-identical (82,717 B, sha256 5a40d60f93520557ab6c1e74ea88edf65242e3267383d92e94458b42fd103b5f), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-19"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "215ca35c5534ad50e5096382bc07df8e12fad1a68598f8a31cb0f285ed29f4b6"
+changelog = """Sheep data model row: hostilenetworks:sheep adds the sheep's overworld_prediction base drop and 17 non-optional fabricator outputs (16 dyed wools x32 and mutton x32); 66 tests, 0 warnings; hosted run 50502037495 default e2e PASS EXIT:0 (FE cost, base drop x1 -> x17, all 16 wools x32 and mutton x32 fabricated) and SELFTEST EXIT:1. Package built twice byte-identical (82,457 B, sha256 215ca35c5534ad50e5096382bc07df8e12fad1a68598f8a31cb0f285ed29f4b6), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-19"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "1074ee16f3983266f0bcb39e52cdd03b9f6fd53e4f79caf3b53a776cb16f9b88"
+changelog = """Hoglin data model row: runtime HOGLIN const, MODELS entry appended, table test; e2e phase 43 base-drop slot merged assert base_before + row + 1, chamber recharged to cap, two inference runs at exactly 61,184 FE = 239x256 each, predictions fabricate porkchop x32 then leather x16, earlier outputs unchanged; 65 tests. In game hoglin model set 2,000,000 FE reads model hostilenetworks:hoglin tier self_aware data 1254, runs read 1938816 then 1877632 FE, base slot nether_prediction x3 then x4, fabricator ends porkchop x32 leather x16; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected 1 overworld_prediction got 0. Red 50486979675 hoglin is carried test failed 64 passed 1 failed EXIT:101; green 50487921014: 65 passed, clippy 0 warnings, package x2 byte-identical 81,962 B sha256 1074ee16f3983266f0bcb39e52cdd03b9f6fd53e4f79caf3b53a776cb16f9b88, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-17"
 game = "26.3"

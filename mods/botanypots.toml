@@ -40,6 +40,104 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a2bed5540b79e4af510fb210ddd38fc5a0fe12a124e4ad76ca14ae128a5bc167"
+changelog = """Pumpkin crop row: 15th compiled crop with stem block minecraft:pumpkin_stem, display pumpkin, seed pumpkin_seeds, 1200 ticks and explicit harvest override to loot table minecraft:blocks/pumpkin (first crop not dropping planted block's own table); 58 tests, 0 warnings; hosted red 50658584260 (57 passed 1 failed), green 50662888913 SHOT_GATE=PASS frames=1 (1 read-open/deleted), default e2e PASS EXIT:0 (growth 16->60 +44, stone control 0, bone meal ready 1200/1200, one click harvests 1 pumpkin, pot reset 43/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (533,369 B, sha256 a2bed5540b79e4af510fb210ddd38fc5a0fe12a124e4ad76ca14ae128a5bc167), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "d010e7b11b3960f10a992049d1f8647d9c3b7f52818b930e34263f527074d26e"
+changelog = """Dandelion crop row: 14th compiled Crop for minecraft:dandelion on default dirt tag, seed dandelion, 1200 ticks, single-state block, own loot table harvest; 57 tests, 0 warnings; hosted red 50648795064 (56 passed 1 failed), green 50651424689 SHOT_GATE=PASS frames=24 (1 new read-open/deleted), default e2e PASS EXIT:0 (readout dirt/dandelion required 1200, growth 24->71 +47, stone control 0, harvest ground 1, pot reset 56/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (532,349 B, sha256 d010e7b11b3960f10a992049d1f8647d9c3b7f52818b930e34263f527074d26e), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "45641c87c6d465da94ce2566bf9be5f681472c74f5691a0970a226575ad3cc45"
+changelog = """Lily pad crop row: 13th compiled Crop for minecraft:lily_pad on Soil::Tag water (water_bucket first), seed lily_pad, 1200 ticks, single-state block; 56 tests, 0 warnings; hosted red 50641560021 (55 passed 1 failed), green 50642520180 SHOT_GATE=PASS frames=23 (1 new read-open/deleted), default e2e PASS EXIT:0 (readout water_bucket/lily_pad required 1200, growth 19->64 +45, stone control 0, ready 1200/1200, click harvest 1 lily pad ground, pot reset 45/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (532,148 B, sha256 45641c87c6d465da94ce2566bf9be5f681472c74f5691a0970a226575ad3cc45), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "e255f4ff53bf58fd60389213626b363a88ef95cfde5f7ed338fcac4841b73cde"
+changelog = """Kelp crop row: 12th compiled Crop for minecraft:kelp on Soil::Tag water (water_bucket first), seed kelp, grow time 1200, harvest state age 25 from pin plant_head_bonemeal; 55 tests, 0 warnings; hosted red 50631819869 (54 passed 1 failed), green 50632364875 SHOT_GATE=PASS frames=22 (1 new read-open/deleted), default e2e PASS EXIT:0 (water bucket + kelp growth 17->61 +44 required 1200, stone control 0, bonemeal ready 1200/1200, click harvest kelp ground 1 pot reset 53/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (531,945 B, sha256 e255f4ff53bf58fd60389213626b363a88ef95cfde5f7ed338fcac4841b73cde), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "78fa32b1ba9236830e13ae9d1a19d42e5145a19b74969c63a422dfb86cd2db96"
+changelog = """Cocoa crop row: 11th compiled Crop for minecraft:cocoa (seed/produce cocoa_beans, block cocoa age 2, 1200 ticks, Soil::AnyOf(minecraft:jungle_logs, botanypots:soil/jungle_log), yield 1); 54 tests, 0 warnings; hosted red 50627348285 (53 passed 1 failed), green 50627897708 SHOT_GATE=PASS frames=21 (1 new read-open/deleted), default e2e PASS EXIT:0 (cocoa on jungle_log growth 8/1200 required 1200, +44 over 40 ticks, stone control 0, bonemeal ready 1200/1200, harvest ground 1 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (531,675 B, sha256 78fa32b1ba9236830e13ae9d1a19d42e5145a19b74969c63a422dfb86cd2db96), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "b7436441c350edde1e058a214887a556cfd0c0c80c979c48b34318119feb785b"
+changelog = """Sweet berry bush crop row: 10th compiled Crop for minecraft:sweet_berry_bush (seed/produce sweet_berries, age 3, 1200 ticks, dirt tag, yield 1); 53 tests, 0 warnings; hosted red 50620977058 (52 passed 1 failed), green 50622058609 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (readout growth 8/1200 required 1200, growth 16->60 +44 over 40 ticks, stone control 0, harvest inventory 1 ground 0, growth 41/1200 stored) and SELFTEST EXIT:1. Package built twice byte-identical (531,364 B, sha256 b7436441c350edde1e058a214887a556cfd0c0c80c979c48b34318119feb785b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "6b9c468314fd811999d4f8a7ae937ba73daa9aeaf35f59d9fb42d713eb174cf2"
+changelog = """Mushroom crops: brown_mushroom and red_mushroom compiled Crop rows (CROPS 7->9) with declared minecraft:mushroom_grow_block item tag (4 members) since 26.3 ships no such block tag; required 1200 on netherrack/mycelium/netherrack, growth +44 over 40 ticks, stone control 0, harvest drops 1; 52 tests, 0 warnings; hosted red 50616796326 (50 passed 2 failed), green 50617309185 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (531,146 B, sha256 6b9c468314fd811999d4f8a7ae937ba73daa9aeaf35f59d9fb42d713eb174cf2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "39e60936068d0739eb6f81e220209cf6c3869b5bfaf14a8aa37c87bd4bed0fc8"
+changelog = """Sugar cane crop with either soil tag (#minecraft:sand or #minecraft:dirt): Crop.soil Tag|AnyOf seventh CROPS row and pot growth gate; 50 tests, 0 warnings; hosted run 50560037518 SHOT_GATE=PASS frames=1 read-open, default e2e PASS EXIT:0 (sugar cane 15->59 on sand, 15->60 on dirt, required 1200, harvest 1, pot reset, seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (530,340 B, sha256 39e60936068d0739eb6f81e220209cf6c3869b5bfaf14a8aa37c87bd4bed0fc8), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "d9ea1aefe0e185feffa3000235c86a8dd8a5389662cda2f2a61889015d4a7f60"
+changelog = """Cactus crop row: botanypots sixth crop row (seed/produce/block minecraft:cactus, mature_age 0, 1200 ticks, botanypots:soil/sand, yield 1.0) with unit test and e2e cactus phase; 49 tests, 0 warnings; hosted run 50541870234 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (growth 18->63 over 40 ticks, harvest inventory 1 pot reset) and SELFTEST=1 EXIT:1. Package built twice byte-identical (529,719 B, sha256 d9ea1aefe0e185feffa3000235c86a8dd8a5389662cda2f2a61889015d4a7f60), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "0ac3ccdec9b201d0048629616e1b20aed9d529712e262f2cd87d940a2528f814"
+changelog = """Nether wart crop on soul sand: the crop table now includes minecraft:nether_wart at 1200 default growth ticks on #botanypots:soil/soul_sand; 48 tests, 0 warnings; hosted run 50503046910 default e2e PASS EXIT:0 (growth 12/1200 -> 1200/1200, harvest drops minecraft:nether_wart x1, pot resets) and SELFTEST=1 EXIT:1. Package built twice byte-identical (529,484 B, sha256 0ac3ccdec9b201d0048629616e1b20aed9d529712e262f2cd87d940a2528f814), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0"
+changelog = """Pot interactions: six carried interaction recipes from jar recipe/minecraft/interaction; runtime rule test the_six_carried_pot_interactions_swap_the_soil_they_name; support pot validation and e2e interaction phase (hoe->farmland required 1090, shovel->dirt_path, lava bucket->stone, water bucket->obsidian; stick control stays dirt; wooden hoe damage 0->1); 47 tests. In game dirt pot needs 1200 ticks, stick control soil dirt required 1200, wooden hoe damage 0->1 then soil farmland required 1090, after shovel dirt_path, lava bucket stone required 1200 with 40-tick growth 0->0, water bucket obsidian; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming ready pot comparator 15 not inverted 0. Red 50460879122 46 passed 1 failed new interaction test not implemented EXIT:101; green 50470304324: 47 passed, clippy 0 warnings, package x2 byte-identical 529,167 B sha256 8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-18"
 game = "26.3"

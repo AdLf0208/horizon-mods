@@ -19,6 +19,7 @@ const USAGES: &[(&str, &str)] = &[
     ("endersee <player:player_name>", perm::ENDERSEE),
     ("invrestore", perm::INVRESTORE),
     ("invrestore <player:player_name> list", perm::INVRESTORE),
+    ("invrestore <player:player_name> history", perm::INVRESTORE),
     ("invrestore <player:player_name>", perm::INVRESTORE),
     ("invrestore <player:player_name> force", perm::INVRESTORE),
     (
@@ -186,11 +187,16 @@ pub fn run(
                 invrestore::list(host, actor, uuid, &name);
             }
         }
+        ["invrestore", "history"] => {
+            if let Some((uuid, name)) = target(host, actor, invocation) {
+                invrestore::history(host, actor, uuid, &name);
+            }
+        }
         ["invrestore"] => {
             if word(invocation, "player").is_none() {
                 send_usage(
                     host,
-                    "/invrestore <player> [list|<index>] [force]",
+                    "/invrestore <player> [list|history|<index>] [force]",
                     "/invrestore ",
                     "restore a pre-death snapshot",
                 );
@@ -621,7 +627,7 @@ fn send_help(host: &mut dyn ServerHost) {
             "inspect and edit a player's ender chest",
         ),
         (
-            "/invrestore <player> [list|<index>]",
+            "/invrestore <player> [list|history|<index>]",
             "/invrestore ",
             false,
             "restore a pre-death snapshot",

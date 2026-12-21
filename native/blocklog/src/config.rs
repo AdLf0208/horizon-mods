@@ -319,9 +319,9 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
         "&cThere is no rollback or restore of yours to undo.",
     ),
     ("menu-title", "Block Log {page}/{pages}"),
-    ("menu-previous", "&fPrevious page"),
-    ("menu-next", "&fNext page"),
-    ("menu-close", "&cClose"),
+    ("menu-previous", "&fPrevious page · {page}"),
+    ("menu-next", "&fNext page · {page}"),
+    ("menu-close", "&fBack to Game"),
 ];
 
 /// The lines, after `messages.toml`.

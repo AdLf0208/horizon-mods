@@ -12,6 +12,25 @@ const MAIN: usize = 36;
 /// Ticks within which a second kit use is the same click.
 const KIT_GAP: u64 = 4;
 
+/// Creative drag-to-trash sends an empty slot. Only trust the existing server stack.
+pub fn clears_non_kit_item(host: &dyn ServerHost, event: &mod_api::CreativeSlotEvent<'_>) -> bool {
+    if event.item != "minecraft:air" || event.count != 0 {
+        return false;
+    }
+    let slot = match event.slot {
+        5..=8 => 44 - event.slot, // Menu armour is head first. Inventory armour is feet first.
+        36..=44 => event.slot - 36,
+        9..=35 => event.slot,
+        45 => 40,
+        _ => return false,
+    };
+    read_slots(host, event.player).is_ok_and(|slots| {
+        slots[slot as usize]
+            .as_ref()
+            .is_some_and(|stack| tool_of(stack).is_none())
+    })
+}
+
 fn read_slots(host: &dyn ServerHost, uuid: u128) -> Result<Vec<Option<ItemStack>>, String> {
     let held = host
         .player(uuid)
@@ -690,6 +709,7 @@ mod tests {
         fn item_key_id(&self, key: ItemKey) -> String {
             match item_key_slot(key) {
                 1 => "minecraft:diamond".into(),
+                2 => "minecraft:filled_map".into(),
                 _ => "minecraft:stone".into(),
             }
         }
@@ -753,6 +773,48 @@ mod tests {
         }
     }
     mod_api::impl_backend_mut_areas!(RestoreHost, except(players));
+
+    #[test]
+    fn creative_trash_protects_the_kit_mark_regardless_of_item_type() {
+        let _phase = mod_api::__private::PhaseOwner::scope(mod_api::__private::ModPhase::World);
+        let mut host = RestoreHost::new(42, true);
+        host.slots[4] = ItemStack::new(item_key(2), 1);
+        host.slots[0] = ItemStack::new(item_key(1), 1);
+        let mut event = mod_api::CreativeSlotEvent {
+            player: 42,
+            name: "Staff",
+            slot: 40,
+            item: "minecraft:air",
+            count: 0,
+            cancelled: false,
+        };
+        assert!(clears_non_kit_item(&host, &event));
+        event.slot = 36;
+        assert!(clears_non_kit_item(&host, &event));
+
+        let mut mark = Compound::new();
+        mark.insert(MARK.into(), Tag::String(Tool::Freeze.id().into()));
+        let mut patch = Compound::new();
+        patch.insert("minecraft:custom_data".into(), Tag::Compound(mark));
+        host.slots[0]
+            .as_mut()
+            .unwrap()
+            .apply_components(&patch)
+            .unwrap();
+        assert!(!clears_non_kit_item(&host, &event));
+        host.slots[39] = host.slots[0].clone();
+        host.slots[36] = host.slots[4].clone();
+        event.slot = 5;
+        assert!(!clears_non_kit_item(&host, &event));
+        event.slot = 8;
+        assert!(clears_non_kit_item(&host, &event));
+        event.slot = -1;
+        assert!(!clears_non_kit_item(&host, &event));
+        event.slot = 40;
+        event.item = "minecraft:diamond";
+        event.count = 1;
+        assert!(!clears_non_kit_item(&host, &event));
+    }
 
     #[test]
     fn restore_stays_queued_on_far_or_failed_attempt_until_local_restore_succeeds() {

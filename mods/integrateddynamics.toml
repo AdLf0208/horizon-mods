@@ -36,6 +36,59 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6b3cd0ecea750d833d05e0475c7036735c11a55c6403336439e7e2f0ae38fb0b"
+changelog = """Effect Writer speed aspect: Part::EffectWriter with effect_<face> saved flags and EffectAspect::Speed (minecraft:speed), ECA 200 ticks per level (channel*200, amplifier 0) applied via living_add_effect in network recompute, info reads effects east=speed:<ticks> / speed:absent via living_potion_affected/living_effect; 112 tests, 0 warnings; hosted run 50601549673 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (channel 0 absent, channel 1 speed:200 readback true, slowness refused) and SELFTEST=AY EXIT:1. Package built twice byte-identical (252,824 B, sha256 6b3cd0ecea750d833d05e0475c7036735c11a55c6403336439e7e2f0ae38fb0b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6f9fc84681363eb3c939f36ccdbee51059059c2af4f7906792ef5038ab42881d"
+changelog = """Network Reader cable-count aspect: NetworkReader part + NetworkAspect rule, network_reading/network_redstone_level, saved flags and info readout; 109 tests, 0 warnings; hosted runs 50584937467/50589023005 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (six-cable line networks east=cables:6 channel 6, broken -> cables:5, 17-cable clamped channel 15, energy aspect refused) and SELFTEST=AX EXIT:1. Package built twice byte-identical (247,666 B, sha256 6f9fc84681363eb3c939f36ccdbee51059059c2af4f7906792ef5038ab42881d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "5209a39adb0cdbd4e187b5a41d4313078112dea5fcab809d9a3ae0529308baf6"
+changelog = """Audio Reader integer note aspects: Part::AudioReader, 27 AUDIO_INSTRUMENTS, AudioAspect/NotePlay/audio_reading rules + note_block_play hook, audio_<face> saved flags and info aspect readout; 105 tests, 0 warnings; hosted run 50575187914 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (AW phase: harp -1/0, harp:12 after play, snare:5 keeps harp 12, newest wins 7, bell -1 channel 0, theremin refused) and SELFTEST EXIT:1. Package built twice byte-identical (243,836 B, sha256 5209a39adb0cdbd4e187b5a41d4313078112dea5fcab809d9a3ae0529308baf6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "4f01433166b3bf30109f8f4eb231af5a0c76ff886c51ba74347c79443149f649"
+changelog = """Charge-preserving Energy Battery drop: block_drops carries saved charge as minecraft:block_entity_data, battery item on_block_placed_by clamps to 1,000,000 FE; battery_carried_energy/battery_restored_energy rules; 100 tests, 0 warnings; hosted run 50567039948 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (charged 500000 break/pickup/place reads energy 500000; empty/fresh read 0; doctored 2000000 clamps to 1000000) and SELFTEST=AV EXIT:1 (holds 500000 expected 499999). Package built twice byte-identical (237,329 B, sha256 4f014331...), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-19"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "32517eae944db7ca953a32412f9c68cfd15b75533250f616b073fa8693f4bb07"
+changelog = """Energy Battery auto-export ticker: battery_export_amount rule and auto-export on redstone signal transferring 2000 FE/tick from source to adjacent receiver; 98 tests, 0 warnings; hosted run 50543353732 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (500000->498000, receiver 998000->1000000, unpowered control holds 500000) and SELFTEST=AU EXIT:1. Package built twice byte-identical (234,521 B, sha256 32517eae944db7ca953a32412f9c68cfd15b75533250f616b073fa8693f4bb07), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc"
+changelog = """World Reader daytime integer aspect: LevelRef::day_time through the integer bridge arm; runtime DayTime, MINECRAFT_DAY, world_daytime, WorldView.day_time, world_reading clamp, world_integer_reading plus tests; support integer bridge arm; e2e phase AS; 97 tests. In game store reads integer:1000 at day time 1000 then integer:18000 at 18000, cable channel 15 both; default PASS + EXIT:0, inverted SELFTEST=AS EXIT:1 naming stored variable integer:1000 expected integer:1001. Red 50489571088 19 compile errors new test names EXIT:101; green 50494093313: 97 passed, clippy 0 warnings, package x2 byte-identical 233,192 B sha256 36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-17"
 game = "26.3"

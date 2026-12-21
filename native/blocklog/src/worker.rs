@@ -28,8 +28,8 @@ pub enum Shown {
     Lookup,
     /// A click while inspecting: lines in chat, with the block's position in the header.
     Inspect([i32; 3]),
-    /// `/co menu`: a chest menu.
-    Menu,
+    /// `/co menu`: a new menu, or the window that requested a page turn.
+    Menu(Option<i32>),
 }
 
 /// An answer, collected on the game thread.
@@ -38,6 +38,7 @@ pub enum Answer {
     Page {
         to: Asker,
         shown: Shown,
+        filter: Filter,
         result: Result<Page, LookupError>,
     },
     Purged {
@@ -423,6 +424,7 @@ fn read_loop(conn: &Connection, rx: &Receiver<Query>, answers: &Mutex<Vec<Answer
             .push(Answer::Page {
                 to: query.to,
                 shown: query.shown,
+                filter: query.filter,
                 result,
             });
     }

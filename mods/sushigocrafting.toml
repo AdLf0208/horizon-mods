@@ -34,6 +34,86 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "419f029b27ce67bedd64f8355aeceb434ee3f84aeae89507977b33dded21f7c4"
+changelog = """Rice cooker burn flame: runtime flame_rect (inner column bottom rows over 1600-tick coal) + cooker_data fifth data slot clamped 16-bit, rice_cooker reads/writes slot and draws flame beside fuel, menu data_slots 5; 102 tests, 0 warnings; hosted red 50642126588 (99 passed 3 failed), green 50650974503 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (half coal flame 18 of 36 pixels; full coal 36 pixels) and SELFTEST EXIT:1 (inverted flame height). Package built twice byte-identical (385,341 B, sha256 419f029b27ce67bedd64f8355aeceb434ee3f84aeae89507977b33dded21f7c4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "07ff8234ea007f308df73a9f171fadd007b8150717fbd34c361fe3246fde040c"
+changelog = """Avocado leaves bone meal: avocado_takes_bonemeal/succeeds/next rules + LeavesBonemealPart on pin's three hooks; stage 0 not a target, stage 1 grows to 2 on meal, stage 2 click harvests one avocado resetting to 1; 99 tests, 0 warnings; hosted red 50629894985 (98 passed 1 failed), green 50630838243 SHOT_GATE=PASS frames=26, default e2e PASS EXIT:0 (stage 0 nothing; meal 1 -> stage 2; stage 2 click -> one avocado stage 1) and SELFTEST EXIT:1. Package built twice byte-identical (383,943 B, sha256 07ff8234ea007f308df73a9f171fadd007b8150717fbd34c361fe3246fde040c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "1dd88b10a027f15b7f1bb3c995cfcb7471bedc0dd3848c15052cfa30f1b32516"
+changelog = """Avocado tree natural generation: placed_feature trees_avocado + neoforge biome_modifier avocado.json carried byte-for-byte (411 content files, regeneration deterministic); e2e BT /place feature avocado_tree -> avocado_log[axis=y] vs oak differential, BU /locate biome plains + find-block avocado_log=3, inverted SELFTEST; 98 tests, 0 warnings; hosted red 50617175285 (97 passed 1 failed), green 50622632678 SHOT_GATE=PASS frames=25, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (382,735 B, sha256 1dd88b10a027f15b7f1bb3c995cfcb7471bedc0dd3848c15052cfa30f1b32516), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "36f9ca5b2ae55cc777b3f292bf33069a373202b5fdeb5169f96cdcdb95e3ce1f"
+changelog = """Rice-seed click keeps its seed: RiceSeedPart answers use_on on both sides with rice_seed_plants rule (full water source over dirt) via InteractionResult::Fail before consumption; 97 tests, 0 warnings; hosted run 50608478192 SHOT_GATE=PASS frames=23, default e2e PASS EXIT:0 (before seeds=2; farmland click changed=false inventory_change={} seeds=2 above air ground farmland 0 items within 8; paddy leg plants and spends one) and SELFTEST EXIT:1 (seeds 2 expected 1). Package built twice byte-identical (380,727 B, sha256 36f9ca5b2ae55cc777b3f292bf33069a373202b5fdeb5169f96cdcdb95e3ce1f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "6c930af0449d3e16200b8bff39dc2c58e35f8ef32152d946c6c1467e0eda49dc"
+changelog = """Crops' bonemeal half: BonemealPart is_valid_bonemeal_target (unripe crop), is_bonemeal_success, perform_bonemeal (2..5 random draw /3 capped 3, flags 2) for five crops; bonemeal_age_increase/crop_takes_bonemeal/bonemeal_age rules; rice water-gated target blocked(no fluid state); 96 tests, 0 warnings; hosted run 50600207308 SHOT_GATE=PASS frames=23, default e2e PASS EXIT:0 (bone meal 1 age 0->1) and SELFTEST EXIT:1 (age 1 expected 2). Package built twice byte-identical (378,608 B, sha256 6c930af0449d3e16200b8bff39dc2c58e35f8ef32152d946c6c1467e0eda49dc), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "6124a5a68c0535ac98e8d4b5fac2a50fc9482261aea635df2411435bf9e49968"
+changelog = """Crops' compiled halves: CustomCropBlock SHAPE_BY_AGE boxes 2/6/12/16 px outline heights 0.125/0.375/0.75/1.0, rice WaterCropBlock plants only in full water over dirt and farmland click plants nothing, ripe crop non-colliding; 94 tests, 0 warnings; hosted run 50592598264 SHOT_GATE=PASS frames=22, default e2e PASS EXIT:0 (age 0..3 outline heights; ripe no collide; paddy rice placement) and SELFTEST EXIT:1. Package built twice byte-identical (375,250 B, sha256 6124a5a68c0535ac98e8d4b5fac2a50fc9482261aea635df2411435bf9e49968), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "d0376f32af81dba1966ca0c4a45dbb6a6a277ecc34d45e9758cbcf5f615c4eda"
+changelog = """Cutting board exact pose and random tilt: block_pos_as_long, board_tilt on JavaRandom, ItemPose/item_pose, draw in board.rs and /sushigocrafting pose readout, independent tilt_expected oracle; 92 tests, 0 warnings; hosted run 50571291673 SHOT_GATE=PASS frames=21, default e2e PASS EXIT:0 (control board B same bounds twice; different tilts board A bounds moved 31) and SELFTEST=pose EXIT:1 (untilted expected equal); package 372,042 B sha d0376f32af81dba1966ca0c4a45dbb6a6a277ecc34d45e9758cbcf5f615c4eda, check/fits EXIT:0; 4 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-19"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "3a5481fb683e9e37aaba4357d8d4ee82cb393ff40e95ccbf76f71d45ff51e63d"
+changelog = """Barrel and rice-cooker screen gauges: both machine screens draw their tank gauge and progress arrow through screen_draw with four data slots (bar, total, mB, fluid ordinal), pure gauge geometry helpers and five new tests (85 -> 90); hosted run 50495999278 default e2e PASS EXIT:0 and SELFTEST=1 EXIT:1, plus SELFTEST=screen run 50502966711 EXIT:1. Package built twice byte-identical (370,101 B, sha256 3a5481fb683e9e37aaba4357d8d4ee82cb393ff40e95ccbf76f71d45ff51e63d), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-19"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "303c757b8a9960967ca33b234dcd235e5ba58bd1e70d8aab7b44a267f84ac109"
+changelog = """Cutting board block-entity renderer: board.rs display patch, pose, tick/update-tag/submit half plus two unit tests; lib attaches BoardPart via block_entity_part; e2e F2 screenshot differential and SELFTEST=renderer; changed_pixels.py PIL region diff; 85 tests. In game F2 baseline changed=0 and cucumber frame changed=1715 over region 560,200,160,135 threshold 30; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming combine_amount result 350 expected 351. Red 50467248043 83 passed 2 failed new tests on todo EXIT:101; green 50469134443: 85 passed, clippy 0 warnings, package x2 byte-identical 366,354 B sha256 303c757b8a9960967ca33b234dcd235e5ba58bd1e70d8aab7b44a267f84ac109, check/fits EXIT:0; 7 frames read-open."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"

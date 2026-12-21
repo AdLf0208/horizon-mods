@@ -33,6 +33,31 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "31bc671400e08f26c9e3f87372e76515cc7912e630aed1b3203ab2070a3f441d"
+changelog = """Wire spool wear and sagging-wire interruption: link makes wear spool 1 durability (64 max, breaks at last point, link still made), stone-obstructed sagging wire refused without wear and clears stored post, with state clipping and durability data; 88 tests, 0 warnings; hosted run 50535805593 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (posts linked, stone refusal, final break SelectedItem empty) and SELFTEST=1 EXIT:1. Package built twice byte-identical (247,114 B, sha256 31bc671400e08f26c9e3f87372e76515cc7912e630aed1b3203ab2070a3f441d), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "3255a99715cb6a5dd28e2b45739cd4de57c94a131c4a18ccfb336e09c042e54c"
+changelog = """Wire item adds a subwire to an existing wire: runtime with_added_subwire(existing, clicked_face) adds clicked_face.opposite() keeps other subwires None when attached plus test; support WireItemPart ItemPart::use_on attached to 18 wire-family items, add_subwire_to_wire player level block_face_sturdy SupportType::Full same-block check property write via write_state keeping block entity wire queued for solve, consume_one shrink(1) unless creative, dir_from_step; e2e phase survival wire [down=true] stone north ctl interact south -> north=true down=true stack 2->1 second click spends nothing stick counterfactual north=false; 85 tests. In game state 0,64,70 down=true north=true wire item consumed 2->1; state 2,64,70 down=true north=false; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming unpowered AND gate lit. Red 50498090102 E0425 with_added_subwire EXIT:101; green 50499399502: 85 passed, clippy 0 warnings, package x2 byte-identical 242,986 B sha256 3255a99715cb6a5dd28e2b45739cd4de57c94a131c4a18ccfb336e09c042e54c, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "a51234a7ee9e70305981674e31c5edd7bd7e4bc1c23c34f0300eb32645f870a3"
+changelog = """Pulse gate 2-tick clear as a saved scheduled block tick: runtime PULSE_CLEAR_DELAY = PULSE_DURATION + 1 and pulse_clear_delay(stored_b, world_b) only rising edge schedules plus test; removed PulseTick/pulse_tick; support neighbor_changed schedules clear on pulse gate rising edge (world_input_b), new PulseClearPart::tick_block drops powered keeps input_b marks tick handled, removed clearing map clear_due_pulses eviction; e2e pulse sampling reads gate and lamp; persistence phase at 2000,64,0 arm B + teleport 512 away assert loaded:false then input_b=true,powered=false after return with no-unload and stone controls; 84 tests. In game away read block air loaded false then morered:pulse_gate[facing=down,input_b=true,powered=false,rotation=0] lamp lit=false; default PASS + EXIT:0, inverted SELFTEST=1 FAIL EXIT:1 naming expected lit=true got minecraft:redstone_lamp lit=false. Red in game 50428910562 against 0.2.4 FAIL expected state contain input_b=true,powered=false got powered=true EXIT:1; red unit 50431695620 E0425 cannot find pulse_clear_delay; green 50483103335 re-proved 50486821082: 84 passed, clippy 0 warnings, package x2 byte-identical 240,392 B sha256 a51234a7ee9e70305981674e31c5edd7bd7e4bc1c23c34f0300eb32645f870a3, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-17"
 game = "26.3"

@@ -59,14 +59,14 @@ const VIEW_USAGES: &[&str] = &[
     "perm info",
     "perm roles",
     "perm tracks",
-    "perm tree [filter:word]",
+    "perm tree [filter:permissions:filter]",
     "perm log [page:integer]",
     "perm user <player:player_name> info",
     "perm user <player:player_name> menu",
     "perm user <player:player_name> permission check <node:permissions:node>",
-    "perm role <role:word> info",
-    "perm role <role:word> menu",
-    "perm track <track:word> info",
+    "perm role <role:permissions:role> info",
+    "perm role <role:permissions:role> menu",
+    "perm track <track:permissions:track> info",
 ];
 
 const EDIT_USAGES: &[&str] = &[
@@ -74,12 +74,12 @@ const EDIT_USAGES: &[&str] = &[
     "perm user <player:player_name> permission set <spec:permissions:set_spec>",
     "perm user <player:player_name> permission settemp <spec:permissions:settemp_spec>",
     "perm user <player:player_name> permission unset <node:permissions:node>",
-    "perm user <player:player_name> parent add <role:word>",
-    "perm user <player:player_name> parent addtemp <role:word> <duration:word>",
-    "perm user <player:player_name> parent remove <role:word>",
-    "perm user <player:player_name> addtemp <role:word> <duration:word>",
-    "perm user <player:player_name> promote <track:word>",
-    "perm user <player:player_name> demote <track:word>",
+    "perm user <player:player_name> parent add <role:permissions:role_ref>",
+    "perm user <player:player_name> parent addtemp <role:permissions:role_ref> <duration:word>",
+    "perm user <player:player_name> parent remove <role:permissions:role_ref>",
+    "perm user <player:player_name> addtemp <role:permissions:role_ref> <duration:word>",
+    "perm user <player:player_name> promote <track:permissions:track_ref>",
+    "perm user <player:player_name> demote <track:permissions:track_ref>",
     "perm user <player:player_name> meta set <key:word> <value:text>",
     "perm user <player:player_name> meta unset <key:word>",
     "perm user <player:player_name> meta setprefix <value:text>",
@@ -87,26 +87,110 @@ const EDIT_USAGES: &[&str] = &[
     "perm user <player:player_name> meta removeprefix",
     "perm user <player:player_name> meta removesuffix",
     "perm user <player:player_name> clear",
-    "perm role <role:word> create [weight:integer]",
-    "perm role <role:word> delete",
-    "perm role <role:word> setweight <weight:integer>",
-    "perm role <role:word> permission set <spec:permissions:set_spec>",
-    "perm role <role:word> permission settemp <spec:permissions:settemp_spec>",
-    "perm role <role:word> permission unset <node:permissions:node>",
-    "perm role <role:word> parent add <parent:word>",
-    "perm role <role:word> parent remove <parent:word>",
-    "perm role <role:word> meta set <key:word> <value:text>",
-    "perm role <role:word> meta unset <key:word>",
-    "perm role <role:word> meta setprefix <value:text>",
-    "perm role <role:word> meta setsuffix <value:text>",
-    "perm role <role:word> meta removeprefix",
-    "perm role <role:word> meta removesuffix",
-    "perm track <track:word> create",
-    "perm track <track:word> delete",
-    "perm track <track:word> append <role:word>",
-    "perm track <track:word> insert <role:word> <position:integer>",
-    "perm track <track:word> remove <role:word>",
+    "perm role <role:permissions:role> create [weight:integer]",
+    "perm role <role:permissions:role> delete",
+    "perm role <role:permissions:role> setweight <weight:integer>",
+    "perm role <role:permissions:role> permission set <spec:permissions:set_spec>",
+    "perm role <role:permissions:role> permission settemp <spec:permissions:settemp_spec>",
+    "perm role <role:permissions:role> permission unset <node:permissions:node>",
+    "perm role <role:permissions:role> parent add <parent:permissions:role_ref>",
+    "perm role <role:permissions:role> parent remove <parent:permissions:role_ref>",
+    "perm role <role:permissions:role> meta set <key:word> <value:text>",
+    "perm role <role:permissions:role> meta unset <key:word>",
+    "perm role <role:permissions:role> meta setprefix <value:text>",
+    "perm role <role:permissions:role> meta setsuffix <value:text>",
+    "perm role <role:permissions:role> meta removeprefix",
+    "perm role <role:permissions:role> meta removesuffix",
+    "perm track <track:permissions:track> create",
+    "perm track <track:permissions:track> delete",
+    "perm track <track:permissions:track> append <role:permissions:role_ref>",
+    "perm track <track:permissions:track> insert <role:permissions:role_ref> <position:integer>",
+    "perm track <track:permissions:track> remove <role:permissions:role_ref>",
 ];
+
+/// The SDK passes no host to completion. Only consult local grants when this
+/// mod is the selected handler. A missing sender has no verifiable authority.
+fn can_suggest(state: &mut store::State, sender: &CommandSender, node: &str) -> bool {
+    if !state.dedicated || state.broken.is_some() {
+        return false;
+    }
+    let operator = sender.permission().level() >= 3;
+    if !state.asked {
+        return operator;
+    }
+    if state.user_broken(sender.uuid()).is_some() {
+        return false;
+    }
+    let (config, user) = state.view(sender.uuid());
+    operator || resolve::resolve_bool(&config.roles, Some(user), node, resolve::now()) == Some(true)
+}
+
+pub enum NameArgument {
+    Tree,
+    Role,
+    Track,
+    RoleRef,
+    TrackRef,
+}
+
+impl CommandArgumentType for NameArgument {
+    fn kind(&self) -> CommandArgumentKind {
+        match self {
+            Self::Tree => CommandArgumentKind::Greedy,
+            _ => CommandArgumentKind::Word,
+        }
+    }
+
+    fn parse(&self, input: &str) -> Result<String, CommandArgumentError> {
+        // Creation shares the leading role and track arguments with lookups.
+        Ok(input.to_owned())
+    }
+
+    fn suggest(&self, sender: Option<&CommandSender>, prefix: &str) -> Vec<CommandSuggestion> {
+        let Some(sender) = sender else {
+            return Vec::new();
+        };
+        store::with(|state| {
+            let allowed = match self {
+                Self::Tree => can_suggest(state, sender, VIEW),
+                Self::RoleRef | Self::TrackRef => can_suggest(state, sender, EDIT),
+                Self::Role | Self::Track => {
+                    can_suggest(state, sender, VIEW) || can_suggest(state, sender, EDIT)
+                }
+            };
+            if !allowed {
+                return Vec::new();
+            }
+            let prefix = prefix.to_ascii_lowercase();
+            let names: Vec<&String> = match self {
+                Self::Tree => {
+                    let mut nodes: Vec<_> = state
+                        .seen
+                        .keys()
+                        .map(|(name, _)| name)
+                        .filter(|name| name.to_ascii_lowercase().contains(&prefix))
+                        .collect();
+                    nodes.dedup();
+                    nodes
+                }
+                Self::Role | Self::RoleRef => state
+                    .config
+                    .roles
+                    .keys()
+                    .filter(|name| name.starts_with(&prefix))
+                    .collect(),
+                Self::Track | Self::TrackRef => state
+                    .config
+                    .tracks
+                    .keys()
+                    .filter(|name| name.starts_with(&prefix) && crate::model::valid_name(name))
+                    .collect(),
+            };
+            names.into_iter().map(CommandSuggestion::new).collect()
+        })
+        .unwrap_or_default()
+    }
+}
 
 fn known_node_suggestions(prefix: &str) -> Vec<CommandSuggestion> {
     let (negated, bare) = match prefix.strip_prefix('-') {
@@ -508,7 +592,7 @@ fn send_help(host: &mut dyn ServerHost) {
             "/perm tree [filter]",
             "/perm tree",
             true,
-            "browse registered permission nodes",
+            "browse nodes or filter by part of a name",
         ),
         ("/perm log [page]", "/perm log", true, "view the audit log"),
         (
@@ -687,8 +771,9 @@ fn tree(host: &mut dyn ServerHost, filter: String) {
             format!(" ({filter})")
         };
         let mut out = vec![s.messages.get("tree-header", &[("filter", &shown_filter)])];
+        let search = filter.to_ascii_lowercase();
         for ((name, ty), default) in &s.seen {
-            if name.starts_with(&filter) {
+            if name.to_ascii_lowercase().contains(&search) {
                 out.push(s.messages.get(
                     "tree-line",
                     &[
@@ -1581,6 +1666,51 @@ fn track(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn completion_respects_view_and_edit_and_searches_seen_nodes() {
+        let _serial = store::SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let dir =
+            std::env::temp_dir().join(format!("permissions-completion-{}", std::process::id()));
+        store::load(Box::new(store::FsDisk(dir)), Default::default());
+        let sender = CommandSender::default();
+        let complete = |arg: NameArgument, prefix: &str| {
+            arg.suggest(Some(&sender), prefix)
+                .into_iter()
+                .map(|s| s.text)
+                .collect::<Vec<_>>()
+        };
+        use NameArgument::*;
+        store::with(|state| {
+            state.dedicated = true;
+            state.seen.insert(
+                ("blocklog.lookup".into(), PermissionValueType::Boolean),
+                NodeDefault::Nobody,
+            );
+            state
+                .user(sender.uuid())
+                .permissions
+                .push(Grant::new(VIEW, true, None));
+        });
+        assert!(complete(Role, "").is_empty());
+        store::with(|state| state.asked = true);
+        assert!(Tree.suggest(None, "").is_empty());
+        assert_eq!(complete(Tree, "LOOK"), ["blocklog.lookup"]);
+        assert_eq!(complete(Role, "AD"), ["admin"]);
+        assert_eq!(complete(Track, "st"), ["staff"]);
+        assert!(complete(RoleRef, "").is_empty());
+        assert!(complete(TrackRef, "").is_empty());
+        store::with(|state| {
+            state.user(sender.uuid()).permissions = vec![Grant::new(EDIT, true, None)]
+        });
+        assert!(complete(Tree, "").is_empty());
+        assert_eq!(complete(Role, "he"), ["helper"]);
+        assert_eq!(complete(Track, "st"), ["staff"]);
+        assert_eq!(complete(RoleRef, "he"), ["helper"]);
+        assert_eq!(complete(TrackRef, "st"), ["staff"]);
+        assert_eq!(Role.parse("newrole").unwrap(), "newrole");
+        assert_eq!(Track.parse("newtrack").unwrap(), "newtrack");
+    }
 
     #[test]
     fn node_specs_parse_unquoted_wildcards_and_luckperms_settemp_order() {

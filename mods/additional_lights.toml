@@ -26,6 +26,17 @@ categories = ["decoration"]
 tags = ["port", "lighting", "decoration", "blocks"]
 
 [[versions]]
+version = "3.1.5"
+published = "2026-12-18"
+game = "26.3"
+file = "additional_lights.hmod"
+sha256 = "8183fb780b7f2ce953fcdd653eb254e2410b35af2d04272441a0afd871f27df4"
+changelog = """Re-cut additional_lights at pin 7ec3f5b in the current content format and close the three schema gaps.
+
+The 7ec3f5b content schema now expresses per-state light (torch normal 14 / soul 10 / light 15), collision shapes (lamp noCollision) and wall placement (the floor-torch item places its wall form). Content was regenerated reproducibly (671 files, gen_content.py --check clean) and all 1548 states plus drops/recipes/tag/items/placement asserted hosted in run 50205918466: default e2e PASS/EXIT:0, inverted SELFTEST EXIT:1, package x2 byte-identical, cargo horizon-mod check/fits exit 0. Package: 266,039 B, sha256 8183fb780b7f2ce953fcdd653eb254e2410b35af2d04272441a0afd871f27df4.
+"""
+
+[[versions]]
 version = "3.1.4"
 published = "2026-11-09"
 game = "26.3"

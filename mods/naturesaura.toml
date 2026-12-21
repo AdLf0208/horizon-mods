@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "a53cb0c283d4205f0ce3ce703e03f181bff76aa7ef21cce22e024161bc70c1f0"
+changelog = """Gold leaf item and altar gold_powder row: carry naturesaura:gold_leaf item (4 generated content files + creative tab), altar crushing-catalyst row makes gold_powder x4 for 2,000 aura over 20 ticks (container 10,000 -> 8000), plain stone differential leaves leaf and 10,000-aura container untouched; new unit family-rule test; 122 tests. In game phase AM gold leaf -> gold_powder x4 at exact aura cost 2,000 and untouched differential; default PASS + EXIT:0, family SELFTEST=altar-goldleaf EXIT:1 naming output gold_powder x4 vs expected leaf x1. Red 50441240165 e2e failed Unknown item naturesaura:gold_leaf then empty slot EXIT:1 (ladder green 122); green 50459234335: 122 tests, clippy 0 warnings, package x2 byte-identical 182,101 B sha256 a53cb0c283d4205f0ce3ce703e03f181bff76aa7ef21cce22e024161bc70c1f0, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-17"
 game = "26.3"

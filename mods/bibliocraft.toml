@@ -31,6 +31,59 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "c8dda52337f754fa825b29793ff52c541a4505344d989f40561a0ab70f321a6f"
+changelog = """Fancy signs: oak fancy sign block/item with facing, wall and hanging forms, waxing/unwaxing, Dinnerbone flip, line-16 refusal, /bibliocraft sign read/write both faces, saved block entity compound, wall-sign break drop, tags and state matrix; editor screen replaced by /bibliocraft sign. 108 tests, 0 warnings; hosted red 50609774951 (missing sign symbols), green 50654729554 SHOT_GATE=PASS frames=20 (1 read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (3,259,986 B, sha256 c8dda52337f754fa825b29793ff52c541a4505344d989f40561a0ab70f321a6f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "794422404b7374416c4f117c80a401115d067a57f7e18c4410019824b0248a93"
+changelog = """Tool racks: 12 tool-rack blocks (facing wall mount) with 4-slot capacity-one tool_rack_tools container, 2x2 hit-grid clicks, access only from facing side, carried #c:tools tag (10 entries), menu 4 slots, 8/8 states bound, recipes/loot/models; 100 tests, 0 warnings; hosted run 50604225281 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (axe stored via menu, sword cell slot 3 vs slot 0 axe, stone refused, back-side stores nothing, barrel differential) and SELFTEST EXIT:1. Package built twice byte-identical (3,192,824 B, sha256 794422404b7374416c4f117c80a401115d067a57f7e18c4410019824b0248a93), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "1d3e135f30b7e778d4e6ead7326ad6d0204714c53621aa885095926f4887eaaa"
+changelog = """Fancy armour stands: 13 stand blocks (12 woods + iron, half/facing/waterlogged), lower-half block entity with 4 equipment-filtered slots + menu, two-block placement/orphan/survival rules, click-to-menu and hand-swap, label support rule; 96 tests, 0 warnings; hosted run 50590736260 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (both halves place/read back, menu opens, helmet stored/taken, chestplate handed back, hand fills, lower break drops stand + chestplate, 16/16 states bind, label removed with support) and SELFTEST EXIT:1. Package built twice byte-identical (3,158,541 B, sha256 1d3e135f30b7e778d4e6ead7326ad6d0204714c53621aa885095926f4887eaaa), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "c6004064cc5e490c5999e532950b4aac6c3cfdc41a39f6e8944d1acabd9d90db"
+changelog = """Bibliocraft labels: 12 wooden label blocks (facing shape, occludes false, dynamic_light), shared label block entity with 3 one-capacity slots, label menu upstream layout, sneak-click open, plain-click forward to block behind, /bibliocraft label readout; 91 tests, 0 warnings; hosted run 50568911736 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (menu slot read/write, stone->written_book conflict, forward to chest) and SELFTEST EXIT:1 (slot 0 held written_book not stone). Package built twice byte-identical (3,107,932 B, sha256 c6004064cc5e490c5999e532950b4aac6c3cfdc41a39f6e8944d1acabd9d90db), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "a94f92435a69643c25dcf5bd235041e89fae35ecaa341dff8af95ac1a371b693"
+changelog = """Printing table family: bibliocraft printing_table and iron_printing_table blocks share a block entity with an 11-slot menu, bibliocraft:printing_table recipe type/page-binding serializer, and written typewriter pages in the 3x3 grid plus leather -> written book after 200 ticks; upstream line-break defect fixed; 85 tests, 0 warnings; hosted run 50529607124 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (3,075,695 B, sha256 a94f92435a69643c25dcf5bd235041e89fae35ecaa341dff8af95ac1a371b693), check/fits EXIT:0; 1 frame read-open, 15 frames hashed and PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "7c09da4da34146f7efa2c7649326cdf1e7266ad60ffc3cf1ae9cbfcad603cbee"
+changelog = """Typewriter family: 17 blocks (clear+16 colours) facing x paper enum x waterlogged, 11-box outline and 4-box collision; typewriter block entity paper input/page output with hopper faces; click paper in finished page out; typewriter_page item; typewriter_page_cloning crafting kind serializer; 17 recipes, 17 loot tables, tags, 9 sounds in 5 events, 2 textures, 144 models; /bibliocraft typewriter command, 80 tests. In game placed facing south paper 0 waterlogged false; paper click input minecraft:paper x1; 14 typed lines output bibliocraft:typewriter_page x1 sounds 14/1/1/0; empty hand takes it; cloning result count 3 with LINE0..LINE13 custom_data; lectern control copies nothing; 8 paper stages + 4 states bind; clear and red recipes craft; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming typewriter. Red 50443462495 E0432/E0599 missing seven symbols EXIT:101; green 50462717020: 80 tests, clippy 0 warnings, package x2 byte-identical 3,052,519 B sha256 7c09da4da34146f7efa2c7649326cdf1e7266ad60ffc3cf1ae9cbfcad603cbee, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-17"
 game = "26.3"

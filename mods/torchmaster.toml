@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-18"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "b90a98476baa815c85d038ac1528a36e6838faf663155f44d4fd5786b99a444f"
+changelog = """Apply entity-list overrides at the phantom veto and widened artificial-spawn path, not just natural path (upstream consults one entity list at every spawn gate, FilteredLightManager.shouldBlockEntityType); override phantom 1 with -minecraft:phantom, skeleton 0->0->4 with widened path.\n\nProven hosted in run 50296607327 at 7ec3f5b: 64 unit tests pass (red run 50294241561 failed 12 compile errors in new tests), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 63,530 B sha256 b90a98476baa815c85d038ac1528a36e6838faf663155f44d4fd5786b99a444f."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-17"
 game = "26.3"

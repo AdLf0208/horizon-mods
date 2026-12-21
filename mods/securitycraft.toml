@@ -31,6 +31,122 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.36"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "70b3c1d46e1a3b6beba4400f981cbd828e1459267bebdb5a389a6c65fa648ca7"
+changelog = """Reinforced nether brick slab pair: 123rd pair converts minecraft:nether_brick_slab to securitycraft:reinforced_nether_brick_slab carrying waterlogged and type top with six-state declaration, vanilla hardness 2.0, item/block/lang/tag; 314 tests, 0 warnings; hosted red 50651896887 (312 passed 2 failed), green 50653327373 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 phase 145 and named SELFTEST=nether-brick-slab 50655822953 EXIT:1. Package built twice byte-identical (499,417 B, sha256 70b3c1d46e1a3b6beba4400f981cbd828e1459267bebdb5a389a6c65fa648ca7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.35"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "1ec00052200b875a51cf8aae886ba58e3661835b2f0527f9d100513585510d0d"
+changelog = """Mud brick slab pair (122nd): reinforced_mud_brick_slab <-> minecraft:mud_brick_slab copying type+waterlogged, carried blockstate/models/item/loot/tag/lang/tab; 312 tests, 0 warnings; hosted red 50632393261 (310 passed 2 failed), green 50640530613 SHOT_GATE=PASS frames=4 + counterfactual 50643051734, default e2e PASS EXIT:0 (phase 144 converts type=top,waterlogged=true exact readback) and SELFTEST=mud-brick-slab EXIT:1. Package built twice byte-identical (496,717 B, sha256 1ec00052200b875a51cf8aae886ba58e3661835b2f0527f9d100513585510d0d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.34"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "c418ca4994c7c42d1350f0bb20533e2f31531cb4d7c5a6512360399ff31a096d"
+changelog = """Mossy stone brick slab pair (121st): reinforced_mossy_stone_brick_slab <-> minecraft:mossy_stone_brick_slab copying type+waterlogged, carried blockstate/models/item/loot/tag/lang/tab; 310 tests, 0 warnings; hosted red 50625283054 (308 passed 2 failed), green 50625971271 SHOT_GATE=PASS frames=4 + counterfactual 50628008773, default e2e PASS EXIT:0 (phase 143 converts type=top,waterlogged=true exact readback) and SELFTEST=mossy-stone-brick-slab EXIT:1. Package built twice byte-identical (494,078 B, sha256 c418ca4994c7c42d1350f0bb20533e2f31531cb4d7c5a6512360399ff31a096d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.33"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "03e4dce58441f24905500aa876be720f49449cb5abc19128c34b34b554757a5f"
+changelog = """Mossy cobblestone slab conversion pair (120th): reinforced_mossy_cobblestone_slab <-> minecraft:mossy_cobblestone_slab copying type+waterlogged, carried blockstate/models/item/loot/tag/lang/tab; 308 tests, 0 warnings; hosted red 50615011271 (306 passed 2 failed), green 50616859831 SHOT_GATE=PASS frames=1 + counterfactual 50619842762, default e2e PASS EXIT:0 (phase 142 converts type=top,waterlogged=true exact readback) and SELFTEST=mossy-cobblestone-slab EXIT:1. Package built twice byte-identical (491,266 B, sha256 03e4dce58441f24905500aa876be720f49449cb5abc19128c34b34b554757a5f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.32"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "19b35356e9d682722c633fa230663bf66c86eb657208bc108672059382819658"
+changelog = """Mangrove slab conversion pair (119th): reinforced_mangrove_slab <-> minecraft:mangrove_slab with waterlogged copy, carried blockstate/models/item/loot; 306 tests, 0 warnings; hosted runs 50604550048/50608756643 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 141 converts type=top,waterlogged=true readback exact) and SELFTEST=mangrove-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (488,435 B, sha256 19b35356e9d682722c633fa230663bf66c86eb657208bc108672059382819658), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.31"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "3a3fefe4606cb0f9ba79ac6f2f693217097f8e6e7416616a27ec4bd3c5ff7bc9"
+changelog = """Jungle slab conversion pair (118th): reinforced_jungle_slab <-> minecraft:jungle_slab with waterlogged copy, carried blockstate/models/item/loot; 304 tests, 0 warnings; hosted runs 50595986204/50598509409 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 140 converts type=top,waterlogged=true readback exact) and SELFTEST=jungle-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (485,775 B, sha256 3a3fefe4606cb0f9ba79ac6f2f693217097f8e6e7416616a27ec4bd3c5ff7bc9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.30"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "0a8f4815a3a29c236e0bb4f40a99f11cc82d0cd17209090350570cc88b4458b0"
+changelog = """Granite slab conversion pair (117th): reinforced_granite_slab <-> minecraft:granite_slab with waterlogged copy, carried blockstate/models/item/loot; 302 tests, 0 warnings; hosted runs 50587793641/50591302222 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 139 converts type=top,waterlogged=true readback exact) and SELFTEST=granite-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (483,149 B, sha256 0a8f4815a3a29c236e0bb4f40a99f11cc82d0cd17209090350570cc88b4458b0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.29"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "773a49d434bd5280edc2967970663faf603a3b19bc4165059503c591930a0996"
+changelog = """Exposed cut copper slab conversion pair (116th): reinforced_exposed_cut_copper_slab <-> minecraft:exposed_cut_copper_slab with waterlogged copy, carried blockstate/models/item/loot; 300 tests, 0 warnings; hosted runs 50581548626/50583420689 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 138 converts type=top,waterlogged=true readback exact) and SELFTEST=exposed-cut-copper-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (480,562 B, sha256 773a49d434bd5280edc2967970663faf603a3b19bc4165059503c591930a0996), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.28"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "46c02eab993aaaf1706d0a752872d11e2f04d96f049ba27cfdfaa61b63815794"
+changelog = """End stone brick slab conversion pair (115th): reinforced_end_stone_brick_slab <-> minecraft:end_stone_brick_slab with waterlogged copy, carried blockstate/models/item/loot; 298 tests, 0 warnings; hosted runs 50573390668/50576486562 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phases 1-137) and SELFTEST=end-stone-brick-slab EXIT:1 (waterlogged not copied inversion). Package built twice byte-identical (477,739 B, sha256 46c02eab993aaaf1706d0a752872d11e2f04d96f049ba27cfdfaa61b63815794), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.27"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "93a2ed8cc468445aa079a49e59f69a285bb95ddec6ab0e89bdbf09701ceacae0"
+changelog = """Diorite slab pair (114th conversion): reinforced_diorite_slab from minecraft:diorite_slab copying type and waterlogged, carried jar models/loot and 26.3 declarations; 296 tests, 0 warnings; hosted run 50564847912 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (diorite_slab[type=top,waterlogged=true] -> reinforced_diorite_slab[type=top,waterlogged=true]) and scoped inversion 50567586938 SELFTEST=diorite-slab EXIT:1 (waterlogged not copied). Package built twice byte-identical (474,964 B, sha256 93a2ed8cc468445aa079a49e59f69a285bb95ddec6ab0e89bdbf09701ceacae0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.26"
+published = "2026-12-19"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "ba4c9c0ef4a81c10121dd504bbc176dcdd3018ceed70a64200cd84efc52c551a"
+changelog = """Deepslate tile slab pair (113th reinforced slab conversion): reinforced_deepslate_tile_slab from minecraft:deepslate_tile_slab copying both slab type and waterlogged; 294 tests, 0 warnings; hosted run 50545772851 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0; scoped inversion 50548345073 EXIT:1 (waterlogged not copied at expectation). Package built twice byte-identical (472,361 B, sha256 ba4c9c0ef4a81c10121dd504bbc176dcdd3018ceed70a64200cd84efc52c551a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.25"
+published = "2026-12-19"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "83f596d506ed109620c1ad7af6f816b626f1c6665fbc03fa68ab6d3965052297"
+changelog = """Deepslate brick slab conversion pair (112th): securitycraft reinforced_deepslate_brick_slab <-> minecraft:deepslate_brick_slab including type x waterlogged state copy; 292 tests, 0 warnings; hosted run 50529174312 default e2e PASS EXIT:0 and SELFTEST=deepslate-brick-slab EXIT:1. Package built twice byte-identical (469,594 B, sha256 83f596d506ed109620c1ad7af6f816b626f1c6665fbc03fa68ab6d3965052297), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.3.24"
+published = "2026-12-19"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f2348b85341dc1627c55ae68987ac8e3de9e8a5cb16bf3b564f1b4a83301cc05"
+changelog = """Dark prismarine slab pair: reinforced_dark_prismarine_slab converts to minecraft:dark_prismarine_slab carrying type and waterlogged copied from vanilla templates; 111 pairs; runtime PAIRS 110->111 plus properties arm and 2 tests; six jar-byte content files + item definition + block declaration + lang creative tab pickaxe tag; e2e phase 133; 290 tests. In game minecraft:dark_prismarine_slab[type=top,waterlogged=true] -> securitycraft:reinforced_dark_prismarine_slab[type=top,waterlogged=true] parsed; default PASS + EXIT:0, inverted SELFTEST=dark-prismarine-slab EXIT:1 naming waterlogged NOT copied. Red 50476751203 288 passed 2 failed new tests EXIT:101; green 50484549076: 290 passed, clippy 0 warnings, package x2 byte-identical 466,833 B sha256 f2348b85341dc1627c55ae68987ac8e3de9e8a5cb16bf3b564f1b4a83301cc05, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.3.18"
 published = "2026-12-17"
 game = "26.3"

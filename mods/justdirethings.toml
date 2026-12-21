@@ -31,6 +31,59 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "e08dd603471f484cdde4127d1a54da447284545233ab9a33b14022633acec405"
+changelog = """Pocket Generator crafting recipe carried and proven in game: carried recipe unlocks and crafts pocket_generator in the pocket grid; crafted generator opens its menu with coal in container slot 300; 98 tests, 0 warnings; hosted red 50648970972 (recipe unknown / output missing), iterations 50652854210 and 50655182500 harness fixes, green 50658958251 SHOT_GATE=PASS frames=27 (2 read-open/deleted) default e2e PASS EXIT:0 and SELFTEST=pocketrecipe 50666878765 EXIT:1. Package built twice byte-identical (148,389 B, sha256 e08dd603471f484cdde4127d1a54da447284545233ab9a33b14022633acec405), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "7bbe6aea0d1601d57ccb9b5ba0e1919647609ac6de3e81cfbe49936b09b2cd97"
+changelog = """Pocket Generator generation: runtime::Pocket rules (fe_per_tick, worth, try_burn, load, normalise), burn_pocket over minecraft:container slot0 + forge_energy/pocket_burn components on inventory_tick and drain_machine_slot before drain, use_item/menu chest menu; coal 400 ticks x60=24,000 FE; 98 tests, 0 warnings; hosted red 50625214550 (91 passed 7 failed), green 50631760365 and family 50640824953 SHOT_GATE=PASS frames=26 (2 read-open/deleted), default e2e PASS EXIT:0 (pocket menu coal slot300; burn 344/400 mult1 worth24000; after burn 24000 FE; full buffer still burns item kept 24000) and SELFTEST=pocket EXIT:1. Package built twice byte-identical (147,935 B, sha256 7bbe6aea0d1601d57ccb9b5ba0e1919647609ac6de3e81cfbe49936b09b2cd97), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "3ebf4aeb87a11d6f05205c8e8e2a669c0f21cde1db91ad69197e24e41141d675"
+changelog = """Transmitter network energy balance: runtime balanced_network (average, remainder first, already-balanced unchanged) + balance_network collects area-scan transmitters self first nearest first reading peers saved energy and writing targets in one transaction merge_data; scanned transmitter balanced not area-charged; 91 tests, 0 warnings; hosted red 50616848560 (88 passed 3 failed), green 50617913403 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (two adjacent transmitters balance 10,000/0 -> 5,000 each total conserved while generator keeps 2,000 FE) and SELFTEST=balance EXIT:1. Package built twice byte-identical (139,848 B, sha256 3ebf4aeb87a11d6f05205c8e8e2a669c0f21cde1db91ad69197e24e41141d675), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "2a994d6714353d635e10b7d28d57725e9425ca2fe4d55d5e038757734b378e20"
+changelog = """Energy Transmitter machine-slot battery drain: item energy capability on pocket generator, drain_machine_slot transmitPower/credit rules and slot info line; 86 tests, 0 warnings; hosted run 50550882438 default e2e PASS EXIT:0 (item 200000->158000 FE, buffer 42000; full buffer keeps 5000; unpowered drains nothing; coal 0) and SELFTEST=itemslot 50559837992 EXIT:1. Package built twice byte-identical (138,233 B, sha256 2a994d6714353d635e10b7d28d57725e9425ca2fe4d55d5e038757734b378e20), check/fits EXIT:0; frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "e50bb7ae24acb187619583adfc6d10a07a579a585f115f982c3cad0635165c31"
+changelog = """Energy Transmitter filter: FilterEntry/FilterSettings accept/describe and Transmitter filter state, 10-slot menu with nine filter slots and saved allowlist/compareNBT keys, filter checks each scanned block's clone item; 82 tests, 0 warnings; hosted run 50531286912 default e2e PASS EXIT:0 (empty/blocklisted/allowlist/other-item cases; filter slots hold one) and SELFTEST=filter EXIT:1. Package built twice byte-identical (134,623 B, sha256 e50bb7ae24acb187619583adfc6d10a07a579a585f115f982c3cad0635165c31), check/fits EXIT:0, SHOT_GATE=PASS frames=22; 3 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "a861e99a3144737c15298c651ce1b28adbee4ded15db2c4ee00d9b0d98ee5264"
+changelog = """Energy Transmitter area scan with per-block loss: runtime radius field + clamp, area_positions, loss, charge plus 4 tests; lib area save key info field /justdirethings area tick charge_area with rolled-back canReceive probe one transaction per receiver; e2e slice-17 phase SELFTEST=areascan; 78 tests. In game radius 2 source=0 near=980 far=0, radius 4 source=0 far=960; default PASS + EXIT:0, inverted SELFTEST=areascan EXIT:1 naming far receiver got 960 FE its lossy amount. Red 50461530376 74 passed 4 failed new tests EXIT:101; green 50478805368: 78 passed, clippy 0 warnings, package x2 byte-identical 130,868 B sha256 a861e99a3144737c15298c651ce1b28adbee4ded15db2c4ee00d9b0d98ee5264, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-18"
 game = "26.3"

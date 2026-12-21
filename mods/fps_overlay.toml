@@ -26,6 +26,14 @@ categories = ["utility"]
 tags = ["fps", "hud", "performance", "frame-time"]
 
 [[versions]]
+version = "3.0.3"
+published = "2026-12-20"
+game = "26.3"
+file = "fps_overlay-3.0.3.hmod"
+sha256 = "19180237326238ce51c0ddcf4b819800d7dabfb70ef0a3c670834cbc274add53"
+changelog = "Rebuilt against Mod SDK 7ec3f5b (Nightly 2026-12-13) so the Wasm module no longer imports the disallowed ClientHost::clipboard_text calls. Compatible with Nightly 7ec3f5b, Nightly c666da0, and newer builds. No feature changes."
+
+[[versions]]
 version = "3.0.2"
 published = "2026-11-21"
 game = "26.3"

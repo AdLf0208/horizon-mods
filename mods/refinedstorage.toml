@@ -32,6 +32,58 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "6e3468ea9473fe5567064dab49e963c27f1210a1d1b7908cc87e03552bfd1fea"
+changelog = """Detector menu and screen: content menu detector.json with filter slot 300, amount field (typed digits + Set, +1/+10/+64/-1/-10/-64 increments), mode button UNDER/EQUAL/ABOVE cycle stored in data slots, own open_menu from use_item_on/use_without_item; 208 tests, 0 warnings; hosted run 50589416966 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (filter slot diamond -> resource diamond 4 under network 5 unpowered; mode button walk with lamp lit only ABOVE; typed 10 Set; increments 10/20/10/0) and SELFTEST=detectormenu EXIT:1. Package built twice byte-identical (795,220 B, sha256 6e3468ea9473fe5567064dab49e963c27f1210a1d1b7908cc87e03552bfd1fea), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "4124475075bf2f666d2ae60d8ad6300c1502b99a6417de000f1f2548e64016b8"
+changelog = """Detector redstone signal: DetectorRedstone rule (always signal source, weak/analog 15 while powered, strong 0), Network Part wiring for detector family; 201 tests, 0 warnings; hosted run 50567242133 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (powered detector dust power=15, lamp lit, comparator powered, ABOVE 10 zeroes) and SELFTEST=detectorsignal EXIT:1. Package built twice byte-identical (786,068 B, sha256 4124475075bf2f666d2ae60d8ad6300c1502b99a6417de000f1f2548e64016b8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "d57d61414f0eb065cd8eda0c1ccf2819a534631d3cdff24f3ca6b1be53f016a0"
+changelog = """Detector direction and waterlogged states: declared direction/waterlogged beside powered on 16 detector blocks (384 state variants), jar directional models and textures, detector_node connection rule (back face opposite direction refused) and placement direction=clickedFace.opposite(); 200 tests, 0 warnings; hosted run 50542552146 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (east direction joins east, refuses west, rotated white detector 3/1 vs base 2, waterlogged=true, placed north reads direction=south) and SELFTEST=detectordirection EXIT:1. Package built twice byte-identical (783,598 B, sha256 d57d61414f0eb065cd8eda0c1ccf2819a534631d3cdff24f3ca6b1be53f016a0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "a974338ab3c243a7bd9220b75abaf4a17488be899efd8f6dc01cb5fa2c8bf829"
+changelog = """Dyed detectors: 15 dyed detector blocks/items generated from the jar palette and tags, with the detector rule reading the dye color and the network; 199 tests, 0 clippy warnings; hosted run 50502245990 default e2e PASS EXIT:0 (147/147 recipes, 144 controls) and SELFTEST=dyeddetector EXIT:1; package built twice byte-identical (746,495 B, sha256 a974338ab3c243a7bd9220b75abaf4a17488be899efd8f6dc01cb5fa2c8bf829), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "0c88bd3b2c3bcf5a0b634ed23d33fcddde15bd513b195416d89f5c8de4c55b48"
+changelog = """Dyed controllers: runtime DYED_CONTROLLERS 15 ids, Kind::from_block maps dyed controllers to Controller, energy_property(current, stored, capacity) plus 2 tests; support Keys.dyed_controllers kind_of branch block-entity block list controller energy buffer on all 16 controller blocks and controller_tick reading block property instead of position cache; gen_dyed_controllers.py generates 92 JSON files 15 block declarations/blockstates/item models/definitions/loot tables, 16 coloring recipes, #refinedstorage:controllers tag, 15 jar block models and 15 cutout textures; creative tab pickaxe tag en_us names; e2e dyed-controller phase; 198 tests. In game White Controller on network beside cable grid and storage charges 1000/1000 FE was 0, grid menu emerald x2 at slot 300, cable grid gold x3, white grid diamond x2, crafting/pattern/processing/portable legs; default PASS + EXIT:0 (131/131 recipes, 128 controls), inverted SELFTEST=dyedcontroller EXIT:1. Red 50459819414 196 passed 2 failed new tests EXIT:101; green final 50482422101 after README commit: 198 passed, clippy 0 warnings, package x2 byte-identical 717,959 B sha256 0c88bd3b2c3bcf5a0b634ed23d33fcddde15bd513b195416d89f5c8de4c55b48, check/fits EXIT:0; 11 frames read-open."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "015ea1a14eff0b834b64a99568b02c1392b9571233485b2137b60568aec97d8a"
+changelog = """Dyed cables: 15 dyed cable blocks + base cable read back, colour as separate blocks per jar inventory (#refinedstorage:cables 16 members); DYED_CABLES/cable_color/from_block/Node.color/colored/colour rule in links + 2 tests; cable connection cache removed (position-only cache defect) and bits now from same links network fill uses; 137 content files, creative tab, lang. In game 15 dyed cables read back, white cable between controller/drive carried same six bits and 54-slot grid view, emerald deposited/listed/taken through it, black cable beside refused on both sides, second white then default joined (5 nodes 1 grid), survival break dropped white cable. Red 50444469718 failed 194 passed 1 failed exactly a_dyed_cable_is_a_cable; green 50449327416: 196 tests, clippy 0 warnings, package x2 byte-identical 628,336 B sha256 015ea1a14eff0b834b64a99568b02c1392b9571233485b2137b60568aec97d8a, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 9 frames read-open."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-18"
 game = "26.3"

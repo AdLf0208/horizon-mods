@@ -17,6 +17,68 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.65"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "774f8e444db98e8ef63528717ed78fcf80d209c033adadbd270f67c2f81ef1b8"
+changelog = """63rd decoded part library00_1 (0.1.65): part 2,618 B 16x16 6 slices 697 cells, own palette + 2 jar entries (w,:), placed at clean pos 60/base 238 (33 clean pairs found, no shared-band update), 561/697 cells survive, quartz-stair read-back at (13,239,9), 5 cobblestone wall fill; 166 tests, 0 warnings; hosted runs 50605142444/50606242139 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 and SELFTEST=LIBRARY0001 EXIT:1. Package built twice byte-identical (115,293 B, sha256 774f8e444db98e8ef63528717ed78fcf80d209c033adadbd270f67c2f81ef1b8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.64"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "ea73db0729d8ee836c1e65b82f1029e78b8711d11dbdb497becf21edfcf953df"
+changelog = """62nd decoded part library11_2 (0.1.64): part 2,618 B 16x16 6 slices 708 cells, placed at approved pos 54 / base 238 after center10_2 before center10_3, shared-band l1004 quartz count 156->187, 583/708 cells survive, cobweb at (7,242,6), bookshelf (6,239,4), quartz (6,239,5), fill cobweb count 1; 163 tests, 0 warnings; hosted runs 50594834770/50595870302 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 and SELFTEST=LIBRARY1102 EXIT:1. Package built twice byte-identical (113,269 B, sha256 ea73db0729d8ee836c1e65b82f1029e78b8711d11dbdb497becf21edfcf953df), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.63"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "948fa6b1528769ab52580fafd3f6dc8bb533c5525f17ef82914e50af27a5491b"
+changelog = """61st decoded lost city part library11_1: carried part 2,618 B (16x16, 6 slices, 688 cells) placed 58th after library10_3, palette reused, 564 cells survive 61-part stack (124 overwritten by library10_4), band leg asserts 58 slabs (28 own), property-exact read-back at 13,238,1, weighted % cell air, vanilla-noise 0; 160 tests, 0 warnings; hosted runs 50579187874 / counterfactual 50581427025 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 and SELFTEST=LIBRARY1101 EXIT:1. Package built twice byte-identical (111,453 B, sha256 948fa6b1528769ab52580fafd3f6dc8bb533c5525f17ef82914e50af27a5491b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.62"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "48656c7dd03c91941303903a0cf675a9668a74831417e3cceca845eee08b841b"
+changelog = """Library10_1 part decoded (60th city part): parts/library10_1.json 2,618 B sha256 c26cdd14…862d0c, 16x16, 6 slices, 676 non-space; authored last at base 212 after sequential harness simulation; 157 tests, 0 warnings; hosted run 50567049154 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (bookshelf window 0->36, smooth_stone_slab double read-back, weighted air cell, vanilla-noise 0) and counterfactual 50568548980 LIBRARY1001_SELFTEST=1 EXIT:1. Package built twice byte-identical (110,130 B, sha256 48656c7dd03c91941303903a0cf675a9668a74831417e3cceca845eee08b841b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.61"
+published = "2026-12-19"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "85fdfa642207f1ea80dd947ecaf2e3fbfa9520e8845a762e96a7f1b474975923"
+changelog = """Decoded library10_5 part: 59th city part 2,618 B, 16x16, 6 slices, 1,038 non-space with carried palette, authored first at base 152 leaving all 58 windows unchanged; 154 tests, 0 warnings; hosted run 50544635753 default e2e PASS EXIT:0 and counterfactual 50545732281 EXIT:1; 5 frames read-open and deleted. Package built twice byte-identical (108,542 B, sha256 85fdfa642207f1ea80dd947ecaf2e3fbfa9520e8845a762e96a7f1b474975923), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.60"
+published = "2026-12-19"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "f349d891bf53c5ccf2159919c2e0bc94072754cde2e50213cf2d6560fbdf0ab4"
+changelog = """Decoded library10_4 part: 58th city part authored at band 238 (byte-identical twin of library10_3, 16x16, 6 slices, 727 non-space, 156 quartz blocks placed, property-read and vanilla-noise control); 151 tests, 0 warnings; hosted run 50499781591 default e2e PASS EXIT:0 and SELFTEST 50529140598 EXIT:1; package built twice byte-identical (106,241 B, sha256 f349d891bf53c5ccf2159919c2e0bc94072754cde2e50213cf2d6560fbdf0ab4), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.59"
+published = "2026-12-19"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "caa16cada48da2b2e726d94969e557cbf2192b12002fb103f029286352752208"
+changelog = """Fifty-seventh decoded part library10_3: 2,618 B 16x16 no refpalette 6 slices 727 non-space; palette CENTER00_2 + % common entry; band base 238..243 occupied 256/256, 264 overwritten cells in 19 id pairs sharing layers with rails_horizontal_end and rails_vertical_water; all 56 existing windows unchanged, bookshelf window 0 -> 84, 0 of 63 read-backs broken; runtime constants + tests, lib LIBRARY1003_BASE_Y field/write/decode/chain/ctor; e2e LIBRARY1003 leg; 148 tests. In game read-backs (5,239,4)/(11,239,8)/(11,239,6) Test passed fill 84 vanilla-noise 0; default PASS EXIT:0 naming all 57 parts, inverted LIBRARY1003_SELFTEST authored 84 bookshelf blocks expected 0 EXIT:1. Red 50481478572 six E0425 missing constants EXIT:101; green 50485592300: 148 passed, clippy 0 warnings, package x2 byte-identical 104,901 B sha256 caa16cada48da2b2e726d94969e557cbf2192b12002fb103f029286352752208, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.47"
 published = "2026-12-18"
 game = "26.3"

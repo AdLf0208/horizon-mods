@@ -31,6 +31,111 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "9dc71a7036ed03f7cd886675ed650c31d766e4127ab9abeebcb9ee8fe91732de"
+changelog = """Alloy smelter redstone picker: RedstoneControlPicker at (154,43), canAcceptTask = hasEnergy && !isRedstoneBlocked, server tick gated by canAct, picker cycles never_active/always_active with /enderio info mode readout; 159 tests, 0 warnings; hosted red 50625600412 (156 passed 3 failed), green 50629174169 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (leg AQ never_active keeps red dye 0, beetroot 1, 64000 FE for 100 ticks; always_active makes 12 red dye for 1600 FE leaving 62400) and SELFTEST EXIT:1. Package built twice byte-identical (264,151 B, sha256 9dc71a7036ed03f7cd886675ed650c31d766e4127ab9abeebcb9ee8fe91732de), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "ab73d7e09982c783968a7bf380087dba144c7e51abafde83769462cd44d3505d"
+changelog = """Alloy smelter mode widget: AlloyCraft/alloy_craft, mode type/rules and 4th menu data slot, /enderio info reports mode, real click cycles all->alloys->furnace, 1500 FE vanilla constant, mode-filtered tick and smelting conversion; 157 tests, 0 warnings; hosted red 50612234031 (72 errors), green 50618652099 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (leg AP: mode all -> click alloys -> raw iron 1 iron ingot 0 64000 FE/100 ticks -> click furnace -> output iron_ingot x1, energy 62500, raw iron 0) and SELFTEST EXIT:1. Package built twice byte-identical (262,223 B, sha256 ab73d7e09982c783968a7bf380087dba144c7e51abafde83769462cd44d3505d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "7d713aff8399fbdb51f946512fa687e76ca14ae5e81164a25112c767ae557d28"
+changelog = """Stirling generator redstone picker: STIRLING_REDSTONE_KEY/DEFAULT, stirling_redstone/can_act/powered rules, canAct gate on fuel intake (burn in progress continues), picker widget 16x16 left/right cycle saving RedstoneControl + data slot 4, /enderio info Redstone line; 150 tests, 0 warnings; hosted runs 50606403962 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (AO panel origin 125,37 always_active -> right click never_active powered=false bank 0 coal left 1 over 100 ticks -> left click always_active powered=true bank 2360 FE) and SELFTEST EXIT:1. Package built twice byte-identical (257,298 B, sha256 7d713aff8399fbdb51f946512fa687e76ca14ae5e81164a25112c767ae557d28), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "56b916fcc4c8ac75f524946d5eaf765b990e7da12a03133fe7905b4af1bcf2b5"
+changelog = """Stirling generator powered block state + active front: stirling_powered rule (canAct && burnTime > 0), tick writes powered, powered boolean in block declaration + 8-variant blockstate + active model/texture; 145 tests, 0 warnings; hosted run 50597504091 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (leg AN ctl block powered=false -> true after ignition -> false after 480-tick burn) and SELFTEST EXIT:1. Package built twice byte-identical (252,552 B, sha256 56b916fcc4c8ac75f524946d5eaf765b990e7da12a03133fe7905b4af1bcf2b5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "afcd6fc46dad8b231e9d27e0f5eca15a553e2c672fefa480d59905d90cf7c7d1"
+changelog = """Capacitor family: octadic/double-layer capacitor items + recipes and Stirling slot 301 capacitor install; generation modifier 140% (120 FE/t), capacity 576,000 FE and burn 840 -> bank exactly 100,800 FE vs control 19,200; 144 tests, 0 warnings; hosted run 50589616457 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (248,900 B, sha256 afcd6fc46dad8b231e9d27e0f5eca15a553e2c672fefa480d59905d90cf7c7d1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "ad8cb2486e1e095a92b530b561feae0578466353f5eb2b695d4599b31aab3d43"
+changelog = """Stirling generator menu and screen: 37-slot menu (fuel + player), coal fuel burn 478/480->274/480 over 200 ticks, bank 12,920 FE (323x40), fuel slot readback; 138 tests, 0 warnings; hosted run 50577401889 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (237,379 B, sha256 ad8cb2486e1e095a92b530b561feae0578466353f5eb2b695d4599b31aab3d43), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "2ae2faac77cbcfef290b48e31fe4613f53804ed4469b724c4e38d8d588828d01"
+changelog = """Stirling generator: stirling_burn_ticks floor(burnTime*0.375*0.8), 40 FE/burning tick, 64,000 FE output buffer, stirling_tick/energy_share rules and push_energy evenly to adjacent handlers; 135 tests, 0 warnings; hosted run 50569021796 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (bank 0 -> 4160 at 100 ticks -> 19200 after coal; coal left 0; buffer 0; no-fuel control 0; 100 ticks later 19200) and SELFTEST EXIT:1. Package built twice byte-identical (235,604 B, sha256 2ae2faac77cbcfef290b48e31fe4613f53804ed4469b724c4e38d8d588828d01), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "da80f6a3a5bdbf90758b1fbe5c8765f44081b89cfb03c33a14d8c81690b2c452"
+changelog = """SAG mill grinding ball: 9 ball entries incl flint, cost = energy*powerUse, outputMultiplier passes scaled by bonusMultiplier, claim and wear at craft end; 130 tests, 0 warnings; hosted run 50562659322 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (24 balls in slot 305, first grind 2400 FE claims ball, second 1680 FE = 2400*0.7, worn 1680/125000 123320 FE left; no-ball control 2400; 6 sugar-cane crafts >=4 sugar; final wear 11760) and SELFTEST EXIT:1. Package built twice byte-identical (228,645 B, sha256 da80f6a3...c452), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "5761c4c21ade81e68018b4481765b7d0ed384817009d9b1c241316cec7dbc78d"
+changelog = """SAG Mill menu and screen: enderio SAG Mill block entity now exposes a 41-slot menu with its 5 machine slots and emits 4 data slots; screen opens and renders; 120 tests, 0 warnings; hosted run 50528721822 default e2e PASS EXIT:0 (coal into input, 64,000 FE pushed, powdered coal x1 output, energy 64000 -> 61600, input left 0) and SELFTEST EXIT:1. Package built twice byte-identical (202,420 B, sha256 5761c4c21ade81e68018b4481765b7d0ed384817009d9b1c241316cec7dbc78d), check/fits EXIT:0; 10 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "d004f2974f5bf1561bc1c3aea185f9f405d85ae9fc313e76e1261031be6f4ed5"
+changelog = """SAG mill: runtime/support/lib SAG machine + powdered coal assets/data, sag_milling coal/stone recipes, alloy_smelting dark steel recipe, tags c:dusts/coal c:obsidians c:stones; 117 tests. In game coal to powdered coal for exactly 2,400 FE from 64,000 FE buffer leaving 61,600, stone to cobblestone exactly 1 leaving 59,200, no-energy mill kept coal; powdered coal travelled by item conduit into alloy smelter and made 2 dark steel ingots for 3,200 FE with iron and obsidian consumed; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming SAG mill ground 1 powdered coal check alive. Red 50480051619 114 passed 3 failed new SAG tests EXIT:101; green accepted 50487814064 after README commit: 117 passed, clippy 0 warnings, package x2 byte-identical 201,026 B sha256 d004f2974f5bf1561bc1c3aea185f9f405d85ae9fc313e76e1261031be6f4ed5, check/fits EXIT:0; 9 frames read-open."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84"
+changelog = """Alloy smelter menu and screen: data/enderio/horizon/menu/alloy_smelter.json mod menu type with 4 container slots 2 data slots output take-only; runtime ALLOY_MENU data-slot/screen constants alloy_progress_fraction alloy_screen_layout alloy_write_data + 3 tests and compile-time screen bounds; support AlloySmelterClick opens menu on right-click, AlloySmelterScreen screen layout + screen_draw arrow, tick writes data slots; lib part registrations; leg AG; 110 tests. In game screen title Alloy Smelter menu_slots 40; iron/copper into slots 300/301 with 64,000 FE pushed; menu output conductive alloy 2 energy 60800; output clicked into player slot and inventory counts 2; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming alloy smelter menu read 2 conductive alloy. Red 50460763656 107 passed 3 failed new tests EXIT:101; green 50471859464: 110 passed, clippy 0 warnings, package x2 byte-identical 189,388 B sha256 6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84, check/fits EXIT:0; 8 frames read-open."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "b51859650c9197c9aa36e2429e557a8485bd005b4a0d46bc19bf67ee0b63aef1"
+changelog = """Alloy smelter first machine: recipe_ingredient JSON string decoder fixed for item id/tag, facing hook split into own BlockPart, ticking part empty supertrait impl, fmt fixed. In game red dye 12 from a pushed 64000 FE buffer, all inputs consumed exactly 1600 FE spent, no-energy control kept inputs; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50266396579 failed EXIT:101 43 errors missing surface; green acceptance 50446692907: 104 tests, clippy 0 warnings, package x2 byte-identical 158,565 B sha256 b51859650c9197c9aa36e2429e557a8485bd005b4a0d46bc19bf67ee0b63aef1, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"

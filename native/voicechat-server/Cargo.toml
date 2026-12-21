@@ -1,4 +1,21 @@
-# The relay crate the bundle adds to the game (mixins/voicechat_server/relay), with its tests.
-[workspace]
-members = ["mixins/voicechat_server/relay"]
-resolver = "3"
+[package]
+name = "horizon-voicechat-server"
+version = "2.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Horizon's voice chat server: the handshake for voice chat clients and the UDP relay of their voices."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The pinned SDK, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+ring = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1.1.6"
+
+[dev-dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }

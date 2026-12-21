@@ -1,0 +1,26 @@
+id = "mes"
+kind = "native-mod"
+name = "MES - Moogs End Structures"
+summary = "Regenerated End structures for Horizon (assets regenerated, 0 jar bytes). A port of MoogsEndStructures by FinnSetchell and Phantax."
+description = """
+Regenerated End structures for Horizon: MoogsEndStructures (Moogs End Structures)
+by FinnSetchell (FinnDog) and Phantax. Assets are regenerated; 0 jar-derived
+bytes. Structures and loot tables are carried as content with the port notes
+recording the tested and remaining rows.
+"""
+authors = ["FinnSetchell", "Phantax", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/mes"
+icon = "icons/mes.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-17"
+game = "26.3"
+file = "mes.hmod"
+sha256 = "3ee366672eb1a45b8b6eacc582ce8acece05d7d9d1f610d4af81ab08823292dc"
+changelog = """MES 0.1.4 fifth regenerated structure mes:enderskog @7ec3f5b MIT rank0 dispatch0 first-publication PR #2436 open (mods/mes.toml 404 on main): original [10,8,10] End grove 49 end_stone_bricks / 24 purpur_block / 8 purpur_pillar / 2 budding_amethyst / 4 amethyst_block / 4 magenta_candle / 1 chest own mes:enderskog_treasure; census from kept jar smallest remaining plain single-template family [14,10,13] 228 non-air; TDD red census left 0 right 49 subset red then green 14 passed clippy/fmt clean; generator --check every file PASS JAR_DERIVED_MATCHES 0 GEN_CHECK PASS 26 data files. Hosted GH run 49978273870 SUCCESS ROUTE_DECISION backend=github kind=full GH core93 ladder all0 main e2e PASS mes:enderskog exact census 49/24/8/2/4/4/1 EXIT:0 unmodded control refused every id inverted SELFTEST FAIL selftest must fail E2E EXIT:1 three earlier red runs recorded count-window vs heightmap-projected start new selftest marker. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: see report Visual line. Package 23,454 B sha 3ee366672eb1a45b8b6eacc582ce8acece05d7d9d1f610d4af81ab08823292dc x2 byte-identical check/fits0 LICENSE/LICENSE-NOTICE retained verify-sdk 1/1; gates slice strict0 e2e logs2/2 strict skills PASS vision PASS ci PASS. Next next plain single-template structure from census."""
+

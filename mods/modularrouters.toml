@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-19"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "9d7cddeeb90ea3998c6168025ac5fe8d69a7353385b49afa7a55d50e81e8766d"
+changelog = """Pushing Augment: PushingAugment.getMaxAugments 64 on both Extruders, 0 elsewhere; CompiledExtruderModule1 after each successful place sets every entity in placed cell to facing.normal x (0.55 + 0.15 x augments) via setDeltaMovement plus collision/on-ground/jump hints and piston-reaction filter; runtime AugmentKind::Pushing PUSHING_LIMIT push_velocity Module::pushing_augments; support push_entities entities_in EntityRef::set_velocity after both extruders; item model jar texture template shaped recipe tag lang creative tab; 186 tests. In game plain extruder cow moved 1.4393717452767305 blocks north, pushing one 13.276948917846312; Puller refused augment; saved 30 read augments pushing x30; recipe crafted with wrong-ingredient control; default PASS + EXIT:0, inverted SELFTEST=pushing EXIT:1 naming pushing extruder moved cow 13.149 block(s) check alive. Red 50471424536 12 new-test errors EXIT:101; green 50489360179: 186 passed, clippy 0 warnings, package x2 byte-identical 329,763 B sha256 9d7cddeeb90ea3998c6168025ac5fe8d69a7353385b49afa7a55d50e81e8766d, check/fits EXIT:0; 9 frames read-open."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-17"
 game = "26.3"

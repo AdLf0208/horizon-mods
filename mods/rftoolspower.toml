@@ -17,6 +17,23 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.37"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "b1b7118efdd36337a2947fbf39ff81d9e25529810f5be0dc143330d3bb814265"
+changelog = """Blazing Infuser GUI: rftoolspower blazing infuser now opens its 180x152 menu with 39 slots, energy bar, rod/catalyst slots and tick logic; 264 tests, 0 warnings; hosted run 50529258700 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (rod+star run quality 60,000 -> 61,125, infuser reads 39,980 -> 39,850, bar 39,968 -> 39,840) and SELFTEST=infuser-gui EXIT:1. Package built twice byte-identical (288,020 B, sha256 b1b7118efdd36337a2947fbf39ff81d9e25529810f5be0dc143330d3bb814265), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.36"
+published = "2026-12-19"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "10b0dffc1722cad7ddc20dcaa6a54ce0fe97740b7f5f6ddfc58d3b2e0154e8cd"
+changelog = """Blazing agitator GUI: menu type rftoolspower:blazing_agitator_menu with 9 rod-in + 9 rod-out slots and 12 data slots; 180x152 screen bar (10,7,8,38), nine lockXY toggles (83+11x,29+11y), redstone widget (6,44,16,16), inventory (10,70); presses as menu buttons server applies to saved locks including rs_mode cycling; saved redstone mode gates tick (McJitty isMachineEnabled default Ignored); /rftoolspower agitateui; empty-hand click opens menu; menu JSON and parse_agitateui tool; 261 tests. In game default PASS + EXIT:0 with locks/redstone/widget parsed lines and frame; inverted SELFTEST=agitator-gui EXIT:1 naming lock00 reads 0 assertion alive. Red 50455744184 256 passed 3 failed new tests not implemented EXIT:101; green 50478334901: 261 passed, clippy 0 warnings, package x2 byte-identical 286,700 B sha256 10b0dffc1722cad7ddc20dcaa6a54ce0fe97740b7f5f6ddfc58d3b2e0154e8cd, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.1.33"
 published = "2026-12-17"
 game = "26.3"

@@ -29,6 +29,22 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.76"
+published = "2026-12-19"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "c005c526ea97d67df2a6a06e2e90a13298e7ee9a46d47c4de690bd499b8e9002"
+changelog = """Pcall table writeback method non-last return: Stmt::Return now forwards TrackedList.snapshot_fields for every call expression so a returned root forwarded through a non-last return slot is consumed correctly; 539 tests, 0 warnings; hosted run 50532472172 default e2e PASS EXIT:0 (true 1 2 3, insert 3 1 2 4, before-error false 1 2 3; twin/rebound/fresh unchanged) and SELFTEST=pcallmethodnonlastreturn EXIT:1. Package built twice byte-identical (348,165 B, sha256 c005c526ea97d67df2a6a06e2e90a13298e7ee9a46d47c4de690bd499b8e9002), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
+version = "0.2.75"
+published = "2026-12-19"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "78affc41c0a54cdd1848586c83a962d4a41fe52e09c402876c448891b8fad832"
+changelog = """Call result as another calls argument id(id(o)): TrackedList.snapshot_fields captured per expression in evaluate_list_tracked as field channel captures fields (last-slot call aligned/truncated, non-last call first value, empty otherwise); named call door mirrors a Call arguments captured paths onto its parameter through ordinary snapshot registration; 536 tests. In game chained-root sort true 1 2 3, insert true 3 1 2 4, before error false 1 2 3, twin/rebound/fresh true 3 1 2, third computer unchanged; default PASS + EXIT:0, inverted SELFTEST=pcallmethodchainedroot EXIT:1 naming expected [true 3 1 2] got [true 1 2 3]. Red 50483647741 534 passed 2 failed pcall_table_writeback_method_chained_root and suspension_replays EXIT:101; green 50497718008: 536 passed, clippy 0 warnings, package x2 byte-identical 348,095 B sha256 78affc41c0a54cdd1848586c83a962d4a41fe52e09c402876c448891b8fad832, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.70"
 published = "2026-12-18"
 game = "26.3"

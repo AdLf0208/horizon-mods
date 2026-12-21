@@ -33,6 +33,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "c4756997bfcdcb774579b22de6cb72024e8bc16d916d0a358a8b6106fbd5fa1a"
+changelog = """Carried blocks in the jars other vanilla block tags: carry_content.py carries seven vanilla tags filtered to carried blocks (dirt, sand, animals_spawnable_on, smelts_to_glass, mushroom_grow_block, mangrove_logs_can_grow_through, mangrove_roots_can_grow_through) with dirt also riding world pack; lib test exact members per tag in jar order every id declared; e2e tag-predicate phase sugar-cane vanilla control and mod block survives and grows grimstone pops, cactus survives twilight_sand pops on grimstone, huge-mushroom bone meal over #dirt changes true; 44 tests. In game carried tag predicate yes for carried member and no for grimstone; cane on minecraft:dirt vanilla and on eternal_starlight:nightfall_grass_block both minecraft:sugar_cane; sugar cane survived and grew height 2 on nightfall_grass_block; sugar cane on grimstone popped air; cactus survived on twilight_sand and popped on grimstone; bone meal over grimstone changed false no mushroom; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1. E2e red 50461428874 FAIL nightfall_grass_block no in #minecraft:dirt EXIT:1; unit red 50458540740 43 passed 1 failed vanilla tag dirt not carried EXIT:101; green 50484510311: 44 passed, clippy 0 warnings, package x2 byte-identical 228,843 B sha256 c4756997bfcdcb774579b22de6cb72024e8bc16d916d0a358a8b6106fbd5fa1a, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-17"
 game = "26.3"

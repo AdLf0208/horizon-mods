@@ -14,6 +14,113 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.19.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "8d7af5d1b81bcda4879d3865da09ee2222d51cefff9726257065e4abd603cbe6"
+changelog = """Break burst on client with tinted colour: hit leaf burst moved from server break_block to client predicted on_block_state_change (predicted:true old state; decay predicted:false queues nothing), client_tick_pre drains queue resolves texture-average tint and spawns binomial in colour; runtime break_leaf_burst (1+binomial over 3), predicted_leaf_break; particle-color-reset aid; 73 tests, 0 warnings; hosted red 50638597663 (71 passed 2 failed), green 50642297620 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (4c PCB0 white -> PCB1 0.250656,0.370200,0.170801 break; 4c2 unmined stays white; 3d decay leg) and SELFTEST EXIT:1 (42 inversions). Package built twice byte-identical (59,072 B, sha256 8d7af5d1b81bcda4879d3865da09ee2222d51cefff9726257065e4abd603cbe6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.18.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "95741f5d57999ec43978fd99b2f2d29ca9877f2b6b6f805e2e5227303cc2c187"
+changelog = """Decay leaf burst on client with tinted colour: decay_leaf_burst binomial (breaking only), DecayLeaf queue cap 64, decay_leaf_tick in client_tick_pre resolves state/kind/colour and spawns inside block with ParticleOptions::color and position-seeded stream; 71 tests, 0 warnings; hosted red 50625088830 (70 passed 1 failed), green 50630560695 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (PC0 white -> PC1 white no-decay -> PC2 0.250656,0.370200,0.170801 decay tinted) and SELFTEST EXIT:1 (40 inversions). Package built twice byte-identical (57,652 B, sha256 95741f5d57999ec43978fd99b2f2d29ca9877f2b6b6f805e2e5227303cc2c187), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.17.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "6728eb0e851d3f4bac2fd04ac58890dd6b84b74ec10e674fb0253fe1b58ebf74"
+changelog = """Decay snow burst on client: random_tick queues decaying leaf and client_tick_pre runs upstream 2*maxDecayLeaves binomial on client level via on_block_state_change/server->client handoff, host reads via ClientHost; 70 tests, 0 warnings; hosted red 50611278166 (67 passed 3 failed), green 50619134921 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (DSN0=326->DSN1=333 snow-topped decaying leaf; no-snow stays 333; 38 inversions) and SELFTEST EXIT:1. Package built twice byte-identical (56,876 B, sha256 6728eb0e851d3f4bac2fd04ac58890dd6b84b74ec10e674fb0253fe1b58ebf74), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.16.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "3e7982575b43cdc8418e41dee349de7dcf3a6ce10bc4be2e72b5058fa6e847f6"
+changelog = """Decay spawn factor consumed: is_leaf_block/decay_factor/modified_chance/describe_chance rules multiply ambient leaf chance by decaySpawnRateFactor (skipped at 1.0), describe prints factor, /fallingleaves chance readout; 67 tests, 0 warnings; hosted run 50605637022 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (8e base 0.026667 factor 1.0 chance 0.026667, factor 2.6 chance 0.069333; 8f CF0=1529 CF1=1594, CF2=1611 CF3=1813) and SELFTEST EXIT:1 (36 inversions). Package built twice byte-identical (55,280 B, sha256 3e7982575b43cdc8418e41dee349de7dcf3a6ce10bc4be2e72b5058fa6e847f6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.15.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "3979050a811087752cc3eb6464fb5bb0a5bc7135faf2e56dfd3b376b571b2017"
+changelog = """Per-block leafSettings config: per-block map spawnRateFactor/isConiferBlock/spawnBreakingLeaves keyed by block id, ambient shed uses kind+factor, decay/break bursts honour spawnBreakingLeaves, /fallingleaves config prints leafSettings=id|factor|conifer|breaking; 63 tests, 0 warnings; hosted run 50597296841 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (2r LR0=360->401, 2r2 LR2=403->403, 2s conifer 5->85 regular 403->403, 4b gated 1635->1635 differential ->1636) and SELFTEST EXIT:1 (34 inversions). Package built twice byte-identical (53,808 B, sha256 3979050a811087752cc3eb6464fb5bb0a5bc7135faf2e56dfd3b376b571b2017), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.14.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "39ac7e3b07fe4cf7e73bb28eb2bcb9afaba0e363678b9b9e0c5701e889962a7e"
+changelog = """Per-particle wind coefficient: wind_coefficient rule (0.6 + draw*0.4) in state[1] per particle, apply_wind(velocity, coefficient), /fallingleaves wind-coefficient readout; 57 tests, 0 warnings; hosted run 50590020326 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (leg 7d 30 reads 0.631124..0.979542 distinct=28 out-of-range=0) and SELFTEST EXIT:1. Package built twice byte-identical (50,778 B, sha256 39ac7e3b07fe4cf7e73bb28eb2bcb9afaba0e363678b9b9e0c5701e889962a7e), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.13.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "2063208f58a0f36394d4325dd0d8fad73babd3425447228e2fb1a2fab0e3630c"
+changelog = """Per-kind leaf frame count: CONIFER_FRAMES/leaf_frames, kind-tagged MotionSample/MotionWindow, FallingLeaf kind per provider; 55 tests, 0 warnings; hosted run 50585294996 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (conifer window kind=conifer samples=7958 frames=0,1,2 never 3/4; regular oak frames=0..4) and SELFTEST EXIT:1 (29 inversions). Package built twice byte-identical (49,840 B, sha256 2063208f58a0f36394d4325dd0d8fad73babd3425447228e2fb1a2fab0e3630c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.12.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "1711e09e4a471d73787189c85d09fe22efc77b43daaa6969802a6504bf3b3252"
+changelog = """Conifer leaf kind proven in game: kind-tagged spawn counters (spawned regular / spawned-conifer) with SpawnCounter rule and readout counted at ambient/decay/break routes; 53 tests, 0 warnings; hosted run 50580225535 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (rate 20: conifer 3->74, regular flat 351; rate 0: conifer 80->80, regular flat) and SELFTEST EXIT:1 (27 inversions). Package built twice byte-identical (48,769 B, sha256 1711e09e4a471d73787189c85d09fe22efc77b43daaa6969802a6504bf3b3252), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.11.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "8296457091f201ebde0ce1bb891133f4ed663a5b6016ee90fc99a5e5b3910d3c"
+changelog = """Particle motion asserted from particle state: leaf_frame/fade_alpha/leaf_gravity_step/MotionSample/MotionWindow rules, per-tick provider recording, /fallingleaves particle-motion readout, snow shares fade_alpha; 51 tests, 0 warnings; hosted run 50573655371 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (samples=5264 dy-max=-0.004 frames 0..4 max-age=200 lifetime=200 alpha-pre-fade 1.000000 alpha-fade 0.000000; dying tail 2705; quiet window 0) and SELFTEST EXIT:1 (23 inversions incl motion dy/fade). Package built twice byte-identical (47,820 B, sha256 8296457091f201ebde0ce1bb891133f4ed663a5b6016ee90fc99a5e5b3910d3c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.10.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "ddadbf9d2e7dc9a321dd40c92690d10a2662cdd3ef2bd181aecd6b5863259377"
+changelog = """Leaf-size jitter: leaf_size(leaf_scale, jitter)=leaf_scale*(1.5 or 1.0), xorshift64* per-particle state and /fallingleaves particle-size readout; 46 tests, 0 warnings; hosted run 50566965149 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (sizes 0.100000/0.150000; leafSize=10 scales to 0.200000/0.300000) and SELFTEST EXIT:1 (21 inversions). Package built twice byte-identical (44,742 B, sha256 ddadbf9d2e7dc9a321dd40c92690d10a2662cdd3ef2bd181aecd6b5863259377), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.9.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "ad399ff1a2e71fa6391a7f27a771c151726b0e0605ab098a08d67ed9f4257f05"
+changelog = """Texture-average leaf tinting: average_texture_color/tinted_color/describe_tint rules, LeafColor cache, leaf_face/leaf_color/leaf_tint and spawn colour queue, /fallingleaves tint readout; 44 tests, 0 warnings; hosted run 50562086493 default e2e PASS EXIT:0 (oak avg 0.565641/0.565276/0.565641 tint 0x71a74d color 0.250656,0.370200,0.170801; stone avg 0.492341 tint 0xffffff; unknown refused; particle colour matches) and SELFTEST EXIT:1 (19 inversions). Package built twice byte-identical (43,911 B, sha256 ad399ff1a2e71fa6391a7f27a771c151726b0e0605ab098a08d67ed9f4257f05), check/fits EXIT:0; 4 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.8.0"
+published = "2026-12-19"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "0b9559e44cc93f309ba15af59d839d551c98dd38d07a08c376be690c0848ac92"
+changelog = """Wind system: runtime wind_step velocity + (wind - velocity) * coefficient / 60 and windless zero branch plus tests; lib client_tick_pre wind publish apply_wind /fallingleaves wind; e2e wind legs; 40 tests. In game The End wind zero, Overworld windEnabled=false zero, Overworld enabled nonzero changing WN0 -0.086429 0.045851 to WN4 -0.078014 0.061928; canopy swept in all three; default PASS + EXIT:0, inverted SELFTEST 17 inverted assertions failed EXIT:1 naming wind end/disabled. Red 50486561580 38 passed 2 failed wind tests EXIT:101; green 50499734956: 40 passed, clippy 0 warnings, package x2 byte-identical 38,493 B sha256 0b9559e44cc93f309ba15af59d839d551c98dd38d07a08c376be690c0848ac92, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-12-19"
 game = "26.3"

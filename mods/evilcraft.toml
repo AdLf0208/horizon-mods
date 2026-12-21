@@ -31,6 +31,49 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "1edc23b4de00dea6bcd6a558e3d63acb109801a2e9c7fd6c67212cc67b0e43a9"
+changelog = """Spirit Reanimator: evilcraft:spirit_reanimator (furnace template, 10,000 mB tank, 4 machine + 4 upgrade slots, 8-slot menu/3 data slots, screen), 500-tick clock at 5 mB/tick turns boxed spirit + egg into mob spawn egg with entity_data and clears box, carried spirit_spawn_egg, /evilcraft reanimator readout, tank-on-break integration, mineable/pickaxe fix for both spirit blocks; 166 tests, 0 warnings; hosted red 50594966974 (162 passed 4 failed), green 50622572979 and family inversion 50608478920 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (zombie box+egg+2500mB -> spawn egg entity zombie, tank 0, box none, egg empty; egg spawns zombie; chicken box -> chicken; no egg spends 0 over 70 ticks; survival drops) and SELFTEST EXIT:1. Package built twice byte-identical (413,406 B delivered, sha256 1edc23b4de00dea6bcd6a558e3d63acb109801a2e9c7fd6c67212cc67b0e43a9), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "3712f09ee6165e556e40cb3e945f6a218d24571a0340b1aad526171f4c05bb36"
+changelog = """Spirit Furnace multiblock + spirit cook: 3x3x3/4x4x4 hollow cube forms (size 2x2x2 inner 1x1x1), ten-slot menu, Box of Eternal Closure captured spirit cooks to mob loot in 40 ticks for 1,000 mB (chicken box drops 2 chicken; zombie fits=false spends nothing in small cube, cooks in 4x4x4 duration 220 armour 2); 161 tests, 0 warnings; hosted runs 50585097267/50576697534 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST=furnace EXIT:1. Package built twice byte-identical (400,908 B after Cargo.lock/LICENSE-NOTICE corrections, sha256 3712f09ee6165e556e40cb3e945f6a218d24571a0340b1aad526171f4c05bb36), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "f699204cc582c478c61e0f08ba5154a32d07369138f6260cd031a21ced45d225"
+changelog = """Sanguinary Environmental Accumulator: block/entity/menu/screen, virtual tank over eight blood tanks, rain recipe 60,000 mB over 100 ticks (1200x50), clear-weather CLEAR output, self-break with pickaxe; 148 tests, 0 warnings; hosted run 50543869131 default e2e PASS EXIT:0 and family inversion 50559832029 SELFTEST=sanguinary EXIT:1 (spent 60000 mB, expected 0; tank 128000->68000). Package built twice byte-identical (384,172 B delivered, sha256 f699204cc582c478c61e0f08ba5154a32d07369138f6260cd031a21ced45d225), check/fits EXIT:0; 11 frames read-open deleted.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-19"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "4f794ce5a48fbf3b9ada4d23be9abc87af4fe99bfcdc134a6aa50ce1d97eb542"
+changelog = """Environmental Accumulator: weather-dependent dropped item capture and product drop over recipe duration with cooldown and degradation counter; 142 tests. In game dropped Weather Container captured as CLEAR in clear weather (making it rain), RAIN in rain (clearing), LIGHTNING in thunderstorm (leaving rain), stick never taken, comparator 15 idle / 0 cooling; default PASS + EXIT:0, inverted SELFTEST=accumulator EXIT:1 naming weather container type CLEAR vs expected RAIN. Red 50447073495 133 passed 5 failed new tests EXIT:101; green 50462433177: 142 passed, clippy 0 warnings, package x2 byte-identical 371,614 B delivered sha256 4f794ce5a48fbf3b9ada4d23be9abc87af4fe99bfcdc134a6aa50ce1d97eb542, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-19"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "66c872667f1fcf5f72c2ccc25a84c829b60f4765b1560b989f687c9e9a3e7030"
+changelog = """Chalice BER fluid render: chalice_surface + 3 tests, block_entity_update_tag/block_entity_submit and client sync, readout surface; phase BC frames show bowl empty at 0 mB, red surface below rim at 2000, higher at 4000; fill-ratio light recorded blocked(no-observable-light-value). Red 50373390317 failed 131 passed 2 failed exactly surface tests; green 50440648490 (groundbox): 133 tests, clippy 0 warnings, hosted package 351,973 B sha 701a2761; post-mirror Cargo.lock removed (R10) delivering 349,318 B sha256 66c872667f1fcf5f72c2ccc25a84c829b60f4765b1560b989f687c9e9a3e7030, runtime byte-identical, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 8 frames read-open."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-17"
 game = "26.3"

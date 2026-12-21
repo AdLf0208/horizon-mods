@@ -31,6 +31,77 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "9bfaa1e5c7840a14962a88d674557f34be16c86ba6f18719125be2b3c135e767"
+changelog = """Step button multiplier and wheel honour: runtime next_multiplier 0|1 => 10 fixes first click being a no-op (previously default 0 fell through to 1); in game phase AC step button x1 -> x10, wheel notch on 8 increments to 18 and menu slot mirrors 18, cycle x1 -> x10 -> x100 -> x1; 166 tests, 0 warnings; hosted red 50656705161 (165 passed 1 failed), green 50663454933 SHOT_GATE=PASS frames=20 (all read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=stepmult EXIT:1. Package built twice byte-identical (116,844 B, sha256 9bfaa1e5c7840a14962a88d674557f34be16c86ba6f18719125be2b3c135e767), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "9adc5bf4ecf70f7ebe32900da681b463d0fa214c48f1c06364d593a513073650"
+changelog = """Upgrade slots paid by drag: plain upgrade-slot display, capped-slot limit + no-room guard in runtime, drag over upgrade slots pays 4 amount while capped drag pays 63; 165 tests, 0 warnings; hosted red 50625885917 (2 failed) and in-game red 50627287012 (amount 1 vs expected 4), green 50628401414 SHOT_GATE=PASS frames=31 (2 runs) + family SELFTEST=dragup 50631301146, default e2e PASS EXIT:0 (upgrade drag amount 1->4 speed 3; capped drag amount 63 speed 4) and SELFTEST EXIT:1. Package built twice byte-identical (116,661 B, sha256 9adc5bf4ecf70f7ebe32900da681b463d0fa214c48f1c06364d593a513073650), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "f8fe5c0dcaa9feccdf4cb3b4788bff65bdd3d61af337b4a37d0ac38f68ddc3d2"
+changelog = """Drop key over backed grid slot: menu_clicked re-backs filter slots after committed label-changing click so game re-mirrors them (stale screen mirror fix); 163 tests, 0 warnings; hosted run 50608200863 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (drop key over backed grid: screen 4 left of 5, one dirt item entity, info [slot0=minecraft:dirt,4@minecraft:dirt]) and SELFTEST EXIT:1. Package built twice byte-identical (115,976 B, sha256 f8fe5c0dcaa9feccdf4cb3b4788bff65bdd3d61af337b4a37d0ac38f68ddc3d2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "ddbc9b25a42a383231f752cf3baa74f976c2511994e75f838923652373d031b5"
+changelog = """Label accessor recipe + copper tag: declared c:ingots/copper tag and carried label_accessor shaped recipe (RCR/R/R, 4 copper ingots + label -> 1), recipes census 9 carried + 9 advancements explained; 163 tests, 0 warnings; hosted run 50601103435 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (crafts 1 transfer_labels:label_accessor, ingredients consumed; iron-in-R control null; RECIPES PASS 9 recipes) and SELFTEST EXIT:1. Package built twice byte-identical (115,839 B, sha256 ddbc9b25a42a383231f752cf3baa74f976c2511994e75f838923652373d031b5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "f4f0d36d415747e92e5098ed5ef54455e619f60aa17493821b4fcb60d9505e83"
+changelog = """Honest X billboard comparison: Camera/Billboard::screen_rect rules, face-cropped still control (two unlabelled frames differ 0 px) vs labelled frame differs 18,815 px, flake gate disproves atlas/model ordering; 163 tests, 0 warnings; hosted run 50595817038 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 and SELFTEST EXIT:1 (X inversion first). Package built twice byte-identical (115,268 B, sha256 f4f0d36d415747e92e5098ed5ef54455e619f60aa17493821b4fcb60d9505e83), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "270ec9b7633e5f34afc0a0624377cff01651e6a8e175e5c09a3348c3a8d004e7"
+changelog = """Label mod menu + mod screen: content menu type transfer_labels:label_menu (54 slots) opened via open_mod_menu with label key extra, MenuPart::menu_screen layout, filter grid backed by label storage via player_back_mod_menu_slots + ITEM_ITEMS capability; 158 tests, 0 warnings; hosted run 50588034828 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (112,531 B, sha256 270ec9b7633e5f34afc0a0624377cff01651e6a8e175e5c09a3348c3a8d004e7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "dd8c63d1de17f5b4e7a76e0401f63c4f40db1a94bae7a5c61ceeeb8e72073f74"
+changelog = """Transfer_labels label screen client half: fluid entries drawn with millibuckets, entry numbers, ctl ui step button, wheel-over-slot scroll via /transfer_labels step editing in place preserving components/tag, and menu follows editing commands; 154 tests, 0 warnings; hosted run 50539236480 default e2e PASS EXIT:0 (wheel 4->5->4, fluid entry 5868 pixels) and SELFTEST wheel EXIT:1. Package built twice byte-identical (107,233 B, sha256 dd8c63d1de17f5b4e7a76e0401f63c4f40db1a94bae7a5c61ceeeb8e72073f74), check/fits EXIT:0; 9 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "47a33d96c033d22bd96dc2a0a86a9af7160a8db0b7b45443e9c991a631fbb9a6"
+changelog = """Menu clone, quick-craft and pickup-all click modes: runtime Drag/ClickState, click_menu_state, menu_slot_stack/max/write, clone_click, pickup_all_click, quick_craft_click + 5 new tests (146 total); lib OpenMenu.drag and menu_clicked state build plus keep_item_tags; phase Y e2e. In game pickup-all proved double click gathered 8 stone slot1 emptied and 8 back in slot0; quick craft and clone not exercised in game (recorded, unit-tested) because drag collection over mod menu kept one slot and middle click reached menu as plain pickup; default PASS + EXIT:0, inverted SELFTEST=click-mode EXIT:1 naming gather emptied slot 1 vs expected wrong state. Red 50438285083 141 passed 5 failed new tests EXIT:101; green 50457037494: 146 passed, clippy 0 warnings, package x2 byte-identical 101,459 B sha256 47a33d96c033d22bd96dc2a0a86a9af7160a8db0b7b45443e9c991a631fbb9a6, check/fits EXIT:0; 7 frames read-open."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-17"
 game = "26.3"

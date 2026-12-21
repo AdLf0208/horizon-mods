@@ -41,6 +41,54 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "f1995c0934069e2714d3f4d9c4027ef8157ff53e0b1c0ffc0693f736cfa037da"
+changelog = """Chest screen buttons: ChestButton state codec + menu data slots, chest screen/menu_button hooks with settings panel widgets (owner public, field 80, Change, Lock off), button clicks toggle lock/change owner; 79 tests, 0 warnings; hosted run 50580308867 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (chest buttons open/deposit/lock refused/menu reopened after unlock) and SELFTEST=chestlockbutton EXIT:1. Package built twice byte-identical (143,381 B, sha256 f1995c0934069e2714d3f4d9c4027ef8157ff53e0b1c0ffc0693f736cfa037da), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "5de9da0c04815a8574ba58672b2cbf0626abc180b0ade5be70d43c3882067784"
+changelog = """Chest lock: menu_refusal(player,frequency,locked,block) enforces owner then lock refusal; locked chest refuses menu with message while locked tank keeps screen, /dimstorage lock serves chest/tank via shared locked tag merge_data, info shows [locked]; 76 tests, 0 warnings; hosted run 50572896454 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (lock on -> 1b, interact refused screen playing message, lock off -> 0b, menu opened and emerald x2 deposit read back) and SELFTEST=chestlock EXIT:1. Package built twice byte-identical (139,383 B, sha256 5de9da0c04815a8574ba58672b2cbf0626abc180b0ade5be70d43c3882067784), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "60bc5e4dbf06bc018874581650ad4ad062778a1467873bec3d821d2857217326"
+changelog = """Chest owner menu gate: container_opened gate for chest's 54-slot static menu via may_open_menu rule, foreign owner refused with message, owner opens and deposits; 75 tests, 0 warnings; hosted run 50560683532 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (public control opened, foreign refused screen playing, owner opened 54-slot menu, emerald x2 deposit read back) and SELFTEST=chestgate EXIT:1. Package built twice byte-identical (138,294 B, sha256 60bc5e4dbf06bc018874581650ad4ad062778a1467873bec3d821d2857217326), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "e065088ceab93533f147146f138676aac9ecb43f600032fa4b834b56b1c266e9"
+changelog = """Tank frequency field and Change button: typed channel parsing (valid/invalid), channel words in tank menu state, retune via change button showing target channel without moving fluid (channel 7 kept 1000 mB, channel 9 empty, back to 7 restores); 74 tests, 0 warnings; hosted run 50546316663 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=tankfreqfield EXIT:1. Package built twice byte-identical (137,026 B, sha256 e065088ceab93533f147146f138676aac9ecb43f600032fa4b834b56b1c266e9), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "e984bd52b5a2eb1d77335c39a5f19660c3fd37a9b80e0766f55ebdb987bf4306"
+changelog = """Tank screen buttons: TankButton model, menu data pack/unpack, screen_draw buttons and screen_click/menu_button tank lock, auto-eject and owner controls; 72 tests, 0 warnings; hosted run 50533707879 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (lock refused bucket then unlocked took it, eject/owner toggles with parsed info lines) and SELFTEST=tanklock EXIT:1. Package built twice byte-identical (131,649 B, sha256 e984bd52b5a2eb1d77335c39a5f19660c3fd37a9b80e0766f55ebdb987bf4306), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "9e6b3881f5724ba4cbb6c26a02ea83121a5f3eff89021f6890be4b2db999ca19"
+changelog = """Tank menu and screen: content menu type with data_slots hidden container slot since upstream menu has none, block menu open path, screen layout hook hides slot server-side, screen_draw reads menu data; 69 tests. In game tank menu opened title Dimensional Tank with 36 player slots, frame shows 16000/16000 mB of minecraft:water from data slots full gauge hidden container slot; default PASS + EXIT:0, inverted SELFTEST=tankmenu EXIT:1 naming offered title. Red 50489363571 67 passed 2 failed new tests EXIT:101; green 50498897720: 69 passed, clippy 0 warnings, package x2 byte-identical 127,494 B sha256 9e6b3881f5724ba4cbb6c26a02ea83121a5f3eff89021f6890be4b2db999ca19, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"

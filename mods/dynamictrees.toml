@@ -34,6 +34,50 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.31"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "2fe5e6528f361a1347575ee40ad229124882dba5578efd1c2e47e142eef61854"
+changelog = """Falling tree sounds: carried 11 falling_tree sound events + 29 ogg samples (30 files), runtime rules big/medium threshold 20, fungus overrides, pitch formulas and water event, glue plays at chop/landing; measured deviation /playsound accepts any name at pin so resolution proved via client loaded sound events (known medium_end true, not_a_sound false); 115 tests, 0 warnings; hosted run 50594988879 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST EXIT:1 (not_a_sound does not resolve). Package built twice byte-identical (1,049,163 B, sha256 2fe5e6528f361a1347575ee40ad229124882dba5578efd1c2e47e142eef61854), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.30"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "90c956707b28b46d7b1eeb32d4fa31c0c8f6b4345ab294de2bd0043d647e957d"
+changelog = """Falling tree crush damage: carried damage_type falling_tree and falling_tree_damage_immune tag, fall_immune/fall_reach/fall_box/crush_damage/crushes rules, landing tick EntityRef::hurt over entities_in box skipping immune/self, trunk_height/wood_blocks; 111 tests, 0 warnings; hosted run 50572661002 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (trunk 5 reach 5.5; cows beside=10.0->dead, outside=10.0) and SELFTEST EXIT:1 (cow beside felled oak hurt). Package built twice byte-identical (214,817 B, sha256 90c956707b28b46d7b1eeb32d4fa31c0c8f6b4345ab294de2bd0043d647e957d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.29"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "1722bf7e026325d7373e8f43fc681b3fad461c9213e6ea6f7f2aefa2c3383860"
+changelog = """Falling tree entity: fells whole recorded tree when branch chopped via break_block, drops ride EntityPartState attachment, general_entity_tick lands after 60 ticks and discards; 107 tests, 0 warnings; hosted run 50563488964 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (oak log x5 lands at trunk after chop, untouched oak keeps branch, axe breaks planks) and SELFTEST EXIT:1. Package built twice byte-identical (211,710 B, sha256 1722bf7e026325d7373e8f43fc681b3fad461c9213e6ea6f7f2aefa2c3383860), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.28"
+published = "2026-12-19"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "ec82305f8b5197c005b07add783b83a58b022e98bae669eb651010f199df39fa"
+changelog = """Rooty soil abandonment and rooty water: abandoned_soil + RootySoilPart random_tick decays unwooded rooty soil to its primitive while a living tree keeps it; 30 rooty declarations get random_ticks, rooty_water carried as a seagrass-template cross with jar tag; 104 tests, 0 warnings; hosted run 50531117625 default e2e PASS EXIT:0 (abandoned=grass_block kept=rooty_grass_block, rooty_water) and SELFTEST EXIT:1. Package built twice byte-identical (206,754 B, sha256 ec82305f8b5197c005b07add783b83a58b022e98bae669eb651010f199df39fa), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.1.27"
+published = "2026-12-19"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "9eefb06c8347cdc09838c4c9d93864d6aa6c0a3fbb4b6fe0d09b710fd808a8f5"
+changelog = """Soil decayer: decayed_soil rooty->primitive anything else None plus test; prune in pulse reads cell under base and writes primitive soil back when rooty; e2e phase 3g and SELFTEST inversion; 103 tests. In game soil under two sprouted oaks chop=rooty_grass_block kept=rooty_grass_block; after chop chopped=minecraft:grass_block kept=rooty_grass_block; untouched neighbour base oak_branch; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming chopped oaks soil grass_block not rooty. Red 50484087144 102 passed 1 failed pruned tree rooty soil decays EXIT:101; green 50496187386: 103 passed, clippy 0 warnings, package x2 byte-identical 202,537 B sha256 9eefb06c8347cdc09838c4c9d93864d6aa6c0a3fbb4b6fe0d09b710fd808a8f5, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.1.17"
 published = "2026-12-17"
 game = "26.3"

@@ -20,6 +20,14 @@ icon = "icons/createdieselgenerators.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.10"
+published = "2026-12-19"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "0f4d71e72022fc71e4ce57c2e1b38d61de3847269b5e9211789b797ef37c2783"
+changelog = """Standalone decorative content set: nine template-backed blocks (asphalt slab/stairs/block, chip wood block/beam/slab/stairs, sheet metal panel, andesite girder) carry their blockstates, loot and the jar asphalt recipe (8 blocks from sand, stick control empty). In game 11 setblock variants bind every declared property; panel roll only follows a vertical x-axis look; 9 loot breaks drop 1 each (double slabs 2 via slab_drop_count pin workaround); 59 tests. Red 50404955407 (9 compile errors in exactly the new test), green 50420750098: fmt/clippy 0 warnings, package x2 byte-identical 139,518 B sha256 0f4d71e72022fc71e4ce57c2e1b38d61de3847269b5e9211789b797ef37c2783, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 2 frames read-open."""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-17"
 game = "26.3"

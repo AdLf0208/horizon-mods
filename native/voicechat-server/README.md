@@ -1,15 +1,11 @@
 # Voice chat server (Horizon native mod)
 
-> [!WARNING]
-> **Legacy.** This is the old `.hnmod` source. Launchers from 0.2.70 on can't load it. A port to the new mod SDK is tracked in [#1214](https://github.com/horizon-rust/horizon-mods/issues/1214).
-
 The server half of proximity voice chat on a Horizon dedicated server. Players who have a voice chat client mod
-(azetech's Complex Voice Chat, any client that speaks Simple Voice Chat 2.6.x's protocol over Horizon's mod
-messages) talk to the players near them, or to their group from anywhere. Players without one join and play as on
+(azetech's Complex Voice Chat, any client that speaks Simple Voice Chat 2.6.x's protocol over its plugin channels) talk to the players near them, or to their group from anywhere. Players without one join and play as on
 any server: the server sends them nothing.
 
-- **The handshake** goes over Horizon's mod messages (`native_net_from_client` / `native_net_send_to_player`, the
-  `horizon:mod_net` channel) on `voicechat:` channel names, the same messages and layouts as Simple Voice Chat 2.6.x
+- **The handshake** goes over plain `voicechat:` plugin channels (raw channels the mod declares: a vanilla client
+  never uses them), the same messages and layouts as Simple Voice Chat 2.6.x
   (compatibility version 20). A client gets a fresh 16-byte secret when it asks; nothing is sent to anyone before.
 - **Voices** go over UDP, through the server, never from player to player: no player learns another's address.
   Each player's packets are sealed with their own secret (AES-128-GCM). The server relays a voice to the players
@@ -28,13 +24,16 @@ any server: the server sends them nothing.
 
 ## Config
 
-`config/voicechat-server.json`, beside `server.properties`, written with its defaults the first time a client asks:
+`config/voicechat_server.toml`, beside `server.properties`, written with its defaults the first time the server
+starts. The SDK only lets a mod read config files named after its id, so to carry the settings of the legacy `.hnmod`
+over, rename its `config/voicechat-server.json` to `config/voicechat_server.json` before the first start: it is read
+once, if the new file isn't there yet. A file that doesn't read leaves the mod off, with an error in the log.
 
 | Key | Default | |
 |---|---|---|
 | `enabled` | `true` | `false`: no port, no answer to clients |
 | `port` | `24454` | the UDP port. A host that gives one port for the game usually forwards UDP on it too: use the game's port |
-| `bind` | `0.0.0.0` | |
+| `bind` | `"0.0.0.0"` | |
 | `voice_host` | `""` | where clients send UDP if not the game server's address: a port, a host, or host:port |
 | `distance` | `48.0` | blocks a voice carries |
 | `whisper_distance` | `24.0` | |
@@ -42,15 +41,34 @@ any server: the server sends them nothing.
 | `keep_alive_ms` | `1000` | a client silent 10 times this long shows as disconnected; a value outside 100 to 60000 is read as the nearest of the two (`50` and `0` as 100), and clients are told the value used |
 | `mtu` | `1024` | |
 
+## Commands (operator level 3)
+
+`/voicechat status` shows whether the relay waits, runs (with its UDP address, the players whose client asked, those
+whose voice connection answers, and the groups) or failed to open its port. `/voicechat reload` reads the
+configuration again: a file that doesn't read keeps the previous one running, and a relay that already opened its
+port keeps its settings until the server restarts.
+
 ## Files
 
 | File | What it is |
 |---|---|
-| `mixins/voicechat_server/horizon-mixin.toml` | The bundle: the relay crate, the glue module and four HEAD hooks (mod messages, server tick, player logged out, world closing) |
-| `mixins/voicechat_server/relay/` | The relay crate (`voicechat_server_relay`): the wire format (`proto.rs`), the handshake, groups and UDP relay (`lib.rs`) and its tests over real UDP sockets (`tests.rs`). Depends on `ring` (AES-GCM) and `serde`, both in Horizon's `Cargo.lock` |
-| `mixins/voicechat_server/glue.rs` | Added to the game as `game::voicechat_server`: the config, starting the relay, the players each tick |
-
-It needs horizon-mixins 0.6.0 (bundle crates) and hook points API 57. Tests: `cargo test` here.
+| `src/lib.rs` | The hooks: the `voicechat:` channels, the players each tick, a player leaving, the world closing, `/voicechat` |
+| `src/config.rs` | `config/voicechat_server.toml`: reading, writing its defaults, the legacy JSON |
+| `src/relay/` | The relay: the wire format (`proto.rs`), the handshake, groups and UDP relay (`mod.rs`) and its tests over real UDP sockets (`tests.rs`) |
 
 Not made with or endorsed by Simple Voice Chat or its author: it speaks the same protocol, written from its packet
 layouts, with none of its code.
+
+## Build
+
+It needs a Horizon build with raw plugin channels (`PayloadRegistrar::play_raw`). The commit it targets is
+`[native] horizon` in `horizon-mod.toml`. For plain Cargo, the SDK API sources under `.horizon/sdk/api/` can be a
+worktree of a Horizon checkout:
+
+```sh
+git -C /path/to/horizon worktree add --detach "$PWD/.horizon/sdk/api" <the pinned commit>
+cargo test --locked
+cargo clippy --locked --all-targets -- -D warnings
+```
+
+The tests include the relay over real UDP sockets on localhost. The mod has not been run on a live server yet.

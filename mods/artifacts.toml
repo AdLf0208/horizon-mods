@@ -31,6 +31,131 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "e64e4c28ebe0dca551f3458fcdf5f87ee850bfe54d3c91474a4653b8cc74d9aa"
+changelog = """Umbrella spear components: add minecraft:attack_range (0/3.5, creative 0/5.5, margin 0.25, mob factor 0.5) and minecraft:damage_type minecraft:spear to umbrella, plus UmbrellaAttackRange::reaches runtime rule/test; spear attack animation and piercing weapon remain blocked(no attack_animation/piercing_weapon component read). 82 tests, 0 warnings; hosted red 50654890960 (two E0425), green 50665830122 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (cow 3.4 blocks: stick 10.0->10.0 no hit, umbrella 10.0->8.0 hit; hit motion 0.4 stick vs 0.0 spear-typed) and SELFTEST EXIT:1. Package built twice byte-identical (158,007 B, sha256 e64e4c28ebe0dca551f3458fcdf5f87ee850bfe54d3c91474a4653b8cc74d9aa), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "9e26280e438c4cfa112a794257604f64318194d983a2c9d78c416bb2d4f3e5f9"
+changelog = """Umbrella main-hand weapon half: ATTACK_DAMAGE +1.0 (stone bonus 4.0-3.0) and ATTACK_SPEED (1/0.75)-4 = -2.666666666666667 ADD_VALUE modifiers, UMBRELLA_ATTACK_DAMAGE_BONUS/UMBRELLA_ATTACK_SPEED_MODIFIER/umbrella_weapon_effects, apply_umbrella_weapon on player_tick_post + player_inventory_changed; 81 tests, 0 warnings; hosted red 50644315482 (5 E0425), green 50646825663 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (stick attack_damage 1.0 speed 4.0; held umbrella 2.0 and 1.333333333333333) and SELFTEST EXIT:1. Package built twice byte-identical (156,610 B, sha256 9e26280e438c4cfa112a794257604f64318194d983a2c9d78c416bb2d4f3e5f9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "87b525d72454b3d03e17d94cb57ee4fc50b98d8d7b537a479ded666f7d098eb6"
+changelog = """Umbrella glide half: UmbrellaHelper.shouldGlide condition (airborne descending, no slow falling, not in water unless sinking component, umbrella held upright in hand not being used), player_tick_post glue entity_reset_fall_distance, umbrella_is_glider config; 80 tests, 0 warnings; hosted red 50637153179 (18 errors), green 50638666663 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (fall 10 blocks: health 13 no umbrella, 13 carried while stick held, 20 held umbrella, 13 stick control) and SELFTEST EXIT:1. Package built twice byte-identical (155,088 B, sha256 87b525d72454b3d03e17d94cb57ee4fc50b98d8d7b537a479ded666f7d098eb6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "65a20003a88c1c4cd397351c3ec9036921e718949d9e2634536d9c810968b45f"
+changelog = """Umbrella shield half: carried umbrella item + pure rule on living_shield_block forcing block while worn off-hand (port treats worn as raised); 79 tests, 0 warnings; hosted red 50624022408 (27 errors), green 50629857420 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (health 20 umbrella block baseline; 15 stick control; 15 carried umbrella; worn health 20) and SELFTEST EXIT:1. Package built twice byte-identical (152,938 B, sha256 65a20003a88c1c4cd397351c3ec9036921e718949d9e2634536d9c810968b45f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "f48588728251a3918585e3041ed345998736fcd2d5e060af8f4387837bd46732"
+changelog = """Warp Drive (29th artifact): thrown ender pearl kept while worn with min(20, hungerCost) food taken, drive enters cooldown, pearl teleport damage (minecraft:ender_pearl) cancelled while nullifyEnderPearlDamage on; 78 tests, 0 warnings; hosted red 50605384333 (39 errors), green 50618612036 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (pearl kept, hunger 5->3, /damage carried 15 vs worn 20, cooldown refused then allowed) and SELFTEST EXIT:1. Package built twice byte-identical (149,227 B, sha256 f48588728251a3918585e3041ed345998736fcd2d5e060af8f4387837bd46732), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "5239351a8c52c6bb153e6d8da07cfb9a75b4ba10c2af1344e09804d5715e9e37"
+changelog = """Superstitious Hat (28th artifact): looting level bonus rule/config/tooltip, enchanted_entity_loot branch adds Looting for wearer's kills; 77 tests, 0 warnings; hosted run 50597715620 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (carried max per roll 2 vs worn max 93 over 8 cow-table rolls) and SELFTEST EXIT:1. Package built twice byte-identical (144,445 B, sha256 5239351a8c52c6bb153e6d8da07cfb9a75b4ba10c2af1344e09804d5715e9e37), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "e65448d6553220f42b621411b9af947f7ba91546527a90b6281a075489a0bbc2"
+changelog = """Lucky Scarf (27th artifact): fortune level bonus rules (default/min/max 1/0/100), config fields, tooltip, enchanted_block_loot branch adds Fortune to block loot for wearer; 76 tests, 0 warnings; hosted run 50591847237 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (carried 12 gravel rolls -> flint 4/gravel 8; worn -> flint 12/gravel 0) and SELFTEST EXIT:1. Package built twice byte-identical (140,069 B, sha256 e65448d6553220f42b621411b9af947f7ba91546527a90b6281a075489a0bbc2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "98a4b437593e324b4077539c32b9af9daa6887a2616482302e61d280d28c9ccb"
+changelog = """Withered bracelet (26th artifact): AttackEffect MobEffectProvider WITHER level 2 (amplifier 1) 8s duration 179 ticks behind witherChance 0.3 and cooldown 2s; 75 tests, 0 warnings; hosted run 50586073065 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (worn cow withered amplifier 1 duration 172t of 179 at hit; carried no wither) and SELFTEST EXIT:1. Package built twice byte-identical (136,426 B, sha256 98a4b437593e324b4077539c32b9af9daa6887a2616482302e61d280d28c9ccb), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "948bb80892697ed2a453011ba7b21ed1b108c28c5fca9c92c1c1c6423cd11125"
+changelog = """Thorn Pendant retaliation damage: 25th artifact slot, worn attackable attacker takes min+nextInt(max-min+1) thorns damage (4 observed at min/max 4); 74 tests, 0 warnings; hosted run 50578828443 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (carried golem health 100 no retaliation; worn golem 100->96 exactly 4) and SELFTEST EXIT:1. Package built twice byte-identical (133,000 B, sha256 948bb80892697ed2a453011ba7b21ed1b108c28c5fca9c92c1c1c6423cd11125), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "153e3666cb4f6c1b52a264f1914133d9b9a1652dd1d8bfa2ddd7f1c298f36c36"
+changelog = """Fire Gauntlet: 24th artifact slot, worn melee hit sets non-fire-immune victim remaining fire ticks to fireDuration (8s) via attack_entity; 73 tests, 0 warnings; hosted run 50572993200 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (carried cow Fire 0; worn cow ignited Fire 154t of 160; fire-immune blaze Fire 0) and SELFTEST EXIT:1. Package built twice byte-identical (129,002 B, sha256 153e3666cb4f6c1b52a264f1914133d9b9a1652dd1d8bfa2ddd7f1c298f36c36), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "038870660402410f2ee797966a21767ef04b34e320cf07826555168ab24afe27"
+changelog = """Strider Shoes: 23rd Artifact slot, is_hot_floor/strider_shoes_active rules using living_incoming_damage cancel, item/model/texture/lang/creative tab; 72 tests, 0 warnings; hosted run 50568029539 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (carried health 20->17 on hot floor, worn stayed 20, magic hit still hurts 20->17, worn on magma stayed 20) and SELFTEST EXIT:1. Package built twice byte-identical (125,978 B, sha256 038870660402410f2ee797966a21767ef04b34e320cf07826555168ab24afe27), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "34474f51ebdfdff5d157fa957231f1647b3c629c104f5d570cede30c20bd46a4"
+changelog = """Chorus Totem: 22nd artifact slot, equippable totem death protection with death cancel, clear effects, up to 16 random teleports diameter 32, heal restored default 9 (health 10), totem consume, config keys/tooltip/loot; 71 tests, 0 warnings; hosted run 50551189166 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (fatal hit saved at health 10.0 with effects cleared, position moved, totem consumed) and SELFTEST EXIT:1. Package built twice byte-identical (123,499 B, sha256 34474f51ebdfdff5d157fa957231f1647b3c629c104f5d570cede30c20bd46a4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-19"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "d8c11281a6fc625de405d8cbff4a3d110fc8cdb7a4d470db0d109ffd109b93b5"
+changelog = """Rooted Boots: artifacts rooted boots item/Ticker with grass tag, texturing and wornTick replenishment (food +5, saturation +5 over 100 ticks on grass, full-stay and stone-floor controls); 70 tests, 0 warnings; hosted run 50538680586 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (118,770 B, sha256 d8c11281a6fc625de405d8cbff4a3d110fc8cdb7a4d470db0d109ffd109b93b5), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-19"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b"
+changelog = """Pickaxe Heater: artifacts:pickaxe_heater AUTO_SMELT enabled durability 256 1 per ore smelts a mined ores raw-material drop through the smelting recipe and multiplies count; runtime PickaxeHeater/smelted_drop/auto_smelted_count/pickaxe_heater_active/pickaxe_heater_enabled plus assets/items/models/textures/lang/item json/creative tab; 69 tests. In game carried raw_iron 1 iron_ingot 0 no smelting, worn raw_iron 0 iron_ingot 1 ore drop smelted, taken off raw_iron 1 no smelting without heater; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming feature chest asserted absent. Red 50474793188 22 designed errors new tests EXIT:101; green 50489767884: 69 passed, clippy 0 warnings, package x2 byte-identical 114,226 B sha256 ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-17"
 game = "26.3"

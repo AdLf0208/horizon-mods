@@ -35,6 +35,94 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "c1fab4b69337cea43124c447485ad41fa4724c871e7c3f36dd4143da938e7807"
+changelog = """Spike trap + kill credit: neovitae:spike_trap block+BE ACTIVE follows redstone, extends/retracts neovitae:spikes into faced block; spikes hit taking health credits sacrifice EV (entity_sacrifice_value x0.325) to Ara Vitae within 16 blocks via contact mark + living_damage_post + altar drain; 108 tests, 0 warnings; hosted red 50625575390 (103 passed 5 failed), green 50640114986 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 (AI: trap inactive true with redstone, spikes extended; chicken killed on spikes altar lp 18 = 2 hits x 9 EV; inactive lp 0; no trap lp 0) and SELFTEST EXIT:1. Package built twice byte-identical (213,271 B, sha256 c1fab4b69337cea43124c447485ad41fa4724c871e7c3f36dd4143da938e7807), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "f4bbe2d3f9d0d38a42437465bb85ff2fa5cf756966a53a0f9aef1b99340bd432"
+changelog = """Spikes block behaviour: entityInside stick + 2.0 hurt (items skipped) and neighbour retract via SpikesBlock part (entity_inside queues StuckIn then Hurt, neighbor_changed+tick_block retract); spikes constants SPIKES_STUCK/SPIKES_DAMAGE/spike_contact/spike_anchor/spike_retracts; 103 tests, 0 warnings; hosted red 50595155547 (100 passed 3 failed), green 50614101757 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (cow health 10->8 first contact, stone control 10, dropped item survives, anchor removed retracts spikes backed one stays) and SELFTEST EXIT:1. Package built twice byte-identical (200,401 B, sha256 f4bbe2d3f9d0d38a42437465bb85ff2fa5cf756966a53a0f9aef1b99340bd432), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "41494db54d6de1ffeb3fb9389ef63fd5a0f3a951a1e709077ac55c6e1f40e1be"
+changelog = """Spikes recipe + block: 13th RECIPES row (iron bars -> neovitae:spikes, 500 LP, minTier 1, 100 ticks), carried block declaration (end-rod template six-way facing, per-face shapes/collisions, hardness 2/blast 5), blockstate/models/texture/lang/creative tab; 100 tests, 0 warnings; hosted run 50586662991 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (AG apprentice ring slot spikes x1 lp 0; weak altar tier 0 progress 0 iron_bars remains; block placed/read back) and SELFTEST=AG EXIT:1. Package built twice byte-identical (195,994 B, sha256 41494db54d6de1ffeb3fb9389ef63fd5a0f3a951a1e709077ac55c6e1f40e1be), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "be9f0019432b66f8b0d5f273cb0c4f96e6928a1ac4dc27037416155c4bd62203"
+changelog = """Alchemy flask altar recipe (12th RECIPES row): glass bottle in, neovitae:alchemy_flask out, 4,000 LP, minTier 1, 800 ticks; carried flask item/model/textures/lang/creative tab; 99 tests, 0 warnings; hosted run 50578782465 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (apprentice ring tier 1 lp 0 slot flask x1; weak altar differential tier 0 lp 4000 progress 0 glass_bottle remains) and SELFTEST=AF EXIT:1. Package built twice byte-identical (193,911 B, sha256 be9f0019432b66f8b0d5f273cb0c4f96e6928a1ac4dc27037416155c4bd62203), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "912c828fc0b2b8b21e45af82dfc29a7905a6ee5e3049fe31e08e7fe978c88d87"
+changelog = """Blood pearl recipe: 11th RECIPES row (blood pearl needs apprentice tier, 4,000 LP), carried pearl item/model/texture/lang/creative tab; 98 tests, 0 warnings; hosted run 50572357405 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (apprentice ring 500 LP ender pearl -> blood_pearl x1 after 100 ticks; weak altar differential tier 0 progress 0 keeps ender_pearl) and SELFTEST=AE EXIT:1. Package built twice byte-identical (190,544 B, sha256 912c828fc0b2b8b21e45af82dfc29a7905a6ee5e3049fe31e08e7fe978c88d87), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "cd0de67d02bb568e2cedd55fb89d277a460fbbe8fedfe6c05450c37a63fd7b2b"
+changelog = """Master orb recipe: BLOOD_ORB_MASTER tenth altar recipe (weak_blood_shard -> blood_orb_master, 40,000 LP, speed 30, drain 50, minTier 3), two items/models/textures/lang/creative tab; 97 tests, 0 warnings; hosted run 50565347615 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (master altar tier 3 lp 0/113999 slot blood_orb_master x1 after 40,000 LP; mage ring tier 2 keeps weak_blood_shard progress 0) and SELFTEST EXIT:1. Package built twice byte-identical (189,098 B, sha256 cd0de67d02bb568e2cedd55fb89d277a460fbbe8fedfe6c05450c37a63fd7b2b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "c5f4fb526e0ff0dfc5f7bf34da3ce00b3ebbf71855f049fa5c7a4cddf3fb4889"
+changelog = """Magician orb recipe: ninth altar recipe row, blood_orb_magician item/model/texture, gold storage-block tag, magician_blood_orb rules and tier-2 LP craft; 96 tests, 0 warnings; hosted run 50548783269 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (mage altar 25000 LP -> blood_orb_magician x1 in 1250 ticks; apprentice differential keeps gold_block) and SELFTEST EXIT:1. Package built twice byte-identical (186,259 B, sha256 c5f4fb526e0ff0dfc5f7bf34da3ce00b3ebbf71855f049fa5c7a4cddf3fb4889), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "af0305d3cd8b9b77541e8f1a6bb0648f91d0df8dafe2b9918265b9322284dc1d"
+changelog = """Apprentice blood orb recipe: eighth RECIPES row apprentice_blood_orb (redstone block tag -> blood_orb_apprentice x1, 5000 LP, tier 1) with carried orb item/model/texture/lang/tab and c:storage_blocks/redstone tag; 95 tests, 0 warnings; hosted run 50541786943 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (tier 1 lp 0/18000 orb crafted, weak altar differential keeps redstone) and SELFTEST EXIT:1. Package built twice byte-identical (184,363 B, sha256 af0305d3cd8b9b77541e8f1a6bb0648f91d0df8dafe2b9918265b9322284dc1d), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "6498455c502ef67eb8d5454c41d5e71a32d29bb1aabd6a08f848981201e2926f"
+changelog = """Archmage orb recipe: hellforged_block in -> blood_orb_archmage out 80,000 LP craftSpeed 50 drainSpeed 100 minTier 4 (1,600 ticks); runtime BLOOD_ORB_ARCHMAGE seventh RECIPES row plus test; content blood_orb_archmage item definition model jar texture lang Dominus Orb of Vitae creative tab; e2e phase AA plus master-ring differential; 94 tests. In game tier-4 ring lp 80000/210000 -> after 1600 ticks tier 4 lp 0/210000 slot neovitae:blood_orb_archmage x1; tier-3 differential leaves hellforged_block progress 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming inverted tier-3 craft hellforged_block expected blood_orb_archmage. Red 50486938734 93 passed 1 failed archmage orb recipe is carried EXIT:101; green 50495522420: 94 passed, clippy 0 warnings, package x2 byte-identical 182,457 B sha256 6498455c502ef67eb8d5454c41d5e71a32d29bb1aabd6a08f848981201e2926f, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "dd4e31f54e5ae00c66b04fbd88cff2573e8cf52fcdbc9f2522c98fc5b7f96df2"
+changelog = """Transcendent orb recipe: blood_orb_archmage? no transcendent_blood_orb recipe crystal_cluster in -> blood_orb_transcendent out 200,000 LP craftSpeed 100 drainSpeed 200 minTier 5; runtime recipe row plus test; assets/items/models/textures/lang blood_orb_transcendent, item JSON, blood_orb_stats data map, creative tab; 93 tests. In game tier-5 altar with 172 capacity runes lp 200000/354000 -> insert crystal_cluster -> after 2000 ticks lp 0/354000 slot neovitae:blood_orb_transcendent x1; tier-4 differential lp 200000/210000 leaves slot crystal_cluster x1 progress 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming inverted tier-4 craft crystal_cluster vs expected blood_orb_transcendent. Red 50465470350 new transcendent recipe test failed 92 passed 1 failed EXIT:101; green delivered 50478664222: 93 passed, clippy 0 warnings, package x2 byte-identical 180,776 B sha256 dd4e31f54e5ae00c66b04fbd88cff2573e8cf52fcdbc9f2522c98fc5b7f96df2, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-18"
 game = "26.3"

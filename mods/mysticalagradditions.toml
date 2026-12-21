@@ -34,6 +34,77 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "9e564902a348ae136c686228e852c7ff181f11adb392cea6fd4d9e96b37f2606"
+changelog = """Item tint sources: register_item_tint_sources + item_tint_source hooks, runtime item_tint rules, two shared bucket layers replacing six per-tier icons, composite molten-bucket item definitions, farmland item definition names our source; 49 tests, 0 warnings; hosted red 50630102033 (45 passed 4 failed), green 50643681387 SHOT_GATE=PASS frames=10 (1 new read-open/deleted), default e2e PASS EXIT:0 (farmland item + molten buckets tinted by sources; swapped-tint counterfactual rejected) and SELFTEST EXIT:1. Package built twice byte-identical (223,858 B, sha256 9e564902a348ae136c686228e852c7ff181f11adb392cea6fd4d9e96b37f2606), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "3c293ed231831067696562b47b33ded55e7f0dd43a32d760ec47df5c08624a1d"
+changelog = """Infused farmland block tint: TIER_SIX_COLOR 0x40005E, block_tint + FarmlandTint BlockTintSource registered once via register_block_tint_sources; 0.2.15 jar only registers farmland (no crop flower colours exist; crop tint no-op recorded); 45 tests, 0 warnings; hosted red 50616669627 (42 passed 3 failed), green 50622387823 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (23919 sampled pixels = vanilla farmland * 0x40005E +/-2) and SELFTEST EXIT:1. Package built twice byte-identical (224,921 B, sha256 3c293ed231831067696562b47b33ded55e7f0dd43a32d760ec47df5c08624a1d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "7331459c53a4b34f9e8172b66f209209771ae1fc3ce601b6bbd68fec7ed253cd"
+changelog = """Common config: register_configs declares jar's 8 defaults/comments (config/mysticalagradditions-common.toml), config_loading/reloading live table, essenceAppleDuration/witheringSoulChance/dragonScalesAmount drive apple/Wither hooks, fertilizableTier6Crops + worldgen toggles parsed; 42 tests, 0 warnings; hosted run 50610187350 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (defaults written; essenceAppleDuration 10 -> haste 164 ticks, 180 -> 3563 server/client agree; witheringSoulChance 0.0 3 kills none, 1.0 1 kill 1) and SELFTEST EXIT:1. Package built twice byte-identical (223,068 B, sha256 7331459c53a4b34f9e8172b66f209209771ae1fc3ce601b6bbd68fec7ed253cd), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "122d76cfe275ff999a9710a353cb1345e57aa49092e93d80ac08b2707f2d426a"
+changelog = """Apple-consume read fix: AppleTier::amplifier_of(effect) rule + test, e2e reads 26.3 active_effects field (not ActiveEffects), dead-player guard, End dragon killed at arena setup, craft_check menu convergence; 34 tests, 0 warnings; hosted run 50597085050 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (inferium -> absorption II ~3600 ticks server/client agree; insanium -> absorption speed resistance regeneration strength haste II; stacking haste 3531->7053; golden apple differential) and SELFTEST EXIT:1. Package built twice byte-identical (218,780 B, sha256 122d76cfe275ff999a9710a353cb1345e57aa49092e93d80ac08b2707f2d426a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "877b9a07bfc2fcae94f8b750b2f0b4a17ebcbc777d38f283a9a447e2a60ed3a5"
+changelog = """Creative tab: carried data/mysticalagradditions/horizon/creative_tab/creative_tab.json (title Mystical Agradditions, insanium-essence icon, 56 items blocks/items/buckets order), family-rule test tab items equal registered items; 33 tests, 0 warnings; hosted run 50584777172 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (creative screen 427x240 origin 116,52; first page = declaration's first 45 items; building-blocks tab lists none) and SELFTEST EXIT:1. Package built twice byte-identical (218,360 B, sha256 877b9a07bfc2fcae94f8b750b2f0b4a17ebcbc777d38f283a9a447e2a60ed3a5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "e14a9fa8886fd6e721757db6b881f9d5eff048751f821d7125c2b5e38c3cf8d0"
+changelog = """Nether/end ores and worldgen: four ore blocks, loot tables, configured/placed features, biome modifiers and c: tags carried; 32 tests, 0 warnings; hosted run 50569372831 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (4 ores bind; End feature placed 5, nether 2; generated columns nether 91 inferium + 53 prosperity, end 86 + 56, other dimension 0; silk touch drops block) and SELFTEST EXIT:1. Package built twice byte-identical (216,740 B, sha256 e14a9fa8886fd6e721757db6b881f9d5eff048751f821d7125c2b5e38c3cf8d0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "b06c84274072663f7bcf0c9bb99904167f355b380e56241296d7c1cfec444d00"
+changelog = """Paxel axe action: all six paxels now carry the minecraft:axe block_transformer so useOn strips logs before trying shovel actions; 30 tests, 0 warnings; hosted run 50529737937 default e2e PASS EXIT:0 (oak log -> stripped_oak_log by paxel click, stick control unchanged) and SELFTEST=1 EXIT:1. Package built twice byte-identical (197,369 B, sha256 b06c84274072663f7bcf0c9bb99904167f355b380e56241296d7c1cfec444d00), check/fits EXIT:0; 5 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "cc235ca07d4a9fb08d5e401ebbf4820393b6f45cd2cdd3ab6593112482a6470f"
+changelog = """Six paxels (jar has inferium, prudentium, tertium, imperium, supremium, awakened supremium; no insanium): runtime PaxelTier/PAXEL_TIERS plus two tests exact tier table and declarations; six content item declarations minecraft:tool pickaxe/axe/shovel correct-for-drops, enchantable, attack modifiers, durability; e2e phase; 29 tests. In game registry PASS 6 paxels bind; breaking stone with paxel gave minecraft:cobblestone 1 while stick gave {}, inferium paxel read minecraft:damage 1 after one block; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50486672844 27 passed 2 failed paxel tier table not yet implemented EXIT:101; green 50498108695: 29 passed, clippy 0 warnings, package x2 byte-identical 196,639 B sha256 cc235ca07d4a9fb08d5e401ebbf4820393b6f45cd2cdd3ab6593112482a6470f, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-17"
 game = "26.3"

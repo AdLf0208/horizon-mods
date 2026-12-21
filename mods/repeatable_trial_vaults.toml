@@ -30,6 +30,32 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-20"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "2335f3840c832a55bd22330a7b424ac3bf1a75b35058f15683c9de0ff6c54980"
+changelog = """tr_tr translation: carried assets/repeatable_trial_vaults/lang/tr_tr.json and extended carried-lang unit test; 16 tests, 0 warnings; hosted run 50549980924 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (options-set lang tr_tr hover gold Sınama Zindanlarını Sıfırlar vs en_us Can Reset Trial Vaults; pt_br retained) and SELFTEST EXIT:1 (18 inversions). Package built twice byte-identical (14,887 B, sha256 2335f3840c832a55bd22330a7b424ac3bf1a75b35058f15683c9de0ff6c54980), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-19"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "231152f9e87d66ef922355b9b97c327dbd96dfaf9406aef6f19bc4a3cd172e47"
+changelog = """Carried pt_br translation in gold tooltip line: assets/repeatable_trial_vaults/lang/pt_br.json from jar plus unit test the_carried_lang_files_translate_the_tooltip_key; 16 tests, 0 warnings; hosted run 50544749826 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (pt_br hover shows Pode Resetar os Cofres de Teste vs en_us Can Reset Trial Vaults; 18 inversions) and SELFTEST EXIT:1. Package built twice byte-identical (14,561 B, sha256 231152f9e87d66ef922355b9b97c327dbd96dfaf9406aef6f19bc4a3cd172e47), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-19"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "e99670eb2f58e6565095b0ccc2a4a2ff892ba65e3dde61db3d1145b993216f5c"
+changelog = """Datapack-added reset key resets the vault: reset tests #repeatable_trial_vaults:can_reset_trial_vaults via host tag service in_reset_tag == Some(true), old RESET_KEYS path removed; pure rule + test. In game pack-added minecraft:stick consumed exactly one stick, ejected no loot, inactive -> active exact; pack disabled same click inert. Red 50441112756 failed exactly a_tag_member_resets_even_when_it_is_not_a_vanilla_key (15 passed 1 failed) EXIT:101; green 50444876081: 15 tests, clippy 0 warnings, package x2 byte-identical 13,799 B sha256 e99670eb2f58e6565095b0ccc2a4a2ff892ba65e3dde61db3d1145b993216f5c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST tagkey=held(1 consumed) EXIT:1; 4 frames read-open."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"

@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "eb8ff91664df862907549442530979f2d20281d4f4b5efa15fb4583c5fb74013"
+changelog = """Generator push direction: runtime generator_push(energy,max_extract,target_amount,target_capacity) clamping offer to neighbour room; support run_generator queues position, push_energy moves FE to DOWN neighbour via move_energy one transaction, on_level_tick_post runs pushes then pulls; 96 tests. In game charged generator beside plain furnace (no factory augment) moved FE down: plain furnace below rose 0 -> 80000 while generator fell 80000 -> 2480; default PASS + EXIT:0, inverted SELFTEST=generator-push EXIT:1 naming no FE in neighbour false because push works. Red 50468103085 new test not implemented 95 passed 1 failed EXIT:101; green 50468936081: 96 passed, clippy 0 warnings, package x2 byte-identical 345,713 B sha256 eb8ff91664df862907549442530979f2d20281d4f4b5efa15fb4583c5fb74013, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-17"
 game = "26.3"

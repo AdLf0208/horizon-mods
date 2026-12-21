@@ -22,6 +22,10 @@ pub struct MenuView {
     pub window: i32,
     pub target: u128,
     pub name: String,
+    pub page: usize,
+    pub count: usize,
+    /// The template keys displayed in this window, in slot order.
+    pub shown: Vec<String>,
 }
 
 pub struct State {

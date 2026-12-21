@@ -7,14 +7,32 @@ use mod_api::{CommandSource, Compound, ItemStack, MenuReplace, PermissionLevel, 
 use crate::command::{self, Holder};
 use crate::edit::{self, said};
 use crate::model::Grant;
-use crate::resolve::{self, EDIT};
+use crate::resolve::{self, EDIT, VIEW};
 use crate::store::{self, MenuView, Shown, Subject};
 use crate::text;
 
 const PER_PAGE: usize = 45;
-const PREVIOUS: i32 = 45;
-const CLOSE: i32 = 49;
-const NEXT: i32 = 53;
+// Keep the footer fixed while paging, including a partially filled last page.
+fn footer(count: usize, pages: usize) -> usize {
+    if pages > 1 {
+        PER_PAGE
+    } else {
+        count.max(1).next_multiple_of(9)
+    }
+}
+const PREVIOUS: i32 = 47;
+const NEXT: i32 = 51;
+
+fn destination(slot: i32, page: usize, pages: usize) -> Option<usize> {
+    if pages <= 1 {
+        return None;
+    }
+    match slot {
+        PREVIOUS => Some(if page == 0 { pages - 1 } else { page - 1 }),
+        NEXT => Some((page + 1) % pages),
+        _ => None,
+    }
+}
 
 /// One thing a menu shows.
 #[derive(Clone, Debug)]
@@ -106,13 +124,17 @@ fn items(
     host: &dyn ServerHost,
     subject: &Subject,
     page: usize,
-) -> (Vec<Option<ItemStack>>, usize, Vec<Shown>) {
+) -> (Vec<Option<ItemStack>>, usize, usize, Vec<Shown>) {
     let all = entries(subject);
     let pages = all.len().div_ceil(PER_PAGE).max(1);
     let page = page.min(pages - 1);
     let now = resolve::now();
     let m = |key: &str, args: &[(&str, &str)]| command::message(key, args);
-    let mut out: Vec<Option<ItemStack>> = vec![None; 54];
+    let back = footer(all.len(), pages);
+    let mut out: Vec<Option<ItemStack>> = vec![None; back + 9];
+    if all.is_empty() {
+        out[4] = stack(host, "minecraft:paper", &m("menu-empty", &[]), &[]);
+    }
     let mut shown = Vec::new();
     for (slot, entry) in all.iter().skip(page * PER_PAGE).take(PER_PAGE).enumerate() {
         shown.push(match entry {
@@ -154,14 +176,14 @@ fn items(
             }
         };
     }
-    if page > 0 {
-        out[PREVIOUS as usize] = stack(host, "minecraft:arrow", &m("menu-previous", &[]), &[]);
+    out[back] = stack(host, "minecraft:arrow", &m("menu-close", &[]), &[]);
+    for (slot, key) in [(PREVIOUS, "menu-previous"), (NEXT, "menu-next")] {
+        if let Some(target) = destination(slot, page, pages) {
+            let name = m(key, &[("page", &(target + 1).to_string())]);
+            out[slot as usize] = stack(host, "minecraft:spectral_arrow", &name, &[]);
+        }
     }
-    out[CLOSE as usize] = stack(host, "minecraft:barrier", &m("menu-close", &[]), &[]);
-    if page + 1 < pages {
-        out[NEXT as usize] = stack(host, "minecraft:arrow", &m("menu-next", &[]), &[]);
-    }
-    (out, page, shown)
+    (out, page, pages, shown)
 }
 
 fn title(subject: &Subject) -> String {
@@ -180,12 +202,12 @@ pub fn open(host: &mut dyn ServerHost, source: &CommandSource, subject: Subject,
         return;
     };
     let uuid = player.uuid();
-    let (items, page, shown) = items(host, &subject, page);
+    let (items, page, pages, shown) = items(host, &subject, page);
     let window = host
         .open_menu(
             uuid,
-            6,
-            text::line(&title(&subject)),
+            (items.len() / 9) as u8,
+            mod_api::Text::literal(text::plain(&title(&subject))),
             items,
             MenuReplace::InPlace,
         )
@@ -199,6 +221,7 @@ pub fn open(host: &mut dyn ServerHost, source: &CommandSource, subject: Subject,
                     window,
                     subject,
                     page,
+                    pages,
                     shown,
                 },
             )
@@ -206,15 +229,19 @@ pub fn open(host: &mut dyn ServerHost, source: &CommandSource, subject: Subject,
     }
 }
 
-/// Shows the menu's page again after a change or a page turn, in place.
-fn redraw(host: &mut dyn ServerHost, uuid: u128, view: MenuView) {
-    let (items, page, shown) = items(host, &view.subject, view.page);
+/// Shows the menu's page again after a change, in place.
+fn redraw(host: &mut dyn ServerHost, source: &CommandSource, uuid: u128, view: MenuView) {
+    let (items, page, pages, shown) = items(host, &view.subject, view.page);
+    if items.len() != footer(view.shown.len(), view.pages) + 9 {
+        return open(host, source, view.subject, page);
+    }
     if host.menu_set_items(uuid, view.window, items).is_ok() {
         store::with(|s| {
             s.menus.insert(
                 uuid,
                 MenuView {
                     page,
+                    pages,
                     shown,
                     ..view
                 },
@@ -230,22 +257,26 @@ pub fn clicked(host: &mut dyn ServerHost, uuid: u128, window: i32, slot: i32, mo
     else {
         return;
     };
-    match slot {
-        PREVIOUS if view.page > 0 => {
-            let page = view.page - 1;
-            redraw(host, uuid, MenuView { page, ..view });
-            return;
-        }
-        NEXT => {
-            let page = view.page + 1;
-            redraw(host, uuid, MenuView { page, ..view });
-            return;
-        }
-        CLOSE => {
+    if slot == footer(view.shown.len(), view.pages) as i32 {
+        host.close_menu(uuid);
+        return;
+    }
+    let Some(player) = host.player(uuid) else {
+        return;
+    };
+    let level = host.operator_level(uuid).unwrap_or(0);
+    let source = CommandSource::Player {
+        player,
+        permission: PermissionLevel::from_level(i32::from(level)),
+    };
+    if let Some(page) = destination(slot, view.page, view.pages) {
+        if command::allowed(host, &source, VIEW) {
+            // A fresh window rejects queued clicks on the page we just left.
+            open(host, &source, view.subject, page);
+        } else {
             host.close_menu(uuid);
-            return;
         }
-        _ => {}
+        return;
     }
     let Ok(index) = usize::try_from(slot) else {
         return;
@@ -266,16 +297,8 @@ pub fn clicked(host: &mut dyn ServerHost, uuid: u128, window: i32, slot: i32, mo
             _ => false,
         })
     else {
-        redraw(host, uuid, view);
+        redraw(host, &source, uuid, view);
         return;
-    };
-    let Some(player) = host.player(uuid) else {
-        return;
-    };
-    let level = host.operator_level(uuid).unwrap_or(0);
-    let source = CommandSource::Player {
-        player,
-        permission: PermissionLevel::from_level(i32::from(level)),
     };
     let shift = mode == 1;
     command::answer_player(Some(uuid), || {
@@ -333,7 +356,7 @@ pub fn clicked(host: &mut dyn ServerHost, uuid: u128, window: i32, slot: i32, mo
             _ => {}
         }
     });
-    redraw(host, uuid, view);
+    redraw(host, &source, uuid, view);
 }
 
 /// A click on a node: grant or negate it (keeping its expiry), or remove it.

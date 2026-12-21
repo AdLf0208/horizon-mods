@@ -39,6 +39,122 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "2f4dc83234906e1b315818b6335f4ae322e9d9d04187fcd58467fac531948d5b"
+changelog = """/incontrol area command: runtime area_at(areas, dimension, at) matches first configured area in file order by dimension and shape, Mod::current_area registered at level 2, player source uses dimension + block_position and answers Current area: <name> or Not in any area, non-player sources refused instead of null crash; 202 tests, 0 warnings; hosted red 50653948426 (E0425 area_at x5), green 50655342077 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (inside spawn; 20 blocks away none; cross-dimension none; Overworld box only there; overlapping inner then outer after reorder) and SELFTEST EXIT:1. Package built twice byte-identical (114,842 B, sha256 2f4dc83234906e1b315818b6335f4ae322e9d9d04187fcd58467fac531948d5b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "c9808a660a12cef4b1dc48b4c535e9a222ed594e5ca0ab4db33f6757c662d3c4"
+changelog = """scoreboardtags conditions: scoreboardtags_all (containsAll) and scoreboardtags_any (anyMatch) for living entities only (non-living entity false), Rule/Spawn fields wired at join/position/despawn/finalize, None at placement; 201 tests, 0 warnings; hosted red 50644922231 (E0560/E0609), green 50646840923 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (all/any rows, extra tag, item entity survives tag-only deny, phases skip) and SELFTEST EXIT:1. Package built twice byte-identical (113,461 B, sha256 c9808a660a12cef4b1dc48b4c535e9a222ed594e5ca0ab4db33f6757c662d3c4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "f009f6f84385e8e87c625ddbd46da40ab71c929edfa244826112eee110c7c0e3"
+changelog = """Held-item family: helditem/offhanditem/bothhandsitem and lack* variants resolve nearest player's hands (perPlayerRadius 100, upstream artifact-corrected) at all five moments; 197 tests, 0 warnings; hosted red 50636026903 (8 errors E0422/E0560/E0609), green 50638948534 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (13 rows: helditem diamond 0, stick 1, ignores offhand; offhanditem matches; bothhands matches either; lack* variants) and SELFTEST EXIT:1. Package built twice byte-identical (111,491 B, sha256 f009f6f84385e8e87c625ddbd46da40ab71c929edfa244826112eee110c7c0e3), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "5c848e625dcc2fa67e4946e3c147994b6ed57a489242da4c22a6f122cbb231b6"
+changelog = """structuretags condition: any-of structure tag membership via registry_entry + registry_entry_in_tag, Rule.structure_tags/Spawn.structure_tags wired at all five moments; 194 tests, 0 warnings; hosted red 50625037056 (E0560/E0609), green 50629014538 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (end city eye tag allows zombie 1; stronghold probe 0; eye tag at stronghold denies 0; village tag allows 1; list second entry 0; no rule 1; phases skip) and SELFTEST EXIT:1. Package built twice byte-identical (107,630 B, sha256 5c848e625dcc2fa67e4946e3c147994b6ed57a489242da4c22a6f122cbb231b6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "58d8de0fa6fe61823c7305695f4f37f516f586b65b2bd6b76fe66568cde1ee64"
+changelog = """Area condition: Area/AreaShape BOX/SPHERE/CYLINDER engine + parse/load from config areas.json (bad file keeps previous, unknown area warns + rule inert), Rule.area + Spawn.areas checks passed across all five moments; 192 tests, 0 warnings; hosted red 50617575041 (19 compile errors), green 50619886355 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (inside zombie 0; 20 blocks away 1; other dimension 1; unknown area 1; phases skip) and SELFTEST EXIT:1. Package built twice byte-identical (105,725 B, sha256 58d8de0fa6fe61823c7305695f4f37f516f586b65b2bd6b76fe66568cde1ee64), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "e4e3542a22fad3ede06f1f29026c8932a6aea29a171de2b356bf6f0a1023d737"
+changelog = """hasstructure condition: structure check parsed against carried structure ids/names with onjoin/deny rule proof; 188 tests, 0 warnings; hosted red 50609685819 (E0609 no has_structure, EXIT:101), green 50613186713 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (100,960 B, sha256 e4e3542a22fad3ede06f1f29026c8932a6aea29a171de2b356bf6f0a1023d737), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "885876f5a3331893eb54c2c83c3f3a646ea6fc823989ab7cc3b39eca70c84b24"
+changelog = """Structure condition: Rule.structures/Spawn.structures list parsed and matched (isInAnyStructure) via LevelRef::structures_at at all five moments (position-based mapping deviation recorded); 186 tests, 0 warnings; hosted run 50604710786 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (arena allows; end city y=60 end_city 0 stronghold 1; inside zombie=0; no-rule differential zombie=1; phases skipped) and SELFTEST EXIT:1. Package built twice byte-identical (100,141 B, sha256 885876f5a3331893eb54c2c83c3f3a646ea6fc823989ab7cc3b39eca70c84b24), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "125431cf3673b415485f7e455044265ba171dff98196c5332a7f1bedb0968a86"
+changelog = """Slime condition: Rule/Spawn slime boolean with addSlimeChunkCheck via Host::chunk + ChunkRef::is_slime_chunk at all five moments, parser arm and match; 184 tests, 0 warnings; hosted run 50584095242 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (slime true denies, false allows in chunks (0,0) and (-1,0); exactly one denies) and SELFTEST EXIT:1. Package built twice byte-identical (98,338 B, sha256 125431cf3673b415485f7e455044265ba171dff98196c5332a7f1bedb0968a86), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "29785a2a6ba80dbd076d19556ca11537c5d3c566e5b6a183a483c6ffa099ef7a"
+changelog = """block/blocktest conditions: BlockFacts/BlockNeeds/block_needs/block_tags and Spawn.block_column scan -distbelow..=distabove over the block below (properties exact state match, tag/id, onlyair stop); 181 tests, 0 warnings; hosted run 50577897819 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (stone denies/glass allows, tag follows, exact facing=east,half=bottom matches refuses top/west, distbelow 1 matches stone and allows on air, phases skip) and SELFTEST EXIT:1. Package built twice byte-identical (97,066 B, sha256 29785a2a6ba80dbd076d19556ca11537c5d3c566e5b6a183a483c6ffa099ef7a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "419006132defa2c1d63e37dff00e81751a75ac41d53e3b22a4aa179caf6b1614"
+changelog = """InControl cave condition: Rule.cave/Spawn.cave and check_cave six-ray 50-block scan through air/water/lava for incontrol:cave_block tag, open sky never cave, cave_at reuses seesky moment; 168 tests, 0 warnings; hosted run 50571638445 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (stone box deny 0, open sky allow 1, glass box not cave 1, cave:false flips both, phases rule skipped) and SELFTEST EXIT:1. Package built twice byte-identical (89,129 B, sha256 419006132defa2c1d63e37dff00e81751a75ac41d53e3b22a4aa179caf6b1614), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "b93a1ed59f0e1030b0b80f5fa3a9890e30cdc831d8862bbb73f474b2c5fb05c8"
+changelog = """InControl seesky rule condition: Spawn.seesky/Rule.seesky parsing and match, canSeeSkyFromBelowWater read at five hook moments; 163 tests, 0 warnings; hosted run 50562794334 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (true denies open sky zombie 0, allows sealed roof 1; false reversed; no-rule allows 1; phases rule skipped) and SELFTEST EXIT:1. Package built twice byte-identical (85,435 B, sha256 b93a1ed59f0e1030b0b80f5fa3a9890e30cdc831d8862bbb73f474b2c5fb05c8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-19"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "a2606a10ce8e2e46e6c4546b1e74d8526dd74061aef36061caa87c33230641ab"
+changelog = """Distance spawn family: Rule.min_dist/max_dist, Spawn.nearest_player, block_distance_sqr and the inclusive min/max distance checks in runtime/lib; 160 tests, 0 warnings; hosted run 50531945389 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (maxdist 3 denies at 2 blocks/allows at 10; mindist 3 allows at 2/denies at 10; inclusive bound rows) and SELFTEST=1 EXIT:1. Package built twice byte-identical (84,183 B, sha256 a2606a10ce8e2e46e6c4546b1e74d8526dd74061aef36061caa87c33230641ab), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-19"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "9192007415f29a17f527b48ac969dccded1556185f770d2f61a12a475050d16d"
+changelog = """Counts family mincount/maxcount: runtime CountSpec/Counts/CountNeeds/count_needs/parse_count_spec, Rule.min_count/max_count, Spawn.counts plus 13 tests; lib nearby/player/chunk reads, counts_at and counts at every moment; e2e phase 29 and break-recovery harness fix; 154 tests. In game four bound rows min 3 denies / 100 allows and max 3 allows / 100 denies, exact-bound pair split min 4 denied / max 4 allowed (joining mob already in level list pin fact), mob list and hostile class counted three zombies while passive counted none, phases.json count key skipped; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50464795761 13 compile errors naming missing count API EXIT:101; green 50469620091: 154 passed, clippy 0 warnings, package x2 byte-identical 81,188 B sha256 9192007415f29a17f527b48ac969dccded1556185f770d2f61a12a475050d16d, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-17"
 game = "26.3"

@@ -1,27 +1,35 @@
 id = "ae2_horizon"
 kind = "mod"
 name = "Applied Energistics 2 (unofficial Horizon port)"
-summary = "Powered ME storage, a searchable terminal, the Inscriber and Certus Quartz meteorites for Horizon."
+summary = "Powered ME storage, crafting and automation, network channels, Certus Quartz and meteorites for Horizon."
 description = """
 An unofficial Horizon port of [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2).
 
-The ME Terminal searches and sorts items stored in the ME Drive's five tiers of item cells. Glass cables connect the network to AE generators and energy cells. The Inscriber prints circuits, copies reusable presses and assembles the three processors. Meteorites in new Overworld chunks contain Certus Quartz and a Mysterious Cube. The Meteorite Compass points to the closest indexed cube.
+ME Terminals provide searchable item storage, manual crafting and automatic crafting requests. Item cells, ME Drives, controllers, smart cables and energy machines build the powered network. Import and Export Buses transfer items to adjacent inventories, and the Network Tool displays channels and power use. The Pattern Encoding Terminal, crafting CPUs, Pattern Providers and Molecular Assemblers automate crafting and processing. The Inscriber prints circuits and processors. Meteorites in new Overworld chunks contain Certus Quartz and a Mysterious Cube, and the Meteorite Compass points to the closest indexed cube.
 
 Tested on Horizon Nightly `nightly-2026-12-13-7ec3f5b` for Minecraft 26.3.
 
 ### Credits and licenses
 Original Applied Energistics 2 by TeamAppliedEnergistics, AlgorithmX2 and the [AE2 contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors). The Rust implementation builds on [Joeypc6's AE2-Sunrise](https://github.com/Joeypc6/AE2-Sunrise/tree/a5c364f). The code is distributed under LGPL 3.0 or later.
 
-The [AE2 26.3.3-alpha NeoForge](https://modrinth.com/mod/ae2/version/xByGLM4z) textures and models are credited to Ridanisaurus Rid (copyright 2020) and AlgorithmX2 et al. (copyright 2013–2020), including the Inscriber block model by Sea_Kerman. The art and Horizon adaptations are distributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The catalog icon uses the original Applied Energistics 2 artwork, credited to TeamAppliedEnergistics and AlgorithmX2 et al. under the same license. The AE2 text and translations are under CC0 1.0, as described in the [upstream notices](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/v26.3.3-alpha/README.md#license).
+The [AE2 26.3.3-alpha NeoForge](https://modrinth.com/mod/ae2/version/xByGLM4z) textures and models are credited to Ridanisaurus Rid (copyright 2020) and AlgorithmX2 et al. (copyright 2013–2020), including the Inscriber, Import Bus and Export Bus models by Sea_Kerman. The art and Horizon adaptations are distributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The catalog icon uses the original Applied Energistics 2 artwork, credited to TeamAppliedEnergistics and AlgorithmX2 et al. under the same license. The AE2 text and translations are under CC0 1.0, as described in the [upstream notices](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/v26.3.3-alpha/README.md#license).
 """
 authors = ["TeamAppliedEnergistics", "AlgorithmX2 et al.", "Joeypc6"]
 owners = ["gtlux34"]
 owner_ids = [123337524]
 icon = "icons/ae2_horizon.png"
 license = "LGPL-3.0-or-later AND CC-BY-NC-SA-3.0"
-source = "https://github.com/gtlux34/ae2-horizon/tree/37f2aab3eed759a1912c6bbc0acc8d2206e85734"
+source = "https://github.com/gtlux34/ae2-horizon/tree/94a3b27debcfff2460dd68ed9f307c0c34e22d79"
 categories = ["storage", "technology"]
 tags = ["ae2", "me-storage", "inscriber", "certus-quartz", "meteorites"]
+
+[[versions]]
+version = "0.8.6-preview.8"
+published = "2026-12-18"
+game = "26.3"
+file = "ae2_horizon-0.8.6-preview.8.hmod"
+sha256 = "c15a49f69ae91dd1e8e3af8da003b840c185ece246612734aef58855a56ca037"
+changelog = "Adds ME crafting and pattern terminals, JEI recipe transfer, automatic crafting CPUs and machines, import/export buses, controllers, smart and dense cables, network diagnostics, upgrade cards, quartz tools, and connected glass. Improves machine GUIs, upgrade interactions, cable models and stock counts. Automatic crafting now opens the amount selection and ingredient/CPU plan before confirmation."
 
 [[versions]]
 version = "0.8.2-preview.6"

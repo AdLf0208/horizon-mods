@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-19"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "4a76da61e90e3d77abe56896f276579b6a03795b5f3cae12759ed44ea0671853"
+changelog = """Undo key and one-operation history: runtime UndoCell/UndoJob/UndoStep/undo_journal reverse order skipping unchanged cells/UndoHistory capped with 5 tests; support undo key Z on option payload channel, constructionstick:undo_history player AttachmentType with NBT codec, undo_last restores reverse and returns costs, record_undo capped, record_cell from construction/angel/air placement and destruction; one codec round-trip test; phase 30 e2e; 88 tests. In game undo phase plane stone 0->3 stone 64->61 then after undo plane stone 0 stone 64; default PASS + EXIT:0, inverted SELFTEST=optionundo run 50477785738 EXIT:1 naming undo left 0 plane blocks expected 3. Red 50470963186 17 compile errors on new undo symbols EXIT:101; green 50475443102 / delivered 50477785738: 88 passed, clippy 0 warnings, package x2 byte-identical 165,807 B sha256 4a76da61e90e3d77abe56896f276579b6a03795b5f3cae12759ed44ea0671853, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-17"
 game = "26.3"

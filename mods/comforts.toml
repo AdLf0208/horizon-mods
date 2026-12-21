@@ -28,6 +28,58 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "77ed2440453b72812d019b78c55dae975f11bcd16adaf30b172f325ed2ac05d8"
+changelog = """Phantom-rest restore fixed: deep_delta = before.saturating_sub(current) exact property current + deep_delta(before,current) == before (prior overshoot +100 ticks); in-game D10 tsr objective proves sleepingBagsStopPhantoms true 7238->10; false restore 312->340 delta 28 (<90); hammocksStopPhantoms false noon hammock 568->598; 47 tests, 0 warnings; hosted red 50624395217 (46 passed 1 failed before 1000 current 0 left 1100), green 50627153412 SHOT_GATE=PASS frames=20 (10+10 deleted), family 50630779027, default e2e PASS EXIT:0 and SELFTEST=phantom-rest EXIT:1. Package built twice byte-identical (174,144 B, sha256 77ed2440453b72812d019b78c55dae975f11bcd16adaf30b172f325ed2ac05d8), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "f9a05271866c93d16a351341d4256997fa126d79a659029a5da5773e06f67d39"
+changelog = """Wake effects and luck multiplier: sleepingBagEffects parser (effect;duration(secs);power clamped 1..1600s and 1..4 power-1) applied on waking from >500-tick bag sleep, sleepingBagBreakChanceLuckMultiplier clamped -1..1; 46 tests, 0 warnings; hosted run 50563785146 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (speed duration 188 amplifier 0 after wake; luck 1.0; 100% break cancelled at luck1, broke at luck0) and family inversion 50566745229 SELFTEST=wake-effects EXIT:1. Package built twice byte-identical (173,980 B, sha256 f9a05271866c93d16a351341d4256997fa126d79a659029a5da5773e06f67d39), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-19"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "127fcc2378dd3c5378f0ff6d546b299891416190169f84c1e64f2c2b94095257"
+changelog = """restMultiplier server config: tired window timeSlept/restMultiplier with both spellings parsed and clamp 1.0-20.0 (default 2.0), replacing hardcoded REST_MULTIPLIER; 43 tests, 0 warnings; hosted run 50540967069 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=rest-multiplier run 50544195371 EXIT:1 (at 2.0 click refused, at 20.0 sleeps). Package built twice byte-identical (171,100 B, sha256 127fcc2378dd3c5378f0ff6d546b299891416190169f84c1e64f2c2b94095257), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-19"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "384ba51bac8bfded021d157cb0708c88b905feeb37a9ea642c51535e03ae13dd"
+changelog = """Plain-model rope and nail: jar's plain rope_and_nail model carried and blockstate rotations emitted for both facings (east y=270, west y=90); 41 tests, 0 warnings; hosted run 50496399493 default e2e PASS EXIT:0 and SELFTEST=plain-model run 50500421208 EXIT:1 (fresh west rope reads comforts:block/rope_and_nail y=270, east y=90). Package built twice byte-identical (170,370 B, sha256 384ba51bac8bfded021d157cb0708c88b905feeb37a9ea642c51535e03ae13dd), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "4c5995bfbf8392c0d548002e2166f45f2433e5c3699447bb9bc32d9081861fc5"
+changelog = """Supporting rope model rope_and_nail_s carried with its nail texture and blockstate rotations; supporting=true now draws upstream model, released rope keeps plain model; H12 variant proof and SELFTEST=supporting-model inversion; no Rust change, 41 tests. In game rope at -13 variant comforts:block/rope_and_nail_s y=270 (supporting), rope at -10 rope_and_nail y=90; after break rope -13 plain y=90 and -10 y=270; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected supporting model not selected. Red 50468546475 e2e H12 selected rope_and_nail y=90 instead of rope_and_nail_s y=270 EXIT:1; green 50476228967: 41 passed, clippy 0 warnings, package x2 byte-identical 169,925 B sha256 4c5995bfbf8392c0d548002e2166f45f2433e5c3699447bb9bc32d9081861fc5, check/fits EXIT:0; 5 frames read-open."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "16fc0e0be9d6127b4611f4f5d0133477334e0eb808cb26f5911d8e866308ad41"
+changelog = """Hammock refusal fix (product change): client prediction cancels (InteractionResult::Fail + Flow::Cancel) when hammock_verdict errs so refused click no longer consumes the hammock stack; H11 phase proves missing-partner, no-space head and no-space foot refusals plus clear-pair control. In game missing partner reply ok=true changed=false inventory_change={} with actionbar convoy message, client and server stacks stay 2->2; head/foot stone gives not enough space; control hangs comforts:white_hammock_bed facing east part foot/head consuming one 2->1 and both ropes supporting=true. Red 50283956029 pre-fix missing-partner click consumed comforts:white_hammock_bed -1 EXIT:1; green 50367425953: 41 tests, clippy 0 warnings, package x2 byte-identical 168,458 B sha256 16fc0e0be9d6127b4611f4f5d0133477334e0eb808cb26f5911d8e866308ad41, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-17"
 game = "26.3"

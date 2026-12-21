@@ -17,6 +17,30 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-20"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "ca9f5b932b96f8b28ea9d1351e5229359917bcdce629e869e9f2c86e1e84cdbb"
+changelog = """Hive temple structure: data-defined the_bumblezone:hive_temple structure type generic_optimized_structure, has_structure biome tag and regenerated 13x13x5 honey temple template; 31 tests, 0 warnings; hosted run 50550892079 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (structure placed at 8,8,8, floor/wall/roof/pillar checks, tag row 9/9, unmodded control refused) and SELFTEST EXIT:1. Package built twice byte-identical (67,468 B, sha256 ca9f5b93...), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-19"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "d80b00fb06832a8a5d105da17ef02ab708bc4a3724c218e915f506c504eb3c33"
+changelog = """Biome tag membership: eight carried worldgen/biome tags regenerated from the biome contract and a /the_bumblezone biome-tag readout answering LevelRef::biome_in_tag membership (plus tag_id/biome_tag_line); 26 tests, 0 warnings; hosted run 50530741600 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (58,683 B, sha256 d80b00fb06832a8a5d105da17ef02ab708bc4a3724c218e915f506c504eb3c33), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-19"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "9f0470f4c4e1da0ac077beb18336e59dd2e5ca9ab41533868957478e24195743"
+changelog = """Headless decoded spawner table for the nine biomes via LevelRef::biome_spawners (BiomeInfo.spawns decode): runtime DecodedSpawnEntry, DecodedSpawnCategory, spawners_decoded_line plus 3 tests; lib /the_bumblezone spawners-decoded <biome:id> prints the levels decoded table; 24 tests. In game decoded hive_pillar line matched spawner_contract; unmodded control answers Unknown or incomplete command; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming decoded spawner table named entries not an empty vanilla list. Red 50486416568 21 passed 3 failed new tests EXIT:101; green 50488943116: 24 passed, clippy 0 warnings, package x2 byte-identical 54,317 B sha256 9f0470f4c4e1da0ac077beb18336e59dd2e5ca9ab41533868957478e24195743, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-11-24"
 game = "26.3"

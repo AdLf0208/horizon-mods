@@ -30,6 +30,23 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "62c962a177aa131fa5cd70875459c733097e0c32c4baf198672622c2d6c20151"
+changelog = """Bounce fall half (living_fall): worn_bounce_level and fall_cancelled rules on living_fall, cached sneak/glide flags and player tick state; 173 tests, 0 warnings; hosted run 50535377649 default e2e PASS EXIT:0 (slime-lining fall drop 0 vs leather control drop 6) and family inversion 50559868753 SELFTEST=bounce-fall EXIT:1. Package built twice byte-identical (225,367 B, sha256 62c962a177aa131fa5cd70875459c733097e0c32c4baf198672622c2d6c20151), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-19"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "0172abd514a6271f3c699618c911804d023eb941faccc11b2517139b4ffdbbb3"
+changelog = """Slime lining and bounce armor capability: runtime slime lining toughness +0.5 bounce 1; bounce armor condition max 1 negate 0.2 off bounce_protects; carried data/silentgear/tags/damage_type/bounce_protects.json with fly_into_wall; SL phase and BOUNCE_ONLY SELFTEST=bounce-negate; 171 tests. In game leather control 20.0->16.0 drop 4, slime lining 20.0->16.799999237060547 drop 3.200000762939453 ratio 0.8000001907348633; default PASS + EXIT:0, inverted SELFTEST=bounce-negate EXIT:1 naming slime-lining helmet dropped 3.200000762939453 expected exactly 4.0. Red 50463650368 11 E0425 new test errors EXIT:101; green 50467447797: 171 passed, clippy 0 warnings, package x2 byte-identical 223,492 B sha256 0172abd514a6271f3c699618c911804d023eb941faccc11b2517139b4ffdbbb3, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-17"
 game = "26.3"

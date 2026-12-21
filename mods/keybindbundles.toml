@@ -20,6 +20,103 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.21"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "e7090ba61b459a6a7849d732a3bf7af759a5ff9c9afb7509390266cdb354db66"
+changelog = """Title box Enter focus move: EditField enum + enter_focus_target rule, Screen::{field_of,widget_of}, submit_field moves focus from title to icon field (title unchanged, icon= applied, notice=iconed <key>); 79 tests, 0 warnings; hosted runs 50606761560/50608308111 SHOT_GATE=PASS frames=34 (17+17), default e2e PASS EXIT:0 (title field Enter leaves title unchanged icon stone notice added; icon field Enter sets icon diamond notice iconed) and SELFTEST=enterfocus EXIT:1. Package built twice byte-identical (66,332 B, sha256 e7090ba61b459a6a7849d732a3bf7af759a5ff9c9afb7509390266cdb354db66), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.20"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "d6dcc855cd4b59a9827b1155b2b35dcaf864779907ec17e3f924524fca248674"
+changelog = """Edit-list remove path clears bookmark: Manager::remove_entry sets bookmark None when removed entry was bookmarked (jar -1) while other removals keep clamped bookmark; 78 tests, 0 warnings; hosted runs 50600432013/50602286117 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (remove -> wedge=-, re-add -> wedge=-, move -> wedge=1, remove moved -> wedge=-, re-bookmark -> dispatched key.sprint, saved bookmark=-1) and SELFTEST=removeclear EXIT:1. Package built twice byte-identical (65,444 B, sha256 d6dcc855cd4b59a9827b1155b2b35dcaf864779907ec17e3f924524fca248674), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.19"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "aaf7bb862ba510b40f6e33f4098c7759c6765162266c7834640015737451599f"
+changelog = """Bookmark -1 (none): Bundle.bookmark Option<usize>, Manager::toggle_bookmark overlay right-click clears/moves, RadialMenu press/opens/highlight with optional bookmark + paint one-wedge ring, PriorityKeys.bookmark Option and signed JSON -1 write/read; 77 tests, 0 warnings; hosted runs 50593095130/50595253176 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (right-click clears wedge=-, re-trigger opens radial with triggers unchanged, wedge 0 re-bookmarks, single-entry ring opens and dispatches once bookmarked, saved bookmark=-1) and SELFTEST=bookmarknone EXIT:1. Package built twice byte-identical (65,052 B, sha256 aaf7bb862ba510b40f6e33f4098c7759c6765162266c7834640015737451599f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.18"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "15142e1a2f268c9a76821d2d6ca2ce2dc1b6b67b55ec4055a4b3e10e2ba32955"
+changelog = """toggleMenu close-on-pick: RadialMenu::release_picked rule takes hold once and closes an open toggled ring returning (key,closed), mouse_button_pre clears hover on close; 73 tests, 0 warnings; hosted runs 50583107809/50585042714 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (toggled pick closes ring, second trigger reopens, toggle off pick leaves open) and SELFTEST=toggleclose EXIT:1. Package built twice byte-identical (63,124 B, sha256 15142e1a2f268c9a76821d2d6ca2ce2dc1b6b67b55ec4055a4b3e10e2ba32955), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.17"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "971e75cce132c76ab0c351b8e51682f05d954de2a866a3dae9d09fd4fec4aec9"
+changelog = """Radial press-and-hold: hold/let_go/holding/hold_count rules on mouse press-and-release, close restore, held= in status; 71 tests, 0 warnings; hosted runs 50577680766/50578892969 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (hold messages held=1 then released held=0, dispatch triggers 9->10->11) and SELFTEST=hold EXIT:1. Package built twice byte-identical (62,450 B, sha256 971e75cce132c76ab0c351b8e51682f05d954de2a866a3dae9d09fd4fec4aec9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.16"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "ba4cefa41c11e1ddcc259ec974325267c30db09736cc9832efeb8c0860691fa8"
+changelog = """Radial mouse half: cursor/millis read from ClientInputClientHost, hovered wedge and hoverGrows, mouse-button click selection via click_mapping/dispatch, status hover/grow/ring readouts, hover torus; 69 tests, 0 warnings; hosted run 50568731088 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (hover=1 grow=3 -> grow=10, hovered palette bookmarked/hovered, ring_fill 105 0.41, right click wedge=1, left click dispatch key.sprint triggers=9) and named inversion 50571869994 SELFTEST=hover EXIT:1. Package built twice byte-identical (61,482 B, sha256 ba4cefa41c11e1ddcc259ec974325267c30db09736cc9832efeb8c0860691fa8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.15"
+published = "2026-12-20"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "588a304689c40d02df730880029c2acced09aedc452f631efacd0830d1bb8806"
+changelog = """Radial torus geometry and alpha: TORUS_*/WEDGE_ALPHA rules, wedge_span/torus_quads/sector_contains/wedge_alpha/band, gui_layer_draw quads at jar alpha, status gui=WxH, torus classifier; 65 tests, 0 warnings; hosted run 50561379617 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (rings/ring_fill sectors 45/70/95, wedge_share [1,1], alpha [0.700,0.603], palette bookmarked/teal) and named inversion 50562657649 SELFTEST=torus EXIT:1. Package built twice byte-identical (57,688 B, sha256 588a304689c40d02df730880029c2acced09aedc452f631efacd0830d1bb8806), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.14"
+published = "2026-12-19"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "3c5ad7527d2e3b1da1dc533821450d106db7d7135fedbac811cb03a0010881ed"
+changelog = """Radial wedge palette: SEGMENT_BLUE/TEAL/INDIGO/HOVERED/BOOKMARKED and pure RadialMenu::segment_color precedence (hover, bookmark, odd last wedge indigo, blue/teal alternation) with ARGB wedge fill and palette counters; 59 tests, 0 warnings; hosted run 50541755725 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 and SELFTEST=palette run 50542866287 EXIT:1. Package built twice byte-identical (54,714 B, sha256 3c5ad7527d2e3b1da1dc533821450d106db7d7135fedbac811cb03a0010881ed), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.13"
+published = "2026-12-19"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "4f60581feee1b3893826afbba1b3c8b00b5361ebd836963f4b688ee0353ec534"
+changelog = """Radial menu per-wedge labels/icons and font size: RadialMenu::font_size_tenths clamp 0.1-2, label/wrap_lines layout, gui_layer_draw draws band/icon/scaled title lines, ClientOptions persists font_size and /keybindbundles font-size command; 57 tests, 0 warnings; hosted run 50532608849 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (labels-first 506/70 vs labels-second 70/472; font heights 34/64/0) and SELFTEST=font EXIT:1. Package built twice byte-identical (53,375 B, sha256 4f60581feee1b3893826afbba1b3c8b00b5361ebd836963f4b688ee0353ec534), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.12"
+published = "2026-12-19"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "5d8c02c2182d407a64395b256f1e3b6679a9962177a4d5cbf397bff101230633"
+changelog = """Bundle delete confirmation view: runtime DeleteConfirm open captures active bundle id/name, cancel keeps, confirm deletes exactly captured bundle once, refuses closed/gone, 2 tests; lib DeleteConfirmView state widgets confirm cancel fourth view routed input hooks, Delete opens notice confirm delete name, Confirm/Cancel buttons + Escape, panel render, status confirm=; e2e confirm phase Confirm+Cancel in ctl ui no edit widget, bundles unchanged while open, Cancel keeps, Confirm deletes one; 52 tests. In game status with confirmation open confirm=Zap notice=confirm delete Zap bundles 14 unchanged; after Cancel confirm=- notice=delete cancelled bundles 14; after Confirm bundles=13 selected=Second confirm=- notice=deleted Zap; default PASS + EXIT:0, inverted SELFTEST=confirm EXIT:1 naming confirmation read confirm=- not deleted Zap. Red 50487252084 E0433 cannot find type DeleteConfirm EXIT:101; green 50493040018: 52 passed, clippy 0 warnings, package x2 byte-identical 48,449 B sha256 5d8c02c2182d407a64395b256f1e3b6679a9962177a4d5cbf397bff101230633, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
+version = "0.1.11"
+published = "2026-12-19"
+game = "26.3"
+file = "keybindbundles.hmod"
+sha256 = "9d1c425a4a6a9b63ee3610caddc53a234113d9e97c5b11db96eed224702c1716"
+changelog = """EditBoxScreen / New bundle dialog: one field + Commit plus Enter handling EnterEditBox runs field action; artifact correction jar creates bundle by name (no rename exists) counts 11->12->13 with notice added Fresh and added Second; 50 tests. In game default PASS + EXIT:0, named inversion SELFTEST=editbox run 50478591537 EXIT:1 naming edit box added bundle 11->12 so count assertion alive. Red 50472919749 3 E0433 NameEditor at new tests EXIT:101; green 50476212126: 50 passed, clippy 0 warnings, package x2 byte-identical 46,587 B sha256 9d1c425a4a6a9b63ee3610caddc53a234113d9e97c5b11db96eed224702c1716, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-19"
 game = "26.3"

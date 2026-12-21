@@ -1,0 +1,13 @@
+id = "voicechat_server"
+name = "Voice Chat Server"
+version = "2.0.0"
+description = "The server half of proximity voice chat: the handshake and a UDP relay for players whose client speaks Simple Voice Chat 2.6.x's protocol."
+authors = ["Horizon"]
+api = "0.2"
+side = "server"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "f3464f7cd116a414e6f7905c5c05b7dd86594de9"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

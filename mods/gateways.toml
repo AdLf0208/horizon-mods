@@ -38,6 +38,40 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "e7e13b51a248a2b2027115b7ac0665421b283ab234977b12ae8657f01bdf6fa1"
+changelog = """gates_defeated statistic and finish_gateway advancement trigger: registered custom stat minecraft.custom:gateways.gates_defeated, trigger criterion hooks and completion box 2x3 inflated 10 + leash_range; 118 tests, 0 warnings; hosted run 50549888272 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 (objective created on custom stat, gates_defeated 0->1, e2e_finish_gateway 0->1) and SELFTEST EXIT:1. Package built twice byte-identical (99,361 B, sha256 e7e13b51a248a2b2027115b7ac0665421b283ab234977b12ae8657f01bdf6fa1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5adb9d7c3e122e0be7cd4c04d16f0218de70d63ee65deacb9b88329b97ad0e19"
+changelog = """Gateway pearl colour tint: gate_pearl item now carries jar tint colors and the runtime computes the pearl tint from the gateway's bound color source; 115 tests, 0 warnings; hosted run 50474265628 default e2e PASS EXIT:0 (tint bound cosine vs alternate; item-mask comparison) and SELFTEST EXIT:1. Package built twice byte-identical (95,962 B, sha256 5adb9d7c3e122e0be7cd4c04d16f0218de70d63ee65deacb9b88329b97ad0e19), check/fits EXIT:0; 5 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "d23e58d6c8f113e7527af546018cffe1672325560d8434c4e5cca179d26c33cc"
+changelog = """Pearl size-driven model: gateways:size select property registered via register_select_item_model_property/item_model_select_property selecting small/medium/large textures, unbound draws large; pearl_model + 4 tests. In game parsed model diffs unbound-large 0, medium-medium2 0, small-medium 1008, small-large 1062, medium-large 1071; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50441898602 failed 4 E0425 EXIT:101; green 50442850430 + 50446621143: 113 tests, clippy 0 warnings, package x2 byte-identical 94,764 B sha256 d23e58d6c8f113e7527af546018cffe1672325560d8434c4e5cca179d26c33cc, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd"
+changelog = """Pearl tooltip: tooltip model/builders with 7 tests and one baseline expectation corrected to jar display names; frozen-world e2e tooltip heights. In game unbound 28 px shift 28, endless/blaze 87 px shift 157 (+70 = 7 lines), emerald grove 97 px shift 137 (+40 = 4 lines), frozen-world 0x0; default PASS + EXIT:0, inverted SELFTEST names 70px/7 lines vs expected 6 EXIT:1. Red 50425482711 failed compiling pearl_tooltip; green 50435757315 (groundbox): 111 tests, clippy 0 warnings, package x2 byte-identical 88,355 B sha256 aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd, check/fits EXIT:0; 14 frames read-open."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-17"
 game = "26.3"

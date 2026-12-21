@@ -31,6 +31,33 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "d3af5ad5d11d1726838e24fede72366a67b534bb396bb2ea5adeed8c53511025"
+changelog = """Device owner carried through break: carry_patch writes saved player_uuid into minecraft:block_entity_data of broken device drop (DeviceCarry.owner, carried_device owner carry-worthy), block_drops reads owner_of(saved); player placement still resets owner from placer; 136 tests, 0 warnings; hosted red 50617222423 (7 compile errors), green 50622519444 SHOT_GATE=PASS frames=18 and family 50626098191, default e2e PASS EXIT:0 (OW4 drop parsed player_uuid a93fd262 host; saved owner read before break 7001) and SELFTEST=device-owner-carry EXIT:1. Package built twice byte-identical (228,596 B, sha256 d3af5ad5d11d1726838e24fede72366a67b534bb396bb2ea5adeed8c53511025), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "19b45d85975d9539be767ae01076d35cf3650c00d0bff1b84da6a0d15e13e428"
+changelog = """Device join re-sets owner: device_owner_after_join on valid different target network with player joining, re_set_device_owner_on_join in Subcommand::Network, saved player_uuid updated; 134 tests, 0 warnings; hosted run 50551272132 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (guest plug uuid 404198aa -> host 11246a8d after join; guest refused after block, host answered) and family inversion 50560088719 SELFTEST=device-owner-join EXIT:1. Package built twice byte-identical (227,538 B, sha256 19b45d85975d9539be767ae01076d35cf3650c00d0bff1b84da6a0d15e13e428), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-19"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "63d1045a4856c7a574eb39fbdd5a736b88ac2cb815f7b5b52890873f2479ffa6"
+changelog = """Fluxnetworks device owner: saved player_uuid owner answered on a device the guest owns after being blocked on private network 7001, while same guest refused on other's device, owner answered, third recordless refused; 133 tests, 0 warnings; hosted run 50544315079 default e2e PASS EXIT:0 and SELFTEST=device-owner EXIT:1. Package built twice byte-identical (226,622 B, sha256 63d1045a4856c7a574eb39fbdd5a736b88ac2cb815f7b5b52890873f2479ffa6), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-19"
 game = "26.3"

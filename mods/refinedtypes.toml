@@ -30,6 +30,23 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.9"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedtypes.hmod"
+sha256 = "bf8f03ccb69169e5830defd41ae398a912c12a2b06f1814105502711bd3fa591"
+changelog = """Network Energizer buffer carried on break: energizer_carried/energizer_restored rules, on_block_drops and item Part round-trip of saved Buffer via block_entity_data, clamp and restore; 35 tests, 0 warnings; hosted run 50551543678 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (buffer 668 -> drop Buffer 552 -> placed 520/1000 saved 500; fresh node 1000/1000) and SELFTEST EXIT:1. Package built twice byte-identical (301,679 B, sha256 bf8f03ccb69169e5830defd41ae398a912c12a2b06f1814105502711bd3fa591), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.8"
+published = "2026-12-18"
+game = "26.3"
+file = "refinedtypes.hmod"
+sha256 = "f331a592e0ea1a716968d2263ff898adb8fd4d725e9d2306315db556a610e957"
+changelog = """Fix energizer active block state across offline/restore: add pure rules active_property/property_stale and read block's real property (LevelRef::block_property) before writing, so restore no longer leaves block inactive when payload remembered active=true.\n\nProven hosted: red 50367177126 unit EXIT:101 E0425 both new rules; green 50368051281 at 7ec3f5b: 33 unit tests pass, clippy 0 warnings, two builds byte-identical, check/fits exit 0, full e2e PASS/EXIT:0, SELFTEST=energizer-state FAIL/EXIT:1, 5 read-open frames. Package 300,545 B sha256 f331a592e0ea1a716968d2263ff898adb8fd4d725e9d2306315db556a610e957."""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-17"
 game = "26.3"

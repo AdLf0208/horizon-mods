@@ -38,6 +38,16 @@ categories = ["utility"]
 tags = ["port", "building"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-18"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "20f7f757cbcda5d2f269179ff99c2277e4a88be462b9e33ea8c757452f3a7638"
+changelog = """Add crouch-conditioned bridging (onlyBridgeWhenCrouched + supportedBridgeAxesWhenCrouched) via EntityRef::is_shift_key_down.
+
+Proven hosted in runs 50203224983 (red) and 50236800489 (green) at 7ec3f5b: 23 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (standing leaves the gap air, sneaking fills it with dirt 30->29, vertical-only crouch skips the horizontal gap) and inverted SELFTEST EXIT:1. The slice-scoped bridgingmod-e2e audit passes 9/9; the port-wide audit retains three documented 0.1.0-era logs without EXIT lines. Package 32,204 B sha256 20f7f757cbcda5d2f269179ff99c2277e4a88be462b9e33ea8c757452f3a7638."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"

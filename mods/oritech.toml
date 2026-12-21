@@ -29,6 +29,67 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.60"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "9a10faa454d0724b9cc9545d354f719a466494f3c9ecadc186dea225aea0e195"
+changelog = """Control Unit Addon comparator modes: RedstoneMode and four jar comparator ratios in runtime, saved mode/monitored slot, mode-aware gates (only input gates), analog mirror updated by machine tick, publishing across nine addon-tick machines plus lava generator/laser arm with has_analog_output/analog_output/is_signal_source parts; mode selected via op /oritech mode stand-in (no GUI). 315 tests, 0 warnings; hosted red 50622557335 (311 passed 4 failed), green 50652594312 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 and SELFTEST=comparator EXIT:1 (POWER 6 vs expected 7). Package built twice byte-identical (655,382 B, sha256 9a10faa454d0724b9cc9545d354f719a466494f3c9ecadc186dea225aea0e195), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.59"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "81d98e69d6ce56845ffad6ea90399750a4d37fbf16fed32979b5ed0e151f50cc"
+changelog = """Fragment Forge alloy dusts: adamant, electrum and steel grinder files carried (adamant uses carried oritech:adamant_ingot item per jar, electrum/steel c:ingots tags) with dust models/textures, 15 new files, carried grinder count 45->48; 310 tests, 0 warnings; hosted red 50603742629 (left 45 right 48), green 50604539148 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (GM: each alloy ingot -> one dust in 40 ticks for 10,240 FE, buffer 0) and SELFTEST=grinderalloy EXIT:1 (ENERGY 0 expected 256). Package built twice byte-identical (647,866 B, sha256 81d98e69d6ce56845ffad6ea90399750a4d37fbf16fed32979b5ed0e151f50cc), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.58"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "26a0161dc4f7482f126504989070de9c5126015352a29c29a5f79a0a4cfbc353"
+changelog = """Fragment Forge grinder family sweep: 45 resolved grinder recipes (31 carried + 14 new: ten dye files, ore/nickel, three recycle files), JAR_TAG_FILES/carried_tag, 28 generated data files, grinder_tag_case phase GL + SELFTEST=grindertag; 309 tests, 0 warnings; hosted run 50590839715 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (GL cases incl. dye/nickel/recycle with energy 256) and SELFTEST=grindertag EXIT:1 (ENERGY 0 expected 256). Package built twice byte-identical (639,713 B, sha256 26a0161dc4f7482f126504989070de9c5126015352a29c29a5f79a0a4cfbc353), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.57"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "242acf3ef773d50403074f6c322e7869cda428df2eb6181900a54283f41484c6"
+changelog = """Fragment Forge raw-ore grinder recipes: iron/copper/gold/nickel raw ores (clump x1 + small clumps x3/x3 or nickel x2, 40 ticks, 10,240 FE) carried; 306 tests, 0 warnings; hosted run 50559984001 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (all four raw ore rows yield declared outputs in exactly 40 ticks for exactly 10,240 FE with buffer 0) and SELFTEST=grinderraw EXIT:1 (ENERGY 0 expected 256). Package built twice byte-identical (630,791 B, sha256 242acf3ef773d50403074f6c322e7869cda428df2eb6181900a54283f41484c6), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.56"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "60e8f38d4d80ef1527e01dd338df587fc6efb99c7d2d5aa7cd6ef81b23abb7c0"
+changelog = """Fragment Forge small-dust files: the five carried grinder recipes (iron, gold, copper, nickel and platinum nuggets -> one small dust in exactly 40 ticks for exactly 10,240 FE) now run in game with output slot assertions, input consumed and byproduct slots empty; cobblestone is refused and keeps its FE. Carried grinder count pin 22 -> 27; 305 tests, 0 clippy warnings; hosted run 50497863840 default e2e PASS EXIT:0, SELFTEST=grindersmalldust EXIT:1; package built twice byte-identical (628,842 B, sha256 60e8f38d…abb7c0), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.55"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "f885be89f70adb2d7b9ef789d6cf2c441e74f355f05dfd968d17a8767788cd97"
+changelog = """Fragment Forge dust files: five grinder/dust recipes iron/copper/gold/nickel/platinum taking c:ingots/<metal> -> dust in 40 ticks 10,240 FE; runtime dust derivation pin, support grinder count pin 17->22 plus five-file shape pin; carry_content 752 files 0 differ; GH/GI e2e phases and SELFTEST=grinderdust; 304 tests. In game each of five ingots -> its dust x1 in exactly 40 ticks for 10,240 FE input emptied buffer 0 byproduct slots empty; cobblestone refused with all 10,240 FE kept; default PASS + EXIT:0, inverted SELFTEST=grinderdust EXIT:1 naming ENERGY 0 expected 256. Red 50471020697 303 passed 1 failed grinder count pin 17 vs 22 EXIT:101; green 50472251369: 304 passed, clippy 0 warnings, package x2 byte-identical 627,048 B sha256 f885be89f70adb2d7b9ef789d6cf2c441e74f355f05dfd968d17a8767788cd97, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "6cce2b0f5bccba303f657982d5bd0e00f176cb9e25417417baf25efd68764789"
+changelog = """Foundry gem alloy recipes: iron/copper/gold/nickel gem alloy recipes carried (2 gems -> 3 ingots, 80 ticks), platinum not carried (oritech:platinum_ingot absent). In game two iron gems -> 3 iron_ingot exactly 80 ticks for 10240 FE, inputs emptied buffer 0; copper/gold/nickel same; one gem + platinum pair kept 5000 FE made nothing. Red 50419096522 failed 297 passed 1 failed exactly foundry count pin; green 50428761821: 298 tests, clippy 0 warnings, package x2 byte-identical 615,757 B sha256 6cce2b0f5bccba303f657982d5bd0e00f176cb9e25417417baf25efd68764789, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=gemalloy EXIT:1 (ENERGY 0 expected 128)."""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-17"
 game = "26.3"

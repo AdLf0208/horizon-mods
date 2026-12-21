@@ -16,6 +16,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-18"
+game = "26.3"
+file = "universalgrid.hmod"
+sha256 = "7a3f4261676b76dcc3c206edd5d9c23b5c16ee26138c7553bb12ec832ee3ded8"
+changelog = """Add switch key (default K) opening mod's own screen and type selector: three ring entries, clicks, wireless entry opens held grid 54-slot view (5 FE) through new one-byte universalgrid:select_grid_type payload; crafting/monitor entries stay on selector naming blocked parents; pure ring geometry + GridType rules, 13->17 tests.\n\nProven hosted: red 50304059981 17 tests/4 new failed not yet implemented EXIT:101; green 50379175990 at 7ec3f5b: 17 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST G/J/K/L/M FAIL/EXIT:1 with 12 read-open frames. Package 39,587 B sha256 7a3f4261676b76dcc3c206edd5d9c23b5c16ee26138c7553bb12ec832ee3ded8."""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-17"
 game = "26.3"

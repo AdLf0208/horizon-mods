@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-19"
+game = "26.3"
+file = "ironjetpacks.hmod"
+sha256 = "97f9581548fe443ae2b957387a11e4c9a219ec7c9caeda2f70557d9fdd0b1cae"
+changelog = """Engine literal subcommands: lib register_commands literal ironjetpacks engine on/off beside bare toggle with boolean argument value, runtime test parses_the_engine_literal_forms; e2e six-form engine phase, fuel query and hover-off control hardening; 78 tests. In game engine on -> component 1b, off -> 0b, true -> 1b, false -> 0b, bare toggle 1b/0b, fuel query reads engine on/off after each; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed config sounds off particles off vs expected on. Red 50460661328 e2e failed /ironjetpacks engine on refused by command tree EXIT:1; green 50470478987: 78 passed, clippy 0 warnings, package x2 byte-identical 107,567 B sha256 97f9581548fe443ae2b957387a11e4c9a219ec7c9caeda2f70557d9fdd0b1cae, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-19"
 game = "26.3"

@@ -20,6 +20,7 @@ pub struct MenuView {
     pub window: i32,
     pub subject: Subject,
     pub page: usize,
+    pub pages: usize,
     /// What each slot of the page shows.
     pub shown: Vec<Shown>,
 }

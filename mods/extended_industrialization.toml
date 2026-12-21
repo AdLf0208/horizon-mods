@@ -17,6 +17,104 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.55"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "c67e222caa83d5326949794e95fed8cce281110786329faf0943ab6c0e48a9e5"
+changelog = """LV farmer tilling task: TillingFarmerTask runs first at interval (1,1), only when saved tilling toggle is on and has 50 mB water simulate check (spends no water), applies vanilla hoe transform to first dirt-tag tile (turns_into_farmland with air above -> farmland; coarse dirt -> dirt), then hydrating waters new farmland; 281 tests, 0 warnings; hosted red 50656130930 (280 passed 1 failed), green 50662551291 SHOT_GATE=PASS frames=9 (read-open/deleted), default e2e PASS EXIT:0 (tilling on water 450 -> farmland[moisture=7] at 10880/32000 FE; toggle-off tile dirt; water-less tile dirt) and SELFTEST EXIT:1. Package built twice byte-identical (537,323 B, sha256 c67e222caa83d5326949794e95fed8cce281110786329faf0943ab6c0e48a9e5), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.54"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "ba717b5409cf679f8be509a3531070342e1d82acaf1ba2a8c34e2c12a5f7e98d"
+changelog = """Farmer QUADRANTS planting mode: PlantingMode quadrant % plantables.size() with FarmerBlockMap quadrant assignment 0-3 around block behind controller, FarmerTile quadrant field, from_word("quadrants"); 279 tests, 0 warnings; hosted red 50635348932 (277 passed 1 failed), green 50637174623 and final 50644403130 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (same-line quadrants 2/3 under alternating both birch sapling; after farmerplanting quadrants readback planting quadrants: quadrant-2 oak sapling, quadrant-3 birch sapling) and SELFTEST=quadrants EXIT:1. Package built twice byte-identical (534,132 B, sha256 ba717b5409cf679f8be509a3531070342e1d82acaf1ba2a8c34e2c12a5f7e98d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.53"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a434b782673cf2d00350d17d48217cb576a3273ecda2c2d7e9eec8fa5c30029d"
+changelog = """Farmer planting mode: PlantingMode pure (ALTERNATING_LINES line % plantables.size() electric default, AS_NEEDED first-suitable steam default), FarmerTier defaults/can_choose, FarmerTileCell/farmer_tile_line, saved planting_mode and farmerplanting <pos> <mode> command, planting readout field; 278 tests, 0 warnings; hosted red 50625372866 (275 passed 3 failed), green 50628523620 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (alternating_lines: oak sapling on line 340, sugar cane on 341; as_needed both saplings, cane kept; single type first tile only; steam refuses change) and SELFTEST=plantingmode EXIT:1. Package built twice byte-identical (532,696 B, sha256 a434b782673cf2d00350d17d48217cb576a3273ecda2c2d7e9eec8fa5c30029d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.52"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "fac874f48d1fbb752fadbc3c375a22c9c4a98ca7a3970e5d7ce1217721ef7d48"
+changelog = """Electric farmer fertilizing + enchantment module: wheat grows to age 3 on 10th paid tick with fertilizer 470 mB (500-30) while fertilizer-less stays age 0; looting_module fitted by farmerenchant reads enchant level 1 +32 EU and 960-FE tick banks 96 EU vs 64 plain twin, eight harvests parse 24 drops vs 16; 272 tests, 0 warnings; hosted red 50605076162 (268 passed 3 failed), green 50613899458 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=fertilize EXIT:1. Package built twice byte-identical (528,941 B, sha256 fac874f48d1fbb752fadbc3c375a22c9c4a98ca7a3970e5d7ce1217721ef7d48), check/fits EXIT:0; PNGs deleted. Note: notes.md was accidentally truncated and repaired with loss note.
+"""
+
+[[versions]]
+version = "0.1.51"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "fc8a4bef489af339140edff56b18311ea9be96ed43bb80385524e6654817f0c6"
+changelog = """Extractor/collector fluid auto-extract: DEFAULT_OUTPUT_FACE, auto_extract_moved/tank_after_push rules, saved output faces exOut/wsOut, push_tank_into_neighbour transaction on neighbour fluid capability each tick, output face info/commands; 268 tests, 0 warnings; hosted run 50597622554 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (extractor pushes 400 mB honey to north canning machine with no drain command, no-neighbour twin keeps 400; waste collector pushes 2000 mB manure; steel waste output redirected south) and SELFTEST=extractorauto EXIT:1. Package built twice byte-identical (522,766 B, sha256 fc8a4bef489af339140edff56b18311ea9be96ed43bb80385524e6654817f0c6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.50"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a3d182fcaa3f863017629eed5ed7f2fed92e5b26ee9c1f28c169219e9e1b9b4f"
+changelog = """Electric farmer hydrating task: HYDRATE_WATER_MB/FARMLAND_MAX_MOISTURE, hydrating_interval/max_hydrate_ops rules, FarmerTick.hydrated and Farmer::hydrate before harvest, tier water tank -> farmland moisture=7 50 mB per paid tick; 266 tests, 0 warnings; hosted run 50589074407 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (A water 450 mB process 21/1200 18560 FE farmland moisture=7; water-less twin water 0 moisture=0) and SELFTEST=hydrate EXIT:1. Package built twice byte-identical (520,609 B, sha256 a3d182fcaa3f863017629eed5ed7f2fed92e5b26ee9c1f28c169219e9e1b9b4f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.49"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "fb44a57dcdf029f07de6455313ea1bb4072f8c2bc44e363b7fd152b5dafbdff8"
+changelog = """Electric farmer redstone control: Farmer.redstone saved fmRs word + electric-only gate at has_signal, live signal readout redstone/signal/allowed, farmerrs command; 265 tests, 0 warnings; hosted run 50581324204 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (blocked farmer process 0/1200 and 3200 FE unchanged 40 ticks, after block leaves process 5/1200 sugar cane x2 costing 320 EU; no-module twin harvested) and SELFTEST=farmerrs EXIT:1. Package built twice byte-identical (518,700 B, sha256 fb44a57dcdf029f07de6455313ea1bb4072f8c2bc44e363b7fd152b5dafbdff8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.48"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "2c69bd97eeeef5d18e46a3acdcf67245d3ee453ab3cc5458ae0152ae91a94b59"
+changelog = """Electric waste collector redstone control: shared gating type wired to the collector (redstone low signal high allowed, pump gated while blocked); 264 tests, 0 warnings; hosted run 50574719942 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (blocked collector pumping 0/300 manure 0 with 12,000 FE held, no-module twin harvested 2,000 mB for 12,000 FE, unpowered control inert) and SELFTEST=wastecollectorrs EXIT:1. Package built twice byte-identical (517,433 B, sha256 2c69bd97eeeef5d18e46a3acdcf67245d3ee453ab3cc5458ae0152ae91a94b59), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.47"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "8ba419c27c255ed855af99682378fe09e36cbf45f50b1d4fd7aab27cd01c21ae"
+changelog = """Electric honey extractor redstone control: Extractor.redstone shared RedstoneControl, with_redstone, tick gate before payment, exRs saved module, has_neighbor_signal read and readout fields, extractorrs command; 263 tests, 0 warnings; hosted run 50566258916 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (redstone low signal high allowed no, pumping 0/100 over 120 ticks holding 4000 FE, hive honey_level=3, tank 0; after block removed harvested 400 mB for 4000 FE, hive 3->2; no-module twin harvested) and SELFTEST=extractorrs EXIT:1. Package built twice byte-identical (516,423 B, sha256 8ba419c27c255ed855af99682378fe09e36cbf45f50b1d4fd7aab27cd01c21ae), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.46"
+published = "2026-12-19"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "08d16b5d386f4fc636f133af4c6485b1858d4d9c74736679082b00ace7312138"
+changelog = """Solar panel auto-output and redstone control: shared RedstoneControl, PanelSaved/PanelConfig, PanelTier cable tier, panel_auto_output logic, saved config words and e2e phase with redstone gate/sky controls; 262 tests, 0 warnings; hosted run 50543199295 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (LV panel 11840 FE over 37 ticks at 320 FE/t; low-signal freezes, resumes; covered sky freezes; MV panel sends nothing to LV) and SELFTEST=solaroutput EXIT:1. Package built twice byte-identical (515,328 B, sha256 08d16b5d386f4fc636f133af4c6485b1858d4d9c74736679082b00ace7312138), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.1.45"
+published = "2026-12-19"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "29f3312c5c6b70529991a8a098f81905b341b8eb0904b8a82ae98bd0360d3f55"
+changelog = """Processing array generated canning/composter families: ArrayRecipeRef gains CanningGenerated/ComposterGenerated; candidate search falls back to generated_canning/generated_compost after jar/manager rows; warm run re-derives generated:... id; RecipeView answers four generated reads for placed canning machine/composter. In game electric canning machine turns 2 tin cans + 1 apple into 2 canned food for exactly 2000 FE (batch 1, active generated:canned_food|minecraft:apple), empty control inert; 4 pumpkin pies into 2 bone meal for 2000 FE (active generated:compost|minecraft:pumpkin_pie), control inert; family SELFTEST=arraycanning EXIT:1. Red 50435055834 failed 258 passed 2 failed exactly new tests; green 50445930544: 260 tests, clippy 0 warnings, package x2 byte-identical 512,110 B sha256 29f3312c5c6b70529991a8a098f81905b341b8eb0904b8a82ae98bd0360d3f55, check/fits EXIT:0; default PASS + EXIT:0."""
+
+[[versions]]
 version = "0.1.43"
 published = "2026-12-17"
 game = "26.3"

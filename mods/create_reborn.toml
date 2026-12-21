@@ -19,6 +19,86 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.28"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "8dd7b02dd1045319c31c5f56798c1ba8f5fcdc87165114e6245585f67d3630d9"
+changelog = """Deployer redstone pause: tick_deployer takes powered from level.has_neighbor_signal and waits after overflow sweep before start; /crb deployer prints live powered=true|false; 132 tests, 0 warnings; hosted red 50642853724 (131 passed 1 failed), green 50651224966 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (powered waits keeping oak_log[axis=y]; unpowered strips; controls stop) and SELFTEST EXIT:1. Package built twice byte-identical (143,764 B, sha256 8dd7b02dd1045319c31c5f56798c1ba8f5fcdc87165114e6245585f67d3630d9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.27"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "3a5bec7dd8ad5b1e3a2132d376b65122370c42b30ff57ea411475e52de8167da"
+changelog = """Deployer overflow ejection: overflow slot holds non-matching hand under set filter (DeployerTick::Eject), deployer inactive while full, every face exposes [overflow, hand] take-only overflow/hand-only insert, /crb deployer reads overflow; 131 tests, 0 warnings; hosted red 50630617796 (130 passed 1 failed), green 50637720479 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 and SELFTEST EXIT:1 naming observed hand; package built twice byte-identical (143,091 B, sha256 3a5bec7dd8ad5b1e3a2132d376b65122370c42b30ff57ea411475e52de8167da), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.26"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "865b5e2397b75d19cab3a6cedf28ffa8ba240541992f99dabf3b71a39d26faed"
+changelog = """Deployer filter extraction half: deployer_extract_refused pure rule, inventory_move_item hook cancels hopper move from deployer when filter refuses matching item; 130 tests, 0 warnings; hosted red 50607365221 (129 passed 1 failed), green 50626350812 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (matching axe not extracted, hopper stays empty, non-matching axe extracted to hopper via item predicate; hand=empty filter=oak_planks) and SELFTEST EXIT:1. Package built twice byte-identical (142,441 B, sha256 865b5e2397b75d19cab3a6cedf28ffa8ba240541992f99dabf3b71a39d26faed), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.25"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "c763e2c147388f5c9e577cb9460c0b478baee6dddf6fe8c24a752915281f2612"
+changelog = """Deployer filter slot: filter slot (no face reaches it), /crb deployer filter sets from held stack / clears empty, filter= readout, activation narrowed to matching hand, non-matching insertion refused via can_place_item + click path and hopper leg proves both refusal and admission; extraction half recorded not ported; 129 tests, 0 warnings; hosted run 50603539899 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (141,398 B, sha256 c763e2c147388f5c9e577cb9460c0b478baee6dddf6fe8c24a752915281f2612), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.24"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "c1b63f58a81f31dae86f798c3ccbd34b53d4fd68a49d3aafda2f22e05b8433d9"
+changelog = """Deployer attack mode: DEPLOYER_ATTACK_DAMAGE 2.0, DeployerEntity/DeployerTick::Attack rule, target-cell entity query via PLAYER_ATTACK hurt arm; 128 tests, 0 warnings; hosted run 50589155873 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (chicken health 4.0->2.0 attacked, unpowered control 4.0 unchanged, invulnerable not attacked; readout mode=harvest) and SELFTEST EXIT:1 (expected 4.0 got 2.0). Package built twice byte-identical (139,329 B, sha256 c1b63f58a81f31dae86f798c3ccbd34b53d4fd68a49d3aafda2f22e05b8433d9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.23"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "efee98fe33ed06402002dbbebc22a3d1a102b73f228b7630f08ece09d00eacba"
+changelog = """Deployer click modes: place block item into replaceable target, use held item through level_use_item_on_block (axe strips log, lever toggles), harvest via level_destroy_block with drop, /crb deployer mode use|harvest saved under Mode and readout mode=; 126 tests, 0 warnings; hosted run 50572992118 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (placed oak_planks, stripped log, lever powered=true, harvested stone drops cobblestone x1, unpowered placed nothing, control held planks) and SELFTEST EXIT:1. Package built twice byte-identical (137,929 B, sha256 efee98fe33ed06402002dbbebc22a3d1a102b73f228b7630f08ece09d00eacba), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.22"
+published = "2026-12-20"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "13ccd909ce039450718dc4d1024d7cdbc821fcd5ffdb1ca69b084efd1466b169"
+changelog = """Deployer kinetic terminal: one-slot hand with item_application table and casing rules, DeployerState/DeployerTick/tick_deployer, deployer registration/command/container/click/readout; 122 tests, 0 warnings; hosted run 50563988030 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (driven from back hand andesite_casing, stone converted to andesite_encased_cogwheel[axis=x,bottom_shaft=false,speed=rev,top_shaft=false], casing consumed, unpowered left target alone, control still holds casing) and SELFTEST EXIT:1. Package built twice byte-identical (134,671 B, sha256 13ccd909ce039450718dc4d1024d7cdbc821fcd5ffdb1ca69b084efd1466b169), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.21"
+published = "2026-12-19"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "b4978516b547f05225330a6bbfb063f5d01de1438b38d0b0307e5115f9bb19ff"
+changelog = """Mechanical saw: create_reborn mechanical_saw block entity with SawingRecipe table (2 carried cutting recipes), shaft-driven speed class, container insert/take, cutting progress and generated assets (31 PNGs, 0 not identical to jar); 118 tests, 0 warnings; hosted run 50537284345 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (shaft driven, alloy -> 6 shafts, bamboo mosaic cut, craft) and SELFTEST EXIT:1. Package built twice byte-identical (127,495 B, sha256 b4978516b547f05225330a6bbfb063f5d01de1438b38d0b0307e5115f9bb19ff), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.1.20"
+published = "2026-12-17"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "5816cfa15d8647212da0493006e4659e68e0ed115a3b0ac09401679b805eeb8b"
+changelog = """Fan family: runtime/runtime/fan.rs, machine.rs, lib.rs rules with 107 tests; encased_fan blockstate facing x6, self loot, shaped S/A/P recipe, fan processing recipes (17 carried), data/assets; airflow solid block check; /crb fan readout. In game fan driven from back shaft facing east speed fwd exact crb_speed rpm=32 class=fwd; item pushed east 14.41->16.53; /crb fan progress 32 mid-cycle then 0; sealed water-catalyst cell washed magma_block to obsidian x1; unpowered fan left item stack and position unchanged; default PASS + EXIT:0, inverted SELFTEST EXIT:1 expected minecraft:not_obsidian got minecraft:obsidian. Red 50456813756 exactly a_solid_block_stops_the_airflow failed 105 passed 1 failed EXIT:101; green 50478612955: 107 passed, clippy 0 warnings, package x2 byte-identical 122,269 B sha256 5816cfa15d8647212da0493006e4659e68e0ed115a3b0ac09401679b805eeb8b, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
 version = "0.1.19"
 published = "2026-12-17"
 game = "26.3"

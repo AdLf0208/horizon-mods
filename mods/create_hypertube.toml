@@ -28,6 +28,86 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "3ee2deae08be175a63d3f3f10c2218a4cce02ce78ac23c59b2e77122a66cb567"
+changelog = """Curved tube renderer: runtime corner_at/Corner::path/tube_quads/ring builds four-sided tube at radius 0.7 along BezierConnection, Hooks::submit_custom_geometry draws corners found by bounded 17x5x17 cached client walk, /create_hypertube renderer readout; 49 tests, 0 warnings; hosted red 50637133642 (47 passed 2 failed), green 50648355289 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (corner frame 18,867 curve pixels vs straight control 0; corners=1 vertices=48; 4 samples max distance 0.0001) and SELFTEST=11 EXIT:1. Package built twice byte-identical (166,355 B, sha256 3ee2deae08be175a63d3f3f10c2218a4cce02ce78ac23c59b2e77122a66cb567), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "f03312137c14140adf330d5c83ecc9f56b6efd4d48659da3625adf2023bf0075"
+changelog = """Corner bezier path geometry: run path at a turn uses cubic bezier instead of right angle through corner centre; 46 tests, 0 warnings; hosted red 50621189525 (45 passed 1 failed), green 50629331784 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (leg Y traveller x=207.261 z=0.884 d_bezier=0.000<=0.1, d_corner=0.452>0.2) and SELFTEST=10 EXIT:1. Package built twice byte-identical (160,781 B, sha256 f03312137c14140adf330d5c83ecc9f56b6efd4d48659da3625adf2023bf0075), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "4abda0faf29b91a7da4cdd960e41c7c2342e887228e3b6c89536b088c152ec33"
+changelog = """Speed multiplier: ServerConfig.speedMultiplier (default 1.0 range 0.5..99) read/written and applied before the speed curve per jar; ride_speed/parse/format rules; 45 tests, 0 warnings; hosted red 50609302270 (43 passed 2 failed), green 50614131720 and family inversion 50615221898 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (leg X: multiplier 1.0000 speed 0.5000 ride 0.5000 sampled 0.5/tick; multiplier 2.0000 speed 0.5666 ride 0.5666 sampled 0.5666/tick) and SELFTEST=9 EXIT:1. Package built twice byte-identical (159,184 B, sha256 4abda0faf29b91a7da4cdd960e41c7c2342e887228e3b6c89536b088c152ec33), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "13282fca944dec2e0a5f7f283932a17e517cd3072f9a2d52ebe4508fd7d9fcce"
+changelog = """Escape keybind (client half): registered Left Shift in-game mapping key.hypertube.tube_escape, hold charge rule runtime::escape_step read from ClientInputClientHost::is_down in client tick, completed hold queued as ESCAPE_REQUESTS applied by server tick release_escaped (ride removed, 2000ms guard); 43 tests, 0 warnings; hosted runs 50603900525/50604952425 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (no-ride hold inert; mid-ride hold leaves player at 232.9 101.0 10.5 camera=off) and SELFTEST=8 EXIT:1 (camera reads off expected pose). Package built twice byte-identical (157,454 B, sha256 13282fca944dec2e0a5f7f283932a17e517cd3072f9a2d52ebe4508fd7d9fcce), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "313ebf4da03f606da5746d4746276511c8fe0b28aeb35105cf96f45fabd7b9f4"
+changelog = """Travelling sound: create_hypertube:traveling event loops while local player rides (client tick move with traveller, stop at ride end), generalized loop_action shared with suction loop, sounds_state readout; 41 tests, 0 warnings; hosted runs 50593225724/50596901886 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (leg V state=playing/census 1 mid-ride, state=none/census 0 after) and SELFTEST=7 EXIT:1 (after ride names none expected playing). Package built twice byte-identical (154,875 B, sha256 313ebf4da03f606da5746d4746276511c8fe0b28aeb35105cf96f45fabd7b9f4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "643fe515b37f2afbf30ce383770858ca291c9e37ca933540407ea2df3429bc93"
+changelog = """Detached camera while riding: Ride::point_behind/CAMERA_BEHIND/CameraPose/detached_camera rules write drawn camera at a run point behind traveller during ride, off after; 40 tests, 0 warnings; hosted runs 50583554322/50585060597 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (leg U camera off -> pose at [204.5,101.5,10.5] ride/player [208.4,...] -> off back on player; ctl camera active=false control) and SELFTEST=6 EXIT:1. Package built twice byte-identical (153,502 B, sha256 643fe515b37f2afbf30ce383770858ca291c9e37ca933540407ea2df3429bc93), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "8d2411888d25b062e089b0bedc29500fb408573270529c401900b98092e614e2"
+changelog = """Suction sound loop: runtime suction_sound rule (entrance occupied loops create_hypertube:suction), sound_census from ctl status, carried sounds.json/suction.ogg/wind_tunnel.ogg/subtitles; 37 tests, 0 warnings; hosted run 50573558896 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (occupied plays 1->2 census suction:1; empty plays 2->2 census 1->0) and family inversion 50574614608 SELFTEST=5 EXIT:1 (empty delta 0 expected 1). Package built twice byte-identical (150,482 B, sha256 8d2411888d25b062e089b0bedc29500fb408573270529c401900b98092e614e2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-19"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "76544a2cf39eab1c33872d9588cbd307da2aaa8b05d217704c42a96278a9171b"
+changelog = """Create Hypertube suction particles: runtime suction_step provider ticks particle emission for occupied tubes (22 emitted/seen, census 23) with Particles setting fixed in harness; 35 tests, 0 warnings; hosted run 50543910033 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 and SELFTEST=4 run 50545351904 EXIT:1. Package built twice byte-identical (54,087 B, sha256 76544a2cf39eab1c33872d9588cbd307da2aaa8b05d217704c42a96278a9171b), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-19"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "a1c2fe41d76ecebc7131cb4944803b8ed590184f963c187b61e55aca4374df6d"
+changelog = """Traveller entities tag and entity-list config: EntityListMode four modes, EntityListConfig jar defaults, TRAVELLER_TAG, may_travel_with (spectator always refused), format_entity_list/parse_entity_list, server config create_hypertube-server.toml via ConfigKind::Server, config_loading, tag via KeysHost::registry_entry + registry_entry_in_tag; carried data/create_hypertube/tags/entity_type/traveller_entities.json with optional create:package. In game leg Q WHITELIST villager 199.5->215.38 cow stays 199.5, leg R TAG_WITH_BLACKLIST cow 199.5->213.38 villager/zombie stay 199.5; default PASS + EXIT:0, inverted SELFTEST EXIT:1, family SELFTEST=3 50447639903 EXIT:1. Red 50441682252 failed 27 passed 7 failed exactly seven new tests; green 50446588314: 33 tests, clippy 0 warnings, package x2 byte-identical 45,930 B sha256 a1c2fe41d76ecebc7131cb4944803b8ed590184f963c187b61e55aca4374df6d, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-19"
 game = "26.3"

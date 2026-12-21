@@ -33,6 +33,23 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "71170c617a711c5560a172fa891ccd4c6d453a5ee9bc0f121f0df692b58a3845"
+changelog = """Turbine blade take-back and rotor drops: sneak-use takes one turbine_blade back with empty hand/blade, use installs up to cap, corrupt counts clamp; rotor drops one ItemDrop of housed blades on break and pickaxe tag added to seven turbine blocks (defect fix); 180 tests, 0 warnings; hosted run 50538872968 default e2e PASS EXIT:0 and SELFTEST=turbine-blade-removal EXIT:1. Package built twice byte-identical (270,226 B, sha256 71170c617a711c5560a172fa891ccd4c6d453a5ee9bc0f121f0df692b58a3845), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f"
+changelog = """Turbine Blades item and rotor installation: src lib/runtime/turbine rotor cell with housed blades, blade_install, validator summing saved counts, TurbineRotorPart use_item_on, rotor block entity and registration; content blade item model texture lang horizon item declaration; e2e blade phase; 177 tests. In game empty rotor refuses with jars no blades, saved data {blades:1} -> {blades:2}, turbine formed at blades 1 recurrence matched 112 ticks and blades 2 113 ticks, third use left blades 2; default PASS + EXIT:0, inverted SELFTEST=turbine-blades EXIT:1 naming blade installed on rotor saved blades 2 and turbine formed. Red 50485716769 E0425 blade_install x4 and E0559 Rotor no field blades EXIT:101; green final package 50499049027: 177 passed, clippy 0 warnings, package x2 byte-identical 268,141 B sha256 1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-17"
 game = "26.3"

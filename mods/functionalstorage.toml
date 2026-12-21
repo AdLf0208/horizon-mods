@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "49a531a35d4d6eb8a3789948deb62a9f37c256693c7a12edc0870fdc9a6b3bfd"
+changelog = """Storage controller and linking tool: runtime/support/lib controller aggregation and menu take reconciliation at controller tick (saves source e<i> and last count v<i>, extracts next tick difference vs last render), linking tool; assets storage_controller blockstate/model/item + linking_tool model, item definitions, textures, lang; data block/item declarations, functionalstorage:controller menu, both recipes, loot, creative tab, pickaxe tag; 117 tests. In game entries stone 10 dirt 5 aggregate 15, right-click take renders 5 and mirrored drawer falls 10->5 (controller readout 10 items in 2 drawers), 3-stone insert raises 5->8, unlinked controller 0 entries, both recipes craft; default PASS + EXIT:0, generic SELFTEST EXIT:1 and family SELFTEST=controller run 50468452902 EXIT:1 naming aggregate 15. Red 50450546938 107 passed 4 failed new controller tests EXIT:101; green 50466377127 (groundbox): 117 passed, clippy 0 warnings, package x2 byte-identical 297,724 B sha256 49a531a35d4d6eb8a3789948deb62a9f37c256693c7a12edc0870fdc9a6b3bfd, check/fits EXIT:0; 11 frames read-open."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-17"
 game = "26.3"

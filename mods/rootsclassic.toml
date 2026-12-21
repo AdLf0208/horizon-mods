@@ -57,6 +57,86 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "acca6fc25ae45928e7aa3b0863724eb1454acc189f43577b0bc85f194302b3a9"
+changelog = """Lily pad staff component: lily_pad_reach/LILY_PAD_OFFSETS/LILY_PAD_WATER/lily_pad_replaces rules, cast_lily_pad ray-traces reach and writes minecraft:water[level=15] above and four sides where replaceable; 79 tests, 0 warnings; hosted red 50639662164 (10 missing symbols), green 50646372523 SHOT_GATE=PASS frames=28 (14+14 deleted) and family 50651965445, default e2e PASS EXIT:0 (above/west/east/north/south water[level=15], control air read in one ctl script) and SELFTEST=lily_pad EXIT:1. Package built twice byte-identical (173,248 B, sha256 acca6fc25ae45928e7aa3b0863724eb1454acc189f43577b0bc85f194302b3a9), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "8256e2b021849940d76adaf73f812a8a047efd375d23862765da535916c194a2"
+changelog = """Pink tulip staff component: pink_tulip_damage/heal rules, hurts each living target except caster for 3+2*potency and heals caster targets.size()*(1+0.5*potency) once (upstream loop defect fixed); 78 tests, 0 warnings; hosted red 50627630966 (9 E0425), green 50628804070 SHOT_GATE=PASS frames=26, family 50632145226, default e2e PASS EXIT:0 (player 14->16, cows 10->7, control 10->10) and SELFTEST=pink_tulip EXIT:1. Package built twice byte-identical (172,089 B, sha256 8256e2b021849940d76adaf73f812a8a047efd375d23862765da535916c194a2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "78edb187836bf824386963a00712d8300436c7827ff7c5331ddcaa74df251f53"
+changelog = """Blue orchid staff component: blue_orchid_soil/lift/reach + BLUE_ORCHID_DECOR rules, ray-traced cast on soil family turns grass to dirt copies above, lifts living target to 0.65+nextDouble+0.25*potency in +/-size box, writes decoration ring; 77 tests, 0 warnings; hosted red 50613454089 (19 missing symbols), green 50616388076 SHOT_GATE=PASS frames=24, family 50619499811, default e2e PASS EXIT:0 (cow lifted to 1.570956780572872, control at rest) and SELFTEST=blue_orchid EXIT:1. Package built twice byte-identical (171,199 B, sha256 78edb187836bf824386963a00712d8300436c7827ff7c5331ddcaa74df251f53), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "1e7ba0e40e7ba3711159b24c2391e74341f7c1447526c7308abf89b9e40c7033"
+changelog = """White tulip component: dawn? no - white_tulip_damage (5+3*potency) and white_tulip_slowness_ticks (200+100*potency, amplifier potency) rules with area cast hurting living entities except caster and applying Slowness, skipping players when disablePVP; 76 tests, 0 warnings; hosted runs 50602926286/50605586376 SHOT_GATE=PASS frames=22, default e2e PASS EXIT:0 (cow 10.0->5.0 with slowness amplifier 0, control untouched) and SELFTEST=white_tulip EXIT:1. Package built twice byte-identical (169,220 B, sha256 1e7ba0e40e7ba3711159b24c2391e74341f7c1447526c7308abf89b9e40c7033), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "85bf3321056ccd9857c66dd089431dd9cf37d59edb03c71ea8d99bda53b7aa17"
+changelog = """Azure bluet component: ComponentAzureBluet cast ray-traces 4 + 2*size blocks and destroys aimed block when harvest tier not above 2+potency and destroy speed != -1, plus six neighbours at 50% chance; 75 tests, 0 warnings; hosted runs 50588673671/50591512428 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (obsidian kept at potency 0, destroyed at potency 2, bedrock kept at potency 3) and SELFTEST=azure_bluet EXIT:1. Package built twice byte-identical (168,723 B, sha256 85bf3321056ccd9857c66dd089431dd9cf37d59edb03c71ea8d99bda53b7aa17), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "da5b598a2c7e0c725d5c8ea7f339b4567a9f7c8a1fc98de5624884cfade79a62"
+changelog = """Sunflower staff component: sunflower_damage(potency,undead) (5+4p / 3+2p), fire seconds, amplifier 2+potency, cast arm undead fire/weakness/slowness vs others in_fire; fixed never-reset damage total and undead double hit; 74 tests, 0 warnings; hosted runs 50576893376/50581416748 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (zombie 20->15 fire 94 weaknesses amp 2; cow1 10->7, cow2 10->7, control 10->10) and SELFTEST=sunflower EXIT:1. Package built twice byte-identical (166,693 B, sha256 da5b598a2c7e0c725d5c8ea7f339b4567a9f7c8a1fc98de5624884cfade79a62), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "df05f3e31abd27329d7f2af03b7c29735a5f2bef560e59b416f395011211f7d4"
+changelog = """Lilac staff component: ComponentLilac (mana 14, reach 4+2*size, potency chance nextInt(5-potency)<2 guaranteed at 3) grows aimed block and four horizontal neighbours, nether wart age or bonemealable; 73 tests, 0 warnings; hosted run 50564935494 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (aimed wart age 0->1, four neighbours 1, control at +2 age0, wheat 0->5, wart beside stone age1) and SELFTEST=lilac 50567336520 EXIT:1. Package built twice byte-identical (165,136 B, sha256 df05f3e31abd27329d7f2af03b7c29735a5f2bef560e59b416f395011211f7d4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-19"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "d7026cf8c92d9b0f34a0ac830b6946ae4cc41a60fbc2562aac4bc97d93076302"
+changelog = """Peony staff component: ComponentPeony collects flowers/tall flowers/double plants in a 10x10x3 box and heals collected/2 + 2*potency via pure peony_box/peony_counts/peony_heal rules and cast_peony arm; 72 tests, 0 warnings; hosted run 50537466519 default e2e PASS EXIT:0 (14.0 -> 19.0 with 10 flowers, 15.0 -> 17.0 with potency 1) and SELFTEST=peony EXIT:1. Package built twice byte-identical (163,377 B, sha256 d7026cf8c92d9b0f34a0ac830b6946ae4cc41a60fbc2562aac4bc97d93076302), check/fits EXIT:0; 7 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-19"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "af631896f09d4cc8a606062262b4551a4e2483d7a462c53987bd41d778dac9f4"
+changelog = """Chorus staff component: runtime chorus_target plus test; lib chorus arm of cast_spell using EntityRef::teleport_to keeping motion; phase 32 e2e and goto_spot hardening; 71 tests. In game chorus cast moved [40.5,120,30.5] -> [40.5,120,22.5] dx0 dy0 dz-8; potency 1 moved dz-16; y kept; default PASS + EXIT:0, inverted SELFTEST=chorus EXIT:1 naming chorus staff moved caster. Red 50469113478 4 E0425 missing chorus_target EXIT:101; green 50475506889: 71 passed, clippy 0 warnings, package x2 byte-identical 161,674 B sha256 af631896f09d4cc8a606062262b4551a4e2483d7a462c53987bd41d778dac9f4, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-17"
 game = "26.3"

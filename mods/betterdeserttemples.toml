@@ -27,6 +27,18 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-17"
+game = "26.3"
+file = "betterdeserttemples.hmod"
+sha256 = "07e446f04d91c6ceb83a5cd55ad7f09995993587a9e8f52905aa10df64d60d48"
+changelog = """- Upstream `DisableVanillaPyramidsMixin` cancels pyramid start (locate mixin refuses with hint). Structure-set override data/minecraft/worldgen/structure_set/desert_pyramids.json refused by package format (horizon-mod-package/src/content.rs:94-100 allows data/minecraft only under tags/), so no channel; expressible surface is vanilla tag `has_structure/desert_pyramid` emptied with `replace` (start = biome set), which also makes /locate refuse while /place (biome->true) still works.
+- Hosted run 50156212664 (`712253f`, `ROUTE_BACKEND=github kind=full`): patches `EXIT:0`, package x2 byte-identical, `CHECK_EXIT:0`, `FITS_EXIT:2`; default e2e PASS `EXIT:0`; `SELFTEST=1` `EXIT:1` with 3 inverted assertions incl `SELFTEST_PYRAMID`.
+- Differential inside run: shipped content `locate minecraft:desert_pyramid -> Could not find ...` vs same content minus tag `-> The nearest ... is at [1360, ~, -7616] (978 blocks away)`; `/place` equal in both (`Generated ... orange terracotta +16`); red evidence kept runs 50146205701 and 50153307916 (uppercase LICENSE refused).
+- Delivered package 0.2.4: 655,336 B, sha256 `07e446f04d91c6ceb83a5cd55ad7f09995993587a9e8f52905aa10df64d60d48`, 254 entries, version inside 0.2.4, built x2 identical, deployed by mirror; licence texts packed inside; verify-sdk-package 1/1; check-e2e-logs 7/7, skills notes/vision/ci PASS, brief PASS. `check-slice --strict` exit 1 structural for content-only port (manifest under content/), recorded honestly same as 0.2.3.
+- Next slice: mining-fatigue field (gap 12: applyMiningFatigue=true by default implemented upstream in player tick with per-region cache; no attribute/effect-with-area API at pin) — re-gate pin for effect/attribute symbol first, record blocked(no-area-effect-api) if absent; in-game stand inside temple read effects `minecraft:mining_fatigue` inside none outside inverted by SELFTEST naming amplifier."""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"

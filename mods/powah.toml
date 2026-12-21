@@ -34,6 +34,94 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.69"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "3d9594ae33c842f10dc877934786d3080eae65ba84cc707a16750aedd7fbd637"
+changelog = """Magmator screen drawn gauges: magmator screen constants/data values, magmator_gauge_rows (14x39 FE gauge), magmator_tank_rows (14x65 lava tank), publish_magmator_data, magmator_tick redstone-gated per-tick data publish and MagmatorPart::screen_draw with jar texture; data_slots 0->8; 246 tests, 0 warnings; hosted red 50656970201 (244 passed 2 failed), green 50657617650 SHOT_GATE=PASS frames=27 (read-open/deleted), default e2e PASS EXIT:0 (frozen at 5,000/20,000 FE and 900 mB lava: fe_rows=9 of 39, tank_rows=14 of 65, buffer_px=105) and SELFTEST=magmatorgauge EXIT:1. Package built twice byte-identical (883,088 B, sha256 3d9594ae33c842f10dc877934786d3080eae65ba84cc707a16750aedd7fbd637), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.68"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "228bbe7bc905d9aaa735d9c21ac1456c93c6319ed13510b68ddbd1cc437e2de6"
+changelog = """Thermo generator screen drawn gauge/tank/percent text: FE gauge 14x39 bottom-aligned, coolant tank 14x65, (100*generating)/generation percent line, 8 data slots; 244 tests, 0 warnings; hosted red 50641069396 (241 passed 3 failed), green 50643531899 SHOT_GATE=PASS frames=26, default e2e PASS EXIT:0 (frozen 10,000/20,000 FE -> fe_rows 19 of 39; 1,000 mB -> tank_rows 16 of 65; 80% (16 FE/t) percent_px 123) and SELFTEST=thermogauge EXIT:1. Package built twice byte-identical (879,821 B, sha256 228bbe7bc905d9aaa735d9c21ac1456c93c6319ed13510b68ddbd1cc437e2de6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.67"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "b508b244d26dd1f39c5aba0b1f9bc717f879b8a4a6e2d5dbd0127d638676c317"
+changelog = """Solar panel screen drawn FE gauge + text: solar constants (tier0 20000 FE capacity, 80 FE/t), solar_gauge_columns/solar_lines/shared energy_lines, solar_screen_draw + data-slot publishing, 164x37 wide gauge and 2 text lines; 241 tests, 0 warnings; hosted red 50626235828 (239 passed 2 failed), green 50627313248 SHOT_GATE=PASS frames=25, default e2e PASS EXIT:0 (10,000/20,000 FE half draws 82 columns and 10,000/20k FE + 80 FE/t lines, gauge_gui=82 text_px=256) and SELFTEST=solargauge EXIT:1. Package built twice byte-identical (876,310 B, sha256 b508b244d26dd1f39c5aba0b1f9bc717f879b8a4a6e2d5dbd0127d638676c317), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.66"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "28ec451f99281c4186c26df47c8ae536b41c25284cd16cb416e5feeeaf73bb09"
+changelog = """Hopper screen drawn FE gauge + text: 164x37 WIDE_ENERGY_GAUGE at panel (6,6) cropped by drawScalableW plus two text lines at (12,13)/(12,27), half-full hopper drew 82/164 columns with both text lines (gauge_gui=82 text_px=253 backdrop_px=83610); 239 tests, 0 warnings; hosted red 50613257722 (237 passed 2 failed), green 50614819882 SHOT_GATE=PASS frames=24, default e2e PASS EXIT:0 and SELFTEST=hoppergauge EXIT:1. Package built twice byte-identical (875,750 B, sha256 28ec451f99281c4186c26df47c8ae536b41c25284cd16cb416e5feeeaf73bb09), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "b199ddf73312b4a6c3851a0d81064627f6afc556e0b6464b5f5037b2a8a907ad"
+changelog = """Discharger screen drawn FE gauge and text: discharger constants, discharger_gauge_columns/discharger_lines rules, DISCHARGER_SCREEN_SPRITE/discharger_screen_draw routing + data publish (data_slots 0->6), carried 901 B GUI sheet; 237 tests, 0 warnings; hosted run 50603105309 SHOT_GATE=PASS frames=23, default e2e PASS EXIT:0 (half-full discharger 82 of 164 columns, both text lines 500,000/1M FE and 1k FE/t) and SELFTEST=dischargergauge EXIT:1. Package built twice byte-identical (874,425 B, sha256 b199ddf73312b4a6c3851a0d81064627f6afc556e0b6464b5f5037b2a8a907ad), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.64"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "b78c5d092c1a7f768dd92df162a241e3e5410e1efe34713175dce2e1e57e3ab3"
+changelog = """Furnator screen drawn gauges and burning buffer: Furnator.carbon_max + gauge_rows/furnator_data(_values)/furnator_tooltip rules, KEY_CARBON_MAX compound, FURNATOR_SCREEN_SPRITE/gauge_from_bottom/screen_draw/tooltip, carried furnace GUI sheet, data_slots 10; 235 tests, 0 warnings; hosted run 50587701802 SHOT_GATE=PASS frames=22, default e2e PASS EXIT:0 (fe_rows=9 carbon_rows=15 buffer_px=105, tooltip dark pixels hover 15324 vs plain 11999) and SELFTEST=furnatorgauge EXIT:1. Package built twice byte-identical (872,593 B, sha256 b78c5d092c1a7f768dd92df162a241e3e5410e1efe34713175dce2e1e57e3ab3), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "be643139fe2637976d4bbb328b9f59d19694502a699013c0c266490062ef971f"
+changelog = """Energy cell screen drawn FE gauge and text: gauge_columns/num_format/add_commas/cell_stored_line/cell_transfer_line/cell_data rules, cell_screen_draw gauge sprite + two text lines, menu data_slots 0->6, carried energy_cell.png; 230 tests, 0 warnings; hosted run 50559848395 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (cell 500,000/1,000,000 FE -> gauge_gui=69 of 139 columns, text_px=250, backdrop_px=121446; creative Unlimited Powah) and SELFTEST=cellgauge EXIT:1. Package built twice byte-identical (865,967 B, sha256 be643139fe2637976d4bbb328b9f59d19694502a699013c0c266490062ef971f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-19"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "fa79f69183b9b7d9d939d5acadd307e01ac0be1a3edd12f2145a4cc6c4656654"
+changelog = """Powah extender energy half: extender's held charge absorbed into Channel::extended, first_charge_slot so /powah item targets slot 1 on ender blocks with two-extend assertion; 224 tests, 0 warnings; hosted run 50537753734 default e2e PASS EXIT:0 (before 0/0 -> 0/4000000 -> 100000/4000000 -> 105000/8000000, extender slot empty) and SELFTEST=batteryenergy EXIT:1. Package built twice byte-identical (859,135 B, sha256 fa79f69183b9b7d9d939d5acadd307e01ac0be1a3edd12f2145a4cc6c4656654), check/fits EXIT:0; 18 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-19"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "a06980717490146ded5b2b64e8e8ce215864a7e02ee55d0b060e7b813ff3ebab"
+changelog = """Battery as an ender extender: powah.rs extender_capacity and absorb_extender uses it plus 1 unit test; e2e capacity_of slice-61 phase SELFTEST=batteryextender; 223 tests. In game Ender Cell before 0/0 FE channel 10/12 after 0/4000000 FE channel 10/12 extender slot null: powah:battery_basic added exactly its tier 4,000,000 FE capacity; default PASS + EXIT:0, inverted SELFTEST=batteryextender EXIT:1 naming battery extended channel by 4,000,000 FE as it should. Red 50474480804 222 passed 1 failed every battery and cell item is an extender EXIT:101; green 50486009631: 223 passed, clippy 0 warnings, package x2 byte-identical 858,563 B sha256 a06980717490146ded5b2b64e8e8ce215864a7e02ee55d0b060e7b813ff3ebab, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-19"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "dde65f820b94799bd892935c9d6ff772475de44849a72774f8e5b05744e34228"
+changelog = """Ender cell channel buttons: runtime/powah saved channel button state and button press handling; e2e channel click phase; 222 tests. In game panel origin 125,38 channel after start 0, click channel-0 at 136,99 stays 0, click channel-1 at 150,99 -> 1, click channel-0 -> 0 wrap at tier 2, click third button area at 164,99 unchanged 0; default PASS + EXIT:0, inverted SELFTEST=endercellchannel run 50467500861 EXIT:1 naming channel set to 1. Red 50462543974 218 passed 2 failed new tests EXIT:101; green 50467500861: 222 passed, clippy 0 warnings, package x2 byte-identical 858,152 B sha256 dde65f820b94799bd892935c9d6ff772475de44849a72774f8e5b05744e34228, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.54"
 published = "2026-12-18"
 game = "26.3"

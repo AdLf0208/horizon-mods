@@ -20,6 +20,113 @@ icon = "icons/createdeco.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "c72790ed64c3cbbefbf765caaba1b4cd1190bc36fd6a83ff91e4ade8deb13d65"
+changelog = """Iron and copper hulls: stonecutting recipes from minecraft:iron_block and minecraft:copper_block (c:storage_blocks/iron, c:storage_blocks/copper) plus the two hull blocks with all six facing states, survival drops, and vanilla stone control refusal; shaped hull twins stay blocked(parent-surface: c:plates/*) and the other four hull metals await create_reborn items. 45 tests, 0 warnings; hosted red 50649753022 (19 missing hull test symbols), green 50652892857 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (261,019 B, sha256 c72790ed64c3cbbefbf765caaba1b4cd1190bc36fd6a83ff91e4ade8deb13d65), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.16"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "88c4e8b2702dd4e30cf0d7c1061654cb47c68951c31ab7f606de2f10ca481fe2"
+changelog = """Mossy red-brick shapes + catwalk-stairs corners: 3 mossy stonecut (slab x2, stairs x1, wall x1) + 3 shaped (slab x6, stairs x4, wall x6) plus iron/copper catwalk corner -> 2 stairs using createdeco:copper_bars for copper; 43 tests, 0 warnings; hosted red 50626451793 (20 compile errors), green 50627755310 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (stonecut 120 recipes, three mossy cuts, shaped slab/stairs/wall with vanilla brick controls, corners -> 2 stairs, shapes placed/looted) and SELFTEST EXIT:1. Package built twice byte-identical (254,680 B, sha256 88c4e8b2702dd4e30cf0d7c1061654cb47c68951c31ab7f606de2f10ca481fe2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.15"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "4537c441634bd1b6e01859924cffb154e202e2a75f90c20ffc44fca519503ba6"
+changelog = """Vanilla-input metal leftovers: 14 stonecutting recipes from iron/copper ingots (catwalk/stairs/railing/mesh fence/bars overlay/ladder/copper bars/support wedge) + 2 mossy_red_bricks recipes, 15 blocks placed/read back/looted exact and 2 mossy cases with bricks control; 41 tests, 0 warnings; hosted red 50614993538 (31 errors), green 50620742846 SHOT_GATE=PASS frames=9 default e2e PASS EXIT:0 (stonecut 117 red-brick recipes, leftovers exact, mossy vine/moss-block exact) and SELFTEST EXIT:1. Package built twice byte-identical (244,367 B, sha256 4537c441634bd1b6e01859924cffb154e202e2a75f90c20ffc44fca519503ba6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.14"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "bdce091b300b136a54453f8678c21600cbb8be11f267173d74b2e1a17fad7423"
+changelog = """Pane connection states: PaneSide/PaneNeighbour/PaneConnections rules compute 16 connection subsets; e2e proves all 16 exact for iron, copper and minecraft:glass_pane (48 arrangements, vanilla booleans equal), run/corner states, stone attaches east only; 39 tests, 0 warnings; hosted run 50602923573 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (187,619 B, sha256 bdce091b300b136a54453f8678c21600cbb8be11f267173d74b2e1a17fad7423), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.13"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "ae6407abd3ff1149faa73757a4739b76d39308d06d0ab298c80ce2e062a7dbaa"
+changelog = """Iron and copper window panes: 2 pane blocks on glass_pane template with silk-touch loot, 2 shaped recipes (6 windows -> 16 panes), c:glass_panes tag, generated textures/models/blockstates, 16-state multipart, WindowMetal pane rules + craft_window_pane; 38 tests, 0 warnings; hosted run 50595633940 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (slot 200 iron/copper pane x16, place/readback all-false, plain drops {} vs silk 1, vanilla glass pane differential) and SELFTEST EXIT:1. Package built twice byte-identical (185,569 B, sha256 ae6407abd3ff1149faa73757a4739b76d39308d06d0ab298c80ce2e062a7dbaa), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.12"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "86f42555d5d5bfd6d71c4843c3f76743cdebffd82d2a50b2dd7c8cbfcc4ff260"
+changelog = """Iron and copper windows: c:ingots/iron, c:ingots/copper, c:glass_blocks/colorless item tags declared + c:glass_blocks block tag and minecraft:impermeable, createdeco:iron_window/copper_window on glass template with silk-touch-only loot and shaped recipes (3 ingots + 1 glass -> 2), WindowMetal/craft_window rules; 36 tests, 0 warnings; hosted run 50590811954 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (slot 200 iron/copper window x2, take empties grid, place/readback exact, plain drops {} vs silk 1, vanilla glass differential) and SELFTEST EXIT:1. Package built twice byte-identical (176,453 B, sha256 86f42555d5d5bfd6d71c4843c3f76743cdebffd82d2a50b2dd7c8cbfcc4ff260), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.11"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "1709358bcdd8186e54384b44c25b9f0f90037c89e35ef7b9f6365b39b052ce80"
+changelog = """Remaining four coin piles (iron/zinc/brass/industrial_iron): CoinMetal seven entries, coin/coinstack shapeless round-trips, layered loot 4 coins/layer, generated data/assets 7 metals; 33 tests, 0 warnings; hosted run 50569889227 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (iron 4 coins->coinstack->4; all seven; loot/break 4 and 32 coins; vanilla snow layers=8 gives 8 snowballs) and SELFTEST EXIT:1. Package built twice byte-identical (169,456 B, sha256 1709358bcdd8186e54384b44c25b9f0f90037c89e35ef7b9f6365b39b052ce80), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-20"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "5117735ecf78d86c28e2dc416e1ab9bd81784a86d73d8de5e1878aceb60bcb1f"
+changelog = """Coin round trip (copper/gold/netherite): four coins press into coinstack and unpack to four coins, layered coinstack block on snow template layers=1..8 with loot 4 coins/layer, requires_tool false/random_ticks false; 32 tests, 0 warnings; hosted run 50565477772 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (loot/break 4 and 32 coins; vanilla snow layers=8 gives 8 snowballs) and SELFTEST EXIT:1. Package built twice byte-identical (137,195 B, sha256 5117735ecf78d86c28e2dc416e1ab9bd81784a86d73d8de5e1878aceb60bcb1f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.9"
+published = "2026-12-19"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "40fd59c1fe0958d93be90c7062331112a7249629ee2113e1f47ec390555b48f4"
+changelog = """Netherite nugget round trip: 9 createdeco:netherite_nugget in 3x3 -> minecraft:netherite_ingot x1 with 8 nuggets+scrap control empty, pure NuggetCraft rules and generated recipe; 29 tests, 0 warnings; hosted run 50546713447 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (111,653 B, sha256 40fd59c1fe0958d93be90c7062331112a7249629ee2113e1f47ec390555b48f4), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.1.8"
+published = "2026-12-19"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "aed717c43fa807ef1a56b45d2e4fd797e1f2e5f0ea23336550cb79b82a9428c5"
+changelog = """Full-brick shaped recipes: 12 jar crafting_shaped recipes generating corner/red-brick slab/stairs/wall forms with 12 vanilla-twin controls, crafted in game consuming ingredients exactly; 28 tests, 0 warnings; hosted run 50540789846 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (110,764 B, sha256 aed717c43fa807ef1a56b45d2e4fd797e1f2e5f0ea23336550cb79b82a9428c5), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-19"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "b0f818718878d8df4ec4849ebd6d5242429e831e78c2462f731a8b469703b9c9"
+changelog = """Locked copper door: createdeco locked copper door item/block, door tags, lower-half-only loot, pickaxe tag, generated assets and shapeless copper door + redstone torch recipe; 26 unit tests, 0 warnings; hosted run 50529247382 default e2e PASS EXIT:0 (craft, place, lower-half loot drops 1, upper-half differential 1, stonecut/support checks) and SELFTEST EXIT:1. Package built twice byte-identical (106,087 B, sha256 b0f818718878d8df4ec4849ebd6d5242429e831e78c2462f731a8b469703b9c9), check/fits EXIT:0; 3 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-19"
+game = "26.3"
+file = "createdeco.hmod"
+sha256 = "9a0ae16c7ba0dc2c78acf79db83bf37e4412fb65cd52536ca8adf34f87cce27b"
+changelog = """Netherite nugget item: runtime ShapelessCraft, NETHERITE_INGOT/NETHERITE_NUGGET constants, craft_shapeless plus 2 tests; gen_data and gen_assets outputs; craft_check new cases; regenerated data 143 files and assets 93 files; 24 tests. In game slot 200 createdeco:netherite_nugget x9 grid empty inventory +9, netherite scrap control slot 200 empty; default PASS + EXIT:0, inverted STONECUT SELFTEST EXIT:1. Red 50474914753 18 errors all inside two new tests EXIT:101; green 50476774007: 24 passed, clippy 0 warnings, package x2 byte-identical 99,166 B sha256 9a0ae16c7ba0dc2c78acf79db83bf37e4412fb65cd52536ca8adf34f87cce27b, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-19"
 game = "26.3"

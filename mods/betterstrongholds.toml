@@ -28,6 +28,17 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "structures"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-18"
+game = "26.3"
+file = "betterstrongholds.hmod"
+sha256 = "e3e53ad3758188d4dc21ed63a80c8643dbd4370488fdb3972a37a61cc263214e"
+changelog = """Carry and prove the ruin_processor: the seven bare ruins are now one vanilla minecraft:rule each (input always_true, location block_match air, output air), added via patches/ruin_rule.json + apply_patches.py.
+
+Recorded deviation: vanilla only runs the ruin processor in worldgen and honours a config toggle; the data rule also applies to /place. Proven with a buried-placement harness: red run 50205748992 (0.2.4 shaft non-air 1198, EXIT:1), green run 50208300594 (0.2.5 shaft non-air 0, default PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1). Hosted ladder built twice byte-identical, CHECK_EXIT:0, FITS_EXIT:2. Package: 275,259 B, sha256 e3e53ad3758188d4dc21ed63a80c8643dbd4370488fdb3972a37a61cc263214e.
+"""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-16"
 game = "26.3"

@@ -28,7 +28,7 @@ An adaptive minimap and a full world map for Horizon, with a persistent per-worl
 
 - Map caches lists world/server names and available local icons, file sizes and compatibility. View saved terrain and player position, switch saved layers, manage waypoints or move to coordinates from the main menu. Confirm deletion of idle caches or rebuild derived images while retaining saved terrain.
 - Distant terrain uses snow-aware climate/height approximation, fixed world-space biome blending and shared water opacity: snowy taiga and mangrove water retain their expected appearance. Detailed terrain remains authoritative; fresh LOD samples gradually refresh legacy colours.
-- Version 0.7.9 is a flat source .hmod for the signed native SDK, pinned to Nightly 2026-11-20 (0a875da), Minecraft 26.3 and SDK Rust 1.99.1. Existing scoped waypoints, settings and terrain containers remain in use.
+- Version 0.7.19 runs 100% on Horizon's official `api = "0.2"` native SDK (zero engine modules, zero mixin injections) and ships `uses.json` so Horizon Launcher can rebuild and carry it forward automatically across Nightly updates without exact-version pinning. Map screens, dialogs and the cache manager use vanilla Minecraft sprites while keeping all colour icons, thumbnails and markers. Built against Nightly 2026-12-13 (7ec3f5b), Minecraft 26.3 and SDK Rust 1.99.1. Existing scoped waypoints, settings and terrain containers remain in use.
 
 Created by daniliammo and continued by Gurov08ruS after the original account was removed from GitHub.
 
@@ -52,6 +52,14 @@ screenshots = [
 categories = ["utility", "adventure"]
 tags = ["minimap", "map", "world-map", "waypoints", "navigation", "hud", "portals", "biome"]
 
+
+[[versions]]
+version = "0.7.19"
+published = "2026-12-19"
+game = "26.3"
+file = "minimap_worldmap_waypoints_reworked-0.7.19.hmod"
+sha256 = "f15b8219585b839944cf3c4b6c408166251e3d6cd59fdc92772dccbe3551934c"
+changelog = "Migrated 100% to Horizon's official api = \"0.2\" SDK (zero mixins, zero engine modules) with uses.json so the mod works across Nightly updates without exact-version pinning (portable). Restyled the map screens, dialogs and cache manager with vanilla Minecraft sprites while keeping all colour icons, thumbnails and markers. Also includes chat waypoint/coordinate sharing (0.7.17) and resource-pack terrain colours (0.7.12–0.7.13). Built against Nightly 2026-12-13 (7ec3f5b)."
 
 [[versions]]
 version = "0.7.9"

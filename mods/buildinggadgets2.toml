@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9"
+changelog = """Per-gadget upstream FE buffers registered as horizon:item_energy capability and read by plans/status: exchange 500,000 FE at 100/cell, Cut/Paste 5,000,000 at 50, Copy/Paste 1,000,000 (Copy free), destruction 2,000,000 at 50; destination plan stores affordable prefix and names not enough energy when short; /buildinggadgets2 energy [n] works on all five clamped to each capacity. Red 50435431043 failed 109 passed 3 failed exactly new tests; green 50437564288 (groundbox): 112 tests, clippy 0 warnings, package x2 byte-identical 132,109 B sha256 0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST 28/28 phases rejected (82 assertions) EXIT:1; 2 frames read-open."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-17"
 game = "26.3"

@@ -29,6 +29,16 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-18"
+game = "26.3"
+file = "rftoolsstorage.hmod"
+sha256 = "b3a75a1d802d11b3026dbf1e8b5d3ca7599a5d00cf12ccddcadebc7dadf72182"
+changelog = """Add the scanner's [storagescanner] server config: rfPerRequest, rfPerInsert and requestStraightToInventory registered as server config, parsed on load/reload and acting on scanner prices and request delivery.
+
+Proven hosted in runs 50211746346 and 50220904423 at 7ec3f5b: 113 unit tests pass, clippy 0 warnings, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=config EXIT:1. Package 165,408 B sha256 b3a75a1d802d11b3026dbf1e8b5d3ca7599a5d00cf12ccddcadebc7dadf72182."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-15"
 game = "26.3"
