@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "028a57557e8735e8998fb1af9b7d209935e98464ca20d712da1420d9ba7c1307"
+changelog = """Grid sort order through the command: SortField/SortDirection/SortOrder/SortError + view_sorted_with (default quantity ascending, tie by id, direction over both); per-grid Core.sorts, /refinedstorage grid <pos> readout and sort <field> [asc|desc] write, view uses it; 218 tests, 0 warnings; hosted red 50714645237 (216 passed 2 failed), green 50717826704 SHOT_GATE=PASS frames=23 (read-open/deleted), default e2e PASS EXIT:0 (diamond 5, gold 3 default; sort flips order) and SELFTEST=gridsort EXIT:1. Package built twice byte-identical (804,569 B, sha256 028a57557e8735e8998fb1af9b7d209935e98464ca20d712da1420d9ba7c1307), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.43"
 published = "2026-12-21"
 game = "26.3"
