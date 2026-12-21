@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.73"
+published = "2026-12-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "5fe31932f24db74b53228415648ca74fa5da4f254ba356831e2d795ec14b3738"
+changelog = """Reactor coolant tank and six gauge tooltips: wide_value sign-extend fix (solid_temp -5 decoded as 4294967291 fixed); reactor tank draws 65 rows for 1000 mB matching readout fluid minecraft:water 1000 mB; six gauge tooltips. Red hosted 50753314896 (254 passed 3 failed EXIT:101); green 50800170292 (257 passed 0 failed, clippy 0 warnings, package x2 identical 911,678 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=reactortank FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 5fe31932f24db74b53228415648ca74fa5da4f254ba356831e2d795ec14b3738."""
+
+[[versions]]
 version = "0.2.72"
 published = "2026-12-21"
 game = "26.3"
