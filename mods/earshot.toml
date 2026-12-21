@@ -40,6 +40,14 @@ tags = ["voice-chat", "proximity", "multiplayer", "audio", "simple-voice-chat", 
 screenshots = ["screenshots/earshot/1.jpg", "screenshots/earshot/2.jpg", "screenshots/earshot/3.jpg", "screenshots/earshot/4.jpg", "screenshots/earshot/5.jpg", "screenshots/earshot/6.jpg"]
 
 [[versions]]
+version = "2.1.7"
+published = "2026-12-21"
+game = "26.3"
+file = "earshot-2.1.7.hmod"
+sha256 = "803341c498058c74717f270c0b73350da8e6677c17c91033e2065ae731cb753e"
+changelog = "Voice now connects after a proxy such as Velocity moves you to another server (selfmonoraque5/earshot#3): the voice request the game refused mid-switch is kept and sent once the connection is ready, within 10 seconds, so servers with force_voice_chat no longer kick you. Builds on Nightly 2026-12-20 c666da0 with launcher 0.2.111: Earshot now does the RSA for Plasmo Voice itself on num-bigint instead of the rsa crate, whose features clashed with the game's. Voice, encryption and Plasmo Voice work as before."
+
+[[versions]]
 version = "2.1.6"
 published = "2026-12-15"
 game = "26.3"
