@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "fe940c042661a4b951222fe938170c367d9268d546b2abac688c6d1e6984ef94"
+changelog = """Machine drop reads its block entity: moved the drop from loot_drops (no block entity, never asked for level-side break) into block_drops v2 (carries block_entity, holds saved data through the event; world file read first, block's saved copy second); loot_drops removed; 5 new tests. 86 tests, 0 clippy warnings; hosted red 50724952075 (81 passed 5 failed at todo!() EXIT:101), green 50753301032 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (drop carries room A's code after the file's line was deleted; line-intact differential; plain no-data differential), inverted SELFTEST EXIT:1 on new marker. Package built twice byte-identical (121,318 B, sha256 fe940c042661a4b951222fe938170c367d9268d546b2abac688c6d1e6984ef94), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-21"
 game = "26.3"
