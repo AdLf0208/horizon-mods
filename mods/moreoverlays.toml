@@ -20,6 +20,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.24"
+published = "2026-12-21"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "4b88a3586bf80560b6047952d13f6c08ecb74e896f5235a31355ae3ab1c2c590"
+changelog = """Chunk plane rule: chunk grid plane y is the jar's truncated feet y (ChunkBoundsRenderer.renderOverlays, Player.getY()); plan_lines(eye, eye_height, ...) computes grid minY..maxY = y-16..y+16 and lattice bottomY..levelHeight; /chunk plane readback; in-game chunk plane y=70 red_mean 255 floor -> 264 bottom slab (camera rose, plane stayed); middleOff switched to relative ratio 5/798 <= 1/4 with reason. Red hosted 50774874781 (116 passed 3 failed EXIT:101); intermediates 50777115315 fmt, 50780033446 e2e middleOff; green 50792027269 (119 passed 0 failed, clippy 0 warnings, package x2 identical 69,358 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1 181 inverted assertions, SHOT_GATE=PASS 5 frames read-open/deleted). Package sha256 4b88a3586bf80560b6047952d13f6c08ecb74e896f5235a31355ae3ab1c2c590."""
+
+[[versions]]
 version = "0.1.23"
 published = "2026-12-21"
 game = "26.3"
