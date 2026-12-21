@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.55"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "e02c19eabcc8293e1d77bbc5ad28bd251c69fde8a79bf57e89c674f94f98010c"
+changelog = """Skeleton druid prediction model: chamber model table carries skeleton_druid (sim_cost 512, matrix input, twilight_prediction x1 base, rows torchberries x32 / bone x32 / skeleton_skull x4, optional rib_bone excluded). Red hosted 50746755268 (the_skeleton_druid_model_carries_upstreams_table FAILED, 82 passed 1 failed EXIT:101); green 50791794352 (83 passed 0 failed, clippy 0 warnings, package x2 identical 87,815 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, SHOT_GATE=PASS 1 frame read-open/deleted; in game FE 2,000,000->1,877,632->1,755,264, base slot x16->x18, bone x32->x64, skeleton_skull x4, torchberries refused). Package sha256 e02c19eabcc8293e1d77bbc5ad28bd251c69fde8a79bf57e89c674f94f98010c."""
+
+[[versions]]
 version = "0.2.54"
 published = "2026-12-21"
 game = "26.3"
