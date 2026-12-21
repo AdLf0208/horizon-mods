@@ -35,6 +35,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "c694629b1b3bed8a8b270673e64f7d22a19567006ed593f9f56ac8cc7b689e7e"
+changelog = """Huge puff mushroom and cap/stem blocks: puff_mushroom_cap (oak_planks template, strength 0.2, WOOD sound) and puff_mushroom_stem blocks with assets/loot/lang/tags (BLOCKS 56->58); huge_puff_mushroom carried as vanilla tree (flat 26.3 shape with below_trunk_provider); growth rule grows the mod's huge mushroom (grown_feature + test, 74 tests); block tags mirrored into assets/undergarden/datapack/data/ so worldgen sees mushroom_grow_block (11,546 caps / 1,462 stems); 0 warnings; hosted red 50683699936 (73 passed 1 failed), green 50743811571 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (huge puff mushroom generates 11546; bonemeal grew the mod's huge mushroom) and SELFTEST EXIT:1. Package built twice byte-identical (347,109 B, sha256 c694629b1b3bed8a8b270673e64f7d22a19567006ed593f9f56ac8cc7b689e7e), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
