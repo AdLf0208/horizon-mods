@@ -20,6 +20,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.22"
+published = "2026-12-21"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "3b5bfb634bdf8e76baad6f8fd0eb3941f5448f435121d00b2449e36d627d655b"
+changelog = """Number renderer box origin: NumberOverlayRenderer centres on Player.blockPosition() (floored feet); no client entity position read at pin, so feet cell = Camera.position minus Camera.eye_height, floored; runtime number_box_origin_is_the_floored_feet_cell + negative-coordinate floor test; 115 tests, 0 warnings; hosted red 50720141030 (113 passed 2 failed), green 50747586460 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (origin scene: player y=51.5 feet cell=51 camera-derived cell=52; parsed number origin 8 51 8; frame red 5660) and SELFTEST EXIT:1 (176 inverted assertions rejected). Package built twice byte-identical (68,106 B, sha256 3b5bfb634bdf8e76baad6f8fd0eb3941f5448f435121d00b2449e36d627d655b), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.21"
 published = "2026-12-20"
 game = "26.3"
