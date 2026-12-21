@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.76"
+published = "2026-12-21"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "211ea76669ac3079de6be1b5b57e7c3c2ecb6a3403ce9dffa7f6b035f8a88729"
+changelog = """The 74th decoded part street_large_all (0.1.76): parts/street_large_all.json 511 B sha256 bdef92db...cfaf3, 16x16, one layer, refpalette street_large, census b 4 / l 192 / q 60; 74 positions x 251 bases simulation chose clean pair (73,163); post-wiring replay baseline 1 failure -> 0 failures; quartz fill 64. In game run 50852729294: quartz read-back at (7,163,0) Test passed; street-large-all quartz fill Successfully filled 64 block(s); fifth-large-street-part quartz count 64; vanilla-noise control No blocks were filled; inverted STREETLARGEALL_SELFTEST FAIL EXIT:1. Red hosted 50834682636 (6x E0425 EXIT:101) and 50838683754 (fmt); green ladder 50842051695 and final 50852729294 (198 passed 0 failed, clippy 0 warnings, package x2 identical 134,768 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 17 frames read-open/deleted). Package sha256 211ea76669ac3079de6be1b5b57e7c3c2ecb6a3403ce9dffa7f6b035f8a88729."""
+
+[[versions]]
 version = "0.1.75"
 published = "2026-12-21"
 game = "26.3"
