@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "8fc8d1809cc59b7491c3fe8c99ce2c2b56b4adee181e1d41169587b4b17135ed"
+changelog = """The full template's corner rule in game: src/fusion.rs gained FULL_TILES, EMPTY, full(mask) + 3 tests (a_lone_diagonal_keeps_the_joined_sides_tile, every_full_mask_draws_its_reduced_tile, the_full_template_numbers_its_tiles); e2e corner phase in the same default leg; manifests 0.2.27; re-delivered hmod. In game: default e2e PASS EXIT:0 with Fusion shared-corner patches (+/-7 px): 2x2=140 110 57, L=108 105 95; named inversion SELFTEST=fusion-corner fails EXIT:1 naming the false premise. Red hosted 50822114760 (131 passed 3 failed EXIT:101); green 50847396547 (134 passed 0 failed, clippy 0 warnings, package x2 identical 680,493 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SHOT_GATE=PASS 25 frames); named inversion 50858475517 EXIT:1; 4 frames read-open/deleted. Package sha256 8fc8d1809cc59b7491c3fe8c99ce2c2b56b4adee181e1d41169587b4b17135ed."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-21"
 game = "26.3"
