@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "54d7cc1ac2eb7bd94c111f2422261836b6c20c208fc5897ddb27a975e7560d2c"
+changelog = """Card overclocker: laserio:overclocker_card carried (item, definition, model, texture, recipe, tab, lang) and card menu second fixed slot item-backed like node menu ninth; empty at zero, capped at 4, click inserts/removes one, shift-click whole stack, hotbar key swaps; /laserio info cadence and count; 83 tests, 0 warnings; hosted red 50725837353 (44 errors), green 50743025043 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (shift-click readout 1 item every 10 ticks 2 overclockers; menu x2; 8 operations in 80 ticks; number key 15 ticks 1 overclocker menu x1 hotbar x2; shift-click out 20 ticks menu empty) and SELFTEST_CARDOVERCLOCK EXIT:1. Package built twice byte-identical (133,306 B, sha256 54d7cc1ac2eb7bd94c111f2422261836b6c20c208fc5897ddb27a975e7560d2c), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-21"
 game = "26.3"
