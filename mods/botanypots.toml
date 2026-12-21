@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a330f21dbeec6c2e99591457519ede85818ba9d19a0896ec2828340b2691b803"
+changelog = """Sculk family remainder: sculk_catalyst/sculk_sensor/sculk_shrieker at 6000 sharing the carried bloom table; sculk_vein at 1200 rolling its newly carried table; CROP_LOOT_TABLES gains sculk_vein.json; new e2e phase X50-X52 at z=PZ-12 with bone_meal_to_ready_long and a new frame. 64 tests, 0 clippy warnings; hosted red 50745315270 (62 passed 2 failed EXIT:101), green 50747915378 SHOT_GATE=PASS frames=29 (1 read-open/deleted), default e2e PASS EXIT:0 (catalyst pot growth=11/6000 soil=minecraft:sculk seed=minecraft:sculk_catalyst required 6000 +47 over 40 ticks; stone control 0; bone meals to ready and one click harvested exactly 1 sculk, reset to 46/6000 keeping seed; vein pot required 1200, click harvested 1 sculk vein, reset keeping seed), inverted SELFTEST=1 FAIL EXIT:1 (ready pot comparator read 15, not inverted 0). Package built twice byte-identical (539,093 B, sha256 a330f21dbeec6c2e99591457519ede85818ba9d19a0896ec2828340b2691b803), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-21"
 game = "26.3"
