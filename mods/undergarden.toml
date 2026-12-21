@@ -35,6 +35,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "4dbee2f60ad1ef6f7b6f12479d8b7970336d23d288070fe7fb74ad37de13684f"
+changelog = """Depleted mine chest loot: tools/carry.py carries undergarden:chests/depleted_mine/{mound,normal} into the registered pack (668 files, --check green) and fails if any table a carried template names is missing; runtime MINE_CHEST_TABLES + chest_entry_ids with two unit tests; e2e phase E2 (chests empty before open, non-empty after, ids subset of tables' union, data get block agrees with ctl container, both tables exercised) with SELFTEST inversion. In game E2 chests opened 12 filled 12; PASS EXIT:0; inverted SELFTEST FAIL EXIT:1; control leg mod command unknown, player stays in minecraft:overworld. Red hosted 50756479369 (ladder green, e2e red E2 chest read items before [] after []); green 50802959510 (76 tests 0 failed, clippy 0 warnings, package x2 identical 349,690 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 1 frame read-open/deleted). Package sha256 4dbee2f60ad1ef6f7b6f12479d8b7970336d23d288070fe7fb74ad37de13684f."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-21"
 game = "26.3"
