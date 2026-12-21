@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.10"
+published = "2026-12-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "cc1b486a2775adea0826aacd6e48115418a9943ac070cadc2e7d0ae8888ecaaf"
+changelog = """Left-click wire segment destroy: Hooks::left_click_block on the wire family (AbstractWireBlock.destroyClickedSegment) clears one subwire, drops one item in survival, always cancels dig; pure rule destroy_clicked_segment + test; e2e band with crosshair read, counterfactual, creative differential, coloured cable. Red hosted 50749540083 (E0425 at new test EXIT:101); intermediates 50755125886/50760111752/50765000721/50767609451/50780854893; green 50788546417 (92 passed 0 failed, clippy 0 warnings, package x2 identical 253,358 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Adaptation: clears packet named face. Package sha256 cc1b486a2775adea0826aacd6e48115418a9943ac070cadc2e7d0ae8888ecaaf."""
+
+[[versions]]
 version = "0.2.9"
 published = "2026-12-21"
 game = "26.3"
