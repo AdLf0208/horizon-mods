@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "f3f114ba099a9a17960ebb9583437a8b5fad5488919b12c74cdc6afcf9a3e7a0"
+changelog = """Controller screen channel copy/paste: shift-right click used channel copies it, shift-right click unused channel pastes kind/name/mode/all connector sides starting disabled as upstream pasteChannel; 134 tests, 0 warnings; hosted red 50659859619 (9 missing symbols), green 50681800814 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=screenpaste 50687862642 EXIT:1. Package built twice byte-identical (206,494 B, sha256 f3f114ba099a9a17960ebb9583437a8b5fad5488919b12c74cdc6afcf9a3e7a0), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-20"
 game = "26.3"
