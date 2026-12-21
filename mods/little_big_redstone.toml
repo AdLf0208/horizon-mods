@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "05cdc4d940a928b00f700546ef8442018465018b0149cd863e50d5a2ee225aca"
+changelog = """Microchip redstone-face overlay: every face carrying a usable port shows the jar's mark, red while the face is live and dark otherwise; drawn from block_entity_submit (one cube face per marked side) because bake_model_loader is bake-time only and SpecialModelRenderer is the item path; circuit synced to client as block entity update tag and resent with send_block_updated when board changes; runtime Circuit::port_faces + face_marks; two carried overlay textures. In game frame diffs on east-face centre crop: bare/bare 2742 (animation baseline), bare/ports 8022 (floor 4413), bare/powered 10398, cleared 2894 (< marked); read-open verdicts bare no mark, configured dark-red centre, powered bright-red centre, clear bare again. Red hosted 50771556957 (136 passed 2 failed EXIT:101); green 50826830360 (138 passed 0 failed, clippy 0 warnings, package x2 identical 359,984 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 17 frames read-open/deleted). Package sha256 05cdc4d940a928b00f700546ef8442018465018b0149cd863e50d5a2ee225aca."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-21"
 game = "26.3"
