@@ -34,6 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.38"
+published = "2026-12-21"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "6b8dd7bffc0e3ebc71a8ec16d24f4288c2ab2611babc98ead12ae1f940840e3f"
+changelog = """Leaves age-decay: runtime CellKit (deciduous, conifer, acacia, dark oak, azalea, nether fungus) with solver/branch_cell/leaves_cell/name/cell_kit_of; solve_hydro (jar solveCell), leaf_hydro, leaf_reach, leaf_decays, leaf_random_tick (0.5 growth gate then strict 1-in-100); glue LeavesPart on every species' leaves block takes the random tick so vanilla distance decay never runs, walks canopy by six-direction BFS bounded by kit reach, then removes block or writes hydro into distance with flag 4; /dynamictrees info leaves gains leaf_kit/leaf_dist/leaf_hydro; harness phase 3n. 154 tests, 0 clippy warnings; hosted red 50744362922 (147 passed 7 failed EXIT:101), clippy red 50748350455, green 50752819723 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (leaf_kit=deciduous leaf_dist=1 leaf_hydro=4; 48 isolated leaves cells placed; vanilla differential decayed 1; 1 of 48 isolated cells aged to air in 200 ticks; supported cell survived), family SELFTEST 50764479575 FAIL EXIT:1 (branch-supported leaves cell did not decay, selftest must fail). Package built twice byte-identical (1,104,988 B, sha256 6b8dd7bffc0e3ebc71a8ec16d24f4288c2ab2611babc98ead12ae1f940840e3f), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.37"
 published = "2026-12-21"
 game = "26.3"
