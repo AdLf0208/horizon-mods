@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "5d38bdabd520b07d77403b3132787c1e129595b6c707602ba2cb275639bb6c1d"
+changelog = """Unbound machine drop carries colour and template: unbound_drop_components (pending binding template + colour, white default; 3 new tests, 92 total); block_drops writes into the dropped new_machine item (template from file/saved binding, colour from saved compound, #FFFFFF default). In game: unbound drop carries compactmachines:tiny #C95B13; machine with no block data drops plain new_machine #FFFFFF; inverted SELFTEST FAIL EXIT:1 (expected no tiny template but it carries it). Red hosted 50799728736 (89 passed 3 failed EXIT:101); green 50808658297 (92 passed 0 failed, clippy 0 warnings, package x2 identical 123,791 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 5 frames read-open/deleted). Package sha256 5d38bdabd520b07d77403b3132787c1e129595b6c707602ba2cb275639bb6c1d."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-21"
 game = "26.3"
