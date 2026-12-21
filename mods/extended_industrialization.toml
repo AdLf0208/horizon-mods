@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.59"
+published = "2026-12-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "eb1ae69cdad9ad835c9d937c8d0fdeb50d7cab37df7cb93532bbaf7bdb2c23ee"
+changelog = """Farmer's remaining tag plantables: FarmerGround facts struct; farmer_plantable admits sweet berries, azalea, flowering azalea, poplar sapling, kelp; farmer_can_plant gives each its 26.3 rule (supports_vegetation for vegetation plants, supports_azalea for azaleas, water cell over non-water non-magma support for kelp), read from world tags by glue. In game netherrack refused sweet berries/azalea with inputs kept, poplar/azalea planted on dirt, kelp planted in water and refused in air, sweet berries planted sweet_berry_bush; farmland is in #minecraft:supports_vegetation so sweet berries stand on it too (unit-pinned, netherrack refusing differential). Red hosted 50783746210 (287 passed 1 failed EXIT:101); green 50831139925 (288 passed 0 failed, clippy 0 warnings, package x2 identical 544,069 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 13 frames read-open/deleted). Package sha256 eb1ae69cdad9ad835c9d937c8d0fdeb50d7cab37df7cb93532bbaf7bdb2c23ee."""
+
+[[versions]]
 version = "0.1.58"
 published = "2026-12-21"
 game = "26.3"
