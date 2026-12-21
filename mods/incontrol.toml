@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "0cdab387b3b95040154dd12555139576fb94dabf8d9432057795cf12082c8dac"
+changelog = """/incontrol info command (CmdInfo, level 0): runtime info_lines (three lines with unread forms) + test; light_at_block helper; reads player block-position light, Overworld clock time and day counter; e2e phase 44 sealed box/glowstone/day/time with screenshot; structure-reference counts and full light recorded blocked; 209 tests, 0 warnings; hosted red 50746344363 (3 E0425), green 50750907392 SHOT_GATE=PASS frames=16 (read-open/deleted), default e2e PASS EXIT:0 (dark box Light 0 sky 0; glowstone box Light 14 sky 0; Current day is 0 matching /incontrol days; after setting 9 reads 9; Current time is 13311 daytime 13311) and SELFTEST EXIT:1. Package built twice byte-identical (120,867 B, sha256 0cdab387b3b95040154dd12555139576fb94dabf8d9432057795cf12082c8dac), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-21"
 game = "26.3"
