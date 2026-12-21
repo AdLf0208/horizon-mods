@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.56"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "d28c597fa09877f857a28c75caa6b1c61684f9acf67690009119a69bedbf45ab"
+changelog = """Fifty-fourth data model hostilenetworks:carminite_golem (twilightforest; variants [], sim 512, matrix input, twilight_prediction x1, towerwood x32 + iron_ingot x16; name Carminite Golem from Twilight Forest lang). In game readout model hostilenetworks:carminite_golem tier self_aware data 1254, base slot x18; FE 2000000 -> 1877632 -> 1755264 (-122,368 = 239x512 each); base slot x19 then x20; predictions fabricated iron_ingot x16 then x32 merged with every other output unchanged; towerwood row consumed its typed prediction writing nothing and twilightforest:towerwood refused. Red hosted 50812145324 (83 passed 1 failed EXIT:101); green 50816864612 (84 passed 0 failed, clippy 0 warnings, package x2 identical 88,032 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 1 frame read-open/deleted). Package sha256 d28c597fa09877f857a28c75caa6b1c61684f9acf67690009119a69bedbf45ab."""
+
+[[versions]]
 version = "0.2.55"
 published = "2026-12-21"
 game = "26.3"
