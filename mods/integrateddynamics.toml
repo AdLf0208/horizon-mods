@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "50a2d4127688be9f3137a39e84dfa1ebc94523c8f7d31a718951cc41fb2ac5b2"
+changelog = """Audio Writer (part_audio_writer): write half of Audio family plays instrument aspect's note at cable channel via pin play_sound and records the play into remembered plays the Audio Reader reads; Part::AudioWriter + audio_writable/audio_pitch/audio_note_sound/audio_written_play, saved audiowriter_<face> part, aspect select, apply_audio_writer with play dedup + play_sound, audio_written info line, unload cleanup; 131 tests, 0 warnings; hosted red 50687444267 (19 compile errors), green 50711039869 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=BF EXIT:1 (audio note 7 expected 8). Package built twice byte-identical (273,030 B, sha256 50a2d4127688be9f3137a39e84dfa1ebc94523c8f7d31a718951cc41fb2ac5b2), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-20"
 game = "26.3"
