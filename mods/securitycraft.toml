@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.41"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f181ad8cb0dcf46ac7095d1556dab48a63926ed28cf9baa3d84eeea6465ef482"
+changelog = """Polished blackstone brick slab pair: reinforced_polished_blackstone_brick_slab <-> minecraft:polished_blackstone_brick_slab both ways (PAIRS 127->128, slab arm in converted_properties), copied type and waterlogged properties; phase 150 in game reads securitycraft:reinforced_polished_blackstone_brick_slab[type=top,waterlogged=true] from the vanilla block. Red hosted 50773317391 (322 passed 2 failed EXIT:101; fmt-only 50770953148); intermediate green attempts 50774926249/50785572742 failed pre-existing phase-24 flake; green 50790160530 (324 passed 0 failed, clippy 0 warnings, package x2 identical 513,390 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 131 PASS-* lines, inverted SELFTEST=polished-blackstone-brick-slab FAIL EXIT:1, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 f181ad8cb0dcf46ac7095d1556dab48a63926ed28cf9baa3d84eeea6465ef482."""
+
+[[versions]]
 version = "0.3.40"
 published = "2026-12-21"
 game = "26.3"
