@@ -47,6 +47,7 @@ header and footer).
 | `/tpahere <player>` | asks a player to come to you (60 s to answer, `/tpaccept` or `/tpdeny` as for `/tpa`) |
 | `/rtp [near\|spread]`, `/wild` | opens a menu: near the spawn (within 500 blocks) or spread out (500 to 10,000 blocks, the default). `/rtp near` and `/rtp spread` skip the menu. Random safe spot, in the Overworld only; once every 10 seconds |
 | `/rules` | the server's rules |
+| `/guide` | a chest menu that explains the SMP: a home page of topics (economy, market, auction house, land claims, homes, teleporting, teams, trading, chat, rules and reports, getting started); the rules page lists the server's own rules, one item each. Click a topic for a page with one item per command; the arrow goes back. Read-only: a click moves nothing |
 | `/back` | back to where you died, or where your last teleport took you from (warmup and cooldown as any teleport) |
 | `/playtime [player]` | how long you (or a player who is on) have played here |
 | `/claim`, `/claim info`, `/unclaim` | claims the chunk you stand in (all its height), says whose it is, frees it (`smp.claims.override`: anyone's) |
@@ -595,3 +596,7 @@ server is the owners' decision.
   first. Use `/order claim` for overflow, even while orders are closed.
 - The sell box flags stale quotes and keeps the original payout protection until you change its contents.
   Order routing accounts for seller tax on the fill, and failed settlements roll back partial audit writes.
+
+### 0.39.2
+
+- New `/guide`: a chest menu that explains every part of the SMP, topic by topic, with each command and what it does. No mod API change.

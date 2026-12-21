@@ -691,6 +691,8 @@ pub mod smp_claims;
 pub mod smp_economy;
 #[path = "rules/smp_games.rs"]
 pub mod smp_games;
+#[path = "rules/smp_guide.rs"]
+pub mod smp_guide;
 #[path = "rules/smp_ledger.rs"]
 pub mod smp_ledger;
 #[path = "rules/smp_lottery.rs"]

@@ -20,7 +20,7 @@ use crate::{
     smp_claims::{self, Claims},
     smp_economy::{self, Economy, Out, Player},
     smp_games::{self, Games},
-    smp_ledger,
+    smp_guide, smp_ledger,
     smp_lottery::Lottery,
     smp_market::{self, Bag, Market},
     smp_market_chart, smp_market_menu, smp_market_prices,
@@ -110,6 +110,8 @@ pub struct Smp {
     rtp_menus: std::collections::HashMap<u128, i32>,
     /// The `/claim settings` menus open: the window of each player's.
     claim_menus: std::collections::HashMap<u128, i32>,
+    /// The `/guide` menus open: each player's window and the topic they are reading (None: the home page).
+    guide_menus: std::collections::HashMap<u128, (i32, Option<usize>)>,
     order_menus: HashMap<u128, orders::View>,
     quotes: HashMap<u128, HashMap<usize, orders::Button>>,
     /// When `web/market.json` was last written (ms).
@@ -397,6 +399,7 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
         market_menus: Default::default(),
         rtp_menus: Default::default(),
         claim_menus: Default::default(),
+        guide_menus: Default::default(),
         order_menus: Default::default(),
         quotes: Default::default(),
         market_web: 0,
@@ -716,6 +719,7 @@ pub fn commands(commands: &mut Vec<Usage>) {
         "tpaccept [player:player_name]",
         "tpdeny [player:player_name]",
         "rules",
+        "guide",
         "back",
         "rtp",
         "rtp near",
@@ -1130,9 +1134,9 @@ impl smp_auction::Hand for GameBag<'_, '_> {
     }
 }
 
-const COMMANDS: [&str; 18] = [
+const COMMANDS: [&str; 19] = [
     "order", "orders", "balance", "bal", "pay", "baltop", "eco", "money", "worth", "sell", "buy",
-    "shop", "market", "trade", "coinflip", "lottery", "ah", "casino",
+    "shop", "market", "trade", "coinflip", "lottery", "ah", "casino", "guide",
 ];
 
 /// The world border of the Overworld, as the game has it now; None without a level (the default border, 60
@@ -2313,6 +2317,8 @@ pub(crate) fn perform(
                 "Claims are off: their file can't be read (see the server log).".into(),
             )],
         }
+    } else if word == "guide" {
+        open_guide(game, smp, &me)
     } else if matches!(word, "rtp" | "wild")
         && line.split_whitespace().nth(1).is_none()
         && smp
@@ -3593,6 +3599,10 @@ pub(crate) fn menu_clicked(
         claim_settings_clicked(game, smp, uuid, slot);
         return;
     }
+    if smp.guide_menus.get(&uuid).is_some_and(|m| m.0 == window) {
+        guide_clicked(game, smp, uuid, slot);
+        return;
+    }
     if smp.rtp_menus.get(&uuid) == Some(&window) {
         let area = match usize::try_from(slot) {
             Ok(RTP_NEAR) => "near",
@@ -3902,6 +3912,10 @@ pub(crate) fn menu_closed(game: &mut Game<'_>, uuid: u128, window: i32) {
     }
     if sell::owns(smp, uuid, window) {
         sell::closed(game, smp, uuid);
+        return;
+    }
+    if smp.guide_menus.get(&uuid).is_some_and(|m| m.0 == window) {
+        smp.guide_menus.remove(&uuid);
         return;
     }
     if smp.rtp_menus.get(&uuid) == Some(&window) {
@@ -4882,6 +4896,116 @@ fn open_rtp(
             "The menu couldn't open: try /rtp spread.".into(),
         )],
     }
+}
+
+/// The `/guide` menu's items: the home page (`topic` None) or a topic's page.
+fn guide_items(game: &Game<'_>, topic: Option<usize>, rules: &[String]) -> Vec<Option<ItemStack>> {
+    // Tooltip lines are cut short at the spaces, so a long sentence stays narrow.
+    const WIDTH: usize = 28;
+    let lore = |lines: &[&str], color: &'static str| -> Vec<(String, &'static str)> {
+        lines
+            .iter()
+            .flat_map(|l| smp_guide::wrap(l, WIDTH))
+            .map(|l| (l, color))
+            .collect()
+    };
+    let mut items: Vec<Option<ItemStack>> = (0..smp_guide::SIZE)
+        .map(|_| Some(game.button("minecraft:gray_stained_glass_pane", " ", "gray")))
+        .collect();
+    match topic.and_then(|i| smp_guide::TOPICS.get(i)) {
+        None => {
+            items[smp_guide::HEAD] = Some(game.with_lore(
+                game.button("minecraft:enchanted_book", "SMP Guide", "gold"),
+                &lore(&["Click a topic to read its commands."], "gray"),
+            ));
+            for (cell, topic) in smp_guide::CELLS.iter().zip(&smp_guide::TOPICS) {
+                let mut lines = lore(topic.blurb, "gray");
+                if !lines.is_empty() {
+                    lines.push((String::new(), "gray"));
+                }
+                lines.push(("Click to read.".into(), "yellow"));
+                items[*cell] =
+                    Some(game.with_lore(game.button(topic.icon, topic.name, topic.color), &lines));
+            }
+        }
+        Some(topic) => {
+            items[smp_guide::HEAD] = Some(game.with_lore(
+                game.button(topic.icon, topic.name, topic.color),
+                &lore(topic.blurb, "gray"),
+            ));
+            // The rules page opens with the server's own rules, a line each.
+            let mut entries: Vec<(String, String, Vec<(String, &str)>)> = Vec::new();
+            if topic.name == smp_guide::RULES_TOPIC {
+                for (i, rule) in rules.iter().enumerate() {
+                    entries.push((
+                        "minecraft:paper".into(),
+                        format!("Rule {}", i + 1),
+                        lore(&[rule], "gray"),
+                    ));
+                }
+            }
+            for entry in topic.entries {
+                entries.push((
+                    entry.icon.into(),
+                    entry.usage.into(),
+                    lore(entry.lore, "gray"),
+                ));
+            }
+            for (cell, (icon, name, lines)) in smp_guide::CELLS.iter().zip(&entries) {
+                let color = if name.starts_with("Rule ") {
+                    "gold"
+                } else {
+                    "yellow"
+                };
+                items[*cell] = Some(game.with_lore(game.button(icon, name, color), lines));
+            }
+            items[smp_guide::BACK] = Some(game.with_lore(
+                game.button("minecraft:arrow", "Back to the guide", "green"),
+                &[],
+            ));
+        }
+    }
+    items
+}
+
+/// The server's rules (`places.rules` in config.json), for the guide's rules page.
+fn guide_rules(smp: &Smp) -> Vec<String> {
+    smp.places
+        .as_ref()
+        .map(|p| p.config.rules.clone())
+        .unwrap_or_default()
+}
+
+/// `/guide`: the chest menu that explains the SMP.
+fn open_guide(game: &mut Game<'_>, smp: &mut Smp, me: &Player) -> Vec<Out> {
+    let items = guide_items(game, None, &guide_rules(smp));
+    match game.native_open_menu(me.uuid, smp_guide::ROWS, Text::literal("SMP Guide"), items) {
+        Some(w) => {
+            smp.guide_menus.insert(me.uuid, (w, None));
+            Vec::new()
+        }
+        None => vec![Out::Error("The menu couldn't open.".into())],
+    }
+}
+
+/// A click in the `/guide` menu: a topic opens its page, the arrow goes back home. Nothing else does anything.
+fn guide_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
+    let Some(&(window, page)) = smp.guide_menus.get(&uuid) else {
+        return;
+    };
+    let Ok(slot) = usize::try_from(slot) else {
+        return;
+    };
+    let next = match page {
+        None => smp_guide::topic_at(slot).map(Some),
+        Some(_) => (slot == smp_guide::BACK).then_some(None),
+    };
+    let Some(next) = next else {
+        return;
+    };
+    smp.guide_menus.insert(uuid, (window, next));
+    let items = guide_items(game, next, &guide_rules(smp));
+    game.native_set_menu_items(uuid, items);
 }
 
 /// The `/claim settings` menu's items: every toggle of `owner` as it stands.
