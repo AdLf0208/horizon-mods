@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.62"
+published = "2026-12-21"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "49cefab2f0008a22a39b1ea4619bb849515704acda00cf3843dd0b82d86a715b"
+changelog = """Yield Addon looting on hunter arm kills: the arm's death loot lends the Yield Addon's looting level through the pin's enchanted_entity_loot mid-roll hook, attributed by blow shape (lightning, no causing/direct) with a one-death-pass pending window (EntityRef::hurt takes no weapon; Attack::weapon_of(direct) unavailable, no fake player). In game yield 1 arm: fifty cows in five 12,800-FE windows -> leather 77 vs unfitted 42; inverted SELFTEST=hunterloot FAIL EXIT:1 (yield arm leather 83 exceeds unfitted 44). Red hosted 50736560708 (319 passed 3 failed EXIT:101); intermediates 50740853832 fmt, 50742650531/50762134378 LL3 harness arithmetic, 50781401422 behaviour red; green 50797191091 (322 passed 0 failed, clippy 0 warnings, package x2 identical 661,209 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 49cefab2f0008a22a39b1ea4619bb849515704acda00cf3843dd0b82d86a715b."""
+
+[[versions]]
 version = "0.2.61"
 published = "2026-12-21"
 game = "26.3"
