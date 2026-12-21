@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "cb0abc8c1f117ae248aca770f193cbd29c63ae8773c34749d406238040e0a74c"
+changelog = """Node-menu overclocker slot shift-click and number-key moves: QUICK_MOVE_MODE/SWAP_MODE, NodeOverclockQuickMove/node_overclock_quick_move, NodeOverclockSwap/node_overclock_swap (2 tests); click_node_overclocker dispatches on event.mode; quick_move/swap via ItemPlace::MenuSlot/PlayerSlot/PlayerHand in one transaction with count save; 79 tests, 0 warnings; hosted red 50498388591 (20 errors), green 50719211218 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (shift-click installs x2, north+4 south+4; number key west 1, menu x1, hotbar 2 x2) and SELFTEST_NODEOVERCLOCKSHIFT EXIT:1. Package built twice byte-identical (128,748 B, sha256 cb0abc8c1f117ae248aca770f193cbd29c63ae8773c34749d406238040e0a74c), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-19"
 game = "26.3"
