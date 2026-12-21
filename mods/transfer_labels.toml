@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "3b953cbfe07b604bc80ce6787e6ce4633f024e03ac971655833f2f9c03a4d237"
+changelog = """Number key into a fluid filter slot: FluidFilter names the hotbar bucket's fluid, amount and tag on number-key pickup; ghost click consumes nothing; 175 tests, 0 warnings; hosted red 50724741151 (174 passed 1 failed at todo!()), green 50727690067 SHOT_GATE=PASS frames=24 (read-open/deleted), default e2e PASS EXIT:0 (lava bucket number-keyed -> slot0=minecraft:lava,1000; bucket stays in hotbar; whole lava level crosses the face; water-bucket entry nothing moved in 60 ticks; shift move out of fluid grid stays) and family SELFTEST=numkey EXIT:1 (50739162765). Package built twice byte-identical (119,273 B, sha256 3b953cbfe07b604bc80ce6787e6ce4633f024e03ac971655833f2f9c03a4d237), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-21"
 game = "26.3"
