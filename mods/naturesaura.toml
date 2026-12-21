@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-21"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "044efdc6dbf06729b0a3a90beb0df84dc8d677efebc1a01f06f0f98d9385bb5f"
+changelog = """Gold powder recipe and golden leaves: runtime GOLDEN_LEAVES_HIGHEST_STAGE, UNIT_OFFSETS, golden_leaves_next_stage/converts/distance/persistent/direction + 2 tests; GoldenLeavesPart random-tick stage step + neighbour conversion; golden leaves carried (models/texture/loot/stage 0..3), gold powder recipe, multi-condition loot all_of, both leaves tags; craft_check gold powder + two-leaf control; e2e phase AP. Fixed upstream write-back that resurrects decayed cells; direction draw position-seeded; instanceof LeavesBlock -> merged minecraft:leaves tag + exclusions. 126 tests, 0 clippy warnings; hosted red 50730878245 (19 E0425 EXIT:101), green 50748897955 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (golden leaves at 4260,200,40 drove stage 0 -> 3 and converted 1 oak-leaf neighbour; stage 3: 8 gold leaf in 10 breaks; stage 0: 0 gold leaf; gold powder: one gold leaf crafts two powder; two leaves in grid -> null), inverted SELFTEST=1 FAIL EXIT:1 (area + container 1134960 expected 1134961). Package built twice byte-identical (190,257 B, sha256 044efdc6dbf06729b0a3a90beb0df84dc8d677efebc1a01f06f0f98d9385bb5f), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-21"
 game = "26.3"
