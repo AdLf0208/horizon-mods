@@ -34,6 +34,14 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.36"
+published = "2026-12-21"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "db5eb3e31627a2c1c72ae73a78afcb34afdcf7af1f6870b572e75195a3fa8811"
+changelog = """Leaves seed drop: SEED_DROP_CHANCES, should_drop_seeds, seasonal_seed_drop_passes, deterministic seed_drop_roll/seed_drop_passes, Tree::leaves_cells/seed_drop_cells; block_drops listener decides seed entry (shears/silk-touch honoured, fortune from tool enchantments) and readout seed_pass/seed_refuse/seed_drop/seed_roll/seed_chance; 142 tests, 0 warnings; hosted red 50683478705 (136 passed 6 failed), green 50708933713 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (passing cell drops oak seed, refused cell none, apple oak and cocoa refuse) and SELFTEST EXIT:1. Package built twice byte-identical (1,097,243 B, sha256 db5eb3e31627a2c1c72ae73a78afcb34afdcf7af1f6870b572e75195a3fa8811), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.35"
 published = "2026-12-20"
 game = "26.3"
