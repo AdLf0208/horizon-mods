@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "22d87cef17de58b7cd8a1e78c122c074c2998451086f4c4d69b0d4517af23305"
+changelog = """Pearl tooltip lines as translation components: every tooltip line is the jar's own component (tooltip.gateways.*, reward.gateways.*, failure.gateways.*, rule.gateways.*, appmode.gateways.*); named wave mob nests name.gateways.* inside tooltip.gateways.with_count, plain mob uses entity.<ns>.<path>; client lang resolves each line; 127 tests, 0 warnings; hosted red 50724349731 (120 passed 7 failed), green 50731370037 attempt 2 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (marker emerald 176x97 -> 335x97 num_waves, 176x137 -> 335x137 with_count, height delta 0) and inverted SELFTEST EXIT:1 (tooltip width widened 159 px). Package built twice byte-identical (106,453 B, sha256 22d87cef17de58b7cd8a1e78c122c074c2998451086f4c4d69b0d4517af23305), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-21"
 game = "26.3"
