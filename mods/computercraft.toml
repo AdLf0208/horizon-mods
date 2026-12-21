@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.83"
+published = "2026-12-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "e89123315951fe45f353694670db5a6d10ffd2762970696d287b72ebc41bef26"
+changelog = """Assignment through an __index-provided intermediate: set_index_value walks intermediates as reads do (present entry raw, absent entry consults __index; table descended in place inside the root's metatable, function called with (base, key)); new return-origin channel captures the lvalue a return/name or resolved index path answered and PendingIndexWrite/apply_pending_index_write stores there after root write-back with captured-frame filter and apply-time equality guard. Red hosted 50787700293 (567 passed 5 failed EXIT:101); fmt-only 50798274568; green 50801387273 (572 passed 0 failed, clippy 0 warnings, package x2 identical 363,004 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase CU, inverted SELFTEST=newindexintermediate FAIL EXIT:1 expected [false nil] got [true 1], SHOT_GATE=PASS 12 frames read-open/deleted). Package sha256 e89123315951fe45f353694670db5a6d10ffd2762970696d287b72ebc41bef26."""
+
+[[versions]]
 version = "0.2.82"
 published = "2026-12-21"
 game = "26.3"
