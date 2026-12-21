@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "56d127e38ea3d7213ae768328d93f05a734db2545af578a19b9d6634b8ee1107"
+changelog = """Buffer family: sfm:buffer capability buffer block with item and fluid tanks, carried content and buffer handlers, hardened AK5 drop measurement (clear-all before place/break, asserted-empty inventory precondition); 163 tests, 0 warnings; hosted red 50504630648 (154 passed 9 failed), green 50718256629 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (buffer seeded items -> chest 5, second firing moved=0 moves=0 state=unknown, 1000 mB -> water_cauldron level=3, item program on fluid buffer chest 0 -> after drain chest 5, plain-cable differential chest 5, buffer drops: 1) and SELFTEST EXIT:1. Package built twice byte-identical (164,161 B, sha256 56d127e38ea3d7213ae768328d93f05a734db2545af578a19b9d6634b8ee1107), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
