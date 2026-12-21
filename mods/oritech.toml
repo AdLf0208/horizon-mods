@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.61"
+published = "2026-12-21"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "8e91d3dc09bfc7d410c72e9df5de8eb72ca5fea4dc1b9cfc929dafd820c51953"
+changelog = """Hunter-mode cycle: hunter modes with jar ordinals and cycle order, each accepting its own MobCategory classes, arm cycles mode before storing or aiming, saved ordinal defaults hostile_only; 319 tests, 0 warnings; hosted red 50670190267 (315 passed 4 failed), green 50716960991 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (HOSTILE_ONLY ravager 100->98 cow/villager untouched; HOSTILE_NEUTRAL cow 10->8 ravager untouched; ALL villager 20->18 cow untouched; third click wraps to hostile) and SELFTEST=huntermode EXIT:1. Package built twice byte-identical (658,664 B, sha256 8e91d3dc09bfc7d410c72e9df5de8eb72ca5fea4dc1b9cfc929dafd820c51953), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.60"
 published = "2026-12-20"
 game = "26.3"
