@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.68"
+published = "2026-12-21"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "32883f66f6a51abac84fc6e0959571c5b4570db93886ac071c692aa22e77bd22"
+changelog = """Dialing device receiver check and interrupt: runtime receiver_status_mask + charge_check with 2 tests; receiver_check_mask/dialer_check/check_destination in lib with command registration/dispatch/help; e2e phase AI9. 426 tests total, fmt/clippy EXIT:0 (0 warnings); hosted red 50759273794 (424 passed 2 failed EXIT:101), fmt-red 50765634114, green 50771225445 (selftest_name=dial_check; 426 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=1 read-open/deleted; AI9 dialer checked destination 1: receiver power low 45000 FE left, energy=45000/50000 transmitters=1 nearest=[203,101,8] destinations=1 status=receiver power low nonce=93; ok 40000 FE left; refused destination -1 interrupted; interrupt cleared transmitter dial; SELFTEST dial_check FAIL EXIT:1). Package 488,447 B sha256 32883f66f6a51abac84fc6e0959571c5b4570db93886ac071c692aa22e77bd22."""
+
+[[versions]]
 version = "0.2.67"
 published = "2026-12-21"
 game = "26.3"
