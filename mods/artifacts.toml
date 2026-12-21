@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.47"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "79a878c0645055b028daa2c08b6a0bd4dca9068ffc4a9de3737bc1c9dc512e19"
+changelog = """Warp Drive wear (warpdrivewear): 128 durability, 1 wear per kept ender pearl, broken at 128; worn drive offhand damage 1/128 (durability_left 127, max_damage 128, slot 504); throw at drive damage 127 empties offhand (broken); carried drive untouched 0/128. Red hosted 50783265834 (8 designed E0425 EXIT:101); intermediates 50784017529 fmt, 50788997899 E0382, 50790408945 break-edge food 0 harness fix; green 50800377306 (87 passed 0 failed, clippy 0 warnings, package x2 identical 165,491 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 16 frames read-open/deleted). Package sha256 79a878c0645055b028daa2c08b6a0bd4dca9068ffc4a9de3737bc1c9dc512e19."""
+
+[[versions]]
 version = "0.2.46"
 published = "2026-12-21"
 game = "26.3"
