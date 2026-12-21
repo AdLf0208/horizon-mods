@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.9"
+published = "2026-12-21"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "ac548ca60e3583354232f0e58103d64f4c2c362f9f2df33bcec0ed6e5cd59619"
+changelog = """Other nine tiny_structures structures plus honey_cave_room (own Java type): 11 structure declarations and has_structure tags total, both structure type ids registered, regenerated layout per structure from template census; fixed start_height.absolute arriving as Tag::Byte (JSON integers narrow) so it was never applied (ship leg asserts mast bottom at y=41); 32 tests, 0 warnings; hosted red 50729027209 (29 passed 3 failed), green 50749754578 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (81,526 B, sha256 ac548ca60e3583354232f0e58103d64f4c2c362f9f2df33bcec0ed6e5cd59619), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-20"
 game = "26.3"
