@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ad95630694f2d6341d11537d62d5d63c7467dde329ab84b4b78ec4570d40eb4e"
+changelog = """Umbrella blocked-attack wear: ItemDamageFunction(3, damagePerBlockedAttackBase 1, factor 1), blocked hit wears floor(1+damage) nothing below 3; living_shield_block forces block, glue records wear and writes worn off-hand stack at next player_tick_post via set_equipment; 84 tests, 0 warnings; hosted red 50709278302 (13 designed E0425 errors), green 50711673726 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (stick control hurts, carried umbrella hurts, worn umbrella blocks hit, offhand damage 6/672 durability 666) and SELFTEST EXIT:1. Package built twice byte-identical (160,226 B, sha256 ad95630694f2d6341d11537d62d5d63c7467dde329ab84b4b78ec4570d40eb4e), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.43"
 published = "2026-12-20"
 game = "26.3"
