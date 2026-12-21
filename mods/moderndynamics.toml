@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-21"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "9c0de155837ba05f13749b1e77480fb915cb45399a76eed0d92c4d1268346f90"
+changelog = """Attachment upgrade data: four saved upgrade stacks per pipe side and data-driven upgrade types read from the pack (Host::resource + mod_api::serde_json) applied to operation delay, batch, max-items ceiling and fluid rate; 32 attachment_upgrades entries rewritten from semantics; /moderndynamics upgrade [clear] command and info printing upgrades and rates; 45 tests, 0 warnings; hosted red 50721209754 (43 missing-symbol errors), green 50728465119 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (16 items in 7s -> 28 items with repeater; hopper 9 items every 40 ticks, max west 9, 4 operations of 9; cleared readback upgrade west: none) and SELFTEST=1 / SELFTEST=upgrade EXIT:1 (50734388738). Package built twice byte-identical (129,065 B, sha256 9c0de155837ba05f13749b1e77480fb915cb45399a76eed0d92c4d1268346f90), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-20"
 game = "26.3"
