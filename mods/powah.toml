@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.72"
+published = "2026-12-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "6afb2e54f735d19ca11dbd7731ce0814146c68c92daebc65030c68e200de2d7c"
+changelog = """Reactor screen's six drawn gauges: ReactorScreen.drawBackground gauge rows equal (int)(value/max*extent) for FE, fuel, carbon, redstone, solid, temp; runtime/powah gauge drawing + 3 tests; carried reactor GUI texture 16,836 B; 255 tests, 0 warnings; hosted red 50714854328 (252 passed 3 failed), green 50734419982 SHOT_GATE=PASS frames=31 (3 read-open, deleted), default e2e PASS EXIT:0 (19/37/13/11/16/3 rows at frozen reactor 125000/250000 FE, fuel 783476/1000000, carbon 1382000/1600000, redstone 13000/18000, solid 48000/48000, temp 219000/1000000) and SELFTEST=reactorgauge EXIT:1. Package built twice byte-identical (908,100 B, sha256 6afb2e54f735d19ca11dbd7731ce0814146c68c92daebc65030c68e200de2d7c), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.71"
 published = "2026-12-21"
 game = "26.3"
