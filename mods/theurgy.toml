@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "edc93d162a99cf7952c00f53f8671604cffd24d7f99e812c475371371cbab7b6"
+changelog = """Filter menu mode buttons: AttributeFilterScreen's three mode buttons + indicators mapped to chest-menu slots (lime/yellow/red, active mode count 2), click writes the mode onto the held filter and refreshes, open/refresh read the held mode; mode constants 21/22/23 + MENU_MODE_SLOTS + mode_click + mode_button_counts + unit test; phase AK in game (attribute deny_list [#minecraft:dirt], stone crossed, dirt stayed, both ends parsed). Red hosted 50786723048 (176 passed 1 failed EXIT:101; fmt-only 50781289699); green 50797355146 (177 passed 0 failed, clippy 0 warnings, package x2 identical 686,547 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 edc93d162a99cf7952c00f53f8671604cffd24d7f99e812c475371371cbab7b6.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-19"
 game = "26.3"
