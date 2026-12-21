@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "13587f68d42e82918624451a4f8343b34f9a40191a1c7deb5490d5d106a4c792"
+changelog = """/incontrol list command: runtime mob_counts + /incontrol list prints Mob <id>: <count> per type in the dimension, counts End ambient endermen, excludes players, rows update after kills; 204 tests, 0 warnings; hosted red 50675058490 (E0425 mob_counts x2), green 50685805399 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (2 zombies row, cow row, Nether pig not listed, kill removes zombie row keeping cow) and SELFTEST EXIT:1. Package built twice byte-identical (116,647 B, sha256 13587f68d42e82918624451a4f8343b34f9a40191a1c7deb5490d5d106a4c792), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"
