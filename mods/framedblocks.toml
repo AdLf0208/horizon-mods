@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-21"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "82e5a00b3d0ad7a1ebee5bf3c9a41e33b3ec7955653ac1095a06f2ba332cb4f4"
+changelog = """Framed adjustable double panel: 0.2.39; red hosted 50718280856 (196 passed 3 failed, slabs-only stubs, EXIT:101); green hosted 50746103980 (199 passed, 0 clippy warnings, package x2 byte-identical 226,197 B sha256 82e5a00b3d0ad7a1ebee5bf3c9a41e33b3ec7955653ac1095a06f2ba332cb4f4, check/fits EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=99, inverted SELFTEST FAIL EXIT:1); family inversion 50761214804 FAIL EXIT:1 (boundary moved 499 to 514); in-game south-face gold, north-face diamond, hammer click first_height 9 span 375..514 both camos kept, break drops block + both camos, two collapsible blocks craft two panels."""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-21"
 game = "26.3"
