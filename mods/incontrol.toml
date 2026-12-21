@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "53f1f3c61d518398271bcc17bad8d8ae590526cd035b7916c63bfda5111b99ae"
+changelog = """/incontrol kill command (CmdKillMobs): runtime KillCandidate/KillFilter parse/matches + 4 tests; greedy text argument (fixes upstream Brigadier word defect where namespaced ids could never match) so /incontrol kill minecraft:cow removes exactly the cow; EntityRef::remove Killed; class_flags factored out of nearby_mobs; e2e phase 43 with kill-command.png; 208 tests, 0 warnings; hosted red 50712565927 (4 E0425 tests), green 50736419721 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (119,270 B, sha256 53f1f3c61d518398271bcc17bad8d8ae590526cd035b7916c63bfda5111b99ae), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-21"
 game = "26.3"
