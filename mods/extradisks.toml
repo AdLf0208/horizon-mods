@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "317a4be45223aad3b4a2f4bf519628891f7576c10219f7a818cc658060baab00"
+changelog = """Storage menu search box: matches_filter/filtered (2 tests), filter in block saved data, origin-tracked offer release, search widget, payload send/apply, payload registration + 4 screen/client hooks; 55 tests, 0 warnings; hosted red 50711576047 (53 passed 2 failed), green 50715428678 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (unfocused typing unchanged; diamond filters slot 301 minecraft:diamond; cleared restores stone; stone shows stone/redstone/glowstone in storage order; cleared again stone) and SELFTEST EXIT:1. Package built twice byte-identical (216,812 B, sha256 317a4be45223aad3b4a2f4bf519628891f7576c10219f7a818cc658060baab00), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
