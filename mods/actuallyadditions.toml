@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.69"
+published = "2026-12-21"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "a87697934428dd65592b8ea2315036758e52782bd86f0ddf41849ee0ac9b4c1a"
+changelog = """Energy Laser Relay network: basic/advanced/extreme relays (caps 1,000 / 10,000 / 100,000 FE); 100 FE charge crossed one basic relay as exactly 95, unlinked relay kept 100 with crusher unchanged, advanced delivered 92, extreme 90; fuelled generator fed a linked network whose crusher stayed empty until the Laser Wrench linked it. 269 tests, fmt/clippy EXIT:0 (0 warnings); hosted green (BUILD_CMP=identical 778,810 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS, inverted SELFTEST=1 FAIL EXIT:1; focused inversion run 50773475791 FAIL SELFTEST laser-relay the relay delivered 95 FE to the far crusher EXIT:1). Recorded gaps: exact relay shape blocked(shape-union-16-box-limit) 22 maximal boxes vs cap 16 (shipped 16-box subset covers 464/472 voxels); range/invisibility upgrade slot not carried (range fixed 15); item/fluid relays not carried; transfer gates unit-tested only. Package sha256 a87697934428dd65592b8ea2315036758e52782bd86f0ddf41849ee0ac9b4c1a."""
+
+[[versions]]
 version = "0.2.68"
 published = "2026-12-21"
 game = "26.3"
