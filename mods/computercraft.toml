@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.84"
+published = "2026-12-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "15cb2ad3bc37fa65c021f1c7ca6617ecc8c132518cda43edc84b41e27bc6407a"
+changelog = """An __index function returning its own first parameter: IndexOrigin gained first_parameter; call_function keeps a return origin that is the dispatched function's own first parameter and set_index_value_at redirects: when that parameter still answers the base the walk passed, the remaining keys store at the in-tree entry the walk holds; rebound parameters, parameter paths and other transient origins stay copy-local; recorded precision limits. In game (run 50833773234 phase CV): the __index parameter self-return 1; multi-key 2; rebound parameter stays copy-local nil; third computer unchanged. Red hosted 50816680839 (572 passed 1 failed EXIT:101); green 50833773234 (573 passed 0 failed, clippy 0 warnings, package x2 identical 364,158 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=newindexparameter FAIL EXIT:1, 13 frames read-open/deleted). Package sha256 15cb2ad3bc37fa65c021f1c7ca6617ecc8c132518cda43edc84b41e27bc6407a."""
+
+[[versions]]
 version = "0.2.83"
 published = "2026-12-21"
 game = "26.3"
