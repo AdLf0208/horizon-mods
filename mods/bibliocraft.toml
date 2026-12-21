@@ -31,6 +31,14 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "e8ad8f30ce1d9191f04ff634a623aefb1098635b465a08b1ae0f6d9dbd3a7e6a"
+changelog = """Seat backs family: 192 blocks <colour>_<wood>_seat_back (40 states: facing x waterlogged x type), 960 type items that place them, 5 MIT templates + 960 child models, 960 recipes, type-conditioned loot, nested seat_backs tags, mineable/axe; runtime Family::SeatBack, SeatBackType, eight pure helpers + 3 tests; support SeatBackPart (seat-only placement/survival, removal with seat, pick-block) and SeatBackItemPart (type write after placement). 117 tests, 0 clippy warnings; hosted red 50682957576 (new symbols unresolved E0432/E0599 EXIT:101), green 50763240685 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (tall red spruce seat back on black oak seat: bibliocraft:red_spruce_seat_back[facing=south,type=tall,waterlogged=false]; same item above stone refused with item kept; 40 declared states bind; seat back tag entries 192 + five type tags of 192; removing seat removed seat back above it; loot mined fancy=1 small=0; unknown colour refused; five recipes craft), inverted SELFTEST FAIL EXIT:1 (expected seat back to read type=raised, found tall). Package built twice byte-identical (5,003,534 B, sha256 e8ad8f30ce1d9191f04ff634a623aefb1098635b465a08b1ae0f6d9dbd3a7e6a), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-20"
 game = "26.3"
