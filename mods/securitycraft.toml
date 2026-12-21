@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.38"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "553bb02237218dd54db7b8e344fb8cede7034d2c8100c867be3ea9439d355763"
+changelog = """Reinforced oxidized cut copper slab pair (125th pair): converts minecraft:oxidized_cut_copper_slab to securitycraft:reinforced_oxidized_cut_copper_slab copying type + waterlogged (6 states), vanilla hardness 2.0, item/block/lang/tag; 318 tests, 0 warnings; hosted red 50683417406 (316 passed 2 failed), green 50685672110 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 phase 147 and SELFTEST=oxidized-cut-copper-slab 50698524573 EXIT:1. Package built twice byte-identical (504,734 B, sha256 553bb02237218dd54db7b8e344fb8cede7034d2c8100c867be3ea9439d355763), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.3.37"
 published = "2026-12-20"
 game = "26.3"
