@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "f3adb40a613ea131c458391fd63036ba4317d018384edc3a237caf01109c3297"
+changelog = """Machine block entity as read source beside the world file: binding_from_saved and Store::machine_binding, BE read/write helpers used in placement, click, no-device click, rebind, unbind, find connected_to; world file stays authority, BE consulted only when file names nothing and adopted back into file; 81 tests, 0 warnings; hosted red 50710427584 (79 passed 2 failed), green 50713682870 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (room_code A8VY-ASQT-S6KX; after store line deleted machine bound to 7x7x7 room A8VY-ASQT-S6KX; store adopted block entity binding; no stored code made fresh room WK17-LTJX-3187; pending line deleted template made 3x3x3 room 459J-5N28-PZ6S) and SELFTEST EXIT:1. Package built twice byte-identical (120,177 B, sha256 f3adb40a613ea131c458391fd63036ba4317d018384edc3a237caf01109c3297), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"
