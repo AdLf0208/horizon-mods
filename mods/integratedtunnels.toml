@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "4f9e93ecc91b74d30a4fad6fbf6c0efcd63a3150bb36b9f1f237bf2707e9b903"
+changelog = """Removed part carries its saved state: removal_state reads filter/range through the same part_state rule as the drop before clearing; remove_part_from_face clears the filter for every part kind and passes the state to return_part_to_player via part_stack so the minecraft:custom_data carrier travels; new unit test a_removed_part_carries_the_filter_saved_beside_it. Phase DB4 in game: first removal west=none filters north=100..200, second all faces none no filters line, carried item placed filters west=minecraft:cobblestone, fresh item no filter. Red hosted 50773657753 (4x E0425 removal_state EXIT:101); fix records 50778288379/50781098869/50801375712; green 50810086713 (104 passed 0 failed, clippy 0 warnings, package x2 identical 148,860 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 10 frames read-open/deleted). Package sha256 4f9e93ecc91b74d30a4fad6fbf6c0efcd63a3150bb36b9f1f237bf2707e9b903."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-21"
 game = "26.3"
