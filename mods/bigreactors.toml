@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "bdffe4751beeec8954398f43ca69fa20a7dbece52a5629f02719af05c6fa2821"
+changelog = """Reactor fluid access ports: reinforced reactor fluid access port (ReactorPartType, fuel/waste fluid handling, fluid_access_ports/pull_fuel_fluid/emit_waste_fluid); README drift fixed and package re-cut; 177 tests, 0 warnings; hosted green 50714915103 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (port fuel pulled) and SELFTEST=accessport EXIT:1. Package built twice byte-identical (384,654 B, sha256 bdffe4751beeec8954398f43ca69fa20a7dbece52a5629f02719af05c6fa2821), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-19"
 game = "26.3"
