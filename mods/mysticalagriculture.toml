@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "1d695f16c7cd47b5a30fd87863204b3717faa2f191521df05d101207c3c266c0"
+changelog = """EXPERIENCE crop family (tier 4): experience_crop/experience_seeds/experience_essence through the generic harvest_resource formula; component-carrying experience_capsule (XP component, singleton, 2 soulium ingot + 2 soul glass); typed seed ingredient reading XP by value across NBT widths (platform finding: neoforge:components numeric narrowing); droplet conversion (8-essence ring -> 8 droplets) and bottle recipe. 17 tests, 0 clippy warnings; hosted red 50689240519 (cannot give experience_seeds EXIT:1), intermediate harness fixes 50709156835/50737451332/50735763518, green 50748801981 SHOT_GATE=PASS frames=25 (read-open/deleted), default e2e PASS EXIT:0 (experience growth PASS after 160 ticks: age 0->7; experience loot PASS: age 7 -> 1 experience_essence + 1 experience_seeds, 0 capsule; 1200-XP seed craft, droplet and bottle cases), inverted SELFTEST EXIT:1 (experience age-7 crop dropped 1 experience_essence, selftest expects 0). Package built twice byte-identical (245,926 B, sha256 1d695f16c7cd47b5a30fd87863204b3717faa2f191521df05d101207c3c266c0), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-20"
 game = "26.3"
