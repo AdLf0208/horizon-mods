@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "fb10447f3f92eaa0884d607d77f06651e2215aa1d057229a06c3d5284576dbc4"
+changelog = """Broken cable drops parts: broken_cable_part_items; Hooks::block_drops reads state and block_entity at survival break, drops editable, part item keys resolved once in register via ItemsRegistrar::item_key; 100 tests, 0 warnings; hosted in-game red 50716072334 and unit red 50722025277 (3 E0425), green 50726472953 SHOT_GATE=PASS frames=8 (read-open/deleted), default e2e PASS EXIT:0 (DB0 break reply names part_importer_item:1, part_importer_world_item:1, tunnel_cable:1 with one entity of each part; DB1 bare cable only cable, part counts 1, cable 2) and SELFTEST EXIT:1. Package built twice byte-identical (145,289 B, sha256 fb10447f3f92eaa0884d607d77f06651e2215aa1d057229a06c3d5284576dbc4), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
