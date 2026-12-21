@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-21"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "391246a47f7e9ff62c56db70f558f0ff9e91bb70690eb768818ad516ed1fa3ed"
+changelog = """Framed collapsible block: framed_collapsible_block block entity with gold camo, hammer deformation of east face 8 texels deep (packed offsets 270600, east extent receded 780->639 while west face stayed), wrench rotate_split_line, break drops block plus camo, nine framed cubes craft four collapsible blocks; 196 tests, 0 warnings; hosted red 50680819147 (190 passed 6 failed), green 50709177351 SHOT_GATE=PASS frames=97 (2 read-open/deleted), default e2e PASS EXIT:0 and SELFTEST_COLLAPSIBLE EXIT:1. Package built twice byte-identical (222,859 B, sha256 391246a47f7e9ff62c56db70f558f0ff9e91bb70690eb768818ad516ed1fa3ed), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-20"
 game = "26.3"
