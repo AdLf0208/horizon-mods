@@ -19,6 +19,14 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.33"
+published = "2026-12-21"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "52e29a247343f6d4f9393d869f1d5a211f9867ebdfee7fe398525442c4bf795f"
+changelog = """Basin fluid half: ModFluidTanks/Registrar::block_fluids, FLUIDS, fluid_tank_* and {Fluid, Amount} compound; water bucket -> tank 1000/1000 + empty bucket, dirt + water -> mud drinking 250 mB (tank 750/1000), driven dry basin produces nothing; 166 tests, 0 warnings; hosted red 50727238247 (162 passed 4 failed), green 50740736069 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (minecraft:mud in observed slot). Package built twice byte-identical (166,772 B, sha256 52e29a247343f6d4f9393d869f1d5a211f9867ebdfee7fe398525442c4bf795f), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.32"
 published = "2026-12-21"
 game = "26.3"
