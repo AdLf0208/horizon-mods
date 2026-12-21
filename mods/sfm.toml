@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "b04d84cd4b0ae89e00b6c4217bfd860218086aff76344f2c8966cba01825fc90"
+changelog = """Network tool: carried sfm:network_tool item (jar model, texture, 26.3 item definition, item declaration on stick template stack 1, lang name) and click drives the facade plan: block in other hand paints clicked cable's facade with clicked face as direction, empty hand clears, cable paint changes cable shape keeping appearance, non-block paint (stick) plans nothing; works from either hand. runtime FaceHand/network_tool_paint_hand/face_of_offset + 2 tests (165 total); support tool key, off-hand read, click handler, client cancel, on_right_click_block; e2e phase AL + frame. fmt/clippy EXIT:0 (0 warnings); hosted red 50722823924 (163 passed 2 failed EXIT:101), green 50767526487 attempt 3 (165 passed, BUILD_CMP=identical 168,968 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; painted 41 block=sfm:fancy_cable_facade wraps=sfm:fancy_cable state=minecraft:stone direction=up texture=FILL transparency=opaque with 5 diamonds moving through, stick left 43 state=none, empty off hand cleared 41, off-hand arrangement painted and cleared; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 b04d84cd4b0ae89e00b6c4217bfd860218086aff76344f2c8966cba01825fc90."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-21"
 game = "26.3"
