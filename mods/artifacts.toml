@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "5043e414cd5fe499d4391ce1f3e5ece2bf57609774c87c82f448d3e98e13ee7f"
+changelog = """Fire Gauntlet per-attack wear: AttackBasedDurabilityCategory(1500) with damageOnMeleeAttack 1 per landed melee hit (ItemConfigs.java:504-515, ModItems.java:475-481, ArtifactHooks.damageItemsWhenAttacking:263-272); worn offhand stack only. In game: held gauntlet attack leaves held damage 0/1500; three worn attacks offhand damage 3/1500 (durability_left 1497, max_damage 1500, slot 504); attack at damage 1499 empties offhand (broken). Red hosted 50810872881 (9 designed E0425 EXIT:101); green 50813525340 (88 passed 0 failed, clippy 0 warnings, package x2 identical 166,410 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 17 frames read-open/deleted). Package sha256 5043e414cd5fe499d4391ce1f3e5ece2bf57609774c87c82f448d3e98e13ee7f."""
+
+[[versions]]
 version = "0.2.47"
 published = "2026-12-21"
 game = "26.3"
