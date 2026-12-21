@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-21"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "47458d7ee7ed0fcde22bdbd6c1b1308e291e207d01817f3ac4e29fa45db741a1"
+changelog = """Item entry's indexed-filter selection from the controller screen: shift click on a channel's filter ghost slot advances every item connector side's filterIndex Off -> 1 -> 2 -> 3 -> 4 -> Off; runtime index_click, next_filter_index, Channel::with_cycled_filter_index, 2 tests; network.rs filter-slot click branch; e2e phase BG. In game channel 0 entry lines after one shift click read idx 1 and destination stone +10, source 10->0; after second shift click idx 2 and destination dirt +11, stone +0 (stone stays, dirt 11->0, stone 16->16 differential). Red hosted 50798866321 (cargo test EXIT:101, 14 errors naming new symbols); green 50818564142 (139 passed 0 failed, clippy 0 warnings, package x2 identical 210,192 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1); family counterfactual 50830364870 (screenentryindex FAIL EXIT:1); 2 frames read-open/deleted. Package sha256 47458d7ee7ed0fcde22bdbd6c1b1308e291e207d01817f3ac4e29fa45db741a1."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-21"
 game = "26.3"
