@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-21"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "b0b95154a7e77345758e3f689885fb8466f8b65f71a032d1da3aaf3902205a2c"
+changelog = """Controller screen channel remove button: upstream remove x (GuiController -> TileEntityController.removeChannel) mapped to middle click (pin CLONE mode 3 button 2); ScreenClick::Remove, removed_channel, channel entries dropped; 135 tests, 0 warnings; hosted red 50713183089 (3 new-name errors), green 50731747511 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (after middle click 0 channels enabled, no channel-0 lines, destinations +0 over 100 ticks, channel re-typed to item reads 0 connectors) and family SELFTEST=screenremove EXIT:1 (50740683682). Package built twice byte-identical (207,307 B, sha256 b0b95154a7e77345758e3f689885fb8466f8b65f71a032d1da3aaf3902205a2c), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-21"
 game = "26.3"
