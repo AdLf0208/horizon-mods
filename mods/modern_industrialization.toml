@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.58"
+published = "2026-12-21"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "7761d9d83cb1a4617a9766825167d5548bc17f3ad8917505dc487a4cb2b67572"
+changelog = """Machine casing pipes and blastproof casing: bronze_machine_casing_pipe, steel_machine_casing_pipe, blastproof_casing, blastproof_alloy_plate and c:plates/blastproof_alloy tag; table 1,987->1,990 rows (65 blocked assembler files); 230 tests, 0 warnings; hosted red 50689158313 (228 passed 2 failed), green 50713788528 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (BU40 assembler at 44,101,64 makes 2 bronze_machine_casing_pipe for 16000 FE with inputs consumed) and SELFTEST=assembler 50719914858 EXIT:1. Package built twice byte-identical (1,556,631 B, sha256 7761d9d83cb1a4617a9766825167d5548bc17f3ad8917505dc487a4cb2b67572), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.57"
 published = "2026-12-20"
 game = "26.3"
