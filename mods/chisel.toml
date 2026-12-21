@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.67"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "c909462d5b235fb345673a316a782b15eae6aedeb7226238fc71ad3264f547de"
+changelog = """Jar's remaining tool tags: gen_content carries the five remaining block tags verbatim (TOOL_TAGS + tool_tag(), replace:false, refuses uncarried id, cross-checks generated mineable/pickaxe against jar); runtime tag-data tests (6 new, 224 total); e2e phases 75/75b/75c/75d/75e + SELFTEST=tooltags + one vision frame. Content 11196->11201 files (+5), pre-slice files byte-identical. fmt/clippy EXIT:0 (0 warnings); hosted red 50755234238 (218 passed 6 failed EXIT:101; earlier reds 50749110954/50753675224), green 50782738295 (224 passed, BUILD_CMP=identical 3,703,404 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=23 read-open/deleted; dirt style in mineable/shovel not pickaxe mined by wooden shovel dropped 1; chisel:brick/iron_block in needs_stone_tool not needs_iron_tool wooden pickaxe dropped 0 stone pickaxe dropped 1; chisel:bismuth/diamond_block in needs_iron_tool not needs_stone_tool stone pickaxe 0 iron pickaxe 1; c:glass_blocks thin/glass member dungeon/glass not; inverted SELFTEST=tooltags FAIL EXIT:1). Package sha256 c909462d5b235fb345673a316a782b15eae6aedeb7226238fc71ad3264f547de."""
+
+[[versions]]
 version = "0.2.66"
 published = "2026-12-21"
 game = "26.3"
