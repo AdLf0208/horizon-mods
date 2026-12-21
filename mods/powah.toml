@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.71"
+published = "2026-12-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "a2cd203a5cbc03de3ca82b9cba69d710a37cc718206da7b113e3fe670168495d"
+changelog = """Ender cell screen drawn FE gauge and text: 3 runtime functions/tests, ender cell 139x37 gauge at v=164 of ender_cell.png drawn 69 columns at 2,500,000/5,000,000 FE, two text lines, data_slots 0->6, jar ender_cell.png texture; 252 tests, 0 warnings; hosted red 50686332382 (249 passed 3 failed), green 50687581333 SHOT_GATE=PASS frames=30 (read-open/deleted), default e2e PASS EXIT:0 (frozen 2,500,000/5,000,000 FE; gauge_gui=69, text_px=273) and SELFTEST=endercellgauge EXIT:1. Package built twice byte-identical (888,513 B, sha256 a2cd203a5cbc03de3ca82b9cba69d710a37cc718206da7b113e3fe670168495d), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.70"
 published = "2026-12-20"
 game = "26.3"
