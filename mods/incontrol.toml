@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "01b5f4cb4e1329cb31b80cf9374e18b09ce0e9f5748e4487236831dc373698d4"
+changelog = """Rule-level time conditions: time expression / mintime / maxtime over dayTime % 24000 (RuleKeys.TIME/MINTIME/MAXTIME, GenericRuleEvaluator 761-798, expression via Tools.parseExpression, both bounds inclusive, non-Level world false). In game phase 47: window rule day zombie=0 / night zombie=1; ge(12000) rule day 1 / night 0; no-rule 1. Red hosted 50809076034 (E0560 missing Spawn.day_time EXIT:101, baseline 217); green 50813052595 (221 passed 0 failed, clippy 0 warnings, package x2 identical 128,116 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 19 frames read-open/deleted; 6 show pre-existing End credits overlay, no family visual claim). Package sha256 01b5f4cb4e1329cb31b80cf9374e18b09ce0e9f5748e4487236831dc373698d4."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-21"
 game = "26.3"
