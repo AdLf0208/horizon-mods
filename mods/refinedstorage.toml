@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "21302daa67548e122f35f77df748cb481f1d4f0691854244289ffbffd9069cf8"
+changelog = """Drive filter entries through command: StorageFilter with_entry/without_entry/cleared (duplicate collapses, tenth refused naming 9-entry cap, empty refused, clear keeps mode+fuzzy); DriveConfig::with_setting routes filter add|remove <resource> / filter clear; readout entries [...]; 216 tests, 0 warnings; hosted red 50670321117 (212 passed 4 failed), green 50675668817 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (allow mode filter add emerald stores emerald refuses gold; clear still refuses under allow; block mode stores gold; 9 entries listed, tenth refused) and SELFTEST=drivefilter EXIT:1. Package built twice byte-identical (801,639 B, sha256 21302daa67548e122f35f77df748cb481f1d4f0691854244289ffbffd9069cf8), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-20"
 game = "26.3"
