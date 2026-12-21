@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5207a614e7fb8b899a1500fd354a0e9fc144de02ee8141d69fdf137e89f2ed32"
+changelog = """The boss bar's separate timer bar: runtime TimerBarView/timer_bar/timer_parts + family unit test; support TIMER_BAR/ensure_boss_bar; e2e timer legs; manifests 0.2.34. In game: 2 bars on open (1 main, 1 timer); wave 1 timer 855/1000 vs Time line 856 ticks, ten ticks later 842 vs 842; wave-2 setup 135 (expected 130) -> 355 forty ticks later; wave-2 spawn 848 vs 850/1000; exact 0 boundary unit-pinned (frozen clock leg skipped honestly). Red hosted 50809204364 (6x E0599 timer_bar EXIT:101); green 50859304942 (129 passed 0 failed, clippy 0 warnings, package x2 identical 108,788 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 18 frames read-open/deleted). Package sha256 5207a614e7fb8b899a1500fd354a0e9fc144de02ee8141d69fdf137e89f2ed32."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-21"
 game = "26.3"
