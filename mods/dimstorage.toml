@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "099c75925013a142e468af870817aea3bbd49e6567ac5a5edd248bfd1860fed3"
+changelog = """Chest indicator three states: green public / blue owned / red locked lamp pixels on the chest top band; runtime the_indicator_lamp_is_the_texture_row_of_its_colour + test (86 tests); 0 warnings; hosted red 50744159672 (85 passed 1 failed), failed green attempt 50745436188 (harness command-feedback bug fixed), green 50752316795 SHOT_GATE=PASS frames=40 (5 read-open/deleted), default e2e PASS EXIT:0 (lamp band green blue red: public 106 0 0, locked 0 0 108, unlocked 106 0 0, owned 0 98 0, vanilla 0 0 0; body band 20500) and SELFTEST=chestindicator EXIT:1. Package built twice byte-identical (159,689 B, sha256 099c75925013a142e468af870817aea3bbd49e6567ac5a5edd248bfd1860fed3), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-21"
 game = "26.3"
