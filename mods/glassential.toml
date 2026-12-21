@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "00ce5a9331881ee9d7ed64fe89523f72a9bb3f7cffc28ec3157a0a95026d10cc"
+changelog = """Fusion full layout sheet cut and corner rule: carried 128x128 full sheets now cut to the 8x6 Fusion grid (gen_content.py::carry_texture shared with gen_shapes.py) so the full layout renders; src/fusion.rs Corner + reduce (corner only beside both sides); stone-glass 2x2/lone phase; 128 tests, 0 warnings; hosted red 50713776165 (126 passed 2 failed), green 50722043585 SHOT_GATE=PASS frames=58 (8 read-open, deleted), default e2e PASS EXIT:0 (seam=58@-9, outer edge=166@-245, lone edge=273@108) and named SELFTEST=fusion-full EXIT:1 (50733111316). Package built twice byte-identical (678,940 B, sha256 00ce5a9331881ee9d7ed64fe89523f72a9bb3f7cffc28ec3157a0a95026d10cc), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-21"
 game = "26.3"
