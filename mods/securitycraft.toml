@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.40"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "38122bc7126b5f261a601fe7fb43d70ae63542c15f3234c0ccb58bc76ed89e22"
+changelog = """Polished blackstone slab pair copies type and waterlogged from vanilla polished_blackstone_slab: runtime PAIRS 126->127, slab arm + two tests, support const, lib item part, six carried jar files + item definition + horizon/block declaration + lang/creative-tab/pickaxe tag; phase 149 in e2e. 322 tests, 0 clippy warnings; hosted red 50740910385 (320 passed 2 failed EXIT:101), green 50763076653 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (minecraft:polished_blackstone_slab[type=top,waterlogged=true] -> securitycraft:reinforced_polished_blackstone_slab[type=top,waterlogged=true]), inverted SELFTEST=polished-blackstone-slab FAIL EXIT:1 (expected waterlogged NOT to be copied, selftest must fail). Package built twice byte-identical (510,402 B, sha256 38122bc7126b5f261a601fe7fb43d70ae63542c15f3234c0ccb58bc76ed89e22), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.3.39"
 published = "2026-12-21"
 game = "26.3"
