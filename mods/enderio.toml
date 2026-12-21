@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "387031ce259aa021cd7dfdc794234e3803144d5b5f9e8340a79e9aaf4554b98e"
+changelog = """SAG mill IO config overlay: IOConfigOverlay/IOConfigButton on SAG mill screen, button at (154,43), per-face strip cycling IOMode (none, push, pull, both, disable), saved io_config, three new menu data slots (10 total), /enderio info IO:/IO overlay:, obeyed by mill item/energy handlers registered before_game over block entity type; 178 tests, 0 warnings; hosted red 50698605764 (171 passed 7 failed), green 50718925908 SHOT_GATE=PASS frames=28 (4 read-open/deleted), default e2e PASS EXIT:0 (overlay closed/open panel pixels 0->846 frame 0->3087; north none->push->pull and right press pull->push; hopper coal enters under pull refused under push; energy push 1000 FE under pull 0 under push) and SELFTEST EXIT:1. Package built twice byte-identical (285,781 B, sha256 387031ce259aa021cd7dfdc794234e3803144d5b5f9e8340a79e9aaf4554b98e), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-20"
 game = "26.3"
