@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.42"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "7f5a7e964d6bbe7494bf24c97f586bb76b7d60a17b339f977a5224ccdb5cc6a8"
+changelog = """Polished deepslate slab pair copying type and waterlogged: PAIRS 128->129, converted_properties SLAB_PROPERTIES arm, item bound ReinforcedItem REINFORCED_POLISHED_DEEPSLATE_SLAB, six jar files byte-identical (blockstate, slab, slab-top, cube and item models, loot) plus 26.3 item definition, block declaration on minecraft:polished_deepslate_slab, lang/creative-tab/pickaxe entries, harness phase 151. In game placed minecraft:polished_deepslate_slab[type=top,waterlogged=true], owner-interact convert screen playing, parsed securitycraft:reinforced_polished_deepslate_slab[type=top,waterlogged=true]; inverted SELFTEST FAIL EXIT:1. Red hosted 50815473645 (324 passed 2 failed EXIT:101); green 50817264966 (326 passed 0 failed, clippy 0 warnings, package x2 identical 516,212 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 7f5a7e964d6bbe7494bf24c97f586bb76b7d60a17b339f977a5224ccdb5cc6a8."""
+
+[[versions]]
 version = "0.3.41"
 published = "2026-12-21"
 game = "26.3"
