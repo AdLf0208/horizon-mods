@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-21"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "f28c65254b2f5cd3c44ebcf4e7b3bf7c8ac747bd44dba302b5ff035844e4b4b9"
+changelog = """Heat pipe and heat sink: heat_pipe exchanges temperature with adjacent heat handlers at capped pairwise rule and shows six connections; heat_sink attaches to facing block and vents to 300 K ambient through capacity-5 hull and resistance-14 air exchanger; e2e switched to --offscreen with ctl screenshot; 105 tests, 0 warnings; hosted red 50461251758 (98 passed 5 failed), green 50718259411 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (alone 395.9 K/eff 76 vs networked 330.2 K/eff 98; pipe links=2 @329.0 K; sink links=1 @327.7 K) and SELFTEST EXIT:1. Package built twice byte-identical (377,173 B, sha256 f28c65254b2f5cd3c44ebcf4e7b3bf7c8ac747bd44dba302b5ff035844e4b4b9), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-19"
 game = "26.3"
