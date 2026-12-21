@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a50e6f7687474703e42cf42446bad762e0562e817fc67b3800fdf6b2fcddfe60"
+changelog = """Melon crop row (CROPS [Crop; 34]): melon seeds as seed/produce, minecraft:melon_stem as block, age 7, 1200 default, dirt soil tag, drops = vanilla minecraft:blocks/melon table. In game melon readout growth=8/1200 soil=minecraft:dirt seed=minecraft:melon_seeds ready=false; required growth 1200; growth over 40 ticks 15->60 (+45); stone control 0; melon harvest 6 melon slice(s); after harvest growth=36/1200 seed kept ready=false. Red hosted 50820912650 (66 passed 1 failed EXIT:101); green 50825346726 (67 passed 0 failed, clippy 0 warnings, package x2 identical 541,192 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 31 frames read-open/deleted). Package sha256 a50e6f7687474703e42cf42446bad762e0562e817fc67b3800fdf6b2fcddfe60."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-21"
 game = "26.3"
