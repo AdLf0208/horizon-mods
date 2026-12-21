@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "7a5ff1de84882bfd10d44e1da872fc152aa8fd44ee800299ddc9b80101a914bd"
+changelog = """Orb Rune family and orb tank: RUNE_ORB/RUNE_ORB_AUGMENTED, ORB_CAPACITY_PER_RUNE 0.2/0.4, orb_capacity_mod, RuneStats.orb_capacity, Altar.orb_capacity_mod, OrbStats + six ORB_STATS, orb_stats/orb_fill/anima_capacity; saved orbcapacity, readout orb N.NN, neovitae:orb_fluid component, Orb Part fills held orb from full altar via ItemPlace::edit, /neovitae orb; rune_orb + rune_2_orb twins (10 twins); 116 tests, 0 warnings; hosted red 50677171405 (25 missing symbols), green 50689161523 SHOT_GATE=PASS frames=18 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (inverted fill 4000 expected 0). Package built twice byte-identical (239,444 B, sha256 7a5ff1de84882bfd10d44e1da872fc152aa8fd44ee800299ddc9b80101a914bd), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"
