@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "3d53da19497613eb5385d7bb5754ced684a097c0fcf265471e0e126548f403a1"
+changelog = """Chest renderer and lid: upstream DimChestRenderer from five registered model layers (static chest, movable lid, green public/blue owned/red locked indicators) turned to facing, lid follows open state at 0.05/tick; runtime lid_step/lid_degrees/chest_y_rot/state_property/indicator + 3 tests; empty block model (occludes false) with item cube; lid flap turned about back hinge (upstream's hidden slide recorded as defect fix); menu-driven open blocked(no-container-close-hook); 85 tests, 0 warnings; hosted red 50670036261 (82 passed 3 failed), green 50736988865 SHOT_GATE=PASS frames=35 (5 read-open, deleted), default e2e PASS EXIT:0 (lid band 9640 closed -> 9769 open -> 9640 closed; body 20500; dimstorage wood-brown 0 vs vanilla 3938) and SELFTEST=chestrenderer EXIT:1. Package built twice byte-identical (159,292 B, sha256 3d53da19497613eb5385d7bb5754ced684a097c0fcf265471e0e126548f403a1), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-20"
 game = "26.3"
