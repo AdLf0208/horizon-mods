@@ -22,6 +22,15 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-21"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "105cc2979e1b4cbb55583e1abe1667b39519fad77f0446aac849fdc1def75b0c"
+changelog = """Gearbox derivatives kinetic-junction family: 5 blocks / 4 recipes / 5 loot tables wired to parent ids: cross_connector forwards a pin's connection perpendicular to its axis and isolates the axis (upstream placement rule incl vertical quirk), parallel_gearbox relays inverted across shaft faces, six_way_gearbox relays inverted on every face (0.5x/2x magnitude documented not modelled), kinetic_bridge + _destination pair forwards along facing axis and both halves go together; runtime walk, gearbox_sign, shaft_towards, junction_axis, cross_placement_axis + helpers with 9 new tests; assets regenerated zero jar bytes. In game cross connector forwards perpendicular and isolates axis (/ccp speed 2 100 70 -> rpm=32 class=fwd); parallel/six-way relay inverted; bridge creates destination forwards along facing side pin stops both halves remove together; four recipes crafted in crafting table with ingredients consumed; crafted cross places as item [axis=x]. Red hosted 50813368486 (32 passed 9 failed EXIT:101); green 50846346270 (41 passed 0 failed, clippy 0 warnings, package x2 identical 52,416 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 105cc2979e1b4cbb55583e1abe1667b39519fad77f0446aac849fdc1def75b0c.
+"""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-19"
 game = "26.3"
