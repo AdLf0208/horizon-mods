@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.63"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "1c5969c46d2cb9b4a1db12fc42c62ec9815db5d77c5d48c56438f16c23d99048"
+changelog = """stone family (41 members = 35 jar styles + 6 vanilla stone forms): VanillaChisel registration order large_tile before largeornate, EzReg base minecraft:stone, pillar/twist axis states, mineable/pickaxe; FAMILIES 61->62, content 9998->10298 files; remaining sandstone/red_sandstone/deepslate 35 styles each; 209 tests, 0 warnings; hosted red 50683922922 (E0425 STONE_FAMILY), green 50688060956 SHOT_GATE=PASS frames=19 (read-open/deleted), default e2e PASS EXIT:0 (array->braid, minecraft:stone->smooth_stone->stone_bricks->chiseled->cracked->mossy->array, zag wraps, 35 placements) and SELFTEST=stone EXIT:1. Package built twice byte-identical (3,415,229 B, sha256 1c5969c46d2cb9b4a1db12fc42c62ec9815db5d77c5d48c56438f16c23d99048), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.62"
 published = "2026-12-20"
 game = "26.3"
