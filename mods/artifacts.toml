@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "6bd7f2c8081bedef3b8fb65f45d8ff13a0b1c5784107969e73173a7c8c42ede3"
+changelog = """Thorn Pendant per-activation wear (0.2.49): ItemConfigs.ThornPendant durability 150 via RetaliationEffect hurtAndBreak path; thorn_pendant_wear_matches_upstream test; thorn_pendant.json wear. In game: carried golem health 100 (no retaliation), carried pendant after golem hit damage 0/150; worn golem health 100->96 (exactly 4 retaliation damage), worn pendant after one retaliation offhand damage 1/150; retaliation at damage 149 leaves offhand empty. Red hosted 50829502050 (9x E0425 EXIT:101), intermediate 50833209730 e2e red fixed; green 50850242485 (89 passed 0 failed, clippy 0 warnings, package x2 identical 167,179 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 18 frames read-open/deleted). Package sha256 6bd7f2c8081bedef3b8fb65f45d8ff13a0b1c5784107969e73173a7c8c42ede3."""
+
+[[versions]]
 version = "0.2.48"
 published = "2026-12-21"
 game = "26.3"
