@@ -20,6 +20,14 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.23"
+published = "2026-12-21"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "2f4359f7a6a6899bade1441d3eb2421a5165762e4265c13e0ef305dc3af9a6c8"
+changelog = """Light scanner box origin is the floored feet cell: runtime scan_origin + test scan_origin_is_the_floored_feet_cell; support one feet_origin for both passes (camera_feet_cell/number_origin removed); e2e scan_origin_leg/scan_y. 116 tests, 0 clippy warnings; hosted red 50760555934 (115 passed 1 failed left [8,52,8] right [8,51,8] EXIT:101), green 50761727860 SHOT_GATE=PASS frames=144 (2 read-open/deleted), default e2e PASS EXIT:0 (player y=51.5 feet cell=51 eye-derived cell=52; parsed light scan origin 8 51 8; scanorigin-origin red 3518), inverted SELFTEST FAIL EXIT:1 (179 inverted assertions rejected, including origin expected to differ got 8 51 8 and absent pixels got 3518 >= 25). Package built twice byte-identical (68,311 B, sha256 2f4359f7a6a6899bade1441d3eb2421a5165762e4265c13e0ef305dc3af9a6c8), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.22"
 published = "2026-12-21"
 game = "26.3"
