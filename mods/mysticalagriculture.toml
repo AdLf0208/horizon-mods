@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "0581ed4d12842df16e73548450786306000e7f4d141a8448eab7d0d8f020c220"
+changelog = """Second ELEMENTAL crop earth: earth crop (CropTier.ELEMENTAL value 1, inferium essence/farmland), earth_agglomeratio (2x2 short grass/gravel/dirt/clay ball) and seed recipe (MEM/ESE/MEM: 4 inferium + 4 agglomeratio + 1 prosperity seed base); in game earth growth after 220 ticks age 0->7, drops 1 earth_essence + 1 earth_seeds, young crop 0 essence + 1 seeds, agglomeratio/seed craft cases with wrong-material controls null. Red hosted 50796792201 (cannot give earth_seeds FAIL EXIT:1); green 50799396756 (17 passed 0 failed, clippy 0 warnings, package x2 identical 258,575 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 27 frames read-open/deleted). Package sha256 0581ed4d12842df16e73548450786306000e7f4d141a8448eab7d0d8f020c220."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-21"
 game = "26.3"
