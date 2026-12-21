@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.59"
+published = "2026-12-21"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "efd66174820f86f28d18690077bb1a13257ec4b9d3af4a41303ec20ba7a1199f"
+changelog = """Iridium casing pipe, steel block, copper/platinum fine wire, ultradense metal ball and blastproof alloy large plate (6 rows, 271 files -> 1,995 rows, 60 blocked): assembler row makes 2 iridium_machine_casing_pipe from three inputs for exactly 16000 FE; 231 tests, 0 warnings; hosted red 50734858817 (230 passed 1 failed), green 50736104841 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (BU41 assembler 16000/32000 FE progress 0/1000, pipe count 2) and SELFTEST=assembler EXIT:1 (50745283587). Package built twice byte-identical (1,569,439 B, sha256 efd66174820f86f28d18690077bb1a13257ec4b9d3af4a41303ec20ba7a1199f), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.58"
 published = "2026-12-21"
 game = "26.3"
