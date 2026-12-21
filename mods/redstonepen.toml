@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-21"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "9d33b7b1955bea0267cb62604dcba458b178efa271c3272f0b85802b07acedf3"
+changelog = """Carried advancement files: the jar's three advancement files contributed via the pin's Hooks::data_pack_files route under upstream ids (pen_recipe/quill_recipe adapted to redstonepen:pen/quill, recipe_unlocked key adapted to 26.3 recipes key, display advancement keeps icon/toast/hidden/lang keys); in-game /advancement reads assert the carried advancements are granted by their crafts with baseline revoke-all control. Red hosted 50765224478 (E0425 missing advancement_files; fmt-red attempts 50750878028/50762492496/50775990724); green 50790875583 (81 passed 0 failed, clippy 0 warnings, package x2 identical 112,169 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST_ADVANCEMENT FAIL EXIT:1, SHOT_GATE=PASS 3 frames read-open/deleted). Package sha256 9d33b7b1955bea0267cb62604dcba458b178efa271c3272f0b85802b07acedf3."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-21"
 game = "26.3"
