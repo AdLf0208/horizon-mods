@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "4794ff402517b36e11e6f0e0b17d05587b2a99ed75b8756529e1f7225184de56"
+changelog = """0.2.27+0.2.28: type block state follows the RED augment (smoking 1, blasting 2, else 0, synced every 24 ticks in every branch); jovial holiday state follows spooky/xmas interaction (spooky 1, xmas 2, sneaking empty hand 0; upstream interactJovial guard defect fixed) with all twelve block declarations jovial 0/1/2; 98 tests, 0 warnings; hosted red 50716037746 (97 passed 1 failed), green 50717859789 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (jovial 0 -> stick 0 -> spooky 1 -> xmas 2 -> sneaking empty hand 0, plain control 0; type smoking 1/blasting 2/plain 0; 29/40 recipes) and SELFTEST=jovial EXIT:1. Package built twice byte-identical (349,109 B, sha256 4794ff402517b36e11e6f0e0b17d05587b2a99ed75b8756529e1f7225184de56), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-19"
 game = "26.3"
