@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-21"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "90f6fc59fdec8b57d2f837b2f078e5a8ee7bdced02fbb0c52cf75d32479e9661"
+changelog = """Vortex tube: 2,000 mL TIER_TWO handler on four sides, hot default exchanger on back / cold on front (resistance 0.01), 100-resistance connector; each tick spends (int)(pressure*10) mL and moves usedAir/10 K from cold to hot; src/vortex.rs (6 tests), support handler/heat-link/tick/cold= readout/six-way wrench rotation; 113 tests, 0 warnings; hosted red 50732723383 (105 passed 6 failed), green 50750850991 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (fed air=11915 bar=5.957 temp=718.4 cold=0.0; control 300.0/300.0) and SELFTEST EXIT:1. Package built twice byte-identical (388,494 B, sha256 90f6fc59fdec8b57d2f837b2f078e5a8ee7bdced02fbb0c52cf75d32479e9661), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-21"
 game = "26.3"
