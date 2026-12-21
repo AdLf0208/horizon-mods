@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-21"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "688e547b974f4f30596edd4ec64e1dfbca705f5ebcc7835701f19aa68bf46ca7"
+changelog = """Trident attack fold: GearTypes.TRIDENT is HYBRID_WEAPON (sibling of MELEE); carried trident_prongs.json carries attack_damage ADD 4.0 / attack_speed ADD 1.1; one ATTACK_DAMAGE property feeds both melee row and throw formula already folded at 6.0/7.0 since 0.2.21; derived rows 6.0/1.1 iron and 7.0/1.1 diamond, drops 6.888/7.872 (below template 8.856). In game parsed iron trident 20.0 -> 13.11199951171875 (drop 6.88800048828125), diamond 20.0 -> 12.128000259399414 (drop 7.871999740600586). Red hosted 50805743880 (180 passed 2 failed EXIT:101); green 50823638340 (182 passed 0 failed, clippy 0 warnings, package x2 identical 233,328 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 10 frames read-open/deleted). Package sha256 688e547b974f4f30596edd4ec64e1dfbca705f5ebcc7835701f19aa68bf46ca7."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-21"
 game = "26.3"
