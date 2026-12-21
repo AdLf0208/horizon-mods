@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.58"
+published = "2026-12-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a02660c9c78ed12b10c5b3428f241ed5f4c35f650a13709b0d22f8b50da0e572"
+changelog = """Farmer seed planting: farmer_plantable admits the five one-block crop items of the jar tag's #minecraft:villager_plantable_seeds (wheat_seeds, potato, carrot, beetroot_seeds, torchflower_seeds; pitcher_pod excluded as a double plant); farmer_can_plant requires farmland; try_plant resolves each plantable via item_key -> Host::item_block -> block_state_default instead of treating the item id as a block. 287 tests, 0 clippy warnings; hosted red 50713709340 (286 passed 1 failed a_seed_plants_its_crop_block_on_crop_sustaining_soil EXIT:101), green 50761984105 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0, inverted SELFTEST=1 FAIL EXIT:1 at the LV panel. Package built twice byte-identical (542,595 B, sha256 a02660c9c78ed12b10c5b3428f241ed5f4c35f650a13709b0d22f8b50da0e572), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.57"
 published = "2026-12-21"
 game = "26.3"
