@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "c1bb7f79ca7d0ccaad2123bbeae7441432fdac015ad86a613d8db40a237b92b7"
+changelog = """Crafting request (Need::Crafting) and sawmill resolver: CraftRecipe/CRAFTING_RECIPES/CRAFTING_STORE_ITEMS, crafting_recipe/store_amount/store_covers/crafting_plan/tool_request_kind; sawmill resolves request before own recipe; scythe recipe 2 iron + 2 sticks; 168 tests, 0 warnings; hosted red 50718754123 (160 passed 8 failed), green 50749009158 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (Bo needs minecolonies:scythe; one ingredient short stays; sawmill crafted from store and courier put it in Bo's hand; holding scythe; requests none) and SELFTEST=1 EXIT:1. Package built twice byte-identical (137,566 B, sha256 c1bb7f79ca7d0ccaad2123bbeae7441432fdac015ad86a613d8db40a237b92b7), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-21"
 game = "26.3"
