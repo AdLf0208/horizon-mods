@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.57"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "27f1089ad4add40cb26aefbf3d2e2d2453d2da45d4d562086d1f7d27fa29d41d"
+changelog = """The helmet_crab data model (Gap 3): helmet_crab.json carried (variants [], sim 512, matrix input, twilight_prediction x1, rows armor_shard x8 / cod x24), model table test the_helmet_crab_model_carries_upstreams_table; in game self-aware helmet_crab model tier/data 1254, FE 2,000,000 -> 1,877,632 -> 1,755,264 (-122,368 = 239x512 each), base slot merged x20 -> x21 -> x22, cod x24 -> x48 in one slot, armor_shard row consumed its typed prediction writing nothing and was refused; SELFTEST leg EXIT:1 naming observed slots. Red hosted 50835671396 (84 passed 1 failed EXIT:101); green 50854925728 (85 passed 0 failed, clippy 0 warnings, package x2 identical 88,236 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, SHOT_GATE=PASS frames=1, frame read-open/deleted). Package sha256 27f1089ad4add40cb26aefbf3d2e2d2453d2da45d4d562086d1f7d27fa29d41d."""
+
+[[versions]]
 version = "0.2.56"
 published = "2026-12-21"
 game = "26.3"
