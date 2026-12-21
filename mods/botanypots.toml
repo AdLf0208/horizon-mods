@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "445fd6397fee78ce70e43aff1ea1cf8b4df42859a42b4e7de258497fa611fc3f"
+changelog = """Nether fungus pair: crimson_fungus and warped_fungus crops (CROPS [Crop; 33]) with soil bookshelf:either of minecraft:nylium OR botanypots:soil/nether, 1200 default, carried jar fungus tables (carry_content.py 1373 files 0 pending), declared data/minecraft/tags/item/nylium.json (26.3 ships #minecraft:nylium only as a block tag). In game: crimson pot soil=crimson_nylium seed=crimson_fungus required 1200 growth 20->65 harvests 1 crimson fungus resets keeping seed; warped 20->66 harvests 1 warped fungus; stone control 0; netherrack 20->66 proving soil/nether. Red hosted 50780490061 (64 passed 2 failed EXIT:101); green 50781303368 (66 passed 0 failed, clippy 0 warnings, package x2 identical, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1; e2e rerun passed after lily-pad flake); final package run 50801605587 (540,855 B, SHOT_GATE=PASS 30 frames, 1 read-open). Package sha256 445fd6397fee78ce70e43aff1ea1cf8b4df42859a42b4e7de258497fa611fc3f."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-21"
 game = "26.3"
