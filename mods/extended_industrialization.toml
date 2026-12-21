@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.57"
+published = "2026-12-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "27c18549ee889db41b5904f4d85f120a181382f39d77ada174594bfbbb30a86d"
+changelog = """LV farmer tree harvesting: FarmerHarvestKind::Tree with farmer_harvestable/farmer_tree_blocks (sapling or log origin, 2+ log trunk up to 32, reachable leaves canopy up to 256, sorted top-down then x/z), mature_crop tree arm over merged tags; 286 tests, 0 warnings; hosted red 50690023134 (284 passed 2 failed), green 50698593567 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (formed farmer took oak tree whole: slot 2 oak_log x7, slot 3 oak_sapling x1, one-log control stayed, unpowered harvested nothing, FE 32000-640 per process tick) and SELFTEST EXIT:1. Package built twice byte-identical (541,580 B, sha256 27c18549ee889db41b5904f4d85f120a181382f39d77ada174594bfbbb30a86d), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.56"
 published = "2026-12-20"
 game = "26.3"
