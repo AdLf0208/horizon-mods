@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "0e5e38a1ee5877bd32e2e5ae11f5f02e5389466e01011878039dc5ca8915ff8f"
+changelog = """Stirling generator activity indicator: Stirling screen draws upstream's ActivityWidget at (154, 64) 16x16 from the generator's menu data slot 7 (menu data_slots 7->8); MachineState::FullPower (bit 32), stirling_states (ACTIVE, EMPTY_INPUT, FULL_POWER with capacitor, REDSTONE when blocked; never NO_POWER), STIRLING_ACTIVITY_WIDGET/stirling_activity_at, STIRLING_DATA_STATES/SLOTS; leg AX in game active indicator count=1602 while burning, after burn coal 0 powered=false idle active count=0 idle count=1665. Red hosted 50797368320 (185 passed 3 failed EXIT:101); green 50809902452 (188 passed 0 failed, clippy 0 warnings, package x2 identical 292,904 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 0e5e38a1ee5877bd32e2e5ae11f5f02e5389466e01011878039dc5ca8915ff8f."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-21"
 game = "26.3"
