@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "942337225eea5825d60b2de91fcd00a8b365bd8a54cee01b8dea899f8dbab787"
+changelog = """Coral family: ten coral crop files (fire/tube/brain/bubble/horn, each coral + fan) on #botanypots:soil/water, each rolling its colour's carried botanypots-namespace table; 10 Crop rows CROPS: [Crop; 27], 5 new tables; 62 tests, 0 warnings; hosted red 50724120938 (60 passed 2 failed), green 50726898766 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (coral readout soil=minecraft:water_bucket seed=minecraft:fire_coral ready=false; required growth 1200; growth 16->60 +44; harvest fire_coral x1, pot reset, seed kept; fan pot harvest fire_coral_block x1; stone control 0 after 40 ticks) and SELFTEST EXIT:1. Package built twice byte-identical (537,888 B, sha256 942337225eea5825d60b2de91fcd00a8b365bd8a54cee01b8dea899f8dbab787), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-21"
 game = "26.3"
