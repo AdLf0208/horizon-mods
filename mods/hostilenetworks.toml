@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.53"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "824cd38985a8e9e9151d2045fb2a9c6ab8a5abca79d3f27e0356a0823b900ec3"
+changelog = """Deer model row (twilightforest): sim_cost 128, matrix input, twilight_prediction x1 base drop, rows raw_venison x32 + leather x24 non-optional (three optional rows excluded; variants naturalist:deer not carried); raw_venison row kept as data so leather keeps row index 1, outputs unchanged and game refuses raw_venison; 81 tests, 0 warnings; hosted red 50712325680 (80 passed 1 failed), green 50717045370 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (readout model hostilenetworks:deer tier self_aware data 1254; FE 2,000,000->1,969,408->1,938,816 = -239x128 each; base-drop slot merged x11/x12; leather x24->x48; raw_venison row consumed outputs unchanged, twilightforest:raw_venison refused) and SELFTEST EXIT:1. Package built twice byte-identical (87,134 B, sha256 824cd38985a8e9e9151d2045fb2a9c6ab8a5abca79d3f27e0356a0823b900ec3), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.52"
 published = "2026-12-21"
 game = "26.3"
