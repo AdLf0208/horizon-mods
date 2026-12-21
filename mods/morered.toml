@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "de46690a3ec3da8f053c1d2845e81128405b2dea02255156bf78e68c88f15614"
+changelog = """Wire placement materialisation: materialises_empty_wire and empty_wire_kept rules; WireItemPart::on_block_placed_by, wire item add path calls materialisation, neighbor_changed queues empty wire for edge check, apply_empty_wires removes queued empty wire rendering no edge; 90 tests, 0 warnings; hosted red 50672449818 (E0425 missing functions), green 50690032512 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (corner rigs materialise empty wires; lone-wire differential; removal lifecycle) and SELFTEST EXIT:1. Package built twice byte-identical (250,175 B, sha256 de46690a3ec3da8f053c1d2845e81128405b2dea02255156bf78e68c88f15614), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-19"
 game = "26.3"
