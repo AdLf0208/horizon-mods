@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "9c8406053656f86e98032dac7ab154160a8131dd9fe35a4516bbe5c0c7731891"
+changelog = """Shared boss bar shows wave remaining count instead of killed count: runtime remaining value + docs + test the_boss_bar_shows_the_wave_remaining_not_the_killed_count; support doc; e2e 5/5 and 3/5 assertions with world-count differentials and boss-bar screenshot in same leg; live SELFTEST inversion. 128 tests, 0 clippy warnings; hosted red 50756416854 (127 passed 1 failed left (0,5) right (5,5) EXIT:101), green 50758141198 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 (wave 1 value/max 5/5 Enemies: 5; kill two of five -> zombies after killing two: 3, bar 3/5 Enemies: 3), inverted SELFTEST FAIL EXIT:1 (bar fell to 3 of 5 after two of five died, selftest must fail). Package built twice byte-identical (106,964 B, sha256 9c8406053656f86e98032dac7ab154160a8131dd9fe35a4516bbe5c0c7731891), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-21"
 game = "26.3"
