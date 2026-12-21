@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "082ce1d71e51e679fcf522f490a90ad367a8cb85a61f9824bbbff629a6c9b86b"
+changelog = """First elemental crop: AIR (ModCrops AIR = CropTier.ELEMENTAL value 1, inferium essence/farmland); material air_agglomeratio (2x2 glass bottle/gravel/dirt/clay ball), seed recipe MEM/ESE/MEM with inferium essence, no air-essence conversion, no air loot table (code drops); carried/generated content 20 files + runtime/support + e2e/craft_check/carry_content. 17 tests, fmt/clippy EXIT:0 (0 warnings); hosted red 50766264421 (cannot give air_seeds EXIT:1), green 50770576957 (17 passed, BUILD_CMP=identical 253,840 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=26 read-open/deleted; air_seeds on farmland -> air_crop age=0, growth 220 ticks age 0->7, drops air_essence 1 + air_seeds 1, 0 agglomeratio, young crop 1 seed 0 essence; inverted SELFTEST=1 FAIL EXIT:1 the air age-7 crop dropped 1 air_essence). Package sha256 082ce1d71e51e679fcf522f490a90ad367a8cb85a61f9824bbbff629a6c9b86b."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-21"
 game = "26.3"
