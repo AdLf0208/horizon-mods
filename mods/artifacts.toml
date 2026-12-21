@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "2c533718081567e9cb2eb9e4a61de9d78cfc6859a9a691a8059d2a6727380c9b"
+changelog = """Onion Ring (onionring): Artifact::OnionRing index 30, onion_ring_food_points_restored = min(nutrition, 20 - food).max(0), onion_ring_haste_ticks = perPoint*20*points + 19, amplifier level-1, applies when worn off-hand or eaten ring; reads eaten item prototype minecraft:food nutrition via item_default_component and adds haste with living_add_effect; 3 config keys; 85 tests, 0 warnings; hosted red 50721096981 (31 errors), green 50739908165 + packaging 50747027962 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 (plain apple food 7->11 no haste; onion ring food 6->8 haste amp 0 duration 226; worn apple haste amp 0 duration 468t) and SELFTEST EXIT:1. Package built twice byte-identical (164,160 B, sha256 2c533718081567e9cb2eb9e4a61de9d78cfc6859a9a691a8059d2a6727380c9b), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.44"
 published = "2026-12-21"
 game = "26.3"
