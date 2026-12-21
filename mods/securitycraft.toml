@@ -31,6 +31,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.39"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f798f15670f25976d8c8bcc1dac0845f2324a2d2f410370f92603baf1adf24fc"
+changelog = """Polished andesite slab pair: reinforced_polished_andesite_slab converts both ways with minecraft:polished_andesite_slab copying type and waterlogged; PAIRS 125->126 plus converted_properties arm and two tests; 320 tests, 0 warnings; hosted red 50712138265 (318 passed 2 failed), green 50734693047 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (phase 148 top+waterlogged converted, parsed ctl block) and SELFTEST=polished-andesite-slab EXIT:1. Package built twice byte-identical (507,548 B, sha256 f798f15670f25976d8c8bcc1dac0845f2324a2d2f410370f92603baf1adf24fc), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.3.38"
 published = "2026-12-21"
 game = "26.3"
