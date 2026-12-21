@@ -19,6 +19,14 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.32"
+published = "2026-12-21"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "3be598d492d41faf2afafec8cc415e27e1d46c97465ae1fa5bb9f39ee0359999"
+changelog = """Basin: Kind::Basin terminal, MixingRecipe + multiset matcher, BasinState/tick_basin, MIXING_TIME, generated runtime/mixing.rs; basin register/container/click/BE part, insert_held split, generated basin block/item/models/recipes and 151 generated assets (0 jar-derived bytes); 162 tests, 0 warnings; hosted red 50713681103 (157 passed 5 failed), green 50717061395 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (basin driven facing=east speed=fwd, /crb speed rpm=32 class=fwd, andesite+iron_nugget inserted, mixed output andesite_alloy slot 4 taken 1, unpowered control take 0, 5 andesite_alloy -> basin craft) and SELFTEST EXIT:1. Package built twice byte-identical (162,057 B, sha256 3be598d492d41faf2afafec8cc415e27e1d46c97465ae1fa5bb9f39ee0359999), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.31"
 published = "2026-12-21"
 game = "26.3"
