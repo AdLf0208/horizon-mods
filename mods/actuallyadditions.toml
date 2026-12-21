@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.68"
+published = "2026-12-21"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "2643b92003a8b24eca375da11face5e3edcf2ac2e144a62e3eb4c24457f90e33"
+changelog = """Battery Box: runtime rules, batterybox module, charger/breakerplacer support; charged battery (4,000 FE) goes into box A, a pulse enables it and it empties into B exactly (B component 4,000), a stick pushes nothing, a lone box keeps 4,000; 260 tests, 0 warnings; hosted red 50666336072 (253 passed 5 failed), green 50708694006 SHOT_GATE=PASS frames=36 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=battery-box 50717906568 EXIT:1. Package built twice byte-identical (750,774 B, sha256 2643b92003a8b24eca375da11face5e3edcf2ac2e144a62e3eb4c24457f90e33), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.67"
 published = "2026-12-20"
 game = "26.3"
