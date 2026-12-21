@@ -17,6 +17,14 @@ icon = "icons/handcrafted.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.22"
+published = "2026-12-21"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "e6c16ba2ca298f61ab6a4212aeb4216b04b4eda6e78cdd47e4f61f32e7282a23"
+changelog = """Seven storage families' hopper faces: runtime storage_hopper_access + test; support; e2e hopper legs (push above, pull below, control). 53 tests, 0 clippy warnings; hosted red 50733221142 (E0425 cannot find storage_hopper_access EXIT:101), green product 50745420535 / acceptance 50754380453 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (hopper above after [null x5]; cupboard slot 0 after push diamond x1; hopper below after diamond x1; cupboard slot 0 after pull null; control hopper over a plain table kept its diamond), inverted SELFTEST FAIL EXIT:1 (observed handcrafted:white_bowl[pieces=2], selftest must fail). Package built twice byte-identical (652,312 B, sha256 e6c16ba2ca298f61ab6a4212aeb4216b04b4eda6e78cdd47e4f61f32e7282a23), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.21"
 published = "2026-12-21"
 game = "26.3"
