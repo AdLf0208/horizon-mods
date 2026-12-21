@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "c84796e6740f6efa5ad13e3a77bfd7dfda6b49b1b95774e01f5208b7a4b513ff"
+changelog = """Extract amount ceiling from card overclockers: upstream PacketUpdateCard clamps CardItem.getItemExtractAmt to max(overClockerCount*16, 8) with count from card's overclocker slot; CardItemScreen uses same ceiling as max; ExtractorCardCache reads once per operation. runtime::extract_amount(amount, overclockers) pure unit-tested table, applied as per-operation budget in run_card/run_stock_card, printed by /laserio info and /laserio rate. In game phase OVERCLOCKCAP: 0 OC -> 32 moved in 80 ticks readout 8 item(s) every 20 ticks; 2 OC -> 256 readout 32 item(s) every 10 ticks (2 overclocker(s)); 4 OC -> 384 in 5 ticks readout 64 item(s) every 1 ticks (4 overclocker(s)); source consumption matched each window. Red hosted 50761083521 (12x E0425 extract_amount EXIT:101); green 50833396491 (84 passed 0 failed, clippy 0 warnings, package x2 identical 133,943 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST_OVERCLOCKCAP FAIL EXIT:1, 8 frames read-open/deleted). Package sha256 c84796e6740f6efa5ad13e3a77bfd7dfda6b49b1b95774e01f5208b7a4b513ff."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-21"
 game = "26.3"
