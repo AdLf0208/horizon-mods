@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-21"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "c6770c7673ead6856677e2e5e81d457de470685bd0e5f0b305600fc95e229eec"
+changelog = """Router FE buffer under redstone mode: router_energy_should_run(mode, signal) = mode.should_run(signal > 0, false); RouterEnergyView insert/extract refuse transfer while the router's own redstone mode is unsatisfied, feeding router_power with read_extension (extruded faces skipped). Phase AU in game: unpowered high 0/50000 (sender 6000/50000), plain 6000/50000 (sender 0/50000); powered high 6000/50000 (sender 0/50000). Red hosted 50761487756 (E0425 EXIT:101); green attempts 50764584479 fmt red, 50771696419 (192 passed 0 failed, clippy 0 warnings, package x2 identical 335,787 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1), named inversion 50789420544 router_energy_redstone (FAIL EXIT:1, SHOT_GATE=PASS 13 frames read-open/deleted). Package sha256 c6770c7673ead6856677e2e5e81d457de470685bd0e5f0b305600fc95e229eec."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-21"
 game = "26.3"
