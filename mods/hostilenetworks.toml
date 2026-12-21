@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.54"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b05e6fbfa3458f08935372180f8adafdfe1245d5320659d6c6387311a94ca8e0"
+changelog = """death_tome model row: jar model death_tome sim 256, matrix input, twilight_prediction x1, rows paper x32 / book x16 / writable_book x4 / magic_map_focus x1; jar twilightforest folder corrected to 25 models; 82 tests, 0 warnings; hosted red 50729018303 (81 passed 1 failed), green 50730790743 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (chamber exact model death_tome tier self_aware data 1254; four runs at -61,184 FE each 2,000,000 -> 1,755,264; predictions fabricated paper x32->x64, book x16, four writable_book x1 stacks, magic_map_focus consumed prediction writing nothing) and SELFTEST EXIT:1. Package built twice byte-identical (87,516 B, sha256 b05e6fbfa3458f08935372180f8adafdfe1245d5320659d6c6387311a94ca8e0), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.53"
 published = "2026-12-21"
 game = "26.3"
