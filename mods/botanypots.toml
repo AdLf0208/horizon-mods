@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "eba895fcd5b9f21601ab0c215c55ec1c668a3d390f980c56ac271511375f04f4"
+changelog = """The twelve flower crops: CROPS is now [Crop; 46] adding 12 flower rows (each flower its own seed and produce, 1200 default, dirt tag; wither rose Soil::AnyOf([dirt, soul_sand]) in jar order); no glue change (crop.soil.accepts walks AnyOf); new flower e2e phase on fresh z=PZ-15 row (poppy full cycle, stone control, wither rose on soul sand and dirt) with new flower-pot screenshot in same default leg. In game: poppy readout growth=8/1200 soil=minecraft:dirt seed=minecraft:poppy ready=false; required growth 1200; growth over 40 ticks 16->60 (+44); stone control 0; harvest 1 poppy; post-harvest growth=48/1200 seed=minecraft:poppy; wither rose on soul sand 15->60 (+45) and dirt 12->56 (+44). Red hosted 50840602307 (67 passed 2 failed EXIT:101); green 50845782601 (69 passed 0 failed, clippy 0 warnings, package x2 identical 542,423 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=32, new frame read-open/deleted). Package sha256 eba895fcd5b9f21601ab0c215c55ec1c668a3d390f980c56ac271511375f04f4."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-21"
 game = "26.3"
