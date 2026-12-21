@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-21"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "93880a7d20004a540269ddea329cac17210b339fdff89f11720bc9a04f29d57c"
+changelog = """Fluid Module Mk1 in the world: runtime world_pickup/world_pour + unit test a_fluid_module_at_a_handlerless_target_moves_one_bucket_to_and_from_the_world; support fluid_world_operation reached when target has no FLUIDS capability: pickup = one transaction pickup_fluid -> tank.insert, pour = one transaction place_fluid(validate=false) then one bucket out; e2e phase AV four walled-in rigs, two differentials, SELFTEST=fluid_world branch, PASS sentence; README updated. In game AV: pickup tank minecraft:water 1000/1000 / source minecraft:air; full-tank differential tank 1000/1000 / source water[level=0]; pour tank none 0/1000 / target water[level=0]; empty-tank differential none 0/1000 / air. Red hosted 50816748497 (fmt) and 50829272905 (E0425 world_pickup EXIT:101); green 50835445608 (193 passed 0 failed, clippy 0 warnings, package x2 identical 337,719 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic inverted SELFTEST FAIL EXIT:1, 13 frames read-open/deleted). Package sha256 93880a7d20004a540269ddea329cac17210b339fdff89f11720bc9a04f29d57c. Named SELFTEST=fluid_world inversion dispatch-blocked by GitHub circuit-open; generic inversion + in-run differentials carry fail-capability."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-21"
 game = "26.3"
