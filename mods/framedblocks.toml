@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "1cb49236901ea1eefc55410904928890c558b5f6abed6ff33285adc5b244eca6"
+changelog = """Framed divided panel (horizontal): framed_divided_panel_horizontal is two slab-edge parts (PAIRS-style rule + click-on-half rule, 2 new tests, 201 total); phase 52 in game state framed_divided_panel_horizontal[facing=north] readout none/none, bottom-face click stores gold on first part (one item consumed), top-face click stores diamond on second, readout names both; from east lower box gold=2562 upper box cyan=2898 boundary row 594 per mille; break drops divided_panel 1 + diamond_block 1 + gold_block 1; recipe two slab edges -> one divided panel (0->1, slab edges 0 left). Red hosted 50786753133 (199 passed 2 failed EXIT:101); fmt-only 50800131464; green 50805736181 (201 passed 0 failed, clippy 0 warnings, package x2 identical 229,638 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 100 frames, 1 read-open). Package sha256 1cb49236901ea1eefc55410904928890c558b5f6abed6ff33285adc5b244eca6."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-21"
 game = "26.3"
