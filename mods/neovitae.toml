@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "2d7b4a102a27ef319dd4d0a5bc058d40d0557ec0f832125f2d953df2c7dac3b6"
+changelog = """Altar orb filling with soul binding: checkAction gives the slot to a bound orb; tickOrbFilling drains (int)(fillRate * 10 * (1 + consumption)) into the main tank while room >= 1000, routing to the player's Anima network otherwise (network branches recorded blocked(no-anima-network)); runtime tests for ORB_FILL_MIN_ROOM, fill_from_orb, orb_fill_rate; 123 tests, 0 clippy warnings; upstream defect fixed (cached canFill never cleared, proved by resume assertion); hosted red 50713147362 (EXIT:101 new symbols), green 50746486184 SHOT_GATE=PASS frames=20 (read-open/deleted), default e2e PASS EXIT:0 (bare orb: altar lp 0/10000, orb back at 4000; bound orb: altar lp 4000/10000, orb 0/4000; after take a diamond crafts again progress 660) and SELFTEST EXIT:1 (inverted bound orb fill 4000 expected 0). Package built twice byte-identical (242,024 B, sha256 2d7b4a102a27ef319dd4d0a5bc058d40d0557ec0f832125f2d953df2c7dac3b6), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-21"
 game = "26.3"
