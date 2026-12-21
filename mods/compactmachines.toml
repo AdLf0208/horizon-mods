@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "cc583fac94f73109108f2a1eb3c572d9f293fd0d06efe38097abfde5325ccd23"
+changelog = """Machine drop carries its colour: runtime MACHINE_COLOR_KEY, DEFAULT_MACHINE_COLOR, machine_color (hex #RRGGBB read, normalised uppercase, white default), binding_color (bound room template colour / pending template's, white for unknown room), drop_components (binding + colour); block entity saves machine_color beside its binding (placement from item, clicks from room template, rebind, cleared at unbind); `give existing` writes the room's template colour; block_drops copies both components from the held block-entity compound. 3 new runtime tests (89 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50776352492 (86 passed 3 failed EXIT:101), fmt reds 50772402212/50778956336, green 50781765763 (89 passed, BUILD_CMP=identical 123,010 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; drop carries room A code and colour RQV5-LA9M-VY2X #FBF236, differential room B K3W1-JS1H-4830, rebound machine drop carries B code and colour K3W1-JS1H-4830 #C95B13, plain new_machine for no block data; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 cc583fac94f73109108f2a1eb3c572d9f293fd0d06efe38097abfde5325ccd23."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-21"
 game = "26.3"
