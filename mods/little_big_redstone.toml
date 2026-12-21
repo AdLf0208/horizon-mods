@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "9eb8bd8b491aa170d2a37acd6a0c7b81e47008fcd5e524ca46233afd649c7361"
+changelog = """Microchip comparator analog output: has_analog_output + analog_output over the saved per-face power cache; runtime/support test a_comparator_reads_the_chip_emitted_power_on_the_touching_face; 136 tests, 0 clippy warnings; hosted red 50750293517 (135 passed 1 failed at todo!() EXIT:101), green 50756419633 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (comparator at 1,64,0 reading chip battery east 9 pass-through -> wire 2 power=9, 0 after clear; through stone block comparator at 2 -> wire 3 power=9; discriminating through-stone leg), inverted SELFTEST=1 FAIL EXIT:1. Upstream 1.9.13 has no analog output on the chip (measured at tag f08bd39c), recorded port extension. Package built twice byte-identical (355,445 B, sha256 9eb8bd8b491aa170d2a37acd6a0c7b81e47008fcd5e524ca46233afd649c7361), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-21"
 game = "26.3"
