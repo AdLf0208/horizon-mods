@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "3c55cf6edf40188edcd818913c7c0f9689730b245963d618d4bf1db8b94618f8"
+changelog = """Router's own redstone mode: KEY_REDSTONE_MODE, router_should_run, read_router_redstone; high/always/PULSE modes with command readbacks (redstone mode high, summary redstone=high/always); 191 tests, 0 warnings; hosted red 50728045691 (8 E0425), clippy red 50732275673, green 50733520211 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (high router unpowered 0 source 6 vs always 6; powered 5 sampled operations each +1; final high 6 plain 12) and SELFTEST=router_redstone EXIT:1 (50742975217). Package built twice byte-identical (334,964 B, sha256 3c55cf6edf40188edcd818913c7c0f9689730b245963d618d4bf1db8b94618f8), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-21"
 game = "26.3"
