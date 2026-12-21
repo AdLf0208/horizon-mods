@@ -65,7 +65,7 @@ header and footer).
 | `/team info [team]`, `/team list [page]` | the owner and members of a team; every team, the biggest first, 10 a page |
 | `/team pvp on\|off` | owner: whether teammates' melee hits hurt each other (off by default); applies at once, the team is told |
 | `/team chat <message>`, `/tc`, `/tc <message>` | one message to your team; `/tc` switches your chat between your team and everyone |
-| `/team home [name]`, `/team homes`, `/team sethome <name>`, `/team delhome <name>` | the team's homes: go (warmup, cooldown and `/back` as `/home`), list (click one, "used of cap"), set one where you stand (any member), delete one (the owner any; a member those they set) |
+| `/team home [name]` (`/th [name]`), `/team homes`, `/team sethome <name>`, `/team delhome <name>` | the team's homes: go (warmup, cooldown and `/back` as `/home`), list (click one, "used of cap"), set one where you stand (any member), delete one (the owner any; a member those they set) |
 | `/teamspy` | `smp.teams.spy`: turns on or off reading every team's chat, shown `[TeamSpy] <team> name: message` (remembered) |
 | `/smpadmin team <name> [transfer <player>\|disband]` | `smp.admin.teams`: shows a team, hands it to a member or disbands it, for when its owner is gone for good |
 | `/nick <name>`, `/nick off`, `/nick` | holders of `smp.nick.bypass` (with `ops_only`, the default): another name for you in chat and the Tab list, shown as `~name` (hovering it gives your real one); `/nick off` (anyone with a nickname) takes it off; `/nick` alone says how |
@@ -565,7 +565,7 @@ server is the owners' decision.
   homes, sethome, delhome), `/tc`, `/teamspy`, `/smpadmin team`, and `/claim trust-team true|false` (see Teams above).
   New permission nodes `smp.teams.spy` and `smp.admin.teams`, new switch part `teams`, new file `teams.json`, new
   `config.json` section `teams`. `/team` replaces vanilla's scoreboard `/team` on the server (the SMP claims the
-  command root) while teams are on. No mod API change.
+  command root) while teams are on, and vanilla's `/teammsg` and `/tm` are removed with it (`/tc` is the team message). No mod API change.
 
 ### 0.38.21
 

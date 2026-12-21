@@ -2020,12 +2020,12 @@ fn heads() -> bool {
 /// The command words that do nothing in this world: a part an operator switched off (`/smp off`),
 /// or one `config.json` leaves off (gambling is off until the owner turns it on).
 pub(crate) fn disabled_words(host: &mut dyn mod_api::ServerHost) -> Vec<&'static str> {
-    const WORDS: [&str; 45] = [
+    const WORDS: [&str; 46] = [
         "order", "orders", "balance", "bal", "pay", "baltop", "eco", "money", "worth", "sell",
         "buy", "shop", "market", "ah", "trade", "coinflip", "lottery", "casino", "claim",
         "unclaim", "claims", "trust", "untrust", "sidebar", "nick", "realname", "spawn",
         "setspawn", "home", "sethome", "delhome", "homes", "warp", "warps", "setwarp", "delwarp",
-        "tpa", "tpahere", "tpaccept", "tpdeny", "rules", "back", "team", "tc", "teamspy",
+        "tpa", "tpahere", "tpaccept", "tpdeny", "rules", "back", "team", "tc", "th", "teamspy",
     ];
     let game = Game::new(host);
     let Some(dir) = game.native_world_dir() else {
@@ -2051,7 +2051,7 @@ pub(crate) fn disabled_words(host: &mut dyn mod_api::ServerHost) -> Vec<&'static
                     "order" | "orders" => !market || !smp.market.config.orders.enabled,
                     "ah" => !auction,
                     "claim" | "unclaim" | "claims" | "trust" | "untrust" => !claims,
-                    "team" | "tc" | "teamspy" => {
+                    "team" | "tc" | "th" | "teamspy" => {
                         !smp.teams.as_ref().is_ok_and(|t| t.config.enabled)
                     }
                     _ => false,
