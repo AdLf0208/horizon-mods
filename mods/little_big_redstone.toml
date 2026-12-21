@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "6f34e2fe5737ab6839fa00735d33e8ead2f8fa4bd5a1a273bd52422b4fcd452b"
+changelog = """Drop carries the saved circuit: broken microchip's drop gets the saved circuit compound via block_drops; 135 tests, 0 warnings; hosted red 50718103379 (134 passed 1 failed at todo!()), green 50737730212 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (placed drop returns as slot 2 AND gate with 2 inputs, east wire power=15 on both inputs; emptied chip still drops itself) and SELFTEST=1 EXIT:1. Package built twice byte-identical (354,325 B, sha256 6f34e2fe5737ab6839fa00735d33e8ead2f8fa4bd5a1a273bd52422b4fcd452b), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"
