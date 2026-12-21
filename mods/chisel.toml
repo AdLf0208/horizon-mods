@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.68"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "a567bba3c9d1870850072ede2ba3b84ed26d860231da47e6f575537cd9a549ae"
+changelog = """Jar es_mx translations: the exact jar ships only en_us and es_mx (no ru_ru/zh_cn); es_mx carried through the same D1 key normalisation as en_us - all 1,293 carried styles have a Spanish name under all four key spellings the game derives plus general keys (assets/chisel/lang/es_mx.json; all other 11,201 content files byte-identical). Phase 76 in game: en_us give [Array Andesite] -> options-set lang es_mx -> give [Formación Andesita] -> restored en_us. Red hosted 50803887909 (224 passed 2 failed EXIT:101; fmt-only 50801085651); green 50816813967 (226 passed 0 failed, clippy 0 warnings, package x2 identical 3,732,012 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=translations FAIL EXIT:1, SHOT_GATE=PASS 24 frames read-open/deleted). Package sha256 a567bba3c9d1870850072ede2ba3b84ed26d860231da47e6f575537cd9a549ae."""
+
+[[versions]]
 version = "0.2.67"
 published = "2026-12-21"
 game = "26.3"
