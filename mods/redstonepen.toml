@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-21"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "3113b883a99ba0b9c212e1824c2ddf5a7f3984da9446845b5685a9d54d1bcfd6"
+changelog = """Pen repair recipes: redstonepen:crafting_extended_shapeless kind reads the pen in the grid and returns the same stack with reduced damage; one dust repairs 1 point (200->199), one redstone block repairs 9 (200->191), pristine pen has no result, repaired stack keeps components max 256; 79 tests, 0 warnings; hosted red 50716275239 (17 errors), green 50728093253 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST_PEN_REPAIR EXIT:1 (expected pen damage 200, got 199). Package built twice byte-identical (107,973 B, sha256 3113b883a99ba0b9c212e1824c2ddf5a7f3984da9446845b5685a9d54d1bcfd6), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-19"
 game = "26.3"
