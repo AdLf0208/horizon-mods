@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.73"
+published = "2026-12-21"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "3347e30c958d5c4407918b16e98c93a53cec7a8cc991e2b420eb4ef058590db6"
+changelog = """Decoded part 71 street_large_stair (3,198 B, sha256 0b6c627a..., 16x16, 7 slices, refpalette street_large, 1,792 cells); band 256/256 saturated, position 70 base y=219 with approved street_stair slab fill-count update 616->936; runtime constants + 3 unit tests, BASE_Y generator field; 189 tests, 0 warnings; hosted red 50698555966 (8 E0425), green 50710049047 SHOT_GATE=PASS frames=28 (read-open/deleted), default e2e PASS EXIT:0 (quartz read-back at 0,219,7; street-large-stair quartz fill 142; vanilla-noise control 0; street-stair slab fill 936) and STREETLARGESTAIR_SELFTEST 50714923736 EXIT:1. Package built twice byte-identical (130,783 B, sha256 3347e30c958d5c4407918b16e98c93a53cec7a8cc991e2b420eb4ef058590db6), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.1.72"
 published = "2026-12-20"
 game = "26.3"
