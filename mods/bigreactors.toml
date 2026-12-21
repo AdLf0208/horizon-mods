@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "6a3716cdc7f1d300daec2547c17b614c23357983f95aae719301a6e5db995bdd"
+changelog = """The mod's own fluid blocks and bucket items: ten world fluids (nine <name>_fluid blockstates + steam) and ten buckets carried; fluid_of_bucket rule and 181-test ladder. In game run 50859580562: fluids family asserted in game, default e2e PASS EXIT:0, inverted SELFTEST=fluids FAIL EXIT:1, 4 frames read-open/deleted. Green hosted 50859580562: 181 tests, 0 clippy warnings, package x2 identical 391,660 B, CHECK/FITS EXIT:0, SHOT_GATE=PASS. Red 50738788996 (unit EXIT:101 fluid_of_bucket not found). Package sha256 6a3716cdc7f1d300daec2547c17b614c23357983f95aae719301a6e5db995bdd."""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-21"
 game = "26.3"
