@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "e0ce84cdb36bfb94cbf1c032883af707ead4e614928b4d79ede4f4e0ee743ee7"
+changelog = """Sculk crop: 17th Crop row (block minecraft:sculk, soil #botanypots:soil/sculk, grow_time 2400 first non-default, drops botanypots:botanypots/minecraft/crop/sculk_bloom carried in 26.3 predicate shape type key); 60 tests, 0 warnings; hosted red 50685880663 (59 passed 1 failed), green 50709931108 SHOT_GATE=PASS frames=28 (1 read-open/deleted), default e2e PASS EXIT:0 (growth 15->60 +45/40 ticks, stone control 0, ready 2400/2400, harvest 1 in inventory, seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (534,797 B, sha256 e0ce84cdb36bfb94cbf1c032883af707ead4e614928b4d79ede4f4e0ee743ee7), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-20"
 game = "26.3"
