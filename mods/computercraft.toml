@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.82"
+published = "2026-12-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "22a2d244317d4da208c07651f155f69957f300256110f6d92a178bbd53743909"
+changelog = """Pcall-return field-argument tracked root: pcall_writeback function arm registers protected parameter from protected_argument_tracks — arg_tracks first else argument expression root-snapshot paths via snapshot_field_provenances, deduplicated; 557 tests, 0 warnings; hosted red 50698656638 (555 passed 2 failed), green 50709269605 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (CP: sort true 1 2 3, insert true 4 9, sort-before-error false 1 2 3, bounds true 3 1 2; BH tracked-root line now sorted) and SELFTEST=pcallreturnfieldtracked EXIT:1. Package built twice byte-identical (356,981 B, sha256 22a2d244317d4da208c07651f155f69957f300256110f6d92a178bbd53743909), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.81"
 published = "2026-12-20"
 game = "26.3"
