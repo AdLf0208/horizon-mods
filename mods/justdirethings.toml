@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "6729f66513aea4e7e0479d56c2b61c2316b3c555993feb96fc4249f5cba881c0"
+changelog = """Item Collector: ItemCollectorBE.findItemsAndStore area query, filter, respectPickupDelay default false, insert into faced inventory, discard entity when whole stack went in else leftover written back; saved radius default 1 clamped 0..5 and one-slot container (content block API lacks facing property at pin); 100 tests, 0 warnings; hosted red 50689698331 (E0425 claimable/search_box), green 50718581772 SHOT_GATE=PASS frames=29 (1 read-open/deleted), default e2e PASS EXIT:0 (slot empty -> coal_t1 x1 -> x64; partial claim leaves 1 entity; full slot refuses ingot; radius saved; recipe crafted) and SELFTEST=itemcollector 50722844523 EXIT:1. Package built twice byte-identical (155,314 B, sha256 6729f66513aea4e7e0479d56c2b61c2316b3c555993feb96fc4249f5cba881c0), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
