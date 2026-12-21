@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "6ee4ba25c3115d0c8e92cae7202af5f7310787ed8a275bd63d8b84f576a7f2f7"
+changelog = """Item grid drop key with a carried cursor: throw() is a no-op while cursor.is_some() for every menu slot (vanilla/pin menu engines skip THROW arm with carried cursor), outside the menu the carried stack still drops; new test a_drop_with_a_carried_cursor_moves_nothing (176 total). In game carried drop over the backed grid slot: entry 1, cursor 5, 0 item entities. Red hosted 50792995366 (175 passed 1 failed EXIT:101); green 50803203152 (176 passed 0 failed, clippy 0 warnings, package x2 identical 119,664 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=itemdrop FAIL EXIT:1, SHOT_GATE=PASS 26 frames read-open/deleted; counterfactual 50809318137). Package sha256 6ee4ba25c3115d0c8e92cae7202af5f7310787ed8a275bd63d8b84f576a7f2f7."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-21"
 game = "26.3"
