@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-21"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "7db8306a287dafbbc64d146452064aaa7a7f44da44291ba2c26d166c9c9c5bab"
+changelog = """Attack-speed fold: sword blade speed ADD 1.6, dagger 2.8; material speeds; attack_attribute_rows; 178 tests, 0 warnings; hosted red 50673393507 (15 errors), green 50718490276 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (iron sword partial drop 2.865222930908203 = 12.5-delay curve at ticker 7; iron dagger 3.935999870300291 = saturated 20/2.8 charge; template at ticker 7 reads 1.87204608) and SELFTEST=attack-speed EXIT:1 (dagger drop 3.936 expected 1.5875). Package built twice byte-identical (229,658 B, sha256 7db8306a287dafbbc64d146452064aaa7a7f44da44291ba2c26d166c9c9c5bab), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-20"
 game = "26.3"
