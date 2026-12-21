@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "a127ed3b633a05d901e590108a81abbfe8a7e51d67170d4cab85add3bcd03098"
+changelog = """Fluid filter slot through shift move: named_fluid/names_fluid/name_fluid_into_filter (4 tests), fluid_of and menu_clicked shift-move arm; 174 tests, 0 warnings; hosted red 50709070293 (170 passed 4 failed), green 50711278864 SHOT_GATE=PASS frames=35 (read-open/deleted), default e2e PASS EXIT:0 (lava bucket shift-clicked entry reads minecraft:lava,1000, bucket stays in inventory, lava level crossed the face; water-bucket entry nothing moved in 60 ticks) and SELFTEST=fluidshift 50714978604 EXIT:1. Package built twice byte-identical (118,759 B, sha256 a127ed3b633a05d901e590108a81abbfe8a7e51d67170d4cab85add3bcd03098), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-20"
 game = "26.3"
