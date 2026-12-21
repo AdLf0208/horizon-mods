@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "0f2661dbf7a1ca8c1217a993dc3e9ca77bf85d9fb6aea0e5d34789740372ef37"
+changelog = """Controller extension and controller range upgrades: StorageControllerExtensionTile delegates onSlotActivated/getStorage/getFluidHandler/toggleLocking to controller; StorageControllerTile.getStorageSlotAmount()=4; addConnectedDrawers range = base 8 x ModifyFactor(level/RANGE_DIVISOR 4); extension content + menu; controller 4 upgrade slots; 123 tests, 0 warnings; hosted red 50477531376 (118 passed 5 failed), green 50499668436 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (extension linked, 15 items in 2 drawers range 8, far drawer refused, range 16 after copper upgrade, far drawer linked, upgrades scattered after controller break = 0, restored range 16) and SELFTEST=extension 50712804196 EXIT:1. Package built twice byte-identical (305,856 B, sha256 0f2661dbf7a1ca8c1217a993dc3e9ca77bf85d9fb6aea0e5d34789740372ef37), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
