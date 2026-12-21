@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "ee96e03075ae5352772e498e7678c5c91bc9b868091443025dcef70dd15cc975"
+changelog = """Weight discovery: SushiWeightDiscoveryCapability typed player AttachmentType<BTreeMap<String,u32>> (sushi_weight_discovery, compound codec, copy-on-death, synced), recorded on first perfect roll via runtime::new_discoveries, read back by /sushigocrafting discovery; notification via action bar (no toast creation surface at pin; semantic difference recorded); 107 tests, 0 warnings; hosted red 50713000352 (105 passed 2 failed), green 50728159672 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (action bar after perfect roll expected none). Package built twice byte-identical (393,782 B, sha256 ee96e03075ae5352772e498e7678c5c91bc9b868091443025dcef70dd15cc975), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-21"
 game = "26.3"
