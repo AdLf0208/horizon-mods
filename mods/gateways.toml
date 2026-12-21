@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "1a598eb4f98abd984b234b3ed877f2b102baecdf8e37e5983dadaa986217b57a"
+changelog = """Named wave mobs CustomName component: every named wave mob carries jar {translate: name.gateways.*, color: ...} NBT compound with CustomNameVisible instead of plain English string; 11 named entries across five definitions; 125 tests, 0 warnings; hosted red 50711459417 (5 errors), green 50714468517 SHOT_GATE=PASS frames=15 (13 read-open/deleted), default e2e PASS EXIT:0 (emerald wave 4 CustomName component, plain-named control literal, marker pack draws GATEWAYS-E2E-NAME, all seven gateways green) and SELFTEST EXIT:1. Package built twice byte-identical (104,610 B, sha256 1a598eb4f98abd984b234b3ed877f2b102baecdf8e37e5983dadaa986217b57a), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
