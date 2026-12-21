@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-21"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "3fe7413291e5b802987a51a8d8824abdacf9fa53aeea6bddb554713ab6d11344"
+changelog = """Crafted pen initial wear: ExtendedShapelessRecipe.assemble starts the crafted pen at max_damage - initial_durability = 256 - 72 = 184 damage (durability_left 72); runtime initial_damage + test; support crafting kind decodes Repair and Craft shapes (cell-wise shapeless match, pen at damage 184); pen recipe carries aspects.initial_durability 72; 80 tests, 0 warnings; hosted red 50733081235 (5 E0425), green 50742801421 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (pen damage 184 durability_left 72 max_damage 256 slot 200) and SELFTEST_PEN_INITIAL_WEAR EXIT:1 (expected result damage 0, got 184). Package built twice byte-identical (109,602 B, sha256 3fe7413291e5b802987a51a8d8824abdacf9fa53aeea6bddb554713ab6d11344), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-21"
 game = "26.3"
