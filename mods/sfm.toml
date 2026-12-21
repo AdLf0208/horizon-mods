@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "7ebadf1c3b8890f64bdf920da5edda910debcf177579aca0bab059a9de4fda95"
+changelog = """Network tool recipe and advancement: carried jar recipe 430 B + advancement 571 B; #minecraft:signs real 26.3 item tag (13 members); dialect checker exit 0 on all 46 recipe/loot files. In game AM result slot exactly {"count":1,"item":"sfm:network_tool","slot":200}; pre-take grid matches jar pattern with oak sign accepted by #minecraft:signs; after take grid empty and sign/lamp/2 ingots/plate all 0; advancement granted on craft, revoke -> re-grant -> unknown id refused. Red hosted 50828249141 (ladder green, e2e AM FAIL result slot null EXIT:1); green 50836154994 (165 passed 0 failed, clippy 0 warnings, package x2 identical 169,752 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 7ebadf1c3b8890f64bdf920da5edda910debcf177579aca0bab059a9de4fda95."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-21"
 game = "26.3"
