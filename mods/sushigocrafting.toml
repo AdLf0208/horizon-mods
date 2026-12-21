@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "4f6f3bec245e43050e3c60262cb103ba52f90988ad6165537521c8f3509dd209"
+changelog = """Food tooltip: runtime food_tooltip/weight_marker/weight_marker_color/food_tags plus food::FoodTooltip TooltipAppender on minecraft:food for package foods; ingredients header, per-ingredient weight marker and color, spices, four balance tags, shift hint or effect list (hunger/saturation under alt); lang keys carried; 105 tests, 0 warnings; hosted red 50665052915 (102 passed 3 failed), green 50686817337 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (maki tooltip 9 lines vs stick 1, bounds 30/294 vs 30/72) and SELFTEST EXIT:1 (maki height 294 expected 324). Package built twice byte-identical (390,260 B, sha256 4f6f3bec245e43050e3c60262cb103ba52f90988ad6165537521c8f3509dd209), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
