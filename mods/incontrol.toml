@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "94ec0d5f6f0ba09e7139bee1bcd3cd48271da7c9452838129e68f20eec5ee8c2"
+changelog = """blockoffset offset + look forms: zombie on glass over stone allowed without offset and denied with {"y": -1}; nested offset object and x axis read shifted block; look follows player's aim (stone floor denies, glass allows while valid position stays stone) and composes with offset; a miss falls back to valid position; phases.json entry skipped. Brief's "0,-1,0" string not upstream's form (parseOffset re-parses JSON object) corrected from artefact; upstream defect fixed: look miss branch dead on 1.21 (always BlockHitResult), port restores intended fallback. Red hosted 50831399809 (11x cannot find type BlockReadKey EXIT:101); green 50838828336 (227 passed 0 failed, clippy 0 warnings, package x2 identical 131,243 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 20 frames read-open/deleted). Package sha256 94ec0d5f6f0ba09e7139bee1bcd3cd48271da7c9452838129e68f20eec5ee8c2."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-21"
 game = "26.3"
