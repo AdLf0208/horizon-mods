@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "e2db2ecccf9ac30bb14ee28bd2023bfae9cbdd7e74652fb8436b744c99822657"
+changelog = """Weight selector's discovered pointer: runtime rule the_selector_reads_the_discovered_weight_of_the_selected_type + test; roller.rs read-only discovery read and draw; e2e AB3 with SELFTEST selection. 108 tests, 0 clippy warnings; hosted red 50739817900 (107 passed 1 failed EXIT:101), green 50762871218 SHOT_GATE=PASS frames=37 (3 read-open/deleted), default e2e PASS EXIT:0 (slot 1 before/after discovery changed=18 bounds=0,3,6,3; slot 2 changed=12 bounds=0,44,6,2; after moving slot 1's weight: discovered row changed=0, weight pointer bounds=0,41,6,19, readout weights=0,1,0,0,0,0), inverted SELFTEST=1 FAIL EXIT:1 (discovered pointer markers is 2, expected 1). Package built twice byte-identical (395,306 B, sha256 e2db2ecccf9ac30bb14ee28bd2023bfae9cbdd7e74652fb8436b744c99822657), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-21"
 game = "26.3"
