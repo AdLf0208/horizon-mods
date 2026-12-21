@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "83d32c92333dd28c6f9dca71539b58f5e6d80356a71f3d70f7f5c2da2fe49823"
+changelog = """Grid paging past its 54 entries: runtime Page/PagedView/view_paged_with; Core.pages/page_totals, grid_tick windowing, ", page N of M" readout, /refinedstorage grid <pos> page <n> (operator; non-number and out-of-range refused naming the count); 60-resource in-game phase with gridscroll inversion and grid-scroll frame. Red hosted 50797158988 (224 passed, exactly 3 new tests failed, EXIT:101); green 50802191882 (227 passed 0 failed, clippy 0 warnings, package x2 identical 809,756 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=gridscroll FAIL EXIT:1, SHOT_GATE=PASS 25 frames read-open/deleted). Package sha256 83d32c92333dd28c6f9dca71539b58f5e6d80356a71f3d70f7f5c2da2fe49823."""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-21"
 game = "26.3"
