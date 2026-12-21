@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.60"
+published = "2026-12-21"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "6f5a1e9d728745a4cb34d7932745e78ff8b2ebf5cefbf588f04e9632807e0b8e"
+changelog = """Convention-tag assembler recipes: c:stripped_logs, c:stripped_woods, c:glass_blocks (18 members), c:barrels/wooden census expanded 271->291 carried files and 1,995->3,405 assembler rows (40 blocked); runtime table 3,405 rows with pin tuples, 2 new tests (233 total). Red hosted 50758385629 (231 passed 2 failed EXIT:101; fmt attempt 50764343637 superseded); green 50769043586 (233 passed 0 failed, clippy 0 warnings, package x2 identical 1,599,101 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 11 frames read-open/deleted); SELFTEST=assembler run 50788771976 inverted BU42 (assembler made 1 iron_tank from 8 iron plates + 1 red stained glass for 16000 FE, EXIT:1). Package sha256 6f5a1e9d728745a4cb34d7932745e78ff8b2ebf5cefbf588f04e9632807e0b8e."""
+
+[[versions]]
 version = "0.2.59"
 published = "2026-12-21"
 game = "26.3"
