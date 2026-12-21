@@ -14,6 +14,14 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.22.0"
+published = "2026-12-21"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "b1c144da677b3681f4b7424a04c264e15f02b54a66617c0a4509394d1d92c467"
+changelog = """Modded leaf ids on the client ambient path: leaf_plan(config, block_id, spawner, tagged) gives an unknown block in #minecraft:leaves the default entry (regular kind, regular base chance) instead of LeafKind::None; spawner_kind reused (jungle zero factor still sheds nothing, known leaves keep kind, leafSettings entry still wins); ambient_leaf and /fallingleaves chance read leaves tag before plan; 76 tests, 0 warnings; hosted red 50698592858 (75 passed 1 failed), green 50712446254 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (tagged_leaves base=0.013333 factor=2.6 chance=0.034667; plain_leaves base=0 factor=1 chance=0; MT0=3550->MT1=3705 tagged sheds; MU0=3709->MU1=3709 untagged flat) and SELFTEST EXIT:1. Package built twice byte-identical (59,928 B, sha256 b1c144da677b3681f4b7424a04c264e15f02b54a66617c0a4509394d1d92c467), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.21.0"
 published = "2026-12-20"
 game = "26.3"
