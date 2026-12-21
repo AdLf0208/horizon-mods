@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "e874002f223aa21d2e0e77741df0df87c6ec3ae8a1d564484535c978ffe2d1ad"
+changelog = """IO config overlay generalized from the SAG mill to the alloy smelter and Stirling generator: io_button_at/io_cell_at, smelter geometry (154,25) and Stirling (154,24), IO data slots (ALLOY_DATA_SLOTS 8, STIRLING_DATA_SLOTS 7), AlloyMenuData/StirlingMenuData, MachineKind slot policies; shared draw_io_widgets/io_press/io_tooltip/io_menu_button on all three screens; MachineItems/MachineEnergy face-gated handlers for smelter and generator; IO:/IO overlay: lines in /enderio info. 183 tests, 0 clippy warnings; hosted red 50734164214 (177 passed 5 failed EXIT:101), green 50759483388 SHOT_GATE=PASS frames=31 (5 read-open/deleted), default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1 (Stirling generator read powered=true while burning, selftest must fail). Package built twice byte-identical (289,668 B, sha256 e874002f223aa21d2e0e77741df0df87c6ec3ae8a1d564484535c978ffe2d1ad), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-21"
 game = "26.3"
