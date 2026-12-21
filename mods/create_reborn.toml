@@ -19,6 +19,14 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.36"
+published = "2026-12-21"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "f7feb512c112e068826df00806c6a7463ac7d669b82faac04d70dfecc28e0602"
+changelog = """The blaze burner (0.1.36): blaze burner and blaze cake machine/heat level (five new burner/heat-level tests, runtime mixing.rs), basin heat integration; burner no-flame control heat=none; stick -> fuel=regular heat=heated, basin reads heat=heated, burner burns out; blaze cake -> fuel=special heat=superheated, basin melts 50 mB lava, cobblestone consumed. Red hosted 50828419415 (176 passed 5 failed EXIT:101; earlier fmt 50818147448/50832322757 and compile 50834395628); green 50838501464 (181 passed 0 failed, clippy 0 warnings, package x2 identical 176,982 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 10 frames read-open/deleted). Package sha256 f7feb512c112e068826df00806c6a7463ac7d669b82faac04d70dfecc28e0602."""
+
+[[versions]]
 version = "0.1.35"
 published = "2026-12-21"
 game = "26.3"
