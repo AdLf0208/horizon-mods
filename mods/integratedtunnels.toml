@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "94cbb4e11f54bccb25bd922a1bc6388826e73750a87a68637eb17f1d74aa3518"
+changelog = """Broken-cable filter preservation: PartState + part_state/restored_filter/restored_energy_filter/broken_cable_parts in runtime.rs; minecraft:custom_data carrier written on broken cable drops and read back on placement in cable.rs; DB2-DB3 phases plus ninth screenshot in e2e. 103 tests, 0 clippy warnings; hosted red chain 50738392517 (in-game), 50749969933 (unit E0425/E0433), 50759039136 (NBT round-trip writer/reader mismatch), 50762243455 (scene aim blocked), green 50766988946 SHOT_GATE=PASS frames=9 (read-open/deleted), default e2e PASS EXIT:0 (survival break of a cable carrying filtered item interface and ranged energy interface dropped items that carried their filters; picked up and re-placed readout filters west=minecraft:cobblestone,east=100..200; freshly given part item restored none), inverted SELFTEST FAIL EXIT:1 (B: expected 6401). Package built twice byte-identical (148,192 B, sha256 94cbb4e11f54bccb25bd922a1bc6388826e73750a87a68637eb17f1d74aa3518), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-21"
 game = "26.3"
