@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "28dcfed7f09214ab2aaebcbb063debdc2945fd5797a3bbce62de616b13cd2f3a"
+changelog = """Armor/mob class conditions: passive/hostile/baby mob conditions (Rule gains hostile/passive/baby, Spawn gains enemy/animal/baby Option<bool>; glue reads type-level class_flags at all five moments, LivingRef::baby at join/despawn, UnspawnedMobRef::baby at position/finalize; placement check lends no mob so baby unread there as upstream has no entity there). 214 tests, 0 clippy warnings; hosted red 50765605770 (6 compile errors EXIT:101), intermediate 50769887258/50772035143 recorded, green 50774368119 SHOT_GATE=PASS frames=17 (read-open/deleted), default e2e PASS EXIT:0 (phase 45: passive true zombie 1/cow 0; mob zombie + passive true 1/1; passive false 0/1; hostile true 0/1; hostile false 1/0; baby true baby 0/adult 1; baby false baby 1/adult 0; phases entry naming hostile never activates mobclass; mintime entry activates it and gated deny removes summon), inverted SELFTEST FAIL EXIT:1. Package built twice byte-identical (123,831 B, sha256 28dcfed7f09214ab2aaebcbb063debdc2945fd5797a3bbce62de616b13cd2f3a), check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-21"
 game = "26.3"
