@@ -514,12 +514,12 @@ impl Places {
         self.changed |= self.played_at.is_some();
     }
 
-    /// Count connected and AFK time from the same one-second sample.
+    /// One second played. AFK time earns nothing; `afk_seconds` is what older versions counted.
     pub fn played(&mut self, uuid: u128, now: i64, afk: bool) {
-        let key = smp_store::uuid_string(uuid);
         if afk {
-            *self.data.afk_seconds.entry(key.clone()).or_default() += 1;
+            return;
         }
+        let key = smp_store::uuid_string(uuid);
         *self.data.played.entry(key).or_default() += 1;
         self.played_at.get_or_insert(now);
     }
@@ -1948,13 +1948,13 @@ mod tests {
         p.played(A, 0, true);
         p.save(1000).unwrap();
         let restored = Places::open(&d, Config::default()).unwrap();
-        assert_eq!(restored.played_seconds(A), 3601);
+        assert_eq!(restored.played_seconds(A), 3600);
         assert_eq!(restored.active_seconds(A), 3000);
         let _ = std::fs::remove_dir_all(d);
     }
 
     #[test]
-    fn existing_playtime_and_afk_seconds_survive_reload_together() {
+    fn existing_playtime_survives_and_afk_time_adds_nothing() {
         let d = dir();
         smp_store::write_json(
             &d.join("places.json"),
@@ -1964,9 +1964,9 @@ mod tests {
         let mut p = Places::open(&d, Config::default()).unwrap();
         p.played(A, 0, true);
         p.played(A, 1_000, false);
-        p.save(60_000).unwrap();
+        p.save(61_000).unwrap();
         let p = Places::open(&d, Config::default()).unwrap();
-        assert_eq!(p.played_seconds(A), 3602);
+        assert_eq!(p.played_seconds(A), 3601);
         assert_eq!(p.active_seconds(A), 3601);
         let _ = std::fs::remove_dir_all(d);
     }

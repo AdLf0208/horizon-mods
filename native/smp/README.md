@@ -52,7 +52,7 @@ header and footer).
 | `/rules` | the server's rules |
 | `/guide` | a chest menu that explains the SMP: a home page of topics (economy, market, auction house, land claims, homes, teleporting, teams, trading, chat, rules and reports, getting started); the rules page lists the server's own rules, one item each. Click a topic for a page with one item per command; the arrow goes back. Read-only: a click moves nothing |
 | `/back` | back to where you died, or where your last teleport took you from (warmup and cooldown as any teleport) |
-| `/playtime [player]` | how long you (or a player who is on) have played here |
+| `/playtime [player]` | how long you (or a player who is on) have played here; AFK time doesn't count |
 | `/claim`, `/claim info`, `/unclaim` | claims the chunk you stand in (all its height), says whose it is, frees it (`smp.claims.override`: anyone's) |
 | `/chunkloader` | buy a first Chunk Loader or manage placed loaders, prepaid time and refunds |
 | `/claim settings` | opens a chest menu of 21 toggles for all your land: click a toggle (or its dye below it) to turn it on or off; saved at once. They apply to visitors only (anyone but you, those you `/trust`, your team when `/claim trust-team` is on, and holders of `smp.claims.override`); members keep full access. See *Claim settings* under Claims |
