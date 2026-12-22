@@ -18,6 +18,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-21"
+game = "26.3"
+file = "crystalix.hmod"
+sha256 = "eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec"
+changelog = """Missing item definitions: 26.3 reads client item definitions from assets/<ns>/items/ while the 1.21.1 jar ships only models/item/; added crystalix_glass, bordered_crystalix_glass, clear_crystalix_glass and crystalix_wand item definitions; ctl place path proven (3 blocks placed, occupied cell refused); content-only, 0 warnings; hosted red 50731304454 (magenta 14986 pixels expected 0), green 50735765261 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (magenta 0) and SELFTEST EXIT:1 (15 inverted assertions). Package built twice byte-identical (54,349 B, sha256 eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec), check EXIT:0 (fits n/a content-only).
+"""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-19"
 game = "26.3"

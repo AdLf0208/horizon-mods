@@ -28,6 +28,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-21"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "0b73e5eccbad6adde39a495b4912257a76c257e0878f32cd6cbe62f48ee7bd0b"
+changelog = """Early-wake phantom restore (D11): WakeDuties/wake_duties(block_id, phantom_before) restore the recorded phantom timer when the pin wakes a sleeper whose bed is gone and player_bed_leave fires with the head position already air; bag wake effects/break roll run only while the bag stands. Red hosted 50762495269 (5x E0425 wake_duties EXIT:101); green 50773363712 (48 passed 0 failed, clippy 0 warnings, package x2 identical 174,807 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 14 frames read-open/deleted; D11 head air, time_since_rest 306->338 delta 32); family inversion 50779972208 (selftest_name=early-wake, inverted leg FAIL EXIT:1, 14 frames read-open/deleted). Package sha256 0b73e5eccbad6adde39a495b4912257a76c257e0878f32cd6cbe62f48ee7bd0b.
+"""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-20"
 game = "26.3"
