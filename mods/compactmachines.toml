@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-22"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "774dd56d92fa1d651b09dc9a0670f3fc1641ceda7589f205482627dba9f17380"
+changelog = """Machine block-entity colour renderer (0.2.31): block_entity_update_tag sends machine_color, block_entity_submit draws tint cube in machine colour and white overlay, border-only block model split; 95 tests (+1 red 50988490967 94 passed/1 failed, fmt-red 50987744416, compile-red 50989716949), attempt 50990355167 frame dark fixed with lighting/inventory clear, green 50998794109 Sengi (fmt/clippy/package x2 128,210 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0 red=14566 yellow=13554, SELFTEST EXIT:1, 6 frames read-open/deleted). Package sha256 774dd56d92fa1d651b09dc9a0670f3fc1641ceda7589f205482627dba9f17380.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-22"
 game = "26.3"
