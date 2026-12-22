@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-22"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "e9bec93c3dee46fe13f3fdf1e6f9b6e799308e4e333047aceff590fb02345f47"
+changelog = """Panic Necklace wear (0.2.52): minecraft:max_damage 500 and damage per activation 1; the worn off-hand necklace wears on magic hits (0/500 carried untouched; worn offhand damage 1/500, durability_left 499) and breaks/empties at 500; 92 tests (+3); red 50948197935 (9 designed E0425 errors EXIT:101); green 50951122880 (fmt/clippy EXIT:0, 92 passed, 0 warnings, package x2 identical 168,972 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 22 frames read-open/deleted). Package sha256 e9bec93c3dee46fe13f3fdf1e6f9b6e799308e4e333047aceff590fb02345f47.
+"""
+
+[[versions]]
 version = "0.2.51"
 published = "2026-12-22"
 game = "26.3"
