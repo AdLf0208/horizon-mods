@@ -34,6 +34,47 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.74"
+published = "2026-12-22"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "933533a826eb1d5559d1a652c47ef4dfffa4e6127815e604eb0920a79802cfa6"
+changelog = """The reactor screen gen-mode widget icon and background (0.2.74): runtime ReactorSprite/REACTOR_GEN_MODE_OFF/ON/reactor_gen_mode_icon + 2 tests; powah.rs reactor_screen_draw draws 15x16 background at (-15,6) and 8x8 icon at (-11,10); read-reactor-gauge.py gen-mode regions; e2e reactor phase captures off/on and inverts under SELFTEST=reactorgenmodeicon. In game: off genmode_black=24 red=0 grey=40 bg=170; press -> gen mode on; on black=0 red=24 grey=40; inverted selftest fails EXIT:1. Red 50832184511 (257 passed 2 failed EXIT:101); green 50837497560 (259 passed 0 failed, clippy 0 warnings, package x2 identical 912,785 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 35 frames read-open/deleted). Package sha256 933533a826eb1d5559d1a652c47ef4dfffa4e6127815e604eb0920a79802cfa6."""
+
+[[versions]]
+version = "0.2.73"
+published = "2026-12-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "5fe31932f24db74b53228415648ca74fa5da4f254ba356831e2d795ec14b3738"
+changelog = """Reactor coolant tank and six gauge tooltips: wide_value sign-extend fix (solid_temp -5 decoded as 4294967291 fixed); reactor tank draws 65 rows for 1000 mB matching readout fluid minecraft:water 1000 mB; six gauge tooltips. Red hosted 50753314896 (254 passed 3 failed EXIT:101); green 50800170292 (257 passed 0 failed, clippy 0 warnings, package x2 identical 911,678 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=reactortank FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 5fe31932f24db74b53228415648ca74fa5da4f254ba356831e2d795ec14b3738."""
+
+[[versions]]
+version = "0.2.72"
+published = "2026-12-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "6afb2e54f735d19ca11dbd7731ce0814146c68c92daebc65030c68e200de2d7c"
+changelog = """Reactor screen's six drawn gauges: ReactorScreen.drawBackground gauge rows equal (int)(value/max*extent) for FE, fuel, carbon, redstone, solid, temp; runtime/powah gauge drawing + 3 tests; carried reactor GUI texture 16,836 B; 255 tests, 0 warnings; hosted red 50714854328 (252 passed 3 failed), green 50734419982 SHOT_GATE=PASS frames=31 (3 read-open, deleted), default e2e PASS EXIT:0 (19/37/13/11/16/3 rows at frozen reactor 125000/250000 FE, fuel 783476/1000000, carbon 1382000/1600000, redstone 13000/18000, solid 48000/48000, temp 219000/1000000) and SELFTEST=reactorgauge EXIT:1. Package built twice byte-identical (908,100 B, sha256 6afb2e54f735d19ca11dbd7731ce0814146c68c92daebc65030c68e200de2d7c), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.71"
+published = "2026-12-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "a2cd203a5cbc03de3ca82b9cba69d710a37cc718206da7b113e3fe670168495d"
+changelog = """Ender cell screen drawn FE gauge and text: 3 runtime functions/tests, ender cell 139x37 gauge at v=164 of ender_cell.png drawn 69 columns at 2,500,000/5,000,000 FE, two text lines, data_slots 0->6, jar ender_cell.png texture; 252 tests, 0 warnings; hosted red 50686332382 (249 passed 3 failed), green 50687581333 SHOT_GATE=PASS frames=30 (read-open/deleted), default e2e PASS EXIT:0 (frozen 2,500,000/5,000,000 FE; gauge_gui=69, text_px=273) and SELFTEST=endercellgauge EXIT:1. Package built twice byte-identical (888,513 B, sha256 a2cd203a5cbc03de3ca82b9cba69d710a37cc718206da7b113e3fe670168495d), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.70"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "1dbfcecf3a9d73635e22255c4865eb1dfb121807b6bb0ce9aaab9e40d41c77bc"
+changelog = """Player transmitter screen drawn FE gauge/card icon/text: 7 screen constants/functions/tests, transmitter_screen_draw, publish_transmitter_data, TransmitterPart::screen_draw, tick publishes 7 data slots, menu data_slots 0->7, jar player_transmitter.png texture; frozen starter transmitter at 500000/1000000 FE: gauge_gui=69 columns, no-card icon_px=0 vs card icon_px=24, text_px=250; 249 tests, 0 warnings; hosted red 50670582062 (246 passed 3 failed), green 50673497701 SHOT_GATE=PASS frames=29 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=transmittergauge EXIT:1. Package built twice byte-identical (885,973 B, sha256 1dbfcecf3a9d73635e22255c4865eb1dfb121807b6bb0ce9aaab9e40d41c77bc), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.69"
 published = "2026-12-20"
 game = "26.3"

@@ -1,16 +1,19 @@
 id = "cobblemon"
 kind = "native-mod"
 name = "Cobblemon"
-summary = "Pokémon in Minecraft: catch, battle, evolve and trade them. A native Rust port of Cobblemon 1.8.4."
+summary = "Cobblemon 1.8.4 for Horizon Nightly 2026-12-20 (c666da0), game 26.3. Catch, train, ride and battle Pokémon."
 description = """
-**Cobblemon 1.8.4, ported to Horizon as a native Rust mod.** Pokémon spawn in the world; you catch them with Poké Balls, keep a party and a PC, battle wild Pokémon, trainers and other players, and watch them evolve.
+**Cobblemon 1.8.4 for Horizon Nightly 2026-12-20 (c666da0) · Game 26.3**
 
-- **Catch** with the full set of Poké Balls, crafted from Apricorns.
-- **Battle** with turn-based battles and the real move set.
-- **Grow** your Pokémon: levels, evolutions, natures, EVs and IVs, shinies.
-- **Build** with berries, Apricorn trees, fossils and revival machines, healing machines, PCs, cooking pots and more.
+The latest port is **1.8.4-horizon.20261220**. If you still play on Nightly 2026-12-13 (7ec3f5b), choose **1.8.4-horizon.20261213**. The last eight digits identify the Horizon Nightly used to build the port.
 
-Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning. The launcher compiles it against the Horizon build it is pinned to, named in each version's changelog. The newest version runs on Horizon Nightly 2026-12-13 (7ec3f5b); the last part of a version number is the date of the Nightly it runs on. It runs with your account's permissions.
+Catch wild Pokémon with Poké Balls crafted from Apricorns. Build a team, train and evolve your Pokémon, battle trainers and other players, trade, and store your collection in a PC. Ride across land, water and sky, fish for Pokémon, grow berries, cook and revive fossils.
+
+**Installation** — Open Mods in the launcher, install Cobblemon and select Build. Review the native-code warning before confirming. Compilation can take several minutes. Native mods run with your account's permissions.
+
+**Known limitations** — Custom Cobblemon boats are unavailable. Pokémon that glow may not light nearby blocks with some shaders. Keep a backup of your world before upgrading.
+
+**Local files** — The mod reads settings in config/cobblemon, saves riding camera preferences there and writes model-loading summaries under logs.
 
 **Network:** the pause menu has a *Report bug* button. Only when the player presses *Send* does it upload the game log to mclo.gs (the launcher's own share-log path), and it opens this mod's GitHub issues page. Nothing is sent otherwise.
 
@@ -23,6 +26,14 @@ source = "https://github.com/mnstechbr/cobblemon-horizon"
 icon = "icons/cobblemon.png"
 categories = ["adventure", "mobs"]
 tags = ["pokemon", "cobblemon", "creatures", "battles", "port"]
+
+[[versions]]
+version = "1.8.4-horizon.20261220"
+published = "2026-12-22"
+game = "26.3"
+file = "cobblemon.hmod"
+sha256 = "03c92fa14e8ad1b91a83c7d64451f653d67e09a2f22531e874d1cf65462944a1"
+changelog = "Built for Horizon Nightly 2026-12-20 (c666da0), game 26.3. Spewpa now checks village references across the chunk for Vivillon’s Modern pattern. Updates party portraits, riding controls, fishing and Pokémon spawning. Fixes crystal rendering, hopper inputs for cooking pots and fuel loss when mixed bottles would start an invalid brew."
 
 [[versions]]
 version = "1.8.4-horizon.20261213"

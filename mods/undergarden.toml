@@ -35,6 +35,40 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "85f740fc600907ee01e81f3bcce51e2a7ced191fc592c212c4734501645471cd"
+changelog = """The carried recipes (0.2.26): 6 carried recipes proven in game — 5 crafting-table recipes and 1 stonecutting recipe, each crafted with output id/count and ingredients consumed; the smogstem_logs tag (smogstem_planks crafts through it), non-matching control grid crafts nothing; infuser recipes stay blocked(no serializer in pin SDK), other 334 jar recipes not ported. 78 tests (+2); red trail 50843117679 fmt, 50849096880 unit (2 new tests not implemented), 50857997445/50932857771 e2e; green 50941577056 (fmt/clippy EXIT:0, 78 passed, 0 warnings, package x2 identical 353,502 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 85f740fc600907ee01e81f3bcce51e2a7ced191fc592c212c4734501645471cd.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "4dbee2f60ad1ef6f7b6f12479d8b7970336d23d288070fe7fb74ad37de13684f"
+changelog = """Depleted mine chest loot: tools/carry.py carries undergarden:chests/depleted_mine/{mound,normal} into the registered pack (668 files, --check green) and fails if any table a carried template names is missing; runtime MINE_CHEST_TABLES + chest_entry_ids with two unit tests; e2e phase E2 (chests empty before open, non-empty after, ids subset of tables' union, data get block agrees with ctl container, both tables exercised) with SELFTEST inversion. In game E2 chests opened 12 filled 12; PASS EXIT:0; inverted SELFTEST FAIL EXIT:1; control leg mod command unknown, player stays in minecraft:overworld. Red hosted 50756479369 (ladder green, e2e red E2 chest read items before [] after []); green 50802959510 (76 tests 0 failed, clippy 0 warnings, package x2 identical 349,690 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 1 frame read-open/deleted). Package sha256 4dbee2f60ad1ef6f7b6f12479d8b7970336d23d288070fe7fb74ad37de13684f."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "c694629b1b3bed8a8b270673e64f7d22a19567006ed593f9f56ac8cc7b689e7e"
+changelog = """Huge puff mushroom and cap/stem blocks: puff_mushroom_cap (oak_planks template, strength 0.2, WOOD sound) and puff_mushroom_stem blocks with assets/loot/lang/tags (BLOCKS 56->58); huge_puff_mushroom carried as vanilla tree (flat 26.3 shape with below_trunk_provider); growth rule grows the mod's huge mushroom (grown_feature + test, 74 tests); block tags mirrored into assets/undergarden/datapack/data/ so worldgen sees mushroom_grow_block (11,546 caps / 1,462 stems); 0 warnings; hosted red 50683699936 (73 passed 1 failed), green 50743811571 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (huge puff mushroom generates 11546; bonemeal grew the mod's huge mushroom) and SELFTEST EXIT:1. Package built twice byte-identical (347,109 B, sha256 c694629b1b3bed8a8b270673e64f7d22a19567006ed593f9f56ac8cc7b689e7e), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "ad8c93fea526c04e9525d4393936bc6959e094c1747dee5cb3f6f18d4e6441a7"
+changelog = """Huge indigo mushroom: can_place_on uses would_survive(undergarden:indigo_mushroom) offset [0,1,0] from jar small-mushroom canSurvive; cap/stem blocks 54->56 with both placed halves carried into indigo_mushroom_bog/smogstem_forest (carry 604->621 files), block_grow_feature rule makes indigo sapling grow mod huge mushroom instead of vanilla template; 73 tests, 0 warnings; hosted red 50652103579 (72 passed 1 failed), green 50675557549 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (natural cap 2673, Overworld 0, growth 45 caps, gourd drop) and SELFTEST EXIT:1 (no cap, found 2397); control leg refused level. Package built twice byte-identical (331,878 B, sha256 ad8c93fea526c04e9525d4393936bc6959e094c1747dee5cb3f6f18d4e6441a7), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"

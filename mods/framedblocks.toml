@@ -30,6 +30,56 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-22"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "75b5f9879bc47a11b13a85eb29c43c7aecb9a4f3229819373f267fe215322681"
+changelog = """The framed divided slab (0.2.42): two slab-edge parts per framed_divided_slab, per-face click lands on the touched part and consumes one camo item (gold south / diamond north), east split boxes measure gold=6,444 and cyan=5,680 at 500 per mille boundary, break drops 1 divided slab + 1 gold + 1 diamond, recipe 2 slab edges -> 1; 205 tests (+2); red 50941249960 (203 passed, 2 failed EXIT:101), fmt red 50944770757; green 50947720206 (fmt/clippy EXIT:0, 205 passed, 0 warnings, package x2 identical 235,869 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE frames=102, 1 frame read-open/deleted). Package sha256 75b5f9879bc47a11b13a85eb29c43c7aecb9a4f3229819373f267fe215322681.
+"""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-22"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "f1d99409c59df0b4f6e3f5b678782efab80e8e3cef79e8d67967c1ce9ade9a8b"
+changelog = """The framed divided panel (vertical) (0.2.41): FRAMES 32->33, divided_vertical_halves/divided_vertical_half + 2 tests, routing/draw/readout, block/item/blockstate/loot/recipe/lang/creative-tab/axe-tag content, e2e phase 53 + SELFTEST_DIVIDEDVERTICAL. In game: framed_divided_panel_vertical[facing=east] placed/read back exact; north-face click consumed gold part 1, south-face click consumed diamond part 2; from east right box gold=3783 left box cyan=2936 camo boundary column 500 per mille; break drops 1 block + gold + diamond; recipe 2 corner pillars -> 1. Red 50824267878 (201 passed 2 failed EXIT:101; fmt 50827510208, 50839616653); green 50841877009 (203 passed 0 failed, clippy 0 warnings, package x2 identical 232,768 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 101 frames, 1 frame read-open/deleted). README frame count still says 32 (deviation recorded, fix at next re-cut). Package sha256 f1d99409c59df0b4f6e3f5b678782efab80e8e3cef79e8d67967c1ce9ade9a8b."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "1cb49236901ea1eefc55410904928890c558b5f6abed6ff33285adc5b244eca6"
+changelog = """Framed divided panel (horizontal): framed_divided_panel_horizontal is two slab-edge parts (PAIRS-style rule + click-on-half rule, 2 new tests, 201 total); phase 52 in game state framed_divided_panel_horizontal[facing=north] readout none/none, bottom-face click stores gold on first part (one item consumed), top-face click stores diamond on second, readout names both; from east lower box gold=2562 upper box cyan=2898 boundary row 594 per mille; break drops divided_panel 1 + diamond_block 1 + gold_block 1; recipe two slab edges -> one divided panel (0->1, slab edges 0 left). Red hosted 50786753133 (199 passed 2 failed EXIT:101); fmt-only 50800131464; green 50805736181 (201 passed 0 failed, clippy 0 warnings, package x2 identical 229,638 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 100 frames, 1 read-open). Package sha256 1cb49236901ea1eefc55410904928890c558b5f6abed6ff33285adc5b244eca6."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-21"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "82e5a00b3d0ad7a1ebee5bf3c9a41e33b3ec7955653ac1095a06f2ba332cb4f4"
+changelog = """Framed adjustable double panel: 0.2.39; red hosted 50718280856 (196 passed 3 failed, slabs-only stubs, EXIT:101); green hosted 50746103980 (199 passed, 0 clippy warnings, package x2 byte-identical 226,197 B sha256 82e5a00b3d0ad7a1ebee5bf3c9a41e33b3ec7955653ac1095a06f2ba332cb4f4, check/fits EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=99, inverted SELFTEST FAIL EXIT:1); family inversion 50761214804 FAIL EXIT:1 (boundary moved 499 to 514); in-game south-face gold, north-face diamond, hammer click first_height 9 span 375..514 both camos kept, break drops block + both camos, two collapsible blocks craft two panels."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-21"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "391246a47f7e9ff62c56db70f558f0ff9e91bb70690eb768818ad516ed1fa3ed"
+changelog = """Framed collapsible block: framed_collapsible_block block entity with gold camo, hammer deformation of east face 8 texels deep (packed offsets 270600, east extent receded 780->639 while west face stayed), wrench rotate_split_line, break drops block plus camo, nine framed cubes craft four collapsible blocks; 196 tests, 0 warnings; hosted red 50680819147 (190 passed 6 failed), green 50709177351 SHOT_GATE=PASS frames=97 (2 read-open/deleted), default e2e PASS EXIT:0 and SELFTEST_COLLAPSIBLE EXIT:1. Package built twice byte-identical (222,859 B, sha256 391246a47f7e9ff62c56db70f558f0ff9e91bb70690eb768818ad516ed1fa3ed), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "26c9c746adb2f7a0878b0ba2e430f19e1b5ebbe5e56cac41b7e3e6f0df943c36"
+changelog = """Framed adjustable double slab: block entity stores firstHeight 1..15 default 8 and one camo per part cut at that height; runtime adjustable_double_slab_halves/half, split_axis_face, deform_first_height, clamp_first_height; hammer left-click on split-axis face moves split one texel via new left_click_block hook and readout keeps both camos; 189 tests, 0 warnings; hosted red 50619566690 (186 passed 3 failed), green 50666951149 SHOT_GATE=PASS frames=95 (2 read-open/deleted), default e2e PASS EXIT:0 (first_height 8->9 on bottom hammer click, two camos, boundary 594->573 per mille, drop 1 slab + gold + diamond) and SELFTEST_ADJDOUBLESLAB EXIT:1. Package built twice byte-identical (212,030 B, sha256 26c9c746adb2f7a0878b0ba2e430f19e1b5ebbe5e56cac41b7e3e6f0df943c36), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-20"
 game = "26.3"
