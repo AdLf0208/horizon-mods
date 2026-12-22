@@ -32,6 +32,15 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-22"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "dffe4ae698dad4eeba1159a51fa4e810bc39018e92bb0b59721025c0b261c31f"
+changelog = """Beam-range slider (0.2.19): mininggadgets:beam_range component (int default 5 clamped (size tier+1)*5), settings screen track/knob/label with press/drag/release handlers writing component, ray-cast and beam draw use stack range, /mininggadgets info beam N; in-game beam 5 breaks block at 9800, drag left beam 1 survives 9800, drag right beam 5 breaks 9600; 94 tests (+5); red 50972159845 (89 passed 5 failed); green 50977187558 GitHub (fmt/clippy EXIT:0, 94 passed, 0 warnings, package x2 identical 198,019 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 13 frames read-open/deleted). Package sha256 dffe4ae698dad4eeba1159a51fa4e810bc39018e92bb0b59721025c0b261c31f.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-22"
 game = "26.3"
