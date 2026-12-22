@@ -19,6 +19,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-21"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "b94c77b09c374588cd1272095fc000904b16d255790d1c9a2362c6d56ee991d5"
+changelog = """MPA shaped craft recipe proven in game: jar pattern ADA/CSC/ADA glyph counts A 4, D 2, C 2, S 1 (brief's 3 casings/1 processing unit disagrees with jar and assembler row; artefact wins); new test + data machines/multi_processing_array/craft.json; craft_check.py recipe-driven MPA + /data get entity; e2e leg O both recipes both inversions. In game jar's mpa pattern -> {"count": 1, "item": "industrialization_overdrive:multi_processing_array", "slot": 200}; inventory slot 0b MPA + slot 4b stick; ingredients consumed grid empty; one D swapped for stick -> null; inverted SELFTEST=craft FAIL EXIT:1. Red hosted 50826008575 (missing craft.json compile error EXIT:101); green 50829900607 and final 50836246219 (47 passed 0 failed, clippy 0 warnings, package x2 identical 71,647 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 3 frames read-open/deleted). Package sha256 b94c77b09c374588cd1272095fc000904b16d255790d1c9a2362c6d56ee991d5.
+"""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-21"
 game = "26.3"
