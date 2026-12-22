@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "b719d9f3d8eb59eb190c90fddc3441da74cbe9e93feeb1233c37249d5eea6af1"
+changelog = """Exchange anchor (0.2.23): Anchor pos+cells, anchor_from_plan/anchored_cells/plan_base/exchange_plan_at, AnchorSave/AnchorClear parser + anchor save|clear, ANCHOR_REACH 32, buildinggadgets2:anchor component, aimed_block crosshair clip, exchange plan honours the anchor; 133 tests (+6, red 51022069392 127 passed/6 failed, fmt-only 51020614481, green 51027442516 GitHub, harness aim fail 51024177500; fmt/clippy/package x2 144,510 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 37 phases/101 assertions, 5 frames read-open/deleted). Package sha256 b719d9f3d8eb59eb190c90fddc3441da74cbe9e93feeb1233c37249d5eea6af1. Deviation: anchor persists until anchor clear (upstream clears after a successful swap)."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-22"
 game = "26.3"
