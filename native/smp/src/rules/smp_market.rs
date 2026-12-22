@@ -280,7 +280,7 @@ fn close_loops_for(config: &mut Config, recipes: &[super::smp_recipes::Recipe]) 
             &links,
             config.recipe_salvage_percent,
         );
-        let loops = super::smp_recipes::loops(&eff, recipes);
+        let loops = super::smp_recipes::loops_at(&config.items, &eff, recipes);
         if loops.is_empty() {
             break;
         }
@@ -743,12 +743,16 @@ impl Market {
                     if b.sell <= 0 {
                         return None;
                     }
-                    let spot = if self.config.dynamic.enabled {
-                        base_mid(b.buy, b.sell) * book.factor(c)
-                    } else {
-                        b.sell as f64
+                    let spot = |part: &str| {
+                        let p = self.base(part);
+                        if self.config.dynamic.enabled {
+                            base_mid(p.buy, p.sell) * book.factor(part)
+                        } else {
+                            p.sell as f64
+                        }
                     };
-                    Some((spot, c))
+                    let back = super::smp_recipes::remainder_of(c).map_or(0.0, spot);
+                    Some((spot(c) - back, c))
                 })
                 .min_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.cmp(b.1)))
                 .map(|(_, c)| c);
@@ -780,6 +784,36 @@ impl Market {
             .collect()
     }
 
+    /// The most `n` of a crafted item may pay: its own sell side, from a
+    /// factor no higher than the buy floor. Every purchase costs more than
+    /// that, however the price has moved since, so buying the item and
+    /// selling it back never earns.
+    fn salvage_cap(&self, book: &Book, id: &str, n: u32) -> f64 {
+        let base = self.base(id);
+        let dynamic = &self.config.dynamic;
+        let mut factor = book.factor(id);
+        if dynamic.buy_min_factor > 0.0 {
+            factor = factor.min(dynamic.buy_min_factor);
+        }
+        let mut at = Book::default();
+        at.items.insert(
+            id.to_owned(),
+            super::smp_market_prices::Track {
+                factor,
+                ..Default::default()
+            },
+        );
+        at.fill_curve_f64(
+            dynamic,
+            id,
+            base_mid(base.buy, base.sell),
+            self.unit_move(id),
+            f64::from(n),
+            false,
+        )
+        .0
+    }
+
     /// Whole-coin NPC payout for selling exactly `n` units of a recipe-linked item
     /// on `book`, capped by the item's own NPC buy cost when `base.buy > 0`.
     fn derived_sell_coins(
@@ -799,21 +833,23 @@ impl Market {
         let raw: f64 = resolved
             .iter()
             .map(|(ing, qty)| {
-                let b = self.base(ing);
-                let mid = base_mid(b.buy, b.sell);
-                if self.config.dynamic.enabled {
-                    book.fill_curve_f64(
-                        &self.config.dynamic,
-                        ing,
-                        mid,
-                        self.unit_move(ing),
-                        *qty,
-                        false,
-                    )
-                    .0
-                } else {
-                    mid * *qty
-                }
+                super::smp_recipes::net_of_container(id, ing, |part| {
+                    let b = self.base(part);
+                    let mid = base_mid(b.buy, b.sell);
+                    if self.config.dynamic.enabled {
+                        book.fill_curve_f64(
+                            &self.config.dynamic,
+                            part,
+                            mid,
+                            self.unit_move(part),
+                            *qty,
+                            false,
+                        )
+                        .0
+                    } else {
+                        mid * *qty
+                    }
+                })
             })
             .sum();
         let mult = if link.reversible {
@@ -821,7 +857,10 @@ impl Market {
         } else {
             f64::from(self.config.recipe_salvage_percent.clamp(1, 100)) / 100.0
         };
-        let scaled = raw * mult;
+        let mut scaled = raw * mult;
+        if !link.reversible && self.config.dynamic.enabled {
+            scaled = scaled.min(self.salvage_cap(book, id, n));
+        }
         let mut pay = if link.reversible {
             to_get(scaled)
         } else {

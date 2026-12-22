@@ -28,7 +28,7 @@ pub struct Recipe {
 pub struct Loop {
     pub item: String,
     /// What the market pays for one.
-    pub sell: i64,
+    pub sell: f64,
     /// The least one costs, bought or crafted.
     pub cost: f64,
 }
@@ -116,7 +116,7 @@ pub fn finalize(mut recipes: Vec<Recipe>) -> Vec<Recipe> {
 }
 
 /// What using `item` in a recipe leaves behind, if anything.
-fn remainder_of(item: &str) -> Option<&'static str> {
+pub(super) fn remainder_of(item: &str) -> Option<&'static str> {
     REMAINDERS
         .iter()
         .find(|(from, _)| *from == item)
@@ -186,15 +186,29 @@ pub fn costs(prices: &BTreeMap<String, Price>, recipes: &[Recipe]) -> BTreeMap<S
 
 /// The items the market buys for more than they cost to get from it.
 pub fn loops(prices: &BTreeMap<String, Price>, recipes: &[Recipe]) -> Vec<Loop> {
-    let cost = costs(prices, recipes);
-    prices
+    let sells = prices
         .iter()
-        .filter(|(_, p)| p.sell > 0)
-        .filter_map(|(id, p)| {
+        .map(|(id, p)| (id.clone(), p.sell as f64))
+        .collect();
+    loops_at(prices, &sells, recipes)
+}
+
+/// [`loops`] with what a batch brings per item, unrounded: a recipe-linked
+/// item pays a batch at once, so flooring one unit would hide a loop.
+pub fn loops_at(
+    prices: &BTreeMap<String, Price>,
+    sells: &BTreeMap<String, f64>,
+    recipes: &[Recipe],
+) -> Vec<Loop> {
+    let cost = costs(prices, recipes);
+    sells
+        .iter()
+        .filter(|(_, sell)| **sell > 0.0)
+        .filter_map(|(id, &sell)| {
             let c = *cost.get(id)?;
-            (p.sell as f64 > c + 1e-9).then(|| Loop {
+            (sell > c + 1e-9).then(|| Loop {
                 item: id.clone(),
-                sell: p.sell,
+                sell,
                 cost: c,
             })
         })
@@ -746,43 +760,54 @@ pub fn effective_sell_prices(
     items: &BTreeMap<String, Price>,
     links: &BTreeMap<String, RecipeLink>,
     salvage_percent: u32,
-) -> BTreeMap<String, Price> {
+) -> BTreeMap<String, f64> {
     let haircut = f64::from(salvage_percent.clamp(1, 100)) / 100.0;
+    let sell_of = |id: &str| items.get(id).map_or(0.0, |p| p.sell as f64);
     items
         .iter()
         .map(|(id, p)| {
             let sell = if p.sell <= 0 {
-                0
+                0.0
             } else if let Some(link) = links.get(id) {
                 let raw: f64 = link
                     .slots
                     .iter()
                     .map(|s| {
-                        let min_unit = s
+                        let unit = s
                             .choices
                             .iter()
-                            .filter_map(|c| items.get(c))
-                            .map(|cp| cp.sell as f64)
+                            .filter(|c| items.contains_key(*c))
+                            .map(|c| net_of_container(id, c, sell_of))
                             .fold(f64::INFINITY, f64::min);
-                        if min_unit.is_finite() {
-                            min_unit * (s.num as f64 / s.den.max(1) as f64)
+                        if unit.is_finite() {
+                            unit * (s.num as f64 / s.den.max(1) as f64)
                         } else {
                             0.0
                         }
                     })
                     .sum();
-                let mult = if link.reversible { 1.0 } else { haircut };
-                let mut eff = (raw * mult + 1e-9).floor().max(0.0) as i64;
+                let eff = raw * if link.reversible { 1.0 } else { haircut };
                 if p.buy > 0 {
-                    eff = eff.min(p.buy);
+                    eff.min(p.buy as f64)
+                } else {
+                    eff
                 }
-                eff
             } else {
-                p.sell
+                p.sell as f64
             };
-            (id.clone(), Price { buy: p.buy, sell })
+            (id.clone(), sell)
         })
         .collect()
+}
+
+/// What one `ingredient` used up in making `item` is worth: its value, less
+/// that of the container the recipe hands back (the player still has it, and
+/// can sell it too).
+pub(super) fn net_of_container(item: &str, ingredient: &str, value: impl Fn(&str) -> f64) -> f64 {
+    let back = remainder_of(ingredient)
+        .filter(|left| *left != item)
+        .map_or(0.0, &value);
+    (value(ingredient) - back).max(0.0)
 }
 
 #[cfg(test)]
@@ -1079,6 +1104,60 @@ mod tests {
                 0,
                 "{item} still sellable"
             );
+        }
+    }
+
+    #[test]
+    fn a_returned_container_comes_off_the_crafted_items_value() {
+        let mut graph = emptying();
+        graph.push(recipe(
+            "minecraft:sugar",
+            3,
+            &[(&["minecraft:honey_bottle"], 1)],
+        ));
+        let mut config = Config {
+            items: prices(&[
+                ("minecraft:honey_bottle", 5, 5),
+                ("minecraft:glass_bottle", 2, 2),
+                ("minecraft:sugar", 2, 2),
+            ]),
+            recipe_sell: true,
+            ..Config::default()
+        };
+        config.dynamic.enabled = false;
+        super::super::smp_market::validate(&mut config, &graph);
+        let market = Market::new(config, &graph);
+        // One honey bottle (5) crafts 3 sugar and hands the glass bottle back.
+        for crafts in [1, 100] {
+            let paid = market.value("minecraft:sugar", 3 * crafts, false).0
+                + market.value("minecraft:glass_bottle", crafts, false).0;
+            assert!(paid <= 5 * i64::from(crafts), "{crafts}: {paid}");
+        }
+    }
+
+    #[test]
+    fn buying_a_cheaply_listed_crafted_item_and_selling_it_back_never_earns() {
+        // Listed far below its ingredients, as cake is beside three full
+        // milk buckets.
+        let graph = [recipe("test:cake", 1, &[(&["test:milk"], 3)])];
+        let mut config = Config {
+            items: prices(&[("cake", 18, 18), ("milk", 56, 56)]),
+            recipe_sell: true,
+            ..Config::default()
+        };
+        config.dynamic.spread_percent = 35.0;
+        super::super::smp_market::validate(&mut config, &graph);
+        for count in [1, 36, 64, 2304] {
+            let mut market = Market::new(config.clone(), &graph);
+            let mut coins = 0;
+            for _ in 0..3 {
+                coins -= market.value("test:cake", count, true).0;
+                market.moved("test:cake", count, true);
+                let (paid, sold) = market.value("test:cake", count, false);
+                coins += paid;
+                market.moved("test:cake", sold, false);
+                assert!(coins < 0, "{count}: {coins}");
+            }
         }
     }
 
@@ -1561,7 +1640,11 @@ mod tests {
             &market.recipe_links,
             market.config.recipe_salvage_percent,
         );
-        assert_eq!(loops(&eff, &recipes), [], "zero loops invariant");
+        assert_eq!(
+            loops_at(&config.items, &eff, &recipes),
+            [],
+            "zero loops invariant"
+        );
         for (item, link) in &market.recipe_links {
             for slot in &link.slots {
                 for ch in &slot.choices {
