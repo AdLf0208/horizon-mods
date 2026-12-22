@@ -30,6 +30,8 @@ An adaptive minimap and a full world map for Horizon, with a persistent per-worl
 - Distant terrain uses snow-aware climate/height approximation, fixed world-space biome blending and shared water opacity: snowy taiga and mangrove water retain their expected appearance. Detailed terrain remains authoritative; fresh LOD samples gradually refresh legacy colours.
 - Version 0.7.19 runs 100% on Horizon's official `api = "0.2"` native SDK (zero engine modules, zero mixin injections) and ships `uses.json` so Horizon Launcher can rebuild and carry it forward automatically across Nightly updates without exact-version pinning. Map screens, dialogs and the cache manager use vanilla Minecraft sprites while keeping all colour icons, thumbnails and markers. Built against Nightly 2026-12-13 (7ec3f5b), Minecraft 26.3 and SDK Rust 1.99.1. Existing scoped waypoints, settings and terrain containers remain in use.
 
+**Multiplayer warning:** Some features may be disallowed by servers or trigger anticheat systems. Check the server's rules before using this mod.
+
 Created by daniliammo and continued by Gurov08ruS after the original account was removed from GitHub.
 
 The runtime uses only portable standard-library APIs and is intended for Linux, macOS and Windows. The 0.7.0 SDK port was built and tested in a live Linux game; macOS and Windows runs remain unverified.
@@ -52,6 +54,14 @@ screenshots = [
 categories = ["utility", "adventure"]
 tags = ["minimap", "map", "world-map", "waypoints", "navigation", "hud", "portals", "biome"]
 
+
+[[versions]]
+version = "0.8.0"
+published = "2026-12-21"
+game = "26.3"
+file = "minimap_worldmap_waypoints_reworked-0.8.0.hmod"
+sha256 = "7cc82431e87b01b4ea92ac9a6a5793672585892b193ae42de42932ebbc8c54ec"
+changelog = "Fast pure-SDK renderer overhaul: direct SDK chunk reads + persistent .mwwr cache (16-32 MiB RAM) + on-demand MC 26.3 local chunk loading, multi-level LOD with instant zoom-out/zoom-in restoration and 0.5x/0.25x detail retention, 85 native 1:1 PNG atlas icons, accurate resource-pack foliage & crisp relief shading, crisp 1:1 minimap, redesigned right-click menu, jitter-free expanding waypoint pills, zoom readout, World-Map-only performance panel, restored chunk/LOD render borders, and portable uses.json verified on Dec 20 Nightly."
 
 [[versions]]
 version = "0.7.19"

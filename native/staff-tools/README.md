@@ -43,7 +43,7 @@ holds over leaving, rejoining and restarts until `/unfreeze`, and an offline pla
 ## Staff mode
 
 `/staffmode` saves your inventory to disk and gives you the kit: vanish toggle, freeze (right-click a player),
-inventory (right-click a player; aimed by where you look, within 5 blocks, since the game doesn't tell mods of a click on a player) and random teleport. While in it you can fly, and you can't build, use entities, attack,
+inventory (right-click a player; aimed by where you look, within 5 blocks, since the game doesn't tell mods of a click on a player) and random teleport. While in it you have night vision (full brightness, without particles or an icon), you can fly, and you can't build, use entities, attack,
 pick up or move items, and you take no damage. Right-clicking a chest or other container shows what is in it
 without opening it (no lid, no sound), as a menu you can't take from; doors, buttons and levers still work. A kit item you drop vanishes and comes back to its slot. It also vanishes you (`[staff_mode] vanish`).
 
