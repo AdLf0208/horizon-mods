@@ -26,6 +26,15 @@ changelog = """Sonorous staff enchantments (0.1.27): volume (+level/4 damage fac
 """
 
 [[versions]]
+version = "0.1.26"
+published = "2026-12-22"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "8ff55046c7be7f06355d734d8b9852561d0e00da108aa911c162fe7e2f151809"
+changelog = """The doodad sign family (0.1.26): SIGN_WOOD_TYPES + sign_wood_type runtime + unit test; gen_assets 4 editor sprites; e2e sign phase 4z covering all 8 echo/bloom sign and hanging-sign forms (place/readback, front 2 lines + back 1 line via signedit/type/key, data get block, red dye + glow ink on the faced side only, honeycomb wax stops empty-hand editing while unwaxed opens, hanging and bloom signs edit) with SELFTEST=sign inversion; manifest 0.1.26. Red 50796703202 (9 designed E0425, EXIT:101); green 50928568618 (GitHub-hosted: 44 passed 0 failed, clippy 0 warnings, package x2 identical 667,070 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=sign FAIL EXIT:1, 12 frames read-open/deleted). Package sha256 8ff55046c7be7f06355d734d8b9852561d0e00da108aa911c162fe7e2f151809.
+"""
+
+[[versions]]
 version = "0.1.25"
 published = "2026-12-20"
 game = "26.3"

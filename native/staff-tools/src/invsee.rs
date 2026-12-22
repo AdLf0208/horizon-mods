@@ -11,8 +11,6 @@ pub const ROWS: u8 = 6;
 pub const SIZE: usize = 54;
 /// The bottom row's buttons.
 const INFO: usize = 49;
-pub const CLOSE_SLOT: usize = 53;
-const CLOSE: usize = CLOSE_SLOT;
 
 /// Which inventory: the player's 41 slots (0..36 main, 36..40 armour feet to
 /// head, 40 off hand), or the ender chest's 27.
@@ -73,7 +71,6 @@ pub enum Cell<S> {
     },
     /// Beside the off hand.
     OffHandLabel,
-    Close,
 }
 
 /// A move the glue logs before it asks the game for it.
@@ -229,7 +226,6 @@ impl<S: Stack> Invsee<S> {
             online: v.online,
             busy: v.busy.clone(),
         };
-        cells[CLOSE] = Cell::Close;
         cells
     }
 
@@ -261,9 +257,6 @@ impl<S: Stack> Invsee<S> {
         let Some(v) = self.views.get(&op) else {
             return Ok(None);
         };
-        if menu == CLOSE {
-            return Ok(Some(true));
-        }
         let Some(slot) = inventory_slot(v.kind, menu) else {
             return Ok(None);
         };
@@ -576,7 +569,7 @@ mod tests {
     }
 
     #[test]
-    fn a_move_the_log_refuses_does_not_happen_and_closing_with_nothing_moved_says_nothing() {
+    fn a_move_the_log_refuses_does_not_happen() {
         let (mut i, mut w, _) = opened(Kind::Player);
         let before = w.inv.clone();
         assert_eq!(
@@ -584,10 +577,6 @@ mod tests {
             Err("audit.log: disk full".into())
         );
         assert_eq!(w.inv, before);
-        assert_eq!(
-            i.click_menu(1, CLOSE, &mut w, &mut |_| Ok(())),
-            Ok(Some(true))
-        );
         assert_eq!(i.close(1), None);
     }
 }

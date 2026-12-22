@@ -1,6 +1,6 @@
 [package]
 name = "mod-coords-hud"
-version = "3.0.1"
+version = "3.0.2"
 edition = "2024"
 license = "MIT"
 publish = false
@@ -11,4 +11,4 @@ horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
 
 # The SDK build this mod is made for: `cargo horizon-mod update` moves it.
 [package.metadata.horizon]
-sdk = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
+sdk = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
