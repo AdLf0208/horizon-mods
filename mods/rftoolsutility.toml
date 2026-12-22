@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.69"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "5e4de379745a9f4db1567bdda74d0f1b59f10b702df12d98113319bc1e777a83"
+changelog = """The environmental controller's player list (0.2.69): environmental-set [players], players= readout, exact-name tick gate, 3 new runtime tests. In game AI10: empty whitelist effects=none; whitelist of Player80387 minecraft:poison@1; blacklist of Player80387 none; blacklist of SomebodyElse poison@1; '-' clears to none. Red 50816625825 (426 passed 3 failed EXIT:101; fmt 50823732606; e2e red 50826409699, 50836479012 charge-before-set fixed); green 50854700370 (429 passed 0 failed, clippy 0 warnings, package x2 identical 489,540 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST environmental_players EXIT:1, 2 frames read-open/deleted). Package sha256 5e4de379745a9f4db1567bdda74d0f1b59f10b702df12d98113319bc1e777a83."""
+
+[[versions]]
 version = "0.2.68"
 published = "2026-12-21"
 game = "26.3"
