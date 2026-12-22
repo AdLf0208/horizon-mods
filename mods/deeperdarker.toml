@@ -17,6 +17,59 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.29"
+published = "2026-12-22"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "90b8a3822d5f05d9fd312b6a90b35608e53600d695e8f5e1eb7e03c8c268b1d5"
+changelog = """Crystallized amber placement state (0.1.29): amber_placed_fossilized component check; on_block_placed_by sets fossilized=true via ServerHost::set_block_property; second silk break preserves block_entity_data; 47 tests (+1, red 51016237366 E0425, fmt fix 51015418872, clippy fix 51017482543, green 51018447505 Sengi + amberplace inversion 51021416140 EXIT:1; fmt/clippy/package x2 673,204 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 14 frames read-open/deleted). Package sha256 90b8a3822d5f05d9fd312b6a90b35608e53600d695e8f5e1eb7e03c8c268b1d5."""
+
+[[versions]]
+version = "0.1.28"
+published = "2026-12-22"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "a3d1d319ed9fed3523bad54c4d4fe4005b05ecf4756c7f1769813ad2145aad99"
+changelog = """Crystallized amber silk-touch data carry (0.1.28): amber_break_action Block/Stored/SilkData, silk-touch branch in block_drops replaces amber drop with amber item carrying saved item+leech block_entity_data, on_destroyed_by_player pops nothing under silk touch, has_silk_touch from enchantments component; 46 tests (+1, red 50978431485 compile errors, many intermediates, green 51003499309 GitHub + ambersilk inversion 51006933111 EXIT:1; fmt/clippy/package x2 671,853 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 13 frames read-open/deleted). Package sha256 a3d1d319ed9fed3523bad54c4d4fe4005b05ecf4756c7f1769813ad2145aad99.
+"""
+
+[[versions]]
+version = "0.1.27"
+published = "2026-12-22"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "d4eb7edface6b6ed0d6890915f4d30f622803e4866ceff5a57856643b9b790e4"
+changelog = """Sonorous staff enchantments (0.1.27): volume (+level/4 damage factor) and reverberation (+2*level/3 range factor) enchantment definitions over #deeperdarker:sonic_weapon carried with tag+lang (69 files), release_using reads ItemEnchantments + enchantment_level_for; in-game volume 4 golem 100->13 (87 vs 44), reverb 3 100->52 (48, range 21->64), off-axis control unchanged; 45 tests; red 50962511766 (E0425 unit EXIT:101); green 50968579744 Sengi + family inversion 50972591599 (FAIL EXIT:1), fmt/clippy EXIT:0, 0 warnings, package x2 identical 669,401 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, 13 frames read-open/deleted. Package sha256 d4eb7edface6b6ed0d6890915f4d30f622803e4866ceff5a57856643b9b790e4.
+"""
+
+[[versions]]
+version = "0.1.26"
+published = "2026-12-22"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "8ff55046c7be7f06355d734d8b9852561d0e00da108aa911c162fe7e2f151809"
+changelog = """The doodad sign family (0.1.26): SIGN_WOOD_TYPES + sign_wood_type runtime + unit test; gen_assets 4 editor sprites; e2e sign phase 4z covering all 8 echo/bloom sign and hanging-sign forms (place/readback, front 2 lines + back 1 line via signedit/type/key, data get block, red dye + glow ink on the faced side only, honeycomb wax stops empty-hand editing while unwaxed opens, hanging and bloom signs edit) with SELFTEST=sign inversion; manifest 0.1.26. Red 50796703202 (9 designed E0425, EXIT:101); green 50928568618 (GitHub-hosted: 44 passed 0 failed, clippy 0 warnings, package x2 identical 667,070 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=sign FAIL EXIT:1, 12 frames read-open/deleted). Package sha256 8ff55046c7be7f06355d734d8b9852561d0e00da108aa911c162fe7e2f151809.
+"""
+
+[[versions]]
+version = "0.1.25"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "d5fc5d4c6acae4042e6eee7b96abdcb17c7ac521e25f0f22d6da64cf6fe936e9"
+changelog = """Gloomslate pot block entity: one-slot container stores a survival-use item and consumes the hand, empty-hand click keeps it (artefact wobble only), hopper can pull items out and hopper menu can return them, hopper pushes items in, break spills stored stack, comparator signal rides generic mod-container signal; 43 tests, 0 warnings; hosted red 50644738262 (missing pot symbols), green 50659397829 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (664,297 B, sha256 d5fc5d4c6acae4042e6eee7b96abdcb17c7ac521e25f0f22d6da64cf6fe936e9), check/fits EXIT:0; PNGs deleted. Gaps: blocked(no-block-event-receiver, no-pot-decoration-source, no-pre-break-state-write).
+"""
+
+[[versions]]
+version = "0.1.24"
+published = "2026-12-20"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "9c8339006b273c2aa5b55c3adb1c2afeba15c49e57afb3da3f211983eac2f863"
+changelog = """Crystallized amber block entity + fossil rule: block_pos_as_long, XoroshiroRandom (Xoroshiro128PlusPlus), amber_first_float, amber_is_leech (first float <0.2), AMBER_LOOT_TABLE, amber leech chance; CrystallizedAmber part tick/update/destroyed + block_drops, BE type, fossilized property, amber loot table, four gloomsherd items; 41 tests, 0 warnings; hosted red 50627770709 (E0425), green 50638415345 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (112,200,110 leech=1b; 110,200,110 leech=0b item iron_ingot x1; survival break drops stored ingot) and SELFTEST EXIT:1. Package built twice byte-identical (658,392 B, sha256 9c8339006b273c2aa5b55c3adb1c2afeba15c49e57afb3da3f211983eac2f863), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.23"
 published = "2026-12-20"
 game = "26.3"

@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagradditions.hmod"
+sha256 = "9e564902a348ae136c686228e852c7ff181f11adb392cea6fd4d9e96b37f2606"
+changelog = """Item tint sources: register_item_tint_sources + item_tint_source hooks, runtime item_tint rules, two shared bucket layers replacing six per-tier icons, composite molten-bucket item definitions, farmland item definition names our source; 49 tests, 0 warnings; hosted red 50630102033 (45 passed 4 failed), green 50643681387 SHOT_GATE=PASS frames=10 (1 new read-open/deleted), default e2e PASS EXIT:0 (farmland item + molten buckets tinted by sources; swapped-tint counterfactual rejected) and SELFTEST EXIT:1. Package built twice byte-identical (223,858 B, sha256 9e564902a348ae136c686228e852c7ff181f11adb392cea6fd4d9e96b37f2606), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-20"
 game = "26.3"

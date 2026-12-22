@@ -22,6 +22,75 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.13"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "a90ed47edf8777a364a831dd02e1065ddbb7abd18db270c52bfad073f289b13a"
+changelog = """Wrench turns the gearboxes too (0.1.13): runtime is_wrench_turnable and wrench_action use it, new unit test a_wrench_turns_the_gearboxes_too; e2e slice-15 phase with mob_griefing=false guard so the ender dragon cannot destroy the rig (harness fix, no product behaviour changed); 57 tests (+1, red 51022653704 56 passed/1 failed, intermediate e2e red 51025568902, green 51034005298 GitHub; fmt/clippy/package x2 66,211 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 a90ed47edf8777a364a831dd02e1065ddbb7abd18db270c52bfad073f289b13a."""
+
+[[versions]]
+version = "0.1.12"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "c8c02e606458e8613a83f58dec579e769eaa2bc0354a955227634de92fea5736"
+changelog = """Non-cross junction sneak-wrench dismantle (0.1.12): IWrenchable.onSneakWrenched inherited by parallel/six-way gearbox, kinetic bridge, bridge destination retarget; runtime is_dismantleable + DismantleAction destination_source, bridge_source_at, shared BridgeLink predicate; 56 tests (+2, red 51013100270 fmt-only then 51015712655 54 passed/2 failed, green 51016995725 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 65,690 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 4 frames read-open/deleted). Package sha256 c8c02e606458e8613a83f58dec579e769eaa2bc0354a955227634de92fea5736."""
+
+[[versions]]
+version = "0.1.11"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "bc9f92fa2dc06c1d2ec68611bdf327108650023e97fdffb252c2adb38a47cfc2"
+changelog = """Plain cross sneak-wrench dismantle (0.1.11): DismantleAction/dismantle_action (sneak wrench plain cross only; survival drops, creative none; non-sneak/encased/other none), right_click_block block_drops -> destroy_block -> give_stack (destroy before hand-over); 52 tests (+2, red 51002409775 50 passed/2 failed, fmt red 51004655599, e2e glue red 51005398024 fixed), green 51006974372 GitHub (fmt/clippy/package x2 64,438 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 bc9f92fa2dc06c1d2ec68611bdf327108650023e97fdffb252c2adb38a47cfc2."""
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "2c81aee72168147966cac8e9a7e309ed411d1e5d4d639019c43c76acb1756481"
+changelog = """Wrench turns on the cross family (0.1.10): runtime cross axis turn rules and sneaking guard; wrench east turns cross_connector axis y->z and back with shear pin fwd, stick unchanged, encased variant turns keeping id, sneak wrench strips; 50 tests (+2 red 50989196597 48 passed/2 failed, earlier fmt red 50987886109), green 50994321288 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted; e2e attempt 50991241613 readout flake kept). Package sha256 2c81aee72168147966cac8e9a7e309ed411d1e5d4d639019c43c76acb1756481.
+"""
+
+[[versions]]
+version = "0.1.9"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "bfeaf14bc2549543c5e9f4f66dbba80b93b03bc5a8e541ea515b913a6f5f47fc"
+changelog = """Encased cross connectors (0.1.9): andesite/brass encased cross connector blocks, right-click casing consumption outside creative replaces cross in place keeping axis, sneak wrench strips casing; JUNCTIONS 5->7, met_from_state forwards encased crosses as Cross; in-game andesite casing change with casing -1, perpendicular pin fwd, axis pin stop, break drops 1 cross_connector, brass encased, wrench strip forwards; 48 tests (+4); reds 50974567912/50975712072 (44 passed 4 failed)/50978371530 (compile); green 50979667401 GitHub (fmt/clippy EXIT:0, 48 passed, 0 warnings, package x2 identical 60,908 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 bfeaf14bc2549543c5e9f4f66dbba80b93b03bc5a8e541ea515b913a6f5f47fc.
+"""
+
+[[versions]]
+version = "0.1.8"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "d55039bfb455e4abcf9c82021205419c717f18d662533aa25d8873f1f3e95087"
+changelog = """Lateral relay of the gearbox family (0.1.8): bounded BFS over (position, heading, inversion), parallel and six-way gearboxes relay from every shaft face except entry with upstream sign per exit, kinetic block ends path only with shaft toward approach, solve_pin takes two-end speed class; 44 tests (+2); red 50946231003 (42 passed, 2 failed EXIT:101); green 50961730175 on GitHub (fmt/clippy EXIT:0, 44 passed, 0 warnings, package x2 identical 53,843 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 3 frames read-open/deleted); in-game six-way lateral relay south rev from west, east straight rev, /ccp speed reply rpm=-32 class=rev, flipping sources flips pins to fwd. Package sha256 d55039bfb455e4abcf9c82021205419c717f18d662533aa25d8873f1f3e95087.
+"""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-21"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "105cc2979e1b4cbb55583e1abe1667b39519fad77f0446aac849fdc1def75b0c"
+changelog = """Gearbox derivatives kinetic-junction family: 5 blocks / 4 recipes / 5 loot tables wired to parent ids: cross_connector forwards a pin's connection perpendicular to its axis and isolates the axis (upstream placement rule incl vertical quirk), parallel_gearbox relays inverted across shaft faces, six_way_gearbox relays inverted on every face (0.5x/2x magnitude documented not modelled), kinetic_bridge + _destination pair forwards along facing axis and both halves go together; runtime walk, gearbox_sign, shaft_towards, junction_axis, cross_placement_axis + helpers with 9 new tests; assets regenerated zero jar bytes. In game cross connector forwards perpendicular and isolates axis (/ccp speed 2 100 70 -> rpm=32 class=fwd); parallel/six-way relay inverted; bridge creates destination forwards along facing side pin stops both halves remove together; four recipes crafted in crafting table with ingredients consumed; crafted cross places as item [axis=x]. Red hosted 50813368486 (32 passed 9 failed EXIT:101); green 50846346270 (41 passed 0 failed, clippy 0 warnings, package x2 identical 52,416 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 105cc2979e1b4cbb55583e1abe1667b39519fad77f0446aac849fdc1def75b0c.
+"""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-21"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "babf58da83e0d60c1a21d05b0da577e0e712316a29a34997921c0e9bc9a24c4f"
+changelog = """Cumulative 0.1.5+0.1.6: (0.1.5) crank wheels' waterlogged state: runtime state_property/holds_water/waterlogged_value/bucket_action; CrankPlacement writes waterlogged at placement and remove_block answers minecraft:water; right_click_block handles bucket pair before crank turn; boolean waterlogged default false on both wheels, blockstates regenerated (216 per wheel), gen_assets --check clean. (0.1.6) parent machine kinetics bound: FACING_PARENT 5->10, AXIAL_PARENT 15->16, new FIXED_AXIS_PARENT with constant-y branch in parent_axis and is_parent_kinetic; binds create_reborn mechanical_saw, mechanical_press, basin, deployer, encased_fan (facing axes), crushing_wheel (axis), millstone (constant y); 1 new unit test (32 total). fmt/clippy EXIT:0 (0 warnings); hosted reds 50785434715 (31 passed 1 failed EXIT:101) and 50745878309 (28 passed 3 failed), greens 50773530092 (0.1.5) and 50787612859 (32 passed, BUILD_CMP=identical 33,636 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=2 read-open/deleted; mechanical_saw facing east -> pin axis=x speed=fwd, /ccp speed 1 100 12 rpm=32 class=fwd; crushing_wheel axis=x speed=rev -> pin rev; millstone speed=fwd -> pin above axis=y speed=fwd; water-wheel filler control stop; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 babf58da83e0d60c1a21d05b0da577e0e712316a29a34997921c0e9bc9a24c4f.
+"""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-19"
 game = "26.3"

@@ -34,6 +34,41 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "10732640496e5b6d84a7f425ef1ec4ed9ef0a3b38879ab12e76d50912ffb161e"
+changelog = """Anglesite/benitoite ores (0.2.35): anglesite_ore + benitoite_ore blocks, models, animated textures, loot alternatives silk_touch->block else crystal with fortune ore_drops, needs_iron_tool/mineable_pickaxe tags, creative tab; in-game read back both + stone control, stone drops cobblestone no crystal, anglesite->anglesite_crystal 1, benitoite->benitoite_crystal 1; 181 tests; red 50950104113 (harness e2e FAIL EXIT:1); green 50963996598 Sengi (fmt/clippy EXIT:0, 181 passed, 0 warnings, package x2 identical 408,299 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=ores2 FAIL EXIT:1, 6 frames read-open/deleted). Package sha256 10732640496e5b6d84a7f425ef1ec4ed9ef0a3b38879ab12e76d50912ffb161e.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-22"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "802821a13862f832369242a0f859156ec49463b39d30ba29b53c46b0b94e9e90"
+changelog = """The yellorite ore blocks (0.2.34): yellorite_ore + deepslate_yellorite_ore carried (10 ore assets, blockstates/models/animated textures, block declarations, loot tables silk->block else raw_yellorium + ore_drops + explosion_decay, cooking recipes, pickaxe + needs_iron_tool tags); e2e phase AC verifies read-back, drops raw_yellorium 1 each with iron pickaxe, stone control cobblestone only (26.3 loot corrected); 181 tests; SELFTEST=ore inversion. Red 50925692731 (e2e FAIL give yellorite_ore); green 50933953922 (181 passed, 0 warnings, package x2 identical 399,825 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=ore FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 802821a13862f832369242a0f859156ec49463b39d30ba29b53c46b0b94e9e90.
+"""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "6a3716cdc7f1d300daec2547c17b614c23357983f95aae719301a6e5db995bdd"
+changelog = """The mod's own fluid blocks and bucket items: ten world fluids (nine <name>_fluid blockstates + steam) and ten buckets carried; fluid_of_bucket rule and 181-test ladder. In game run 50859580562: fluids family asserted in game, default e2e PASS EXIT:0, inverted SELFTEST=fluids FAIL EXIT:1, 4 frames read-open/deleted. Green hosted 50859580562: 181 tests, 0 clippy warnings, package x2 identical 391,660 B, CHECK/FITS EXIT:0, SHOT_GATE=PASS. Red 50738788996 (unit EXIT:101 fluid_of_bucket not found). Package sha256 6a3716cdc7f1d300daec2547c17b614c23357983f95aae719301a6e5db995bdd."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "bdffe4751beeec8954398f43ca69fa20a7dbece52a5629f02719af05c6fa2821"
+changelog = """Reactor fluid access ports: reinforced reactor fluid access port (ReactorPartType, fuel/waste fluid handling, fluid_access_ports/pull_fuel_fluid/emit_waste_fluid); README drift fixed and package re-cut; 177 tests, 0 warnings; hosted green 50714915103 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (port fuel pulled) and SELFTEST=accessport EXIT:1. Package built twice byte-identical (384,654 B, sha256 bdffe4751beeec8954398f43ca69fa20a7dbece52a5629f02719af05c6fa2821), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-19"
 game = "26.3"

@@ -65,6 +65,14 @@ pub struct Config {
     pub guard: Guard,
     #[serde(default)]
     pub orders: super::smp_orderbook::Config,
+    /// When true, derived/crafted items price their NPC sell value from their
+    /// cheapest base-ingredient decomposition (100% for reversible storage
+    /// blocks, `recipe_salvage_percent`% for one-way crafts) and push sold
+    /// volume onto those base ingredients' curves.
+    pub recipe_sell: bool,
+    /// Payout multiplier (1..=100, default 85) for one-way crafted items when
+    /// `recipe_sell` is enabled. Reversible storage blocks always use 100%.
+    pub recipe_salvage_percent: u32,
 }
 
 /// The default prices: (item, buy, sell). Farm, mine and mob produce the
@@ -156,6 +164,8 @@ impl Default for Config {
             dynamic: Dynamic::default(),
             guard: Guard::default(),
             orders: Default::default(),
+            recipe_sell: false,
+            recipe_salvage_percent: 85,
         }
     }
 }
@@ -222,6 +232,7 @@ fn migrate_prices(config: &mut Config) -> bool {
 pub fn validate(config: &mut Config, recipes: &[super::smp_recipes::Recipe]) -> Vec<String> {
     let mut closed = Vec::new();
     config.dynamic.validate();
+    config.recipe_salvage_percent = config.recipe_salvage_percent.clamp(1, 100);
     for (id, p) in config.items.iter_mut() {
         if !valid_id(id) {
             closed.push(format!("{id}: not an item id; left out"));
@@ -247,8 +258,42 @@ pub fn validate(config: &mut Config, recipes: &[super::smp_recipes::Recipe]) -> 
     // Chains of recipes at the base prices. Items made of one another share
     // one factor (`families`), so their prices keep these ratios as they
     // move: no chain can open later.
-    closed.extend(close_loops(&mut config.items, recipes));
+    closed.extend(close_loops_for(config, recipes));
     config.items.retain(|_, p| p.buy > 0 || p.sell > 0);
+    closed
+}
+
+/// Closes the sell side of any item with a buy→craft→sell loop. When
+/// `config.recipe_sell` is enabled, checks against effective recipe-linked
+/// sell prices so derived items (e.g. `smoker`) are not disabled while still
+/// preventing any profitable buy→craft→sell loop.
+fn close_loops_for(config: &mut Config, recipes: &[super::smp_recipes::Recipe]) -> Vec<String> {
+    if !config.recipe_sell {
+        return close_loops(&mut config.items, recipes);
+    }
+    let mut closed = Vec::new();
+    for _ in 0..4 {
+        let links =
+            super::smp_recipes::decompose(&config.items, recipes, config.recipe_salvage_percent);
+        let eff = super::smp_recipes::effective_sell_prices(
+            &config.items,
+            &links,
+            config.recipe_salvage_percent,
+        );
+        let loops = super::smp_recipes::loops_at(&config.items, &eff, recipes);
+        if loops.is_empty() {
+            break;
+        }
+        for l in loops {
+            closed.push(format!(
+                "{}: crafted from the market's items for {:.2}, sells for {}; the market won't buy it",
+                l.item, l.cost, l.sell
+            ));
+            if let Some(p) = config.items.get_mut(&l.item) {
+                p.sell = 0;
+            }
+        }
+    }
     closed
 }
 
@@ -406,6 +451,8 @@ pub struct Market {
     pub warnings: Vec<String>,
     /// Each item made of or into others: those others (`families`).
     pub(crate) family: BTreeMap<String, Vec<String>>,
+    /// Recipe-linked NPC sell decompositions when `config.recipe_sell` is true.
+    pub(crate) recipe_links: BTreeMap<String, super::smp_recipes::RecipeLink>,
 }
 
 /// The market's items made of one another, in groups of two or more: they
@@ -512,6 +559,7 @@ impl Market {
             book_dirty: !rebased.is_empty(),
             warnings: Vec::new(),
             family: BTreeMap::new(),
+            recipe_links: BTreeMap::new(),
             pending_orders: BTreeMap::new(),
         };
         market.link(recipes);
@@ -523,7 +571,8 @@ impl Market {
     /// changed recipe makes profitable, and re-links conversion families on
     /// their lowest factor (never raising a price).
     pub fn apply_recipes(&mut self, recipes: &[super::smp_recipes::Recipe]) -> Vec<String> {
-        let problems: Vec<String> = close_loops(&mut self.config.items, recipes)
+        self.config.recipe_salvage_percent = self.config.recipe_salvage_percent.clamp(1, 100);
+        let problems: Vec<String> = close_loops_for(&mut self.config, recipes)
             .into_iter()
             .map(|l| format!("market: {l}"))
             .collect();
@@ -546,13 +595,15 @@ impl Market {
             book_dirty: false,
             warnings: Vec::new(),
             family: BTreeMap::new(),
+            recipe_links: BTreeMap::new(),
             pending_orders: BTreeMap::new(),
         };
         m.link(recipes);
         m
     }
 
-    /// The families of the config's items, their factors made one.
+    /// The families of the config's items, their factors made one, plus the
+    /// recipe-linked sell decomposition graph when `config.recipe_sell` is true.
     fn link(&mut self, recipes: &[super::smp_recipes::Recipe]) {
         let groups = families(&self.config.items, recipes);
         self.book.link(&groups);
@@ -563,6 +614,15 @@ impl Market {
                     .map(move |id| (id.clone(), f.iter().filter(|o| *o != id).cloned().collect()))
             })
             .collect();
+        if self.config.recipe_sell {
+            self.recipe_links = super::smp_recipes::decompose(
+                &self.config.items,
+                recipes,
+                self.config.recipe_salvage_percent.clamp(1, 100),
+            );
+        } else {
+            self.recipe_links.clear();
+        }
     }
 
     /// How far one `id` moves the log of its factor: in a family, by value
@@ -597,7 +657,269 @@ impl Market {
         self.value_on(&self.book, id, n, buy)
     }
 
+    /// Whether the NPC market will buy `id` (has a non-zero base or
+    /// recipe-linked sell side).
+    pub fn can_npc_sell(&self, id: &str) -> bool {
+        if self.base(id).sell <= 0 {
+            return false;
+        }
+        if !self.config.recipe_sell {
+            return true;
+        }
+        match self.recipe_links.get(id) {
+            Some(link) => !link.slots.is_empty(),
+            None => true,
+        }
+    }
+
+    /// Recipe-linked sell decomposition for `id`, when `config.recipe_sell` is active.
+    pub fn recipe_link(&self, id: &str) -> Option<&super::smp_recipes::RecipeLink> {
+        self.config
+            .recipe_sell
+            .then(|| self.recipe_links.get(id))
+            .flatten()
+    }
+
+    /// Copies the live `Book` factors of `id`, its single-input family, and (when
+    /// `recipe_sell` is active) any base ingredients and their families into `scratch`
+    /// so read-only multi-item quotes match live execution to the coin.
+    pub(crate) fn seed_scratch(&self, scratch: &mut Book, id: &str) {
+        let copy_one = |scratch: &mut Book, item: &str| {
+            scratch.items.entry(item.to_owned()).or_insert_with(|| {
+                super::smp_market_prices::Track {
+                    factor: self.book.factor(item),
+                    ..Default::default()
+                }
+            });
+        };
+        copy_one(scratch, id);
+        if let Some(fam) = self.family.get(id) {
+            for other in fam {
+                copy_one(scratch, other);
+            }
+        }
+        if let Some(link) = self.recipe_link(id) {
+            for slot in &link.slots {
+                for choice in &slot.choices {
+                    copy_one(scratch, choice);
+                    if let Some(fam) = self.family.get(choice) {
+                        for other in fam {
+                            copy_one(scratch, other);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Resolves `link`'s slots for `n` units on `book`, picking the cheapest live
+    /// candidate per slot and merging duplicate base items with exact rational math.
+    fn resolve_link_ingredients(
+        &self,
+        book: &Book,
+        link: &super::smp_recipes::RecipeLink,
+        n: u32,
+    ) -> Vec<(String, f64)> {
+        if n == 0 || link.slots.is_empty() {
+            return Vec::new();
+        }
+        let gcd = |mut a: u128, mut b: u128| {
+            while b != 0 {
+                let t = a % b;
+                a = b;
+                b = t;
+            }
+            a.max(1)
+        };
+        let mut merged: BTreeMap<String, (u128, u128)> = BTreeMap::new();
+        for slot in &link.slots {
+            // Pick the candidate with the lowest live unit sell spot price so
+            // drifted curves can never be arbitraged through tag substitutes.
+            let chosen = slot
+                .choices
+                .iter()
+                .filter_map(|c| {
+                    let b = self.base(c);
+                    if b.sell <= 0 {
+                        return None;
+                    }
+                    let spot = |part: &str| {
+                        let p = self.base(part);
+                        if self.config.dynamic.enabled {
+                            base_mid(p.buy, p.sell) * book.factor(part)
+                        } else {
+                            p.sell as f64
+                        }
+                    };
+                    let back = super::smp_recipes::remainder_of(c).map_or(0.0, spot);
+                    Some((spot(c) - back, c))
+                })
+                .min_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.cmp(b.1)))
+                .map(|(_, c)| c);
+            let Some(ing) = chosen else {
+                continue;
+            };
+            let add_num = u128::from(n).saturating_mul(u128::from(slot.num));
+            let add_den = u128::from(slot.den.max(1));
+            let g = gcd(add_num, add_den);
+            let (an, ad) = (add_num / g, add_den / g);
+            merged
+                .entry(ing.clone())
+                .and_modify(|(en, ed)| {
+                    let g2 = gcd(*ed, ad);
+                    let num = en
+                        .saturating_mul(ad / g2)
+                        .saturating_add(an.saturating_mul(*ed / g2));
+                    let den = ed.saturating_mul(ad / g2);
+                    let g3 = gcd(num, den);
+                    *en = num / g3;
+                    *ed = den / g3;
+                })
+                .or_insert((an, ad));
+        }
+        merged
+            .into_iter()
+            .filter(|(_, (num, _))| *num > 0)
+            .map(|(id, (num, den))| (id, num as f64 / den.max(1) as f64))
+            .collect()
+    }
+
+    /// The most `n` of a crafted item may pay: its own sell side, from a
+    /// factor no higher than the buy floor. Every purchase costs more than
+    /// that, however the price has moved since, so buying the item and
+    /// selling it back never earns.
+    fn salvage_cap(&self, book: &Book, id: &str, n: u32) -> f64 {
+        let base = self.base(id);
+        let dynamic = &self.config.dynamic;
+        let mut factor = book.factor(id);
+        if dynamic.buy_min_factor > 0.0 {
+            factor = factor.min(dynamic.buy_min_factor);
+        }
+        let mut at = Book::default();
+        at.items.insert(
+            id.to_owned(),
+            super::smp_market_prices::Track {
+                factor,
+                ..Default::default()
+            },
+        );
+        at.fill_curve_f64(
+            dynamic,
+            id,
+            base_mid(base.buy, base.sell),
+            self.unit_move(id),
+            f64::from(n),
+            false,
+        )
+        .0
+    }
+
+    /// Whole-coin NPC payout for selling exactly `n` units of a recipe-linked item
+    /// on `book`, capped by the item's own NPC buy cost when `base.buy > 0`.
+    fn derived_sell_coins(
+        &self,
+        book: &Book,
+        id: &str,
+        link: &super::smp_recipes::RecipeLink,
+        n: u32,
+    ) -> i64 {
+        if n == 0 || self.base(id).sell <= 0 || link.slots.is_empty() {
+            return 0;
+        }
+        let resolved = self.resolve_link_ingredients(book, link, n);
+        if resolved.is_empty() {
+            return 0;
+        }
+        let raw: f64 = resolved
+            .iter()
+            .map(|(ing, qty)| {
+                super::smp_recipes::net_of_container(id, ing, |part| {
+                    let b = self.base(part);
+                    let mid = base_mid(b.buy, b.sell);
+                    if self.config.dynamic.enabled {
+                        book.fill_curve_f64(
+                            &self.config.dynamic,
+                            part,
+                            mid,
+                            self.unit_move(part),
+                            *qty,
+                            false,
+                        )
+                        .0
+                    } else {
+                        mid * *qty
+                    }
+                })
+            })
+            .sum();
+        let mult = if link.reversible {
+            1.0
+        } else {
+            f64::from(self.config.recipe_salvage_percent.clamp(1, 100)) / 100.0
+        };
+        let mut scaled = raw * mult;
+        if !link.reversible && self.config.dynamic.enabled {
+            scaled = scaled.min(self.salvage_cap(book, id, n));
+        }
+        // A linked sale never rounds up: `to_get`'s hundredth would be paid
+        // again on every split of a stack into smaller forms or batches.
+        let mut pay = (scaled + 1e-9).floor().max(0.0) as i64;
+        let base = self.base(id);
+        if base.buy > 0 {
+            let buy_cap = if self.config.dynamic.enabled {
+                let mid = base_mid(base.buy, base.sell);
+                to_pay(
+                    book.fill_curve_f64(
+                        &self.config.dynamic,
+                        id,
+                        mid,
+                        self.unit_move(id),
+                        f64::from(n),
+                        true,
+                    )
+                    .0,
+                )
+            } else {
+                base.buy.saturating_mul(i64::from(n))
+            };
+            pay = pay.min(buy_cap);
+        }
+        pay.max(0)
+    }
+
+    /// Recipe-linked sell valuation on `book`: returns `(payout, done)` where
+    /// `done <= n` is the smallest prefix paying the full batch payout (matching
+    /// `Book::sell_prefix` so trailing zero-coin items stay with the seller).
+    fn derived_sell_on(
+        &self,
+        book: &Book,
+        id: &str,
+        link: &super::smp_recipes::RecipeLink,
+        n: u32,
+    ) -> (i64, u32) {
+        let target = self.derived_sell_coins(book, id, link, n);
+        if target <= 0 {
+            return (0, 0);
+        }
+        let (mut lo, mut hi) = (1u64, u64::from(n));
+        while lo < hi {
+            let m = (lo + hi) / 2;
+            if self.derived_sell_coins(book, id, link, m as u32) == target {
+                hi = m;
+            } else {
+                lo = m + 1;
+            }
+        }
+        (target, lo as u32)
+    }
+
     pub(crate) fn value_on(&self, book: &Book, id: &str, n: u32, buy: bool) -> (i64, u32) {
+        if !buy
+            && self.config.recipe_sell
+            && let Some(link) = self.recipe_links.get(id)
+        {
+            return self.derived_sell_on(book, id, link, n);
+        }
         let b = self.base(id);
         let mid = base_mid(b.buy, b.sell);
         if !self.config.dynamic.enabled {
@@ -616,8 +938,14 @@ impl Market {
     /// traded): the base one moved by supply and demand.
     pub fn price(&self, id: &str) -> Price {
         let base = self.base(id);
+        let linked_sell = self
+            .recipe_link(id)
+            .map(|link| self.derived_sell_coins(&self.book, id, link, 1));
         if !self.config.dynamic.enabled {
-            return base;
+            return Price {
+                buy: base.buy,
+                sell: linked_sell.unwrap_or(base.sell),
+            };
         }
         let q = self.book.quote(
             &self.config.dynamic,
@@ -627,7 +955,11 @@ impl Market {
         );
         Price {
             buy: if base.buy > 0 { q.buy } else { 0 },
-            sell: if base.sell > 0 { q.sell } else { 0 },
+            sell: match linked_sell {
+                Some(s) => s,
+                None if base.sell > 0 => q.sell,
+                None => 0,
+            },
         }
     }
 
@@ -744,6 +1076,13 @@ impl Market {
                 .keys()
                 .map(|id| (id.clone(), self.unit_move(id)))
                 .collect(),
+            linked_sells: self
+                .config
+                .items
+                .keys()
+                .filter(|id| self.recipe_link(id).is_some())
+                .map(|id| (id.clone(), self.price(id).sell))
+                .collect(),
         }
     }
 
@@ -833,6 +1172,33 @@ impl Market {
                 out.push(Out::Styled(line, color));
             }
         }
+        if self.can_npc_sell(&id)
+            && let Some(link) = self.recipe_link(&id)
+        {
+            if link.reversible
+                && let Some((src, num, den)) = &link.display_source
+            {
+                let qty_str = if *den == 1 {
+                    format!("{num}× {}", title_name(src))
+                } else {
+                    format!("{num}/{den} {}", title_name(src))
+                };
+                out.push(smp_style::kv(
+                    "Linked",
+                    format!("100% of {qty_str}"),
+                    smp_style::DARK_GRAY,
+                    None,
+                ));
+            } else {
+                let pct = self.config.recipe_salvage_percent.clamp(1, 100);
+                out.push(smp_style::kv(
+                    "Salvage",
+                    format!("{pct}% of ingredients"),
+                    smp_style::DARK_GRAY,
+                    None,
+                ));
+            }
+        }
         if self.config.dynamic.enabled {
             out.push(smp_style::kv(
                 "Trend",
@@ -866,25 +1232,17 @@ impl Market {
         let wanted: Vec<(String, u32)> = items
             .carried()
             .into_iter()
-            .filter(|(id, _)| self.base(id).sell > 0)
+            .filter(|(id, _)| self.can_npc_sell(id))
             .collect();
         if wanted.is_empty() {
             return BoxPreview::default();
         }
-        // Lightweight scratch book holding only the current factors of the involved items and their families.
+        // Lightweight scratch book holding only the current factors of the involved items,
+        // their families, and any recipe-linked base ingredients.
         let mut scratch = Book::default();
         if self.config.dynamic.enabled {
             for (id, _) in &wanted {
-                if let Some(t) = self.book.items.get(id) {
-                    scratch.items.entry(id.clone()).or_default().factor = t.factor;
-                }
-                if let Some(fam) = self.family.get(id) {
-                    for other in fam {
-                        if let Some(t) = self.book.items.get(other) {
-                            scratch.items.entry(other.clone()).or_default().factor = t.factor;
-                        }
-                    }
-                }
+                self.seed_scratch(&mut scratch, id);
             }
         }
         let who_str = who.map(super::smp_store::uuid_string);
@@ -928,19 +1286,12 @@ impl Market {
             if limited == 0 {
                 continue;
             }
-            let (pay, done) = if !self.config.dynamic.enabled {
-                ((mid as i64).saturating_mul(i64::from(limited)), limited)
-            } else {
-                let (v, _, done) =
-                    scratch.fill(&self.config.dynamic, &id, mid, delta, limited, false);
-                (to_get(v), done)
-            };
+            let (pay, done) = self.value_on(&scratch, &id, limited, false);
             if done == 0 || pay <= 0 {
                 continue;
             }
             if self.config.dynamic.enabled {
-                let family = self.family.get(&id).cloned().unwrap_or_default();
-                scratch.trade(&self.config.dynamic, &id, &family, mid, delta, done, false);
+                self.apply_trade_on(&mut scratch, &id, done, false);
             }
             total = total.saturating_add(pay);
             let eff_each = pay as f64 / f64::from(done);
@@ -971,7 +1322,7 @@ impl Market {
         if left.is_empty() {
             return Vec::new();
         }
-        if !self.config.orders.enabled && left.iter().all(|(id, _)| self.base(id).sell <= 0) {
+        if !self.config.orders.enabled && left.iter().all(|(id, _)| !self.can_npc_sell(id)) {
             return vec![Out::Error("The market buys none of these.".into())];
         }
         self.sell_guarded(economy, me, items, &["all"], now, played)
@@ -1007,7 +1358,7 @@ impl Market {
             ["all"] => bag
                 .carried()
                 .into_iter()
-                .filter(|(id, _)| self.base(id).sell > 0 || self.config.orders.enabled)
+                .filter(|(id, _)| self.can_npc_sell(id) || self.config.orders.enabled)
                 .collect(),
             [item] => vec![(item_id(item), u32::MAX)],
             [item, n] => match parse_count(n) {
@@ -1032,7 +1383,7 @@ impl Market {
         let mut total = 0i64;
         for (id, at_most) in wanted {
             let name = item_name(&id);
-            if self.base(&id).sell <= 0 {
+            if !self.can_npc_sell(&id) {
                 out.push(Out::Error(format!("The market doesn't buy {name}.")));
                 continue;
             }
@@ -1302,23 +1653,56 @@ impl Market {
 }
 
 impl Market {
-    /// A trade's move of the price (at once, with its family's).
-    pub(crate) fn moved(&mut self, id: &str, n: u32, buy: bool) {
-        if !self.config.dynamic.enabled {
+    /// Applies a trade of `n` units of `id` onto `book`: for recipe-linked
+    /// sales (`!buy`), pushes the exact decomposed ingredient volume onto each
+    /// base ingredient's curve (and family).
+    pub(crate) fn apply_trade_on(&self, book: &mut Book, id: &str, n: u32, buy: bool) {
+        if !self.config.dynamic.enabled || n == 0 {
+            return;
+        }
+        if !buy
+            && self.config.recipe_sell
+            && let Some(link) = self.recipe_links.get(id)
+        {
+            let resolved = self.resolve_link_ingredients(book, link, n);
+            for (ing, qty) in resolved {
+                let b = self.base(&ing);
+                let delta = self.unit_move(&ing);
+                let family = self.family.get(&ing).map_or(&[][..], Vec::as_slice);
+                book.trade_f64(
+                    &self.config.dynamic,
+                    &ing,
+                    family,
+                    base_mid(b.buy, b.sell),
+                    delta,
+                    qty,
+                    false,
+                );
+            }
             return;
         }
         let b = self.base(id);
         let delta = self.unit_move(id);
-        let family = self.family.get(id).cloned().unwrap_or_default();
-        self.book.trade(
+        let family = self.family.get(id).map_or(&[][..], Vec::as_slice);
+        book.trade(
             &self.config.dynamic,
             id,
-            &family,
+            family,
             base_mid(b.buy, b.sell),
             delta,
             n,
             buy,
         );
+    }
+
+    /// A trade's move of the price (at once, with its family's).
+    pub(crate) fn moved(&mut self, id: &str, n: u32, buy: bool) {
+        if !self.config.dynamic.enabled {
+            return;
+        }
+        let mut book = std::mem::take(&mut self.book);
+        self.apply_trade_on(&mut book, id, n, buy);
+        self.book = book;
         self.book_dirty = true;
     }
 }
@@ -1347,6 +1731,9 @@ pub struct WebView {
     book: Book,
     /// Each item's move a unit (families by value).
     deltas: BTreeMap<String, f64>,
+    /// What one recipe-linked item brings to sell now; 0 when the link closed
+    /// its sell side.
+    linked_sells: BTreeMap<String, i64>,
 }
 
 /// A price rounded to the cent, for the web.
@@ -1421,7 +1808,10 @@ impl WebView {
                     // floored ask and the plain bid), on the sides the
                     // market trades.
                     "buy": (base.buy > 0).then_some(cents(q.buy as f64)),
-                    "sell": (base.sell > 0).then_some(cents(q.sell as f64)),
+                    "sell": match self.linked_sells.get(id) {
+                        Some(&s) => (s > 0).then_some(cents(s as f64)),
+                        None => (base.sell > 0).then_some(cents(q.sell as f64)),
+                    },
                     "mid": cents(q.mid),
                     "base": cents(base_mid(base.buy, base.sell)),
                     "change_1h": change(60),
@@ -2676,6 +3066,510 @@ mod tests {
             "crashed diamond must be flagged low_price"
         );
         assert!(!iron.low_price, "normal iron must not be flagged low_price");
+        fs::remove_dir_all(dir).ok();
+    }
+
+    fn option_b_recipes() -> Vec<super::super::smp_recipes::Recipe> {
+        use super::super::smp_recipes::{Recipe, finalize, normalize_inputs};
+        let r = |result: &str, count: u32, inputs: &[(&[&str], u32)]| Recipe {
+            result: format!("test:{result}"),
+            count,
+            inputs: normalize_inputs(
+                inputs
+                    .iter()
+                    .map(|(ch, n)| (ch.iter().map(|c| format!("test:{c}")).collect(), *n))
+                    .collect(),
+            )
+            .unwrap(),
+        };
+        finalize(vec![
+            // Reversible 2-tier: gem <-> gem_crate
+            r("gem_crate", 1, &[(&["gem"], 7)]),
+            r("gem", 7, &[(&["gem_crate"], 1)]),
+            // Reversible 3-tier: bit <-> bar <-> bar_crate
+            r("bar_crate", 1, &[(&["bar"], 7)]),
+            r("bar", 7, &[(&["bar_crate"], 1)]),
+            r("bar", 1, &[(&["bit"], 5)]),
+            r("bit", 5, &[(&["bar"], 1)]),
+            // 1:1 cycle: rubble <-> slab
+            r("slab", 1, &[(&["rubble"], 1)]),
+            r("rubble", 1, &[(&["slab"], 1)]),
+            // Two ways to a step: the cheaper one counts
+            r("step", 5, &[(&["slab"], 7)]),
+            r("step", 1, &[(&["slab"], 1)]),
+            // Chain: timber -> board -> rail
+            r("board", 5, &[(&["timber"], 1)]),
+            r("rail", 3, &[(&["board"], 5)]),
+            // Kiln (rubble sells for nothing) -> smithy (kiln + 3 logs)
+            r("kiln", 1, &[(&["rubble", "slag"], 7)]),
+            r(
+                "smithy",
+                1,
+                &[(&["kiln"], 1), (&["timber", "driftwood"], 3)],
+            ),
+            // Press (2 bar_crate + 3 bar = 17 bar)
+            r("press", 1, &[(&["bar_crate"], 2), (&["bar"], 3)]),
+        ])
+    }
+
+    fn option_b_config() -> Config {
+        let mut items = BTreeMap::new();
+        for (id, buy, sell) in [
+            ("gem", 200, 200),
+            ("gem_crate", 1400, 1400),
+            ("bar", 20, 20),
+            ("bar_crate", 140, 140),
+            ("bit", 4, 4),
+            ("rubble", 2, 0),
+            ("slag", 2, 0),
+            ("slab", 2, 2),
+            ("step", 2, 2),
+            ("timber", 10, 10),
+            ("driftwood", 10, 10),
+            ("board", 2, 2),
+            ("rail", 3, 3),
+            ("kiln", 16, 16),
+            ("smithy", 48, 48),
+            ("press", 340, 340),
+        ] {
+            items.insert(format!("test:{id}"), Price { buy, sell });
+        }
+        let mut c = Config {
+            enabled: true,
+            items,
+            recipe_sell: true,
+            recipe_salvage_percent: 85,
+            ..Config::default()
+        };
+        c.dynamic.enabled = true;
+        c.dynamic.spread_percent = 15.0;
+        c
+    }
+
+    #[test]
+    fn crafting_into_a_smaller_form_and_splitting_the_sale_gains_nothing() {
+        use super::super::smp_recipes::{Recipe, finalize, normalize_inputs};
+        let recipes = finalize(
+            [
+                // The block makes the ingot the middle form, which the others price from.
+                ("nugget", 9, "ingot", 1),
+                ("ingot", 1, "nugget", 9),
+                ("ingot", 9, "block", 1),
+                ("block", 1, "ingot", 9),
+            ]
+            .map(|(result, count, input, amount)| Recipe {
+                result: format!("test:{result}"),
+                count,
+                inputs: normalize_inputs(vec![(vec![format!("test:{input}")], amount)]).unwrap(),
+            })
+            .to_vec(),
+        );
+        let market = |factor: f64| {
+            let mut c = Config {
+                enabled: true,
+                items: [("block", 108, 108), ("ingot", 12, 12), ("nugget", 0, 1)]
+                    .map(|(id, buy, sell)| (format!("test:{id}"), Price { buy, sell }))
+                    .into(),
+                recipe_sell: true,
+                ..Config::default()
+            };
+            c.dynamic.enabled = true;
+            c.dynamic.spread_percent = 0.0;
+            for id in c.items.keys() {
+                c.dynamic.depth.insert(id.clone(), 100_000.0);
+            }
+            let problems = validate(&mut c, &recipes);
+            assert!(problems.is_empty(), "{problems:?}");
+            let mut m = Market::new(c, &recipes);
+            for id in ["test:block", "test:ingot", "test:nugget"] {
+                m.book.items.entry(id.into()).or_default().factor = factor;
+            }
+            m
+        };
+        // Buys `n` of `bought`, then sells `nuggets` in batches: (paid, received).
+        let trade = |factor, bought: &str, n, nuggets: u32, batch| {
+            let mut m = market(factor);
+            let cost = m.value(bought, n, true).0;
+            m.moved(bought, n, true);
+            let mut pay = 0;
+            for _ in 0..nuggets / batch {
+                pay += m.value("test:nugget", batch, false).0;
+                m.moved("test:nugget", batch, false);
+            }
+            (cost, pay)
+        };
+        // Single nuggets, then whole ingots' worth of them.
+        for (factor, bought, n, nuggets, batch) in [
+            (1.495, "test:ingot", 64, 576, 1),
+            (1.49925, "test:block", 50, 4050, 9),
+        ] {
+            let (cost, pay) = trade(factor, bought, n, nuggets, batch);
+            assert!(pay <= cost, "bought for {cost}, sold in {batch}s for {pay}");
+        }
+        for step in 0..60 {
+            let factor = 0.6 + f64::from(step) * 0.02317;
+            let (cost, at_once) = trade(factor, "test:ingot", 30, 270, 270);
+            for batch in [1, 2, 5, 9, 10, 18, 27, 45, 90] {
+                let (_, split) = trade(factor, "test:ingot", 30, 270, batch);
+                assert!(
+                    split <= at_once && split <= cost,
+                    "factor {factor}: bought for {cost}, {at_once} at once, {split} in {batch}s"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn option_b_reversible_storage_block_matches_unit_curve_at_100_percent() {
+        let recipes = option_b_recipes();
+        let mut c = option_b_config();
+        let problems = validate(&mut c, &recipes);
+        assert!(problems.is_empty(), "{problems:?}");
+        let mut m = Market::new(c, &recipes);
+
+        // gem stays base; gem_crate is reversible 9x gem.
+        assert!(m.recipe_link("test:gem").is_none());
+        let link = m.recipe_link("test:gem_crate").expect("linked");
+        assert!(link.reversible);
+
+        // Selling 1 gem_crate pays the exact same moving-curve integral as 9 gems.
+        let (block_pay, block_done) = m.value("test:gem_crate", 1, false);
+        let (unit_pay, unit_done) = m.value("test:gem", 7, false);
+        assert_eq!(block_done, 1);
+        assert_eq!(unit_done, 7);
+        assert_eq!(block_pay, unit_pay);
+
+        // Selling gem_crate pushes gem's curve factor down!
+        let before = m.book.factor("test:gem");
+        m.moved("test:gem_crate", 1, false);
+        let after = m.book.factor("test:gem");
+        assert!(
+            after < before,
+            "expected gem factor to drop: {before} -> {after}"
+        );
+
+        // /worth gem_crate displays clean Linked metadata line.
+        let (e, _, me, dir) = setup_with("worth-rev", fixed());
+        let mut b = bag(&[], 0);
+        let out = m.worth(&e, &me, &mut b, &["test:gem_crate"]);
+        let text: Vec<String> = out.iter().map(Out::plain).collect();
+        assert!(
+            text.iter()
+                .any(|l| l.contains("Linked") && l.contains("100% of 7× Test:gem")),
+            "{text:?}"
+        );
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn option_b_one_way_crafted_smithy_uses_85_percent_salvage_and_moves_log_curve() {
+        let recipes = option_b_recipes();
+        let mut c = option_b_config();
+        // validate() must NOT disable smithy even though kiln/rubble has sell=0.
+        let problems = validate(&mut c, &recipes);
+        assert!(problems.is_empty(), "{problems:?}");
+        assert!(c.items["test:smithy"].sell > 0);
+        let mut m = Market::new(c, &recipes);
+
+        // Kiln decomposes to 7 rubble (sell=0) -> NPC sell is 0.
+        assert!(!m.can_npc_sell("test:kiln"));
+        assert_eq!(m.price("test:kiln").sell, 0);
+        assert_eq!(m.value("test:kiln", 10, false), (0, 0));
+        // The web snapshot shows the linked payout, not the item's own curve.
+        let doc = m.web_view().doc(&[], "coins", 0);
+        let sell = |id: &str| {
+            let items = doc["items"].as_array().unwrap();
+            items.iter().find(|i| i["id"] == id).unwrap()["sell"].clone()
+        };
+        assert!(sell("test:kiln").is_null());
+        assert_eq!(
+            sell("test:smithy").as_f64(),
+            Some(m.price("test:smithy").sell as f64)
+        );
+
+        // Smoker decomposes to 3 logs (kiln=0) at 85%.
+        assert!(m.can_npc_sell("test:smithy"));
+        let (smithy_pay, smithy_done) = m.value("test:smithy", 1, false);
+        let (raw_logs_pay, _) = m.value("test:timber", 3, false);
+        assert_eq!(smithy_done, 1);
+        assert!(smithy_pay > 0);
+        assert!(
+            smithy_pay < raw_logs_pay,
+            "crafting 3 timber + 7 rubble -> smithy must be strictly unprofitable ({smithy_pay} vs {raw_logs_pay})"
+        );
+        // Check exact 85% bound on the continuous integral.
+        let (raw_f, _) = m.book.fill_curve_f64(
+            &m.config.dynamic,
+            "test:timber",
+            10.0,
+            m.unit_move("test:timber"),
+            3.0,
+            false,
+        );
+        assert_eq!(smithy_pay, (raw_f * 0.85 + 1e-9).floor() as i64);
+
+        // Dumping timber makes smithy track the cheaper timber (not driftwood)!
+        m.moved("test:timber", 200, false);
+        let oak_factor_before = m.book.factor("test:timber");
+        assert!(oak_factor_before < m.book.factor("test:driftwood"));
+        let (cheaper_smithy, _) = m.value("test:smithy", 1, false);
+        assert!(
+            cheaper_smithy < smithy_pay,
+            "smithy must follow cheapest log choice"
+        );
+        m.moved("test:smithy", 2, false);
+        assert!(
+            m.book.factor("test:timber") < oak_factor_before,
+            "selling smithy must move timber's curve"
+        );
+
+        // /worth smithy displays clean Salvage metadata line.
+        let (e, _, me, dir) = setup_with("worth-salv", fixed());
+        let mut b = bag(&[], 0);
+        let out = m.worth(&e, &me, &mut b, &["test:smithy"]);
+        let text: Vec<String> = out.iter().map(Out::plain).collect();
+        assert!(
+            text.iter()
+                .any(|l| l.contains("Salvage") && l.contains("85% of ingredients")),
+            "{text:?}"
+        );
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn option_b_slabcutter_cheapest_recipe_protection() {
+        let recipes = option_b_recipes();
+        let mut c = option_b_config();
+        c.dynamic.enabled = false;
+        c.items
+            .insert("test:rubble".into(), Price { buy: 10, sell: 0 });
+        c.items
+            .insert("test:slab".into(), Price { buy: 10, sell: 10 });
+        c.items
+            .insert("test:step".into(), Price { buy: 10, sell: 10 });
+        let m = Market::new(c, &recipes);
+
+        // step has two recipes: 7/5 = 1.4 slab and 1/1 = 1.0 slab.
+        // Must pick 1.0 slab (10 * 0.85 = 8), NOT 1.4 slab (14 * 0.85 = 11)!
+        let link = m.recipe_link("test:step").expect("linked");
+        assert!(!link.reversible);
+        assert_eq!(link.slots.len(), 1);
+        assert_eq!(link.slots[0].choices, vec!["test:slab"]);
+        assert_eq!((link.slots[0].num, link.slots[0].den), (1, 1));
+        assert_eq!(m.price("test:step").sell, 8);
+    }
+
+    #[test]
+    fn option_b_three_tier_chain_has_zero_cycle_and_zero_arbitrage() {
+        let recipes = option_b_recipes();
+        let mut c = option_b_config();
+        let problems = validate(&mut c, &recipes);
+        assert!(problems.is_empty(), "{problems:?}");
+        let mut m = Market::new(c, &recipes);
+
+        // bar is canonical base; bar_crate = 9/1, bit = 1/9, both reversible.
+        assert!(m.recipe_link("test:bar").is_none());
+        let block = m.recipe_link("test:bar_crate").expect("block linked");
+        let nugget = m.recipe_link("test:bit").expect("nugget linked");
+        assert!(block.reversible);
+        assert!(nugget.reversible);
+        assert_eq!((block.slots[0].num, block.slots[0].den), (7, 1));
+        assert_eq!((nugget.slots[0].num, nugget.slots[0].den), (1, 5));
+
+        // Invariant: NO RecipeLink ever references another derived item (zero cycles).
+        for (item, link) in &m.recipe_links {
+            for slot in &link.slots {
+                for ch in &slot.choices {
+                    assert!(
+                        !m.recipe_links.contains_key(ch),
+                        "derived item {item} references derived item {ch}"
+                    );
+                }
+            }
+        }
+
+        // At fixed prices 5 bit pay as 1 bar, and 1 bar_crate as 7 bar.
+        let mut c = option_b_config();
+        c.dynamic.enabled = false;
+        let fixed = Market::new(c, &recipes);
+        // On a moving price a linked sale rounds down, so it can pay a coin less
+        // than the ingredient's own sale, never more.
+        for (linked, n, bars) in [("test:bit", 5, 1), ("test:bar_crate", 1, 7)] {
+            let pays = |m: &Market, id, n| m.value(id, n, false).0;
+            assert_eq!(pays(&fixed, linked, n), pays(&fixed, "test:bar", bars));
+            let less = pays(&m, "test:bar", bars) - pays(&m, linked, n);
+            assert!((0..=1).contains(&less), "{linked} pays {less} less");
+        }
+        // Selling bit moves bar's curve!
+        let before = m.book.factor("test:bar");
+        m.moved("test:bit", 90, false);
+        assert!(m.book.factor("test:bar") < before);
+    }
+
+    #[test]
+    fn option_b_fractional_pooling_and_shared_curve_sell_box_preview() {
+        let recipes = option_b_recipes();
+        let mut c = option_b_config();
+        let m = Market::new(c.clone(), &recipes);
+
+        // 65 board = exact 13 timber integral * 85%.
+        let (planks64, done64) = m.value("test:board", 65, false);
+        let (raw16, _) = m.book.fill_curve_f64(
+            &m.config.dynamic,
+            "test:timber",
+            10.0,
+            m.unit_move("test:timber"),
+            13.0,
+            false,
+        );
+        assert_eq!(done64, 65);
+        assert_eq!(planks64, (raw16 * 0.85 + 1e-9).floor() as i64);
+
+        // 1 board = floor(0.85 * unit_sell(timber) / 5).
+        let (planks1, _) = m.value("test:board", 1, false);
+        let (raw_qtr, _) = m.book.fill_curve_f64(
+            &m.config.dynamic,
+            "test:timber",
+            10.0,
+            m.unit_move("test:timber"),
+            0.2,
+            false,
+        );
+        assert_eq!(planks1, (raw_qtr * 0.85 + 1e-9).floor() as i64);
+
+        // Multi-item /sell box preview matches exact sell_box payout to the coin!
+        c.orders.enabled = false;
+        let (mut e, _, me, dir) = setup_with("option-b-preview", fixed());
+        let mut m = Market::new(c, &recipes);
+        let mut counts = Counts::default();
+        counts.0.insert("test:gem_crate".into(), 2);
+        counts.0.insert("test:gem".into(), 10);
+        counts.0.insert("test:press".into(), 1);
+        counts.0.insert("test:bar".into(), 16);
+        counts.0.insert("test:board".into(), 65);
+        counts.0.insert("test:kiln".into(), 4);
+        let preview = m.preview_box(&counts);
+        assert!(preview.total > 0);
+        let now = e.now;
+        m.sell_box(&mut e, &me, &mut counts, now, i64::MAX);
+        assert_eq!(
+            e.balance(ALEX),
+            preview.total,
+            "preview_box must match sell_box exact coin payout"
+        );
+        assert_eq!(counts.count("test:kiln"), 4, "zero-sell kiln stays kept");
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn option_b_orderbook_player_bids_fill_first_and_salvage_backstops() {
+        let recipes = option_b_recipes();
+        let mut c = option_b_config();
+        c.orders.enabled = true;
+        c.orders.tax_percent = 3;
+        c.orders.min_order_coins = 1;
+        let (mut e, _, me, dir) = setup_with("option-b-ob", fixed());
+        let mut m = Market::new(c, &recipes);
+        let buyer = Player {
+            uuid: 2,
+            name: "Buyer".into(),
+            may: Grants::NONE,
+        };
+        e.seen(buyer.uuid, &buyer.name);
+        e.adjust("seed", buyer.uuid, 10_000, "").unwrap();
+
+        struct StackableBag(TestBag);
+        impl Bag for StackableBag {
+            fn stackable(&self, _: &str) -> bool {
+                true
+            }
+            fn held(&self) -> Option<(String, u32, bool)> {
+                self.0.held()
+            }
+            fn carried(&self) -> Vec<(String, u32)> {
+                self.0.carried()
+            }
+            fn count(&mut self, item: &str) -> u32 {
+                self.0.count(item)
+            }
+            fn take(&mut self, item: &str, count: u32) -> u32 {
+                self.0.take(item, count)
+            }
+            fn room(&mut self, item: &str) -> u32 {
+                self.0.room(item)
+            }
+            fn give(&mut self, item: &str, count: u32) -> u32 {
+                self.0.give(item, count)
+            }
+        }
+
+        // Buyer bids 50c for 2 smithies (net 49c > NPC salvage ~23c) and 2c for 10 rubble.
+        let mut b_bag = StackableBag(bag(&[], 64));
+        let place_bid = |m: &mut Market,
+                         e: &mut Economy,
+                         item: &str,
+                         qty: u32,
+                         price: i64,
+                         b_bag: &mut StackableBag| {
+            let order = super::super::smp_orderbook::NewOrder {
+                buy: true,
+                item: item.into(),
+                qty,
+                price,
+            };
+            let cmd = format!("order buy {item} {qty} {price}");
+            // First call may ask for confirmation if >= 10k or crossing; place directly.
+            let _ = m
+                .place(e, &buyer, b_bag, order.clone(), &cmd, i64::MAX)
+                .unwrap();
+            if m.pending_orders.contains_key(&buyer.uuid) {
+                let _ = m.place(e, &buyer, b_bag, order, &cmd, i64::MAX).unwrap();
+            }
+        };
+        place_bid(&mut m, &mut e, "test:smithy", 2, 50, &mut b_bag);
+        place_bid(&mut m, &mut e, "test:rubble", 10, 2, &mut b_bag);
+
+        // Seller sells 3 smithies + 10 rubble:
+        // - 2 smithies fill buyer's 50c bid (net 97c after 3% tax on 100c)
+        // - 1 smithy falls back to recipe-linked NPC salvage (~23c)
+        // - 10 rubble fill buyer's 2c bid (NPC sell=0)
+        let mut counts = Counts::default();
+        counts.0.insert("test:smithy".into(), 3);
+        counts.0.insert("test:rubble".into(), 10);
+        let quote = m.sale_quote(&e, me.uuid, &counts, i64::MAX, None);
+        assert!(quote.honors(&quote));
+        let smithy_q = quote
+            .lines
+            .iter()
+            .find(|l| l.item == "test:smithy")
+            .expect("smithy quote");
+        assert_eq!(smithy_q.players.iter().map(|f| f.qty).sum::<u32>(), 2);
+        assert_eq!(smithy_q.npc_qty, 1);
+        let rubble_q = quote
+            .lines
+            .iter()
+            .find(|l| l.item == "test:rubble")
+            .expect("rubble quote");
+        assert_eq!(rubble_q.players.iter().map(|f| f.qty).sum::<u32>(), 10);
+        assert_eq!(rubble_q.npc_qty, 0);
+
+        let log_before = m
+            .book
+            .factor("test:driftwood")
+            .min(m.book.factor("test:timber"));
+        let mut seller_bag = StackableBag(bag(&[("test:smithy", 3), ("test:rubble", 10)], 64));
+        m.exchange_sell(&mut e, &me, &mut seller_bag, quote.clone(), Some(&quote));
+        assert_eq!(e.balance(me.uuid), quote.total);
+        assert_eq!(seller_bag.count("test:smithy"), 0);
+        assert_eq!(seller_bag.count("test:rubble"), 0);
+        let log_after = m
+            .book
+            .factor("test:driftwood")
+            .min(m.book.factor("test:timber"));
+        assert!(
+            log_after < log_before,
+            "NPC backstop leg on smithy must move log curve"
+        );
         fs::remove_dir_all(dir).ok();
     }
 }

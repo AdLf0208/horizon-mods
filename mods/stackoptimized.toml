@@ -1,0 +1,36 @@
+id = "stackoptimized"
+kind = "native-mod"
+name = "StackOptimized"
+summary = "Per-item maximum stack sizes from one config file, with item-safety rules. Install on the server and every client."
+description = """
+Sets the maximum stack size of any item or group of items, as a server owner chooses (`config/stackoptimized.toml`, `/stackgui`, `/setmaxstacksize`). A Horizon port of the idea of the Spigot plugin StackOptimized; new code, nothing of the plugin is copied.
+
+- Changes the items' **default** `max_stack_size` component, so the game treats the new size as the normal one.
+- Item-safety rules keep tools, armour and other items with durability or unique data at a stack of 1.
+- Changes apply at the next start.
+
+**Install on the server and on every client** that joins it, with the same config: a client with other stack sizes shows wrong counts.
+
+## What it does and doesn't do
+- **Files:** reads and writes only `config/stackoptimized.toml`.
+- **Network:** no connections of its own.
+- No telemetry, no downloads, nothing started.
+
+MIT licensed.
+"""
+authors = ["roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/stackoptimized-horizon"
+icon = "icons/stackoptimized.png"
+categories = ["utility", "management"]
+tags = ["stack-size", "items", "server", "config"]
+
+[[versions]]
+version = "2.2.0"
+published = "2026-12-22"
+game = "26.3"
+file = "stackoptimized-2.2.0.hmod"
+sha256 = "18f4e1c3e9413f36fc7899831fb5ef5ef0518b6b5f2677e457a0436a2824f6ac"
+changelog = "First registry release, for Horizon Nightly 2026-12-06 (11cd443)."

@@ -1,0 +1,43 @@
+id = "towns_and_towers_horizon"
+kind = "mod"
+name = "Towns and Towers (Horizon loader)"
+summary = "Loads the original Towns and Towers jar in Horizon: new villages, pillager outposts and ships for many biomes. Contains none of the mod's files."
+description = """Adds the villages, pillager outposts and ships of [Towns and Towers](https://modrinth.com/mod/towns-and-towers) to newly generated land in [Horizon](https://github.com/horizon-rust/horizon).
+
+This is an unofficial loader, not a changed copy. It holds only a manifest, a license notice and an icon. On the first launch the launcher asks, then downloads the original, unmodified Towns and Towers 1.13.13 jar from Modrinth and checks it against its SHA-512. Horizon reads the world generation data straight from that jar.
+
+## Using it
+
+- Install it where the world runs: in singleplayer, or on the server.
+- Structures appear only in land generated after you turn it on. To look for one, use `/locate structure towns_and_towers:village_forest`.
+- It replaces the biome lists of vanilla villages, pillager outposts and desert pyramids, as the original does.
+
+## Not available
+
+- Cristel Lib's options, which turn structures off or change how rare they are.
+- The Waystones add-on.
+
+No code, and no network access of its own beyond the launcher's download of the original jar.
+
+## Credit and license
+
+Towns and Towers is by Kubek, Biban_Auriu and Cristelknight999, under [CC-BY-NC-ND-4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). They did not make or endorse this loader. Please support [the original](https://modrinth.com/mod/towns-and-towers).
+
+The loader's own files are MIT. Its icon is original and does not use the mod's artwork.
+"""
+authors = ["Kubek, Biban_Auriu and Cristelknight999 (original Towns and Towers)", "ImJustJoshiin (loader)"]
+owners = ["ImJustJoshiin"]
+owner_ids = [128088240]
+license = "MIT"
+source = "https://github.com/ImJustJoshiin/towns-and-towers-horizon"
+icon = "icons/towns_and_towers_horizon.png"
+categories = ["worldgen", "adventure"]
+tags = ["horizon", "structures", "villages", "outposts"]
+
+[[versions]]
+version = "1.13.13"
+published = "2026-12-22"
+game = "26.3"
+file = "towns_and_towers_horizon-1.13.13.hmod"
+sha256 = "e6883e048b2d5990e66623dae0eccad2c2904a75f9e58f96382119356ab0e72b"
+changelog = "First release: loads the original Towns and Towers 1.13.13 jar."

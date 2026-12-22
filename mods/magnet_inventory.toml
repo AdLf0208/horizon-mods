@@ -1,0 +1,33 @@
+id = "magnet_inventory"
+kind = "native-mod"
+name = "Magnet Inventory"
+summary = "An item magnet that pulls nearby dropped items towards you while you hold it."
+description = """
+An item magnet that pulls nearby dropped items towards you while you hold it.
+
+- Craft the magnet and right-click to turn it on or off. It works only while you hold it.
+- It pulls items within 6 blocks by default (2 to 12) and not through solid blocks. Items are never teleported: the game picks them up as usual.
+- Radius, speed, experience orbs (off by default) and sound are set in `config/magnet_inventory.toml`.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/magnet_inventory"
+icon = "icons/magnet_inventory.png"
+categories = ["game-mechanics"]
+tags = ["magnet", "items"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "magnet_inventory-0.1.0.hmod"
+sha256 = "2f0b6f4d7c3c2592d94d250fb2f9cbb98b26fb446bb4626ba44ddcbbe6282233"
+changelog = "First release."

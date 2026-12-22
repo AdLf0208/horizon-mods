@@ -30,6 +30,33 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "53023e927d3f59fd167925a3eb12abed144475a216f6d3c5b5070ae49a7aa377"
+changelog = """List filter menu (0.2.35): ListFilterPart menu with 18 ghost slots, dye buttons 2/1/1/2, shift-click fill, deny-list click, applied deny [stone] filter keeps stone while dirt crosses; 180 tests (+3); red 50939776562 (177 passed, 3 failed EXIT:101); green 50967108369 on GitHub (fmt/clippy EXIT:0, 180 passed, 0 warnings, package x2 identical 690,349 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase AL, SELFTEST FAIL EXIT:1, 7 frames read-open/deleted). Package sha256 53023e927d3f59fd167925a3eb12abed144475a216f6d3c5b5070ae49a7aa377.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "edc93d162a99cf7952c00f53f8671604cffd24d7f99e812c475371371cbab7b6"
+changelog = """Filter menu mode buttons: AttributeFilterScreen's three mode buttons + indicators mapped to chest-menu slots (lime/yellow/red, active mode count 2), click writes the mode onto the held filter and refreshes, open/refresh read the held mode; mode constants 21/22/23 + MENU_MODE_SLOTS + mode_click + mode_button_counts + unit test; phase AK in game (attribute deny_list [#minecraft:dirt], stone crossed, dirt stayed, both ends parsed). Red hosted 50786723048 (176 passed 1 failed EXIT:101; fmt-only 50781289699); green 50797355146 (177 passed 0 failed, clippy 0 warnings, package x2 identical 686,547 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 edc93d162a99cf7952c00f53f8671604cffd24d7f99e812c475371371cbab7b6.
+"""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "655cd09d8f5f2dc476802fa5fe313e5323e199e6328b3e1fe758a5580a3a14f4"
+changelog = """Attribute filter menu plus air-click guard: the 0.2.32 menu code (Add / Add-inverted / Clear; ghost reference; 2 ghost slots upstream) was finished, proved in game, and the defect the proof exposed fixed: the item release a ctl click delivers with its block press opened the menu and left a chest screen open so the next interact refused; 0.2.33 carries the same-tick guard. 176 tests, 0 clippy warnings; hosted red 50487405054 (5 menu tests failed at todo!() EXIT:101) and 50751618806 (a_block_click_swallows_the_item_use_that_follows_it 175 passed 1 failed EXIT:101), green 50765335731 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (AJ filter menu: added_by from the ghost reference; far chest theurgy:mercury_shard x1, source keeps minecraft:stone x1 both ends parsed), inverted SELFTEST=1 FAIL EXIT:1 (first inversion phase E). Package built twice byte-identical (685,503 B, sha256 655cd09d8f5f2dc476802fa5fe313e5323e199e6328b3e1fe758a5580a3a14f4), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-19"
 game = "26.3"

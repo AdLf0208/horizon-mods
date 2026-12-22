@@ -1,0 +1,19 @@
+[package]
+name = "mod-replay-studio"
+version = "0.1.2"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Replay Studio: a Horizon wasm mod to record, browse and edit replays."
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+# The same versions the SDK uses, so the lock file keeps one of each.
+glam = { version = "0.30", features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.151"
+
+# The SDK build this mod is made for: `cargo horizon-mod update` moves it.
+[package.metadata.horizon]
+sdk = "c666da0ce8ba97d5542e9d321d40f9df10455e29"

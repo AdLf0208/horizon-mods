@@ -3262,7 +3262,11 @@ mod tests {
             s.vanish
                 .as_mut()
                 .unwrap()
-                .set(6, "SecretAdmin", true)
+                .set(
+                    6,
+                    "SecretAdmin",
+                    Some(crate::observer::Original::survival()),
+                )
                 .unwrap();
         });
         host.dims.get_mut("minecraft:the_nether").unwrap().in_place = true;

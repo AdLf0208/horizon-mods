@@ -29,6 +29,89 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.86"
+published = "2026-12-22"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "c6d65f96c68b575ce794a72665b821bcd21d00d51ee11be20bb87e3b8d8146b3"
+changelog = """__index function returning a call's result (0.2.86): reset_call_return_origin clears captured_return_origin before an exactly-one-call return list is evaluated, capture_return_origins adopts it; 577 tests; red 50951802384 (574 passed, 3 failed EXIT:101); attempts 50957397552 fmt, 50959329567 e2e phase CU; green 50963715501 (fmt/clippy EXIT:0, 577 passed, 0 warnings, package x2 identical 366,977 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=newindexcallreturn FAIL EXIT:1, phases before CX green, 15 frames read-open/deleted). Package sha256 c6d65f96c68b575ce794a72665b821bcd21d00d51ee11be20bb87e3b8d8146b3.
+"""
+
+[[versions]]
+version = "0.2.85"
+published = "2026-12-22"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f11a8234c09f701d33d244979e4d28ca3215b70ad567673552a0638e56ba344c"
+changelog = """A metamethod-local alias of a captured table (0.2.85): return-origin alias registry (alias_slots/return_origin_of), cycle/bound-safe provenance resolution, truncation at call exit; e2e phase CW + SELFTEST=newindexalias; 575 tests (+2). Red 50923054767 (573 passed 2 failed EXIT:101); green 50931565541 (fmt/clippy EXIT:0, 575 passed, 0 warnings, package x2 identical 365,974 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=newindexalias FAIL EXIT:1, 14 frames read-open/deleted). Package sha256 f11a8234c09f701d33d244979e4d28ca3215b70ad567673552a0638e56ba344c.
+"""
+
+[[versions]]
+version = "0.2.84"
+published = "2026-12-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "15cb2ad3bc37fa65c021f1c7ca6617ecc8c132518cda43edc84b41e27bc6407a"
+changelog = """An __index function returning its own first parameter: IndexOrigin gained first_parameter; call_function keeps a return origin that is the dispatched function's own first parameter and set_index_value_at redirects: when that parameter still answers the base the walk passed, the remaining keys store at the in-tree entry the walk holds; rebound parameters, parameter paths and other transient origins stay copy-local; recorded precision limits. In game (run 50833773234 phase CV): the __index parameter self-return 1; multi-key 2; rebound parameter stays copy-local nil; third computer unchanged. Red hosted 50816680839 (572 passed 1 failed EXIT:101); green 50833773234 (573 passed 0 failed, clippy 0 warnings, package x2 identical 364,158 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=newindexparameter FAIL EXIT:1, 13 frames read-open/deleted). Package sha256 15cb2ad3bc37fa65c021f1c7ca6617ecc8c132518cda43edc84b41e27bc6407a."""
+
+[[versions]]
+version = "0.2.83"
+published = "2026-12-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "e89123315951fe45f353694670db5a6d10ffd2762970696d287b72ebc41bef26"
+changelog = """Assignment through an __index-provided intermediate: set_index_value walks intermediates as reads do (present entry raw, absent entry consults __index; table descended in place inside the root's metatable, function called with (base, key)); new return-origin channel captures the lvalue a return/name or resolved index path answered and PendingIndexWrite/apply_pending_index_write stores there after root write-back with captured-frame filter and apply-time equality guard. Red hosted 50787700293 (567 passed 5 failed EXIT:101); fmt-only 50798274568; green 50801387273 (572 passed 0 failed, clippy 0 warnings, package x2 identical 363,004 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase CU, inverted SELFTEST=newindexintermediate FAIL EXIT:1 expected [false nil] got [true 1], SHOT_GATE=PASS 12 frames read-open/deleted). Package sha256 e89123315951fe45f353694670db5a6d10ffd2762970696d287b72ebc41bef26."""
+
+[[versions]]
+version = "0.2.82"
+published = "2026-12-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "22a2d244317d4da208c07651f155f69957f300256110f6d92a178bbd53743909"
+changelog = """Pcall-return field-argument tracked root: pcall_writeback function arm registers protected parameter from protected_argument_tracks — arg_tracks first else argument expression root-snapshot paths via snapshot_field_provenances, deduplicated; 557 tests, 0 warnings; hosted red 50698656638 (555 passed 2 failed), green 50709269605 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (CP: sort true 1 2 3, insert true 4 9, sort-before-error false 1 2 3, bounds true 3 1 2; BH tracked-root line now sorted) and SELFTEST=pcallreturnfieldtracked EXIT:1. Package built twice byte-identical (356,981 B, sha256 22a2d244317d4da208c07651f155f69957f300256110f6d92a178bbd53743909), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.81"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "2751bd014e6051fdd5f5bd29ee6513a5f777900e690fbb3cf9694f38d1be8569"
+changelog = """Pcall-return call-index minted: after local ok2,y = pcall(...), y[1] picks the table and sorts the caller's table; minted by registering expanded value's published field path under receiving local in Stmt::Local and Stmt::Assign; 554 tests, 0 warnings; hosted red 50679790828 (552 passed 2 failed), green 50681506621 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (CO: sort true 1 2 3, insert true 4 9, twin true 3 1 2, fresh true 3 1 2, truncated status false 3 1 2, third computer unchanged) and SELFTEST=pcallreturncallindex EXIT:1. Package built twice byte-identical (355,857 B, sha256 2751bd014e6051fdd5f5bd29ee6513a5f777900e690fbb3cf9694f38d1be8569), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.80"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "0c7093d78b0c9b693191d676e3e64ea8afcd197b052d79438df1b5c68934ba94"
+changelog = """Computed-key receiver arbitrary key expression: record evaluated key of every Expr::Index read by key-expression address (Option<PathKey> Str/Number/Bool, None clears stale) and reuse for every key kind at arming; stored path reused verbatim at write-back; 551 tests, 0 warnings; hosted red 50671906643 (548 passed 3 failed), green 50673777233 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (CN lines 1 2 3|true, insert 3 1 2 9|true, twin field 1 3|true, side-effect key 1 9|true, plain-name 1|true) and SELFTEST=pcallmethodcomputedkey EXIT:1. Package built twice byte-identical (354,464 B, sha256 0c7093d78b0c9b693191d676e3e64ea8afcd197b052d79438df1b5c68934ba94), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.79"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "ac31c1d2d4705f84a7c8b8f35d6ec58992a48f5d98f0d7d7a2e44d3eea640d1b"
+changelog = """Computed-key indexed receiver returning itself: method door captures arming flag at entry and resolves indexed receiver path after read, method_receiver_returns carries BTreeMap<usize, ReceiverTarget> with stored path, write-back uses assign_index_path extracted from assign_target plus registered-field snapshot sync; key rebound inside method/argument call stays copy-local, twin field untouched; 548 tests, 0 warnings; hosted red 50655765005 (546 passed 2 failed), green 50666137839 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (CM lines 1 2 3|true, insert 3 1 2 9|true, twin field 1 3|true, rebound key 1 9|true) and SELFTEST=pcallmethodcomputedreceiver EXIT:1. Package built twice byte-identical (353,349 B, sha256 ac31c1d2d4705f84a7c8b8f35d6ec58992a48f5d98f0d7d7a2e44d3eea640d1b), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.78"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "b2396b14ecfcb5887a4029bcb9725866e0be57976485753de42a4dd95ae91a0e"
+changelog = """pcall table write-back indexed receiver: pcall door arms MethodCall target on Index base too; method door builds track from base shape (plain name slot or indexed literal field path b.o -> (frame,b,[o])), existing method_receiver_returns/writeback_table_arg unchanged; 545 tests, 0 warnings; hosted red 50649330298 (543 passed 2 failed), green 50650262228 SHOT_GATE=PASS frames=3 (CL: 1 2 3 true; insert 3 1 2 9 true; twin 3 1 2 true; twin field 1 3 true; third computer unchanged), default e2e PASS EXIT:0 and SELFTEST=pcallmethodindexreceiver EXIT:1. Package built twice byte-identical (351,364 B, sha256 b2396b14ecfcb5887a4029bcb9725866e0be57976485753de42a4dd95ae91a0e), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.77"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "3b8c6ba6727bb11cb19ea17aabe4a05dee2845a443ea5c77e817d5ff94fecf36"
+changelog = """pcall table write-back method receiver: runtime pcall door records AST address of method-call target when protected callable is statically table.sort/table.insert (Index of library table or stored local); method door arms one receiver track for plain-name base, registers param0, reads first return tracks, proves return self in method_receiver_returns, pops track; builtin write-back writes mutated copy into receiver slot via writeback_table_arg; 542 tests, 0 warnings; hosted red 50638207703 (539 passed 3 failed), green 50642912739 SHOT_GATE=PASS frames=2 (CK lines: sort 1 2 3 true; insert 3 1 2 9 true; twin unchanged; rebound sorts; third computer unchanged) and SELFTEST=pcallmethodreceiverwriteback EXIT:1. Package built twice byte-identical (350,276 B, sha256 3b8c6ba6727bb11cb19ea17aabe4a05dee2845a443ea5c77e817d5ff94fecf36), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.76"
 published = "2026-12-19"
 game = "26.3"

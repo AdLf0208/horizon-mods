@@ -40,13 +40,14 @@ header and footer).
 | `/casino`, `/casino roulette\|slots\|crash\|blackjack` | the casino's lobby menu, or a game's table (needs `gambling.enabled` and `casino.enabled`) |
 | `/casino help`, `/casino top`, `/casino stats` | every game's odds and house edge and the limits; today's biggest wins; what you bet, won and may still lose today |
 | `/coinflip accept <player>`, `/coinflip cancel`, `/coinflip list` | takes an offer (a fair coin decides, the winner gets both stakes), withdraws yours, lists those waiting that you may see: yours, those open to anyone and those named for you |
-| `/spawn` | to a safe spot within `places.spawn_radius` of the server's spawn; `/setspawn` (`smp.setspawn`) sets it where you stand |
+| `/spawn` | warns that spawn is a free for all zone (griefing rules do not apply in unclaimed land); run `/spawn` a second time within 15 seconds to confirm, then to a safe spot within `places.spawn_radius` of the server's spawn; `/setspawn` (`smp.setspawn`) sets it where you stand |
 | `/home [name]`, `/sethome [name]`, `/delhome [name]`, `/homes` | your homes (`home` when unnamed): go, set or move one where you stand, delete, list (a line each: click one to go there) |
 | `/warp <name>`, `/warps` | to a warp, the list; `/setwarp <name>`, `/delwarp <name>` for `smp.warp.manage` |
 | `/tpa <player>`, `/tpaccept [player]`, `/tpdeny [player]` | asks to go to a player (60 s to answer); answers a request |
 | `/tpahere <player>` | asks a player to come to you (60 s to answer, `/tpaccept` or `/tpdeny` as for `/tpa`) |
 | `/rtp [near\|spread]`, `/wild` | opens a menu: near the spawn (within 500 blocks) or spread out (500 to 10,000 blocks, the default). `/rtp near` and `/rtp spread` skip the menu. Random safe spot, in the Overworld only; once every 10 seconds |
 | `/rules` | the server's rules |
+| `/guide` | a chest menu that explains the SMP: a home page of topics (economy, market, auction house, land claims, homes, teleporting, teams, trading, chat, rules and reports, getting started); the rules page lists the server's own rules, one item each. Click a topic for a page with one item per command; the arrow goes back. Read-only: a click moves nothing |
 | `/back` | back to where you died, or where your last teleport took you from (warmup and cooldown as any teleport) |
 | `/playtime [player]` | how long you (or a player who is on) have played here |
 | `/claim`, `/claim info`, `/unclaim` | claims the chunk you stand in (all its height), says whose it is, frees it (`smp.claims.override`: anyone's) |
@@ -64,7 +65,7 @@ header and footer).
 | `/team info [team]`, `/team list [page]` | the owner and members of a team; every team, the biggest first, 10 a page |
 | `/team pvp on\|off` | owner: whether teammates' melee hits hurt each other (off by default); applies at once, the team is told |
 | `/team chat <message>`, `/tc`, `/tc <message>` | one message to your team; `/tc` switches your chat between your team and everyone |
-| `/team home [name]`, `/team homes`, `/team sethome <name>`, `/team delhome <name>` | the team's homes: go (warmup, cooldown and `/back` as `/home`), list (click one, "used of cap"), set one where you stand (any member), delete one (the owner any; a member those they set) |
+| `/team home [name]` (`/th [name]`), `/team homes`, `/team sethome <name>`, `/team delhome <name>` | the team's homes: go (warmup, cooldown and `/back` as `/home`), list (click one, "used of cap"), set one where you stand (any member), delete one (the owner any; a member those they set) |
 | `/teamspy` | `smp.teams.spy`: turns on or off reading every team's chat, shown `[TeamSpy] <team> name: message` (remembered) |
 | `/smpadmin team <name> [transfer <player>\|disband]` | `smp.admin.teams`: shows a team, hands it to a member or disbands it, for when its owner is gone for good |
 | `/nick <name>`, `/nick off`, `/nick` | holders of `smp.nick.bypass` (with `ops_only`, the default): another name for you in chat and the Tab list, shown as `~name` (hovering it gives your real one); `/nick off` (anyone with a nickname) takes it off; `/nick` alone says how |
@@ -460,8 +461,9 @@ folder is untouched until the mod first runs on it; it changes no block and no p
 | `claims.json` | each claimed chunk (`<dimension> <chunk x> <chunk z>`) with its owner, whom each owner trusts, and `settings`: for each owner (UUID) the toggles of `/claim settings` that differ from their default (`{"<uuid>": {"doors": true}}`); a file without `settings` reads as every default, which is how claims behaved before |
 | `audit.log` | one JSON line per change, written before the change: `time` (ms), `kind` (`open`, `pay`, `grant`, `ah_listing_fee`...), `amount`, `from`/`to` with their balance before, `by` for an operator, `to_pool`/`from_pool` with `pool_before` and `reason` for a pool's movement, `flow` (`minted` or `burned`) for money the server made or destroyed (a market sale or purchase, the daily reward, `/eco give` and `take`); a trade's line (`trade`: both players, their items and money) comes before its swap, `trade_failed` after one that didn't go through |
 
-`economy.json` is written whole to a temporary file, flushed and renamed over the old one, at most once a server tick
-and when the world closes: a crash leaves the old file or the new one. If it can't be read, the economy stays off (the
+`economy.json` is written whole, as compact JSON on one line (`jq . economy.json` indents it), to a temporary file,
+flushed and renamed over the old one, at most once a server tick and when the world closes: a crash leaves the old file
+or the new one. If it can't be read, the economy stays off (the
 commands say so) rather than start from nothing.
 
 ## Permissions
@@ -564,7 +566,7 @@ server is the owners' decision.
   homes, sethome, delhome), `/tc`, `/teamspy`, `/smpadmin team`, and `/claim trust-team true|false` (see Teams above).
   New permission nodes `smp.teams.spy` and `smp.admin.teams`, new switch part `teams`, new file `teams.json`, new
   `config.json` section `teams`. `/team` replaces vanilla's scoreboard `/team` on the server (the SMP claims the
-  command root) while teams are on. No mod API change.
+  command root) while teams are on, and vanilla's `/teammsg` and `/tm` are removed with it (`/tc` is the team message). No mod API change.
 
 ### 0.38.21
 
@@ -595,3 +597,21 @@ server is the owners' decision.
   first. Use `/order claim` for overflow, even while orders are closed.
 - The sell box flags stale quotes and keeps the original payout protection until you change its contents.
   Order routing accounts for seller tax on the fill, and failed settlements roll back partial audit writes.
+
+### 0.39.2
+
+- New `/guide`: a chest menu that explains every part of the SMP, topic by topic, with each command and what it does. No mod API change.
+
+### 0.39.3
+
+- Set `market.recipe_sell` to `true` to link NPC payouts for crafted items to their ingredients.
+  Reversible storage conversions retain full value. Other recipes use `market.recipe_salvage_percent`
+  (default 85, range 1–100). The feature defaults to off.
+  A container the recipe hands back (milk bucket, honey bottle) comes off the value, and a crafted
+  item never pays more than its own sell price at the base price.
+
+### 0.39.4
+
+- `market.recipe_sell` from 0.39.3 is switched off: recipe-linked selling could create coins (rounding,
+  and recipes that share ingredients). A config that sets it gets an error at start and the market runs
+  as without it.

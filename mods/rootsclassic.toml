@@ -57,6 +57,33 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "3b48d0caef2b3a56b7c9418cd4941487258cee264335c162aa0f25d5df678a22"
+changelog = """Radiant daisy staff component: radiant_steps/start/motion/box/damage/blindness/bounce/axis rules and cast_radiant_daisy beam walk 200+100*size steps starting caster+look*0.5, first living entity in ±0.25 box takes 12+3*(potency+bounce) and blindness 40+20*(potency+bounce), skips player under disablePVP, occluding bounce costs 0.5 potency; 80 tests, 0 warnings; hosted red 50658583055 (26 missing radiant symbols), green 50660852050 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 (cow 1000.0->988.0 + blindness; off-line 10.0->10.0) and SELFTEST=radiant_daisy 50667945022 EXIT:1. Package built twice byte-identical (176,207 B, sha256 3b48d0caef2b3a56b7c9418cd4941487258cee264335c162aa0f25d5df678a22), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "acca6fc25ae45928e7aa3b0863724eb1454acc189f43577b0bc85f194302b3a9"
+changelog = """Lily pad staff component: lily_pad_reach/LILY_PAD_OFFSETS/LILY_PAD_WATER/lily_pad_replaces rules, cast_lily_pad ray-traces reach and writes minecraft:water[level=15] above and four sides where replaceable; 79 tests, 0 warnings; hosted red 50639662164 (10 missing symbols), green 50646372523 SHOT_GATE=PASS frames=28 (14+14 deleted) and family 50651965445, default e2e PASS EXIT:0 (above/west/east/north/south water[level=15], control air read in one ctl script) and SELFTEST=lily_pad EXIT:1. Package built twice byte-identical (173,248 B, sha256 acca6fc25ae45928e7aa3b0863724eb1454acc189f43577b0bc85f194302b3a9), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "8256e2b021849940d76adaf73f812a8a047efd375d23862765da535916c194a2"
+changelog = """Pink tulip staff component: pink_tulip_damage/heal rules, hurts each living target except caster for 3+2*potency and heals caster targets.size()*(1+0.5*potency) once (upstream loop defect fixed); 78 tests, 0 warnings; hosted red 50627630966 (9 E0425), green 50628804070 SHOT_GATE=PASS frames=26, family 50632145226, default e2e PASS EXIT:0 (player 14->16, cows 10->7, control 10->10) and SELFTEST=pink_tulip EXIT:1. Package built twice byte-identical (172,089 B, sha256 8256e2b021849940d76adaf73f812a8a047efd375d23862765da535916c194a2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"

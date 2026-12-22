@@ -40,6 +40,39 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.70"
+published = "2026-12-22"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "34bf9e204b0050e82b8c98337b2f3ac7619478dd9ea1dbad14c52ba41b777645"
+changelog = """Energy Laser Relay range upgrade + prune (0.2.70): laser range upgrade insert/take with take_hand_allowed main-hand-only fix and range/prune rules; in-game relay range scenarios, focused SELFTEST=laser-range FAIL EXIT:1; 274 tests +2 red run 50811887952 (270 passed / 2 failed at todo!), green 50953922326 (clippy 0 warnings, package x2 identical, check/fits EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1), focused 50978764276; 20 frames read-open/deleted. Package sha256 34bf9e204b0050e82b8c98337b2f3ac7619478dd9ea1dbad14c52ba41b777645."""
+
+[[versions]]
+version = "0.2.69"
+published = "2026-12-21"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "a87697934428dd65592b8ea2315036758e52782bd86f0ddf41849ee0ac9b4c1a"
+changelog = """Energy Laser Relay network: basic/advanced/extreme relays (caps 1,000 / 10,000 / 100,000 FE); 100 FE charge crossed one basic relay as exactly 95, unlinked relay kept 100 with crusher unchanged, advanced delivered 92, extreme 90; fuelled generator fed a linked network whose crusher stayed empty until the Laser Wrench linked it. 269 tests, fmt/clippy EXIT:0 (0 warnings); hosted green (BUILD_CMP=identical 778,810 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS, inverted SELFTEST=1 FAIL EXIT:1; focused inversion run 50773475791 FAIL SELFTEST laser-relay the relay delivered 95 FE to the far crusher EXIT:1). Recorded gaps: exact relay shape blocked(shape-union-16-box-limit) 22 maximal boxes vs cap 16 (shipped 16-box subset covers 464/472 voxels); range/invisibility upgrade slot not carried (range fixed 15); item/fluid relays not carried; transfer gates unit-tested only. Package sha256 a87697934428dd65592b8ea2315036758e52782bd86f0ddf41849ee0ac9b4c1a."""
+
+[[versions]]
+version = "0.2.68"
+published = "2026-12-21"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "2643b92003a8b24eca375da11face5e3edcf2ac2e144a62e3eb4c24457f90e33"
+changelog = """Battery Box: runtime rules, batterybox module, charger/breakerplacer support; charged battery (4,000 FE) goes into box A, a pulse enables it and it empties into B exactly (B component 4,000), a stick pushes nothing, a lone box keeps 4,000; 260 tests, 0 warnings; hosted red 50666336072 (253 passed 5 failed), green 50708694006 SHOT_GATE=PASS frames=36 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=battery-box 50717906568 EXIT:1. Package built twice byte-identical (750,774 B, sha256 2643b92003a8b24eca375da11face5e3edcf2ac2e144a62e3eb4c24457f90e33), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.67"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "85a6c74280f70989c1e465174c6cd2d04857b3eae6fe38a1848ecdad87f9845c"
+changelog = """Energizer and Enervator item-charging pair: two-slot block entities with 50,000 FE buffers (Energizer 1000 in/0 out, Enervator 0/1000) using horizon:item_energy on single_battery (200,000 FE, 1000 transfer) and block energy capability; Energizer moves FE into item and outputs full battery, Enervator drains battery into buffer and shares FE to sides; 253 tests, 0 warnings; hosted red 50618612496 (245 passed 5 failed), green 50652136298 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (stick energizer 4000/50000 -> single_battery 4000/200000 and buffer 0; Enervator drains battery to buffer then feeds crusher 4000/60000; generator-fed stable energizer -> battery 1000) and SELFTEST=energizer EXIT:1. Package built twice byte-identical (737,712 B, sha256 85a6c74280f70989c1e465174c6cd2d04857b3eae6fe38a1848ecdad87f9845c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.66"
 published = "2026-12-20"
 game = "26.3"

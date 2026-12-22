@@ -1,10 +1,11 @@
 //! The server half of proximity voice chat on a Horizon dedicated server. The relay (`relay/`, plain
 //! Rust with its tests over real UDP sockets) opens its UDP port when the first voice chat client asks
-//! for a secret, hears the clients' `voicechat:` plugin channels, and learns each tick where every
-//! player is. A player without a voice chat client is never sent anything.
+//! for a secret, hears the clients' `voicechat:` plugin channels, and tracks visible voice participants
+//! each tick. A player without a voice chat client is never sent anything.
 mod config;
 pub mod relay;
 
+use std::collections::BTreeSet;
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
@@ -52,11 +53,13 @@ struct State {
     /// None until a dedicated server started, or when its config does not read: the mod does nothing.
     config: Option<Config>,
     relay: Relay,
+    requests: BTreeSet<u128>,
 }
 
 static STATE: Mutex<State> = Mutex::new(State {
     config: None,
     relay: Relay::Off,
+    requests: BTreeSet::new(),
 });
 
 fn state() -> MutexGuard<'static, State> {
@@ -67,19 +70,19 @@ fn log(host: &mut dyn ServerHost, level: ConsoleLevel, line: &str) {
     let _ = host.messages().console_log(ID, level, line);
 }
 
-fn players(host: &dyn ServerHost) -> Vec<Player> {
-    host.players()
-        .server_players()
-        .into_iter()
-        .filter_map(|p| {
-            Some(Player {
-                uuid: p.uuid(),
-                name: p.name(host)?,
-                dimension: p.dimension(host).map(|d| d.to_string()).unwrap_or_default(),
-                position: p.entity().position(host).unwrap_or_default(),
-            })
-        })
-        .collect()
+/// The global tick sees local and remote players through the shared regional roster.
+/// Only a confirmed visible player with a known position can participate.
+fn visible_player(host: &dyn ServerHost, uuid: u128) -> Option<Player> {
+    let player = host.player(uuid)?;
+    if player.hidden(host) != Some(None) {
+        return None;
+    }
+    Some(Player {
+        uuid,
+        name: player.name(host)?,
+        dimension: player.dimension(host)?.to_string(),
+        position: player.entity().position(host)?,
+    })
 }
 
 /// The running relay, if any. Never held while calling the host.
@@ -90,14 +93,15 @@ fn running() -> Option<Arc<Server>> {
     }
 }
 
-/// The relay for a message from `channel`: running, or started now when a client asks for a secret.
-fn relay_for(host: &mut dyn ServerHost, channel: &str) -> Option<Arc<Server>> {
+/// Only the global tick starts the relay, so simultaneous requests on two regions
+/// cannot race to bind the socket and overwrite a successful start with a failure.
+fn relay_for_tick(host: &mut dyn ServerHost, requested: bool) -> Option<Arc<Server>> {
     let config = {
         let state = state();
         if let Relay::Running(server) = &state.relay {
             return Some(server.clone());
         }
-        if channel != proto::REQUEST_SECRET {
+        if !requested {
             return None;
         }
         if let Relay::Failed(at) = state.relay
@@ -144,27 +148,52 @@ impl IPayloadHandler for FromPlayer {
         context: &mut dyn IPayloadContext,
     ) -> Result<(), PayloadHandleError> {
         let failed = |e| PayloadHandleError::Failed(format!("{e:?}"));
-        let player = context.player().map_err(failed)?.uuid();
+        let player = context.player().map_err(failed)?;
         let host = context.server_host().map_err(failed)?;
-        let Some(server) = relay_for(host, self.0) else {
+        let uuid = player.uuid();
+        if player.hidden(host) != Some(None) {
+            if let Some(server) = running() {
+                server.left(uuid);
+            }
             return Ok(());
-        };
-        // A player who joined since the last tick (or a relay that just started): learn who is on
-        // first. Not for every message: it lists every player.
-        if !server.knows(player) {
-            server.tick(players(host));
         }
-        server.message(player, self.0, &payload.0);
+        if self.0 == proto::REQUEST_SECRET {
+            if payload.0 == proto::COMPATIBILITY_VERSION.to_be_bytes() {
+                state().requests.insert(uuid);
+            }
+        } else if let Some(server) = running() {
+            server.message(uuid, self.0, &payload.0);
+        }
         Ok(())
     }
 }
 
-/// The relay learns where everyone is, and its messages leave for the players' clients.
+/// Refresh only voice participants, including new requests. Removing a hidden player
+/// revokes their UDP key and group membership before the next roster is sent.
 fn tick(host: &mut dyn ServerHost) {
-    let Some(server) = running() else {
+    let requests = std::mem::take(&mut state().requests);
+    let Some(server) = relay_for_tick(host, !requests.is_empty()) else {
+        // Clients ask once: keep their requests for when the port opens.
+        state().requests.extend(requests);
         return;
     };
-    server.tick(players(host));
+    let mut participants = server.participants();
+    participants.extend(&requests);
+    if participants.is_empty() {
+        return;
+    }
+    let players = participants
+        .into_iter()
+        .filter_map(|uuid| visible_player(host, uuid))
+        .collect();
+    server.tick(players);
+    for uuid in requests {
+        server.message(
+            uuid,
+            proto::REQUEST_SECRET,
+            &proto::COMPATIBILITY_VERSION.to_be_bytes(),
+        );
+    }
     for (player, channel, data) in server.outgoing(PER_TICK) {
         let Some(player) = host.player(player) else {
             continue;
@@ -350,7 +379,12 @@ impl Hooks for VoiceChat {
 
     /// The world closing: the port closes too.
     fn server_stopping(&self, _: &mut dyn ServerHost, _: &mut ServerStoppingEvent) {
-        let relay = std::mem::replace(&mut state().relay, Relay::Off);
+        let relay = {
+            let mut state = state();
+            state.requests.clear();
+            state.config = None;
+            std::mem::replace(&mut state.relay, Relay::Off)
+        };
         drop(relay);
     }
 
@@ -362,6 +396,7 @@ impl Hooks for VoiceChat {
 
     /// A player left: the relay forgets them and tells the others.
     fn player_logged_out(&self, _: &mut dyn ServerHost, event: &mut PlayerLoggedOutEvent<'_>) {
+        state().requests.remove(&event.player);
         if let Some(server) = running() {
             server.left(event.player);
         }

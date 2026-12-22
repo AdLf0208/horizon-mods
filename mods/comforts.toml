@@ -28,6 +28,24 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-21"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "0b73e5eccbad6adde39a495b4912257a76c257e0878f32cd6cbe62f48ee7bd0b"
+changelog = """Early-wake phantom restore (D11): WakeDuties/wake_duties(block_id, phantom_before) restore the recorded phantom timer when the pin wakes a sleeper whose bed is gone and player_bed_leave fires with the head position already air; bag wake effects/break roll run only while the bag stands. Red hosted 50762495269 (5x E0425 wake_duties EXIT:101); green 50773363712 (48 passed 0 failed, clippy 0 warnings, package x2 identical 174,807 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 14 frames read-open/deleted; D11 head air, time_since_rest 306->338 delta 32); family inversion 50779972208 (selftest_name=early-wake, inverted leg FAIL EXIT:1, 14 frames read-open/deleted). Package sha256 0b73e5eccbad6adde39a495b4912257a76c257e0878f32cd6cbe62f48ee7bd0b.
+"""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "77ed2440453b72812d019b78c55dae975f11bcd16adaf30b172f325ed2ac05d8"
+changelog = """Phantom-rest restore fixed: deep_delta = before.saturating_sub(current) exact property current + deep_delta(before,current) == before (prior overshoot +100 ticks); in-game D10 tsr objective proves sleepingBagsStopPhantoms true 7238->10; false restore 312->340 delta 28 (<90); hammocksStopPhantoms false noon hammock 568->598; 47 tests, 0 warnings; hosted red 50624395217 (46 passed 1 failed before 1000 current 0 left 1100), green 50627153412 SHOT_GATE=PASS frames=20 (10+10 deleted), family 50630779027, default e2e PASS EXIT:0 and SELFTEST=phantom-rest EXIT:1. Package built twice byte-identical (174,144 B, sha256 77ed2440453b72812d019b78c55dae975f11bcd16adaf30b172f325ed2ac05d8), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-20"
 game = "26.3"

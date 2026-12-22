@@ -1,0 +1,47 @@
+id = "sound_physics"
+kind = "native-mod"
+name = "Sound Physics"
+summary = "Walls muffle sounds, caves echo, and a sound around a corner comes from the opening. A port of Sound Physics Remastered by henkelmax."
+description = """
+Walls muffle sounds, caves echo, and a sound around a corner comes from the opening.
+
+A Horizon port of [Sound Physics Remastered](https://modrinth.com/mod/sound-physics-remastered) by henkelmax ([source](https://github.com/henkelmax/sound-physics-remastered)), which continues [Sound Physics Fabric](https://github.com/vlad2305m/Sound-Physics-Fabric) by vlad2305m, from [Sound Physics](https://github.com/sonicether/Sound-Physics) by Sonic Ether. The acoustics, the block values and the settings are translated from the original's Java source (version 1.5.5+26.3) to Rust. GPL-3.0, as the original.
+
+**What it does**
+
+- Blocks between you and a sound take away its high notes and some of its volume: wool more than stone, glass and snow little, slabs and fences less than whole blocks.
+- Rays bounce off the blocks around each sound. Stone and metal ring, wool and moss don't; a small room answers at once, a large cave rings for seconds.
+- A sound behind a wall is heard from the doorway or tunnel it reaches you through.
+- Water muffles sounds, and air takes the high notes of far ones.
+- 26 settings on Options > Mods, in English and Russian, with the original's defaults. Values for single blocks, tags and sounds go in files in the original's format.
+
+Only the client needs it; it works on any server and changes no gameplay.
+
+**Differences from the original:** Horizon has three fixed echoes (room, hall, cavern) instead of four tuned ones, so the echo is close to the original's but not the same. Music discs are left alone. A sound keeps the direction it started with. There is no attenuation factor, no sound distance allowance and no Simple Voice Chat support.
+
+Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning.
+"""
+authors = ["OrangeRosee"]
+owners = ["OrangeRosee"]
+owner_ids = [365007340]
+license = "GPL-3.0-only"
+source = "https://github.com/OrangeRosee/sound_physics"
+icon = "icons/sound_physics.png"
+categories = ["utility"]
+tags = ["sound", "audio", "echo", "port"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-22"
+game = "26.3"
+file = "sound_physics-0.1.1.hmod"
+sha256 = "925db8298e38129a4879611928663ea86b4002a0d66715eeceaa197169722d38"
+changelog = "The original's icon inside the mod. No change to the sound."
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-21"
+game = "26.3"
+file = "sound_physics-0.1.0.hmod"
+sha256 = "2a80fa538075c0754b451fe03dea0ee121fac441961ac4ddf38dbb05bbee1f7d"
+changelog = "First release: a port of Sound Physics Remastered 1.5.5+26.3. Pinned to Horizon c666da0 and Horizon Mixins 4b21053."

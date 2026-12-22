@@ -244,6 +244,22 @@ pub fn read_json_or_salvage<T: serde::de::DeserializeOwned + serde::Serialize + 
     Ok(salvaged)
 }
 
+/// Whether a damaged copy of `path` is kept beside it, or that can't be told.
+pub fn kept_aside(path: &Path) -> bool {
+    let (Some(dir), Some(name)) = (path.parent(), path.file_name().and_then(|n| n.to_str())) else {
+        return true;
+    };
+    let broken = format!("{name}.broken");
+    match fs::read_dir(dir) {
+        Ok(mut files) => files.any(|f| {
+            f.map_or(true, |f| {
+                f.file_name().to_string_lossy().starts_with(&broken)
+            })
+        }),
+        Err(e) => e.kind() != io::ErrorKind::NotFound,
+    }
+}
+
 /// Every UUID written in `text`, for a damaged file whose keys are UUIDs.
 pub fn uuids_in(text: &str) -> Vec<u128> {
     let mut found: Vec<u128> = (0..text.len().saturating_sub(35))

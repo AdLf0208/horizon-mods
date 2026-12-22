@@ -28,7 +28,7 @@ pub struct Recipe {
 pub struct Loop {
     pub item: String,
     /// What the market pays for one.
-    pub sell: i64,
+    pub sell: f64,
     /// The least one costs, bought or crafted.
     pub cost: f64,
 }
@@ -116,7 +116,7 @@ pub fn finalize(mut recipes: Vec<Recipe>) -> Vec<Recipe> {
 }
 
 /// What using `item` in a recipe leaves behind, if anything.
-fn remainder_of(item: &str) -> Option<&'static str> {
+pub(super) fn remainder_of(item: &str) -> Option<&'static str> {
     REMAINDERS
         .iter()
         .find(|(from, _)| *from == item)
@@ -186,19 +186,628 @@ pub fn costs(prices: &BTreeMap<String, Price>, recipes: &[Recipe]) -> BTreeMap<S
 
 /// The items the market buys for more than they cost to get from it.
 pub fn loops(prices: &BTreeMap<String, Price>, recipes: &[Recipe]) -> Vec<Loop> {
-    let cost = costs(prices, recipes);
-    prices
+    let sells = prices
         .iter()
-        .filter(|(_, p)| p.sell > 0)
-        .filter_map(|(id, p)| {
+        .map(|(id, p)| (id.clone(), p.sell as f64))
+        .collect();
+    loops_at(prices, &sells, recipes)
+}
+
+/// [`loops`] with what a batch brings per item, unrounded: a recipe-linked
+/// item pays a batch at once, so flooring one unit would hide a loop.
+pub fn loops_at(
+    prices: &BTreeMap<String, Price>,
+    sells: &BTreeMap<String, f64>,
+    recipes: &[Recipe],
+) -> Vec<Loop> {
+    let cost = costs(prices, recipes);
+    sells
+        .iter()
+        .filter(|(_, sell)| **sell > 0.0)
+        .filter_map(|(id, &sell)| {
             let c = *cost.get(id)?;
-            (p.sell as f64 > c + 1e-9).then(|| Loop {
+            (sell > c + 1e-9).then(|| Loop {
                 item: id.clone(),
-                sell: p.sell,
+                sell,
                 cost: c,
             })
         })
         .collect()
+}
+
+/// One ingredient slot in a recipe-linked decomposition: `num / den` units of
+/// whichever candidate base item in `choices` currently has the lowest live
+/// NPC sell price (usually a single item, e.g. `["minecraft:diamond"]`;
+/// multiple items for tag-based slots like `#logs`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct IngredientSlot {
+    pub choices: Vec<String>,
+    pub num: u64,
+    pub den: u64,
+}
+
+/// Cycle-proof recipe-linked NPC sell decomposition for a derived item.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RecipeLink {
+    /// True for exact bidirectional storage conversions (`N× A ↔ 1× B`,
+    /// including 3-tier `nugget ↔ ingot ↔ block` chains): pays 100%.
+    /// False for one-way crafted/smelted/stonecut items: pays `recipe_salvage_percent`%.
+    pub reversible: bool,
+    /// Flattened base-item slots per 1 unit of the derived item.
+    /// Every item in `choices` is a base item with `base.sell > 0` (never
+    /// another derived item, so cycles are impossible). Empty when all
+    /// cheapest ingredients have `base.sell == 0` (NPC sell = 0).
+    pub slots: Vec<IngredientSlot>,
+    /// Primary direct source for concise `/worth` display on reversible links
+    /// (e.g. `("minecraft:diamond", 9, 1)` for `diamond_block`).
+    pub display_source: Option<(String, u64, u64)>,
+}
+
+fn gcd_u128(mut a: u128, mut b: u128) -> u128 {
+    while b != 0 {
+        let t = a % b;
+        a = b;
+        b = t;
+    }
+    a.max(1)
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Rat(u64, u64);
+
+impl Rat {
+    fn new(num: u128, den: u128) -> Self {
+        if num == 0 || den == 0 {
+            return Self(0, 1);
+        }
+        let g = gcd_u128(num, den);
+        let n = (num / g).min(u128::from(u64::MAX)) as u64;
+        let d = (den / g).clamp(1, u128::from(u64::MAX)) as u64;
+        Self(n, d)
+    }
+
+    fn mul(self, other: Self) -> Self {
+        Self::new(
+            u128::from(self.0).saturating_mul(u128::from(other.0)),
+            u128::from(self.1).saturating_mul(u128::from(other.1)),
+        )
+    }
+
+    fn add(self, other: Self) -> Self {
+        if self.0 == 0 {
+            return other;
+        }
+        if other.0 == 0 {
+            return self;
+        }
+        let g = gcd_u128(u128::from(self.1), u128::from(other.1));
+        let d1 = u128::from(self.1) / g;
+        let d2 = u128::from(other.1) / g;
+        let num = u128::from(self.0)
+            .saturating_mul(d2)
+            .saturating_add(u128::from(other.0).saturating_mul(d1));
+        let den = u128::from(self.1).saturating_mul(d2);
+        Self::new(num, den)
+    }
+
+    fn to_f64(self) -> f64 {
+        self.0 as f64 / self.1.max(1) as f64
+    }
+}
+
+#[derive(Clone, Debug)]
+struct Decomp {
+    raw_val: f64,
+    derived: bool,
+    slots: Vec<IngredientSlot>,
+}
+
+fn merge_slots(raw: Vec<IngredientSlot>) -> Vec<IngredientSlot> {
+    let mut map: BTreeMap<Vec<String>, Rat> = BTreeMap::new();
+    for mut slot in raw {
+        if slot.num == 0 || slot.den == 0 || slot.choices.is_empty() {
+            continue;
+        }
+        slot.choices.sort();
+        slot.choices.dedup();
+        let add = Rat::new(u128::from(slot.num), u128::from(slot.den));
+        map.entry(slot.choices)
+            .and_modify(|r| *r = r.add(add))
+            .or_insert(add);
+    }
+    map.into_iter()
+        .filter(|(_, r)| r.0 > 0)
+        .map(|(choices, r)| IngredientSlot {
+            choices,
+            num: r.0,
+            den: r.1,
+        })
+        .collect()
+}
+
+fn depends_on(decomp: &Decomp, target: &str) -> bool {
+    decomp
+        .slots
+        .iter()
+        .any(|s| s.choices.iter().any(|c| c == target))
+}
+
+fn has_derived_ref(slots: &[IngredientSlot], best: &BTreeMap<String, Decomp>) -> bool {
+    slots.iter().any(|s| {
+        s.choices
+            .iter()
+            .any(|c| best.get(c).is_some_and(|d| d.derived))
+    })
+}
+
+/// Computes the cycle-proof recipe-linked NPC sell decomposition graph for
+/// Option B (`market.recipe_sell == true`).
+///
+/// - Exact bidirectional `N:1` storage conversions (`N× A ↔ 1× B`, `N > 1`,
+///   including 3-tier `nugget ↔ ingot ↔ block` chains) pin the unit/middle
+///   canonical item as a base curve and decompose the compressed block (and
+///   nugget) to it at `100%` (`reversible = true`).
+/// - Exact `1:1` bidirectional cycles (e.g. `cobblestone ↔ stone`) pin both
+///   items as base curves.
+/// - One-way crafted/smelted/stonecut items pick their cheapest ingredient
+///   decomposition (anti-stonecutter / anti-substitute exploit) and flatten
+///   transitively to base items (`reversible = false`, paid at `salvage_percent`%).
+pub fn decompose(
+    items: &BTreeMap<String, Price>,
+    recipes: &[Recipe],
+    salvage_percent: u32,
+) -> BTreeMap<String, RecipeLink> {
+    use std::collections::{BTreeSet, VecDeque};
+
+    // 1. Collect single-input, single-choice conversions for reversible & 1:1 detection.
+    let mut single_in: BTreeMap<(&str, &str), Vec<(u32, u32)>> = BTreeMap::new();
+    for r in recipes {
+        if r.count == 0 || r.inputs.len() != 1 || r.inputs[0].0.len() != 1 {
+            continue;
+        }
+        let src = r.inputs[0].0[0].as_str();
+        let dst = r.result.as_str();
+        if src != dst && r.inputs[0].1 > 0 {
+            single_in
+                .entry((src, dst))
+                .or_default()
+                .push((r.inputs[0].1, r.count));
+        }
+    }
+
+    // Detect exact bidirectional N:1 pairs (N > 1): N× A -> 1× B and 1× B -> N× A.
+    let mut rev_adj: BTreeMap<String, Vec<(String, Rat)>> = BTreeMap::new();
+    let mut in_deg: BTreeMap<String, usize> = BTreeMap::new();
+    let mut out_deg: BTreeMap<String, usize> = BTreeMap::new();
+    for (&(a, b), pairs) in &single_in {
+        for &(in_c, out_c) in pairs {
+            if out_c == 1
+                && in_c > 1
+                && single_in
+                    .get(&(b, a))
+                    .is_some_and(|rev| rev.iter().any(|&(in2, out2)| in2 == 1 && out2 == in_c))
+            {
+                rev_adj
+                    .entry(a.to_owned())
+                    .or_default()
+                    .push((b.to_owned(), Rat(u64::from(in_c), 1)));
+                rev_adj
+                    .entry(b.to_owned())
+                    .or_default()
+                    .push((a.to_owned(), Rat(1, u64::from(in_c))));
+                *out_deg.entry(a.to_owned()).or_default() += 1;
+                *in_deg.entry(b.to_owned()).or_default() += 1;
+            }
+        }
+    }
+    for edges in rev_adj.values_mut() {
+        edges.sort_by(|a, b| a.0.cmp(&b.0));
+        edges.dedup_by(|a, b| a.0 == b.0);
+    }
+
+    let mut pinned_base: BTreeSet<String> = BTreeSet::new();
+    let mut rev_links: BTreeMap<String, (String, Rat)> = BTreeMap::new();
+    let mut visited: BTreeSet<String> = BTreeSet::new();
+    let rev_nodes: Vec<String> = rev_adj.keys().cloned().collect();
+    for start in rev_nodes {
+        if !visited.insert(start.clone()) {
+            continue;
+        }
+        let mut comp = Vec::new();
+        let mut q = VecDeque::new();
+        q.push_back(start);
+        while let Some(u) = q.pop_front() {
+            comp.push(u.clone());
+            if let Some(neighbors) = rev_adj.get(&u) {
+                for (v, _) in neighbors {
+                    if visited.insert(v.clone()) {
+                        q.push_back(v.clone());
+                    }
+                }
+            }
+        }
+        comp.sort();
+        // Canonical root: middle tier in a 3-tier chain (nugget <-> ingot <-> block),
+        // else unit tier (in-degree 0, e.g. diamond in diamond <-> diamond_block).
+        let is_sellable = |id: &String| items.get(id).is_some_and(|p| p.sell > 0);
+        let root = comp
+            .iter()
+            .find(|u| {
+                in_deg.get(*u).copied().unwrap_or(0) > 0
+                    && out_deg.get(*u).copied().unwrap_or(0) > 0
+                    && is_sellable(u)
+            })
+            .or_else(|| {
+                comp.iter().find(|u| {
+                    in_deg.get(*u).copied().unwrap_or(0) > 0
+                        && out_deg.get(*u).copied().unwrap_or(0) > 0
+                        && items.contains_key(*u)
+                })
+            })
+            .or_else(|| {
+                comp.iter()
+                    .find(|u| in_deg.get(*u).copied().unwrap_or(0) == 0 && is_sellable(u))
+            })
+            .or_else(|| {
+                comp.iter()
+                    .find(|u| in_deg.get(*u).copied().unwrap_or(0) == 0 && items.contains_key(*u))
+            })
+            .cloned();
+        let Some(root) = root else {
+            continue;
+        };
+        pinned_base.insert(root.clone());
+        let mut ratios: BTreeMap<String, Rat> = BTreeMap::new();
+        ratios.insert(root.clone(), Rat(1, 1));
+        let mut bfs = VecDeque::new();
+        bfs.push_back(root.clone());
+        while let Some(u) = bfs.pop_front() {
+            let cur = ratios[&u];
+            if let Some(neighbors) = rev_adj.get(&u) {
+                for (v, mult) in neighbors {
+                    if !ratios.contains_key(v) {
+                        ratios.insert(v.clone(), cur.mul(*mult));
+                        bfs.push_back(v.clone());
+                    }
+                }
+            }
+        }
+        for (u, ratio) in ratios {
+            if u != root {
+                rev_links.insert(u, (root.clone(), ratio));
+            }
+        }
+    }
+
+    // 2. Pin 1:1 bidirectional cycles (e.g. cobblestone <-> stone) as base items.
+    for (&(a, b), pairs) in &single_in {
+        if pairs.iter().any(|&(in_c, out_c)| in_c == 1 && out_c == 1)
+            && single_in
+                .get(&(b, a))
+                .is_some_and(|rev| rev.iter().any(|&(in2, out2)| in2 == 1 && out2 == 1))
+        {
+            pinned_base.insert(a.to_owned());
+            pinned_base.insert(b.to_owned());
+        }
+    }
+
+    // 3. Seed base items and reversible links.
+    let mut best: BTreeMap<String, Decomp> = BTreeMap::new();
+    for (u, p) in items {
+        if let Some((root, ratio)) = rev_links.get(u) {
+            let root_sell = items.get(root).map_or(0, |rp| rp.sell);
+            let slots = if root_sell > 0 {
+                vec![IngredientSlot {
+                    choices: vec![root.clone()],
+                    num: ratio.0,
+                    den: ratio.1,
+                }]
+            } else {
+                Vec::new()
+            };
+            best.insert(
+                u.clone(),
+                Decomp {
+                    raw_val: ratio.to_f64() * root_sell as f64,
+                    derived: true,
+                    slots,
+                },
+            );
+        } else if p.sell > 0 {
+            best.insert(
+                u.clone(),
+                Decomp {
+                    raw_val: p.sell as f64,
+                    derived: false,
+                    slots: vec![IngredientSlot {
+                        choices: vec![u.clone()],
+                        num: 1,
+                        den: 1,
+                    }],
+                },
+            );
+        } else {
+            best.insert(
+                u.clone(),
+                Decomp {
+                    raw_val: 0.0,
+                    derived: false,
+                    slots: Vec::new(),
+                },
+            );
+        }
+    }
+
+    // 4. Bellman-Ford minimum-cost decomposition for one-way recipes.
+    let haircut = f64::from(salvage_percent.clamp(1, 100)) / 100.0;
+    let max_rounds = recipes.len().clamp(1, 32);
+    for _ in 0..max_rounds {
+        let mut changed = false;
+        for r in recipes {
+            if r.count == 0 || pinned_base.contains(&r.result) || rev_links.contains_key(&r.result)
+            {
+                continue;
+            }
+            // Items whose sell side is closed in config stay non-sellable base 0.
+            if items.get(&r.result).is_some_and(|p| p.sell <= 0) {
+                continue;
+            }
+            let mut tot_val = 0.0;
+            let mut raw_slots: Vec<IngredientSlot> = Vec::new();
+            let mut makeable = true;
+            for (choices, n) in &r.inputs {
+                let mut cands: Vec<(f64, &String)> = Vec::new();
+                for c in choices {
+                    if c == &r.result {
+                        continue;
+                    }
+                    let Some(d) = best.get(c) else {
+                        continue;
+                    };
+                    if depends_on(d, &r.result) {
+                        continue;
+                    }
+                    let rem = remainder_of(c)
+                        .filter(|left| *left != r.result)
+                        .and_then(|left| best.get(left))
+                        .map_or(0.0, |ld| ld.raw_val);
+                    let eff = (d.raw_val - rem).max(0.0);
+                    cands.push((eff, c));
+                }
+                if cands.is_empty() {
+                    makeable = false;
+                    break;
+                }
+                cands.sort_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.cmp(b.1)));
+                let min_c = cands[0].0;
+                tot_val += min_c * f64::from(*n);
+                if min_c <= 1e-9 {
+                    // Cheapest choice has 0 sell value (e.g. cobblestone/furnace).
+                    continue;
+                }
+                let tied: Vec<&String> = cands
+                    .iter()
+                    .take_while(|(v, _)| (*v - min_c).abs() <= 1e-9)
+                    .map(|(_, c)| *c)
+                    .collect();
+                let scale = Rat::new(u128::from(*n), u128::from(r.count));
+                // If all tied-cheapest choices decompose to a single slot with the
+                // same rational ratio (e.g. all 8 wood logs at 1/1, or all 8 wood
+                // planks at 1/4), pool their base choices into one slot so live
+                // quoting always picks the cheapest drifted curve!
+                let first_slots = &best[tied[0]].slots;
+                if first_slots.len() == 1
+                    && tied.iter().all(|c| {
+                        let s = &best[*c].slots;
+                        s.len() == 1
+                            && s[0].num == first_slots[0].num
+                            && s[0].den == first_slots[0].den
+                    })
+                {
+                    let mut pooled = Vec::new();
+                    for c in &tied {
+                        pooled.extend(best[*c].slots[0].choices.iter().cloned());
+                    }
+                    let ratio = Rat(first_slots[0].num, first_slots[0].den).mul(scale);
+                    raw_slots.push(IngredientSlot {
+                        choices: pooled,
+                        num: ratio.0,
+                        den: ratio.1,
+                    });
+                } else {
+                    for s in first_slots {
+                        let ratio = Rat(s.num, s.den).mul(scale);
+                        raw_slots.push(IngredientSlot {
+                            choices: s.choices.clone(),
+                            num: ratio.0,
+                            den: ratio.1,
+                        });
+                    }
+                }
+            }
+            if !makeable {
+                continue;
+            }
+            let raw_val = tot_val / f64::from(r.count);
+            let slots = merge_slots(raw_slots);
+            let adopt = match best.get(&r.result) {
+                None => true,
+                Some(cur) if !cur.derived => raw_val * haircut <= cur.raw_val + 1e-9,
+                Some(cur) => {
+                    raw_val < cur.raw_val - 1e-9
+                        || ((raw_val - cur.raw_val).abs() <= 1e-9
+                            && slots != cur.slots
+                            && has_derived_ref(&cur.slots, &best))
+                }
+            };
+            if adopt {
+                best.insert(
+                    r.result.clone(),
+                    Decomp {
+                        raw_val,
+                        derived: true,
+                        slots,
+                    },
+                );
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+
+    // 5. Emit RecipeLinks for all derived configured items, ensuring every slot
+    //    references only base items.
+    let mut out = BTreeMap::new();
+    for (id, p) in items {
+        if p.sell <= 0 {
+            continue;
+        }
+        let Some(d) = best.get(id) else {
+            continue;
+        };
+        if !d.derived {
+            continue;
+        }
+        let (reversible, display_source) = match rev_links.get(id) {
+            Some((root, ratio)) => (true, Some((root.clone(), ratio.0, ratio.1))),
+            None => (false, None),
+        };
+        let slots = flatten_slots(&d.slots, &best, 0);
+        out.insert(
+            id.clone(),
+            RecipeLink {
+                reversible,
+                slots,
+                display_source,
+            },
+        );
+    }
+    out
+}
+
+fn flatten_slots(
+    slots: &[IngredientSlot],
+    best: &BTreeMap<String, Decomp>,
+    depth: u32,
+) -> Vec<IngredientSlot> {
+    if depth >= 16 || !has_derived_ref(slots, best) {
+        return slots.to_vec();
+    }
+    let mut out = Vec::new();
+    for s in slots {
+        let scale = Rat(s.num, s.den);
+        let mut base_choices = Vec::new();
+        let mut derived_subs: Vec<&Decomp> = Vec::new();
+        for c in &s.choices {
+            match best.get(c) {
+                Some(d) if d.derived => derived_subs.push(d),
+                _ => base_choices.push(c.clone()),
+            }
+        }
+        if derived_subs.is_empty() {
+            out.push(s.clone());
+            continue;
+        }
+        if !base_choices.is_empty() {
+            out.push(IngredientSlot {
+                choices: base_choices,
+                num: s.num,
+                den: s.den,
+            });
+            continue;
+        }
+        // All choices in this slot became derived: expand from their flattened slots.
+        if let Some(first) = derived_subs.first() {
+            if first.slots.len() == 1
+                && derived_subs.iter().all(|d| {
+                    d.slots.len() == 1
+                        && d.slots[0].num == first.slots[0].num
+                        && d.slots[0].den == first.slots[0].den
+                })
+            {
+                let mut pooled = Vec::new();
+                for d in &derived_subs {
+                    pooled.extend(d.slots[0].choices.iter().cloned());
+                }
+                let ratio = Rat(first.slots[0].num, first.slots[0].den).mul(scale);
+                out.push(IngredientSlot {
+                    choices: pooled,
+                    num: ratio.0,
+                    den: ratio.1,
+                });
+            } else {
+                for sub in &first.slots {
+                    let ratio = Rat(sub.num, sub.den).mul(scale);
+                    out.push(IngredientSlot {
+                        choices: sub.choices.clone(),
+                        num: ratio.0,
+                        den: ratio.1,
+                    });
+                }
+            }
+        }
+    }
+    flatten_slots(&merge_slots(out), best, depth + 1)
+}
+
+/// Effective base prices when `recipe_sell` is active: each derived item's sell
+/// price is replaced with its recipe-linked salvage/reversible value (capped by
+/// its buy price) so [`loops`] checks for true buy→craft→sell exploits without
+/// disabling legitimately derived items like `smoker`.
+pub fn effective_sell_prices(
+    items: &BTreeMap<String, Price>,
+    links: &BTreeMap<String, RecipeLink>,
+    salvage_percent: u32,
+) -> BTreeMap<String, f64> {
+    let haircut = f64::from(salvage_percent.clamp(1, 100)) / 100.0;
+    let sell_of = |id: &str| items.get(id).map_or(0.0, |p| p.sell as f64);
+    items
+        .iter()
+        .map(|(id, p)| {
+            let sell = if p.sell <= 0 {
+                0.0
+            } else if let Some(link) = links.get(id) {
+                let raw: f64 = link
+                    .slots
+                    .iter()
+                    .map(|s| {
+                        let unit = s
+                            .choices
+                            .iter()
+                            .filter(|c| items.contains_key(*c))
+                            .map(|c| net_of_container(id, c, sell_of))
+                            .fold(f64::INFINITY, f64::min);
+                        if unit.is_finite() {
+                            unit * (s.num as f64 / s.den.max(1) as f64)
+                        } else {
+                            0.0
+                        }
+                    })
+                    .sum();
+                let eff = raw * if link.reversible { 1.0 } else { haircut };
+                if p.buy > 0 {
+                    eff.min(p.buy as f64)
+                } else {
+                    eff
+                }
+            } else {
+                p.sell as f64
+            };
+            (id.clone(), sell)
+        })
+        .collect()
+}
+
+/// What one `ingredient` used up in making `item` is worth: its value, less
+/// that of the container the recipe hands back (the player still has it, and
+/// can sell it too).
+pub(super) fn net_of_container(item: &str, ingredient: &str, value: impl Fn(&str) -> f64) -> f64 {
+    let back = remainder_of(ingredient)
+        .filter(|left| *left != item)
+        .map_or(0.0, &value);
+    (value(ingredient) - back).max(0.0)
 }
 
 #[cfg(test)]
@@ -495,6 +1104,70 @@ mod tests {
                 0,
                 "{item} still sellable"
             );
+        }
+    }
+
+    #[test]
+    fn a_returned_container_comes_off_the_crafted_items_value() {
+        let mut graph = emptying();
+        graph.push(recipe(
+            "minecraft:sugar",
+            3,
+            &[(&["minecraft:honey_bottle"], 1)],
+        ));
+        let mut config = Config {
+            items: prices(&[
+                ("minecraft:honey_bottle", 5, 5),
+                ("minecraft:glass_bottle", 2, 2),
+                ("minecraft:sugar", 2, 2),
+            ]),
+            recipe_sell: true,
+            ..Config::default()
+        };
+        config.dynamic.enabled = false;
+        super::super::smp_market::validate(&mut config, &graph);
+        let market = Market::new(config, &graph);
+        // One honey bottle (5) crafts 3 sugar and hands the glass bottle back.
+        for crafts in [1, 100] {
+            let paid = market.value("minecraft:sugar", 3 * crafts, false).0
+                + market.value("minecraft:glass_bottle", crafts, false).0;
+            assert!(paid <= 5 * i64::from(crafts), "{crafts}: {paid}");
+        }
+    }
+
+    #[test]
+    fn buying_a_cheaply_listed_crafted_item_and_selling_it_back_never_earns() {
+        // As cake and its three full milk buckets: less the buckets handed
+        // back it is worth about its price, so it is linked, while the milk
+        // alone is worth several times that.
+        let graph = [recipe("test:cake", 1, &[(&["minecraft:milk_bucket"], 3)])];
+        let mut config = Config {
+            items: prices(&[
+                ("cake", 18, 18),
+                ("minecraft:milk_bucket", 56, 56),
+                ("minecraft:bucket", 50, 50),
+            ]),
+            recipe_sell: true,
+            ..Config::default()
+        };
+        config.dynamic.spread_percent = 35.0;
+        super::super::smp_market::validate(&mut config, &graph);
+        assert!(
+            Market::new(config.clone(), &graph)
+                .recipe_link("test:cake")
+                .is_some()
+        );
+        for count in [1, 36, 64, 2304] {
+            let mut market = Market::new(config.clone(), &graph);
+            let mut coins = 0;
+            for _ in 0..3 {
+                coins -= market.value("test:cake", count, true).0;
+                market.moved("test:cake", count, true);
+                let (paid, sold) = market.value("test:cake", count, false);
+                coins += paid;
+                market.moved("test:cake", sold, false);
+                assert!(coins < 0, "{count}: {coins}");
+            }
         }
     }
 
@@ -893,5 +1566,147 @@ mod tests {
             (&compression.result, exact),
             (&compression.result, exact * 2),
         );
+    }
+
+    #[test]
+    fn option_b_verify_local_vanilla_data() {
+        let (Some(data), Some(cfg_path)) = (
+            vanilla_data(),
+            std::env::var_os("SMP_MARKET_CONFIG").map(PathBuf::from),
+        ) else {
+            return;
+        };
+        let read = |p: &std::path::Path| -> serde_json::Value {
+            serde_json::from_slice(&std::fs::read(p).unwrap()).unwrap()
+        };
+        fn walk(dir: &std::path::Path, out: &mut Vec<PathBuf>) {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    walk(&path, out);
+                } else if path.extension().is_some_and(|e| e == "json") {
+                    out.push(path);
+                }
+            }
+        }
+        let root = data.join("tags/item");
+        let mut files = Vec::new();
+        walk(&root, &mut files);
+        let mut raw = BTreeMap::new();
+        for path in files {
+            let name = path.strip_prefix(&root).unwrap().with_extension("");
+            let values = read(&path)["values"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter_map(|v| {
+                    v.as_str()
+                        .or_else(|| v.get("id")?.as_str())
+                        .map(str::to_owned)
+                })
+                .collect();
+            raw.insert(format!("minecraft:{}", name.to_string_lossy()), values);
+        }
+        let tags = resolve_tags(&raw);
+        let mut recipes = Vec::new();
+        for entry in std::fs::read_dir(data.join("recipe")).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().is_some_and(|e| e == "json")
+                && let Some(r) = parse(&read(&path), &tags)
+            {
+                recipes.push(r);
+            }
+        }
+        let recipes = finalize(recipes);
+        let raw_cfg = read(&cfg_path);
+        let mut config: Config =
+            serde_json::from_value(raw_cfg["market"].clone()).expect("market config");
+        config.recipe_sell = true;
+        config.recipe_salvage_percent = 85;
+        // Also enable smoker + netherite sample items if not sellable in the legacy v2.2 file
+        // so we can inspect how Option B prices them.
+        if let Some(p) = config.items.get_mut("minecraft:smoker") {
+            p.sell = p.buy;
+        }
+        config
+            .items
+            .entry("minecraft:netherite_ingot".into())
+            .or_insert(Price {
+                buy: 2000,
+                sell: 2000,
+            });
+        config
+            .items
+            .entry("minecraft:netherite_block".into())
+            .or_insert(Price {
+                buy: 18000,
+                sell: 18000,
+            });
+
+        let problems = super::super::smp_market::validate(&mut config, &recipes);
+        let market = Market::new(config.clone(), &recipes);
+        let eff = effective_sell_prices(
+            &market.config.items,
+            &market.recipe_links,
+            market.config.recipe_salvage_percent,
+        );
+        assert_eq!(
+            loops_at(&config.items, &eff, &recipes),
+            [],
+            "zero loops invariant"
+        );
+        for (item, link) in &market.recipe_links {
+            for slot in &link.slots {
+                for ch in &slot.choices {
+                    assert!(
+                        !market.recipe_links.contains_key(ch),
+                        "cycle/derived ref: {item} -> {ch}"
+                    );
+                }
+            }
+            let p = market.price(item);
+            if p.buy > 0 {
+                assert!(p.sell <= p.buy, "{item}: sell {} > buy {}", p.sell, p.buy);
+            }
+        }
+        eprintln!(
+            "Loaded {} recipes, {} items, {} derived links, {} validate notices",
+            recipes.len(),
+            market.config.items.len(),
+            market.recipe_links.len(),
+            problems.len()
+        );
+        for name in [
+            "diamond",
+            "diamond_block",
+            "iron_ingot",
+            "iron_block",
+            "iron_nugget",
+            "oak_log",
+            "oak_planks",
+            "oak_stairs",
+            "smoker",
+            "furnace",
+            "anvil",
+            "bookshelf",
+            "cobblestone",
+            "cut_copper",
+            "netherite_ingot",
+            "netherite_block",
+        ] {
+            let id = format!("minecraft:{name}");
+            let p = market.price(&id);
+            let stack64 = market.value(&id, 64, false);
+            let mode = match market.recipe_link(&id) {
+                Some(l) if l.reversible => "REV 100%",
+                Some(l) if l.slots.is_empty() => "ZERO (base sell=0)",
+                Some(_) => "SALV 85%",
+                None => "BASE",
+            };
+            eprintln!(
+                "  {name:18} | {mode:18} | buy={:6} | sell(1)={:6} | sell(64)={:7} (done={})",
+                p.buy, p.sell, stack64.0, stack64.1
+            );
+        }
     }
 }

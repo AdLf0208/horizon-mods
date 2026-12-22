@@ -37,6 +37,57 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-22"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "2a58708bfea58210e1c354a1a122750034cff8e24b34586d76f5ce33a8792e0f"
+changelog = """Filter mod matching mode (0.2.20): FilterMod (IGNORE_MOD default / INCLUDE_ALL_OF_MOD), per-side filter_mod read by Gate, /moderndynamics mod <side> <ignore|include_all>, info readout, screen data slot + drawn mod button, attachment menu data slots 42->48; 52 tests (+2, red 51013476830 23 compile errors, intermediates 51017663919/51019077304, green 51020839616 GitHub + family inversion 51023853238 SELFTEST=mod FAIL EXIT:1, final package run 51028825523; fmt/clippy/package x2 143,395 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 15 frames read-open/deleted). Package sha256 2a58708bfea58210e1c354a1a122750034cff8e24b34586d76f5ce33a8792e0f."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-22"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "620459993f57d5033b9c6cf533da324adf5a2fba7a66cd640b7c5d83c16cc47b"
+changelog = """Filter damage matching mode (0.2.19): FilterDamage respect/ignore, FilterEntry damage, filter_damage upgrade gate, nbt_signature excludes minecraft:damage, saved filter_<side>_damage, /moderndynamics damage command, info line, screen data slot/dmg button, attachment data slots 36->42; 50 tests (+2, red 50991544411 39 compile errors, intermediates 50993162994/50994431557/50998807908, green 51002385833 + final 51006000558 GitHub; fmt/clippy/package x2 140,597 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 14 frames read-open/deleted; upstream defect fixed: FilterDamageMode saved but never read in ItemCachedFilter.isItemListed). Package sha256 620459993f57d5033b9c6cf533da324adf5a2fba7a66cd640b7c5d83c16cc47b.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "8c526cde408482990f6e6f4f54f06c86da23670cfd52650717e5edd70e4d29af"
+changelog = """Filter NBT matching mode (0.2.18): FilterNbtMode saved per-side mode read by Gate, component-signature matching, filter_<side>_nbt, /moderndynamics nbt, info readout, screen data slot + button, filter command writes whole stacks, data slots 30->36; in-game respect target 4/source 4 then ignore target 8/source 0; red 50952852892 (34 errors), green 50967589074 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, 48 tests, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1), package rebuild 50978616674 Sengi + family inversion SELFTEST=nbt 50984274238 FAIL EXIT:1; 13 frames read-open/deleted. Package sha256 8c526cde408482990f6e6f4f54f06c86da23670cfd52650717e5edd70e4d29af.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-22"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "eaced80866bc3805a321dc19a17eda1c495d2e9ee3b41db44d26b40c5b5ff3c5"
+changelog = """The advanced-behaviour flag and the screen's oversending setting (0.2.17): runtime RoutingMode::allowed + Oversending mode implemented from the 0.9.6 analysis (oversending dead field enforced as its stated meaning, recorded upstream defect); attachment menu 18->30 slots, e2e Z phase (advanced off refuses route/oversend, comparator unlocks, round robin near 4/far 4, prevent source 3/target 1, allow source 0/target 1, stuffed west 3 stone, after retry target 4) + SELFTEST=oversend; 46 tests (+1). Red 50922466365 (9 designed missing symbols, unit EXIT:101); green 50929582090 (fmt/clippy EXIT:0, 46 passed, 0 warnings, package x2 identical 135,135 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=oversend FAIL EXIT:1, 12 frames read-open/deleted). Package sha256 eaced80866bc3805a321dc19a17eda1c495d2e9ee3b41db44d26b40c5b5ff3c5."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-21"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "99bf924b47c1288fe1cea34f201507148826b250a891053e94193a56812b3df5"
+changelog = """Screen upgrade panel and filter-slot growth: pipe container 114 slots (per side 15 filter slots + 4 upgrade slots), screen lays both out, filter_size = clamp(3 + addFilterSlots, 0, 15); runtime row layout and size-aware filter read; lib.rs grows/remaps old saves, migrates old upgrade NBT lists, mirrors slots to NBT, gates menu clicks (filter_size for filter slots, one stack per item and slot limit for upgrades), writes slots from commands after replace_data, publishes 18 data slots; content menu JSON 114 slots/18 data. Port defect fixed: replace_data reloads block entity dropping prior slot writes (both upgrade commands now write data first, slots last). In game repeater in west upgrade slot -> upgrade west: minecraft:repeater x1; rate west: 4 items every 20 ticks; hopper -> filter west: stone,dirt,gravel,sand,oak_log (blacklist); upgrade west: minecraft:repeater x1, minecraft:hopper x1; fifth filter slot refused before hopper. Red hosted 50791319195 (19 compile errors EXIT:101); green 50825801525 (45 passed 0 failed, clippy 0 warnings, package x2 identical 131,952 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 11 frames read-open/deleted). Package sha256 99bf924b47c1288fe1cea34f201507148826b250a891053e94193a56812b3df5. Note: SELFTEST=panel inversion not proved; frame-cleanup incident deleted PNGs campaign-wide (manifests kept)."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-21"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "9c0de155837ba05f13749b1e77480fb915cb45399a76eed0d92c4d1268346f90"
+changelog = """Attachment upgrade data: four saved upgrade stacks per pipe side and data-driven upgrade types read from the pack (Host::resource + mod_api::serde_json) applied to operation delay, batch, max-items ceiling and fluid rate; 32 attachment_upgrades entries rewritten from semantics; /moderndynamics upgrade [clear] command and info printing upgrades and rates; 45 tests, 0 warnings; hosted red 50721209754 (43 missing-symbol errors), green 50728465119 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (16 items in 7s -> 28 items with repeater; hopper 9 items every 40 ticks, max west 9, 4 operations of 9; cleared readback upgrade west: none) and SELFTEST=1 / SELFTEST=upgrade EXIT:1 (50734388738). Package built twice byte-identical (129,065 B, sha256 9c0de155837ba05f13749b1e77480fb915cb45399a76eed0d92c4d1268346f90), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-20"
 game = "26.3"

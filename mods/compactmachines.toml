@@ -38,6 +38,97 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-22"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "774dd56d92fa1d651b09dc9a0670f3fc1641ceda7589f205482627dba9f17380"
+changelog = """Machine block-entity colour renderer (0.2.31): block_entity_update_tag sends machine_color, block_entity_submit draws tint cube in machine colour and white overlay, border-only block model split; 95 tests (+1 red 50988490967 94 passed/1 failed, fmt-red 50987744416, compile-red 50989716949), attempt 50990355167 frame dark fixed with lighting/inventory clear, green 50998794109 Sengi (fmt/clippy/package x2 128,210 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0 red=14566 yellow=13554, SELFTEST EXIT:1, 6 frames read-open/deleted). Package sha256 774dd56d92fa1d651b09dc9a0670f3fc1641ceda7589f205482627dba9f17380.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "7604dadd022f63a73ca03d53a5f320947ce0681db510f2d7dda567cda9d0d944"
+changelog = """Dye colours a machine (0.2.30): 16-entry dye_color table from pin DYE_FIREWORK_COLORS; dye_machine/consume_dye + machine_click dye branch + right_click pass-through; in-game red dye consumed exactly one, dyed drop machine_color #B3312C vs undyed control #FBF236; 94 tests (+2); red 50937530153 (92 passed 2 failed EXIT:101), intermediates 50942501589 clippy / 50964420598 e2e held-stack count; green 50976065125 GitHub (fmt/clippy EXIT:0, 94 passed, 0 warnings, package x2 identical 125,023 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 7604dadd022f63a73ca03d53a5f320947ce0681db510f2d7dda567cda9d0d944.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "5d38bdabd520b07d77403b3132787c1e129595b6c707602ba2cb275639bb6c1d"
+changelog = """Unbound machine drop carries colour and template: unbound_drop_components (pending binding template + colour, white default; 3 new tests, 92 total); block_drops writes into the dropped new_machine item (template from file/saved binding, colour from saved compound, #FFFFFF default). In game: unbound drop carries compactmachines:tiny #C95B13; machine with no block data drops plain new_machine #FFFFFF; inverted SELFTEST FAIL EXIT:1 (expected no tiny template but it carries it). Red hosted 50799728736 (89 passed 3 failed EXIT:101); green 50808658297 (92 passed 0 failed, clippy 0 warnings, package x2 identical 123,791 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 5 frames read-open/deleted). Package sha256 5d38bdabd520b07d77403b3132787c1e129595b6c707602ba2cb275639bb6c1d."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "cc583fac94f73109108f2a1eb3c572d9f293fd0d06efe38097abfde5325ccd23"
+changelog = """Machine drop carries its colour: runtime MACHINE_COLOR_KEY, DEFAULT_MACHINE_COLOR, machine_color (hex #RRGGBB read, normalised uppercase, white default), binding_color (bound room template colour / pending template's, white for unknown room), drop_components (binding + colour); block entity saves machine_color beside its binding (placement from item, clicks from room template, rebind, cleared at unbind); `give existing` writes the room's template colour; block_drops copies both components from the held block-entity compound. 3 new runtime tests (89 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50776352492 (86 passed 3 failed EXIT:101), fmt reds 50772402212/50778956336, green 50781765763 (89 passed, BUILD_CMP=identical 123,010 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; drop carries room A code and colour RQV5-LA9M-VY2X #FBF236, differential room B K3W1-JS1H-4830, rebound machine drop carries B code and colour K3W1-JS1H-4830 #C95B13, plain new_machine for no block data; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 cc583fac94f73109108f2a1eb3c572d9f293fd0d06efe38097abfde5325ccd23."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "fe940c042661a4b951222fe938170c367d9268d546b2abac688c6d1e6984ef94"
+changelog = """Machine drop reads its block entity: moved the drop from loot_drops (no block entity, never asked for level-side break) into block_drops v2 (carries block_entity, holds saved data through the event; world file read first, block's saved copy second); loot_drops removed; 5 new tests. 86 tests, 0 clippy warnings; hosted red 50724952075 (81 passed 5 failed at todo!() EXIT:101), green 50753301032 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (drop carries room A's code after the file's line was deleted; line-intact differential; plain no-data differential), inverted SELFTEST EXIT:1 on new marker. Package built twice byte-identical (121,318 B, sha256 fe940c042661a4b951222fe938170c367d9268d546b2abac688c6d1e6984ef94), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "f3adb40a613ea131c458391fd63036ba4317d018384edc3a237caf01109c3297"
+changelog = """Machine block entity as read source beside the world file: binding_from_saved and Store::machine_binding, BE read/write helpers used in placement, click, no-device click, rebind, unbind, find connected_to; world file stays authority, BE consulted only when file names nothing and adopted back into file; 81 tests, 0 warnings; hosted red 50710427584 (79 passed 2 failed), green 50713682870 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (room_code A8VY-ASQT-S6KX; after store line deleted machine bound to 7x7x7 room A8VY-ASQT-S6KX; store adopted block entity binding; no stored code made fresh room WK17-LTJX-3187; pending line deleted template made 3x3x3 room 459J-5N28-PZ6S) and SELFTEST EXIT:1. Package built twice byte-identical (120,177 B, sha256 f3adb40a613ea131c458391fd63036ba4317d018384edc3a237caf01109c3297), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "11afe5ad7bbe3621bb71ddbb254f861e00ef083e2e31b9cb90e9e7e954168f4e"
+changelog = """Machine blocks piston push reaction IGNORE_ENTITY: data/compactmachines/horizon/block/{machine,new_machine}.json set push_reaction IGNORE_ENTITY and support unit declaration test; 79 tests, 0 warnings; hosted red 50683038620 (78 passed 1 failed), green 50684269573 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (stone moved to piston_head, machine at 11,100,10 stayed) and SELFTEST EXIT:1 (expected machine to move, stayed); COW_BELL instrument remains unexpressible (0 hits in content declarations). Package built twice byte-identical (117,100 B, sha256 11afe5ad7bbe3621bb71ddbb254f861e00ef083e2e31b9cb90e9e7e954168f4e), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "cb5a1bf141319943dbc05d4cddc365905e16611785923e2f985f408dd93720b8"
+changelog = """Jar player-target forms of give and teleport: typed player argument branches give <player> new|existing and teleport <player> <room> (argument name room sorts after player to avoid greedy text swallowing selector); 78 tests, 0 warnings; hosted red 50657133230 (77 passed 1 failed), green 50672583578 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (give @s new tiny, give @s existing A, teleport @s into A, unknown room refused, @p[tag=...] No player was found) and SELFTEST EXIT:1 (teleport @s arrived in room 30008 1 30008 instead of staying Overworld). Package built twice byte-identical (116,356 B, sha256 cb5a1bf141319943dbc05d4cddc365905e16611785923e2f985f408dd93720b8), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "3b7f91e1fe31f2772d7af969f49bdba9bba73cad95538916fd4300ab87732da5"
+changelog = """rooms subcommands: summary, find chunk, find connected_to, find player (@s) parse arms + room_in_chunk/room_of_machine rules, usages declared, shared machine_room_line; 77 tests, 0 warnings; hosted red 50642028545 (74 passed 3 failed), green 50647863828 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (two rooms summary 2; find chunk A/B names; connected_to machine names room; player inside names room; unknown/non-machine refused) and SELFTEST EXIT:1. Package built twice byte-identical (114,609 B, sha256 3b7f91e1fe31f2772d7af969f49bdba9bba73cad95538916fd4300ab87732da5), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "11fc9689413421167291056d19c8fd8c05829be7f7d8ba40875d3567804441b3"
+changelog = """Last command words: upgrades add|remove <id> op-2 refusal (No room upgrades are registered; nothing changed, held components untouched) and enable_basic_templates op-2 readout (all 8 room templates built in); upgrade registry/room processing recorded blocked(no-room-upgrade-registry), basic_templates enable branch not ported; 74 tests, 0 warnings; hosted red 50627563352 (73 passed 1 failed), green 50633556367 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (112,033 B, sha256 11fc9689413421167291056d19c8fd8c05829be7f7d8ba40875d3567804441b3), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "e9ef57eef763469ea60ac8989336357afe1d49420183a3e333930f930193ad45"
+changelog = """Remaining room commands eject/rebind/unbind ported and proven: machine A opens room A, rebind opens room B mapped to target pos and size, unbind returns new_machine and next click makes fresh room, eject lands at Overworld spawn (entries=0) and at respawn point for eject @s, refusals no-op; 73 tests, 0 warnings; hosted red 50615278459 (70 passed 3 failed), green 50620031035 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (110,776 B, sha256 e9ef57eef763469ea60ac8989336357afe1d49420183a3e333930f930193ad45), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-20"
 game = "26.3"

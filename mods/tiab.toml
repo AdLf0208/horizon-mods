@@ -28,6 +28,32 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "time", "acceleration"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "c423ff274d9f5c2ce751ea62a40e63a52e1a60a954fbcd4e7cdde2e94124ab15"
+changelog = """Accelerator across a chunk unload (0.2.18): target_tick(loaded, family) -> Run/Wait/Drop; unloaded target waits without spending; target_loaded glue and level_tick_post re-insert waiting accelerator; 74 tests (+1, red 50999877729 73 passed/1 failed, green 51006930490 GitHub + SELFTEST=36 inversion EXIT:1; fmt/clippy/package x2 57,274 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 39 frames read-open/deleted; first hosted attempt 51001489584 harness format fixed). Package sha256 c423ff274d9f5c2ce751ea62a40e63a52e1a60a954fbcd4e7cdde2e94124ab15.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-21"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "21c74a2d8a588523c6b24aac7224d911f76595a8d813294ab8c1999939e2c3f6"
+changelog = """LAN guest target rule: runtime target_is_acting(target, acting) is now the command's target rule (@s, @p, or the player's own name matched exactly) with a unit test; two-player LAN e2e rig (guest second headless instance with its own home, guest_launch/join/bottle_components, phase AC). 1 new runtime test (72 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50749556102 (71 passed 1 failed EXIT:101; earlier fmt reds 50741075980/50748816739), green 50773016480 (72 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=8 read-open/deleted; guest own add stored 20->120 over 13 ticks 0 accrued; host targeting guest refused; guest client bottle components tiab:stored_time stored 140 total 140; inverted SELFTEST=25 FAIL EXIT:1 guest own add moved stored by 100 expected 100 plus 0 accrued). Package 56,505 B sha256 21c74a2d8a588523c6b24aac7224d911f76595a8d813294ab8c1999939e2c3f6."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-21"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "4af757b8955f686223e3afb3bcc397730cbc958decd9b77ab7b4737e862f8dba"
+changelog = """Carried lang files in game: runtime TOOLTIP_STORED_KEY/TOOLTIP_TOTAL_KEY used by ItemPart::tooltip, unit rule every_carried_locale_translates_both_tooltip_keys (all eight carried files translate both keys with three %s, es_es pinned templates); e2e phase Z switches client language with options-set lang, asserts exact es_es lines and en_us differential, hovers bottle and captures tooltip in both languages; 71 tests, 0 warnings; hosted red 50713268801 (70 passed 1 failed), green 50716893168 SHOT_GATE=PASS frames=8 (read-open/deleted), default e2e PASS EXIT:0 (es_es 'Tiempo Almacenado 00:00:20' / 'Tiempo Total Acumulado 00:00:20'; en_us 'Stored time 00:00:20'; tooltip frames es_es and en_us) and SELFTEST=22 EXIT:1. Package built twice byte-identical (55,977 B, sha256 4af757b8955f686223e3afb3bcc397730cbc958decd9b77ab7b4737e862f8dba), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-19"
 game = "26.3"

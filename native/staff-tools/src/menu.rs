@@ -1,4 +1,6 @@
-//! Chest menus: their items, and the `/reports menu`.
+//! Chest menus: their items, the `/reports menu` and silent container previews.
+
+use std::sync::Arc;
 
 use mod_api::{Compound, ItemStack, MenuReplace, ServerHost, Tag, Text};
 
@@ -6,11 +8,25 @@ use crate::reports::Entry;
 use crate::state::{self, Actor};
 use crate::{perm, store};
 
-/// Reports a menu page: five rows, the sixth for the buttons.
 const PER_PAGE: usize = 45;
-const PREVIOUS: usize = 45;
-const CLOSE: usize = 49;
-const NEXT: usize = 53;
+const PREVIOUS: usize = 2;
+const NEXT: usize = 6;
+
+#[derive(Clone)]
+enum Content {
+    Reports(Arc<[Entry]>),
+    Peek(Arc<[Option<ItemStack>]>),
+}
+
+#[derive(Clone)]
+pub struct View {
+    window: i32,
+    /// The first slot of the page buttons' row, past the last slot when there is one page.
+    buttons: usize,
+    previous: Option<usize>,
+    next: Option<usize>,
+    content: Content,
+}
 
 /// One `item` of this world, None for an unknown id.
 pub fn stack(host: &dyn ServerHost, item: &str) -> Option<ItemStack> {
@@ -123,60 +139,146 @@ pub fn open_reports(host: &mut dyn ServerHost, viewer: u128, page: usize) {
         return state::tell(host, viewer, line);
     }
     let mut items: Vec<Option<ItemStack>> = rows.iter().map(|e| report_item(host, e)).collect();
-    items.resize(54, None);
-    if page > 1 {
-        items[PREVIOUS] = keyed(host, "minecraft:arrow", "menu-previous", &[]);
-    }
-    items[CLOSE] = keyed(host, "minecraft:barrier", "menu-close", &[]);
-    if page < pages {
-        items[NEXT] = keyed(host, "minecraft:arrow", "menu-next", &[]);
-    }
+    let size = if pages > 1 {
+        PER_PAGE
+    } else {
+        rows.len().next_multiple_of(9)
+    };
+    items.resize(size, None);
     let title = Text::literal(state::plain(
         "reports-menu-title",
         &[("page", &page.to_string()), ("pages", &pages.to_string())],
     ));
-    // The menu this replaces closes first, and forgets its window.
-    state::with(|s| s.report_menus.remove(&viewer));
-    if let Some(window) = open(host, viewer, 6, title, items) {
-        state::with(|s| s.report_menus.insert(viewer, (window, page)));
+    show(
+        host,
+        viewer,
+        title,
+        items,
+        page,
+        pages,
+        Content::Reports(rows.into()),
+    );
+}
+
+/// Keep the whole read-only snapshot so a double chest's last row is reachable.
+pub fn open_peek(
+    host: &mut dyn ServerHost,
+    viewer: u128,
+    snapshot: Arc<[Option<ItemStack>]>,
+    page: usize,
+) {
+    let pages = snapshot.len().div_ceil(PER_PAGE);
+    let mut items = snapshot
+        .iter()
+        .skip((page - 1) * PER_PAGE)
+        .take(PER_PAGE)
+        .cloned()
+        .collect::<Vec<_>>();
+    items.resize(snapshot.len().min(PER_PAGE).next_multiple_of(9), None);
+    let title = Text::literal(state::plain("peek-title", &[]));
+    show(
+        host,
+        viewer,
+        title,
+        items,
+        page,
+        pages,
+        Content::Peek(snapshot),
+    );
+}
+
+fn show(
+    host: &mut dyn ServerHost,
+    viewer: u128,
+    title: Text,
+    mut items: Vec<Option<ItemStack>>,
+    page: usize,
+    pages: usize,
+    content: Content,
+) {
+    let buttons = items.len();
+    if pages > 1 {
+        items.resize(buttons + 9, None);
+    }
+    let previous = (pages > 1).then_some(if page == 1 { pages } else { page - 1 });
+    let next = (pages > 1).then_some(if page == pages { 1 } else { page + 1 });
+    for (offset, key, dest) in [
+        (PREVIOUS, "menu-previous", previous),
+        (NEXT, "menu-next", next),
+    ] {
+        if let Some(dest) = dest {
+            items[buttons + offset] = keyed(
+                host,
+                "minecraft:spectral_arrow",
+                key,
+                &[("page", &dest.to_string())],
+            );
+        }
+    }
+    let rows = (items.len() / 9) as u8;
+    if let Some(window) = open(host, viewer, rows, title, items) {
+        state::with(|s| {
+            s.menus.insert(
+                viewer,
+                View {
+                    window,
+                    buttons,
+                    previous,
+                    next,
+                    content,
+                },
+            )
+        });
     }
 }
 
-/// A click in the reports menu: the buttons, or a report written out in chat.
 pub fn clicked(host: &mut dyn ServerHost, viewer: u128, window: i32, slot: i32) {
-    let Some(Some((open_window, page))) = state::with(|s| s.report_menus.get(&viewer).copied())
-    else {
-        return;
-    };
-    if open_window != window {
-        return;
-    }
-    if !perm::has(host, viewer, perm::REPORTS) {
-        return host.close_menu(viewer);
-    }
     let Ok(slot) = usize::try_from(slot) else {
         return;
     };
-    let pages = state::with(|s| s.reports.page(page, PER_PAGE).1).unwrap_or(0);
-    match slot {
-        PREVIOUS if page > 1 => open_reports(host, viewer, page - 1),
-        NEXT if page < pages => open_reports(host, viewer, page + 1),
-        CLOSE => host.close_menu(viewer),
-        s if s < PER_PAGE => {
-            let entry = state::with(|state| state.reports.page(page, PER_PAGE).2.get(s).cloned());
-            if let Some(Some(entry)) = entry {
-                let actor = Actor::player(host, viewer);
-                crate::actions::report_row(host, &actor, &entry);
+    let Some(Some(view)) =
+        state::with(|s| s.menus.get(&viewer).filter(|m| m.window == window).cloned())
+    else {
+        return;
+    };
+    let turn = match slot.checked_sub(view.buttons) {
+        Some(PREVIOUS) => view.previous,
+        Some(NEXT) => view.next,
+        _ => None,
+    };
+    match view.content {
+        Content::Reports(rows) => {
+            if !perm::has(host, viewer, perm::REPORTS) {
+                return host.close_menu(viewer);
+            }
+            if let Some(page) = turn {
+                open_reports(host, viewer, page);
+            } else if let Some(entry) = rows.get(slot) {
+                // Reports arrive newest first. Never send a different or purged report.
+                if state::with(|s| s.reports.newest().any(|e| e == entry)) == Some(true) {
+                    let actor = Actor::player(host, viewer);
+                    crate::actions::report_row(host, &actor, entry);
+                }
             }
         }
-        _ => {}
+        Content::Peek(snapshot) => {
+            if let Some(page) = turn {
+                if state::with(|s| {
+                    !s.frozen(viewer) && (s.in_mode.contains(&viewer) || s.vanished(viewer))
+                }) != Some(true)
+                {
+                    return host.close_menu(viewer);
+                }
+                open_peek(host, viewer, snapshot, page);
+            }
+        }
     }
 }
 
 pub fn closed(viewer: u128, window: i32) {
     state::with(|s| {
-        if s.report_menus.get(&viewer).is_some_and(|m| m.0 == window) {
-            s.report_menus.remove(&viewer);
+        if s.menus.get(&viewer).is_some_and(|m| m.window == window) {
+            s.menus.remove(&viewer);
         }
     });
 }

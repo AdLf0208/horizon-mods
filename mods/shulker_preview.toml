@@ -1,0 +1,33 @@
+id = "shulker_preview"
+kind = "native-mod"
+name = "Shulker Preview"
+summary = "See what a shulker box holds in its tooltip, without placing it."
+description = """
+See what a shulker box holds in its tooltip, without placing it.
+
+- Hover over a shulker box in any inventory to see its 27 slots with their items.
+- Works with all 17 shulker boxes and takes the colour of each one.
+- Read only: it uses the data the item already carries.
+
+## Multiplayer
+
+Display only: it changes nothing in the world and sends no input. Some servers may still disallow HUD mods, so check a server's rules first.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/shulker_preview"
+icon = "icons/shulker_preview.png"
+categories = ["utility", "storage"]
+tags = ["tooltip", "shulker", "inventory"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "shulker_preview-0.1.0.hmod"
+sha256 = "f3fe1c0c1c52f73871d9c5a58fc312f2b85f26a72a3614725ad4d2d979045fd1"
+changelog = "First release."

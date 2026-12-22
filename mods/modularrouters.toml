@@ -30,6 +30,57 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-22"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "0580782acbe9317e629d3da52a61a71d8a1fc2c33e0772486fc3b153491fcdfb"
+changelog = """Sender Mk1 scan through non-solid blocks (0.2.44): sender_target scan now passes through non-solid-render blocks (glass, water, torch, air) and still stops at solid; 199 tests; red 50948686879 E0425 scan_passes EXIT:101; intermediate 50953114939 rustfmt, 50955238314 clippy question_mark; green 50956296793 (fmt/clippy EXIT:0, 199 passed, 0 warnings, package x2 identical 342,134 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, AX through glass 8, behind stone 0, through torch 8, through water 8; 15 frames read-open/deleted); named SELFTEST=sender_through branch pending re-dispatch. Package sha256 0580782acbe9317e629d3da52a61a71d8a1fc2c33e0772486fc3b153491fcdfb.
+"""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-22"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "d7b36f7641db13f6a95f21c7f1388957ea1af4d35f769764cee2714685985174"
+changelog = """The Fluid Module's force_empty and regulate_absolute settings (0.2.43): runtime FluidSettings force_empty/regulate_absolute/with_flags, regulated_measure/regulation_allows/world_pour_target + 4 tests; support save keys, fluid_measure, regulation gate, target check, /modularrouters fluid <pos> <slot> <force_empty|regulate_absolute> <on|off>; e2e phase AW (7 rigs: absolute 10 drains 10, relative 10 stops, absolute 3 drains 3, relative 100 drains 100, forced pour vs plain pour, forced at stone keeps tank), generic SELFTEST EXIT:1; 198 tests (+5). Red 50923524325 (22 compile errors EXIT:101); green 50931609740 (fmt/clippy EXIT:0, 198 passed, 0 warnings, package x2 identical 341,341 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 14 frames read-open/deleted). Named SELFTEST=fluid_settings dispatch-blocked by GitHub circuit; branch ready. Package sha256 d7b36f7641db13f6a95f21c7f1388957ea1af4d35f769764cee2714685985174.
+"""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-21"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "93880a7d20004a540269ddea329cac17210b339fdff89f11720bc9a04f29d57c"
+changelog = """Fluid Module Mk1 in the world: runtime world_pickup/world_pour + unit test a_fluid_module_at_a_handlerless_target_moves_one_bucket_to_and_from_the_world; support fluid_world_operation reached when target has no FLUIDS capability: pickup = one transaction pickup_fluid -> tank.insert, pour = one transaction place_fluid(validate=false) then one bucket out; e2e phase AV four walled-in rigs, two differentials, SELFTEST=fluid_world branch, PASS sentence; README updated. In game AV: pickup tank minecraft:water 1000/1000 / source minecraft:air; full-tank differential tank 1000/1000 / source water[level=0]; pour tank none 0/1000 / target water[level=0]; empty-tank differential none 0/1000 / air. Red hosted 50816748497 (fmt) and 50829272905 (E0425 world_pickup EXIT:101); green 50835445608 (193 passed 0 failed, clippy 0 warnings, package x2 identical 337,719 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic inverted SELFTEST FAIL EXIT:1, 13 frames read-open/deleted). Package sha256 93880a7d20004a540269ddea329cac17210b339fdff89f11720bc9a04f29d57c. Named SELFTEST=fluid_world inversion dispatch-blocked by GitHub circuit-open; generic inversion + in-run differentials carry fail-capability."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-21"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "c6770c7673ead6856677e2e5e81d457de470685bd0e5f0b305600fc95e229eec"
+changelog = """Router FE buffer under redstone mode: router_energy_should_run(mode, signal) = mode.should_run(signal > 0, false); RouterEnergyView insert/extract refuse transfer while the router's own redstone mode is unsatisfied, feeding router_power with read_extension (extruded faces skipped). Phase AU in game: unpowered high 0/50000 (sender 6000/50000), plain 6000/50000 (sender 0/50000); powered high 6000/50000 (sender 0/50000). Red hosted 50761487756 (E0425 EXIT:101); green attempts 50764584479 fmt red, 50771696419 (192 passed 0 failed, clippy 0 warnings, package x2 identical 335,787 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1), named inversion 50789420544 router_energy_redstone (FAIL EXIT:1, SHOT_GATE=PASS 13 frames read-open/deleted). Package sha256 c6770c7673ead6856677e2e5e81d457de470685bd0e5f0b305600fc95e229eec."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "3c55cf6edf40188edcd818913c7c0f9689730b245963d618d4bf1db8b94618f8"
+changelog = """Router's own redstone mode: KEY_REDSTONE_MODE, router_should_run, read_router_redstone; high/always/PULSE modes with command readbacks (redstone mode high, summary redstone=high/always); 191 tests, 0 warnings; hosted red 50728045691 (8 E0425), clippy red 50732275673, green 50733520211 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (high router unpowered 0 source 6 vs always 6; powered 5 sampled operations each +1; final high 6 plain 12) and SELFTEST=router_redstone EXIT:1 (50742975217). Package built twice byte-identical (334,964 B, sha256 3c55cf6edf40188edcd818913c7c0f9689730b245963d618d4bf1db8b94618f8), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-21"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "db464503ae4a2ef0f8cf53613c96250bd4d96befb9bb1e344f2a02901157e94d"
+changelog = """Router saved contents on dropped item: BLOCK_ENTITY_DATA/ROUTER_TYPE/clamp_router_save/router_patch; breaking a router in survival carries modules, upgrades and buffer on the dropped item and re-places with 2 of 9 modules, 0 speed/1 stack upgrade of 5, buffer diamond_sword x1 with damage 100; 189 tests, 0 warnings; hosted red 50713314156 (9 compile errors), green 50715687393 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=save_carry EXIT:1. Package built twice byte-identical (333,179 B, sha256 db464503ae4a2ef0f8cf53613c96250bd4d96befb9bb1e344f2a02901157e94d), check/fits EXIT:0. Deviation: engine container spill still occurs so buffer arrives twice; recorded.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-19"
 game = "26.3"

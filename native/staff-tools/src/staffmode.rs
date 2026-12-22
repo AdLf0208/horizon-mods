@@ -53,6 +53,11 @@ impl Tool {
     }
 }
 
+// Retire the old Eye of Ender on inventory recovery without granting it as loot.
+pub fn is_kit_mark(id: &str) -> bool {
+    id == "observer" || Tool::from_id(id).is_some()
+}
+
 /// A player's inventory as the game holds it.
 pub trait Bag {
     type Stack: Clone + PartialEq;
@@ -63,8 +68,8 @@ pub trait Bag {
     fn encode(&mut self, stack: &Self::Stack) -> Option<String>;
     fn decode(&mut self, saved: &str) -> Option<Self::Stack>;
     fn kit(&mut self, tool: Tool) -> Option<Self::Stack>;
-    /// The kit item a stack is, if it is one.
-    fn tool(&self, stack: &Self::Stack) -> Option<Tool>;
+    /// Includes retired kit items that can still be present after a restart.
+    fn is_kit(&self, stack: &Self::Stack) -> bool;
     /// A stack that isn't part of the kit or of the saved inventory: given to the player.
     fn give(&mut self, stack: Self::Stack);
 }
@@ -231,7 +236,7 @@ impl Modes {
             .read()?
             .into_iter()
             .flatten()
-            .filter(|s| bag.tool(s).is_none())
+            .filter(|s| !bag.is_kit(s))
             .collect();
         bag.write(&slots)?;
         saved.state = State::Restored;
@@ -250,7 +255,7 @@ impl Modes {
             return Ok(Joined::Nothing);
         };
         let slots = bag.read()?;
-        let kit = slots.iter().flatten().any(|s| bag.tool(s).is_some());
+        let kit = slots.iter().flatten().any(|s| bag.is_kit(s));
         let cleared =
             saved.state == State::Active && (saved.died || slots.iter().all(Option::is_none));
         if kit || cleared {
@@ -316,8 +321,8 @@ mod tests {
         fn kit(&mut self, tool: Tool) -> Option<String> {
             Some(format!("kit:{}", tool.id()))
         }
-        fn tool(&self, stack: &String) -> Option<Tool> {
-            stack.strip_prefix("kit:").and_then(Tool::from_id)
+        fn is_kit(&self, stack: &String) -> bool {
+            stack.strip_prefix("kit:").is_some_and(is_kit_mark)
         }
         fn give(&mut self, stack: String) {
             self.given.push(stack);
@@ -333,6 +338,8 @@ mod tests {
         Modes::new(&dir).enter(1, "Alex", false, &mut bag).unwrap();
         assert_eq!(bag.items()[0], (0, "kit:vanish"));
         assert_eq!(bag.items().len(), 4);
+        // Simulate a saved kit from the previous release.
+        bag.slots[4] = Some("kit:observer".into());
         // The server dies. The game had saved the player mid-mode, with a /give on top.
         let mut bag = Fake {
             slots: bag.slots,

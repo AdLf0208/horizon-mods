@@ -1,0 +1,39 @@
+id = "lively_hands"
+kind = "native-mod"
+name = "Lively Hands"
+summary = "First-person arms that hold your items and act out what you do: blow combos, two-handed bows, throws, eating, swimming and more."
+description = """
+First-person arms that hold your items and act out what you do.
+
+- **Visible arms**: your own skin's arms hold tools, blocks, food and other items, in either hand.
+- **Attacks** follow one another in combos, and each kind of weapon and tool has its own.
+- **Using items**: placing blocks, opening doors, tilling, shearing, pouring, casting and throwing have moves of their own.
+- **Bows, crossbows, tridents and shields**: the other hand draws the string, a loyal trident is beckoned back and caught, and a shield swings up.
+- **Lanterns and buckets** swing from the hand; slime and honey blocks wobble.
+- **Eating, drinking, walking, jumping, falling, sneaking, swimming, crawling, climbing and gliding**.
+- **Inspecting**: press I to look an item over.
+
+Each kind of motion has its own switch on Options > Mods, with one slider for strength. Texts are in English and Russian. Maps keep the game's own look.
+
+Client only: it changes your own first-person view, not reach, speed or damage, and other players don't see it.
+
+**Credits:** many of the moves were modelled on a public video of [Punchy!](https://modrinth.com/mod/punchy-fpa) by Godku: arm positions were measured from its frames and used as keyframes. This is a separate mod, not made or endorsed by Punchy!'s author, and it contains none of its files or code.
+
+Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning.
+"""
+authors = ["OrangeRosee"]
+owners = ["OrangeRosee"]
+owner_ids = [365007340]
+license = "MIT"
+source = "https://github.com/OrangeRosee/lively_hands"
+icon = "icons/lively_hands.png"
+categories = ["utility"]
+tags = ["animation", "first-person", "hands"]
+
+[[versions]]
+version = "0.3.1"
+published = "2026-12-22"
+game = "26.3"
+file = "lively_hands-0.3.1.hmod"
+sha256 = "0aedfcafd1129cca72037fa4de4ce2da510f2248ec9af1116b1e4c2fd42d6687"
+changelog = "First release. Pinned to Horizon c666da0 and Horizon Mixins 4b21053."

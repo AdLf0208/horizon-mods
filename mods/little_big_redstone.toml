@@ -29,6 +29,57 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-22"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "439e36eddfe04a16de6ac8ab18424c514bb78b7f462b4055340edd8bc71cd391"
+changelog = """Sticky notes and note-board data family (0.2.24): 16 sticky note items + recipes, note save/name/keep-through-edit/remove, note-only board naming, logic-array travel, floppy phase consumes note item, second removal and unknown colour refused; 157 tests (+9, red 51001437890 148 passed/9 failed at todo!, green 51025657167 GitHub; fmt/clippy/package x2 433,768 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 21 frames read-open/deleted). Package sha256 439e36eddfe04a16de6ac8ab18424c514bb78b7f462b4055340edd8bc71cd391."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "f772c8fb79b5efc45e57bf73d2e49c3822296a1230e72403f3f99fc4304ca52f"
+changelog = """Floppy disk circuit program install (0.2.23): 16 floppy disks carry chip program in custom data; install plan charges one logic component per component + one redstone bit per wire from target chip then player inventory, leftovers returned, missing items refused with message, creative waives cost; in-game all 16 colours bind, empty disk installs nothing, short inventory refused, paid install consumed 3 io + 1 and_gate + 3 bits and lit east wire at 15, chip board pays re-install; 148 tests +4 red 50966052327 (144 passed / 4 failed at todo!), green 50989727761 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 21 frames read-open/deleted). Package sha256 f772c8fb79b5efc45e57bf73d2e49c3822296a1230e72403f3f99fc4304ca52f.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-22"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "c925091a67c0c0387b95729595d29d76469eda5680fcc899abe1ef8cfcee0cf3"
+changelog = """The crouch highlight (0.2.22): runtime rule + test, block_entity_submit draws the six overlay direction textures via carry_colours.py; e2e pixel calibration (east crouch 11,668 red px vs 1,990 baseline; north crouch 11,428 green px; dominance rule), 140 tests, 21 frames read-open/deleted. Red 50932637344 (overlay threshold); green 50941839293 (fmt/clippy EXIT:0, 140 passed, 0 warnings, package x2 identical 364,449 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, SHOT_GATE PASS 21). Package sha256 c925091a67c0c0387b95729595d29d76469eda5680fcc899abe1ef8cfcee0cf3.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "05cdc4d940a928b00f700546ef8442018465018b0149cd863e50d5a2ee225aca"
+changelog = """Microchip redstone-face overlay: every face carrying a usable port shows the jar's mark, red while the face is live and dark otherwise; drawn from block_entity_submit (one cube face per marked side) because bake_model_loader is bake-time only and SpecialModelRenderer is the item path; circuit synced to client as block entity update tag and resent with send_block_updated when board changes; runtime Circuit::port_faces + face_marks; two carried overlay textures. In game frame diffs on east-face centre crop: bare/bare 2742 (animation baseline), bare/ports 8022 (floor 4413), bare/powered 10398, cleared 2894 (< marked); read-open verdicts bare no mark, configured dark-red centre, powered bright-red centre, clear bare again. Red hosted 50771556957 (136 passed 2 failed EXIT:101); green 50826830360 (138 passed 0 failed, clippy 0 warnings, package x2 identical 359,984 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 17 frames read-open/deleted). Package sha256 05cdc4d940a928b00f700546ef8442018465018b0149cd863e50d5a2ee225aca."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "9eb8bd8b491aa170d2a37acd6a0c7b81e47008fcd5e524ca46233afd649c7361"
+changelog = """Microchip comparator analog output: has_analog_output + analog_output over the saved per-face power cache; runtime/support test a_comparator_reads_the_chip_emitted_power_on_the_touching_face; 136 tests, 0 clippy warnings; hosted red 50750293517 (135 passed 1 failed at todo!() EXIT:101), green 50756419633 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (comparator at 1,64,0 reading chip battery east 9 pass-through -> wire 2 power=9, 0 after clear; through stone block comparator at 2 -> wire 3 power=9; discriminating through-stone leg), inverted SELFTEST=1 FAIL EXIT:1. Upstream 1.9.13 has no analog output on the chip (measured at tag f08bd39c), recorded port extension. Package built twice byte-identical (355,445 B, sha256 9eb8bd8b491aa170d2a37acd6a0c7b81e47008fcd5e524ca46233afd649c7361), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "6f34e2fe5737ab6839fa00735d33e8ead2f8fa4bd5a1a273bd52422b4fcd452b"
+changelog = """Drop carries the saved circuit: broken microchip's drop gets the saved circuit compound via block_drops; 135 tests, 0 warnings; hosted red 50718103379 (134 passed 1 failed at todo!()), green 50737730212 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (placed drop returns as slot 2 AND gate with 2 inputs, east wire power=15 on both inputs; emptied chip still drops itself) and SELFTEST=1 EXIT:1. Package built twice byte-identical (354,325 B, sha256 6f34e2fe5737ab6839fa00735d33e8ead2f8fa4bd5a1a273bd52422b4fcd452b), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"

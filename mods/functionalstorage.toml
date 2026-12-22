@@ -30,6 +30,49 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "94696b094c6c52b3b41f331678d7bc7fc35ca27e5559b03c8ceaa0d3769f937e"
+changelog = """Ender drawer (0.2.27): ender block/bases 128, is_ender/default_frequency, sync_view_seen; level-attachment frequency store on Holder::Level with read/write/mutate/tick, frequency-only break drop and placement restore, ender menu, linking tool frequency store/apply; block/item/model/recipes/loot/lang/tab/tag; 138 tests (+3 red 50980930075 133 passed/3 failed; iterations kept), green 50986961519 GitHub (fmt/clippy/package x2 336,136 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, selftest ender inversion 50995169748 EXIT:1, 17 frames read-open/deleted). Package sha256 94696b094c6c52b3b41f331678d7bc7fc35ca27e5559b03c8ceaa0d3769f937e.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "031be0dea85fa570b4389d4da27c47491630fa913c5e05060678223635609a48"
+changelog = """Armory cabinet (0.2.26): armory cabinet block + menu (32 slots, slot 300 chestplate stored/read back/withdrawn, stone refused cursor kept, break keeps 2 items and re-place restores readout); 133 tests (+3); reds 50928331912/50934653029/50944574034; green 50956190368 GitHub + armory inversion 50963432843 (FAIL EXIT:1); fmt/clippy EXIT:0, 0 warnings, package x2 identical 322,410 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, 16 frames read-open/deleted. Package sha256 031be0dea85fa570b4389d4da27c47491630fa913c5e05060678223635609a48.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "d58766843dcab783ec907cf30bfe13e85f09d2ef8c9bb92fdd4c9a8827d00fdd"
+changelog = """Extension fluid handler + fluid move upgrades (0.2.25): controller extension delegates FLUIDS to its controller (bucket click fills linked fluid_1 1000/32000 water and returns empty bucket; unlinked extension control keeps bucket); puller/pusher fluid move behaviors with 500 mB cap and pull target order; two new runtime rules. Red hosted 50799070478 (128 passed 2 failed EXIT:101; earlier 50791150163, 50803601670, 50809198004); green 50811031811 (130 passed 0 failed, clippy 0 warnings, package x2 identical 311,434 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic inversion EXIT:1); family inversions 50849451087 extensionfluid EXIT:1 and 50859930021 fluidmove EXIT:1; 15 frames read-open/deleted. Package sha256 d58766843dcab783ec907cf30bfe13e85f09d2ef8c9bb92fdd4c9a8827d00fdd."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "4fb1130750c28575a1ba0689715c69fef878557a28fd7cb86db3598cf86c19de"
+changelog = """Controller fluid aggregation: controller takes a water bucket and fills a linked fluid_1 to 1000/32000 minecraft:water (empty bucket returned); unlinked twin held 1000/32000 minecraft:lava and never appeared; readout "0 items in 4 drawers, fluid 1000 mB minecraft:water, range 16" (extension same); empty bucket drained it through the controller to 0/32000 empty returning a water bucket, unlinked twin untouched; 5 new runtime/support tests (128 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50728270910 (123 passed 5 failed EXIT:101), green 50762255946 (128 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=13 read-open/deleted; generic SELFTEST=1 FAIL EXIT:1; family SELFTEST 50772086472 selftest_name=controllerfluid FAIL EXIT:1). Package 309,574 B sha256 4fb1130750c28575a1ba0689715c69fef878557a28fd7cb86db3598cf86c19de."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "0f2661dbf7a1ca8c1217a993dc3e9ca77bf85d9fb6aea0e5d34789740372ef37"
+changelog = """Controller extension and controller range upgrades: StorageControllerExtensionTile delegates onSlotActivated/getStorage/getFluidHandler/toggleLocking to controller; StorageControllerTile.getStorageSlotAmount()=4; addConnectedDrawers range = base 8 x ModifyFactor(level/RANGE_DIVISOR 4); extension content + menu; controller 4 upgrade slots; 123 tests, 0 warnings; hosted red 50477531376 (118 passed 5 failed), green 50499668436 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (extension linked, 15 items in 2 drawers range 8, far drawer refused, range 16 after copper upgrade, far drawer linked, upgrades scattered after controller break = 0, restored range 16) and SELFTEST=extension 50712804196 EXIT:1. Package built twice byte-identical (305,856 B, sha256 0f2661dbf7a1ca8c1217a993dc3e9ca77bf85d9fb6aea0e5d34789740372ef37), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"

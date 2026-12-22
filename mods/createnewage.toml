@@ -20,6 +20,41 @@ icon = "icons/createnewage.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-22"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "031e4ef89e271310ef80d0a118998ed5808085dd9954fe682870d48dbc3a9718"
+changelog = """Magnetite and thorium ore block halves (0.1.5): registration, #createnewage:magnet block+item tags, #minecraft:mineable/pickaxe, self-drop loot, ore matches #minecraft:needs_iron_tool, same-shape place/readback, dirt/magnetite controls negative, diamond pickaxe drops 1 magnetite and 1 thorium, silk-touch drops 1 thorium ore; 43 tests (+6, red 51025099723 37 passed/6 failed, superseded 51027283874 sengi pre-0.1.5 README, green 51032094539 GitHub; fmt/clippy/package x2 51,035 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 031e4ef89e271310ef80d0a118998ed5808085dd9954fe682870d48dbc3a9718. Worldgen stays blocked(placement-modifier: create:config_filter)."""
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-22"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "7f778669f5adc6b36c47192c5ab47d8b963d25dc9d0ca3d451312701a0a2f8d9"
+changelog = """Carbon brushes and the basic energiser (0.1.4): createnewage:carbon_brushes crafts from 6 alloy + 2 coal + 1 shaft (5-alloy control empty) and createnewage:basic_energiser from casing + lightning rod in any order (lone casing empty); block readback carbon_brushes[facing=up] / basic_energiser[facing=north]; pickaxe-only vs pickaxe+axe tags; drops 1 brushes / 1 energiser collected; both advancements grant and refuse a second grant. 37 tests (+2); red 50946639454 (35 passed, 2 failed EXIT:101); green 50949166982 (fmt/clippy EXIT:0, 37 passed, 0 warnings, package x2 identical 45,126 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 7f778669f5adc6b36c47192c5ab47d8b963d25dc9d0ca3d451312701a0a2f8d9.
+"""
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-22"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "7acdad473d2e762d7547422645a052fb4c27468a6df2aeb5601bc60d06ff33e6"
+changelog = """The electrical connector's block half + pure network rules (0.1.3): connector block JSON shapes fixed from model pixels to block units; runtime scanner + test connector_shape_boxes_are_block_units; e2e eye-level connector phases, parsed drop/collect, wire link paths=1 conductivity=1024 both directions with unlinked control paths=0. Red 50924168793 (27 passed 1 failed EXIT:101); green 50928060759 (28 passed 0 failed, clippy 0 warnings, package x2 identical 37,404 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 7acdad473d2e762d7547422645a052fb4c27468a6df2aeb5601bc60d06ff33e6.
+"""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-21"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "36a52856a7874615eb8c4fd83ec5014c3b0cabc2fe2174347a0f36dc041d54df"
+changelog = """Wire-block tool tags + recipe advancements: tags mineable/axe (new), mineable/pickaxe (+wire block), needs_stone_tool (new), c:dusts/redstone (new); three advancements createnewage:recipes/misc/{copper_wire_block,copper_wire,redstone_magnet} using the 26.3 `recipes` condition (upstream defect fixed: jar writes `recipe_unlocked` with `recipe`); runtime constants/path/json helpers + 5 tests (14 total); e2e tag + advancement phases with magnet + wire block placed in The End and screenshot restored. fmt/clippy EXIT:0 (0 warnings); hosted red 50756433895 (11 passed 3 failed EXIT:101; earlier compile red 50752021538), green 50776463489 (14 passed, BUILD_CMP=identical 17,041 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, inverted SELFTEST=1 FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 36a52856a7874615eb8c4fd83ec5014c3b0cabc2fe2174347a0f36dc041d54df.
+"""
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-17"
 game = "26.3"

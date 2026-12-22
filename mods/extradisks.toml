@@ -32,6 +32,76 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-22"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "666c8e2b98cb332ec3075d2681c7c09539336fb9f13522c134c600c86d4876c1"
+changelog = """Fluid menu stored-fluid list (0.2.33): 56 container slots (insert 300, take 301, list 302-355) offering one bucket per stored fluid, origin return on close, fullness data slot, Changed-when-written fix; 60 tests (+1); reds 50945360765 (59 passed 1 failed EXIT:101) / 50951957262 (in-game insert slot failure EXIT:1); green 50967161141 GitHub (60 passed, fmt/clippy EXIT:0, 0 warnings, package x2 identical 225,523 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 14 frames read-open/deleted). Package sha256 666c8e2b98cb332ec3075d2681c7c09539336fb9f13522c134c600c86d4876c1.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-22"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "f5f8719259b5a815743c534b53c6e1ed04a93969f2aa1a880f44850960ff36cc"
+changelog = """The fluid storage block's menu (0.2.32): fluid-menu phase opens 16384B Fluid Storage Block, take offer reads tank 0 while out, water bucket inserted leaves empty bucket and tank reads 1,000 / 16,384,000 mB, take returns bucket and tank 0, vanilla-barrel differential; 59 tests, 14 frames read-open/deleted, SELFTEST inverted EXIT:1. Red 50808563585 (57 passed 2 failed, EXIT:101) / 50815833767 (no menu opened) / 50823365124 (bucket did not pour); green 50930602274 (fmt/clippy EXIT:0, 59 passed, 0 warnings, package x2 identical 223,849 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1). Package sha256 f5f8719259b5a815743c534b53c6e1ed04a93969f2aa1a880f44850960ff36cc.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "80b437e8ac68e29a8e6d8b9e67b55cfc725087a35cd694f646540074cffac00a"
+changelog = """Storage menu sort control: runtime SortMode (Storage | Count | Id) with next/saved/from_saved and listed(entries, filter, mode) filtering then stable ordering; block keeps ExtradisksSort + ExtradisksOfferedSort (releases/re-takes offers at recorded origins on change), third data slot carries mode to screen, button rect press = menu button id 2 (page resets 0); search box narrowed 84->60 px, sort button [92,18,18,14] labelled idx/cnt/a-z and pressable at any page count. 2 new runtime tests (57 total), fmt/clippy EXIT:0 (0 warnings); hosted reds 50726160266 (in-game no cnt button EXIT:1), 50730069893 (fmt), 50736721365 (55 passed 2 failed EXIT:101), harness fixes 50740698224/50749401091; green 50755371124 (57 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=13 read-open/deleted; storage order 301 stone 64, 302 dirt 5, 303 diamond 10; count order diamond 10 then dirt 5; reopened keeps count order; id order diamond, dirt, stone; back to storage order; inverted SELFTEST=1 FAIL EXIT:1 the id press moved the first slot). Package 218,706 B sha256 80b437e8ac68e29a8e6d8b9e67b55cfc725087a35cd694f646540074cffac00a."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "317a4be45223aad3b4a2f4bf519628891f7576c10219f7a818cc658060baab00"
+changelog = """Storage menu search box: matches_filter/filtered (2 tests), filter in block saved data, origin-tracked offer release, search widget, payload send/apply, payload registration + 4 screen/client hooks; 55 tests, 0 warnings; hosted red 50711576047 (53 passed 2 failed), green 50715428678 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (unfocused typing unchanged; diamond filters slot 301 minecraft:diamond; cleared restores stone; stone shows stone/redstone/glowstone in storage order; cleared again stone) and SELFTEST EXIT:1. Package built twice byte-identical (216,812 B, sha256 317a4be45223aad3b4a2f4bf519628891f7576c10219f7a818cc658060baab00), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "8fa35c9672c66cf3cc30fff7eca05fccaf29d10bff766fad214fca3bf68547d9"
+changelog = """Storage list paging: menu pages list resources (page 1 slot 301 stone label 1 next arrow at 292 27; page 2 slot 301 obsidian label 2 prev arrow at 249 27; back restores stone), 14-slot list allows all 256 resources; 53 tests, 0 warnings; hosted red 50668470899 (51 passed 2 failed), green 50682672443 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (page click moved list, not first slot); failures kept honestly; harness arena floor extended x=64. Package built twice byte-identical (209,140 B, sha256 8fa35c9672c66cf3cc30fff7eca05fccaf29d10bff766fad214fca3bf68547d9), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "493f34726d30674ae721d4d9cf737cf68f13d888114d4c74f7d837468807dd32"
+changelog = """Storage list menu (55 slots): insert + 9x6 list slots each showing one stack of one stored resource, tick keeps one slot per resource and fills emptied slot with next unoffered, insert reserves all offers' room, offers return on close; bound 54 listed of 256 resources (paging not yet ported). 52 tests, 0 warnings; hosted in-game red 50652241113 (second list slot missing dirt), unit red 50654735666 (51 passed 1 failed), green 50656815486 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (slots stone301 dirt302 diamond303; info 150/1048576 items in 2 resources) and SELFTEST EXIT:1. Package built twice byte-identical (204,662 B, sha256 493f34726d30674ae721d4d9cf737cf68f13d888114d4c74f7d837468807dd32), check/fits EXIT:0; PNGs deleted. Notes truncation reconstructed with marker.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "37296a1ec2e4b69807dcd231be7c330d64d7f4fab3ef9ff08be0231f27c6bd48"
+changelog = """Menu slot rules: MenuPart on extradisks:storage with menu_slot_rules refusing insert slot when menu_may_place false, menu_slot_pickup keeping take-all take, pure menu_insert_room/menu_may_place rules, bridge reserves take-all offer room; 51 tests, 0 warnings; hosted red 50639971368 (50 passed 1 failed todo), green 50647072979 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (take-all offer 64 slot301, info 1,048,512/1,048,576 64 free; refused click leaves full 1,048,576 0 free; take-all gives stack; next click lands; after close reset 0) and SELFTEST EXIT:1. Package built twice byte-identical (203,450 B, sha256 37296a1ec2e4b69807dcd231be7c330d64d7f4fab3ef9ff08be0231f27c6bd48), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "fca84a264129d65dcf2c4c684516b2370179453eba1aec787970f4f2fda4f0f6"
+changelog = """Storage block menu: block declares 2-slot container menu extradisks:storage opened on right-click, block entity tick moves insert slot into same Storage engine and offers one stack in take-all slot only while menu viewed (re-absorbed on close), results:[1] fences take-all, screen lays menu out, old right-click shortcut removed, ITEMS capability provider moved to block_entity_capability_before_game to keep hoppers working; 50 tests, 0 warnings; hosted red 50618096147 (48 passed 2 failed todo), green 50625131512 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (insert 64 stone -> info 64/1,048,576 in 1 resources 1,048,512 free; take-all returns 64; hopper phase green) and SELFTEST EXIT:1. Package built twice byte-identical (200,988 B, sha256 fca84a264129d65dcf2c4c684516b2370179453eba1aec787970f4f2fda4f0f6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"

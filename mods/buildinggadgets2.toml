@@ -31,6 +31,49 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "b719d9f3d8eb59eb190c90fddc3441da74cbe9e93feeb1233c37249d5eea6af1"
+changelog = """Exchange anchor (0.2.23): Anchor pos+cells, anchor_from_plan/anchored_cells/plan_base/exchange_plan_at, AnchorSave/AnchorClear parser + anchor save|clear, ANCHOR_REACH 32, buildinggadgets2:anchor component, aimed_block crosshair clip, exchange plan honours the anchor; 133 tests (+6, red 51022069392 127 passed/6 failed, fmt-only 51020614481, green 51027442516 GitHub, harness aim fail 51024177500; fmt/clippy/package x2 144,510 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 37 phases/101 assertions, 5 frames read-open/deleted). Package sha256 b719d9f3d8eb59eb190c90fddc3441da74cbe9e93feeb1233c37249d5eea6af1. Deviation: anchor persists until anchor clear (upstream clears after a successful swap)."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "8d7480b034764e14d0f054e7d7598a36c06dfa835765c84a8223189d92db6261"
+changelog = """Exchange CONNECTED_AREA toggle (0.2.22): connected_cells BFS over the planned set from the clicked cell through face-adjacent planned cells (empty when the click is not planned, plan order kept), exchange_plan applies it after validity and before the energy cap, connected_area travels in buildinggadgets2:gadget_state with /buildinggadgets2 connectedarea on|off; 127 tests (+3, red 51007456439 124 passed/3 failed), green 51011799342 GitHub (fmt/clippy/package x2 141,113 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 36 phases/99 assertions, 5 frames read-open/deleted). Package sha256 8d7480b034764e14d0f054e7d7598a36c06dfa835765c84a8223189d92db6261."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "f6382a09d305112608c81ced36f1421b3ff351d48283c997122b4e6b76198018"
+changelog = """Exchange fuzzy/compare + AFFECT_TILES + selection (0.2.21): runtime rules fuzzy off/on, affect_tiles block-entity destination, command toggles, non-exchangeable BE destination, replies name mode range/selection; 124 tests (+6, red 50984907936 118 passed/6 failed), green 51001172029 GitHub (fmt/clippy/package x2 139,661 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 35 phases/97 assertions, 5 frames read-open/deleted; earlier template-manager flakes disclosed). Package sha256 f6382a09d305112608c81ced36f1421b3ff351d48283c997122b4e6b76198018.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "32f7fb6994e67e36c645575bd5c6fb0e91760512bc028d32e89c7b0f9a68cd9e"
+changelog = """Destination fluid rule + exchange block-entity refusal (0.2.20): valid_destination fluid clause and exchange refuses block entities (DestroyFacts.block_entity, exchange_valid, has_block_entity support read); 120 tests (+4); red 50956705922 (116 passed, 2 failed EXIT:101); green 50966079314 on Sengi (fmt/clippy EXIT:0, 120 passed, 0 warnings, package x2 identical 136,618 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST all 31 phases rejected EXIT:1, 5 frames read-open/deleted); fixed e2e water rig 50958026801. Package sha256 32f7fb6994e67e36c645575bd5c6fb0e91760512bc028d32e89c7b0f9a68cd9e.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-21"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "3e5fc63edfe3dd0f83acc61709c9142d9a98acdafa1ac2c43bb5ffef2454faed"
+changelog = """Gadget energy tooltip: runtime/support tooltip handling using ClientHost::modifiers + ClientModifiers::shift + TooltipEvent + Text::translate + ItemPart::tooltip; e2e tooltip phase with pixel classifier (hidden frame 1953 green pixels, shift-held frame 2502, stone control frame 0) and tools/tooltip_pixels.py; upstream %d-receives-String defect fixed. 4 new runtime tests (116 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50732216905 (112 passed 4 failed EXIT:101), iterations 50767687309 (fmt), 50771767694 (clippy), 50780017332 (e2e stone control), green 50785408685 (116 passed, BUILD_CMP=identical 135,298 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; inverted SELFTEST FAIL EXIT:1 all 29 phases rejected 86 assertions). Package sha256 3e5fc63edfe3dd0f83acc61709c9142d9a98acdafa1ac2c43bb5ffef2454faed.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"

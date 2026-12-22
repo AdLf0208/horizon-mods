@@ -1,0 +1,33 @@
+id = "custom_skin"
+kind = "native-mod"
+name = "Custom Skin"
+summary = "Use a PNG file from your computer as your skin; other players with the mod see it too."
+description = """
+Use a PNG file from your computer as your skin; other players with the mod see it too.
+
+- Set the file's path in `config/custom_skin.toml`; choose the classic or slim model in the mod's settings.
+- **Files and network:** it reads only the PNG you set and sends its pixels, over the game's own connection, to the server you are playing on, which passes them to players with the mod. It contacts no other address.
+- It uses two mixins on the game's skin drawing, so each version works only with the exact Horizon build it was made for (Nightly 2026-12-20).
+
+## Multiplayer
+
+Others see your skin only if the server and they have the mod. Without it on the server, only you see it.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/custom_skin"
+icon = "icons/custom_skin.png"
+categories = ["decoration"]
+tags = ["skin", "player"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "custom_skin-0.1.0.hmod"
+sha256 = "ff8794c8dc7d1fa85aea0918e04cc80ed10e4661e05fbba7a0cee2764a1dec22"
+changelog = "First release."

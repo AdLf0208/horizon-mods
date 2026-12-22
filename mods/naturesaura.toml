@@ -35,6 +35,39 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "97272fca8eedb0c59a1caf042d5484388bfb115ef6eef962d87bc08ef692b01a"
+changelog = """Gold powder wire (0.2.38): naturesaura:gold_powder redstone-wire block with carried blockstate byte-identical to the jar and 81-entry shape table (3^4, 0 mismatches vs reconstructed Java SHAPES), BlockPart placement/update_shape/neighbor_changed + set_block_property; 131 tests (+4, 0 clippy warnings; red history 50926266784 E0422/E0425 and 50946786191 129 passed/1 failed, green 51023661714 Sengi + SELFTEST=1 FAIL EXIT:1, package x2 byte-identical 199,113 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, 5 frames read-open/deleted). Package sha256 97272fca8eedb0c59a1caf042d5484388bfb115ef6eef962d87bc08ef692b01a. Gaps: SELFTEST=goldpowder inversion not green (hang flake), gold tint not registered."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-21"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "8df842cfa99d1735604fae2925e3029b706bae9a35c5684649051bf5c9d4a81f"
+changelog = """ItemGoldFiber.useOn -> BlockGoldenLeaves.convert: runtime GoldFiberUse/gold_fiber_use (leaf rule, copied distance/persistent, one fiber) + unit test; lib.rs GoldFiberPart on naturesaura:gold_fiber writes golden-leaves state and extracts one fiber in one transaction; e2e phase AQ (survival conversion, fiber 2->1, stone control, one frame). In game naturesaura:golden_leaves[distance=7,persistent=true,stage=0,waterlogged=false], fiber count 2->1, stone control kept both fibers; inverted SELFTEST=goldfiber FAIL EXIT:1. Red hosted 50789123664 (127 tests 1 failed EXIT:101); green 50830302871 (127 passed 0 failed, clippy 0 warnings, package x2 identical 191,756 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 8df842cfa99d1735604fae2925e3029b706bae9a35c5684649051bf5c9d4a81f. Deviations: creative hand extraction does not shrink stack (upstream shrink(1)); vanilla LeavesBlock tick recalculates distance to 7 right after write so copy pinned by unit test."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-21"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "044efdc6dbf06729b0a3a90beb0df84dc8d677efebc1a01f06f0f98d9385bb5f"
+changelog = """Gold powder recipe and golden leaves: runtime GOLDEN_LEAVES_HIGHEST_STAGE, UNIT_OFFSETS, golden_leaves_next_stage/converts/distance/persistent/direction + 2 tests; GoldenLeavesPart random-tick stage step + neighbour conversion; golden leaves carried (models/texture/loot/stage 0..3), gold powder recipe, multi-condition loot all_of, both leaves tags; craft_check gold powder + two-leaf control; e2e phase AP. Fixed upstream write-back that resurrects decayed cells; direction draw position-seeded; instanceof LeavesBlock -> merged minecraft:leaves tag + exclusions. 126 tests, 0 clippy warnings; hosted red 50730878245 (19 E0425 EXIT:101), green 50748897955 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (golden leaves at 4260,200,40 drove stage 0 -> 3 and converted 1 oak-leaf neighbour; stage 3: 8 gold leaf in 10 breaks; stage 0: 0 gold leaf; gold powder: one gold leaf crafts two powder; two leaves in grid -> null), inverted SELFTEST=1 FAIL EXIT:1 (area + container 1134960 expected 1134961). Package built twice byte-identical (190,257 B, sha256 044efdc6dbf06729b0a3a90beb0df84dc8d677efebc1a01f06f0f98d9385bb5f), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "aa3191975fc647ea83c2016fdcc71b3de2cc3a55a114f4d69a85340af978e39c"
+changelog = """Altar breath family: AURA_BOTTLE_ITEM, AltarInput aura_type/altar_input, breath row turns an end-typed aura bottle into dragon breath for exactly 20,000 aura (80 x 250) while an overworld-typed bottle in the same place is left untouched; aura bottle carried; e2e phase AN plus screenshot capture; 124 tests, 0 warnings; hosted red 50467514954 (7 errors), green 50717811069 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=altar-breath EXIT:1. Package built twice byte-identical (185,049 B, sha256 aa3191975fc647ea83c2016fdcc71b3de2cc3a55a114f4d69a85340af978e39c), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-17"
 game = "26.3"

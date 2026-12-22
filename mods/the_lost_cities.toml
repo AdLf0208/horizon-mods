@@ -17,6 +17,113 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.78"
+published = "2026-12-22"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "667c5594196d90acce1a54fbf2951be3eb681b09359161686a0c43770232963f"
+changelog = """Street large end decoded part (0.1.78): parts/street_large_end.json (16x16, 76 decoded parts/131); exact four-chunk sim picked base (75,161), parsed quartz fill 30, vanilla control 0; 204 tests (+3); red 50945489874 (E0425 EXIT:101); green 50947765041 + final-bytes 50964841771 GitHub, STREETLARGEEND_SELFTEST 50970466503 Sengi (FAIL EXIT:1); fmt/clippy EXIT:0, 0 warnings, package x2 identical 137,189 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 76 frames read-open/deleted across runs. Package sha256 667c5594196d90acce1a54fbf2951be3eb681b09359161686a0c43770232963f.
+"""
+
+[[versions]]
+version = "0.1.77"
+published = "2026-12-22"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "8aa70939935efc30eeca9ed8757ff0af92b1c593c1e7e6044474889696fa41e7"
+changelog = """The street_large_bend part (0.1.77): parts/street_large_bend.json decoded (sixth of nine large-street parts, first corner shape; 511 B, 32 q + 156 l + b border), exact four-chunk sequential simulation band pair (74,162), 3 new unit tests (198->201), e2e street-large-bend quartz fill 36 blocks + read-back at (7,162,0) + vanilla-noise control 0, SELFTEST=STREETLARGEBEND inversion; manifest 0.1.77. Red 50927412977 (7 designed E0425, EXIT:101); green 50929037514 (fmt/clippy EXIT:0, 201 passed 0 failed, 0 warnings, package x2 identical 136,081 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0) + 50932337554 (SELFTEST=STREETLARGEBEND FAIL EXIT:1, 18 frames read-open/deleted). Package sha256 8aa70939935efc30eeca9ed8757ff0af92b1c593c1e7e6044474889696fa41e7.
+"""
+
+[[versions]]
+version = "0.1.76"
+published = "2026-12-21"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "211ea76669ac3079de6be1b5b57e7c3c2ecb6a3403ce9dffa7f6b035f8a88729"
+changelog = """The 74th decoded part street_large_all (0.1.76): parts/street_large_all.json 511 B sha256 bdef92db...cfaf3, 16x16, one layer, refpalette street_large, census b 4 / l 192 / q 60; 74 positions x 251 bases simulation chose clean pair (73,163); post-wiring replay baseline 1 failure -> 0 failures; quartz fill 64. In game run 50852729294: quartz read-back at (7,163,0) Test passed; street-large-all quartz fill Successfully filled 64 block(s); fifth-large-street-part quartz count 64; vanilla-noise control No blocks were filled; inverted STREETLARGEALL_SELFTEST FAIL EXIT:1. Red hosted 50834682636 (6x E0425 EXIT:101) and 50838683754 (fmt); green ladder 50842051695 and final 50852729294 (198 passed 0 failed, clippy 0 warnings, package x2 identical 134,768 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 17 frames read-open/deleted). Package sha256 211ea76669ac3079de6be1b5b57e7c3c2ecb6a3403ce9dffa7f6b035f8a88729."""
+
+[[versions]]
+version = "0.1.75"
+published = "2026-12-21"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "21df7ff579f90e2a63cfe46011d079cc8d70b44d238814de57d801134555e92f"
+changelog = """Seventy-third decoded part street_large_full: parts/street_large_full.json (511 B, 1 slice 16x16, census b 4 / l 192 / q 60, refpalette street_large, twin of street_large_all); band saturated 256/256, exact four-chunk simulation over 73 positions x 251 bases -> 182 clean pairs, chosen (72,244) all 192 l + 60 q survive, five-cell clear camera column, postcheck PASS baseline fails / new quartz fill 0->64 / old fills unchanged. In game quartz read-back at (7,244,0) passes, street-large-full quartz fill 64 blocks, fourth-large-street-part quartz count 64, vanilla-noise control 0, all seventy-three decoded parts author their own blocks. Red hosted 50751843076 (7x E0425 EXIT:101; fmt red 50745253532); green 50805170162 (195 passed 0 failed, clippy 0 warnings, package x2 identical 133,490 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 16 frames); family counterfactual 50813600282 (STREETLARGEFULL_SELFTEST FAIL EXIT:1, 16 frames read-open/deleted total 32). Package sha256 21df7ff579f90e2a63cfe46011d079cc8d70b44d238814de57d801134555e92f."""
+
+[[versions]]
+version = "0.1.74"
+published = "2026-12-21"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "03b7de7b6e78b900a261bbe9d7e3ac9a3f5752c80c5e1715f05617823ed187a1"
+changelog = """72nd decoded part street_large_straight: 511 B part, 16x16 one slice, 256 non-space cells (b 32 / l 192 / q 32), palette only l/q + carried b; exact four-chunk band simulation took write position 71 base y=105 with all 192 slabs + 32 quartz surviving and old fill counts unchanged; 192 tests (was 189), 0 warnings; hosted red 50725503886 (7 E0425), green 50734444040 SHOT_GATE=PASS frames=30 over 2 runs (read-open/deleted), default e2e PASS EXIT:0 (read-back (0,105,1) Test passed, slab fill 204, vanilla control 0, 72 parts) and family SELFTEST=STREETLARGESTRAIGHT EXIT:1 (50738145291). Package built twice byte-identical (132,209 B, sha256 03b7de7b6e78b900a261bbe9d7e3ac9a3f5752c80c5e1715f05617823ed187a1), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.73"
+published = "2026-12-21"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "3347e30c958d5c4407918b16e98c93a53cec7a8cc991e2b420eb4ef058590db6"
+changelog = """Decoded part 71 street_large_stair (3,198 B, sha256 0b6c627a..., 16x16, 7 slices, refpalette street_large, 1,792 cells); band 256/256 saturated, position 70 base y=219 with approved street_stair slab fill-count update 616->936; runtime constants + 3 unit tests, BASE_Y generator field; 189 tests, 0 warnings; hosted red 50698555966 (8 E0425), green 50710049047 SHOT_GATE=PASS frames=28 (read-open/deleted), default e2e PASS EXIT:0 (quartz read-back at 0,219,7; street-large-stair quartz fill 142; vanilla-noise control 0; street-stair slab fill 936) and STREETLARGESTAIR_SELFTEST 50714923736 EXIT:1. Package built twice byte-identical (130,783 B, sha256 3347e30c958d5c4407918b16e98c93a53cec7a8cc991e2b420eb4ef058590db6), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.72"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "b561259fde2e4b7a86b3609f0ba0be5c61b82ed319072ea660416c509b0f974c"
+changelog = """street_large_none 70th decoded part: 16x16 single-slice part with refpalette street_large (b60/l192/q4, 256 non-space), 17x17 window exactly 192 l cells at position 69 base y=103 (36 partner cells); postcheck: baseline read-back fails/new fill 0, with part 0 failures and only new fill 0->192, 192 slab blocks, vanilla-noise control 0; 186 tests, 0 warnings; hosted red 50674996901 (eight E0425), green 50679287928 PASS EXIT:0 and SELFTEST=STREETLARGENONE 50681970216 EXIT:1. Package built twice byte-identical (127,923 B, sha256 b561259fde2e4b7a86b3609f0ba0be5c61b82ed319072ea660416c509b0f974c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.1.71"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "f1f37e55843550f2f40fe0ff219b8f969a233d9c5b948ae5bcadd6a3f8fd20c4"
+changelog = """street_stair 69th decoded part: 16x16 7-slice stair with merged smooth-stone palette (512 S double slabs + 48 bottom slabs); saturated 256/256 band, exact four-chunk simulation 69 positions x 251 bases found 0 clean pairs so approved fill-count update chosen position 68 base y=219 with b31 ladder fill 6->1; postcheck 0 failures, fills only (38,6->1),(69,58->616), 616 slab blocks, vanilla-noise control 0; 183 tests, 0 warnings; hosted red 50665100211 (seven E0425), green 50667474980 PASS EXIT:0 and STREETSTAIR_SELFTEST 50669648259 EXIT:1. Package built twice byte-identical (124,854 B, sha256 f1f37e55843550f2f40fe0ff219b8f969a233d9c5b948ae5bcadd6a3f8fd20c4), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.1.70"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "20ef64ae35d5c5eeb063edfcf2e2edefed342623b85b217570ba16abd32b3b98"
+changelog = """street_full 68th decoded part: 16x16 single-slice street part with its own brick palette (B 196/S 60, S ring 17x17 window = 93 slabs); exact four-chunk simulation over 68 positions x 251 bases found 497 clean pairs, selected (67,204) last-writer sparsest layer, postcheck baseline fails and new fill 0 -> 93 with no other changed fill. 180 tests, 0 warnings; hosted red 50653340615 (six E0425 constants), green 50654918300 PASS EXIT:0 and family SELFTEST 50657210982 EXIT:1. Package built twice byte-identical (122,552 B, sha256 20ef64ae35d5c5eeb063edfcf2e2edefed342623b85b217570ba16abd32b3b98), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.1.69"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "084a501b9334ccaf9b0091dc5d61d6e508c782ab7123a35b4d0c9b0c7cffeb94"
+changelog = """street_none decoded (67th part): 478 B 16x16x1, 256 cells (192 structure_void b + 64 smooth_stone_slab[type=double] S), both chars already in carried street palette, no twin; band saturated 256/256; exact four-chunk simulation over 67 positions x 251 bases served 441 clean pairs/353 qualifying -> write position 66, base y=203 (sparsest layer 41 partner cells, all 64 slabs survive, no shared fill literal change); 177 tests, 0 warnings; hosted red 50644036707 (2 E0425), green 50645030957 and counterfactual 50647448640 SHOT_GATE=PASS frames=20 (10+10 deleted), default e2e PASS EXIT:0 (slab readback (4,203,4) pass; count 64; vanilla-noise 0) and SELFTEST=STREETNONE EXIT:1. Package built twice byte-identical (120,430 B, sha256 084a501b9334ccaf9b0091dc5d61d6e508c782ab7123a35b4d0c9b0c7cffeb94), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.68"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "1f1e3af4f0dedf1ad3ff1ae25ef62ed71f38c58d9fbf61cff51ba7789d49c516"
+changelog = """library01_3 decoded (66th part, library family complete 11/11): 16x16x6, 726 cells (395 bricks/144 quartz/75 glass/56 slabs/36+18 bookshelves/1 cobweb/1 torch), merged palette verbatim; band saturated 256/256 with 0 clean pairs over 66 positions x 251 bases -> approved single fill-count update third building family ladder 6->5, position 65/base 231, all 726 cells survive, new bookshelf fill 0->18; 175 tests, 0 warnings; hosted red 50631732384 (7 E0425), green 50633845888 SHOT_GATE=PASS frames=18 (8+8? 9+9 deleted) and counterfactual 50635988227, default e2e PASS EXIT:0 and SELFTEST=LIBRARY0103 EXIT:1. Package built twice byte-identical (119,143 B, sha256 1f1e3af4f0dedf1ad3ff1ae25ef62ed71f38c58d9fbf61cff51ba7789d49c516), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.67"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "b8aaddede2f6ba3a03812b2ca58bccc899cc9c95af59db8c2d375a91f290c932"
+changelog = """Tenth decoded part library01_2 (0.1.67): 16x16x6, 676 cells (361 bricks/164 quartz/75 glass/56 slabs/16 bookshelves/4 potted cactus), shared palette verbatim, band saturated 256/256; exact four-chunk simulation over 65 positions x 251 bases chose position 64/base 224 (all 676 cells surviving, 7 clean pairs, no shared literal change; 83/83 readbacks postcheck); 172 tests, 0 warnings; hosted red 50618597022 (6 E0425), green 50624379880 and counterfactual 50626089583 SHOT_GATE=PASS frames=16 (8+8 deleted), default e2e PASS EXIT:0 and SELFTEST=LIBRARY0102 EXIT:1. Package built twice byte-identical (117,524 B, sha256 b8aaddede2f6ba3a03812b2ca58bccc899cc9c95af59db8c2d375a91f290c932), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.66"
+published = "2026-12-20"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "863b049a17a4be0181a6af42bb1e88c168a37cccf8da648851bfcbc675b666d9"
+changelog = """Ninth library part library01_1 decoded (0.1.66): 16x16x6, 691 non-space cells (361 bricks/144 quartz/75 glass/56 slabs/48 bookshelves/2 wall torches), palette identical to LIBRARY_10_3_PALETTE_JSON, band saturated 256/256; exact four-chunk sequential simulation chose position 61/base 238 (515/691 cells, 5 clean pairs, only new wall-torch fill 1 vs 0), 82 read-backs pass; 169 tests, 0 warnings; hosted red 50609486189 (six E0425, EXIT:101), green 50612116031 SHOT_GATE=PASS frames=7 + counterfactual 50614515305 (14 frames total read-open/deleted, total 0.2?); default e2e PASS EXIT:0 and SELFTEST=LIBRARY0101 EXIT:1. Package built twice byte-identical (116,526 B, sha256 863b049a17a4be0181a6af42bb1e88c168a37cccf8da648851bfcbc675b666d9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.65"
 published = "2026-12-20"
 game = "26.3"

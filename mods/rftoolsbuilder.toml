@@ -43,6 +43,24 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "b4de60b885074bac6948fde3cc905c42af2bf22297009a74a78865e596fd7b9d"
+changelog = """Chamber entity mode and isMovable (0.2.36): parse_entity_mode, chamber_cell_support, chamber_entity_move; entity mode off keeps cow (source 1/dest 0, 9 acted), on moves it (source 0/dest 1); unmovable machine refuses with source 25->25, dest 27->27, FE 76402 unchanged; 175 tests (+2); red 50791159294 (17 errors EXIT:101), fmt red 50795044566, clippy red 50798300566, e2e rig red 50811095772; green 50939711489 (fmt/clippy EXIT:0, 175 passed, 0 warnings, package x2 identical 213,326 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 13 frames read-open/deleted); family counterfactual 50951635318 SELFTEST=chamberentity FAIL EXIT:1. Package sha256 b4de60b885074bac6948fde3cc905c42af2bf22297009a74a78865e596fd7b9d.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "f8530fb947c74af7d806a8d646d69754ea5148f3caafd8e4f1d519565c682cca"
+changelog = """Space chamber Collect and Back modes (MODE_COLLECT/MODE_BACK): Collect stores state strings + block-entity compounds in the controller's saved compound and clears source; Back writes them back once; 173 tests, 0 warnings; hosted red 50715983232 (E0609 x21, E0599), green 50720359613 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (chamber back nothing collected 27 cells 0 restored; collect 27 stored; collect cleared to air 27/27; back 27 restored; 26 of 26 stone cells; Builder at -14 101 -23 energy 5000/1000000) and SELFTEST=chamberback EXIT:1 (50731048771). Package built twice byte-identical (210,645 B, sha256 f8530fb947c74af7d806a8d646d69754ea5148f3caafd8e4f1d519565c682cca), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-20"
 game = "26.3"

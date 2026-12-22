@@ -28,6 +28,66 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "896928ab8ef427421f24e29e6b82480b3295d59336e2ef118b88a4e79e1ee8b4"
+changelog = """Travel damage immunity + travelling break refusal (0.2.18): runtime damage_verdict / break_refused / IMMUNITY_TICKS, State immunity map armed at both ride ends, living_incoming_damage and break_block hooks, /create_hypertube immunity readout; 63 tests (+3, red 51004214809 60 passed/2 failed, fmt-only 51006941200, harness red 51008367880, green 51013882919, final 51029277744 GitHub SELLFTEST=16 EXIT:1; fmt/clippy/package x2 182,556 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 8 frames read-open/deleted). Package sha256 896928ab8ef427421f24e29e6b82480b3295d59336e2ef118b88a4e79e1ee8b4. Deviation: immunity keyed by entity id (not a persistent tag)."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-22"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "fcf438cd6c174b30894459be32c0f3cb0c17c0d8b36702e9e2a4e2ea68574ded"
+changelog = """Escape exit momentum (0.2.17): runtime look_vector, Ride::speed, escaped_momentum from EntityRef::rotation; release_escaped leaves via shared leave_with_momentum with lastDir*max(speed,1), matching forced EndTravelData exit; leg W up-look momentum; 60 tests (+1 red 50988688462 59 passed/1 failed, fmt-red 50986746634), green 50997190862 GitHub (60 tests, clippy 0, package x2 179,209 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=8 EXIT:1, 7 frames read-open/deleted). Package sha256 fcf438cd6c174b30894459be32c0f3cb0c17c0d8b36702e9e2a4e2ea68574ded.
+"""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-22"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "30715eb6cc272f423c66cdb3e71aab56949c4a35d368beafd2b4b34fabc877ed"
+changelog = """Exit momentum at natural ride end (0.2.16): runtime exit_velocity / Ride::exit_momentum (lastDir * max(speed,1)) applied at natural ride end via leave_with_momentum (set_velocity player/non-player), speed readout names exit point and velocity; in-game AE measured 4.1774 blocks carry exit=[1,0,0]; 59 tests (+1); red 50932421423 (58 passed 1 failed EXIT:101); green 50978029763 GitHub + inversion 50980448412 (FAIL EXIT:1); fmt/clippy EXIT:0, 0 warnings, package x2 identical 178,123 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, 14 frames read-open/deleted. Package sha256 30715eb6cc272f423c66cdb3e71aab56949c4a35d368beafd2b4b34fabc877ed.
+"""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-22"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "a995a2d85123f3f8cbf18b36ae58a1e0fff41e5737f63febdbc7f80c5b9a5728"
+changelog = """The entrance's own collision shape (0.2.15): collision entrance boxes/readout/walk rule; e2e AC leg. In game run 50920989252: walker into east-facing entrance stopped at x=199.2625 (box face 199.5625 minus half width); readout block=entrance facing=east boxes=[[-0.4375,0.0,0.0,1.0,1.0,1.0]] expected=same has=true; control walk with entrance removed passed to x=201.81; default e2e PASS EXIT:0 with inverted SELFTEST=14 leg FAIL EXIT:1 naming the walker passed the entrance. Green 50857785132 ladder 57 passed 0 failed, 0 warnings, package x2 identical 176,216 B, CHECK/FITS EXIT:0; family inversion 50920989252; 7 frames read-open/deleted. Package sha256 a995a2d85123f3f8cbf18b36ae58a1e0fff41e5737f63febdbc7f80c5b9a5728."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-21"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "78a477a65958555cc669017d323e300e4a87b28251c03504c0c32c3d9ddccd74"
+changelog = """Tube collision: thin solid tube per axis via collision_shapes (outline whole cell), empty for a riding player using pin collision exclusions on both halves (server EntityRef::set_collision_exclusions, client ClientHost::set_collision_exclusions) covering remaining run cells ahead and cleared when ride ends; /create_hypertube collision readout; 55 tests, 0 warnings; hosted red 50688538690 (52 passed 3 failed), green 50709329081 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (walker stopped x=201.0125 against west face 201.3125; readout boxes=[[0.3125,0,0,0.75,1,1]]; ridden median 0.5 blocks/tick; sets=23/12 err=none) and SELFTEST=13 EXIT:1 (50711451659). Package built twice byte-identical (174,827 B, sha256 78a477a65958555cc669017d323e300e4a87b28251c03504c0c32c3d9ddccd74), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "b7674c503998694518aa400cd8a34767198606a9e653cee65e6a9bfbc52178fd"
+changelog = """Entrance extra block states: has_block_in_front collision opposite FACING, WATERLOGGED when placed by water fluid, LOCKED default true flipped on redstone edge with POWERED tracking edge; locked entrance pulls only sneaking traveller while unlocked refuses sneak; entrance template now minecraft:mangrove_roots with new properties; 52 tests, 0 warnings; hosted red 50656381829 (49 passed 3 failed) and 50679251405 (lock test), green 50672458896 PASS EXIT:0 and inversion 50675835638 SHOT_GATE=PASS frames=12 (read-open/deleted) SELFTEST=12 EXIT:1. Package built twice byte-identical (169,494 B, sha256 b7674c503998694518aa400cd8a34767198606a9e653cee65e6a9bfbc52178fd), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "3ee2deae08be175a63d3f3f10c2218a4cce02ce78ac23c59b2e77122a66cb567"
+changelog = """Curved tube renderer: runtime corner_at/Corner::path/tube_quads/ring builds four-sided tube at radius 0.7 along BezierConnection, Hooks::submit_custom_geometry draws corners found by bounded 17x5x17 cached client walk, /create_hypertube renderer readout; 49 tests, 0 warnings; hosted red 50637133642 (47 passed 2 failed), green 50648355289 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (corner frame 18,867 curve pixels vs straight control 0; corners=1 vertices=48; 4 samples max distance 0.0001) and SELFTEST=11 EXIT:1. Package built twice byte-identical (166,355 B, sha256 3ee2deae08be175a63d3f3f10c2218a4cce02ce78ac23c59b2e77122a66cb567), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-20"
 game = "26.3"

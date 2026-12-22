@@ -357,21 +357,24 @@ impl Book {
         0.01 / Self::depth(config, id, mid)
     }
 
-    /// The area under the curve for exactly `n` (no stopping): a buy on
-    /// the floored curve (`buy_curve`), a sell on the plain curve down to
-    /// `min_factor`, each side then against the mid by the spread. At a
-    /// bound the price stops and the rest of the `n` go at it. The value
-    /// and the log factor after.
-    fn fill_curve(
+    /// The area under the curve for `qty` (possibly fractional, e.g. recipe
+    /// decomposition of planks into logs) without stopping: a buy on the
+    /// floored curve (`buy_curve`), a sell on the plain curve down to
+    /// `min_factor`, each side then against the mid by the spread. At a bound
+    /// the price stops and the rest of `qty` goes at it. Returns `(value, s1)`.
+    pub(crate) fn fill_curve_f64(
         &self,
         config: &Dynamic,
         id: &str,
         mid: f64,
         delta: f64,
-        n: u32,
+        qty: f64,
         buy: bool,
     ) -> (f64, f64) {
         let s0 = self.factor(id).ln();
+        if qty <= 0.0 || !qty.is_finite() {
+            return (0.0, s0);
+        }
         let sign = if buy { 1.0 } else { -1.0 };
         let spread = side(config, buy);
         let floor = buy_min(config);
@@ -388,9 +391,9 @@ impl Book {
             } else {
                 mid * s0.exp()
             };
-            return (f64::from(n) * each * spread, s0);
+            return (qty * each * spread, s0);
         }
-        let reach = (f64::from(n) * delta).min(bound.max(0.0));
+        let reach = (qty * delta).min(bound.max(0.0));
         let s1 = s0 + sign * reach;
         let curve = if buy {
             buy_curve(mid, delta, s0, s1, floor)
@@ -398,8 +401,22 @@ impl Book {
             mid / delta * (s1.exp() - s0.exp()).abs()
         };
         let at = if buy { s1.exp().max(floor) } else { s1.exp() };
-        let flat = (f64::from(n) - reach / delta).max(0.0) * mid * at;
+        let flat = (qty - reach / delta).max(0.0) * mid * at;
         ((curve + flat) * spread, s1)
+    }
+
+    /// The area under the curve for exactly `n` (no stopping): delegates to
+    /// [`Self::fill_curve_f64`].
+    fn fill_curve(
+        &self,
+        config: &Dynamic,
+        id: &str,
+        mid: f64,
+        delta: f64,
+        n: u32,
+        buy: bool,
+    ) -> (f64, f64) {
+        self.fill_curve_f64(config, id, mid, delta, f64::from(n), buy)
     }
 
     /// Largest purchase prefix where no additional whole-coin charge exceeds
@@ -524,6 +541,45 @@ impl Book {
         if !buy {
             t.sold = t.sold.saturating_add(done);
             t.hour_sold = t.hour_sold.saturating_add(done);
+        }
+        value
+    }
+
+    /// Commits a continuous (possibly fractional) trade of `qty` units of `id`
+    /// onto its curve and family, used when recipe-linked derived sales push
+    /// volume onto their base ingredients.
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "one trade's facts, read in one place"
+    )]
+    pub(crate) fn trade_f64(
+        &mut self,
+        config: &Dynamic,
+        id: &str,
+        family: &[String],
+        mid: f64,
+        delta: f64,
+        qty: f64,
+        buy: bool,
+    ) -> f64 {
+        if qty <= 0.0 || !qty.is_finite() {
+            return 0.0;
+        }
+        let (value, s1) = self.fill_curve_f64(config, id, mid, delta, qty, buy);
+        let factor = s1.exp();
+        self.track(id).factor = factor;
+        for other in family {
+            self.track(other).factor = factor;
+        }
+        let vol = qty.round().clamp(0.0, f64::from(u32::MAX)) as u32;
+        if vol > 0 {
+            let t = self.track(id);
+            t.volume = t.volume.saturating_add(vol);
+            t.hour_volume = t.hour_volume.saturating_add(vol);
+            if !buy {
+                t.sold = t.sold.saturating_add(vol);
+                t.hour_sold = t.hour_sold.saturating_add(vol);
+            }
         }
         value
     }

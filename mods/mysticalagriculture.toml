@@ -21,6 +21,117 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "37975602fded8bdf63a37b592d011be26c45d1b202af43021afafe6df6edc84f"
+changelog = """Inferium ore pair (0.2.40): mysticalagriculture:inferium_ore and deepslate_inferium_ore carried with blockstates/models/texture/loot (2..4 inferium_essence plain, ore on silk touch), c:ores/inferium block+item tags, 200-tick furnace smelt to 1 essence, pickaxe and stone-tool tags; in-game plain break drops 2 essence, silk drops one ore each, smelting completes in 200 ticks; 17 tests, red 51022324637 e2e failure, green 51023893630 Sengi + SELFTEST FAIL EXIT:1; fmt/clippy/package x2 325,554 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=33. Package sha256 37975602fded8bdf63a37b592d011be26c45d1b202af43021afafe6df6edc84f. Gaps: 2..5 break XP not expressible; ore worldgen not carried."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "c189a60d6a6ee1806824f241d85b50ed120a2caee2e030dba7ad7dc0d23d9631"
+changelog = """Prosperity material line (0.2.39): 864 carried files (ores, storage blocks, 12 crafts, recipes/tags/loot/smelting), 221/221 data_shape; 17 runtime tests; red 51004696750 e2e fail, green 51006032949 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 319,669 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 32 frames read-open/deleted. Package sha256 c189a60d6a6ee1806824f241d85b50ed120a2caee2e030dba7ad7dc0d23d9631.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "9dfc1d7d46945ac4cd3759e2072804a6ba900672c18edcb10de154594ba19bc7"
+changelog = """Soulium material blocks and ore (0.2.38): carry soulium ore + three storage blocks with 26.3 loot/recipes (ore plain 1-3 soulium dust, silk ore self, storage self), 11 crafts + smelting; 799 files carry check, 204/204 data_shape; 17 tests, red 50985786523 GitHub, green 50989110542 Sengi (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 31 frames read-open/deleted). Package sha256 9dfc1d7d46945ac4cd3759e2072804a6ba900672c18edcb10de154594ba19bc7.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "c3fb46a50469fcb279eb6c98cf3dc373ddb6d6fed23ae10bafabc58cafe79b2f"
+changelog = """Soulium tier-4 crop (0.2.37): SOULIUM crop (tier FOUR, material soulium_dust), stage7 loot 1 soulium_essence + 1 soulium_seeds + 0 dust, young 0 essence + 1 seeds, crafts 4 imperium essence + 4 soulium_dust + 1 prosperity seed base -> soulium_seeds and 8 soulium essence -> 4 soulium_dust (controls prudentium essence/short ring null); 17 tests; red 50972044921 Sengi e2e give seeds FAIL EXIT:1; green 50973824487 Sengi (fmt/clippy EXIT:0, 17 passed, 0 warnings, package x2 identical 277,252 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 30 frames read-open/deleted). Package sha256 c3fb46a50469fcb279eb6c98cf3dc373ddb6d6fed23ae10bafabc58cafe79b2f.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "dc1418a9efa2e6d086770579ea159101ab7ba01ff2ad2e1414f64111e677248a"
+changelog = """Fourth elemental crop: fire (0.2.36): fire_seeds/fire_crop with ELEMENTAL tier, fire_agglomeratio, six fire-essence conversions, recipe crafts/controls and growth/loot phases; 17 tests; red 50947999722 e2e FAIL exit 1; green 50951877465 on GitHub (fmt/clippy EXIT:0, 17 passed, 0 warnings, package x2 identical 270,424 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 29 frames read-open/deleted); in-game age 0->7, age-7 drops 1 fire_essence + 1 fire_seeds, young 0 essence + 1 seeds. Package sha256 dc1418a9efa2e6d086770579ea159101ab7ba01ff2ad2e1414f64111e677248a.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "9c53391871b3397badfd85d4f0770d7e7c02a7e1762fbf226a8bd9a5603d1c3a"
+changelog = """The third ELEMENTAL crop, WATER (0.2.35): water crop/seeds/essence, agglomeratio 2x2 craft, seed recipe, water essence -> water bucket conversion; runtime/support changes, 17 tests. In game: water_seeds on farmland -> mysticalagriculture:water_crop[age=0]; after 220 ticks age 0->7; age 7 drops 1 water_essence + 1 water_seeds; age 0 drops 0 essence + 1 seeds; recipes with controls empty; inverted SELFTEST FAIL EXIT:1 naming water age-7 drop. Red 50821208792 e2e FAIL cannot give water_seeds EXIT:1 (cell collision fixed 50841802874); green 50921478953 (17 passed, clippy 0 warnings, package x2 identical 263,643 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 28 frames read-open/deleted). Package sha256 9c53391871b3397badfd85d4f0770d7e7c02a7e1762fbf226a8bd9a5603d1c3a."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "0581ed4d12842df16e73548450786306000e7f4d141a8448eab7d0d8f020c220"
+changelog = """Second ELEMENTAL crop earth: earth crop (CropTier.ELEMENTAL value 1, inferium essence/farmland), earth_agglomeratio (2x2 short grass/gravel/dirt/clay ball) and seed recipe (MEM/ESE/MEM: 4 inferium + 4 agglomeratio + 1 prosperity seed base); in game earth growth after 220 ticks age 0->7, drops 1 earth_essence + 1 earth_seeds, young crop 0 essence + 1 seeds, agglomeratio/seed craft cases with wrong-material controls null. Red hosted 50796792201 (cannot give earth_seeds FAIL EXIT:1); green 50799396756 (17 passed 0 failed, clippy 0 warnings, package x2 identical 258,575 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 27 frames read-open/deleted). Package sha256 0581ed4d12842df16e73548450786306000e7f4d141a8448eab7d0d8f020c220."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "082ce1d71e51e679fcf522f490a90ad367a8cb85a61f9824bbbff629a6c9b86b"
+changelog = """First elemental crop: AIR (ModCrops AIR = CropTier.ELEMENTAL value 1, inferium essence/farmland); material air_agglomeratio (2x2 glass bottle/gravel/dirt/clay ball), seed recipe MEM/ESE/MEM with inferium essence, no air-essence conversion, no air loot table (code drops); carried/generated content 20 files + runtime/support + e2e/craft_check/carry_content. 17 tests, fmt/clippy EXIT:0 (0 warnings); hosted red 50766264421 (cannot give air_seeds EXIT:1), green 50770576957 (17 passed, BUILD_CMP=identical 253,840 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=26 read-open/deleted; air_seeds on farmland -> air_crop age=0, growth 220 ticks age 0->7, drops air_essence 1 + air_seeds 1, 0 agglomeratio, young crop 1 seed 0 essence; inverted SELFTEST=1 FAIL EXIT:1 the air age-7 crop dropped 1 air_essence). Package sha256 082ce1d71e51e679fcf522f490a90ad367a8cb85a61f9824bbbff629a6c9b86b."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "1d695f16c7cd47b5a30fd87863204b3717faa2f191521df05d101207c3c266c0"
+changelog = """EXPERIENCE crop family (tier 4): experience_crop/experience_seeds/experience_essence through the generic harvest_resource formula; component-carrying experience_capsule (XP component, singleton, 2 soulium ingot + 2 soul glass); typed seed ingredient reading XP by value across NBT widths (platform finding: neoforge:components numeric narrowing); droplet conversion (8-essence ring -> 8 droplets) and bottle recipe. 17 tests, 0 clippy warnings; hosted red 50689240519 (cannot give experience_seeds EXIT:1), intermediate harness fixes 50709156835/50737451332/50735763518, green 50748801981 SHOT_GATE=PASS frames=25 (read-open/deleted), default e2e PASS EXIT:0 (experience growth PASS after 160 ticks: age 0->7; experience loot PASS: age 7 -> 1 experience_essence + 1 experience_seeds, 0 capsule; 1200-XP seed craft, droplet and bottle cases), inverted SELFTEST EXIT:1 (experience age-7 crop dropped 1 experience_essence, selftest expects 0). Package built twice byte-identical (245,926 B, sha256 1d695f16c7cd47b5a30fd87863204b3717faa2f191521df05d101207c3c266c0), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "be1703bc341b9a16309a0693333c56a8d753b6ecb3bc3ee19e20c11f57ae14bf"
+changelog = """Tier-4 end crop: end_seeds/end_essence, end_agglomeratio, seed recipe (4 imperium essence + 4 agglomeratio + prosperity seed base), essence conversions, age-7 harvest 1 end_essence + 1 end_seeds and young-crop seed drop; 16 tests, 0 warnings; hosted red 50675103704 (cannot give end_seeds), green 50676550539 SHOT_GATE=PASS frames=24 (all read-open/deleted), default e2e PASS EXIT:0 (growth age 0->7 after 180 ticks, harvest drops, young drops, agglomeratio/seed/conversions with controls) and SELFTEST EXIT:1 naming observed drops. Package built twice byte-identical (231,102 B, sha256 be1703bc341b9a16309a0693333c56a8d753b6ecb3bc3ee19e20c11f57ae14bf), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "4ee555e377dd473341a7b58c172fba440c092822d4778e43769b928b137cbce5"
+changelog = """Tier-2 honey crop: honey_seeds/honey_essence, honey_agglomeratio, seed recipe (prudentium essence + prosperity seed base), essence conversions, age-7 harvest 1 honey_essence + 1 honey_seeds and young-crop seed drop; 16 tests, 0 warnings; hosted red 50661398210 (honey_seeds missing), green 50664876200 SHOT_GATE=PASS frames=23 (all read-open/deleted), default e2e PASS EXIT:0 (growth age 0->7 after 520 ticks, harvest drops, young drops, agglomeratio/seed/conversions crafted with controls) and SELFTEST EXIT:1 naming observed drops. Package built twice byte-identical (224,127 B, sha256 4ee555e377dd473341a7b58c172fba440c092822d4778e43769b928b137cbce5), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "e7fd2d8c4c0ab2f3a7fb3cbdc51f6fd5b15f027e9281f9050a88020ae2c13e38"
+changelog = """Tier-2 coral crop: coral_seeds/essence, coral_agglomeratio 2x2 recipe, seed recipe (prudentium essence + prosperity seed base), 15 essence conversions centered on c:dyes, age-7 harvest 1 coral_essence + 1 coral_seeds and young-crop seed drop; 19 new craft_check cases including short-pattern/white-dye controls; 16 tests, 0 warnings; hosted red 50649842876 (coral_seeds missing), green 50653588708 SHOT_GATE=PASS frames=22 (all read-open/deleted), default e2e PASS EXIT:0 (growth 0->7, harvest drops, young drop, conversions) and SELFTEST EXIT:1 naming observed drops. Package built twice byte-identical (216,682 B, sha256 e7fd2d8c4c0ab2f3a7fb3cbdc51f6fd5b15f027e9281f9050a88020ae2c13e38), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "cebdd2e02f18d63d051dc4e804f069f1d5a3c9a2e8b1fc9c3f0f34d2a131b23b"
+changelog = """Tier-2 nether crop + essence + seeds: nether agglomeratio, nether seeds recipe (4 prudentium essence + 4 agglomeratio + prosperity seed base), three essence conversions (8 nether bricks / 24 netherrack / 8 nether wart), nether_crop on farmland ages 0-7, tier-2 loot branch (age7 1 essence + 1 seed, 0 agglomeratio; young 0 essence + 1 seed); 16 tests, 0 warnings; hosted red 50632976651 (e2e red cannot give nether_seeds), green 50641911155 SHOT_GATE=PASS frames=21 (1 new read-open/deleted), default e2e PASS EXIT:0 (nether crop age 0->7 after 340 ticks; drops essence x1 seeds x1; agglomeratio/seed recipes and conversions crafted with controls empty) and SELFTEST EXIT:1. Package built twice byte-identical (201,286 B, sha256 cebdd2e02f18d63d051dc4e804f069f1d5a3c9a2e8b1fc9c3f0f34d2a131b23b), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-19"
 game = "26.3"

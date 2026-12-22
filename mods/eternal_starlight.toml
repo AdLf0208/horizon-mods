@@ -33,6 +33,50 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "395e4a4033808d10a66c8337cef82c903cb68aca559ea462d0044a8217bc759a"
+changelog = """Blazing starcore lava absorb (0.2.27): carry blazing_starcore_block; StarcoreLava block part neighbor_changed/tick_block drains connected lava via pure lava_absorb traversal (BFS radius 6 count 65) and swaps to blazing when >1 cell; e2e absorb/blazing mining/no-lava phases; 55 tests (+6 traversal +1 carry), red 50990845101 (48 passed / 7 failed), fmt-red 50992652905 fixed, green 50994021895 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 395e4a4033808d10a66c8337cef82c903cb68aca559ea462d0044a8217bc759a.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "168cf96f7b2a3d92f607e129374b1785f0ba78f5fa652ab5f243f3ecb4fb4f6c"
+changelog = """Starcore block (0.2.26): carry starcore_block (diamond-block template light 10 map color 15, blockstate/model/texture/item definition, self-drop loot, name, pickaxe+beacon tags) and its compacting recipes starcore_block 9->1 shaped + starcore_from_starcore_block 1->9 shapeless; carried recipe table and beacon membership; in-game crafting assertions 9->1 / 1->9 with consumption, 8 cooking probes, placed block, drop 0->1; 49 tests +3 red 50981530728 (46 passed / 3 failed), fmt red 50983024535 fixed, green 50984373516 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 168cf96f7b2a3d92f607e129374b1785f0ba78f5fa652ab5f243f3ecb4fb4f6c."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-22"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "8cb68454f608ad3b52f8450467394d609bfa1a86266b303fea296bb4b987d517"
+changelog = """Deepsilver bars/grate + passive recipe tree (0.2.25): deepsilver_bars (6 models multipart) and deepsilver_grate (copper-grate shape), declarations/assets/loot/mining tags + 3 recipes; carried recipes moved to passive data tree so stonecutter station recipe table reads game resource root; in-game deepsilver_bars x16, grate x4, stonecutting recipe selected result x4 input 0 vs vanilla andesite differential, 4 blocks mined drop 0->1; 48 tests; green 50974759091 GitHub (fmt/clippy EXIT:0, 48 passed, 0 warnings, package x2 identical 274,339 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 8cb68454f608ad3b52f8450467394d609bfa1a86266b303fea296bb4b987d517.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "dbbbd31b2cacc1de2f16f9035ab19fc28b4cb58edd12c3b91710a988c0f8d709"
+changelog = """Deepsilver material family: deepsilver_ingot, deepsilver_block + raw_deepsilver_block (strength 5.0/3.5), c:ingots/deepsilver tag in world pack, 14 deepsilver cooking recipes (six ores + raw, smelt/blast) and 10 crafting recipes (ingot<->nuggets, ingot<->block, raw<->raw block, bucket, cauldron, shears, shield), beacon_base_blocks carried; upstream defect fixed: jar tags raw_deepsilver_block nowhere, carry adds mineable/pickaxe + needs_stone_tool. In game 14 cook probes green, all ten crafting probes exact counts and empty grid, deepsilver_block/raw_deepsilver_block drops 0->1, beacon tag yes, inverted SELFTEST EXIT:1. Red hosted 50783519939 (44 passed 3 failed); green 50808575559 (47 passed 0 failed, clippy 0 warnings, package x2 identical 269,324 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 dbbbd31b2cacc1de2f16f9035ab19fc28b4cb58edd12c3b91710a988c0f8d709.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "c6cc2789c91254c49971a1b5355296b27675c0c75014fd1c8ac95fce38de7c2a"
+changelog = """The jar's cooking recipes (42 carried): tools/carry_content.py cooking_recipes() filters to declared ids, converts 1.21.1 {"item": id} to 26.3 bare id, routes into registered pack; 42 carried recipe files (--check OK 414 files, 168,392 B); src/lib.rs 42-row unit table; e2e 42-probe furnace phase with preloaded 26.3 cooking NBT, tp_and_load, --offscreen launch and same-leg screenshot. 45 tests, 0 clippy warnings; hosted unit red 50734073428 (44 passed 1 failed EXIT:101), e2e harness reds 50738120461/50742862980/50755742570/50759792276, green 50769161682 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (Starlight dimension registered, enterable, generates blocks; all 42 cooking probes green), inverted SELFTEST FAIL EXIT:1 (selftest, must fail). Package built twice byte-identical (249,739 B, sha256 c6cc2789c91254c49971a1b5355296b27675c0c75014fd1c8ac95fce38de7c2a), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"

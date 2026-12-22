@@ -29,6 +29,48 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "49bc791a398299aafe9c9c06097dc20a3715636f01eb4c6369ac01394226d9fa"
+changelog = """Printing press (0.2.27): printing_press block + carried sfm:printing_press recipes matched in memory via recipes_of_type/recipe_ingredient; piston trigger detected in entity tick and printed at level_tick_post; /sfm form stand-in; 172 tests (+6, red 50955183476 165 passed/6 failed, earlier fmt red 50951021620 disclosed, green 51021867706 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 189,953 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 8 frames read-open/deleted). Package sha256 49bc791a398299aafe9c9c06097dc20a3715636f01eb4c6369ac01394226d9fa."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "85b4e075aae0c891eba9dcbc8f26fa46bd932c259e8c5199ad5b139dfddd917b"
+changelog = """The disk's recipe and advancement (0.2.26): data/sfm/recipe/disk.json + data/sfm/advancement/recipes/misc/disk.json (26.3 dialect, c:dyes/* -> vanilla dyes); e2e phase AN proves exact result slot sfm:disk x1, 9-ingredient grid, take consumes ingredients, wrong dye gives empty, advancement granted/revoked/re-granted, unknown id refused; 165 tests; SELFTEST EXIT:1. Red 50931603296 (e2e FAIL slot:200 nil); green 50936924089 (fmt/clippy EXIT:0, 165 passed, 0 warnings, package x2 identical 170,484 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 7 frames read-open/deleted). Package sha256 85b4e075aae0c891eba9dcbc8f26fa46bd932c259e8c5199ad5b139dfddd917b.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "7ebadf1c3b8890f64bdf920da5edda910debcf177579aca0bab059a9de4fda95"
+changelog = """Network tool recipe and advancement: carried jar recipe 430 B + advancement 571 B; #minecraft:signs real 26.3 item tag (13 members); dialect checker exit 0 on all 46 recipe/loot files. In game AM result slot exactly {"count":1,"item":"sfm:network_tool","slot":200}; pre-take grid matches jar pattern with oak sign accepted by #minecraft:signs; after take grid empty and sign/lamp/2 ingots/plate all 0; advancement granted on craft, revoke -> re-grant -> unknown id refused. Red hosted 50828249141 (ladder green, e2e AM FAIL result slot null EXIT:1); green 50836154994 (165 passed 0 failed, clippy 0 warnings, package x2 identical 169,752 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 7ebadf1c3b8890f64bdf920da5edda910debcf177579aca0bab059a9de4fda95."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "b04d84cd4b0ae89e00b6c4217bfd860218086aff76344f2c8966cba01825fc90"
+changelog = """Network tool: carried sfm:network_tool item (jar model, texture, 26.3 item definition, item declaration on stick template stack 1, lang name) and click drives the facade plan: block in other hand paints clicked cable's facade with clicked face as direction, empty hand clears, cable paint changes cable shape keeping appearance, non-block paint (stick) plans nothing; works from either hand. runtime FaceHand/network_tool_paint_hand/face_of_offset + 2 tests (165 total); support tool key, off-hand read, click handler, client cancel, on_right_click_block; e2e phase AL + frame. fmt/clippy EXIT:0 (0 warnings); hosted red 50722823924 (163 passed 2 failed EXIT:101), green 50767526487 attempt 3 (165 passed, BUILD_CMP=identical 168,968 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; painted 41 block=sfm:fancy_cable_facade wraps=sfm:fancy_cable state=minecraft:stone direction=up texture=FILL transparency=opaque with 5 diamonds moving through, stick left 43 state=none, empty off hand cleared 41, off-hand arrangement painted and cleared; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 b04d84cd4b0ae89e00b6c4217bfd860218086aff76344f2c8966cba01825fc90."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "56d127e38ea3d7213ae768328d93f05a734db2545af578a19b9d6634b8ee1107"
+changelog = """Buffer family: sfm:buffer capability buffer block with item and fluid tanks, carried content and buffer handlers, hardened AK5 drop measurement (clear-all before place/break, asserted-empty inventory precondition); 163 tests, 0 warnings; hosted red 50504630648 (154 passed 9 failed), green 50718256629 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (buffer seeded items -> chest 5, second firing moved=0 moves=0 state=unknown, 1000 mB -> water_cauldron level=3, item program on fluid buffer chest 0 -> after drain chest 5, plain-cable differential chest 5, buffer drops: 1) and SELFTEST EXIT:1. Package built twice byte-identical (164,161 B, sha256 56d127e38ea3d7213ae768328d93f05a734db2545af578a19b9d6634b8ee1107), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"

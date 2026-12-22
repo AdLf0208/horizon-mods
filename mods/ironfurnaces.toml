@@ -30,6 +30,32 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "39c538201eb442f821dabe9c202235699d881d3a5a61271a772a26c8b24ebcfa"
+changelog = """Rainbow generator multi-furnace check (0.2.30): FurnaceList attachment/codec, rainbow scan/ready/split/generating rules, placed/destroyed tracking, rainbow_tick + push_rainbow; in-game million rainbow=true target energy 600000->1000000 over 16 ticks, breaking silver turns rainbow=false; 108 tests (+5); red 50937152411 (99 passed 5 failed EXIT:101); green 50966391490 GitHub (fmt/clippy EXIT:0, 108 passed, 0 warnings, package x2 identical 359,563 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted). Jar rainbow_generation=50,000 FE/t split among targets. Package sha256 39c538201eb442f821dabe9c202235699d881d3a5a61271a772a26c8b24ebcfa.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-22"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "dcd41ff5999f0e274173f24258f8826fdf8f4af80c0807f618b8004b863d6df6"
+changelog = """The rainbow furnace (0.2.29): thirteenth tier BlockMillionFurnace with rainbow blockstate property and animated front; test the_million_furnace_is_the_rainbow_tier; three rainbow recipes. In game placed million_furnace rainbow=false, chromatic front (0.213/0.191/0.596, spread 0.405) vs neutral iron front, cooked raw iron 17/20 while iron furnace read 17/160, finished iron_ingot:1 xp=0.70, three rainbow recipes crafted with exact outputs and consumed inputs. Red 50844629904 (98 passed 1 failed EXIT:101); green 50849778022 (99 passed 0 failed, clippy 0 warnings, package x2 identical 351,643 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 10 frames read-open/deleted); queued dispatch 50847236669 cancelled after 900 s. Package sha256 dcd41ff5999f0e274173f24258f8826fdf8f4af80c0807f618b8004b863d6df6."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "4794ff402517b36e11e6f0e0b17d05587b2a99ed75b8756529e1f7225184de56"
+changelog = """0.2.27+0.2.28: type block state follows the RED augment (smoking 1, blasting 2, else 0, synced every 24 ticks in every branch); jovial holiday state follows spooky/xmas interaction (spooky 1, xmas 2, sneaking empty hand 0; upstream interactJovial guard defect fixed) with all twelve block declarations jovial 0/1/2; 98 tests, 0 warnings; hosted red 50716037746 (97 passed 1 failed), green 50717859789 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (jovial 0 -> stick 0 -> spooky 1 -> xmas 2 -> sneaking empty hand 0, plain control 0; type smoking 1/blasting 2/plain 0; 29/40 recipes) and SELFTEST=jovial EXIT:1. Package built twice byte-identical (349,109 B, sha256 4794ff402517b36e11e6f0e0b17d05587b2a99ed75b8756529e1f7225184de56), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-19"
 game = "26.3"

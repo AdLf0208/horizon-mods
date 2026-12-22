@@ -30,6 +30,75 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "74c53bdf4f68becd9e530165850964df3fa5dfb275b9a62b471ad3ac61a7a90f"
+changelog = """One-way glasses all six faces + click rules (0.2.30): fix empty-hand re-aim firing for off hand/held item (use_hand two-hand loop now use_item_on None on empty stack, use_without_item refuses held item), one-way::Hand/reaims guard; e2e six-face mimic/through panel pixel proof + click rules + SELFTEST=oneway-faces; 136 tests, reds 50990568568 overlay/50993174566/50997718050 (held item re-aim + env flake), green 51003079858 GitHub + inversion 51006486658 EXIT:1; fmt/clippy/package x2 682,713 B/CHECK/FITS EXIT:0, 14 frames read-open/deleted. Package sha256 74c53bdf4f68becd9e530165850964df3fa5dfb275b9a62b471ad3ac61a7a90f.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-22"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "4567140cfa8192b60b633a0bb783d4eb7ad938c1c45dc9347e3a4465d89efa9a"
+changelog = """Smart-glass panel 1024-cell cap fix (0.2.29): MAX_SCAN corrected 4096->1024 matching upstream SmartGlassBlock MAX_PANEL_SIZE, enforced via pure within_scan; in-game 1024-cell panel frosts end to end (near+far powered=true), 1025-cell panel left alone (near+far false), small panel far cell powered=true; 135 tests +1 red 50969926130 (134 passed / 1 failed), fmt red 50971170912 fixed, e2e red 50973628409 harness restructured, green 50979360333 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 28 frames), named SELFTEST=panel-cap inversion 50982742285 FAIL EXIT:1; 2 frames read-open/deleted. Package sha256 4567140cfa8192b60b633a0bb783d4eb7ad938c1c45dc9347e3a4465d89efa9a.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-22"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "e67d10e6046d9479603220bc84a83d5e142975170646a627a69a92a7793e73a9"
+changelog = """Four missed dark/ethereal glass conversion recipes (0.2.28): gen_content.py selects every upstream recipe whose result is a carried cube, adding glass_dark_ethereal_from_ethereal, glass_dark_ethereal_from_reverse, glass_dark_ethereal_reverse_from_ethereal_reverse, glass_ethereal_from_reverse (151/151 recipes carried); craft oracle 28 rows loop with two-way family rule and SELFTEST=recipes inversion on amethyst conversion; 134 tests; red 50942766145 e2e FAIL exit 1; green 50953183628 (fmt/clippy EXIT:0, 134 passed, 0 warnings, package x2 identical 681,898 B, CHECK/FITS EXIT:0, crafted 28/28, stick control null, e2e PASS EXIT:0, SHOT_GATE PASS 26 frames, 1 read-open/deleted); named inversion 50957114576 SELFTEST recipes FAIL EXIT:1. Package sha256 e67d10e6046d9479603220bc84a83d5e142975170646a627a69a92a7793e73a9.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "8fc8d1809cc59b7491c3fe8c99ce2c2b56b4adee181e1d41169587b4b17135ed"
+changelog = """The full template's corner rule in game: src/fusion.rs gained FULL_TILES, EMPTY, full(mask) + 3 tests (a_lone_diagonal_keeps_the_joined_sides_tile, every_full_mask_draws_its_reduced_tile, the_full_template_numbers_its_tiles); e2e corner phase in the same default leg; manifests 0.2.27; re-delivered hmod. In game: default e2e PASS EXIT:0 with Fusion shared-corner patches (+/-7 px): 2x2=140 110 57, L=108 105 95; named inversion SELFTEST=fusion-corner fails EXIT:1 naming the false premise. Red hosted 50822114760 (131 passed 3 failed EXIT:101); green 50847396547 (134 passed 0 failed, clippy 0 warnings, package x2 identical 680,493 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SHOT_GATE=PASS 25 frames); named inversion 50858475517 EXIT:1; 4 frames read-open/deleted. Package sha256 8fc8d1809cc59b7491c3fe8c99ce2c2b56b4adee181e1d41169587b4b17135ed."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "793f0259f87c74b6c1d897225e9caa322c42c9a14e2f563df909f83292175097"
+changelog = """Fusion pieced layout: quarters rule + 3 tests in src/fusion.rs; gravity/ice/iron glass 5-tile layout asserted in game (run seam=63@29, run outer edge=161@-248, lone edge=192@103; the 2x2 run draws its outer frame with no line at the shared seam while the lone block is framed on all four sides); named inversion SELFTEST=fusion-pieced run 50808520614 FAIL EXIT:1 (seam showed no frame, premise false). Red hosted 50745117440 (128 passed 3 failed EXIT:101; fmt-only 50749194538); green 50788405769 (131 passed 0 failed, clippy 0 warnings, package x2 identical 679,746 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 793f0259f87c74b6c1d897225e9caa322c42c9a14e2f563df909f83292175097."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "00ce5a9331881ee9d7ed64fe89523f72a9bb3f7cffc28ec3157a0a95026d10cc"
+changelog = """Fusion full layout sheet cut and corner rule: carried 128x128 full sheets now cut to the 8x6 Fusion grid (gen_content.py::carry_texture shared with gen_shapes.py) so the full layout renders; src/fusion.rs Corner + reduce (corner only beside both sides); stone-glass 2x2/lone phase; 128 tests, 0 warnings; hosted red 50713776165 (126 passed 2 failed), green 50722043585 SHOT_GATE=PASS frames=58 (8 read-open, deleted), default e2e PASS EXIT:0 (seam=58@-9, outer edge=166@-245, lone edge=273@108) and named SELFTEST=fusion-full EXIT:1 (50733111316). Package built twice byte-identical (678,940 B, sha256 00ce5a9331881ee9d7ed64fe89523f72a9bb3f7cffc28ec3157a0a95026d10cc), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "0e81c08580e63cd341f1696ec61f3963a39734851576d6b0206c2ba95847b71c"
+changelog = """Fusion connected textures simple layout: pure fusion.rs tile/frame rule, layout grids, declaration tests reading 20 carried sheets and 22 models; in-game 2x2 glass_ethereal run vs lone block; 126 tests, 0 warnings; hosted red 50670525310 (123 passed 3 failed), green 50682698219 SHOT_GATE=PASS default e2e PASS EXIT:0 (run seam 0 vs outer edge 110, lone edge 103) and SELFTEST=fusion 50689513586 EXIT:1. Package built twice byte-identical (684,283 B, sha256 0e81c08580e63cd341f1696ec61f3963a39734851576d6b0206c2ba95847b71c), check/fits EXIT:0; 91 frames read-open/deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "ad67aff41e5b863a714dc63bc103679e9a185d6abed9fd40b66a84c2b6967537"
+changelog = """Painter picker drag: Drag state plus Picker::drag/release and shared field_at/hue_at, PainterUi drag/release wired to screen_mouse_dragged_pre and screen_mouse_button_released_pre so a held click keeps painting hue/field continuously; 119 tests, 0 warnings; hosted red 50654026187 (115 passed 4 failed), green 50654949047 SHOT_GATE=PASS frames=20 (17 + 3 named inversion), default e2e PASS EXIT:0 (hue drag Color=65535, field drag Color=7529957, picked/painted/slab/water/mimic/tooltip legs) and SELFTEST=painter-drag 50658187783 EXIT:1. Package built twice byte-identical (680,315 B, sha256 ad67aff41e5b863a714dc63bc103679e9a185d6abed9fd40b66a84c2b6967537), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"

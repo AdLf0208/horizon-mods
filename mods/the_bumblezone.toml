@@ -17,6 +17,68 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "83c0cd64013a255f8df9bb0f37fa919d250f1dd08e5d8e80cbc6a58605492f3c"
+changelog = """Surface rule material over terrain (0.1.15): surface_contract/gen_surface_data derive jar surface_rule into bundled worldgen_pack and surface_data.rs; add_pack_finders always-active ServerData pack with noise settings, material rule and nine biomes; 48 tests (+2, red 50997634389 46 passed/2 failed, green 51011950759 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 130,629 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 12 frames read-open/deleted; intermediates 50996862899/51002146045/51004994505/51008836891 disclosed). Package sha256 83c0cd64013a255f8df9bb0f37fa919d250f1dd08e5d8e80cbc6a58605492f3c.
+"""
+
+[[versions]]
+version = "0.1.14"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "5fa536742434bbabec01a316efb84f03c4e415bbe35aa14b52006c138439cbd6"
+changelog = """Bumblezone biome_function density term (0.1.14): BiomeTerrain nine-row table and 5x5 weighted biome depth term (radius 10, divisor 60) in runtime.rs with build_terrain per-column biome term and terrain contract/noise tool checks; 46 tests +2 red run 50988592017 (44 passed / 2 failed), green run 50989979695 Sengi (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted); in-game probe columns top 40->33 moved and 41 kept with client readbacks. Package sha256 5fa536742434bbabec01a316efb84f03c4e415bbe35aa14b52006c138439cbd6.
+"""
+
+[[versions]]
+version = "0.1.13"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "97b83b79a3784d040d882681e62250709e96110f6a9e2acb045bcfbbcd9bf39a"
+changelog = """Floor/ceiling density noises (0.1.13): vanilla NormalNoise chain in plain Rust (NoiseSpec FLOOR/CEILING xz_scale 0.66 y_scale 0.2 firstOctave -5 amplitudes [1,0.5,0.75,0.5,1,1], name_seed/md5, Xoroshiro128++, Lattice improved noise, NormalNoise octave sum, 16 gradients), TerrainNoise + final_density + ColumnTerrain per-column run scan; in-game floor column top 46 vs kept 41, ceiling 213; server probes solid/air; Python independent derivation matches 46/213 and 41/231; 42 tests (+2); red 50977143883 (40 passed 2 failed EXIT:101); green 50978710911 Sengi (fmt/clippy EXIT:0, 42 passed, 0 warnings, package x2 identical 111,339 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted). Package sha256 97b83b79a3784d040d882681e62250709e96110f6a9e2acb045bcfbbcd9bf39a.
+"""
+
+[[versions]]
+version = "0.1.12"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "cb14c8c42be9a238a61e506897c669861b0e7c3de2261870444546d515500efc"
+changelog = """Terrain skeleton ceiling slab (0.1.12): ceiling_bottom/ceiling_solid/terrain_solid rules write every solid y including the ceiling run above y 231; 39 tests (+1); red 50951902732 (38 passed, 1 failed EXIT:101); intermediate 50950206181 fmt, 50958498054 clippy; green 50963093899 on GitHub (fmt/clippy EXIT:0, 39 passed, 0 warnings, package x2 identical 103,968 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted); in-game honeycomb at y 231-232, air below, top y254-255 2 blocks, client reads y250 honeycomb/y230 air. Package sha256 cb14c8c42be9a238a61e506897c669861b0e7c3de2261870444546d515500efc.
+"""
+
+[[versions]]
+version = "0.1.11"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "9ed5267c28f369200858e90c2cfdafefd89d790dad7156f97b71b53a66a34f9b"
+changelog = """The chunk generator's first terrain layer (0.1.11): y-only final_density skeleton via tools/terrain_contract.py, server/client build_terrain writes the floor band; e2e proves column [0,40..43,0] honeycomb topmost 41, client 41 honeycomb/42 air, unmodded control refuses dimension; 38 tests (+2). Red 50855815972 (36 passed 2 failed EXIT:101); green 50937219159 (fmt/clippy EXIT:0, 38 passed, 0 warnings, package x2 identical 102,869 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 8 frames read-open/deleted). Package sha256 9ed5267c28f369200858e90c2cfdafefd89d790dad7156f97b71b53a66a34f9b.
+"""
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-21"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "879ee0d143004f1325ac8c59f023b5c199d952cd8fa1c34628d9bd8fe07d5ed5"
+changelog = """Remaining structure declarations and tags: other 22 declarations and last 17 unique has_structure tags carried (33 on 28), 22 new regenerated layouts over four new shape families (Tower, Maze, Grove, Arena), StartHeight::{Absolute, Uniform} keeps both bounds sampled with the start's own StructureRandom; tool defect fixed (contract tool assumed tag files named after structure and always-absolute start height). 2 new runtime tests (34 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50781130215 (32 passed 2 failed EXIT:101), fmt reds 50762588050/50784026830, green 50787403436 (34 passed, BUILD_CMP=identical 99,875 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; place maze Generated structure the_bumblezone:cell_maze at 8,8,8, maze wall y=41 polished_blackstone_bricks, tag row has_structure/cell_maze 9 of 9, control refuses; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 879ee0d143004f1325ac8c59f023b5c199d952cd8fa1c34628d9bd8fe07d5ed5."""
+
+[[versions]]
+version = "0.1.9"
+published = "2026-12-21"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "ac548ca60e3583354232f0e58103d64f4c2c362f9f2df33bcec0ed6e5cd59619"
+changelog = """Other nine tiny_structures structures plus honey_cave_room (own Java type): 11 structure declarations and has_structure tags total, both structure type ids registered, regenerated layout per structure from template census; fixed start_height.absolute arriving as Tag::Byte (JSON integers narrow) so it was never applied (ship leg asserts mast bottom at y=41); 32 tests, 0 warnings; hosted red 50729027209 (29 passed 3 failed), green 50749754578 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (81,526 B, sha256 ac548ca60e3583354232f0e58103d64f4c2c362f9f2df33bcec0ed6e5cd59619), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-20"
 game = "26.3"

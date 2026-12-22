@@ -22,6 +22,9 @@ VeinSweep is a chain-mining mod: hold the trigger key (sneak by default; rebinda
 - Blacklist: `/veinsweep blacklist add|remove|list|clear`, with tab completion and persistence across restarts. Changing it needs permission level 2; `list` is public.
 - Settings: master switch, maximum blocks (8–256), keep tool durability, and chaining in creative mode.
 - Chaining is client-triggered: it works in single player and in a LAN world you host. A dedicated server has no client key input, so chaining does not trigger there (the mod still loads).
+
+多人游戏提示：部分功能可能被服务器禁止或触发反作弊，使用前请查看服务器规则。
+Multiplayer warning: some features may be disallowed by servers or trigger anticheat systems. Check the server's rules before using this mod.
 """
 authors = ["ChangGengCN"]
 owners = ["ChangGengCN"]
@@ -31,6 +34,14 @@ source = "https://github.com/ChangGengCN/VeinSweep"
 icon = "icons/veinsweep.png"
 categories = ["game-mechanics", "utility"]
 tags = ["vein-mining", "chain-mining", "mining", "blacklist"]
+
+[[versions]]
+version = "0.6.8"
+published = "2026-12-21"
+game = "26.3"
+file = "veinsweep-0.6.8.hmod"
+sha256 = "1085edd151c933936b3be3db557fd880d1339b657c19eed0efab304a809733fc"
+changelog = "构建固定更新为 Nightly 2026-12-20（c666da0）与 Horizon Mixins e59da90（未变）；功能与设置不变。已在新构建上重新编译，并在生存模式实测按住触发键连锁、松开只破一块、矿脉整条带走、普通方块上限 32、黑名单拦截。\n\nRepinned to Nightly 2026-12-20 (c666da0) with Horizon Mixins e59da90 (unchanged). Behaviour and settings are identical. Recompiled on the new build and re-verified in-game in survival: chain on trigger hold, single break without it, whole-vein mining, the 32-block cap for ordinary blocks, and blacklist blocking."
 
 [[versions]]
 version = "0.6.7"

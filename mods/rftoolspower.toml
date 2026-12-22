@@ -17,6 +17,41 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.41"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "a2435a787c02ee0d9ddb436d0a1cacd73d05bf6eb1173dad7e6718eee8790b38"
+changelog = """Blazing generator rod swap with mode Off (0.1.41): Blazing::reconcile models upstream updateSlot exactly (disabled machine or empty slot writes ceiling 0 / burn 0 and leaves the rod; an enabled rod is always re-read, removing the stale-ceiling guard on same-duration swaps); tick_blazing calls it unconditionally; 276 tests (+2, red 51009203035 274 passed/2 failed, superseded 51012947854, green 51022577011 GitHub; fmt/clippy/package x2 297,108 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0 with phase FN, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=12). Package sha256 a2435a787c02ee0d9ddb436d0a1cacd73d05bf6eb1173dad7e6718eee8790b38."""
+
+[[versions]]
+version = "0.1.40"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "7b1de09b85cbf6d0f128d7a73e30ba5d060fa5f0c9f12e5b8f60cc26be4302b7"
+changelog = """Blazing generator redstone mode + GUI widget (0.1.40): Blazing.rs_mode saved, disabled-tick updateSlot rule, 7 menu data slots, blazing_redstone/BlazingGuiButton::Redstone/blazing_press, rs= in blazeui, screen_click/menu_button, extended redstone-mode command with status, menu JSON data_slots 7, FI windows/widget presses, SELFTEST=blazing-redstone; 274 tests (+5, red 50993557615 269 passed/5 failed, fmt-red 50992726735), green 50996510262 GitHub (fmt/clippy/package x2 296,375 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 7b1de09b85cbf6d0f128d7a73e30ba5d060fa5f0c9f12e5b8f60cc26be4302b7.
+"""
+
+[[versions]]
+version = "0.1.39"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "500922f17669e9bcf5c666f6209565e6e9fedf8dbd2af3ef9d18edb2e6773fd2"
+changelog = """Pearl injector GUI (0.1.39): menu pearl_injector_menu with 18 pearl-only slots, InjectorMenuPart/InjectorPart screen, shared injector_slot_accepts rule, empty-hand click opens menu; in-game phase FM screen 300-317 54 slots, pearl into slot 300 accepted injector reads 1, stone refused in slot 301; red run 50849382428 (269 passed / 2 failed new tests), green run 50982534394 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, 271 tests, e2e PASS EXIT:0, SHOT_GATE frames=11, SELFTEST=injector-gui FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 500922f17669e9bcf5c666f6209565e6e9fedf8dbd2af3ef9d18edb2e6773fd2.
+"""
+
+[[versions]]
+version = "0.1.38"
+published = "2026-12-21"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "15c6d8e7506d9742711b99f6698cd7a6bf2b2b2dcb5e33287e89ab8876708402"
+changelog = """Endergenic Generator GUI (GuiEndergenic) as menu type + screen: runtime EndergenicStats 5-second statistics window, WINDOW_TICKS, five event counters on Endergenic, endergenic_menu_data, displayed_endergenic_energy, energy_bar_width, ENDERGENIC_MENU_SCALE=160 (i16 wire value; usual 32 overflows 5,000,000 FE buffer); support rftoolspower:endergenic_menu (1 carrier slot, 6 data slots), 190x110 screen with horizontal energy bar and Gain/Lost/Launched/Chances lines, empty-hand click opens menu, /rftoolspower endergenicui; content endergenic_menu.json; e2e FL phase with differential click and SELFTEST=endergenic-gui. In game FL frame Gain 2 Lost 1 Launched 0 Chances 1 matching parsed window, empty bar 160/5,000,000. Red hosted 50741624378 (265 passed 4 failed EXIT:101); green 50832732764 (269 passed 0 failed, clippy 0 warnings, package x2 identical 293,155 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 10 frames read-open/deleted). Package sha256 15c6d8e7506d9742711b99f6698cd7a6bf2b2b2dcb5e33287e89ab8876708402.
+"""
+
+[[versions]]
 version = "0.1.37"
 published = "2026-12-19"
 game = "26.3"

@@ -26,6 +26,22 @@ categories = ["utility"]
 tags = ["zoom", "camera", "spyglass"]
 
 [[versions]]
+version = "3.0.5"
+published = "2026-12-21"
+game = "26.3"
+file = "zoom-3.0.5.hmod"
+sha256 = "f56b90e6af96e0b79fda53ffe61d7b3da4b2ff702120abd45162c70184eb452e"
+changelog = "Rebuilt and tested on Nightly c666da0 (December 20). For Nightly 7ec3f5b (December 13), use 3.0.4."
+
+[[versions]]
+version = "3.0.4"
+published = "2026-12-20"
+game = "26.3"
+file = "zoom-3.0.4.hmod"
+sha256 = "89f54370387571b08fa25e39cec62e48cf07a64e23bd55d3e808671b010a0141"
+changelog = "Rebuilt against Mod SDK 7ec3f5b (Nightly 2026-12-13) so the Wasm module no longer imports the disallowed ClientHost::clipboard_text calls. Compatible with Nightly 7ec3f5b, Nightly c666da0, and newer builds. No feature changes."
+
+[[versions]]
 version = "3.0.3"
 published = "2026-11-19"
 game = "26.3"

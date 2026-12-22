@@ -38,6 +38,72 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5cbb887989e9238dde8348949ebe18227ace16c513ea097266b7552080a5505a"
+changelog = """Tick-freeze holds gateway record (0.2.35): server running-state atomic cached from server_tick phase; on_server_tick/world_running; level_tick early return while frozen; /tick step N advances exactly N ticks; unfreeze resumes; in-game frozen 100 ticks timer 994->994 aggregate 1000->1000, step1 994->993, step5 993->988, unfreeze 988->968; 130 tests (+1); red 50971128652 (E0425/E0433 unit EXIT:101); green 50972934605 GitHub (fmt/clippy EXIT:0, 130 passed, 0 warnings, package x2 identical 110,266 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 18 frames read-open/deleted). Package sha256 5cbb887989e9238dde8348949ebe18227ace16c513ea097266b7552080a5505a.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5207a614e7fb8b899a1500fd354a0e9fc144de02ee8141d69fdf137e89f2ed32"
+changelog = """The boss bar's separate timer bar: runtime TimerBarView/timer_bar/timer_parts + family unit test; support TIMER_BAR/ensure_boss_bar; e2e timer legs; manifests 0.2.34. In game: 2 bars on open (1 main, 1 timer); wave 1 timer 855/1000 vs Time line 856 ticks, ten ticks later 842 vs 842; wave-2 setup 135 (expected 130) -> 355 forty ticks later; wave-2 spawn 848 vs 850/1000; exact 0 boundary unit-pinned (frozen clock leg skipped honestly). Red hosted 50809204364 (6x E0599 timer_bar EXIT:101); green 50859304942 (129 passed 0 failed, clippy 0 warnings, package x2 identical 108,788 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 18 frames read-open/deleted). Package sha256 5207a614e7fb8b899a1500fd354a0e9fc144de02ee8141d69fdf137e89f2ed32."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "9311d2904cdda0944bf08d62e86cfb374129f2b03467bca20a5a3e7d919269f6"
+changelog = """Bar wave-aggregate progress: shared bar carries upstream normal-HUD aggregate waveProgress*(maxWave-wave+1) minus killed fraction while a wave is fought (NormalGateClient.renderBossBar:135-150), in milli-units (max 1000, value round(1000*progress)); endless bar keeps its own HUD fraction. 1 new runtime test (128 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50771730267 (128 passed 1 failed EXIT:101), iterations 50775217405 (fmt) and 50778616110 (crafting-table flake), green 50787578634 (128 passed, BUILD_CMP=identical 107,600 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=1 read-open/deleted; wave 1 1000/1000, after two of five died 900, Enemies 3, wave 2 setup 750/1000 never rising; inverted SELFTEST=1 FAIL EXIT:1 the bar fell to 900 of 1000 after two of five died). Package sha256 9311d2904cdda0944bf08d62e86cfb374129f2b03467bca20a5a3e7d919269f6."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "9c8406053656f86e98032dac7ab154160a8131dd9fe35a4516bbe5c0c7731891"
+changelog = """Shared boss bar shows wave remaining count instead of killed count: runtime remaining value + docs + test the_boss_bar_shows_the_wave_remaining_not_the_killed_count; support doc; e2e 5/5 and 3/5 assertions with world-count differentials and boss-bar screenshot in same leg; live SELFTEST inversion. 128 tests, 0 clippy warnings; hosted red 50756416854 (127 passed 1 failed left (0,5) right (5,5) EXIT:101), green 50758141198 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 (wave 1 value/max 5/5 Enemies: 5; kill two of five -> zombies after killing two: 3, bar 3/5 Enemies: 3), inverted SELFTEST FAIL EXIT:1 (bar fell to 3 of 5 after two of five died, selftest must fail). Package built twice byte-identical (106,964 B, sha256 9c8406053656f86e98032dac7ab154160a8131dd9fe35a4516bbe5c0c7731891), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "22d87cef17de58b7cd8a1e78c122c074c2998451086f4c4d69b0d4517af23305"
+changelog = """Pearl tooltip lines as translation components: every tooltip line is the jar's own component (tooltip.gateways.*, reward.gateways.*, failure.gateways.*, rule.gateways.*, appmode.gateways.*); named wave mob nests name.gateways.* inside tooltip.gateways.with_count, plain mob uses entity.<ns>.<path>; client lang resolves each line; 127 tests, 0 warnings; hosted red 50724349731 (120 passed 7 failed), green 50731370037 attempt 2 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (marker emerald 176x97 -> 335x97 num_waves, 176x137 -> 335x137 with_count, height delta 0) and inverted SELFTEST EXIT:1 (tooltip width widened 159 px). Package built twice byte-identical (106,453 B, sha256 22d87cef17de58b7cd8a1e78c122c074c2998451086f4c4d69b0d4517af23305), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "1a598eb4f98abd984b234b3ed877f2b102baecdf8e37e5983dadaa986217b57a"
+changelog = """Named wave mobs CustomName component: every named wave mob carries jar {translate: name.gateways.*, color: ...} NBT compound with CustomNameVisible instead of plain English string; 11 named entries across five definitions; 125 tests, 0 warnings; hosted red 50711459417 (5 errors), green 50714468517 SHOT_GATE=PASS frames=15 (13 read-open/deleted), default e2e PASS EXIT:0 (emerald wave 4 CustomName component, plain-named control literal, marker pack draws GATEWAYS-E2E-NAME, all seven gateways green) and SELFTEST EXIT:1. Package built twice byte-identical (104,610 B, sha256 1a598eb4f98abd984b234b3ed877f2b102baecdf8e37e5983dadaa986217b57a), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "440cd1b27356ed13d8fe89a80cd09f89fcc4347f6a3512f5495a1aaeb0e38c06"
+changelog = """Upstream translated components: FailureReason::key() with 4 error.gateways.* keys replacing literal text; say_text/note_text, failure_message/open_error_text send translatable components for gate failures, both pearl refusals and command refusals; 123 tests, 0 warnings; hosted red 50679410587 (E0599 key x4, E0425 open_error_text x2/failure_message, 7 errors), green 50680308122 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (English Wave Timer Expired before resource pack; GATEWAYS-E2E-MARKER after pack override) and SELFTEST EXIT:1. Package built twice byte-identical (102,945 B, sha256 440cd1b27356ed13d8fe89a80cd09f89fcc4347f6a3512f5495a1aaeb0e38c06), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "538006d8ec8456dc516099f8fae24d0046345941d02e1289ef65192e4aa4abbe"
+changelog = """Discard/dim pruning distinction: wave mobs pruned by rule via two listeners and rules fields (death always; dimension change per allow_dim_change; other removals per allow_discarding, else held until wave timer) with three new unit tests; exact DISCARDED vs UNLOADED reason remains blocked (EntityLeaveLevelEvent has no reason; RemovalReason write-only). 121 tests, 0 warnings; hosted red 50648415019 (missing mark_killed/mark_left_dimension/allow_dim_change), green 50668398447 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (dimension-changed zombie stayed enemy and wave paid nothing; peaceful discard held on emerald_grove but completed overworldian_nights) and SELFTEST EXIT:1 (gates_defeated moved by 1 not 0). Package built twice byte-identical (102,208 B, sha256 538006d8ec8456dc516099f8fae24d0046345941d02e1289ef65192e4aa4abbe), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"

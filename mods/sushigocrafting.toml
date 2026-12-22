@@ -34,6 +34,74 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-22"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "8905e83cf70d5e7f540bb777cc580858ed4a07dfbd406f4265f6e952f657001e"
+changelog = """Two global loot modifiers (0.2.29): full 12-row AmountItem table (AMOUNT_ITEMS adds sesame_seed 10/100/200, tobiko 10/50/100, shrimp 20/50/100) and seed table (SEED_LOOT total 210, seed_pick, seed_loot_applies), amount_item/amount_roll; new src/loot.rs loot_drops hook converts wheat-seed stacks from short/tall grass and fern to weighted sushigocrafting seeds and rolls AmountItem stacks through the registered amount component; 125 tests (+3, red 51008332618 122 passed/3 failed, iterations 51007490704/51011491523/51016545154, final 51025913188 Sengi; fmt/clippy/package x2 419,592 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=seed_loot FAIL EXIT:1, SHOT_GATE=PASS frames=44). Package sha256 8905e83cf70d5e7f540bb777cc580858ed4a07dfbd406f4265f6e952f657001e."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-22"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "7af7003d1b9bc278ef03f484e8c67939772ab2ba7987c213c758a6f02862e7e1"
+changelog = """Two fish entities (0.2.28): declare_general_entity shrimp/tuna (WaterCreature, saved, summonable) with FishPart, FishState attachment codec, general_entity_tick air/dry/flop, bounded swim, loot via level random; pure rules fish_air/fish_drops/swim_velocity/wander_target/flop_offset; /sushigocrafting fish_spawn + fish readback; 122 tests (+6 fish rules, red 50950159780 115 passed/7 failed; several probe iterations), green 50994693287 GitHub (fmt/clippy/package x2 415,545 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 7af7003d1b9bc278ef03f484e8c67939772ab2ba7987c213c758a6f02862e7e1.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "33901051a1be2addad2da516266caa4b1f87c7313aec8733de1f296483fbbbb4"
+changelog = """The roller's block renderer (0.2.27): runtime pose/shape table/draw plan + tests; roller.rs render patch/draw/readout/test; board.rs roller_render command; new roller_texture.png; e2e AC2 leg. In game: empty/empty changed=0; rice sheet changed=800 bounds=0,130,160,5; soy-sauce spice changed=30 bounds=34,133,123,2; plan readouts items=0 plan=none / 1 box 2.40,0.00,1.28..13.60,0.16,14.72 tint=E6EDE8 / 2 item sushigocrafting:soy_sauce at 0.92,0.00,0.15. Red 50775604355 (108 passed 4 failed EXIT:101; iterations 50780252313, 50798202213, 50812464395, 50821021022); green 50851432426 (112 passed 0 failed, clippy 0 warnings, package x2 identical 405,865 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 43 frames, 5 frames read-open/deleted). Package sha256 33901051a1be2addad2da516266caa4b1f87c7313aec8733de1f296483fbbbb4."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "e2db2ecccf9ac30bb14ee28bd2023bfae9cbdd7e74652fb8436b744c99822657"
+changelog = """Weight selector's discovered pointer: runtime rule the_selector_reads_the_discovered_weight_of_the_selected_type + test; roller.rs read-only discovery read and draw; e2e AB3 with SELFTEST selection. 108 tests, 0 clippy warnings; hosted red 50739817900 (107 passed 1 failed EXIT:101), green 50762871218 SHOT_GATE=PASS frames=37 (3 read-open/deleted), default e2e PASS EXIT:0 (slot 1 before/after discovery changed=18 bounds=0,3,6,3; slot 2 changed=12 bounds=0,44,6,2; after moving slot 1's weight: discovered row changed=0, weight pointer bounds=0,41,6,19, readout weights=0,1,0,0,0,0), inverted SELFTEST=1 FAIL EXIT:1 (discovered pointer markers is 2, expected 1). Package built twice byte-identical (395,306 B, sha256 e2db2ecccf9ac30bb14ee28bd2023bfae9cbdd7e74652fb8436b744c99822657), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "ee96e03075ae5352772e498e7678c5c91bc9b868091443025dcef70dd15cc975"
+changelog = """Weight discovery: SushiWeightDiscoveryCapability typed player AttachmentType<BTreeMap<String,u32>> (sushi_weight_discovery, compound codec, copy-on-death, synced), recorded on first perfect roll via runtime::new_discoveries, read back by /sushigocrafting discovery; notification via action bar (no toast creation surface at pin; semantic difference recorded); 107 tests, 0 warnings; hosted red 50713000352 (105 passed 2 failed), green 50728159672 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (action bar after perfect roll expected none). Package built twice byte-identical (393,782 B, sha256 ee96e03075ae5352772e498e7678c5c91bc9b868091443025dcef70dd15cc975), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "4f6f3bec245e43050e3c60262cb103ba52f90988ad6165537521c8f3509dd209"
+changelog = """Food tooltip: runtime food_tooltip/weight_marker/weight_marker_color/food_tags plus food::FoodTooltip TooltipAppender on minecraft:food for package foods; ingredients header, per-ingredient weight marker and color, spices, four balance tags, shift hint or effect list (hunger/saturation under alt); lang keys carried; 105 tests, 0 warnings; hosted red 50665052915 (102 passed 3 failed), green 50686817337 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (maki tooltip 9 lines vs stick 1, bounds 30/294 vs 30/72) and SELFTEST EXIT:1 (maki height 294 expected 324). Package built twice byte-identical (390,260 B, sha256 4f6f3bec245e43050e3c60262cb103ba52f90988ad6165537521c8f3509dd209), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "419f029b27ce67bedd64f8355aeceb434ee3f84aeae89507977b33dded21f7c4"
+changelog = """Rice cooker burn flame: runtime flame_rect (inner column bottom rows over 1600-tick coal) + cooker_data fifth data slot clamped 16-bit, rice_cooker reads/writes slot and draws flame beside fuel, menu data_slots 5; 102 tests, 0 warnings; hosted red 50642126588 (99 passed 3 failed), green 50650974503 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (half coal flame 18 of 36 pixels; full coal 36 pixels) and SELFTEST EXIT:1 (inverted flame height). Package built twice byte-identical (385,341 B, sha256 419f029b27ce67bedd64f8355aeceb434ee3f84aeae89507977b33dded21f7c4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "07ff8234ea007f308df73a9f171fadd007b8150717fbd34c361fe3246fde040c"
+changelog = """Avocado leaves bone meal: avocado_takes_bonemeal/succeeds/next rules + LeavesBonemealPart on pin's three hooks; stage 0 not a target, stage 1 grows to 2 on meal, stage 2 click harvests one avocado resetting to 1; 99 tests, 0 warnings; hosted red 50629894985 (98 passed 1 failed), green 50630838243 SHOT_GATE=PASS frames=26, default e2e PASS EXIT:0 (stage 0 nothing; meal 1 -> stage 2; stage 2 click -> one avocado stage 1) and SELFTEST EXIT:1. Package built twice byte-identical (383,943 B, sha256 07ff8234ea007f308df73a9f171fadd007b8150717fbd34c361fe3246fde040c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-20"
 game = "26.3"

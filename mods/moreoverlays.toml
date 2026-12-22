@@ -20,6 +20,73 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.24"
+published = "2026-12-21"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "4b88a3586bf80560b6047952d13f6c08ecb74e896f5235a31355ae3ab1c2c590"
+changelog = """Chunk plane rule: chunk grid plane y is the jar's truncated feet y (ChunkBoundsRenderer.renderOverlays, Player.getY()); plan_lines(eye, eye_height, ...) computes grid minY..maxY = y-16..y+16 and lattice bottomY..levelHeight; /chunk plane readback; in-game chunk plane y=70 red_mean 255 floor -> 264 bottom slab (camera rose, plane stayed); middleOff switched to relative ratio 5/798 <= 1/4 with reason. Red hosted 50774874781 (116 passed 3 failed EXIT:101); intermediates 50777115315 fmt, 50780033446 e2e middleOff; green 50792027269 (119 passed 0 failed, clippy 0 warnings, package x2 identical 69,358 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1 181 inverted assertions, SHOT_GATE=PASS 5 frames read-open/deleted). Package sha256 4b88a3586bf80560b6047952d13f6c08ecb74e896f5235a31355ae3ab1c2c590."""
+
+[[versions]]
+version = "0.1.23"
+published = "2026-12-21"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "2f4359f7a6a6899bade1441d3eb2421a5165762e4265c13e0ef305dc3af9a6c8"
+changelog = """Light scanner box origin is the floored feet cell: runtime scan_origin + test scan_origin_is_the_floored_feet_cell; support one feet_origin for both passes (camera_feet_cell/number_origin removed); e2e scan_origin_leg/scan_y. 116 tests, 0 clippy warnings; hosted red 50760555934 (115 passed 1 failed left [8,52,8] right [8,51,8] EXIT:101), green 50761727860 SHOT_GATE=PASS frames=144 (2 read-open/deleted), default e2e PASS EXIT:0 (player y=51.5 feet cell=51 eye-derived cell=52; parsed light scan origin 8 51 8; scanorigin-origin red 3518), inverted SELFTEST FAIL EXIT:1 (179 inverted assertions rejected, including origin expected to differ got 8 51 8 and absent pixels got 3518 >= 25). Package built twice byte-identical (68,311 B, sha256 2f4359f7a6a6899bade1441d3eb2421a5165762e4265c13e0ef305dc3af9a6c8), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.22"
+published = "2026-12-21"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "3b5bfb634bdf8e76baad6f8fd0eb3941f5448f435121d00b2449e36d627d655b"
+changelog = """Number renderer box origin: NumberOverlayRenderer centres on Player.blockPosition() (floored feet); no client entity position read at pin, so feet cell = Camera.position minus Camera.eye_height, floored; runtime number_box_origin_is_the_floored_feet_cell + negative-coordinate floor test; 115 tests, 0 warnings; hosted red 50720141030 (113 passed 2 failed), green 50747586460 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (origin scene: player y=51.5 feet cell=51 camera-derived cell=52; parsed number origin 8 51 8; frame red 5660) and SELFTEST EXIT:1 (176 inverted assertions rejected). Package built twice byte-identical (68,106 B, sha256 3b5bfb634bdf8e76baad6f8fd0eb3941f5448f435121d00b2449e36d627d655b), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.21"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "59dd6e6707b6a6373e29bb85c05f4d0100e128213da8833559434e6b71b92ec5"
+changelog = """Pause-gate tick counter readback: runtime tick_counter_advances(enabled, screen) and pause_readback(screen, pauses, ticks); LIGHT_TICKS advances only after enabled and non-pause screen checks, readback prints ticks=<n>; 113 tests, 0 warnings; hosted red 50682320600 (111 passed 2 failed), green 50683097643 SHOT_GATE=PASS frames=140 (6 read-open/deleted), default e2e PASS EXIT:0 (pause entry/exit ticks=24 == 24 frozen; inventory ticks 75 -> 124 rise) and inverted SELFTEST EXIT:1 with 173 rejected assertions. Package built twice byte-identical (66,992 B, sha256 59dd6e6707b6a6373e29bb85c05f4d0100e128213da8833559434e6b71b92ec5), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.20"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "11428fb067bb15c96706244734889e19e2a7490e41b97ee4d91ac939e9dd577c"
+changelog = """Light overlay pause gate: runtime is_pause_screen(Option<&str>) with pin 26.3 NON_PAUSING_SCREENS table (default true, unknown ids pause); support replaces host.is_paused() with host.current_screen identity and prints moreoverlays: light pause screen=<id|none> paused=<bool> on change; 110 tests, 0 warnings; hosted red 50672986793 (108 passed 2 failed), green 50675838049 SHOT_GATE=PASS frames=140 (6 read-open/deleted), default e2e PASS EXIT:0 (baseline safe 0 -> Escape paused=true placement deferred safe 0 -> close safe 81 -> inventory creative paused=false same placement safe 81) and inverted SELFTEST EXIT:1 with 169 rejected assertions. Package built twice byte-identical (66,139 B, sha256 11428fb067bb15c96706244734889e19e2a7490e41b97ee4d91ac939e9dd577c), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.19"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "0696c5cd4238924e5eb1766be5e7e7f4f80b56034d298c02ab33ff836a79dcc8"
+changelog = """Spawn-list gate: monster_entries, biome_has_monsters, spawn_list_readback rules; support reads LevelRef::client_biome + biome_spawners at scan restart, prints moreoverlays: biome=<id> monsters=<n> shouldCheck=<bool>, gates pass on should_check; 107 tests, 0 warnings; hosted red 50660558673 (104 passed 3 failed), green 50667190584 SHOT_GATE=PASS frames=134 (6 read-open/deleted), default e2e PASS EXIT:0 (plains monsters=9 shouldCheck=true; ignoreSpawnList/simpleCheck phases) and inverted SELFTEST EXIT:1 (163 assertions rejected). Package built twice byte-identical (64,354 B, sha256 0696c5cd4238924e5eb1766be5e7e7f4f80b56034d298c02ab33ff836a79dcc8), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.18"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "c737337aa719207a41e6db6b469d8f87ef05a8b85135cbca8e17600389d7122a"
+changelog = """Light overlay scan update cadence: scan_due and yaw_turned rules (interval=max(1, light_UpdateIntervalFrames); update when crossing block position, yaw delta >15 or NaN, or counter reaches interval; enabling triggers immediate update), LIGHT_TICKS/LIGHT_PENDING/Scan::updating gating; 104 tests, 0 warnings; hosted red 50645637005 (100 passed 4 failed), green 50653750857 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (interval=1 safe 0->79; interval=200 baseline 0 +30 ticks still 0 then converged 79; player stable) and inverted SELFTEST EXIT:1 with 152 assertions rejected. Package built twice byte-identical (62,356 B, sha256 c737337aa719207a41e6db6b469d8f87ef05a8b85135cbca8e17600389d7122a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.17"
+published = "2026-12-20"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "652b82466c328caa721e72236172d9383643a26110f2a7abbc191796532eb492"
+changelog = """Chunk/light toggle action-bar messages: chunk_action_bar/light_action_bar rules + styled Text show_action_bar at F9/F7 hooks with light action-bar log readback; 100 tests, 0 warnings; hosted red 50629005996 (98 passed 2 failed), green 50635381986 SHOT_GATE=PASS frames=122 (12 read-open/deleted), default e2e PASS EXIT:0 (F9 red delta 3105 parsed Chunk Border Overlay: CORNERS; F7 yellow delta 2151 Light Overlay Enabled; again 2223 Disabled) and SELFTEST EXIT:1 (147 inversions). Package built twice byte-identical (60,347 B, sha256 652b82466c328caa721e72236172d9383643a26110f2a7abbc191796532eb492), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-20"
 game = "26.3"

@@ -31,6 +31,40 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "cfba80e0d377316fdf79a8aae7a567efc2bacb6c94cb709882c9555b5da49e41"
+changelog = """Refinery machine (0.2.18): refinery multiblock/block with crude oil heating and diesel+LPG output (150 mB -> 60 mB diesel + 30 mB LPG over 15 batches), tank/heat readouts; 134 tests (+11); red 50853339745 (123 passed, 8 failed EXIT:101); green 50968624732 (Sengi; fmt/clippy EXIT:0, 134 passed, 0 warnings, package x2 identical 425,556 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase Y, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 cfba80e0d377316fdf79a8aae7a567efc2bacb6c94cb709882c9555b5da49e41.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-21"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "eaea8f49abf0b31c702b8908859d5d406cceb1e17f06b084a91e43722e34922c"
+changelog = """Thermal compressor (pneumaticcraft:thermal_compressor): 5,000 mL tier-one-half air handler connecting only on Y axis, four capacity-2 hull exchangers (one per horizontal side), two resistance-200 connectors, pair rule >10 K difference -> 0.05 mL air per kelvin while equalising pair by fifth; src/thermal.rs new with 8 tests + support glue; assets/data 132 files via assemble_content.py. In game phase X fresh air=0 bar=0.000 temp=300.0; beside fed vortex air=516 bar=0.103 temp=360.4; isolated control bar=0.000 temp=300.0; vortex tube hot side warmer/cold side cooler than ambient with zero-air control at ambient. Red hosted 50772252604 (116 passed 6 failed EXIT:101); green 50816509716 (122 passed 0 failed, clippy 0 warnings, package x2 identical 401,169 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 3 frames read-open/deleted). Package sha256 eaea8f49abf0b31c702b8908859d5d406cceb1e17f06b084a91e43722e34922c."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-21"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "90f6fc59fdec8b57d2f837b2f078e5a8ee7bdced02fbb0c52cf75d32479e9661"
+changelog = """Vortex tube: 2,000 mL TIER_TWO handler on four sides, hot default exchanger on back / cold on front (resistance 0.01), 100-resistance connector; each tick spends (int)(pressure*10) mL and moves usedAir/10 K from cold to hot; src/vortex.rs (6 tests), support handler/heat-link/tick/cold= readout/six-way wrench rotation; 113 tests, 0 warnings; hosted red 50732723383 (105 passed 6 failed), green 50750850991 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (fed air=11915 bar=5.957 temp=718.4 cold=0.0; control 300.0/300.0) and SELFTEST EXIT:1. Package built twice byte-identical (388,494 B, sha256 90f6fc59fdec8b57d2f837b2f078e5a8ee7bdced02fbb0c52cf75d32479e9661), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-21"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "f28c65254b2f5cd3c44ebcf4e7b3bf7c8ac747bd44dba302b5ff035844e4b4b9"
+changelog = """Heat pipe and heat sink: heat_pipe exchanges temperature with adjacent heat handlers at capped pairwise rule and shows six connections; heat_sink attaches to facing block and vents to 300 K ambient through capacity-5 hull and resistance-14 air exchanger; e2e switched to --offscreen with ctl screenshot; 105 tests, 0 warnings; hosted red 50461251758 (98 passed 5 failed), green 50718259411 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (alone 395.9 K/eff 76 vs networked 330.2 K/eff 98; pipe links=2 @329.0 K; sink links=1 @327.7 K) and SELFTEST EXIT:1. Package built twice byte-identical (377,173 B, sha256 f28c65254b2f5cd3c44ebcf4e7b3bf7c8ac747bd44dba302b5ff035844e4b4b9), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-19"
 game = "26.3"
