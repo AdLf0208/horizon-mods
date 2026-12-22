@@ -30,6 +30,39 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "8fc8d1809cc59b7491c3fe8c99ce2c2b56b4adee181e1d41169587b4b17135ed"
+changelog = """The full template's corner rule in game: src/fusion.rs gained FULL_TILES, EMPTY, full(mask) + 3 tests (a_lone_diagonal_keeps_the_joined_sides_tile, every_full_mask_draws_its_reduced_tile, the_full_template_numbers_its_tiles); e2e corner phase in the same default leg; manifests 0.2.27; re-delivered hmod. In game: default e2e PASS EXIT:0 with Fusion shared-corner patches (+/-7 px): 2x2=140 110 57, L=108 105 95; named inversion SELFTEST=fusion-corner fails EXIT:1 naming the false premise. Red hosted 50822114760 (131 passed 3 failed EXIT:101); green 50847396547 (134 passed 0 failed, clippy 0 warnings, package x2 identical 680,493 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SHOT_GATE=PASS 25 frames); named inversion 50858475517 EXIT:1; 4 frames read-open/deleted. Package sha256 8fc8d1809cc59b7491c3fe8c99ce2c2b56b4adee181e1d41169587b4b17135ed."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "793f0259f87c74b6c1d897225e9caa322c42c9a14e2f563df909f83292175097"
+changelog = """Fusion pieced layout: quarters rule + 3 tests in src/fusion.rs; gravity/ice/iron glass 5-tile layout asserted in game (run seam=63@29, run outer edge=161@-248, lone edge=192@103; the 2x2 run draws its outer frame with no line at the shared seam while the lone block is framed on all four sides); named inversion SELFTEST=fusion-pieced run 50808520614 FAIL EXIT:1 (seam showed no frame, premise false). Red hosted 50745117440 (128 passed 3 failed EXIT:101; fmt-only 50749194538); green 50788405769 (131 passed 0 failed, clippy 0 warnings, package x2 identical 679,746 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 793f0259f87c74b6c1d897225e9caa322c42c9a14e2f563df909f83292175097."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "00ce5a9331881ee9d7ed64fe89523f72a9bb3f7cffc28ec3157a0a95026d10cc"
+changelog = """Fusion full layout sheet cut and corner rule: carried 128x128 full sheets now cut to the 8x6 Fusion grid (gen_content.py::carry_texture shared with gen_shapes.py) so the full layout renders; src/fusion.rs Corner + reduce (corner only beside both sides); stone-glass 2x2/lone phase; 128 tests, 0 warnings; hosted red 50713776165 (126 passed 2 failed), green 50722043585 SHOT_GATE=PASS frames=58 (8 read-open, deleted), default e2e PASS EXIT:0 (seam=58@-9, outer edge=166@-245, lone edge=273@108) and named SELFTEST=fusion-full EXIT:1 (50733111316). Package built twice byte-identical (678,940 B, sha256 00ce5a9331881ee9d7ed64fe89523f72a9bb3f7cffc28ec3157a0a95026d10cc), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "0e81c08580e63cd341f1696ec61f3963a39734851576d6b0206c2ba95847b71c"
+changelog = """Fusion connected textures simple layout: pure fusion.rs tile/frame rule, layout grids, declaration tests reading 20 carried sheets and 22 models; in-game 2x2 glass_ethereal run vs lone block; 126 tests, 0 warnings; hosted red 50670525310 (123 passed 3 failed), green 50682698219 SHOT_GATE=PASS default e2e PASS EXIT:0 (run seam 0 vs outer edge 110, lone edge 103) and SELFTEST=fusion 50689513586 EXIT:1. Package built twice byte-identical (684,283 B, sha256 0e81c08580e63cd341f1696ec61f3963a39734851576d6b0206c2ba95847b71c), check/fits EXIT:0; 91 frames read-open/deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"

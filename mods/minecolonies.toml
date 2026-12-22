@@ -31,6 +31,40 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "9444473e8750122f651ba7272b9ea26aff5357d1f7467c5630b026baac85e431"
+changelog = """The Courier's Hut (0.2.26): Courier's Hut block/blockstate/model/item-definition/texture set generated (assemble_content now refuses incomplete hut sets); e2e proves assignment refused with exact courier line, present after placing, scythe delivered, break drops hut item, recipe crafts in real table; 178 tests (+4). Red 50923850032 (174 passed 4 failed); green 50943271805 (lint 0 warnings, package x2 identical 143,656 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 4 frames read-open/deleted). Package sha256 9444473e8750122f651ba7272b9ea26aff5357d1f7467c5630b026baac85e431.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "c833d612efd7c5175ffdd8b01141d2686ef26288574a49b77015c6e03c65d3a8"
+changelog = """The delivery request (0.2.25): StandardRequests DeliveryRequest + deliveryman resolver; a worker whose 16-block store search finds nothing cannot take its tool or meal itself, the row becomes a delivery the colony courier walks to and hands over (tool to hand, meal eaten). Red hosted 50768731767 (171 passed 7 failed EXIT:101; intermediate fmt/clippy/e2e fixes 50771353777, 50779128130, 50784195383, 50790341468, 50800681440, 50824380735, 50833524079, 50847391040); green 50853614285 (178 passed 0 failed, clippy 0 warnings, package x2 identical 140,779 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1 naming Ada holds scythe, 4 frames read-open/deleted). In game a farmer whose chest stood outside its 16-block search could not take its scythe (no courier: stayed in chest, request open) until the courier walked from chest and put it in its hand (request cleared). Package sha256 c833d612efd7c5175ffdd8b01141d2686ef26288574a49b77015c6e03c65d3a8."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "c1bb7f79ca7d0ccaad2123bbeae7441432fdac015ad86a613d8db40a237b92b7"
+changelog = """Crafting request (Need::Crafting) and sawmill resolver: CraftRecipe/CRAFTING_RECIPES/CRAFTING_STORE_ITEMS, crafting_recipe/store_amount/store_covers/crafting_plan/tool_request_kind; sawmill resolves request before own recipe; scythe recipe 2 iron + 2 sticks; 168 tests, 0 warnings; hosted red 50718754123 (160 passed 8 failed), green 50749009158 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (Bo needs minecolonies:scythe; one ingredient short stays; sawmill crafted from store and courier put it in Bo's hand; holding scythe; requests none) and SELFTEST=1 EXIT:1. Package built twice byte-identical (137,566 B, sha256 c1bb7f79ca7d0ccaad2123bbeae7441432fdac015ad86a613d8db40a237b92b7), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "91a915061bd8b690c82dd18eaa157fba988c415185b48d5a7a4cf56d4bf9b809"
+changelog = """Citizen's own request window: runtime citizen_requests rows by roster id, menu type minecolonies:citizen_requests, /minecolonies citizen open <name> command, shared RequestsWindow.only keeps filter on click-refresh; 160 tests, 0 warnings; hosted red 50668599771 (159 passed 1 failed), green 50711446440 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (farmer holding no scythe window row minecolonies:scythe; click cancels -> requests none; no-request citizen empty menu) and SELFTEST EXIT:1 (Ada holds scythe, hand written). Package built twice byte-identical (133,925 B, sha256 91a915061bd8b690c82dd18eaa157fba988c415185b48d5a7a4cf56d4bf9b809), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
