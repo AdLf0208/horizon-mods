@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "8d7480b034764e14d0f054e7d7598a36c06dfa835765c84a8223189d92db6261"
+changelog = """Exchange CONNECTED_AREA toggle (0.2.22): connected_cells BFS over the planned set from the clicked cell through face-adjacent planned cells (empty when the click is not planned, plan order kept), exchange_plan applies it after validity and before the energy cap, connected_area travels in buildinggadgets2:gadget_state with /buildinggadgets2 connectedarea on|off; 127 tests (+3, red 51007456439 124 passed/3 failed), green 51011799342 GitHub (fmt/clippy/package x2 141,113 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 36 phases/99 assertions, 5 frames read-open/deleted). Package sha256 8d7480b034764e14d0f054e7d7598a36c06dfa835765c84a8223189d92db6261."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-22"
 game = "26.3"
