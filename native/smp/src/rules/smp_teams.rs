@@ -23,7 +23,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 /// The teams' commands.
-pub const COMMANDS: [&str; 3] = ["team", "tc", "teamspy"];
+pub const COMMANDS: [&str; 4] = ["team", "tc", "th", "teamspy"];
 
 /// How long (ms) a `/team disband` waits for its confirmation.
 const DISBAND_CONFIRM_MS: i64 = 15_000;
@@ -445,7 +445,11 @@ impl Teams {
         if !handles(line) {
             return None;
         }
-        let words: Vec<&str> = line.split_whitespace().collect();
+        let mut words: Vec<&str> = line.split_whitespace().collect();
+        if words[0] == "th" {
+            // `/th [name]` is `/team home [name]`.
+            words.splice(0..1, ["team", "home"]);
+        }
         let mut acts = Vec::new();
         let out = match (words[0], &words[1..]) {
             ("smpadmin", rest) => self.admin(me, ctx, &rest[1..]),
@@ -1359,6 +1363,16 @@ mod tests {
         assert!(t.chat(ALEX, "x").is_some_and(|s| s.spies.is_empty()));
         assert_eq!(chat_line("Alex", "hi"), "[Team] Alex: hi");
         assert_eq!(spy_line("Reds", "Alex", "hi"), "[TeamSpy] Reds Alex: hi");
+    }
+
+    #[test]
+    fn th_is_team_home() {
+        let mut t = reds();
+        say(&mut t, ALEX, 2, "team sethome base");
+        let (full, _) = run(&mut t, ALEX, 2, "team home base");
+        let (short, _) = run(&mut t, ALEX, 2, "th base");
+        assert!(!short.is_empty());
+        assert_eq!(format!("{short:?}"), format!("{full:?}"));
     }
 
     #[test]

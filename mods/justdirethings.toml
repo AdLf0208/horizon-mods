@@ -31,6 +31,40 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "174d322b814f5fd1bcfaba6e747ee3e8d2782c3e6a349965faee43835017f140"
+changelog = """The Simple Dropper T1 (0.2.27): justdirethings:droppert1 drops items into the faced hopper two per cycle (8->16), configured drop 5 finishes slot in two cycles, facing up feeds nothing, carried recipe crafted with ingredients consumed; 117 tests (+4); red 50933687353 (113 passed, 4 failed EXIT:101); iterations 50940246518 fmt, 50946281811 E0119; green 50948305670 (fmt/clippy EXIT:0, 117 passed, 0 warnings, package x2 identical 186,705 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted + 31 manifest hashes); family counterfactual 50959256057 on Sengi SELFTEST=dropper FAIL EXIT:1. Package sha256 174d322b814f5fd1bcfaba6e747ee3e8d2782c3e6a349965faee43835017f140.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "d86707a73ad71174a5679b2f8e1d5479ed24d7c6967f9a1179e2d3871baa6b2b"
+changelog = """The Clicker (0.2.26): runtime rules + 8 clicker tests, ClickerPart, machine slot, /justdirethings clicker, info line, clickert1 assets/data, e2e phase. In game: air cell not clicked; lever flipped by slot flint and steel (clicked 1, last consumed); stone broken once by slot pickaxe (clicked 2, last consumed, click attack). Red iterations 50784427016, 50787592146, 50800764591, 50812569764, 50823914669, 50839637207, 50849715903, 50851033745; green 50856007982 (113 passed 0 failed, clippy 0 warnings, package x2 identical 179,710 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 d86707a73ad71174a5679b2f8e1d5479ed24d7c6967f9a1179e2d3871baa6b2b."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "ac04e340c69340fd5607adc81613e38a1296d81a11fdc2d5285b0890db4c6795"
+changelog = """Simple Sensor (justdirethings:sensort1): content block + block entity with one filter slot, a tick counting its saved-radius box per target (block, air, hostile, passive, adult, child, player, living, item), jar count comparison gt/lt/eq, saved settings, info line sensed N, redstone output (15 weak; direct only with strong flag) answered by is_signal_source/block_signal from a level+position mirror, update_neighbors on change. Pin has no facing property so box is centred and every face emits (recorded deviation); LIVING upstream defect fixed (jar had no check). 105 tests, 0 clippy warnings; hosted red 50740042957 (missing new symbols EXIT:101), green 50765054239 SHOT_GATE=PASS frames=30 (1 read-open/deleted), family inversion 50771095618, default e2e PASS EXIT:0 (sensed 0 emit false -> Summoned new Primal Coal -> sensed 1 emit true), inverted SELFTEST=1 FAIL EXIT:1 (Sensor counted dropped item, selftest must fail). Package built twice byte-identical (167,915 B, sha256 ac04e340c69340fd5607adc81613e38a1296d81a11fdc2d5285b0890db4c6795), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "6729f66513aea4e7e0479d56c2b61c2316b3c555993feb96fc4249f5cba881c0"
+changelog = """Item Collector: ItemCollectorBE.findItemsAndStore area query, filter, respectPickupDelay default false, insert into faced inventory, discard entity when whole stack went in else leftover written back; saved radius default 1 clamped 0..5 and one-slot container (content block API lacks facing property at pin); 100 tests, 0 warnings; hosted red 50689698331 (E0425 claimable/search_box), green 50718581772 SHOT_GATE=PASS frames=29 (1 read-open/deleted), default e2e PASS EXIT:0 (slot empty -> coal_t1 x1 -> x64; partial claim leaves 1 entity; full slot refuses ingot; radius saved; recipe crafted) and SELFTEST=itemcollector 50722844523 EXIT:1. Package built twice byte-identical (155,314 B, sha256 6729f66513aea4e7e0479d56c2b61c2316b3c555993feb96fc4249f5cba881c0), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
