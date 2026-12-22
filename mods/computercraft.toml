@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.86"
+published = "2026-12-22"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "c6d65f96c68b575ce794a72665b821bcd21d00d51ee11be20bb87e3b8d8146b3"
+changelog = """__index function returning a call's result (0.2.86): reset_call_return_origin clears captured_return_origin before an exactly-one-call return list is evaluated, capture_return_origins adopts it; 577 tests; red 50951802384 (574 passed, 3 failed EXIT:101); attempts 50957397552 fmt, 50959329567 e2e phase CU; green 50963715501 (fmt/clippy EXIT:0, 577 passed, 0 warnings, package x2 identical 366,977 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=newindexcallreturn FAIL EXIT:1, phases before CX green, 15 frames read-open/deleted). Package sha256 c6d65f96c68b575ce794a72665b821bcd21d00d51ee11be20bb87e3b8d8146b3.
+"""
+
+[[versions]]
 version = "0.2.76"
 published = "2026-12-19"
 game = "26.3"
