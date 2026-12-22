@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "9444473e8750122f651ba7272b9ea26aff5357d1f7467c5630b026baac85e431"
+changelog = """The Courier's Hut (0.2.26): Courier's Hut block/blockstate/model/item-definition/texture set generated (assemble_content now refuses incomplete hut sets); e2e proves assignment refused with exact courier line, present after placing, scythe delivered, break drops hut item, recipe crafts in real table; 178 tests (+4). Red 50923850032 (174 passed 4 failed); green 50943271805 (lint 0 warnings, package x2 identical 143,656 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 4 frames read-open/deleted). Package sha256 9444473e8750122f651ba7272b9ea26aff5357d1f7467c5630b026baac85e431.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
