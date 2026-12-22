@@ -33,6 +33,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "c6cc2789c91254c49971a1b5355296b27675c0c75014fd1c8ac95fce38de7c2a"
+changelog = """The jar's cooking recipes (42 carried): tools/carry_content.py cooking_recipes() filters to declared ids, converts 1.21.1 {"item": id} to 26.3 bare id, routes into registered pack; 42 carried recipe files (--check OK 414 files, 168,392 B); src/lib.rs 42-row unit table; e2e 42-probe furnace phase with preloaded 26.3 cooking NBT, tp_and_load, --offscreen launch and same-leg screenshot. 45 tests, 0 clippy warnings; hosted unit red 50734073428 (44 passed 1 failed EXIT:101), e2e harness reds 50738120461/50742862980/50755742570/50759792276, green 50769161682 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (Starlight dimension registered, enterable, generates blocks; all 42 cooking probes green), inverted SELFTEST FAIL EXIT:1 (selftest, must fail). Package built twice byte-identical (249,739 B, sha256 c6cc2789c91254c49971a1b5355296b27675c0c75014fd1c8ac95fce38de7c2a), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
