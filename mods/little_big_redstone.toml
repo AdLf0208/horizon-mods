@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-22"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "c925091a67c0c0387b95729595d29d76469eda5680fcc899abe1ef8cfcee0cf3"
+changelog = """The crouch highlight (0.2.22): runtime rule + test, block_entity_submit draws the six overlay direction textures via carry_colours.py; e2e pixel calibration (east crouch 11,668 red px vs 1,990 baseline; north crouch 11,428 green px; dominance rule), 140 tests, 21 frames read-open/deleted. Red 50932637344 (overlay threshold); green 50941839293 (fmt/clippy EXIT:0, 140 passed, 0 warnings, package x2 identical 364,449 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, SHOT_GATE PASS 21). Package sha256 c925091a67c0c0387b95729595d29d76469eda5680fcc899abe1ef8cfcee0cf3.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-21"
 game = "26.3"
