@@ -16,6 +16,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-21"
+game = "26.3"
+file = "universalgrid.hmod"
+sha256 = "42e27694c5576710991b45ccc9eb06ce08a8a7bac4fc4889ebefb87c54242ce3"
+changelog = """Parent grid screen tab strip: three 32x26 tabs at the screen's right edge, one per grid type with its icon, selected tab highlighted (selected_tab / selected_tab_bottom), click sends this port's own universalgrid:select_grid_type payload; runtime grid_title, parent_grid_screen, tab_rects/tab_rect/tab_at (24x22 inset hit box), GridType::{strip_sprite,icon}; tests 18->23. In game gui 427x240 slot-300 at 133.0,27.0 panel 125,9; tab 0/1/2 colors (198,198,198)/(139,139,139)/(139,139,139), after crafting click (139,139,139)/(198,198,198)/(139,139,139) with crafting-parent refusal and unchanged parent menu, wireless tab message Hold a Wireless Universal Grid to open it with unchanged menu; PASS EXIT:0; inverted SELFTEST EXIT:1; SHOT_GATE=PASS 20 frames read-open/deleted. Red hosted 50814679216 (18 passed 5 failed EXIT:101); green 50824186767 (23 passed 0 failed, clippy 0 warnings, package x2 identical 44,794 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0). Package sha256 42e27694c5576710991b45ccc9eb06ce08a8a7bac4fc4889ebefb87c54242ce3.
+"""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-21"
 game = "26.3"
