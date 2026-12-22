@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-22"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "21bb8960da083ee69a0c8464e664cfe01b863d953199182b11842ed6343f12a9"
+changelog = """Flame Pendant per-activation wear (0.2.50): FLAME_PENDANT_MAX_DAMAGE 120, FLAME_PENDANT_DAMAGE_PER_ACTIVATION 1, flame_pendant_damage_after_wear/flame_pendant_breaks_after_wear + flame_pendant_wear_matches_upstream test; lib.rs post-activation off-hand wear write; flame_pendant.json max_damage 120 + damage 0; e2e carried 0/120, worn 1/120, break at 119, SELFTEST inversion. In game: carried pendant after golem hit held damage 0/120; worn pendant after one activation offhand damage 1/120; activation at damage 119 leaves offhand empty. Red 50923869476 (9 designed E0425 EXIT:101); green 50926558600 (90 passed 0 failed, clippy 0 warnings, package x2 identical 167,662 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 20 frames read-open/deleted). Package sha256 21bb8960da083ee69a0c8464e664cfe01b863d953199182b11842ed6343f12a9."""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-21"
 game = "26.3"
