@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "33901051a1be2addad2da516266caa4b1f87c7313aec8733de1f296483fbbbb4"
+changelog = """The roller's block renderer (0.2.27): runtime pose/shape table/draw plan + tests; roller.rs render patch/draw/readout/test; board.rs roller_render command; new roller_texture.png; e2e AC2 leg. In game: empty/empty changed=0; rice sheet changed=800 bounds=0,130,160,5; soy-sauce spice changed=30 bounds=34,133,123,2; plan readouts items=0 plan=none / 1 box 2.40,0.00,1.28..13.60,0.16,14.72 tint=E6EDE8 / 2 item sushigocrafting:soy_sauce at 0.92,0.00,0.15. Red 50775604355 (108 passed 4 failed EXIT:101; iterations 50780252313, 50798202213, 50812464395, 50821021022); green 50851432426 (112 passed 0 failed, clippy 0 warnings, package x2 identical 405,865 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 43 frames, 5 frames read-open/deleted). Package sha256 33901051a1be2addad2da516266caa4b1f87c7313aec8733de1f296483fbbbb4."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-21"
 game = "26.3"
