@@ -1,0 +1,37 @@
+id = "simple_waypoints"
+kind = "mod"
+name = "Simple Waypoints & Death Marker"
+summary = "Persistent waypoints and death markers with custom colours, icons, and easy in-game management."
+
+description = """
+Find your way back to important locations and your last death with a lightweight, client-side waypoint mod for Horizon.
+Multiplayer: Check your server's rules before using waypoint or HUD mods, as some servers may restrict them.
+
+## Features
+
+- Press **B** to create a waypoint at your position, choose its name, colour and icon, and save it.
+- Press **M** to manage, edit, hide, show or delete existing waypoints.
+- Press **K** to clear only the death marker, leaving custom waypoints untouched.
+- Separate controls for death-marker and waypoint display settings, including coordinates, distances, marker sizes and directional arrows.
+- A mouse-clickable settings panel accessible from the pause menu.
+- Persistent local storage scoped to your world or server and player.
+
+Waypoints are client-side and stored locally; they are not shared with other players or sent to external services. The mod has been tested on Minecraft Realms.
+"""
+
+authors = ["Buzz"]
+owners = ["Buzzzyyyy"]
+owner_ids = [371799798]
+license = "MIT"
+source = "https://github.com/Buzzzyyyy/Simple-Waypoints-Death-Marker"
+icon = "icons/simple_waypoints.png"
+categories = ["utility"]
+tags = ["waypoints", "death", "hud"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-21"
+game = "26.3"
+file = "simple_waypoints-1.0.0.hmod"
+sha256 = "1a67c15578125ff1bf461ec3e14d56360f9fa76a9ceaccbcb084f80173490de3"
+changelog = "Initial public release with persistent custom waypoints, automatic death markers, eight icons, waypoint editing and visibility controls, and mouse-clickable in-game settings."

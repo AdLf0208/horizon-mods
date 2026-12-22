@@ -43,6 +43,15 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "f8530fb947c74af7d806a8d646d69754ea5148f3caafd8e4f1d519565c682cca"
+changelog = """Space chamber Collect and Back modes (MODE_COLLECT/MODE_BACK): Collect stores state strings + block-entity compounds in the controller's saved compound and clears source; Back writes them back once; 173 tests, 0 warnings; hosted red 50715983232 (E0609 x21, E0599), green 50720359613 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (chamber back nothing collected 27 cells 0 restored; collect 27 stored; collect cleared to air 27/27; back 27 restored; 26 of 26 stone cells; Builder at -14 101 -23 energy 5000/1000000) and SELFTEST=chamberback EXIT:1 (50731048771). Package built twice byte-identical (210,645 B, sha256 f8530fb947c74af7d806a8d646d69754ea5148f3caafd8e4f1d519565c682cca), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-20"
 game = "26.3"
