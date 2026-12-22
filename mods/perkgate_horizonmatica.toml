@@ -1,8 +1,10 @@
 id = "perkgate_horizonmatica"
 kind = "native-mod"
-name = "Perk Gate: Horizonmatica printer"
+name = "Progress: Printer Gate"
 summary = "On the Hub server, the Horizonmatica printer switches on only with the progression perk Printer. Does nothing elsewhere."
 description = """
+Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
+
 A small add-on for the Hub server. [Horizonmatica](https://playhorizon.dev/mods/horizonmatica) by keksi2k stays as it is: schematics, overlay, verifier and material lists work for everyone. Only its **printer** (automatic block placing) is kept off until the player has learnt the progression perk *Printer* on the server.
 
 Creative players and single player are not gated. It reads the perk list the server sends through `serverkeys`; Horizonmatica's own code is not changed.
@@ -20,7 +22,7 @@ license = "MIT"
 source = "https://github.com/roman25565/perkgate-horizonmatica-horizon"
 icon = "icons/perkgate_horizonmatica.png"
 categories = ["utility"]
-tags = ["server", "perks", "add-on", "schematics"]
+tags = ["server", "perks", "add-on", "schematics", "progress"]
 
 [[versions]]
 version = "0.2.1"
