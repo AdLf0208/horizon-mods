@@ -200,3 +200,16 @@ log_whispers = false       # opt-in: append /msg, /tell, /w lines to whispers.lo
 
 `config/staff_tools/messages.toml` replaces any line, with `&` colour codes and `{name}` placeholders, for
 example `vanish-on = "&bPoof."`. The keys are in [`src/messages.rs`](src/messages.rs).
+
+## Optional activity summaries
+
+Set top-level `log_activity = true` in `staff_tools.toml` to record local summaries for
+offline review. This defaults to off. Sampling covers Survival players outside staff
+mode, excluding frozen players and anyone vanished or allowed to vanish.
+
+Every 1,200 ticks the server writes UUIDs, session timestamps, movement and turn
+statistics, action and chat/command counts, and up to 160 timed action categories
+per player. Positions, key directions and message contents stay out of the files.
+The mod rotates through 1,440 minute slots in its data folder under `activity/`
+(private files on Unix). A slot expires when overwritten. Stopping the server or
+disabling collection leaves previously written files in place.

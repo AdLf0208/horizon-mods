@@ -29,6 +29,8 @@ mod migrate;
 mod modes;
 mod nbt_codec;
 mod perm;
+mod player_activity;
+use player_activity::Event as ActivityEvent;
 mod reports;
 mod save;
 mod staffmode;
@@ -402,6 +404,7 @@ impl Hooks for Mod {
                 continue;
             };
             actions::drop_lost_powers(host, uuid);
+            player_activity::sample(host, player, epoch);
             if needs_restore {
                 modes::restore(host, uuid);
             }
@@ -525,6 +528,9 @@ impl Hooks for Mod {
         if !second {
             return;
         }
+        if ticks.is_multiple_of(1200) {
+            player_activity::flush();
+        }
         invrestore::expire_pending(host);
         // Single-threaded fallback for restores local to the global host (far players stay queued
         // for their owning region's `level_tick_post`), plus prune offline restores.
@@ -580,6 +586,7 @@ impl Hooks for Mod {
                                 entity.set_air_supply(host, max);
                             }
                         }
+                        player_activity::sample(host, player, epoch);
                     }
                 } else {
                     far_pending.push(uuid);
@@ -617,6 +624,7 @@ impl Hooks for Mod {
         let Some((vanished, frozen)) = state::with(|s| {
             s.aim.forget(uuid);
             s.entities.retain(|_, u| *u != uuid);
+            s.activity.remove(&uuid);
             s.entities.insert(entity, uuid);
             s.online_names.insert(uuid, name.to_owned());
             s.xray.set_name(uuid, name);
@@ -697,6 +705,7 @@ impl Hooks for Mod {
         state::with(|s| {
             s.aim.forget(uuid);
             s.entities.retain(|_, u| *u != uuid);
+            s.activity.remove(&uuid);
             s.online_names.remove(&uuid);
             s.in_mode.remove(&uuid);
             s.restores.remove(&uuid);
@@ -729,6 +738,7 @@ impl Hooks for Mod {
             state::with(|s| {
                 s.aim.forget(uuid);
                 s.entities.retain(|_, u| *u != uuid);
+                s.activity.remove(&uuid);
                 s.entities.insert(entity, uuid);
             });
         }
@@ -748,6 +758,10 @@ impl Hooks for Mod {
         actions::anchor(host, uuid);
     }
 
+    fn player_input(&self, host: &mut dyn ServerHost, event: &mut mod_api::PlayerInputEvent<'_>) {
+        player_activity::record(host, event.player, ActivityEvent::Input(event.flags));
+    }
+
     /// A frozen player's commands, and social spy. Early, so no mod acts on a command a freeze
     /// refuses; social spy therefore shows what was typed, even if a later mod refuses it.
     #[listener(priority = 1000)]
@@ -757,6 +771,7 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerCommandEvent<'_>,
     ) -> Flow {
         let (uuid, name, line) = (event.player, event.name, event.command);
+        player_activity::record(host, uuid, ActivityEvent::Social);
         let whisper = actions::private_message(line);
         let (anyone_vanished, log_whispers) = state::with(|s| {
             (
@@ -900,6 +915,7 @@ impl Hooks for Mod {
         event: &mut mod_api::ServerChatEvent<'_>,
     ) -> Flow {
         let uuid = event.player;
+        player_activity::record(host, uuid, ActivityEvent::Social);
         let on = state::with(|s| s.toggles.staffchat.contains(&store::uuid_string(uuid)));
         if on != Some(true) {
             return Flow::Continue;
@@ -1003,6 +1019,9 @@ impl Hooks for Mod {
         host: &mut dyn ServerHost,
         _event: &mut mod_api::BreakBlockEvent<'_>,
     ) -> Flow {
+        if let Some(uuid) = acting(host) {
+            player_activity::record(host, uuid, ActivityEvent::Action(player_activity::BREAK));
+        }
         acting_held(host)
     }
 
@@ -1023,6 +1042,7 @@ impl Hooks for Mod {
             return Flow::Continue;
         };
         let uuid = event.click.player;
+        player_activity::record(host, uuid, ActivityEvent::Action(player_activity::USE));
         let Some((frozen, in_mode, vanished)) =
             state::with(|s| (s.frozen(uuid), s.in_mode.contains(&uuid), s.vanished(uuid)))
         else {
@@ -1068,6 +1088,7 @@ impl Hooks for Mod {
             return Flow::Continue;
         };
         let uuid = event.click.player;
+        player_activity::record(host, uuid, ActivityEvent::Action(player_activity::USE));
         if !held(uuid) {
             return Flow::Continue;
         }
@@ -1088,7 +1109,11 @@ impl Hooks for Mod {
         let HostSide::Server(host) = host else {
             return None;
         };
-        let uuid = acting(host).filter(|&u| held(u))?;
+        let uuid = acting(host)?;
+        player_activity::record(host, uuid, ActivityEvent::Action(player_activity::USE));
+        if !held(uuid) {
+            return None;
+        }
         if state::with(|s| s.in_mode.contains(&uuid)) == Some(true)
             && event.hand == Hand::Main
             && let Some(tool) = event.stack.and_then(modes::tool_of)
@@ -1122,6 +1147,9 @@ impl Hooks for Mod {
         host: &mut dyn ServerHost,
         _event: &mut mod_api::AttackEntityEvent<'_>,
     ) -> Flow {
+        if let Some(uuid) = acting(host) {
+            player_activity::record(host, uuid, ActivityEvent::Action(player_activity::ATTACK));
+        }
         acting_held(host)
     }
 
@@ -1160,9 +1188,14 @@ impl Hooks for Mod {
     /// Nothing moves in their inventory or a container's. A mod's menu (`/invsee`) isn't asked.
     fn container_click(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::ContainerClickEvent<'_>,
     ) -> Flow {
+        player_activity::record(
+            host,
+            event.player,
+            ActivityEvent::Action(player_activity::INVENTORY),
+        );
         cancel(held(event.player))
     }
 
