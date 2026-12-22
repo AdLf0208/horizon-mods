@@ -2,8 +2,7 @@
 """Which published code mods still work on a given game build, and which API changes break the most of them.
 
 For the newest version of every `native-mod` and `mod` entry in mods/, downloads its package from its own release,
-rehashes it against the entry's SHA-256, and asks `cargo horizon-mod fits <package> --build <build>` (the launcher's
-own rule: docs/modding/src/reference/sdk/04-fit.md in horizon-rust/horizon). Writes a Markdown report and a JSON file.
+rehashes it against the entry's SHA-256, and asks `cargo horizon-mod fits <package> --build <build>`. Writes a Markdown report and a JSON file.
 
   fit_report.py <checkout> <tool> <build> <out-dir>
 
@@ -32,7 +31,7 @@ STATUSES = ("fits", "made-for", "does-not-fit", "exact", "content", "no-uses", "
 LABELS = {
     "fits": "fits: nothing it uses changed",
     "made-for": "made for this build",
-    "does-not-fit": "does not fit: an item it uses changed",
+    "does-not-fit": "a source API or Wasm incompatibility",
     "exact": "made for one build (mixin, loop, bridge or internals)",
     "content": "content mod, no code to check",
     "no-uses": "package lists no `uses.json` (made by an older tool)",
@@ -46,10 +45,16 @@ def classify(code, text):
     items = [l.strip() for l in lines if l.startswith("    ")]
     body = " ".join(lines)
     if code == 1 and "does not fit" in body:
+        # Wasm failures are on the verdict line. Source changes have indented details.
+        if not items:
+            items = [line.partition("  does not fit: ")[2] for line in lines if "  does not fit: " in line]
         return "does-not-fit", items
     if code == 0:
         return ("made-for" if re.search(r"\bmade for\s*$", lines[-1]) else "fits"), []
     if code == 2:
+        for line in lines:
+            if "  unknown: " in line:
+                return "error", [line.partition("  unknown: ")[2]]
         if "made for exactly one build" in body:
             return "exact", []
         if "is a content mod" in body:
@@ -80,11 +85,8 @@ def latest(listing, kinds):
     return out
 
 
-def entry_kinds(checkout):
-    kinds = {}
-    for path in sorted((checkout / "mods").glob("*.toml")):
-        kinds[path.stem] = tomllib.loads(path.read_text()).get("kind")
-    return kinds
+def entries_by_id(checkout):
+    return {path.stem: tomllib.loads(path.read_text()) for path in sorted((checkout / "mods").glob("*.toml"))}
 
 
 def download(sha, id_, version, file, dest):
@@ -124,6 +126,39 @@ def run_fits(tool, package, build, work):
     return done.returncode, done.stdout + done.stderr
 
 
+def recovery(results, build):
+    """Only owners build their community mods. Never compile a submitted archive in this job."""
+    by_owner = collections.defaultdict(list)
+    for mod, result in sorted(results.items()):
+        # Content-only packages have no code for fits to reject. Keep uncertain verdicts separate.
+        if result.get("kind") != "mod" or result["status"] != "does-not-fit" or not ID.fullmatch(mod):
+            continue
+        for owner in result.get("owners", []):
+            if re.fullmatch(r"[a-zA-Z0-9-]+", owner):
+                by_owner[owner].append(f"`{mod}`")
+    if not by_owner:
+        return []
+    out = ["", "## Wasm rebuilds by owner", "", "| Owner | Projects |", "| --- | --- |"]
+    for owner, mods in sorted(by_owner.items(), key=lambda pair: pair[0].lower()):
+        out.append(f"| `{owner}` | {', '.join(mods)} |")
+    out += [
+        "", "In a clean branch of your own source checkout, set a new mod version and replace "
+        "`your_mod_id` below with the project ID. Use the SDK toolchain for this build.", "",
+        "```sh", "id=your_mod_id", f"build={build}",
+        'cargo horizon-mod update --horizon "$build"',
+        'cargo horizon-mod build --wasm',
+        'package="target/horizon-mod/$id.hmod"',
+        'cargo horizon-mod check "$package" --kind mod',
+        'cargo horizon-mod fits "$package" --build "$build"', "```", "",
+        "If the old SDK is unavailable, you can set `package.metadata.horizon.sdk` in `Cargo.toml` "
+        "to the full build above and run the build and checks without the update report.", "",
+        "Review API changes and package warnings, then test in a disposable world on the matching game build. Check the log "
+        "after registration and try the mod’s features. A package can pass `fits` and still stop at runtime. "
+        "Keep the old release available for older clients and submit the new version through the normal owner review.",
+    ]
+    return out
+
+
 def report(results, build):
     """results: id -> {status, version, kind, items}. The Markdown summary."""
     count = collections.Counter(r["status"] for r in results.values())
@@ -136,10 +171,12 @@ def report(results, build):
                 f"({100 * count['fits'] // judged}%)."]
     users = collections.defaultdict(set)
     for id_, r in results.items():
+        if r["status"] != "does-not-fit":
+            continue
         for item in r["items"]:
             users[item_key(item)].add(id_)
     if users:
-        out += ["", "## API changes that switch off the most mods", "", "| Mods | Change |", "| ---: | --- |"]
+        out += ["", "## Most common incompatibilities", "", "| Mods | Change |", "| ---: | --- |"]
         for key, ids in sorted(users.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:25]:
             out.append(f"| {len(ids)} | {key} |")
     for status, title in (("does-not-fit", "Do not fit"), ("no-uses", "No `uses.json`"), ("exact", "Made for one build"),
@@ -152,6 +189,7 @@ def report(results, build):
             note = "; ".join(item_key(x) for x in r["items"][:3])
             out.append(f"- `{id_}` {r['version']}" + (f": {note}" if note else ""))
         out += ["", "</details>"]
+    out += recovery(results, build)
     return "\n".join(out) + "\n"
 
 
@@ -165,7 +203,8 @@ def main(argv):
     listing = subprocess.run(
         [str(tool), "horizon-mod", "registry", "list", str(checkout)], capture_output=True, text=True, check=True
     ).stdout
-    entries = latest(listing, entry_kinds(checkout))
+    projects = entries_by_id(checkout)
+    entries = latest(listing, {id_: p.get("kind") for id_, p in projects.items()})
     with tempfile.TemporaryDirectory(dir=out_dir) as tmp:
         tmp = pathlib.Path(tmp)
         pkgs = tmp / "packages"
@@ -182,7 +221,8 @@ def main(argv):
             fetched = list(pool.map(fetch, entries))
         todo = []
         for (sha, id_, version, file, kind), package in fetched:
-            results[id_] = {"version": version, "kind": kind, "status": "error", "items": ["package not downloaded"]}
+            results[id_] = {"version": version, "kind": kind, "owners": projects[id_].get("owners", []),
+                            "status": "error", "items": ["package not downloaded"]}
             if package:
                 todo.append((id_, package))
         # The first run fetches and caches the build's surface: alone, so parallel runs don't write it together.
