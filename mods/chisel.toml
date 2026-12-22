@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.69"
+published = "2026-12-22"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "bcb7b45811b4149c49cc6d67a0d5b191353d7c120fc08d367552396b913b1506"
+changelog = """The mod's conversion sound (0.2.69): carried assets/chisel/sounds.json + sounds/chisel_sound.ogg + subtitle key, runtime::CHISEL_SOUND + carried-data test, LevelRef::play_sound after successful conversion write, e2e phase 78 + SELFTEST=sound; 227 tests (+1); red 50956483706 (226 passed, 1 failed EXIT:101); fixed candidates 50958603842 clippy and 50959316742 occlusion; green 50962362569 on Sengi (fmt/clippy EXIT:0, 227 passed, 0 warnings, package x2 identical 3,742,096 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 with sound heard 287->288 and refused dig 288->288, SELFTEST=sound FAIL EXIT:1, 25 frames read-open/deleted); finding recorded: 117 item models parent missing chisel:block base models (next slice item icons). Package sha256 bcb7b45811b4149c49cc6d67a0d5b191353d7c120fc08d367552396b913b1506.
+"""
+
+[[versions]]
 version = "0.2.68"
 published = "2026-12-21"
 game = "26.3"
