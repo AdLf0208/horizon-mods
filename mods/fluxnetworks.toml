@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-22"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "31f8ecfaabc609968670e3fe2b87e671ef0e2a56cd882c13a2548b9b51bc2a63"
+changelog = """The device menu open refusal for a blocked player (0.2.36): routing fix to PlayerRef::tell for device_right_click refusal; runtime device_open_refusal/ACCESS_DENIED + unit test; e2e MA0-MA6 (blocked click screen playing with access-denied lines 0->1, USER opens container 37 slots, menu-place/pickup differentials); 139 tests. Red 50826070958 (6 E0425 EXIT:101) + e2e reds 50836485761/50850852578; green 50927024630 (fmt/clippy EXIT:0, 139 passed, 0 warnings, package x2 identical 235,317 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST EXIT:1, 22 frames) + family run 50933283300 (SELFTEST=menu-open-access FAIL EXIT:1, 22 frames), all 44 frames read-open/deleted. Package sha256 31f8ecfaabc609968670e3fe2b87e671ef0e2a56cd882c13a2548b9b51bc2a63.
+"""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-20"
 game = "26.3"
