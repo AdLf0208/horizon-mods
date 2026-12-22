@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-22"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "8e6a3e4de63243d0efe4b92d8848dc34f9b925b4197538226bbe5229d88139f5"
+changelog = """The drive's and grid's comparator output (0.2.48): runtime fullness_signal over summed storages (0, 1+floor(stored/capacity*14), 15 for uncapped/full); support Core.comparators notify_comparator/analog_output/update_neighbors, drive_tick/grid_tick compute; e2e comparator phase (empty power 0, half-seeded disk 8, full 15, creative 15, drive and grid) + SELFTEST=drivecomparator; 235 tests (+4). Documented extension (upstream has no comparator output on drive/grid). Red 50928479703 (231 passed 4 failed EXIT:101); green 50930468134 (fmt/clippy EXIT:0, 235 passed, 0 warnings, package x2 identical 814,775 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 27 frames read-open/deleted). Package sha256 8e6a3e4de63243d0efe4b92d8848dc34f9b925b4197538226bbe5229d88139f5.
+"""
+
+[[versions]]
 version = "0.2.47"
 published = "2026-12-22"
 game = "26.3"
