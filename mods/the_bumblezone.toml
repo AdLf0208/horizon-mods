@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.14"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "5fa536742434bbabec01a316efb84f03c4e415bbe35aa14b52006c138439cbd6"
+changelog = """Bumblezone biome_function density term (0.1.14): BiomeTerrain nine-row table and 5x5 weighted biome depth term (radius 10, divisor 60) in runtime.rs with build_terrain per-column biome term and terrain contract/noise tool checks; 46 tests +2 red run 50988592017 (44 passed / 2 failed), green run 50989979695 Sengi (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted); in-game probe columns top 40->33 moved and 41 kept with client readbacks. Package sha256 5fa536742434bbabec01a316efb84f03c4e415bbe35aa14b52006c138439cbd6.
+"""
+
+[[versions]]
 version = "0.1.13"
 published = "2026-12-22"
 game = "26.3"
