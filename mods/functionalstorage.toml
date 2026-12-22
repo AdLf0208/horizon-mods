@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "031be0dea85fa570b4389d4da27c47491630fa913c5e05060678223635609a48"
+changelog = """Armory cabinet (0.2.26): armory cabinet block + menu (32 slots, slot 300 chestplate stored/read back/withdrawn, stone refused cursor kept, break keeps 2 items and re-place restores readout); 133 tests (+3); reds 50928331912/50934653029/50944574034; green 50956190368 GitHub + armory inversion 50963432843 (FAIL EXIT:1); fmt/clippy EXIT:0, 0 warnings, package x2 identical 322,410 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, 16 frames read-open/deleted. Package sha256 031be0dea85fa570b4389d4da27c47491630fa913c5e05060678223635609a48.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-22"
 game = "26.3"
