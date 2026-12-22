@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.11"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "9ed5267c28f369200858e90c2cfdafefd89d790dad7156f97b71b53a66a34f9b"
+changelog = """The chunk generator's first terrain layer (0.1.11): y-only final_density skeleton via tools/terrain_contract.py, server/client build_terrain writes the floor band; e2e proves column [0,40..43,0] honeycomb topmost 41, client 41 honeycomb/42 air, unmodded control refuses dimension; 38 tests (+2). Red 50855815972 (36 passed 2 failed EXIT:101); green 50937219159 (fmt/clippy EXIT:0, 38 passed, 0 warnings, package x2 identical 102,869 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 8 frames read-open/deleted). Package sha256 9ed5267c28f369200858e90c2cfdafefd89d790dad7156f97b71b53a66a34f9b.
+"""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-20"
 game = "26.3"
