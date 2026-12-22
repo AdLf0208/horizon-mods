@@ -20,6 +20,15 @@ icon = "icons/createnewage.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.4"
+published = "2026-12-22"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "7f778669f5adc6b36c47192c5ab47d8b963d25dc9d0ca3d451312701a0a2f8d9"
+changelog = """Carbon brushes and the basic energiser (0.1.4): createnewage:carbon_brushes crafts from 6 alloy + 2 coal + 1 shaft (5-alloy control empty) and createnewage:basic_energiser from casing + lightning rod in any order (lone casing empty); block readback carbon_brushes[facing=up] / basic_energiser[facing=north]; pickaxe-only vs pickaxe+axe tags; drops 1 brushes / 1 energiser collected; both advancements grant and refuse a second grant. 37 tests (+2); red 50946639454 (35 passed, 2 failed EXIT:101); green 50949166982 (fmt/clippy EXIT:0, 37 passed, 0 warnings, package x2 identical 45,126 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 7f778669f5adc6b36c47192c5ab47d8b963d25dc9d0ca3d451312701a0a2f8d9.
+"""
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-17"
 game = "26.3"
