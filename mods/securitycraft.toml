@@ -31,6 +31,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.43"
+published = "2026-12-22"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "fad57fa9ae7903d8dd29d77dc2428bd9dfd6c6fc1351a0f4a751ac98d00f2b86"
+changelog = """The polished diorite slab pair (0.3.43): reinforced_polished_diorite_slab <-> minecraft:polished_diorite_slab conversion both ways, copying type and waterlogged (phase 152: top+waterlogged converts to reinforced with type=top,waterlogged=true, screen playing); 328 tests (+2); red 50849095367 (326 passed, 2 failed EXIT:101); green 50931567330 (fmt/clippy EXIT:0, 328 passed, 0 warnings, package x2 identical 518,992 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE frames=3); family inversion 50941631910 SELFTEST=polished-diorite-slab FAIL EXIT:1 at phase 152; 6 frames read-open/deleted. Package sha256 fad57fa9ae7903d8dd29d77dc2428bd9dfd6c6fc1351a0f4a751ac98d00f2b86.
+"""
+
+[[versions]]
 version = "0.3.42"
 published = "2026-12-21"
 game = "26.3"
