@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-22"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "610c59461d05395cecf9234aa552854a08dd6e714e07b3b589ba2186321c1083"
+changelog = """Courier meal eaten (0.2.28): Colony::deliver_meal hungry citizen eats delivered meal and request settles, no-longer-needing citizen request settles without eating, absent citizen unchanged; pickup flush Eat branch; in-game phase AE delivery/nocourier/fed readouts; 181 tests +1 red 50982148437 (180 passed / 1 failed), green 50990332345 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 610c59461d05395cecf9234aa552854a08dd6e714e07b3b589ba2186321c1083.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-22"
 game = "26.3"
