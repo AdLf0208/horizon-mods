@@ -109,7 +109,7 @@ why.
 | `.github/workflows/checker.yml` | When the pin changes: builds the checker once, attested, as release `checker@<rev>` |
 | `archive/native-v1/mods/` | Frozen original native-project histories, including earlier `.hmod` releases, and their dependent modpack; never installed or validated as current packages |
 | `archive/api-0.1/mods/` | Frozen shader API 0.1 packs and content mods with pre-SDK manifests, whole projects with no version the current tool reads; same rules as native-v1 |
-| `native/<name>/` | Frozen pre-SDK official-mod source history; not migrated mods or current build automation |
+| `native/<name>/` | Official mod sources and historical projects. The nightly fit report prepares review artifacts only for Zoom, FPS Counter, Keystrokes and Coordinates HUD. |
 | `scripts/catalogue.py` | Byte-preserving archival review and the explicitly incompatible historical catalogue page |
 | `scripts/` | What the workflows share |
 
