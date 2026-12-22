@@ -30,6 +30,15 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-22"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "7de15340f7b03e8e5c2fed725648a66f73a0b02a4c427379add9d33596500dc2"
+changelog = """Enchantable at the assembled value (0.2.42): tool_patch appends minecraft:enchantable {value: folded enchantment_value} for every gear except arrow; 184 tests (+2); red 50849345973 (182 passed, 2 failed EXIT:101); green 50962181186 on Sengi (fmt/clippy EXIT:0, 184 passed, 0 warnings, package x2 identical 234,167 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE 11 frames read-open/deleted, SELFTEST=enchant-value FAIL EXIT:1); parsed iron NBT enchantable 14, diamond 10, table cost rows [8,11,30], stripped [0,0,0], third row 30 proves 15-power ring. Package sha256 7de15340f7b03e8e5c2fed725648a66f73a0b02a4c427379add9d33596500dc2.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-20"
 game = "26.3"
