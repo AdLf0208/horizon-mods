@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-22"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "30715eb6cc272f423c66cdb3e71aab56949c4a35d368beafd2b4b34fabc877ed"
+changelog = """Exit momentum at natural ride end (0.2.16): runtime exit_velocity / Ride::exit_momentum (lastDir * max(speed,1)) applied at natural ride end via leave_with_momentum (set_velocity player/non-player), speed readout names exit point and velocity; in-game AE measured 4.1774 blocks carry exit=[1,0,0]; 59 tests (+1); red 50932421423 (58 passed 1 failed EXIT:101); green 50978029763 GitHub + inversion 50980448412 (FAIL EXIT:1); fmt/clippy EXIT:0, 0 warnings, package x2 identical 178,123 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, 14 frames read-open/deleted. Package sha256 30715eb6cc272f423c66cdb3e71aab56949c4a35d368beafd2b4b34fabc877ed.
+"""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-22"
 game = "26.3"
