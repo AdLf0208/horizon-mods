@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-22"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "439e36eddfe04a16de6ac8ab18424c514bb78b7f462b4055340edd8bc71cd391"
+changelog = """Sticky notes and note-board data family (0.2.24): 16 sticky note items + recipes, note save/name/keep-through-edit/remove, note-only board naming, logic-array travel, floppy phase consumes note item, second removal and unknown colour refused; 157 tests (+9, red 51001437890 148 passed/9 failed at todo!, green 51025657167 GitHub; fmt/clippy/package x2 433,768 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 21 frames read-open/deleted). Package sha256 439e36eddfe04a16de6ac8ab18424c514bb78b7f462b4055340edd8bc71cd391."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-22"
 game = "26.3"
