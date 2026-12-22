@@ -28,6 +28,40 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.70"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "68950fed3eed0510c19ca295461ccde1d3707d1f7f2d55cf4180213867d63fc0"
+changelog = """Tablet redstone module readout (0.2.70): runtime::tablet_line renders a redstone module line using the channel table value (analog exact number, digital on/off, unknown channel 0) and skips block-monitor mode (-1); 432 tests (+4); red 50940982982 (428 passed, 4 failed EXIT:101); green 50950544335 (fmt/clippy EXIT:0, 432 passed, 0 warnings, package x2 identical 490,231 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST tablet_redstone FAIL EXIT:1, 3 frames read-open/deleted). Package sha256 68950fed3eed0510c19ca295461ccde1d3707d1f7f2d55cf4180213867d63fc0.
+"""
+
+[[versions]]
+version = "0.2.69"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "5e4de379745a9f4db1567bdda74d0f1b59f10b702df12d98113319bc1e777a83"
+changelog = """The environmental controller's player list (0.2.69): environmental-set [players], players= readout, exact-name tick gate, 3 new runtime tests. In game AI10: empty whitelist effects=none; whitelist of Player80387 minecraft:poison@1; blacklist of Player80387 none; blacklist of SomebodyElse poison@1; '-' clears to none. Red 50816625825 (426 passed 3 failed EXIT:101; fmt 50823732606; e2e red 50826409699, 50836479012 charge-before-set fixed); green 50854700370 (429 passed 0 failed, clippy 0 warnings, package x2 identical 489,540 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST environmental_players EXIT:1, 2 frames read-open/deleted). Package sha256 5e4de379745a9f4db1567bdda74d0f1b59f10b702df12d98113319bc1e777a83."""
+
+[[versions]]
+version = "0.2.68"
+published = "2026-12-21"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "32883f66f6a51abac84fc6e0959571c5b4570db93886ac071c692aa22e77bd22"
+changelog = """Dialing device receiver check and interrupt: runtime receiver_status_mask + charge_check with 2 tests; receiver_check_mask/dialer_check/check_destination in lib with command registration/dispatch/help; e2e phase AI9. 426 tests total, fmt/clippy EXIT:0 (0 warnings); hosted red 50759273794 (424 passed 2 failed EXIT:101), fmt-red 50765634114, green 50771225445 (selftest_name=dial_check; 426 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=1 read-open/deleted; AI9 dialer checked destination 1: receiver power low 45000 FE left, energy=45000/50000 transmitters=1 nearest=[203,101,8] destinations=1 status=receiver power low nonce=93; ok 40000 FE left; refused destination -1 interrupted; interrupt cleared transmitter dial; SELFTEST dial_check FAIL EXIT:1). Package 488,447 B sha256 32883f66f6a51abac84fc6e0959571c5b4570db93886ac071c692aa22e77bd22."""
+
+[[versions]]
+version = "0.2.67"
+published = "2026-12-21"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "52a4782d87c55209d04a576d2b718e95b17ce544ff3aee27e2f1944177942179"
+changelog = """Dialing family (dialing_device + simple_dialer): DestinationTable world data with parse/format, receiver registration, simple dialer rising edge, dial_status_text, DIAL_* masks and dialer constants; /rftoolsutility dial and simple dialer commands, once clear, destination file survives save+relaunch; 424 tests, 0 warnings; hosted red 50732428636 (419 passed 5 failed), green 50741668897 + final 50746116431 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (AI3 destinations 1: 1=minecraft:the_end@[203,101,12]; AI4 dialed 1000 FE 49000 left, unknown id 999 refused; AI5 arrival; AI5b once dial cleared; AI6 rising edge dials, held signal does not; AI7 table survives save+relaunch) and SELFTEST dial EXIT:1. Package built twice byte-identical (487,388 B, sha256 52a4782d87c55209d04a576d2b718e95b17ce544ff3aee27e2f1944177942179), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.66"
 published = "2026-12-19"
 game = "26.3"

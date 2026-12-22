@@ -1,0 +1,29 @@
+id = "visual_ballistics"
+kind = "mod"
+name = "Visual Ballistics"
+summary = "Client-side bow and crossbow trajectory prediction with an impact reticle, distance and flight-time HUD."
+description = """
+Visual Ballistics is a client-side Horizon mod for vanilla bows and crossbows. While drawing a bow or holding a charged crossbow, it predicts the projectile path and displays the parabolic arc, impact reticle, estimated distance, flight time, and the name of a predicted entity target.
+
+The arc, impact reticle, and HUD can be toggled independently under Options > Mods > Visual Ballistics. A configurable key binding, V by default, toggles the entire feature.
+
+The prediction simulates vanilla arrow motion tick by tick using block and entity ray traces, with separate handling for bow charge, crossbow arrows, firework rockets, water drag, gravity, and inherited player velocity.
+
+Multiplayer notice: the mod only reads client-visible state and draws local overlays, and sends no extra packets. Some servers may disallow trajectory or landing-point indicators; check the server rules before using it in multiplayer.
+"""
+authors = ["zhuimeng1233"]
+owners = ["zhuimeng1233"]
+owner_ids = [166492862]
+license = "MIT"
+source = "https://github.com/zhuimeng1233/visual_ballistics"
+icon = "icons/visual_ballistics.png"
+categories = ["equipment", "utility"]
+tags = ["bow", "crossbow", "ballistics", "trajectory", "rangefinder", "hud"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-20"
+game = "26.3"
+file = "visual_ballistics.hmod"
+sha256 = "7cca769b0ec688881f3e5b221f566fba8e6beb475b3d181fbb45282a02d6ff50"
+changelog = "Initial release: bow and crossbow trajectory prediction, impact reticle, rangefinder HUD, in-game settings, and a V-key master toggle."
