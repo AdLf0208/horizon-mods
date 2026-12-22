@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "83c0cd64013a255f8df9bb0f37fa919d250f1dd08e5d8e80cbc6a58605492f3c"
+changelog = """Surface rule material over terrain (0.1.15): surface_contract/gen_surface_data derive jar surface_rule into bundled worldgen_pack and surface_data.rs; add_pack_finders always-active ServerData pack with noise settings, material rule and nine biomes; 48 tests (+2, red 50997634389 46 passed/2 failed, green 51011950759 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 130,629 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 12 frames read-open/deleted; intermediates 50996862899/51002146045/51004994505/51008836891 disclosed). Package sha256 83c0cd64013a255f8df9bb0f37fa919d250f1dd08e5d8e80cbc6a58605492f3c.
+"""
+
+[[versions]]
 version = "0.1.14"
 published = "2026-12-22"
 game = "26.3"
