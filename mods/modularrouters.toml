@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-22"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "0580782acbe9317e629d3da52a61a71d8a1fc2c33e0772486fc3b153491fcdfb"
+changelog = """Sender Mk1 scan through non-solid blocks (0.2.44): sender_target scan now passes through non-solid-render blocks (glass, water, torch, air) and still stops at solid; 199 tests; red 50948686879 E0425 scan_passes EXIT:101; intermediate 50953114939 rustfmt, 50955238314 clippy question_mark; green 50956296793 (fmt/clippy EXIT:0, 199 passed, 0 warnings, package x2 identical 342,134 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, AX through glass 8, behind stone 0, through torch 8, through water 8; 15 frames read-open/deleted); named SELFTEST=sender_through branch pending re-dispatch. Package sha256 0580782acbe9317e629d3da52a61a71d8a1fc2c33e0772486fc3b153491fcdfb.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-19"
 game = "26.3"
