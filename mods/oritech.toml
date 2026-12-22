@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.63"
+published = "2026-12-22"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "73665248904cd02be0d1f31a8811c7ab50feeded53149be6ece727afad4c41b0"
+changelog = """Hunter arm creeper charging (0.2.63): EntityRef::merge_nbt creeper powered write, chargeEntityBehavior parity; in-game creeper before firing powered=0 -> after powered=1; red run 50940486706 (322 passed / 1 failed at todo!), green run 50976105942 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, 323 tests, e2e PASS EXIT:0, SELFTEST=huntercharge FAIL EXIT:1, SHOT_GATE frames=7, 7 frames read-open/deleted). Package sha256 73665248904cd02be0d1f31a8811c7ab50feeded53149be6ece727afad4c41b0.
+"""
+
+[[versions]]
 version = "0.2.62"
 published = "2026-12-21"
 game = "26.3"
