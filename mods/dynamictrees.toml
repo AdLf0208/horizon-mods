@@ -34,6 +34,63 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.38"
+published = "2026-12-21"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "6b8dd7bffc0e3ebc71a8ec16d24f4288c2ab2611babc98ead12ae1f940840e3f"
+changelog = """Leaves age-decay: runtime CellKit (deciduous, conifer, acacia, dark oak, azalea, nether fungus) with solver/branch_cell/leaves_cell/name/cell_kit_of; solve_hydro (jar solveCell), leaf_hydro, leaf_reach, leaf_decays, leaf_random_tick (0.5 growth gate then strict 1-in-100); glue LeavesPart on every species' leaves block takes the random tick so vanilla distance decay never runs, walks canopy by six-direction BFS bounded by kit reach, then removes block or writes hydro into distance with flag 4; /dynamictrees info leaves gains leaf_kit/leaf_dist/leaf_hydro; harness phase 3n. 154 tests, 0 clippy warnings; hosted red 50744362922 (147 passed 7 failed EXIT:101), clippy red 50748350455, green 50752819723 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (leaf_kit=deciduous leaf_dist=1 leaf_hydro=4; 48 isolated leaves cells placed; vanilla differential decayed 1; 1 of 48 isolated cells aged to air in 200 ticks; supported cell survived), family SELFTEST 50764479575 FAIL EXIT:1 (branch-supported leaves cell did not decay, selftest must fail). Package built twice byte-identical (1,104,988 B, sha256 6b8dd7bffc0e3ebc71a8ec16d24f4288c2ab2611babc98ead12ae1f940840e3f), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.37"
+published = "2026-12-21"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "b84709fe239d31ca73ed3a5783542b35836431cef97a8ebb756726d92a2d8205"
+changelog = """Voluntary seed drops: Species.getVoluntaryDrops chance (rarity 1.0 x voluntarySeedDropRate 0.01 x min(seasonal + 0.0, 1.0)), seeded per-pulse roll, branch-end site, natural-pulse-only spawn via LevelRef::spawn_item; pulse/vol_pass/vol_refuse/vol_chance in /dynamictrees info; fertility passed to loot params but no carried table reads it (drop not fertility-gated, recorded); 147 tests, 0 warnings; hosted red 50715800400 (142 passed 5 failed), green 50733876772 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (refused voluntary pulse dropped no seed). Package built twice byte-identical (1,099,709 B, sha256 b84709fe239d31ca73ed3a5783542b35836431cef97a8ebb756726d92a2d8205), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.36"
+published = "2026-12-21"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "db5eb3e31627a2c1c72ae73a78afcb34afdcf7af1f6870b572e75195a3fa8811"
+changelog = """Leaves seed drop: SEED_DROP_CHANCES, should_drop_seeds, seasonal_seed_drop_passes, deterministic seed_drop_roll/seed_drop_passes, Tree::leaves_cells/seed_drop_cells; block_drops listener decides seed entry (shears/silk-touch honoured, fortune from tool enchantments) and readout seed_pass/seed_refuse/seed_drop/seed_roll/seed_chance; 142 tests, 0 warnings; hosted red 50683478705 (136 passed 6 failed), green 50708933713 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (passing cell drops oak seed, refused cell none, apple oak and cocoa refuse) and SELFTEST EXIT:1. Package built twice byte-identical (1,097,243 B, sha256 db5eb3e31627a2c1c72ae73a78afcb34afdcf7af1f6870b572e75195a3fa8811), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.35"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "20d958cea489593f643201172a608e04e24eb7b3f72745b7892abc5885c18a27"
+changelog = """Branch stripping: Species.stripped_branch for 19 species plus strip_branch/is_species_branch; BranchPart strips with #minecraft:axes, wears axe by 1 via ItemPlace::PlayerHand::edit (none in creative), plays minecraft:item.axe.strip; pulse/felling accept stripped branch; 19 stripped branch blocks with blockstates/models/loot/3 tags/minecraft:logs_that_burn; carry 545 files; 136 tests, 0 warnings; hosted red 50669423390 (133 passed 3 failed), green 50675049782 SHOT_GATE=PASS frames=9 (read-open/deleted), default e2e PASS EXIT:0 (axe -> stripped_oak_branch with axe damage 0->1; empty hand/stick leave branch; stripped base keeps species record; tagged stripped branch and drops stripped log) and SELFTEST EXIT:1. Package built twice byte-identical (1,091,563 B, sha256 20d958cea489593f643201172a608e04e24eb7b3f72745b7892abc5885c18a27), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.34"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "18f3b40e13fa19193e0f5d529ff825214a79ba6b48e022e22f8f94dface58058"
+changelog = """Fruit feature quantity and place chance: coord_hash_code, place_chance_passes, should_place_fruit and gated_fruit_sites rules plus Plan tips/fruit_sites; fruit-only at passing coord-hash tips, refused tip untouched, ripe fruit drops apple on break/hand harvest, unripe drops none; 133 tests, 0 warnings; hosted red 50642048904 (128 passed 5 failed), green 50659755685 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (1,063,150 B, sha256 18f3b40e13fa19193e0f5d529ff825214a79ba6b48e022e22f8f94dface58058), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.1.33"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "7f75546fec7e789f56d57bcfe12d46b702939345222408dffa0f2237b7abf483"
+changelog = """Fruit growth chance + harvest agent fruit effect: FRUIT_GROWTH_CHANCE (random.nextFloat()<0.2), fruit_tick roll using LevelRandomHost; HARVEST_DURATION 20, HARVEST_GROWTH_PULSE/HARVEST_SPAWN_PULSE, harvest_growth_pulses, harvest/effector handling (replaces missing fruit, ripens with forced pulses, drops unsupported fruit, leaves ripe fruit); 128 tests, 0 warnings; hosted red 50620903376 (122 passed 6 failed), green 50635392420 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (1,060,762 B, sha256 7f75546fec7e789f56d57bcfe12d46b702939345222408dffa0f2237b7abf483), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.1.32"
+published = "2026-12-20"
+game = "26.3"
+file = "dynamictrees.hmod"
+sha256 = "6ae3605b3a3d39d615a57349ca23dbcf534b3f582899b1183adf702fad626c8a"
+changelog = """Apple oak fruit: FruitBlock/FruitGenFeature parity for dynamictrees:apple[age=0..3] with four age models/texture and age-3-only loot; forced random ticks age fruit, ripe drops 1 apple on break and hand harvest, age-0 drops 0; 122 tests, 0 warnings; hosted red 50601043716 (115 passed 7 failed), green 50615010436 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 and SELFTEST EXIT:1 (age-0 fruit dropped no apple). Package built twice byte-identical (1,057,937 B, sha256 6ae3605b3a3d39d615a57349ca23dbcf534b3f582899b1183adf702fad626c8a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.1.31"
 published = "2026-12-20"
 game = "26.3"
