@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-22"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "466a7a0549df7b980ccc7cb86a90c49dc150ef1c364973babb595a714561c7cc"
+changelog = """Quick-craft drags on the item-backed overclocker slots (0.2.29): MenuClickedEvent.mode 5 staged per open menu (start/per-slot/end); card menu overclocker slot takes vanilla's distributed share; plain click with empty cursor takes whole slot stack; node menu drag staging not yet ported (recorded). In game DRAG phase: carried x4 hand 0; after left drag over 301/302 node reads west extract channel 0, 1 item every 10 ticks (2 overclockers), menu x2. Red 50858891137 (15 compile errors in new test block EXIT:101; fmt 50857343959, 50922900587); green 50926766993 (85 passed 0 failed, clippy 0 warnings, package x2 identical 136,371 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST_DRAG FAIL EXIT:1, 9 frames read-open/deleted). Package sha256 466a7a0549df7b980ccc7cb86a90c49dc150ef1c364973babb595a714561c7cc."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-21"
 game = "26.3"
