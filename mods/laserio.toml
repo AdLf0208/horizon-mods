@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "f969a6d31a3d70afc4af8a14546e4b0a496628f85ea77a3146524d061dcb2d5d"
+changelog = """Node drag staging (0.2.30): node_drag_install left-drag across nodes installs overclockers and swaps cards/windows; 86 tests (+1); red 50934346077 E0425 node_drag_install EXIT:101; green 50964987822 on Sengi (fmt/clippy EXIT:0, 86 passed, 0 warnings, package x2 identical 136,798 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST_NODEDRAG FAIL EXIT:1, 10 frames read-open/deleted); NODEDRAG after left drag over 315/305: west node overclockers 2, menu x2, 305 empty, drag installed window north +4 south +4. Package sha256 f969a6d31a3d70afc4af8a14546e4b0a496628f85ea77a3146524d061dcb2d5d.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-22"
 game = "26.3"
