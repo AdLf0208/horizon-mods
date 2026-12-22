@@ -1,0 +1,43 @@
+id = "tectonic_reworked"
+kind = "native-mod"
+name = "Tectonic Reworked"
+summary = "Tectonic 3.0.32 terrain for Horizon 26.3: continents, deep oceans, mountains, caves and underground rivers, plus a Terratonic layer when Terralith is installed."
+description = """
+Tectonic Reworked brings **Tectonic 3.0.32** world generation to [Horizon](https://github.com/horizon-rust/horizon) 26.3. It registers Tectonic's terrain as bundled data packs, so continents, islands, deep oceans, rolling hills, mountain ranges, cheese and spaghetti caves and underground rivers replace the vanilla Overworld generator.
+
+**What it does**
+
+- **Base pack**: Tectonic's density functions, noises, splines and terrain-shaping formulas, converted for Horizon's pack format. It works on its own.
+- **Terratonic overlay**: registered only while a mod with id `terralith` is enabled, so Tectonic can coexist with a locally installed Terralith. No Terralith data is bundled.
+- **Native config node**: `tectonic:config_constant` is a native `DensityFunctionType` with Tectonic 3.0.32 defaults. Override values at launch with `TECTONIC_<KEY>` environment variables (for example `TECTONIC_VERTICAL_SCALE=1.5`). `min_y` and `max_y` stay fixed because the build-time clamp bounds use them.
+
+No Minecraft/Mojang data is redistributed: Tectonic's noise-settings override (which repeats vanilla's spawn_target/noise_router/material_rule/debug tables), the five material-rule files it copies from vanilla, the aquifer functions only that override references, and two unread tag files are omitted. Horizon's own noise settings reference the same density-function ids, so the Tectonic terrain overrides still apply; Tectonic's custom aquifer functions and debug labels are not applied (vanilla aquifers are used).
+
+**Differences from the original and limits**
+
+- Horizon has no data-pack support for Lithostitched placement conditions, so three decorative underground-river placed features (lanterns, lichen, ice) are omitted; the terrain carving and density changes remain. `lithostitched:slope` is approximated with `minecraft:steep`.
+- No in-game config screen; the default config is expanded at conversion time and `TECTONIC_<KEY>` overrides cover the native `config_constant` values.
+- Tectonic 3.1.0+beta3 declares that it breaks Terralith, so this port follows the latest stable 3.0.32 data.
+- Terralith itself is licensed under the Stardust Labs License, which forbids redistributing it or modified versions; it is not part of this package. Terralith's extra terrain in the Terratonic overlay (e.g. `alpha_islands` bodies) is not applied because upstream Tectonic 3.0.32's `final_density` no longer references `tectonic:base_terrain`.
+
+**Credits and licence**
+
+Original Tectonic and Terratonic by Apollo and contributors, MIT. Horizon port, conversion tooling and native code by Awin-G, MIT. The original Tectonic licence and notice are kept in the package (`LICENSE-TECTONIC`, `NOTICE.md`). No Mojang code, assets or game data tables are included.
+"""
+authors = ["Apollo", "Awin-G"]
+owners = ["Awin-G"]
+owner_ids = [142309999]
+license = "MIT"
+source = "https://github.com/Awin-G/horizon-tectonic-reworked"
+icon = "icons/tectonic_reworked.png"
+categories = ["worldgen", "utility"]
+tags = ["tectonic", "terralith", "terratonic", "worldgen", "data-pack", "port", "horizon"]
+screenshots = ["screenshots/tectonic_reworked/01-seed42.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-20"
+game = "26.3"
+file = "tectonic_reworked-0.1.0.hmod"
+sha256 = "3cbde6fd3fb68a5a5079f3fa59b030998d28969c75a29533b1722db11603cd6e"
+changelog = """First public release of Tectonic Reworked: Tectonic 3.0.32 worldgen for Horizon 26.3 (c666da0, native API 0.2). Rebuilt against the official signed SDK; committed converted base and Terratonic packs; native config tests and official-style CI; Terralith is not bundled (Stardust Labs License) and the Terratonic overlay enables only when a local terralith mod is present. Package built and checked with cargo horizon-mod (c666da0), unit tests and fmt/clippy clean, installed from GitHub in the Horizon launcher and native-built."""
