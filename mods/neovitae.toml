@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-22"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "494fb8648f833aa9e677db096550cdb40a2e3677053de1548b424f3056b660d7"
+changelog = """Demon Lantern (0.2.33): lantern_kind/lantern_blocks accept both lanterns, weak-power loaded area + !hasNeighborSignal; demon_lantern block/item carried (7 jar files, light 0, soul-lantern template, loot, lang, pickaxe tag); in-game: no lantern cow spawns -> demon lantern unpowered cow does not exist -> redstone block beside it cow spawns -> blood lantern beside same block still warded; 128 tests; red 50947142749 (16 errors unit EXIT:101); green 50963155441 GitHub (fmt/clippy EXIT:0, 128 passed, 0 warnings, package x2 identical 257,334 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 24 frames read-open/deleted). Package sha256 494fb8648f833aa9e677db096550cdb40a2e3677053de1548b424f3056b660d7.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-22"
 game = "26.3"
