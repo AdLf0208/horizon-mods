@@ -1,0 +1,46 @@
+id = "rphoton"
+kind = "shader"
+name = "RPhoton"
+summary = "Port of Photon Shaders by SixthSurge to Horizon Shader API 0.2 (WGSL, linear HDR) with optional hardware ray tracing. Beta."
+description = """
+**Beta.** Native WGSL port of [Photon Shaders](https://github.com/sixthsurge/photon) by **Benjamin Stott ("SixthSurge")** for **Horizon Shader API 0.2** (linear Rec.2020 HDR, reversed-Z depth), with optional hardware ray tracing.
+
+### Highlights
+- **Atmosphere & Sky:** Rayleigh and Mie scattering with precomputed transmittance LUT, sun/moon phases, stars, galaxy, aurora, rainbows, crepuscular rays, lightning flashes, End sky glow, and volumetric/planar cloud layers (plus blocky clouds and cloud shadows).
+- **Lighting & Shadows:** Variable-penumbra shadows (`PCF` / `VPS`), screen-space distant shadows (`SHADOW_SSRT`), `GTAO` / `SSAO`, SH skylight, colored block lighting, and foliage subsurface scattering.
+- **Materials & Water:** `LabPBR` normal/specular mapping, optional `POM`, rain puddles, animated water waves, refraction, caustics, absorption, Snell's window, and roughness-aware screen-space reflections.
+- **Fog & Post-Processing:** Volumetric air, underwater, Nether, and End fog, `TAA`, `FXAA`, `CAS` sharpening, CoD-style bloom pyramid, Depth of Field, Motion Blur, auto/manual exposure, 10 tonemappers, color grading, vignette, and Purkinje shift.
+- **Optional Hardware Ray Tracing (`Custom` tab):** Defaults to `RT AO Only`, with optional denoised `RT AO + Indirect GI`, RT shadows, RT reflections, RT water refraction, and RT block lighting. Automatically falls back to classic Photon when Horizon ray tracing is unavailable or disabled.
+- **Profiles:** `Low`, `Medium`, `High`, `Ultra`, and `Custom` (122 options with GPU cost tiers in tooltips).
+
+### Benchmarks (RTX 4060 Ti, i5-12400F)
+- Full world, 32 chunks, `1920x1044` (Horizon RT off): `119.8–142.9 FPS` (`Low` to `Ultra`).
+- Full world, 32 chunks, `1920x1044` (Horizon RT on): `30.1–32.1 FPS` (`~8.7–9.9 ms` shader passes; Horizon RT scene overhead dominates at 32 chunks).
+- See [BENCHMARKS.md](https://github.com/Reset171/RPhoton/blob/main/docs/BENCHMARKS.md) for full per-option GPU breakdowns.
+
+### Attribution & License
+Ported from [Photon Shaders](https://github.com/sixthsurge/photon) (`Copyright © 2021-2025 Benjamin Stott ("SixthSurge")`) under the **Photon Shaders License Agreement** (`LICENSE` included inside the `.hshader` archive). Distributed free of charge with no creator monetization.
+
+Icon font: **QUIZ SHOW** by **マルセ** (よく飛ばない鳥, http://marusexijaxs.web.fc2.com/), used unmodified.
+
+## Русский
+
+Русская версия доступна в [релизах на GitHub](https://github.com/Reset171/RPhoton/releases).
+"""
+authors = ["Reset171", "SixthSurge"]
+owners = ["Reset171"]
+owner_ids = [266536455]
+license = "LicenseRef-Photon-Shaders"
+source = "https://github.com/Reset171/RPhoton"
+icon = "icons/rphoton.png"
+categories = ["atmosphere", "shadows", "path-tracing"]
+tags = ["photon", "port", "ray-tracing", "volumetric-clouds", "water", "pbr", "taa", "beta"]
+screenshots = ["screenshots/rphoton/1.jpg", "screenshots/rphoton/2.jpg", "screenshots/rphoton/3.jpg", "screenshots/rphoton/4.jpg"]
+
+[[versions]]
+version = "0.1.1-beta"
+published = "2026-12-22"
+game = "26.3"
+file = "rphoton-0.1.1-beta-en.hshader"
+sha256 = "8b07db523e72300062579150ea1bd1bc860cef380b3411f1ab0f88feaab3da18"
+changelog = "Fixed the distant black patch on flat terrain with Ray Tracing enabled (half-pixel UV alignment in p3_ao.wgsl); added SHADOW_SSRT distant shadows, foliage AO fallback, grass shadow and backlit sheen fixes, sunset/rain/water/entity/LPV parity fixes vs Java Photon, Horizon Shader API 0.2 updates from c666da0, GPU cost tier tooltips for all 122 options, and real-world 32-chunk benchmarks."
