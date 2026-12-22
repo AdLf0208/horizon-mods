@@ -39,6 +39,71 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "94ec0d5f6f0ba09e7139bee1bcd3cd48271da7c9452838129e68f20eec5ee8c2"
+changelog = """blockoffset offset + look forms: zombie on glass over stone allowed without offset and denied with {"y": -1}; nested offset object and x axis read shifted block; look follows player's aim (stone floor denies, glass allows while valid position stays stone) and composes with offset; a miss falls back to valid position; phases.json entry skipped. Brief's "0,-1,0" string not upstream's form (parseOffset re-parses JSON object) corrected from artefact; upstream defect fixed: look miss branch dead on 1.21 (always BlockHitResult), port restores intended fallback. Red hosted 50831399809 (11x cannot find type BlockReadKey EXIT:101); green 50838828336 (227 passed 0 failed, clippy 0 warnings, package x2 identical 131,243 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 20 frames read-open/deleted). Package sha256 94ec0d5f6f0ba09e7139bee1bcd3cd48271da7c9452838129e68f20eec5ee8c2."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "01b5f4cb4e1329cb31b80cf9374e18b09ce0e9f5748e4487236831dc373698d4"
+changelog = """Rule-level time conditions: time expression / mintime / maxtime over dayTime % 24000 (RuleKeys.TIME/MINTIME/MAXTIME, GenericRuleEvaluator 761-798, expression via Tools.parseExpression, both bounds inclusive, non-Level world false). In game phase 47: window rule day zombie=0 / night zombie=1; ge(12000) rule day 1 / night 0; no-rule 1. Red hosted 50809076034 (E0560 missing Spawn.day_time EXIT:101, baseline 217); green 50813052595 (221 passed 0 failed, clippy 0 warnings, package x2 identical 128,116 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 19 frames read-open/deleted; 6 show pre-existing End credits overlay, no family visual claim). Package sha256 01b5f4cb4e1329cb31b80cf9374e18b09ce0e9f5748e4487236831dc373698d4."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "8f8d59ec4d24e181a71dc60c7551446befe5065263f84df9ca1eb93fc34c1b1b"
+changelog = """Armor-item rule conditions: helmet/chestplate/leggings/boots plus lack* forms via the nearest player's equipment slots (LivingRef::equipment API 382); lacking for a null player, empty stack or no match. Red hosted run 50783279022 (EXIT:101 missing ArmorItems/Spawn.armor/Rule.armor, baseline 214 passed); green 50788872509 (217 passed 0 failed, clippy 0 warnings, package x2 identical 126,241 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 18 frames read-open/deleted). Package sha256 8f8d59ec4d24e181a71dc60c7551446befe5065263f84df9ca1eb93fc34c1b1b."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "28dcfed7f09214ab2aaebcbb063debdc2945fd5797a3bbce62de616b13cd2f3a"
+changelog = """Armor/mob class conditions: passive/hostile/baby mob conditions (Rule gains hostile/passive/baby, Spawn gains enemy/animal/baby Option<bool>; glue reads type-level class_flags at all five moments, LivingRef::baby at join/despawn, UnspawnedMobRef::baby at position/finalize; placement check lends no mob so baby unread there as upstream has no entity there). 214 tests, 0 clippy warnings; hosted red 50765605770 (6 compile errors EXIT:101), intermediate 50769887258/50772035143 recorded, green 50774368119 SHOT_GATE=PASS frames=17 (read-open/deleted), default e2e PASS EXIT:0 (phase 45: passive true zombie 1/cow 0; mob zombie + passive true 1/1; passive false 0/1; hostile true 0/1; hostile false 1/0; baby true baby 0/adult 1; baby false baby 1/adult 0; phases entry naming hostile never activates mobclass; mintime entry activates it and gated deny removes summon), inverted SELFTEST FAIL EXIT:1. Package built twice byte-identical (123,831 B, sha256 28dcfed7f09214ab2aaebcbb063debdc2945fd5797a3bbce62de616b13cd2f3a), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "0cdab387b3b95040154dd12555139576fb94dabf8d9432057795cf12082c8dac"
+changelog = """/incontrol info command (CmdInfo, level 0): runtime info_lines (three lines with unread forms) + test; light_at_block helper; reads player block-position light, Overworld clock time and day counter; e2e phase 44 sealed box/glowstone/day/time with screenshot; structure-reference counts and full light recorded blocked; 209 tests, 0 warnings; hosted red 50746344363 (3 E0425), green 50750907392 SHOT_GATE=PASS frames=16 (read-open/deleted), default e2e PASS EXIT:0 (dark box Light 0 sky 0; glowstone box Light 14 sky 0; Current day is 0 matching /incontrol days; after setting 9 reads 9; Current time is 13311 daytime 13311) and SELFTEST EXIT:1. Package built twice byte-identical (120,867 B, sha256 0cdab387b3b95040154dd12555139576fb94dabf8d9432057795cf12082c8dac), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "53f1f3c61d518398271bcc17bad8d8ae590526cd035b7916c63bfda5111b99ae"
+changelog = """/incontrol kill command (CmdKillMobs): runtime KillCandidate/KillFilter parse/matches + 4 tests; greedy text argument (fixes upstream Brigadier word defect where namespaced ids could never match) so /incontrol kill minecraft:cow removes exactly the cow; EntityRef::remove Killed; class_flags factored out of nearby_mobs; e2e phase 43 with kill-command.png; 208 tests, 0 warnings; hosted red 50712565927 (4 E0425 tests), green 50736419721 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (119,270 B, sha256 53f1f3c61d518398271bcc17bad8d8ae590526cd035b7916c63bfda5111b99ae), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "13587f68d42e82918624451a4f8343b34f9a40191a1c7deb5490d5d106a4c792"
+changelog = """/incontrol list command: runtime mob_counts + /incontrol list prints Mob <id>: <count> per type in the dimension, counts End ambient endermen, excludes players, rows update after kills; 204 tests, 0 warnings; hosted red 50675058490 (E0425 mob_counts x2), green 50685805399 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (2 zombies row, cow row, Nether pig not listed, kill removes zombie row keeping cow) and SELFTEST EXIT:1. Package built twice byte-identical (116,647 B, sha256 13587f68d42e82918624451a4f8343b34f9a40191a1c7deb5490d5d106a4c792), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "f53592f140a7ef9ad364780f1dd42455a903eaa583b794d8d5ec839721f86eb7"
+changelog = """/incontrol days command: set_day_counter writes the shared phase clock day counters, /incontrol days prints Current day is N, /incontrol days <n> sets silently; 203 tests, 0 warnings; hosted red 50661416604 (E0599 missing set_day_counter), green 50666199219 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (days 0 -> phase dc absent; days 5 silent -> reads 5; mindaycount:5 phase dc present; set back removes) and SELFTEST EXIT:1. Package built twice byte-identical (115,624 B, sha256 f53592f140a7ef9ad364780f1dd42455a903eaa583b794d8d5ec839721f86eb7), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"

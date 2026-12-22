@@ -38,6 +38,47 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "4f9e93ecc91b74d30a4fad6fbf6c0efcd63a3150bb36b9f1f237bf2707e9b903"
+changelog = """Removed part carries its saved state: removal_state reads filter/range through the same part_state rule as the drop before clearing; remove_part_from_face clears the filter for every part kind and passes the state to return_part_to_player via part_stack so the minecraft:custom_data carrier travels; new unit test a_removed_part_carries_the_filter_saved_beside_it. Phase DB4 in game: first removal west=none filters north=100..200, second all faces none no filters line, carried item placed filters west=minecraft:cobblestone, fresh item no filter. Red hosted 50773657753 (4x E0425 removal_state EXIT:101); fix records 50778288379/50781098869/50801375712; green 50810086713 (104 passed 0 failed, clippy 0 warnings, package x2 identical 148,860 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 10 frames read-open/deleted). Package sha256 4f9e93ecc91b74d30a4fad6fbf6c0efcd63a3150bb36b9f1f237bf2707e9b903."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "94cbb4e11f54bccb25bd922a1bc6388826e73750a87a68637eb17f1d74aa3518"
+changelog = """Broken-cable filter preservation: PartState + part_state/restored_filter/restored_energy_filter/broken_cable_parts in runtime.rs; minecraft:custom_data carrier written on broken cable drops and read back on placement in cable.rs; DB2-DB3 phases plus ninth screenshot in e2e. 103 tests, 0 clippy warnings; hosted red chain 50738392517 (in-game), 50749969933 (unit E0425/E0433), 50759039136 (NBT round-trip writer/reader mismatch), 50762243455 (scene aim blocked), green 50766988946 SHOT_GATE=PASS frames=9 (read-open/deleted), default e2e PASS EXIT:0 (survival break of a cable carrying filtered item interface and ranged energy interface dropped items that carried their filters; picked up and re-placed readout filters west=minecraft:cobblestone,east=100..200; freshly given part item restored none), inverted SELFTEST FAIL EXIT:1 (B: expected 6401). Package built twice byte-identical (148,192 B, sha256 94cbb4e11f54bccb25bd922a1bc6388826e73750a87a68637eb17f1d74aa3518), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "fb10447f3f92eaa0884d607d77f06651e2215aa1d057229a06c3d5284576dbc4"
+changelog = """Broken cable drops parts: broken_cable_part_items; Hooks::block_drops reads state and block_entity at survival break, drops editable, part item keys resolved once in register via ItemsRegistrar::item_key; 100 tests, 0 warnings; hosted in-game red 50716072334 and unit red 50722025277 (3 E0425), green 50726472953 SHOT_GATE=PASS frames=8 (read-open/deleted), default e2e PASS EXIT:0 (DB0 break reply names part_importer_item:1, part_importer_world_item:1, tunnel_cable:1 with one entity of each part; DB1 bare cable only cable, part counts 1, cable 2) and SELFTEST EXIT:1. Package built twice byte-identical (145,289 B, sha256 fb10447f3f92eaa0884d607d77f06651e2215aa1d057229a06c3d5284576dbc4), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "a0722036af6c9c2bc76c21d92f0ac1c05c3d247ca9c681928dacbf52d062b9fc"
+changelog = """Broken root cable hands channels to surviving network: Removed<D>, shared merge_channels, adopt_removed_channels unit rule; block_changed_by captures removed block entity's save before removal into bounded queue and tick drains/restores, pass adopts captured channels with commit-gated consumption, dimension matched via Dimension::key().id vs DimensionKey::id; 99 tests, 0 warnings; hosted in-game red 50680857998 (survivor read 0 expected 8) and unit 50683387060 (E0422/E0425), green 50686550656 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (BR0 root 8 items/1000 mB, BR1 survivor same after root setblock air, BR2 exporter chest 8 + store 0) and SELFTEST=B EXIT:1. Package built twice byte-identical (143,226 B, sha256 a0722036af6c9c2bc76c21d92f0ac1c05c3d247ca9c681928dacbf52d062b9fc), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "74409353b23262ecb4915985d016e36117ee4251d0c5725c4d776091368214a3"
+changelog = """Other channels adopted across a join: Channels struct + adopt_network_channels and Fluids::merge; pass adopts store, fluids, network_energy and player records on root then clears other holders, fake player shared guest merged as first non-empty never summed; 98 tests, 0 warnings; hosted red 50669619535 (15 compile errors on new Channels), green 50671345382 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (far network 1000 mB/5000 FE; root reads 13 items/1000 mB/5000 FE; survives break; refill 1000/2000 stays separate) and SELFTEST B EXIT:1. Package built twice byte-identical (139,376 B, sha256 74409353b23262ecb4915985d016e36117ee4251d0c5725c4d776091368214a3), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"
