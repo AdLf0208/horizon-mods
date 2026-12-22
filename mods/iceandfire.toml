@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-22"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "1d6db00c078357e722ab60e6a3179d0a7b547c9c437e2250a05ee5940e587f31"
+changelog = """Ice rider's charge (0.2.17): ICE_CHARGE_FUSE_TICKS 15, ICE_CHARGE_DAMAGE_PER_STAGE 2.5, charge_damage/charge_fuse_ticks/ChargeFuse::after; rider_attack and charge_tick accept both dragon kinds and projectile_impact resolves the owner's kind; destroy_area_charge attacks cells with the dragon's element; in-game ice charge deals 7.5, freezes basin water 15->13 with ice 2, fire charge keeps water 15 and sets fire; 112 tests (+2, red 51024029515 110 passed/2 failed, green 51028941652 Sengi; fmt/clippy/package x2 298,856 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 22 frames read-open/deleted). Package sha256 1d6db00c078357e722ab60e6a3179d0a7b547c9c437e2250a05ee5940e587f31. Gaps: vanilla fireball charge, area entity status/damage-type registrars, 1-in-5 roll not modelled; Pi inversions not reached (riderless strike harness flake)."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-22"
 game = "26.3"
