@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-22"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "ada4bfd28eb98d7ec56b3e4e7b2d30b08b6054786707350ba2710267d0fa9276"
+changelog = """Soldering table + carried soldering recipes (0.2.12): soldering_table menu block with result slot + player inventory, morered:soldering recipe type read by port, pure pay/consume rule fixing upstream check/remove disagreement; 101 tests, red 50948987976, green 51021981421 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 282,970 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 6 frames read-open/deleted. Package sha256 ada4bfd28eb98d7ec56b3e4e7b2d30b08b6054786707350ba2710267d0fa9276."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-22"
 game = "26.3"
