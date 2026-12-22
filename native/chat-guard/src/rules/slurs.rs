@@ -50,8 +50,6 @@ porchmonkey
 =kikes
 =chink
 =chinks
-=gook
-=gooks
 =spic
 =spics
 wetback

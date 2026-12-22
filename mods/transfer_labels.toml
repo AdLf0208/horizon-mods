@@ -31,6 +31,39 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "6ee4ba25c3115d0c8e92cae7202af5f7310787ed8a275bd63d8b84f576a7f2f7"
+changelog = """Item grid drop key with a carried cursor: throw() is a no-op while cursor.is_some() for every menu slot (vanilla/pin menu engines skip THROW arm with carried cursor), outside the menu the carried stack still drops; new test a_drop_with_a_carried_cursor_moves_nothing (176 total). In game carried drop over the backed grid slot: entry 1, cursor 5, 0 item entities. Red hosted 50792995366 (175 passed 1 failed EXIT:101); green 50803203152 (176 passed 0 failed, clippy 0 warnings, package x2 identical 119,664 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=itemdrop FAIL EXIT:1, SHOT_GATE=PASS 26 frames read-open/deleted; counterfactual 50809318137). Package sha256 6ee4ba25c3115d0c8e92cae7202af5f7310787ed8a275bd63d8b84f576a7f2f7."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "3b953cbfe07b604bc80ce6787e6ce4633f024e03ac971655833f2f9c03a4d237"
+changelog = """Number key into a fluid filter slot: FluidFilter names the hotbar bucket's fluid, amount and tag on number-key pickup; ghost click consumes nothing; 175 tests, 0 warnings; hosted red 50724741151 (174 passed 1 failed at todo!()), green 50727690067 SHOT_GATE=PASS frames=24 (read-open/deleted), default e2e PASS EXIT:0 (lava bucket number-keyed -> slot0=minecraft:lava,1000; bucket stays in hotbar; whole lava level crosses the face; water-bucket entry nothing moved in 60 ticks; shift move out of fluid grid stays) and family SELFTEST=numkey EXIT:1 (50739162765). Package built twice byte-identical (119,273 B, sha256 3b953cbfe07b604bc80ce6787e6ce4633f024e03ac971655833f2f9c03a4d237), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "a127ed3b633a05d901e590108a81abbfe8a7e51d67170d4cab85add3bcd03098"
+changelog = """Fluid filter slot through shift move: named_fluid/names_fluid/name_fluid_into_filter (4 tests), fluid_of and menu_clicked shift-move arm; 174 tests, 0 warnings; hosted red 50709070293 (170 passed 4 failed), green 50711278864 SHOT_GATE=PASS frames=35 (read-open/deleted), default e2e PASS EXIT:0 (lava bucket shift-clicked entry reads minecraft:lava,1000, bucket stays in inventory, lava level crossed the face; water-bucket entry nothing moved in 60 ticks) and SELFTEST=fluidshift 50714978604 EXIT:1. Package built twice byte-identical (118,759 B, sha256 a127ed3b633a05d901e590108a81abbfe8a7e51d67170d4cab85add3bcd03098), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "transfer_labels.hmod"
+sha256 = "175614b66f9dfc6a573a93a75de8d144a2946c6644778657bbd928d14dbeb8fd"
+changelog = """Wheel step multiplier per-menu reset: runtime multiplier_after_screen rule plus three lines of client_tick_post glue reset step multiplier to x1 when label menu opens; 170 tests, 0 warnings; hosted red 50670843031 (166 passed 4 failed), green 50671873203 SHOT_GATE=PASS default e2e PASS EXIT:0, family inversion SELFTEST=stepreset 50676440941 EXIT:1 (button reads x1 after reopen, expected wrong state). Package built twice byte-identical (117,617 B, sha256 175614b66f9dfc6a573a93a75de8d144a2946c6644778657bbd928d14dbeb8fd), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-20"
 game = "26.3"
