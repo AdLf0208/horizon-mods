@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-22"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "01c6f1a861a3c850c45f7616f696c584964f28f99cc5424baa4dd9c838ed18c8"
+changelog = """Connector per-side filter ghost slot (0.2.46): connector menu grows to 2 rows, 18 ghost filter slots per side; click with held item sets side filter and right click clears, matcher nulled; 145 tests (+2, red 50984118529 143 passed/2 failed), green 50988374351 GitHub (fmt/clippy/package x2 214,110 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, family counterfactual 50997574535 EXIT:1, 2 frames read-open/deleted). Package sha256 01c6f1a861a3c850c45f7616f696c584964f28f99cc5424baa4dd9c838ed18c8.
+"""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-22"
 game = "26.3"
