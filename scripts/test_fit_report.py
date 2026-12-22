@@ -29,6 +29,19 @@ class Classify(unittest.TestCase):
         self.assertEqual(len(items), 2)
         self.assertTrue(items[1].endswith("(removed)"))
 
+    def test_wasm_changes_keep_the_rebuild_reason(self):
+        text = "Zoom:\nc666da0  does not fit: the Wasm transport layout changed. Rebuild for this game.\n"
+        self.assertEqual(fit_report.classify(1, text),
+                         ("does-not-fit", ["the Wasm transport layout changed. Rebuild for this game."]))
+
+    def test_missing_sdk_is_not_ranked_as_an_api_change(self):
+        text = "Zoom:\nc666da0  unknown: signed SDK unavailable\nCould not verify every Wasm build.\n"
+        status, items = fit_report.classify(2, text)
+        self.assertEqual((status, items), ("error", ["signed SDK unavailable"]))
+        report = fit_report.report({"zoom": {"version": "3", "status": status, "items": items}}, BUILD)
+        self.assertIn("signed SDK unavailable", report)
+        self.assertNotIn("| 1 | signed SDK unavailable |", report)
+
     def test_mods_the_check_cannot_judge(self):
         cases = {
             "Accurate Placement is made for exactly one build (it has a [native.mixin] table), so `fits` doesn't apply.": "exact",
@@ -73,6 +86,22 @@ class Latest(unittest.TestCase):
 
 
 class Report(unittest.TestCase):
+    def test_owner_recovery_groups_only_definite_wasm_failures_and_pins_the_sdk(self):
+        def row(kind="mod", status="does-not-fit", owners=("Alex",)):
+            return {"kind": kind, "owners": owners, "status": status, "version": "1", "items": []}
+
+        results = {"map": row(), "hud": row(owners=("Alex", "Bo")), "native": row("native-mod"),
+                   "old": row(status="no-uses"), "timeout": row(status="error"), "working": row(status="fits"),
+                   "pack": row(status="content"), "exact": row(status="made-for")}
+        text = fit_report.report(results, BUILD).split("## Wasm rebuilds by owner")[1]
+        self.assertIn("| `Alex` | `hud`, `map` |", text)
+        self.assertIn("| `Bo` | `hud` |", text)
+        self.assertIn("build=" + BUILD, text)
+        for mod in results.keys() - {"map", "hud"}:
+            self.assertNotIn(f"`{mod}`", text)
+        self.assertEqual(fit_report.recovery({"map": row(status="fits")}, BUILD), [])
+
+
     def test_counts_mods_by_outcome_and_ranks_changes_by_mods_not_mentions(self):
         results = {
             "a": {"version": "1", "kind": "native-mod", "status": "does-not-fit",
