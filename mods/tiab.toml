@@ -28,6 +28,15 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "time", "acceleration"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "c423ff274d9f5c2ce751ea62a40e63a52e1a60a954fbcd4e7cdde2e94124ab15"
+changelog = """Accelerator across a chunk unload (0.2.18): target_tick(loaded, family) -> Run/Wait/Drop; unloaded target waits without spending; target_loaded glue and level_tick_post re-insert waiting accelerator; 74 tests (+1, red 50999877729 73 passed/1 failed, green 51006930490 GitHub + SELFTEST=36 inversion EXIT:1; fmt/clippy/package x2 57,274 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 39 frames read-open/deleted; first hosted attempt 51001489584 harness format fixed). Package sha256 c423ff274d9f5c2ce751ea62a40e63a52e1a60a954fbcd4e7cdde2e94124ab15.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-21"
 game = "26.3"
