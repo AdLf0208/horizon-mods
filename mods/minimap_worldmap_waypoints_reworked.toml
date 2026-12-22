@@ -56,6 +56,14 @@ tags = ["minimap", "map", "world-map", "waypoints", "navigation", "hud", "portal
 
 
 [[versions]]
+version = "0.8.2"
+published = "2026-12-22"
+game = "26.3"
+file = "minimap_worldmap_waypoints_reworked-0.8.2.hmod"
+sha256 = "21afcc12fc89adacc255a37112f54ef293ea9d4fd0d6dcbe06ce0cb87c6b8add"
+changelog = "Adds entity radar (hostile/neutral/passive diamond markers with ±4-block elevation arrows, optional labels, and per-category colors), refactored 2-column themed Mod Settings UI with visual 8-swatch color picker and interactive Map RAM slider, RAM & performance overhaul (removed 32 MiB cap, O(1) byte tracking, O(log N) LRU, multi-color RAM bar), RAM-only local singleplayer worlds with automatic cleanup of legacy save-*.mwwr caches, offline Saved Maps preview fix, title Mod Options overlay fix, hover Y / LOD / chunk-loading indicators, accurate surface teleport Y, scaled block selection outline, and sharper 0.31x overview zoom."
+
+[[versions]]
 version = "0.8.1"
 published = "2026-12-22"
 game = "26.3"
