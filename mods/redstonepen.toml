@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-22"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "8be77e556713bf0016bb3bbb62df2ebe50e7599d84d33589d912517333732f86"
+changelog = """Pen draw charge per added wire (0.2.22): added_wires, draw_charge, pen_can_pay, pen_wear, material_value arm count; pen_click charges added wires (straight 2, bend 0, widen 1, stub 1); harness per-wire wear, two-step erase repair, dust return, quill spend; 86 tests (+5, red 51007135269 81 passed/5 failed, earlier fmt reds 50999675711/51001477579), green 51008476329 GitHub (fmt/clippy/package x2 119,543 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST_DRAW_COST EXIT:1, 4 frames read-open/deleted). Package sha256 8be77e556713bf0016bb3bbb62df2ebe50e7599d84d33589d912517333732f86.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-22"
 game = "26.3"
