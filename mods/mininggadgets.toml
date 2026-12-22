@@ -32,6 +32,15 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-22"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "0845a7dea2f5b3687335636e3c092d81231a584707d8fd6d4578b25cbfe1883a"
+changelog = """Mining gadget size-mode cycle (0.2.20): mininggadgets:size_mode component (auto/normal/pathway) with pure SizeMode enum/cycle, Mode button/label on settings screen, settings channel press queued server-side to held gadget, fire/dig_tick pass stored mode into collect, /minigadgets info mode readout; in-game no-press auto -> normal -> pathway -> auto, normal census y100..105=5,5,5,5,5,0 vs pathway 0,5,5,5,5,5 at 5000 FE, SELFTEST=1 FAIL EXIT:1; 99 tests +5 red 50985962813 (94 passed / 5 failed), green 50990690996 Sengi (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0), 14 frames read-open/deleted. Package sha256 0845a7dea2f5b3687335636e3c092d81231a584707d8fd6d4578b25cbfe1883a.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-22"
 game = "26.3"
