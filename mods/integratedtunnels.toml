@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-22"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "80b951538f1d9a45016a5cd933dbfd626fbfee2cc114f81c1a19092ce106f212"
+changelog = """Item mirror of the energy round trip (0.2.32): runtime ItemEnd and credit_item_import with unit test; cable own_interface_channel shared with own_energy_channel plus new own_item_channel and import_once so an Item Importer pulling through a touching interface handler's extract no longer doubles the network store (root cause: handler-saved debit overwritten by pass-local copy); in-game DB13 store 8 before, 8 after pull, 8 with face none; 106 tests, in-game red 51023325624 DB13 2816 vs 8, fmt-fix record 51030179847, green 51033488565 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 150,834 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 19 frames read-open/deleted. Package sha256 80b951538f1d9a45016a5cd933dbfd626fbfee2cc114f81c1a19092ce106f212."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-22"
 game = "26.3"
