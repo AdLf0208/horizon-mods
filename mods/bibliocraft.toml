@@ -31,6 +31,15 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "9fe6c3e60bc56d8fcd22fa69ff3fe6cc8d2591e08d8ec9a4ac4a729715ee5684"
+changelog = """The clipboard (0.2.26): bibliocraft:clipboard places/clicks as a block with no container menu (deliberate: upstream ClipboardBlockEntity has no Container/MenuProvider), written pages saved and read back, survival break drops the clipboard and pickup returns it with its page content stored in minecraft:custom_data; fixes upstream canHaveNewPage off-by-one. 124 tests (+2); red 50792822154 (122 passed, 2 failed EXIT:101); green 50940391794 (fmt/clippy EXIT:0, 124 passed, 0 warnings, package x2 identical 5,019,285 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 9fe6c3e60bc56d8fcd22fa69ff3fe6cc8d2591e08d8ec9a4ac4a729715ee5684.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-21"
 game = "26.3"
