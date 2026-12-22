@@ -19,6 +19,24 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-21"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "b94c77b09c374588cd1272095fc000904b16d255790d1c9a2362c6d56ee991d5"
+changelog = """MPA shaped craft recipe proven in game: jar pattern ADA/CSC/ADA glyph counts A 4, D 2, C 2, S 1 (brief's 3 casings/1 processing unit disagrees with jar and assembler row; artefact wins); new test + data machines/multi_processing_array/craft.json; craft_check.py recipe-driven MPA + /data get entity; e2e leg O both recipes both inversions. In game jar's mpa pattern -> {"count": 1, "item": "industrialization_overdrive:multi_processing_array", "slot": 200}; inventory slot 0b MPA + slot 4b stick; ingredients consumed grid empty; one D swapped for stick -> null; inverted SELFTEST=craft FAIL EXIT:1. Red hosted 50826008575 (missing craft.json compile error EXIT:101); green 50829900607 and final 50836246219 (47 passed 0 failed, clippy 0 warnings, package x2 identical 71,647 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 3 frames read-open/deleted). Package sha256 b94c77b09c374588cd1272095fc000904b16d255790d1c9a2362c6d56ee991d5.
+"""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-21"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "10d61bdb192ecb60ff66fe0cce06587749094a11664a370c7ac82e2dd07e624f"
+changelog = """Multi Processing Array: four nested 3x3xN shells (N=3/5/7/9; 26/44/62/80 members) of solid_titanium_machine_casing, titanium_machine_casing_pipe centre column and glass windows; front face energy input only, top row item+fluid input, bottom item+fluid output; machine cap 8/16/32/64; hosts electric crafting multiblocks and batches recipes at machine-count x MPA EU multiplier (default 1.0). 9 new runtime tests (46 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50739803317 (EXIT:101), iterations 50741233660/50749360799/50756208298, green 50772579768 (46 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=2 read-open/deleted; leg P alone formed false missing 26, shell formed true hatches 3 shape 0 max machines 8, machines 2, 8 logs + 25,600 FE -> 10 charcoal buffer 0, cleared machine slot 10 charcoal with 12,800 FE unspent machines 0, broken casing missing 1 restored true; inverted SELFTEST=craft FAIL EXIT:1). Package 70,633 B sha256 10d61bdb192ecb60ff66fe0cce06587749094a11664a370c7ac82e2dd07e624f.
+"""
+
+[[versions]]
 version = "0.1.5"
 published = "2026-12-17"
 game = "26.3"

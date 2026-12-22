@@ -39,6 +39,31 @@ changelog = """Armory cabinet (0.2.26): armory cabinet block + menu (32 slots, s
 """
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "d58766843dcab783ec907cf30bfe13e85f09d2ef8c9bb92fdd4c9a8827d00fdd"
+changelog = """Extension fluid handler + fluid move upgrades (0.2.25): controller extension delegates FLUIDS to its controller (bucket click fills linked fluid_1 1000/32000 water and returns empty bucket; unlinked extension control keeps bucket); puller/pusher fluid move behaviors with 500 mB cap and pull target order; two new runtime rules. Red hosted 50799070478 (128 passed 2 failed EXIT:101; earlier 50791150163, 50803601670, 50809198004); green 50811031811 (130 passed 0 failed, clippy 0 warnings, package x2 identical 311,434 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic inversion EXIT:1); family inversions 50849451087 extensionfluid EXIT:1 and 50859930021 fluidmove EXIT:1; 15 frames read-open/deleted. Package sha256 d58766843dcab783ec907cf30bfe13e85f09d2ef8c9bb92fdd4c9a8827d00fdd."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "4fb1130750c28575a1ba0689715c69fef878557a28fd7cb86db3598cf86c19de"
+changelog = """Controller fluid aggregation: controller takes a water bucket and fills a linked fluid_1 to 1000/32000 minecraft:water (empty bucket returned); unlinked twin held 1000/32000 minecraft:lava and never appeared; readout "0 items in 4 drawers, fluid 1000 mB minecraft:water, range 16" (extension same); empty bucket drained it through the controller to 0/32000 empty returning a water bucket, unlinked twin untouched; 5 new runtime/support tests (128 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50728270910 (123 passed 5 failed EXIT:101), green 50762255946 (128 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=13 read-open/deleted; generic SELFTEST=1 FAIL EXIT:1; family SELFTEST 50772086472 selftest_name=controllerfluid FAIL EXIT:1). Package 309,574 B sha256 4fb1130750c28575a1ba0689715c69fef878557a28fd7cb86db3598cf86c19de."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "0f2661dbf7a1ca8c1217a993dc3e9ca77bf85d9fb6aea0e5d34789740372ef37"
+changelog = """Controller extension and controller range upgrades: StorageControllerExtensionTile delegates onSlotActivated/getStorage/getFluidHandler/toggleLocking to controller; StorageControllerTile.getStorageSlotAmount()=4; addConnectedDrawers range = base 8 x ModifyFactor(level/RANGE_DIVISOR 4); extension content + menu; controller 4 upgrade slots; 123 tests, 0 warnings; hosted red 50477531376 (118 passed 5 failed), green 50499668436 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (extension linked, 15 items in 2 drawers range 8, far drawer refused, range 16 after copper upgrade, far drawer linked, upgrades scattered after controller break = 0, restored range 16) and SELFTEST=extension 50712804196 EXIT:1. Package built twice byte-identical (305,856 B, sha256 0f2661dbf7a1ca8c1217a993dc3e9ca77bf85d9fb6aea0e5d34789740372ef37), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
