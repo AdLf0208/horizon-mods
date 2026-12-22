@@ -130,6 +130,8 @@ pub enum Out {
     Rich(Vec<super::smp_style::Span>),
     Error(String),
     Tell(u128, String),
+    /// Rich formatted line sent to a specific player (with a subtle chime in game).
+    TellRich(u128, Vec<super::smp_style::Span>),
     /// A line to every player (and the server's log).
     All(String),
     /// A line that runs a command when clicked: its text and the command (`/home base`).
@@ -145,7 +147,9 @@ impl Out {
             | Self::Tell(_, s)
             | Self::All(s)
             | Self::Click(s, _) => s.clone(),
-            Self::Rich(spans) => spans.iter().map(|s| s.text.as_str()).collect(),
+            Self::Rich(spans) | Self::TellRich(_, spans) => {
+                spans.iter().map(|s| s.text.as_str()).collect()
+            }
         }
     }
 }
@@ -163,6 +167,11 @@ pub struct Economy {
     revision: u64,
     /// Milliseconds since 1970, for the log (the glue sets it each call).
     pub now: i64,
+    /// Players currently connected, refreshed once a second so order fills can
+    /// send live alerts to online owners and persist a join summary for offline ones.
+    pub online: std::collections::HashSet<u128>,
+    /// When each player was last told about fills.
+    pub(crate) fills_told: std::collections::HashMap<u128, i64>,
 }
 
 impl Economy {
@@ -179,6 +188,8 @@ impl Economy {
             dirty: false,
             revision: 0,
             now: 0,
+            online: Default::default(),
+            fills_told: Default::default(),
         }
     }
 
@@ -199,6 +210,8 @@ impl Economy {
             dirty: false,
             revision: 0,
             now: 0,
+            online: Default::default(),
+            fills_told: Default::default(),
         };
         economy.retire()?;
         // Games the last run left undecided: their stakes go back.

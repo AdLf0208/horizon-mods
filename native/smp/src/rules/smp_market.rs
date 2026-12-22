@@ -672,6 +672,54 @@ impl Market {
         self.value_on(&self.book, id, n, buy)
     }
 
+    /// Resting limits get price improvement against the opposite NPC leg.
+    /// The first unrounded unit bounds the average for every stack size
+    /// (rising purchases, falling sales). Rounding inward would let buyers
+    /// pool small fills and resell even after clearing the final offer.
+    pub(crate) fn maker_price(&self, book: &Book, id: &str, bid: bool, limit: i64) -> i64 {
+        let base = self.base(id);
+        if (bid && base.buy <= 0) || (!bid && !self.can_npc_sell(id)) {
+            return limit;
+        }
+        let mid = base_mid(base.buy, base.sell);
+        let value = if self.config.dynamic.enabled {
+            book.fill_curve(&self.config.dynamic, id, mid, self.unit_move(id), 1, bid)
+                .0
+        } else {
+            mid.trunc()
+        };
+        if bid {
+            limit.min(value.floor() as i64)
+        } else {
+            limit.max(value.ceil() as i64)
+        }
+    }
+
+    /// What one `id` sells for when that is under a coin, as "0.54c": it only pays out in a stack.
+    pub fn sell_fraction(&self, id: &str) -> Option<String> {
+        let (total, n) = self.value(id, 64, false);
+        if !self.can_npc_sell(id) || total <= 0 || self.value(id, 1, false).0 > 0 {
+            return None;
+        }
+        let linked = self.config.recipe_sell && self.recipe_links.contains_key(id);
+        let each = if linked || !self.config.dynamic.enabled {
+            total as f64 / f64::from(n)
+        } else {
+            let b = self.base(id);
+            let mid = base_mid(b.buy, b.sell);
+            let (dynamic, step) = (&self.config.dynamic, self.unit_move(id));
+            self.book
+                .fill_curve_f64(dynamic, id, mid, step, 1.0, false)
+                .0
+        };
+        let hundredths = (each * 100.0 + 1e-6).floor();
+        Some(if hundredths < 1.0 {
+            "<0.01c".into()
+        } else {
+            format!("{:.2}c", hundredths / 100.0)
+        })
+    }
+
     /// Whether the NPC market will buy `id` (has a non-zero base or
     /// recipe-linked sell side).
     pub fn can_npc_sell(&self, id: &str) -> bool {
@@ -1050,15 +1098,9 @@ impl Market {
         if self.config.orders.enabled
             && let Some(e) = economy
         {
-            for (id, summary) in e.orders.summaries(now) {
+            for (id, summary) in e.orders.priced_summaries(self, now) {
                 if let Some(p) = prices.get_mut(id) {
-                    if summary.asks.count > 0 && (p.buy == 0 || summary.asks.best < p.buy) {
-                        p.buy = summary.asks.best;
-                    }
-                    p.sell = p.sell.max(super::smp_orderbook::net_unit_price(
-                        summary.bids.best,
-                        self.config.orders.tax_percent,
-                    ));
+                    summary.apply_to(p, self.config.orders.tax_percent);
                 }
             }
         }
@@ -1757,6 +1799,21 @@ impl Market {
         self.book = book;
         self.book_dirty = true;
     }
+
+    /// Records P2P order-book demand so 24h demand & time estimates stay accurate
+    /// as trading moves off the NPC curve. Does not touch NPC price factor or volume.
+    pub(crate) fn record_order_volume(&mut self, id: &str, n: u32, now: i64) {
+        if n == 0 {
+            return;
+        }
+        self.book.record_order_buy(id, n, now);
+        self.book_dirty = true;
+    }
+
+    /// Units of `id` bought by players (NPC + P2P) over the last 24 hours.
+    pub fn bought_24h(&self, id: &str, now: i64) -> u64 {
+        self.book.bought_24h(id, now)
+    }
 }
 
 /// `minecraft:iron_ingot` as `Iron Ingot`.
@@ -1992,6 +2049,23 @@ mod tests {
             held: None,
             room,
         }
+    }
+
+    #[test]
+    fn a_sale_under_a_coin_is_quoted_as_a_fraction() {
+        let mut m = Market::new(Default::default(), &[]);
+        m.config.dynamic.spread_percent = 35.0;
+        let dirt = "minecraft:dirt";
+        m.config
+            .items
+            .insert(dirt.into(), Price { buy: 1, sell: 1 });
+        assert_eq!(m.value(dirt, 1, false).0, 0);
+        let each = m.sell_fraction(dirt).unwrap();
+        assert!(each.starts_with("0."), "{each}");
+        m.config
+            .items
+            .insert(dirt.into(), Price { buy: 100, sell: 50 });
+        assert_eq!(m.sell_fraction(dirt), None);
     }
 
     #[test]

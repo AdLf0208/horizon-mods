@@ -127,13 +127,13 @@ pub(super) fn command(
     };
     for act in acts {
         match act {
-            Act::Go { place, what } => {
+            Act::Go { place, name, team } => {
                 let body = bodies.iter().find(|b| b.uuid == me.uuid);
                 match (&mut smp.places, body) {
                     _ if !smp.switches.on(Part::Places) => {
                         out.push(smp_switch::refusal(Part::Places))
                     }
-                    (Ok(p), Some(body)) => out.extend(p.go(body, place, what, now)),
+                    (Ok(p), Some(body)) => out.extend(p.team_home(body, place, name, team, now)),
                     (Ok(_), None) => out.push(Out::Error("You are not in the world.".into())),
                     (Err(_), _) => out.push(Out::Error(
                         "Homes and warps are off: their file can't be read (see the server log)."
@@ -201,6 +201,7 @@ pub(super) fn sync_trust(smp: &mut Smp) {
                 HashSet::new()
             });
         }
+        super::reconcile_homes(smp);
     }
 }
 

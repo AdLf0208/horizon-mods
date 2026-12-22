@@ -103,7 +103,11 @@ struct Invite {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Act {
     /// A teleport to a team home, through the places.
-    Go { place: Place, what: String },
+    Go {
+        place: Place,
+        name: String,
+        team: u64,
+    },
     /// An invitation for `to`, with the buttons to answer it.
     Invite {
         to: u128,
@@ -225,10 +229,47 @@ impl Teams {
         })
     }
 
+    /// Drops the homes `allowed` refuses; returns each one's setter and name.
+    pub fn retain_homes(&mut self, allowed: impl Fn(u128, &Place) -> bool) -> Vec<(u128, String)> {
+        let mut removed = Vec::new();
+        for team in self.data.teams.values_mut() {
+            team.homes.retain(|name, home| {
+                let Some(by) = smp_store::parse_uuid(&home.by) else {
+                    return true;
+                };
+                let keep = allowed(by, &home.place);
+                if !keep {
+                    removed.push((by, name.clone()));
+                }
+                keep
+            });
+        }
+        self.changed |= !removed.is_empty();
+        removed
+    }
+
+    pub fn still_team_home(&self, who: u128, serial: u64, name: &str, at: &Place) -> bool {
+        self.of
+            .get(&who)
+            .and_then(|k| self.data.teams.get(k))
+            .is_some_and(|team| {
+                team.serial == serial && team.homes.get(name).is_some_and(|h| h.place == *at)
+            })
+    }
+
     /// Writes `teams.json` when something changed.
     pub fn save(&mut self) -> Result<(), String> {
         if self.changed {
             smp_store::save_json(&self.path, &self.data)?;
+            self.changed = false;
+        }
+        Ok(())
+    }
+
+    /// [`Self::save`], on disk when it returns.
+    pub fn save_now(&mut self) -> Result<(), String> {
+        if self.changed {
+            smp_store::write_json(&self.path, &self.data)?;
             self.changed = false;
         }
         Ok(())
@@ -1017,7 +1058,8 @@ impl Teams {
                     Some(h) => {
                         acts.push(Act::Go {
                             place: h.place.clone(),
-                            what: format!("team home \"{name}\""),
+                            name,
+                            team: team.serial,
                         });
                         Vec::new()
                     }

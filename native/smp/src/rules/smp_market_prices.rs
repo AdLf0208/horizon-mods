@@ -136,6 +136,79 @@ impl Dynamic {
     }
 }
 
+/// Honest time-to-sell estimate for a Sell Offer, derived from actual 24h buyer demand
+/// and active offers queued at or below the target price.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SellTime {
+    /// Expected to fill in under 1 hour.
+    UnderHour,
+    /// Expected to fill in `1..=23` hours.
+    Hours(u64),
+    /// Expected to fill in `1..=7` days.
+    Days(u64),
+    /// Very slow relative to expiry (> 7 days) or zero recent buyers.
+    Slow { no_buyers: bool },
+}
+
+impl SellTime {
+    pub fn estimate(qty: u32, queue_ahead: u64, bought_24h: u64) -> Self {
+        if bought_24h == 0 {
+            return Self::Slow { no_buyers: true };
+        }
+        let total = queue_ahead.saturating_add(u64::from(qty));
+        let hours = (total as f64) * 24.0 / (bought_24h as f64);
+        if hours < 1.0 {
+            Self::UnderHour
+        } else if hours < 24.0 {
+            Self::Hours((hours.ceil() as u64).clamp(1, 23))
+        } else if hours <= 168.0 {
+            Self::Days(((hours / 24.0).ceil() as u64).clamp(1, 7))
+        } else {
+            Self::Slow { no_buyers: false }
+        }
+    }
+
+    /// Compact estimate for per-item lines (e.g. `< 1h`, `~3h`, `~2d`, `slow`).
+    pub fn short(self) -> String {
+        match self {
+            Self::UnderHour => "< 1h".into(),
+            Self::Hours(h) => format!("~{h}h"),
+            Self::Days(d) => format!("~{d}d"),
+            Self::Slow { .. } => "slow".into(),
+        }
+    }
+
+    /// Full honest phrase for summary lines.
+    pub fn label(self) -> String {
+        match self {
+            Self::UnderHour => "< 1h".into(),
+            Self::Hours(h) => format!("~{h}h"),
+            Self::Days(d) => format!("~{d}d"),
+            Self::Slow { no_buyers: true } => "Slow demand · no recent buyers".into(),
+            Self::Slow { no_buyers: false } => "Slow demand · may take days".into(),
+        }
+    }
+
+    pub fn color(self) -> &'static str {
+        match self {
+            Self::UnderHour | Self::Hours(_) => "aqua",
+            Self::Days(_) => "gray",
+            Self::Slow { .. } => "yellow",
+        }
+    }
+
+    /// Rank for taking the slowest (most conservative) estimate in a batch.
+    pub fn rank(self) -> u64 {
+        match self {
+            Self::UnderHour => 0,
+            Self::Hours(h) => h,
+            Self::Days(d) => d * 24,
+            Self::Slow { no_buyers: false } => 10_000,
+            Self::Slow { no_buyers: true } => 20_000,
+        }
+    }
+}
+
 /// One point of history: its start (ms), the closing reference price, the items
 /// traded (both sides) and the items players sold.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
@@ -201,6 +274,10 @@ pub struct Track {
     /// The hour being summed.
     pub hour_volume: u32,
     pub hour_sold: u32,
+    /// P2P order-book buyer fills over the last 24h (`(minute_ms, qty)`), kept
+    /// separate from NPC curve `volume`/`sold` so NPC elasticity invariants hold.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub p2p_buys: Vec<(i64, u32)>,
 }
 
 /// `market_prices.json`.
@@ -412,7 +489,7 @@ impl Book {
 
     /// The area under the curve for exactly `n` (no stopping): delegates to
     /// [`Self::fill_curve_f64`].
-    fn fill_curve(
+    pub(crate) fn fill_curve(
         &self,
         config: &Dynamic,
         id: &str,
@@ -683,6 +760,10 @@ impl Book {
                 t.minute_quotes
                     .drain(..t.minute_quotes.len().saturating_sub(MINUTES));
             }
+            let cutoff = minute - 24 * HOUR_MS;
+            if !t.p2p_buys.is_empty() {
+                t.p2p_buys.retain(|(ts, _)| *ts >= cutoff);
+            }
             if minute.div_euclid(HOUR_MS) != closed.div_euclid(HOUR_MS) {
                 t.hour_quotes.push(sides);
                 t.hours.push(Point {
@@ -732,6 +813,59 @@ impl Book {
             });
             (point, quote)
         })
+    }
+
+    /// Records P2P order-book buyer demand without touching the NPC price curve
+    /// or NPC `volume`/`sold` counters. Bucketed by minute for bounded size.
+    pub fn record_order_buy(&mut self, id: &str, n: u32, now: i64) {
+        if n == 0 {
+            return;
+        }
+        let bucket = now.div_euclid(MINUTE_MS) * MINUTE_MS;
+        let cutoff = bucket - 24 * HOUR_MS;
+        let t = self.track(id);
+        t.p2p_buys.retain(|(ts, _)| *ts >= cutoff);
+        if let Some((_, qty)) = t.p2p_buys.last_mut().filter(|(ts, _)| *ts == bucket) {
+            *qty = qty.saturating_add(n);
+        } else {
+            t.p2p_buys.push((bucket, n));
+        }
+    }
+
+    /// Items of `id` bought by players (NPC buys + P2P fills) over the last 24h.
+    /// Uses minute precision where available, falling back to hourly history if
+    /// minute points don't yet span the full 24 hours.
+    pub fn bought_24h(&self, id: &str, now: i64) -> u64 {
+        let Some(t) = self.items.get(id) else {
+            return 0;
+        };
+        let since = now - 24 * HOUR_MS;
+        let live = u64::from(t.volume.saturating_sub(t.sold));
+        let minutes: u64 = t
+            .minutes
+            .iter()
+            .rev()
+            .take_while(|p| p.t >= since)
+            .map(|p| u64::from(p.volume.saturating_sub(p.sold)))
+            .sum();
+        let oldest_minute = t.minutes.first().map(|p| p.t).unwrap_or(i64::MAX);
+        let earlier_hours: u64 = if oldest_minute > since {
+            t.hours
+                .iter()
+                // An hour the minutes reach into is counted by them.
+                .filter(|p| p.t >= since && p.t + HOUR_MS <= oldest_minute)
+                .map(|p| u64::from(p.volume.saturating_sub(p.sold)))
+                .sum()
+        } else {
+            0
+        };
+        let p2p: u64 = t
+            .p2p_buys
+            .iter()
+            .filter(|(ts, _)| *ts >= since)
+            .map(|(_, qty)| u64::from(*qty))
+            .sum();
+        live + minutes + earlier_hours + p2p
     }
 
     /// Items of `id` traded in the last `hours` (minutes for a day, hours
@@ -1368,5 +1502,79 @@ mod tests {
         b.trade(&c, D, &[], 1.0, dl, 64, false);
         assert!((b.factor(D) - 0.01).abs() < 1e-12, "{}", b.factor(D));
         assert_eq!(b.items[D].sold, 0);
+    }
+
+    #[test]
+    fn the_first_part_of_an_hour_counts_once_in_demand() {
+        let mut b = book();
+        let now = 48 * HOUR_MS;
+        let t = b.track(D);
+        // Recording began at 45:30: the hour and its minute hold the same sale.
+        t.minutes.push(Point {
+            t: 45 * HOUR_MS + 30 * MINUTE_MS,
+            price: 100.0,
+            volume: 7,
+            sold: 0,
+        });
+        t.hours.push(Point {
+            t: 45 * HOUR_MS,
+            price: 100.0,
+            volume: 7,
+            sold: 0,
+        });
+        assert_eq!(b.bought_24h(D, now), 7);
+    }
+
+    #[test]
+    fn bought_24h_and_sell_time_reflect_real_demand_and_queue() {
+        let mut b = book();
+        let now = 48 * HOUR_MS;
+        // Older hourly demand (within 24h) + recent minute demand + P2P order volume.
+        {
+            let t = b.track(D);
+            t.hours.push(Point {
+                t: now - 26 * HOUR_MS,
+                price: 100.0,
+                volume: 500,
+                sold: 0,
+            });
+            t.hours.push(Point {
+                t: now - 10 * HOUR_MS,
+                price: 100.0,
+                volume: 100,
+                sold: 40,
+            });
+            t.minutes.push(Point {
+                t: now - 5 * MINUTE_MS,
+                price: 100.0,
+                volume: 20,
+                sold: 5,
+            });
+        }
+        let factor_before = b.factor(D);
+        b.record_order_buy(D, 25, now);
+        assert_eq!(
+            b.factor(D),
+            factor_before,
+            "P2P volume must not shift NPC factor"
+        );
+        assert_eq!(
+            b.items[D].volume, 0,
+            "P2P volume must stay separate from NPC curve volume"
+        );
+        // 60 (hourly within 24h) + 15 (minutes) + 25 (P2P) = 100 bought in 24h.
+        assert_eq!(b.bought_24h(D, now), 100);
+
+        assert_eq!(
+            SellTime::estimate(10, 0, 0),
+            SellTime::Slow { no_buyers: true }
+        );
+        assert_eq!(SellTime::estimate(2, 0, 100), SellTime::UnderHour);
+        assert_eq!(SellTime::estimate(25, 0, 100), SellTime::Hours(6));
+        assert_eq!(SellTime::estimate(25, 175, 100), SellTime::Days(2));
+        assert_eq!(
+            SellTime::estimate(800, 0, 100),
+            SellTime::Slow { no_buyers: false }
+        );
     }
 }

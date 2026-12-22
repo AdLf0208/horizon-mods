@@ -67,7 +67,7 @@ impl Frame {
                     format!("{} · page {}", prefs.filter.name(), p + 1)
                 }
                 Page::Search(p) => format!("Search · {} · page {}", prefs.query, p + 1),
-                Page::Item(id, ..) | Page::Quantity(id, _) => title_name(id),
+                Page::Item(id, ..) | Page::Quantity(id, _) | Page::QuickOffer(id) => title_name(id),
                 Page::Options => "Filter & Sort".into(),
             },
             Self::Orders(location) => location.label(),
@@ -233,10 +233,13 @@ const SETTINGS_FILE: &str = "trading_preferences.json";
 
 pub(super) fn load_menus(dir: &std::path::Path) -> menu::Menus {
     match crate::smp_store::read_json(&dir.join(SETTINGS_FILE)) {
-        Ok(profiles) => menu::Menus {
-            profiles,
-            ..Default::default()
-        },
+        Ok(mut profiles) => {
+            read_high_demand(&mut profiles);
+            menu::Menus {
+                profiles,
+                ..Default::default()
+            }
+        }
         Err(error) => {
             log::error!("[smp] Trading preferences unavailable: {error}");
             menu::Menus {
@@ -247,11 +250,26 @@ pub(super) fn load_menus(dir: &std::path::Path) -> menu::Menus {
     }
 }
 
+fn read_high_demand(profiles: &mut std::collections::HashMap<u128, menu::Profile>) {
+    for profile in profiles.values_mut() {
+        if std::mem::take(&mut profile.high_demand) {
+            profile.sort = menu::Sort::Demand;
+        }
+    }
+}
+
 pub(super) fn save_menus(dir: &std::path::Path, menus: &mut menu::Menus) {
     if !menus.dirty || menus.read_only {
         return;
     }
-    match crate::smp_store::save_json(&dir.join(SETTINGS_FILE), &menus.profiles) {
+    let mut saved = menus.profiles.clone();
+    for profile in saved.values_mut() {
+        if profile.sort == menu::Sort::Demand {
+            profile.sort = menu::Sort::Popular;
+            profile.high_demand = true;
+        }
+    }
+    match crate::smp_store::save_json(&dir.join(SETTINGS_FILE), &saved) {
         Ok(()) => menus.dirty = false,
         Err(error) => log::error!("[smp] Saving trading preferences: {error}"),
     }

@@ -227,6 +227,7 @@ fn list(game: &mut Game<'_>, smp: &mut Smp, who: u128, page: usize) -> Result<()
 }
 
 pub(in crate::glue) fn catalog_icon(game: &Game<'_>, smp: &Smp, who: u128) -> ItemStack {
+    use smp_style::Span;
     let price = smp
         .economy
         .as_ref()
@@ -237,22 +238,23 @@ pub(in crate::glue) fn catalog_icon(game: &Game<'_>, smp: &Smp, who: u128) -> It
         .favorites(who)
         .any(|s| s == smp_market::LOADER);
     let icon = item::device(game).unwrap_or_else(|_| game.button(BLOCK, "Chunk Loader", "gold"));
-    game.with_lore(
-        icon,
-        &[
-            (price, "green"),
-            ("Left-click to view".into(), "yellow"),
-            (
-                if favorite {
-                    "Right-click to unfavorite"
-                } else {
-                    "Right-click to favorite"
-                }
-                .into(),
-                "gray",
-            ),
-        ],
-    )
+    let mut title = vec![Span::new("Chunk Loader", "gold")];
+    if favorite {
+        title.push(Span::new(" ★", "gold"));
+    }
+    let lines = [
+        vec![Span::new(price, "green")],
+        vec![Span::new("Left-click to view", "yellow")],
+        vec![Span::new(
+            if favorite {
+                "Right-click to unfavorite"
+            } else {
+                "Right-click to favorite"
+            },
+            "gray",
+        )],
+    ];
+    game.trade_tooltip(icon, &title, &lines)
 }
 
 pub(in crate::glue) fn offer(
@@ -282,33 +284,29 @@ pub(in crate::glue) fn offer(
         &format!("Buy · {}", e.money(price)),
         if available { "green" } else { "gray" },
     );
+    let mut lore = vec![
+        ("3×3 chunks · Reusable".into(), "white"),
+        (
+            format!(
+                "{}/hour · {}h max",
+                e.money(cfg.coins_per_hour.into()),
+                cfg.capacity_hours
+            ),
+            "gold",
+        ),
+        ("Mob spawning needs a player.".into(), "gray"),
+        (format!("Balance: {}", e.money(funds)), "gray"),
+    ];
+    if slots.limit == 0 {
+        lore.push((slots.progress(), "aqua"));
+    } else if available {
+        lore.push(("Click to buy".into(), "green"));
+    } else if editable {
+        lore.push(("Insufficient balance".into(), "red"));
+    }
     menu.set(
         13,
-        game.with_lore(
-            button,
-            &[
-                ("3×3 chunks · Reusable".into(), "white"),
-                (
-                    format!(
-                        "{}/hour · {}h max",
-                        e.money(cfg.coins_per_hour.into()),
-                        cfg.capacity_hours
-                    ),
-                    "gold",
-                ),
-                ("Mob spawning needs a player.".into(), "gray"),
-                (format!("Balance: {}", e.money(funds)), "gray"),
-                if !editable {
-                    (MODE_HINT.into(), "gray")
-                } else if slots.limit == 0 {
-                    (slots.progress(), "aqua")
-                } else if available {
-                    ("Click to buy".into(), "green")
-                } else {
-                    ("Insufficient balance".into(), "red")
-                },
-            ],
-        ),
+        game.with_lore(button, &lore),
         available.then_some(Action::Purchase(price)),
     );
     if let Some(frame) = from {

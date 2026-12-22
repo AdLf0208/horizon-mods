@@ -13,6 +13,7 @@ use crate::{
     smp_perm::May,
 };
 use mod_api::{Dispensed, EntityRef, ItemStack};
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Mutex;
 
@@ -303,15 +304,22 @@ pub(crate) fn impact(
     }
 }
 
-/// This tick's blasts near a claim (dimension, centre).
+/// The last blasts near a claim (dimension, centre) and the tick they went off in.
 struct Blasts {
     tick: u64,
     centres: Vec<(String, [f64; 3])>,
 }
-static BLASTS: Mutex<Blasts> = Mutex::new(Blasts {
-    tick: u64::MAX,
-    centres: Vec::new(),
-});
+thread_local! {
+    /// By thread: a blast breaks its frames on the thread it went off on, while other regions blast on theirs.
+    static BLASTS: RefCell<Blasts> = const {
+        RefCell::new(Blasts {
+            tick: 0,
+            centres: Vec::new(),
+        })
+    };
+}
+/// How many ticks a blast is remembered: the server's ticks go on while a region works through one.
+const BLAST_TICKS: u64 = 20;
 /// How far a blast reaches entities: twice the strongest vanilla power (a
 /// charged creeper 6, a wither's spawn 7), plus its box.
 const REACH: f64 = 16.0;
@@ -326,12 +334,13 @@ pub(crate) fn blast(dimension: &str, center: [f64; 3]) {
         return;
     }
     let now = smp_glue::ticks();
-    let mut b = BLASTS.lock().unwrap_or_else(|e| e.into_inner());
-    if b.tick != now {
-        b.tick = now;
-        b.centres.clear();
-    }
-    b.centres.push((dimension.to_owned(), center));
+    BLASTS.with_borrow_mut(|b| {
+        if b.tick != now {
+            b.tick = now;
+            b.centres.clear();
+        }
+        b.centres.push((dimension.to_owned(), center));
+    });
 }
 
 /// A blast is about to hurt and push `entities` (`explosion_detonate`):
@@ -351,7 +360,7 @@ pub(crate) fn spare(game: &Game<'_>, dimension: &str, entities: &mut Vec<EntityR
 
 /// A painting, frame or other hanging entity at `pos` is about to break
 /// (`native_hanging_break`): a player's break is theirs to make only on
-/// land they may build on; one by a blast this tick near it spares claimed
+/// land they may build on; one by a blast just now near it spares claimed
 /// land. A break because its wall went (none of these) goes on.
 pub(crate) fn hanging_break(
     game: &mut Game<'_>,
@@ -367,9 +376,8 @@ pub(crate) fn hanging_break(
         return;
     }
     let mut dimension = String::new();
-    let blasted = {
-        let b = BLASTS.lock().unwrap_or_else(|e| e.into_inner());
-        b.tick == smp_glue::ticks()
+    let blasted = BLASTS.with_borrow(|b| {
+        smp_glue::ticks().saturating_sub(b.tick) <= BLAST_TICKS
             && b.centres.iter().any(|(d, c)| {
                 let q = [
                     f64::from(pos[0]) + 0.5 - c[0],
@@ -382,7 +390,7 @@ pub(crate) fn hanging_break(
                 }
                 near
             })
-    };
+    });
     if blasted
         && smp_glue::with_claims(|c| c.owner(&dimension, pos[0], pos[2]).is_some()) == Some(true)
     {

@@ -43,7 +43,7 @@ use mod_api::ItemStack;
 use std::{
     collections::{BTreeSet, HashMap, HashSet},
     path::PathBuf,
-    sync::Mutex,
+    sync::{Arc, Mutex, RwLock},
 };
 
 /// The mod's id, name and version.
@@ -273,7 +273,72 @@ mod teams;
 #[path = "trading.rs"]
 mod trading;
 
-static STATE: Mutex<Option<Smp>> = Mutex::new(None);
+static STATE: StateLock = StateLock(Mutex::new(None));
+
+/// The SMP's state. Its guard publishes the claims in `LAND` when it goes.
+struct StateLock(Mutex<Option<Smp>>);
+pub(crate) struct StateGuard(std::sync::MutexGuard<'static, Option<Smp>>);
+
+impl StateLock {
+    fn lock(&'static self) -> std::sync::LockResult<StateGuard> {
+        self.0
+            .lock()
+            .map(StateGuard)
+            .map_err(|e| std::sync::PoisonError::new(StateGuard(e.into_inner())))
+    }
+}
+
+impl std::ops::Deref for StateGuard {
+    type Target = Option<Smp>;
+    fn deref(&self) -> &Option<Smp> {
+        &self.0
+    }
+}
+
+impl std::ops::DerefMut for StateGuard {
+    fn deref_mut(&mut self) -> &mut Option<Smp> {
+        &mut self.0
+    }
+}
+
+impl Drop for StateGuard {
+    fn drop(&mut self) {
+        let now = match self.0.as_ref().filter(|s| s.switches.on(Part::Claims)) {
+            None => SharedLand::Off,
+            Some(smp) => match &smp.claims {
+                Ok(claims) => SharedLand::Open(claims.land().clone()),
+                Err(_) => SharedLand::Unreadable,
+            },
+        };
+        let same = match (&*LAND.read().unwrap_or_else(|e| e.into_inner()), &now) {
+            (SharedLand::Off, SharedLand::Off)
+            | (SharedLand::Unreadable, SharedLand::Unreadable) => true,
+            (SharedLand::Open(a), SharedLand::Open(b)) => Arc::ptr_eq(a, b),
+            _ => false,
+        };
+        if !same {
+            *LAND.write().unwrap_or_else(|e| e.into_inner()) = now;
+        }
+    }
+}
+
+/// The claims as the last holder of `STATE` left them. The world's hooks run on several region threads at
+/// once and read this one: one that found `STATE` busy could only guess, and took claimed land for free.
+static LAND: RwLock<SharedLand> = RwLock::new(SharedLand::Off);
+
+#[derive(Clone)]
+enum SharedLand {
+    /// Before the SMP opened, or with claims off.
+    Off,
+    /// `claims.json` can't be read.
+    Unreadable,
+    Open(Arc<smp_claims::Land>),
+}
+
+fn shared_land() -> SharedLand {
+    LAND.read().unwrap_or_else(|e| e.into_inner()).clone()
+}
+
 /// The players who left (`player_left`): an open `/sell` menu of theirs is
 /// settled at the next tick.
 static LEFT: Mutex<Vec<u128>> = Mutex::new(Vec::new());
@@ -450,7 +515,7 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
     {
         loaders.reconcile_slots(|who| places.active_seconds(who));
     }
-    Smp {
+    let mut smp = Smp {
         market_menus: trading::load_menus(&dir),
         dir,
         economy,
@@ -488,12 +553,14 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
         host_recipes_loaded,
         sell_boxes: Default::default(),
         region: RegionQueue::default(),
-    }
+    };
+    teams::sync_trust(&mut smp);
+    smp
 }
 
 /// The SMP's state, opened for the world in `dir` on first use (the files
 /// of another world it held are written first).
-fn state(dir: PathBuf, host: &dyn mod_api::Host) -> std::sync::MutexGuard<'static, Option<Smp>> {
+fn state(dir: PathBuf, host: &dyn mod_api::Host) -> StateGuard {
     let mut state = STATE.lock().unwrap_or_else(|e| e.into_inner());
     if state.as_ref().is_none_or(|s| s.dir != dir) {
         if let Some(old) = state.as_mut() {
@@ -1675,6 +1742,10 @@ fn process_region_work(
             .collect();
         for uuid in local_sells {
             smp.region.sell_refreshes.remove(&uuid);
+            // The time a change of offers is shown at.
+            if let Ok(e) = &mut smp.economy {
+                e.now = crate::now_ms();
+            }
             if let Some(items) = sell::render_open(game, smp, uuid) {
                 ops.push((uuid, items));
             }
@@ -2236,6 +2307,86 @@ fn read_chunk_unlocked(
     Some(ground)
 }
 
+/// Run only on a policy change. Never delete homes based on missing or temporarily suspended trust.
+fn reconcile_homes(smp: &mut Smp) {
+    let (Ok(claims), Ok(teams)) = (&mut smp.claims, &mut smp.teams) else {
+        return;
+    };
+    if !smp.switches.on(Part::Claims) || !claims.config.enabled || !claims.take_homes_dirty() {
+        return;
+    }
+    // The permission change reaches the disk first: a stop in between must
+    // not bring back the trust without the home.
+    for error in smp_store::flush_dir(&smp.dir) {
+        log::error!("[smp] {error}");
+    }
+    if let Err(error) = claims.save_now().and_then(|()| teams.save_now()) {
+        log::error!("[smp] homes kept until the change is saved: {error}");
+        claims.mark_homes_dirty();
+        return;
+    }
+    let suspended = (!smp.team_trust_on).then(|| teams.trust_pairs());
+    let keep = |who, at: &Place| {
+        claims.allows_home(who, at)
+            || suspended.as_ref().is_some_and(|pairs| {
+                claims
+                    .owner(
+                        &at.dimension,
+                        at.landing().x.floor() as i32,
+                        at.landing().z.floor() as i32,
+                    )
+                    .is_some_and(|owner| pairs.contains(&(owner, who)))
+            })
+    };
+    let own = match &mut smp.places {
+        Ok(places) => places.retain_homes(keep),
+        Err(_) => Vec::new(),
+    };
+    let team = teams.retain_homes(keep);
+    if let Ok(places) = &mut smp.places {
+        let removed = own.into_iter().map(|h| (h, "Your home"));
+        let removed = removed.chain(team.into_iter().map(|h| (h, "Your team home")));
+        for ((who, name), what) in removed {
+            places.notify(
+                who,
+                format!("{what} \"{name}\" was removed: that claim no longer lets you keep a home there."),
+            );
+        }
+    }
+}
+
+fn home_refusal(smp: &Smp, players: &[NativeServerPlayer], who: u128, line: &str) -> Option<Out> {
+    let mut words = line.split_whitespace();
+    match (words.next(), words.next()) {
+        (Some("sethome"), Some("help")) => return None,
+        (Some("sethome"), _) | (Some("team"), Some("sethome")) => {}
+        _ => return None,
+    }
+    // `/smp off claims` lifts the claim rules, also when claims can't be read.
+    if !smp.switches.on(Part::Claims) {
+        return None;
+    }
+    let Ok(claims) = &smp.claims else {
+        return Some(Out::Error(
+            "Claim permissions are unavailable. Try again later.".into(),
+        ));
+    };
+    // Use the same roster snapshot as the home commands.
+    let at = player_place(players.iter().find(|p| p.uuid == who)?);
+    (!claims.allows_home(who, &at)).then(|| {
+        Out::Error("Only the owner and trusted players can set homes in this claim.".into())
+    })
+}
+
+fn player_place(p: &NativeServerPlayer) -> Place {
+    Place {
+        dimension: p.dimension.clone(),
+        x: p.position[0],
+        y: p.position[1],
+        z: p.position[2],
+    }
+}
+
 /// The players on, as the places see them.
 fn bodies(players: &[NativeServerPlayer]) -> Vec<Body> {
     players
@@ -2243,12 +2394,7 @@ fn bodies(players: &[NativeServerPlayer]) -> Vec<Body> {
         .map(|p| Body {
             uuid: p.uuid,
             name: p.name.clone(),
-            at: Place {
-                dimension: p.dimension.clone(),
-                x: p.position[0],
-                y: p.position[1],
-                z: p.position[2],
-            },
+            at: player_place(p),
             health: p.health,
         })
         .collect()
@@ -2496,7 +2642,9 @@ pub(crate) fn perform(
         });
     let line = resolved.as_deref().unwrap_or(line);
     let mut admin = Vec::new();
-    let out = if word == "chunkloader" {
+    let out = if let Some(reason) = home_refusal(smp, &players, me.uuid, line) {
+        vec![reason]
+    } else if word == "chunkloader" {
         loaders::command(game, smp, me.uuid)
     } else if smp_teams::handles(line) {
         teams::command(game, smp, &me, &players, &hidden, now, line)
@@ -2741,6 +2889,9 @@ pub(crate) fn perform(
             )],
         }
     };
+    if matches!(word, "claim" | "untrust") {
+        reconcile_homes(smp);
+    }
     act(game, smp, acts);
     drop(guard);
     *ran = true;
@@ -2870,7 +3021,15 @@ fn market_console(smp: &Smp, economy: &Economy, item: Option<&str>, now: i64) ->
     };
     let id = smp_market::item_id(raw);
     let base = smp.market.base(&id);
-    let p = smp.market.price(&id);
+    let mut p = smp.market.price(&id);
+    if smp.market.config.orders.enabled
+        && let Some(summary) = economy
+            .orders
+            .priced_summaries(&smp.market, now)
+            .get(id.as_str())
+    {
+        summary.apply_to(&mut p, smp.market.config.orders.tax_percent);
+    }
     let name = smp_market::item_name(&id);
     if base.buy <= 0 && base.sell <= 0 {
         return vec![smp_style::info(format!("The market doesn't trade {name}."))];
@@ -3677,42 +3836,30 @@ pub(crate) fn world_allows(
     to: &[[i32; 3]],
     via: Option<Toggle>,
 ) -> bool {
-    let Ok(state) = STATE.try_lock() else {
-        return true;
-    };
-    match state
-        .as_ref()
-        .filter(|s| s.switches.on(Part::Claims))
-        .map(|s| &s.claims)
-    {
-        Some(Ok(c)) => to
+    match shared_land() {
+        SharedLand::Open(land) => to
             .iter()
-            .all(|&t| c.spread_allowed(dimension, from, t, via)),
+            .all(|&t| land.spread_allowed(dimension, from, t, via)),
         _ => true,
     }
 }
 
 /// Unknown claim state must never grant permission to destroy protected blocks.
 pub(crate) fn explosion(dimension: &str, tnt_owner: Option<u128>, blocks: &mut Vec<[i32; 3]>) {
-    let Ok(state) = STATE.try_lock() else {
-        blocks.clear();
-        return;
-    };
-    if let Some(smp) = state.as_ref().filter(|s| s.switches.on(Part::Claims)) {
-        match &smp.claims {
-            Ok(c) => c.spare(dimension, tnt_owner, blocks),
-            Err(_) => blocks.clear(),
-        }
+    match shared_land() {
+        SharedLand::Open(land) => land.spare(dimension, tnt_owner, blocks),
+        SharedLand::Unreadable => blocks.clear(),
+        SharedLand::Off => {}
     }
 }
 
-/// `f` on the open claims, when claims are on: None while the SMP's state
-/// is busy (a hook inside the SMP's own call), before it opened, or with
-/// claims off (`smp_claims_glue`).
-pub(crate) fn with_claims<R>(f: impl FnOnce(&Claims) -> R) -> Option<R> {
-    let state = STATE.try_lock().ok()?;
-    let smp = state.as_ref().filter(|s| s.switches.on(Part::Claims))?;
-    smp.claims.as_ref().ok().map(f)
+/// `f` on the open claims, when claims are on: None before the SMP opened
+/// or with claims off (`smp_claims_glue`).
+pub(crate) fn with_claims<R>(f: impl FnOnce(&smp_claims::Land) -> R) -> Option<R> {
+    match shared_land() {
+        SharedLand::Open(land) => Some(f(&land)),
+        _ => None,
+    }
 }
 
 /// Whether the SMP runs in this world.
@@ -4075,6 +4222,13 @@ pub(crate) fn menu_clicked(
             }
             return;
         }
+        // Only the advertised left click lists offers.
+        if slot == sell::LIST_OFFERS as i32 && (mode, button) != (0, 0) {
+            return;
+        }
+        if let Ok(e) = &mut smp.economy {
+            e.now = crate::now_ms();
+        }
         sell::clicked(game, smp, uuid, slot);
         return;
     }
@@ -4336,6 +4490,10 @@ fn switched(
                 }
             }
             Part::Claims => {
+                // Homes can be set anywhere meanwhile: check them again once claims are back.
+                if let Ok(c) = &mut smp.claims {
+                    c.mark_homes_dirty();
+                }
                 for (uuid, _) in smp.claim_menus.drain() {
                     if game.is_local_player(uuid) {
                         game.native_close_menu(uuid);
@@ -4383,6 +4541,7 @@ fn switched(
     }
     // Team claim trust and friendly-fire follow the switch (the chat box too: `refresh_commands` above).
     teams::sync_trust(smp);
+    reconcile_homes(smp);
     BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
     out
 }
@@ -4704,7 +4863,7 @@ fn shop_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
                     // whose quote rounds to 0 must still take the live
                     // quote (both sides 0), not its stale base price.
                     let base = smp.market.base(&id);
-                    let live = smp.market.price(&id);
+                    let live = live_prices(smp, uuid, &id);
                     let shown = if base.buy > 0 || base.sell > 0 {
                         live
                     } else {
@@ -4868,7 +5027,7 @@ fn active_items(smp: &Smp, now: i64) -> smp_market_menu::ActiveItems<'_> {
         .as_ref()
         .ok()
         .filter(|_| smp.market.config.orders.enabled)
-        .map(|e| e.orders.summaries(now))
+        .map(|e| e.orders.priced_summaries(&smp.market, now))
         .unwrap_or_default()
 }
 
@@ -4881,7 +5040,7 @@ fn market_prices(
     use smp_market_menu::{Filter, Page, Sort, categories};
     let prefs = smp.market_menus.prefs_of(who);
     let mut prices = smp_market_menu::Prices::default();
-    if let Page::Quantity(id, false) = page {
+    if let Page::Quantity(id, false) | Page::QuickOffer(id) = page {
         prices.held = g.native_count_items(id);
     }
     if !page.browsing() {
@@ -4911,15 +5070,23 @@ fn market_prices(
             prices.owned.insert(id.into());
         }
     }
-    // Only price sorts need quotes beyond this page's visible tiles.
+    // Only price and demand sorts need data beyond this page's visible tiles.
     if !page.listing()
-        || prefs.filter.player_trades()
-        || !matches!(prefs.sort, Sort::Lowest | Sort::Highest)
+        || (prefs.filter.player_trades() && prefs.sort != Sort::Demand)
+        || !matches!(prefs.sort, Sort::Lowest | Sort::Highest | Sort::Demand)
     {
         return prices;
     }
+    let now = smp
+        .economy
+        .as_ref()
+        .map_or_else(|_| crate::now_ms(), |e| e.now);
     let ids = match page {
-        Page::Categories(_) | Page::Item(..) | Page::Options | Page::Quantity(..) => unreachable!(),
+        Page::Categories(_)
+        | Page::Item(..)
+        | Page::Options
+        | Page::Quantity(..)
+        | Page::QuickOffer(_) => unreachable!(),
         Page::Favorites(_) => smp
             .market_menus
             .favorites(who)
@@ -4933,31 +5100,46 @@ fn market_prices(
             .unwrap_or_default(),
         Page::Search(_) => smp.market.config.items.keys().cloned().collect(),
     };
-    let economy = smp.economy.as_ref().ok();
-    let own;
-    let best = match (&smp.best_offers, economy) {
-        (Some(shared), _) => Some(shared),
-        (None, Some(e)) => {
-            own = e.orders.best_offers(e.now);
-            Some(&own)
-        }
-        (None, None) => None,
-    };
-    let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(who));
-    prices.live.extend(
-        ids.into_iter()
-            .filter(|id| prefs.filter != Filter::Owned || prices.owned.contains(id))
-            .filter(|id| {
-                !matches!(page, Page::Search(_)) || smp_market_menu::matches(id, &prefs.query)
-            })
-            .map(|id| {
-                let price = match economy.zip(best) {
-                    Some((e, best)) => smp.market.unit_prices_over(e, best, who, &id, played),
-                    None => live_prices(smp, who, &id),
-                };
-                (id, price)
-            }),
-    );
+    if prefs.sort == Sort::Demand {
+        prices.demand.extend(
+            ids.iter()
+                .filter(|id| prefs.filter != Filter::Owned || prices.owned.contains(*id))
+                .filter(|id| {
+                    !matches!(page, Page::Search(_)) || smp_market_menu::matches(id, &prefs.query)
+                })
+                .filter_map(|id| {
+                    let bought = smp.market.bought_24h(id, now);
+                    (bought > 0).then(|| (id.clone(), bought))
+                }),
+        );
+    }
+    if matches!(prefs.sort, Sort::Lowest | Sort::Highest) && !prefs.filter.player_trades() {
+        let economy = smp.economy.as_ref().ok();
+        let own;
+        let best = match (&smp.best_offers, economy) {
+            (Some(shared), _) => Some(shared),
+            (None, Some(e)) => {
+                own = e.orders.best_offers(e.now);
+                Some(&own)
+            }
+            (None, None) => None,
+        };
+        let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(who));
+        prices.live.extend(
+            ids.into_iter()
+                .filter(|id| prefs.filter != Filter::Owned || prices.owned.contains(id))
+                .filter(|id| {
+                    !matches!(page, Page::Search(_)) || smp_market_menu::matches(id, &prefs.query)
+                })
+                .map(|id| {
+                    let price = match economy.zip(best) {
+                        Some((e, best)) => smp.market.unit_prices_over(e, best, who, &id, played),
+                        None => live_prices(smp, who, &id),
+                    };
+                    (id, price)
+                }),
+        );
+    }
     prices
 }
 
@@ -5057,13 +5239,10 @@ fn market_items(
                 ui::cycle(g, "Filter", &names, selected)
             }
             C::Sort(sort) => {
-                let start = usize::from(!smp.market.config.orders.enabled);
-                ui::cycle(
-                    g,
-                    "Sort",
-                    &Sort::ALL.map(|s| s.name())[start..],
-                    sort as usize - start,
-                )
+                let choices = Sort::choices(smp.market.config.orders.enabled);
+                let names: Vec<_> = choices.iter().map(|s| s.name()).collect();
+                let selected = choices.iter().position(|s| *s == sort).unwrap_or_default();
+                ui::cycle(g, "Sort", &names, selected)
             }
             C::NoResults => g.with_lore(
                 g.button("minecraft:paper", "No matching items", "gray"),
@@ -5082,21 +5261,22 @@ fn market_items(
                     title.push(Span::new(" ★", "gold"));
                 }
                 let mut lines = Vec::new();
-                let mut quote = |label: &str, value: i64, color| {
-                    if value > 0 {
+                let each = |value| (value > 0).then(|| format!("{}c", Economy::number(value)));
+                let mut quote = |label: &str, value: Option<String>, color| {
+                    if let Some(value) = value {
                         lines.push(vec![
                             Span::new(format!("{label} "), "gray"),
-                            Span::new(format!("{}c", Economy::number(value)), color),
+                            Span::new(value, color),
                         ]);
                     }
                 };
                 if matches!(cell, C::Item(_)) && prefs.filter.player_trades() {
                     let book = &active[id.as_str()];
                     if prefs.filter != Filter::Buying {
-                        quote("Players selling", book.asks.best, "red");
+                        quote("Players selling", each(book.asks.best), "red");
                     }
                     if prefs.filter != Filter::Selling {
-                        quote("Players buying", book.bids.best, "green");
+                        quote("Players buying", each(book.bids.best), "green");
                     }
                 } else {
                     let live = prices
@@ -5104,11 +5284,33 @@ fn market_items(
                         .get(&id)
                         .copied()
                         .unwrap_or_else(|| live_prices(smp, who, &id));
-                    quote("Buy", live.buy, "red");
-                    quote("Sell", live.sell, "green");
+                    quote("Buy", each(live.buy), "red");
+                    let sell = each(live.sell).or_else(|| smp.market.sell_fraction(&id));
+                    quote("Sell", sell, "green");
                 }
                 if lines.is_empty() {
                     lines.push(vec![Span::new("No instant trades", "gray")]);
+                }
+                if matches!(cell, C::Item(_))
+                    && prefs.sort == Sort::Demand
+                    && smp.market.config.orders.enabled
+                {
+                    let bought = prices
+                        .demand
+                        .get(&id)
+                        .copied()
+                        .unwrap_or_else(|| smp.market.bought_24h(&id, now));
+                    if bought > 0 {
+                        let no_asks = active.get(id.as_str()).is_none_or(|s| s.asks.count == 0);
+                        let mut demand_line = vec![Span::new(
+                            format!("24h demand · {} bought", Economy::number(bought as i64)),
+                            if no_asks { "gold" } else { "gray" },
+                        )];
+                        if no_asks {
+                            demand_line.push(Span::new(" · No player offers", "yellow"));
+                        }
+                        lines.push(demand_line);
+                    }
                 }
                 if matches!(page, Page::Item(..) | Page::Favorites(_)) {
                     lines.push(vec![Span::new(
@@ -5174,20 +5376,46 @@ fn market_items(
                         &[(reason.into(), "gray")],
                     )
                 } else {
-                    let best = e.orders.tiers(id, buy, who, now, 1);
+                    let best = e.orders.tiers(&smp.market, id, buy, who, now, 1);
                     let button = g.button(icon, name, color);
-                    if let Some((price, _, _)) = best.first() {
-                        let label = if buy { "Top bid" } else { "Lowest offer" };
+                    if !buy {
+                        let have = g.native_count_items(id);
+                        let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(who));
+                        if let Some(q) =
+                            smp.market.quick_offer_quote(e, who, id, have, played, None)
+                        {
+                            let mut price = vec![Span::new(
+                                format!("{}c each", Economy::number(q.unit_price)),
+                                "gray",
+                            )];
+                            if q.gain_percent > 0 {
+                                price.push(Span::new(format!(" (+{}%)", q.gain_percent), "green"));
+                            }
+                            let lines =
+                                vec![price, vec![Span::new("Right-click: quick list", "gray")]];
+                            g.trade_tooltip(button, &[Span::new(name, color)], &lines)
+                        } else if let Some((price, _, _)) = best.first() {
+                            g.with_lore(
+                                button,
+                                &[(
+                                    format!("Lowest offer · {}c", Economy::number(*price)),
+                                    "gray",
+                                )],
+                            )
+                        } else {
+                            button
+                        }
+                    } else if let Some((price, _, _)) = best.first() {
                         g.with_lore(
                             button,
-                            &[(format!("{label} · {}c", Economy::number(*price)), "gray")],
+                            &[(format!("Top bid · {}c", Economy::number(*price)), "gray")],
                         )
                     } else {
                         button
                     }
                 }
             }
-            C::Buy(..) | C::Sell(..) | C::SellAll(_) => {
+            C::Buy(..) | C::Sell(..) | C::SellAll(_) | C::QuickOffer(..) | C::QuickOfferAll(_) => {
                 let (stack, quote) = orders::market_button(g, smp, who, cell);
                 if let Some(button) = quote {
                     quotes.insert(slot, button);
@@ -5343,7 +5571,10 @@ fn open_market_page(
         if prefs.filter.player_trades() {
             prefs.filter = smp_market_menu::Filter::All;
         }
-        if prefs.sort == smp_market_menu::Sort::Popular {
+        if matches!(
+            prefs.sort,
+            smp_market_menu::Sort::Popular | smp_market_menu::Sort::Demand
+        ) {
             prefs.sort = smp_market_menu::Sort::Catalog;
         }
     }
@@ -5362,6 +5593,65 @@ fn open_market_page(
     }
 }
 
+fn market_inventory_clicked(
+    game: &mut Game<'_>,
+    smp: &mut Smp,
+    who: u128,
+    page: &smp_market_menu::Page,
+    from: trading::Frame,
+    inv_slot: usize,
+) {
+    let Some(stack) = game
+        .native_player_stacks(who)
+        .and_then(|slots| slots.get(inv_slot).cloned().flatten())
+    else {
+        return;
+    };
+    if loaders::marked(&stack) {
+        if let Err(error) = loaders::offer(game, smp, who, Some(from)) {
+            tell(game, who, vec![smp_style::error(error)]);
+        }
+        return;
+    }
+    let id = game.item_id(&stack);
+    if matches!(page, smp_market_menu::Page::Item(current, ..) if current == &id) {
+        return;
+    }
+    let now = crate::now_ms();
+    // An item that isn't traded needs no prices, and a traded one only its category's.
+    let category = smp.market.config.items.contains_key(&id).then(|| {
+        smp_market_menu::categories(&smp.shop_config, &smp.market.config, loaders::enabled(smp))
+            .iter()
+            .position(|c| c.2.iter().any(|i| *i == id))
+            .unwrap_or(0)
+    });
+    let prices = category.map_or_else(Default::default, |c| {
+        market_prices(game, smp, who, &smp_market_menu::Page::Category(c, 0))
+    });
+    let Some(item_page) = smp.market_menus.page_of(
+        &smp.shop_config,
+        &smp.market,
+        who,
+        &id,
+        &active_items(smp, now),
+        &prices,
+    ) else {
+        tell(
+            game,
+            who,
+            vec![smp_style::error(format!(
+                "The Market doesn't trade {}.",
+                smp_market::title_name(&id)
+            ))],
+        );
+        return;
+    };
+    smp.navigation.push(who, from);
+    let out =
+        trading::Frame::Market(item_page, smp.market_menus.prefs_of(who)).open(game, smp, who);
+    tell(game, who, out);
+}
+
 fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, who: u128, slot: i32, right: bool) {
     use smp_market_menu::{Cell, Click, Page};
     use trading::Frame;
@@ -5378,6 +5668,13 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, who: u128, slot: i32, righ
     };
     let page = smp.market_menus.views[&who].1.clone();
     let from = Frame::Market(page.clone(), smp.market_menus.prefs_of(who));
+    if !right
+        && let Some(inv_slot) =
+            native_menu_inventory_slot(usize::from(page.rows()) * 9, slot as i32)
+    {
+        market_inventory_clicked(game, smp, who, &page, from, inv_slot);
+        return;
+    }
     let cell = smp
         .market_menus
         .shown
@@ -5445,6 +5742,7 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, who: u128, slot: i32, righ
                         | Cell::Item(_)
                         | Cell::Favorites
                         | Cell::Instant(_)
+                        | Cell::Create(false)
                         | Cell::Options
                 )
             ) {
@@ -5471,7 +5769,8 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, who: u128, slot: i32, righ
                 trading::feedback(game, who, "Auctions for this item are unavailable.");
             }
         }
-        _ if !matches!(player.game_mode, 0 | 2)
+        _ if !(matches!(player.game_mode, 0 | 2)
+            || player.game_mode == 1 && matches!(click, Click::Book(_)))
             || !game.is_local_player(who)
             || smp.in_trade(who) =>
         {
@@ -5510,15 +5809,20 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, who: u128, slot: i32, righ
             out = orders::command(game, smp, &me, true, "order claim")
                 .unwrap_or_else(|err| vec![smp_style::error(err)]);
         }
-        Click::Buy(..) | Click::Sell(..) | Click::SellAll(_) => {
+        Click::Buy(..)
+        | Click::Sell(..)
+        | Click::SellAll(_)
+        | Click::QuickOffer(..)
+        | Click::QuickOfferAll(_) => {
             let Some(button) = smp.quotes.get(&who).and_then(|v| v.get(&slot)) else {
                 return;
             };
             let Ok(e) = &mut smp.economy else { return };
             e.now = now;
+            e.seen(who, &me.name);
             let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(who));
             out = button.execute(&mut smp.market, e, &me, &mut GameBag::new(game), played);
-            if let Page::Quantity(id, _) = &page {
+            if let Page::Quantity(id, _) | Page::QuickOffer(id) = &page {
                 refresh_item_charts(game, smp, who, id, now);
             }
         }
@@ -5782,6 +6086,7 @@ fn claim_settings_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: 
         );
     }
     let items = claim_settings_items(game, claims, uuid);
+    reconcile_homes(smp);
     game.native_set_menu_items(uuid, items);
 }
 
@@ -5925,6 +6230,9 @@ fn market_minute(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlay
     let open_sells: Vec<u128> = smp.sell_boxes.keys().copied().collect();
     for uuid in open_sells {
         if game.is_local_player(uuid) {
+            if let Ok(e) = &mut smp.economy {
+                e.now = now;
+            }
             if let Some(items) = sell::render_open(game, smp, uuid) {
                 game.native_set_menu_items(uuid, items);
             }
@@ -6748,6 +7056,18 @@ fn show_console(game: &mut Game<'_>, out: Vec<Out>) {
             Out::Tell(uuid, s) => {
                 game.native_tell(uuid, Text::literal(s).with_color(smp_style::GOLD));
             }
+            Out::TellRich(uuid, spans) => {
+                game.native_tell(uuid, render_rich(spans));
+                if let Some(target) = game.player_ref(uuid) {
+                    let _ = target.play_sound(
+                        game.h,
+                        crate::smp_ping::SOUND,
+                        mod_api::SoundSource::Players,
+                        0.6,
+                        1.15,
+                    );
+                }
+            }
             Out::All(s) => {
                 game.native_broadcast(Text::literal(s.clone()).with_color(smp_style::GOLD));
                 game.native_feedback(Text::literal(s));
@@ -6809,6 +7129,18 @@ fn show(game: &mut Game<'_>, out: Vec<Out>) {
             },
             Out::Tell(uuid, s) => {
                 game.native_tell(uuid, Text::literal(s).with_color(smp_style::GOLD));
+            }
+            Out::TellRich(uuid, spans) => {
+                game.native_tell(uuid, render_rich(spans));
+                if let Some(target) = game.player_ref(uuid) {
+                    let _ = target.play_sound(
+                        game.h,
+                        crate::smp_ping::SOUND,
+                        mod_api::SoundSource::Players,
+                        0.6,
+                        1.15,
+                    );
+                }
             }
             Out::All(s) => game.native_broadcast(Text::literal(s).with_color(smp_style::GOLD)),
             Out::Click(s, command) => {
@@ -6950,7 +7282,25 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         && (n.is_multiple_of(20) || warming)
     {
         let _span = crate::spans::guard("smp_places");
+        for who in &players {
+            let lines = p.take_notices(who.uuid);
+            out.extend(lines.into_iter().map(|l| Out::Tell(who.uuid, l)));
+        }
         let (o, go) = if places_on {
+            p.check_home_trips(
+                |who, at| {
+                    !smp.switches.on(Part::Claims)
+                        || smp.claims.as_ref().is_ok_and(|c| c.allows_home(who, at))
+                },
+                |who, serial, name, at| {
+                    smp.team_trust_on
+                        && smp
+                            .teams
+                            .as_ref()
+                            .is_ok_and(|t| t.still_team_home(who, serial, name, at))
+                },
+                &mut out,
+            );
             p.tick(&bodies(&players), now)
         } else {
             Default::default()
@@ -7036,12 +7386,16 @@ pub(crate) fn tick(game: &mut Game<'_>) {
         if on(Part::Gambling) {
             out.extend(smp.lottery.tick(&smp.games.config, e, now, &mut below));
         }
+        // Sync connected players for live/offline order-book fill notifications.
+        let online_players: Vec<u128> = players.iter().map(|p| p.uuid).collect();
+        if on(Part::Market) {
+            out.extend(e.tick_orders(&online_players));
+        }
         // The auction house: notes for who came on, listings that ended.
         if let Some(a) = &mut smp.auction
             && on(Part::Auction)
         {
-            let on: Vec<u128> = players.iter().map(|p| p.uuid).collect();
-            out.extend(a.tick(e, &on, now));
+            out.extend(a.tick(e, &online_players, now));
         }
         // The daily report and, once a minute, web/economy.json (written off
         // the tick thread).

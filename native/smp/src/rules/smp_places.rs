@@ -119,6 +119,22 @@ struct Data {
     /// and hadn't let go of when the server stopped: let go once at the next
     /// start. `/rtp` holds its chunks with tickets now, never saved.
     forced: BTreeSet<(i32, i32)>,
+    /// Lines a player still has to be told, by player UUID.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    notices: BTreeMap<String, Vec<String>>,
+}
+
+impl Place {
+    /// Where a teleport here lands: `tp` is given three decimals.
+    pub fn landing(&self) -> Place {
+        let round = |v: f64| format!("{v:.3}").parse().unwrap_or(v);
+        Place {
+            dimension: self.dimension.clone(),
+            x: round(self.x),
+            y: round(self.y),
+            z: round(self.z),
+        }
+    }
 }
 
 /// The world border, `[min_x, min_z, max_x, max_z]`.
@@ -202,6 +218,8 @@ const JOIN_CANDIDATES: usize = 24;
 enum To {
     /// A place, and what it is (`home "base"`).
     Place(Place, String),
+    /// A named home and, for shared homes, its original team serial.
+    Home(Place, String, Option<u64>),
     /// The spawn point: `/spawn` fuzzes it by `spawn_radius`.
     Spawn(Place),
     /// A player, wherever they are when the warmup ends.
@@ -589,10 +607,83 @@ impl Places {
         (wait > 0).then(|| (wait + 999) / 1000)
     }
 
-    /// A teleport to `place` (`what` says where, as "team home \"base\""), with the warmup, cooldown and `/back`
-    /// of any other.
-    pub fn go(&mut self, me: &Body, place: Place, what: String, now: i64) -> Vec<Out> {
-        self.start(me, To::Place(place, what), now)
+    /// Drops the homes `allowed` refuses; returns each one's owner and name.
+    pub fn retain_homes(&mut self, allowed: impl Fn(u128, &Place) -> bool) -> Vec<(u128, String)> {
+        let mut removed = Vec::new();
+        self.data.homes.retain(|key, homes| {
+            let Some(who) = smp_store::parse_uuid(key) else {
+                return true;
+            };
+            homes.retain(|name, at| {
+                let keep = allowed(who, at);
+                if !keep {
+                    removed.push((who, name.clone()));
+                }
+                keep
+            });
+            !homes.is_empty()
+        });
+        self.changed |= !removed.is_empty();
+        removed
+    }
+
+    /// Keeps `line` for `uuid` until they are on to read it.
+    pub fn notify(&mut self, uuid: u128, line: String) {
+        let key = smp_store::uuid_string(uuid);
+        self.data.notices.entry(key).or_default().push(line);
+        self.changed = true;
+    }
+
+    pub fn take_notices(&mut self, uuid: u128) -> Vec<String> {
+        if self.data.notices.is_empty() {
+            return Vec::new();
+        }
+        let lines = self.data.notices.remove(&smp_store::uuid_string(uuid));
+        self.changed |= lines.is_some();
+        lines.unwrap_or_default()
+    }
+
+    pub fn team_home(
+        &mut self,
+        me: &Body,
+        place: Place,
+        name: String,
+        team: u64,
+        now: i64,
+    ) -> Vec<Out> {
+        self.start(me, To::Home(place, name, Some(team)), now)
+    }
+
+    /// Recheck both the saved destination and the traveller during warmup.
+    pub fn check_home_trips(
+        &mut self,
+        allowed: impl Fn(u128, &Place) -> bool,
+        team_home: impl Fn(u128, u64, &str, &Place) -> bool,
+        out: &mut Vec<Out>,
+    ) {
+        self.pending.retain(|p| {
+            let To::Home(at, name, team) = &p.to else {
+                return true;
+            };
+            let exists = match team {
+                Some(serial) => team_home(p.uuid, *serial, name, at),
+                None => {
+                    self.data
+                        .homes
+                        .get(&smp_store::uuid_string(p.uuid))
+                        .and_then(|homes| homes.get(name))
+                        == Some(at)
+                }
+            };
+            if exists && allowed(p.uuid, at) {
+                return true;
+            }
+            out.push(Out::Tell(
+                p.uuid,
+                "Teleport cancelled. This home is no longer available.".into(),
+            ));
+            false
+        });
     }
 
     /// Starts a teleport's warmup, or says why not.
@@ -1368,7 +1459,7 @@ impl Places {
                 let has = homes.is_some_and(|h| h.contains_key(&name));
                 match command {
                     "home" => match homes.and_then(|h| h.get(&name)).cloned() {
-                        Some(p) => self.start(body, To::Place(p, format!("home \"{name}\"")), now),
+                        Some(p) => self.start(body, To::Home(p, name, None), now),
                         None => vec![Out::Error(format!(
                             "No home \"{name}\": /homes lists yours."
                         ))],
@@ -1629,6 +1720,10 @@ impl Places {
                             rtp = Some((c, d as i64));
                         }
                         (spot, "a random spot".to_owned())
+                    }
+                    To::Home(place, name, team) => {
+                        let prefix = if team.is_some() { "team " } else { "" };
+                        (Some(place.clone()), format!("{prefix}home \"{name}\""))
                     }
                     To::Place(place, what) => (Some(place.clone()), what.clone()),
                     To::Spawn(place) => {

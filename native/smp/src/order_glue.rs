@@ -9,7 +9,7 @@ use crate::{
     smp_economy::{Economy, Out, Player},
     smp_market::{Bag, Counts, Market, item_id, title_name},
     smp_market_menu::{self as menu, Cell, Draft, PER_PAGE, Page as MarketPage},
-    smp_orderbook::{NewOrder, Quote, Sale, SellOffer, Submission, unit_amount},
+    smp_orderbook::{NewOrder, QuickOfferQuote, Quote, Sale, SellOffer, Submission, unit_amount},
     smp_perm::Grants,
     smp_store::uuid_string,
 };
@@ -31,6 +31,7 @@ fn parse_order_id(raw: &str) -> Result<u64, String> {
 pub(super) enum Button {
     Buy(Quote),
     Sell(String, u32, Sale),
+    QuickOffer(QuickOfferQuote),
 }
 
 fn counted_name(item: &str, qty: u32) -> String {
@@ -72,6 +73,28 @@ impl Button {
         bag: &mut dyn Bag,
         played: i64,
     ) -> Vec<Out> {
+        if let Self::QuickOffer(q) = self {
+            let order = NewOrder {
+                buy: false,
+                item: q.item.clone(),
+                qty: q.qty,
+                price: q.unit_price,
+            };
+            return match market.submit_order(
+                e,
+                me,
+                bag,
+                order,
+                Submission::Menu {
+                    original: None,
+                    quoted: &q.quoted,
+                },
+                played,
+            ) {
+                Ok(lines) => lines,
+                Err(err) => vec![smp_style::error(err)],
+            };
+        }
         let fresh = match self {
             Self::Buy(q) => Self::Buy(market.buy_quote(e, me.uuid, &q.item, q.qty)),
             Self::Sell(item, n, _) => {
@@ -87,6 +110,7 @@ impl Button {
                 let sale = market.sale_quote(e, me.uuid, &items, played, None);
                 Self::Sell(item.clone(), qty, sale)
             }
+            Self::QuickOffer(_) => unreachable!(),
         };
         if fresh.worse_than(self) {
             return vec![smp_style::error("Price changed. Review the new quote.")];
@@ -100,16 +124,57 @@ impl Button {
             }
             Self::Buy(q) => market.exchange_buy(e, me, bag, &q.item, q.qty, Some(&q)),
             Self::Sell(_, _, sale) => market.exchange_sell(e, me, bag, sale, None),
+            Self::QuickOffer(_) => unreachable!(),
         }
     }
 
     fn draw(&self, g: &Game<'_>, all: bool) -> ItemStack {
+        if let Self::QuickOffer(q) = self {
+            let icon = if all {
+                "minecraft:redstone_block"
+            } else {
+                icons::REJECT
+            };
+            let name = counted_name(&q.item, q.qty);
+            let count = Economy::number(q.qty.into());
+            let label = if all {
+                format!("List All ({count} {name})")
+            } else {
+                format!("List {count} {name}")
+            };
+            let mut price = vec![Span::new(
+                format!("{}c", Economy::number(q.offer_total)),
+                "green",
+            )];
+            if q.qty > 1 {
+                price.push(Span::new(
+                    format!(" · {}c each", Economy::number(q.unit_price)),
+                    "gray",
+                ));
+            }
+            if q.gain_percent > 0 {
+                price.push(Span::new(format!(" (+{}%)", q.gain_percent), "green"));
+            }
+            let lore = vec![
+                price,
+                vec![Span::new(
+                    format!("Est. sell time · {}", q.est_time.label()),
+                    q.est_time.color(),
+                )],
+            ];
+            return g.trade_tooltip(
+                g.button_count(icon, q.qty.min(64), &label, "white"),
+                &[Span::new(label, "white")],
+                &lore,
+            );
+        }
         let (q, icon, verb) = match self {
             Self::Buy(q) => (q, icons::CONFIRM, "Buy"),
             Self::Sell(_, _, sale) if all => {
                 (&sale.lines[0], "minecraft:redstone_block", "Sell All")
             }
             Self::Sell(_, _, sale) => (&sale.lines[0], icons::REJECT, "Sell"),
+            Self::QuickOffer(_) => unreachable!(),
         };
         let name = counted_name(&q.item, q.requested_qty.max(q.qty));
         let count = Economy::number(q.qty.into());
@@ -177,7 +242,8 @@ fn sell_unavailable(
     {
         "You can’t fill your own Buy Order"
     } else if m.can_npc_sell(id) && m.value(id, 64, false).0 > 0 {
-        "Less than 1c each"
+        let each = m.sell_fraction(id).unwrap_or_else(|| "Less than 1c".into());
+        return vec![(format!("{each} each"), "gray")];
     } else {
         "No buyers"
     };
@@ -213,7 +279,7 @@ fn book_lines(smp: &Smp, who: u128, id: &str) -> Vec<Vec<Span>> {
             };
             ("Sell Offers", quote)
         };
-        let tiers = e.orders.tiers(id, bids, who, e.now, usize::MAX);
+        let tiers = e.orders.tiers(m, id, bids, who, e.now, usize::MAX);
         let color = if bids { "green" } else { "red" };
         lines.push(vec![Span::new(heading, "white")]);
         if tiers.is_empty() {
@@ -269,17 +335,23 @@ pub(super) fn market_button(
 ) -> (ItemStack, Option<Button>) {
     let e = smp.economy.as_ref().unwrap();
     let m = &smp.market;
-    let (id, requested, buy, all) = match cell {
-        Cell::Buy(id, n) => (id, *n, true, false),
-        Cell::Sell(id, n) => (id, *n, false, false),
-        Cell::SellAll(id) => (id, g.native_count_items(id), false, true),
+    let (id, requested, kind, all) = match cell {
+        Cell::Buy(id, n) => (id, *n, 0u8, false),
+        Cell::Sell(id, n) => (id, *n, 1u8, false),
+        Cell::SellAll(id) => (id, g.native_count_items(id), 1u8, true),
+        Cell::QuickOffer(id, n) => (id, *n, 2u8, false),
+        Cell::QuickOfferAll(id) => (id, g.native_count_items(id), 2u8, true),
         _ => unreachable!(),
     };
     let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(who));
     let have = g.native_count_items(id);
-    let verb = if buy { "Buy" } else { "Sell" };
+    let verb = match kind {
+        0 => "Buy",
+        1 => "Sell",
+        _ => "List",
+    };
     let label = if all {
-        "Sell All".into()
+        format!("{verb} All")
     } else {
         format!("{verb} {requested}")
     };
@@ -298,7 +370,7 @@ pub(super) fn market_button(
         )
     };
     let reason = |g: &Game<'_>, why: String| disabled(g, vec![(why, "gray")]);
-    let button = if buy {
+    let button = if kind == 0 {
         let q = m.buy_quote(e, who, id, requested);
         if q.qty == 0 || q.total <= 0 {
             let own = m.config.orders.enabled
@@ -333,6 +405,26 @@ pub(super) fn market_button(
             );
         }
         Button::Buy(q)
+    } else if kind == 2 {
+        if have == 0 {
+            return reason(g, "None in inventory".into());
+        }
+        if requested > have {
+            return reason(g, format!("Only {have} in inventory"));
+        }
+        let Some(q) = m.quick_offer_quote(e, who, id, requested, played, None) else {
+            return reason(g, "Instant sell is already best".into());
+        };
+        let order = NewOrder {
+            buy: false,
+            item: id.clone(),
+            qty: requested,
+            price: q.unit_price,
+        };
+        if let Err(err) = m.order_preview(e, who, &mut GameBag::new(g), &order, None, played) {
+            return reason(g, err);
+        }
+        Button::QuickOffer(q)
     } else {
         if have == 0 {
             return disabled(g, sell_unavailable(m, e, who, id, have, played));
@@ -916,13 +1008,16 @@ impl Screen {
         }
     }
 
-    fn public_book(&mut self, g: &Game<'_>, e: &Economy, item: &str) {
+    fn public_book(&mut self, g: &Game<'_>, market: &Market, e: &Economy, item: &str) {
         self.clear_grid();
         let mut buys = BTreeMap::<i64, u64>::new();
         let mut sells = BTreeMap::<i64, u64>::new();
         for (buy, order) in e.orders.entries(e.now).filter(|(_, o)| o.item == item) {
             let levels = if buy { &mut buys } else { &mut sells };
-            *levels.entry(order.unit_price).or_default() += u64::from(order.remaining_qty);
+            let price = market.maker_price(&market.book, item, buy, order.unit_price);
+            if price > 0 {
+                *levels.entry(price).or_default() += u64::from(order.remaining_qty);
+            }
         }
         if buys.is_empty() && sells.is_empty() {
             self.slots[menu::GRID_CENTER] =
@@ -1179,19 +1274,24 @@ impl Screen {
                 // only the other players they can actually trade with.
                 let owner = uuid_string(who);
                 let orders = || e.orders.entries(e.now).filter(|(_, o)| o.item == *item);
-                let other = || orders().filter(|(_, o)| o.owner != owner);
-                let bid = other()
-                    .filter(|(bid, _)| *bid)
-                    .map(|(_, o)| o.unit_price)
-                    .max();
-                let ask = other()
-                    .filter(|(bid, _)| !bid)
-                    .map(|(_, o)| o.unit_price)
-                    .min();
+                let effective = |(bid, o): (bool, &SellOffer)| {
+                    smp.market
+                        .maker_price(&smp.market.book, item, bid, o.unit_price)
+                };
+                let owner = owner.as_str();
+                let other = |side| {
+                    orders()
+                        .filter(move |(bid, o)| *bid == side && o.owner != owner)
+                        .map(effective)
+                        .filter(|&price| price > 0)
+                };
+                let bid = other(true).max();
+                let ask = other(false).min();
                 let competing = if buy { bid } else { ask };
                 let own = orders()
                     .filter(|(bid, o)| *bid == buy && o.owner == owner)
-                    .map(|(_, o)| o.unit_price);
+                    .map(effective)
+                    .filter(|&price| price > 0);
                 let own = if buy { own.max() } else { own.min() };
                 let prices = own.into_iter().chain(competing);
                 let top = if buy { prices.max() } else { prices.min() }.unwrap_or_default();
@@ -1446,7 +1546,7 @@ impl Screen {
                                 if q.qty > 0 {
                                     terms
                                         .push((format!("List {left} · {}", e.money(rest)), "gray"));
-                                } else if remaining > 1 {
+                                } else if remaining > 1 && rest > net {
                                     terms.push((format!("Total · {}", e.money(rest)), "gray"));
                                 }
                                 if rest > net {
@@ -1575,7 +1675,7 @@ pub(super) fn open(
     let mut back = smp.navigation.parent(who).map(|p| p.label(smp));
     match &mut location {
         Location::List(list) => screen.list(g, e, who, list, auctions),
-        Location::Book(item) => screen.public_book(g, e, item),
+        Location::Book(item) => screen.public_book(g, &smp.market, e, item),
         Location::Mail(index) => {
             let orders = e.orders.mail_of(who);
             let parcels = auctions.map_or(&[][..], |a| a.mail_of(who));
@@ -1871,6 +1971,7 @@ pub(super) fn command(
     line: &str,
 ) -> Result<Vec<Out>, String> {
     let words: Vec<_> = line.split_whitespace().collect();
+    // Items already in order mail stay claimable while orders are closed.
     if words != ["order", "claim"]
         && (!smp.market.config.enabled || !smp.market.config.orders.enabled)
     {
@@ -1966,7 +2067,9 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, who: u128, slot: i32, rig
     {
         return;
     }
-    if action == Action::Close {
+    if action == Action::Close
+        || action == Action::Back && matches!(view.location, Location::Book(_))
+    {
         if matches!(smp.navigation.parent(who), Some(Frame::Listing(_))) {
             return listing::cancel(g, smp, who);
         }

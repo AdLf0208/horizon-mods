@@ -7,6 +7,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 #[derive(Default)]
 pub struct Prices {
     pub live: HashMap<String, smp_market::Price>,
+    pub demand: HashMap<String, u64>,
     pub owned: BTreeSet<String>,
     pub held: u32,
 }
@@ -142,6 +143,7 @@ impl Filter {
 pub enum Sort {
     #[default]
     Popular,
+    Demand,
     Catalog,
     Lowest,
     Highest,
@@ -150,8 +152,9 @@ pub enum Sort {
 }
 
 impl Sort {
-    pub const ALL: [Sort; 6] = [
+    pub const ALL: [Sort; 7] = [
         Sort::Popular,
+        Sort::Demand,
         Sort::Catalog,
         Sort::Lowest,
         Sort::Highest,
@@ -159,9 +162,14 @@ impl Sort {
         Sort::ZtoA,
     ];
 
+    pub fn choices(orders: bool) -> &'static [Self] {
+        if orders { &Self::ALL } else { &Self::ALL[2..] }
+    }
+
     pub fn name(self) -> &'static str {
         match self {
             Sort::Popular => "Popular",
+            Sort::Demand => "High Demand",
             Sort::Catalog => "Item Type",
             Sort::AtoZ => "A–Z",
             Sort::ZtoA => "Z–A",
@@ -287,6 +295,9 @@ pub struct Profile {
     pub favorites: BTreeSet<String>,
     pub loader_favorite_initialized: bool,
     pub sort: Sort,
+    /// Saved High Demand: older builds can't read that `sort` and would drop the whole file.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub high_demand: bool,
     pub my_orders: OrderPreferences,
     pub auction_sort: usize,
 }
@@ -331,13 +342,14 @@ pub enum Page {
     /// An item, and the list page to go back to.
     Item(String, Origin, usize),
     Quantity(String, bool),
+    QuickOffer(String),
     Options,
 }
 
 impl Page {
     pub fn rows(&self) -> u8 {
         match self {
-            Self::Quantity(..) | Self::Options => 4,
+            Self::Quantity(..) | Self::QuickOffer(_) | Self::Options => 4,
             Self::Item(..) => 5,
             _ => ROWS,
         }
@@ -367,6 +379,8 @@ pub enum Cell {
     Buy(String, u32),
     Sell(String, u32),
     SellAll(String),
+    QuickOffer(String, u32),
+    QuickOfferAll(String),
     Chart(String),
     Book,
     Favorites,
@@ -406,6 +420,8 @@ pub enum Click {
     Buy(String, u32),
     Sell(String, u32),
     SellAll(String),
+    QuickOffer(String, u32),
+    QuickOfferAll(String),
     Chart(String, Chart),
     /// Open a scoped search prompt.
     Search,
@@ -663,7 +679,29 @@ impl Menus {
                     )
                 });
             }
-            Sort::Popular | Sort::Catalog => {}
+            Sort::Demand if market.config.orders.enabled => {
+                items.sort_by_cached_key(|id| {
+                    let bought = prices.demand.get(id).copied().unwrap_or_default();
+                    let p = prices
+                        .live
+                        .get(id)
+                        .copied()
+                        .unwrap_or_else(|| market.price(id));
+                    let base = market.base(id);
+                    let unit = p.buy.max(p.sell).max(base.buy).max(base.sell).max(1) as u64;
+                    let coin_demand = bought.saturating_mul(unit);
+                    let needs_sellers = summary(id).is_none_or(|s| s.asks.count == 0);
+                    let weekly = self.popular.get(id).copied().unwrap_or_default();
+                    (
+                        bought == 0,
+                        std::cmp::Reverse(coin_demand),
+                        !needs_sellers,
+                        std::cmp::Reverse(weekly),
+                        name(id),
+                    )
+                });
+            }
+            Sort::Popular | Sort::Demand | Sort::Catalog => {}
             Sort::AtoZ => items.sort_by_cached_key(name),
             Sort::ZtoA => {
                 items.sort_by_cached_key(name);
@@ -824,6 +862,19 @@ impl Menus {
                 }
                 cells[SELL_ALL] = Cell::SellAll(id.clone());
             }
+        } else if let Page::QuickOffer(id) = page {
+            title = "Quick Sell Offer".into();
+            cells[4] = Cell::Detail(id.clone());
+            let presets: &[(usize, u32)] = match prices.held {
+                0 | 1 => &[],
+                2..=16 => &[(10, 1)],
+                17..=64 => &[(10, 1), (13, 16)],
+                _ => &[(10, 1), (12, 16), (14, 64)],
+            };
+            for &(slot, n) in presets {
+                cells[slot] = Cell::QuickOffer(id.clone(), n);
+            }
+            cells[SELL_ALL] = Cell::QuickOfferAll(id.clone());
         } else if let Page::Categories(index) = page {
             let special = prices.live.contains_key(LOADER);
             let cats = categories(shop, &market.config, special);
@@ -887,6 +938,7 @@ impl Menus {
                     | Cell::Chart(_)
                     | Cell::Claim(_)
                     | Cell::Search(_)
+                    | Cell::Create(false)
             )
         {
             return Click::Nothing;
@@ -930,6 +982,10 @@ impl Menus {
             (Cell::Auctions(_), Page::Item(id, ..)) => Click::Auctions(id),
             (Cell::Book, Page::Item(id, ..)) if orders => Click::Book(id),
             (Cell::Mine, _) => Click::Mine,
+            (Cell::Create(false), Page::Item(id, ..)) if right && orders => {
+                *page = Page::QuickOffer(id);
+                Click::Show
+            }
             (Cell::Create(buy), from) => Click::Create(from, *buy),
             (Cell::Claim(_), _) if right => Click::Mail,
             (Cell::Claim(true), _) => Click::Claim,
@@ -966,9 +1022,12 @@ impl Menus {
                 Click::Show
             }
             (Cell::Sort(s), _) => {
-                let start = usize::from(!orders);
-                let choices = &Sort::ALL[start..];
-                prefs.sort = choices[step(*s as usize - start, choices.len(), right)];
+                let choices = Sort::choices(orders);
+                let current = choices
+                    .iter()
+                    .position(|choice| choice == s)
+                    .unwrap_or_default();
+                prefs.sort = choices[step(current, choices.len(), right)];
                 Click::Show
             }
             (Cell::Item(id), Page::Category(c, p)) => {
@@ -997,13 +1056,17 @@ impl Menus {
                     | Page::Category(_, p)
                     | Page::Search(p)
                     | Page::Favorites(p) => *p = *target,
-                    Page::Item(..) | Page::Options | Page::Quantity(..) => return Click::Nothing,
+                    Page::Item(..) | Page::Options | Page::Quantity(..) | Page::QuickOffer(_) => {
+                        return Click::Nothing;
+                    }
                 }
                 Click::Show
             }
             (Cell::Buy(id, n), _) => Click::Buy(id.clone(), *n),
             (Cell::Sell(id, n), _) => Click::Sell(id.clone(), *n),
             (Cell::SellAll(id), _) => Click::SellAll(id.clone()),
+            (Cell::QuickOffer(id, n), _) => Click::QuickOffer(id.clone(), *n),
+            (Cell::QuickOfferAll(id), _) => Click::QuickOfferAll(id.clone()),
             (Cell::Chart(id), _) => {
                 Click::Chart(id.clone(), if right { Chart::Week } else { Chart::Day })
             }
@@ -1165,7 +1228,7 @@ mod tests {
             ]
         );
         let mut sorts = Vec::new();
-        for _ in 0..6 {
+        for _ in 0..7 {
             assert_eq!(
                 m.click(&shop, &market, 1, 15, &Default::default()),
                 Click::Show
@@ -1175,6 +1238,7 @@ mod tests {
         assert_eq!(
             sorts,
             [
+                Sort::Demand,
                 Sort::Catalog,
                 Sort::Lowest,
                 Sort::Highest,
@@ -1471,6 +1535,91 @@ mod tests {
                 &Default::default()
             ),
             None
+        );
+    }
+
+    #[test]
+    fn demand_sort_ranks_by_24h_buyer_spend_and_keeps_popular_default() {
+        let (shop, mut market) = small();
+        market.config.orders.enabled = true;
+        let mut m = Menus::default();
+        assert_eq!(m.prefs_of(1).sort, Sort::Popular);
+
+        m.views.insert(1, (Some(3), Page::Category(0, 0)));
+        m.prefs.entry(1).or_default().sort = Sort::Demand;
+        let mut prices = Prices::default();
+        // banana: 10 bought * 30c = 300c; apple: 100 bought * 10c = 1000c; diamond: 2 * 200c = 400c; coal: 0
+        prices.demand.insert("minecraft:banana".into(), 10);
+        prices.demand.insert("minecraft:apple".into(), 100);
+        prices.demand.insert("minecraft:diamond".into(), 2);
+        let mut page = Page::Category(0, 0);
+        let (cells, _) = m.snapshot(&shop, &market, 1, &Default::default(), &prices, &mut page);
+        let order: Vec<&str> = cells
+            .iter()
+            .filter_map(|c| match c {
+                Cell::Item(id) => Some(id.trim_start_matches("minecraft:")),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(order, ["apple", "diamond", "banana", "coal"]);
+
+        // Right-clicking Sell Offer on an item page opens the Quick Sell Offer quantity picker.
+        let mut item_page = Page::Item("minecraft:diamond".into(), Origin::Category(0), 0);
+        m.views.insert(1, (Some(4), item_page.clone()));
+        let (item_cells, _) = m.snapshot(
+            &shop,
+            &market,
+            1,
+            &Default::default(),
+            &prices,
+            &mut item_page,
+        );
+        m.shown.insert(1, item_cells);
+        assert_eq!(
+            m.dispatch(1, 33, false, true),
+            Click::Create(item_page, false)
+        );
+        assert_eq!(m.dispatch(1, 33, true, true), Click::Show);
+        assert_eq!(m.views[&1].1, Page::QuickOffer("minecraft:diamond".into()));
+        let mut quick_page = m.views[&1].1.clone();
+        let quick_prices = Prices {
+            held: 65,
+            ..Default::default()
+        };
+        let (quick_cells, quick_title) = m.snapshot(
+            &shop,
+            &market,
+            1,
+            &Default::default(),
+            &quick_prices,
+            &mut quick_page,
+        );
+        assert_eq!(quick_title, "Quick Sell Offer");
+        assert_eq!(quick_cells[4], Cell::Detail("minecraft:diamond".into()));
+        assert_eq!(
+            quick_cells[10],
+            Cell::QuickOffer("minecraft:diamond".into(), 1)
+        );
+        assert_eq!(
+            quick_cells[12],
+            Cell::QuickOffer("minecraft:diamond".into(), 16)
+        );
+        assert_eq!(
+            quick_cells[14],
+            Cell::QuickOffer("minecraft:diamond".into(), 64)
+        );
+        assert_eq!(
+            quick_cells[SELL_ALL],
+            Cell::QuickOfferAll("minecraft:diamond".into())
+        );
+        m.shown.insert(1, quick_cells);
+        assert_eq!(
+            m.dispatch(1, 12, false, true),
+            Click::QuickOffer("minecraft:diamond".into(), 16)
+        );
+        assert_eq!(
+            m.dispatch(1, SELL_ALL, false, true),
+            Click::QuickOfferAll("minecraft:diamond".into())
         );
     }
 }

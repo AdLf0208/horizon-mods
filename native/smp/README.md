@@ -55,7 +55,7 @@ header and footer).
 | `/playtime [player]` | how long you (or a player who is on) have played here |
 | `/claim`, `/claim info`, `/unclaim` | claims the chunk you stand in (all its height), says whose it is, frees it (`smp.claims.override`: anyone's) |
 | `/chunkloader` | buy a first Chunk Loader or manage placed loaders, prepaid time and refunds |
-| `/claim settings` | opens a chest menu of 20 toggles for all your land: click a toggle (or its dye below it) to turn it on or off; saved at once. They apply to visitors only (anyone but you, those you `/trust`, your team when `/claim trust-team` is on, and holders of `smp.claims.override`); members keep full access. See *Claim settings* under Claims |
+| `/claim settings` | opens a chest menu of 21 toggles for all your land: click a toggle (or its dye below it) to turn it on or off; saved at once. They apply to visitors only (anyone but you, those you `/trust`, your team when `/claim trust-team` is on, and holders of `smp.claims.override`); members keep full access. See *Claim settings* under Claims |
 | `/claim show` | toggles walls for you only, until you toggle it off: full-height translucent walls (text displays only your client holds) on every border between claims within four chunks of you, seen from far away. Green is yours or a trusting owner's, red someone else's, free land is not drawn; the chunks of one claim share a single outer wall |
 | `/claims` | your claim areas, one line each under a dimension heading, how many chunks you may hold, and who you trust |
 | `/claims map` | the claimed chunks around you in the chat, 11 by 11 chunks with north up: `O` where you stand, `#` yours, `+` an owner who trusts you, `X` someone else's, `-` free |
@@ -323,12 +323,12 @@ A loader marked **Ready** keeps its prepaid time while other sources already sim
 Overlapping loaders share coverage in placement order.
 While **In use** it spends one second per 20 server ticks with the whole area verified. Natural mob spawning needs a player.
 
-**Claim settings.** `/claim settings` opens a chest menu of 20 toggles, one set for all of an owner's chunks, saved in
+**Claim settings.** `/claim settings` opens a chest menu of 21 toggles, one set for all of an owner's chunks, saved in
 `claims.json`. They apply to visitors only; the owner, players they trust, their team (`/claim trust-team`) and holders of
 `smp.claims.override` keep full access. A block, item or entity that is in no category below stays protected, so a gap
 in the lists never opens land to visitors.
 
-- *Visitors may*, each off by default but trading: break blocks (crops also count for farming); place blocks (a crop also
+- *Visitors may*, each off by default except trading and homes: break blocks (crops also count for farming); place blocks (a crop also
   for farming); doors, trapdoors and fence gates; redstone (buttons, levers, pressure plates, repeaters, comparators, note
   blocks, daylight sensors, tripwire hooks); containers (chests, barrels, shulker boxes, hoppers, dispensers, droppers,
   furnaces, smokers, blast furnaces, brewing stands, crafters); crafting stations (crafting table, anvil, enchanting
@@ -337,6 +337,11 @@ in the lists never opens land to visitors.
   shear, milk, leash, name, saddle); item frames, armor stands and paintings; boats and minecarts (ride, place, break);
   trading with villagers and wandering traders (**on** by default; leading, naming and shearing a villager are the
   animals').
+- *Set homes* (**on** by default) covers personal and team homes. Turning it off removes visitors’ existing homes
+  in all your claims, including homes saved before you claimed the land. Losing the last source of trust removes them
+  too. Team homes follow the player who set them. Each traveller also needs access. These permanent destinations
+  require ownership or trust even for staff with a temporary claim override.
+  A player whose home is removed is told which one and why, at their next login if they are offline.
 - *The world may come in* (off by default: kept out): fluids flowing in from outside (and dispensed water or lava),
   fire spreading in, lava lighting it and dispensed fire, explosions breaking the claim's blocks (its animals and
   frames stay spared), projectiles from outside hitting its blocks (a shot at an animal, frame or vehicle follows that

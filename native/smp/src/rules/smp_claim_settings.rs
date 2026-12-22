@@ -11,7 +11,7 @@ use super::smp_claims::PROTECTED;
 /// One setting of an owner's land.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Toggle {
-    // What visitors may do (default off, but trading).
+    // What visitors may do (default off, except trading and homes).
     BreakBlocks,
     PlaceBlocks,
     Doors,
@@ -25,6 +25,7 @@ pub enum Toggle {
     Frames,
     Vehicles,
     Trading,
+    Homes,
     // What the world may do on the land from outside it (default off: kept out).
     Fluids,
     Fire,
@@ -45,7 +46,7 @@ pub enum Group {
 }
 
 impl Toggle {
-    pub const ALL: [Toggle; 20] = [
+    pub const ALL: [Toggle; 21] = [
         Toggle::BreakBlocks,
         Toggle::PlaceBlocks,
         Toggle::Doors,
@@ -59,6 +60,7 @@ impl Toggle {
         Toggle::Frames,
         Toggle::Vehicles,
         Toggle::Trading,
+        Toggle::Homes,
         Toggle::Fluids,
         Toggle::Fire,
         Toggle::Explosions,
@@ -84,6 +86,7 @@ impl Toggle {
             Toggle::Frames => "frames",
             Toggle::Vehicles => "vehicles",
             Toggle::Trading => "trading",
+            Toggle::Homes => "homes",
             Toggle::Fluids => "fluids",
             Toggle::Fire => "fire",
             Toggle::Explosions => "explosions",
@@ -100,7 +103,7 @@ impl Toggle {
 
     /// What the toggle is without any setting: the land as it was before settings.
     pub fn default_on(self) -> bool {
-        matches!(self, Toggle::Trading | Toggle::Pvp)
+        matches!(self, Toggle::Trading | Toggle::Homes | Toggle::Pvp)
     }
 
     pub fn group(self) -> Group {
@@ -136,6 +139,7 @@ impl Toggle {
             Toggle::Frames => "Frames and stands",
             Toggle::Vehicles => "Boats and minecarts",
             Toggle::Trading => "Trading",
+            Toggle::Homes => "Set homes",
             Toggle::Fluids => "Fluids from outside",
             Toggle::Fire => "Fire from outside",
             Toggle::Explosions => "Explosions",
@@ -162,6 +166,7 @@ impl Toggle {
             Toggle::Frames => "minecraft:item_frame",
             Toggle::Vehicles => "minecraft:oak_boat",
             Toggle::Trading => "minecraft:emerald",
+            Toggle::Homes => "minecraft:compass",
             Toggle::Fluids => "minecraft:water_bucket",
             Toggle::Fire => "minecraft:flint_and_steel",
             Toggle::Explosions => "minecraft:tnt",
@@ -193,6 +198,7 @@ impl Toggle {
             Toggle::Animals => "Hurt, breed, feed, shear, milk, leash, name and saddle animals.",
             Toggle::Frames => "Use and break item frames, armor stands and paintings.",
             Toggle::Vehicles => "Ride, place and break boats and minecarts.",
+            Toggle::Homes => "Set personal and team homes.",
             Toggle::Trading => "Trade with villagers and wandering traders.",
             Toggle::Fluids => "Water and lava may flow in from outside.",
             Toggle::Fire => "Fire and lava may spread in from outside.",
@@ -349,17 +355,17 @@ pub struct Cell {
 pub const ROWS: u8 = 6;
 pub const SIZE: usize = 54;
 pub const BACK: usize = SIZE - 9;
-const INFO: usize = 25;
+const INFO: usize = 53;
 const FILLER: &str = "minecraft:gray_stained_glass_pane";
 
-/// Where a toggle's icon is, its on or off dye one row below: the 13 visitor toggles in two rows, then the world
+/// Where a toggle's icon is, its on or off dye one row below: the 14 visitor toggles in two rows, then the world
 /// toggles and PvP.
 fn icon_slot(toggle: Toggle) -> usize {
     let n = Toggle::ALL.iter().position(|&t| t == toggle).unwrap_or(0);
     match n {
         0..=6 => 1 + n,
-        7..=12 => 19 + (n - 7),
-        _ => 37 + (n - 13),
+        7..=13 => 19 + (n - 7),
+        _ => 37 + (n - 14),
     }
 }
 
@@ -394,6 +400,13 @@ pub fn layout(on: &dyn Fn(Toggle) -> bool) -> Vec<Cell> {
                 },
                 color,
             ));
+            if t == Toggle::Homes {
+                if state {
+                    lore.push(("Turning this off deletes visitors' homes.".into(), "red"));
+                } else {
+                    lore.push(("Revoking trust also deletes their homes.".into(), "gray"));
+                }
+            }
             lore.push((
                 format!("Click to turn {}.", if state { "off" } else { "on" }),
                 "yellow",
@@ -452,7 +465,7 @@ mod tests {
     #[test]
     fn defaults_are_todays_behaviour() {
         let on: Vec<Toggle> = Toggle::ALL.into_iter().filter(|t| t.default_on()).collect();
-        assert_eq!(on, vec![Toggle::Trading, Toggle::Pvp]);
+        assert_eq!(on, vec![Toggle::Trading, Toggle::Homes, Toggle::Pvp]);
     }
 
     #[test]
@@ -460,7 +473,7 @@ mod tests {
         let mut keys: Vec<&str> = Toggle::ALL.iter().map(|t| t.key()).collect();
         keys.sort_unstable();
         keys.dedup();
-        assert_eq!(keys.len(), 20);
+        assert_eq!(keys.len(), 21);
         for t in Toggle::ALL {
             assert_eq!(Toggle::from_key(t.key()), Some(t));
         }
@@ -606,7 +619,7 @@ mod tests {
         let before = slots.len();
         slots.dedup();
         assert_eq!(before, slots.len(), "no slot twice");
-        assert_eq!(before, 41, "20 icons, 20 dyes and the note");
+        assert_eq!(before, 43, "21 icons, 21 dyes and the note");
         assert!(slots.iter().all(|&s| s < SIZE));
         for t in Toggle::ALL {
             assert_eq!(at_slot(icon_slot(t)), Some(t));
