@@ -30,6 +30,55 @@ changelog = """Fourth elemental crop: fire (0.2.36): fire_seeds/fire_crop with E
 """
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "9c53391871b3397badfd85d4f0770d7e7c02a7e1762fbf226a8bd9a5603d1c3a"
+changelog = """The third ELEMENTAL crop, WATER (0.2.35): water crop/seeds/essence, agglomeratio 2x2 craft, seed recipe, water essence -> water bucket conversion; runtime/support changes, 17 tests. In game: water_seeds on farmland -> mysticalagriculture:water_crop[age=0]; after 220 ticks age 0->7; age 7 drops 1 water_essence + 1 water_seeds; age 0 drops 0 essence + 1 seeds; recipes with controls empty; inverted SELFTEST FAIL EXIT:1 naming water age-7 drop. Red 50821208792 e2e FAIL cannot give water_seeds EXIT:1 (cell collision fixed 50841802874); green 50921478953 (17 passed, clippy 0 warnings, package x2 identical 263,643 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 28 frames read-open/deleted). Package sha256 9c53391871b3397badfd85d4f0770d7e7c02a7e1762fbf226a8bd9a5603d1c3a."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "0581ed4d12842df16e73548450786306000e7f4d141a8448eab7d0d8f020c220"
+changelog = """Second ELEMENTAL crop earth: earth crop (CropTier.ELEMENTAL value 1, inferium essence/farmland), earth_agglomeratio (2x2 short grass/gravel/dirt/clay ball) and seed recipe (MEM/ESE/MEM: 4 inferium + 4 agglomeratio + 1 prosperity seed base); in game earth growth after 220 ticks age 0->7, drops 1 earth_essence + 1 earth_seeds, young crop 0 essence + 1 seeds, agglomeratio/seed craft cases with wrong-material controls null. Red hosted 50796792201 (cannot give earth_seeds FAIL EXIT:1); green 50799396756 (17 passed 0 failed, clippy 0 warnings, package x2 identical 258,575 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 27 frames read-open/deleted). Package sha256 0581ed4d12842df16e73548450786306000e7f4d141a8448eab7d0d8f020c220."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "082ce1d71e51e679fcf522f490a90ad367a8cb85a61f9824bbbff629a6c9b86b"
+changelog = """First elemental crop: AIR (ModCrops AIR = CropTier.ELEMENTAL value 1, inferium essence/farmland); material air_agglomeratio (2x2 glass bottle/gravel/dirt/clay ball), seed recipe MEM/ESE/MEM with inferium essence, no air-essence conversion, no air loot table (code drops); carried/generated content 20 files + runtime/support + e2e/craft_check/carry_content. 17 tests, fmt/clippy EXIT:0 (0 warnings); hosted red 50766264421 (cannot give air_seeds EXIT:1), green 50770576957 (17 passed, BUILD_CMP=identical 253,840 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=26 read-open/deleted; air_seeds on farmland -> air_crop age=0, growth 220 ticks age 0->7, drops air_essence 1 + air_seeds 1, 0 agglomeratio, young crop 1 seed 0 essence; inverted SELFTEST=1 FAIL EXIT:1 the air age-7 crop dropped 1 air_essence). Package sha256 082ce1d71e51e679fcf522f490a90ad367a8cb85a61f9824bbbff629a6c9b86b."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "1d695f16c7cd47b5a30fd87863204b3717faa2f191521df05d101207c3c266c0"
+changelog = """EXPERIENCE crop family (tier 4): experience_crop/experience_seeds/experience_essence through the generic harvest_resource formula; component-carrying experience_capsule (XP component, singleton, 2 soulium ingot + 2 soul glass); typed seed ingredient reading XP by value across NBT widths (platform finding: neoforge:components numeric narrowing); droplet conversion (8-essence ring -> 8 droplets) and bottle recipe. 17 tests, 0 clippy warnings; hosted red 50689240519 (cannot give experience_seeds EXIT:1), intermediate harness fixes 50709156835/50737451332/50735763518, green 50748801981 SHOT_GATE=PASS frames=25 (read-open/deleted), default e2e PASS EXIT:0 (experience growth PASS after 160 ticks: age 0->7; experience loot PASS: age 7 -> 1 experience_essence + 1 experience_seeds, 0 capsule; 1200-XP seed craft, droplet and bottle cases), inverted SELFTEST EXIT:1 (experience age-7 crop dropped 1 experience_essence, selftest expects 0). Package built twice byte-identical (245,926 B, sha256 1d695f16c7cd47b5a30fd87863204b3717faa2f191521df05d101207c3c266c0), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "be1703bc341b9a16309a0693333c56a8d753b6ecb3bc3ee19e20c11f57ae14bf"
+changelog = """Tier-4 end crop: end_seeds/end_essence, end_agglomeratio, seed recipe (4 imperium essence + 4 agglomeratio + prosperity seed base), essence conversions, age-7 harvest 1 end_essence + 1 end_seeds and young-crop seed drop; 16 tests, 0 warnings; hosted red 50675103704 (cannot give end_seeds), green 50676550539 SHOT_GATE=PASS frames=24 (all read-open/deleted), default e2e PASS EXIT:0 (growth age 0->7 after 180 ticks, harvest drops, young drops, agglomeratio/seed/conversions with controls) and SELFTEST EXIT:1 naming observed drops. Package built twice byte-identical (231,102 B, sha256 be1703bc341b9a16309a0693333c56a8d753b6ecb3bc3ee19e20c11f57ae14bf), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "4ee555e377dd473341a7b58c172fba440c092822d4778e43769b928b137cbce5"
+changelog = """Tier-2 honey crop: honey_seeds/honey_essence, honey_agglomeratio, seed recipe (prudentium essence + prosperity seed base), essence conversions, age-7 harvest 1 honey_essence + 1 honey_seeds and young-crop seed drop; 16 tests, 0 warnings; hosted red 50661398210 (honey_seeds missing), green 50664876200 SHOT_GATE=PASS frames=23 (all read-open/deleted), default e2e PASS EXIT:0 (growth age 0->7 after 520 ticks, harvest drops, young drops, agglomeratio/seed/conversions crafted with controls) and SELFTEST EXIT:1 naming observed drops. Package built twice byte-identical (224,127 B, sha256 4ee555e377dd473341a7b58c172fba440c092822d4778e43769b928b137cbce5), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"

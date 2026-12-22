@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.38"
+published = "2026-12-21"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "15c6d8e7506d9742711b99f6698cd7a6bf2b2b2dcb5e33287e89ab8876708402"
+changelog = """Endergenic Generator GUI (GuiEndergenic) as menu type + screen: runtime EndergenicStats 5-second statistics window, WINDOW_TICKS, five event counters on Endergenic, endergenic_menu_data, displayed_endergenic_energy, energy_bar_width, ENDERGENIC_MENU_SCALE=160 (i16 wire value; usual 32 overflows 5,000,000 FE buffer); support rftoolspower:endergenic_menu (1 carrier slot, 6 data slots), 190x110 screen with horizontal energy bar and Gain/Lost/Launched/Chances lines, empty-hand click opens menu, /rftoolspower endergenicui; content endergenic_menu.json; e2e FL phase with differential click and SELFTEST=endergenic-gui. In game FL frame Gain 2 Lost 1 Launched 0 Chances 1 matching parsed window, empty bar 160/5,000,000. Red hosted 50741624378 (265 passed 4 failed EXIT:101); green 50832732764 (269 passed 0 failed, clippy 0 warnings, package x2 identical 293,155 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 10 frames read-open/deleted). Package sha256 15c6d8e7506d9742711b99f6698cd7a6bf2b2b2dcb5e33287e89ab8876708402.
+"""
+
+[[versions]]
 version = "0.1.37"
 published = "2026-12-19"
 game = "26.3"

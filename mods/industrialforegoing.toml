@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-21"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "3001f8dcf2e9879b58a30f3644f2ddbaea26d11963b20419fed92ddd555a06f8"
+changelog = """Sludge Refiner: fill-only 8,000 mB sludge tank, 15-slot output, 10,000 FE buffer at 40 FE/tick on the shared 100-tick bar; a completion needs 500 mB, draws one item from the industrialforegoing:sludge tag, inserts it only when the output has room, then drains exactly 500 mB. Implemented the two remaining pure methods in src/sludge.rs; 927 tests, 0 clippy warnings; hosted fmt red 50720247490, TDD red 50721593660 (915 passed 12 failed at sludge todo!()), green 50750274748 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0, inverted SELFTEST=sludge FAIL EXIT:1 (the 500 mB an operation drains is 0, expected 1). Package built twice byte-identical (884,125 B, sha256 3001f8dcf2e9879b58a30f3644f2ddbaea26d11963b20419fed92ddd555a06f8), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.51"
 published = "2026-12-18"
 game = "26.3"
