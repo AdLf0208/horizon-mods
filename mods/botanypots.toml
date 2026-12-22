@@ -40,6 +40,71 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-22"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "3f8c2e0b0f14a97e40466849c1b5d8a4bd782e5e9b81eb0b77f50f6df0d61f96"
+changelog = """The vine and lichen crops (0.2.37): 4 rows (cave_vines with glow_berries seed/produce, twisting_vines, weeping_vines, glow_lichen), [Crop; 50], 3 tests; glow_lichen loot table carried (1374 files, 0 pending); e2e vine phase five pots; manifests 0.2.37. In game: pot with dirt+glow_berries reads soil=minecraft:stone seed=minecraft:glow_berries growth=0/1200 on stone control; vine crops grow on nylium/netherrack and glow lichen on dirt with harvest cycle. Red 50922199381 (69 passed 3 failed EXIT:101; fmt 50921408196, 50923682125); green 50925225094 (72 passed 0 failed, clippy 0 warnings, package x2 identical 543,939 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 33 frames, 1 frame claimed read-open/deleted). Package sha256 3f8c2e0b0f14a97e40466849c1b5d8a4bd782e5e9b81eb0b77f50f6df0d61f96."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "eba895fcd5b9f21601ab0c215c55ec1c668a3d390f980c56ac271511375f04f4"
+changelog = """The twelve flower crops: CROPS is now [Crop; 46] adding 12 flower rows (each flower its own seed and produce, 1200 default, dirt tag; wither rose Soil::AnyOf([dirt, soul_sand]) in jar order); no glue change (crop.soil.accepts walks AnyOf); new flower e2e phase on fresh z=PZ-15 row (poppy full cycle, stone control, wither rose on soul sand and dirt) with new flower-pot screenshot in same default leg. In game: poppy readout growth=8/1200 soil=minecraft:dirt seed=minecraft:poppy ready=false; required growth 1200; growth over 40 ticks 16->60 (+44); stone control 0; harvest 1 poppy; post-harvest growth=48/1200 seed=minecraft:poppy; wither rose on soul sand 15->60 (+45) and dirt 12->56 (+44). Red hosted 50840602307 (67 passed 2 failed EXIT:101); green 50845782601 (69 passed 0 failed, clippy 0 warnings, package x2 identical 542,423 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=32, new frame read-open/deleted). Package sha256 eba895fcd5b9f21601ab0c215c55ec1c668a3d390f980c56ac271511375f04f4."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a50e6f7687474703e42cf42446bad762e0562e817fc67b3800fdf6b2fcddfe60"
+changelog = """Melon crop row (CROPS [Crop; 34]): melon seeds as seed/produce, minecraft:melon_stem as block, age 7, 1200 default, dirt soil tag, drops = vanilla minecraft:blocks/melon table. In game melon readout growth=8/1200 soil=minecraft:dirt seed=minecraft:melon_seeds ready=false; required growth 1200; growth over 40 ticks 15->60 (+45); stone control 0; melon harvest 6 melon slice(s); after harvest growth=36/1200 seed kept ready=false. Red hosted 50820912650 (66 passed 1 failed EXIT:101); green 50825346726 (67 passed 0 failed, clippy 0 warnings, package x2 identical 541,192 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 31 frames read-open/deleted). Package sha256 a50e6f7687474703e42cf42446bad762e0562e817fc67b3800fdf6b2fcddfe60."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "445fd6397fee78ce70e43aff1ea1cf8b4df42859a42b4e7de258497fa611fc3f"
+changelog = """Nether fungus pair: crimson_fungus and warped_fungus crops (CROPS [Crop; 33]) with soil bookshelf:either of minecraft:nylium OR botanypots:soil/nether, 1200 default, carried jar fungus tables (carry_content.py 1373 files 0 pending), declared data/minecraft/tags/item/nylium.json (26.3 ships #minecraft:nylium only as a block tag). In game: crimson pot soil=crimson_nylium seed=crimson_fungus required 1200 growth 20->65 harvests 1 crimson fungus resets keeping seed; warped 20->66 harvests 1 warped fungus; stone control 0; netherrack 20->66 proving soil/nether. Red hosted 50780490061 (64 passed 2 failed EXIT:101); green 50781303368 (66 passed 0 failed, clippy 0 warnings, package x2 identical, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1; e2e rerun passed after lily-pad flake); final package run 50801605587 (540,855 B, SHOT_GATE=PASS 30 frames, 1 read-open). Package sha256 445fd6397fee78ce70e43aff1ea1cf8b4df42859a42b4e7de258497fa611fc3f."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a330f21dbeec6c2e99591457519ede85818ba9d19a0896ec2828340b2691b803"
+changelog = """Sculk family remainder: sculk_catalyst/sculk_sensor/sculk_shrieker at 6000 sharing the carried bloom table; sculk_vein at 1200 rolling its newly carried table; CROP_LOOT_TABLES gains sculk_vein.json; new e2e phase X50-X52 at z=PZ-12 with bone_meal_to_ready_long and a new frame. 64 tests, 0 clippy warnings; hosted red 50745315270 (62 passed 2 failed EXIT:101), green 50747915378 SHOT_GATE=PASS frames=29 (1 read-open/deleted), default e2e PASS EXIT:0 (catalyst pot growth=11/6000 soil=minecraft:sculk seed=minecraft:sculk_catalyst required 6000 +47 over 40 ticks; stone control 0; bone meals to ready and one click harvested exactly 1 sculk, reset to 46/6000 keeping seed; vein pot required 1200, click harvested 1 sculk vein, reset keeping seed), inverted SELFTEST=1 FAIL EXIT:1 (ready pot comparator read 15, not inverted 0). Package built twice byte-identical (539,093 B, sha256 a330f21dbeec6c2e99591457519ede85818ba9d19a0896ec2828340b2691b803), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "942337225eea5825d60b2de91fcd00a8b365bd8a54cee01b8dea899f8dbab787"
+changelog = """Coral family: ten coral crop files (fire/tube/brain/bubble/horn, each coral + fan) on #botanypots:soil/water, each rolling its colour's carried botanypots-namespace table; 10 Crop rows CROPS: [Crop; 27], 5 new tables; 62 tests, 0 warnings; hosted red 50724120938 (60 passed 2 failed), green 50726898766 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (coral readout soil=minecraft:water_bucket seed=minecraft:fire_coral ready=false; required growth 1200; growth 16->60 +44; harvest fire_coral x1, pot reset, seed kept; fan pot harvest fire_coral_block x1; stone control 0 after 40 ticks) and SELFTEST EXIT:1. Package built twice byte-identical (537,888 B, sha256 942337225eea5825d60b2de91fcd00a8b365bd8a54cee01b8dea899f8dbab787), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "e0ce84cdb36bfb94cbf1c032883af707ead4e614928b4d79ede4f4e0ee743ee7"
+changelog = """Sculk crop: 17th Crop row (block minecraft:sculk, soil #botanypots:soil/sculk, grow_time 2400 first non-default, drops botanypots:botanypots/minecraft/crop/sculk_bloom carried in 26.3 predicate shape type key); 60 tests, 0 warnings; hosted red 50685880663 (59 passed 1 failed), green 50709931108 SHOT_GATE=PASS frames=28 (1 read-open/deleted), default e2e PASS EXIT:0 (growth 15->60 +45/40 ticks, stone control 0, ready 2400/2400, harvest 1 in inventory, seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (534,797 B, sha256 e0ce84cdb36bfb94cbf1c032883af707ead4e614928b4d79ede4f4e0ee743ee7), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "884b0e21742cfef408e5c8e96b191edeb60c2b6c9d4f4b466a67407ef1a87afe"
+changelog = """Torchflower crop: Crop.seeds slice accepts torchflower_seeds or torchflower; crop_for_seed accepts any member; torchflower row seeds both, block/produce minecraft:torchflower, age 0, 1200 ticks, dirt tag; CROPS 16; 59 tests, 0 warnings; hosted red 50670177767 (58 passed 1 failed), green 50677116808 SHOT_GATE=PASS frames=26 (1 read-open/deleted), default e2e PASS EXIT:0 (torchflower_seeds pot grows/harvests, torchflower flower grows same crop, stone soil control 0) and SELFTEST EXIT:1. Package built twice byte-identical (533,811 B, sha256 884b0e21742cfef408e5c8e96b191edeb60c2b6c9d4f4b466a67407ef1a87afe), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"

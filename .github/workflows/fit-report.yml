@@ -1,7 +1,7 @@
 # Which published code mods still fit the newest game build, and which API changes would switch off the most of them.
-# Informational: it changes nothing and blocks nothing; read the job summary or the fit-report artifact.
+# The scheduled run also saves rebuild candidates for official mods. No registry writes.
 # Each mod's newest version is downloaded from its own release, rehashed against its entry, and checked with
-# `cargo horizon-mod fits` (the launcher's rule) against the newest published SDK. The tool is built from that SDK's
+# `cargo horizon-mod fits` against the newest published SDK. The tool is built from that SDK's
 # own commit, because an older tool cannot read a newer SDK (.github/horizon-rev lags it). The tool only reads the
 # packages, in an empty folder with no token; scripts/fit_report.py does the rest.
 name: fit-report
@@ -32,6 +32,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -I scripts/test_fit_report.py
+      - run: python3 -I scripts/test_rebuild_official.py
       - name: The build
         id: build
         env:
@@ -64,3 +65,19 @@ jobs:
           name: fit-report
           path: ${{ runner.temp }}/fit-report/fit-report.*
           retention-days: 30
+      # No release tokens or publisher caches. Never build a downloaded mod. A candidate
+      # still needs a game smoke test and a normal registry submission.
+      - name: Prepare official Wasm candidates for review
+        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+        run: |
+          env -i HOME="$HOME" PATH="$PATH" RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}" \
+            CARGO_HOME="$RUNNER_TEMP/candidate-cargo" HORIZON_HOME="$RUNNER_TEMP/candidate-home" \
+            python3 -I scripts/rebuild_official.py . "$RUNNER_TEMP/tool/bin/cargo-horizon-mod" \
+              "$RUNNER_TEMP/fit-report/fit-report.json" "$RUNNER_TEMP/wasm-candidates"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+        with:
+          name: wasm-candidates
+          path: ${{ runner.temp }}/wasm-candidates/
+          if-no-files-found: ignore
+          retention-days: 7

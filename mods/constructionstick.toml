@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "c3ae914b511fdef1dac12ac38c4bf95a24aa36f86b84dc76c3bfb5c116d2d968"
+changelog = """Undo canRestore guard: RestoreWorld/can_restore/UndoAttempt/undo_attempt/settle_last; UndoJob.guarded so placement undo is never refused; UndoWorld queries, guarded restore + entry settle, codec guarded byte (0.2.30 saves decode unguarded), destruction journal guarded; e2e phase 32 (wall 3->0, dirt in cell, undo -> wall 2 + dirt kept, clear + undo -> wall 3); 92 tests, 0 warnings; hosted red 50500010802 (E0405 RestoreWorld/E0425 can_restore), green 50713725460 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=optionundoguard 50715978153 EXIT:1 (guarded undo restored 2 expected 3). Package built twice byte-identical (169,216 B, sha256 c3ae914b511fdef1dac12ac38c4bf95a24aa36f86b84dc76c3bfb5c116d2d968), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-19"
 game = "26.3"
