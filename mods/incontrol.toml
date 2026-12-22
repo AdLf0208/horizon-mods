@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-22"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "f612c6a8d812cee0abedafdf7984b5573efe8b514bdfe8fb029196cd41f492d2"
+changelog = """The shared-spawn distance pair minspawndist/maxspawndist (0.2.36): GenericRuleEvaluator spawn-distance rules wired into runtime/rules and lib; e2e phase 49 (far from spawn: maxspawndist 10 allows zombie=1, minspawndist 10 denies zombie=0; at spawn pair flips; at exact bound both deny; unsupported phases.json keys skipped with warning); 233 tests (+6). Red 50931307192 (5 failed, 228 passed, EXIT:101); green 50934258851 (fmt/clippy EXIT:0, 233 passed, 0 warnings, package x2 identical 132,573 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 21 frames read-open/deleted). Package sha256 f612c6a8d812cee0abedafdf7984b5573efe8b514bdfe8fb029196cd41f492d2.
+"""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-21"
 game = "26.3"
