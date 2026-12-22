@@ -30,7 +30,6 @@ const SORT: usize = 50;
 pub const EXCHANGE: usize = 50;
 const NEXT: usize = 51;
 const SEARCH: usize = 52;
-const CLOSE: usize = 53;
 const CATEGORY_SLOTS: [usize; 21] = [
     10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34,
 ];
@@ -180,7 +179,6 @@ pub enum Cell {
     Search(String),
     Balance,
     Orders,
-    Close,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -195,7 +193,6 @@ pub enum Click {
     Chart(String, Chart),
     /// Wait for the player's next chat line as the search.
     Search,
-    Close,
 }
 
 /// The categories: the shop's, then "Other" for the market's items in none.
@@ -370,7 +367,6 @@ impl Menus {
         if market.config.orders.enabled {
             cells[EXCHANGE] = Cell::Orders;
         }
-        cells[CLOSE] = Cell::Close;
         let list = match page {
             Page::Category(c, p) => Some((Origin::Category(*c), *p)),
             Page::Search(p) => Some((Origin::Search, *p)),
@@ -442,7 +438,6 @@ impl Menus {
             return Click::Nothing;
         };
         match (cells.get(slot), page.clone()) {
-            (Some(Cell::Close), _) => Click::Close,
             (Some(Cell::Orders), from) => Click::Orders(from),
             (Some(Cell::Category(..)), Page::Main) => {
                 match CATEGORY_SLOTS.iter().position(|s| *s == slot) {
@@ -773,7 +768,6 @@ mod tests {
         assert_eq!(m.views[&1].1, Page::Category(1, 0));
         assert_eq!(m.click(&shop, &market, 1, BACK), Click::Show);
         assert_eq!(m.views[&1].1, Page::Main);
-        assert_eq!(m.click(&shop, &market, 1, CLOSE), Click::Close);
         assert_eq!(m.click(&shop, &market, 1, 0), Click::Nothing);
     }
 
