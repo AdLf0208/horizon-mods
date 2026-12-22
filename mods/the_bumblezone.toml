@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.13"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "97b83b79a3784d040d882681e62250709e96110f6a9e2acb045bcfbbcd9bf39a"
+changelog = """Floor/ceiling density noises (0.1.13): vanilla NormalNoise chain in plain Rust (NoiseSpec FLOOR/CEILING xz_scale 0.66 y_scale 0.2 firstOctave -5 amplitudes [1,0.5,0.75,0.5,1,1], name_seed/md5, Xoroshiro128++, Lattice improved noise, NormalNoise octave sum, 16 gradients), TerrainNoise + final_density + ColumnTerrain per-column run scan; in-game floor column top 46 vs kept 41, ceiling 213; server probes solid/air; Python independent derivation matches 46/213 and 41/231; 42 tests (+2); red 50977143883 (40 passed 2 failed EXIT:101); green 50978710911 Sengi (fmt/clippy EXIT:0, 42 passed, 0 warnings, package x2 identical 111,339 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted). Package sha256 97b83b79a3784d040d882681e62250709e96110f6a9e2acb045bcfbbcd9bf39a.
+"""
+
+[[versions]]
 version = "0.1.12"
 published = "2026-12-22"
 game = "26.3"
