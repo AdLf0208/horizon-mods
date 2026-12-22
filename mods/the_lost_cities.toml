@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.77"
+published = "2026-12-22"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "8aa70939935efc30eeca9ed8757ff0af92b1c593c1e7e6044474889696fa41e7"
+changelog = """The street_large_bend part (0.1.77): parts/street_large_bend.json decoded (sixth of nine large-street parts, first corner shape; 511 B, 32 q + 156 l + b border), exact four-chunk sequential simulation band pair (74,162), 3 new unit tests (198->201), e2e street-large-bend quartz fill 36 blocks + read-back at (7,162,0) + vanilla-noise control 0, SELFTEST=STREETLARGEBEND inversion; manifest 0.1.77. Red 50927412977 (7 designed E0425, EXIT:101); green 50929037514 (fmt/clippy EXIT:0, 201 passed 0 failed, 0 warnings, package x2 identical 136,081 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0) + 50932337554 (SELFTEST=STREETLARGEBEND FAIL EXIT:1, 18 frames read-open/deleted). Package sha256 8aa70939935efc30eeca9ed8757ff0af92b1c593c1e7e6044474889696fa41e7.
+"""
+
+[[versions]]
 version = "0.1.76"
 published = "2026-12-21"
 game = "26.3"
