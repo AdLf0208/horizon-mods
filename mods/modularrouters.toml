@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-22"
+game = "26.3"
+file = "modularrouters.hmod"
+sha256 = "d7b36f7641db13f6a95f21c7f1388957ea1af4d35f769764cee2714685985174"
+changelog = """The Fluid Module's force_empty and regulate_absolute settings (0.2.43): runtime FluidSettings force_empty/regulate_absolute/with_flags, regulated_measure/regulation_allows/world_pour_target + 4 tests; support save keys, fluid_measure, regulation gate, target check, /modularrouters fluid <pos> <slot> <force_empty|regulate_absolute> <on|off>; e2e phase AW (7 rigs: absolute 10 drains 10, relative 10 stops, absolute 3 drains 3, relative 100 drains 100, forced pour vs plain pour, forced at stone keeps tank), generic SELFTEST EXIT:1; 198 tests (+5). Red 50923524325 (22 compile errors EXIT:101); green 50931609740 (fmt/clippy EXIT:0, 198 passed, 0 warnings, package x2 identical 341,341 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 14 frames read-open/deleted). Named SELFTEST=fluid_settings dispatch-blocked by GitHub circuit; branch ready. Package sha256 d7b36f7641db13f6a95f21c7f1388957ea1af4d35f769764cee2714685985174.
+"""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-21"
 game = "26.3"
