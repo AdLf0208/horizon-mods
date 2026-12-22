@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-22"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "91c46dfe23c86a91205675d01b11a90b073b052171ab3487c4f47754b243d1b1"
+changelog = """Tall flowers and azalea pair (0.2.39): six crop rows added (lilac, rose_bush, peony, sunflower, azalea, flowering_azalea), CROPS 55->61; in-game lilac on dirt growth 14/1200 -> 80 (+50) over 40 ticks with stone control 0; bone meal to ready and harvest returns x1 and resets; azalea and flowering azalea likewise; 75 tests (+1, red 51023192487 74 passed/1 failed, green 51030499848 Sengi; fmt/clippy/package x2 546,924 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=35). Package sha256 91c46dfe23c86a91205675d01b11a90b073b052171ab3487c4f47754b243d1b1."""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-22"
 game = "26.3"
