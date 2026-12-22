@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "f24c22b200382bc7dd36d21e707e7fae3da37c6ddd079a09ff24190fe558317f"
+changelog = """Modification Table per-card Extract selection (0.2.23): runtime CARD_SLOTS/CARD_COUNT_SLOT/upgrade_card_count/card_rect/card_at/EXTRACT_CARD_BASE/extract_button_id/extract_card_index/extract_target_at; table.rs SELECTED_CARD numbered card row drawn and hit-tested, Extract press carries the selection, server extracts the selected exact name with most-recent fallback; menu data_slots 11; in-game fortune card click + Extract gives fortune 1, magnet 0, info shows upgrades magnet; no-selection extract returns magnet; 109 tests (+3, red 51016487036 105 passed/3 failed, in-game red 51020976890, data-slot red 51026680886, green 51028989851 + final 51035569542 GitHub SELFTEST=T FAIL EXIT:1; fmt/clippy/package x2 204,151 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 16 frames read-open/deleted). Package sha256 f24c22b200382bc7dd36d21e707e7fae3da37c6ddd079a09ff24190fe558317f. Deviations: select-then-Extract (upstream extracts on card click); cards are numbered squares not item icons."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-22"
 game = "26.3"
