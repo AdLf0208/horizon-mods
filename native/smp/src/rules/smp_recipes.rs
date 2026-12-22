@@ -1137,16 +1137,26 @@ mod tests {
 
     #[test]
     fn buying_a_cheaply_listed_crafted_item_and_selling_it_back_never_earns() {
-        // Listed far below its ingredients, as cake is beside three full
-        // milk buckets.
-        let graph = [recipe("test:cake", 1, &[(&["test:milk"], 3)])];
+        // As cake and its three full milk buckets: less the buckets handed
+        // back it is worth about its price, so it is linked, while the milk
+        // alone is worth several times that.
+        let graph = [recipe("test:cake", 1, &[(&["minecraft:milk_bucket"], 3)])];
         let mut config = Config {
-            items: prices(&[("cake", 18, 18), ("milk", 56, 56)]),
+            items: prices(&[
+                ("cake", 18, 18),
+                ("minecraft:milk_bucket", 56, 56),
+                ("minecraft:bucket", 50, 50),
+            ]),
             recipe_sell: true,
             ..Config::default()
         };
         config.dynamic.spread_percent = 35.0;
         super::super::smp_market::validate(&mut config, &graph);
+        assert!(
+            Market::new(config.clone(), &graph)
+                .recipe_link("test:cake")
+                .is_some()
+        );
         for count in [1, 36, 64, 2304] {
             let mut market = Market::new(config.clone(), &graph);
             let mut coins = 0;
