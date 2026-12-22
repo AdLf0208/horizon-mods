@@ -39,6 +39,14 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-22"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "83756bb42fd4694ab522f0301de6beef700b05db1e7ffa98e2c4f6fb1a6864c8"
+changelog = """Loot held-item conditions (0.2.42): helditem/playerhelditem, offhanditem, bothhandsitem, lackhelditem, lackoffhanditem on loot.json rules; LootQuery hands via LootDrops.player resolved Host::player; lack forms documented extension; 264 tests (+2, red 51014442742 compile errors, green 51016489300 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 142,920 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 27 frames read-open/deleted). Package sha256 83756bb42fd4694ab522f0301de6beef700b05db1e7ffa98e2c4f6fb1a6864c8."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-22"
 game = "26.3"
