@@ -35,6 +35,39 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "88952821853498485ef6ae15c4772ed8dddeb3344ad01ff485472ad9e66425ca"
+changelog = """Blood Lantern carried output: the tier-0 altar crafts minecraft:soul_lantern into neovitae:blood_lantern after 320 ticks at 1,500 LP (lp 0/10000, progress 0, slot neovitae:blood_lantern x1); second altar differential with 500 LP shows progress 286->238 over 24 ticks (lost 48) and slot unchanged minecraft:soul_lantern x1. Red hosted 50766612613 (EXIT:101 missing BLOOD_LANTERN); first green 50770624029 red at harness unbound $4 (fixed reset_tanks arg); green 50784208205 (124 passed 0 failed, clippy 0 warnings, package x2 identical 245,614 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 22 frames read-open/deleted). Package sha256 88952821853498485ef6ae15c4772ed8dddeb3344ad01ff485472ad9e66425ca."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "2d7b4a102a27ef319dd4d0a5bc058d40d0557ec0f832125f2d953df2c7dac3b6"
+changelog = """Altar orb filling with soul binding: checkAction gives the slot to a bound orb; tickOrbFilling drains (int)(fillRate * 10 * (1 + consumption)) into the main tank while room >= 1000, routing to the player's Anima network otherwise (network branches recorded blocked(no-anima-network)); runtime tests for ORB_FILL_MIN_ROOM, fill_from_orb, orb_fill_rate; 123 tests, 0 clippy warnings; upstream defect fixed (cached canFill never cleared, proved by resume assertion); hosted red 50713147362 (EXIT:101 new symbols), green 50746486184 SHOT_GATE=PASS frames=20 (read-open/deleted), default e2e PASS EXIT:0 (bare orb: altar lp 0/10000, orb back at 4000; bound orb: altar lp 4000/10000, orb 0/4000; after take a diamond crafts again progress 660) and SELFTEST EXIT:1 (inverted bound orb fill 4000 expected 0). Package built twice byte-identical (242,024 B, sha256 2d7b4a102a27ef319dd4d0a5bc058d40d0557ec0f832125f2d953df2c7dac3b6), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "7a5ff1de84882bfd10d44e1da872fc152aa8fd44ee800299ddc9b80101a914bd"
+changelog = """Orb Rune family and orb tank: RUNE_ORB/RUNE_ORB_AUGMENTED, ORB_CAPACITY_PER_RUNE 0.2/0.4, orb_capacity_mod, RuneStats.orb_capacity, Altar.orb_capacity_mod, OrbStats + six ORB_STATS, orb_stats/orb_fill/anima_capacity; saved orbcapacity, readout orb N.NN, neovitae:orb_fluid component, Orb Part fills held orb from full altar via ItemPlace::edit, /neovitae orb; rune_orb + rune_2_orb twins (10 twins); 116 tests, 0 warnings; hosted red 50677171405 (25 missing symbols), green 50689161523 SHOT_GATE=PASS frames=18 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (inverted fill 4000 expected 0). Package built twice byte-identical (239,444 B, sha256 7a5ff1de84882bfd10d44e1da872fc152aa8fd44ee800299ddc9b80101a914bd), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "fb230491ccaee23dd36c00de91ffa503aaf63da2ad5c5748db7777d305a233bd"
+changelog = """Sacrifice Rune family: rune_sacrifice and rune_2_sacrifice carried (blockstates/models/textures, item/block/loot/lang/tag/creative tab, twin via gen_reinforced_runes.py 9 twins); runtime sacrifice_mod 0.1/0.2 sums into RuneStats/Altar, add_sacrifice credits (int)((1+mod)*ev) with saved sacrifice key; 111 tests, 0 warnings; hosted red 50653757333 (18 missing sacrifice symbols), green 50660994755 SHOT_GATE=PASS frames=17 (read-open/deleted), default e2e PASS EXIT:0 (4 sacrifice runes lp 24/10000, blank ring 18/10000, spike trap held+looted) and SELFTEST EXIT:1 naming 24 vs 18. Package built twice byte-identical (225,005 B, sha256 fb230491ccaee23dd36c00de91ffa503aaf63da2ad5c5748db7777d305a233bd), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
