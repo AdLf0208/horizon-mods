@@ -19,6 +19,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.18"
+published = "2026-12-22"
+game = "26.3"
+file = "utilityvest.hmod"
+sha256 = "4f33a042dc1389d86e906fdc75cfbe52bac2f71a07cdbaeee74f23dca921367a"
+changelog = """Wear source choice in upstream's order (0.1.18): wear selection follows upstream's slot order; offhand 40 before body 41; the discriminating worn-vest vs plain carried slot case now picks the vest the body names; the body slot stays excluded. 72 tests (+5); red 50932505283 (7 E0425 errors EXIT:101) with fmt-only red 50934608777 adopted; green 50940002410 (fmt/clippy EXIT:0, 72 passed, 0 warnings, package x2 identical 89,385 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=wear-source FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 4f33a042dc1389d86e906fdc75cfbe52bac2f71a07cdbaeee74f23dca921367a.
+"""
+
+[[versions]]
 version = "0.1.17"
 published = "2026-12-17"
 game = "26.3"

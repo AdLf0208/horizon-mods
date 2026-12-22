@@ -39,6 +39,63 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-21"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "5fef57305dbe9121757c92004c3879592bc5a2a3899293a39b2977c2d98a4b3f"
+changelog = """Advanced quarry fluid storage: bounded 16,000 mB fluid tank saved as engine fluids list; column/frame-edge/per-block edge drains route through pump's remove_fluid_at into tank; per-tick push ticker offers to neighbours; /quarryplus info appends tank N mB <fluid> or tank empty; tank_summary shared with plain quarry pump; 136 tests, 0 warnings; hosted red 50724569477 (E0425/E0061), green 50732700908 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (AF2 tank 1000 mB water; AF3 frame damming true, floor water, tank 1000 mB; AF4 waterlogged slab false, inventory cobblestone 1, water buckets 0, tank 1000 mB) and SELFTEST=1 + AF3TANK inversion EXIT:1 (50742864906). Package built twice byte-identical (133,939 B, sha256 5fef57305dbe9121757c92004c3879592bc5a2a3899293a39b2977c2d98a4b3f), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-21"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "f62d40bbc1d329cc66a391ea1998a6fa2bde3049c0580c91d252ba5b620cf130"
+changelog = """Advanced quarry CLEAN_UP pass: after last dig column re-walks area clearing soft block, stone, cobblestone and non-source fluid from Y-1 down to DigMinY floor, 32 successful columns per tick, free, keeps source fluids, done only when walk ends; /quarryplus info appends cleaned N; 135 tests, 0 warnings; hosted red 50684628492 (33 errors), green 50712382601 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (AF9: 0/50000 FE, mined 9 of 9, done, inventory cobblestone x8, cleaned 2, both cells air, source kept) and SELFTEST=AF9 50714845588 EXIT:1. Package built twice byte-identical (133,981 B, sha256 f62d40bbc1d329cc66a391ea1998a6fa2bde3049c0580c91d252ba5b620cf130), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "177709646d35cd391be8d97c32a55927889c91b1faf97a8fb57e7f2037ebc8ad"
+changelog = """Advanced quarry per-broken-block edge check: adv_block_edge_cells rule and breakOneBlock area.getEdgeForPos check; sealed water source at an edge of a broken column block charges extra 125 FE and sets quarryplus:frame[damming=true], no-source scene unchanged; 133 tests, 0 warnings; hosted red 50666148658 (four E0425 adv_block_edge_cells), green 50668713893 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (AF8: no source 488/50000 FE mined 9 of 9 done; sealed source 363/50000 FE = 1512+125 and frame[damming=true]) and SELFTEST=1 EXIT:1; AF8 inversion 50674582864 EXIT:1. Package built twice byte-identical (131,329 B, sha256 177709646d35cd391be8d97c32a55927889c91b1faf97a8fb57e7f2037ebc8ad), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "1e98f68fbc3dfc3f96c52fb901d3a015686f60aa9cddbef31a1f896a7b4375de"
+changelog = """Advanced quarry falling-block sweep and experience-orb sweep: CarriedState/carried_block_id pure rules, sweep_falling_blocks reads BlockState through EntityRef::nbt, resolves block_key+block_item and stores whole before discarding; 132 tests, 0 warnings; hosted red 50647466128 (missing CarriedState symbols), green 50651585979 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (AF6 falling stone stored as 1 stone after 500 FE, 0 FE none; AF7 orb gives 7 exp), inversions 50655962191 and 50658800879 both EXIT:1. Package built twice byte-identical (130,338 B, sha256 1e98f68fbc3dfc3f96c52fb901d3a015686f60aa9cddbef31a1f896a7b4375de), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "cc1b6a62abb979af15efc8e87f606030ec82ad11397ec7bda448c1a9ae7661bd"
+changelog = """Advanced quarry column sweeps: adv_sweep_box pure rule + every column target sweeps item entities, XP orbs (exp module) and chest minecarts in column box [x-5,floorY-5,z-5]..[x+5,machineY-1,z+5]; shared sweep helpers with plain quarry; falling-block sweep recorded gap; 131 tests, 0 warnings; hosted red 50636301706 (2 E0425 adv_sweep_box), green 50637581919 SHOT_GATE=PASS frames=12 (12+12 deleted) and AF5 inversion 50640366632, default e2e PASS EXIT:0 (at x=500 not %3, 3-diamond entity stored/removed -> 287/50000 FE mined 1 of 1 done inventory diamond x3 cobblestone x2; 6-block entity stays; chest cart 2 diamonds stored cart removed) and SELFTEST EXIT:1. Package built twice byte-identical (128,757 B, sha256 cc1b6a62abb979af15efc8e87f606030ec82ad11397ec7bda448c1a9ae7661bd), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "f776c7f64d12632ac19340fbb444ccbb7dc65380a8f6ef0bc2cb7c8bebf146b7"
+changelog = """Advanced quarry bucket pickup of column fluids: fluid_removal classifies cell, BucketPickup (waterlogged slab) picked up via LevelRef::pickup_fluid in transaction and bucket stored as item (bucket_items whole water/lava) in nine slots instead of air; 130 tests, 0 warnings; hosted red 50627350517 (6 E0425 bucket_items), green 50628018612 SHOT_GATE=PASS frames=22 (11+11) and AF4 inversion 50630733658, default e2e PASS EXIT:0 (AF4 207/50000 FE mined 1 of 1 done inventory cobblestone x1 water_bucket x1; slab stays oak_slab waterlogged=false) and SELFTEST EXIT:1. Package built twice byte-identical (127,806 B, sha256 f776c7f64d12632ac19340fbb444ccbb7dc65380a8f6ef0bc2cb7c8bebf146b7), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "b882b267d025eb46b1ca07c82577a442c686d76d3a2d5dae928f8fb1afe9412b"
+changelog = """Advanced quarry frame-edge fluids: adv_edge_cells eight XZ cells around each target column and extended adv_column_charge (125 FE per edge fluid), adv_machine_tick sweeps strict y>floor and dams with quarryplus:frame[damming=true]; 129 tests, 0 warnings; hosted red 50616333398 (E0061/E0425), green 50618701697 SHOT_GATE=PASS frames=10, AF3 inversion 50620934932 EXIT:1, default e2e PASS EXIT:0 (no-edge 332/50000 FE; edge scene 207/50000 FE = 500-123-45-125 with frame damming=true and floor water untouched). Package built twice byte-identical (126,935 B, sha256 b882b267d025eb46b1ca07c82577a442c686d76d3a2d5dae928f8fb1afe9412b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-20"
 game = "26.3"
