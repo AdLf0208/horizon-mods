@@ -22,6 +22,15 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.9"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "bfeaf14bc2549543c5e9f4f66dbba80b93b03bc5a8e541ea515b913a6f5f47fc"
+changelog = """Encased cross connectors (0.1.9): andesite/brass encased cross connector blocks, right-click casing consumption outside creative replaces cross in place keeping axis, sneak wrench strips casing; JUNCTIONS 5->7, met_from_state forwards encased crosses as Cross; in-game andesite casing change with casing -1, perpendicular pin fwd, axis pin stop, break drops 1 cross_connector, brass encased, wrench strip forwards; 48 tests (+4); reds 50974567912/50975712072 (44 passed 4 failed)/50978371530 (compile); green 50979667401 GitHub (fmt/clippy EXIT:0, 48 passed, 0 warnings, package x2 identical 60,908 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 bfeaf14bc2549543c5e9f4f66dbba80b93b03bc5a8e541ea515b913a6f5f47fc.
+"""
+
+[[versions]]
 version = "0.1.8"
 published = "2026-12-22"
 game = "26.3"
