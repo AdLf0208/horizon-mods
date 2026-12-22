@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-22"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "59d661cc2983bf12f0e199363cda6f8ff20af9beb4fbb0d396b432202dd0dd5d"
+changelog = """Loot conditions from roll origin (0.2.37): loot.json rules read minheight/maxheight (inclusive block-y) and minspawndist/maxspawndist (inclusive distSqr from shared spawn) from LootDrops.origin and LevelRef::respawn_data; 239 tests (+5); red 50946324618 (234 passed, 5 failed EXIT:101); green 50961879181 on GitHub (fmt/clippy EXIT:0, 239 passed, 0 warnings, package x2 identical 134,347 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 22 frames read-open/deleted, 15 scene + 7 non-claim); nine in-game rows green. Package sha256 59d661cc2983bf12f0e199363cda6f8ff20af9beb4fbb0d396b432202dd0dd5d.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-20"
 game = "26.3"
