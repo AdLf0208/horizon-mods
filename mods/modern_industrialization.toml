@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.61"
+published = "2026-12-22"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "a07891147ccd9dc5d59bb45a312c54ed6517cc24523472df36d31b28548ad91c"
+changelog = """The last assembler machine components and tags (0.2.61): 26 new ASSEMBLER_RECIPES covering overdrive_module, redstone_control_module, steel_upgrade, implosion_compressor, large_tank_hatch, industrial_tnt, nuke and tags c:dusts/diamond, c:glass_panes (17), minecraft:wooden_slabs (13); census 291 -> 300 files, 3405 -> 3614 rows, 40 -> 31 blocked (all blocked(conditions)). Red 50819126443 (233 passed 2 failed EXIT:101; fmt 50811088211); green 50838607007 (235 passed 0 failed, clippy 0 warnings, package x2 identical 1,623,267 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 12 frames); SELFTEST=assembler 50851430685 FAIL EXIT:1; failed attempt 50825827195 kept. In game implosion compressor, large tank hatch, industrial TNT and nuke place and read back while overdrive/redstone modules and steel upgrade are give-accepted. 12 frames read-open/deleted. Package sha256 a07891147ccd9dc5d59bb45a312c54ed6517cc24523472df36d31b28548ad91c.
+"""
+
+[[versions]]
 version = "0.2.52"
 published = "2026-12-20"
 game = "26.3"
