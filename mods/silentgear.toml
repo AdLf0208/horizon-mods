@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-22"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "ade25e191f082b463c374fe06c32cd39cb4e1301d3a7455f8363c508c41c9836"
+changelog = """Gear crafting and compound part recipe types (0.2.43): silentgear:gear_crafting and silentgear:compound_part registered as crafting serializers via CraftingRecipeKind; pickaxe chain carried and proven in a vanilla crafting table (compound slot gives silentgear:pickaxe_head with part NBT harvest_tier iron, materials iron x3, durability 250, enchantment_value 14, harvest_speed 6.0, part_type main; blueprint 1 reusable; gear slot gives silentgear:pickaxe and consumes head+rod; axe-head mismatch gives empty result; station UI frames captured); 193 tests (+7, red 50976854735 186 passed/7 failed, green 51032879191 Sengi + SELFTEST=gear-station FAIL EXIT:1; fmt/clippy/package x2 246,895 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=11). Package sha256 ade25e191f082b463c374fe06c32cd39cb4e1301d3a7455f8363c508c41c9836. Gaps: per-stack attribute rows not written in crafting; rod without part folds as wood; material recipes not carried."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-22"
 game = "26.3"
