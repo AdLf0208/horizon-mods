@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "457c6e4485ea4a5a6dc455c2da12fb987b8b089727899aa01449f097a8a9dc6e"
+changelog = """The flare's clamp shape (0.2.18): runtime flare_column/flare_surface/flare_clamp_y with unit tests (63->66); e2e phase S proves high lantern at y=240 writes 0 in its draw box 225..256 and 30 new blocks at clamp line 213, below-clamp differential 7, both cleared to 0; SELFTEST=flare-clamp inverts it. Red 50921375515 (E0425 EXIT:101); green 50931961530 (fmt/clippy EXIT:0, 66 passed, 0 warnings, package x2 identical 65,179 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=flare-clamp FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 457c6e4485ea4a5a6dc455c2da12fb987b8b089727899aa01449f097a8a9dc6e.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-21"
 game = "26.3"
