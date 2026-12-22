@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-22"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "23eef34f974012a68d23825fd23aaf81a6ca1fa02b16bacbd4a41eec6bc11b22"
+changelog = """Drive redstone mode (0.2.49): RedstoneMode IGNORE/HIGH/LOW with saved ints and is_active; DriveConfig.redstone + with_setting redstone; drive_tick gated by has_neighbor_signal (flush pending write/drop mirror/comparator 0/no charge), detector powered via state_string workaround for missing state_property host; 237 tests (+2, red 50953830858 235 passed/2 failed incl fmt-only first red, green 50995454779 GitHub + SELFTEST=driveredstone EXIT:1; fmt/clippy/package x2 817,045 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 28 frames read-open/deleted; intermediate flakes disclosed). Package sha256 23eef34f974012a68d23825fd23aaf81a6ca1fa02b16bacbd4a41eec6bc11b22.
+"""
+
+[[versions]]
 version = "0.2.48"
 published = "2026-12-22"
 game = "26.3"
