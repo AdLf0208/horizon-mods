@@ -126,7 +126,7 @@ why.
 | `.github/workflows/checker.yml` | When the pin changes: builds the checker once, attested, as release `checker@<rev>` |
 | `archive/native-v1/mods/` | Frozen original native-project histories, including earlier `.hmod` releases, and their dependent modpack; never installed or validated as current packages |
 | `archive/api-0.1/mods/` | Frozen shader API 0.1 packs and content mods with pre-SDK manifests, whole projects with no version the current tool reads; same rules as native-v1 |
-| `native/<name>/` | Frozen pre-SDK official-mod source history; not migrated mods or current build automation |
+| `native/<name>/` | Official mod sources and historical projects. The nightly fit report prepares review artifacts only for Zoom, FPS Counter, Keystrokes and Coordinates HUD. |
 | `scripts/catalogue.py` | Byte-preserving archival review and the explicitly incompatible historical catalogue page |
 | `scripts/` | What the workflows share |
 
@@ -177,6 +177,17 @@ submission form refuses them, because it accepts only an owner's own account. Th
 owners until it is changed, or name the new login and id together. The one kind change allowed is a legacy
 `native-mod` coming back as a `mod` (content or sandboxed wasm), which can do less than native code. The frozen entry stays unchanged. That review checks the port, its source and
 exact-SDK proof, and the normal package/index checks still run. Consumer-mod ports are not part of this cutover.
+
+## Nightly Wasm rebuild candidates
+
+The scheduled fit report saves a `wasm-candidates` artifact for seven days when the checker
+finds an incompatible official Zoom, FPS Counter, Keystrokes or Coordinates HUD package.
+It builds the reviewed sources from this repository in fresh directories. Each candidate
+includes its proposed version, SDK pin, lockfile, manifest, checked package and SHA-256.
+A missing SDK or an unverified result requires manual investigation.
+
+Test the package in the matching game before submitting the usual registry PR. The workflow
+has read-only permissions. It never signs, stages or publishes packages.
 
 ## Build and publication trust
 
