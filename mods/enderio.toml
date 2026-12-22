@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-22"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "96842b24ce9da3b2195d9234fa43c0c1ddeccb23aee02649372e2483dbb12608"
+changelog = """The soul binder and the soul vial (0.2.41): enderio:soul_binder 5-slot menu with 128,000 FE input buffer + enderio:soul_binding recipes/screen; enderio:soul_vial capture/release/tooltip over enderio:soul component; AZ leg (infested cobblestone bound 1; energy 64000->54000; soul slot 0, cobblestone left 0, empty vial in output 1; no-energy control keeps inputs); 196 tests (+3). Red 50922746934 (193 passed 3 failed EXIT:101); green 50944361928 (fmt/clippy EXIT:0, 196 passed, 0 warnings, package x2 identical 309,708 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 96842b24ce9da3b2195d9234fa43c0c1ddeccb23aee02649372e2483dbb12608.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-20"
 game = "26.3"
