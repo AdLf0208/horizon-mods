@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-22"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "75b5f9879bc47a11b13a85eb29c43c7aecb9a4f3229819373f267fe215322681"
+changelog = """The framed divided slab (0.2.42): two slab-edge parts per framed_divided_slab, per-face click lands on the touched part and consumes one camo item (gold south / diamond north), east split boxes measure gold=6,444 and cyan=5,680 at 500 per mille boundary, break drops 1 divided slab + 1 gold + 1 diamond, recipe 2 slab edges -> 1; 205 tests (+2); red 50941249960 (203 passed, 2 failed EXIT:101), fmt red 50944770757; green 50947720206 (fmt/clippy EXIT:0, 205 passed, 0 warnings, package x2 identical 235,869 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE frames=102, 1 frame read-open/deleted). Package sha256 75b5f9879bc47a11b13a85eb29c43c7aecb9a4f3229819373f267fe215322681.
+"""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-22"
 game = "26.3"
