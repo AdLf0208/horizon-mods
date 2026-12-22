@@ -201,7 +201,6 @@ fn cells(host: &dyn ServerHost, viewer: u128) -> Vec<Option<ItemStack>> {
                 "invsee-offhand",
                 &[],
             ),
-            Cell::Close => menu::keyed(host, "minecraft:barrier", "invsee-close", &[]),
             Cell::Info { name, online, busy } => {
                 let (key, error) = match &busy {
                     Some(error) => ("invsee-info-busy", error.as_str()),
@@ -1026,11 +1025,6 @@ pub fn clicked(host: &mut dyn ServerHost, viewer: u128, window: i32, slot: i32, 
     // Cross-region path when target is online in another region.
     let target_far = host.player(target).is_some() && !is_local_in_level(host, target, None);
     if target_far {
-        if own.is_none() && usize::try_from(slot).ok() == Some(invsee::CLOSE_SLOT) {
-            close(host, viewer);
-            host.close_menu(viewer);
-            return true;
-        }
         let busy = state::with(|s| s.invsee_moves.iter().any(|m| m.viewer() == Some(viewer)))
             == Some(true);
         if busy {

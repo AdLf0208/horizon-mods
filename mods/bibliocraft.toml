@@ -31,6 +31,32 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "9fe6c3e60bc56d8fcd22fa69ff3fe6cc8d2591e08d8ec9a4ac4a729715ee5684"
+changelog = """The clipboard (0.2.26): bibliocraft:clipboard places/clicks as a block with no container menu (deliberate: upstream ClipboardBlockEntity has no Container/MenuProvider), written pages saved and read back, survival break drops the clipboard and pickup returns it with its page content stored in minecraft:custom_data; fixes upstream canHaveNewPage off-by-one. 124 tests (+2); red 50792822154 (122 passed, 2 failed EXIT:101); green 50940391794 (fmt/clippy EXIT:0, 124 passed, 0 warnings, package x2 identical 5,019,285 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 9fe6c3e60bc56d8fcd22fa69ff3fe6cc8d2591e08d8ec9a4ac4a729715ee5684.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "e8ad8f30ce1d9191f04ff634a623aefb1098635b465a08b1ae0f6d9dbd3a7e6a"
+changelog = """Seat backs family: 192 blocks <colour>_<wood>_seat_back (40 states: facing x waterlogged x type), 960 type items that place them, 5 MIT templates + 960 child models, 960 recipes, type-conditioned loot, nested seat_backs tags, mineable/axe; runtime Family::SeatBack, SeatBackType, eight pure helpers + 3 tests; support SeatBackPart (seat-only placement/survival, removal with seat, pick-block) and SeatBackItemPart (type write after placement). 117 tests, 0 clippy warnings; hosted red 50682957576 (new symbols unresolved E0432/E0599 EXIT:101), green 50763240685 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (tall red spruce seat back on black oak seat: bibliocraft:red_spruce_seat_back[facing=south,type=tall,waterlogged=false]; same item above stone refused with item kept; 40 declared states bind; seat back tag entries 192 + five type tags of 192; removing seat removed seat back above it; loot mined fancy=1 small=0; unknown colour refused; five recipes craft), inverted SELFTEST FAIL EXIT:1 (expected seat back to read type=raised, found tall). Package built twice byte-identical (5,003,534 B, sha256 e8ad8f30ce1d9191f04ff634a623aefb1098635b465a08b1ae0f6d9dbd3a7e6a), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "e17956beac56e97951ae269daa6050a44df4113d6127c410da70eda61a846816"
+changelog = """Fancy crafters: 12 <wood>_fancy_crafter blocks (white glazed terracotta template plus powered+waterlogged 16 states, seven-box facing shape, MIT template/wood models, blockstates/items/recipes/loot/tags/lang/creative tab); fancy_crafter block entity 18 slots (3x3 grid/result/8 storage) and menu with pin crafting semantics; comparator filled-cell signal; powered binds from neighbor change and placement; auto-craft while powered every 6 ticks matches recipe and moves whole result to facing container/drop consuming grid with storage paid first; fixes upstream multi-count result duplication defect. 114 tests, 0 warnings; hosted red 50664527973 (14 E0432 + E0599), green 50666950913 SHOT_GATE=PASS frames=21 (1 read-open/deleted), default e2e PASS EXIT:0 (18-slot menu, 8-plank ring -> chest, stone -> none, powered binds, comparator power 8, auto-push chest) and SELFTEST EXIT:1. Package built twice byte-identical (3,299,054 B, sha256 e17956beac56e97951ae269daa6050a44df4113d6127c410da70eda61a846816), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
