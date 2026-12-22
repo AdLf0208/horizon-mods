@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-22"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "88642b4243c87901db27e23ebf54b6a271e6324e24bde3464b5834c452943c90"
+changelog = """Loot time conditions (0.2.39): LootRule/LootQuery mintime, maxtime and time expression parsed/matched with level clock read gated on a loot time rule; in-game phase 52 nine rows flip noon vs midnight kills with no-rule control and phases.json time entries active by day removed by night; red run 50983236487 (unit E0560/E0609 on 5 new tests), green run 50984436603 Sengi (fmt/clippy/package x2/CHECK/FITS EXIT:0, 249 tests, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 24 frames read-open/deleted). Package sha256 88642b4243c87901db27e23ebf54b6a271e6324e24bde3464b5834c452943c90.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-22"
 game = "26.3"
