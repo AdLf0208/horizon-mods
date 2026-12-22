@@ -27,7 +27,6 @@ const PREV: usize = 47;
 const BALANCE: usize = 48;
 const SELL_ALL: usize = 49;
 const NEXT: usize = 51;
-const CLOSE: usize = 53;
 /// Where the first page puts the categories: the middle of rows 2 to 4.
 const CATEGORY_SLOTS: [usize; 21] = [
     10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34,
@@ -183,7 +182,6 @@ pub enum Cell {
     Balance,
     SellAll,
     Help,
-    Close,
 }
 
 /// What a click asks for.
@@ -197,7 +195,6 @@ pub enum Click {
     Buy(String, u32),
     /// Sell everything the market buys.
     SellAll,
-    Close,
 }
 
 /// The categories as shown: each with only the items the market trades,
@@ -252,7 +249,6 @@ impl Shop {
         cells[HELP] = Cell::Help;
         cells[BALANCE] = Cell::Balance;
         cells[SELL_ALL] = Cell::SellAll;
-        cells[CLOSE] = Cell::Close;
         match page {
             Page::Main => {
                 for (slot, c) in CATEGORY_SLOTS.iter().zip(&cats) {
@@ -307,7 +303,6 @@ impl Shop {
             }
             (Some(Cell::Next), Page::Category(i, p)) => Click::Show(Page::Category(i, p + 1)),
             (Some(Cell::SellAll), _) => Click::SellAll,
-            (Some(Cell::Close), _) => Click::Close,
             _ => Click::Nothing,
         };
         if let (Click::Show(p), Some(v)) = (&click, self.views.get_mut(&uuid)) {
@@ -392,8 +387,8 @@ mod tests {
             Cell::Category("minecraft:wheat".into(), "Farming".into(), 10)
         );
         assert_eq!(
-            (cells[BALANCE].clone(), cells[CLOSE].clone()),
-            (Cell::Balance, Cell::Close)
+            (cells[BALANCE].clone(), cells[53].clone()),
+            (Cell::Balance, Cell::Filler)
         );
         assert_eq!(cells[BACK], Cell::Filler);
     }
@@ -435,10 +430,6 @@ mod tests {
             Click::Show(Page::Main)
         );
         assert_eq!(shop.views[&ALEX].1, Page::Main);
-        assert_eq!(
-            shop.click(&config, &market, ALEX, CLOSE, false),
-            Click::Close
-        );
     }
 
     #[test]

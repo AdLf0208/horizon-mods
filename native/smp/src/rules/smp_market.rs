@@ -1039,6 +1039,13 @@ impl Market {
                 .keys()
                 .map(|id| (id.clone(), self.unit_move(id)))
                 .collect(),
+            linked_sells: self
+                .config
+                .items
+                .keys()
+                .filter(|id| self.recipe_link(id).is_some())
+                .map(|id| (id.clone(), self.price(id).sell))
+                .collect(),
         }
     }
 
@@ -1687,6 +1694,9 @@ pub struct WebView {
     book: Book,
     /// Each item's move a unit (families by value).
     deltas: BTreeMap<String, f64>,
+    /// What one recipe-linked item brings to sell now; 0 when the link closed
+    /// its sell side.
+    linked_sells: BTreeMap<String, i64>,
 }
 
 /// A price rounded to the cent, for the web.
@@ -1761,7 +1771,10 @@ impl WebView {
                     // floored ask and the plain bid), on the sides the
                     // market trades.
                     "buy": (base.buy > 0).then_some(cents(q.buy as f64)),
-                    "sell": (base.sell > 0).then_some(cents(q.sell as f64)),
+                    "sell": match self.linked_sells.get(id) {
+                        Some(&s) => (s > 0).then_some(cents(s as f64)),
+                        None => (base.sell > 0).then_some(cents(q.sell as f64)),
+                    },
                     "mid": cents(q.mid),
                     "base": cents(base_mid(base.buy, base.sell)),
                     "change_1h": change(60),
@@ -3022,67 +3035,67 @@ mod tests {
     fn option_b_recipes() -> Vec<super::super::smp_recipes::Recipe> {
         use super::super::smp_recipes::{Recipe, finalize, normalize_inputs};
         let r = |result: &str, count: u32, inputs: &[(&[&str], u32)]| Recipe {
-            result: format!("minecraft:{result}"),
+            result: format!("test:{result}"),
             count,
             inputs: normalize_inputs(
                 inputs
                     .iter()
-                    .map(|(ch, n)| (ch.iter().map(|c| format!("minecraft:{c}")).collect(), *n))
+                    .map(|(ch, n)| (ch.iter().map(|c| format!("test:{c}")).collect(), *n))
                     .collect(),
             )
             .unwrap(),
         };
         finalize(vec![
-            // Reversible 2-tier: diamond <-> diamond_block
-            r("diamond_block", 1, &[(&["diamond"], 9)]),
-            r("diamond", 9, &[(&["diamond_block"], 1)]),
-            // Reversible 3-tier: iron_nugget <-> iron_ingot <-> iron_block
-            r("iron_block", 1, &[(&["iron_ingot"], 9)]),
-            r("iron_ingot", 9, &[(&["iron_block"], 1)]),
-            r("iron_ingot", 1, &[(&["iron_nugget"], 9)]),
-            r("iron_nugget", 9, &[(&["iron_ingot"], 1)]),
-            // 1:1 cycle: cobblestone <-> stone
-            r("stone", 1, &[(&["cobblestone"], 1)]),
-            r("cobblestone", 1, &[(&["stone"], 1)]),
-            // Stonecutter vs crafting table: stone_stairs
-            r("stone_stairs", 4, &[(&["stone"], 6)]),
-            r("stone_stairs", 1, &[(&["stone"], 1)]),
-            // Wood chain: oak_log -> oak_planks -> oak_stairs
-            r("oak_planks", 4, &[(&["oak_log"], 1)]),
-            r("oak_stairs", 4, &[(&["oak_planks"], 6)]),
-            // Furnace (cobblestone sell=0) -> Smoker (furnace + 4 #logs)
-            r("furnace", 1, &[(&["cobblestone", "blackstone"], 8)]),
+            // Reversible 2-tier: gem <-> gem_crate
+            r("gem_crate", 1, &[(&["gem"], 7)]),
+            r("gem", 7, &[(&["gem_crate"], 1)]),
+            // Reversible 3-tier: bit <-> bar <-> bar_crate
+            r("bar_crate", 1, &[(&["bar"], 7)]),
+            r("bar", 7, &[(&["bar_crate"], 1)]),
+            r("bar", 1, &[(&["bit"], 5)]),
+            r("bit", 5, &[(&["bar"], 1)]),
+            // 1:1 cycle: rubble <-> slab
+            r("slab", 1, &[(&["rubble"], 1)]),
+            r("rubble", 1, &[(&["slab"], 1)]),
+            // Two ways to a step: the cheaper one counts
+            r("step", 5, &[(&["slab"], 7)]),
+            r("step", 1, &[(&["slab"], 1)]),
+            // Chain: timber -> board -> rail
+            r("board", 5, &[(&["timber"], 1)]),
+            r("rail", 3, &[(&["board"], 5)]),
+            // Kiln (rubble sells for nothing) -> smithy (kiln + 3 logs)
+            r("kiln", 1, &[(&["rubble", "slag"], 7)]),
             r(
-                "smoker",
+                "smithy",
                 1,
-                &[(&["furnace"], 1), (&["oak_log", "acacia_log"], 4)],
+                &[(&["kiln"], 1), (&["timber", "driftwood"], 3)],
             ),
-            // Anvil (3 iron_block + 4 iron_ingot = 31 iron_ingot)
-            r("anvil", 1, &[(&["iron_block"], 3), (&["iron_ingot"], 4)]),
+            // Press (2 bar_crate + 3 bar = 17 bar)
+            r("press", 1, &[(&["bar_crate"], 2), (&["bar"], 3)]),
         ])
     }
 
     fn option_b_config() -> Config {
         let mut items = BTreeMap::new();
         for (id, buy, sell) in [
-            ("diamond", 200, 200),
-            ("diamond_block", 1800, 1800),
-            ("iron_ingot", 18, 18),
-            ("iron_block", 162, 162),
-            ("iron_nugget", 2, 2),
-            ("cobblestone", 2, 0),
-            ("blackstone", 2, 0),
-            ("stone", 2, 2),
-            ("stone_stairs", 2, 2),
-            ("oak_log", 8, 8),
-            ("acacia_log", 8, 8),
-            ("oak_planks", 2, 2),
-            ("oak_stairs", 3, 3),
-            ("furnace", 16, 16),
-            ("smoker", 48, 48),
-            ("anvil", 558, 558),
+            ("gem", 200, 200),
+            ("gem_crate", 1400, 1400),
+            ("bar", 20, 20),
+            ("bar_crate", 140, 140),
+            ("bit", 4, 4),
+            ("rubble", 2, 0),
+            ("slag", 2, 0),
+            ("slab", 2, 2),
+            ("step", 2, 2),
+            ("timber", 10, 10),
+            ("driftwood", 10, 10),
+            ("board", 2, 2),
+            ("rail", 3, 3),
+            ("kiln", 16, 16),
+            ("smithy", 48, 48),
+            ("press", 340, 340),
         ] {
-            items.insert(format!("minecraft:{id}"), Price { buy, sell });
+            items.insert(format!("test:{id}"), Price { buy, sell });
         }
         let mut c = Config {
             enabled: true,
@@ -3104,95 +3117,106 @@ mod tests {
         assert!(problems.is_empty(), "{problems:?}");
         let mut m = Market::new(c, &recipes);
 
-        // diamond stays base; diamond_block is reversible 9x diamond.
-        assert!(m.recipe_link("minecraft:diamond").is_none());
-        let link = m.recipe_link("minecraft:diamond_block").expect("linked");
+        // gem stays base; gem_crate is reversible 9x gem.
+        assert!(m.recipe_link("test:gem").is_none());
+        let link = m.recipe_link("test:gem_crate").expect("linked");
         assert!(link.reversible);
 
-        // Selling 1 diamond_block pays the exact same moving-curve integral as 9 diamonds.
-        let (block_pay, block_done) = m.value("minecraft:diamond_block", 1, false);
-        let (unit_pay, unit_done) = m.value("minecraft:diamond", 9, false);
+        // Selling 1 gem_crate pays the exact same moving-curve integral as 9 gems.
+        let (block_pay, block_done) = m.value("test:gem_crate", 1, false);
+        let (unit_pay, unit_done) = m.value("test:gem", 7, false);
         assert_eq!(block_done, 1);
-        assert_eq!(unit_done, 9);
+        assert_eq!(unit_done, 7);
         assert_eq!(block_pay, unit_pay);
 
-        // Selling diamond_block pushes diamond's curve factor down!
-        let before = m.book.factor("minecraft:diamond");
-        m.moved("minecraft:diamond_block", 1, false);
-        let after = m.book.factor("minecraft:diamond");
+        // Selling gem_crate pushes gem's curve factor down!
+        let before = m.book.factor("test:gem");
+        m.moved("test:gem_crate", 1, false);
+        let after = m.book.factor("test:gem");
         assert!(
             after < before,
-            "expected diamond factor to drop: {before} -> {after}"
+            "expected gem factor to drop: {before} -> {after}"
         );
 
-        // /worth diamond_block displays clean Linked metadata line.
+        // /worth gem_crate displays clean Linked metadata line.
         let (e, _, me, dir) = setup_with("worth-rev", fixed());
         let mut b = bag(&[], 0);
-        let out = m.worth(&e, &me, &mut b, &["diamond_block"]);
+        let out = m.worth(&e, &me, &mut b, &["test:gem_crate"]);
         let text: Vec<String> = out.iter().map(Out::plain).collect();
         assert!(
             text.iter()
-                .any(|l| l.contains("Linked") && l.contains("100% of 9× Diamond")),
+                .any(|l| l.contains("Linked") && l.contains("100% of 7× Test:gem")),
             "{text:?}"
         );
         fs::remove_dir_all(dir).ok();
     }
 
     #[test]
-    fn option_b_one_way_crafted_smoker_uses_85_percent_salvage_and_moves_log_curve() {
+    fn option_b_one_way_crafted_smithy_uses_85_percent_salvage_and_moves_log_curve() {
         let recipes = option_b_recipes();
         let mut c = option_b_config();
-        // validate() must NOT disable smoker even though furnace/cobble has sell=0.
+        // validate() must NOT disable smithy even though kiln/rubble has sell=0.
         let problems = validate(&mut c, &recipes);
         assert!(problems.is_empty(), "{problems:?}");
-        assert!(c.items["minecraft:smoker"].sell > 0);
+        assert!(c.items["test:smithy"].sell > 0);
         let mut m = Market::new(c, &recipes);
 
-        // Furnace decomposes to 8 cobblestone (sell=0) -> NPC sell is 0.
-        assert!(!m.can_npc_sell("minecraft:furnace"));
-        assert_eq!(m.price("minecraft:furnace").sell, 0);
-        assert_eq!(m.value("minecraft:furnace", 10, false), (0, 0));
+        // Kiln decomposes to 7 rubble (sell=0) -> NPC sell is 0.
+        assert!(!m.can_npc_sell("test:kiln"));
+        assert_eq!(m.price("test:kiln").sell, 0);
+        assert_eq!(m.value("test:kiln", 10, false), (0, 0));
+        // The web snapshot shows the linked payout, not the item's own curve.
+        let doc = m.web_view().doc(&[], "coins", 0);
+        let sell = |id: &str| {
+            let items = doc["items"].as_array().unwrap();
+            items.iter().find(|i| i["id"] == id).unwrap()["sell"].clone()
+        };
+        assert!(sell("test:kiln").is_null());
+        assert_eq!(
+            sell("test:smithy").as_f64(),
+            Some(m.price("test:smithy").sell as f64)
+        );
 
-        // Smoker decomposes to 4 #logs (furnace=0) at 85%.
-        assert!(m.can_npc_sell("minecraft:smoker"));
-        let (smoker_pay, smoker_done) = m.value("minecraft:smoker", 1, false);
-        let (raw_logs_pay, _) = m.value("minecraft:oak_log", 4, false);
-        assert_eq!(smoker_done, 1);
-        assert!(smoker_pay > 0);
+        // Smoker decomposes to 3 logs (kiln=0) at 85%.
+        assert!(m.can_npc_sell("test:smithy"));
+        let (smithy_pay, smithy_done) = m.value("test:smithy", 1, false);
+        let (raw_logs_pay, _) = m.value("test:timber", 3, false);
+        assert_eq!(smithy_done, 1);
+        assert!(smithy_pay > 0);
         assert!(
-            smoker_pay < raw_logs_pay,
-            "crafting 4 oak_log + 8 cobble -> smoker must be strictly unprofitable ({smoker_pay} vs {raw_logs_pay})"
+            smithy_pay < raw_logs_pay,
+            "crafting 3 timber + 7 rubble -> smithy must be strictly unprofitable ({smithy_pay} vs {raw_logs_pay})"
         );
         // Check exact 85% bound on the continuous integral.
         let (raw_f, _) = m.book.fill_curve_f64(
             &m.config.dynamic,
-            "minecraft:oak_log",
-            8.0,
-            m.unit_move("minecraft:oak_log"),
-            4.0,
+            "test:timber",
+            10.0,
+            m.unit_move("test:timber"),
+            3.0,
             false,
         );
-        assert_eq!(smoker_pay, (raw_f * 0.85 + 1e-9).floor() as i64);
+        assert_eq!(smithy_pay, (raw_f * 0.85 + 1e-9).floor() as i64);
 
-        // Dumping oak_log makes smoker track the cheaper oak_log (not acacia_log)!
-        m.moved("minecraft:oak_log", 200, false);
-        let oak_factor_before = m.book.factor("minecraft:oak_log");
-        assert!(oak_factor_before < m.book.factor("minecraft:acacia_log"));
-        let (cheaper_smoker, _) = m.value("minecraft:smoker", 1, false);
+        // Dumping timber makes smithy track the cheaper timber (not driftwood)!
+        m.moved("test:timber", 200, false);
+        let oak_factor_before = m.book.factor("test:timber");
+        assert!(oak_factor_before < m.book.factor("test:driftwood"));
+        let (cheaper_smithy, _) = m.value("test:smithy", 1, false);
         assert!(
-            cheaper_smoker < smoker_pay,
-            "smoker must follow cheapest log choice"
+            cheaper_smithy < smithy_pay,
+            "smithy must follow cheapest log choice"
         );
-        m.moved("minecraft:smoker", 2, false);
+        m.moved("test:smithy", 2, false);
         assert!(
-            m.book.factor("minecraft:oak_log") < oak_factor_before,
-            "selling smoker must move oak_log's curve"
+            m.book.factor("test:timber") < oak_factor_before,
+            "selling smithy must move timber's curve"
         );
 
-        // /worth smoker displays clean Salvage metadata line.
+        // /worth smithy displays clean Salvage metadata line.
         let (e, _, me, dir) = setup_with("worth-salv", fixed());
         let mut b = bag(&[], 0);
-        let out = m.worth(&e, &me, &mut b, &["smoker"]);
+        let out = m.worth(&e, &me, &mut b, &["test:smithy"]);
         let text: Vec<String> = out.iter().map(Out::plain).collect();
         assert!(
             text.iter()
@@ -3203,26 +3227,26 @@ mod tests {
     }
 
     #[test]
-    fn option_b_stonecutter_cheapest_recipe_protection() {
+    fn option_b_slabcutter_cheapest_recipe_protection() {
         let recipes = option_b_recipes();
         let mut c = option_b_config();
         c.dynamic.enabled = false;
         c.items
-            .insert("minecraft:cobblestone".into(), Price { buy: 10, sell: 0 });
+            .insert("test:rubble".into(), Price { buy: 10, sell: 0 });
         c.items
-            .insert("minecraft:stone".into(), Price { buy: 10, sell: 10 });
+            .insert("test:slab".into(), Price { buy: 10, sell: 10 });
         c.items
-            .insert("minecraft:stone_stairs".into(), Price { buy: 10, sell: 10 });
+            .insert("test:step".into(), Price { buy: 10, sell: 10 });
         let m = Market::new(c, &recipes);
 
-        // stone_stairs has crafting (6/4 = 1.5 stone) AND stonecutter (1/1 = 1.0 stone).
-        // Must pick 1.0 stone (10 * 0.85 = 8), NOT 1.5 stone (15 * 0.85 = 12)!
-        let link = m.recipe_link("minecraft:stone_stairs").expect("linked");
+        // step has two recipes: 7/5 = 1.4 slab and 1/1 = 1.0 slab.
+        // Must pick 1.0 slab (10 * 0.85 = 8), NOT 1.4 slab (14 * 0.85 = 11)!
+        let link = m.recipe_link("test:step").expect("linked");
         assert!(!link.reversible);
         assert_eq!(link.slots.len(), 1);
-        assert_eq!(link.slots[0].choices, vec!["minecraft:stone"]);
+        assert_eq!(link.slots[0].choices, vec!["test:slab"]);
         assert_eq!((link.slots[0].num, link.slots[0].den), (1, 1));
-        assert_eq!(m.price("minecraft:stone_stairs").sell, 8);
+        assert_eq!(m.price("test:step").sell, 8);
     }
 
     #[test]
@@ -3233,16 +3257,14 @@ mod tests {
         assert!(problems.is_empty(), "{problems:?}");
         let mut m = Market::new(c, &recipes);
 
-        // iron_ingot is canonical base; iron_block = 9/1, iron_nugget = 1/9, both reversible.
-        assert!(m.recipe_link("minecraft:iron_ingot").is_none());
-        let block = m.recipe_link("minecraft:iron_block").expect("block linked");
-        let nugget = m
-            .recipe_link("minecraft:iron_nugget")
-            .expect("nugget linked");
+        // bar is canonical base; bar_crate = 9/1, bit = 1/9, both reversible.
+        assert!(m.recipe_link("test:bar").is_none());
+        let block = m.recipe_link("test:bar_crate").expect("block linked");
+        let nugget = m.recipe_link("test:bit").expect("nugget linked");
         assert!(block.reversible);
         assert!(nugget.reversible);
-        assert_eq!((block.slots[0].num, block.slots[0].den), (9, 1));
-        assert_eq!((nugget.slots[0].num, nugget.slots[0].den), (1, 9));
+        assert_eq!((block.slots[0].num, block.slots[0].den), (7, 1));
+        assert_eq!((nugget.slots[0].num, nugget.slots[0].den), (1, 5));
 
         // Invariant: NO RecipeLink ever references another derived item (zero cycles).
         for (item, link) in &m.recipe_links {
@@ -3256,19 +3278,19 @@ mod tests {
             }
         }
 
-        // 9 iron_nugget pays the exact same as 1 iron_ingot; 1 iron_block pays exact same as 9 iron_ingot.
+        // 5 bit pays the exact same as 1 bar; 1 bar_crate pays exact same as 7 bar.
         assert_eq!(
-            m.value("minecraft:iron_nugget", 9, false).0,
-            m.value("minecraft:iron_ingot", 1, false).0
+            m.value("test:bit", 5, false).0,
+            m.value("test:bar", 1, false).0
         );
         assert_eq!(
-            m.value("minecraft:iron_block", 1, false).0,
-            m.value("minecraft:iron_ingot", 9, false).0
+            m.value("test:bar_crate", 1, false).0,
+            m.value("test:bar", 7, false).0
         );
-        // Selling iron_nugget moves iron_ingot's curve!
-        let before = m.book.factor("minecraft:iron_ingot");
-        m.moved("minecraft:iron_nugget", 90, false);
-        assert!(m.book.factor("minecraft:iron_ingot") < before);
+        // Selling bit moves bar's curve!
+        let before = m.book.factor("test:bar");
+        m.moved("test:bit", 90, false);
+        assert!(m.book.factor("test:bar") < before);
     }
 
     #[test]
@@ -3277,27 +3299,27 @@ mod tests {
         let mut c = option_b_config();
         let m = Market::new(c.clone(), &recipes);
 
-        // 64 oak_planks = exact 16 oak_log integral * 85%.
-        let (planks64, done64) = m.value("minecraft:oak_planks", 64, false);
+        // 65 board = exact 13 timber integral * 85%.
+        let (planks64, done64) = m.value("test:board", 65, false);
         let (raw16, _) = m.book.fill_curve_f64(
             &m.config.dynamic,
-            "minecraft:oak_log",
-            8.0,
-            m.unit_move("minecraft:oak_log"),
-            16.0,
+            "test:timber",
+            10.0,
+            m.unit_move("test:timber"),
+            13.0,
             false,
         );
-        assert_eq!(done64, 64);
+        assert_eq!(done64, 65);
         assert_eq!(planks64, (raw16 * 0.85 + 1e-9).floor() as i64);
 
-        // 1 oak_planks = floor(0.85 * unit_sell(oak_log) / 4).
-        let (planks1, _) = m.value("minecraft:oak_planks", 1, false);
+        // 1 board = floor(0.85 * unit_sell(timber) / 5).
+        let (planks1, _) = m.value("test:board", 1, false);
         let (raw_qtr, _) = m.book.fill_curve_f64(
             &m.config.dynamic,
-            "minecraft:oak_log",
-            8.0,
-            m.unit_move("minecraft:oak_log"),
-            0.25,
+            "test:timber",
+            10.0,
+            m.unit_move("test:timber"),
+            0.2,
             false,
         );
         assert_eq!(planks1, (raw_qtr * 0.85 + 1e-9).floor() as i64);
@@ -3307,12 +3329,12 @@ mod tests {
         let (mut e, _, me, dir) = setup_with("option-b-preview", fixed());
         let mut m = Market::new(c, &recipes);
         let mut counts = Counts::default();
-        counts.0.insert("minecraft:diamond_block".into(), 2);
-        counts.0.insert("minecraft:diamond".into(), 10);
-        counts.0.insert("minecraft:anvil".into(), 1);
-        counts.0.insert("minecraft:iron_ingot".into(), 16);
-        counts.0.insert("minecraft:oak_planks".into(), 64);
-        counts.0.insert("minecraft:furnace".into(), 4);
+        counts.0.insert("test:gem_crate".into(), 2);
+        counts.0.insert("test:gem".into(), 10);
+        counts.0.insert("test:press".into(), 1);
+        counts.0.insert("test:bar".into(), 16);
+        counts.0.insert("test:board".into(), 65);
+        counts.0.insert("test:kiln".into(), 4);
         let preview = m.preview_box(&counts);
         assert!(preview.total > 0);
         let now = e.now;
@@ -3322,11 +3344,7 @@ mod tests {
             preview.total,
             "preview_box must match sell_box exact coin payout"
         );
-        assert_eq!(
-            counts.count("minecraft:furnace"),
-            4,
-            "zero-sell furnace stays kept"
-        );
+        assert_eq!(counts.count("test:kiln"), 4, "zero-sell kiln stays kept");
         fs::remove_dir_all(dir).ok();
     }
 
@@ -3372,7 +3390,7 @@ mod tests {
             }
         }
 
-        // Buyer bids 50c for 2 smokers (net 49c > NPC salvage ~23c) and 2c for 10 cobblestone.
+        // Buyer bids 50c for 2 smithies (net 49c > NPC salvage ~23c) and 2c for 10 rubble.
         let mut b_bag = StackableBag(bag(&[], 64));
         let place_bid = |m: &mut Market,
                          e: &mut Economy,
@@ -3395,52 +3413,49 @@ mod tests {
                 let _ = m.place(e, &buyer, b_bag, order, &cmd, i64::MAX).unwrap();
             }
         };
-        place_bid(&mut m, &mut e, "minecraft:smoker", 2, 50, &mut b_bag);
-        place_bid(&mut m, &mut e, "minecraft:cobblestone", 10, 2, &mut b_bag);
+        place_bid(&mut m, &mut e, "test:smithy", 2, 50, &mut b_bag);
+        place_bid(&mut m, &mut e, "test:rubble", 10, 2, &mut b_bag);
 
-        // Seller sells 3 smokers + 10 cobblestone:
-        // - 2 smokers fill buyer's 50c bid (net 97c after 3% tax on 100c)
-        // - 1 smoker falls back to recipe-linked NPC salvage (~23c)
-        // - 10 cobblestone fill buyer's 2c bid (NPC sell=0)
+        // Seller sells 3 smithies + 10 rubble:
+        // - 2 smithies fill buyer's 50c bid (net 97c after 3% tax on 100c)
+        // - 1 smithy falls back to recipe-linked NPC salvage (~23c)
+        // - 10 rubble fill buyer's 2c bid (NPC sell=0)
         let mut counts = Counts::default();
-        counts.0.insert("minecraft:smoker".into(), 3);
-        counts.0.insert("minecraft:cobblestone".into(), 10);
+        counts.0.insert("test:smithy".into(), 3);
+        counts.0.insert("test:rubble".into(), 10);
         let quote = m.sale_quote(&e, me.uuid, &counts, i64::MAX, None);
         assert!(quote.honors(&quote));
-        let smoker_q = quote
+        let smithy_q = quote
             .lines
             .iter()
-            .find(|l| l.item == "minecraft:smoker")
-            .expect("smoker quote");
-        assert_eq!(smoker_q.players.iter().map(|f| f.qty).sum::<u32>(), 2);
-        assert_eq!(smoker_q.npc_qty, 1);
-        let cobble_q = quote
+            .find(|l| l.item == "test:smithy")
+            .expect("smithy quote");
+        assert_eq!(smithy_q.players.iter().map(|f| f.qty).sum::<u32>(), 2);
+        assert_eq!(smithy_q.npc_qty, 1);
+        let rubble_q = quote
             .lines
             .iter()
-            .find(|l| l.item == "minecraft:cobblestone")
-            .expect("cobble quote");
-        assert_eq!(cobble_q.players.iter().map(|f| f.qty).sum::<u32>(), 10);
-        assert_eq!(cobble_q.npc_qty, 0);
+            .find(|l| l.item == "test:rubble")
+            .expect("rubble quote");
+        assert_eq!(rubble_q.players.iter().map(|f| f.qty).sum::<u32>(), 10);
+        assert_eq!(rubble_q.npc_qty, 0);
 
         let log_before = m
             .book
-            .factor("minecraft:acacia_log")
-            .min(m.book.factor("minecraft:oak_log"));
-        let mut seller_bag = StackableBag(bag(
-            &[("minecraft:smoker", 3), ("minecraft:cobblestone", 10)],
-            64,
-        ));
+            .factor("test:driftwood")
+            .min(m.book.factor("test:timber"));
+        let mut seller_bag = StackableBag(bag(&[("test:smithy", 3), ("test:rubble", 10)], 64));
         m.exchange_sell(&mut e, &me, &mut seller_bag, quote.clone(), Some(&quote));
         assert_eq!(e.balance(me.uuid), quote.total);
-        assert_eq!(seller_bag.count("minecraft:smoker"), 0);
-        assert_eq!(seller_bag.count("minecraft:cobblestone"), 0);
+        assert_eq!(seller_bag.count("test:smithy"), 0);
+        assert_eq!(seller_bag.count("test:rubble"), 0);
         let log_after = m
             .book
-            .factor("minecraft:acacia_log")
-            .min(m.book.factor("minecraft:oak_log"));
+            .factor("test:driftwood")
+            .min(m.book.factor("test:timber"));
         assert!(
             log_after < log_before,
-            "NPC backstop leg on smoker must move log curve"
+            "NPC backstop leg on smithy must move log curve"
         );
         fs::remove_dir_all(dir).ok();
     }
