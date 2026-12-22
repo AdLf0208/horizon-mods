@@ -4,7 +4,7 @@
 
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
-use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, TryRecvError};
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
@@ -308,6 +308,27 @@ fn flush(conn: &mut Connection, ids: &mut Ids, batch: &mut Vec<Record>, failed: 
     }
 }
 
+/// How long the writer naps when its queue is empty while it gathers a batch.
+const GATHER_NAP: Duration = Duration::from_millis(50);
+
+/// The next message before `deadline`. It naps and looks again instead of blocking on the
+/// channel, which would wake the writer (and cost its sender the wake-up) for nearly every record.
+fn gather(rx: &Receiver<ToWriter>, deadline: Instant) -> Result<ToWriter, RecvTimeoutError> {
+    loop {
+        match rx.try_recv() {
+            Ok(message) => return Ok(message),
+            Err(TryRecvError::Disconnected) => return Err(RecvTimeoutError::Disconnected),
+            Err(TryRecvError::Empty) => {
+                let left = deadline.saturating_duration_since(Instant::now());
+                if left.is_zero() {
+                    return Err(RecvTimeoutError::Timeout);
+                }
+                std::thread::sleep(left.min(GATHER_NAP));
+            }
+        }
+    }
+}
+
 fn write_loop(
     conn: &mut Connection,
     rx: &Receiver<ToWriter>,
@@ -390,8 +411,7 @@ fn write_loop(
             if batch.len() >= tuning.batch_size {
                 break;
             }
-            let left = deadline.saturating_duration_since(Instant::now());
-            next = match rx.recv_timeout(left) {
+            next = match gather(rx, deadline) {
                 Ok(message) => Some(message),
                 Err(RecvTimeoutError::Timeout) => None,
                 Err(RecvTimeoutError::Disconnected) => {
