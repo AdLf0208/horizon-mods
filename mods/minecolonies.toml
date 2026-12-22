@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-22"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "6018079cd4cd76acdf5b5b922d62c4d82f8ffd1008a1aa3e2950952b8ca66b71"
+changelog = """Courier own hunger served by another courier (0.2.29): worker_request_kind job/need/store_in_reach so courier's own need is Delivery never self-pickup; both call sites pass job; phase AF + OWN_SELFTEST; 182 tests (+1, red 50999557774 181 passed/1 failed, not-counted 50998625836 fmt / 51001080736 e2e AD harness fail, green 51005955232 GitHub + own inversion 51020596776 EXIT:1; fmt/clippy/package x2 149,322 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 4 frames read-open/deleted). Package sha256 6018079cd4cd76acdf5b5b922d62c4d82f8ffd1008a1aa3e2950952b8ca66b71."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-22"
 game = "26.3"
