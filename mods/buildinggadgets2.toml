@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "f6382a09d305112608c81ced36f1421b3ff351d48283c997122b4e6b76198018"
+changelog = """Exchange fuzzy/compare + AFFECT_TILES + selection (0.2.21): runtime rules fuzzy off/on, affect_tiles block-entity destination, command toggles, non-exchangeable BE destination, replies name mode range/selection; 124 tests (+6, red 50984907936 118 passed/6 failed), green 51001172029 GitHub (fmt/clippy/package x2 139,661 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 35 phases/97 assertions, 5 frames read-open/deleted; earlier template-manager flakes disclosed). Package sha256 f6382a09d305112608c81ced36f1421b3ff351d48283c997122b4e6b76198018.
+"""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-22"
 game = "26.3"
