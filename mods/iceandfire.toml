@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-22"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "4c34c3b227dcb440a30935999ecae5aa4e47b307821467a2ce1e855f9302d3c3"
+changelog = """Frozen blocks + dragon ice spikes (0.2.15): nine frozen_*/dragon_ice blocks carried (65 files), remaining transformBlockIce rows and 1/9 spike cap; in-game 9 frozen-family blocks each give/place id, 50-day ice dragon row turns stone/dirt/grass/gravel/sand/log into frozen_stone/frozen_dirt/frozen_grass/frozen_gravel/frozen_splinters and spikes 9, fire dragon row unchanged stone/dirt/grass/gravel/sand/oak_log spikes 0; 105 tests (+4); red 50797279581 (101 passed 4 failed) + package reds 50826566255/50829383214; green 50937242037 GitHub (fmt/clippy EXIT:0, 105 passed, 0 warnings, package x2 identical 272,889 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 19 frames read-open/deleted). Package sha256 4c34c3b227dcb440a30935999ecae5aa4e47b307821467a2ce1e855f9302d3c3."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-21"
 game = "26.3"
