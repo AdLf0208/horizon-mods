@@ -55,6 +55,12 @@ impl Button {
         match self {
             Self::Buy(q) => market.exchange_buy(e, me, bag, &q.item, q.qty, Some(q)),
             Self::Sell(item, n, old) => {
+                if *n == 0 || bag.count(item) == 0 {
+                    return vec![Out::Error(format!(
+                        "You have no {} to sell.",
+                        title_name(item)
+                    ))];
+                }
                 let mut items = Counts::default();
                 items.give(item, bag.count(item).min(*n));
                 let sale = market.sale_quote(e, me.uuid, &items, played, None);
@@ -108,10 +114,13 @@ pub(super) fn market_button(
     cell: &Cell,
 ) -> Option<(ItemStack, Button)> {
     let e = smp.economy.as_ref().ok()?;
-    let button = match cell {
-        Cell::Buy(id, n) => Button::Buy(smp.market.buy_quote(e, uuid, id, *n)),
+    let (item_stack, button) = match cell {
+        Cell::Buy(id, n) => {
+            let button = Button::Buy(smp.market.buy_quote(e, uuid, id, *n));
+            (button.draw(g, e, false, None), button)
+        }
         Cell::Sell(id, _) | Cell::SellAll(id) => {
-            let have = g
+            let have: u32 = g
                 .native_player_stacks(uuid)
                 .unwrap_or_default()
                 .iter()
@@ -126,21 +135,51 @@ pub(super) fn market_button(
             } else {
                 have
             };
+            let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
             let mut items = Counts::default();
             items.give(id, qty);
-            let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
-            Button::Sell(
-                id.clone(),
-                qty,
-                smp.market.sale_quote(e, uuid, &items, played, None),
-            )
+            let sale = smp.market.sale_quote(e, uuid, &items, played, None);
+            let button = Button::Sell(id.clone(), qty, sale);
+            let is_all = matches!(cell, Cell::SellAll(_));
+            let stack = if have == 0 {
+                // Still show the live sell price when the player has none in inventory,
+                // only showing "Sell unavailable" when neither players nor the NPC buy it.
+                let preview_qty = match cell {
+                    Cell::Sell(_, n) => *n,
+                    _ => 1,
+                };
+                let mut preview_items = Counts::default();
+                preview_items.give(id, preview_qty);
+                let preview = smp.market.sale_quote(e, uuid, &preview_items, played, None);
+                let shown_qty = preview.lines.first().map_or(0, |q| q.qty);
+                if shown_qty == 0 {
+                    g.button("minecraft:gray_concrete", "Sell unavailable", "gray")
+                } else if is_all {
+                    let mut lore =
+                        vec![(format!("1 sells for {}", e.money(preview.total)), "gray")];
+                    lore.push(("You have none to sell.".into(), "dark_gray"));
+                    g.with_lore(g.button("minecraft:hopper", "Sell all (0)", "gray"), &lore)
+                } else {
+                    let mut lore: Vec<(String, &'static str)> =
+                        preview.lines.iter().flat_map(|q| q.lore(e)).collect();
+                    lore.push((format!("Total: {}", e.money(preview.total)), "white"));
+                    lore.push(("You have none to sell.".into(), "dark_gray"));
+                    let mut b = g.button(
+                        "minecraft:gray_concrete",
+                        &format!("Sell {shown_qty} for {}", e.money(preview.total)),
+                        "gray",
+                    );
+                    let _ = b.set_count(shown_qty.min(64));
+                    g.with_lore(b, &lore)
+                }
+            } else {
+                button.draw(g, e, is_all, None)
+            };
+            (stack, button)
         }
         _ => return None,
     };
-    Some((
-        button.draw(g, e, matches!(cell, Cell::SellAll(_)), None),
-        button,
-    ))
+    Some((item_stack, button))
 }
 
 #[derive(Clone, Copy, Default, PartialEq)]

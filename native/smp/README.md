@@ -601,3 +601,11 @@ server is the owners' decision.
 ### 0.39.2
 
 - New `/guide`: a chest menu that explains every part of the SMP, topic by topic, with each command and what it does. No mod API change.
+
+### 0.39.3
+
+- Set `market.recipe_sell` to `true` to link NPC payouts for crafted items to their ingredients.
+  Reversible storage conversions retain full value. Other recipes use `market.recipe_salvage_percent`
+  (default 85, range 1–100). The feature defaults to off.
+  A container the recipe hands back (milk bucket, honey bottle) comes off the value, and a crafted
+  item never pays more than its own sell price at the base price.
