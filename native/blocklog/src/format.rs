@@ -50,7 +50,7 @@ pub fn row(messages: &Messages, now: i64, row: &Row) -> String {
             rolled_back,
         } => {
             let verb = messages.get(action.verb_key(), &[]);
-            let amount = if *amount > 1 || action.is_container() {
+            let amount = if *amount > 1 || action.is_counted() {
                 format!("{amount} ")
             } else {
                 String::new()
@@ -76,6 +76,9 @@ pub fn row(messages: &Messages, now: i64, row: &Row) -> String {
                 TextKind::Command => "line-command",
                 TextKind::Login | TextKind::Logout => "line-text",
                 TextKind::Sign => "line-sign",
+                TextKind::Trade | TextKind::Death | TextKind::Teleport | TextKind::Respawn => {
+                    "line-event"
+                }
             };
             messages.get(key, &args)
         }
@@ -111,6 +114,52 @@ mod tests {
         assert_eq!(ago(20_000, 8_300), "3.25h");
         assert_eq!(ago(200_000, 70_400), "1.50d");
         assert_eq!(ago(0, 10), "0s");
+    }
+
+    #[test]
+    fn a_pickup_names_its_count() {
+        let line = row(
+            &Messages::default(),
+            100,
+            &Row {
+                time: 40,
+                user: "Alex".into(),
+                world: "minecraft:overworld".into(),
+                pos: [1, 2, 3],
+                entry: Entry::Change {
+                    action: Action::Pickup,
+                    material: "minecraft:apple".into(),
+                    amount: 1,
+                    rolled_back: false,
+                },
+            },
+        );
+        assert_eq!(
+            crate::text::plain(&line),
+            "1m ago - Alex picked up 1 apple. (1 2 3)"
+        );
+    }
+
+    #[test]
+    fn a_death_line_reads_as_a_sentence() {
+        let line = row(
+            &Messages::default(),
+            100,
+            &Row {
+                time: 40,
+                user: "Alex".into(),
+                world: "minecraft:overworld".into(),
+                pos: [1, 2, 3],
+                entry: Entry::Line {
+                    kind: TextKind::Death,
+                    message: "(lava)".into(),
+                },
+            },
+        );
+        assert_eq!(
+            crate::text::plain(&line),
+            "1m ago - Alex died (lava) (1 2 3)"
+        );
     }
 
     #[test]

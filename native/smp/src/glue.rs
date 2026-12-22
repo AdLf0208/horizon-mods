@@ -254,6 +254,10 @@ static TICKS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0
 static BUSY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 /// Sleep-count changes decided inside a player's command, for the next
 /// second's tick.
+/// `/co record trade` lines for the Block Log mod, queued where a trade settles (inside `STATE`) and
+/// run at the start of the next region work, since a console command reaches this mod's own
+/// `run_mod_command`, which takes `STATE`.
+static TRADE_LOG: Mutex<Vec<String>> = Mutex::new(Vec::new());
 static PENDING_SLEEP: Mutex<Vec<smp_presence::Act>> = Mutex::new(Vec::new());
 /// Whether an `/rtp` waits for its land: the Overworld's tick reads it then.
 static RTP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -1265,6 +1269,49 @@ fn rtp_level_tick(game: &mut Game<'_>, smp_dir: &std::path::Path) {
     }
 }
 
+/// Block Log's `/co record trade` line for what `giver` handed over in a settled trade (items as
+/// `{"item", "count"}` objects, and coins); None for a side that gave nothing.
+fn trade_log_line(
+    giver: u128,
+    name: &str,
+    receiver: &str,
+    items: &serde_json::Value,
+    money: i64,
+) -> Option<String> {
+    let mut parts: Vec<String> = items
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|i| {
+            let id = i.get("item")?.as_str()?;
+            let count = i.get("count")?.as_i64()?;
+            Some(format!(
+                "{count} {}",
+                id.strip_prefix("minecraft:").unwrap_or(id)
+            ))
+        })
+        .collect();
+    if money > 0 {
+        parts.push(format!("{money} coins"));
+    }
+    (!parts.is_empty()).then(|| {
+        format!(
+            "co record trade {giver:032x} {name} {receiver} {}",
+            parts.join(", ")
+        )
+    })
+}
+
+/// Queues the line for `trade_log_line`, to run when no lock is held.
+fn log_trade(giver: u128, name: &str, receiver: &str, items: &serde_json::Value, money: i64) {
+    if let Some(line) = trade_log_line(giver, name, receiver, items, money) {
+        TRADE_LOG
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .push(line);
+    }
+}
+
 /// Runs all queued per-player region work for players local to `(game, level)` without holding
 /// `STATE` across host inventory/menu/block operations.
 fn process_region_work(
@@ -1273,6 +1320,11 @@ fn process_region_work(
     level: Option<mod_api::LevelRef>,
 ) {
     let now = crate::now_ms();
+    // 0. Settled trades, for the Block Log mod when it is installed (an unknown command does nothing).
+    let logged = std::mem::take(&mut *TRADE_LOG.lock().unwrap_or_else(|e| e.into_inner()));
+    for line in logged {
+        game.native_run_command(&line);
+    }
     // 1. Queued native menu closes (outside lock).
     let closes = {
         let mut guard = state(smp_dir.to_path_buf(), &*game.h);
@@ -1714,6 +1766,8 @@ fn process_trade_escrows(
                             Ok(())
                         });
                         if committed.is_ok() {
+                            log_trade(a.uuid, &a.name, &b.name, &a_items, a.money);
+                            log_trade(b.uuid, &b.name, &a.name, &b_items, b.money);
                             out.push(Out::Tell(
                                 a.uuid,
                                 format!(
@@ -3513,6 +3567,8 @@ fn settle(game: &mut Game<'_>, smp: &mut Smp, uuid: u128) {
             let _ = economy.record(serde_json::json!({ "kind": "trade_failed", "why": &e }));
             fail(e)
         } else {
+            log_trade(a.uuid, &a.name, &b.name, &a_items, a.money);
+            log_trade(b.uuid, &b.name, &a.name, &b_items, b.money);
             let (_, acts) = smp.trades.end(uuid, "");
             // Ended as a success: the menus close, with their own line.
             for act in acts {
@@ -6388,6 +6444,31 @@ pub fn closed() {
 
 #[cfg(test)]
 static STATE_TEST_LOCK: Mutex<()> = Mutex::new(());
+
+#[cfg(test)]
+mod trade_log_tests {
+    use super::*;
+
+    #[test]
+    fn a_trade_is_told_to_block_log_one_giver_at_a_time() {
+        let items = serde_json::json!([
+            { "item": "minecraft:diamond", "count": 3, "plain": true },
+            { "item": "minecraft:apple", "count": 12, "plain": true },
+        ]);
+        assert_eq!(
+            trade_log_line(0xab, "Alex", "Steve", &items, 20).as_deref(),
+            Some(
+                "co record trade 000000000000000000000000000000ab Alex Steve 3 diamond, 12 apple, 20 coins"
+            )
+        );
+        // Coins alone count; nothing at all is not a line.
+        assert!(trade_log_line(1, "Alex", "Steve", &serde_json::json!([]), 5).is_some());
+        assert_eq!(
+            trade_log_line(1, "Alex", "Steve", &serde_json::json!([]), 0),
+            None
+        );
+    }
+}
 
 #[cfg(test)]
 mod auction_provenance_tests {
