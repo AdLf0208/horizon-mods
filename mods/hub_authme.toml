@@ -1,0 +1,37 @@
+id = "hub_authme"
+kind = "native-mod"
+name = "AuthMe (device + key)"
+summary = "Server access by whitelist, device binding and optional per-player keys, with no passwords typed in chat. Install on the server and every client."
+description = """
+Access control for a Horizon server, grown out of a port of [AuthMeReloaded](https://github.com/AuthMe/AuthMeReloaded) (GPL-3.0, the AuthMe team); passwords were replaced by device binding. Not related to the Auth Me account-switcher mod.
+
+**How it works**
+1. The server lets in only the nicks on its list (`config/authme/players.json`).
+2. Until the client has answered, the player is frozen (spectator, blind, no chat, commands, clicks or damage).
+3. On joining, the client sends one message, `hub_authme:hello`: the SHA-256 of a random device secret and, in key mode, the player's key.
+4. **Device mode** (default): the first device that joins with a nick is bound to it; another device is kicked. **Key mode**: an admin issues each player a key (`/authme issue <nick>`), which the player keeps in `config/horizon-auth.key`; key and device must both match.
+
+## What it does and doesn't do — please read
+- **Files on your computer:** on first run it creates a random device secret **outside the game folder**, in `%APPDATA%\\horizon-auth\\device.id` on Windows or `~/.horizon-auth/device.id` elsewhere, so it survives reinstalling the game. In key mode it reads `config/horizon-auth.key` in the instance. Nothing else is read or written on the client.
+- **What is sent, and where:** only over the game's own connection, only to the server you join, and only when that server runs this mod: the hash of the device secret (never the secret itself) and, in key mode, the key. Because the device hash is the same on every server that runs this mod, such servers could tell it is the same computer. Delete `device.id` to get a new one (the server will then ask an admin to reset your binding).
+- **Server side:** stores only SHA-256 hashes of keys and devices, never writes keys to its log.
+- No other network access, no telemetry, no downloads, nothing started.
+
+GPL-3.0-only, as AuthMeReloaded.
+"""
+authors = ["roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "GPL-3.0-only"
+source = "https://github.com/roman25565/authme-horizon"
+icon = "icons/hub_authme.png"
+categories = ["management", "utility"]
+tags = ["login", "whitelist", "security", "server"]
+
+[[versions]]
+version = "0.6.0"
+published = "2026-12-22"
+game = "26.3"
+file = "hub_authme-0.6.0.hmod"
+sha256 = "d7b96711791c30024e9f436a44fdb2ec9160859d26f0b635873e8050f28836ed"
+changelog = "First registry release (formerly `authme` 0.5.1 on the Hub server; renamed because the registry id `authme` belongs to another project), for Horizon Nightly 2026-12-06 (11cd443)."
