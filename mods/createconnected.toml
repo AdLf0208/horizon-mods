@@ -22,6 +22,15 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "d55039bfb455e4abcf9c82021205419c717f18d662533aa25d8873f1f3e95087"
+changelog = """Lateral relay of the gearbox family (0.1.8): bounded BFS over (position, heading, inversion), parallel and six-way gearboxes relay from every shaft face except entry with upstream sign per exit, kinetic block ends path only with shaft toward approach, solve_pin takes two-end speed class; 44 tests (+2); red 50946231003 (42 passed, 2 failed EXIT:101); green 50961730175 on GitHub (fmt/clippy EXIT:0, 44 passed, 0 warnings, package x2 identical 53,843 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 3 frames read-open/deleted); in-game six-way lateral relay south rev from west, east straight rev, /ccp speed reply rpm=-32 class=rev, flipping sources flips pins to fwd. Package sha256 d55039bfb455e4abcf9c82021205419c717f18d662533aa25d8873f1f3e95087.
+"""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-19"
 game = "26.3"
