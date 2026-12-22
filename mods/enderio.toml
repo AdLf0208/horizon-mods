@@ -31,6 +31,80 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-22"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "96842b24ce9da3b2195d9234fa43c0c1ddeccb23aee02649372e2483dbb12608"
+changelog = """The soul binder and the soul vial (0.2.41): enderio:soul_binder 5-slot menu with 128,000 FE input buffer + enderio:soul_binding recipes/screen; enderio:soul_vial capture/release/tooltip over enderio:soul component; AZ leg (infested cobblestone bound 1; energy 64000->54000; soul slot 0, cobblestone left 0, empty vial in output 1; no-energy control keeps inputs); 196 tests (+3). Red 50922746934 (193 passed 3 failed EXIT:101); green 50944361928 (fmt/clippy EXIT:0, 196 passed, 0 warnings, package x2 identical 309,708 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 96842b24ce9da3b2195d9234fa43c0c1ddeccb23aee02649372e2483dbb12608.
+"""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "0e5e38a1ee5877bd32e2e5ae11f5f02e5389466e01011878039dc5ca8915ff8f"
+changelog = """Stirling generator activity indicator: Stirling screen draws upstream's ActivityWidget at (154, 64) 16x16 from the generator's menu data slot 7 (menu data_slots 7->8); MachineState::FullPower (bit 32), stirling_states (ACTIVE, EMPTY_INPUT, FULL_POWER with capacitor, REDSTONE when blocked; never NO_POWER), STIRLING_ACTIVITY_WIDGET/stirling_activity_at, STIRLING_DATA_STATES/SLOTS; leg AX in game active indicator count=1602 while burning, after burn coal 0 powered=false idle active count=0 idle count=1665. Red hosted 50797368320 (185 passed 3 failed EXIT:101); green 50809902452 (188 passed 0 failed, clippy 0 warnings, package x2 identical 292,904 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 0e5e38a1ee5877bd32e2e5ae11f5f02e5389466e01011878039dc5ca8915ff8f."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "bbad3b37c87ba919684784a25025cdad329e5c7ac1f8861d5f3c0f2488582c9c"
+changelog = """Alloy smelter activity indicator: runtime ALLOY_DATA_STATES (8) + ALLOY_DATA_SLOTS 9, AlloyMenuData.states written by alloy_write_data, ALLOY_ACTIVITY_WIDGET [153,89,16,16] + panel bounds + alloy_activity_at, sag_states renamed machine_states; support draw_activity_widget shared with SAG screen, smelter state tooltip, alloy_smelter_tick builds candidates once and writes state mask; alloy_smelter.json data_slots 8->9; e2e leg AW. 2 new runtime tests (185 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50777897530 (182 passed 3 failed EXIT:101), fmt-red 50770669421, clippy-red 50780418269, green 50786461824 (185 passed, BUILD_CMP=identical 290,861 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=33 read-open/deleted; leg AW panel origin 125,16, active indicator count=1602 while crafting red dye 12, after craft inputs consumed; idle indicator active count=0 idle count=1665; inverted SELFTEST FAIL EXIT:1). Package sha256 bbad3b37c87ba919684784a25025cdad329e5c7ac1f8861d5f3c0f2488582c9c."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "e874002f223aa21d2e0e77741df0df87c6ec3ae8a1d564484535c978ffe2d1ad"
+changelog = """IO config overlay generalized from the SAG mill to the alloy smelter and Stirling generator: io_button_at/io_cell_at, smelter geometry (154,25) and Stirling (154,24), IO data slots (ALLOY_DATA_SLOTS 8, STIRLING_DATA_SLOTS 7), AlloyMenuData/StirlingMenuData, MachineKind slot policies; shared draw_io_widgets/io_press/io_tooltip/io_menu_button on all three screens; MachineItems/MachineEnergy face-gated handlers for smelter and generator; IO:/IO overlay: lines in /enderio info. 183 tests, 0 clippy warnings; hosted red 50734164214 (177 passed 5 failed EXIT:101), green 50759483388 SHOT_GATE=PASS frames=31 (5 read-open/deleted), default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1 (Stirling generator read powered=true while burning, selftest must fail). Package built twice byte-identical (289,668 B, sha256 e874002f223aa21d2e0e77741df0df87c6ec3ae8a1d564484535c978ffe2d1ad), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "387031ce259aa021cd7dfdc794234e3803144d5b5f9e8340a79e9aaf4554b98e"
+changelog = """SAG mill IO config overlay: IOConfigOverlay/IOConfigButton on SAG mill screen, button at (154,43), per-face strip cycling IOMode (none, push, pull, both, disable), saved io_config, three new menu data slots (10 total), /enderio info IO:/IO overlay:, obeyed by mill item/energy handlers registered before_game over block entity type; 178 tests, 0 warnings; hosted red 50698605764 (171 passed 7 failed), green 50718925908 SHOT_GATE=PASS frames=28 (4 read-open/deleted), default e2e PASS EXIT:0 (overlay closed/open panel pixels 0->846 frame 0->3087; north none->push->pull and right press pull->push; hopper coal enters under pull refused under push; energy push 1000 FE under pull 0 under push) and SELFTEST EXIT:1. Package built twice byte-identical (285,781 B, sha256 387031ce259aa021cd7dfdc794234e3803144d5b5f9e8340a79e9aaf4554b98e), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "274d3d5c32957d2b976fd86990878699daa2b90f8103329904eafb2180c42255"
+changelog = """SAG mill activity indicator: highest-priority machine state (ACTIVE 0 / IDLE 1 / ERROR 2 / DISABLED 3 with ACTIVE/EMPTY_INPUT/NO_POWER/FULL_OUTPUT/REDSTONE) computed from can_act/buffer/task/input matching/output room, crosses menu data slot 7 as mask, 16x16 framed colour square at (153,89) with state initial and upstream en_us tooltip, idle when none; 170 tests, 0 warnings; hosted red 50670648572 (165 passed 5 failed), green 50680409311 SHOT_GATE=PASS frames=24 (read-open/deleted), default e2e PASS EXIT:0 (active count=1602 while grinding; 100 ticks later active count=0, idle count=1665; coal consumed powered=false) and SELFTEST EXIT:1. Package built twice byte-identical (273,833 B, sha256 274d3d5c32957d2b976fd86990878699daa2b90f8103329904eafb2180c42255), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "38d6b9dd1d977aa0b5c825637075f8c0e14520207dfa425aa641f0ec9a459556"
+changelog = """SAG mill grinding-ball durability widget: SAG_DATA_BALL wear per-mille slot 4 and SAG_DATA_BALL_KIND slot 5 (6 data slots), ball kind/tooltip, top-down bar at (142,39) 4x16 with offset ceil(height*(1-durability)), tick passes saved ball into menu data; 164 tests, 0 warnings; hosted red 50655587109 (161 passed 3 failed), green 50662632260 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (ball worn 1680/125000 -> bar rows=15 top=1 vs no-ball rows=0) and SELFTEST EXIT:1. Package built twice byte-identical (268,730 B, sha256 38d6b9dd1d977aa0b5c825637075f8c0e14520207dfa425aa641f0ec9a459556), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "a0f702b12edbd9903f9b3c8fa6e792b08a415e8149c0aed474e16e5d43af0106"
+changelog = """SAG mill redstone picker: RedstoneControlPicker at (154,61), menu data slot + /enderio info Redstone line, 4-slot sag_mill menu content, picker cycles four modes and hits its square; 162 tests, 0 warnings; hosted red 50644431668 (159 passed 2 failed), green 50646936380 SHOT_GATE=PASS frames=21, default e2e PASS EXIT:0 (leg AR never_active: powered=false over 100 ticks, powdered coal 0, energy 64000; left-click always_active: powered=true mid-grind, powdered coal 1, energy 61600 = exactly 2400 FE spent) and SELFTEST EXIT:1. Package built twice byte-identical (266,298 B, sha256 a0f702b12edbd9903f9b3c8fa6e792b08a415e8149c0aed474e16e5d43af0106), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "011cb0375b41ea0393ef55e57d30dc34bef6e4db0ed1e4c67e7a105d3ff53998"
+changelog = """SAG mill powered state + active front: powered blockstate set from isActive (canAct && hasEnergy && hasTask) every 5 ticks, sag_has_task/sag_powered rules, sag_mill_tick with level binding/redstone can_act/powered writes, 8-variant blockstate + active model and jar active front texture; 160 tests, 0 warnings; hosted red 50635909325 (159 passed 1 failed), green 50637014832 SHOT_GATE=PASS frames=20, default e2e PASS EXIT:0 (leg AH idle powered=false; grinding powered=true, powdered coal 1, 64000->61600, coal 0; after craft powered=false; no input/no energy powered=false) and SELFTEST EXIT:1. Package built twice byte-identical (266,359 B, sha256 011cb0375b41ea0393ef55e57d30dc34bef6e4db0ed1e4c67e7a105d3ff53998), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-20"
 game = "26.3"
