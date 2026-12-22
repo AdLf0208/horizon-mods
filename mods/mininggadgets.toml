@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-22"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "480218273b66f846d44e4bc9596108d6b9a778944ad1c3918f8a9230304ee3de"
+changelog = """Precision-mode toggle (0.2.21): mininggadgets:precision custom_data byte, read/write_precision, settings precision rect/press/label, held-use releases use and re-marks repeat guard so precision fires one plane per press; /mininggadgets info precision on/off; 105 tests (+6, red 51000546931 99 passed/6 failed, fmt-red 50997572189 fixed), green 51001594507 Sengi (fmt/clippy/package x2 201,555 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 15 frames read-open/deleted). Package sha256 480218273b66f846d44e4bc9596108d6b9a778944ad1c3918f8a9230304ee3de."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-22"
 game = "26.3"
