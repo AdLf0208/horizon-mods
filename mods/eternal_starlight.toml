@@ -33,6 +33,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "dbbbd31b2cacc1de2f16f9035ab19fc28b4cb58edd12c3b91710a988c0f8d709"
+changelog = """Deepsilver material family: deepsilver_ingot, deepsilver_block + raw_deepsilver_block (strength 5.0/3.5), c:ingots/deepsilver tag in world pack, 14 deepsilver cooking recipes (six ores + raw, smelt/blast) and 10 crafting recipes (ingot<->nuggets, ingot<->block, raw<->raw block, bucket, cauldron, shears, shield), beacon_base_blocks carried; upstream defect fixed: jar tags raw_deepsilver_block nowhere, carry adds mineable/pickaxe + needs_stone_tool. In game 14 cook probes green, all ten crafting probes exact counts and empty grid, deepsilver_block/raw_deepsilver_block drops 0->1, beacon tag yes, inverted SELFTEST EXIT:1. Red hosted 50783519939 (44 passed 3 failed); green 50808575559 (47 passed 0 failed, clippy 0 warnings, package x2 identical 269,324 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 dbbbd31b2cacc1de2f16f9035ab19fc28b4cb58edd12c3b91710a988c0f8d709.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-21"
 game = "26.3"
