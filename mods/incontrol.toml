@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "f9f0cb0ff53aa5f6641e571f538e9b67b0cf243dbe1ecbeef859fa33a1f50021"
+changelog = """Loot light conditions (0.2.38): LootRule min_light/max_light/min_light_sky/max_light_sky parsed, inclusive block/sky comparisons in matches (unread light never matches), LootQuery.light, lib reads light lazily when rule carries key; in-game phase51 minlight 5 dark 0 / lit 5, maxlight 5 dark 5 / lit 0, minlight_sky 5 lit 0 (sky 0), maxlight_sky 0 lit 5, no-rule control 0; 245 tests (+6); red 50973288760 (9 compile errors EXIT:101); green 50976001047 GitHub (fmt/clippy EXIT:0, 245 passed, 0 warnings, package x2 identical 135,840 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 23 frames read-open/deleted). Package sha256 f9f0cb0ff53aa5f6641e571f538e9b67b0cf243dbe1ecbeef859fa33a1f50021.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-22"
 game = "26.3"
