@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.70"
+published = "2026-12-22"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "34bf9e204b0050e82b8c98337b2f3ac7619478dd9ea1dbad14c52ba41b777645"
+changelog = """Energy Laser Relay range upgrade + prune (0.2.70): laser range upgrade insert/take with take_hand_allowed main-hand-only fix and range/prune rules; in-game relay range scenarios, focused SELFTEST=laser-range FAIL EXIT:1; 274 tests +2 red run 50811887952 (270 passed / 2 failed at todo!), green 50953922326 (clippy 0 warnings, package x2 identical, check/fits EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1), focused 50978764276; 20 frames read-open/deleted. Package sha256 34bf9e204b0050e82b8c98337b2f3ac7619478dd9ea1dbad14c52ba41b777645."""
+
+[[versions]]
 version = "0.2.69"
 published = "2026-12-21"
 game = "26.3"
