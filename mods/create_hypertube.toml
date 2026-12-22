@@ -28,6 +28,14 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-22"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "a995a2d85123f3f8cbf18b36ae58a1e0fff41e5737f63febdbc7f80c5b9a5728"
+changelog = """The entrance's own collision shape (0.2.15): collision entrance boxes/readout/walk rule; e2e AC leg. In game run 50920989252: walker into east-facing entrance stopped at x=199.2625 (box face 199.5625 minus half width); readout block=entrance facing=east boxes=[[-0.4375,0.0,0.0,1.0,1.0,1.0]] expected=same has=true; control walk with entrance removed passed to x=201.81; default e2e PASS EXIT:0 with inverted SELFTEST=14 leg FAIL EXIT:1 naming the walker passed the entrance. Green 50857785132 ladder 57 passed 0 failed, 0 warnings, package x2 identical 176,216 B, CHECK/FITS EXIT:0; family inversion 50920989252; 7 frames read-open/deleted. Package sha256 a995a2d85123f3f8cbf18b36ae58a1e0fff41e5737f63febdbc7f80c5b9a5728."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-21"
 game = "26.3"
