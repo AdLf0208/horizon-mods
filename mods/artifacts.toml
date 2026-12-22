@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-22"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "c6433a7060d5518bdd4514dd3d3eae81ce4b5cb34ee2426dd40c254da4dcf3f6"
+changelog = """The Obsidian Skull wear (0.2.51): runtime obsidian_skull_wear_matches_upstream test/constants, lib post-hit off-hand wear; obsidian_skull.json gains max_damage 60 + damage 0; e2e carried 0/60, worn gets fire resistance 591t, one fire hit offhand damage 1/60, activation at 59 empties offhand; SELFTEST inversion; 91 tests (+3). Red 50934348577 (9 designed E0425 EXIT:101); green 50937383422 (fmt/clippy EXIT:0, 91 passed, 0 warnings, package x2 identical 168,344 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SELFTEST EXIT:1, 21 frames read-open/deleted). Package sha256 c6433a7060d5518bdd4514dd3d3eae81ce4b5cb34ee2426dd40c254da4dcf3f6.
+"""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-22"
 game = "26.3"
