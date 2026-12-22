@@ -37,6 +37,14 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-22"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "eaced80866bc3805a321dc19a17eda1c495d2e9ee3b41db44d26b40c5b5ff3c5"
+changelog = """The advanced-behaviour flag and the screen's oversending setting (0.2.17): runtime RoutingMode::allowed + Oversending mode implemented from the 0.9.6 analysis (oversending dead field enforced as its stated meaning, recorded upstream defect); attachment menu 18->30 slots, e2e Z phase (advanced off refuses route/oversend, comparator unlocks, round robin near 4/far 4, prevent source 3/target 1, allow source 0/target 1, stuffed west 3 stone, after retry target 4) + SELFTEST=oversend; 46 tests (+1). Red 50922466365 (9 designed missing symbols, unit EXIT:101); green 50929582090 (fmt/clippy EXIT:0, 46 passed, 0 warnings, package x2 identical 135,135 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=oversend FAIL EXIT:1, 12 frames read-open/deleted). Package sha256 eaced80866bc3805a321dc19a17eda1c495d2e9ee3b41db44d26b40c5b5ff3c5."""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-21"
 game = "26.3"
