@@ -33,6 +33,15 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "395e4a4033808d10a66c8337cef82c903cb68aca559ea462d0044a8217bc759a"
+changelog = """Blazing starcore lava absorb (0.2.27): carry blazing_starcore_block; StarcoreLava block part neighbor_changed/tick_block drains connected lava via pure lava_absorb traversal (BFS radius 6 count 65) and swaps to blazing when >1 cell; e2e absorb/blazing mining/no-lava phases; 55 tests (+6 traversal +1 carry), red 50990845101 (48 passed / 7 failed), fmt-red 50992652905 fixed, green 50994021895 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 395e4a4033808d10a66c8337cef82c903cb68aca559ea462d0044a8217bc759a.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-22"
 game = "26.3"
