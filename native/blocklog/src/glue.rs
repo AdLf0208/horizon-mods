@@ -21,7 +21,6 @@ use crate::worker::{Asker, Tuning, Worker};
 /// The menu `/co menu` opened for a player.
 pub struct MenuView {
     pub window: i32,
-    pub back: i32,
     pub filter: Filter,
     pub previous: Option<u32>,
     pub next: Option<u32>,
