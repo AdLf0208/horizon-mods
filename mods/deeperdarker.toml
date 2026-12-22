@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.28"
+published = "2026-12-22"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "a3d1d319ed9fed3523bad54c4d4fe4005b05ecf4756c7f1769813ad2145aad99"
+changelog = """Crystallized amber silk-touch data carry (0.1.28): amber_break_action Block/Stored/SilkData, silk-touch branch in block_drops replaces amber drop with amber item carrying saved item+leech block_entity_data, on_destroyed_by_player pops nothing under silk touch, has_silk_touch from enchantments component; 46 tests (+1, red 50978431485 compile errors, many intermediates, green 51003499309 GitHub + ambersilk inversion 51006933111 EXIT:1; fmt/clippy/package x2 671,853 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 13 frames read-open/deleted). Package sha256 a3d1d319ed9fed3523bad54c4d4fe4005b05ecf4756c7f1769813ad2145aad99.
+"""
+
+[[versions]]
 version = "0.1.27"
 published = "2026-12-22"
 game = "26.3"
