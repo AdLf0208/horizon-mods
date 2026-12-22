@@ -597,6 +597,10 @@ server is the owners' decision.
 - The sell box flags stale quotes and keeps the original payout protection until you change its contents.
   Order routing accounts for seller tax on the fill, and failed settlements roll back partial audit writes.
 
+### 0.39.2
+
+- New `/guide`: a chest menu that explains every part of the SMP, topic by topic, with each command and what it does. No mod API change.
+
 ### 0.39.3
 
 - Set `market.recipe_sell` to `true` to link NPC payouts for crafted items to their ingredients.
@@ -604,4 +608,3 @@ server is the owners' decision.
   (default 85, range 1–100). The feature defaults to off.
   A container the recipe hands back (milk bucket, honey bottle) comes off the value, and a crafted
   item never pays more than its own sell price at the base price.
-- New `/guide`: a chest menu that explains every part of the SMP, topic by topic, with each command and what it does. No mod API change.

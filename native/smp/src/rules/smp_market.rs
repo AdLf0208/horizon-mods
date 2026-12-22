@@ -861,17 +861,9 @@ impl Market {
         if !link.reversible && self.config.dynamic.enabled {
             scaled = scaled.min(self.salvage_cap(book, id, n));
         }
-        // Whole ingredients pay as the ingredients do. A part of one rounds
-        // down: `to_get`'s hundredth would be paid again on every split.
-        let whole = link.reversible
-            && resolved
-                .iter()
-                .all(|(_, qty)| (qty - qty.round()).abs() < 1e-9);
-        let mut pay = if whole {
-            to_get(scaled)
-        } else {
-            (scaled + 1e-9).floor().max(0.0) as i64
-        };
+        // A linked sale never rounds up: `to_get`'s hundredth would be paid
+        // again on every split of a stack into smaller forms or batches.
+        let mut pay = (scaled + 1e-9).floor().max(0.0) as i64;
         let base = self.base(id);
         if base.buy > 0 {
             let buy_cap = if self.config.dynamic.enabled {
@@ -3172,34 +3164,59 @@ mod tests {
             })
             .to_vec(),
         );
-        let mut c = Config {
-            enabled: true,
-            items: [("test:ingot", 12, 12), ("test:nugget", 0, 1)]
-                .map(|(id, buy, sell)| (id.to_string(), Price { buy, sell }))
-                .into(),
-            recipe_sell: true,
-            ..Config::default()
+        let market = |factor: f64| {
+            let mut c = Config {
+                enabled: true,
+                items: [("block", 108, 108), ("ingot", 12, 12), ("nugget", 0, 1)]
+                    .map(|(id, buy, sell)| (format!("test:{id}"), Price { buy, sell }))
+                    .into(),
+                recipe_sell: true,
+                ..Config::default()
+            };
+            c.dynamic.enabled = true;
+            c.dynamic.spread_percent = 0.0;
+            for id in c.items.keys() {
+                c.dynamic.depth.insert(id.clone(), 100_000.0);
+            }
+            let problems = validate(&mut c, &recipes);
+            assert!(problems.is_empty(), "{problems:?}");
+            let mut m = Market::new(c, &recipes);
+            for id in ["test:block", "test:ingot", "test:nugget"] {
+                m.book.items.entry(id.into()).or_default().factor = factor;
+            }
+            m
         };
-        c.dynamic.enabled = true;
-        c.dynamic.spread_percent = 0.0;
-        c.dynamic.depth.insert("test:nugget".into(), 10_000.0);
-        c.dynamic.depth.insert("test:ingot".into(), 10_000.0);
-        let problems = validate(&mut c, &recipes);
-        assert!(problems.is_empty(), "{problems:?}");
-        let mut m = Market::new(c, &recipes);
-        for id in ["test:ingot", "test:nugget"] {
-            m.book.items.entry(id.into()).or_default().factor = 1.495;
+        // Buys `n` of `bought`, then sells `nuggets` in batches: (paid, received).
+        let trade = |factor, bought: &str, n, nuggets: u32, batch| {
+            let mut m = market(factor);
+            let cost = m.value(bought, n, true).0;
+            m.moved(bought, n, true);
+            let mut pay = 0;
+            for _ in 0..nuggets / batch {
+                pay += m.value("test:nugget", batch, false).0;
+                m.moved("test:nugget", batch, false);
+            }
+            (cost, pay)
+        };
+        // Single nuggets, then whole ingots' worth of them.
+        for (factor, bought, n, nuggets, batch) in [
+            (1.495, "test:ingot", 64, 576, 1),
+            (1.49925, "test:block", 50, 4050, 9),
+        ] {
+            let (cost, pay) = trade(factor, bought, n, nuggets, batch);
+            assert!(pay <= cost, "bought for {cost}, sold in {batch}s for {pay}");
         }
-
-        let (cost, bought) = m.value("test:ingot", 64, true);
-        assert_eq!(bought, 64);
-        m.moved("test:ingot", 64, true);
-        let mut pay = 0;
-        for _ in 0..576 {
-            pay += m.value("test:nugget", 1, false).0;
-            m.moved("test:nugget", 1, false);
+        for step in 0..60 {
+            let factor = 0.6 + f64::from(step) * 0.02317;
+            let (cost, at_once) = trade(factor, "test:ingot", 30, 270, 270);
+            for batch in [1, 2, 5, 9, 10, 18, 27, 45, 90] {
+                let (_, split) = trade(factor, "test:ingot", 30, 270, batch);
+                assert!(
+                    split <= at_once && split <= cost,
+                    "factor {factor}: bought for {cost}, {at_once} at once, {split} in {batch}s"
+                );
+            }
         }
-        assert!(pay <= cost, "bought for {cost}, sold as nuggets for {pay}");
     }
 
     #[test]
@@ -3371,15 +3388,18 @@ mod tests {
             }
         }
 
-        // 5 bit pays the exact same as 1 bar; 1 bar_crate pays exact same as 7 bar.
-        assert_eq!(
-            m.value("test:bit", 5, false).0,
-            m.value("test:bar", 1, false).0
-        );
-        assert_eq!(
-            m.value("test:bar_crate", 1, false).0,
-            m.value("test:bar", 7, false).0
-        );
+        // At fixed prices 5 bit pay as 1 bar, and 1 bar_crate as 7 bar.
+        let mut c = option_b_config();
+        c.dynamic.enabled = false;
+        let fixed = Market::new(c, &recipes);
+        // On a moving price a linked sale rounds down, so it can pay a coin less
+        // than the ingredient's own sale, never more.
+        for (linked, n, bars) in [("test:bit", 5, 1), ("test:bar_crate", 1, 7)] {
+            let pays = |m: &Market, id, n| m.value(id, n, false).0;
+            assert_eq!(pays(&fixed, linked, n), pays(&fixed, "test:bar", bars));
+            let less = pays(&m, "test:bar", bars) - pays(&m, linked, n);
+            assert!((0..=1).contains(&less), "{linked} pays {less} less");
+        }
         // Selling bit moves bar's curve!
         let before = m.book.factor("test:bar");
         m.moved("test:bit", 90, false);
