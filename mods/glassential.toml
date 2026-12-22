@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-22"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "e67d10e6046d9479603220bc84a83d5e142975170646a627a69a92a7793e73a9"
+changelog = """Four missed dark/ethereal glass conversion recipes (0.2.28): gen_content.py selects every upstream recipe whose result is a carried cube, adding glass_dark_ethereal_from_ethereal, glass_dark_ethereal_from_reverse, glass_dark_ethereal_reverse_from_ethereal_reverse, glass_ethereal_from_reverse (151/151 recipes carried); craft oracle 28 rows loop with two-way family rule and SELFTEST=recipes inversion on amethyst conversion; 134 tests; red 50942766145 e2e FAIL exit 1; green 50953183628 (fmt/clippy EXIT:0, 134 passed, 0 warnings, package x2 identical 681,898 B, CHECK/FITS EXIT:0, crafted 28/28, stick control null, e2e PASS EXIT:0, SHOT_GATE PASS 26 frames, 1 read-open/deleted); named inversion 50957114576 SELFTEST recipes FAIL EXIT:1. Package sha256 e67d10e6046d9479603220bc84a83d5e142975170646a627a69a92a7793e73a9.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
