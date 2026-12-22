@@ -28,6 +28,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.70"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "68950fed3eed0510c19ca295461ccde1d3707d1f7f2d55cf4180213867d63fc0"
+changelog = """Tablet redstone module readout (0.2.70): runtime::tablet_line renders a redstone module line using the channel table value (analog exact number, digital on/off, unknown channel 0) and skips block-monitor mode (-1); 432 tests (+4); red 50940982982 (428 passed, 4 failed EXIT:101); green 50950544335 (fmt/clippy EXIT:0, 432 passed, 0 warnings, package x2 identical 490,231 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST tablet_redstone FAIL EXIT:1, 3 frames read-open/deleted). Package sha256 68950fed3eed0510c19ca295461ccde1d3707d1f7f2d55cf4180213867d63fc0.
+"""
+
+[[versions]]
 version = "0.2.69"
 published = "2026-12-22"
 game = "26.3"
