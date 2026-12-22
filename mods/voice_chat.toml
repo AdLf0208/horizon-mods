@@ -6,7 +6,9 @@ description = """
 An unofficial native client for the [Simple Voice Chat](https://github.com/henkelmax/simple-voice-chat) protocol on Horizon. Join a compatible Minecraft server and talk with other players through proximity voice or private groups.
 
 - Proximity voice with distance attenuation and stereo positioning.
-- Push-to-talk and voice activation with a live microphone meter.
+- Push-to-talk, threshold or speech-based voice activation, optional RNNoise noise suppression and automatic gain control.
+- Microphone loopback and speaker tests with the selected devices.
+- Server-permitted WAV recording with separate microphone and remote-source tracks.
 - Password-protected groups and a group member roster.
 - Per-player and per-source volume controls, including compatible modded audio sources.
 - Input and output device selection without rejoining the server.
@@ -15,11 +17,11 @@ An unofficial native client for the [Simple Voice Chat](https://github.com/henke
 
 Simple Voice Chat 2.6.x and 2.7 are supported. The server must run Simple Voice Chat and expose its voice UDP port.
 
-While voice chat is enabled, the microphone remains open for the live level meter. Push-to-talk sends audio only while PTT or Whisper is held, plus a short release tail. Disable Voice Chat closes the audio streams and clears queued microphone samples. Audio is not written to disk.
+While voice chat is enabled, the microphone remains open for the live level meter. Push-to-talk sends audio only while PTT or Whisper is held, plus a short release tail. Disable Voice Chat closes the audio streams and clears queued microphone samples. Captured audio is written to disk only while a recording is active and the server permits recording; each recording is saved to `voice_chat/recordings/` as aligned WAV tracks for the microphone and remote sources.
 
-Voice traffic uses client-server UDP only, with no peer-to-peer connections. The server selects the voice host and port, with a fallback to the game server's address. Local storage contains audio/interface preferences, device names, per-player/source UUID volume overrides, and per-server protocol versions. It does not contain audio, group passwords, or voice encryption secrets.
+Voice traffic uses client-server UDP only, with no peer-to-peer connections. The server selects the voice host and port, with a fallback to the game server's address. The local configuration contains audio/interface preferences, device names, per-player/source UUID volume overrides, and per-server protocol versions. It does not contain audio, group passwords, or voice encryption secrets.
 
-This is a native source package: Horizon Launcher builds it against the pinned SDK. Native code is not sandboxed and runs with the player's permissions.
+This is a native source package: Horizon Launcher builds it against the pinned SDK. The package stays portable across Horizon Nightlies while the mod API items it uses stay unchanged. Native code is not sandboxed and runs with the player's permissions.
 
 Not affiliated with Max Henkel or the Simple Voice Chat project.
 """
@@ -28,6 +30,7 @@ owners = ["JKearnsl"]
 owner_ids = [76239707]
 license = "MIT"
 source = "https://github.com/JKearnsl/voice-chat"
+key = "RWTft2SHrHvrqYEqt2z/44GMCaGauUzacLX8ngZwjsfnELWyrGRyGQiZ"
 icon = "icons/voice_chat.png"
 categories = ["utility", "social"]
 tags = ["voice", "voicechat", "simple-voice-chat", "proximity-chat", "groups", "opus", "multiplayer", "client-side"]
@@ -40,9 +43,29 @@ screenshots = [
 ]
 
 [[versions]]
+version = "1.1.1"
+published = "2026-12-22"
+game = "26.3"
+file = "voice_chat.hmod"
+sha256 = "6d29e68a202fe13dfcb5ff563c1d11a2a2b0c2318cdceb6f1245daf417b7eaaa"
+signature = """
+untrusted comment: Voice Chat 1.1.1 package
+RUTft2SHrHvrqXyOjtDb70CVPirmVfXSX+p7YixiSY8t1p66S/zBjyQJtcqIzycAfTa4zukCUnIONJ8T0sY7SfF5W0t4hZi1JA4=
+trusted comment: timestamp:1797948276	file:voice_chat.hmod	hashed
+A6Y4+Wnq26Qa7YLjh24FTq1IrjRmst8GCbA6kUSCmuT+90H1yWD8JfZdQeEhTOKbghOUFR9msS/WGum2ZufRDQ==
+"""
+changelog = "Adds RNNoise noise suppression, speech-based voice activation, automatic gain control, device tests, per-player and category volumes, separate-track recording, group invites, dedicated hotkeys and reworked menus. Replaces the remaining native mixins with Horizon SDK hooks so the package stays portable across Horizon Nightlies, adds minisign signatures, and fixes package-check warnings. Targets Horizon Nightly 2026-12-20 (c666da0)."
+
+[[versions]]
 version = "1.0.3"
 published = "2026-11-20"
 game = "26.3"
 file = "voice_chat.hmod"
 sha256 = "09bf106420f68795d0932ec6e58a7914097d53fbdb3ee5d564d1fdc2f5b4d301"
+signature = """
+untrusted comment: Voice Chat 1.0.3 package
+RUTft2SHrHvrqUFxmCtm25KjDC/Yreh9C6aZM+Suv4OVcsP24AivkSC9YS6WYYKC/i+t+AarX+gJSJYOJGJzSHrgrBlIQd3r3wk=
+trusted comment: timestamp:1797949968	file:voice_chat.hmod	hashed
+xeamhVG4MKbX50ujYZIErfggQKODNbFRDSqU+78sRcmraowPiPj81TqXN54JygMonRIju/BLduT7NsYbYerHDg==
+"""
 changelog = "Targets Horizon Nightly 0a875da. Includes the audio lifecycle and documentation fixes from 1.0.2."
