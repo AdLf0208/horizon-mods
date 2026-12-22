@@ -1,0 +1,47 @@
+id = "tacz"
+kind = "native-mod"
+name = "Timeless and Classics Zero (Horizon Port — Alpha)"
+summary = "Unofficial Alpha native Horizon port of Timeless and Classics Zero (TaCZ 1.2.0): firearms, attachments, PiP optics, and runtime gunpacks."
+description = """Unofficial native Rust port of [Timeless and Classics Zero (TaCZ 1.2.0)](https://github.com/MCModderAnchor/TACZ) by **MCModderAnchor** (source code: `GPL-3.0`; artwork/assets: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)) for [Horizon](https://github.com/horizon-rust/horizon). Ported by **sivorytks** with AI assistance from **Claude (Anthropic)** and **Gemini (Google)**. Not affiliated with or endorsed by the original TaCZ team.
+
+> **Alpha & Maintenance Status:** This is an early **Alpha** release (`v0.1.0-alpha`) with known bugs, visual quirks, and incomplete parity with Java TaCZ 1.2.0. Active feature development is discontinued; reported bugs in Issues will still be fixed when possible, and community forks under `GPL-3.0-only` are welcome.
+
+## Features
+- **Runtime Gunpack Loader:** Loads unpacked gunpacks and `.zip` archives (with overlay support and JSONC parsing) from `<instance>/tacz/`. No external gunpacks are bundled inside `tacz.hmod`.
+- **Automatic Default Gunpack Setup:** On first launch when `<instance>/tacz/` is empty (and `auto_download_default_pack = true`), the mod searches local Modrinth/CurseForge/Downloads folders for an existing TaCZ 1.2.0 `.jar` or downloads the official TaCZ 1.2.0 release from the Modrinth API (`https://api.modrinth.com/v2/project/SzzJttH8/...`) and atomically extracts `tacz_default_gun` into `<instance>/tacz/tacz_default_gun/`. This can be disabled in config (`auto_download_default_pack = false`) or triggered manually with `/tacz download_default`.
+- **Firearms & Attachments:** Closed-bolt `30+1` chambering, semi/burst/full-auto fire modes, manual bolt cycling, weapon overheating, attachments & stat modifiers, Creative infinite reserve, ammo unloading, gun/ammo/attachment workbenches, and ammo storage crates.
+- **Ballistics & World Interaction:** Sub-segment raycasting, pass-through blocks (`iron_bars`, fences, leaves), fragile block shattering, two-phase `armor_ignore` damage, explosives, and `tacz:target` blocks.
+- **Rendering, Optics & Audio:** Bedrock model batching, GPU Picture-in-Picture (PiP) scopes (normal, night-vision, thermal), weapon-body `text_show` ammo counters, 3rd-person weapon rendering, 3D positional audio, 22 crosshair reticles, HUD fire-mode/heat indicators, hit markers, and kill counter overlay.
+
+## Target Horizon Build
+- Pinned to **Horizon Nightly `2026-12-13`** (`7ec3f5b46c2cd06bff377e8080bffef3e7edff19`, mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, game `26.3`).
+
+## License & Attribution
+- **Upstream Code:** [MCModderAnchor/TACZ](https://github.com/MCModderAnchor/TACZ) — GNU General Public License v3.0 (`GPL-3.0`)
+- **Upstream Artwork & Base Assets:** [MCModderAnchor/TACZ](https://github.com/MCModderAnchor/TACZ) — [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/) (bundled base mod textures, UI/crosshair sprites, sounds, and icon are redistributed unmodified for non-commercial use; full attribution in `NOTICE`)
+- **Port Source:** [sivorytks/tacz-horizon](https://github.com/sivorytks/tacz-horizon) — `GPL-3.0-only` (package combined SPDX: `GPL-3.0-only AND CC-BY-NC-ND-4.0`)
+"""
+authors = ["sivorytks", "Claude", "Gemini"]
+owners = ["sivorytks"]
+owner_ids = [212354936]
+license = "GPL-3.0-only AND CC-BY-NC-ND-4.0"
+source = "https://github.com/sivorytks/tacz-horizon"
+icon = "icons/tacz.png"
+categories = ["equipment", "game-mechanics"]
+tags = ["guns", "weapons", "firearms", "tacz", "port", "alpha"]
+screenshots = [
+  "screenshots/tacz/1.jpg",
+  "screenshots/tacz/2.jpg",
+  "screenshots/tacz/3.jpg",
+  "screenshots/tacz/4.jpg",
+  "screenshots/tacz/5.jpg",
+  "screenshots/tacz/6.jpg",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-21"
+game = "26.3"
+file = "tacz.hmod"
+sha256 = "dacef748144c46d96584341c95a6f70d6cb1303faafbb10324e4f57ea2e0cf5d"
+changelog = "Initial Alpha release (v0.1.0-alpha) for Horizon Nightly 2026-12-13 (7ec3f5b) with built-in automatic tacz_default_gun installer and NOTICE for upstream GPL-3.0 code / CC BY-NC-ND 4.0 assets."

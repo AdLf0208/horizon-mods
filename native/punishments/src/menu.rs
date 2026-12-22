@@ -120,7 +120,6 @@ fn open_page(host: &mut dyn ServerHost, viewer: u128, target: u128, name: String
         );
         shown.push(key);
     }
-    items[back] = stack(host, "minecraft:arrow", &message("menu-close", &[]), &[]);
     for (button, key) in [(PREVIOUS, "menu-previous-page"), (NEXT, "menu-next-page")] {
         if let Some(dest) = destination(button, page, count) {
             let label = message(key, &[("page", &(dest + 1).to_string())]);
@@ -161,10 +160,6 @@ pub fn clicked(host: &mut dyn ServerHost, uuid: u128, window: i32, slot: i32) {
         return;
     };
     let back = footer(view.count);
-    if slot == back {
-        host.close_menu(uuid);
-        return;
-    }
     let turn = slot
         .checked_sub(back)
         .and_then(|button| destination(button, view.page, view.count));
