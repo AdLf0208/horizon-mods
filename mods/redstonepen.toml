@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-22"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "4b4e682ec95ac299dc3970ad874e0f43b77b0aecb382f92b9dca754c776ac77e"
+changelog = """Empty-hand track remove (0.2.20): runtime hand_remove(shape,face) clicking a track arm removes clicked arm / whole two-arm track with dust returned, only when click stack is None (guard proved necessary by run 50937599133); 84 tests; red 50934300080 (E0425 EXIT:101); green 50970058137 GitHub (fmt/clippy EXIT:0, 84 passed, 0 warnings, package x2 identical 115,264 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST_TRACK_HAND_REMOVE FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 4b4e682ec95ac299dc3970ad874e0f43b77b0aecb382f92b9dca754c776ac77e.
+"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-19"
 game = "26.3"
