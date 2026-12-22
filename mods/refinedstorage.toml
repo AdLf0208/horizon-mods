@@ -32,6 +32,71 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.47"
+published = "2026-12-22"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "19d337ae04b1b41110ef13cc36411586cf85fa021b8cff56ffa971ad2fb33e5e"
+changelog = """The grid's view type and autocraftable filter (0.2.47): runtime 4 new view/filter tests; support.rs filter autocraftable on/off parsing fix; e2e grid-view phase; manifests 0.2.47. In game: view all and view storable list both resources; view craftable and filter autocraftable on answer blocked(no-autocrafting-system); filter off reads back; view nope refused naming it; view all restored. Red 50838385274 (227 passed 4 failed EXIT:101; fmt 50834302216); green 50855946023 (231 passed 0 failed, clippy 0 warnings, package x2 identical 812,455 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=gridview FAIL EXIT:1, 26 frames read-open/deleted). Package sha256 19d337ae04b1b41110ef13cc36411586cf85fa021b8cff56ffa971ad2fb33e5e."""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "83d32c92333dd28c6f9dca71539b58f5e6d80356a71f3d70f7f5c2da2fe49823"
+changelog = """Grid paging past its 54 entries: runtime Page/PagedView/view_paged_with; Core.pages/page_totals, grid_tick windowing, ", page N of M" readout, /refinedstorage grid <pos> page <n> (operator; non-number and out-of-range refused naming the count); 60-resource in-game phase with gridscroll inversion and grid-scroll frame. Red hosted 50797158988 (224 passed, exactly 3 new tests failed, EXIT:101); green 50802191882 (227 passed 0 failed, clippy 0 warnings, package x2 identical 809,756 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=gridscroll FAIL EXIT:1, SHOT_GATE=PASS 25 frames read-open/deleted). Package sha256 83d32c92333dd28c6f9dca71539b58f5e6d80356a71f3d70f7f5c2da2fe49823."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "72ecd1746983a17259dc2c4999f7885479e8f6c7fa3c5dc849d999566b1c6907"
+changelog = """Grid last-modified tracking: each insert/extract on a disk stamps the resource's last change (persistent game time) into a `times` list saved beside the disk's stacks in refinedstorage:storage, read back on load and aggregated across disks by maximum (upstream CompositeStorageImpl rule); /refinedstorage grid <pos> sort last_modified [asc|desc] orders the view by it; old disks without times read all-zero times, sort stable by id, never refused; Times keeps clock out of equality; stamp sets it from LevelRef::game_time on every mutating path; storage payload carries RefinedStorageStorageTimes; in-place upgrade and portable grid carry times. 6 new runtime tests (224 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50760299531 (218 passed 6 failed), iterations 50745799333/50749020312, green 50764697401 (224 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=24 read-open/deleted; 3 gold then 5 diamonds listed diamonds first, ascending gold first, fresh gold deposit moved gold first, old no-times disk [coal, iron, diamond, gold] ascending, relaunch read back saved times; inverted SELFTEST=gridlastmodified FAIL EXIT:1). Package 807,757 B sha256 72ecd1746983a17259dc2c4999f7885479e8f6c7fa3c5dc849d999566b1c6907."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "028a57557e8735e8998fb1af9b7d209935e98464ca20d712da1420d9ba7c1307"
+changelog = """Grid sort order through the command: SortField/SortDirection/SortOrder/SortError + view_sorted_with (default quantity ascending, tie by id, direction over both); per-grid Core.sorts, /refinedstorage grid <pos> readout and sort <field> [asc|desc] write, view uses it; 218 tests, 0 warnings; hosted red 50714645237 (216 passed 2 failed), green 50717826704 SHOT_GATE=PASS frames=23 (read-open/deleted), default e2e PASS EXIT:0 (diamond 5, gold 3 default; sort flips order) and SELFTEST=gridsort EXIT:1. Package built twice byte-identical (804,569 B, sha256 028a57557e8735e8998fb1af9b7d209935e98464ca20d712da1420d9ba7c1307), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "21302daa67548e122f35f77df748cb481f1d4f0691854244289ffbffd9069cf8"
+changelog = """Drive filter entries through command: StorageFilter with_entry/without_entry/cleared (duplicate collapses, tenth refused naming 9-entry cap, empty refused, clear keeps mode+fuzzy); DriveConfig::with_setting routes filter add|remove <resource> / filter clear; readout entries [...]; 216 tests, 0 warnings; hosted red 50670321117 (212 passed 4 failed), green 50675668817 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (allow mode filter add emerald stores emerald refuses gold; clear still refuses under allow; block mode stores gold; 9 entries listed, tenth refused) and SELFTEST=drivefilter EXIT:1. Package built twice byte-identical (801,639 B, sha256 21302daa67548e122f35f77df748cb481f1d4f0691854244289ffbffd9069cf8), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "dd3a96f273212300d45258c8558b720ffa2e7deca80344263d2a0cb09ff9ea4a"
+changelog = """Drive priorities and filter mode through the command: StorageFilter::with_mode and DriveConfig::with_setting for access/void/fuzzy/priority/filter; /refinedstorage drive <pos> priority <i> [e]|filter <allow|block> applies and writes am/ve/pri/epri/fm + StorageFilterMode, readout names both priorities and filter mode; 212 tests, 0 warnings; hosted red 50641992524 (211 passed 1 failed), green 50653217063 SHOT_GATE=PASS frames=21, default e2e PASS EXIT:0 (two drives priority 5/0 deposit A, reversed 0/10 deposit B, withdrawal empties A first; filter block refuses emerald stored by allow drive) and SELFTEST=drivepriority EXIT:1. Package built twice byte-identical (800,085 B, sha256 dd3a96f273212300d45258c8558b720ffa2e7deca80344263d2a0cb09ff9ea4a), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "e6264505226d05785b24ac7b3b65d96248ce9fb878d9f393957f772cf3e3be19"
+changelog = """Disk drive configuration: DriveConfig (StorageConfig + StorageFilter) applies filter first so saved fuzzy flag governs entries, shared storage_filter_of/drive_config_of loaded from saved am/ve/pri/epri/fm + filter, applied to every disk in live_disks and grid deposit/withdraw, /refinedstorage drive <pos> [access|void|fuzzy <value>] with Disk drive readout; 211 tests, 0 warnings; hosted red 50624603721 (210 passed 1 failed), green 50630209134 SHOT_GATE=PASS frames=20, default e2e PASS EXIT:0 (access extract refuses deposit; void on destroys excess; fuzzy on accepts damaged sword) and SELFTEST=driveconfig EXIT:1. Package built twice byte-identical (798,603 B, sha256 e6264505226d05785b24ac7b3b65d96248ce9fb878d9f393957f772cf3e3be19), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "f68385f2678b9f22ec79f64bfd8410d8010a0df5d3669367ae34861f96520ba1"
+changelog = """Detector fuzzy mode: fuzzy button toggles detector match between exact resource and fuzzy stack compare (damage matches only when fuzzy on); 210 tests, 0 warnings; hosted red 50605095111 (209 passed 1 failed), green 50610234720 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (network 0 unpowered fuzzy off -> 1 powered fuzzy on -> 0 fuzzy off) and SELFTEST=fuzzydetector EXIT:1. Package built twice byte-identical (796,527 B, sha256 f68385f2678b9f22ec79f64bfd8410d8010a0df5d3669367ae34861f96520ba1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-20"
 game = "26.3"
