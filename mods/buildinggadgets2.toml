@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-21"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "3e5fc63edfe3dd0f83acc61709c9142d9a98acdafa1ac2c43bb5ffef2454faed"
+changelog = """Gadget energy tooltip: runtime/support tooltip handling using ClientHost::modifiers + ClientModifiers::shift + TooltipEvent + Text::translate + ItemPart::tooltip; e2e tooltip phase with pixel classifier (hidden frame 1953 green pixels, shift-held frame 2502, stone control frame 0) and tools/tooltip_pixels.py; upstream %d-receives-String defect fixed. 4 new runtime tests (116 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50732216905 (112 passed 4 failed EXIT:101), iterations 50767687309 (fmt), 50771767694 (clippy), 50780017332 (e2e stone control), green 50785408685 (116 passed, BUILD_CMP=identical 135,298 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; inverted SELFTEST FAIL EXIT:1 all 29 phases rejected 86 assertions). Package sha256 3e5fc63edfe3dd0f83acc61709c9142d9a98acdafa1ac2c43bb5ffef2454faed.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"
