@@ -597,7 +597,7 @@ server is the owners' decision.
 - The sell box flags stale quotes and keeps the original payout protection until you change its contents.
   Order routing accounts for seller tax on the fill, and failed settlements roll back partial audit writes.
 
-### 0.39.2
+### 0.39.3
 
 - Set `market.recipe_sell` to `true` to link NPC payouts for crafted items to their ingredients.
   Reversible storage conversions retain full value. Other recipes use `market.recipe_salvage_percent`

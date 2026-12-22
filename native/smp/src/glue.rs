@@ -2591,10 +2591,22 @@ fn market_console(smp: &Smp, economy: &Economy, item: Option<&str>, now: i64) ->
             )),
         ]
     } else {
-        vec![smp_style::header(format!(
+        let mut out = vec![smp_style::header(format!(
             "{name}: {} each, {ways}.",
             smp_market::each_money(economy, smp.market.each(&id))
-        ))]
+        ))];
+        // A recipe link pays its own price, not the one above.
+        if smp.market.recipe_link(&id).is_some() && smp.market.can_npc_sell(&id) {
+            let quote = if p.sell > 0 {
+                economy.money(p.sell)
+            } else {
+                "under 1 coin".to_owned()
+            };
+            out.push(smp_style::info(format!(
+                "Sells for {quote} each through its recipe."
+            )));
+        }
+        out
     }
 }
 
@@ -6909,6 +6921,41 @@ mod console_tests {
         }
         closed();
         std::fs::remove_dir_all(world).unwrap();
+    }
+
+    #[test]
+    fn console_shows_a_linked_sell_quote_with_fixed_prices() {
+        use super::super::smp_recipes::{Recipe, normalize_inputs};
+        let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let world = scratch_world("linked-quote");
+        let host = ConsoleTestHost::new();
+        let mut smp = open(world.join(smp_store::DIR), &host);
+        let mut c = smp_market::Config {
+            items: [("test:timber", 10, 10), ("test:board", 3, 3)]
+                .map(|(id, buy, sell)| (id.to_string(), smp_market::Price { buy, sell }))
+                .into(),
+            recipe_sell: true,
+            ..Default::default()
+        };
+        c.dynamic.enabled = false;
+        smp.market = smp_market::Market::new(
+            c,
+            &[Recipe {
+                result: "test:board".into(),
+                count: 4,
+                inputs: normalize_inputs(vec![(vec!["test:timber".into()], 1)]).unwrap(),
+            }],
+        );
+        let economy = smp.economy.as_ref().unwrap();
+        let lines: Vec<String> = market_console(&smp, economy, Some("test:board"), 0)
+            .iter()
+            .map(Out::plain)
+            .collect();
+        // 85% of a quarter of 10 coins, rounded down; not the base 3.
+        assert!(
+            lines.iter().any(|l| l.contains("Sells for 2 coins")),
+            "{lines:?}"
+        );
     }
 
     #[test]

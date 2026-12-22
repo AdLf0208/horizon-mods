@@ -861,7 +861,13 @@ impl Market {
         if !link.reversible && self.config.dynamic.enabled {
             scaled = scaled.min(self.salvage_cap(book, id, n));
         }
-        let mut pay = if link.reversible {
+        // Whole ingredients pay as the ingredients do. A part of one rounds
+        // down: `to_get`'s hundredth would be paid again on every split.
+        let whole = link.reversible
+            && resolved
+                .iter()
+                .all(|(_, qty)| (qty - qty.round()).abs() < 1e-9);
+        let mut pay = if whole {
             to_get(scaled)
         } else {
             (scaled + 1e-9).floor().max(0.0) as i64
@@ -3146,6 +3152,54 @@ mod tests {
         c.dynamic.enabled = true;
         c.dynamic.spread_percent = 15.0;
         c
+    }
+
+    #[test]
+    fn crafting_into_a_smaller_form_and_splitting_the_sale_gains_nothing() {
+        use super::super::smp_recipes::{Recipe, finalize, normalize_inputs};
+        let recipes = finalize(
+            [
+                // The block makes the ingot the middle form, which the others price from.
+                ("nugget", 9, "ingot", 1),
+                ("ingot", 1, "nugget", 9),
+                ("ingot", 9, "block", 1),
+                ("block", 1, "ingot", 9),
+            ]
+            .map(|(result, count, input, amount)| Recipe {
+                result: format!("test:{result}"),
+                count,
+                inputs: normalize_inputs(vec![(vec![format!("test:{input}")], amount)]).unwrap(),
+            })
+            .to_vec(),
+        );
+        let mut c = Config {
+            enabled: true,
+            items: [("test:ingot", 12, 12), ("test:nugget", 0, 1)]
+                .map(|(id, buy, sell)| (id.to_string(), Price { buy, sell }))
+                .into(),
+            recipe_sell: true,
+            ..Config::default()
+        };
+        c.dynamic.enabled = true;
+        c.dynamic.spread_percent = 0.0;
+        c.dynamic.depth.insert("test:nugget".into(), 10_000.0);
+        c.dynamic.depth.insert("test:ingot".into(), 10_000.0);
+        let problems = validate(&mut c, &recipes);
+        assert!(problems.is_empty(), "{problems:?}");
+        let mut m = Market::new(c, &recipes);
+        for id in ["test:ingot", "test:nugget"] {
+            m.book.items.entry(id.into()).or_default().factor = 1.495;
+        }
+
+        let (cost, bought) = m.value("test:ingot", 64, true);
+        assert_eq!(bought, 64);
+        m.moved("test:ingot", 64, true);
+        let mut pay = 0;
+        for _ in 0..576 {
+            pay += m.value("test:nugget", 1, false).0;
+            m.moved("test:nugget", 1, false);
+        }
+        assert!(pay <= cost, "bought for {cost}, sold as nuggets for {pay}");
     }
 
     #[test]
