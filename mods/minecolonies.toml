@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "6e6ad63d5f83ad97590f060e384d7eb12f8b3d913c448079432d0f0b55485646"
+changelog = """Warehouse second courier source (0.2.27): Warehouse block + recipe + courier takes from Warehouse when colony chest empty; in-game phase AD requests 1 Bo needs scythe -> courier takes from Warehouse -> holding scythe + request cleared; empty Warehouse stays open 400 ticks; 180 tests (+3); red 50951668023 (177 passed 3 failed); green 50972466017 GitHub (fmt/clippy EXIT:0, 180 passed, 0 warnings, package x2 identical 148,648 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, WAREHOUSE_SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 6e6ad63d5f83ad97590f060e384d7eb12f8b3d913c448079432d0f0b55485646.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-20"
 game = "26.3"
