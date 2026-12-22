@@ -1,0 +1,72 @@
+id = "mouse_tweaks"
+kind = "native-mod"
+name = "Mouse Tweaks (Horizon)"
+summary = "Mouse Tweaks inventory controls for Horizon: drag to spread or gather items, scroll to move them, one-click sorting. Off until you turn it on."
+description = """Mouse Tweaks-style inventory controls for [Horizon](https://github.com/horizon-rust/horizon), as a standalone mod. Based on Horizon's built-in `horizon_inventory` (a clean-room reimplementation of [Mouse Tweaks](https://github.com/YaLTeR/MouseTweaks) by Ivan Molodetskikh / YaLTeR). Not made or endorsed by YaLTeR or the Horizon project.
+
+- **Right-drag** holding a stack: one item into each slot you pass.
+- **Left-drag** holding a stack: gathers matching items; **Shift + left-drag** moves every slot you pass.
+- **Scroll wheel** over a slot: down sends one item to the other side, up brings one back.
+- **Sort buttons** on the inventory, chests, barrels, ender chests and shulker boxes, plus an optional sort key.
+
+Works in the player inventory, chest-like containers, hoppers, dispensers, droppers, furnaces and crafting tables.
+
+**Everything starts off.** Turn the controls on in Mods → Mouse Tweaks.
+
+## Multiplayer
+
+These controls change what your mouse clicks do in inventories. Some servers may not allow inventory helpers, and an anticheat could flag fast inventory actions: check a server's rules before turning them on there.
+
+Don't also turn on Horizon's built-in **Horizon Inventory** mod: both would handle the same clicks.
+
+No network access.
+
+## Licence
+
+LGPL-3.0-or-later, as Horizon's code it comes from (LICENSE, LICENSE-GPL-3.0.txt). The mod's in-game icon is the Mouse Tweaks logo, BSD-3-Clause (LICENSE-MouseTweaks-BSD-3-Clause.txt, NOTICE). The registry icon is also the Mouse Tweaks logo, copyright (c) 2023 Ivan Molodetskikh, BSD-3-Clause. The full licence notice is below.
+
+BSD 3-Clause License
+
+Copyright (c) 2023, Ivan Molodetskikh
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+"""
+authors = ["Horizon contributors (horizon_inventory)", "YaLTeR (original Mouse Tweaks)", "ImJustJoshiin (packaging)"]
+owners = ["ImJustJoshiin"]
+owner_ids = [128088240]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/ImJustJoshiin/mouse-tweaks-rust"
+icon = "icons/mouse_tweaks.png"
+categories = ["utility"]
+tags = ["port", "horizon", "inventory", "qol"]
+
+[[versions]]
+version = "2.31.1"
+published = "2026-12-20"
+game = "26.3"
+file = "mouse_tweaks-2.31.1.hmod"
+sha256 = "290b54e29b99094833ddbb7025d7a6c510b1896dc38a7d8d9db44be8761883f9"
+changelog = "First registry release: Horizon's Mouse Tweaks controls as a standalone mod, off by default."
