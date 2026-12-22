@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-22"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "e978a445d681b2b3895b586341ef14a64cf5dc7b4e9c58f8cac081117afc0210"
+changelog = """The Blood Lantern's spawn warding (0.2.32): runtime LANTERN_WARD_RADIUS/manhattan/spawn_warded/LanternIndex (2 tests), support finalize_spawn/block_placed/forget_chunk/forget_level/blocking_lanterns/index_loaded_chunks/lantern_positions_in_section, five Hooks methods; e2e phase AN (cow 2 blocks away spawns without lantern, warded with lantern at 396,101,0, exactly 16 both: still warded, 32 away spawns, monster still spawns, lantern broken spawns) + SELFTEST; 126 tests (+2). Red 50816315324 (19 designed missing symbols, unit EXIT:101); green 50849540628 (fmt/clippy EXIT:0, 126 passed, 0 warnings, package x2 identical 252,142 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 23 frames read-open/deleted). Package sha256 e978a445d681b2b3895b586341ef14a64cf5dc7b4e9c58f8cac081117afc0210.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-21"
 game = "26.3"
