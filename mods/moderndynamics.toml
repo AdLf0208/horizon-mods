@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-22"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "620459993f57d5033b9c6cf533da324adf5a2fba7a66cd640b7c5d83c16cc47b"
+changelog = """Filter damage matching mode (0.2.19): FilterDamage respect/ignore, FilterEntry damage, filter_damage upgrade gate, nbt_signature excludes minecraft:damage, saved filter_<side>_damage, /moderndynamics damage command, info line, screen data slot/dmg button, attachment data slots 36->42; 50 tests (+2, red 50991544411 39 compile errors, intermediates 50993162994/50994431557/50998807908, green 51002385833 + final 51006000558 GitHub; fmt/clippy/package x2 140,597 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 14 frames read-open/deleted; upstream defect fixed: FilterDamageMode saved but never read in ItemCachedFilter.isItemListed). Package sha256 620459993f57d5033b9c6cf533da324adf5a2fba7a66cd640b7c5d83c16cc47b.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-22"
 game = "26.3"

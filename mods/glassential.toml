@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "74c53bdf4f68becd9e530165850964df3fa5dfb275b9a62b471ad3ac61a7a90f"
+changelog = """One-way glasses all six faces + click rules (0.2.30): fix empty-hand re-aim firing for off hand/held item (use_hand two-hand loop now use_item_on None on empty stack, use_without_item refuses held item), one-way::Hand/reaims guard; e2e six-face mimic/through panel pixel proof + click rules + SELFTEST=oneway-faces; 136 tests, reds 50990568568 overlay/50993174566/50997718050 (held item re-aim + env flake), green 51003079858 GitHub + inversion 51006486658 EXIT:1; fmt/clippy/package x2 682,713 B/CHECK/FITS EXIT:0, 14 frames read-open/deleted. Package sha256 74c53bdf4f68becd9e530165850964df3fa5dfb275b9a62b471ad3ac61a7a90f.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-22"
 game = "26.3"

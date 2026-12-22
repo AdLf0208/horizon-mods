@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "49bc791a398299aafe9c9c06097dc20a3715636f01eb4c6369ac01394226d9fa"
+changelog = """Printing press (0.2.27): printing_press block + carried sfm:printing_press recipes matched in memory via recipes_of_type/recipe_ingredient; piston trigger detected in entity tick and printed at level_tick_post; /sfm form stand-in; 172 tests (+6, red 50955183476 165 passed/6 failed, earlier fmt red 50951021620 disclosed, green 51021867706 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 189,953 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 8 frames read-open/deleted). Package sha256 49bc791a398299aafe9c9c06097dc20a3715636f01eb4c6369ac01394226d9fa."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-22"
 game = "26.3"

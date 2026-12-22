@@ -28,6 +28,15 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-22"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "fcf438cd6c174b30894459be32c0f3cb0c17c0d8b36702e9e2a4e2ea68574ded"
+changelog = """Escape exit momentum (0.2.17): runtime look_vector, Ride::speed, escaped_momentum from EntityRef::rotation; release_escaped leaves via shared leave_with_momentum with lastDir*max(speed,1), matching forced EndTravelData exit; leg W up-look momentum; 60 tests (+1 red 50988688462 59 passed/1 failed, fmt-red 50986746634), green 50997190862 GitHub (60 tests, clippy 0, package x2 179,209 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=8 EXIT:1, 7 frames read-open/deleted). Package sha256 fcf438cd6c174b30894459be32c0f3cb0c17c0d8b36702e9e2a4e2ea68574ded.
+"""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-22"
 game = "26.3"

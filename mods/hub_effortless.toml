@@ -1,0 +1,43 @@
+id = "hub_effortless"
+kind = "native-mod"
+name = "Effortless Building (Hub)"
+summary = "A Rust port of Requios's Effortless Building: build modes, mirror, array, radial menu and undo, paid from the inventory, opened per player by the server."
+description = """
+A Rust port of [Effortless Building](https://github.com/Requios/effortless-building) by **Requios** (LGPL-3.0, [Modrinth](https://modrinth.com/mod/effortless-building)), made for the Hub server. The build modes' algorithms and undo/redo are translated from the original's 1.21.1 sources into Rust; no code, textures, sounds or language text of the original are shipped. All credit for the idea and the modes goes to Requios.
+
+- **Build modes:** line, wall, floor, cube, diagonal line and wall, slope floor, circle, cylinder, sphere.
+- **Modifiers:** mirror, array, radial mirror.
+- **Radial menu**, undo and redo.
+- **Survival-friendly:** every block placed comes from the player's inventory; the server places them.
+- Interface in English, Ukrainian and Russian.
+
+## Server permissions (off by default)
+The mod is on both sides (install it on the server and the clients). The server half decides which modes each player may use: until a server opens them, a player has only vanilla placing and single blocks. Operators (level 2), the console and other server mods open modes with `effortless modes <player> <list|none|all>`; the grants are kept in `config/effortless/grants.txt`. On a server without the server half the modes stay closed.
+
+## Multiplayer warning
+Placing many blocks at once is a building helper. Some servers don't allow them: check a server's rules before you use it there. The mod doesn't hide itself
+from a server.
+
+## What it does and doesn't do
+- **Network:** no connections of its own. The two halves talk only over the game's connection, on the mod's own channels: the chosen mode, the clicked blocks, undo/redo, and the server's grants.
+- **Files:** the server keeps `config/effortless/grants.txt`; the client only its key bindings and mod settings.
+- No telemetry, no downloads, nothing started.
+
+GNU LGPL v3.0 only, as the original.
+"""
+authors = ["Requios (original)", "roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "LGPL-3.0-only"
+source = "https://github.com/roman25565/hub-effortless-horizon"
+icon = "icons/hub_effortless.png"
+categories = ["utility"]
+tags = ["building", "build-modes", "mirror", "undo", "survival", "port"]
+
+[[versions]]
+version = "0.4.1"
+published = "2026-12-22"
+game = "26.3"
+file = "hub_effortless-0.4.1.hmod"
+sha256 = "c4c9275e341769a5ab308ecc812d8962db08c49e015ab8bea31997edcec019cd"
+changelog = "First registry release, for Horizon Nightly 2026-12-06 (11cd443)."

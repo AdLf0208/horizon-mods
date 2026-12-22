@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.40"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "7b1de09b85cbf6d0f128d7a73e30ba5d060fa5f0c9f12e5b8f60cc26be4302b7"
+changelog = """Blazing generator redstone mode + GUI widget (0.1.40): Blazing.rs_mode saved, disabled-tick updateSlot rule, 7 menu data slots, blazing_redstone/BlazingGuiButton::Redstone/blazing_press, rs= in blazeui, screen_click/menu_button, extended redstone-mode command with status, menu JSON data_slots 7, FI windows/widget presses, SELFTEST=blazing-redstone; 274 tests (+5, red 50993557615 269 passed/5 failed, fmt-red 50992726735), green 50996510262 GitHub (fmt/clippy/package x2 296,375 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 7b1de09b85cbf6d0f128d7a73e30ba5d060fa5f0c9f12e5b8f60cc26be4302b7.
+"""
+
+[[versions]]
 version = "0.1.39"
 published = "2026-12-22"
 game = "26.3"

@@ -21,6 +21,24 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "c189a60d6a6ee1806824f241d85b50ed120a2caee2e030dba7ad7dc0d23d9631"
+changelog = """Prosperity material line (0.2.39): 864 carried files (ores, storage blocks, 12 crafts, recipes/tags/loot/smelting), 221/221 data_shape; 17 runtime tests; red 51004696750 e2e fail, green 51006032949 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 319,669 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 32 frames read-open/deleted. Package sha256 c189a60d6a6ee1806824f241d85b50ed120a2caee2e030dba7ad7dc0d23d9631.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "9dfc1d7d46945ac4cd3759e2072804a6ba900672c18edcb10de154594ba19bc7"
+changelog = """Soulium material blocks and ore (0.2.38): carry soulium ore + three storage blocks with 26.3 loot/recipes (ore plain 1-3 soulium dust, silk ore self, storage self), 11 crafts + smelting; 799 files carry check, 204/204 data_shape; 17 tests, red 50985786523 GitHub, green 50989110542 Sengi (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 31 frames read-open/deleted). Package sha256 9dfc1d7d46945ac4cd3759e2072804a6ba900672c18edcb10de154594ba19bc7.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-22"
 game = "26.3"

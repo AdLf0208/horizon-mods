@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-22"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "cad3245e69979c71ee0b8ef830fc53f7f0d7859d1ba2b8bb43019cb58851256d"
+changelog = """Importer pull through own interface handler nets zero (0.2.31): runtime EnergyEnd/credit_energy_import, cable own_energy_channel detection; 105 tests, in-game red 51008197716 DB12 300 vs 150, fmt-fix record 51013441716, green 51014871951 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 150,013 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 18 frames read-open/deleted. Package sha256 cad3245e69979c71ee0b8ef830fc53f7f0d7859d1ba2b8bb43019cb58851256d.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-21"
 game = "26.3"

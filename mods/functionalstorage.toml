@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "94696b094c6c52b3b41f331678d7bc7fc35ca27e5559b03c8ceaa0d3769f937e"
+changelog = """Ender drawer (0.2.27): ender block/bases 128, is_ender/default_frequency, sync_view_seen; level-attachment frequency store on Holder::Level with read/write/mutate/tick, frequency-only break drop and placement restore, ender menu, linking tool frequency store/apply; block/item/model/recipes/loot/lang/tab/tag; 138 tests (+3 red 50980930075 133 passed/3 failed; iterations kept), green 50986961519 GitHub (fmt/clippy/package x2 336,136 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, selftest ender inversion 50995169748 EXIT:1, 17 frames read-open/deleted). Package sha256 94696b094c6c52b3b41f331678d7bc7fc35ca27e5559b03c8ceaa0d3769f937e.
+"""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-22"
 game = "26.3"
