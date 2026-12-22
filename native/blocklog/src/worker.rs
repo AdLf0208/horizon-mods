@@ -308,8 +308,16 @@ fn flush(conn: &mut Connection, ids: &mut Ids, batch: &mut Vec<Record>, failed: 
     }
 }
 
+/// A batch this large shows a busy log: the writer then gathers the rest with [`gather`]. A
+/// smaller one waits on the channel, which costs less than napping while records are few.
+const GATHER_AFTER: usize = 32;
 /// How long the writer naps when its queue is empty while it gathers a batch.
 const GATHER_NAP: Duration = Duration::from_millis(50);
+
+/// How long until `deadline`.
+fn left(deadline: Instant) -> Duration {
+    deadline.saturating_duration_since(Instant::now())
+}
 
 /// The next message before `deadline`. It naps and looks again instead of blocking on the
 /// channel, which would wake the writer (and cost its sender the wake-up) for nearly every record.
@@ -319,7 +327,7 @@ fn gather(rx: &Receiver<ToWriter>, deadline: Instant) -> Result<ToWriter, RecvTi
             Ok(message) => return Ok(message),
             Err(TryRecvError::Disconnected) => return Err(RecvTimeoutError::Disconnected),
             Err(TryRecvError::Empty) => {
-                let left = deadline.saturating_duration_since(Instant::now());
+                let left = left(deadline);
                 if left.is_zero() {
                     return Err(RecvTimeoutError::Timeout);
                 }
@@ -411,7 +419,12 @@ fn write_loop(
             if batch.len() >= tuning.batch_size {
                 break;
             }
-            next = match gather(rx, deadline) {
+            let message = if batch.len() < GATHER_AFTER {
+                rx.recv_timeout(left(deadline))
+            } else {
+                gather(rx, deadline)
+            };
+            next = match message {
                 Ok(message) => Some(message),
                 Err(RecvTimeoutError::Timeout) => None,
                 Err(RecvTimeoutError::Disconnected) => {
