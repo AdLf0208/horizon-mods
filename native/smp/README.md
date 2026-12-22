@@ -320,8 +320,10 @@ Claims also use non-AFK hours. Existing chunks stay protected when an owner exce
 allowance. They can claim again when their allowance exceeds the number they hold.
 `label_range` defaults to 16 blocks (0 hides labels).
 A loader marked **Ready** keeps its prepaid time while other sources already simulate all nine chunks.
-Overlapping loaders share coverage in placement order.
-While **In use** it spends one second per 20 server ticks with the whole area verified. Natural mob spawning needs a player.
+While **In use** it pays, per 20 server ticks with the whole area verified, a ninth of a second for each of its
+nine chunks that nothing else already simulates, and shows that count (`In use (3/9)`). Overlapping loaders share
+coverage in placement order, so a shared chunk is paid once. A second is debited from the deposit as soon as part of
+it is used, and a refund covers whole unused seconds only. Natural mob spawning needs a player.
 
 **Claim settings.** `/claim settings` opens a chest menu of 21 toggles, one set for all of an owner's chunks, saved in
 `claims.json`. They apply to visitors only; the owner, players they trust, their team (`/claim trust-team`) and holders of

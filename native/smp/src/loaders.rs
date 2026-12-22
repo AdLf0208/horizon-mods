@@ -23,6 +23,7 @@ const KEY: &str = "chunk_loaders";
 pub(crate) const CONTROLLER: &str = "smp:loaders";
 const TOP_UP: u64 = 2 * 3600;
 const ORIGINAL_RATE: u32 = 1000;
+const AREA_CHUNKS: u8 = 9;
 
 // A replacement at the same position between two one-second samples must
 // not inherit the deposit. Never take the SMP lock in a block write callback.
@@ -115,6 +116,17 @@ impl Config {
             .get(count)
             .map(|&h| u64::from(h) * 3600 - played);
         (count, remaining)
+    }
+
+    /// One prepaid second, in `1 / whole` of a second of the 3×3 rate.
+    fn whole(&self) -> u32 {
+        u32::from(AREA_CHUNKS) * self.coins_per_hour
+    }
+
+    /// What one second costs for `uncovered` of a loader's chunks, in `1 / whole`
+    /// of a second.
+    fn charge(&self, uncovered: u8) -> u32 {
+        u32::from(uncovered.min(AREA_CHUNKS)) * self.coins_per_hour
     }
 
     fn capacity(&self) -> u64 {
@@ -215,7 +227,16 @@ struct Unit {
     payer: String,
     land: String,
     seconds: u64,
+    /// What is left of the last debited second, in `1 / whole` of it
+    /// (`Config::whole`). A second is debited as soon as part of it is used,
+    /// so a withdrawal refunds whole unused seconds only.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    credit: u32,
     running: bool,
+}
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
 }
 
 impl Unit {
@@ -226,9 +247,29 @@ impl Unit {
             .is_some_and(|land| smp_store::uuid_string(land) == self.land)
     }
 
+    fn has_time(&self) -> bool {
+        self.seconds > 0 || self.credit > 0
+    }
+
+    /// Take one second's `Config::charge`.
+    fn bill(&mut self, charge: u32, cfg: &Config) -> bool {
+        if charge == 0 {
+            return false;
+        }
+        if self.credit >= charge {
+            self.credit -= charge;
+        } else if self.seconds > 0 {
+            self.seconds -= 1;
+            self.credit += cfg.whole() - charge;
+        } else {
+            self.credit = 0;
+        }
+        true
+    }
+
     fn status(&self, ready: bool) -> &'static str {
-        match (self.seconds, self.running, ready) {
-            (0, _, _) => "Empty",
+        match (self.has_time(), self.running, ready) {
+            (false, _, _) => "Empty",
             (_, false, _) => "Paused",
             (_, true, false) => "Starting",
             (_, true, true) => "In use",
@@ -262,7 +303,7 @@ impl Data {
     fn funded(&self, payer: &str) -> usize {
         self.units
             .values()
-            .filter(|u| u.payer == payer && u.seconds > 0)
+            .filter(|u| u.payer == payer && u.has_time())
             .count()
     }
 
@@ -280,6 +321,7 @@ impl Data {
     fn withdraw(&mut self, id: u64) {
         if let Some(unit) = self.units.get_mut(&id) {
             unit.running = false;
+            unit.credit = 0;
             let seconds = std::mem::take(&mut unit.seconds);
             let payer = unit.payer.clone();
             let gold = self.refund(seconds);
@@ -326,7 +368,12 @@ impl Data {
                 *self.refunds.entry(unit.payer.clone()).or_default() += back as i64;
                 changed = true;
             }
-            if unit.seconds == 0 {
+            // Parts of a second belong to the price they were paid at.
+            if unit.credit >= cfg.whole() || unit.credit > 0 && old_rate != new_rate {
+                unit.credit = 0;
+                changed = true;
+            }
+            if !unit.has_time() {
                 unit.running = false;
             }
         }
@@ -430,6 +477,8 @@ fn independently_ticking(
 struct Lease {
     ready: bool,
     standby: bool,
+    /// Chunks this loader alone kept ticking in the last verified second.
+    uncovered: u8,
     missed: u8,
 }
 
@@ -512,7 +561,7 @@ impl Loaders {
         let mut remaining = HashMap::new();
         let mut excess = Vec::new();
         for (&id, unit) in &self.data.units {
-            if unit.seconds == 0 {
+            if !unit.has_time() {
                 continue;
             }
             let Some(payer) = smp_store::parse_uuid(&unit.payer) else {
@@ -587,6 +636,12 @@ impl Loaders {
         unit.status(lease.is_some_and(|l| l.ready))
     }
 
+    fn active_uncovered(&self, id: u64, unit: &Unit) -> Option<u8> {
+        let lease = self.leases.get(&id)?;
+        (unit.running && lease.ready && !lease.standby && lease.uncovered > 0)
+            .then_some(lease.uncovered)
+    }
+
     // The global host owns tickets, but only the owning region can prove the
     // block exists. Missing samples suspend billing, never imply destruction.
     fn inspect(&mut self, game: &Game<'_>, level: Option<mod_api::LevelRef>) {
@@ -608,7 +663,10 @@ impl Loaders {
                 sample.block_present =
                     block_id(game, &site.dimension, site.pos).map(|b| b == BLOCK);
             }
-            if !unit.running || sample.block_present == Some(false) {
+            // A loader paused since the last step is sampled as long as its ticket is held.
+            if !unit.running && !self.tickets.contains_key(&id)
+                || sample.block_present == Some(false)
+            {
                 continue;
             }
             for (pos, state) in site.area().into_iter().zip(&mut sample.independent) {
@@ -648,38 +706,41 @@ impl Loaders {
             }
             // The reusable block still exists after trust is revoked. Empty it
             // and stop its ticket, so mining it can still return the device.
-            if unit.seconds > 0 && claims.is_some_and(|c| !unit.valid(c)) {
+            if unit.has_time() && claims.is_some_and(|c| !unit.valid(c)) {
                 revoked.push(id);
                 continue;
             }
-            if claims.is_none() || !unit.running {
+            // A loader paused since the last step still pays for the second it ran.
+            let held = self.tickets.contains_key(&id);
+            if claims.is_none() || !unit.running && !held {
                 continue;
             }
             let lease = self.leases.entry(id).or_default();
-            lease.ready = observed.complete() && self.tickets.contains_key(&id);
+            lease.ready = observed.complete() && held;
             lease.standby = false;
+            lease.uncovered = 0;
             if lease.ready {
                 lease.missed = 0;
-                lease.standby = true;
                 for (pos, independent) in unit.site.area().into_iter().zip(observed.independent) {
                     if independent == Some(false)
-                        && covered.insert((unit.site.dimension.as_str(), pos))
+                        && covered.insert((unit.site.dimension.clone(), pos))
                     {
-                        lease.standby = false;
+                        lease.uncovered += 1;
                     }
                 }
-                if !lease.standby {
-                    unit.seconds = unit.seconds.saturating_sub(1);
-                    self.dirty = true;
-                }
+                lease.standby = lease.uncovered == 0;
+                self.dirty |= unit.bill(self.config.charge(lease.uncovered), &self.config);
             } else {
                 lease.missed = lease.missed.saturating_add(1);
             }
-            if unit.seconds == 0 || lease.missed >= 30 {
+            if !unit.running {
+                continue;
+            }
+            if !unit.has_time() || lease.missed >= 30 {
                 unit.running = false;
                 self.dirty = true;
                 if let Some(uuid) = smp_store::parse_uuid(&unit.payer) {
-                    let why = if unit.seconds == 0 {
+                    let why = if !unit.has_time() {
                         "out of time"
                     } else {
                         "paused"
@@ -739,7 +800,12 @@ impl Loaders {
                     let line = match status {
                         "Empty" => "Empty · Right-click".to_owned(),
                         "Ready" => format!("Ready · {time} prepaid"),
-                        _ => format!("{status} · {time} left"),
+                        _ => match self.active_uncovered(id, unit) {
+                            Some(n) if n < AREA_CHUNKS => {
+                                format!("{status} ({n}/{AREA_CHUNKS}) · {time} left")
+                            }
+                            _ => format!("{status} · {time} left"),
+                        },
                     };
                     labels.push((unit.site.pos, line));
                 }
@@ -906,6 +972,7 @@ mod tests {
                 payer,
                 land: owner,
                 seconds: 2,
+                credit: 0,
                 running: true,
             },
         );
@@ -988,11 +1055,16 @@ mod tests {
     }
 
     #[test]
-    fn a_missing_corner_suspends_billing_and_one_needed_corner_costs_one_second() {
+    fn a_missing_corner_suspends_billing_and_one_needed_corner_costs_a_ninth() {
         let (mut l, claims, dir) = fixture("partial");
         let mut host = FakeHost::new();
         let mut game = Game::new(&mut host);
-        for (corner, remaining) in [(None, 2), (Some(true), 2), (Some(false), 1)] {
+        // At 250 coins an hour a second is 9 × 250 parts, a chunk's share 250.
+        for (corner, left) in [
+            (None, (2, 0)),
+            (Some(true), (2, 0)),
+            (Some(false), (1, 2000)),
+        ] {
             let mut independent = [Some(true); 9];
             independent[8] = corner;
             l.observations.insert(
@@ -1003,7 +1075,8 @@ mod tests {
                 },
             );
             l.step(&mut game, Some(&claims), &mut Vec::new());
-            assert_eq!(l.data.units[&1].seconds, remaining);
+            let unit = &l.data.units[&1];
+            assert_eq!((unit.seconds, unit.credit), left);
         }
         std::fs::remove_dir_all(dir).unwrap();
     }
@@ -1037,8 +1110,12 @@ mod tests {
             );
         }
         l.step(&mut game, Some(&claims), &mut Vec::new());
-        assert_eq!(l.data.units[&1].seconds, 1);
-        assert_eq!(l.data.units[&2].seconds, 2);
+        // The older loader pays for the three shared chunks, the other is free.
+        assert_eq!(
+            (l.data.units[&1].seconds, l.data.units[&1].credit),
+            (1, 1500)
+        );
+        assert_eq!((l.data.units[&2].seconds, l.data.units[&2].credit), (2, 0));
         l.data.withdraw(1);
         l.observations.insert(
             2,
@@ -1050,6 +1127,85 @@ mod tests {
         l.step(&mut game, Some(&claims), &mut Vec::new());
         assert_eq!(l.data.units[&2].seconds, 1);
         assert_eq!(l.tickets.keys().copied().collect::<Vec<_>>(), [2]);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn pausing_does_not_skip_the_second_the_ticket_was_held() {
+        let (mut l, claims, dir) = fixture("pause");
+        let mut host = FakeHost::new();
+        let mut game = Game::new(&mut host);
+        l.data.units.get_mut(&1).unwrap().running = false;
+        for _ in 0..2 {
+            l.observations.insert(
+                1,
+                Observation {
+                    block_present: Some(true),
+                    independent: [Some(false); 9],
+                },
+            );
+            l.step(&mut game, Some(&claims), &mut Vec::new());
+            // Charged once: the first step lets the ticket go.
+            assert_eq!(l.data.units[&1].seconds, 1);
+            assert!(l.tickets.is_empty());
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_debited_second_lasts_as_long_as_the_chunks_it_covers_are_few() {
+        let (mut l, claims, dir) = fixture("ninths");
+        let mut host = FakeHost::new();
+        let mut game = Game::new(&mut host);
+        let mut tick = |l: &mut Loaders, needed: usize| {
+            let mut independent = [Some(true); 9];
+            independent[..needed].fill(Some(false));
+            l.observations.insert(
+                1,
+                Observation {
+                    block_present: Some(true),
+                    independent,
+                },
+            );
+            l.step(&mut game, Some(&claims), &mut Vec::new());
+            let unit = &l.data.units[&1];
+            (unit.seconds, unit.credit / 250)
+        };
+        // Six chunks: two paid seconds last three ticks.
+        assert_eq!(tick(&mut l, 6), (1, 3));
+        assert_eq!(l.status(1, &l.data.units[&1]), "In use");
+        assert_eq!(tick(&mut l, 6), (0, 6));
+        assert_eq!(l.data.funded(&smp_store::uuid_string(u128::MAX)), 1);
+        assert_eq!(tick(&mut l, 6), (0, 0));
+        assert!(!l.data.units[&1].running);
+        assert!(l.tickets.is_empty());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_partly_used_second_survives_a_restart_and_is_never_refunded() {
+        let (mut l, _, dir) = fixture("credit");
+        let payer = u128::MAX;
+        let mut e = Economy::open(&dir, Default::default()).unwrap();
+        e.seen(payer, "Payer");
+        let initial = e.balance(payer);
+        let unit = l.data.units.get_mut(&1).unwrap();
+        (unit.seconds, unit.credit) = (0, 1500);
+        e.set_ext(KEY, serde_json::to_value(&l.data).unwrap());
+        let mut same = Loaders::open(Config::default(), Some(&mut e));
+        let unit = &same.data.units[&1];
+        assert_eq!((unit.credit, unit.running), (1500, true));
+        same.data.withdraw(1);
+        same.settle(&mut e, &mut Vec::new());
+        assert_eq!((same.data.units[&1].credit, e.balance(payer)), (0, initial));
+        // Parts of a second don't carry over to another price.
+        let changed = Config {
+            coins_per_hour: 100,
+            ..Config::default()
+        };
+        let changed = Loaders::open(changed, Some(&mut e));
+        let unit = &changed.data.units[&1];
+        assert_eq!((unit.credit, unit.running), (0, false));
         std::fs::remove_dir_all(dir).unwrap();
     }
 

@@ -69,6 +69,7 @@ fn placement(smp: &Smp, who: u128, site: &Site) -> Result<Unit, String> {
         payer,
         land,
         seconds: 0,
+        credit: 0,
         running: false,
     })
 }
