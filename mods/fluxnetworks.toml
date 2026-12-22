@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-22"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "97c53f9fb24a14598043dc15f73509cebe27e68ba69a60521a6c6aac4f528eb6"
+changelog = """Device menu on every device type (0.2.37): menu_device_kind classifies plug, point, controller, basic and gargantuan storage (37-slot device menu, stone control playing); 140 tests; red 50945427951 E0425 menu_device_kind EXIT:101; green 50947923722 on GitHub (fmt/clippy EXIT:0, 140 passed, 0 warnings, package x2 identical 235,804 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1, 23 frames); family counterfactual 50962598634 on Sengi SELFTEST=menu-every-device FAIL EXIT:1; 6 frames read-open/deleted; controller/plug/point/basic/gargantuan storage screen:container 37 slots, stone controls screen:playing. Package sha256 97c53f9fb24a14598043dc15f73509cebe27e68ba69a60521a6c6aac4f528eb6.
+"""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-20"
 game = "26.3"
