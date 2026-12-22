@@ -79,14 +79,19 @@ The registry splits multiplayer-affecting features into three tiers:
      not survival flight);
    - combat automation (kill aura, triggerbot, crystal aura, auto-totem, or PvP-targeting auto-clickers);
    - item duplication or protocol exploits.
-3. **Utilities and technical tweaks (off by default, with a multiplayer warning).** General building, technical and
-   quality-of-life utilities that some servers may disallow — such as hold/fast click or placement helpers (not
+3. **Utilities and technical tweaks.** Building, technical and quality-of-life utilities that some servers
+   may disallow — such as hold/fast click or placement helpers (not
    targeting players for PvP), block-break cooldown toggles, creative fly-speed presets, gamma/fullbright, freecam,
    HUDs, minimaps, seed crackers and pathfinding bots — are allowed when:
-   - any tweak that alters gameplay or input is off by default;
+   - features that change gameplay or input start off by default unless they only work in worlds where
+     the host deliberately installs or enables the utility. This includes singleplayer, LAN and dedicated
+     servers. Apply this test to each feature separately;
    - the mod's page includes a clear multiplayer warning that some features may be disallowed or trigger anticheats
      and players should check server rules first;
    - the mod does not block or hide from a server's opt-out.
+
+   For example, a host can install a world editor and start using it right away. If the same mod adds a
+   placement helper that works when joining other servers without the host's approval, that helper starts off.
 
 Horizon has no standard way yet for a mod to ask a server for opt-in or receive a server opt-out. Until it has one,
 reviewers don't hold a mod over how its opt-in or opt-out is built.
