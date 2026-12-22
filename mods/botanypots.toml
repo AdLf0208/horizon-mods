@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-22"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "3f8c2e0b0f14a97e40466849c1b5d8a4bd782e5e9b81eb0b77f50f6df0d61f96"
+changelog = """The vine and lichen crops (0.2.37): 4 rows (cave_vines with glow_berries seed/produce, twisting_vines, weeping_vines, glow_lichen), [Crop; 50], 3 tests; glow_lichen loot table carried (1374 files, 0 pending); e2e vine phase five pots; manifests 0.2.37. In game: pot with dirt+glow_berries reads soil=minecraft:stone seed=minecraft:glow_berries growth=0/1200 on stone control; vine crops grow on nylium/netherrack and glow lichen on dirt with harvest cycle. Red 50922199381 (69 passed 3 failed EXIT:101; fmt 50921408196, 50923682125); green 50925225094 (72 passed 0 failed, clippy 0 warnings, package x2 identical 543,939 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 33 frames, 1 frame claimed read-open/deleted). Package sha256 3f8c2e0b0f14a97e40466849c1b5d8a4bd782e5e9b81eb0b77f50f6df0d61f96."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-21"
 game = "26.3"
