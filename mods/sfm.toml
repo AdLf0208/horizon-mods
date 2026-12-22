@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "85b4e075aae0c891eba9dcbc8f26fa46bd932c259e8c5199ad5b139dfddd917b"
+changelog = """The disk's recipe and advancement (0.2.26): data/sfm/recipe/disk.json + data/sfm/advancement/recipes/misc/disk.json (26.3 dialect, c:dyes/* -> vanilla dyes); e2e phase AN proves exact result slot sfm:disk x1, 9-ingredient grid, take consumes ingredients, wrong dye gives empty, advancement granted/revoked/re-granted, unknown id refused; 165 tests; SELFTEST EXIT:1. Red 50931603296 (e2e FAIL slot:200 nil); green 50936924089 (fmt/clippy EXIT:0, 165 passed, 0 warnings, package x2 identical 170,484 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 7 frames read-open/deleted). Package sha256 85b4e075aae0c891eba9dcbc8f26fa46bd932c259e8c5199ad5b139dfddd917b.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"
