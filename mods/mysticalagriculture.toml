@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "9c53391871b3397badfd85d4f0770d7e7c02a7e1762fbf226a8bd9a5603d1c3a"
+changelog = """The third ELEMENTAL crop, WATER (0.2.35): water crop/seeds/essence, agglomeratio 2x2 craft, seed recipe, water essence -> water bucket conversion; runtime/support changes, 17 tests. In game: water_seeds on farmland -> mysticalagriculture:water_crop[age=0]; after 220 ticks age 0->7; age 7 drops 1 water_essence + 1 water_seeds; age 0 drops 0 essence + 1 seeds; recipes with controls empty; inverted SELFTEST FAIL EXIT:1 naming water age-7 drop. Red 50821208792 e2e FAIL cannot give water_seeds EXIT:1 (cell collision fixed 50841802874); green 50921478953 (17 passed, clippy 0 warnings, package x2 identical 263,643 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 28 frames read-open/deleted). Package sha256 9c53391871b3397badfd85d4f0770d7e7c02a7e1762fbf226a8bd9a5603d1c3a."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-21"
 game = "26.3"
