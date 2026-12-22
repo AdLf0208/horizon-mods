@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-22"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "f1d99409c59df0b4f6e3f5b678782efab80e8e3cef79e8d67967c1ce9ade9a8b"
+changelog = """The framed divided panel (vertical) (0.2.41): FRAMES 32->33, divided_vertical_halves/divided_vertical_half + 2 tests, routing/draw/readout, block/item/blockstate/loot/recipe/lang/creative-tab/axe-tag content, e2e phase 53 + SELFTEST_DIVIDEDVERTICAL. In game: framed_divided_panel_vertical[facing=east] placed/read back exact; north-face click consumed gold part 1, south-face click consumed diamond part 2; from east right box gold=3783 left box cyan=2936 camo boundary column 500 per mille; break drops 1 block + gold + diamond; recipe 2 corner pillars -> 1. Red 50824267878 (201 passed 2 failed EXIT:101; fmt 50827510208, 50839616653); green 50841877009 (203 passed 0 failed, clippy 0 warnings, package x2 identical 232,768 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 101 frames, 1 frame read-open/deleted). README frame count still says 32 (deviation recorded, fix at next re-cut). Package sha256 f1d99409c59df0b4f6e3f5b678782efab80e8e3cef79e8d67967c1ce9ade9a8b."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-21"
 game = "26.3"
