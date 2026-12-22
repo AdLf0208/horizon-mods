@@ -530,7 +530,7 @@ impl Land {
         kind == "minecraft:end_crystal" || self.config.protected_entities.iter().any(|e| e == kind)
     }
 
-    fn trusts(&self, owner: u128, who: u128) -> bool {
+    pub fn trusts(&self, owner: u128, who: u128) -> bool {
         self.trusted.contains(&(owner, who)) || self.team_trusted.contains(&(owner, who))
     }
 

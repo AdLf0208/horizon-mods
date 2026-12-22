@@ -60,6 +60,11 @@ impl Hooks for Mod {
             false,
             mod_api::TicketFootprint::Compact3x3,
         ));
+        let _ = glue::loaders::SMALL_TICKETS.set(r.register_ticket_controller_with_footprint(
+            glue::loaders::SMALL_CONTROLLER,
+            false,
+            mod_api::TicketFootprint::Compact1x1,
+        ));
         let _ = host::TICKETS.set(r.register_ticket_controller("smp:rtp", false));
     }
 

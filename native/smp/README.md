@@ -302,28 +302,33 @@ and refunds the remaining deposit. Right-click it
 with an empty hand and click the gold ingot to pay for two hours and start the loader.
 Each further click adds up to two hours. The last click only buys the space left.
 Use `/chunkloader` to pause, resume or withdraw the deposit. The landowner can also pause or withdraw.
-Withdrawing, breaking the loader, removing trust or changing owners refunds unused coins to the payer.
-After a price change, coins that no longer buy a whole second also go back to the payer.
+Anyone the payer trusts (`/trust`, `/claim trust-team`) can click the loader to add money, pause it or change its
+size. It still uses the payer's slot.
+Withdrawing, breaking the loader, removing trust or changing owners refunds unused coins to everyone who paid in,
+by their share of what is left.
+After a price change, coins that no longer buy a whole second also go back to the people who paid.
 Mining with a pickaxe drops the reusable Chunk Loader.
 
+Its menu has an **Area** switch, which changes between 3×3 chunks and the loader's own chunk (1×1),
+which costs `coins_per_hour_single` (100) an hour. The deposit keeps its value in coins, so the time left changes
+with the price. Beside a claim the payer can't use, a loader starts at 1×1 and can't be set to 3×3.
+
 In `config.json`, `chunk_loaders.enabled` enables loaders alongside claims and the economy.
-`coins_per_hour` defaults to 250 and `capacity_hours` to 12. Charges round up to whole coins
+`coins_per_hour` defaults to 250 and `capacity_hours` to 12. That is at 3×3: a 1×1 loader holds the same coins, so 30 hours. Charges round up to whole coins
 and refunds round down from the exact remaining seconds. Deposits stay in the economy's
 `chunk_loaders` pool until spent or refunded. Each entry in `chunk_loaders.slot_hours`
-unlocks a personal slot after that many non-AFK hours (10, 50, 150 and 300 by default).
-The menu shows the time to the next slot. On upgrade, the original combined price and
-slot defaults migrate automatically. Deposits keep their coin value, with excess over
-the time cap refunded. When a lower slot limit applies at startup, the earliest placed
-funded loaders keep their slots and the others refund their deposits.
-Each funded loader uses one of the payer's slots, including while paused or ready.
+unlocks a personal slot after that many non-AFK hours. The menu shows the time to the next slot.
+Each started loader with time left uses one of the payer's slots, including while ready. A paused one keeps its
+time and uses none, and starting it again needs a free slot.
 Claims also use non-AFK hours. Existing chunks stay protected when an owner exceeds their
 allowance. They can claim again when their allowance exceeds the number they hold.
 `label_range` defaults to 16 blocks (0 hides labels).
-A loader marked **Ready** keeps its prepaid time while other sources already simulate all nine chunks.
-While **In use** it pays, per 20 server ticks with the whole area verified, a ninth of a second for each of its
-nine chunks that nothing else already simulates, and shows that count (`In use (3/9)`). Overlapping loaders share
-coverage in placement order, so a shared chunk is paid once. A second is debited from the deposit as soon as part of
-it is used, and a refund covers whole unused seconds only. Natural mob spawning needs a player.
+A loader marked **Ready** keeps its prepaid time while other sources already simulate all its chunks.
+While **In use** a 3×3 loader pays, per 20 server ticks with the whole area verified, a ninth of a second for each
+of its nine chunks that nothing else already simulates, and shows that count (`In use (3/9)`). A 1×1 loader pays
+for its one chunk. Overlapping loaders share coverage in placement order, so a shared chunk is paid once. A second
+is debited from the deposit as soon as part of it is used, and a refund covers whole unused seconds only. Natural
+mob spawning needs a player.
 
 **Claim settings.** `/claim settings` opens a chest menu of 21 toggles, one set for all of an owner's chunks, saved in
 `claims.json`. They apply to visitors only; the owner, players they trust, their team (`/claim trust-team`) and holders of

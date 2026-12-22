@@ -10,6 +10,8 @@ use std::sync::{LazyLock, OnceLock};
 
 #[path = "loader_menu.rs"]
 mod menu;
+#[cfg(test)]
+pub(super) use menu::panel;
 pub(super) use menu::{catalog_icon, clicked, command, offer};
 #[path = "loader_item.rs"]
 mod item;
@@ -18,18 +20,27 @@ pub(crate) use item::{ITEM, drops, refuse_placement};
 #[cfg(test)]
 pub(super) use item::{register, returns_device};
 pub(crate) static TICKETS: OnceLock<mod_api::TicketController> = OnceLock::new();
+/// The controller of loaders set to their own chunk only.
+pub(crate) static SMALL_TICKETS: OnceLock<mod_api::TicketController> = OnceLock::new();
 const BLOCK: &str = "minecraft:lodestone";
 const KEY: &str = "chunk_loaders";
 pub(crate) const CONTROLLER: &str = "smp:loaders";
+pub(crate) const SMALL_CONTROLLER: &str = "smp:loaders_small";
 const TOP_UP: u64 = 2 * 3600;
 const ORIGINAL_RATE: u32 = 1000;
 const AREA_CHUNKS: u8 = 9;
+/// The loader's own chunk in `Site::area`.
+const CENTER: usize = 4;
+
+fn is_zero(v: &u32) -> bool {
+    *v == 0
+}
 
 // A replacement at the same position between two one-second samples must
 // not inherit the deposit. Never take the SMP lock in a block write callback.
 // Block-drop and piston hooks can run inside other host writes. Keep a
 // separate index there, without reacquiring the world state mutex.
-/// Tests that read `SITES` hold this, so another test loading its loaders can't reset it.
+/// A test that reads `SITES` holds this, so another one opening loaders can't reset it.
 #[cfg(test)]
 pub(super) static SITE_RESETS: std::sync::Mutex<()> = std::sync::Mutex::new(());
 static SITES: LazyLock<std::sync::Mutex<HashSet<Site>>> = LazyLock::new(Default::default);
@@ -72,6 +83,9 @@ pub struct Config {
     pub enabled: bool,
     pub purchase_price: u32,
     pub coins_per_hour: u32,
+    /// The price while a loader is set to its own chunk only (1×1). Never
+    /// more than `coins_per_hour`.
+    pub coins_per_hour_single: u32,
     pub capacity_hours: u32,
     /// One personal funded slot per milestone, in non-AFK hours.
     pub slot_hours: Vec<u32>,
@@ -84,6 +98,7 @@ impl Default for Config {
             enabled: true,
             purchase_price: 500,
             coins_per_hour: 250,
+            coins_per_hour_single: 100,
             capacity_hours: 12,
             slot_hours: vec![10, 50, 150, 300],
             label_range: 16,
@@ -106,6 +121,11 @@ impl Config {
         true
     }
 
+    /// The parts of a paid second, so that both sizes charge whole parts.
+    fn whole(&self) -> u32 {
+        u32::from(AREA_CHUNKS) * self.coins_per_hour
+    }
+
     fn slots(&self, active_seconds: i64) -> (usize, Option<u64>) {
         let played = active_seconds.max(0) as u64;
         let count = self
@@ -118,23 +138,50 @@ impl Config {
         (count, remaining)
     }
 
-    /// One prepaid second, in `1 / whole` of a second of the 3×3 rate.
-    fn whole(&self) -> u32 {
-        u32::from(AREA_CHUNKS) * self.coins_per_hour
-    }
-
-    /// What one second costs for `uncovered` of a loader's chunks, in `1 / whole`
-    /// of a second.
-    fn charge(&self, uncovered: u8) -> u32 {
-        u32::from(uncovered.min(AREA_CHUNKS)) * self.coins_per_hour
-    }
-
+    /// The most a loader holds, as every balance in seconds at the 3×3 price.
     fn capacity(&self) -> u64 {
         u64::from(self.capacity_hours) * 3600
     }
 
-    fn quote(&self, stored: u64) -> Option<Deposit> {
-        self.price(self.capacity().saturating_sub(stored).min(TOP_UP))
+    /// The hours a full loader lasts at a size.
+    fn full_hours(&self, single: bool) -> u64 {
+        self.lasts(self.capacity(), single) / 3600
+    }
+
+    fn rate(&self, single: bool) -> u32 {
+        if single {
+            self.coins_per_hour_single
+                .clamp(1, self.coins_per_hour.max(1))
+        } else {
+            self.coins_per_hour
+        }
+    }
+
+    /// What a second costs for `uncovered` of a loader's chunks, in `1 / whole`
+    /// of a paid second: a ninth of the 3×3 price each, or the whole 1×1 price.
+    fn charge(&self, single: bool, uncovered: u8) -> u32 {
+        if single {
+            u32::from(uncovered.min(1)) * u32::from(AREA_CHUNKS) * self.rate(true)
+        } else {
+            u32::from(uncovered.min(AREA_CHUNKS)) * self.rate(false)
+        }
+    }
+
+    // Balances are kept in seconds at the 3×3 price for both sizes. So
+    // switching the size converts nothing, and can neither lose nor gain coins.
+    fn paid(&self, seconds: u64, single: bool) -> u64 {
+        seconds * u64::from(self.rate(single)) / u64::from(self.coins_per_hour)
+    }
+
+    /// How long a balance lasts at a size.
+    fn lasts(&self, balance: u64, single: bool) -> u64 {
+        balance * u64::from(self.coins_per_hour) / u64::from(self.rate(single))
+    }
+
+    /// The next deposit: two hours at this size, or what fits.
+    fn quote(&self, stored: u64, single: bool) -> Option<Deposit> {
+        let room = self.capacity().saturating_sub(stored);
+        self.price(room.min(self.paid(TOP_UP, single)))
     }
 
     fn price(&self, seconds: u64) -> Option<Deposit> {
@@ -173,9 +220,14 @@ impl Site {
         std::array::from_fn(|i| [x + i as i32 % 3 - 1, z + i as i32 / 3 - 1])
     }
 
-    fn accessible(&self, claims: &Claims, who: u128) -> bool {
-        self.area()
-            .into_iter()
+    fn footprint(&self, single: bool) -> impl Iterator<Item = (usize, [i32; 2])> + use<> {
+        let area = self.area().into_iter().enumerate();
+        area.filter(move |&(i, _)| !single || i == CENTER)
+    }
+
+    fn accessible(&self, claims: &Claims, who: u128, single: bool) -> bool {
+        self.footprint(single)
+            .map(|(_, chunk)| chunk)
             .all(|[x, z]| claims.relation(&self.dimension, x * 16, z * 16, who) != Some(false))
     }
 
@@ -198,19 +250,30 @@ impl Site {
                 <= f64::from(distance).powi(2)
     }
 
-    fn ticket(&self, game: &mut Game<'_>, id: u64, hold: bool) -> bool {
-        let Some(&controller) = TICKETS.get() else {
+    /// What names a held ticket. A change of size makes it another ticket,
+    /// and the top bit says 1×1.
+    fn ticket_operation(&self, id: u64, single: bool) -> u128 {
+        u128::from(single) << 127 | u128::from(id)
+    }
+
+    fn ticket(&self, game: &mut Game<'_>, operation: u128, hold: bool) -> bool {
+        let controller = if holds_single(operation) {
+            SMALL_TICKETS.get()
+        } else {
+            TICKETS.get()
+        };
+        let Some(&controller) = controller else {
             return false;
         };
         let Some(world) = game.h.level(&self.dimension) else {
             return false;
         };
         // The controller's compact footprint spreads the centre chunk's ticket
-        // over the 3×3 area, with no block-ticking ring outside it.
+        // over its area, with no block-ticking ring outside it.
         let Some(chunk) = world.chunk_ref(&*game.h, self.chunk()) else {
             return !hold;
         };
-        let changed = chunk.set_transient_forced(game.h, controller, u128::from(id), hold, false);
+        let changed = chunk.set_transient_forced(game.h, controller, operation, hold, false);
         !hold || changed
     }
 }
@@ -227,31 +290,81 @@ struct Unit {
     payer: String,
     land: String,
     seconds: u64,
-    /// What is left of the last debited second, in `1 / whole` of it
-    /// (`Config::whole`). A second is debited as soon as part of it is used,
-    /// so a withdrawal refunds whole unused seconds only.
+    /// What is left of the last debited whole second, in `1 / whole` of it (`Config::whole`).
+    /// Charged up front when partially uncovered; never refunded on withdraw so refunds stay floored.
     #[serde(default, skip_serializing_if = "is_zero")]
     credit: u32,
+    /// What players other than the payer paid in, as parts of `basis`. The rest is the payer's.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    shares: BTreeMap<String, u64>,
+    /// The balance after the last deposit. All shares are used up evenly.
+    #[serde(default)]
+    basis: u64,
+    /// Only the loader's own chunk (1×1) instead of 3×3.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    single: bool,
     running: bool,
-}
-
-fn is_zero(n: &u32) -> bool {
-    *n == 0
 }
 
 impl Unit {
     fn valid(&self, claims: &Claims) -> bool {
         smp_store::parse_uuid(&self.payer)
-            .filter(|&u| self.site.accessible(claims, u))
+            .filter(|&u| self.site.accessible(claims, u, self.single))
             .and_then(|u| self.site.owner(claims, u))
             .is_some_and(|land| smp_store::uuid_string(land) == self.land)
+    }
+
+    /// Whether `who` may fuel and set the loader: its payer, or someone they
+    /// trust (`/trust`, `/claim trust-team`).
+    fn run_by(&self, claims: &Claims, who: u128) -> bool {
+        smp_store::parse_uuid(&self.payer).is_some_and(|p| p == who || claims.trusts(p, who))
     }
 
     fn has_time(&self) -> bool {
         self.seconds > 0 || self.credit > 0
     }
 
-    /// Take one second's `Config::charge`.
+    fn pay_in(&mut self, who: &str, seconds: u64) {
+        for share in self.shares.values_mut() {
+            *share = *share * self.seconds / self.basis.max(1);
+        }
+        self.shares.retain(|_, share| *share > 0);
+        if who != self.payer {
+            *self.shares.entry(who.to_owned()).or_default() += seconds;
+        }
+        self.seconds += seconds;
+        self.basis = self.seconds;
+    }
+
+    /// Who gets what of a refund: each by what they paid in, the payer the rest.
+    fn split(&self, gold: i64) -> Vec<(&str, i64)> {
+        let mut rest = gold;
+        let mut parts: Vec<_> = self
+            .shares
+            .iter()
+            .map(|(who, &share)| {
+                let part = (gold as u64 * share / self.basis.max(1)) as i64;
+                rest -= part;
+                (who.as_str(), part)
+            })
+            .collect();
+        parts.insert(0, (&self.payer, rest));
+        parts.retain(|&(_, part)| part > 0);
+        parts
+    }
+
+    fn operation(&self, id: u64) -> u128 {
+        self.site.ticket_operation(id, self.single)
+    }
+
+    /// Chunks the loader keeps running.
+    fn chunks(&self) -> u8 {
+        if self.single { 1 } else { AREA_CHUNKS }
+    }
+
+    /// Take a second's `Config::charge`. Debits a whole second up front whenever
+    /// the partial credit is exhausted so withdrawals can never refund partially
+    /// consumed time.
     fn bill(&mut self, charge: u32, cfg: &Config) -> bool {
         if charge == 0 {
             return false;
@@ -270,11 +383,15 @@ impl Unit {
     fn status(&self, ready: bool) -> &'static str {
         match (self.has_time(), self.running, ready) {
             (false, _, _) => "Empty",
-            (_, false, _) => "Paused",
-            (_, true, false) => "Starting",
-            (_, true, true) => "In use",
+            (true, false, _) => "Paused",
+            (true, true, false) => "Starting",
+            (true, true, true) => "In use",
         }
     }
+}
+
+fn refund(seconds: u64, rate: u64) -> i64 {
+    (seconds * rate / 3600) as i64
 }
 
 #[derive(Default, Serialize, Deserialize)]
@@ -286,12 +403,12 @@ struct Data {
     rate: u32,
     #[serde(default)]
     refunds: BTreeMap<String, i64>,
-    // Placed devices whose registration was refused. Mining one returns it.
-    #[serde(default)]
-    spare: HashSet<Site>,
     // The local prototype burned deposits and retained detached seconds.
     #[serde(default, skip_serializing)]
     reserve: Option<BTreeMap<String, u64>>,
+    // Placed devices whose registration was refused. Mining one returns it.
+    #[serde(default)]
+    spare: HashSet<Site>,
 }
 
 impl Data {
@@ -300,17 +417,32 @@ impl Data {
         units.chain(&self.spare).cloned().collect()
     }
 
-    fn funded(&self, payer: &str) -> usize {
+    /// Drops the refused devices whose block is gone, however it went, so an
+    /// ordinary lodestone placed there later gives none.
+    fn forget_broken(&mut self, broken: &HashSet<Site>) -> bool {
+        let before = self.spare.len();
+        self.spare.retain(|site| {
+            let gone = broken.contains(site);
+            if gone {
+                SITES.lock().unwrap_or_else(|e| e.into_inner()).remove(site);
+            }
+            !gone
+        });
+        self.spare.len() != before
+    }
+
+    /// The slots `payer` uses: a paused loader keeps its time and takes none.
+    fn started(&self, payer: &str) -> usize {
         self.units
             .values()
-            .filter(|u| u.payer == payer && u.has_time())
+            .filter(|u| u.payer == payer && u.running && u.has_time())
             .count()
     }
 
     // Round purchases up and refunds down. Never round up the remaining
     // duration before converting it, even when the display rounds to minutes.
     fn refund(&self, seconds: u64) -> i64 {
-        (seconds * u64::from(self.rate) / 3600) as i64
+        refund(seconds, self.rate.into())
     }
 
     fn detach(&mut self, id: u64) {
@@ -319,15 +451,16 @@ impl Data {
     }
 
     fn withdraw(&mut self, id: u64) {
+        let rate = u64::from(self.rate);
         if let Some(unit) = self.units.get_mut(&id) {
             unit.running = false;
             unit.credit = 0;
-            let seconds = std::mem::take(&mut unit.seconds);
-            let payer = unit.payer.clone();
-            let gold = self.refund(seconds);
-            if gold > 0 {
-                *self.refunds.entry(payer).or_default() += gold;
+            for (who, gold) in unit.split(refund(unit.seconds, rate)) {
+                *self.refunds.entry(who.to_owned()).or_default() += gold;
             }
+            unit.seconds = 0;
+            unit.shares.clear();
+            unit.basis = 0;
         }
     }
 
@@ -362,10 +495,10 @@ impl Data {
                 .checked_mul(old_rate)
                 .ok_or("Invalid loader balance")?;
             unit.seconds = (value / new_rate).min(cfg.capacity());
-            // What the new price no longer covers goes back to the payer.
+            // What the new price no longer covers goes back.
             let back = value / 3600 - unit.seconds * new_rate / 3600;
-            if back > 0 {
-                *self.refunds.entry(unit.payer.clone()).or_default() += back as i64;
+            for (who, gold) in unit.split(back as i64) {
+                *self.refunds.entry(who.to_owned()).or_default() += gold;
                 changed = true;
             }
             // Parts of a second belong to the price they were paid at.
@@ -416,8 +549,11 @@ struct Observation {
 }
 
 impl Observation {
-    fn complete(&self) -> bool {
-        self.block_present == Some(true) && self.independent.iter().all(Option::is_some)
+    fn complete(&self, site: &Site, single: bool) -> bool {
+        self.block_present == Some(true)
+            && site
+                .footprint(single)
+                .all(|(i, _)| self.independent[i].is_some())
     }
 }
 
@@ -433,10 +569,9 @@ fn independently_ticking(
     players: &OnceCell<Vec<NativeServerPlayer>>,
 ) -> bool {
     const ENTITY: i32 = 31;
-    if direct
-        .iter()
-        .any(|t| t.level <= ENTITY && t.kind != CONTROLLER && t.kind != "player_loading")
-    {
+    if direct.iter().any(|t| {
+        t.level <= ENTITY && ![CONTROLLER, SMALL_CONTROLLER, "player_loading"].contains(&&*t.kind)
+    }) {
         return true;
     }
     let reaches = |pos: [i32; 2], kind: &str| {
@@ -476,10 +611,73 @@ fn independently_ticking(
 #[derive(Default)]
 struct Lease {
     ready: bool,
+    ever_ready: bool,
     standby: bool,
-    /// Chunks this loader alone kept ticking in the last verified second.
     uncovered: u8,
     missed: u8,
+    /// Went from 1×1 to 3×3 and still loads the new chunks.
+    growing: bool,
+}
+
+/// Whether a held ticket keeps only the loader's own chunk running.
+fn holds_single(operation: u128) -> bool {
+    operation >> 127 == 1
+}
+
+impl Lease {
+    /// What the second since the last step costs. `single` is the size of the
+    /// ticket held during it (None: none was), not the one chosen since, so no
+    /// timing of clicks runs chunks for less or pays for one second twice.
+    fn settle(
+        &mut self,
+        site: &Site,
+        single: Option<bool>,
+        observed: &Observation,
+        covered: &mut HashSet<(String, [i32; 2])>,
+        cfg: &Config,
+    ) -> u32 {
+        self.standby = false;
+        self.uncovered = 0;
+        self.ready = single.is_some_and(|single| observed.complete(site, single));
+        let single = single == Some(true);
+        if !self.ready {
+            self.missed = self.missed.saturating_add(1);
+            // No fuel is spent until the complete footprint is observed. Only a
+            // growing loader goes on paying for what already runs.
+            if !self.growing {
+                return 0;
+            }
+        }
+        let mut center = 0;
+        for (i, pos) in site.footprint(single) {
+            if observed.independent[i] == Some(false)
+                && covered.insert((site.dimension.clone(), pos))
+            {
+                self.uncovered += 1;
+                center += u8::from(i == CENTER);
+            }
+        }
+        if !self.ready {
+            let ring = cfg.charge(false, std::mem::take(&mut self.uncovered) - center);
+            return (cfg.charge(true, center) + ring).min(cfg.whole());
+        }
+        self.growing = false;
+        self.ever_ready = true;
+        self.missed = 0;
+        self.standby = self.uncovered == 0;
+        cfg.charge(single, self.uncovered)
+    }
+
+    /// The ticket of size `held` was replaced by one of size `wanted`. Not called
+    /// for a refused swap, whose missed seconds keep counting.
+    fn resize(&mut self, held: bool, wanted: bool) {
+        if held && !wanted {
+            // New chunks get as long to load as a loader's first ones.
+            self.growing = true;
+            self.ever_ready = false;
+            self.missed = 0;
+        }
+    }
 }
 
 #[derive(Default)]
@@ -487,7 +685,8 @@ pub(super) struct Loaders {
     pub(super) config: Config,
     data: Data,
     pub(super) menus: HashMap<u128, menu::View>,
-    tickets: BTreeMap<u64, Site>,
+    /// The site and the operation each running loader holds its ticket with.
+    tickets: BTreeMap<u64, (Site, u128)>,
     leases: HashMap<u64, Lease>,
     observations: HashMap<u64, Observation>,
     viewers: HashSet<u128>,
@@ -555,13 +754,13 @@ impl Loaders {
         }
     }
 
-    // A reduced schedule keeps the oldest funded slots. Credit the
+    // A reduced schedule keeps the oldest started loaders. Credit the
     // remainder through the same persistent refund path as withdrawal.
     pub(super) fn reconcile_slots(&mut self, active_seconds: impl Fn(u128) -> i64) {
         let mut remaining = HashMap::new();
         let mut excess = Vec::new();
         for (&id, unit) in &self.data.units {
-            if !unit.has_time() {
+            if !unit.running || !unit.has_time() {
                 continue;
             }
             let Some(payer) = smp_store::parse_uuid(&unit.payer) else {
@@ -663,13 +862,14 @@ impl Loaders {
                 sample.block_present =
                     block_id(game, &site.dimension, site.pos).map(|b| b == BLOCK);
             }
-            // A loader paused since the last step is sampled as long as its ticket is held.
-            if !unit.running && !self.tickets.contains_key(&id)
-                || sample.block_present == Some(false)
-            {
+            // The chunks to pay for are those of the ticket held, not of a size
+            // chosen since. A loader paused this second still holds its ticket.
+            let held = self.tickets.get(&id).map(|&(_, held)| holds_single(held));
+            if !unit.running && held.is_none() || sample.block_present == Some(false) {
                 continue;
             }
-            for (pos, state) in site.area().into_iter().zip(&mut sample.independent) {
+            for (i, pos) in site.footprint(held.unwrap_or(unit.single)) {
+                let state = &mut sample.independent[i];
                 if state.is_some() {
                     continue;
                 }
@@ -692,12 +892,10 @@ impl Loaders {
         // without letting two overlapping loaders put each other on standby.
         let mut covered = HashSet::new();
         let data = &mut self.data;
-        let broken = std::mem::take(&mut *BROKEN.lock().unwrap_or_else(|e| e.into_inner()));
-        let spare = data.spare.len();
-        data.spare.retain(|site| !broken.contains(site));
-        self.dirty |= data.spare.len() != spare;
         let mut removed = Vec::new();
         let mut revoked = Vec::new();
+        let broken = std::mem::take(&mut *BROKEN.lock().unwrap_or_else(|e| e.into_inner()));
+        self.dirty |= data.forget_broken(&broken);
         for (&id, unit) in &mut data.units {
             let observed = self.observations.remove(&id).unwrap_or_default();
             if broken.contains(&unit.site) || observed.block_present == Some(false) {
@@ -711,32 +909,26 @@ impl Loaders {
                 continue;
             }
             // A loader paused since the last step still pays for the second it ran.
-            let held = self.tickets.contains_key(&id);
-            if claims.is_none() || !unit.running && !held {
+            let held = self.tickets.get(&id).map(|&(_, held)| holds_single(held));
+            if claims.is_none() || !unit.running && held.is_none() {
                 continue;
             }
             let lease = self.leases.entry(id).or_default();
-            lease.ready = observed.complete() && held;
-            lease.standby = false;
-            lease.uncovered = 0;
-            if lease.ready {
-                lease.missed = 0;
-                for (pos, independent) in unit.site.area().into_iter().zip(observed.independent) {
-                    if independent == Some(false)
-                        && covered.insert((unit.site.dimension.clone(), pos))
-                    {
-                        lease.uncovered += 1;
-                    }
-                }
-                lease.standby = lease.uncovered == 0;
-                self.dirty |= unit.bill(self.config.charge(lease.uncovered), &self.config);
-            } else {
-                lease.missed = lease.missed.saturating_add(1);
+            let charge = lease.settle(&unit.site, held, &observed, &mut covered, &self.config);
+            if unit.bill(charge, &self.config) {
+                self.dirty = true;
             }
             if !unit.running {
                 continue;
             }
-            if !unit.has_time() || lease.missed >= 30 {
+            // After a restart a remote dimension may still be loading its first
+            // chunks. Only wait longer for an accepted initial ticket.
+            let timeout = if held.is_some() && !lease.ever_ready {
+                120
+            } else {
+                30
+            };
+            if !unit.has_time() || lease.missed >= timeout {
                 unit.running = false;
                 self.dirty = true;
                 if let Some(uuid) = smp_store::parse_uuid(&unit.payer) {
@@ -752,7 +944,7 @@ impl Loaders {
                 }
                 continue;
             }
-            desired.insert(id, unit.site.clone());
+            desired.insert(id, (unit.site.clone(), unit.operation(id)));
         }
         for id in revoked {
             data.withdraw(id);
@@ -768,18 +960,34 @@ impl Loaders {
         }
         self.observations.clear();
         self.leases.retain(|id, _| desired.contains_key(id));
-        self.tickets.retain(|&id, site| {
-            if desired.contains_key(&id) {
+        self.tickets.retain(|id, (site, operation)| {
+            if desired.contains_key(id) {
                 return true;
             }
             // Closing a level also releases all its transient tickets.
-            site.ticket(game, id, false);
+            site.ticket(game, *operation, false);
             false
         });
-        for (id, site) in desired {
-            if !self.tickets.contains_key(&id) && site.ticket(game, id, true) {
-                self.tickets.insert(id, site);
+        for (id, (site, operation)) in desired {
+            let held = self.tickets.get(&id).map(|&(_, held)| held);
+            if held == Some(operation) {
+                continue;
             }
+            // A changed loader takes its new ticket first, so that no chunk
+            // it keeps is let go in between. The old one goes even if the new
+            // one is refused: its area may no longer be the payer's to run.
+            let taken = site.ticket(game, operation, true);
+            if let Some(old) = held {
+                site.ticket(game, old, false);
+                self.tickets.remove(&id);
+            }
+            if !taken {
+                continue;
+            }
+            if let (Some(old), Some(lease)) = (held, self.leases.get_mut(&id)) {
+                lease.resize(holds_single(old), holds_single(operation));
+            }
+            self.tickets.insert(id, (site, operation));
         }
     }
 
@@ -796,16 +1004,17 @@ impl Loaders {
             for (&id, unit) in &self.data.units {
                 if range > 0 && unit.site.near(p, range) {
                     let status = self.status(id, unit);
-                    let time = smp_style::time_left(unit.seconds);
+                    let time = smp_style::time_left(self.config.lasts(unit.seconds, unit.single));
                     let line = match status {
                         "Empty" => "Empty · Right-click".to_owned(),
                         "Ready" => format!("Ready · {time} prepaid"),
-                        _ => match self.active_uncovered(id, unit) {
-                            Some(n) if n < AREA_CHUNKS => {
-                                format!("{status} ({n}/{AREA_CHUNKS}) · {time} left")
+                        "In use" => match self.active_uncovered(id, unit) {
+                            Some(n) if n < unit.chunks() => {
+                                format!("In use ({n}/{AREA_CHUNKS}) · {time} left")
                             }
                             _ => format!("{status} · {time} left"),
                         },
+                        _ => format!("{status} · {time} left"),
                     };
                     labels.push((unit.site.pos, line));
                 }
@@ -860,10 +1069,36 @@ pub(super) fn tick(
 
 static ACTIVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+thread_local! {
+    static LAST_INSPECT_SECOND: std::cell::RefCell<Vec<(mod_api::LevelRef, u64)>> =
+        const { std::cell::RefCell::new(Vec::new()) };
+}
+
 pub(super) fn inspect_region(game: &Game<'_>, level: mod_api::LevelRef) {
-    // Regions tick independently. Give a busy region several turns before
-    // settlement. The first verified observation per loader wins this second.
-    if ACTIVE.load(std::sync::atomic::Ordering::Acquire) && matches!(ticks() % 20, 18 | 19 | 0) {
+    // Regions tick independently. Run at least once per second per region thread
+    // and dimension (keyed on `(t - 1) / 20` so the window rolls over right after
+    // `tick()` settles on multiples of 20), plus the final ticks of each second
+    // so newly loaded chunks are observed before settlement even across lag spikes.
+    if !ACTIVE.load(std::sync::atomic::Ordering::Acquire) {
+        return;
+    }
+    let t = ticks();
+    let sec = t.saturating_sub(1) / 20;
+    let first_in_second = LAST_INSPECT_SECOND.with(|seen| {
+        let mut seen = seen.borrow_mut();
+        if let Some((_, last)) = seen.iter_mut().find(|(l, _)| *l == level) {
+            if *last == sec {
+                false
+            } else {
+                *last = sec;
+                true
+            }
+        } else {
+            seen.push((level, sec));
+            true
+        }
+    });
+    if first_in_second || matches!(t % 20, 18 | 19 | 0) {
         let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(smp) = guard.as_mut() {
             smp.loaders.inspect(game, Some(level));
@@ -938,6 +1173,37 @@ pub(crate) fn interact(game: &mut Game<'_>, who: u128, pos: [i32; 3]) -> bool {
 }
 
 #[cfg(test)]
+impl Loaders {
+    /// A running loader of `payer`'s, on their own land, with only a part of a
+    /// prepaid second left.
+    pub(super) fn add_last_partial_second(&mut self, payer: u128) {
+        let owner = smp_store::uuid_string(payer);
+        self.data.last_id += 1;
+        self.data.units.insert(
+            self.data.last_id,
+            Unit {
+                site: Site {
+                    dimension: "minecraft:overworld".into(),
+                    pos: [1, 70, 1],
+                },
+                payer: owner.clone(),
+                land: owner,
+                seconds: 0,
+                shares: BTreeMap::new(),
+                basis: 0,
+                credit: 6 * 250,
+                single: false,
+                running: true,
+            },
+        );
+    }
+
+    pub(super) fn forget(&mut self, id: u64) {
+        self.data.units.remove(&id);
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use mod_api::testing::FakeHost;
@@ -973,11 +1239,29 @@ mod tests {
                 land: owner,
                 seconds: 2,
                 credit: 0,
+                shares: BTreeMap::new(),
+                basis: 0,
+                single: false,
                 running: true,
             },
         );
-        loaders.tickets.insert(1, site);
+        let operation = site.ticket_operation(1, false);
+        loaders.tickets.insert(1, (site, operation));
         (loaders, claims, dir)
+    }
+
+    #[test]
+    fn a_loader_on_its_last_partial_second_keeps_its_slot() {
+        let (mut l, _, dir) = fixture("last-second");
+        let unit = l.data.units.get_mut(&1).unwrap();
+        (unit.seconds, unit.credit) = (0, 6 * 250);
+        let payer = unit.payer.clone();
+        assert_eq!(l.data.started(&payer), 1);
+        // With no slot earned yet, shrinking the slots reaches it too.
+        l.config.slot_hours = vec![10];
+        l.reconcile_slots(|_| 0);
+        assert!(!l.data.units[&1].has_time());
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]
@@ -1055,16 +1339,78 @@ mod tests {
     }
 
     #[test]
-    fn a_missing_corner_suspends_billing_and_one_needed_corner_costs_a_ninth() {
+    fn a_cold_loader_waits_for_its_region_without_spending_deposits() {
+        let (mut l, claims, dir) = fixture("cold");
+        let mut host = FakeHost::new();
+        let mut game = Game::new(&mut host);
+        let mut out = Vec::new();
+        for _ in 0..60 {
+            l.step(&mut game, Some(&claims), &mut out);
+        }
+        assert!(l.data.units[&1].running);
+        assert_eq!(l.data.units[&1].seconds, 2);
+        assert!(out.is_empty());
+        l.observations.insert(
+            1,
+            Observation {
+                block_present: Some(true),
+                independent: [Some(false); 9],
+            },
+        );
+        l.step(&mut game, Some(&claims), &mut out);
+        assert_eq!(l.data.units[&1].seconds, 1);
+        for _ in 0..30 {
+            l.step(&mut game, Some(&claims), &mut out);
+        }
+        assert!(!l.data.units[&1].running);
+        assert_eq!(l.data.units[&1].seconds, 1);
+        assert!(l.tickets.is_empty());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn an_unavailable_cold_loader_still_releases_its_ticket() {
+        let (mut l, claims, dir) = fixture("cold-expiry");
+        let mut host = FakeHost::new();
+        let mut game = Game::new(&mut host);
+        let mut out = Vec::new();
+        for _ in 0..120 {
+            l.step(&mut game, Some(&claims), &mut out);
+        }
+        assert!(!l.data.units[&1].running);
+        assert_eq!(l.data.units[&1].seconds, 2);
+        assert!(l.tickets.is_empty());
+        assert_eq!(out.len(), 1);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_loader_paused_within_a_second_still_pays_for_it() {
+        let (mut l, claims, dir) = fixture("toggle");
+        let mut host = FakeHost::new();
+        let mut game = Game::new(&mut host);
+        l.data.units.get_mut(&1).unwrap().running = false;
+        l.observations.insert(
+            1,
+            Observation {
+                block_present: Some(true),
+                independent: [Some(false); 9],
+            },
+        );
+        l.step(&mut game, Some(&claims), &mut Vec::new());
+        assert_eq!(l.data.units[&1].seconds, 1);
+        assert!(l.tickets.is_empty());
+        l.step(&mut game, Some(&claims), &mut Vec::new());
+        assert_eq!(l.data.units[&1].seconds, 1);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_missing_corner_suspends_billing_and_one_needed_corner_costs_one_second() {
         let (mut l, claims, dir) = fixture("partial");
         let mut host = FakeHost::new();
         let mut game = Game::new(&mut host);
-        // At 250 coins an hour a second is 9 × 250 parts, a chunk's share 250.
-        for (corner, left) in [
-            (None, (2, 0)),
-            (Some(true), (2, 0)),
-            (Some(false), (1, 2000)),
-        ] {
+        for (corner, remaining) in [(None, 2), (Some(true), 2), (Some(false), 1)] {
             let mut independent = [Some(true); 9];
             independent[8] = corner;
             l.observations.insert(
@@ -1075,8 +1421,7 @@ mod tests {
                 },
             );
             l.step(&mut game, Some(&claims), &mut Vec::new());
-            let unit = &l.data.units[&1];
-            assert_eq!((unit.seconds, unit.credit), left);
+            assert_eq!(l.data.units[&1].seconds, remaining);
         }
         std::fs::remove_dir_all(dir).unwrap();
     }
@@ -1086,7 +1431,8 @@ mod tests {
         let (mut l, _, dir) = fixture("overlap");
         let mut other = l.data.units[&1].clone();
         other.site.pos[0] += 32;
-        l.tickets.insert(2, other.site.clone());
+        l.tickets
+            .insert(2, (other.site.clone(), other.operation(2)));
         l.data.units.insert(2, other);
         let owner = smp_store::uuid_string(2);
         smp_store::write_json(
@@ -1110,12 +1456,8 @@ mod tests {
             );
         }
         l.step(&mut game, Some(&claims), &mut Vec::new());
-        // The older loader pays for the three shared chunks, the other is free.
-        assert_eq!(
-            (l.data.units[&1].seconds, l.data.units[&1].credit),
-            (1, 1500)
-        );
-        assert_eq!((l.data.units[&2].seconds, l.data.units[&2].credit), (2, 0));
+        assert_eq!(l.data.units[&1].seconds, 1);
+        assert_eq!(l.data.units[&2].seconds, 2);
         l.data.withdraw(1);
         l.observations.insert(
             2,
@@ -1127,85 +1469,6 @@ mod tests {
         l.step(&mut game, Some(&claims), &mut Vec::new());
         assert_eq!(l.data.units[&2].seconds, 1);
         assert_eq!(l.tickets.keys().copied().collect::<Vec<_>>(), [2]);
-        std::fs::remove_dir_all(dir).unwrap();
-    }
-
-    #[test]
-    fn pausing_does_not_skip_the_second_the_ticket_was_held() {
-        let (mut l, claims, dir) = fixture("pause");
-        let mut host = FakeHost::new();
-        let mut game = Game::new(&mut host);
-        l.data.units.get_mut(&1).unwrap().running = false;
-        for _ in 0..2 {
-            l.observations.insert(
-                1,
-                Observation {
-                    block_present: Some(true),
-                    independent: [Some(false); 9],
-                },
-            );
-            l.step(&mut game, Some(&claims), &mut Vec::new());
-            // Charged once: the first step lets the ticket go.
-            assert_eq!(l.data.units[&1].seconds, 1);
-            assert!(l.tickets.is_empty());
-        }
-        std::fs::remove_dir_all(dir).unwrap();
-    }
-
-    #[test]
-    fn a_debited_second_lasts_as_long_as_the_chunks_it_covers_are_few() {
-        let (mut l, claims, dir) = fixture("ninths");
-        let mut host = FakeHost::new();
-        let mut game = Game::new(&mut host);
-        let mut tick = |l: &mut Loaders, needed: usize| {
-            let mut independent = [Some(true); 9];
-            independent[..needed].fill(Some(false));
-            l.observations.insert(
-                1,
-                Observation {
-                    block_present: Some(true),
-                    independent,
-                },
-            );
-            l.step(&mut game, Some(&claims), &mut Vec::new());
-            let unit = &l.data.units[&1];
-            (unit.seconds, unit.credit / 250)
-        };
-        // Six chunks: two paid seconds last three ticks.
-        assert_eq!(tick(&mut l, 6), (1, 3));
-        assert_eq!(l.status(1, &l.data.units[&1]), "In use");
-        assert_eq!(tick(&mut l, 6), (0, 6));
-        assert_eq!(l.data.funded(&smp_store::uuid_string(u128::MAX)), 1);
-        assert_eq!(tick(&mut l, 6), (0, 0));
-        assert!(!l.data.units[&1].running);
-        assert!(l.tickets.is_empty());
-        std::fs::remove_dir_all(dir).unwrap();
-    }
-
-    #[test]
-    fn a_partly_used_second_survives_a_restart_and_is_never_refunded() {
-        let (mut l, _, dir) = fixture("credit");
-        let payer = u128::MAX;
-        let mut e = Economy::open(&dir, Default::default()).unwrap();
-        e.seen(payer, "Payer");
-        let initial = e.balance(payer);
-        let unit = l.data.units.get_mut(&1).unwrap();
-        (unit.seconds, unit.credit) = (0, 1500);
-        e.set_ext(KEY, serde_json::to_value(&l.data).unwrap());
-        let mut same = Loaders::open(Config::default(), Some(&mut e));
-        let unit = &same.data.units[&1];
-        assert_eq!((unit.credit, unit.running), (1500, true));
-        same.data.withdraw(1);
-        same.settle(&mut e, &mut Vec::new());
-        assert_eq!((same.data.units[&1].credit, e.balance(payer)), (0, initial));
-        // Parts of a second don't carry over to another price.
-        let changed = Config {
-            coins_per_hour: 100,
-            ..Config::default()
-        };
-        let changed = Loaders::open(changed, Some(&mut e));
-        let unit = &changed.data.units[&1];
-        assert_eq!((unit.credit, unit.running), (0, false));
         std::fs::remove_dir_all(dir).unwrap();
     }
 
@@ -1315,16 +1578,59 @@ mod tests {
     }
 
     #[test]
-    fn fuel_reserves_only_the_payers_slot_until_withdrawn() {
+    fn a_refund_goes_to_everyone_who_paid_by_what_is_left_of_it() {
+        let (mut l, _, dir) = fixture("shares");
+        let unit = l.data.units.get_mut(&1).unwrap();
+        let (payer, ann, ben) = (
+            unit.payer.clone(),
+            smp_store::uuid_string(2),
+            smp_store::uuid_string(3),
+        );
+        // 500 coins of the payer's and 500 of Ann's, half used up, then 500 of Ben's.
+        unit.seconds = 0;
+        unit.pay_in(&payer, 7200);
+        unit.pay_in(&ann, 7200);
+        assert_eq!(unit.split(1000), [(&*payer, 500), (&*ann, 500)]);
+        unit.seconds = 7200;
+        unit.pay_in(&ben, 7200);
+        assert_eq!(
+            unit.split(1000),
+            [(&*payer, 250), (&*ann, 250), (&*ben, 500)]
+        );
+        // What doesn't divide goes to the payer, and nothing gets lost.
+        assert_eq!(
+            unit.split(1001),
+            [(&*payer, 251), (&*ann, 250), (&*ben, 500)]
+        );
+        l.data.withdraw(1);
+        assert_eq!(l.data.refunds.values().sum::<i64>(), 1000);
+        assert_eq!(l.data.refunds[&ben], 500);
+        // An emptied loader starts over.
+        let unit = l.data.units.get_mut(&1).unwrap();
+        unit.pay_in(&payer, 7200);
+        assert_eq!(unit.split(500), [(&*payer, 500)]);
+        unit.seconds = 0;
+        unit.pay_in(&ann, 7200);
+        assert_eq!(unit.split(500), [(&*ann, 500)]);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn only_a_started_loader_takes_its_payers_slot() {
         let (mut l, _, dir) = fixture("caps");
         let payer = smp_store::uuid_string(u128::MAX);
         let owner = smp_store::uuid_string(2);
-        assert_eq!(l.data.funded(&payer), 1);
-        assert_eq!(l.data.funded(&owner), 0);
+        assert_eq!(l.data.started(&payer), 1);
+        assert_eq!(l.data.started(&owner), 0);
         l.data.units.get_mut(&1).unwrap().running = false;
-        assert_eq!(l.data.funded(&payer), 1);
+        assert_eq!(l.data.started(&payer), 0);
+        // Fewer slots leave a paused loader its time.
+        let seconds = l.data.units[&1].seconds;
+        l.reconcile_slots(|_| 0);
+        assert_eq!(l.data.units[&1].seconds, seconds);
+        l.data.units.get_mut(&1).unwrap().running = true;
         l.data.withdraw(1);
-        assert_eq!(l.data.funded(&payer), 0);
+        assert_eq!(l.data.started(&payer), 0);
         assert!(l.data.occupied(&Site {
             dimension: "minecraft:overworld".into(),
             pos: [-16, 300, 15]
@@ -1346,22 +1652,22 @@ mod tests {
     fn partial_top_up_only_quotes_the_remaining_capacity() {
         let c = Config::default();
         assert_eq!(
-            c.quote(0),
+            c.quote(0, false),
             Some(Deposit {
                 seconds: 7200,
                 coins: 500
             })
         );
         assert_eq!(
-            c.quote(11 * 3600),
+            c.quote(11 * 3600, false),
             Some(Deposit {
                 seconds: 3600,
                 coins: 250
             })
         );
-        assert_eq!(c.quote(12 * 3600), None);
+        assert_eq!(c.quote(12 * 3600, false), None);
         assert_eq!(
-            c.quote(12 * 3600 - 1),
+            c.quote(12 * 3600 - 1, false),
             Some(Deposit {
                 seconds: 1,
                 coins: 1
@@ -1377,7 +1683,7 @@ mod tests {
                 ..Data::default()
             };
             for stored in 0..43200 {
-                let added = config.quote(stored).unwrap();
+                let added = config.quote(stored, false).unwrap();
                 assert!(data.refund(stored + added.seconds) <= data.refund(stored) + added.coins);
             }
         }
@@ -1407,6 +1713,23 @@ mod tests {
     }
 
     #[test]
+    fn a_refused_device_broken_without_a_drop_leaves_nothing_behind() {
+        let (mut l, _, dir) = fixture("spare");
+        let _sites = SITE_RESETS.lock().unwrap_or_else(|e| e.into_inner());
+        let site = Site {
+            dimension: "minecraft:overworld".into(),
+            pos: [90_000, 70, 90_000],
+        };
+        l.data.spare.insert(site.clone());
+        SITES.lock().unwrap().insert(site.clone());
+        assert!(!l.data.forget_broken(&HashSet::new()));
+        assert!(l.data.forget_broken(&HashSet::from([site.clone()])));
+        assert!(!l.data.sites().contains(&site));
+        assert!(!SITES.lock().unwrap().contains(&site));
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
     fn old_deposits_and_detached_seconds_cannot_gain_gold_after_repricing() {
         let (l, _, dir) = fixture("old");
         let mut e = Economy::open(&dir, Default::default()).unwrap();
@@ -1432,6 +1755,220 @@ mod tests {
         again.settle(&mut e, &mut Vec::new());
         assert_eq!(e.balance(payer), initial + 3000);
         assert_eq!(e.pool(KEY), 0);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    fn unit(seconds: u64) -> Unit {
+        Unit {
+            site: Site {
+                dimension: "minecraft:overworld".into(),
+                pos: [0, 70, 0],
+            },
+            payer: smp_store::uuid_string(1),
+            land: smp_store::uuid_string(1),
+            seconds,
+            credit: 0,
+            shares: BTreeMap::new(),
+            basis: 0,
+            single: false,
+            running: true,
+        }
+    }
+
+    #[test]
+    fn proportional_billing_charges_ninths_and_never_refunds_partial_second() {
+        let cfg = Config::default();
+        let ninths = |u: &Unit| (u.seconds, u.credit / 250);
+        let mut unit = unit(1);
+        // 0/9 uncovered is free standby.
+        assert!(!unit.bill(cfg.charge(false, 0), &cfg));
+        assert_eq!(ninths(&unit), (1, 0));
+
+        // 3/9 uncovered makes 1 paid second last 3 full ticks, debiting the whole second up front.
+        assert!(unit.bill(cfg.charge(false, 3), &cfg));
+        assert_eq!(ninths(&unit), (0, 6));
+        assert!(unit.has_time());
+        // A withdrawal after the first tick must refund 0 coins (strict floor on whole seconds).
+        let mut data = Data {
+            rate: 3600,
+            ..Data::default()
+        };
+        data.units.insert(1, unit.clone());
+        assert_eq!(data.refund(data.units[&1].seconds), 0);
+        data.withdraw(1);
+        assert!(data.refunds.is_empty());
+        assert_eq!(data.units[&1].credit, 0);
+
+        // Continuing to run exhausts the remaining 6/9 across 2 more ticks.
+        assert!(unit.bill(cfg.charge(false, 3), &cfg));
+        assert_eq!(ninths(&unit), (0, 3));
+        assert!(unit.bill(cfg.charge(false, 3), &cfg));
+        assert_eq!(ninths(&unit), (0, 0));
+        assert!(!unit.has_time());
+
+        // 6/9 uncovered makes 2 paid seconds last exactly 3 ticks (18 ninths / 6).
+        unit.seconds = 2;
+        for left in [(1, 3), (0, 6), (0, 0)] {
+            assert!(unit.bill(cfg.charge(false, 6), &cfg));
+            assert_eq!(ninths(&unit), left);
+        }
+        assert!(!unit.has_time());
+
+        // 9/9 uncovered still consumes 1 full second per tick.
+        unit.seconds = 2;
+        assert!(unit.bill(cfg.charge(false, 9), &cfg));
+        assert_eq!(ninths(&unit), (1, 0));
+    }
+
+    #[test]
+    fn an_hour_costs_250_at_3x3_and_100_at_1x1_whatever_the_order() {
+        let cfg = Config::default();
+        let data = Data {
+            rate: 250,
+            ..Data::default()
+        };
+        let mut unit = unit(12 * 3600);
+        let coins = |u: &Unit| data.refund(u.seconds);
+        assert_eq!(coins(&unit), 3000);
+        for (single, chunks, left) in [(false, 9, 2750), (true, 1, 2650), (false, 9, 2400)] {
+            unit.single = single;
+            for _ in 0..3600 {
+                unit.bill(cfg.charge(single, chunks), &cfg);
+            }
+            assert_eq!(coins(&unit), left);
+        }
+    }
+
+    #[test]
+    fn a_second_costs_what_ran_in_it_whenever_the_size_is_switched() {
+        let cfg = Config::default();
+        let site = unit(1).site;
+        // Which chunks an observation finds running for the loader alone.
+        let seen = |running: &[usize]| Observation {
+            block_present: Some(true),
+            independent: std::array::from_fn(|i| running.contains(&i).then_some(false)),
+        };
+        let all: Vec<usize> = (0..9).collect();
+        let mut lease = Lease::default();
+        let mut second = |held, wanted: bool, running: &[usize]| {
+            let mut covered = HashSet::new();
+            let cost = lease.settle(&site, held, &seen(running), &mut covered, &cfg);
+            if let Some(held) = held {
+                lease.resize(held, wanted);
+            }
+            cost
+        };
+        // A paid second is 2250 parts, one at 1×1 costs 900 of them.
+        // A new loader is free until its chunk runs.
+        assert_eq!(second(None, true, &[]), 0);
+        assert_eq!(second(Some(true), true, &[]), 0);
+        assert_eq!(second(Some(true), true, &[CENTER]), 900);
+        // It grows: the old size is charged, then what already runs, then all.
+        assert_eq!(second(Some(true), false, &[CENTER]), 900);
+        assert_eq!(second(Some(false), false, &[CENTER]), 900);
+        assert_eq!(second(Some(false), false, &[CENTER, 0, 1]), 1400);
+        assert_eq!(second(Some(false), false, &all), 2250);
+        // Clicking there and back within a second changes nothing.
+        assert_eq!(second(Some(false), false, &all), 2250);
+        // A click each second: every second costs what its ticket kept running.
+        for _ in 0..3 {
+            assert_eq!(second(Some(false), true, &all), 2250);
+            assert_eq!(second(Some(true), false, &all), 900);
+        }
+        // A loader that isn't growing pays nothing while a chunk is missing.
+        assert_eq!(second(Some(false), false, &all), 2250);
+        assert_eq!(second(Some(false), false, &all[..8]), 0);
+    }
+
+    #[test]
+    fn a_1x1_deposit_buys_two_hours_for_200_and_keeps_the_12_hour_limit() {
+        let cfg = Config::default();
+        let two = cfg.quote(0, true).unwrap();
+        assert_eq!((two.coins, cfg.lasts(two.seconds, true)), (200, 7200));
+        let mut stored = 0;
+        let mut coins = 0;
+        while let Some(d) = cfg.quote(stored, true) {
+            stored += d.seconds;
+            coins += d.coins;
+        }
+        // Both sizes hold the same coins, so a full loader stays full.
+        assert_eq!((coins, cfg.lasts(stored, true)), (3000, 30 * 3600));
+        assert_eq!((stored, cfg.quote(stored, false)), (cfg.capacity(), None));
+        assert_eq!((cfg.full_hours(true), cfg.full_hours(false)), (30, 12));
+        assert_eq!(cfg.quote(cfg.capacity(), true), None);
+        // A server that sells hours below the 1×1 price charges both the same.
+        let cheap = Config {
+            coins_per_hour: 50,
+            ..Config::default()
+        };
+        assert_eq!(cheap.quote(0, true), cheap.quote(0, false));
+    }
+
+    #[test]
+    fn a_1x1_loader_needs_and_bills_only_its_own_chunk() {
+        let (mut l, _, dir) = fixture("single");
+        smp_store::write_json(
+            &dir.join("claims.json"),
+            &serde_json::json!({
+                "chunks":{"minecraft:overworld -1 0":smp_store::uuid_string(2),
+                          "minecraft:overworld 0 1":smp_store::uuid_string(3)},
+                "trust":{(smp_store::uuid_string(2)):[smp_store::uuid_string(u128::MAX)]}
+            }),
+        )
+        .unwrap();
+        let claims = Claims::open(&dir, Default::default()).unwrap();
+        let unit = l.data.units.get_mut(&1).unwrap();
+        assert!(!unit.valid(&claims));
+        unit.single = true;
+        assert!(unit.valid(&claims));
+        let operation = unit.operation(1);
+        l.tickets.get_mut(&1).unwrap().1 = operation;
+        let mut host = FakeHost::new();
+        let mut game = Game::new(&mut host);
+        let mut independent = [None; 9];
+        independent[CENTER] = Some(false);
+        // 0.4 of a paid second each time: two paid seconds last five.
+        for left in [1, 1, 0, 0, 0] {
+            assert!(l.data.units[&1].running);
+            l.observations.insert(
+                1,
+                Observation {
+                    block_present: Some(true),
+                    independent,
+                },
+            );
+            l.step(&mut game, Some(&claims), &mut Vec::new());
+            assert_eq!(l.data.units[&1].seconds, left);
+        }
+        assert!(!l.data.units[&1].running && l.tickets.is_empty());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn the_size_and_part_of_a_second_survive_a_restart_and_old_saves_are_3x3() {
+        let (mut l, _, dir) = fixture("size-reload");
+        let mut e = Economy::open(&dir, Default::default()).unwrap();
+        let unit = l.data.units.get_mut(&1).unwrap();
+        unit.seconds = 3600;
+        unit.credit = 700;
+        unit.single = true;
+        l.dirty = true;
+        e.mint_pool("seed", KEY, l.data.outstanding(), "seed")
+            .unwrap();
+        l.save(&mut e);
+        let reloaded = Loaders::open(Config::default(), Some(&mut e));
+        let unit = &reloaded.data.units[&1];
+        assert_eq!((unit.seconds, unit.credit), (3600, 700));
+        assert!(unit.single);
+
+        // A save from before the sizes.
+        let mut json = serde_json::to_value(&reloaded.data).unwrap();
+        let old = json["units"]["1"].as_object_mut().unwrap();
+        old.remove("single").unwrap();
+        old.remove("basis");
+        e.set_ext(KEY, json);
+        let old = Loaders::open(Config::default(), Some(&mut e));
+        assert!(!old.data.units[&1].single);
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

@@ -52,9 +52,8 @@ fn placement(smp: &Smp, who: u128, site: &Site) -> Result<Unit, String> {
     let owner = site
         .owner(smp.claims.as_ref().unwrap(), who)
         .ok_or("Place a Chunk Loader on your claim or trusted land.")?;
-    if !site.accessible(smp.claims.as_ref().unwrap(), who) {
-        return Err("The 3×3 area includes a claim you cannot use.".into());
-    }
+    // Beside a claim the placer cannot use, a loader starts with its own chunk.
+    let single = !site.accessible(smp.claims.as_ref().unwrap(), who, false);
     let payer = smp_store::uuid_string(who);
     let land = smp_store::uuid_string(owner);
     let data = &smp.loaders.data;
@@ -70,6 +69,9 @@ fn placement(smp: &Smp, who: u128, site: &Site) -> Result<Unit, String> {
         land,
         seconds: 0,
         credit: 0,
+        shares: Default::default(),
+        basis: 0,
+        single,
         running: false,
     })
 }
@@ -159,24 +161,26 @@ pub(super) fn placed(game: &mut Game<'_>, event: &mod_api::OnBlockPlacedByEvent<
         return;
     }
     let who = event.placer.map(|p| p.uuid());
-    if let Err(why) = register(smp, who, site.dimension, site.pos)
-        && let Some(who) = who
-    {
-        game.native_action_bar(
-            who,
-            Text::literal(format!("{why} Mine it to get your Chunk Loader back.")),
-        );
-    }
+    let registered = register(smp, who, site.dimension, site.pos);
+    drop(guard);
+    let Some(who) = who else { return };
+    let message = match registered {
+        Ok(true) => "Set to 1×1: the 3×3 area includes a claim you can't use.".into(),
+        Ok(false) => return,
+        Err(why) => format!("{why} Mine it to get your Chunk Loader back."),
+    };
+    game.native_action_bar(who, Text::literal(message));
 }
 
-/// Registers the device just placed at `site`. A refusal here comes after the
-/// item was used, so the block is kept as a device: mining it gives it back.
+/// Registers the device just placed, returning whether it runs at 1×1. A
+/// refusal here comes after the item was used, so the block is kept as a
+/// device: mining it gives it back.
 pub(in crate::glue) fn register(
     smp: &mut Smp,
     who: Option<u128>,
     dimension: String,
     pos: [i32; 3],
-) -> Result<(), String> {
+) -> Result<bool, String> {
     let site = Site { dimension, pos };
     let unit = who
         .ok_or_else(|| "Chunk Loaders are placed by players.".to_string())
@@ -205,9 +209,10 @@ pub(in crate::glue) fn register(
     };
     data.spare.remove(&site);
     data.last_id = id;
+    let single = unit.single;
     data.units.insert(id, unit);
     loaders.dirty = true;
-    Ok(())
+    Ok(single)
 }
 
 /// Whether mining the block at `site` gives the device back.

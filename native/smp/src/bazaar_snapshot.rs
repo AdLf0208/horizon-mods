@@ -201,7 +201,13 @@ impl LivingHost for MenuHost {
         self.inner.living(entity)
     }
 }
-mod_api::impl_host_areas!(MenuHost, except(items, players, living));
+mod_api::impl_host_areas!(MenuHost, except(items, players, living, entities));
+impl mod_api::prelude::EntitiesHost for MenuHost {
+    // No world is loaded here: a running loader reads as still starting.
+    fn level(&self, _: &str) -> Option<mod_api::LevelRef> {
+        None
+    }
+}
 
 impl Backend for MenuHost {}
 impl PlayersClientBackend for MenuHost {}
@@ -474,6 +480,17 @@ impl MenuHost {
             "written_book",
             "spectral_arrow",
             "tnt",
+            "lime_stained_glass_pane",
+            "yellow_stained_glass_pane",
+            "zombie_head",
+            "redstone_torch",
+            "shears",
+            "torch",
+            "lever",
+            "lime_dye",
+            "gray_dye",
+            "gold_ingot",
+            "lantern",
             "iron_ingot",
         ] {
             ids.insert(smp_market::item_id(icon));
@@ -2139,11 +2156,15 @@ fn loader_checkout_delivers_a_distinct_resellable_stack_once() {
     with_smp(|s| s.places.as_mut().unwrap().played(DUCKY, 36_000_000, false));
     host.command("chunkloader");
     assert_eq!(host.name(13), "Buy · 500 coins");
-    assert!(host.lore(13).iter().any(|line| line.contains("3×3 chunks")));
     assert!(
         host.lore(13)
             .iter()
-            .any(|line| line.contains("250 coins/hour"))
+            .any(|line| line.contains("3×3: 250 coins/hour · 12h max"))
+    );
+    assert!(
+        host.lore(13)
+            .iter()
+            .any(|line| line.contains("1×1: 100 coins/hour · 30h max"))
     );
     // Mode can change with an actionable offer already on screen.
     host.creative = true;
@@ -4331,6 +4352,163 @@ fn a_rejected_sign_update_is_not_activity() {
     let flow = crate::Mod.serverbound_packet_body(&mut host, &mut event);
     assert!(!matches!(flow, mod_api::Flow::Cancel));
     assert!(!interacted(who));
+}
+
+#[test]
+fn a_loader_on_its_last_partial_second_keeps_its_controls() {
+    use mod_api::__private::{ModPhase, PhaseOwner};
+    mod_api::__private::initialize().unwrap();
+    let _phase = PhaseOwner::scope(ModPhase::World);
+    let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let dir = audit_path().with_extension("last-second");
+    smp_store::save_json(
+        &dir.join("claims.json"),
+        &json!({
+            "chunks":{"minecraft:overworld 0 0":uuid_string(DUCKY)}
+        }),
+    )
+    .unwrap();
+    let mut smp = fixture();
+    smp.claims = Claims::open(&dir, Default::default());
+    // Ten hours played: one slot.
+    smp_store::save_json(
+        &dir.join("places.json"),
+        &json!({"played": {uuid_string(DUCKY): 36_000}}),
+    )
+    .unwrap();
+    smp.places = Places::open(&dir, Default::default());
+    smp.loaders.add_last_partial_second(DUCKY);
+    let mut host = MenuHost::new(&smp);
+    let _restore = RestoreState {
+        previous: STATE.lock().unwrap_or_else(|e| e.into_inner()).replace(smp),
+        busy: BUSY.load(Ordering::Acquire),
+    };
+    host.command("chunkloader");
+    assert_eq!(host.name(11), "Pause loader");
+    assert!(host.name(15).starts_with("Withdraw"), "{}", host.name(15));
+    // It holds the only slot itself, so it can be topped up.
+    assert_ne!(host.name(13), "Loader limit reached");
+    host.click(11);
+    assert_eq!(host.name(11), "Start loader");
+    // While paused it holds none. A second one takes the slot, and gives it back when paused.
+    with_smp(|s| s.loaders.add_last_partial_second(DUCKY));
+    host.click(11);
+    let open = |host: &mut MenuHost, loader: usize| {
+        host.command("chunkloader");
+        host.click(18 + loader);
+    };
+    open(&mut host, 0);
+    assert_eq!(host.name(11), "Loader limit reached");
+    assert_ne!(host.name(13), "Loader limit reached");
+    open(&mut host, 1);
+    host.click(11);
+    open(&mut host, 0);
+    host.click(11);
+    assert_eq!(host.name(11), "Pause loader");
+    with_smp(|s| s.loaders.forget(2));
+    host.command("chunkloader");
+    // The size switch turns for the payer.
+    assert_eq!(host.name(21), "Area: 3×3 chunks");
+    assert!(
+        host.lore(21)
+            .iter()
+            .any(|l| l.contains("1×1 · 100 coins/hour"))
+    );
+    host.click(21);
+    assert_eq!(host.name(21), "Area: 1×1 chunk");
+    assert!(host.name(13).starts_with("+2h · 200"), "{}", host.name(13));
+    // Someone claims the corner of the 3×3 area: it stays at 1×1.
+    smp_store::save_json(
+        &dir.join("claims.json"),
+        &json!({
+            "chunks":{"minecraft:overworld 0 0":uuid_string(DUCKY),
+                      "minecraft:overworld 1 1":uuid_string(7)}
+        }),
+    )
+    .unwrap();
+    with_smp(|s| s.claims = Claims::open(&dir, Default::default()));
+    host.click(21);
+    host.command("chunkloader");
+    assert_eq!(host.name(21), "Area: 1×1 chunk");
+    assert!(
+        host.lore(21)
+            .iter()
+            .any(|l| l.contains("a claim you can't use"))
+    );
+    std::fs::remove_dir_all(dir).ok();
+}
+
+#[test]
+fn a_trusted_player_may_run_a_loader_and_a_refund_goes_to_whoever_paid() {
+    use mod_api::__private::{ModPhase, PhaseOwner};
+    mod_api::__private::initialize().unwrap();
+    let _phase = PhaseOwner::scope(ModPhase::World);
+    let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let dir = audit_path().with_extension("team-loader");
+    let claims = |trusted: bool| {
+        let trust = if trusted {
+            json!({uuid_string(MOTCH): [uuid_string(DUCKY)]})
+        } else {
+            json!({})
+        };
+        smp_store::save_json(
+            &dir.join("claims.json"),
+            &json!({"chunks":{"minecraft:overworld 0 0":uuid_string(MOTCH)}, "trust": trust}),
+        )
+        .unwrap();
+        Claims::open(&dir, Default::default())
+    };
+    let mut smp = fixture();
+    smp.claims = claims(false);
+    // Ten hours played: one slot.
+    smp_store::save_json(
+        &dir.join("places.json"),
+        &json!({"played": {uuid_string(MOTCH): 36_000}}),
+    )
+    .unwrap();
+    smp.places = Places::open(&dir, Default::default());
+    smp.loaders = loaders::Loaders::open(Default::default(), smp.economy.as_mut().ok());
+    smp.loaders.add_last_partial_second(MOTCH);
+    let mut host = MenuHost::new(&smp);
+    let _restore = RestoreState {
+        previous: STATE.lock().unwrap_or_else(|e| e.into_inner()).replace(smp),
+        busy: BUSY.load(Ordering::Acquire),
+    };
+    let open =
+        |host: &mut MenuHost| with_smp(|s| loaders::panel(&mut Game::new(host), s, DUCKY, 1));
+    let refused = open(&mut host).unwrap_err();
+    assert!(
+        refused.contains("Motch") && refused.contains("/trust"),
+        "{refused}"
+    );
+    with_smp(|s| s.claims = claims(true));
+    open(&mut host).unwrap();
+    // Two hours at 250 an hour, from the pocket of whoever clicks.
+    assert!(host.name(13).starts_with("+2h · 500"), "{}", host.name(13));
+    let balances = || {
+        with_smp(|s| {
+            let e = s.economy.as_ref().unwrap();
+            (e.balance(DUCKY), e.balance(MOTCH))
+        })
+    };
+    assert_eq!(balances(), (50_000, 50_000));
+    host.click(13);
+    assert_eq!(balances(), (49_500, 50_000));
+    host.click(21);
+    host.click(11);
+    assert_eq!(host.name(21), "Area: 1×1 chunk");
+    assert_eq!(host.name(11), "Start loader");
+    // A menu left open is worth nothing once the trust is gone.
+    with_smp(|s| s.claims = claims(false));
+    host.click(13);
+    assert_eq!(balances(), (49_500, 50_000));
+    // Trusted again, they send back what is left: here only they paid for it.
+    with_smp(|s| s.claims = claims(true));
+    open(&mut host).unwrap();
+    assert_eq!(host.name(15), "Withdraw · 500 coins");
+    host.click(15);
+    assert_eq!(balances(), (50_000, 50_000));
+    std::fs::remove_dir_all(dir).ok();
 }
 
 #[test]

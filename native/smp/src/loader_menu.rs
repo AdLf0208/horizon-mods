@@ -19,10 +19,12 @@ enum Action {
     Open(u64),
     List(usize),
     Toggle(u64, bool),
+    Single(u64, bool),
     Buy(u64, Deposit),
     Purchase(i64),
     Market(Box<trading::Frame>),
     Withdraw(u64),
+    Close,
 }
 
 struct Menu {
@@ -68,12 +70,20 @@ fn location(site: &Site) -> String {
     format!("{} {x}, {y}, {z}", smp_claims::heading(&site.dimension))
 }
 
-fn coverage(site: &Site) -> String {
-    let [x, z] = site.chunk().map(|chunk| chunk * 16 - 16);
-    format!("X {x} to {} · Z {z} to {}", x + 47, z + 47)
+fn size(single: bool) -> &'static str {
+    if single { "1×1" } else { "3×3" }
 }
 
-fn balance(loaders: &Loaders, e: &Economy, seconds: u64) -> String {
+fn blocks(site: &Site, single: bool) -> String {
+    let radius = i32::from(!single);
+    let [x, z] = site.chunk().map(|chunk| (chunk - radius) * 16);
+    let last = radius * 32 + 15;
+    format!("X {x} to {} · Z {z} to {}", x + last, z + last)
+}
+
+fn balance(loaders: &Loaders, e: &Economy, unit: &Unit) -> String {
+    let refund = e.money(loaders.data.refund(unit.seconds));
+    let seconds = loaders.config.lasts(unit.seconds, unit.single);
     let time = if seconds >= 60 && !seconds.is_multiple_of(60) {
         format!(
             "{}:{:02}:{:02}",
@@ -84,7 +94,7 @@ fn balance(loaders: &Loaders, e: &Economy, seconds: u64) -> String {
     } else {
         smp_style::time_left(seconds)
     };
-    format!("{time} ({})", e.money(loaders.data.refund(seconds)))
+    format!("{time} ({refund})")
 }
 
 fn summary(
@@ -94,12 +104,12 @@ fn summary(
     id: u64,
     unit: &Unit,
 ) -> (String, ItemStack) {
+    let players = std::cell::OnceCell::new();
     let mut status = loaders.status(id, unit);
     // The setup click can precede the first region sample.
-    let players = std::cell::OnceCell::new();
     if status == "Starting"
         && let Some(level) = game.h.level(&unit.site.dimension)
-        && unit.site.area().into_iter().all(|pos| {
+        && unit.site.footprint(unit.single).all(|(_, pos)| {
             level
                 .chunk_ref(&*game.h, pos)
                 .and_then(|c| c.tickets(&*game.h))
@@ -119,22 +129,33 @@ fn summary(
         "Chunk Loader · Empty".into()
     } else if let Some(n) = loaders
         .active_uncovered(id, unit)
-        .filter(|&n| n < AREA_CHUNKS)
+        .filter(|&n| n < unit.chunks())
     {
         format!(
             "{status} ({n}/{AREA_CHUNKS}) · {}",
-            balance(loaders, e, unit.seconds)
+            balance(loaders, e, unit)
         )
     } else {
-        format!("{status} · {}", balance(loaders, e, unit.seconds))
+        format!("{status} · {}", balance(loaders, e, unit))
     };
     let item = game.with_lore(
         game.button("minecraft:lodestone", &title, color),
         &[
             (location(&unit.site), "gray"),
-            (coverage(&unit.site), "aqua"),
             (
-                "Billed per chunk not already ticking (free at 0/9).".into(),
+                format!(
+                    "{} · {}",
+                    size(unit.single),
+                    blocks(&unit.site, unit.single)
+                ),
+                "aqua",
+            ),
+            (
+                if unit.single {
+                    "Free while a player already keeps the chunk running.".into()
+                } else {
+                    "Billed per chunk not already ticking (free at 0/9).".into()
+                },
                 "white",
             ),
         ],
@@ -152,7 +173,7 @@ pub(in crate::glue) fn command(game: &mut Game<'_>, smp: &mut Smp, who: u128) ->
 const PER_PAGE: usize = 27;
 
 struct Slots {
-    funded: usize,
+    started: usize,
     limit: usize,
     remaining: Option<u64>,
 }
@@ -161,16 +182,31 @@ impl Slots {
     fn for_player(smp: &Smp, who: u128) -> Self {
         let seconds = smp.places.as_ref().map_or(0, |p| p.active_seconds(who));
         let (limit, remaining) = smp.loaders.config.slots(seconds);
-        let funded = smp.loaders.data.funded(&smp_store::uuid_string(who));
+        let started = smp.loaders.data.started(&smp_store::uuid_string(who));
         Self {
-            funded,
+            started,
             limit,
             remaining,
         }
     }
 
+    /// Why another loader can't start.
+    fn blocked(&self, owner: &str, own: bool) -> Vec<(String, &'static str)> {
+        let mut lines = vec![(self.label(), "gray"), (self.progress(), "aqua")];
+        if !own {
+            lines.push((format!("This loader counts for {owner}'s slots."), "white"));
+        } else if self.started > 0 {
+            lines.push(("Pause another loader to free a slot.".into(), "white"));
+        }
+        lines
+    }
+
     fn label(&self) -> String {
-        format!("Funded: {}/{}", self.funded, self.limit)
+        format!("Running: {}/{}", self.started, self.limit)
+    }
+
+    fn full(&self) -> bool {
+        self.started >= self.limit
     }
 
     fn progress(&self) -> String {
@@ -231,6 +267,11 @@ fn list(game: &mut Game<'_>, smp: &mut Smp, who: u128, page: usize) -> Result<()
         let (_, item) = summary(game, loaders, smp.economy.as_ref().unwrap(), id, unit);
         menu.set(18 + i, item, Some(Action::Open(id)));
     }
+    menu.set(
+        menu.items.len() - 9,
+        trading::back(game, "Game"),
+        Some(Action::Close),
+    );
     menu.show(game, smp, who)
 }
 
@@ -292,16 +333,14 @@ pub(in crate::glue) fn offer(
         &format!("Buy · {}", e.money(price)),
         if available { "green" } else { "gray" },
     );
+    let terms = |single| {
+        let (price, hours) = (e.money(cfg.rate(single).into()), cfg.full_hours(single));
+        format!("{}: {price}/hour · {hours}h max", size(single))
+    };
     let mut lore = vec![
-        ("3×3 chunks · Reusable".into(), "white"),
-        (
-            format!(
-                "{}/hour · {}h max",
-                e.money(cfg.coins_per_hour.into()),
-                cfg.capacity_hours
-            ),
-            "gold",
-        ),
+        ("Reusable".into(), "white"),
+        (terms(false), "gold"),
+        (terms(true), "gold"),
         ("Mob spawning needs a player.".into(), "gray"),
         (format!("Balance: {}", e.money(funds)), "gray"),
     ];
@@ -323,6 +362,8 @@ pub(in crate::glue) fn offer(
             trading::back(game, &frame.label(smp)),
             Some(Action::Market(Box::new(frame))),
         );
+    } else {
+        menu.set(18, trading::back(game, "Game"), Some(Action::Close));
     }
     trading::retire(smp, who);
     menu.show(game, smp, who)
@@ -364,7 +405,12 @@ fn purchase(game: &mut Game<'_>, smp: &mut Smp, who: u128, price: i64) -> Result
     Ok(())
 }
 
-pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> Result<(), String> {
+pub(in crate::glue) fn panel(
+    game: &mut Game<'_>,
+    smp: &mut Smp,
+    who: u128,
+    id: u64,
+) -> Result<(), String> {
     let loaders = &smp.loaders;
     let payer = smp_store::uuid_string(who);
     let cfg = &loaders.config;
@@ -375,13 +421,19 @@ pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> R
         .get(&id)
         .filter(|u| !u.site.broken())
         .ok_or("That loader was removed.")?;
-    let can_fuel = unit.payer == payer;
+    let claims = smp.claims.as_ref().map_err(|_| "Claims unavailable.")?;
+    let owner = smp_store::parse_uuid(&unit.payer).unwrap_or(who);
+    let owner_name = e.name_of(owner).unwrap_or("its owner");
+    let can_fuel = unit.run_by(claims, who);
     if !can_fuel && unit.land != payer {
-        return Err("Someone else owns this loader.".into());
+        return Err(format!(
+            "This Chunk Loader belongs to {owner_name}. They can let you use it with /trust."
+        ));
     }
-    let (stored, idle) = (unit.seconds, !unit.has_time());
+    let stored = unit.seconds;
     let editable = can_manage(game, who);
-    let slots = Slots::for_player(smp, who);
+    // A loader takes one of its payer's slots, whoever fuels it.
+    let slots = Slots::for_player(smp, owner);
     let (title, item) = summary(game, loaders, e, id, unit);
     let mut menu = Menu::new(&title, 3);
     menu.set(
@@ -389,39 +441,58 @@ pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> R
         game.append_lore(item, &[(slots.label(), "gold"), (slots.progress(), "aqua")]),
         None,
     );
-    if !idle && (can_fuel || unit.running) {
+    if unit.has_time() && (can_fuel || unit.running) {
+        let blocked = !unit.running && slots.full();
         let (icon, label, color) = if unit.running {
             ("minecraft:redstone_torch", "Pause loader", "gold")
+        } else if blocked {
+            ("minecraft:gray_dye", "Loader limit reached", "gray")
         } else {
             ("minecraft:lime_dye", "Start loader", "green")
         };
+        let mut button = game.button(icon, label, if editable { color } else { "gray" });
+        if blocked {
+            button = game.with_lore(button, &slots.blocked(owner_name, owner == who));
+        }
         menu.set(
             11,
-            game.button(icon, label, if editable { color } else { "gray" }),
-            editable.then_some(Action::Toggle(id, !unit.running)),
+            button,
+            (editable && !blocked).then_some(Action::Toggle(id, !unit.running)),
         );
     }
-    if !idle {
-        let refund = e.money(loaders.data.refund(stored));
-        let label = if can_fuel {
-            format!("Withdraw · {refund}")
-        } else {
-            format!("Refund payer · {refund}")
-        };
-        menu.set(
-            15,
-            game.button(
-                "minecraft:shears",
-                &label,
-                if editable { "red" } else { "gray" },
-            ),
-            editable.then_some(Action::Withdraw(id)),
+    if unit.has_time() && (can_fuel || unit.land == payer) {
+        let refund = loaders.data.refund(stored);
+        let parts = unit.split(refund);
+        let own = parts.iter().all(|&(to, _)| to == payer);
+        let verb = if own { "Withdraw" } else { "Refund" };
+        let mut button = game.button(
+            "minecraft:shears",
+            &format!("{verb} · {}", e.money(refund)),
+            if editable { "red" } else { "gray" },
         );
+        if !own {
+            let lines: Vec<_> = parts
+                .into_iter()
+                .map(|(to, gold)| {
+                    let name = if to == payer {
+                        "You"
+                    } else {
+                        smp_store::parse_uuid(to)
+                            .and_then(|u| e.name_of(u))
+                            .unwrap_or("Unknown")
+                    };
+                    (format!("{name}: {}", e.money(gold)), "gray")
+                })
+                .collect();
+            button = game.with_lore(button, &lines);
+        }
+        menu.set(15, button, editable.then_some(Action::Withdraw(id)));
     }
-    let gauge = format!("Capacity: {}h", cfg.capacity_hours);
+    let gauge = format!("Capacity: {}h", cfg.full_hours(unit.single));
     for (i, slot) in [1, 2, 3, 5, 6, 7].into_iter().enumerate() {
-        let start = cfg.capacity() * i as u64 / 6;
-        let end = cfg.capacity() * (i as u64 + 1) / 6;
+        let full = cfg.capacity();
+        let start = full * i as u64 / 6;
+        let end = full * (i as u64 + 1) / 6;
         let pane = if stored >= end {
             "lime"
         } else if stored > start {
@@ -447,42 +518,38 @@ pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> R
         );
     } else if can_fuel {
         let slot = 13;
-        if idle && slots.funded >= slots.limit {
-            let mut lines = vec![(slots.label(), "gray"), (slots.progress(), "aqua")];
-            if slots.funded > 0 {
-                lines.push(("Withdraw a deposit to free a slot.".into(), "white"));
-            }
+        if !unit.has_time() && slots.full() {
             menu.set(
                 slot,
                 game.with_lore(
                     game.button("minecraft:iron_ingot", "Loader limit reached", "gray"),
-                    &lines,
+                    &slots.blocked(owner_name, owner == who),
                 ),
                 None,
             );
-        } else if let Some(d) = cfg.quote(stored) {
+        } else if let Some(d) = cfg.quote(stored, unit.single) {
             let affordable = e.balance(who) >= d.coins;
-            let name = if d.seconds == TOP_UP {
+            let name = if d.seconds == cfg.paid(TOP_UP, unit.single) {
                 format!("+2h · {}", e.money(d.coins))
             } else {
-                format!("Fill to {}h · {}", cfg.capacity_hours, e.money(d.coins))
+                format!(
+                    "Fill to {}h · {}",
+                    cfg.full_hours(unit.single),
+                    e.money(d.coins)
+                )
             };
             let (icon, color, hint) = if !affordable {
                 ("minecraft:iron_ingot", "gray", "Insufficient balance")
-            } else if idle {
+            } else if !unit.has_time() {
                 ("minecraft:gold_ingot", "green", "Click to start")
             } else {
                 ("minecraft:gold_ingot", "green", "Click to deposit")
             };
+            let mut lines = vec![(format!("Balance: {}", e.money(e.balance(who))), "gray")];
+            lines.push((hint.into(), color));
             menu.set(
                 slot,
-                game.with_lore(
-                    game.button(icon, &name, color),
-                    &[
-                        (format!("Balance: {}", e.money(e.balance(who))), "gray"),
-                        (hint.into(), color),
-                    ],
-                ),
+                game.with_lore(game.button(icon, &name, color), &lines),
                 affordable.then_some(Action::Buy(id, d)),
             );
         } else {
@@ -493,6 +560,7 @@ pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> R
             );
         }
     }
+    options(game, smp, &mut menu, who, id, unit);
     let mut visible = loaders
         .data
         .units
@@ -505,27 +573,99 @@ pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> R
             trading::back(game, "Chunk Loaders"),
             Some(Action::List(index / PER_PAGE)),
         );
+    } else {
+        menu.set(18, trading::back(game, "Game"), Some(Action::Close));
     }
     menu.show(game, smp, who)
 }
 
-fn deposit(smp: &mut Smp, who: u128, id: u64, fuel: Deposit) -> Result<u64, String> {
-    let slots = Slots::for_player(smp, who);
-    let payer = smp_store::uuid_string(who);
+/// The size switch, for whoever may fuel the loader.
+fn options(game: &Game<'_>, smp: &Smp, menu: &mut Menu, who: u128, id: u64, unit: &Unit) {
+    let cfg = &smp.loaders.config;
+    let (Ok(e), Ok(claims)) = (&smp.economy, &smp.claims) else {
+        return;
+    };
+    let turns = can_manage(game, who) && unit.run_by(claims, who);
+    let single = !unit.single;
+    let price = |single| format!("{}/hour", e.money(cfg.rate(single).into()));
+    let mut lore = vec![
+        (blocks(&unit.site, unit.single), "gray"),
+        (price(unit.single), "gold"),
+    ];
+    let payer = smp_store::parse_uuid(&unit.payer).unwrap_or(who);
+    let fits = unit.site.accessible(claims, payer, single);
+    if turns && !fits {
+        let whose = if payer == who { "you" } else { "its owner" };
+        lore.push((format!("3×3 includes a claim {whose} can't use."), "red"));
+    } else if turns {
+        lore.push((
+            format!("Click for {} · {}", size(single), price(single)),
+            "yellow",
+        ));
+        if unit.seconds > 0 {
+            let [now, then] = [unit.single, single]
+                .map(|size| smp_style::time_left(cfg.lasts(unit.seconds, size)));
+            lore.push((format!("The {now} left would last {then}."), "white"));
+        }
+    }
+    let icon = game.button(
+        if unit.single {
+            "minecraft:map"
+        } else {
+            "minecraft:filled_map"
+        },
+        &format!("Area: {} chunks", size(unit.single)).replace("1×1 chunks", "1×1 chunk"),
+        "aqua",
+    );
+    menu.set(
+        21,
+        game.with_lore(icon, &lore),
+        (turns && fits).then_some(Action::Single(id, single)),
+    );
+}
+
+/// Switches a loader's size.
+fn set_size(smp: &mut Smp, who: u128, id: u64, single: bool) -> Result<u64, String> {
     let claims = smp.claims.as_ref().map_err(|_| "Claims unavailable.")?;
+    let loaders = &mut smp.loaders;
+    let unit = loaders
+        .data
+        .units
+        .get_mut(&id)
+        .filter(|u| u.run_by(claims, who) && !u.site.broken())
+        .ok_or("That loader is no longer available.")?;
+    if unit.single != single {
+        let payer = smp_store::parse_uuid(&unit.payer).unwrap_or(who);
+        if !unit.site.accessible(claims, payer, single) {
+            return Err("The 3×3 area includes a claim the loader's owner can't use.".into());
+        }
+        // `Loaders::step` settles the second in progress at the old size
+        // and then swaps the ticket.
+        unit.single = single;
+        loaders.dirty = true;
+    }
+    Ok(id)
+}
+
+fn deposit(smp: &mut Smp, who: u128, id: u64, fuel: Deposit) -> Result<u64, String> {
+    let claims = smp.claims.as_ref().map_err(|_| "Claims unavailable.")?;
+    let unit = smp
+        .loaders
+        .data
+        .units
+        .get(&id)
+        .filter(|u| u.run_by(claims, who) && u.valid(claims) && !u.site.broken())
+        .ok_or("That loader is no longer available.")?;
+    let (stored, idle) = (unit.seconds, !unit.has_time());
+    let slots = Slots::for_player(smp, smp_store::parse_uuid(&unit.payer).unwrap_or(who));
     let loaders = &mut smp.loaders;
     let cfg = &loaders.config;
     let data = &mut loaders.data;
-    let unit = data
-        .units
-        .get(&id)
-        .filter(|u| u.payer == payer && u.valid(claims) && !u.site.broken())
-        .ok_or("That loader is no longer available.")?;
-    let (stored, idle) = (unit.seconds, !unit.has_time());
-    if idle && slots.funded >= slots.limit {
+    if idle && slots.full() {
         return Err(format!("Loader limit reached. {}", slots.progress()));
     }
-    if fuel.seconds == 0 || fuel.seconds > cfg.capacity().saturating_sub(stored) {
+    let room = cfg.capacity().saturating_sub(stored);
+    if fuel.seconds == 0 || fuel.seconds > room {
         return Err("Reopen the loader to check available time.".into());
     }
     if cfg.price(fuel.seconds) != Some(fuel) {
@@ -542,7 +682,7 @@ fn deposit(smp: &mut Smp, who: u128, id: u64, fuel: Deposit) -> Result<u64, Stri
     )?;
     let unit = data.units.get_mut(&id).expect("validated loader");
     unit.running |= idle;
-    unit.seconds += fuel.seconds;
+    unit.pay_in(&smp_store::uuid_string(who), fuel.seconds);
     loaders.dirty = true;
     Ok(id)
 }
@@ -550,6 +690,7 @@ fn deposit(smp: &mut Smp, who: u128, id: u64, fuel: Deposit) -> Result<u64, Stri
 fn handle(game: &mut Game<'_>, smp: &mut Smp, who: u128, action: Action) -> Result<(), String> {
     let payer = smp_store::uuid_string(who);
     let id = match action {
+        Action::Close => return Ok(()),
         Action::Market(frame) => {
             if smp.switches.on(Part::Economy)
                 && smp.switches.on(Part::Market)
@@ -567,25 +708,33 @@ fn handle(game: &mut Game<'_>, smp: &mut Smp, who: u128, action: Action) -> Resu
         _ if !can_manage(game, who) => return Err(MODE_HINT.into()),
         Action::Purchase(price) => return purchase(game, smp, who, price),
         Action::Buy(id, d) => deposit(smp, who, id, d)?,
+        Action::Single(id, single) => set_size(smp, who, id, single)?,
         Action::Toggle(id, start) => {
+            let unit = smp.loaders.data.units.get(&id).ok_or("Loader removed.")?;
+            let slots = Slots::for_player(smp, smp_store::parse_uuid(&unit.payer).unwrap_or(who));
+            let claims = smp.claims.as_ref().map_err(|_| "Claims unavailable.")?;
             let loaders = &mut smp.loaders;
             let unit = loaders.data.units.get(&id).ok_or("Loader removed.")?;
-            if unit.payer != payer && (start || unit.land != payer) {
-                return Err("You don't own this loader.".into());
+            if !unit.run_by(claims, who) && (start || unit.land != payer) {
+                return Err("You may not use this loader.".into());
             }
-            if start && (!unit.has_time() || !unit.valid(smp.claims.as_ref().unwrap())) {
+            if start && (!unit.has_time() || !unit.valid(claims)) {
                 return Err("Check remaining time and claim access.".into());
+            }
+            if start && !unit.running && slots.full() {
+                return Err(format!("Loader limit reached. {}", slots.progress()));
             }
             loaders.data.units.get_mut(&id).unwrap().running = start;
             loaders.dirty = true;
             id
         }
         Action::Withdraw(id) => {
+            let claims = smp.claims.as_ref().map_err(|_| "Claims unavailable.")?;
             let data = &mut smp.loaders.data;
             if !data
                 .units
                 .get(&id)
-                .is_some_and(|u| u.payer == payer || u.land == payer)
+                .is_some_and(|u| u.run_by(claims, who) || u.land == payer)
             {
                 return Err("That loader is no longer available.".into());
             }
