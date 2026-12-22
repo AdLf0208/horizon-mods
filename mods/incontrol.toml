@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-22"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "b1ed299e5fe90cf8e20be3375796156f2cd57cadfe81e3a93733baa675396c50"
+changelog = """Loot random condition (0.2.41): LootRule.random Option<f32> parse, RANDOM_STEPS 1<<24 draw_float 24-bit nextFloat resolution scaling existing roll callback, check last in matches; 262 tests (+6, red 51004074030 compile error), green 51005564022 GitHub (fmt/clippy/package x2 140,226 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 26 frames read-open/deleted with 7 no-claim disclosed; phase54 random 0/1/no-rule/phases skip). Package sha256 b1ed299e5fe90cf8e20be3375796156f2cd57cadfe81e3a93733baa675396c50.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-22"
 game = "26.3"
