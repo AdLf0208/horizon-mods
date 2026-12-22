@@ -41,6 +41,55 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "5f975144b2f99dfc9d310cd682a16b93a8e8c8207e9b06f6012b5e5eb6484f7b"
+changelog = """The tank's cross-dimension sharing (0.2.35): support.rs tank_shown fixed with is_none_or so the client copy is re-sent on first tick; e2e cross-dimension tank leg; manifests 0.2.35. In game run 50859892106: info-end-tank(0,100,8) public / 1 (1000 / 16000 mB minecraft:water), info-end-tank(8,100,8) public / 2 (0 / 16000 mB empty), water pixels in band public/1=2372 public/2=0; default e2e PASS EXIT:0, inverted SELFTEST=xdimtank fails EXIT:1. Pre-fix run 50842549469 exported tank-xdim-end-public1.png empty shell vs 0 pixels (red 0 vs 2372); fmt red 50856398361; final green 50859892106 (86 passed 0 failed, clippy 0 warnings, package x2 identical 159,751 B, CHECK/FITS EXIT:0, SHOT_GATE=PASS 39 frames, 2 frames read-open/deleted). Package sha256 5f975144b2f99dfc9d310cd682a16b93a8e8c8207e9b06f6012b5e5eb6484f7b."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "099c75925013a142e468af870817aea3bbd49e6567ac5a5edd248bfd1860fed3"
+changelog = """Chest indicator three states: green public / blue owned / red locked lamp pixels on the chest top band; runtime the_indicator_lamp_is_the_texture_row_of_its_colour + test (86 tests); 0 warnings; hosted red 50744159672 (85 passed 1 failed), failed green attempt 50745436188 (harness command-feedback bug fixed), green 50752316795 SHOT_GATE=PASS frames=40 (5 read-open/deleted), default e2e PASS EXIT:0 (lamp band green blue red: public 106 0 0, locked 0 0 108, unlocked 106 0 0, owned 0 98 0, vanilla 0 0 0; body band 20500) and SELFTEST=chestindicator EXIT:1. Package built twice byte-identical (159,689 B, sha256 099c75925013a142e468af870817aea3bbd49e6567ac5a5edd248bfd1860fed3), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "3d53da19497613eb5385d7bb5754ced684a097c0fcf265471e0e126548f403a1"
+changelog = """Chest renderer and lid: upstream DimChestRenderer from five registered model layers (static chest, movable lid, green public/blue owned/red locked indicators) turned to facing, lid follows open state at 0.05/tick; runtime lid_step/lid_degrees/chest_y_rot/state_property/indicator + 3 tests; empty block model (occludes false) with item cube; lid flap turned about back hinge (upstream's hidden slide recorded as defect fix); menu-driven open blocked(no-container-close-hook); 85 tests, 0 warnings; hosted red 50670036261 (82 passed 3 failed), green 50736988865 SHOT_GATE=PASS frames=35 (5 read-open, deleted), default e2e PASS EXIT:0 (lid band 9640 closed -> 9769 open -> 9640 closed; body 20500; dimstorage wood-brown 0 vs vanilla 3938) and SELFTEST=chestrenderer EXIT:1. Package built twice byte-identical (159,292 B, sha256 3d53da19497613eb5385d7bb5754ced684a097c0fcf265471e0e126548f403a1), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "e73b24e71d6571dc312e9141aea8bc5ab9e362cad84761945c3918dbbdb366aa"
+changelog = """Tank in-world fluid renderer: runtime tank_fluid_box(amount) geometry (upstream DimTankRenderer), TankBlock block_entity_update_tag sends fluids, block_entity_submit draws full-bright fluid_box, tick_tank re-syncs when shown contents change; 82 tests, 0 warnings; hosted red 50639979741 (81 passed 1 failed), green 50658690486 SHOT_GATE=PASS frames=30 (4 read-open/deleted), default e2e PASS EXIT:0 (empty 0, 8,000 mB 3259 px, 16,000 mB 2468 px, drained 0; water bucket HUD icon 216) and SELFTEST=tankrenderer EXIT:1. Package built twice byte-identical (150,538 B, sha256 e73b24e71d6571dc312e9141aea8bc5ab9e362cad84761945c3918dbbdb366aa), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "73cd65b24d57ba200a4c592f3875488e4f20f8ce50fedeeeb9f32f2aa7bf75b3"
+changelog = """Tank screen settings toggle: texture-parameterised toggle shared in both screens, PanelPress/panel_press rule + hidden panel swallows presses, tank panel reset/draw wheel leg; 81 tests, 0 warnings; hosted red 50627604232 (80 passed 1 failed todo), green 50632906233 SHOT_GATE=PASS frames=20, default e2e PASS EXIT:0 (tank-panel closed no widgets and arrow open; open strip Owner public/field 3/Change/Lock off/Eject off; locked press hides widgets and keeps locked) and SELFTEST=tankpaneltoggle EXIT:1. Package built twice byte-identical (147,655 B, sha256 73cd65b24d57ba200a4c592f3875488e4f20f8ce50fedeeeb9f32f2aa7bf75b3), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "ea95f3fae16c3fe3e54bcc50375dcc80ef63061f8157fd0861e098c198231cf6"
+changelog = """Chest screen settings toggle (PanelScreen): SettingsPanel slide state Closed/Opening/Opened/Closing rules + SETTINGS_BUTTON_RECT [176,16,20,20], client static resets per screen open, draws sliding strip/arrow from carried GUI with widgets only while out, ignores hidden presses, advances one step per client tick; 80 tests, 0 warnings; hosted red 50585758700 (79 passed 1 failed todo), green 50621876028 SHOT_GATE=PASS 17 frames (4 new read-open/deleted), default e2e PASS EXIT:0 (closed no widgets; open strip Owner public/field 82/Change/Lock off; pressed Lock on; hidden press stays locked) and SELFTEST=chestpaneltoggle EXIT:1. Package built twice byte-identical (146,592 B, sha256 ea95f3fae16c3fe3e54bcc50375dcc80ef63061f8157fd0861e098c198231cf6), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
