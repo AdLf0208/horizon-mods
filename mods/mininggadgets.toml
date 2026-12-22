@@ -32,6 +32,15 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "cc82b4aee2d531e1cfa9b965ffc67554feb163f1434d3bc3ac8acf225182bbc9"
+changelog = """Standalone settings screen (0.2.18): opens via mod_screen_open; Size button press writes range component (screen:mod, off-control press unchanged), 5 new settings tests; 88 tests (+5); red 50962349371 (83 passed, 5 failed EXIT:101); green 50965633070 on Sengi (fmt/clippy EXIT:0, 88 passed, 0 warnings, package x2 identical 194,692 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase Y with screen:mod and Size press range 3 of 3, SELFTEST FAIL EXIT:1, 12 frames read-open/deleted). Package sha256 cc82b4aee2d531e1cfa9b965ffc67554feb163f1434d3bc3ac8acf225182bbc9.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-19"
 game = "26.3"

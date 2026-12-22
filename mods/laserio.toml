@@ -31,6 +31,48 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "f969a6d31a3d70afc4af8a14546e4b0a496628f85ea77a3146524d061dcb2d5d"
+changelog = """Node drag staging (0.2.30): node_drag_install left-drag across nodes installs overclockers and swaps cards/windows; 86 tests (+1); red 50934346077 E0425 node_drag_install EXIT:101; green 50964987822 on Sengi (fmt/clippy EXIT:0, 86 passed, 0 warnings, package x2 identical 136,798 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST_NODEDRAG FAIL EXIT:1, 10 frames read-open/deleted); NODEDRAG after left drag over 315/305: west node overclockers 2, menu x2, 305 empty, drag installed window north +4 south +4. Package sha256 f969a6d31a3d70afc4af8a14546e4b0a496628f85ea77a3146524d061dcb2d5d.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-22"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "466a7a0549df7b980ccc7cb86a90c49dc150ef1c364973babb595a714561c7cc"
+changelog = """Quick-craft drags on the item-backed overclocker slots (0.2.29): MenuClickedEvent.mode 5 staged per open menu (start/per-slot/end); card menu overclocker slot takes vanilla's distributed share; plain click with empty cursor takes whole slot stack; node menu drag staging not yet ported (recorded). In game DRAG phase: carried x4 hand 0; after left drag over 301/302 node reads west extract channel 0, 1 item every 10 ticks (2 overclockers), menu x2. Red 50858891137 (15 compile errors in new test block EXIT:101; fmt 50857343959, 50922900587); green 50926766993 (85 passed 0 failed, clippy 0 warnings, package x2 identical 136,371 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST_DRAG FAIL EXIT:1, 9 frames read-open/deleted). Package sha256 466a7a0549df7b980ccc7cb86a90c49dc150ef1c364973babb595a714561c7cc."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "c84796e6740f6efa5ad13e3a77bfd7dfda6b49b1b95774e01f5208b7a4b513ff"
+changelog = """Extract amount ceiling from card overclockers: upstream PacketUpdateCard clamps CardItem.getItemExtractAmt to max(overClockerCount*16, 8) with count from card's overclocker slot; CardItemScreen uses same ceiling as max; ExtractorCardCache reads once per operation. runtime::extract_amount(amount, overclockers) pure unit-tested table, applied as per-operation budget in run_card/run_stock_card, printed by /laserio info and /laserio rate. In game phase OVERCLOCKCAP: 0 OC -> 32 moved in 80 ticks readout 8 item(s) every 20 ticks; 2 OC -> 256 readout 32 item(s) every 10 ticks (2 overclocker(s)); 4 OC -> 384 in 5 ticks readout 64 item(s) every 1 ticks (4 overclocker(s)); source consumption matched each window. Red hosted 50761083521 (12x E0425 extract_amount EXIT:101); green 50833396491 (84 passed 0 failed, clippy 0 warnings, package x2 identical 133,943 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST_OVERCLOCKCAP FAIL EXIT:1, 8 frames read-open/deleted). Package sha256 c84796e6740f6efa5ad13e3a77bfd7dfda6b49b1b95774e01f5208b7a4b513ff."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "54d7cc1ac2eb7bd94c111f2422261836b6c20c208fc5897ddb27a975e7560d2c"
+changelog = """Card overclocker: laserio:overclocker_card carried (item, definition, model, texture, recipe, tab, lang) and card menu second fixed slot item-backed like node menu ninth; empty at zero, capped at 4, click inserts/removes one, shift-click whole stack, hotbar key swaps; /laserio info cadence and count; 83 tests, 0 warnings; hosted red 50725837353 (44 errors), green 50743025043 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (shift-click readout 1 item every 10 ticks 2 overclockers; menu x2; 8 operations in 80 ticks; number key 15 ticks 1 overclocker menu x1 hotbar x2; shift-click out 20 ticks menu empty) and SELFTEST_CARDOVERCLOCK EXIT:1. Package built twice byte-identical (133,306 B, sha256 54d7cc1ac2eb7bd94c111f2422261836b6c20c208fc5897ddb27a975e7560d2c), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "cb0abc8c1f117ae248aca770f193cbd29c63ae8773c34749d406238040e0a74c"
+changelog = """Node-menu overclocker slot shift-click and number-key moves: QUICK_MOVE_MODE/SWAP_MODE, NodeOverclockQuickMove/node_overclock_quick_move, NodeOverclockSwap/node_overclock_swap (2 tests); click_node_overclocker dispatches on event.mode; quick_move/swap via ItemPlace::MenuSlot/PlayerSlot/PlayerHand in one transaction with count save; 79 tests, 0 warnings; hosted red 50498388591 (20 errors), green 50719211218 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (shift-click installs x2, north+4 south+4; number key west 1, menu x1, hotbar 2 x2) and SELFTEST_NODEOVERCLOCKSHIFT EXIT:1. Package built twice byte-identical (128,748 B, sha256 cb0abc8c1f117ae248aca770f193cbd29c63ae8773c34749d406238040e0a74c), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-19"
 game = "26.3"

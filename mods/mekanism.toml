@@ -30,6 +30,24 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.66"
+published = "2026-12-22"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "9111e2624a0150b8c6cd93b2d99b2841a810fe75aff54cf0f96843ba87a80646"
+changelog = """Chemical Infuser centre-tank eject on the shared route (0.2.66): INFUSER joins EJECTOR_BLOCKS; InfuserPart::block_entity_tick runs eject_route_tick for the centre output tank outside the redstone gate; info line appends eject suffix; 261 tests (+1); red 50827033534 (260 passed, 1 failed EXIT:101), in-game red 50922589902; green 50948455118 (fmt/clippy EXIT:0, 261 passed, 0 warnings, package x2 identical 447,973 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 9111e2624a0150b8c6cd93b2d99b2841a810fe75aff54cf0f96843ba87a80646.
+"""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-21"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "a1a08dc3dddc61e0cb93dc9981fe03f7b842b40457e881c18b19b1ba70fa20e7"
+changelog = """Configurator WRENCH mode: runtime Wrench variant + test; support configurator_wrench on both Parts; e2e-configurator-wrench.sh + wrench legs 51-52; plain wrench click dismantles the clicked machine into its drops, sneak click goes through the item route (doesSneakBypassUse). 1 new test (260 total), fmt/clippy EXIT:0 (0 warnings); hosted reds 50502588585 (259 passed 1 failed EXIT:101), fmt red 50720509266, e2e reds 50734490168/50744850351, greens 50757189027 (trimmed) and 50782545759 (acceptance: 260 passed, BUILD_CMP=identical 447,595 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=17 read-open/deleted; leg 51 plain wrench click -> air + hopper energized_smelter, sneak click -> air + hopper smelter, items-mode control smelter standing hopper []; inverted leg 52 FAIL EXIT:1). Package sha256 a1a08dc3dddc61e0cb93dc9981fe03f7b842b40457e881c18b19b1ba70fa20e7.
+"""
+
+[[versions]]
 version = "0.2.64"
 published = "2026-12-19"
 game = "26.3"
