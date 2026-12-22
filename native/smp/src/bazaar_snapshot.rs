@@ -2208,10 +2208,10 @@ fn dump_bazaar_menus_snapshot() {
         assert_eq!(host.name(45), " ");
         host.dismiss();
     }
-    for (qty, count, presets) in [
-        (1, "1 Diamond", 0),
-        (16, "16 Diamonds", 1),
-        (64, "64 Diamonds", 2),
+    for (qty, count, active_quotes) in [
+        (1, "1 Diamond", 2),
+        (16, "16 Diamonds", 3),
+        (64, "64 Diamonds", 4),
     ] {
         host.reset();
         host.give(0, DIAMOND, qty);
@@ -2219,10 +2219,14 @@ fn dump_bazaar_menus_snapshot() {
         host.click(15);
         assert_eq!(host.name(16), format!("Sell All ({count})"));
         assert!(!host.lore(16).is_empty());
-        assert_eq!(with_smp(|s| s.quotes[&DUCKY].len()), presets + 1);
-        assert!((10..16).all(|slot| host.name(slot) != format!("Sell {count}")));
+        assert_eq!(with_smp(|s| s.quotes[&DUCKY].len()), active_quotes);
+        assert_eq!(host.name(31), "Custom Quantity");
         host.click(16);
         assert_eq!(host.inventory(DIAMOND), 0);
+        // After selling all, every preset stays visible and disabled with a reason.
+        for slot in [10, 12, 14, 16, 31] {
+            assert_eq!(host.lore(slot), ["None in inventory"]);
+        }
     }
     host.reset();
     host.give(0, DIAMOND, 64);
@@ -2580,13 +2584,9 @@ fn dump_bazaar_menus_snapshot() {
     ] {
         host.command("market diamond");
         let mut parents = Vec::new();
-        for ((click, step), id) in [
-            (slot, "Quantity"),
-            (if slot == 29 { 19 } else { 21 }, "Unit price"),
-            (20, "Confirm"),
-        ]
-        .into_iter()
-        .zip(ids)
+        for ((click, step), id) in [(slot, "Quantity"), (10, "Unit price"), (20, "Confirm")]
+            .into_iter()
+            .zip(ids)
         {
             parents.push(host.current().clone());
             host.click(click);
@@ -2598,7 +2598,7 @@ fn dump_bazaar_menus_snapshot() {
             if step == "Quantity" {
                 assert!(host.name(35).trim().is_empty());
                 if slot == 29 {
-                    for (pos, count) in [(19, 16), (21, 64), (23, 256), (25, 1024)] {
+                    for (pos, count) in [(10, 16), (12, 64), (14, 256), (16, 1024)] {
                         let icon = host.current().items[pos].as_ref().unwrap();
                         assert_eq!(icon.item().id(&host), "minecraft:paper");
                         assert_eq!(icon.count(), count);
@@ -2617,7 +2617,7 @@ fn dump_bazaar_menus_snapshot() {
         );
         host.click(35);
         assert!(host.current() == &parents[0]);
-        for click in [slot, if slot == 29 { 19 } else { 21 }, 20] {
+        for click in [slot, 10, 20] {
             host.click(click);
         }
         for expected in parents.iter().rev() {
@@ -2750,7 +2750,7 @@ fn dump_bazaar_menus_snapshot() {
         host.click_item(item);
         let item_screen = host.current().clone();
         host.click(29);
-        host.click(19);
+        host.click(10);
         let prices = host.current().clone();
         let compact = host.lore(4);
         assert_eq!(compact.len(), 3);
@@ -2804,11 +2804,9 @@ fn dump_bazaar_menus_snapshot() {
     checks.push(host.cycle(53, "Random"));
     host.command("market smoker");
     host.reject_variants(31);
+    assert_eq!(host.name(15), "Sell Instantly");
+    assert_eq!(host.lore(15), ["None in inventory"]);
     host.click(15);
-    assert_eq!(host.name(16), "Sell All");
-    assert_eq!(host.lore(16), ["None in inventory"]);
-    host.click(16);
-    host.click(27);
     checks.push(check(
         "Smoker · Price Chart gestures",
         host.maps.is_empty()
@@ -2918,7 +2916,7 @@ fn dump_bazaar_menus_snapshot() {
     ));
     host.click(27);
     host.click(29);
-    host.click(19);
+    host.click(10);
     assert_eq!(host.name(22), "Bid 1c more · 181c");
     screens.push(host.screen(
         "50_create_buy_price_own_best",
@@ -2998,7 +2996,7 @@ fn dump_bazaar_menus_snapshot() {
     for (side, own, other) in [(29, 180, 175), (33, 190, 195)] {
         host.command("market diamond");
         host.click(side);
-        host.click(if side == 29 { 19 } else { 21 });
+        host.click(10);
         checks.push(check(
             &format!("Own best {own}c · next player {other}c"),
             {
@@ -3046,7 +3044,7 @@ fn dump_bazaar_menus_snapshot() {
     host.click(31);
     host.reply("196");
     host.click(20);
-    host.click(21);
+    host.click(12);
     assert!(
         host.current()
             .title
@@ -3444,7 +3442,7 @@ fn dump_bazaar_menus_snapshot() {
         if prompt == 31 {
             host.click(29);
             if kind == "Price" {
-                host.click(19);
+                host.click(10);
             }
         }
         let parent = host.current().clone();
@@ -3472,7 +3470,7 @@ fn dump_bazaar_menus_snapshot() {
             if prompt == 31 {
                 host.click(29);
                 if kind == "Price" {
-                    host.click(19);
+                    host.click(10);
                 }
             }
             host.click(prompt);
@@ -3484,7 +3482,7 @@ fn dump_bazaar_menus_snapshot() {
         if prompt == 31 {
             host.click(29);
             if kind == "Price" {
-                host.click(19);
+                host.click(10);
             }
         }
         host.click(prompt);
@@ -3766,7 +3764,7 @@ fn dump_bazaar_menus_snapshot() {
     });
     host.command("market diamond");
     host.click(29);
-    host.click(19);
+    host.click(10);
     host.click(4);
     let deep = host.screen(
         "44_seven_levels",
@@ -3963,6 +3961,168 @@ fn dump_bazaar_menus_snapshot() {
     if let Ok(path) = std::env::var("SMP_MENU_DUMP_PATH") {
         std::fs::write(path, serde_json::to_vec_pretty(&dump).unwrap()).unwrap();
     }
+}
+
+#[test]
+fn instant_market_ux_consistency_and_custom_confirm_price_lock() {
+    use mod_api::__private::{ModPhase, PhaseOwner};
+    mod_api::__private::initialize().unwrap();
+    let _phase = PhaseOwner::scope(ModPhase::World);
+    let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let mut smp = fixture();
+    // Configure a sub-1c sell item (clay_ball: base buy 1c, sell 0.58c via factor/depth or base 1 with spread).
+    smp.market.config.items.insert(
+        "minecraft:clay_ball".into(),
+        crate::smp_market::Price { buy: 1, sell: 1 },
+    );
+    smp.market.config.dynamic.spread_percent = 45.0;
+    let mut host = MenuHost::new(&smp);
+    let _restore = RestoreState {
+        previous: STATE.lock().unwrap_or_else(|e| e.into_inner()).replace(smp),
+        busy: BUSY.load(Ordering::Acquire),
+    };
+
+    // 1. Item page Sell Instantly greys out with concise reason when held == 0.
+    host.inner.players.get_mut(DUCKY).unwrap().slots.clear();
+    host.command("market clay_ball");
+    let item_window = host.window;
+    assert_eq!(host.name(15), "Sell Instantly");
+    assert_eq!(
+        host.current().items[15].as_ref().unwrap().item().id(&host),
+        "minecraft:gray_concrete"
+    );
+    assert_eq!(host.lore(15), ["None in inventory"]);
+    host.click(15);
+    assert_eq!(
+        host.window, item_window,
+        "disabled Sell Instantly must not open"
+    );
+
+    // 2. Item page Sell Instantly greys out with 2-line reason when 1 item pays < 1c.
+    host.give(0, "minecraft:clay_ball", 1);
+    host.command("market clay_ball");
+    let one_window = host.window;
+    assert_eq!(
+        host.current().items[15].as_ref().unwrap().item().id(&host),
+        "minecraft:gray_concrete"
+    );
+    assert_eq!(host.lore(15), ["0.54c each", "Need at least 2 to sell"]);
+    host.click(15);
+    assert_eq!(host.window, one_window);
+
+    // 3. With 12 Clay Balls, Sell Instantly is red with total payout and opens a consistent 4-row menu.
+    host.give(0, "minecraft:clay_ball", 12);
+    host.command("market clay_ball");
+    assert_eq!(
+        host.current().items[15].as_ref().unwrap().item().id(&host),
+        "minecraft:red_concrete"
+    );
+    assert!(
+        host.lore(15)[0].starts_with("Sell ") && host.lore(15)[0].ends_with('c'),
+        "{:?}",
+        host.lore(15)
+    );
+    host.click(15);
+    assert!(host.current().title.starts_with("Sell Instantly"));
+    // All 4 presets are visible on row 2 (10, 12, 14, 16) + Custom Quantity sign at 31.
+    assert_eq!(host.name(10), "Sell 1");
+    assert_eq!(host.lore(10), ["0.54c each", "Need at least 2 to sell"]);
+    assert_eq!(host.name(12), "Sell 16");
+    assert_eq!(host.lore(12), ["Only 12 in inventory"]);
+    assert_eq!(host.name(14), "Sell 64");
+    assert_eq!(host.lore(14), ["Only 12 in inventory"]);
+    assert!(
+        host.name(16).starts_with("Sell 11 of 12 ") || host.name(16).starts_with("Sell All (12 "),
+        "{}",
+        host.name(16)
+    );
+    assert_eq!(host.name(31), "Custom Quantity");
+    assert_eq!(host.lore(31), ["12 available"]);
+
+    // 4. Custom Sell Instantly refuses 0c qty (1) cleanly without taking items, then confirms 6.
+    host.chat.clear();
+    host.click(31);
+    host.reply("1");
+    assert!(
+        host.chat
+            .iter()
+            .any(|l| l.plain().contains("0.54c each") && l.plain().contains("Need at least 2")),
+        "{:?}",
+        host.chat
+    );
+    assert_eq!(host.inventory("minecraft:clay_ball"), 12);
+    host.chat.clear();
+    host.reply("6");
+    assert!(
+        host.current().title.starts_with("Confirm Sell"),
+        "{}",
+        host.current().title
+    );
+    assert!(host.name(13).starts_with("Sell 6 "));
+    assert_eq!(host.name(31), "Change Quantity");
+    assert_eq!(host.lore(31), ["Current · 6"]);
+    // A clay ball pays 0.54c: six pay 3c, and all twelve together 6c.
+    let before = balance();
+    host.click(13);
+    assert_eq!(host.inventory("minecraft:clay_ball"), 6);
+    assert_eq!(balance() - before, 3);
+    // Selling the remaining 6 never earns more in total than selling 12 together.
+    host.click(13);
+    assert_eq!(host.inventory("minecraft:clay_ball"), 0);
+    assert_eq!(balance() - before, 6);
+
+    // 5. Custom Buy Instantly opens price-locked Confirm and prints a clear chat error on price change.
+    host.reset();
+    host.command("market diamond");
+    host.click(11);
+    assert!(host.current().title.starts_with("Buy Instantly"));
+    assert_eq!(host.name(31), "Custom Quantity");
+    host.click(31);
+    host.reply("5");
+    assert!(
+        host.current().title.starts_with("Confirm Buy"),
+        "{}",
+        host.current().title
+    );
+    assert_eq!(host.name(13), "Buy 5 Diamonds");
+    let before_buy = balance();
+    // Simulate another player raising the lowest Sell Offer price before Confirm is clicked.
+    change_orders(|book| book["asks"]["10"]["unit_price"] = 199.into());
+    host.chat.clear();
+    host.click(13);
+    assert_eq!(balance(), before_buy, "must not execute at worse price");
+    assert!(
+        host.chat
+            .last()
+            .is_some_and(|l| l.plain().contains("Price changed. Review the new quote.")),
+        "{:?}",
+        host.chat
+    );
+    // Clicking Confirm again now executes cleanly at the refreshed quote.
+    host.click(13);
+    assert_eq!(balance(), before_buy - 5 * 199);
+
+    // 6. Buy Order · Quantity and Sell Offer · Quantity share the exact row-2 + row-4 layout.
+    host.reset();
+    host.give(0, DIAMOND, 20);
+    host.command("market diamond");
+    host.click(29);
+    assert_eq!(host.name(10), "16 items");
+    assert_eq!(host.name(12), "64 items");
+    assert_eq!(host.name(14), "256 items");
+    assert_eq!(host.name(16), "1,024 items");
+    assert_eq!(host.name(31), "Custom Quantity");
+    host.click(27);
+    host.click(33);
+    assert_eq!(host.name(10), "16 items");
+    assert_eq!(host.name(12), "64 items");
+    assert_eq!(
+        host.current().items[12].as_ref().unwrap().item().id(&host),
+        "minecraft:gray_concrete"
+    );
+    assert_eq!(host.name(14), "256 items");
+    assert_eq!(host.name(16), "All (20)");
+    assert_eq!(host.name(31), "Custom Quantity");
 }
 
 #[test]

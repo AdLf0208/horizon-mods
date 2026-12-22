@@ -5086,7 +5086,8 @@ fn market_prices(
         | Page::Item(..)
         | Page::Options
         | Page::Quantity(..)
-        | Page::QuickOffer(_) => unreachable!(),
+        | Page::QuickOffer(_)
+        | Page::ConfirmInstant(..) => unreachable!(),
         Page::Favorites(_) => smp
             .market_menus
             .favorites(who)
@@ -5329,24 +5330,42 @@ fn market_items(
                     unreachable!()
                 };
                 let live = prices.live[id.as_str()];
-                let (name, icon, price, color) = if buy {
-                    (
-                        "Buy Instantly",
-                        smp_style::icons::CONFIRM,
-                        live.buy,
-                        "green",
-                    )
+                if buy {
+                    let button = g.button(smp_style::icons::CONFIRM, "Buy Instantly", "green");
+                    if live.buy > 0 {
+                        g.with_lore(
+                            button,
+                            &[(format!("{}c each", Economy::number(live.buy)), "gray")],
+                        )
+                    } else {
+                        button
+                    }
                 } else {
-                    ("Sell Instantly", smp_style::icons::REJECT, live.sell, "red")
-                };
-                let button = g.button(icon, name, color);
-                if price > 0 {
-                    g.with_lore(
-                        button,
-                        &[(format!("{}c each", Economy::number(price)), "gray")],
-                    )
-                } else {
-                    button
+                    let have = g.native_count_items(id);
+                    let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(who));
+                    match orders::sell_instant_status(smp, who, id, have, played) {
+                        Ok((qty, total)) => {
+                            let button =
+                                g.button(smp_style::icons::REJECT, "Sell Instantly", "red");
+                            let line = if live.sell > 0 {
+                                format!("{}c each", Economy::number(live.sell))
+                            } else {
+                                format!(
+                                    "Sell {} for {}c",
+                                    Economy::number(qty.into()),
+                                    Economy::number(total)
+                                )
+                            };
+                            g.with_lore(button, &[(line, "gray")])
+                        }
+                        Err(reason) => {
+                            *cell = C::Filler;
+                            g.with_lore(
+                                g.button("minecraft:gray_concrete", "Sell Instantly", "gray"),
+                                &reason,
+                            )
+                        }
+                    }
                 }
             }
             C::Create(buy) => {
@@ -5424,6 +5443,38 @@ fn market_items(
                 }
                 stack
             }
+            C::CustomQuantity => match page {
+                Page::Quantity(_, true) => g.with_lore(
+                    g.button("minecraft:oak_sign", "Custom Quantity", "white"),
+                    &[("Enter any amount".into(), "gray")],
+                ),
+                Page::Quantity(id, false) | Page::QuickOffer(id) => {
+                    let have = g.native_count_items(id);
+                    if have == 0 {
+                        *cell = C::Filler;
+                        g.with_lore(
+                            g.button("minecraft:gray_concrete", "Custom Quantity", "gray"),
+                            &[("None in inventory".into(), "gray")],
+                        )
+                    } else {
+                        g.with_lore(
+                            g.button("minecraft:oak_sign", "Custom Quantity", "white"),
+                            &[(
+                                format!("{} available", Economy::number(have.into())),
+                                "gray",
+                            )],
+                        )
+                    }
+                }
+                Page::ConfirmInstant(_, _, qty) => g.with_lore(
+                    g.button("minecraft:oak_sign", "Change Quantity", "white"),
+                    &[(
+                        format!("Current · {}", Economy::number((*qty).into())),
+                        "aqua",
+                    )],
+                ),
+                _ => unreachable!(),
+            },
             C::Book => {
                 let Page::Item(id, ..) = page else {
                     unreachable!()
@@ -5809,6 +5860,10 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, who: u128, slot: i32, righ
             out = orders::command(game, smp, &me, true, "order claim")
                 .unwrap_or_else(|err| vec![smp_style::error(err)]);
         }
+        Click::CustomQuantity => {
+            trading::prompt(game, smp, who, from, "Quantity");
+            return;
+        }
         Click::Buy(..)
         | Click::Sell(..)
         | Click::SellAll(_)
@@ -5822,7 +5877,9 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, who: u128, slot: i32, righ
             e.seen(who, &me.name);
             let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(who));
             out = button.execute(&mut smp.market, e, &me, &mut GameBag::new(game), played);
-            if let Page::Quantity(id, _) | Page::QuickOffer(id) = &page {
+            if let Page::Quantity(id, _) | Page::QuickOffer(id) | Page::ConfirmInstant(id, ..) =
+                &page
+            {
                 refresh_item_charts(game, smp, who, id, now);
             }
         }

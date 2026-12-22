@@ -33,6 +33,7 @@ impl Frame {
             Self::Orders(location) => location.input_value(),
             Self::Listing(form) => form.input_value(),
             Self::Bid { amount, .. } => *amount,
+            Self::Market(Page::ConfirmInstant(_, _, qty), _) => Some(i64::from(*qty)),
             _ => None,
         }
     }
@@ -67,7 +68,10 @@ impl Frame {
                     format!("{} · page {}", prefs.filter.name(), p + 1)
                 }
                 Page::Search(p) => format!("Search · {} · page {}", prefs.query, p + 1),
-                Page::Item(id, ..) | Page::Quantity(id, _) | Page::QuickOffer(id) => title_name(id),
+                Page::Item(id, ..)
+                | Page::Quantity(id, _)
+                | Page::QuickOffer(id)
+                | Page::ConfirmInstant(id, ..) => title_name(id),
                 Page::Options => "Filter & Sort".into(),
             },
             Self::Orders(location) => location.label(),
@@ -95,7 +99,7 @@ impl Frame {
             prompt(g, smp, who, self, what);
             return vec![];
         }
-        match self.input(g, &mut smp.navigation, who, raw, text) {
+        match self.input(g, smp, who, raw, text) {
             Ok(()) => self.open(g, smp, who),
             Err(message) => vec![style::error(message)],
         }
@@ -104,7 +108,7 @@ impl Frame {
     fn input(
         &mut self,
         g: &mut Game<'_>,
-        nav: &mut Navigation,
+        smp: &mut Smp,
         who: u128,
         raw: &str,
         text: String,
@@ -115,9 +119,44 @@ impl Frame {
                 *page = Page::Search(0);
                 Ok(())
             }
+            Frame::Market(page, prefs)
+                if matches!(
+                    page,
+                    Page::Quantity(..) | Page::QuickOffer(_) | Page::ConfirmInstant(..)
+                ) =>
+            {
+                let qty = raw
+                    .trim()
+                    .parse::<u32>()
+                    .ok()
+                    .filter(|n| *n > 0)
+                    .ok_or_else(|| "Enter a positive whole quantity.".to_string())?;
+                let (id, kind, push_from) = match page {
+                    Page::Quantity(id, buy) => (
+                        id.clone(),
+                        if *buy {
+                            menu::InstantKind::Buy
+                        } else {
+                            menu::InstantKind::Sell
+                        },
+                        true,
+                    ),
+                    Page::QuickOffer(id) => (id.clone(), menu::InstantKind::QuickOffer, true),
+                    Page::ConfirmInstant(id, kind, _) => (id.clone(), *kind, false),
+                    _ => unreachable!(),
+                };
+                orders::validate_custom_instant(g, smp, who, &id, kind, qty)?;
+                if push_from {
+                    smp.navigation
+                        .push(who, Frame::Market(page.clone(), prefs.clone()));
+                }
+                *page = Page::ConfirmInstant(id, kind, qty);
+                Ok(())
+            }
             Frame::Market(page, prefs) => {
                 if prefs.query != text || !matches!(page, Page::Search(0)) {
-                    nav.push(who, Frame::Market(page.clone(), prefs.clone()));
+                    smp.navigation
+                        .push(who, Frame::Market(page.clone(), prefs.clone()));
                 }
                 prefs.query = text;
                 *page = Page::Search(0);
@@ -125,7 +164,7 @@ impl Frame {
             }
             Frame::Orders(location) => {
                 g.acting = Some(who);
-                location.input(g, raw, nav, who)
+                location.input(g, raw, &mut smp.navigation, who)
             }
             Frame::Listing(form) => form.input(raw.trim()),
             Frame::Bid {
@@ -417,7 +456,7 @@ fn answer(g: &mut Game<'_>, smp: &mut Smp, who: u128, raw: &str) -> Vec<Out> {
     let result = if text.is_empty() {
         Err("Enter a value or click Cancel.".into())
     } else {
-        prompt.from.input(g, &mut smp.navigation, who, raw, text)
+        prompt.from.input(g, smp, who, raw, text)
     };
     if let Err(message) = result {
         prompt.expires = crate::now_ms() + menu::SEARCH_MS;
@@ -429,6 +468,10 @@ fn answer(g: &mut Game<'_>, smp: &mut Smp, who: u128, raw: &str) -> Vec<Out> {
                 Frame::Bid { minimum, .. } => format!("Min {minimum}c"),
                 Frame::Orders(location) => location.input_hint(g),
                 Frame::Listing(_) => "Whole coins only".into(),
+                Frame::Market(
+                    Page::Quantity(..) | Page::QuickOffer(_) | Page::ConfirmInstant(..),
+                    _,
+                ) => "Whole number".into(),
                 _ => "Enter an item".into(),
             };
             prompt.sign = super::sign_input::Sign::open(

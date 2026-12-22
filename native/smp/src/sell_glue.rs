@@ -706,7 +706,9 @@ pub(super) fn clicked(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, slot:
     }
     // Note what changed by itself while the box is still as it was shown:
     // afterwards it can't be told apart from what this click changes.
-    render_open(game, smp, uuid);
+    if let Some(items) = render_open(game, smp, uuid) {
+        game.set_menu_items(uuid, items);
+    }
     let mut out = Vec::new();
     let mut moved = false;
     match native_menu_inventory_slot(SIZE, slot) {
@@ -2047,6 +2049,18 @@ mod tests {
             clicked(&mut host, &mut smp, me.uuid, (SIZE + 28) as i32);
             click_offers(&mut host, &mut smp, me.uuid, 10_000);
             assert_eq!(asks(&smp, me.uuid).len(), 2);
+            std::fs::remove_dir_all(dir).ok();
+        }
+
+        #[test]
+        fn a_click_that_moves_nothing_still_shows_the_new_price() {
+            let (mut host, mut smp, me, dir) = diamonds_on_offer("offers-empty-slot");
+            let shown = shown_price(&smp, me.uuid);
+            let before = offer_lore(&host, me.uuid);
+            undercut(&host, &mut smp, shown - 10);
+            clicked(&mut host, &mut smp, me.uuid, (SIZE + 28) as i32);
+            assert_eq!(shown_price(&smp, me.uuid), shown - 11);
+            assert_ne!(offer_lore(&host, me.uuid), before);
             std::fs::remove_dir_all(dir).ok();
         }
 

@@ -87,6 +87,7 @@ const ICON: usize = 13;
 const MAP: usize = 31;
 const BOOK: usize = MAP + 9;
 const SELL_ALL: usize = 16;
+const CUSTOM: usize = 31;
 
 /// Which chart.
 #[derive(Default, Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -331,6 +332,13 @@ pub enum Origin {
     Search,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum InstantKind {
+    Buy,
+    Sell,
+    QuickOffer,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum Page {
     Categories(usize),
@@ -343,13 +351,16 @@ pub enum Page {
     Item(String, Origin, usize),
     Quantity(String, bool),
     QuickOffer(String),
+    ConfirmInstant(String, InstantKind, u32),
     Options,
 }
 
 impl Page {
     pub fn rows(&self) -> u8 {
         match self {
-            Self::Quantity(..) | Self::QuickOffer(_) | Self::Options => 4,
+            Self::Quantity(..) | Self::QuickOffer(_) | Self::ConfirmInstant(..) | Self::Options => {
+                4
+            }
             Self::Item(..) => 5,
             _ => ROWS,
         }
@@ -381,6 +392,7 @@ pub enum Cell {
     SellAll(String),
     QuickOffer(String, u32),
     QuickOfferAll(String),
+    CustomQuantity,
     Chart(String),
     Book,
     Favorites,
@@ -422,6 +434,7 @@ pub enum Click {
     SellAll(String),
     QuickOffer(String, u32),
     QuickOfferAll(String),
+    CustomQuantity,
     Chart(String, Chart),
     /// Open a scoped search prompt.
     Search,
@@ -850,31 +863,34 @@ impl Menus {
                     cells[slot] = Cell::Buy(id.clone(), n);
                 }
             } else {
-                // Keep Sell All distinct from every fixed amount, even for one full stack.
-                let presets: &[(usize, u32)] = match prices.held {
-                    0 | 1 => &[],
-                    2..=16 => &[(10, 1)],
-                    17..=64 => &[(10, 1), (13, 16)],
-                    _ => &[(10, 1), (12, 16), (14, 64)],
-                };
-                for &(slot, n) in presets {
+                for (slot, n) in [(10, 1), (12, 16), (14, 64)] {
                     cells[slot] = Cell::Sell(id.clone(), n);
                 }
                 cells[SELL_ALL] = Cell::SellAll(id.clone());
             }
+            cells[CUSTOM] = Cell::CustomQuantity;
         } else if let Page::QuickOffer(id) = page {
             title = "Quick Sell Offer".into();
             cells[4] = Cell::Detail(id.clone());
-            let presets: &[(usize, u32)] = match prices.held {
-                0 | 1 => &[],
-                2..=16 => &[(10, 1)],
-                17..=64 => &[(10, 1), (13, 16)],
-                _ => &[(10, 1), (12, 16), (14, 64)],
-            };
-            for &(slot, n) in presets {
+            for (slot, n) in [(10, 1), (12, 16), (14, 64)] {
                 cells[slot] = Cell::QuickOffer(id.clone(), n);
             }
             cells[SELL_ALL] = Cell::QuickOfferAll(id.clone());
+            cells[CUSTOM] = Cell::CustomQuantity;
+        } else if let Page::ConfirmInstant(id, kind, qty) = page {
+            title = match kind {
+                InstantKind::Buy => "Confirm Buy",
+                InstantKind::Sell => "Confirm Sell",
+                InstantKind::QuickOffer => "Confirm Quick Offer",
+            }
+            .into();
+            cells[4] = Cell::Detail(id.clone());
+            cells[13] = match kind {
+                InstantKind::Buy => Cell::Buy(id.clone(), *qty),
+                InstantKind::Sell => Cell::Sell(id.clone(), *qty),
+                InstantKind::QuickOffer => Cell::QuickOffer(id.clone(), *qty),
+            };
+            cells[CUSTOM] = Cell::CustomQuantity;
         } else if let Page::Categories(index) = page {
             let special = prices.live.contains_key(LOADER);
             let cats = categories(shop, &market.config, special);
@@ -1056,7 +1072,11 @@ impl Menus {
                     | Page::Category(_, p)
                     | Page::Search(p)
                     | Page::Favorites(p) => *p = *target,
-                    Page::Item(..) | Page::Options | Page::Quantity(..) | Page::QuickOffer(_) => {
+                    Page::Item(..)
+                    | Page::Options
+                    | Page::Quantity(..)
+                    | Page::QuickOffer(_)
+                    | Page::ConfirmInstant(..) => {
                         return Click::Nothing;
                     }
                 }
@@ -1067,6 +1087,7 @@ impl Menus {
             (Cell::SellAll(id), _) => Click::SellAll(id.clone()),
             (Cell::QuickOffer(id, n), _) => Click::QuickOffer(id.clone(), *n),
             (Cell::QuickOfferAll(id), _) => Click::QuickOfferAll(id.clone()),
+            (Cell::CustomQuantity, _) => Click::CustomQuantity,
             (Cell::Chart(id), _) => {
                 Click::Chart(id.clone(), if right { Chart::Week } else { Chart::Day })
             }

@@ -113,7 +113,16 @@ impl Button {
             Self::QuickOffer(_) => unreachable!(),
         };
         if fresh.worse_than(self) {
-            return vec![smp_style::error("Price changed. Review the new quote.")];
+            let msg = match (&fresh, self) {
+                (Self::Buy(new), Self::Buy(prev)) if new.qty < prev.qty => {
+                    "Offer no longer available. Review the new quote."
+                }
+                (Self::Sell(_, new_qty, _), Self::Sell(_, prev_qty, _)) if new_qty < prev_qty => {
+                    "Inventory changed. Review the new quote."
+                }
+                _ => "Price changed. Review the new quote.",
+            };
+            return vec![smp_style::error(msg)];
         }
         match fresh {
             Self::Buy(q) if !market.config.orders.enabled => {
@@ -221,7 +230,23 @@ impl Button {
     }
 }
 
-fn sell_unavailable(
+fn min_npc_sell_qty(m: &Market, id: &str) -> Option<u32> {
+    if !m.can_npc_sell(id) || m.value(id, 64, false).0 <= 0 {
+        return None;
+    }
+    let (mut lo, mut hi) = (1u32, 64u32);
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2;
+        if m.value(id, mid, false).0 > 0 {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    Some(lo)
+}
+
+pub(super) fn sell_unavailable(
     m: &Market,
     e: &Economy,
     who: u128,
@@ -229,25 +254,123 @@ fn sell_unavailable(
     have: u32,
     played: i64,
 ) -> Vec<(String, &'static str)> {
-    let reason = if m.base(id).buy <= 0 && m.base(id).sell <= 0 {
-        "No buyers"
-    } else if have == 0 {
-        "None in inventory"
-    } else if m.can_npc_sell(id) && m.npc_sale_limit(e, who, id, 1, played) == 0 {
-        "Sell limit reached"
-    } else if m.config.orders.enabled
+    if m.base(id).buy <= 0 && m.base(id).sell <= 0 {
+        return vec![("No buyers".into(), "gray")];
+    }
+    if have == 0 {
+        return vec![("None in inventory".into(), "gray")];
+    }
+    if m.can_npc_sell(id) && m.npc_sale_limit(e, who, id, 1, played) == 0 {
+        return vec![("Sell limit reached".into(), "gray")];
+    }
+    if m.config.orders.enabled
         && e.orders
             .entries(e.now)
             .any(|(bid, o)| bid && o.item == id && o.owner == uuid_string(who))
     {
-        "You can’t fill your own Buy Order"
-    } else if m.can_npc_sell(id) && m.value(id, 64, false).0 > 0 {
+        return vec![("You can’t fill your own Buy Order".into(), "gray")];
+    }
+    if let Some(min_n) = min_npc_sell_qty(m, id) {
         let each = m.sell_fraction(id).unwrap_or_else(|| "Less than 1c".into());
-        return vec![(format!("{each} each"), "gray")];
-    } else {
-        "No buyers"
+        let mut lines = vec![(format!("{each} each"), "gray")];
+        if min_n > 1 {
+            lines.push((format!("Need at least {min_n} to sell"), "gray"));
+        }
+        return lines;
+    }
+    vec![("No buyers".into(), "gray")]
+}
+
+pub(super) fn sell_instant_status(
+    smp: &Smp,
+    who: u128,
+    id: &str,
+    have: u32,
+    played: i64,
+) -> Result<(u32, i64), Vec<(String, &'static str)>> {
+    let e = smp.economy.as_ref().unwrap();
+    if have == 0 {
+        return Err(sell_unavailable(&smp.market, e, who, id, 0, played));
+    }
+    let mut items = Counts::default();
+    items.give(id, have);
+    let sale = smp.market.sale_quote(e, who, &items, played, None);
+    let Some(line) = sale.lines.first().filter(|l| l.total > 0) else {
+        return Err(sell_unavailable(&smp.market, e, who, id, have, played));
     };
-    vec![(reason.into(), "gray")]
+    Ok((line.qty, sale.total))
+}
+
+pub(super) fn validate_custom_instant(
+    g: &mut Game<'_>,
+    smp: &Smp,
+    who: u128,
+    id: &str,
+    kind: menu::InstantKind,
+    qty: u32,
+) -> Result<(), String> {
+    g.acting = Some(who);
+    match kind {
+        menu::InstantKind::Buy => {
+            let room = g.native_room_for(id);
+            if room == 0 {
+                return Err("Your inventory is full.".into());
+            }
+            if qty > room {
+                return Err(format!(
+                    "Inventory only has room for {}.",
+                    Economy::number(room.into())
+                ));
+            }
+            Ok(())
+        }
+        menu::InstantKind::Sell => {
+            let have = g.native_count_items(id);
+            if have == 0 {
+                return Err("None in inventory.".into());
+            }
+            if qty > have {
+                return Err(format!(
+                    "Only {} in inventory.",
+                    Economy::number(have.into())
+                ));
+            }
+            let e = smp.economy.as_ref().unwrap();
+            let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(who));
+            let mut items = Counts::default();
+            items.give(id, qty);
+            let sale = smp.market.sale_quote(e, who, &items, played, None);
+            let Some(line) = sale.lines.first().filter(|l| l.total > 0) else {
+                let lines = sell_unavailable(&smp.market, e, who, id, have, played);
+                let reason = lines
+                    .into_iter()
+                    .map(|(text, _)| text)
+                    .collect::<Vec<_>>()
+                    .join(" — ");
+                return Err(format!("{reason}."));
+            };
+            if line.qty < qty {
+                return Err(format!(
+                    "You can sell up to {}.",
+                    Economy::number(line.qty.into())
+                ));
+            }
+            Ok(())
+        }
+        menu::InstantKind::QuickOffer => {
+            let have = g.native_count_items(id);
+            if have == 0 {
+                return Err("None in inventory.".into());
+            }
+            if qty > have {
+                return Err(format!(
+                    "Only {} in inventory.",
+                    Economy::number(have.into())
+                ));
+            }
+            Ok(())
+        }
+    }
 }
 
 fn book_lines(smp: &Smp, who: u128, id: &str) -> Vec<Vec<Span>> {
@@ -1250,22 +1373,79 @@ impl Screen {
         }
         let custom = match step {
             Step::Quantity => {
-                let choices = draft.quantities(have);
-                let first = 23 - choices.len();
-                for (i, (label, next)) in choices.into_iter().enumerate() {
-                    let n = next.qty.unwrap();
-                    let color = if draft.qty == Some(n) {
-                        "aqua"
+                if buy {
+                    let choices = draft.quantities(have);
+                    let first = 14 - choices.len();
+                    for (i, (label, next)) in choices.into_iter().enumerate() {
+                        let n = next.qty.unwrap();
+                        let color = if draft.qty == Some(n) {
+                            "aqua"
+                        } else {
+                            "white"
+                        };
+                        let count = if n > 9999 { 1 } else { n };
+                        self.put(
+                            first + 2 * i,
+                            g.button_count("minecraft:paper", count, &label, color),
+                            Action::Set(next),
+                        );
+                    }
+                } else {
+                    for (slot, n) in [(10usize, 16u32), (12, 64), (14, 256)] {
+                        let label = format!("{} items", Economy::number(n.into()));
+                        if n <= have {
+                            let color = if draft.qty == Some(n) {
+                                "aqua"
+                            } else {
+                                "white"
+                            };
+                            self.put(
+                                slot,
+                                g.button_count("minecraft:paper", n, &label, color),
+                                Action::Set(Draft {
+                                    qty: Some(n),
+                                    ..draft.clone()
+                                }),
+                            );
+                        } else {
+                            let why = if have == 0 {
+                                "None in inventory".into()
+                            } else {
+                                format!("Only {} available", Economy::number(have.into()))
+                            };
+                            self.slots[slot] = Some(g.with_lore(
+                                g.button_count(
+                                    "minecraft:gray_concrete",
+                                    n.min(64),
+                                    &label,
+                                    "gray",
+                                ),
+                                &[(why, "gray")],
+                            ));
+                        }
+                    }
+                    if have > 0 {
+                        let label = format!("All ({})", Economy::number(have.into()));
+                        let color = if draft.qty == Some(have) {
+                            "aqua"
+                        } else {
+                            "white"
+                        };
+                        let count = if have > 9999 { 1 } else { have };
+                        self.put(
+                            16,
+                            g.button_count("minecraft:paper", count, &label, color),
+                            Action::Set(Draft {
+                                qty: Some(have),
+                                ..draft.clone()
+                            }),
+                        );
                     } else {
-                        "white"
-                    };
-                    // A large replacement can include escrow as well as inventory.
-                    let count = if n > 9999 { 1 } else { n };
-                    self.put(
-                        first + 2 * i,
-                        g.button_count("minecraft:paper", count, &label, color),
-                        Action::Set(next),
-                    );
+                        self.slots[16] = Some(g.with_lore(
+                            g.button_count("minecraft:gray_concrete", 1, "All", "gray"),
+                            &[("None in inventory".into(), "gray")],
+                        ));
+                    }
                 }
                 Some(("Custom Quantity", draft.qty.map(i64::from)))
             }
