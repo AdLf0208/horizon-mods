@@ -21,6 +21,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "c3fb46a50469fcb279eb6c98cf3dc373ddb6d6fed23ae10bafabc58cafe79b2f"
+changelog = """Soulium tier-4 crop (0.2.37): SOULIUM crop (tier FOUR, material soulium_dust), stage7 loot 1 soulium_essence + 1 soulium_seeds + 0 dust, young 0 essence + 1 seeds, crafts 4 imperium essence + 4 soulium_dust + 1 prosperity seed base -> soulium_seeds and 8 soulium essence -> 4 soulium_dust (controls prudentium essence/short ring null); 17 tests; red 50972044921 Sengi e2e give seeds FAIL EXIT:1; green 50973824487 Sengi (fmt/clippy EXIT:0, 17 passed, 0 warnings, package x2 identical 277,252 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 30 frames read-open/deleted). Package sha256 c3fb46a50469fcb279eb6c98cf3dc373ddb6d6fed23ae10bafabc58cafe79b2f.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-22"
 game = "26.3"
