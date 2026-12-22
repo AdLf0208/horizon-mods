@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.62"
+published = "2026-12-22"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "a6ca9f6849c0614235754c6fb8276621dce2f73a3c77646fbbbf3933c9b536f1"
+changelog = """Tag/list-ingredient smelting rows on the bronze furnace (0.2.62): LoadedSmelting.inputs carries the resolved candidate set; furnace_rows_to_add expands one row per member (multi-member ids recipe#member), carried MI rows still win; smelts oak_log -> 1 charcoal and iron_pickaxe -> 1 iron nugget at 20,000 FE with readout 16000/20000 FE (1600 EU, 1600/2000 mB steam), progress 0/1000, inputs consumed. 238 tests; red 50933243372 (E0560 EXIT:101, plus fmt-only 50932139044); green 50934571566 (fmt/clippy EXIT:0, 238 passed, 0 warnings, package x2 identical 1,624,203 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 12 frames read-open/deleted); family inversion 50943093794 SELFTEST=furnace FAIL EXIT:1. Package sha256 a6ca9f6849c0614235754c6fb8276621dce2f73a3c77646fbbbf3933c9b536f1.
+"""
+
+[[versions]]
 version = "0.2.61"
 published = "2026-12-22"
 game = "26.3"
