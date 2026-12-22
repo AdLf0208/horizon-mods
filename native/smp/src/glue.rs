@@ -311,6 +311,14 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
     if write && let Err(e) = smp_store::write_json(&config_path, &config) {
         log::error!("[smp] {e}");
     }
+    // Recipe-linked selling can create coins (rounding, and recipes that share
+    // ingredients), so it stays off until that is fixed. After the write: the
+    // owner's file keeps what they set.
+    if std::mem::take(&mut config.market.recipe_sell) {
+        log::error!(
+            "[smp] market.recipe_sell is switched off: recipe-linked selling can create coins"
+        );
+    }
     log::info!("[smp] {NAME} {VERSION} on {}", dir.display());
     let (recipes, host_recipes_loaded) = crate::recipes_glue::load(host);
     if host_recipes_loaded == 0 {
@@ -6937,6 +6945,31 @@ mod console_tests {
             perform_console_in(&mut game, world.to_path_buf(), source, invocation, &mut ran);
         }
         (ran, host.feedback_lines())
+    }
+
+    #[test]
+    fn a_config_cannot_switch_recipe_linked_selling_on() {
+        let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let world = scratch_world("recipe-sell");
+        let dir = world.join(smp_store::DIR);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("config.json"),
+            r#"{"market":{"enabled":true,"recipe_sell":true}}"#,
+        )
+        .unwrap();
+        let mut host = ConsoleTestHost::new();
+        host.world_dir = Some(world.clone());
+        assert!(
+            !state(dir, &host)
+                .as_ref()
+                .unwrap()
+                .market
+                .config
+                .recipe_sell
+        );
+        closed();
+        std::fs::remove_dir_all(world).unwrap();
     }
 
     #[test]
