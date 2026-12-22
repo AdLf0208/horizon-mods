@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "f772c8fb79b5efc45e57bf73d2e49c3822296a1230e72403f3f99fc4304ca52f"
+changelog = """Floppy disk circuit program install (0.2.23): 16 floppy disks carry chip program in custom data; install plan charges one logic component per component + one redstone bit per wire from target chip then player inventory, leftovers returned, missing items refused with message, creative waives cost; in-game all 16 colours bind, empty disk installs nothing, short inventory refused, paid install consumed 3 io + 1 and_gate + 3 bits and lit east wire at 15, chip board pays re-install; 148 tests +4 red 50966052327 (144 passed / 4 failed at todo!), green 50989727761 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 21 frames read-open/deleted). Package sha256 f772c8fb79b5efc45e57bf73d2e49c3822296a1230e72403f3f99fc4304ca52f.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-22"
 game = "26.3"
