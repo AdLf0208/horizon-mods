@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-22"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "802821a13862f832369242a0f859156ec49463b39d30ba29b53c46b0b94e9e90"
+changelog = """The yellorite ore blocks (0.2.34): yellorite_ore + deepslate_yellorite_ore carried (10 ore assets, blockstates/models/animated textures, block declarations, loot tables silk->block else raw_yellorium + ore_drops + explosion_decay, cooking recipes, pickaxe + needs_iron_tool tags); e2e phase AC verifies read-back, drops raw_yellorium 1 each with iron pickaxe, stone control cobblestone only (26.3 loot corrected); 181 tests; SELFTEST=ore inversion. Red 50925692731 (e2e FAIL give yellorite_ore); green 50933953922 (181 passed, 0 warnings, package x2 identical 399,825 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=ore FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 802821a13862f832369242a0f859156ec49463b39d30ba29b53c46b0b94e9e90.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-19"
 game = "26.3"
