@@ -43,6 +43,15 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "b4de60b885074bac6948fde3cc905c42af2bf22297009a74a78865e596fd7b9d"
+changelog = """Chamber entity mode and isMovable (0.2.36): parse_entity_mode, chamber_cell_support, chamber_entity_move; entity mode off keeps cow (source 1/dest 0, 9 acted), on moves it (source 0/dest 1); unmovable machine refuses with source 25->25, dest 27->27, FE 76402 unchanged; 175 tests (+2); red 50791159294 (17 errors EXIT:101), fmt red 50795044566, clippy red 50798300566, e2e rig red 50811095772; green 50939711489 (fmt/clippy EXIT:0, 175 passed, 0 warnings, package x2 identical 213,326 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 13 frames read-open/deleted); family counterfactual 50951635318 SELFTEST=chamberentity FAIL EXIT:1. Package sha256 b4de60b885074bac6948fde3cc905c42af2bf22297009a74a78865e596fd7b9d.
+"""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-20"
 game = "26.3"
