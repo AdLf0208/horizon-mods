@@ -33,6 +33,24 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "dbbbd31b2cacc1de2f16f9035ab19fc28b4cb58edd12c3b91710a988c0f8d709"
+changelog = """Deepsilver material family: deepsilver_ingot, deepsilver_block + raw_deepsilver_block (strength 5.0/3.5), c:ingots/deepsilver tag in world pack, 14 deepsilver cooking recipes (six ores + raw, smelt/blast) and 10 crafting recipes (ingot<->nuggets, ingot<->block, raw<->raw block, bucket, cauldron, shears, shield), beacon_base_blocks carried; upstream defect fixed: jar tags raw_deepsilver_block nowhere, carry adds mineable/pickaxe + needs_stone_tool. In game 14 cook probes green, all ten crafting probes exact counts and empty grid, deepsilver_block/raw_deepsilver_block drops 0->1, beacon tag yes, inverted SELFTEST EXIT:1. Red hosted 50783519939 (44 passed 3 failed); green 50808575559 (47 passed 0 failed, clippy 0 warnings, package x2 identical 269,324 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 dbbbd31b2cacc1de2f16f9035ab19fc28b4cb58edd12c3b91710a988c0f8d709.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "c6cc2789c91254c49971a1b5355296b27675c0c75014fd1c8ac95fce38de7c2a"
+changelog = """The jar's cooking recipes (42 carried): tools/carry_content.py cooking_recipes() filters to declared ids, converts 1.21.1 {"item": id} to 26.3 bare id, routes into registered pack; 42 carried recipe files (--check OK 414 files, 168,392 B); src/lib.rs 42-row unit table; e2e 42-probe furnace phase with preloaded 26.3 cooking NBT, tp_and_load, --offscreen launch and same-leg screenshot. 45 tests, 0 clippy warnings; hosted unit red 50734073428 (44 passed 1 failed EXIT:101), e2e harness reds 50738120461/50742862980/50755742570/50759792276, green 50769161682 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (Starlight dimension registered, enterable, generates blocks; all 42 cooking probes green), inverted SELFTEST FAIL EXIT:1 (selftest, must fail). Package built twice byte-identical (249,739 B, sha256 c6cc2789c91254c49971a1b5355296b27675c0c75014fd1c8ac95fce38de7c2a), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-19"
 game = "26.3"

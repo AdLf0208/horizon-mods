@@ -1,0 +1,55 @@
+id = "travelers_titles"
+kind = "native-mod"
+name = "Traveler's Titles"
+summary = "Localized biome, structure and dimension titles for Horizon 26.3: dwell/combat/cooldown, long-title scaling, 145 languages with own Terralith names."
+description = """
+Traveler's Titles for Horizon shows a localized big title and subtitle when you enter a new biome, structure or dimension. It is an **unofficial, independent clean-room rewrite** inspired by [Traveler's Titles](https://modrinth.com/mod/travelers-titles) by YUNG and contributors (LGPL-3.0-only); it is not a port or translation and contains no upstream code, assets or language text. The name is kept as a tribute.
+
+**What it does**
+
+- **Biome, structure and dimension titles** over Horizon's vanilla title channel, in each player's own language: a translatable name plus the subtitle `Biome`, `Structure` or `Dimension`. Fade-in/stay/fade-out follow vanilla `/title`.
+- **Five-second dwell** before biome and structure titles, so crossing a border briefly does not cover the screen; leaving or switching restarts the timer. Dimension titles appear immediately on a dimension change.
+- **Combat deferral**: damage taken or dealt within the last 8 seconds postpones biome/structure titles; after combat, stay another 5 seconds in the target. Cancelled titles are not recorded.
+- **Repeat cooldown, remembered per save**: by default every entry can be announced again, but the same biome/structure/dimension is skipped for 10 minutes (real time); last-shown times persist in the world's `horizon-mod-data/travelers_titles/visited.txt`. `first_time_only = true` restores once-per-save; `cooldown_ticks = 0` disables the cooldown.
+- **Long names fit the screen**: when a title or subtitle would run past the edge in the current language and font, the client scales it down while keeping the 2:1 title/subtitle hierarchy; titles that already fit are drawn by the vanilla layer unchanged.
+- **145 languages × 182 own keys**: three subtitle labels, three dimensions (Overworld, The Nether, The End), 52 vanilla structures (including the 26.3 structures Minecraft does not name itself), 95 Terralith biomes and 29 Terralith structures. Vanilla biome names are read from the player's own game language files at runtime; every other displayed name is original text written or translated for this project.
+- **Own-name fallback before the id**: when the selected language has no entry, the title uses this project's own English name for the biome/structure id (the bundled `en_us` table, generated into `src/own_names.rs`) before falling back to a title-cased name derived from the id; only an unknown id gets the derived fallback.
+- **Per-save config**: `config/travelers_titles-server.toml` (or a world's `serverconfig/` copy) hot-reloads dwell, combat, cooldown, gap, fades and toggles.
+
+**Terralith**
+
+[Terralith](https://modrinth.com/mod/terralith) is created by Stardust Labs and is **not included**. This project is unofficial and not affiliated with, sponsored or endorsed by Stardust Labs or the Terralith authors. **No Terralith code, worldgen/data-pack data, assets, textures, models, sounds, language files or jar are included**, and no modified or converted Terralith data pack/mod is distributed. To show a title when a player enters a Terralith biome or structure, the mod only references the Terralith biome/structure id and English display name and displays its own translation of that name. Those translations were written for this project with AI assistance from the English names/ids; they are **not copies of Terralith's language files** and **not official Terralith translations** (proper names and some short terms may coincide; many renderings differ). Terralith is credited and linked as the source of the biomes and structures identified. **Rights holders:** if you believe any content here infringes your rights, please open an issue at [Awin-G/horizon-travelers-titles](https://github.com/Awin-G/horizon-travelers-titles/issues) or contact Awin-G via GitHub, and we will remove or revise the affected content promptly.
+
+**Clean-room rewrite**
+
+Traveler's Titles by YUNG is LGPL-3.0-only. This project is **not a port or a translation**: it is new Rust code for Horizon's native API, with no code, classes, mixins, textures, models, sounds, icons or language text from the original. It is not affiliated with or endorsed by YUNG or the Traveler's Titles authors. No Minecraft/Mojang code, assets, language files or game-data tables are included; the structure/dimension/Terralith-name translations are original AI-assisted text, not official translations, and have not been reviewed by native speakers.
+
+**Limitations**
+
+- Titles use the vanilla title channel: no custom HUD card, colour, size, position, sound or settings screen; the title colour is fixed to vanilla white with shadow.
+- For a remote server the mod must be installed on the server too (client-only installs receive no titles but do not error). Dedicated-server and multi-client different-language setups were not separately tested; singleplayer/LAN-host integrated-server runs are verified.
+- Structure detection reads structure starts in loaded chunks; a structure may be noticed a tick or two late, and overlapping structures show one title per burst (modded before vanilla, then alphabetical).
+- Combat only counts actual damage after resolution; the combat window is in memory and resets on world reload while visited/cooldown data persists.
+- Long-title scaling is single-line; a remote server with custom fade timings may use local defaults for the first very long title. A client without this mod still sees vanilla 4x overflow.
+- Traveler's Titles names for Terralith are our own AI-assisted translations, not official ones; Terralith itself is required in the world for its biomes/structures to generate; if a rights holder objects we remove or revise content.
+- AI-assisted translations: 145 languages include variants, small languages and constructed languages; a few proper names are left untranslated; corrections welcome.
+
+MIT licence; source at [Awin-G/horizon-travelers-titles](https://github.com/Awin-G/horizon-travelers-titles) (`LICENSE`, `NOTICE`). Screenshots 01–04 are from a vanilla-only test world and contain no Terralith/Tectonic content; screenshot 05 is from a local test world with Terralith installed and shows this mod's own `zh_cn` translation of `terralith:forested_highlands` (森林高地; Terralith's official `zh_cn` is 林荫高地). In-game content belongs to its respective authors (Mojang; Terralith/Tectonic where present).
+"""
+authors = ["Awin-G"]
+owners = ["Awin-G"]
+owner_ids = [142309999]
+license = "MIT"
+source = "https://github.com/Awin-G/horizon-travelers-titles"
+icon = "icons/travelers_titles.png"
+categories = ["adventure", "utility"]
+tags = ["titles", "biomes", "structures", "dimensions", "localization", "hud", "utility", "horizon"]
+screenshots = ["screenshots/travelers_titles/01-biome-title.png", "screenshots/travelers_titles/02-structure-title-scaling.png", "screenshots/travelers_titles/03-dimension-title.png", "screenshots/travelers_titles/04-structure-title-zh_cn.png", "screenshots/travelers_titles/05-terralith-title-zh_cn.png"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-21"
+game = "26.3"
+file = "travelers_titles-0.1.1.hmod"
+sha256 = "b2a78dc9ef9938d9eaff7f8b076f03444efe22eebae2793b7e6b06ba60e4706a"
+changelog = """Own Terralith translations for all 145 languages: 182 keys per language (95 Terralith biomes + 29 Terralith structures, 52 vanilla structures, 3 dimensions, 3 labels), all written/translated for this project from the English names/ids; the 24 official languages get complete own terrain names instead of resolving them from a locally installed Terralith's lang files, and the 30 derived languages follow. New fallback: selected language -> this project's own English name for the id (src/own_names.rs, generated from en_us) -> id-derived name; unknown ids still get the derived fallback (9 unit tests). No Terralith code, worldgen/data-pack data, assets, language files or jar are included; only ids/English names are referenced and own translations displayed. NOTICE/README/manifest state attribution, AI-assisted own-translation provenance, no affiliation, and rights-holder contact/removal via GitHub issues. Screenshot 05 shows own zh_cn 森林高地 for terralith:forested_highlands (Terralith official: 林荫高地). Clean-room rewrite of Traveler's Titles (not a port/translation, no upstream code/assets/language text, no Mojang data); API-only at Horizon c666da0/e59da909. Verified in official launcher 0.2.111 with Terralith + Tectonic; 9 tests, fmt/clippy, verify_langs 145x182."""
