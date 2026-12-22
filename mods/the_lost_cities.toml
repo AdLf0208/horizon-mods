@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.78"
+published = "2026-12-22"
+game = "26.3"
+file = "the_lost_cities.hmod"
+sha256 = "667c5594196d90acce1a54fbf2951be3eb681b09359161686a0c43770232963f"
+changelog = """Street large end decoded part (0.1.78): parts/street_large_end.json (16x16, 76 decoded parts/131); exact four-chunk sim picked base (75,161), parsed quartz fill 30, vanilla control 0; 204 tests (+3); red 50945489874 (E0425 EXIT:101); green 50947765041 + final-bytes 50964841771 GitHub, STREETLARGEEND_SELFTEST 50970466503 Sengi (FAIL EXIT:1); fmt/clippy EXIT:0, 0 warnings, package x2 identical 137,189 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 76 frames read-open/deleted across runs. Package sha256 667c5594196d90acce1a54fbf2951be3eb681b09359161686a0c43770232963f.
+"""
+
+[[versions]]
 version = "0.1.77"
 published = "2026-12-22"
 game = "26.3"
