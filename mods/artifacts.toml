@@ -40,6 +40,71 @@ changelog = """The Obsidian Skull wear (0.2.51): runtime obsidian_skull_wear_mat
 """
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-22"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "21bb8960da083ee69a0c8464e664cfe01b863d953199182b11842ed6343f12a9"
+changelog = """Flame Pendant per-activation wear (0.2.50): FLAME_PENDANT_MAX_DAMAGE 120, FLAME_PENDANT_DAMAGE_PER_ACTIVATION 1, flame_pendant_damage_after_wear/flame_pendant_breaks_after_wear + flame_pendant_wear_matches_upstream test; lib.rs post-activation off-hand wear write; flame_pendant.json max_damage 120 + damage 0; e2e carried 0/120, worn 1/120, break at 119, SELFTEST inversion. In game: carried pendant after golem hit held damage 0/120; worn pendant after one activation offhand damage 1/120; activation at damage 119 leaves offhand empty. Red 50923869476 (9 designed E0425 EXIT:101); green 50926558600 (90 passed 0 failed, clippy 0 warnings, package x2 identical 167,662 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 20 frames read-open/deleted). Package sha256 21bb8960da083ee69a0c8464e664cfe01b863d953199182b11842ed6343f12a9."""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "6bd7f2c8081bedef3b8fb65f45d8ff13a0b1c5784107969e73173a7c8c42ede3"
+changelog = """Thorn Pendant per-activation wear (0.2.49): ItemConfigs.ThornPendant durability 150 via RetaliationEffect hurtAndBreak path; thorn_pendant_wear_matches_upstream test; thorn_pendant.json wear. In game: carried golem health 100 (no retaliation), carried pendant after golem hit damage 0/150; worn golem health 100->96 (exactly 4 retaliation damage), worn pendant after one retaliation offhand damage 1/150; retaliation at damage 149 leaves offhand empty. Red hosted 50829502050 (9x E0425 EXIT:101), intermediate 50833209730 e2e red fixed; green 50850242485 (89 passed 0 failed, clippy 0 warnings, package x2 identical 167,179 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 18 frames read-open/deleted). Package sha256 6bd7f2c8081bedef3b8fb65f45d8ff13a0b1c5784107969e73173a7c8c42ede3."""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "5043e414cd5fe499d4391ce1f3e5ece2bf57609774c87c82f448d3e98e13ee7f"
+changelog = """Fire Gauntlet per-attack wear: AttackBasedDurabilityCategory(1500) with damageOnMeleeAttack 1 per landed melee hit (ItemConfigs.java:504-515, ModItems.java:475-481, ArtifactHooks.damageItemsWhenAttacking:263-272); worn offhand stack only. In game: held gauntlet attack leaves held damage 0/1500; three worn attacks offhand damage 3/1500 (durability_left 1497, max_damage 1500, slot 504); attack at damage 1499 empties offhand (broken). Red hosted 50810872881 (9 designed E0425 EXIT:101); green 50813525340 (88 passed 0 failed, clippy 0 warnings, package x2 identical 166,410 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 17 frames read-open/deleted). Package sha256 5043e414cd5fe499d4391ce1f3e5ece2bf57609774c87c82f448d3e98e13ee7f."""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "79a878c0645055b028daa2c08b6a0bd4dca9068ffc4a9de3737bc1c9dc512e19"
+changelog = """Warp Drive wear (warpdrivewear): 128 durability, 1 wear per kept ender pearl, broken at 128; worn drive offhand damage 1/128 (durability_left 127, max_damage 128, slot 504); throw at drive damage 127 empties offhand (broken); carried drive untouched 0/128. Red hosted 50783265834 (8 designed E0425 EXIT:101); intermediates 50784017529 fmt, 50788997899 E0382, 50790408945 break-edge food 0 harness fix; green 50800377306 (87 passed 0 failed, clippy 0 warnings, package x2 identical 165,491 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 16 frames read-open/deleted). Package sha256 79a878c0645055b028daa2c08b6a0bd4dca9068ffc4a9de3737bc1c9dc512e19."""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "d2d0682f3235e0cceb02e34b0cc096540658f56f38774eac39c97c45ab3899a9"
+changelog = """Onion Ring wear: onion_ring.json gains minecraft:max_damage 640 + minecraft:damage 0; runtime ONION_RING_MAX_DAMAGE, ONION_RING_DAMAGE_PER_ACTIVATION, onion_ring_damage_after_wear, onion_ring_breaks_after_wear; use-finish glue wears the worn off-hand ring by 1 per haste application and empties the slot at 640. 86 tests, 0 clippy warnings; hosted red 50755359622 (8 E0425 EXIT:101), green 50763166724 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 (worn ring after the apple: offhand damage 1/640 slot 504; eat at ring damage 639: offhand item null, broken), inverted SELFTEST EXIT:1. Package built twice byte-identical (164,894 B, sha256 d2d0682f3235e0cceb02e34b0cc096540658f56f38774eac39c97c45ab3899a9), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "2c533718081567e9cb2eb9e4a61de9d78cfc6859a9a691a8059d2a6727380c9b"
+changelog = """Onion Ring (onionring): Artifact::OnionRing index 30, onion_ring_food_points_restored = min(nutrition, 20 - food).max(0), onion_ring_haste_ticks = perPoint*20*points + 19, amplifier level-1, applies when worn off-hand or eaten ring; reads eaten item prototype minecraft:food nutrition via item_default_component and adds haste with living_add_effect; 3 config keys; 85 tests, 0 warnings; hosted red 50721096981 (31 errors), green 50739908165 + packaging 50747027962 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 (plain apple food 7->11 no haste; onion ring food 6->8 haste amp 0 duration 226; worn apple haste amp 0 duration 468t) and SELFTEST EXIT:1. Package built twice byte-identical (164,160 B, sha256 2c533718081567e9cb2eb9e4a61de9d78cfc6859a9a691a8059d2a6727380c9b), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ad95630694f2d6341d11537d62d5d63c7467dde329ab84b4b78ec4570d40eb4e"
+changelog = """Umbrella blocked-attack wear: ItemDamageFunction(3, damagePerBlockedAttackBase 1, factor 1), blocked hit wears floor(1+damage) nothing below 3; living_shield_block forces block, glue records wear and writes worn off-hand stack at next player_tick_post via set_equipment; 84 tests, 0 warnings; hosted red 50709278302 (13 designed E0425 errors), green 50711673726 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (stick control hurts, carried umbrella hurts, worn umbrella blocks hit, offhand damage 6/672 durability 666) and SELFTEST EXIT:1. Package built twice byte-identical (160,226 B, sha256 ad95630694f2d6341d11537d62d5d63c7467dde329ab84b4b78ec4570d40eb4e), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "00ff629fab2e5a95da9047b5ddff99e8c56fe0d1be78b634bb0a20f25a423e31"
+changelog = """Umbrella durability: umbrella item now carries minecraft:max_damage 672, minecraft:damage 0 (needed for engine wear), minecraft:weapon item_damage_per_attack 1; runtime UMBRELLA_MAX_DAMAGE/UMBRELLA_DAMAGE_PER_ATTACK/umbrella_damage_after_attacks/umbrella_breaks_after_attack + test; 83 tests, 0 warnings; hosted red 50671511653 (10 E0425), green 50686170981 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (stick control 0; three umbrella hits damage 3/672; hit at 671 leaves hand empty) and SELFTEST EXIT:1. Package built twice byte-identical (158,908 B, sha256 00ff629fab2e5a95da9047b5ddff99e8c56fe0d1be78b634bb0a20f25a423e31), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-20"
 game = "26.3"
