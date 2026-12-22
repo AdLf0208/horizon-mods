@@ -32,6 +32,40 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-22"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "f5f8719259b5a815743c534b53c6e1ed04a93969f2aa1a880f44850960ff36cc"
+changelog = """The fluid storage block's menu (0.2.32): fluid-menu phase opens 16384B Fluid Storage Block, take offer reads tank 0 while out, water bucket inserted leaves empty bucket and tank reads 1,000 / 16,384,000 mB, take returns bucket and tank 0, vanilla-barrel differential; 59 tests, 14 frames read-open/deleted, SELFTEST inverted EXIT:1. Red 50808563585 (57 passed 2 failed, EXIT:101) / 50815833767 (no menu opened) / 50823365124 (bucket did not pour); green 50930602274 (fmt/clippy EXIT:0, 59 passed, 0 warnings, package x2 identical 223,849 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1). Package sha256 f5f8719259b5a815743c534b53c6e1ed04a93969f2aa1a880f44850960ff36cc.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "80b437e8ac68e29a8e6d8b9e67b55cfc725087a35cd694f646540074cffac00a"
+changelog = """Storage menu sort control: runtime SortMode (Storage | Count | Id) with next/saved/from_saved and listed(entries, filter, mode) filtering then stable ordering; block keeps ExtradisksSort + ExtradisksOfferedSort (releases/re-takes offers at recorded origins on change), third data slot carries mode to screen, button rect press = menu button id 2 (page resets 0); search box narrowed 84->60 px, sort button [92,18,18,14] labelled idx/cnt/a-z and pressable at any page count. 2 new runtime tests (57 total), fmt/clippy EXIT:0 (0 warnings); hosted reds 50726160266 (in-game no cnt button EXIT:1), 50730069893 (fmt), 50736721365 (55 passed 2 failed EXIT:101), harness fixes 50740698224/50749401091; green 50755371124 (57 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=13 read-open/deleted; storage order 301 stone 64, 302 dirt 5, 303 diamond 10; count order diamond 10 then dirt 5; reopened keeps count order; id order diamond, dirt, stone; back to storage order; inverted SELFTEST=1 FAIL EXIT:1 the id press moved the first slot). Package 218,706 B sha256 80b437e8ac68e29a8e6d8b9e67b55cfc725087a35cd694f646540074cffac00a."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "317a4be45223aad3b4a2f4bf519628891f7576c10219f7a818cc658060baab00"
+changelog = """Storage menu search box: matches_filter/filtered (2 tests), filter in block saved data, origin-tracked offer release, search widget, payload send/apply, payload registration + 4 screen/client hooks; 55 tests, 0 warnings; hosted red 50711576047 (53 passed 2 failed), green 50715428678 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (unfocused typing unchanged; diamond filters slot 301 minecraft:diamond; cleared restores stone; stone shows stone/redstone/glowstone in storage order; cleared again stone) and SELFTEST EXIT:1. Package built twice byte-identical (216,812 B, sha256 317a4be45223aad3b4a2f4bf519628891f7576c10219f7a818cc658060baab00), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "8fa35c9672c66cf3cc30fff7eca05fccaf29d10bff766fad214fca3bf68547d9"
+changelog = """Storage list paging: menu pages list resources (page 1 slot 301 stone label 1 next arrow at 292 27; page 2 slot 301 obsidian label 2 prev arrow at 249 27; back restores stone), 14-slot list allows all 256 resources; 53 tests, 0 warnings; hosted red 50668470899 (51 passed 2 failed), green 50682672443 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (page click moved list, not first slot); failures kept honestly; harness arena floor extended x=64. Package built twice byte-identical (209,140 B, sha256 8fa35c9672c66cf3cc30fff7eca05fccaf29d10bff766fad214fca3bf68547d9), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-20"
 game = "26.3"

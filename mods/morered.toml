@@ -33,6 +33,40 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-22"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "ff9c60de225ce8bd2362cc5995e3e151ac222e9587f97fc8c433354e3d8c5c85"
+changelog = """The bundled-cable post family (0.2.11): bundled_cable_post + relay posts implemented in runtime/glue, bundled-post e2e phase (cable channel 3 at 29 -> post 28 -> linked post 27, channel-3 relay lamp lit, channel-5 dark, drain, cut, six attachment states) with SELFTEST inversion; 93 tests. Red 50813474944 (E0425) / 50820625739 (fmt) / 50827868941 (92 passed 1 failed) / 50832097738 (e2e spool); green 50859492417 (fmt/clippy EXIT:0, 93 passed, 0 warnings, package x2 identical 259,832 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 ff9c60de225ce8bd2362cc5995e3e151ac222e9587f97fc8c433354e3d8c5c85.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "cc1b486a2775adea0826aacd6e48115418a9943ac070cadc2e7d0ae8888ecaaf"
+changelog = """Left-click wire segment destroy: Hooks::left_click_block on the wire family (AbstractWireBlock.destroyClickedSegment) clears one subwire, drops one item in survival, always cancels dig; pure rule destroy_clicked_segment + test; e2e band with crosshair read, counterfactual, creative differential, coloured cable. Red hosted 50749540083 (E0425 at new test EXIT:101); intermediates 50755125886/50760111752/50765000721/50767609451/50780854893; green 50788546417 (92 passed 0 failed, clippy 0 warnings, package x2 identical 253,358 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Adaptation: clears packet named face. Package sha256 cc1b486a2775adea0826aacd6e48115418a9943ac070cadc2e7d0ae8888ecaaf."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "3135a4c9b3e1a53bc744f5412267ba9b7d45b0327aced1fd3d541a5f10193eba"
+changelog = """Wire neighbour-became-air materialisation: AbstractWireBlock.neighborChanged's remaining half via update_shape hook; runtime rematerialises_on_shape_update + test; support RedstonePart::update_shape, State.materialise/mark_materialise with standard eviction, apply_materialise re-running materialise_empty_wires after the wire solve; 91 tests, 0 warnings; hosted red 50714998587 (90 passed 1 failed), green 50731900555 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (wire beside a cell that just became air refills an empty corner wire, no-diagonal control stays air) and SELFTEST=1 EXIT:1. Package built twice byte-identical (251,341 B, sha256 3135a4c9b3e1a53bc744f5412267ba9b7d45b0327aced1fd3d541a5f10193eba), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "de46690a3ec3da8f053c1d2845e81128405b2dea02255156bf78e68c88f15614"
+changelog = """Wire placement materialisation: materialises_empty_wire and empty_wire_kept rules; WireItemPart::on_block_placed_by, wire item add path calls materialisation, neighbor_changed queues empty wire for edge check, apply_empty_wires removes queued empty wire rendering no edge; 90 tests, 0 warnings; hosted red 50672449818 (E0425 missing functions), green 50690032512 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (corner rigs materialise empty wires; lone-wire differential; removal lifecycle) and SELFTEST EXIT:1. Package built twice byte-identical (250,175 B, sha256 de46690a3ec3da8f053c1d2845e81128405b2dea02255156bf78e68c88f15614), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-19"
 game = "26.3"

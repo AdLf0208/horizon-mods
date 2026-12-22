@@ -17,6 +17,48 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.60"
+published = "2026-12-22"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "d7d9d97f58158146227d9a75896191d60529f8db32a5ba08b6e26f7efee111f6"
+changelog = """The farmer's larger shapes (0.1.60): runtime farmer_matched_shape + unit test, support glue reads matched index; e2e shapes phase (size-1 electric farmer reads formed yes shape 1, far tile 605,104,197 oak_sapling with slot 0 spent, size-0 twin same offset air, twin inside tile oak_sapling) + SELFTEST=shapes; 289 tests (+1). Red 50853846597 (288 passed 1 failed EXIT:101); first green 50858260445 rejected (death-screen frames), harness creative/respawn fix; final green 50931774152 (fmt/clippy EXIT:0, 289 passed, 0 warnings, package x2 identical 545,188 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SELFTEST=shapes FAIL EXIT:1, 14 frames read-open/deleted). Package sha256 d7d9d97f58158146227d9a75896191d60529f8db32a5ba08b6e26f7efee111f6.
+"""
+
+[[versions]]
+version = "0.1.59"
+published = "2026-12-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "eb1ae69cdad9ad835c9d937c8d0fdeb50d7cab37df7cb93532bbaf7bdb2c23ee"
+changelog = """Farmer's remaining tag plantables: FarmerGround facts struct; farmer_plantable admits sweet berries, azalea, flowering azalea, poplar sapling, kelp; farmer_can_plant gives each its 26.3 rule (supports_vegetation for vegetation plants, supports_azalea for azaleas, water cell over non-water non-magma support for kelp), read from world tags by glue. In game netherrack refused sweet berries/azalea with inputs kept, poplar/azalea planted on dirt, kelp planted in water and refused in air, sweet berries planted sweet_berry_bush; farmland is in #minecraft:supports_vegetation so sweet berries stand on it too (unit-pinned, netherrack refusing differential). Red hosted 50783746210 (287 passed 1 failed EXIT:101); green 50831139925 (288 passed 0 failed, clippy 0 warnings, package x2 identical 544,069 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 13 frames read-open/deleted). Package sha256 eb1ae69cdad9ad835c9d937c8d0fdeb50d7cab37df7cb93532bbaf7bdb2c23ee."""
+
+[[versions]]
+version = "0.1.58"
+published = "2026-12-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a02660c9c78ed12b10c5b3428f241ed5f4c35f650a13709b0d22f8b50da0e572"
+changelog = """Farmer seed planting: farmer_plantable admits the five one-block crop items of the jar tag's #minecraft:villager_plantable_seeds (wheat_seeds, potato, carrot, beetroot_seeds, torchflower_seeds; pitcher_pod excluded as a double plant); farmer_can_plant requires farmland; try_plant resolves each plantable via item_key -> Host::item_block -> block_state_default instead of treating the item id as a block. 287 tests, 0 clippy warnings; hosted red 50713709340 (286 passed 1 failed a_seed_plants_its_crop_block_on_crop_sustaining_soil EXIT:101), green 50761984105 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0, inverted SELFTEST=1 FAIL EXIT:1 at the LV panel. Package built twice byte-identical (542,595 B, sha256 a02660c9c78ed12b10c5b3428f241ed5f4c35f650a13709b0d22f8b50da0e572), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.57"
+published = "2026-12-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "27c18549ee889db41b5904f4d85f120a181382f39d77ada174594bfbbb30a86d"
+changelog = """LV farmer tree harvesting: FarmerHarvestKind::Tree with farmer_harvestable/farmer_tree_blocks (sapling or log origin, 2+ log trunk up to 32, reachable leaves canopy up to 256, sorted top-down then x/z), mature_crop tree arm over merged tags; 286 tests, 0 warnings; hosted red 50690023134 (284 passed 2 failed), green 50698593567 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (formed farmer took oak tree whole: slot 2 oak_log x7, slot 3 oak_sapling x1, one-log control stayed, unpowered harvested nothing, FE 32000-640 per process tick) and SELFTEST EXIT:1. Package built twice byte-identical (541,580 B, sha256 27c18549ee889db41b5904f4d85f120a181382f39d77ada174594bfbbb30a86d), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.56"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "2d5499e0bec48516c1b13bb85eebbb1c89ceebe5fb875cd657e471a41c5bb2da"
+changelog = """LV farmer growing-plant harvest: FarmerHarvestKind::GrowingPlant with farmer_growing_plant/farmer_growing_column (scan cap 26, top-down, 2+ blocks), mature_crop arm and remove_block leaves fluid block under kelp instead of air; 283 tests, 0 warnings; hosted red 50673407626 (281 passed 2 failed), green 50680276658 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (two-block kelp_plant/kelp column harvested after one paid interval -> water/water, 1-high control remains kelp, output slot 2 kelp x2, FE 32000-640/process tick, unpowered 40 ticks unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (538,996 B, sha256 2d5499e0bec48516c1b13bb85eebbb1c89ceebe5fb875cd657e471a41c5bb2da), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.55"
 published = "2026-12-20"
 game = "26.3"
