@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "97272fca8eedb0c59a1caf042d5484388bfb115ef6eef962d87bc08ef692b01a"
+changelog = """Gold powder wire (0.2.38): naturesaura:gold_powder redstone-wire block with carried blockstate byte-identical to the jar and 81-entry shape table (3^4, 0 mismatches vs reconstructed Java SHAPES), BlockPart placement/update_shape/neighbor_changed + set_block_property; 131 tests (+4, 0 clippy warnings; red history 50926266784 E0422/E0425 and 50946786191 129 passed/1 failed, green 51023661714 Sengi + SELFTEST=1 FAIL EXIT:1, package x2 byte-identical 199,113 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, 5 frames read-open/deleted). Package sha256 97272fca8eedb0c59a1caf042d5484388bfb115ef6eef962d87bc08ef692b01a. Gaps: SELFTEST=goldpowder inversion not green (hang flake), gold tint not registered."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-21"
 game = "26.3"

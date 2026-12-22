@@ -20,6 +20,14 @@ icon = "icons/createnewage.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.5"
+published = "2026-12-22"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "031e4ef89e271310ef80d0a118998ed5808085dd9954fe682870d48dbc3a9718"
+changelog = """Magnetite and thorium ore block halves (0.1.5): registration, #createnewage:magnet block+item tags, #minecraft:mineable/pickaxe, self-drop loot, ore matches #minecraft:needs_iron_tool, same-shape place/readback, dirt/magnetite controls negative, diamond pickaxe drops 1 magnetite and 1 thorium, silk-touch drops 1 thorium ore; 43 tests (+6, red 51025099723 37 passed/6 failed, superseded 51027283874 sengi pre-0.1.5 README, green 51032094539 GitHub; fmt/clippy/package x2 51,035 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 031e4ef89e271310ef80d0a118998ed5808085dd9954fe682870d48dbc3a9718. Worldgen stays blocked(placement-modifier: create:config_filter)."""
+
+[[versions]]
 version = "0.1.4"
 published = "2026-12-22"
 game = "26.3"

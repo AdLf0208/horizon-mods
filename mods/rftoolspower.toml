@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.41"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "a2435a787c02ee0d9ddb436d0a1cacd73d05bf6eb1173dad7e6718eee8790b38"
+changelog = """Blazing generator rod swap with mode Off (0.1.41): Blazing::reconcile models upstream updateSlot exactly (disabled machine or empty slot writes ceiling 0 / burn 0 and leaves the rod; an enabled rod is always re-read, removing the stale-ceiling guard on same-duration swaps); tick_blazing calls it unconditionally; 276 tests (+2, red 51009203035 274 passed/2 failed, superseded 51012947854, green 51022577011 GitHub; fmt/clippy/package x2 297,108 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0 with phase FN, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=12). Package sha256 a2435a787c02ee0d9ddb436d0a1cacd73d05bf6eb1173dad7e6718eee8790b38."""
+
+[[versions]]
 version = "0.1.40"
 published = "2026-12-22"
 game = "26.3"

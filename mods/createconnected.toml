@@ -22,6 +22,14 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.13"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "a90ed47edf8777a364a831dd02e1065ddbb7abd18db270c52bfad073f289b13a"
+changelog = """Wrench turns the gearboxes too (0.1.13): runtime is_wrench_turnable and wrench_action use it, new unit test a_wrench_turns_the_gearboxes_too; e2e slice-15 phase with mob_griefing=false guard so the ender dragon cannot destroy the rig (harness fix, no product behaviour changed); 57 tests (+1, red 51022653704 56 passed/1 failed, intermediate e2e red 51025568902, green 51034005298 GitHub; fmt/clippy/package x2 66,211 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 a90ed47edf8777a364a831dd02e1065ddbb7abd18db270c52bfad073f289b13a."""
+
+[[versions]]
 version = "0.1.12"
 published = "2026-12-22"
 game = "26.3"

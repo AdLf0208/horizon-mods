@@ -7,6 +7,7 @@ use std::cell::Cell;
 use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use mod_api::{CommandSource, ServerHost, Text};
 use serde::{Deserialize, Serialize};
@@ -22,6 +23,7 @@ use crate::lastpos::LastPositions;
 use crate::log::{Entry, StaffLog};
 use crate::messages::Messages;
 use crate::reports::Reports;
+use crate::save::Saver;
 use crate::staffmode::Modes;
 use crate::vanish::Vanish;
 use crate::whispers::WhisperLog;
@@ -98,15 +100,19 @@ pub struct State {
     /// Frozen players to put back at their anchor at the tick's end.
     pub pull_back: Vec<u128>,
     pub lag: LagState,
+    pub aim: crate::aim::Monitor,
     pub xray: XrayState,
     pub xray_dirty: bool,
+    /// More records than this and the next save trims them.
+    xray_trim_over: usize,
+    pub xray_saver: Saver<XrayState>,
     pub xray_alerts: Vec<crate::xray::Alert>,
     pub online_names: HashMap<u128, String>,
-    pub block_states: HashMap<mod_api::BlockState, std::sync::Arc<str>>,
     pub ticks: u64,
     /// Incremented once a second on the global tick; each player's region runs its per-second
     /// housekeeping (lost powers, staff-mode restore retry, vanish fire/air) once per epoch.
     pub second_epoch: u64,
+    pub activity: HashMap<u128, crate::player_activity::Track>,
     pub second_seeded: bool,
     pub second_pending: BTreeSet<u128>,
     pub player_second: HashMap<u128, u64>,
@@ -134,7 +140,9 @@ impl State {
             eprintln!("[staff-tools] {e}");
             Toggles::default()
         });
-        Self {
+        let xray_path = dir.join("xray.json");
+        let (xray, unmoved) = load_xray(&xray_path);
+        let mut state = Self {
             dir: dir.to_owned(),
             config,
             messages,
@@ -167,20 +175,23 @@ impl State {
             anchors: HashMap::new(),
             pull_back: Vec::new(),
             lag: LagState::default(),
-            xray: store::read_json(&dir.join("xray.json")).unwrap_or_else(|e| {
-                eprintln!("[staff-tools] {e}");
-                XrayState::default()
-            }),
+            aim: Default::default(),
+            xray,
             xray_dirty: false,
+            xray_trim_over: crate::xray::MAX_PLAYERS,
+            xray_saver: xray_saver(xray_path, unmoved),
             xray_alerts: Vec::new(),
             online_names: HashMap::new(),
-            block_states: HashMap::new(),
             ticks: 0,
             second_epoch: 0,
+            activity: HashMap::new(),
             second_seeded: false,
             second_pending: BTreeSet::new(),
             player_second: HashMap::new(),
-        }
+        };
+        // An old file is cut down here, off the tick.
+        state.trim_xray();
+        state
     }
 
     pub fn frozen(&self, uuid: u128) -> bool {
@@ -191,11 +202,33 @@ impl State {
         self.vanish.as_ref().is_ok_and(|v| v.is(uuid))
     }
 
-    pub fn save_xray(&mut self) {
-        self.xray_dirty = false;
-        if let Err(e) = store::write_json(&self.dir.join("xray.json"), &self.xray) {
-            eprintln!("[staff-tools] xray.json: {e}");
+    /// Cuts the records down to `MAX_PLAYERS` once there are over `xray_trim_over`.
+    fn trim_xray(&mut self) {
+        if self.xray.players.len() <= self.xray_trim_over {
+            return;
         }
+        // Without all of `frozen.json` there is no telling whose records are needed.
+        let Some(freeze) = self.freeze.as_ref().ok().filter(|f| f.complete) else {
+            return;
+        };
+        let (threshold, now) = (self.config.xray.alert_threshold, store::now_ms());
+        self.xray.trim(crate::xray::MAX_PLAYERS, |id, record| {
+            store::parse_uuid(id).is_some_and(|u| freeze.is(u))
+                || record.overworld.last_alert_ms > 0
+                || record.nether.last_alert_ms > 0
+                || !crate::command::review_reasons(record, threshold, now).is_empty()
+        });
+        // Counted from what had to stay, so many kept records don't mean a trim at every save.
+        self.xray_trim_over =
+            self.xray.players.len().max(crate::xray::MAX_PLAYERS) + crate::xray::TRIM_SLACK;
+    }
+
+    /// Hands a copy of the records to the writer: hooks call this under the state lock,
+    /// so nothing here may wait for the disk.
+    pub fn save_xray(&mut self) {
+        self.trim_xray();
+        self.xray_saver.save(self.xray.clone());
+        self.xray_dirty = false;
     }
 
     pub fn save_toggles(&self) {
@@ -203,6 +236,55 @@ impl State {
             eprintln!("[staff-tools] {e}");
         }
     }
+}
+
+/// The records, and whether a file that can't be read is still in the way of saving them.
+fn load_xray(path: &Path) -> (XrayState, bool) {
+    let error = match store::read_json(path) {
+        Ok(xray) => return (xray, false),
+        Err(error) => error,
+    };
+    let unmoved = match move_aside(path) {
+        Ok(kept) => {
+            eprintln!(
+                "[staff-tools] !! {error}: kept as {}, starting with no records",
+                kept.display()
+            );
+            false
+        }
+        Err(e) => {
+            eprintln!("[staff-tools] !! {error}: not written over until it can be moved ({e})");
+            true
+        }
+    };
+    (XrayState::default(), unmoved)
+}
+
+/// Renames `path` to a name nothing else has.
+fn move_aside(path: &Path) -> std::io::Result<PathBuf> {
+    let now = store::now_ms();
+    let mut n = 0;
+    let kept = loop {
+        let kept = path.with_extension(format!("json.unreadable-{now}-{n}"));
+        if !kept.try_exists()? {
+            break kept;
+        }
+        n += 1;
+    };
+    std::fs::rename(path, &kept)?;
+    Ok(kept)
+}
+
+fn xray_saver(path: PathBuf, unmoved: bool) -> Saver<XrayState> {
+    let unmoved = AtomicBool::new(unmoved);
+    Saver::new(move |xray| {
+        if unmoved.load(Ordering::Relaxed) {
+            move_aside(&path)?;
+            unmoved.store(false, Ordering::Relaxed);
+        }
+        let bytes = serde_json::to_vec(xray).map_err(std::io::Error::other)?;
+        store::write_atomic_private(&path, &bytes)
+    })
 }
 
 static STATE: Mutex<Option<State>> = Mutex::new(None);
@@ -231,10 +313,16 @@ pub fn with<R>(f: impl FnOnce(&mut State) -> R) -> Option<R> {
 }
 
 pub fn set(state: Option<State>) {
+    // The old one is dropped with the lock released: dropping it waits for its writers.
+    drop(replace(state));
+}
+
+/// Puts `state` in place and hands back what was there.
+pub fn replace(state: Option<State>) -> Option<State> {
     if state.is_none() {
         crate::lag::reset_atomics();
     }
-    *STATE.lock().unwrap_or_else(|e| e.into_inner()) = state;
+    std::mem::replace(&mut *STATE.lock().unwrap_or_else(|e| e.into_inner()), state)
 }
 
 /// The mod's state is one global: tests that set it run one at a time across every module.
@@ -390,4 +478,105 @@ pub fn find_player(host: &dyn ServerHost, name: &str) -> Option<(u128, String)> 
         return Some((profile.uuid, profile.name));
     }
     with(|s| s.last.as_ref().ok().and_then(|l| l.find(name))).flatten()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn mined(dir: &Path, players: usize) -> State {
+        let mut state = State::open(dir, None, Default::default(), Default::default());
+        for n in 0..players as u128 {
+            state.xray.players.entry(store::uuid_string(n)).or_default();
+        }
+        state
+    }
+
+    fn records(dir: &Path) -> usize {
+        let written: XrayState = store::read_json(&dir.join("xray.json")).unwrap();
+        written.players.len()
+    }
+
+    #[test]
+    fn an_old_file_is_trimmed_at_load_and_saves_trim_past_the_slack() {
+        use crate::xray::{MAX_PLAYERS, TRIM_SLACK};
+        let dir = store::scratch("xray-old");
+        let mut old = XrayState::default();
+        for n in 0..MAX_PLAYERS as u128 + 100 {
+            old.players.entry(store::uuid_string(n)).or_default();
+        }
+        store::write_json(&dir.join("xray.json"), &old).unwrap();
+        let mut state = mined(&dir, 0);
+        assert_eq!(state.xray.players.len(), MAX_PLAYERS);
+        for n in 0..=TRIM_SLACK as u128 {
+            let key = store::uuid_string(u128::MAX - n);
+            state.xray.players.entry(key).or_default();
+        }
+        state.save_xray();
+        drop(state);
+        assert_eq!(records(&dir), MAX_PLAYERS);
+    }
+
+    #[test]
+    fn an_unreadable_frozen_file_trims_nobody() {
+        let dir = store::scratch("xray-frozen-unreadable");
+        // A directory can't be read as a file.
+        std::fs::create_dir(dir.join("frozen.json")).unwrap();
+        let players = crate::xray::MAX_PLAYERS * 2;
+        let mut state = mined(&dir, players);
+        state.save_xray();
+        drop(state);
+        assert_eq!(records(&dir), players);
+    }
+
+    #[test]
+    fn a_damaged_frozen_file_trims_nobody_until_its_copy_is_gone() {
+        let dir = store::scratch("xray-frozen-damaged");
+        let players = crate::xray::MAX_PLAYERS + 100;
+        drop({
+            let mut state = mined(&dir, players);
+            state.xray_trim_over = usize::MAX;
+            state.save_xray();
+            state
+        });
+        // Cut off before the frozen player's UUID.
+        std::fs::write(dir.join("frozen.json"), "{\"0000").unwrap();
+        // The start that salvages it, and the next one, which reads what was salvaged.
+        for start in 1..=2 {
+            let state = State::open(&dir, None, Default::default(), Default::default());
+            assert_eq!(state.xray.players.len(), players, "start {start}");
+        }
+        std::fs::remove_file(dir.join("frozen.json.broken")).unwrap();
+        let state = State::open(&dir, None, Default::default(), Default::default());
+        assert_eq!(state.xray.players.len(), crate::xray::MAX_PLAYERS);
+    }
+
+    #[test]
+    fn records_that_must_stay_do_not_cause_a_trim_at_every_save() {
+        use crate::xray::{MAX_PLAYERS, TRIM_SLACK};
+        let mut state = mined(&store::scratch("xray-all-kept"), MAX_PLAYERS + 1);
+        for record in state.xray.players.values_mut() {
+            std::sync::Arc::make_mut(record).overworld.last_alert_ms = 1;
+        }
+        state.save_xray();
+        assert_eq!(state.xray.players.len(), MAX_PLAYERS + 1);
+        assert_eq!(state.xray_trim_over, MAX_PLAYERS + 1 + TRIM_SLACK);
+    }
+
+    #[test]
+    fn an_unreadable_xray_file_is_kept() {
+        let dir = store::scratch("xray-unreadable");
+        std::fs::write(dir.join("xray.json"), "{\"players\":").unwrap();
+        let mut state = mined(&dir, 1);
+        state.save_xray();
+        drop(state);
+        assert_eq!(records(&dir), 1);
+        let kept: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().path())
+            .filter(|p| p.to_string_lossy().contains("xray.json.unreadable-"))
+            .collect();
+        assert_eq!(kept.len(), 1);
+        assert_eq!(std::fs::read(&kept[0]).unwrap(), b"{\"players\":");
+    }
 }

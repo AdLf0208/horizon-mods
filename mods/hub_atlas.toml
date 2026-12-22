@@ -1,0 +1,44 @@
+id = "hub_atlas"
+kind = "native-mod"
+name = "Hub Atlas"
+summary = "A locked-down fork of World Atlas for one server: surface map only, player radar only, minimap, world map, waypoints and PNG export."
+description = """
+A fork of [World Atlas](https://playhorizon.dev/mods/world_atlas) 0.4.1 by **publicusr** ([source](https://github.com/publicusr/atlas), MIT), changed for the Hub server. All credit for the map itself goes to publicusr; if you want the full mod, install World Atlas.
+
+Changes from World Atlas 0.4.1:
+- id and asset namespace `world_atlas` → `hub_atlas` (the registry id belongs to the original);
+- built as a native mod for Horizon 11cd443 instead of wasm;
+- settings locked and hidden: **surface map only** (no caves), **radar of players only** (no mobs, no items), no overlays and no seed exploring; the map bar keeps only PNG export. Minimap on/off and zoom keys stay;
+- **no coordinates** anywhere (map, minimap, waypoints; a shared waypoint is a code);
+- on a server that sends a perk list through `serverkeys`, the map, minimap and waypoints open only with the perk *Cartographer*; in single player and on servers without that list nothing is locked;
+- interface in English, Ukrainian and Russian.
+
+This is a *weaker* map than the original on purpose, so a survival server can allow a map without x-ray-like views.
+
+## Multiplayer warning
+A minimap and a player radar are utilities. Some servers don't allow them: check a server's rules before you use it there. The mod doesn't hide itself
+from a server.
+
+## What it does and doesn't do
+- **Files:** the map tiles and waypoints it saves in the mod's own data folder, and PNG exports you ask for.
+- **Network:** no connections of its own; it only reads the perk list `serverkeys` received over the game's connection.
+- No telemetry, no downloads, nothing started.
+
+MIT, keeping publicusr's copyright (`LICENSE`); the changes are listed in `FORK.md`.
+"""
+authors = ["publicusr", "roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/hub-atlas-horizon"
+icon = "icons/hub_atlas.png"
+categories = ["utility"]
+tags = ["minimap", "world-map", "waypoints", "fork", "server"]
+
+[[versions]]
+version = "0.4.1-hub.3"
+published = "2026-12-22"
+game = "26.3"
+file = "hub_atlas-0.4.1-hub.3.hmod"
+sha256 = "fbcd63b636419a30c2d418aa628052c1c3b19a8bb7345a023180e04327d44ce3"
+changelog = "First registry release of the fork: World Atlas 0.4.1 with locked settings, no coordinates and the Cartographer perk gate, as a native mod for Horizon Nightly 2026-12-06 (11cd443)."

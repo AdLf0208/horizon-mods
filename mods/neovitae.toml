@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "f2023002bf946c92720b4d7d0c7bfe2aedf5c46c0827568166cca9b3dedccf12"
+changelog = """Blood, Sweat and Tears disc recipe (0.2.35): BLOOD_SWEAT_AND_TEARS entry on the tier-5 altar, one minecraft:music_disc_cat -> neovitae:blood_sweat_and_tears at exactly 2,000 LP (400 ticks at 5/tick, tank 0), minTier 5; carried disc item assets/data/jukebox_song/lang/tab; 130 tests (+1, red 51005989825 E0425, intermediate 51007487461 harness-only, green 51016467437 GitHub; fmt/clippy/package x2 263,180 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 28 frames read-open/deleted). Package sha256 f2023002bf946c92720b4d7d0c7bfe2aedf5c46c0827568166cca9b3dedccf12. Gap: sound event/ogg not carried (plays silently)."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-22"
 game = "26.3"

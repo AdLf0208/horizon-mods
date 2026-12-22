@@ -20,6 +20,8 @@ pub struct Frozen {
 pub struct Freeze {
     path: PathBuf,
     data: BTreeMap<String, Frozen>,
+    /// False while a damaged `frozen.json` is kept aside: someone frozen may be missing here.
+    pub complete: bool,
 }
 
 impl Freeze {
@@ -39,7 +41,19 @@ impl Freeze {
                 })
                 .collect()
         })?;
-        Ok(Self { path, data })
+        let complete = !store::kept_aside(&path);
+        if !complete {
+            eprintln!(
+                "[staff-tools] a damaged copy of {} is still there: no mining records are dropped \
+                 until it is checked and removed.",
+                path.display()
+            );
+        }
+        Ok(Self {
+            path,
+            data,
+            complete,
+        })
     }
 
     /// Everyone frozen: UUID and the entry.

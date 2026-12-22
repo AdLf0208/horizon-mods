@@ -22,6 +22,12 @@ any server: the server sends them nothing.
   comes back from its new address with it; the old key then opens nothing.
 - **No port is opened** until the first voice chat client asks. Then the relay binds `bind:port` (UDP).
 
+## Regional servers and hidden players
+
+The global tick starts the relay on the first compatible request and refreshes the positions of voice participants.
+A hidden player leaves voice chat when the server observes the hide. This also revokes their group membership and
+UDP key. Once visible again, they can request a new secret (reconnect if the client does not retry).
+
 ## Config
 
 `config/voicechat_server.toml`, beside `server.properties`, written with its defaults the first time the server
