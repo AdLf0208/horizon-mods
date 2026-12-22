@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-22"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "9e67cada91ca56c62f2600de523e368e87d61c27c78fea2aab72948f627dc549"
+changelog = """Filter ghost slot entry removal (0.2.44): shift-right click on the screen filter ghost slot drops the shown entry from every item side's filter list, clearing to all-match when the list empties; 141 tests (+2); red 50943693937 (139 passed, 2 failed EXIT:101), fmt red 50940159585; green 50956297575 on Sengi (fmt/clippy EXIT:0, 141 passed, 0 warnings, package x2 identical 211,175 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 14 frames, 1 read-open); family counterfactual 50960231708 SELFTEST=screenfilterdrop FAIL EXIT:1; in-game slot stone -> shift-right -> dirt, readback filter minecraft:dirt, window +10/10 source 16->15->5->15, second click none. Package sha256 9e67cada91ca56c62f2600de523e368e87d61c27c78fea2aab72948f627dc549.
+"""
+
+[[versions]]
 version = "0.2.43"
 published = "2026-12-21"
 game = "26.3"
