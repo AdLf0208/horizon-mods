@@ -1,0 +1,38 @@
+id = "coffin"
+kind = "native-mod"
+name = "Coffin"
+summary = "When you die, your items wait in a coffin at the place of your death."
+description = """
+When you die, your items wait in a coffin at the place of your death.
+
+- Your whole inventory, armour and off hand go into a coffin block instead of dropping on the ground.
+- Right-click it to take your items back. Only its owner or an operator can open it or break it with items inside.
+- Fire and explosions don't destroy it.
+- If no valid place is found, items drop as in the normal game. With `keepInventory` on, no coffin appears.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change.
+
+## Language
+
+Part of the in-game text is in Spanish only for now.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/coffin"
+icon = "icons/coffin.png"
+categories = ["game-mechanics"]
+tags = ["death", "grave", "inventory"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "coffin-0.1.0.hmod"
+sha256 = "06f71b625629f060010620566312f01eac5c27cc23c7a63b07a88b3fb8292630"
+changelog = "First release."
