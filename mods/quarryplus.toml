@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-22"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "2debbf73627c52a5f68d8d9aa1ae4114d64b56f5a9fd88404c7d916d61895536"
+changelog = """Placeholder chain break on player removal (0.2.39): runtime state_block_name, soft_neighbours shared with soft_chain_step, soft_chain_all(seed, is_soft, budget) runs the chain to its end; lib.rs player_destroyed_block removes a broken soft block's 26-connected chain via LevelRef::remove_block; phase AP10 27-cell sheet plus detached cell, all sheet cells air, detached kept; 140 tests (+2, red 51006284592 4 E0425, intermediate reds 51019285112 seed defect and 51023373379 E0308, green 51024443655 GitHub + AP10 inversion 51033989713 FAIL EXIT:1; fmt/clippy/package x2 137,912 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 23 frames read-open/deleted). Package sha256 2debbf73627c52a5f68d8d9aa1ae4114d64b56f5a9fd88404c7d916d61895536. Gaps: level-side removals not heard (pin surface absent); delayed rescheduling not reproduced."""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-22"
 game = "26.3"
