@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.12"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "cb14c8c42be9a238a61e506897c669861b0e7c3de2261870444546d515500efc"
+changelog = """Terrain skeleton ceiling slab (0.1.12): ceiling_bottom/ceiling_solid/terrain_solid rules write every solid y including the ceiling run above y 231; 39 tests (+1); red 50951902732 (38 passed, 1 failed EXIT:101); intermediate 50950206181 fmt, 50958498054 clippy; green 50963093899 on GitHub (fmt/clippy EXIT:0, 39 passed, 0 warnings, package x2 identical 103,968 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted); in-game honeycomb at y 231-232, air below, top y254-255 2 blocks, client reads y250 honeycomb/y230 air. Package sha256 cb14c8c42be9a238a61e506897c669861b0e7c3de2261870444546d515500efc.
+"""
+
+[[versions]]
 version = "0.1.11"
 published = "2026-12-22"
 game = "26.3"
