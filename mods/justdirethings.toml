@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "174d322b814f5fd1bcfaba6e747ee3e8d2782c3e6a349965faee43835017f140"
+changelog = """The Simple Dropper T1 (0.2.27): justdirethings:droppert1 drops items into the faced hopper two per cycle (8->16), configured drop 5 finishes slot in two cycles, facing up feeds nothing, carried recipe crafted with ingredients consumed; 117 tests (+4); red 50933687353 (113 passed, 4 failed EXIT:101); iterations 50940246518 fmt, 50946281811 E0119; green 50948305670 (fmt/clippy EXIT:0, 117 passed, 0 warnings, package x2 identical 186,705 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted + 31 manifest hashes); family counterfactual 50959256057 on Sengi SELFTEST=dropper FAIL EXIT:1. Package sha256 174d322b814f5fd1bcfaba6e747ee3e8d2782c3e6a349965faee43835017f140.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
