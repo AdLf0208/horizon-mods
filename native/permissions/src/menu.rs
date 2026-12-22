@@ -176,7 +176,6 @@ fn items(
             }
         };
     }
-    out[back] = stack(host, "minecraft:arrow", &m("menu-close", &[]), &[]);
     for (slot, key) in [(PREVIOUS, "menu-previous"), (NEXT, "menu-next")] {
         if let Some(target) = destination(slot, page, pages) {
             let name = m(key, &[("page", &(target + 1).to_string())]);
@@ -257,10 +256,6 @@ pub fn clicked(host: &mut dyn ServerHost, uuid: u128, window: i32, slot: i32, mo
     else {
         return;
     };
-    if slot == footer(view.shown.len(), view.pages) as i32 {
-        host.close_menu(uuid);
-        return;
-    }
     let Some(player) = host.player(uuid) else {
         return;
     };
