@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "6bf0f5274868e4684fffbe587f6df4bf5b40d069053058dcd1870bb7f18671b3"
+changelog = """Vengeance Spirit and Box of Eternal Closure capture: evilcraft:vengeance_spirit living content type (copies minecraft:zombie, SpiritData attachment with inner entity, remaining life, frost; frost pauses life, life end removes it); box_of_eternal_closure block entity searches 10 blocks for nearest frozen non-swarm spirit, pulls 0.25 blocks/tick, captures inner id when box grown by 0.5 reaches it; survival break drop carries custom_data spirit, placing merges back; /evilcraft spirit and box readouts; 172 tests, 0 warnings; hosted red 50637703367 (166 passed 5 failed), green 50709202127 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (frozen zombie 9 blocks captured, 12 blocks not target, unfrozen 6 blocks never taken; Spirit Furnace reads zombie; Spirit Reanimator 2,500 mB -> spirit_spawn_egg@1 zombie) and SELFTEST=1 / SELFTEST=spirit EXIT:1. Package 426,310 B, sha256 6bf0f5274868e4684fffbe587f6df4bf5b40d069053058dcd1870bb7f18671b3, verify-sdk 1/1, check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-20"
 game = "26.3"

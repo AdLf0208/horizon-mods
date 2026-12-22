@@ -29,6 +29,48 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-22"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "9e67cada91ca56c62f2600de523e368e87d61c27c78fea2aab72948f627dc549"
+changelog = """Filter ghost slot entry removal (0.2.44): shift-right click on the screen filter ghost slot drops the shown entry from every item side's filter list, clearing to all-match when the list empties; 141 tests (+2); red 50943693937 (139 passed, 2 failed EXIT:101), fmt red 50940159585; green 50956297575 on Sengi (fmt/clippy EXIT:0, 141 passed, 0 warnings, package x2 identical 211,175 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 14 frames, 1 read-open); family counterfactual 50960231708 SELFTEST=screenfilterdrop FAIL EXIT:1; in-game slot stone -> shift-right -> dirt, readback filter minecraft:dirt, window +10/10 source 16->15->5->15, second click none. Package sha256 9e67cada91ca56c62f2600de523e368e87d61c27c78fea2aab72948f627dc549.
+"""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-21"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "47458d7ee7ed0fcde22bdbd6c1b1308e291e207d01817f3ac4e29fa45db741a1"
+changelog = """Item entry's indexed-filter selection from the controller screen: shift click on a channel's filter ghost slot advances every item connector side's filterIndex Off -> 1 -> 2 -> 3 -> 4 -> Off; runtime index_click, next_filter_index, Channel::with_cycled_filter_index, 2 tests; network.rs filter-slot click branch; e2e phase BG. In game channel 0 entry lines after one shift click read idx 1 and destination stone +10, source 10->0; after second shift click idx 2 and destination dirt +11, stone +0 (stone stays, dirt 11->0, stone 16->16 differential). Red hosted 50798866321 (cargo test EXIT:101, 14 errors naming new symbols); green 50818564142 (139 passed 0 failed, clippy 0 warnings, package x2 identical 210,192 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1); family counterfactual 50830364870 (screenentryindex FAIL EXIT:1); 2 frames read-open/deleted. Package sha256 47458d7ee7ed0fcde22bdbd6c1b1308e291e207d01817f3ac4e29fa45db741a1."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-21"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "11cd2e5750c84cfe0668dbbc1b4e6f76a2795865653ae86e6f9a9e2c3cefca66"
+changelog = """Screen index filter: controller menu gains a three-row layout (MENU_ROWS, INDEX_SLOT_START, screen_index_slot, indexed_filter_after) with an indexed filter row; phase BF in game: stone in indexed slot 0 via screen click reads minecraft:stone, readout "indexed filter 1: minecraft:stone" / "filter all, idx 1, single", destination +10, source 16->6; right click clears; dirt in slot 0 gives destination +0, source 6->6. 2 new runtime tests (137 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50754485733 (16x E0425 EXIT:101), fmt attempt 50755737838, green 50759228483 (137 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=1 read-open/deleted, generic SELFTEST=1 FAIL EXIT:1, family SELFTEST 50773216772 selftest_name=screenindex FAIL EXIT:1). Package 208,699 B sha256 11cd2e5750c84cfe0668dbbc1b4e6f76a2795865653ae86e6f9a9e2c3cefca66."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-21"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "b0b95154a7e77345758e3f689885fb8466f8b65f71a032d1da3aaf3902205a2c"
+changelog = """Controller screen channel remove button: upstream remove x (GuiController -> TileEntityController.removeChannel) mapped to middle click (pin CLONE mode 3 button 2); ScreenClick::Remove, removed_channel, channel entries dropped; 135 tests, 0 warnings; hosted red 50713183089 (3 new-name errors), green 50731747511 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (after middle click 0 channels enabled, no channel-0 lines, destinations +0 over 100 ticks, channel re-typed to item reads 0 connectors) and family SELFTEST=screenremove EXIT:1 (50740683682). Package built twice byte-identical (207,307 B, sha256 b0b95154a7e77345758e3f689885fb8466f8b65f71a032d1da3aaf3902205a2c), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "f3f114ba099a9a17960ebb9583437a8b5fad5488919b12c74cdc6afcf9a3e7a0"
+changelog = """Controller screen channel copy/paste: shift-right click used channel copies it, shift-right click unused channel pastes kind/name/mode/all connector sides starting disabled as upstream pasteChannel; 134 tests, 0 warnings; hosted red 50659859619 (9 missing symbols), green 50681800814 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=screenpaste 50687862642 EXIT:1. Package built twice byte-identical (206,494 B, sha256 f3f114ba099a9a17960ebb9583437a8b5fad5488919b12c74cdc6afcf9a3e7a0), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-20"
 game = "26.3"

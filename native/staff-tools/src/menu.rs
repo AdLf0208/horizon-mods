@@ -9,7 +9,6 @@ use crate::{perm, store};
 /// Reports a menu page: five rows, the sixth for the buttons.
 const PER_PAGE: usize = 45;
 const PREVIOUS: usize = 45;
-const CLOSE: usize = 49;
 const NEXT: usize = 53;
 
 /// One `item` of this world, None for an unknown id.
@@ -127,7 +126,6 @@ pub fn open_reports(host: &mut dyn ServerHost, viewer: u128, page: usize) {
     if page > 1 {
         items[PREVIOUS] = keyed(host, "minecraft:arrow", "menu-previous", &[]);
     }
-    items[CLOSE] = keyed(host, "minecraft:barrier", "menu-close", &[]);
     if page < pages {
         items[NEXT] = keyed(host, "minecraft:arrow", "menu-next", &[]);
     }
@@ -161,7 +159,6 @@ pub fn clicked(host: &mut dyn ServerHost, viewer: u128, window: i32, slot: i32) 
     match slot {
         PREVIOUS if page > 1 => open_reports(host, viewer, page - 1),
         NEXT if page < pages => open_reports(host, viewer, page + 1),
-        CLOSE => host.close_menu(viewer),
         s if s < PER_PAGE => {
             let entry = state::with(|state| state.reports.page(page, PER_PAGE).2.get(s).cloned());
             if let Some(Some(entry)) = entry {
