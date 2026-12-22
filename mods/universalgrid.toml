@@ -16,6 +16,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-21"
+game = "26.3"
+file = "universalgrid.hmod"
+sha256 = "5ab2b42e42a66cd7acdc82414cc480f34e814d20dd91aea95043de603350c13b"
+changelog = """Selector tab sprites: the jar's three 32x26 tab sprites carried byte for byte and drawn through the pin's Draw::sprite in the selector, replacing plain fill boxes; upstream rule kept (selected tab for hovered entry, bottom variant for last entry, unselected otherwise); runtime test + support + three carried PNGs + e2e M sprite frames and assertions. 18 tests, 0 clippy warnings; hosted red 50740091773 (17 passed 1 failed not implemented EXIT:101), green 50766235088 SHOT_GATE=PASS frames=16 (7 read-open/deleted), default e2e PASS EXIT:0 (idle entry 0/1/2 dominant 139,139,139; hover-1 entry 1 dominant 198,198,198; hover-2 entry 2 dominant 198,198,198; backdrop at ring middle 75,75,78; crafting and monitor entries stayed and named parent items not shipped), inverted SELFTEST FAIL EXIT:1 (selftest M tab sprite drawn failed as designed). Package built twice byte-identical (42,100 B, sha256 5ab2b42e42a66cd7acdc82414cc480f34e814d20dd91aea95043de603350c13b), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-18"
 game = "26.3"
