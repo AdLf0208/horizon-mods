@@ -34,6 +34,39 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "33901051a1be2addad2da516266caa4b1f87c7313aec8733de1f296483fbbbb4"
+changelog = """The roller's block renderer (0.2.27): runtime pose/shape table/draw plan + tests; roller.rs render patch/draw/readout/test; board.rs roller_render command; new roller_texture.png; e2e AC2 leg. In game: empty/empty changed=0; rice sheet changed=800 bounds=0,130,160,5; soy-sauce spice changed=30 bounds=34,133,123,2; plan readouts items=0 plan=none / 1 box 2.40,0.00,1.28..13.60,0.16,14.72 tint=E6EDE8 / 2 item sushigocrafting:soy_sauce at 0.92,0.00,0.15. Red 50775604355 (108 passed 4 failed EXIT:101; iterations 50780252313, 50798202213, 50812464395, 50821021022); green 50851432426 (112 passed 0 failed, clippy 0 warnings, package x2 identical 405,865 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 43 frames, 5 frames read-open/deleted). Package sha256 33901051a1be2addad2da516266caa4b1f87c7313aec8733de1f296483fbbbb4."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "e2db2ecccf9ac30bb14ee28bd2023bfae9cbdd7e74652fb8436b744c99822657"
+changelog = """Weight selector's discovered pointer: runtime rule the_selector_reads_the_discovered_weight_of_the_selected_type + test; roller.rs read-only discovery read and draw; e2e AB3 with SELFTEST selection. 108 tests, 0 clippy warnings; hosted red 50739817900 (107 passed 1 failed EXIT:101), green 50762871218 SHOT_GATE=PASS frames=37 (3 read-open/deleted), default e2e PASS EXIT:0 (slot 1 before/after discovery changed=18 bounds=0,3,6,3; slot 2 changed=12 bounds=0,44,6,2; after moving slot 1's weight: discovered row changed=0, weight pointer bounds=0,41,6,19, readout weights=0,1,0,0,0,0), inverted SELFTEST=1 FAIL EXIT:1 (discovered pointer markers is 2, expected 1). Package built twice byte-identical (395,306 B, sha256 e2db2ecccf9ac30bb14ee28bd2023bfae9cbdd7e74652fb8436b744c99822657), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "ee96e03075ae5352772e498e7678c5c91bc9b868091443025dcef70dd15cc975"
+changelog = """Weight discovery: SushiWeightDiscoveryCapability typed player AttachmentType<BTreeMap<String,u32>> (sushi_weight_discovery, compound codec, copy-on-death, synced), recorded on first perfect roll via runtime::new_discoveries, read back by /sushigocrafting discovery; notification via action bar (no toast creation surface at pin; semantic difference recorded); 107 tests, 0 warnings; hosted red 50713000352 (105 passed 2 failed), green 50728159672 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (action bar after perfect roll expected none). Package built twice byte-identical (393,782 B, sha256 ee96e03075ae5352772e498e7678c5c91bc9b868091443025dcef70dd15cc975), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "4f6f3bec245e43050e3c60262cb103ba52f90988ad6165537521c8f3509dd209"
+changelog = """Food tooltip: runtime food_tooltip/weight_marker/weight_marker_color/food_tags plus food::FoodTooltip TooltipAppender on minecraft:food for package foods; ingredients header, per-ingredient weight marker and color, spices, four balance tags, shift hint or effect list (hunger/saturation under alt); lang keys carried; 105 tests, 0 warnings; hosted red 50665052915 (102 passed 3 failed), green 50686817337 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (maki tooltip 9 lines vs stick 1, bounds 30/294 vs 30/72) and SELFTEST EXIT:1 (maki height 294 expected 324). Package built twice byte-identical (390,260 B, sha256 4f6f3bec245e43050e3c60262cb103ba52f90988ad6165537521c8f3509dd209), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"
