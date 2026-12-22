@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-22"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "fe6088ec4c34cda6707498549890b8121f330eebef4b0e5c658c45e27073538e"
+changelog = """Ice dragon loot tables + corpse harvest (0.2.16): DragonKind/dead_loot_table/harvest_items/ice dragon_loot rows, ice skull entity+item+renderer, both-kind harvest in glue; 110 tests (+5 across red 50987796190 105 passed/3 new fail), green 51013290303 Sengi + both new SELFTEST inversions EXIT:1; fmt/clippy/package x2 298,231 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0. Package sha256 fe6088ec4c34cda6707498549890b8121f330eebef4b0e5c658c45e27073538e."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-22"
 game = "26.3"
