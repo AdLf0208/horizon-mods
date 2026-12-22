@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "53023e927d3f59fd167925a3eb12abed144475a216f6d3c5b5070ae49a7aa377"
+changelog = """List filter menu (0.2.35): ListFilterPart menu with 18 ghost slots, dye buttons 2/1/1/2, shift-click fill, deny-list click, applied deny [stone] filter keeps stone while dirt crosses; 180 tests (+3); red 50939776562 (177 passed, 3 failed EXIT:101); green 50967108369 on GitHub (fmt/clippy EXIT:0, 180 passed, 0 warnings, package x2 identical 690,349 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase AL, SELFTEST FAIL EXIT:1, 7 frames read-open/deleted). Package sha256 53023e927d3f59fd167925a3eb12abed144475a216f6d3c5b5070ae49a7aa377.
+"""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-21"
 game = "26.3"
