@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-22"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "ff9c60de225ce8bd2362cc5995e3e151ac222e9587f97fc8c433354e3d8c5c85"
+changelog = """The bundled-cable post family (0.2.11): bundled_cable_post + relay posts implemented in runtime/glue, bundled-post e2e phase (cable channel 3 at 29 -> post 28 -> linked post 27, channel-3 relay lamp lit, channel-5 dark, drain, cut, six attachment states) with SELFTEST inversion; 93 tests. Red 50813474944 (E0425) / 50820625739 (fmt) / 50827868941 (92 passed 1 failed) / 50832097738 (e2e spool); green 50859492417 (fmt/clippy EXIT:0, 93 passed, 0 warnings, package x2 identical 259,832 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 ff9c60de225ce8bd2362cc5995e3e151ac222e9587f97fc8c433354e3d8c5c85.
+"""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-21"
 game = "26.3"
