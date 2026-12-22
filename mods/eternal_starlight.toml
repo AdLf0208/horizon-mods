@@ -33,6 +33,23 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "168cf96f7b2a3d92f607e129374b1785f0ba78f5fa652ab5f243f3ecb4fb4f6c"
+changelog = """Starcore block (0.2.26): carry starcore_block (diamond-block template light 10 map color 15, blockstate/model/texture/item definition, self-drop loot, name, pickaxe+beacon tags) and its compacting recipes starcore_block 9->1 shaped + starcore_from_starcore_block 1->9 shapeless; carried recipe table and beacon membership; in-game crafting assertions 9->1 / 1->9 with consumption, 8 cooking probes, placed block, drop 0->1; 49 tests +3 red 50981530728 (46 passed / 3 failed), fmt red 50983024535 fixed, green 50984373516 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 168cf96f7b2a3d92f607e129374b1785f0ba78f5fa652ab5f243f3ecb4fb4f6c."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-22"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "8cb68454f608ad3b52f8450467394d609bfa1a86266b303fea296bb4b987d517"
+changelog = """Deepsilver bars/grate + passive recipe tree (0.2.25): deepsilver_bars (6 models multipart) and deepsilver_grate (copper-grate shape), declarations/assets/loot/mining tags + 3 recipes; carried recipes moved to passive data tree so stonecutter station recipe table reads game resource root; in-game deepsilver_bars x16, grate x4, stonecutting recipe selected result x4 input 0 vs vanilla andesite differential, 4 blocks mined drop 0->1; 48 tests; green 50974759091 GitHub (fmt/clippy EXIT:0, 48 passed, 0 warnings, package x2 identical 274,339 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 8cb68454f608ad3b52f8450467394d609bfa1a86266b303fea296bb4b987d517.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-21"
 game = "26.3"
