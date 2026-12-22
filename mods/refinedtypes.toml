@@ -30,6 +30,24 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.11"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedtypes.hmod"
+sha256 = "c42428c553dc7affdc0e8bc95fc7f00dddb05c2bc4608bf8e250f90d7250d013"
+changelog = """Network Energizer recipe carried: refinedtypes:network_energizer from 8 copper blocks around refinedstorage:interface (parent now declares it); carried recipe table 108 of 108 crafts in game, control network_energizer with minecraft:dirt for minecraft:copper_block -> None x0, unknown id refused. Red hosted 50783929572 (36 passed 2 failed EXIT:101: missing network_energizer.json and count 107 vs 108; earlier fmt-only red 50782008938); green 50785406539 (38 passed 0 failed, clippy 0 warnings, package x2 identical 303,210 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 16 frames read-open/deleted). Package sha256 c42428c553dc7affdc0e8bc95fc7f00dddb05c2bc4608bf8e250f90d7250d013.
+"""
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedtypes.hmod"
+sha256 = "1d3d75915c1a7eca69f657e56c47b8378c6c135ac31a548ee9c26b7e6f4efb20"
+changelog = """Energizer payload integer types in game: src/support.rs load_energizer now reads through saved_buffer (saved_value: Long/Int/Byte, negative refused) instead of Tag::Long only, so placement, info line and tick agree; new unit test an_energizer_reads_its_buffer_from_every_integer_tag_a_payload_may_carry; e2e energizer_type_section (ENERGIZER_TYPE_ONLY=1, SELFTEST energizer-type) + place_item hardening. 36 tests, 0 clippy warnings; hosted red 50738283840 (35 passed 1 failed left 1000 right 500 EXIT:101), green 50756276620 SHOT_GATE=PASS frames=16 (read-open/deleted), default e2e PASS EXIT:0 (Int readout energizer 500/1000 active; Int saved buffer 52,64,20 block data 500L), inverted SELFTEST FAIL EXIT:1 (ENERGIZER_TYPE_NEGATIVE: Int Buffer restored 500, assertion is alive). Package built twice byte-identical (301,978 B, sha256 1d3d75915c1a7eca69f657e56c47b8378c6c135ac31a548ee9c26b7e6f4efb20), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-20"
 game = "26.3"
