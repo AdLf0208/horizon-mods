@@ -39,6 +39,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "a8cf738a0817559fc6beed93738f695d8784d378dadca1892a975e7835ab04bc"
+changelog = """Placeholder chain cap in game (0.2.38): resumable soft_chain_step / remove_leftover with NBT frontier read/write (no 4096 truncation), 4096-per-run pacing retained; 3 new tests; AP9 phase and SELFTEST=AP9; 138 tests, red 50979192616 compile errors, green 50988641112 GitHub + AP9 inversion 50994238151 EXIT:1, 22 frames read-open/deleted, package 136,088 B sha256 a8cf738a0817559fc6beed93738f695d8784d378dadca1892a975e7835ab04bc.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-21"
 game = "26.3"
