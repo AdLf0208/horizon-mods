@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "8c526cde408482990f6e6f4f54f06c86da23670cfd52650717e5edd70e4d29af"
+changelog = """Filter NBT matching mode (0.2.18): FilterNbtMode saved per-side mode read by Gate, component-signature matching, filter_<side>_nbt, /moderndynamics nbt, info readout, screen data slot + button, filter command writes whole stacks, data slots 30->36; in-game respect target 4/source 4 then ignore target 8/source 0; red 50952852892 (34 errors), green 50967589074 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, 48 tests, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1), package rebuild 50978616674 Sengi + family inversion SELFTEST=nbt 50984274238 FAIL EXIT:1; 13 frames read-open/deleted. Package sha256 8c526cde408482990f6e6f4f54f06c86da23670cfd52650717e5edd70e4d29af.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-22"
 game = "26.3"
