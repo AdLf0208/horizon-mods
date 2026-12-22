@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "655cd09d8f5f2dc476802fa5fe313e5323e199e6328b3e1fe758a5580a3a14f4"
+changelog = """Attribute filter menu plus air-click guard: the 0.2.32 menu code (Add / Add-inverted / Clear; ghost reference; 2 ghost slots upstream) was finished, proved in game, and the defect the proof exposed fixed: the item release a ctl click delivers with its block press opened the menu and left a chest screen open so the next interact refused; 0.2.33 carries the same-tick guard. 176 tests, 0 clippy warnings; hosted red 50487405054 (5 menu tests failed at todo!() EXIT:101) and 50751618806 (a_block_click_swallows_the_item_use_that_follows_it 175 passed 1 failed EXIT:101), green 50765335731 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (AJ filter menu: added_by from the ghost reference; far chest theurgy:mercury_shard x1, source keeps minecraft:stone x1 both ends parsed), inverted SELFTEST=1 FAIL EXIT:1 (first inversion phase E). Package built twice byte-identical (685,503 B, sha256 655cd09d8f5f2dc476802fa5fe313e5323e199e6328b3e1fe758a5580a3a14f4), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-19"
 game = "26.3"
