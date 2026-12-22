@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "0d659550c0f3336d0822fcbd68db56a76849b8e17c7ec3627a36a8a0de548a94"
+changelog = """Grass and fern crop family plus seagrass (0.2.38): 5 crop rows added, CROPS now 55, water census 13; carried grass/ferns/seagrass tables with 1.20->26.3 condition normalization; 74 tests (+2); red run 50937043304 (72 passed, 2 failed EXIT:101); green 50953783009 (74 passed, fmt/clippy EXIT:0, package x2 identical 546,264 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE frames=34, 1 frame read-open/deleted). Package sha256 0d659550c0f3336d0822fcbd68db56a76849b8e17c7ec3627a36a8a0de548a94.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-20"
 game = "26.3"
