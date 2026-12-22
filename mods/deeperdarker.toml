@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.27"
+published = "2026-12-22"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "d4eb7edface6b6ed0d6890915f4d30f622803e4866ceff5a57856643b9b790e4"
+changelog = """Sonorous staff enchantments (0.1.27): volume (+level/4 damage factor) and reverberation (+2*level/3 range factor) enchantment definitions over #deeperdarker:sonic_weapon carried with tag+lang (69 files), release_using reads ItemEnchantments + enchantment_level_for; in-game volume 4 golem 100->13 (87 vs 44), reverb 3 100->52 (48, range 21->64), off-axis control unchanged; 45 tests; red 50962511766 (E0425 unit EXIT:101); green 50968579744 Sengi + family inversion 50972591599 (FAIL EXIT:1), fmt/clippy EXIT:0, 0 warnings, package x2 identical 669,401 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, 13 frames read-open/deleted. Package sha256 d4eb7edface6b6ed0d6890915f4d30f622803e4866ceff5a57856643b9b790e4.
+"""
+
+[[versions]]
 version = "0.1.25"
 published = "2026-12-20"
 game = "26.3"
