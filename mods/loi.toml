@@ -1,0 +1,41 @@
+id = "loi"
+kind = "native-mod"
+name = "LOI"
+summary = "Lots of Items: a JEI-style recipe viewer. Every item beside your inventory, with search, recipes, uses, bookmarks and a + that fills the grid."
+description = """
+**LOI** (Lots of Items) is a recipe viewer in the spirit of JEI. Every item in the game sits beside your inventory, chests, workstations, modded machines and the creative inventory.
+
+- **Search**: by name or id, `@mod` to filter by mod, `-word` to exclude; case and accents don't matter.
+- **Recipes and uses**: left-click (or R) an item for its recipes, right-click (or U) for its uses, also on inventory slots. One tab per recipe type with its workstations, the whole crafting grid, furnace time and XP, and the chances, fluids, duration and energy of modded machines.
+- **The + button** moves the ingredients into the open grid (Shift: as many as possible). It is greyed out with the reason when it would do nothing, and turns missing ingredients red.
+- **Bookmarks** for items and for single recipes: drag items to the left, press A (Q on AZERTY), or click a recipe's star.
+- **Information pages** on how to get items that no recipe makes (copper golem, Nether star, elytra…), and your own notes.
+- **Movable recipe window**, recipes per page, rebindable keys, English and French.
+
+**Other mods need to do nothing.** LOI shows every recipe type, the displays and workstations a mod declares for Minecraft's recipe book, and fills its machines with the + when its menu takes a recipe. Items in the common `c:hidden_from_recipe_viewers` tag are left out of the list. Mod authors can name their recipe types and add information pages through lang files: see the [guide for mod authors](https://github.com/LOI-lots-of-items/LOI/blob/main/docs/mods.md).
+
+**Give mode** (off by default): clicking an item gives it, only in creative or with operator rights. Outside creative it sends the server's own `/give` command, so the server decides; LOI gives nothing a server would refuse.
+
+**What it does and doesn't do.** LOI opens no network connection of its own, starts no program and touches no file outside the game folder. It writes only `config/loi/` (bookmarks, window position, your notes) and its settings in `horizon-mods/.horizon-mod-data/loi/`. Between a server and a client that both have it, one game payload, `loi:can_give`, tells each player whether they may give themselves items. It works on the client alone; on a server it also adds the world's data pack recipes.
+
+**Multiplayer.** On a server, everything LOI changes goes through the game's own requests, which the server checks: the + asks the server to fill the grid, as Minecraft's recipe book does, and give mode sends `/give`. Some servers don't allow client mods or recipe viewers: check a server's rules before you play there with it.
+
+Native source mod: install it, then build it from the launcher's Mods page and confirm the native-code warning. Each version is pinned to one Horizon Nightly, named in its changelog.
+
+Inspired by [JEI](https://github.com/mezz/JustEnoughItems); a clean Rust implementation that shares no code or assets with it. MIT licence."""
+authors = ["Uroko"]
+owners = ["el-tome"]
+owner_ids = [130001845]
+license = "MIT"
+source = "https://github.com/LOI-lots-of-items/LOI"
+icon = "icons/loi.png"
+categories = ["utility"]
+tags = ["recipes", "recipe-viewer", "jei", "items", "search", "bookmarks", "inventory"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-22"
+game = "26.3"
+file = "loi-1.0.0.hmod"
+sha256 = "2540a72eb4097c50eb7fa5999a6fbf41e3ab7675bebcc68b918ac8a3afd1fba6"
+changelog = "First release. Pinned to Nightly 2026-12-20 (c666da0) and Horizon Mixins e59da90; native build proof in docs/VALIDATION.md."

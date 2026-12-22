@@ -42,6 +42,63 @@ changelog = """The snow_queen model row (0.2.58): SNOW_QUEEN const + MODELS row 
 """
 
 [[versions]]
+version = "0.2.57"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "27f1089ad4add40cb26aefbf3d2e2d2453d2da45d4d562086d1f7d27fa29d41d"
+changelog = """The helmet_crab data model (Gap 3): helmet_crab.json carried (variants [], sim 512, matrix input, twilight_prediction x1, rows armor_shard x8 / cod x24), model table test the_helmet_crab_model_carries_upstreams_table; in game self-aware helmet_crab model tier/data 1254, FE 2,000,000 -> 1,877,632 -> 1,755,264 (-122,368 = 239x512 each), base slot merged x20 -> x21 -> x22, cod x24 -> x48 in one slot, armor_shard row consumed its typed prediction writing nothing and was refused; SELFTEST leg EXIT:1 naming observed slots. Red hosted 50835671396 (84 passed 1 failed EXIT:101); green 50854925728 (85 passed 0 failed, clippy 0 warnings, package x2 identical 88,236 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, SHOT_GATE=PASS frames=1, frame read-open/deleted). Package sha256 27f1089ad4add40cb26aefbf3d2e2d2453d2da45d4d562086d1f7d27fa29d41d."""
+
+[[versions]]
+version = "0.2.56"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "d28c597fa09877f857a28c75caa6b1c61684f9acf67690009119a69bedbf45ab"
+changelog = """Fifty-fourth data model hostilenetworks:carminite_golem (twilightforest; variants [], sim 512, matrix input, twilight_prediction x1, towerwood x32 + iron_ingot x16; name Carminite Golem from Twilight Forest lang). In game readout model hostilenetworks:carminite_golem tier self_aware data 1254, base slot x18; FE 2000000 -> 1877632 -> 1755264 (-122,368 = 239x512 each); base slot x19 then x20; predictions fabricated iron_ingot x16 then x32 merged with every other output unchanged; towerwood row consumed its typed prediction writing nothing and twilightforest:towerwood refused. Red hosted 50812145324 (83 passed 1 failed EXIT:101); green 50816864612 (84 passed 0 failed, clippy 0 warnings, package x2 identical 88,032 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 1 frame read-open/deleted). Package sha256 d28c597fa09877f857a28c75caa6b1c61684f9acf67690009119a69bedbf45ab."""
+
+[[versions]]
+version = "0.2.55"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "e02c19eabcc8293e1d77bbc5ad28bd251c69fde8a79bf57e89c674f94f98010c"
+changelog = """Skeleton druid prediction model: chamber model table carries skeleton_druid (sim_cost 512, matrix input, twilight_prediction x1 base, rows torchberries x32 / bone x32 / skeleton_skull x4, optional rib_bone excluded). Red hosted 50746755268 (the_skeleton_druid_model_carries_upstreams_table FAILED, 82 passed 1 failed EXIT:101); green 50791794352 (83 passed 0 failed, clippy 0 warnings, package x2 identical 87,815 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, SHOT_GATE=PASS 1 frame read-open/deleted; in game FE 2,000,000->1,877,632->1,755,264, base slot x16->x18, bone x32->x64, skeleton_skull x4, torchberries refused). Package sha256 e02c19eabcc8293e1d77bbc5ad28bd251c69fde8a79bf57e89c674f94f98010c."""
+
+[[versions]]
+version = "0.2.54"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b05e6fbfa3458f08935372180f8adafdfe1245d5320659d6c6387311a94ca8e0"
+changelog = """death_tome model row: jar model death_tome sim 256, matrix input, twilight_prediction x1, rows paper x32 / book x16 / writable_book x4 / magic_map_focus x1; jar twilightforest folder corrected to 25 models; 82 tests, 0 warnings; hosted red 50729018303 (81 passed 1 failed), green 50730790743 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (chamber exact model death_tome tier self_aware data 1254; four runs at -61,184 FE each 2,000,000 -> 1,755,264; predictions fabricated paper x32->x64, book x16, four writable_book x1 stacks, magic_map_focus consumed prediction writing nothing) and SELFTEST EXIT:1. Package built twice byte-identical (87,516 B, sha256 b05e6fbfa3458f08935372180f8adafdfe1245d5320659d6c6387311a94ca8e0), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.53"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "824cd38985a8e9e9151d2045fb2a9c6ab8a5abca79d3f27e0356a0823b900ec3"
+changelog = """Deer model row (twilightforest): sim_cost 128, matrix input, twilight_prediction x1 base drop, rows raw_venison x32 + leather x24 non-optional (three optional rows excluded; variants naturalist:deer not carried); raw_venison row kept as data so leather keeps row index 1, outputs unchanged and game refuses raw_venison; 81 tests, 0 warnings; hosted red 50712325680 (80 passed 1 failed), green 50717045370 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (readout model hostilenetworks:deer tier self_aware data 1254; FE 2,000,000->1,969,408->1,938,816 = -239x128 each; base-drop slot merged x11/x12; leather x24->x48; raw_venison row consumed outputs unchanged, twilightforest:raw_venison refused) and SELFTEST EXIT:1. Package built twice byte-identical (87,134 B, sha256 824cd38985a8e9e9151d2045fb2a9c6ab8a5abca79d3f27e0356a0823b900ec3), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "9519dd1de29d9e3e71107c872aa3a95e5d954379f39a4bb1cff9b025f3ece571"
+changelog = """stable_ice_core model row: 15th built-in table row (variants ice_crystal/unstable_ice_core uncarried, sim_cost 256, matrix input, twilight_prediction x1 base drop, rows snowball x32 and ice x8); 80 tests, 0 warnings; hosted red 50681508296 (79 passed 1 failed), green 50698624199 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (model 2,000,000 FE data 1254; runs -61,184 FE = 239x256 each; base slot x9/x10; predictions snowball x32/x64 and ice x8/x16; earlier stacks unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (86,771 B, sha256 9519dd1de29d9e3e71107c872aa3a95e5d954379f39a4bb1cff9b025f3ece571), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "d598d37d21c42f24a5d3bd6e2e6f1a2d7ddd7a951541615492dc36185c6b3954"
+changelog = """redcap model row: 14th built-in model table row (twilightforest/redcap.json variants[] uncarried, sim_cost 512, prediction_matrix input, twilight_prediction x1 base drop, non-optional rows coal x32 and iron_pickaxe x1); 79 tests, 0 warnings; hosted red 50657466274 (78 passed 1 failed), green 50672747982 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (model 2,000,000 FE data 1254; runs -122,368 FE = 239x512 each, 2,000,000->1,877,632->1,755,264; base slot x6->x7->x8; predictions coal x32/x64/x96 and typed iron_pickaxe x1/x2 in separate slots; earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (86,474 B, sha256 d598d37d21c42f24a5d3bd6e2e6f1a2d7ddd7a951541615492dc36185c6b3954), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-20"
 game = "26.3"

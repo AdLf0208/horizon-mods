@@ -53,7 +53,6 @@ const BALANCE: usize = 48;
 const HELP: usize = 49;
 const MAIL: usize = 50;
 const NEXT: usize = 51;
-const CLOSE: usize = 53;
 const CONFIRM: usize = 20;
 const PREVIEW: usize = 22;
 const CANCEL: usize = 24;
@@ -352,7 +351,6 @@ pub enum Cell {
     Mail(usize),
     Balance,
     Help,
-    Close,
     /// Buy or bid on this listing.
     Confirm(u64),
     Cancel,
@@ -367,7 +365,6 @@ pub enum Click {
     Nothing,
     /// The page changed: draw it again.
     Redraw,
-    Close,
     Buy(u64),
     Bid(u64),
     Withdraw(u64),
@@ -1391,7 +1388,6 @@ impl AuctionHouse {
             *c = Cell::Filler;
         }
         cells[BALANCE] = Cell::Balance;
-        cells[CLOSE] = Cell::Close;
         let mine = uuid_string(uuid);
         match &page {
             Page::List(filter, sort, p) => {
@@ -1501,7 +1497,6 @@ impl AuctionHouse {
             Click::Redraw
         };
         match (cells.get(slot), &page) {
-            (Some(Cell::Close), _) => Click::Close,
             (Some(Cell::Back | Cell::Cancel), p) => show(view, back(p)),
             (Some(Cell::CategoryFilter(_, names, current)), Page::List(_, sort, _)) => {
                 // Round the categories: the next, or the one before on a right click.
