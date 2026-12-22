@@ -205,7 +205,6 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("menu-click", "&eClick to punish"),
     ("menu-previous-page", "&fPrevious page · {page}"),
     ("menu-next-page", "&fNext page · {page}"),
-    ("menu-close", "&fBack to Game"),
     (
         "imported",
         "Imported {mutes} mute(s) and {bans} temporary ban(s) from before the mod.",

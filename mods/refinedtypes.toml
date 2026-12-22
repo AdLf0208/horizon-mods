@@ -30,6 +30,15 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.1.10"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedtypes.hmod"
+sha256 = "1d3d75915c1a7eca69f657e56c47b8378c6c135ac31a548ee9c26b7e6f4efb20"
+changelog = """Energizer payload integer types in game: src/support.rs load_energizer now reads through saved_buffer (saved_value: Long/Int/Byte, negative refused) instead of Tag::Long only, so placement, info line and tick agree; new unit test an_energizer_reads_its_buffer_from_every_integer_tag_a_payload_may_carry; e2e energizer_type_section (ENERGIZER_TYPE_ONLY=1, SELFTEST energizer-type) + place_item hardening. 36 tests, 0 clippy warnings; hosted red 50738283840 (35 passed 1 failed left 1000 right 500 EXIT:101), green 50756276620 SHOT_GATE=PASS frames=16 (read-open/deleted), default e2e PASS EXIT:0 (Int readout energizer 500/1000 active; Int saved buffer 52,64,20 block data 500L), inverted SELFTEST FAIL EXIT:1 (ENERGIZER_TYPE_NEGATIVE: Int Buffer restored 500, assertion is alive). Package built twice byte-identical (301,978 B, sha256 1d3d75915c1a7eca69f657e56c47b8378c6c135ac31a548ee9c26b7e6f4efb20), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-20"
 game = "26.3"

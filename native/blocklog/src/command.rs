@@ -753,12 +753,6 @@ fn open_menu(host: &mut dyn ServerHost, menu: PendingMenu) {
     for (slot, (item, name, at)) in rows.into_iter().enumerate().take(MENU_ROWS as usize) {
         items[slot] = stack(host, &item, &name, &[at]);
     }
-    items[back] = stack(
-        host,
-        "minecraft:arrow",
-        &text::plain(&message("menu-close", &[])),
-        &[],
-    );
     for (slot, key, dest) in [
         (PREVIOUS, "menu-previous", previous),
         (NEXT, "menu-next", next),
@@ -785,7 +779,6 @@ fn open_menu(host: &mut dyn ServerHost, menu: PendingMenu) {
                 uuid,
                 MenuView {
                     window,
-                    back: back as i32,
                     filter,
                     previous,
                     next,
@@ -797,20 +790,18 @@ fn open_menu(host: &mut dyn ServerHost, menu: PendingMenu) {
 
 /// A click in a menu: a page button of ours.
 pub fn menu_clicked(host: &mut dyn ServerHost, uuid: u128, window: i32, slot: i32) {
-    let Some(Some((filter, page, back))) = glue::with(|s| {
+    let Some(Some((filter, page))) = glue::with(|s| {
         let view = s.menus.get(&uuid).filter(|m| m.window == window)?;
         let page = match slot {
             PREVIOUS => view.previous,
             NEXT => view.next,
             _ => None,
         };
-        Some((view.filter.clone(), page, view.back))
+        Some((view.filter.clone(), page))
     }) else {
         return;
     };
-    if slot == back {
-        host.close_menu(uuid);
-    } else if let Some(page) = page
+    if let Some(page) = page
         && can_view(host, uuid, &filter)
     {
         ask(
