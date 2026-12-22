@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "39c538201eb442f821dabe9c202235699d881d3a5a61271a772a26c8b24ebcfa"
+changelog = """Rainbow generator multi-furnace check (0.2.30): FurnaceList attachment/codec, rainbow scan/ready/split/generating rules, placed/destroyed tracking, rainbow_tick + push_rainbow; in-game million rainbow=true target energy 600000->1000000 over 16 ticks, breaking silver turns rainbow=false; 108 tests (+5); red 50937152411 (99 passed 5 failed EXIT:101); green 50966391490 GitHub (fmt/clippy EXIT:0, 108 passed, 0 warnings, package x2 identical 359,563 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted). Jar rainbow_generation=50,000 FE/t split among targets. Package sha256 39c538201eb442f821dabe9c202235699d881d3a5a61271a772a26c8b24ebcfa.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-22"
 game = "26.3"
