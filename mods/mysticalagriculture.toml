@@ -21,6 +21,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "dc1418a9efa2e6d086770579ea159101ab7ba01ff2ad2e1414f64111e677248a"
+changelog = """Fourth elemental crop: fire (0.2.36): fire_seeds/fire_crop with ELEMENTAL tier, fire_agglomeratio, six fire-essence conversions, recipe crafts/controls and growth/loot phases; 17 tests; red 50947999722 e2e FAIL exit 1; green 50951877465 on GitHub (fmt/clippy EXIT:0, 17 passed, 0 warnings, package x2 identical 270,424 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 29 frames read-open/deleted); in-game age 0->7, age-7 drops 1 fire_essence + 1 fire_seeds, young 0 essence + 1 seeds. Package sha256 dc1418a9efa2e6d086770579ea159101ab7ba01ff2ad2e1414f64111e677248a.
+"""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-22"
 game = "26.3"
