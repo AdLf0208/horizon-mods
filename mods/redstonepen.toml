@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "4dee13aa0c38516e5d5684114e74e7be9f8c834d20d08941f7fd5006b01cef4a"
+changelog = """Track dynamic drop count (0.2.23): runtime drop_count(shape) one redstone per wire; support REDSTONE_KEY + block_drops hook raises a track's redstone stack to the wire count and leaves every other block alone; e2e survival exact counts straight 2, corner 2, T 3, cross 4, stub 1 from break reply and inventory pickup, stone differential (cobblestone), SELFTEST_TRACK_DROPS; 87 tests (+1, red 51015548236 5 E0425, intermediates 51016532352/51020218005, green 51029730879 GitHub; fmt/clippy/package x2 121,391 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 4dee13aa0c38516e5d5684114e74e7be9f8c834d20d08941f7fd5006b01cef4a."""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-22"
 game = "26.3"
