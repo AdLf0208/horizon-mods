@@ -173,7 +173,6 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("menu-role-title", "Role {role}"),
     ("menu-previous", "&fPrevious page · {page}"),
     ("menu-next", "&fNext page · {page}"),
-    ("menu-close", "&fBack to Game"),
     ("menu-role", "&bRole {role}"),
     ("menu-granted", "&a{node}"),
     ("menu-negated", "&c-{node}"),
