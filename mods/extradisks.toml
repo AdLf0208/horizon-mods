@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-22"
+game = "26.3"
+file = "extradisks.hmod"
+sha256 = "f5f8719259b5a815743c534b53c6e1ed04a93969f2aa1a880f44850960ff36cc"
+changelog = """The fluid storage block's menu (0.2.32): fluid-menu phase opens 16384B Fluid Storage Block, take offer reads tank 0 while out, water bucket inserted leaves empty bucket and tank reads 1,000 / 16,384,000 mB, take returns bucket and tank 0, vanilla-barrel differential; 59 tests, 14 frames read-open/deleted, SELFTEST inverted EXIT:1. Red 50808563585 (57 passed 2 failed, EXIT:101) / 50815833767 (no menu opened) / 50823365124 (bucket did not pour); green 50930602274 (fmt/clippy EXIT:0, 59 passed, 0 warnings, package x2 identical 223,849 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1). Package sha256 f5f8719259b5a815743c534b53c6e1ed04a93969f2aa1a880f44850960ff36cc.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-21"
 game = "26.3"
