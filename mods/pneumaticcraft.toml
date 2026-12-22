@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "cfba80e0d377316fdf79a8aae7a567efc2bacb6c94cb709882c9555b5da49e41"
+changelog = """Refinery machine (0.2.18): refinery multiblock/block with crude oil heating and diesel+LPG output (150 mB -> 60 mB diesel + 30 mB LPG over 15 batches), tank/heat readouts; 134 tests (+11); red 50853339745 (123 passed, 8 failed EXIT:101); green 50968624732 (Sengi; fmt/clippy EXIT:0, 134 passed, 0 warnings, package x2 identical 425,556 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase Y, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 cfba80e0d377316fdf79a8aae7a567efc2bacb6c94cb709882c9555b5da49e41.
+"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-19"
 game = "26.3"
