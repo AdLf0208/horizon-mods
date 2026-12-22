@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.58"
+published = "2026-12-22"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "df32c00d708262f96f63dd71ae9dd1992dc145041822080e3b2308d2f71148c9"
+changelog = """The snow_queen model row (0.2.58): SNOW_QUEEN const + MODELS row + table test, e2e phase 64; 86 tests (+1); manifest 0.2.58. Red 50923495677 (table test FAILED, unit EXIT:101); green 50926554818 (fmt/clippy EXIT:0, 86 passed, 0 warnings, package x2 identical 88,581 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted). Package sha256 df32c00d708262f96f63dd71ae9dd1992dc145041822080e3b2308d2f71148c9.
+"""
+
+[[versions]]
 version = "0.2.50"
 published = "2026-12-20"
 game = "26.3"
