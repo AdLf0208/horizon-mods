@@ -24,6 +24,7 @@
 // to the game as `game::smp_market_prices`; also a module of this crate, for
 // its tests.
 
+use super::smp_market::Price;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -135,7 +136,7 @@ impl Dynamic {
     }
 }
 
-/// One point of history: its start (ms), the mid price then, the items
+/// One point of history: its start (ms), the closing reference price, the items
 /// traded (both sides) and the items players sold.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(from = "(i64, f64, u32, u32)", into = "(i64, f64, u32, u32)")]
@@ -187,6 +188,10 @@ pub struct Track {
     pub factor: f64,
     pub minutes: Vec<Point>,
     pub hours: Vec<Point>,
+    // Aligned to the newest points. Older books have only reference prices.
+    // Keep the four-field point arrays readable by previous servers.
+    pub minute_quotes: Vec<(i64, i64)>,
+    pub hour_quotes: Vec<(i64, i64)>,
     /// The log of the factor when this minute began (the minute's band is
     /// around it).
     pub open: f64,
@@ -642,11 +647,8 @@ impl Book {
         }
     }
 
-    /// The minute timer: every minute since the last one, each item's
-    /// factor drawn back toward 1 and kept in bounds, the minute's band set,
-    /// a point written (and an hour's at each hour). `mids`: the items
-    /// traded, with their base mid. Whether a minute passed.
-    pub fn tick(&mut self, config: &Dynamic, mids: &BTreeMap<String, f64>, now: i64) -> bool {
+    /// Close the minute at the supplied prices before opening the next trading band.
+    pub fn tick(&mut self, config: &Dynamic, prices: &BTreeMap<String, Price>, now: i64) -> bool {
         let minute = now.div_euclid(MINUTE_MS) * MINUTE_MS;
         if self.minute == 0 {
             self.minute = minute;
@@ -661,23 +663,28 @@ impl Book {
         let decay = 0.5f64.powf(gap / (config.half_life_hours * 60.0));
         let (lo, hi) = (config.min_factor.ln(), config.max_factor.ln());
         let closed = self.minute;
-        for (id, mid) in mids {
+        for (id, price) in prices {
             let t = self.track(id);
             let log = (t.factor.max(1e-9).ln() * decay).clamp(lo, hi);
             t.factor = log.exp();
             t.open = log;
             let p = Point {
                 t: closed,
-                price: mid * t.factor,
+                price: price.reference(),
                 volume: std::mem::take(&mut t.volume),
                 sold: std::mem::take(&mut t.sold),
             };
+            let sides = (price.buy, price.sell);
+            t.minute_quotes.push(sides);
             t.minutes.push(p);
             if t.minutes.len() > MINUTES {
                 let extra = t.minutes.len() - MINUTES;
                 t.minutes.drain(..extra);
+                t.minute_quotes
+                    .drain(..t.minute_quotes.len().saturating_sub(MINUTES));
             }
             if minute.div_euclid(HOUR_MS) != closed.div_euclid(HOUR_MS) {
+                t.hour_quotes.push(sides);
                 t.hours.push(Point {
                     t: closed.div_euclid(HOUR_MS) * HOUR_MS,
                     price: p.price,
@@ -687,11 +694,13 @@ impl Book {
                 if t.hours.len() > HOURS {
                     let extra = t.hours.len() - HOURS;
                     t.hours.drain(..extra);
+                    t.hour_quotes
+                        .drain(..t.hour_quotes.len().saturating_sub(HOURS));
                 }
             }
         }
         // Items no longer traded go.
-        self.items.retain(|id, _| mids.contains_key(id));
+        self.items.retain(|id, _| prices.contains_key(id));
         self.minute = minute;
         true
     }
@@ -704,6 +713,25 @@ impl Book {
             },
             None => &[],
         }
+    }
+
+    pub fn chart_history(
+        &self,
+        id: &str,
+        span: Span,
+    ) -> impl DoubleEndedIterator<Item = (&Point, Option<Price>)> {
+        let points = self.history(id, span);
+        let quotes = self.items.get(id).map_or(&[][..], |track| match span {
+            Span::Minute => track.minute_quotes.as_slice(),
+            Span::Hour => track.hour_quotes.as_slice(),
+        });
+        points.iter().enumerate().map(move |(i, point)| {
+            let quote = quotes.len().checked_sub(points.len() - i).map(|index| {
+                let (buy, sell) = quotes[index];
+                Price { buy, sell }
+            });
+            (point, quote)
+        })
     }
 
     /// Items of `id` traded in the last `hours` (minutes for a day, hours
@@ -754,9 +782,15 @@ impl Book {
         hours + minutes
     }
 
-    /// The change of `id`'s mid over the last `minutes`, in percent (None
+    /// The change of `id`'s price over the last `minutes`, in percent (None
     /// without a point that old).
-    pub fn change(&self, id: &str, now: i64, minutes: u32, mid_now: f64) -> Option<f64> {
+    /// The last price written to `id`'s history, player offers included: what
+    /// [`Self::change`] compares with, so both ends are the same price.
+    pub fn latest(&self, id: &str) -> Option<f64> {
+        Some(self.items.get(id)?.minutes.last()?.price)
+    }
+
+    pub fn change(&self, id: &str, now: i64, minutes: u32, price_now: f64) -> Option<f64> {
         let t = self.items.get(id)?;
         let at = now - i64::from(minutes) * MINUTE_MS;
         let then = if minutes <= MINUTES as u32 {
@@ -764,7 +798,7 @@ impl Book {
         } else {
             t.hours.iter().find(|p| p.t >= at)?
         };
-        (then.price > 0.0).then(|| (mid_now / then.price - 1.0) * 100.0)
+        (then.price > 0.0).then(|| (price_now / then.price - 1.0) * 100.0)
     }
 
     /// The day's movers and news, for the chat and Discord: the three
@@ -855,16 +889,16 @@ mod tests {
         }
     }
 
-    fn mids() -> BTreeMap<String, f64> {
-        [("minecraft:diamond", 250.0), ("minecraft:wheat", 2.0)]
+    fn closes() -> BTreeMap<String, Price> {
+        [("minecraft:diamond", 250), ("minecraft:wheat", 2)]
             .iter()
-            .map(|(k, v)| (k.to_string(), *v))
+            .map(|(k, v)| (k.to_string(), Price { buy: *v, sell: *v }))
             .collect()
     }
 
     fn book() -> Book {
         let mut b = Book::default();
-        b.tick(&Dynamic::default(), &mids(), T0);
+        b.tick(&Dynamic::default(), &closes(), T0);
         b
     }
 
@@ -953,7 +987,7 @@ mod tests {
             held += if buy { i64::from(n) } else { -i64::from(n) };
             if step % 7 == 0 {
                 now += MINUTE_MS * (1 + rand(30) as i64);
-                b.tick(&Dynamic::default(), &mids(), now);
+                b.tick(&Dynamic::default(), &closes(), now);
             }
         }
         // Back to no items: sold at the end, a minute at a time.
@@ -962,7 +996,7 @@ mod tests {
             coins += c;
             held -= i64::from(n);
             now += MINUTE_MS;
-            b.tick(&Dynamic::default(), &mids(), now);
+            b.tick(&Dynamic::default(), &closes(), now);
         }
         assert!(coins <= 0, "{coins}");
     }
@@ -1001,14 +1035,14 @@ mod tests {
         for m in 1..=600 {
             b.trade(&c, D, &[], 250.0, delta(), 640, true);
             // At the bound the rest goes at it: the most it ever asks.
-            b.tick(&c, &mids(), T0 + m * MINUTE_MS);
+            b.tick(&c, &closes(), T0 + m * MINUTE_MS);
             assert!(b.factor("minecraft:diamond") <= c.max_factor + 1e-9);
         }
         // At the bound (less a minute's drift).
         let top = b.factor("minecraft:diamond");
         assert!((top - c.max_factor).abs() < 0.01, "{top}");
         // Six hours of quiet: halfway back (in the log).
-        b.tick(&c, &mids(), T0 + 600 * MINUTE_MS + 6 * HOUR_MS);
+        b.tick(&c, &closes(), T0 + 600 * MINUTE_MS + 6 * HOUR_MS);
         let f = b.factor("minecraft:diamond");
         assert!((f.ln() - top.ln() / 2.0).abs() < 1e-6, "{f}");
     }
@@ -1051,7 +1085,7 @@ mod tests {
         let mut b = book();
         for m in 1..=12 {
             b.trade(&c, D, &[], 250.0, delta(), 2, true);
-            b.tick(&c, &mids(), T0 + m * MINUTE_MS);
+            b.tick(&c, &closes(), T0 + m * MINUTE_MS);
         }
         let now = T0 + 12 * MINUTE_MS;
         assert_eq!(b.volume("minecraft:diamond", now, 24), 24);
@@ -1063,6 +1097,45 @@ mod tests {
         let back: Book = serde_json::from_str(&json).unwrap();
         assert_eq!(back.history("minecraft:diamond", Span::Minute).len(), 12);
         assert!((back.factor("minecraft:diamond") - b.factor("minecraft:diamond")).abs() < 1e-12);
+    }
+
+    #[test]
+    fn legacy_closes_and_new_sides_survive_hour_rollover_and_reload() {
+        let mut book: Book = serde_json::from_value(serde_json::json!({
+            "minute": 7_140_000,
+            "items": {"minecraft:diamond": {
+                "minutes": [[7080000, 248.5, 4, 3]],
+                "hours": [[0, 250.0, 8, 2]]
+            }}
+        }))
+        .unwrap();
+        let prices = BTreeMap::from([(
+            D.to_owned(),
+            Price {
+                buy: 260,
+                sell: 215,
+            },
+        )]);
+        book.tick(&Dynamic::default(), &prices, 7_200_000);
+        let saved = serde_json::to_value(&book).unwrap();
+        assert_eq!(
+            saved["items"][D]["minutes"][0],
+            serde_json::json!([7080000, 248.5, 4, 3])
+        );
+        let loaded: Book = serde_json::from_value(saved).unwrap();
+        for span in [Span::Minute, Span::Hour] {
+            let quotes: Vec<_> = loaded.chart_history(D, span).map(|(_, p)| p).collect();
+            assert_eq!(
+                quotes,
+                [
+                    None,
+                    Some(Price {
+                        buy: 260,
+                        sell: 215
+                    })
+                ]
+            );
+        }
     }
 
     #[test]
@@ -1079,7 +1152,7 @@ mod tests {
                     b.trade(&c, "minecraft:wheat", &[], 2.0, w, n, false);
                 }
                 now += MINUTE_MS;
-                b.tick(&c, &mids(), now);
+                b.tick(&c, &closes(), now);
             }
         }
         assert!(b.history("minecraft:wheat", Span::Hour).len() >= 47);

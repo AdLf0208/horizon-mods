@@ -58,7 +58,7 @@ pub fn write_json<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), Str
 /// A JSON document saved like [`write_json`], but written by the SMP's
 /// writer thread so the server's tick doesn't wait for the disk: the bytes
 /// are made now, and a newer save of the same file replaces one still
-/// waiting. [`flush`] writes what waits (the world closes); [`read_json`]
+/// waiting. [`flush_dir`] writes what waits (the world closes); [`read_json`]
 /// waits for the file it reads. A failed write is tried again a second
 /// later, its error kept for [`take_errors`].
 pub fn save_json<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), String> {
@@ -94,19 +94,19 @@ fn queue_write(path: &Path, mut bytes: Vec<u8>) -> Result<(), String> {
 
 /// Writes every save still waiting, on this thread, once the one being
 /// written is done; the errors of those that failed.
-pub fn flush() -> Vec<String> {
+pub fn flush_dir(dir: &Path) -> Vec<String> {
     let mut q = WRITER.queue.lock().unwrap_or_else(|e| e.into_inner());
     while q.writing.is_some() {
         q = WRITER.changed.wait(q).unwrap_or_else(|e| e.into_inner());
     }
-    let mut errors = std::mem::take(&mut q.errors);
     while let Some(path) = q.order.pop_front() {
         if let Some(bytes) = q.bytes.remove(&path)
             && let Err(e) = write_atomic(&path, &bytes)
         {
-            errors.push(format!("{}: {e}", path.display()));
+            q.errors.push(format!("{}: {e}", path.display()));
         }
     }
+    let errors = drain_errors(&mut q, dir);
     drop(q);
     WRITER.changed.notify_all();
     errors
@@ -119,43 +119,28 @@ pub fn exists(path: &Path) -> bool {
 }
 
 /// The errors of writes the writer thread failed since the last call.
-pub fn take_errors() -> Vec<String> {
-    std::mem::take(
-        &mut WRITER
-            .queue
-            .lock()
-            .unwrap_or_else(|e| e.into_inner())
-            .errors,
-    )
+pub fn take_errors(dir: &Path) -> Vec<String> {
+    let mut q = WRITER.queue.lock().unwrap_or_else(|e| e.into_inner());
+    drain_errors(&mut q, dir)
 }
 
-/// [`flush`] for a test: writes what waits, and returns only the errors of
-/// files under `dir`. The errors of every other folder stay for the test
-/// they belong to. The writer is one for the whole process, so a plain
-/// `flush` in one test takes the errors another test is waiting for.
+// The server reports every error, including saves from the previous world.
+#[cfg(not(test))]
+fn drain_errors(q: &mut Queue, _dir: &Path) -> Vec<String> {
+    std::mem::take(&mut q.errors)
+}
+
+// Parallel test worlds share the writer. Both periodic saves and final flushes
+// must leave other worlds' errors in the queue while holding the same lock.
 #[cfg(test)]
-pub(crate) fn flush_dir(dir: &Path) -> Vec<String> {
-    let dir = dir.to_string_lossy().into_owned();
-    let mut q = WRITER.queue.lock().unwrap_or_else(|e| e.into_inner());
-    while q.writing.is_some() {
-        q = WRITER.changed.wait(q).unwrap_or_else(|e| e.into_inner());
-    }
-    let mut errors = std::mem::take(&mut q.errors);
-    while let Some(path) = q.order.pop_front() {
-        if let Some(bytes) = q.bytes.remove(&path)
-            && let Err(e) = write_atomic(&path, &bytes)
-        {
-            errors.push(format!("{}: {e}", path.display()));
-        }
-    }
-    let (mine, others): (Vec<String>, Vec<String>) = errors.into_iter().partition(|e| {
-        e.strip_prefix(dir.as_str())
+fn drain_errors(q: &mut Queue, dir: &Path) -> Vec<String> {
+    let dir = dir.to_string_lossy();
+    let errors = std::mem::take(&mut q.errors);
+    let (mine, others) = errors.into_iter().partition(|e| {
+        e.strip_prefix(dir.as_ref())
             .is_some_and(|rest| rest.starts_with(['/', std::path::MAIN_SEPARATOR]))
     });
-    // Put back while the queue is still locked: no other flush sees a gap.
-    q.errors.extend(others);
-    drop(q);
-    WRITER.changed.notify_all();
+    q.errors = others;
     mine
 }
 
@@ -382,7 +367,7 @@ mod tests {
     }
 
     /// The writer is shared by every test in the crate: other modules' tests queue saves into folders they
-    /// remove, and their errors surface in whichever `flush` runs next. Take only this test's, and leave the
+    /// remove, and their errors surface in whichever `flush_dir` runs next. Take only this test's, and leave the
     /// others' (`flush_dir`).
     fn flush_in(dir: &Path) -> Vec<String> {
         flush_dir(dir)
@@ -489,6 +474,7 @@ mod tests {
         fs::write(&blocker, b"not a folder").unwrap();
         save_json(&blocker.join("nicks.json"), &vec![1u32]).unwrap();
         assert!(flush_in(&other).is_empty());
+        assert!(take_errors(&other).is_empty());
         let errors = flush_in(&failing);
         assert!(
             !errors.is_empty() && errors.iter().all(|e| e.contains("nicks.json")),

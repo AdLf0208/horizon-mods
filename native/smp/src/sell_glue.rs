@@ -1,6 +1,6 @@
 //! `/sell`: a 6-row chest menu to put items in, with a bottom toolbar showing a live payout preview and a
-//! cancel button. A click (or shift-click) on a stack of the player's inventory moves it into the menu
-//! (`0..45`), a click on one in the menu gives it back, and clicking Cancel (`53`) closes the menu and returns
+//! back arrow. A click (or shift-click) on a stack of the player's inventory moves it into the menu
+//! (`0..45`), a click on one in the menu gives it back, and clicking Back (`45`) cancels the sale and returns
 //! every item without selling. When the menu closes normally, the plain items the market buys are sold
 //! immediately (`Market::sell_box`) and everything else goes back to the inventory. What doesn't fit is thrown
 //! at the player's feet; what can't reach them at all (they left, the world closed) waits in their auction-house
@@ -23,7 +23,7 @@ pub(super) const ROWS: u8 = 6;
 pub(super) const SIZE: usize = ROWS as usize * 9;
 pub(super) const ITEM_SLOTS: usize = 45;
 pub(super) const PREVIEW: usize = 49;
-pub(super) const CANCEL: usize = 53;
+pub(super) const CANCEL: usize = ITEM_SLOTS;
 const MAX_PREVIEW_LINES: usize = 6;
 const MAX_WARNING_LINES: usize = 3;
 /// The mail's note on items the menu couldn't give back.
@@ -154,12 +154,9 @@ fn preview_button(
 ) -> (String, &'static str, Vec<(String, &'static str)>) {
     if !has_items {
         return (
-            "Put items in, close to sell".into(),
+            "Close to sell".into(),
             "green",
-            vec![
-                ("Click items in your inventory to add them".into(), "gray"),
-                ("Close the menu to sell immediately".into(), "gray"),
-            ],
+            vec![("Click inventory items to add them".into(), "gray")],
         );
     }
     let economy = smp.economy.as_ref().ok();
@@ -171,10 +168,7 @@ fn preview_button(
         return (
             format!("Close to sell: {}", money(0)),
             "gray",
-            vec![(
-                "None of these items would sell; they will be returned".into(),
-                "gray",
-            )],
+            vec![("Items will be returned".into(), "gray")],
         );
     }
     let mut sorted = preview.lines;
@@ -228,7 +222,7 @@ fn render(
     smp: &Smp,
     uuid: u128,
     slots: &[Option<(ItemStack, Whole)>],
-    delivery: Option<u64>,
+    delivery: Option<&(u64, super::orders::Location)>,
 ) -> (Vec<Option<ItemStack>>, Option<Sale>) {
     let mut view: Vec<Option<ItemStack>> = slots
         .iter()
@@ -240,12 +234,13 @@ fn render(
         *cell = Some(game.button(crate::smp_style::icons::FILLER, " ", "gray"));
     }
     let (counts, has_items) = box_counts(game, slots);
+    let order_id = delivery.map(|d| d.0);
     let quote = if smp.market.config.orders.enabled {
         let played = smp.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
         smp.economy
             .as_ref()
             .ok()
-            .map(|e| smp.market.sale_quote(e, uuid, &counts, played, delivery))
+            .map(|e| smp.market.sale_quote(e, uuid, &counts, played, order_id))
     } else {
         None
     };
@@ -280,7 +275,7 @@ fn render(
         } else {
             preview_button(smp, uuid, &counts, has_items)
         };
-    if let Some(id) = delivery
+    if let Some(id) = order_id
         && let Ok(e) = &smp.economy
         && let Some((_, order)) = e.orders.get(id)
     {
@@ -306,10 +301,7 @@ fn render(
             .map(|fill| fill.qty)
             .sum();
         if player_qty > 0 {
-            lore.push((
-                format!("Includes {player_qty}× filled by player orders (fee included)"),
-                "gray",
-            ));
+            lore.push((format!("Players · {player_qty} items"), "gray"));
         }
     }
     let preview = game.button("minecraft:emerald", &title, color);
@@ -318,21 +310,21 @@ fn render(
     } else {
         game.with_lore(preview, &lore)
     });
-    if delivery.is_some() {
-        view[ITEM_SLOTS] = Some(game.button(
-            crate::smp_style::icons::NAV,
-            "Back to orders (return items)",
-            "white",
-        ));
-    }
-    view[CANCEL] = Some(game.with_lore(
-        game.button(
-            crate::smp_style::icons::CLOSE,
-            "Cancel (return all items)",
-            "red",
+    view[CANCEL] = Some(match delivery {
+        Some((_, from)) => {
+            let label = format!("Back to {}", from.label());
+            let back = game.button(crate::smp_style::icons::NAV, &label, "white");
+            game.with_lore(back, &[("Cancel · Return all items".into(), "red")])
+        }
+        None => game.with_lore(
+            game.button(
+                crate::smp_style::icons::CLOSE,
+                "Cancel (return all items)",
+                "red",
+            ),
+            &[("Closes the menu without selling".into(), "gray")],
         ),
-        &[("Closes the menu without selling".into(), "gray")],
-    ));
+    });
     (view, quote)
 }
 
@@ -346,7 +338,7 @@ pub(super) fn render_open(
         return None;
     }
     let b = smp.sell_boxes.get(&uuid)?;
-    let (mut items, quote) = render(game, smp, uuid, &b.slots, b.delivery.as_ref().map(|d| d.0));
+    let (mut items, quote) = render(game, smp, uuid, &b.slots, b.delivery.as_ref());
     // A background refresh cannot waive the payout the player has seen.
     if b.quoted
         .as_ref()
@@ -384,6 +376,7 @@ pub(super) fn open(
     open_box(game, smp, me, trades, None)
 }
 
+#[cfg(test)]
 pub(super) fn deliver(
     game: &mut impl SellHost,
     smp: &mut Smp,
@@ -402,7 +395,7 @@ pub(super) fn back(
     uuid: u128,
     slot: i32,
 ) -> Option<super::orders::Location> {
-    if slot != ITEM_SLOTS as i32 || !game.is_local_player(uuid) {
+    if slot != CANCEL as i32 || !game.is_local_player(uuid) {
         return None;
     }
     let (_, from) = smp.sell_boxes.get_mut(&uuid)?.delivery.take()?;
@@ -440,8 +433,10 @@ fn open_box(
     }
     let slots = vec![None; ITEM_SLOTS];
     let id = delivery.as_ref().map(|d| d.0);
-    let (initial, quoted) = render(game, smp, me.uuid, &slots, id);
+    let (initial, quoted) = render(game, smp, me.uuid, &slots, delivery.as_ref());
     let title = id.map_or_else(|| "Sell".into(), |id| format!("Deliver to order #{id}"));
+    let balance = smp.economy.as_ref().unwrap().balance(me.uuid);
+    let title = crate::smp_style::money_title(&title, balance);
     let window = game.open_menu(me.uuid, ROWS, Text::literal(title), initial);
     match window {
         Some(window) => {
@@ -461,7 +456,7 @@ fn open_box(
 }
 
 /// A click in `uuid`'s `/sell` menu: a stack of the inventory goes in, one of the menu comes back out,
-/// or Cancel returns everything without selling.
+/// or Back returns everything without selling.
 pub(super) fn clicked(game: &mut impl SellHost, smp: &mut Smp, uuid: u128, slot: i32) {
     if !smp.sell_boxes.contains_key(&uuid) {
         return;
@@ -925,6 +920,7 @@ mod tests {
                             "minecraft:stone",
                             "minecraft:diamond",
                             "minecraft:emerald",
+                            "minecraft:arrow",
                             "minecraft:barrier",
                             "minecraft:gray_stained_glass_pane",
                         ]
@@ -1089,13 +1085,16 @@ mod tests {
                 market,
                 shop_config: Default::default(),
                 shop: Default::default(),
+                navigation: Default::default(),
                 market_menus: Default::default(),
                 rtp_menus: Default::default(),
                 claim_menus: Default::default(),
+                loaders: Default::default(),
                 guide_menus: Default::default(),
                 order_menus: Default::default(),
                 quotes: Default::default(),
                 market_web: 0,
+                best_offers: None,
                 web: Default::default(),
                 trades: Default::default(),
                 games: crate::smp_games::Games::new(Default::default()),
@@ -1166,12 +1165,23 @@ mod tests {
             let (mut smp, dir) = test_smp("delivery-back", uuid);
             smp.market.config.orders.enabled = true;
             host.give_slot(uuid, 0, "minecraft:diamond", 4);
-            let from =
-                crate::glue::orders::Location::from_market(crate::smp_market_menu::Page::Main);
+            let from = crate::glue::orders::Location::Detail(1);
             assert!(deliver(&mut host, &mut smp, &me, 1, from).is_empty());
             clicked(&mut host, &mut smp, uuid, (SIZE + 27) as i32);
             assert_eq!(host.count_item(uuid, "minecraft:diamond"), 0);
-            assert!(back(&mut host, &mut smp, uuid, 45).is_some());
+            let arrow = host.open_windows[&uuid].1[45].as_ref().unwrap();
+            assert_eq!(
+                arrow
+                    .components()
+                    .unwrap()
+                    .as_nbt()
+                    .get(&"minecraft:custom_name".into()),
+                Some(&Tag::String("white:Back to Order #1".into()))
+            );
+            assert!(matches!(
+                back(&mut host, &mut smp, uuid, 45),
+                Some(crate::glue::orders::Location::Detail(1))
+            ));
             closed(&mut host, &mut smp, uuid);
             assert_eq!(host.count_item(uuid, "minecraft:diamond"), 4);
             assert_eq!(smp.economy.as_ref().unwrap().balance(uuid), 0);
@@ -1210,7 +1220,7 @@ mod tests {
             // Hotbar slot 0 maps to chest click slot `SIZE + 27` (81).
             clicked(&mut host, &mut smp, uuid, (SIZE + 27) as i32);
             // Clicking toolbar filler or preview icon does nothing.
-            clicked(&mut host, &mut smp, uuid, ITEM_SLOTS as i32);
+            clicked(&mut host, &mut smp, uuid, 53);
             clicked(&mut host, &mut smp, uuid, PREVIEW as i32);
 
             assert_eq!(host.count_item(uuid, "minecraft:diamond"), 0);
@@ -1221,12 +1231,22 @@ mod tests {
                 host.item_id(shown[PREVIEW].as_ref().unwrap()),
                 "minecraft:emerald"
             );
+            let arrow = shown[45].as_ref().unwrap();
+            assert_eq!(host.item_id(arrow), "minecraft:barrier");
+            let patch = arrow.components().unwrap().as_nbt();
             assert_eq!(
-                host.item_id(shown[CANCEL].as_ref().unwrap()),
-                "minecraft:barrier"
+                patch.get(&"minecraft:custom_name".into()),
+                Some(&Tag::String("red:Cancel (return all items)".into()))
+            );
+            assert_eq!(
+                patch.get(&"minecraft:lore".into()),
+                Some(&Tag::List(vec![Tag::String(
+                    "gray:Closes the menu without selling".into()
+                )]))
             );
 
-            clicked(&mut host, &mut smp, uuid, CANCEL as i32);
+            assert!(back(&mut host, &mut smp, uuid, 45).is_none());
+            clicked(&mut host, &mut smp, uuid, 45);
             // Host closing the window fires `closed`; must be a no-op after cancel.
             closed(&mut host, &mut smp, uuid);
 

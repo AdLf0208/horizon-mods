@@ -1,121 +1,300 @@
-// `/market`: the moving market as a chest menu. The first page shows the
-// categories (the shop's) and the day's movers; a category's page its items,
-// each with its buy and sell price, its change over 1 h and 24 h (green ▲,
-// red ▼) and its volume; an item's page buys or sells 1, 16 or 64, sells all
-// the player carries, and gives the price chart of the last 24 h or 7 days
-// as a map (smp_market_chart). The category pages and the search results can
-// be filtered (all, buyable, sellable) and sorted (default, A-Z, Z-A, lowest
-// or highest price); the player's choice is kept while the server runs. The
-// search takes the next chat line the player types (the glue's to read).
-// The menus follow the prices at each minute.
-// Buying and selling go through the market's rules (smp_market). This file
-// lays the pages out and says what a click means. No game types. Added to
-// the game as `game::smp_market_menu`; also a module of this crate, for its
-// tests.
-
-use super::smp_market::{self, Market};
+//! Market page state, listing snapshots and fixed chest coordinates.
+use super::smp_market::{self, LOADER, Market};
+use super::smp_orderbook::Summary;
 use super::smp_shop::Config as ShopConfig;
-use std::collections::HashMap;
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+#[derive(Default)]
+pub struct Prices {
+    pub live: HashMap<String, smp_market::Price>,
+    pub owned: BTreeSet<String>,
+    pub held: u32,
+}
+pub type ActiveItems<'a> = BTreeMap<&'a str, Summary>;
+
+impl Prices {
+    fn available(&self, market: &Market, id: &str) -> bool {
+        market.config.items.contains_key(id) || (id == LOADER && self.live.contains_key(LOADER))
+    }
+}
 
 pub const ROWS: u8 = 6;
-pub const SIZE: usize = 54;
-const PER_PAGE: usize = 45;
-const BACK: usize = 45;
-const NEWS: usize = 46;
-const PREV: usize = 47;
-const BALANCE: usize = 48;
-const FILTER: usize = 49;
-const SORT: usize = 50;
-/// Shares the sort slot: the lists show the sort there, the other pages the orders.
-pub const EXCHANGE: usize = 50;
-const NEXT: usize = 51;
-const SEARCH: usize = 52;
-const CATEGORY_SLOTS: [usize; 21] = [
-    10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34,
-];
+// The orange divider runs between the seven product columns and the controls.
+const GRID_WIDTH: usize = 7;
+pub const PER_PAGE: usize = GRID_WIDTH * 5;
+pub const GRID_CENTER: usize = product_slot(PER_PAGE / 2);
+pub const PREV: usize = 48;
+pub const NEXT: usize = 49;
+pub const SORT: usize = 53;
+pub const SEARCH: usize = 44;
+pub const TYPE: usize = 52;
+pub const MINE: usize = 17;
+pub const MAIL: usize = 26;
+const FAVORITES: usize = 8;
+
+// Keep adjacent categories together when the picker fits two equal blocks.
+fn category_slot(index: usize, count: usize) -> usize {
+    let rows = count.div_ceil(GRID_WIDTH);
+    let columns = count.div_ceil(rows);
+    let top = (5 - rows) / 2;
+    if columns.is_multiple_of(2) && count == rows * columns {
+        let half = count / 2;
+        let width = columns / 2;
+        let local = index % half;
+        let left = if index < half { 3 - width } else { 4 };
+        return (top + local / width) * 9 + left + local % width;
+    }
+    let row = index / columns;
+    let width = columns.min(count - row * columns);
+    (top + row) * 9 + (GRID_WIDTH - width) / 2 + index % columns
+}
+
+pub fn step(index: usize, len: usize, right: bool) -> usize {
+    (index + if right { len - 1 } else { 1 }) % len
+}
+/// The displayed targets are also the click targets, even when the live
+/// catalog changes before the click. A single page has no page controls.
+pub fn page_turns(index: usize, pages: usize) -> impl Iterator<Item = (usize, usize)> {
+    [(PREV, true), (NEXT, false)]
+        .into_iter()
+        .filter(move |_| pages > 1)
+        .map(move |(slot, reverse)| (slot, step(index, pages, reverse)))
+}
+
+pub const fn product_slot(i: usize) -> usize {
+    i / GRID_WIDTH * 9 + i % GRID_WIDTH
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Catalog {
+    Picker,
+    All,
+    Category(String, String, usize),
+}
+
+impl Catalog {
+    pub fn selection(&self) -> Option<usize> {
+        match self {
+            Self::Category(_, _, i) => Some(*i),
+            _ => None,
+        }
+    }
+}
+
 /// An item's page.
 const ICON: usize = 13;
-const BUYS: [(usize, u32); 3] = [(19, 1), (20, 16), (21, 64)];
-const SELLS: [(usize, u32); 3] = [(23, 1), (24, 16), (25, 64)];
-const SELL_ALL: usize = 31;
-const CHART_DAY: usize = 39;
-const CHART_WEEK: usize = 41;
+const MAP: usize = 31;
+const BOOK: usize = MAP + 9;
+const SELL_ALL: usize = 16;
 
 /// Which chart.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Default, Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Chart {
+    #[default]
     Day,
     Week,
 }
 
 /// Which items a list shows.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Filter {
     #[default]
+    #[serde(alias = "Buyable", alias = "Sellable")]
     All,
-    Buyable,
-    Sellable,
+    PlayerOrders,
+    Buying,
+    Selling,
+    Owned,
 }
 
 impl Filter {
-    pub const ALL: [Filter; 3] = [Filter::All, Filter::Buyable, Filter::Sellable];
-
-    pub fn name(self) -> &'static str {
-        match self {
-            Filter::All => "All items",
-            Filter::Buyable => "Buyable only",
-            Filter::Sellable => "Sellable only",
+    pub fn choices(orders: bool) -> &'static [Self] {
+        if orders {
+            &[
+                Self::All,
+                Self::PlayerOrders,
+                Self::Buying,
+                Self::Selling,
+                Self::Owned,
+            ]
+        } else {
+            &[Self::All, Self::Owned]
         }
     }
 
-    fn next(self) -> Self {
+    pub fn name(self) -> &'static str {
         match self {
-            Filter::All => Filter::Buyable,
-            Filter::Buyable => Filter::Sellable,
-            Filter::Sellable => Filter::All,
+            Self::All => "All Items",
+            Self::PlayerOrders => "Player Trades",
+            Self::Buying => "Players Buying",
+            Self::Selling => "Players Selling",
+            Self::Owned => "Owned",
         }
+    }
+
+    pub fn player_trades(self) -> bool {
+        matches!(self, Self::PlayerOrders | Self::Buying | Self::Selling)
     }
 }
 
 /// How a list is ordered.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Sort {
     #[default]
-    Default,
-    AtoZ,
-    ZtoA,
+    Popular,
+    Catalog,
     Lowest,
     Highest,
+    AtoZ,
+    ZtoA,
 }
 
 impl Sort {
-    pub const ALL: [Sort; 5] = [
-        Sort::Default,
-        Sort::AtoZ,
-        Sort::ZtoA,
+    pub const ALL: [Sort; 6] = [
+        Sort::Popular,
+        Sort::Catalog,
         Sort::Lowest,
         Sort::Highest,
+        Sort::AtoZ,
+        Sort::ZtoA,
     ];
 
     pub fn name(self) -> &'static str {
         match self {
-            Sort::Default => "Default",
-            Sort::AtoZ => "A-Z",
-            Sort::ZtoA => "Z-A",
-            Sort::Lowest => "Lowest price",
-            Sort::Highest => "Highest price",
+            Sort::Popular => "Popular",
+            Sort::Catalog => "Item Type",
+            Sort::AtoZ => "A–Z",
+            Sort::ZtoA => "Z–A",
+            Sort::Lowest => "Lowest Price",
+            Sort::Highest => "Highest Price",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Draft {
+    pub buy: bool,
+    pub qty: Option<u32>,
+    pub price: Option<i64>,
+}
+
+impl Draft {
+    pub fn new(buy: bool) -> Self {
+        Self {
+            buy,
+            qty: None,
+            price: None,
         }
     }
 
-    fn next(self) -> Self {
-        match self {
-            Sort::Default => Sort::AtoZ,
-            Sort::AtoZ => Sort::ZtoA,
-            Sort::ZtoA => Sort::Lowest,
-            Sort::Lowest => Sort::Highest,
-            Sort::Highest => Sort::Default,
-        }
+    pub fn order(&self, item: &str) -> Option<super::smp_orderbook::NewOrder> {
+        Some(super::smp_orderbook::NewOrder {
+            buy: self.buy,
+            item: item.to_owned(),
+            qty: self.qty?,
+            price: self.price?,
+        })
     }
+
+    pub fn custom(&mut self, text: &str) -> Result<(), String> {
+        if self.qty.is_none() {
+            self.qty = Some(
+                text.trim()
+                    .parse::<u32>()
+                    .ok()
+                    .filter(|n| *n > 0)
+                    .ok_or("Enter a positive whole quantity.")?,
+            );
+        } else {
+            self.price = Some(
+                text.trim()
+                    .parse::<i64>()
+                    .ok()
+                    .filter(|n| *n > 0)
+                    .ok_or("Enter a positive whole price.")?,
+            );
+        }
+        Ok(())
+    }
+
+    pub fn quantities(&self, have: u32) -> Vec<(String, Self)> {
+        [16, 64, 256, 1024]
+            .into_iter()
+            .filter(|&n| self.buy || n < have)
+            .chain((!self.buy && have > 0).then_some(have))
+            .map(|n| {
+                let all = !self.buy && n == have;
+                let name = super::smp_economy::Economy::number(n.into());
+                let label = if all {
+                    format!("All ({name})")
+                } else {
+                    format!("{name} items")
+                };
+                (
+                    label,
+                    Self {
+                        qty: Some(n),
+                        ..self.clone()
+                    },
+                )
+            })
+            .collect()
+    }
+
+    pub fn prices(&self, top: i64, market: i64) -> Vec<(String, Self)> {
+        let (reference, improvement, better) = if self.buy {
+            (
+                "Match best buy order",
+                "Offer 1 more",
+                top.checked_add(1).unwrap_or(0),
+            )
+        } else {
+            (
+                "Match lowest sell offer",
+                "Ask 1 less",
+                top.saturating_sub(1),
+            )
+        };
+        [
+            (reference, top),
+            (improvement, if top > 0 { better } else { 0 }),
+            ("1 below Market’s selling price", market.saturating_sub(1)),
+        ]
+        .into_iter()
+        .map(|(name, n)| {
+            let price = (n > 0).then_some(n);
+            let label = if n > 0 {
+                format!("{name} · {n}c")
+            } else {
+                name.to_string()
+            };
+            (
+                label,
+                Self {
+                    price,
+                    ..self.clone()
+                },
+            )
+        })
+        .collect()
+    }
+}
+
+/// Only favorites and sort orders survive closing a menu. Legacy navigation fields are ignored.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Profile {
+    pub favorites: BTreeSet<String>,
+    pub loader_favorite_initialized: bool,
+    pub sort: Sort,
+    pub my_orders: OrderPreferences,
+    pub auction_sort: usize,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OrderPreferences {
+    pub sort: usize,
 }
 
 /// What a player chose for the lists, and the search they typed.
@@ -125,8 +304,6 @@ pub struct Prefs {
     pub sort: Sort,
     /// The words the search pages look for (empty: every item).
     pub query: String,
-    /// Until when (ms) the player's next chat line is a search.
-    pub searching: Option<i64>,
 }
 
 /// How long a player has to type a search after clicking it.
@@ -139,26 +316,50 @@ pub const QUERY_MAX: usize = 32;
 pub enum Origin {
     /// A category (index, or the categories' count for "Other").
     Category(usize),
+    Favorites,
     Search,
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Page {
-    Main,
+    Categories(usize),
+    Favorites(usize),
     /// A category (index, or the categories' count for "Other"), its page.
     Category(usize, usize),
     /// The items matching the search, its page.
     Search(usize),
     /// An item, and the list page to go back to.
     Item(String, Origin, usize),
+    Quantity(String, bool),
+    Options,
+}
+
+impl Page {
+    pub fn rows(&self) -> u8 {
+        match self {
+            Self::Quantity(..) | Self::Options => 4,
+            Self::Item(..) => 5,
+            _ => ROWS,
+        }
+    }
+
+    pub fn browsing(&self) -> bool {
+        self.listing() || matches!(self, Self::Categories(_))
+    }
+
+    pub fn listing(&self) -> bool {
+        matches!(
+            self,
+            Self::Category(..) | Self::Search(_) | Self::Favorites(_)
+        )
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Cell {
     Empty,
     Filler,
-    /// Its icon, name, how many items.
-    Category(String, String, usize),
+    Catalog(Catalog),
     /// An item in a list (its prices and moves in the lore).
     Item(String),
     /// The item of the page, with every number.
@@ -166,32 +367,47 @@ pub enum Cell {
     Buy(String, u32),
     Sell(String, u32),
     SellAll(String),
-    Chart(String, Chart),
-    News,
+    Chart(String),
+    Book,
+    Favorites,
+    EmptyFavorites,
     Back,
-    Prev,
-    Next,
+    Page(usize),
     /// The filter of the lists (its current value).
     Filter(Filter),
     /// The sort of the lists (its current value).
     Sort(Sort),
     /// The search button, with the search kept.
     Search(String),
-    Balance,
-    Orders,
+    Create(bool),
+    Instant(bool),
+    Options,
+    Auctions(usize),
+    Mine,
+    NoResults,
+    /// Only claim from a view that showed waiting deliveries.
+    Claim(bool),
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Click {
     Nothing,
-    Orders(Page),
+    Book(String),
+    Auctions(String),
+    Create(Page, bool),
+    Mine,
+    Mail,
+    Clear,
+    EmptySearch,
+    ToggleFavorite(String),
+    Claim,
     /// The page changed: show it.
     Show,
     Buy(String, u32),
     Sell(String, u32),
     SellAll(String),
     Chart(String, Chart),
-    /// Wait for the player's next chat line as the search.
+    /// Open a scoped search prompt.
     Search,
 }
 
@@ -199,6 +415,7 @@ pub enum Click {
 pub fn categories(
     shop: &ShopConfig,
     market: &super::smp_market::Config,
+    loaders: bool,
 ) -> Vec<(String, String, Vec<String>)> {
     let mut out: Vec<(String, String, Vec<String>)> = shop
         .categories
@@ -214,14 +431,23 @@ pub fn categories(
         })
         .filter(|c: &(String, String, Vec<String>)| !c.2.is_empty())
         .collect();
+    let listed: std::collections::HashSet<_> =
+        out.iter().flat_map(|(_, _, ids)| ids.iter()).collect();
     let other: Vec<String> = market
         .items
         .keys()
-        .filter(|i| !shop.categories.iter().any(|c| c.items.contains(i)))
+        .filter(|i| !listed.contains(*i))
         .cloned()
         .collect();
     if !other.is_empty() {
-        out.push(("minecraft:chest".into(), "Other".into(), other));
+        out.push(("minecraft:bundle".into(), "Other".into(), other));
+    }
+    if loaders {
+        out.push((
+            "minecraft:end_crystal".into(),
+            "Special".into(),
+            vec![LOADER.into()],
+        ));
     }
     out
 }
@@ -229,297 +455,582 @@ pub fn categories(
 /// The open `/market` menus: window and page, by player.
 #[derive(Default)]
 pub struct Menus {
+    pub profiles: HashMap<u128, Profile>,
+    pub popular: HashMap<String, usize>,
+    /// The hour and replay the counts are from.
+    pub popular_seen: Option<(i64, u64)>,
+    pub dirty: bool,
+    pub read_only: bool,
+    pub shown: HashMap<u128, Vec<Cell>>,
     pub views: HashMap<u128, (Option<i32>, Page)>,
     /// Each player's filter, sort and search, kept after the menu closes.
     pub prefs: HashMap<u128, Prefs>,
 }
 
-/// Whether the name of `id` (`iron ingot`) has every word of `query`.
-fn matches(id: &str, query: &str) -> bool {
-    let name = smp_market::item_name(id).to_lowercase();
-    query
-        .to_lowercase()
-        .split_whitespace()
-        .all(|w| name.contains(w))
+/// Each alternative requires all its words. Ignore empty alternatives, so
+/// a trailing separator never makes every item match.
+pub fn matches_query(haystack: &str, query: &str) -> bool {
+    if query.trim().is_empty() {
+        return true;
+    }
+    let mut group = true;
+    let mut has_term = false;
+    let mut any_term = false;
+    for part in query.split_inclusive('|') {
+        for word in part.trim_end_matches('|').split_whitespace() {
+            if word.eq_ignore_ascii_case("or") {
+                if has_term && group {
+                    return true;
+                }
+                group = true;
+                has_term = false;
+            } else {
+                group &= haystack.contains(word);
+                has_term = true;
+                any_term = true;
+            }
+        }
+        if part.ends_with('|') {
+            if has_term && group {
+                return true;
+            }
+            group = true;
+            has_term = false;
+        }
+    }
+    (has_term && group) || (!any_term && haystack.contains(query.trim()))
+}
+
+pub fn matches(id: &str, query: &str) -> bool {
+    matches_query(
+        &smp_market::item_name(id).to_lowercase(),
+        &query.to_lowercase(),
+    )
+}
+
+#[test]
+fn alternative_queries_still_require_all_words_in_each_group() {
+    for query in [
+        "red wool OR blue wool",
+        "red wool|blue wool",
+        "red wool | blue wool |",
+    ] {
+        assert!(matches("minecraft:red_wool", query));
+        assert!(matches("minecraft:blue_wool", query));
+        assert!(!matches("minecraft:red_concrete", query));
+        assert!(!matches("minecraft:white_wool", query));
+    }
+    assert!(matches("minecraft:iron_ore", "or"));
 }
 
 impl Menus {
+    pub fn change_profile(&mut self, who: u128) -> &mut Profile {
+        self.dirty = true;
+        self.profiles.entry(who).or_default()
+    }
+
+    pub fn favorites(&self, who: u128) -> impl Iterator<Item = &String> {
+        self.profiles
+            .get(&who)
+            .into_iter()
+            .flat_map(|p| &p.favorites)
+    }
+
     pub fn prefs_of(&self, uuid: u128) -> Prefs {
         self.prefs.get(&uuid).cloned().unwrap_or_default()
     }
 
     /// The market opened fresh for the player: no search waits or is kept.
     pub fn opened(&mut self, uuid: u128) {
-        if let Some(p) = self.prefs.get_mut(&uuid) {
-            p.query.clear();
-            p.searching = None;
+        self.prefs.remove(&uuid);
+        if let Some(saved) = self.profiles.get(&uuid) {
+            self.prefs.insert(
+                uuid,
+                Prefs {
+                    sort: saved.sort,
+                    ..Default::default()
+                },
+            );
         }
     }
+}
 
-    /// The player clicked the search: their next chat line is it.
-    pub fn start_search(&mut self, uuid: u128, now: i64) {
-        self.prefs.entry(uuid).or_default().searching = Some(now + SEARCH_MS);
-    }
-
-    /// Whether the player's chat line is the search they were asked for
-    /// (once: it is no longer waited for).
-    pub fn take_search(&mut self, uuid: u128, now: i64) -> bool {
-        self.prefs
-            .get_mut(&uuid)
-            .and_then(|p| p.searching.take())
-            .is_some_and(|until| now < until)
-    }
-
-    /// Whether any player is still to type a search.
-    pub fn any_searching(&self, now: i64) -> bool {
-        self.prefs
-            .values()
-            .any(|p| p.searching.is_some_and(|until| now < until))
-    }
-
-    /// The search they typed: the page of its results.
-    pub fn set_query(&mut self, uuid: u128, text: &str) -> Page {
-        // No `§` codes: the query is shown back in the button's lore, where they would format it.
-        let mut chars = text.trim().chars();
-        let mut query = String::new();
-        while let Some(c) = chars.next() {
-            if c == '§' {
-                chars.next();
-            } else {
-                query.push(c);
-            }
+pub fn sanitize(text: &str) -> String {
+    // No `§` codes: the query is shown back in the button's lore, where they would format it.
+    let mut chars = text.trim().chars();
+    let mut query = String::new();
+    while let Some(c) = chars.next() {
+        if c == '§' {
+            chars.next();
+        } else {
+            query.push(c);
         }
-        self.prefs.entry(uuid).or_default().query = query.trim().chars().take(QUERY_MAX).collect();
-        Page::Search(0)
     }
+    query
+        .trim()
+        .chars()
+        .filter(|c| !c.is_control())
+        .take(QUERY_MAX)
+        .collect()
+}
 
+impl Menus {
     /// The items of a list page, filtered and sorted as the player chose.
     fn listing(
         &self,
-        shop: &ShopConfig,
+        cats: &[(String, String, Vec<String>)],
         market: &Market,
         uuid: u128,
         origin: Origin,
+        active: &ActiveItems,
+        prices: &Prices,
     ) -> Vec<String> {
         let prefs = self.prefs_of(uuid);
         let mut items: Vec<String> = match origin {
-            Origin::Category(c) => categories(shop, &market.config)
-                .into_iter()
-                .nth(c)
-                .map(|c| c.2)
-                .unwrap_or_default(),
+            Origin::Favorites => self
+                .favorites(uuid)
+                .filter(|id| prices.available(market, id))
+                .cloned()
+                .collect(),
+            Origin::Category(c) => cats.get(c).map(|c| c.2.clone()).unwrap_or_default(),
             Origin::Search => {
-                let mut all: Vec<String> = Vec::new();
-                for (.., list) in categories(shop, &market.config) {
-                    for id in list {
-                        if !all.contains(&id) && matches(&id, &prefs.query) {
-                            all.push(id);
+                let mut all = Vec::new();
+                let mut seen = BTreeSet::new();
+                for (.., list) in cats {
+                    for (position, id) in list.iter().enumerate() {
+                        if seen.insert(id) && (prefs.query.is_empty() || matches(id, &prefs.query))
+                        {
+                            all.push((position, id));
                         }
                     }
                 }
-                all
+                // With little history, show staples from across the catalog before
+                // filling the entire first page with variants of one material.
+                if prefs.query.is_empty()
+                    && prefs.sort == Sort::Popular
+                    && market.config.orders.enabled
+                {
+                    all.sort_by_key(|(position, _)| *position);
+                }
+                all.into_iter().map(|(_, id)| id.clone()).collect()
             }
         };
-        items.retain(|id| {
-            let p = market.price(id);
-            match prefs.filter {
-                Filter::All => true,
-                Filter::Buyable => p.buy > 0,
-                Filter::Sellable => p.sell > 0,
-            }
+        let summary = |id: &String| active.get(id.as_str());
+        items.retain(|id| match prefs.filter {
+            Filter::All => true,
+            Filter::Owned => prices.owned.contains(id),
+            Filter::PlayerOrders => summary(id).is_some_and(|s| s.count() > 0),
+            Filter::Buying => summary(id).is_some_and(|s| s.bids.count > 0),
+            Filter::Selling => summary(id).is_some_and(|s| s.asks.count > 0),
         });
-        // What it costs to buy one; what it pays when only the sellable are
-        // shown (or when the market doesn't sell it).
+        // Owned ranks by sale proceeds. Player filters rank by the selected side of the book.
         let price = |id: &String| {
-            let p = market.price(id);
-            if prefs.filter != Filter::Sellable && p.buy > 0 {
-                p.buy
+            if prefs.filter.player_trades() {
+                let s = summary(id).unwrap();
+                if prefs.filter == Filter::Buying || s.asks.count == 0 {
+                    s.bids.best
+                } else {
+                    s.asks.best
+                }
             } else {
-                p.sell
+                let p = prices
+                    .live
+                    .get(id)
+                    .copied()
+                    .unwrap_or_else(|| market.price(id));
+                if prefs.filter == Filter::Owned || p.buy == 0 {
+                    p.sell
+                } else {
+                    p.buy
+                }
             }
         };
         let name = |id: &String| smp_market::item_name(id).to_lowercase();
         match prefs.sort {
-            Sort::Default => {}
+            Sort::Popular if market.config.orders.enabled => {
+                items.sort_by_cached_key(|id| {
+                    let traders = summary(id).map_or(0, |item| match prefs.filter {
+                        Filter::Buying => item.bids.traders,
+                        Filter::Selling => item.asks.traders,
+                        _ => item.traders,
+                    });
+                    let weekly = self.popular.get(id).copied().unwrap_or_default();
+                    let alphabetical = weekly > 0 || traders > 0 || !prefs.query.is_empty();
+                    (
+                        std::cmp::Reverse(weekly),
+                        std::cmp::Reverse(traders),
+                        alphabetical.then(|| name(id)),
+                    )
+                });
+            }
+            Sort::Popular | Sort::Catalog => {}
             Sort::AtoZ => items.sort_by_cached_key(name),
             Sort::ZtoA => {
                 items.sort_by_cached_key(name);
                 items.reverse();
             }
-            Sort::Lowest => items.sort_by_cached_key(|id| (price(id), name(id))),
+            Sort::Lowest => items.sort_by_cached_key(|id| (price(id) <= 0, price(id), name(id))),
             Sort::Highest => {
-                items.sort_by_cached_key(|id| (std::cmp::Reverse(price(id)), name(id)));
+                items.sort_by_cached_key(|id| {
+                    (price(id) <= 0, std::cmp::Reverse(price(id)), name(id))
+                });
             }
         }
         items
     }
 
-    pub fn layout(&self, shop: &ShopConfig, market: &Market, uuid: u128) -> Vec<Cell> {
-        let Some((_, page)) = self.views.get(&uuid) else {
-            return Vec::new();
-        };
+    #[cfg(test)]
+    pub fn layout(
+        &self,
+        shop: &ShopConfig,
+        market: &Market,
+        uuid: u128,
+        active: &ActiveItems,
+    ) -> Vec<Cell> {
+        let mut page = self.views[&uuid].1.clone();
+        self.snapshot(shop, market, uuid, active, &Default::default(), &mut page)
+            .0
+    }
+
+    pub fn show_auctions(cells: &mut [Cell], count: usize) {
+        if count > 0 && matches!(cells[ICON], Cell::Detail(_)) {
+            cells[4] = Cell::Auctions(count);
+        }
+    }
+
+    pub fn snapshot(
+        &self,
+        shop: &ShopConfig,
+        market: &Market,
+        uuid: u128,
+        active: &ActiveItems,
+        prices: &Prices,
+        page: &mut Page,
+    ) -> (Vec<Cell>, String) {
         let prefs = self.prefs_of(uuid);
-        let mut cells = vec![Cell::Empty; SIZE];
-        for c in cells.iter_mut().skip(PER_PAGE) {
-            *c = Cell::Filler;
+        let mut cells = vec![Cell::Filler; usize::from(page.rows()) * 9];
+        let back = cells.len() - 9;
+        cells[back] = Cell::Back;
+        if page.browsing() {
+            for i in 0..PER_PAGE {
+                cells[product_slot(i)] = Cell::Empty;
+            }
+            if market.config.orders.enabled {
+                cells[MINE] = Cell::Mine;
+                cells[MAIL] = Cell::Claim(false);
+            }
+            if !matches!(page, Page::Favorites(_)) {
+                cells[FAVORITES] = Cell::Favorites;
+            }
+            cells[SEARCH] = Cell::Search(prefs.query.clone());
         }
-        cells[BALANCE] = Cell::Balance;
-        if market.config.orders.enabled {
-            cells[EXCHANGE] = Cell::Orders;
-        }
+        let mut title = "Categories".to_string();
         let list = match page {
-            Page::Category(c, p) => Some((Origin::Category(*c), *p)),
-            Page::Search(p) => Some((Origin::Search, *p)),
+            Page::Category(c, p) => Some((Origin::Category(*c), p)),
+            Page::Favorites(p) => Some((Origin::Favorites, p)),
+            Page::Search(p) => Some((Origin::Search, p)),
             _ => None,
         };
         if let Some((origin, p)) = list {
-            let items = self.listing(shop, market, uuid, origin);
-            for (i, id) in items.iter().skip(p * PER_PAGE).take(PER_PAGE).enumerate() {
-                cells[i] = Cell::Item(id.clone());
+            let cats = categories(shop, &market.config, prices.live.contains_key(LOADER));
+            cells[TYPE] = Cell::Catalog(Catalog::Picker);
+            // Special is a single server offer. Keep the player's market filters for Back.
+            if let Origin::Category(c) = origin
+                && let Some((_, name, ids)) = cats.get(c)
+                && ids.as_slice() == [LOADER]
+            {
+                *p = 0;
+                cells[product_slot(0)] = Cell::Item(LOADER.into());
+                return (cells, name.clone());
             }
-            cells[BACK] = Cell::Back;
-            if p > 0 {
-                cells[PREV] = Cell::Prev;
+            let items = self.listing(&cats, market, uuid, origin, active, prices);
+            let all = origin == Origin::Search && prefs.query.is_empty();
+            let pages = items.len().div_ceil(PER_PAGE).max(1);
+            *p = (*p).min(pages - 1);
+            let label = match origin {
+                Origin::Category(c) => cats.get(c).map_or("Market", |c| c.1.as_str()),
+                Origin::Search if all && prefs.filter == Filter::All => "Market",
+                Origin::Favorites => "Favorites",
+                Origin::Search if prefs.query.is_empty() => prefs.filter.name(),
+                Origin::Search => "Search",
+            };
+            title = if pages > 1 {
+                format!("{label} · {}/{}", *p + 1, pages)
+            } else {
+                label.into()
+            };
+            for (i, id) in items
+                .into_iter()
+                .skip(*p * PER_PAGE)
+                .take(PER_PAGE)
+                .enumerate()
+            {
+                cells[product_slot(i)] = Cell::Item(id);
             }
-            if (p + 1) * PER_PAGE < items.len() {
-                cells[NEXT] = Cell::Next;
+            if cells[product_slot(0)] == Cell::Empty {
+                cells[GRID_CENTER] = if origin == Origin::Favorites
+                    && self.favorites(uuid).all(|id| !prices.available(market, id))
+                {
+                    Cell::EmptyFavorites
+                } else {
+                    Cell::NoResults
+                };
             }
-            cells[FILTER] = Cell::Filter(prefs.filter);
-            cells[SORT] = Cell::Sort(prefs.sort);
-            cells[SEARCH] = Cell::Search(prefs.query.clone());
+            for (slot, target) in page_turns(*p, pages) {
+                cells[slot] = Cell::Page(target);
+            }
+            cells[SORT] = Cell::Options;
+        } else if let Page::Options = page {
+            title = "Filter & Sort".into();
+            cells[11] = Cell::Filter(prefs.filter);
+            cells[15] = Cell::Sort(prefs.sort);
+        } else if let Page::Item(id, ..) = page {
+            if market.config.orders.enabled {
+                cells[29] = Cell::Create(true);
+                cells[33] = Cell::Create(false);
+                cells[BOOK] = Cell::Book;
+            }
+            title = format!("Market · {}", smp_market::title_name(id));
+            cells[ICON] = Cell::Detail(id.clone());
+            if market.base(id).buy > 0 || market.config.orders.enabled {
+                cells[11] = Cell::Instant(true);
+            }
+            if market.can_npc_sell(id) || market.config.orders.enabled {
+                cells[15] = Cell::Instant(false);
+            }
+            cells[MAP] = Cell::Chart(id.clone());
+        } else if let Page::Quantity(id, buy) = page {
+            title = if *buy {
+                "Buy Instantly"
+            } else {
+                "Sell Instantly"
+            }
+            .into();
+            cells[4] = Cell::Detail(id.clone());
+            if *buy {
+                for (slot, n) in [(10, 1), (13, 16), (16, 64)] {
+                    cells[slot] = Cell::Buy(id.clone(), n);
+                }
+            } else {
+                // Keep Sell All distinct from every fixed amount, even for one full stack.
+                let presets: &[(usize, u32)] = match prices.held {
+                    0 | 1 => &[],
+                    2..=16 => &[(10, 1)],
+                    17..=64 => &[(10, 1), (13, 16)],
+                    _ => &[(10, 1), (12, 16), (14, 64)],
+                };
+                for &(slot, n) in presets {
+                    cells[slot] = Cell::Sell(id.clone(), n);
+                }
+                cells[SELL_ALL] = Cell::SellAll(id.clone());
+            }
+        } else if let Page::Categories(index) = page {
+            let special = prices.live.contains_key(LOADER);
+            let cats = categories(shop, &market.config, special);
+            let pages = cats.len().div_ceil(PER_PAGE).max(1);
+            *index = (*index).min(pages - 1);
+            if pages > 1 {
+                title = format!("Categories · {}/{}", *index + 1, pages);
+            }
+            for (slot, target) in page_turns(*index, pages) {
+                cells[slot] = Cell::Page(target);
+            }
+            let start = *index * PER_PAGE;
+            let visible = (cats.len() - start).min(PER_PAGE);
+            // The two 3x3 groups leave the centre free for Special.
+            let center_special = special && start + visible == cats.len() && visible == 19;
+            for (i, (icon, name, _)) in cats.into_iter().skip(start).take(visible).enumerate() {
+                let slot = if center_special && i == visible - 1 {
+                    GRID_CENTER
+                } else {
+                    category_slot(i, visible - usize::from(center_special))
+                };
+                cells[slot] = Cell::Catalog(Catalog::Category(icon, name, start + i));
+            }
+            cells[TYPE] = Cell::Catalog(Catalog::All);
         }
-        match page {
-            Page::Main => {
-                let cats = categories(shop, &market.config);
-                for (slot, (icon, name, items)) in CATEGORY_SLOTS.iter().zip(&cats) {
-                    cells[*slot] = Cell::Category(icon.clone(), name.clone(), items.len());
-                }
-                cells[NEWS] = Cell::News;
-                cells[SEARCH] = Cell::Search(prefs.query);
-            }
-            Page::Category(..) | Page::Search(_) => {}
-            Page::Item(id, ..) => {
-                for c in cells.iter_mut().take(PER_PAGE) {
-                    *c = Cell::Filler;
-                }
-                cells[ICON] = Cell::Detail(id.clone());
-                let p = market.config.items.get(id).copied().unwrap_or_default();
-                for (slot, n) in BUYS {
-                    cells[slot] = if p.buy > 0 || market.config.orders.enabled {
-                        Cell::Buy(id.clone(), n)
-                    } else {
-                        Cell::Filler
-                    };
-                }
-                for (slot, n) in SELLS {
-                    cells[slot] = if p.sell > 0 || market.config.orders.enabled {
-                        Cell::Sell(id.clone(), n)
-                    } else {
-                        Cell::Filler
-                    };
-                }
-                if p.sell > 0 || market.config.orders.enabled {
-                    cells[SELL_ALL] = Cell::SellAll(id.clone());
-                }
-                cells[CHART_DAY] = Cell::Chart(id.clone(), Chart::Day);
-                cells[CHART_WEEK] = Cell::Chart(id.clone(), Chart::Week);
-                cells[BACK] = Cell::Back;
-            }
-        }
-        cells
+        (cells, title)
     }
 
-    /// A click on the menu's `slot`: the page moves here; a trade is the
-    /// glue's to make.
-    pub fn click(&mut self, shop: &ShopConfig, market: &Market, uuid: u128, slot: usize) -> Click {
-        let cells = self.layout(shop, market, uuid);
-        let cats = categories(shop, &market.config).len();
+    #[cfg(test)]
+    pub fn click(
+        &mut self,
+        shop: &ShopConfig,
+        market: &Market,
+        uuid: u128,
+        slot: usize,
+        active: &ActiveItems,
+    ) -> Click {
+        self.shown
+            .insert(uuid, self.layout(shop, market, uuid, active));
+        self.dispatch(uuid, slot, false, market.config.orders.enabled)
+    }
+
+    pub fn dispatch(&mut self, uuid: u128, slot: usize, right: bool, orders: bool) -> Click {
+        let Some(cells) = self.shown.get(&uuid) else {
+            return Click::Nothing;
+        };
+        let Some(cell) = cells.get(slot) else {
+            return Click::Nothing;
+        };
         let Some((_, page)) = self.views.get_mut(&uuid) else {
             return Click::Nothing;
         };
-        match (cells.get(slot), page.clone()) {
-            (Some(Cell::Orders), from) => Click::Orders(from),
-            (Some(Cell::Category(..)), Page::Main) => {
-                match CATEGORY_SLOTS.iter().position(|s| *s == slot) {
-                    Some(i) if i < cats => {
-                        *page = Page::Category(i, 0);
-                        Click::Show
-                    }
-                    _ => Click::Nothing,
+        let prefs = self.prefs.entry(uuid).or_default();
+        if right
+            && !matches!(
+                cell,
+                Cell::Item(_)
+                    | Cell::Detail(_)
+                    | Cell::Filter(_)
+                    | Cell::Sort(_)
+                    | Cell::Chart(_)
+                    | Cell::Claim(_)
+                    | Cell::Search(_)
+            )
+        {
+            return Click::Nothing;
+        }
+        match (cell, page.clone()) {
+            (Cell::Catalog(Catalog::Picker), from) => {
+                let index = match from {
+                    Page::Category(c, _) => c / PER_PAGE,
+                    _ => 0,
+                };
+                prefs.query.clear();
+                *page = Page::Categories(index);
+                Click::Show
+            }
+            (Cell::Catalog(tab @ (Catalog::All | Catalog::Category(..))), _) => {
+                let target = tab
+                    .selection()
+                    .map_or(Page::Search(0), |c| Page::Category(c, 0));
+                if *page == target && prefs.query.is_empty() {
+                    return Click::Nothing;
+                }
+                prefs.query.clear();
+                *page = target;
+                Click::Show
+            }
+            (Cell::Favorites, _) => {
+                prefs.query.clear();
+                prefs.filter = Filter::All;
+                *page = Page::Favorites(0);
+                Click::Show
+            }
+            (Cell::EmptyFavorites, _) => {
+                *page = Page::Categories(0);
+                Click::Show
+            }
+            (Cell::Item(id) | Cell::Detail(id), _) if right => Click::ToggleFavorite(id.clone()),
+            (Cell::Item(id), Page::Favorites(p)) => {
+                *page = Page::Item(id.clone(), Origin::Favorites, p);
+                Click::Show
+            }
+            (Cell::Auctions(_), Page::Item(id, ..)) => Click::Auctions(id),
+            (Cell::Book, Page::Item(id, ..)) if orders => Click::Book(id),
+            (Cell::Mine, _) => Click::Mine,
+            (Cell::Create(buy), from) => Click::Create(from, *buy),
+            (Cell::Claim(_), _) if right => Click::Mail,
+            (Cell::Claim(true), _) => Click::Claim,
+            (Cell::Claim(false), _) => Click::Nothing,
+            (Cell::Instant(buy), Page::Item(id, ..)) => {
+                *page = Page::Quantity(id, *buy);
+                Click::Show
+            }
+            (Cell::Options, _) => {
+                *page = Page::Options;
+                Click::Show
+            }
+            (Cell::NoResults, _) => {
+                prefs.query.clear();
+                prefs.filter = Filter::All;
+                *page = first_page(page);
+                Click::Show
+            }
+            (Cell::Search(q), _) if right => {
+                if q.is_empty() {
+                    Click::EmptySearch
+                } else {
+                    Click::Clear
                 }
             }
-            (Some(Cell::Search(_)), _) => Click::Search,
-            (Some(Cell::Filter(f)), Page::Category(..) | Page::Search(_)) => {
-                self.prefs.entry(uuid).or_default().filter = f.next();
-                *page = first_page(&page.clone());
+            (Cell::Search(_), _) => Click::Search,
+            (Cell::Filter(f), _) => {
+                let options = Filter::choices(orders);
+                let current = options
+                    .iter()
+                    .position(|choice| choice == f)
+                    .unwrap_or_default();
+                prefs.filter = options[step(current, options.len(), right)];
                 Click::Show
             }
-            (Some(Cell::Sort(s)), Page::Category(..) | Page::Search(_)) => {
-                self.prefs.entry(uuid).or_default().sort = s.next();
-                *page = first_page(&page.clone());
+            (Cell::Sort(s), _) => {
+                let start = usize::from(!orders);
+                let choices = &Sort::ALL[start..];
+                prefs.sort = choices[step(*s as usize - start, choices.len(), right)];
                 Click::Show
             }
-            (Some(Cell::Item(id)), Page::Category(c, p)) => {
+            (Cell::Item(id), Page::Category(c, p)) => {
                 *page = Page::Item(id.clone(), Origin::Category(c), p);
                 Click::Show
             }
-            (Some(Cell::Item(id)), Page::Search(p)) => {
+            (Cell::Item(id), Page::Search(p)) => {
                 *page = Page::Item(id.clone(), Origin::Search, p);
                 Click::Show
             }
-            (Some(Cell::Back), Page::Category(..) | Page::Search(_)) => {
-                *page = Page::Main;
-                Click::Show
-            }
-            (Some(Cell::Back), Page::Item(_, origin, p)) => {
+            (Cell::Back, Page::Item(_, origin, p)) => {
                 *page = match origin {
                     Origin::Category(c) => Page::Category(c, p),
                     Origin::Search => Page::Search(p),
+                    Origin::Favorites => Page::Favorites(p),
                 };
                 Click::Show
             }
-            (Some(Cell::Prev), Page::Category(c, p)) => {
-                *page = Page::Category(c, p.saturating_sub(1));
+            (Cell::Back, _) => {
+                *page = Page::Categories(0);
                 Click::Show
             }
-            (Some(Cell::Prev), Page::Search(p)) => {
-                *page = Page::Search(p.saturating_sub(1));
+            (Cell::Page(target), _) => {
+                match page {
+                    Page::Categories(p)
+                    | Page::Category(_, p)
+                    | Page::Search(p)
+                    | Page::Favorites(p) => *p = *target,
+                    Page::Item(..) | Page::Options | Page::Quantity(..) => return Click::Nothing,
+                }
                 Click::Show
             }
-            (Some(Cell::Next), Page::Category(c, p)) => {
-                *page = Page::Category(c, p + 1);
-                Click::Show
+            (Cell::Buy(id, n), _) => Click::Buy(id.clone(), *n),
+            (Cell::Sell(id, n), _) => Click::Sell(id.clone(), *n),
+            (Cell::SellAll(id), _) => Click::SellAll(id.clone()),
+            (Cell::Chart(id), _) => {
+                Click::Chart(id.clone(), if right { Chart::Week } else { Chart::Day })
             }
-            (Some(Cell::Next), Page::Search(p)) => {
-                *page = Page::Search(p + 1);
-                Click::Show
-            }
-            (Some(Cell::Buy(id, n)), _) => Click::Buy(id.clone(), *n),
-            (Some(Cell::Sell(id, n)), _) => Click::Sell(id.clone(), *n),
-            (Some(Cell::SellAll(id)), _) => Click::SellAll(id.clone()),
-            (Some(Cell::Chart(id, c)), _) => Click::Chart(id.clone(), *c),
             _ => Click::Nothing,
         }
     }
 
-    /// `/market <item>`: straight to its page (back goes to its category,
-    /// on the page the player's filter and sort put it).
+    /// Resolve a direct item shortcut without adding its category to Back history.
     pub fn page_of(
         &self,
         shop: &ShopConfig,
         market: &Market,
         uuid: u128,
         id: &str,
+        active: &ActiveItems,
+        prices: &Prices,
     ) -> Option<Page> {
         if !market.config.items.contains_key(id) {
             return None;
         }
-        let c = categories(shop, &market.config)
+        let cats = categories(shop, &market.config, prices.live.contains_key(LOADER));
+        let c = cats
             .iter()
             .position(|c| c.2.iter().any(|i| i == id))
             .unwrap_or(0);
         let p = self
-            .listing(shop, market, uuid, Origin::Category(c))
+            .listing(&cats, market, uuid, Origin::Category(c), active, prices)
             .iter()
             .position(|i| i == id)
             .unwrap_or(0)
@@ -528,10 +1039,19 @@ impl Menus {
     }
 }
 
+pub fn short(query: &str) -> String {
+    if query.chars().count() > 16 {
+        format!("{}…", query.chars().take(15).collect::<String>())
+    } else {
+        query.to_string()
+    }
+}
+
 /// A list page's first page (after the filter or sort changed).
-fn first_page(page: &Page) -> Page {
+pub fn first_page(page: &Page) -> Page {
     match page {
         Page::Category(c, _) => Page::Category(*c, 0),
+        Page::Favorites(_) => Page::Favorites(0),
         _ => Page::Search(0),
     }
 }
@@ -569,7 +1089,7 @@ mod tests {
 
     /// The items a list page shows, in order.
     fn shown(m: &Menus, shop: &ShopConfig, market: &Market) -> Vec<String> {
-        m.layout(shop, market, 1)
+        m.layout(shop, market, 1, &Default::default())
             .into_iter()
             .filter_map(|c| match c {
                 Cell::Item(id) => Some(id.trim_start_matches("minecraft:").to_owned()),
@@ -589,16 +1109,6 @@ mod tests {
         );
         let cases = [
             (
-                Filter::Buyable,
-                Sort::Default,
-                vec!["apple", "banana", "diamond"],
-            ),
-            (
-                Filter::Sellable,
-                Sort::Default,
-                vec!["apple", "coal", "diamond"],
-            ),
-            (
                 Filter::All,
                 Sort::AtoZ,
                 vec!["apple", "banana", "coal", "diamond"],
@@ -608,7 +1118,6 @@ mod tests {
                 Sort::ZtoA,
                 vec!["diamond", "coal", "banana", "apple"],
             ),
-            // An item the market only buys is priced at what it pays.
             (
                 Filter::All,
                 Sort::Lowest,
@@ -618,22 +1127,6 @@ mod tests {
                 Filter::All,
                 Sort::Highest,
                 vec!["diamond", "banana", "apple", "coal"],
-            ),
-            // Sellable only: by what the market pays.
-            (
-                Filter::Sellable,
-                Sort::Lowest,
-                vec!["apple", "coal", "diamond"],
-            ),
-            (
-                Filter::Sellable,
-                Sort::Highest,
-                vec!["diamond", "coal", "apple"],
-            ),
-            (
-                Filter::Buyable,
-                Sort::Highest,
-                vec!["diamond", "banana", "apple"],
             ),
         ];
         for (filter, sort, want) in cases {
@@ -645,70 +1138,123 @@ mod tests {
 
     #[test]
     fn the_filter_and_sort_buttons_step_through_their_choices() {
-        let (shop, market) = small();
+        let (shop, mut market) = small();
+        market.config.orders.enabled = true;
         let mut m = Menus::default();
         m.views.insert(1, (Some(3), Page::Category(0, 0)));
+        assert_eq!(
+            m.click(&shop, &market, 1, SORT, &Default::default()),
+            Click::Show
+        );
         let mut filters = Vec::new();
-        for _ in 0..3 {
-            assert_eq!(m.click(&shop, &market, 1, FILTER), Click::Show);
+        for _ in 0..5 {
+            assert_eq!(
+                m.click(&shop, &market, 1, 11, &Default::default()),
+                Click::Show
+            );
             filters.push(m.prefs_of(1).filter);
         }
-        assert_eq!(filters, [Filter::Buyable, Filter::Sellable, Filter::All]);
+        assert_eq!(
+            filters,
+            [
+                Filter::PlayerOrders,
+                Filter::Buying,
+                Filter::Selling,
+                Filter::Owned,
+                Filter::All
+            ]
+        );
         let mut sorts = Vec::new();
-        for _ in 0..5 {
-            assert_eq!(m.click(&shop, &market, 1, SORT), Click::Show);
+        for _ in 0..6 {
+            assert_eq!(
+                m.click(&shop, &market, 1, 15, &Default::default()),
+                Click::Show
+            );
             sorts.push(m.prefs_of(1).sort);
         }
         assert_eq!(
             sorts,
             [
-                Sort::AtoZ,
-                Sort::ZtoA,
+                Sort::Catalog,
                 Sort::Lowest,
                 Sort::Highest,
-                Sort::Default
+                Sort::AtoZ,
+                Sort::ZtoA,
+                Sort::Popular
             ]
         );
-        // Each choice keeps the player on the first page of the list.
-        assert_eq!(m.views[&1].1, Page::Category(0, 0));
+        assert_eq!(m.views[&1].1, Page::Options);
+    }
+
+    #[test]
+    fn sell_presets_include_each_available_quantity_and_all_once() {
+        let amounts = |have| {
+            Draft::new(false)
+                .quantities(have)
+                .into_iter()
+                .map(|(_, draft)| draft.qty.unwrap())
+                .collect::<Vec<_>>()
+        };
+        assert!(amounts(0).is_empty());
+        assert_eq!(amounts(9), [9]);
+        assert_eq!(amounts(64), [16, 64]);
+        assert_eq!(amounts(1024), [16, 64, 256, 1024]);
+        assert_eq!(amounts(1199), [16, 64, 256, 1024, 1199]);
+    }
+
+    #[test]
+    fn custom_order_inputs_require_positive_numbers() {
+        let mut draft = Draft::new(false);
+        assert!(draft.custom("-1").is_err());
+        draft.custom(" 37 ").unwrap();
+        draft.custom("199").unwrap();
+        let order = draft.order("minecraft:diamond").unwrap();
+        assert_eq!((order.buy, order.qty, order.price), (false, 37, 199));
     }
 
     #[test]
     fn a_search_lists_matches_from_every_category_and_back_returns_to_it() {
         let (shop, market) = configs();
         let mut m = Menus::default();
-        m.views.insert(1, (Some(3), Page::Main));
-        assert_eq!(m.click(&shop, &market, 1, SEARCH), Click::Search);
-        m.start_search(1, 1_000);
-        assert!(m.take_search(1, 2_000));
-        assert!(!m.take_search(1, 2_000), "a search is asked for once");
-        m.start_search(1, 1_000);
-        assert!(!m.take_search(1, 1_000 + SEARCH_MS), "it times out");
-        m.set_query(1, "§cdia§lmond");
-        assert_eq!(m.prefs[&1].query, "diamond", "formatting codes are dropped");
-        let page = m.set_query(1, "  DIAMOND  ");
-        assert_eq!(page, Page::Search(0));
-        m.views.insert(1, (Some(3), page));
+        m.views.insert(1, (Some(3), Page::Search(0)));
+        assert_eq!(
+            m.click(&shop, &market, 1, SEARCH, &Default::default()),
+            Click::Search
+        );
+        assert_eq!(sanitize("§cdia§lmond"), "diamond");
+        m.prefs.entry(1).or_default().query = sanitize(" DIAMOND ");
+        m.views.insert(1, (Some(3), Page::Search(0)));
         let found = shown(&m, &shop, &market);
         assert!(found.contains(&"diamond".to_owned()));
         assert!(found.iter().all(|i| i.contains("diamond")), "{found:?}");
         // The filter works on the results too.
-        m.prefs.entry(1).or_default().filter = Filter::Sellable;
+        m.prefs.entry(1).or_default().filter = Filter::Owned;
+        assert!(shown(&m, &shop, &market).is_empty());
+        m.prefs.entry(1).or_default().filter = Filter::All;
         assert!(shown(&m, &shop, &market).contains(&"diamond".to_owned()));
         // An item's page from the results goes back to them.
         let at = m
-            .layout(&shop, &market, 1)
+            .layout(&shop, &market, 1, &Default::default())
             .iter()
             .position(|c| *c == Cell::Item("minecraft:diamond".into()))
             .unwrap();
-        assert_eq!(m.click(&shop, &market, 1, at), Click::Show);
+        assert_eq!(
+            m.click(&shop, &market, 1, at, &Default::default()),
+            Click::Show
+        );
         assert!(
             matches!(&m.views[&1].1, Page::Item(id, Origin::Search, 0) if id == "minecraft:diamond")
         );
-        assert_eq!(m.click(&shop, &market, 1, BACK), Click::Show);
+        assert_eq!(
+            m.click(&shop, &market, 1, 36, &Default::default()),
+            Click::Show
+        );
         assert_eq!(m.views[&1].1, Page::Search(0));
-        assert_eq!(m.click(&shop, &market, 1, BACK), Click::Show);
-        assert_eq!(m.views[&1].1, Page::Main);
+        assert_eq!(
+            m.click(&shop, &market, 1, 45, &Default::default()),
+            Click::Show
+        );
+        assert_eq!(m.views[&1].1, Page::Categories(0));
     }
 
     #[test]
@@ -731,56 +1277,200 @@ mod tests {
     }
 
     #[test]
+    fn categories_page_without_overwriting_market_controls() {
+        let (mut shop, mut market) = small();
+        market.config.orders.enabled = true;
+        let mut menus = Menus::default();
+        menus.views.insert(1, (Some(3), Page::Categories(0)));
+        for i in 0..37 {
+            shop.categories.push(super::super::smp_shop::Category {
+                name: format!("Group {i}"),
+                icon: "minecraft:apple".into(),
+                items: market.config.items.keys().cloned().collect(),
+            });
+            let cells = menus.layout(&shop, &market, 1, &Default::default());
+            let mut visible = Vec::new();
+            for (slot, cell) in cells.iter().enumerate() {
+                if let Cell::Catalog(Catalog::Category(_, _, index)) = cell {
+                    assert!(slot < 45 && slot % 9 < 7);
+                    visible.push(*index);
+                }
+            }
+            visible.sort_unstable();
+            assert_eq!(visible, (0..(i + 1).min(35)).collect::<Vec<_>>());
+            assert_eq!(cells[8], Cell::Favorites);
+            assert_eq!(cells[17], Cell::Mine);
+            assert_eq!(cells[26], Cell::Claim(false));
+            assert_eq!(cells[44], Cell::Search(String::new()));
+            assert_eq!(cells[52], Cell::Catalog(Catalog::All));
+            assert_eq!(cells[NEXT] == Cell::Page(1), i >= 35);
+        }
+        menus.click(&shop, &market, 1, NEXT, &Default::default());
+        let cells = menus.layout(&shop, &market, 1, &Default::default());
+        let slot = cells
+            .iter()
+            .position(
+                |c| matches!(c, Cell::Catalog(Catalog::Category(_, name, _)) if name == "Group 36"),
+            )
+            .unwrap();
+        menus.click(&shop, &market, 1, slot, &Default::default());
+        assert_eq!(menus.views[&1].1, Page::Category(36, 0));
+        menus.click(&shop, &market, 1, 52, &Default::default());
+        assert_eq!(menus.views[&1].1, Page::Categories(1));
+    }
+
+    #[test]
+    fn empty_results_clear_both_search_and_filter() {
+        let (shop, market) = small();
+        let mut menus = Menus::default();
+        menus.views.insert(1, (Some(3), Page::Search(0)));
+        menus.prefs.insert(
+            1,
+            Prefs {
+                query: "missing".into(),
+                filter: Filter::PlayerOrders,
+                ..Default::default()
+            },
+        );
+        assert_eq!(
+            menus.click(&shop, &market, 1, 21, &Default::default()),
+            Click::Show
+        );
+        assert_eq!(
+            shown(&menus, &shop, &market),
+            ["apple", "banana", "coal", "diamond"]
+        );
+    }
+
+    #[test]
+    fn item_auctions_require_live_listings_but_not_orders() {
+        let (shop, mut market) = configs();
+        market.config.orders.enabled = false;
+        let mut menus = Menus::default();
+        let id = String::from("minecraft:diamond");
+        let page = Page::Item(id.clone(), Origin::Search, 2);
+        menus.views.insert(1, (Some(3), page.clone()));
+        let mut cells = menus.layout(&shop, &market, 1, &Default::default());
+        Menus::show_auctions(&mut cells, 0);
+        assert!(!cells.iter().any(|c| matches!(c, Cell::Auctions(_))));
+        Menus::show_auctions(&mut cells, 2);
+        let slot = cells.iter().position(|c| *c == Cell::Auctions(2)).unwrap();
+        menus.shown.insert(1, cells);
+        assert_eq!(menus.dispatch(1, slot, false, false), Click::Auctions(id));
+        assert_eq!(menus.views[&1].1, page);
+    }
+
+    #[test]
     fn categories_then_items_then_an_items_page_and_back() {
         let (shop, market) = configs();
         let mut m = Menus::default();
-        m.views.insert(1, (Some(3), Page::Main));
-        let cells = m.layout(&shop, &market, 1);
-        assert!(matches!(&cells[10], Cell::Category(_, name, _) if name == "Farming"));
-        assert_eq!(cells[NEWS], Cell::News);
-        // Mining is the second category.
-        assert_eq!(m.click(&shop, &market, 1, 11), Click::Show);
-        let cells = m.layout(&shop, &market, 1);
+        m.views.insert(1, (Some(3), Page::Categories(0)));
+        let cells = m.layout(&shop, &market, 1, &Default::default());
+        assert_eq!(cells[52], Cell::Catalog(Catalog::All));
+        let mining = cells
+            .iter()
+            .position(
+                |c| matches!(c, Cell::Catalog(Catalog::Category(_, name, _)) if name == "Mining"),
+            )
+            .unwrap();
+        assert_eq!(
+            m.click(&shop, &market, 1, mining, &Default::default()),
+            Click::Show
+        );
+        let cells = m.layout(&shop, &market, 1, &Default::default());
         let at = cells
             .iter()
             .position(|c| *c == Cell::Item("minecraft:diamond".into()))
             .unwrap();
-        assert_eq!(m.click(&shop, &market, 1, at), Click::Show);
-        let cells = m.layout(&shop, &market, 1);
-        assert_eq!(cells[ICON], Cell::Detail("minecraft:diamond".into()));
         assert_eq!(
-            m.click(&shop, &market, 1, 21),
-            Click::Buy("minecraft:diamond".into(), 64)
+            m.click(&shop, &market, 1, at, &Default::default()),
+            Click::Show
+        );
+        let cells = m.layout(&shop, &market, 1, &Default::default());
+        assert_eq!(cells[ICON], Cell::Detail("minecraft:diamond".into()));
+        let product = m.views[&1].clone();
+        assert_eq!(
+            m.click(&shop, &market, 1, 11, &Default::default()),
+            Click::Show
         );
         assert_eq!(
-            m.click(&shop, &market, 1, 23),
+            m.click(&shop, &market, 1, 16, &Default::default()),
+            Click::Buy("minecraft:diamond".into(), 64)
+        );
+        m.views.insert(1, product.clone());
+        assert_eq!(
+            m.click(&shop, &market, 1, 15, &Default::default()),
+            Click::Show
+        );
+        let mut page = m.views[&1].1.clone();
+        let prices = Prices {
+            held: 65,
+            ..Default::default()
+        };
+        let (cells, _) = m.snapshot(&shop, &market, 1, &Default::default(), &prices, &mut page);
+        m.shown.insert(1, cells);
+        assert_eq!(
+            m.dispatch(1, 10, false, true),
             Click::Sell("minecraft:diamond".into(), 1)
         );
         assert_eq!(
-            m.click(&shop, &market, 1, SELL_ALL),
+            m.click(&shop, &market, 1, SELL_ALL, &Default::default()),
             Click::SellAll("minecraft:diamond".into())
         );
+        m.views.insert(1, product);
         assert_eq!(
-            m.click(&shop, &market, 1, CHART_WEEK),
+            m.click(&shop, &market, 1, MAP, &Default::default()),
+            Click::Chart("minecraft:diamond".into(), Chart::Day)
+        );
+        assert_eq!(
+            m.dispatch(1, MAP, true, true),
             Click::Chart("minecraft:diamond".into(), Chart::Week)
         );
-        assert_eq!(m.click(&shop, &market, 1, BACK), Click::Show);
+        assert_eq!(
+            m.click(&shop, &market, 1, 36, &Default::default()),
+            Click::Show
+        );
         assert_eq!(m.views[&1].1, Page::Category(1, 0));
-        assert_eq!(m.click(&shop, &market, 1, BACK), Click::Show);
-        assert_eq!(m.views[&1].1, Page::Main);
-        assert_eq!(m.click(&shop, &market, 1, 0), Click::Nothing);
+        assert_eq!(
+            m.click(&shop, &market, 1, 45, &Default::default()),
+            Click::Show
+        );
+        assert_eq!(m.views[&1].1, Page::Categories(0));
+        assert_eq!(
+            m.click(&shop, &market, 1, 0, &Default::default()),
+            Click::Nothing
+        );
     }
 
     #[test]
     fn a_side_the_market_doesnt_trade_has_no_buttons() {
         let (shop, market) = configs();
         let mut m = Menus::default();
-        let page = m.page_of(&shop, &market, 1, "minecraft:bread").unwrap();
+        let page = m
+            .page_of(
+                &shop,
+                &market,
+                1,
+                "minecraft:bread",
+                &Default::default(),
+                &Default::default(),
+            )
+            .unwrap();
         m.views.insert(1, (Some(3), page));
-        let cells = m.layout(&shop, &market, 1);
-        assert_eq!(cells[19], Cell::Buy("minecraft:bread".into(), 1));
-        assert_eq!(cells[23], Cell::Filler, "the market doesn't buy bread");
+        let cells = m.layout(&shop, &market, 1, &Default::default());
+        assert_eq!(cells[11], Cell::Instant(true));
+        assert_eq!(cells[15], Cell::Filler, "the market doesn't buy bread");
         assert_eq!(cells[SELL_ALL], Cell::Filler);
-        assert_eq!(m.page_of(&shop, &market, 1, "minecraft:nether_star"), None);
+        assert_eq!(
+            m.page_of(
+                &shop,
+                &market,
+                1,
+                "minecraft:nether_star",
+                &Default::default(),
+                &Default::default()
+            ),
+            None
+        );
     }
 }

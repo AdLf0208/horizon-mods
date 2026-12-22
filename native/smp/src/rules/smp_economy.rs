@@ -12,6 +12,9 @@ use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};
 
+#[path = "smp_popular.rs"]
+mod popular;
+
 /// Amounts above this are refused: far beyond any economy, far below overflow.
 pub const MAX_AMOUNT: i64 = 1_000_000_000_000;
 /// Lines of `/baltop` a page.
@@ -153,6 +156,7 @@ pub struct Economy {
     pub orders: super::smp_orderbook::Orders,
     path: PathBuf,
     audit: Audit,
+    popular: popular::Popular,
     dirty: bool,
     /// Counts the changes to the accounts, so the sidebar knows when to
     /// look again.
@@ -162,6 +166,22 @@ pub struct Economy {
 }
 
 impl Economy {
+    /// Seed existing accounts without opening a world or writing the join audit.
+    #[cfg(test)]
+    pub(crate) fn for_menu_test(accounts: Accounts, audit_path: PathBuf) -> Self {
+        Self {
+            config: Config::default(),
+            accounts,
+            orders: Default::default(),
+            path: PathBuf::new(),
+            audit: Audit::new(audit_path),
+            popular: Default::default(),
+            dirty: false,
+            revision: 0,
+            now: 0,
+        }
+    }
+
     /// The economy kept in `dir` (`world/horizon-smp/`); an error when
     /// `economy.json` exists and can't be read: the economy then stays off
     /// rather than start from nothing.
@@ -175,6 +195,7 @@ impl Economy {
             orders,
             path,
             audit: Audit::new(dir.join("audit.log")),
+            popular: popular::Popular::open(dir),
             dirty: false,
             revision: 0,
             now: 0,
@@ -686,8 +707,14 @@ impl Economy {
     }
 
     /// Writes `economy.json` when it changed (end of a tick, world closing).
+    /// Changes when the popular counts may have.
+    pub fn popular_generation(&self) -> u64 {
+        self.popular.generation
+    }
+
     pub fn save(&mut self) -> Result<(), String> {
         self.audit.sync();
+        self.popular.refresh(self.now);
         if !self.dirty {
             return Ok(());
         }
@@ -757,7 +784,15 @@ impl Economy {
 
     /// `1,250 coins`.
     pub fn money(&self, amount: i64) -> String {
-        format!("{} {}", Self::number(amount), self.config.currency)
+        format!("{} {}", Self::number(amount), self.currency_unit(amount))
+    }
+
+    pub fn currency_unit(&self, amount: i64) -> &str {
+        if amount.unsigned_abs() == 1 && self.config.currency == "coins" {
+            "coin"
+        } else {
+            &self.config.currency
+        }
     }
 
     pub fn number(amount: i64) -> String {

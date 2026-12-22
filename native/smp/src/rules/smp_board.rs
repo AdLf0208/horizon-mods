@@ -146,7 +146,10 @@ pub fn compact(n: i64) -> String {
     let (value, unit) = match a {
         100_000..999_950 => (a as f64 / 1e3, "k"),
         999_950..999_950_000 => (a as f64 / 1e6, "M"),
-        _ => (a as f64 / 1e9, "B"),
+        999_950_000..999_950_000_000 => (a as f64 / 1e9, "B"),
+        999_950_000_000..999_950_000_000_000 => (a as f64 / 1e12, "T"),
+        999_950_000_000_000..999_950_000_000_000_000 => (a as f64 / 1e15, "Qa"),
+        _ => (a as f64 / 1e18, "Qi"),
     };
     format!("{sign}{value:.1}{unit}")
 }
@@ -385,6 +388,9 @@ mod tests {
     #[test]
     fn amounts_are_short() {
         assert_eq!(compact(0), "0");
+        assert_eq!(compact(999_950_000_000), "1.0T");
+        assert_eq!(compact(2_500_000_000_000_000), "2.5Qa");
+        assert_eq!(compact(i64::MAX), "9.2Qi");
         assert_eq!(compact(1_250), "1,250");
         assert_eq!(compact(99_999), "99,999");
         assert_eq!(compact(125_400), "125.4k");

@@ -51,6 +51,16 @@ pub struct Price {
     pub sell: i64,
 }
 
+impl Price {
+    pub fn reference(self) -> f64 {
+        if self.buy > 0 {
+            self.buy as f64
+        } else {
+            self.sell as f64
+        }
+    }
+}
+
 /// `config.json`'s `market`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -429,8 +439,13 @@ pub fn item_id(name: &str) -> String {
     }
 }
 
+pub const LOADER: &str = "smp:chunk_loader";
+
 /// `minecraft:iron_ingot` as `iron ingot`.
 pub fn item_name(id: &str) -> String {
+    if id == LOADER {
+        return "chunk loader".into();
+    }
     id.strip_prefix("minecraft:")
         .unwrap_or(id)
         .replace('_', " ")
@@ -997,24 +1012,57 @@ impl Market {
         self.book.history(id, span)
     }
 
-    /// The change of `id`'s mid over the last `minutes`, in percent.
     pub fn change(&self, id: &str, now: i64, minutes: u32) -> Option<f64> {
-        let mid = self.spot(id)?.mid;
-        self.book.change(id, now, minutes, mid)
+        self.book.change(id, now, minutes, self.book.latest(id)?)
     }
 
     /// The minute timer, called once a second: whether prices moved.
     pub fn tick(&mut self, now: i64) -> bool {
-        if !self.config.enabled || !self.config.dynamic.enabled {
+        self.tick_with_orders(now, None)
+    }
+
+    pub fn tick_with_orders(&mut self, now: i64, economy: Option<&Economy>) -> bool {
+        if !self.config.enabled
+            || !self.config.dynamic.enabled
+            || now.div_euclid(MINUTE_MS) <= self.book.minute.div_euclid(MINUTE_MS)
+        {
             return false;
         }
-        let mids: BTreeMap<String, f64> = self
+        let mut prices: BTreeMap<_, _> = self
             .config
             .items
-            .iter()
-            .map(|(id, p)| (id.clone(), base_mid(p.buy, p.sell)))
+            .keys()
+            .map(|id| {
+                let buy = if self.base(id).buy > 0 {
+                    self.value(id, 1, true).0
+                } else {
+                    0
+                };
+                let sell = if self.can_npc_sell(id) {
+                    self.value(id, 1, false).0
+                } else {
+                    0
+                };
+                (id.clone(), Price { buy, sell })
+            })
             .collect();
-        let moved = self.book.tick(&self.config.dynamic, &mids, now);
+        // History is public. Individual viewers skip their own orders only at the live endpoint.
+        if self.config.orders.enabled
+            && let Some(e) = economy
+        {
+            for (id, summary) in e.orders.summaries(now) {
+                if let Some(p) = prices.get_mut(id) {
+                    if summary.asks.count > 0 && (p.buy == 0 || summary.asks.best < p.buy) {
+                        p.buy = summary.asks.best;
+                    }
+                    p.sell = p.sell.max(super::smp_orderbook::net_unit_price(
+                        summary.bids.best,
+                        self.config.orders.tax_percent,
+                    ));
+                }
+            }
+        }
+        let moved = self.book.tick(&self.config.dynamic, &prices, now);
         self.book_dirty |= moved;
         moved
     }
@@ -1048,7 +1096,11 @@ impl Market {
             .config
             .items
             .keys()
-            .filter_map(|id| Some((id.clone(), title_name(id), self.spot(id)?.mid)))
+            .map(|id| {
+                let price = self.book.latest(id);
+                let price = price.unwrap_or_else(|| self.price(id).reference());
+                (id.clone(), title_name(id), price)
+            })
             .collect();
         let lines = self.book.summary(&self.config.dynamic, &items, now);
         self.book.last_summary.clone_from(&lines);
@@ -1794,7 +1846,8 @@ impl WebView {
                         sell: base.sell,
                     }
                 };
-                let change = |m| self.book.change(id, now, m, q.mid).map(cents);
+                let latest = self.book.latest(id);
+                let change = |m| self.book.change(id, now, m, latest?).map(cents);
                 let category = categories
                     .iter()
                     .find(|c| c.1.contains(id))
@@ -2131,8 +2184,8 @@ mod tests {
             worth,
             [
                 smp_style::subject("Diamond"),
-                smp_style::kv("Buy", "200 coins each", "green", None),
-                smp_style::kv("Sell", "200 coins each", "gold", None)
+                smp_style::kv("Buy", "200 coins each", "red", None),
+                smp_style::kv("Sell", "200 coins each", "green", None)
             ]
         );
         m.config.enabled = false;
@@ -2939,11 +2992,11 @@ mod tests {
             .unwrap();
         assert_eq!(
             worth[1],
-            smp_style::kv("Buy", "240 coins each", "green", None)
+            smp_style::kv("Buy", "240 coins each", "red", None)
         );
         assert_eq!(
             worth[2],
-            smp_style::kv("Sell", "8 coins each", "gold", None)
+            smp_style::kv("Sell", "8 coins each", "green", None)
         );
         e.adjust("test_funds", me.uuid, 1_000_000, "").unwrap();
         let mut b = bag(&[], 64 * 36);
@@ -3467,7 +3520,6 @@ mod tests {
         let mut c = option_b_config();
         c.orders.enabled = true;
         c.orders.tax_percent = 3;
-        c.orders.min_order_coins = 1;
         let (mut e, _, me, dir) = setup_with("option-b-ob", fixed());
         let mut m = Market::new(c, &recipes);
         let buyer = Player {

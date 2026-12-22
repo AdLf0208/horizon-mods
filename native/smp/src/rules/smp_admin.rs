@@ -195,7 +195,7 @@ fn claims(look: &Lookup, uuid: u128, name: &str) -> Vec<Line> {
         Err(e) => return vec![Line::error(format!("Claims are off: {e}"))],
     };
     let chunks = c.chunks_of(uuid);
-    let played = look.places.as_ref().map_or(0, |p| p.played_seconds(uuid));
+    let played = look.places.as_ref().map_or(0, |p| p.active_seconds(uuid));
     let all = areas_of(&chunks);
     let mut out = vec![Line::header(format!(
         "{name}'s claims: {} in {} (may hold {}).",
@@ -264,7 +264,7 @@ fn team_homes(look: &Lookup, name: &str) -> Vec<Line> {
     let Some((team, cap, homes)) = teams.homes_of(name) else {
         return vec![Line::error(format!("No team called {name}."))];
     };
-    let mut out = vec![Line::header(format!(
+    let mut out = vec![Line::say(format!(
         "{team}'s homes ({} of {cap}){}",
         homes.len(),
         if homes.is_empty() { ": none." } else { ":" }
@@ -370,7 +370,7 @@ mod tests {
             "trust alex",
         )
         .unwrap();
-        p.played(&[STEVE], NOW);
+        p.played(STEVE, NOW, false);
         for (name, x) in [("base", 10.5), ("farm", -200.25)] {
             let me = smp_places::Body {
                 uuid: STEVE,

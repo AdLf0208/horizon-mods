@@ -32,6 +32,7 @@ pub const POT: &str = "casino";
 /// Every casino menu: 6 rows.
 pub const ROWS: u8 = 6;
 pub const SIZE: usize = 54;
+const BACK: usize = SIZE - 9;
 /// The least time between two pictures of an animated menu: 5 a second.
 pub const FRAME_MS: i64 = 200;
 const DAY_MS: i64 = 86_400_000;
@@ -114,6 +115,7 @@ impl Game {
 /// A random number generator for the games: ChaCha20 (RFC 8439's block
 /// function) keyed from the system's randomness, so no draw can be predicted
 /// from what players see, nor from the world's seed or the time.
+#[cfg_attr(test, derive(Default))]
 pub struct Rng {
     key: [u32; 8],
     counter: u64,
@@ -291,6 +293,8 @@ pub enum Fx {
     Show(u128),
     /// The player's casino menu opens again on its (new) view.
     Open(u128),
+    /// The player left the lobby for the game.
+    Close(u128),
     /// The crash's boss bar: its line, its colour when it changes, its fill
     /// (0 to 100).
     Boss {
@@ -317,6 +321,14 @@ pub enum View {
 }
 
 impl View {
+    fn back(self) -> (&'static str, Option<Self>) {
+        match self {
+            Self::Lobby => ("", None),
+            Self::RouletteNumbers => ("Back to Roulette", Some(Self::Roulette)),
+            _ => ("Back to Casino", Some(Self::Lobby)),
+        }
+    }
+
     pub fn title(self) -> &'static str {
         match self {
             View::Lobby => "Casino",
@@ -333,6 +345,7 @@ impl View {
 pub struct Seat {
     /// The menu's window, once open.
     pub window: Option<i32>,
+    pub shown_balance: i64,
     pub view: View,
     pub name: String,
     /// The stake the next bet takes.
@@ -414,6 +427,7 @@ pub struct Stake {
     pub amount: i64,
 }
 
+#[cfg_attr(test, derive(Default))]
 pub struct Casino {
     pub config: Config,
     /// `gambling.enabled`, the owner's switch for every game of chance.
@@ -875,6 +889,7 @@ impl Casino {
         let stake = self.config.min_bet.max(1);
         let seat = self.seats.entry(uuid).or_insert_with(|| Seat {
             window: None,
+            shown_balance: 0,
             view,
             name: name.to_owned(),
             stake,
@@ -897,12 +912,16 @@ impl Casino {
             .get(&uuid)
             .is_some_and(|s| s.window == Some(window))
         {
-            self.seats.remove(&uuid);
-            // A blackjack hand stands; the dealer plays it out.
-            self.blackjack.stand(uuid, now);
+            self.leave(uuid, now);
             return true;
         }
         false
+    }
+
+    fn leave(&mut self, uuid: u128, now: i64) {
+        self.seats.remove(&uuid);
+        // A blackjack hand stands; the dealer plays it out.
+        self.blackjack.stand(uuid, now);
     }
 
     /// Whether `window` is `uuid`'s casino menu.
@@ -938,6 +957,9 @@ impl Casino {
                 self.bar(&mut cells, economy, seat, uuid, now);
             }
         }
+        if let (label, Some(_)) = seat.view.back() {
+            cells[BACK] = icon(smp_style::icons::NAV, label, Color::White);
+        }
         cells
     }
 
@@ -961,11 +983,6 @@ impl Casino {
                 economy.money(self.loss_left(uuid, now))
             ),
             Color::Aqua,
-        );
-        cells[40] = icon(
-            "minecraft:gold_ingot",
-            format!("Your balance: {}", economy.money(economy.balance(uuid))),
-            Color::Gold,
         );
         cells[42] = icon(
             "minecraft:emerald",
@@ -1013,10 +1030,9 @@ impl Casino {
         uuid: u128,
         now: i64,
     ) {
-        for c in &mut cells[45..53] {
+        for c in &mut cells[46..53] {
             *c = filler("minecraft:black_stained_glass_pane");
         }
-        cells[45] = icon("minecraft:arrow", "Back to the lobby", Color::White);
         cells[46] = icon(
             "minecraft:book",
             "Odds and rules (/casino help)",
@@ -1036,11 +1052,6 @@ impl Casino {
             "minecraft:lime_stained_glass_pane",
             "More (shift: the most)",
             Color::Green,
-        );
-        cells[50] = icon(
-            "minecraft:sunflower",
-            format!("Balance: {}", economy.money(economy.balance(uuid))),
-            Color::Gold,
         );
         cells[51] = icon(
             "minecraft:clock",
@@ -1065,11 +1076,15 @@ impl Casino {
             return Vec::new();
         };
         let view = seat.view;
-        let in_game = view != View::Lobby;
-        if in_game && (45..=51).contains(&slot) {
+        if slot == BACK || (view != View::Lobby && (46..=51).contains(&slot)) {
             let (min, max) = (self.config.min_bet.max(1), self.config.max_bet.max(1));
             match slot {
-                45 => seat.view = View::Lobby,
+                BACK => {
+                    let (_, Some(parent)) = view.back() else {
+                        return Vec::new();
+                    };
+                    seat.view = parent;
+                }
                 46 => {
                     let lines = self.help(economy);
                     return lines
@@ -1099,7 +1114,7 @@ impl Casino {
                 volume: 0.4,
                 pitch: 1.2,
             };
-            return if slot == 45 {
+            return if slot == BACK {
                 vec![click, Fx::Open(uuid)]
             } else {
                 vec![click, Fx::Show(uuid)]
@@ -1805,6 +1820,52 @@ pub(crate) mod tests {
             shows as f64 / 60.0
         );
         std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn back_follows_the_roulette_path_without_changing_the_bet() {
+        let (mut e, mut c, dir) = setup("back", 50_000);
+        c.sit(A, "Alex", View::Lobby);
+        c.seats.get_mut(&A).unwrap().window = Some(3);
+        c.click(&mut e, A, 19, false, 0);
+        c.click(&mut e, A, 49, false, 0);
+        c.click(&mut e, A, 18, false, 0);
+        c.click(&mut e, A, 31, false, 0);
+        assert!(c.click(&mut e, A, 36, false, 0).is_empty());
+        for (view, label) in [
+            (View::RouletteNumbers, "Back to Roulette"),
+            (View::Roulette, "Back to Casino"),
+        ] {
+            let seat = &c.seats[&A];
+            assert_eq!(seat.view, view);
+            assert_eq!(seat.stake, 25);
+            assert_eq!(seat.roulette.bet, Some(roulette::Bet::Red));
+            let cells = c.layout(&e, A, 0);
+            let arrow = cells[45].as_ref().unwrap();
+            assert_eq!(arrow.item, "minecraft:arrow");
+            assert_eq!(arrow.name, label);
+            assert_eq!(
+                cells
+                    .iter()
+                    .flatten()
+                    .filter(|i| i.item == "minecraft:arrow")
+                    .count(),
+                1
+            );
+            c.click(&mut e, A, 45, false, 0);
+        }
+        // The lobby has no button: its slot does nothing and Esc leaves.
+        assert!(
+            c.layout(&e, A, 0)[45]
+                .as_ref()
+                .is_none_or(|i| i.item != "minecraft:arrow")
+        );
+        assert!(c.click(&mut e, A, 45, false, 0).is_empty());
+        assert!(c.closed(A, 3, 0));
+        assert!(!c.seats.contains_key(&A));
+        assert_eq!(e.held(A), 0);
+        assert_eq!(e.balance(A), 10_000);
+        std::fs::remove_dir_all(dir).ok();
     }
 
     #[test]

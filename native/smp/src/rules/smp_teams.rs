@@ -17,7 +17,7 @@
 use super::smp_economy::{Out, Player};
 use super::smp_perm::May;
 use super::smp_places::{self, Body, Place};
-use super::smp_store;
+use super::{smp_store, smp_style};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -30,6 +30,8 @@ const DISBAND_CONFIRM_MS: i64 = 15_000;
 
 /// Teams on a page of `/team list`.
 const LIST_PAGE: usize = 10;
+
+type TeamHomes = (String, usize, Vec<(String, Place)>);
 
 /// `config.json`'s `teams`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -341,7 +343,7 @@ impl Teams {
     }
 
     /// A team's name, the homes it may hold and its homes (by name), for `/smpadmin teamhomes`.
-    pub fn homes_of(&self, name: &str) -> Option<(String, usize, Vec<(String, Place)>)> {
+    pub fn homes_of(&self, name: &str) -> Option<TeamHomes> {
         let team = self.data.teams.get(&key(name))?;
         let homes = team
             .homes
@@ -621,7 +623,9 @@ impl Teams {
         match (sub, args) {
             ("create", [name]) => {
                 if let Some(t) = self.team_of(me.uuid) {
-                    return vec![Out::Error(format!("You are in {t} already: /team leave first."))];
+                    return vec![Out::Error(format!(
+                        "You are in {t} already: /team leave first."
+                    ))];
                 }
                 if let Some(why) = self.name_refused(name, None, ctx) {
                     return vec![Out::Error(why)];
@@ -666,7 +670,11 @@ impl Teams {
                 }
                 self.touch();
                 let mut out = vec![Out::Reply(format!("{old} is called {name} now."))];
-                out.extend(self.tell_team(&new, me.uuid, &format!("{} renamed the team: {old} is now {name}.", me.name)));
+                out.extend(self.tell_team(
+                    &new,
+                    me.uuid,
+                    &format!("{} renamed the team: {old} is now {name}.", me.name),
+                ));
                 out
             }
             ("invite", [who]) => {
@@ -674,7 +682,8 @@ impl Teams {
                 if !owns(self) {
                     return owner_only();
                 }
-                let Some(target) = ctx.bodies.iter().find(|b| b.name.eq_ignore_ascii_case(who)) else {
+                let Some(target) = ctx.bodies.iter().find(|b| b.name.eq_ignore_ascii_case(who))
+                else {
                     return vec![Out::Error(format!("{who} is not on."))];
                 };
                 if target.uuid == me.uuid {
@@ -682,10 +691,16 @@ impl Teams {
                 }
                 let team = &self.data.teams[&k];
                 if self.of.get(&target.uuid) == Some(&k) {
-                    return vec![Out::Error(format!("{} is in {} already.", target.name, team.name))];
+                    return vec![Out::Error(format!(
+                        "{} is in {} already.",
+                        target.name, team.name
+                    ))];
                 }
                 if let Some(other) = self.team_of(target.uuid) {
-                    return vec![Out::Error(format!("{} is in {other} already.", target.name))];
+                    return vec![Out::Error(format!(
+                        "{} is in {other} already.",
+                        target.name
+                    ))];
                 }
                 if self.config.max_members > 0 && team.members.len() >= self.config.max_members {
                     return vec![Out::Error(format!(
@@ -695,8 +710,14 @@ impl Teams {
                     ))];
                 }
                 let name = team.name.clone();
-                self.invites.retain(|i| !(i.team == k && i.to == target.uuid));
-                self.invites.push(Invite { team: k, from: me.uuid, to: target.uuid, at: ctx.now });
+                self.invites
+                    .retain(|i| !(i.team == k && i.to == target.uuid));
+                self.invites.push(Invite {
+                    team: k,
+                    from: me.uuid,
+                    to: target.uuid,
+                    at: ctx.now,
+                });
                 acts.push(Act::Invite {
                     to: target.uuid,
                     from: me.name.clone(),
@@ -714,7 +735,10 @@ impl Teams {
                     i.to == me.uuid
                         && ctx.now - i.at < wait
                         && rest.first().is_none_or(|n| {
-                            self.data.teams.get(&i.team).is_some_and(|t| t.name.eq_ignore_ascii_case(n))
+                            self.data
+                                .teams
+                                .get(&i.team)
+                                .is_some_and(|t| t.name.eq_ignore_ascii_case(n))
                         })
                 });
                 let Some(at) = found else {
@@ -727,12 +751,17 @@ impl Teams {
                 if sub == "deny" {
                     return vec![
                         Out::Reply(format!("You turned down the invitation to {}.", team.name)),
-                        tell(invite.from, format!("{} turned down your invitation to {}.", me.name, team.name)),
+                        tell(
+                            invite.from,
+                            format!("{} turned down your invitation to {}.", me.name, team.name),
+                        ),
                     ];
                 }
                 if let Some(t) = self.team_of(me.uuid).map(str::to_owned) {
                     self.invites.insert(at, invite);
-                    return vec![Out::Error(format!("You are in {t} already: /team leave first."))];
+                    return vec![Out::Error(format!(
+                        "You are in {t} already: /team leave first."
+                    ))];
                 }
                 if self.config.max_members > 0 && team.members.len() >= self.config.max_members {
                     return vec![Out::Error(format!("{} is full.", team.name))];
@@ -744,7 +773,11 @@ impl Teams {
                 self.invites.retain(|i| i.to != me.uuid);
                 self.touch();
                 let mut out = vec![Out::Reply(format!("You joined {}.", team.name))];
-                out.extend(self.tell_team(&invite.team, me.uuid, &format!("{} joined the team.", me.name)));
+                out.extend(self.tell_team(
+                    &invite.team,
+                    me.uuid,
+                    &format!("{} joined the team.", me.name),
+                ));
                 out
             }
             ("leave", []) => {
@@ -770,7 +803,9 @@ impl Teams {
                     return vec![Out::Error(format!("{who} is not in {}.", team.name))];
                 };
                 if target == me.uuid {
-                    return vec![Out::Error("That's you: /team transfer or /team disband.".into())];
+                    return vec![Out::Error(
+                        "That's you: /team transfer or /team disband.".into(),
+                    )];
                 }
                 let name = (ctx.name_of)(target);
                 self.remove_member(&k, target);
@@ -778,7 +813,11 @@ impl Teams {
                     Out::Reply(format!("{name} is out of {}.", team.name)),
                     tell(target, format!("You were removed from {}.", team.name)),
                 ];
-                out.extend(self.tell_team(&k, me.uuid, &format!("{name} was removed from the team.")));
+                out.extend(self.tell_team(
+                    &k,
+                    me.uuid,
+                    &format!("{name} was removed from the team."),
+                ));
                 out
             }
             ("transfer", [who]) => {
@@ -801,7 +840,11 @@ impl Teams {
                 self.disbanding.retain(|_, (t, _)| *t != k);
                 self.touch();
                 let mut out = vec![Out::Reply(format!("{name} owns {} now.", team.name))];
-                out.extend(self.tell_team(&k, me.uuid, &format!("{} made {name} the owner of the team.", me.name)));
+                out.extend(self.tell_team(
+                    &k,
+                    me.uuid,
+                    &format!("{} made {name} the owner of the team.", me.name),
+                ));
                 out
             }
             ("disband", rest) if rest.is_empty() || rest == ["confirm"] => {
@@ -852,19 +895,40 @@ impl Teams {
                     (None, None) => none(),
                 }
             }
-            ("list", rest) if rest.len() <= 1 => {
-                let page = match rest.first().map(|p| p.parse::<usize>()) {
-                    None => 1,
-                    Some(Ok(p)) if p >= 1 => p,
-                    Some(_) => return vec![Out::Error("Usage: /team list [page]".into())],
+            ("list", []) | ("list" | "search", [_]) | ("search", [_, _]) => {
+                let (query, page) = match (sub, args) {
+                    ("list", [p]) if p.bytes().all(|c| c.is_ascii_digit()) => (String::new(), *p),
+                    (_, [name]) => (key(name), "1"),
+                    ("search", [name, p]) => (key(name), *p),
+                    _ => (String::new(), "1"),
+                };
+                let Ok(page @ 1..) = page.parse::<usize>() else {
+                    return vec![Out::Error(
+                        "Usage: /team list [page] or /team search <name> [page]".into(),
+                    )];
                 };
                 if self.data.teams.is_empty() {
                     return vec![Out::Reply("No teams yet: /team create <name>.".into())];
                 }
                 // The biggest first; teams as big go by name.
-                let mut teams: Vec<&Team> = self.data.teams.values().collect();
+                let mut teams: Vec<&Team> = self
+                    .data
+                    .teams
+                    .iter()
+                    .filter(|(k, _)| k.contains(&query))
+                    .map(|(_, team)| team)
+                    .collect();
+                if teams.is_empty() {
+                    return vec![Out::Click(
+                        "No matching teams. Show all".into(),
+                        "/team list".into(),
+                    )];
+                }
                 teams.sort_by_key(|t| (std::cmp::Reverse(t.members.len()), key(&t.name)));
                 let pages = teams.len().div_ceil(LIST_PAGE);
+                if page > pages {
+                    return vec![Out::Error(format!("Choose a page from 1 to {pages}."))];
+                }
                 let mut out = vec![Out::Reply(format!(
                     "Teams ({}), page {page}/{pages}:",
                     teams.len()
@@ -873,15 +937,23 @@ impl Teams {
                 for (i, team) in teams.iter().enumerate().skip(first).take(LIST_PAGE) {
                     let owner = smp_store::parse_uuid(&team.owner)
                         .map_or_else(String::new, |u| (ctx.name_of)(u));
-                    out.push(Out::Reply(format!(
-                        "{}. {} (owner {owner}, {} members)",
-                        i + 1,
-                        team.name,
-                        team.members.len()
-                    )));
+                    out.push(Out::Click(
+                        format!(
+                            "{}. {} (owner {owner}, {} members)",
+                            i + 1,
+                            team.name,
+                            team.members.len()
+                        ),
+                        format!("/team info {}", team.name),
+                    ));
                 }
                 if page < pages {
-                    out.push(Out::Reply(format!("/team list {} for the next page.", page + 1)));
+                    let next = if query.is_empty() {
+                        format!("/team list {}", page + 1)
+                    } else {
+                        format!("/team search {query} {}", page + 1)
+                    };
+                    out.push(Out::Click(format!("{next} for the next page."), next));
                 }
                 out
             }
@@ -891,14 +963,22 @@ impl Teams {
                     return owner_only();
                 }
                 let on = *setting == "on";
-                let Some(team) = self.data.teams.get_mut(&k) else { return none() };
+                let Some(team) = self.data.teams.get_mut(&k) else {
+                    return none();
+                };
                 if team.pvp == on {
-                    return vec![Out::Error(format!("PvP between members is {setting} already."))];
+                    return vec![Out::Error(format!(
+                        "PvP between members is {setting} already."
+                    ))];
                 }
                 team.pvp = on;
                 self.changed = true;
                 let mut out = vec![Out::Reply(format!("PvP between members is {setting} now."))];
-                out.extend(self.tell_team(&k, me.uuid, &format!("{} turned PvP between members {setting}.", me.name)));
+                out.extend(self.tell_team(
+                    &k,
+                    me.uuid,
+                    &format!("{} turned PvP between members {setting}.", me.name),
+                ));
                 out
             }
             ("chat", text) => self.send(me, &text.join(" "), acts),
@@ -917,8 +997,12 @@ impl Teams {
                     team.homes.len()
                 ))];
                 out.extend(team.homes.iter().map(|(name, h)| {
-                    let by = smp_store::parse_uuid(&h.by).map_or_else(String::new, |u| (ctx.name_of)(u));
-                    Out::Click(format!(" - {name} (set by {by})"), format!("/team home {name}"))
+                    let by =
+                        smp_store::parse_uuid(&h.by).map_or_else(String::new, |u| (ctx.name_of)(u));
+                    Out::Click(
+                        format!(" - {name} (set by {by})"),
+                        format!("/team home {name}"),
+                    )
                 }));
                 out
             }
@@ -926,7 +1010,9 @@ impl Teams {
                 let Some(team) = mine.as_ref().and_then(|k| self.data.teams.get(k)) else {
                     return none();
                 };
-                let name = rest.first().map_or("home".to_owned(), |n| n.to_ascii_lowercase());
+                let name = rest
+                    .first()
+                    .map_or("home".to_owned(), |n| n.to_ascii_lowercase());
                 match team.homes.get(&name) {
                     Some(h) => {
                         acts.push(Act::Go {
@@ -944,7 +1030,9 @@ impl Teams {
                 let Some(k) = mine.clone() else { return none() };
                 let name = name.to_ascii_lowercase();
                 if !smp_places::name_ok(&name) {
-                    return vec![Out::Error("A home's name: up to 16 of a-z, 0-9, _ and -.".into())];
+                    return vec![Out::Error(
+                        "A home's name: up to 16 of a-z, 0-9, _ and -.".into(),
+                    )];
                 }
                 let Some(body) = ctx.bodies.iter().find(|b| b.uuid == me.uuid) else {
                     return vec![Out::Error("You are not in the world.".into())];
@@ -953,7 +1041,8 @@ impl Teams {
                 let cap = self.home_cap(team);
                 match team.homes.get(&name) {
                     Some(h) if h.by != id(me.uuid) && team.owner != id(me.uuid) => {
-                        let by = smp_store::parse_uuid(&h.by).map_or_else(String::new, |u| (ctx.name_of)(u));
+                        let by = smp_store::parse_uuid(&h.by)
+                            .map_or_else(String::new, |u| (ctx.name_of)(u));
                         return vec![Out::Error(format!(
                             "\"{name}\" was set by {by}: only they or the team's owner move it."
                         ))];
@@ -967,7 +1056,13 @@ impl Teams {
                     _ => {}
                 }
                 if let Some(t) = self.data.teams.get_mut(&k) {
-                    t.homes.insert(name.clone(), Home { place: body.at.clone(), by: id(me.uuid) });
+                    t.homes.insert(
+                        name.clone(),
+                        Home {
+                            place: body.at.clone(),
+                            by: id(me.uuid),
+                        },
+                    );
                 }
                 self.changed = true;
                 vec![Out::Reply(format!("Team home \"{name}\" set here."))]
@@ -990,10 +1085,82 @@ impl Teams {
                 self.changed = true;
                 vec![Out::Reply(format!("Team home \"{name}\" deleted."))]
             }
-            _ => vec![Out::Error(
-                "Usage: /team create|rename|invite|accept|deny|leave|kick|transfer|disband|info|list|pvp|chat|home|homes|sethome|delhome; /tc"
-                    .into(),
-            )],
+            _ => {
+                use smp_style::HelpRow;
+                let mut rows = vec![
+                    HelpRow::run("/team list", "Browse teams."),
+                    HelpRow::suggest("/team search <name>", "/team search ", "Find a team."),
+                    HelpRow::suggest("/team info <name>", "/team info ", "View a team."),
+                ];
+                if mine.is_none() {
+                    rows.extend([
+                        HelpRow::suggest("/team create <name>", "/team create ", "Start a team."),
+                        HelpRow::suggest(
+                            "/team accept [team]",
+                            "/team accept ",
+                            "Accept an invite.",
+                        ),
+                        HelpRow::suggest("/team deny [team]", "/team deny ", "Decline an invite."),
+                    ]);
+                } else {
+                    rows.extend([
+                        HelpRow::run("/team info", "View your team."),
+                        HelpRow::suggest("/tc <message>", "/tc ", "Send a team message."),
+                        HelpRow::run("/team homes", "Browse team homes."),
+                        HelpRow::suggest(
+                            "/team sethome <name>",
+                            "/team sethome ",
+                            "Save a team home.",
+                        ),
+                        HelpRow::suggest(
+                            "/team delhome <name>",
+                            "/team delhome ",
+                            "Remove a team home.",
+                        ),
+                    ]);
+                    if owns(self) {
+                        rows.extend([
+                            HelpRow::suggest(
+                                "/team invite <player>",
+                                "/team invite ",
+                                "Invite a player.",
+                            ),
+                            HelpRow::suggest(
+                                "/team kick <player>",
+                                "/team kick ",
+                                "Remove a member.",
+                            ),
+                            HelpRow::suggest(
+                                "/team pvp on|off",
+                                "/team pvp ",
+                                "Set friendly fire.",
+                            ),
+                            HelpRow::suggest(
+                                "/team rename <name>",
+                                "/team rename ",
+                                "Rename your team.",
+                            ),
+                            HelpRow::suggest(
+                                "/team transfer <player>",
+                                "/team transfer ",
+                                "Change owner.",
+                            ),
+                            HelpRow::suggest(
+                                "/team disband",
+                                "/team disband",
+                                "Disband your team.",
+                            ),
+                        ]);
+                    } else {
+                        rows.push(HelpRow::suggest(
+                            "/team leave",
+                            "/team leave",
+                            "Leave your team.",
+                        ));
+                    }
+                }
+                smp_style::help_rows("Teams", &rows, None)
+            }
         }
     }
 }
@@ -1101,6 +1268,18 @@ mod tests {
         run(&mut t, ALEX, 0, "team invite Steve");
         assert!(say(&mut t, STEVE, 1, "team accept").contains("joined"));
         t
+    }
+
+    #[test]
+    fn search_links_matching_teams_and_help_follows_membership() {
+        let mut t = reds();
+        run(&mut t, KIM, 2, "team create Blues");
+        let (out, _) = run(&mut t, STEVE, 3, "team search ED");
+        assert_eq!(out.len(), 2);
+        assert!(matches!(&out[1], Out::Click(_, cmd) if cmd == "/team info Reds"));
+        assert_eq!(out, run(&mut t, STEVE, 4, "team list ed").0);
+        assert!(say(&mut t, ALEX, 5, "team").contains("/team invite"));
+        assert!(!say(&mut t, STEVE, 5, "team help").contains("/team invite"));
     }
 
     #[test]
@@ -1400,9 +1579,9 @@ mod tests {
         say(&mut t, STEVE, 3, "team leave");
         assert!(say(&mut t, ALEX, 3, "team homes").contains("farm"));
         t.save().expect("saved");
-        let dir = t.path.parent().expect("a folder");
-        assert!(smp_store::flush_dir(dir).is_empty());
-        let again = Teams::open(dir, Config::default()).expect("read back");
+        assert!(smp_store::flush_dir(t.path.parent().unwrap()).is_empty());
+        let again =
+            Teams::open(t.path.parent().expect("a folder"), Config::default()).expect("read back");
         assert_eq!(again.team_of(ALEX), Some("Reds"));
         assert_eq!(again.team_of(STEVE), None);
         assert!(!again.friendly_fire_blocked(ALEX, STEVE));
@@ -1464,8 +1643,10 @@ mod tests {
         );
         assert!(page2.starts_with("Teams (14), page 2/2:"));
         assert!(!page2.contains("next page"));
+        assert!(say(&mut t, ALEX, 0, "team search T").contains("/team search t 2"));
+        assert!(say(&mut t, ALEX, 0, "team search t 2").contains("page 2/2"));
         assert!(say(&mut t, ALEX, 0, "team list 0").contains("Usage: /team list [page]"));
-        assert!(say(&mut t, ALEX, 0, "team list x").contains("Usage"));
+        assert!(say(&mut t, ALEX, 0, "team list x").contains("No matching teams"));
     }
 
     #[test]

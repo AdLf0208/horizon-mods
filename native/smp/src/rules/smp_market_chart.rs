@@ -1,11 +1,7 @@
-// A price chart drawn as a map's picture: 128 x 128 colours (`MapColor` id
-// times 4 plus the shade), the curve over a dark background with a grid, the
-// item's name, the span, the price now, the change and the low and high, in
-// a 3 x 5 pixel font. Green when the price rose over the span, red when it
-// fell. The glue sends it as map data (`native_send_map`) for a filled map
-// it gives the player, and again each minute while they carry it. No game
-// types. Added to the game as `game::smp_market_chart`; also a module of this
-// crate, for its tests.
+// Public closing quotes and a viewer-specific live quote on a 128 x 128 map.
+// Red is the cost to buy, green the proceeds of selling. Older reference-only
+// history is shown separately in gray.
+use super::smp_market::Price;
 
 pub const SIZE: usize = 128;
 
@@ -20,9 +16,6 @@ const TEXT: u8 = c(8, 2); // SNOW
 const DIM: u8 = c(22, 2); // COLOR_LIGHT_GRAY
 pub const UP: u8 = c(19, 2); // COLOR_LIGHT_GREEN
 pub const DOWN: u8 = c(28, 2); // COLOR_RED
-const FILL_UP: u8 = c(27, 3); // COLOR_GREEN, darkest
-const FILL_DOWN: u8 = c(28, 3);
-
 /// 3 x 5 glyphs, rows top to bottom, 3 bits each (bit 2 = left).
 fn glyph(ch: char) -> [u8; 5] {
     match ch.to_ascii_uppercase() {
@@ -70,7 +63,7 @@ fn glyph(ch: char) -> [u8; 5] {
         '-' => [0, 0, 7, 0, 0],
         '/' => [1, 1, 2, 4, 4],
         '^' => [2, 7, 7, 0, 0],
-        'v' => [0, 0, 7, 7, 2],
+        '~' => [0, 0, 7, 7, 2],
         _ => [0; 5],
     }
 }
@@ -93,7 +86,7 @@ impl Canvas {
             // `▲` `▼` as the font's arrows.
             let ch = match ch {
                 '▲' => '^',
-                '▼' => 'v',
+                '▼' => '~',
                 c => c,
             };
             for (row, bits) in glyph(ch).iter().enumerate() {
@@ -110,7 +103,11 @@ impl Canvas {
         let (sx, sy) = (if x0 < x1 { 1 } else { -1 }, if y0 < y1 { 1 } else { -1 });
         let (mut x, mut y, mut err) = (x0, y0, dx + dy);
         loop {
-            self.set(x, y, color);
+            // Alternate colors where both sides occupy the same pixels.
+            let along = if dx >= -dy { x } else { y };
+            if color != UP || along % 2 == 0 || self.0[y as usize * SIZE + x as usize] != DOWN {
+                self.set(x, y, color);
+            }
             if x == x1 && y == y1 {
                 break;
             }
@@ -127,104 +124,162 @@ impl Canvas {
     }
 }
 
-/// A short price: `412`, `41.2`, `1.2K`, `3.4M`.
+/// Age in whole chart intervals. A missing quote marks a legacy close.
+#[derive(Clone, Copy)]
+pub struct Sample {
+    pub age: i64,
+    pub quote: Option<Price>,
+    pub reference: f64,
+}
+
+impl Sample {
+    fn values(self) -> [f64; 3] {
+        match self.quote {
+            Some(p) => [0.0, p.buy as f64, p.sell as f64],
+            None => [self.reference, 0.0, 0.0],
+        }
+    }
+}
+
 pub fn short(v: f64) -> String {
-    if v >= 1e6 {
-        format!("{:.1}M", v / 1e6)
-    } else if v >= 1e4 {
-        format!("{:.1}K", v / 1e3)
-    } else if v >= 100.0 {
+    for (unit, suffix) in [
+        (1e18, "E"),
+        (1e15, "P"),
+        (1e12, "T"),
+        (1e9, "B"),
+        (1e6, "M"),
+        (1e3, "K"),
+    ] {
+        if v >= unit * 0.99995 && v >= 10_000.0 {
+            return format!("{:.1}{suffix}", v / unit);
+        }
+    }
+    if v.fract() == 0.0 || v >= 100.0 {
         format!("{v:.0}")
     } else {
         format!("{v:.1}")
     }
 }
 
-/// The chart of `prices` (oldest first) for `title` over `span` ("24H",
-/// "7D"): the picture's colours.
-pub fn render(title: &str, span: &str, prices: &[f64]) -> Vec<u8> {
+fn duration(age: i64, span: &str) -> String {
+    if span == "24H" && age < 60 {
+        return format!("{age}M");
+    }
+    let hours = if span == "24H" { age / 60 } else { age };
+    if span == "7D" && hours >= 24 {
+        format!("{}D", hours / 24)
+    } else {
+        format!("{hours}H")
+    }
+}
+
+pub fn render(title: &str, span: &str, history: &[Sample], live: Price) -> Vec<u8> {
     let mut c = Canvas::new();
-    let title: String = title.chars().take(24).collect();
-    c.text(2, 2, &title, TEXT);
-    let (plot_x, plot_y, plot_w, plot_h) = (2i32, 20i32, 124i32, 92i32);
-    if prices.len() < 2 {
-        c.text(2, 60, "NO TRADES YET", DIM);
-        c.text(2, 120, span, DIM);
-        return c.0;
-    }
-    let first = prices[0];
-    let last = *prices.last().expect("two");
-    let (mut lo, mut hi) = prices
+    c.text(2, 2, &title.chars().take(26).collect::<String>(), TEXT);
+    c.text(126 - span.len() as i32 * 4, 2, span, DIM);
+    let side = |n: i64| match n {
+        ..=0 => "-".to_owned(),
+        1..=9_999_999_999 => n.to_string(),
+        _ => short(n as f64),
+    };
+    let buy = format!("BUY {}", side(live.buy));
+    let sell = format!("SELL {}", side(live.sell));
+    c.text(2, 10, &buy, if live.buy > 0 { DOWN } else { DIM });
+    c.text(
+        126 - sell.len() as i32 * 4,
+        10,
+        &sell,
+        if live.sell > 0 { UP } else { DIM },
+    );
+
+    let mut history = history
         .iter()
-        .fold((f64::MAX, f64::MIN), |(l, h), &p| (l.min(p), h.max(p)));
-    if hi - lo < hi.abs() * 0.01 {
-        // A flat line: a band of 1% around it.
-        let m = (hi + lo) / 2.0;
-        lo = m * 0.995;
-        hi = m * 1.005;
+        .copied()
+        .filter(|s| s.age > 0)
+        .skip_while(|s| !s.values().iter().any(|v| *v > 0.0))
+        .peekable();
+    let Some(&first) = history.peek() else {
+        c.text(26, 60, "WAITING FOR HISTORY", DIM);
+        return c.0;
+    };
+    let samples = history.chain([Sample {
+        age: 0,
+        quote: Some(live),
+        reference: 0.0,
+    }]);
+    let (mut low, mut high) = samples
+        .clone()
+        .flat_map(Sample::values)
+        .filter(|v| *v > 0.0)
+        .fold((f64::MAX, 0.0_f64), |(lo, hi), v| (lo.min(v), hi.max(v)));
+    if low == high {
+        let pad = (low * 0.01).ceil().max(1.0);
+        low -= pad;
+        high += pad;
     }
-    let change = if first > 0.0 {
-        (last / first - 1.0) * 100.0
-    } else {
-        0.0
+
+    // Keep distinct ticks for narrow spreads that round to the same abbreviation.
+    let precise = short(low) == short(high) && high < 1e10;
+    let tick = |v: f64| {
+        if precise { format!("{v:.0}") } else { short(v) }
     };
-    let (line, fill) = if change >= 0.0 {
-        (UP, FILL_UP)
-    } else {
-        (DOWN, FILL_DOWN)
-    };
-    let arrow = if change >= 0.0 { '▲' } else { '▼' };
-    c.text(2, 10, &short(last), TEXT);
-    let ch = format!("{arrow}{:.1}%", change.abs());
-    c.text(126 - ch.chars().count() as i32 * 4, 10, &ch, line);
-    // The grid: four rows, the span's quarters.
+    let labels = [tick(high), tick((low + high) / 2.0), tick(low)];
+    let left = 5 + labels.iter().map(String::len).max().unwrap() as i32 * 4;
+    let right = 124;
+    let top = 22;
+    let bottom = 110;
     for i in 0..=4 {
-        let y = plot_y + plot_h * i / 4;
-        for x in (plot_x..plot_x + plot_w).step_by(2) {
+        let y = top + (bottom - top) * i / 4;
+        for x in (left..=right).step_by(2) {
             c.set(x, y, GRID);
         }
-        let x = plot_x + plot_w * i / 4;
-        for y in (plot_y..plot_y + plot_h).step_by(2) {
+        let x = left + (right - left) * i / 4;
+        for y in (top..=bottom).step_by(2) {
             c.set(x, y, GRID);
         }
-    }
-    let to_y = |p: f64| plot_y + plot_h - ((p - lo) / (hi - lo) * f64::from(plot_h)).round() as i32;
-    let n = prices.len();
-    let to_x =
-        |i: usize| plot_x + (i as f64 / (n - 1) as f64 * f64::from(plot_w - 1)).round() as i32;
-    // The area under the curve, then the curve.
-    let mut prev = (to_x(0), to_y(prices[0]));
-    for (i, &p) in prices.iter().enumerate().skip(1) {
-        let pt = (to_x(i), to_y(p));
-        for x in prev.0..=pt.0 {
-            let t = if pt.0 == prev.0 {
-                1.0
-            } else {
-                f64::from(x - prev.0) / f64::from(pt.0 - prev.0)
-            };
-            let y = (f64::from(prev.1) + t * f64::from(pt.1 - prev.1)).round() as i32;
-            for yy in (y + 2..=plot_y + plot_h).step_by(2) {
-                c.set(x, yy, fill);
+        if i % 2 == 0 {
+            let label = &labels[i as usize / 2];
+            if i != 2 || (label != &labels[0] && label != &labels[2]) {
+                c.text(left - 3 - label.len() as i32 * 4, y - 2, label, DIM);
             }
         }
-        prev = pt;
     }
-    let mut prev = (to_x(0), to_y(prices[0]));
-    for (i, &p) in prices.iter().enumerate().skip(1) {
-        let pt = (to_x(i), to_y(p));
-        c.line(prev, pt, line);
-        c.line((prev.0, prev.1 - 1), (pt.0, pt.1 - 1), line);
-        prev = pt;
+    c.line((left - 2, top), (left - 2, bottom + 3), AXIS);
+    c.line((left - 2, bottom + 3), (right, bottom + 3), AXIS);
+    c.text(left, 119, &format!("-{}", duration(first.age, span)), DIM);
+    c.text(114, 119, "NOW", DIM);
+    if first.quote.is_none() {
+        c.text(79, 119, "REF", DIM);
     }
-    c.line(
-        (plot_x, plot_y + plot_h),
-        (plot_x + plot_w - 1, plot_y + plot_h),
-        AXIS,
-    );
-    c.text(2, 116, &format!("L {}", short(lo)), DIM);
-    let high = format!("H {}", short(hi));
-    c.text(64, 116, &high, DIM);
-    c.text(126 - span.chars().count() as i32 * 4, 122, span, DIM);
+
+    for (side, color) in [DIM, DOWN, UP].into_iter().enumerate() {
+        let mut previous = None;
+        for sample in samples.clone() {
+            let value = sample.values()[side];
+            if value <= 0.0 {
+                previous = None;
+                continue;
+            }
+            let x = right
+                - (f64::from(right - left) * sample.age.min(first.age) as f64 / first.age as f64)
+                    .round() as i32;
+            let y =
+                bottom - (f64::from(bottom - top) * (value - low) / (high - low)).round() as i32;
+            let point = (x, y);
+            // Avoid connecting across downtime or a closed side.
+            let start = match previous {
+                Some((age, prev)) if age == sample.age + 1 => prev,
+                _ => point,
+            };
+            c.line(start, point, color);
+            if sample.age == 0 {
+                for dy in -1..=1 {
+                    c.line((x - 1, y + dy), (x + 1, y + dy), color);
+                }
+            }
+            previous = Some((sample.age, point));
+        }
+    }
     c.0
 }
 
@@ -232,27 +287,68 @@ pub fn render(title: &str, span: &str, prices: &[f64]) -> Vec<u8> {
 mod tests {
     use super::*;
 
-    #[test]
-    fn a_rising_chart_is_green_and_a_falling_one_red() {
-        let up: Vec<f64> = (0..100).map(|i| 100.0 + f64::from(i)).collect();
-        let pic = render("Diamond", "24H", &up);
-        assert_eq!(pic.len(), SIZE * SIZE);
-        assert!(pic.contains(&UP) && !pic.contains(&DOWN));
-        let down: Vec<f64> = up.iter().rev().copied().collect();
-        let pic = render("Diamond", "24H", &down);
-        assert!(pic.contains(&DOWN) && !pic.contains(&UP));
-        // The curve's ends: low on the left of a rising one.
-        let pic = render("X", "24H", &up);
-        let col = |x: usize| (20..113).find(|&y| pic[y * SIZE + x] == UP);
-        assert!(col(3).unwrap() > col(124).unwrap());
+    fn close(age: i64, buy: i64, sell: i64) -> Sample {
+        Sample {
+            age,
+            quote: Some(Price { buy, sell }),
+            reference: 0.0,
+        }
     }
 
     #[test]
-    fn no_history_and_flat_prices_draw_without_dividing_by_zero() {
-        let pic = render("Wheat", "7D", &[]);
-        assert!(pic.contains(&TEXT) || pic.contains(&DIM));
-        let pic = render("Wheat", "7D", &[2.0; 50]);
-        assert!(pic.contains(&UP));
+    fn header_shows_both_sides_even_without_history() {
+        for (sell, expected, color) in [(20, "SELL 20", UP), (0, "SELL -", DIM)] {
+            let pic = render("Smoker", "24H", &[], Price { buy: 52, sell });
+            let mut label = Canvas::new();
+            label.text(2, 10, "BUY 52", DOWN);
+            label.text(126 - expected.len() as i32 * 4, 10, expected, color);
+            assert_eq!(pic[10 * SIZE..15 * SIZE], label.0[10 * SIZE..15 * SIZE]);
+        }
+    }
+
+    #[test]
+    fn both_ranges_share_one_scale_and_end_at_the_viewers_quote() {
+        for span in ["24H", "7D"] {
+            let pic = render(
+                "Smoker",
+                span,
+                &[close(1, 60, 20)],
+                Price { buy: 50, sell: 40 },
+            );
+            assert_eq!(pic.len(), SIZE * SIZE);
+            assert_eq!(pic[22 * SIZE + 13], DOWN);
+            assert_eq!(pic[110 * SIZE + 13], UP);
+            assert_eq!(pic[44 * SIZE + 124], DOWN);
+            assert_eq!(pic[66 * SIZE + 124], UP);
+        }
+    }
+
+    #[test]
+    fn legacy_points_and_missing_intervals_do_not_become_quotes() {
+        let old = Sample {
+            age: 4,
+            quote: None,
+            reference: 60.0,
+        };
+        let pic = render(
+            "X",
+            "7D",
+            &[old, close(3, 60, 0)],
+            Price { buy: 60, sell: 20 },
+        );
+        assert_eq!(pic[22 * SIZE + 13], DIM);
+        assert!(pic[22 * SIZE + 14..22 * SIZE + 110].contains(&DOWN));
+        for row in pic.as_chunks::<SIZE>().0.iter().take(112).skip(20) {
+            assert!(!row[13..122].contains(&UP));
+            assert!(!row[55..122].contains(&DOWN));
+        }
+    }
+
+    #[test]
+    fn flat_coincident_sides_remain_visible() {
+        let pic = render("Wheat", "7D", &[close(1, 2, 2)], Price { buy: 2, sell: 2 });
+        let line = &pic[66 * SIZE + 30..66 * SIZE + 100];
+        assert!(line.contains(&UP) && line.contains(&DOWN));
         assert_eq!(short(412.4), "412");
         assert_eq!(short(41.24), "41.2");
         assert_eq!(short(12_400.0), "12.4K");

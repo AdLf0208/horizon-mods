@@ -2,7 +2,7 @@
 //! inventory checks and settlement. Only the NPC leg advances the market curve.
 use crate::{
     smp_economy::{DAY_MS, Economy, MAX_AMOUNT, Out, Player},
-    smp_market::{Bag, Counts, Market, item_name, title_name, valid_id},
+    smp_market::{Bag, Counts, Market, Price, item_name, title_name, valid_id},
     smp_market_prices::{Book, base_mid},
     smp_store::{parse_uuid, uuid_string},
     smp_style,
@@ -10,7 +10,7 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-fn net_unit_price(gross: i64, tax_percent: u32) -> i64 {
+pub(crate) fn net_unit_price(gross: i64, tax_percent: u32) -> i64 {
     gross.saturating_sub(gross.saturating_mul(i64::from(tax_percent.min(99))) / 100)
 }
 
@@ -21,7 +21,6 @@ pub struct Config {
     pub tax_percent: u32,
     pub max_orders_per_player: usize,
     pub expire_hours: u64,
-    pub min_order_coins: i64,
 }
 
 impl Default for Config {
@@ -31,7 +30,6 @@ impl Default for Config {
             tax_percent: 3,
             max_orders_per_player: 12,
             expire_hours: 72,
-            min_order_coins: 50,
         }
     }
 }
@@ -74,7 +72,99 @@ pub struct Orders {
     mail: BTreeMap<String, Vec<OrderMail>>,
 }
 
+#[derive(Default, Debug, PartialEq)]
+pub struct SideSummary {
+    pub traders: usize,
+    pub best: i64,
+    pub qty: u64,
+    pub count: usize,
+}
+
+#[derive(Default, Debug, PartialEq)]
+pub struct Summary {
+    pub traders: usize,
+    pub bids: SideSummary,
+    pub asks: SideSummary,
+}
+
+impl Summary {
+    pub fn count(&self) -> usize {
+        self.bids.count + self.asks.count
+    }
+}
+
+/// See [`Orders::best_offers`].
+#[derive(Debug, Default)]
+pub struct BestOffers(BTreeMap<String, [Vec<SellOffer>; 2]>);
+
+impl BestOffers {
+    /// The orders `who` could trade one `item` with, best first.
+    fn makers(&self, buy: bool, item: &str, who: u128) -> Vec<&SellOffer> {
+        let owner = uuid_string(who);
+        self.0
+            .get(item)
+            .into_iter()
+            .flat_map(|sides| &sides[usize::from(!buy)])
+            .filter(|o| o.owner != owner)
+            .collect()
+    }
+}
+
 impl Orders {
+    pub fn summaries(&self, now: i64) -> BTreeMap<&str, Summary> {
+        let mut items = BTreeMap::<&str, Summary>::new();
+        // Count each owner once across both sides and once per side, regardless of
+        // how many orders they split their quantity into.
+        let mut seen = std::collections::HashMap::new();
+        for (bid, order) in self.entries(now) {
+            let item = items.entry(&order.item).or_default();
+            let sides = seen
+                .entry((&order.item, &order.owner))
+                .or_insert([false; 2]);
+            if !sides[0] && !sides[1] {
+                item.traders += 1;
+            }
+            let side = if bid { &mut item.bids } else { &mut item.asks };
+            if !sides[bid as usize] {
+                sides[bid as usize] = true;
+                side.traders += 1;
+            }
+            side.best = if bid || side.count == 0 {
+                side.best.max(order.unit_price)
+            } else {
+                side.best.min(order.unit_price)
+            };
+            side.qty += u64::from(order.remaining_qty);
+            side.count += 1;
+        }
+        items
+    }
+
+    /// Executable depth excludes the viewer's own orders. Limit after merging equal prices.
+    pub fn tiers(
+        &self,
+        item: &str,
+        bids: bool,
+        viewer: u128,
+        now: i64,
+        limit: usize,
+    ) -> Vec<(i64, u64, usize)> {
+        let mut tiers: Vec<(i64, u64, usize)> = Vec::new();
+        for order in self.makers(!bids, item, viewer, now) {
+            if let Some((price, qty, count)) = tiers.last_mut()
+                && *price == order.unit_price
+            {
+                *qty += u64::from(order.remaining_qty);
+                *count += 1;
+            } else if tiers.len() < limit {
+                tiers.push((order.unit_price, u64::from(order.remaining_qty), 1));
+            } else {
+                break;
+            }
+        }
+        tiers
+    }
+
     pub(crate) fn load(value: Option<&serde_json::Value>) -> Result<Self, String> {
         let Some(value) = value else {
             return Ok(Self::default());
@@ -140,6 +230,32 @@ impl Orders {
         orders
     }
 
+    /// What `makers` would put first for any viewer, from one pass over the
+    /// book: the best order of each item and side, and the best of another
+    /// owner for a viewer who owns that one.
+    pub fn best_offers(&self, now: i64) -> BestOffers {
+        let key = |bid: bool, o: &SellOffer| {
+            let price = if bid { -o.unit_price } else { o.unit_price };
+            (price, o.created_ms, o.id)
+        };
+        let mut best = BTreeMap::<String, [Vec<SellOffer>; 2]>::new();
+        for (bid, order) in self.entries(now) {
+            let side = &mut best.entry(order.item.clone()).or_default()[usize::from(bid)];
+            match side.iter().position(|o| o.owner == order.owner) {
+                Some(i) if key(bid, order) < key(bid, &side[i]) => side[i] = order.clone(),
+                Some(_) => continue,
+                None => side.push(order.clone()),
+            }
+            side.sort_by_key(|o| key(bid, o));
+            side.truncate(2);
+        }
+        BestOffers(best)
+    }
+
+    pub fn best_bid(&self, item: &str, who: u128, now: i64) -> Option<&SellOffer> {
+        self.makers(false, item, who, now).into_iter().next()
+    }
+
     pub fn waiting(&self, who: u128) -> u64 {
         self.mail
             .get(&uuid_string(who))
@@ -197,33 +313,78 @@ pub struct Quote {
     pub total: i64,
 }
 
+fn trade_receipt(verb: &str, q: &Quote, e: &Economy) -> Out {
+    use smp_style::*;
+    rich(vec![
+        Span::new(format!("{verb} "), WHITE),
+        trade_item(q.qty, &q.item),
+        Span::new(" for ", WHITE),
+        Span::new(e.money(q.total), q.amount_color()),
+    ])
+}
+
+/// The average is display-only. Settlement uses the exact quoted totals.
+pub fn unit_amount(coins: i64, qty: u32) -> String {
+    let count = i64::from(qty);
+    let cents = (coins % count * 100 + count / 2) / count;
+    let whole = Economy::number(coins / count + cents / 100);
+    match cents % 100 {
+        0 if coins > 0 && coins < count && cents == 0 => "<0.01".into(),
+        0 => whole,
+        n if n % 10 == 0 => format!("{whole}.{}", n / 10),
+        n => format!("{whole}.{n:02}"),
+    }
+}
+
 impl Quote {
-    pub fn lore(&self, economy: &Economy) -> Vec<(String, &'static str)> {
-        let mut lines = Vec::new();
-        let mut fills = self.players.iter().peekable();
-        while let Some(fill) = fills.next() {
-            let mut n = fill.qty;
-            while let Some(other) = fills.next_if(|next| next.price == fill.price) {
-                n += other.qty;
-            }
-            lines.push((
-                format!("Players: {n} @ {} each", economy.money(fill.price)),
-                "aqua",
-            ));
+    pub fn amount_color(&self) -> &'static str {
+        if self.buy {
+            smp_style::RED
+        } else {
+            smp_style::GREEN
         }
-        let tax: i64 = self.players.iter().map(|f| f.tax).sum();
-        if !self.buy && tax > 0 {
-            lines.push((format!("Seller tax: {}", economy.money(tax)), "gold"));
+    }
+
+    pub fn lore(&self) -> Vec<Vec<smp_style::Span>> {
+        use smp_style::*;
+        if self.qty == 0 {
+            return Vec::new();
+        }
+        let average = unit_amount(self.total, self.qty);
+        let mut lines = vec![vec![Span::new(format!("Average · {average}c each"), GRAY)]];
+        let players = self.qty - self.npc_qty;
+        let mut source = |label: &str, qty: u32, gross: i64, fee: i64| {
+            let unit = unit_amount(gross, qty);
+            let mut line = vec![
+                Span::new(
+                    format!("{label} · {} @ {unit}c → ", Economy::number(qty.into())),
+                    WHITE,
+                ),
+                Span::new(
+                    format!("{}c", Economy::number(gross - fee)),
+                    self.amount_color(),
+                ),
+            ];
+            if fee > 0 {
+                line.push(Span::new(format!(" ({}c fee)", Economy::number(fee)), RED));
+            }
+            lines.push(line);
+        };
+        if players > 0 {
+            let gross = self
+                .players
+                .iter()
+                .map(|f| i64::from(f.qty) * f.price)
+                .sum();
+            let fee = if self.buy {
+                0
+            } else {
+                self.players.iter().map(|f| f.tax).sum()
+            };
+            source("Players", players, gross, fee);
         }
         if self.npc_qty > 0 {
-            lines.push((
-                format!(
-                    "Market: {} for {}",
-                    self.npc_qty,
-                    economy.money(self.npc_coins)
-                ),
-                "gray",
-            ));
+            source("Market", self.npc_qty, self.npc_coins, 0);
         }
         lines
     }
@@ -289,7 +450,7 @@ impl Settlement {
                 (
                     owner,
                     format!(
-                        "Sold {n} {} for {} after tax.",
+                        "Sold {n} {} for {}.",
                         item_name(&quote.item),
                         economy.money(net)
                     ),
@@ -370,11 +531,10 @@ impl Economy {
         self.settle_orders(next, changes)?;
         if bid {
             return Ok(smp_style::ok(format!(
-                "Order cancelled. Refunded {}.",
+                "Order #{id} cancelled. Refunded {}.",
                 self.money(refund)
             )));
         }
-        let name = title_name(&item);
         if let Some(bag) = bag {
             let room = bag.room(&item);
             let to_give = qty.min(room);
@@ -388,35 +548,42 @@ impl Economy {
                 self.orders.deliver(&owner, &item, left);
                 self.orders_changed();
             }
+            let claim_btn =
+                smp_style::button("Claim", "/order claim", "Click to claim waiting items");
             if left == 0 {
-                Ok(smp_style::ok(format!(
-                    "Offer cancelled. Returned {given}× {name}."
-                )))
+                Ok(smp_style::rich(vec![
+                    smp_style::Span::new(
+                        format!("Offer #{id} cancelled. Returned "),
+                        smp_style::GREEN,
+                    ),
+                    smp_style::trade_item(given, &item),
+                    smp_style::Span::new(".", smp_style::GREEN),
+                ]))
             } else if given > 0 {
-                Ok(smp_style::line_with_button(
-                    format!("Offer cancelled. Returned {given}× {name} ({left} left)."),
-                    smp_style::GREEN,
-                    "Claim",
-                    "/order claim",
-                    "Click to claim waiting items",
-                ))
+                Ok(smp_style::rich(vec![
+                    smp_style::Span::new(
+                        format!("Offer #{id} cancelled. Returned "),
+                        smp_style::GREEN,
+                    ),
+                    smp_style::trade_item(given, &item),
+                    smp_style::Span::new(format!(" ({left} left). "), smp_style::GREEN),
+                    claim_btn,
+                ]))
             } else {
-                Ok(smp_style::line_with_button(
-                    format!("Offer cancelled. {left}× {name} waiting to claim."),
-                    smp_style::GOLD,
-                    "Claim",
-                    "/order claim",
-                    "Click to claim waiting items",
-                ))
+                Ok(smp_style::rich(vec![
+                    smp_style::Span::new(format!("Offer #{id} cancelled. "), smp_style::GOLD),
+                    smp_style::trade_item(left, &item),
+                    smp_style::Span::new(" waiting to claim. ", smp_style::GOLD),
+                    claim_btn,
+                ]))
             }
         } else {
-            Ok(smp_style::line_with_button(
-                format!("Offer cancelled. {qty}× {name} waiting to claim."),
-                smp_style::GOLD,
-                "Claim",
-                "/order claim",
-                "Click to claim waiting items",
-            ))
+            Ok(smp_style::rich(vec![
+                smp_style::Span::new(format!("Offer #{id} cancelled. "), smp_style::GOLD),
+                smp_style::trade_item(qty, &item),
+                smp_style::Span::new(" waiting to claim. ", smp_style::GOLD),
+                smp_style::button("Claim", "/order claim", "Click to claim waiting items"),
+            ]))
         }
     }
 
@@ -455,13 +622,25 @@ impl Economy {
     }
 
     pub fn claim_orders_out(&mut self, who: u128, bag: &mut dyn Bag) -> Out {
+        self.claim_order_mail(who, bag, None)
+    }
+
+    pub(crate) fn claim_order_mail(
+        &mut self,
+        who: u128,
+        bag: &mut dyn Bag,
+        only: Option<usize>,
+    ) -> Out {
         let owner = uuid_string(who);
         let Some(mail) = self.orders.mail.get_mut(&owner) else {
             return smp_style::info("Nothing waiting to claim.");
         };
-        let mut claimed_items: Vec<String> = Vec::new();
+        let mut claimed_items: Vec<(u32, String)> = Vec::new();
         let mut claimed_total = 0u64;
-        for m in mail.iter_mut() {
+        for (index, m) in mail.iter_mut().enumerate() {
+            if only.is_some_and(|selected| selected != index) {
+                continue;
+            }
             let room = bag.room(&m.item);
             let n = m.qty.min(u64::from(room)) as u32;
             if n > 0 {
@@ -469,7 +648,7 @@ impl Economy {
                 if given > 0 {
                     m.qty -= u64::from(given);
                     claimed_total += u64::from(given);
-                    claimed_items.push(format!("{given}× {}", title_name(&m.item)));
+                    claimed_items.push((given, m.item.clone()));
                 }
             }
         }
@@ -493,19 +672,28 @@ impl Economy {
                     "Click to claim waiting items",
                 )
             }
-        } else if remaining == 0 {
-            smp_style::ok(format!("Claimed {}.", claimed_items.join(", ")))
         } else {
-            smp_style::line_with_button(
-                format!(
-                    "Claimed {} ({remaining} left — free space to claim the rest).",
-                    claimed_items.join(", ")
-                ),
-                smp_style::GREEN,
-                "Claim",
-                "/order claim",
-                "Click to claim waiting items",
-            )
+            let mut spans = vec![smp_style::Span::new("Claimed ", smp_style::GREEN)];
+            for (idx, (given, id)) in claimed_items.iter().enumerate() {
+                if idx > 0 {
+                    spans.push(smp_style::Span::new(", ", smp_style::GREEN));
+                }
+                spans.push(smp_style::trade_item(*given, id));
+            }
+            if remaining == 0 {
+                spans.push(smp_style::Span::new(".", smp_style::GREEN));
+            } else {
+                spans.push(smp_style::Span::new(
+                    format!(" ({remaining} left — free space to claim the rest). "),
+                    smp_style::GREEN,
+                ));
+                spans.push(smp_style::button(
+                    "Claim",
+                    "/order claim",
+                    "Click to claim waiting items",
+                ));
+            }
+            smp_style::rich(spans)
         }
     }
 
@@ -515,7 +703,13 @@ impl Economy {
         if n == 0 {
             return;
         }
-        let left = n.saturating_sub(bag.give(item, n));
+        let fits = n.min(bag.room(item));
+        let given = if fits == 0 {
+            0
+        } else {
+            bag.give(item, fits).min(fits)
+        };
+        let left = n - given;
         if left > 0 {
             self.orders.deliver(&uuid_string(who), item, left);
             self.orders_changed();
@@ -538,6 +732,46 @@ struct Request<'a> {
     route: Route,
 }
 
+pub(crate) enum Submission<'a> {
+    Command(&'a str),
+    Menu {
+        original: Option<&'a SellOffer>,
+        quoted: &'a Quote,
+    },
+}
+
+impl SellOffer {
+    pub(crate) fn held_value(&self) -> i64 {
+        self.unit_price * i64::from(self.remaining_qty)
+    }
+
+    pub(crate) fn replacement_terms(
+        &self,
+        e: &Economy,
+        order: &NewOrder,
+        quote: &Quote,
+    ) -> (String, &'static str) {
+        let delta = self.replacement_delta(order, quote);
+        match (order.buy, delta) {
+            (true, n) if n < 0 => (format!("Refund · {}", e.money(-n)), "green"),
+            (true, n) if n > 0 => (format!("Extra cost · {}", e.money(n)), "red"),
+            (true, _) => ("No balance change".into(), "white"),
+            (false, n) if n < 0 => (format!("Return {} to Claim Items", -n), "green"),
+            (false, n) if n > 0 => (format!("Take {n} more from inventory"), "red"),
+            (false, _) => ("No inventory change".into(), "white"),
+        }
+    }
+
+    fn replacement_delta(&self, order: &NewOrder, quote: &Quote) -> i64 {
+        if order.buy {
+            let rest = order.price * i64::from(order.qty - quote.qty);
+            quote.total + rest - self.held_value()
+        } else {
+            i64::from(order.qty) - i64::from(self.remaining_qty)
+        }
+    }
+}
+
 impl Market {
     /// One pair of executable prices for both chat and item lore. Equal
     /// offers fill first, but only a better price needs a depth annotation.
@@ -551,8 +785,8 @@ impl Market {
         let p = self.price(item);
         let mut lines = Vec::new();
         for (buy, npc, label, color, depth_label) in [
-            (true, p.buy, "Buy", "green", "available"),
-            (false, p.sell, "Sell", "gold", "wanted"),
+            (true, p.buy, "Buy", "red", "available"),
+            (false, p.sell, "Sell", "green", "wanted"),
         ] {
             let makers = economy
                 .filter(|_| self.config.orders.enabled)
@@ -601,8 +835,24 @@ impl Market {
     /// Compare the next resting price with the incremental whole-coin cost
     /// on the curve. Integrate NPC units as one batch so rounding is shared.
     fn route(&self, e: &Economy, book: &Book, r: Request<'_>, npc_limit: u32) -> Quote {
+        let makers = if self.config.orders.enabled {
+            e.orders.makers(r.buy, r.item, r.who, e.now)
+        } else {
+            Vec::new()
+        };
+        self.route_over(book, r, npc_limit, makers)
+    }
+
+    /// [`Self::route`] against these resting orders, best first.
+    fn route_over(
+        &self,
+        book: &Book,
+        r: Request<'_>,
+        npc_limit: u32,
+        makers: Vec<&SellOffer>,
+    ) -> Quote {
         let Request {
-            who,
+            who: _,
             item,
             qty,
             buy,
@@ -648,7 +898,6 @@ impl Market {
         if buy && let Route::Limit(limit) = route {
             npc_left = buy_prefix(npc_left, limit);
         }
-        let makers = e.orders.makers(buy, item, who, e.now);
         let mut left = qty;
         let mut npc = 0;
         for o in makers {
@@ -731,6 +980,66 @@ impl Market {
         q
     }
 
+    /// Use the same one-unit routes as the instant buttons, independent of inventory.
+    pub fn unit_prices(
+        &self,
+        economy: Option<&Economy>,
+        who: u128,
+        item: &str,
+        played: i64,
+    ) -> Price {
+        let Some(e) = economy else {
+            return self.price(item);
+        };
+        let sell = self.route(
+            e,
+            &self.book,
+            Request {
+                who,
+                item,
+                qty: 1,
+                buy: false,
+                route: Route::Market,
+            },
+            self.npc_sale_limit(e, who, item, 1, played),
+        );
+        Price {
+            buy: self.buy_quote(e, who, item, 1).total,
+            sell: sell.total,
+        }
+    }
+
+    /// [`Self::unit_prices`] for many items, from one pass over the book.
+    pub fn unit_prices_over(
+        &self,
+        e: &Economy,
+        best: &BestOffers,
+        who: u128,
+        item: &str,
+        played: i64,
+    ) -> Price {
+        let quote = |buy, npc_limit| {
+            let makers = if self.config.orders.enabled {
+                best.makers(buy, item, who)
+            } else {
+                Vec::new()
+            };
+            let request = Request {
+                who,
+                item,
+                qty: 1,
+                buy,
+                route: Route::Market,
+            };
+            self.route_over(&self.book, request, npc_limit, makers)
+                .total
+        };
+        Price {
+            buy: quote(true, 1),
+            sell: quote(false, self.npc_sale_limit(e, who, item, 1, played)),
+        }
+    }
+
     pub fn buy_quote(&self, e: &Economy, who: u128, item: &str, qty: u32) -> Quote {
         self.route(
             e,
@@ -790,18 +1099,26 @@ impl Market {
         if given < q.qty {
             e.orders.deliver(&owner, item, q.qty - given);
             e.orders_changed();
-            out.push(Out::Reply("Undelivered items are in /order claim.".into()));
+            out.push(smp_style::line_with_button(
+                format!("{}× {} waiting in Orders.", q.qty - given, title_name(item)),
+                "gold",
+                "Claim",
+                "/order claim",
+                "Collect purchases",
+            ));
         }
-        out.push(Out::Reply(format!(
-            "Bought {} {} for {}.",
-            q.qty,
-            item_name(item),
-            e.money(q.total)
-        )));
+        out.push(trade_receipt("Bought", &q, e));
         out
     }
 
-    fn npc_sale_limit(&self, e: &Economy, who: u128, item: &str, qty: u32, played: i64) -> u32 {
+    pub(crate) fn npc_sale_limit(
+        &self,
+        e: &Economy,
+        who: u128,
+        item: &str,
+        qty: u32,
+        played: i64,
+    ) -> u32 {
         let Some(cap) = self.config.guard.daily_items.get(item) else {
             return qty;
         };
@@ -918,12 +1235,7 @@ impl Market {
             if q.npc_qty > 0 {
                 self.record_sale(e, me, &q.item, q.npc_qty, q.npc_coins, e.now);
             }
-            out.push(Out::Reply(format!(
-                "Sold {} {} for {}.",
-                q.qty,
-                item_name(&q.item),
-                e.money(q.total)
-            )));
+            out.push(trade_receipt("Sold", &q, e));
         }
         out
     }
@@ -937,13 +1249,25 @@ impl Market {
         command: &str,
         played: i64,
     ) -> Result<Vec<Out>, String> {
-        let pending = self.pending_orders.remove(&me.uuid);
+        self.submit_order(e, me, bag, order, Submission::Command(command), played)
+    }
+
+    /// The rendered terms and settlement share eligibility, caps and rounding.
+    pub(crate) fn order_preview(
+        &self,
+        e: &Economy,
+        who: u128,
+        bag: &mut dyn Bag,
+        order: &NewOrder,
+        original: Option<&SellOffer>,
+        played: i64,
+    ) -> Result<(i64, Quote), String> {
         let NewOrder {
             buy,
             ref item,
             qty,
             price,
-        } = order;
+        } = *order;
         let config = &self.config.orders;
         if !self.config.enabled || !config.enabled {
             return Err("Orders are closed.".into());
@@ -955,30 +1279,38 @@ impl Market {
         if base.buy <= 0 && base.sell <= 0 {
             return Err("That item has no market price.".into());
         }
-        let value = price
-            .checked_mul(i64::from(qty))
-            .ok_or("Order too large.")?;
-        if qty == 0 || price <= 0 || value > MAX_AMOUNT {
-            return Err("Invalid order quantity or price.".into());
+        let value = order.value()?;
+        let owner = uuid_string(who);
+        let mut available = 0;
+        if let Some(old) = original {
+            if old.owner != owner
+                || old.item != *item
+                || old.expires_ms <= e.now
+                || e.orders.get(old.id) != Some((buy, old))
+            {
+                return Err("Order changed or expired. Review it again.".into());
+            }
+            if qty == old.remaining_qty && price == old.unit_price {
+                return Err("Change the quantity or unit price first.".into());
+            }
+            if buy {
+                if e.orders.bids[&old.id].escrow_coins != old.held_value() {
+                    return Err("Order escrow changed.".into());
+                }
+            } else {
+                available = old.remaining_qty;
+            }
+        } else if buy && e.balance(who) < value {
+            return Err(format!("You need {}.", e.money(value)));
         }
-        if value < config.min_order_coins {
-            return Err(format!(
-                "Minimum order: {}.",
-                e.money(config.min_order_coins)
-            ));
-        }
-        let owner = uuid_string(me.uuid);
-        if buy && e.balance(me.uuid) < value {
-            return Err(format!("You need {} for escrow.", e.money(value)));
-        }
-        if !buy && bag.count(item) < qty {
+        if !buy && bag.count(item) < qty.saturating_sub(available) {
             return Err("Not enough plain, unquarantined items.".into());
         }
         let q = self.route(
             e,
             &self.book,
             Request {
-                who: me.uuid,
+                who,
                 item,
                 qty,
                 buy,
@@ -987,39 +1319,104 @@ impl Market {
             if buy {
                 qty
             } else {
-                self.npc_sale_limit(e, me.uuid, item, qty, played)
+                self.npc_sale_limit(e, who, item, qty, played)
             },
         );
         let remaining = qty - q.qty;
         if q.total > MAX_AMOUNT {
             return Err("Fill too large. Place a smaller order.".into());
         }
+        if buy && let Some(old) = original {
+            let needed = old.replacement_delta(order, &q);
+            if e.balance(who) < needed {
+                return Err(format!("You need {}.", e.money(needed)));
+            }
+        }
         if remaining > 0
             && e.orders
                 .entries(e.now)
-                .filter(|(_, o)| o.owner == owner)
+                .filter(|(_, o)| o.owner == owner && original.is_none_or(|old| old.id != o.id))
                 .count()
                 >= config.max_orders_per_player
         {
             return Err("Order limit reached. Cancel an order first.".into());
         }
-        let crossing = q.qty > 0;
-        if (crossing || value >= 10_000)
-            && !pending.is_some_and(|p| p.matches(&order, command, crossing, e.now))
+        Ok((value, q))
+    }
+
+    /// A menu confirmation authorizes the displayed limit, including any immediate fills.
+    pub(crate) fn submit_order(
+        &mut self,
+        e: &mut Economy,
+        me: &Player,
+        bag: &mut dyn Bag,
+        order: NewOrder,
+        submission: Submission<'_>,
+        played: i64,
+    ) -> Result<Vec<Out>, String> {
+        let pending = self.pending_orders.remove(&me.uuid);
+        let original = match submission {
+            Submission::Command(_) => None,
+            Submission::Menu { original, .. } => original,
+        };
+        let (value, q) = self.order_preview(e, me.uuid, bag, &order, original, played)?;
+        if let Submission::Menu { quoted, .. } = submission
+            && quoted != &q
+        {
+            return Err("Price changed. Review the new quote.".into());
+        }
+        let NewOrder {
+            buy,
+            ref item,
+            qty,
+            price,
+        } = order;
+        let config = &self.config.orders;
+        let owner = uuid_string(me.uuid);
+        let remaining = qty - q.qty;
+        // A quote that changed since it was shown needs a new confirmation,
+        // also when nothing would fill now and the order would only rest.
+        if let Submission::Command(command) = submission
+            && (q.qty > 0
+                || value >= 10_000
+                || pending
+                    .as_ref()
+                    .is_some_and(|p| p.changed(&order, command, &q)))
+            && !pending.is_some_and(|p| p.matches(&order, command, &q, e.now))
         {
             let confirmation = Confirmation {
                 order,
                 command: command.to_owned(),
-                crossing,
+                quote: q,
                 created_ms: e.now,
             };
-            let preview = confirmation.preview(e, value, &q);
+            let preview = confirmation.preview(e, value);
             self.pending_orders.insert(me.uuid, confirmation);
             return Ok(preview);
         }
         let mut changes = Settlement::default();
         let mut next = e.orders.clone();
+        // Release only into the staged settlement. All replacement orders
+        // join the tail at their new price, even for quantity-only edits.
+        let mut to_take = if buy { 0 } else { qty };
+        if let Some(old) = original {
+            if buy {
+                next.release(old.id, &mut changes);
+            } else {
+                next.asks.remove(&old.id);
+                to_take = qty.saturating_sub(old.remaining_qty);
+                next.deliver(&owner, item, old.remaining_qty.saturating_sub(qty));
+            }
+            changes.events.push(serde_json::json!({
+                "kind":"order_cancel", "id":old.id, "to":owner,
+                "amount":if buy {old.held_value()} else {0}
+            }));
+        }
         let mut out = changes.fill(&mut next, &owner, &q, buy, e);
+        if let Some(old) = original {
+            let (line, color) = old.replacement_terms(e, &order, &q);
+            out.push(Out::Styled(line, color));
+        }
         if buy {
             next.deliver(&owner, item, q.qty);
         }
@@ -1054,24 +1451,36 @@ impl Market {
             } else {
                 next.asks.insert(id, order);
             }
-            out.push(Out::Reply(format!(
-                "Order #{id}: {remaining} {} @ {}.",
-                item_name(item),
-                e.money(price)
-            )));
+            let side = if buy { "Buy Order" } else { "Sell Offer" };
+            out.push(smp_style::rich(vec![
+                smp_style::Span::new(format!("{side} #{id} · "), "green"),
+                smp_style::trade_item(remaining, item),
+                smp_style::Span::new(format!(" at {} each", e.money(price)), "gold"),
+            ]));
+            if buy {
+                out.push(smp_style::kv("Held", e.money(escrow_coins), "red", None));
+            }
         }
         if q.qty > 0 {
-            let message = if buy { " Use /order claim." } else { "" };
-            out.push(Out::Reply(format!(
-                "Filled {} for {}.{message}",
-                q.qty,
-                e.money(q.total)
-            )));
+            let mut receipt = trade_receipt("Filled", &q, e);
+            if buy && let Out::Rich(spans) = &mut receipt {
+                spans.push(smp_style::Span::new(" ", "white"));
+                spans.push(smp_style::button(
+                    "Claim",
+                    "/order claim",
+                    "Collect purchases",
+                ));
+            }
+            out.push(receipt);
         }
-        let taken = if buy { 0 } else { bag.take(item, qty) };
-        if !buy && taken != qty {
+        let taken = if to_take == 0 {
+            0
+        } else {
+            bag.take(item, to_take)
+        };
+        if taken != to_take {
             e.return_items(me.uuid, bag, item, taken);
-            return Err("Inventory changed. Offer cancelled.".into());
+            return Err("Inventory changed. Review the offer again.".into());
         }
         if let Err(err) = e.settle_orders(next, changes) {
             e.return_items(me.uuid, bag, item, taken);
@@ -1091,21 +1500,27 @@ impl Market {
 pub(crate) struct Confirmation {
     order: NewOrder,
     command: String,
-    crossing: bool,
+    quote: Quote,
     created_ms: i64,
 }
 
 impl Confirmation {
-    fn matches(&self, order: &NewOrder, command: &str, crossing: bool, now: i64) -> bool {
-        // A preview of a resting order cannot authorize a new immediate fill.
+    fn matches(&self, order: &NewOrder, command: &str, quote: &Quote, now: i64) -> bool {
+        // As in the menus, only the fill that was shown is authorized.
         &self.order == order
             && self.command == command
-            && (self.crossing || !crossing)
+            && &self.quote == quote
             && (0..=15_000).contains(&now.saturating_sub(self.created_ms))
     }
 
-    fn preview(&self, e: &Economy, value: i64, quote: &Quote) -> Vec<Out> {
+    fn changed(&self, order: &NewOrder, command: &str, quote: &Quote) -> bool {
+        // The same command can mean another order by now: `hand` is what is held.
+        self.command == command && (&self.order != order || &self.quote != quote)
+    }
+
+    fn preview(&self, e: &Economy, value: i64) -> Vec<Out> {
         let o = &self.order;
+        let quote = &self.quote;
         let side = if o.buy { "Buy" } else { "Sell" };
         let limit = e.money(o.price);
         let mut out = vec![Out::Styled(
@@ -1117,24 +1532,17 @@ impl Confirmation {
             ),
             "gold",
         )];
-        if self.crossing {
-            let fees = if !o.buy && !quote.players.is_empty() {
-                " after fees"
-            } else {
-                ""
-            };
+        if quote.qty > 0 {
             out.push(Out::Styled(
-                format!(
-                    "{} of {} would fill immediately for {}{fees} at current prices.",
-                    quote.qty,
-                    o.qty,
-                    e.money(quote.total)
-                ),
-                "green",
+                format!("Fill now · {} for {}", quote.qty, e.money(quote.total)),
+                quote.amount_color(),
             ));
-            out.push(Out::Styled(format!(
-                "Fill at the best prices within your limit and list any remainder at {limit} each."
-            ), "gray"));
+            if quote.qty < o.qty {
+                out.push(smp_style::info(format!(
+                    "List {} at {limit} each.",
+                    o.qty - quote.qty
+                )));
+            }
         } else {
             let held = if o.buy {
                 e.money(value)
@@ -1142,8 +1550,8 @@ impl Confirmation {
                 format!("{} {}", o.qty, item_name(&o.item))
             };
             out.push(Out::Styled(
-                format!("This order will reserve {held} until filled or cancelled."),
-                "gray",
+                format!("Hold · {held}"),
+                if o.buy { "red" } else { "white" },
             ));
         }
         out.push(smp_style::line_with_button(
@@ -1157,7 +1565,20 @@ impl Confirmation {
     }
 }
 
-#[derive(Clone, PartialEq)]
+impl NewOrder {
+    pub fn value(&self) -> Result<i64, String> {
+        let value = self
+            .price
+            .checked_mul(i64::from(self.qty))
+            .ok_or("Order too large.")?;
+        if self.qty == 0 || self.price <= 0 || value > MAX_AMOUNT {
+            return Err("Invalid order quantity or price.".into());
+        }
+        Ok(value)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct NewOrder {
     pub buy: bool,
     pub item: String,
@@ -1276,12 +1697,382 @@ mod tests {
         assert_eq!(bag.count, if buy { n } else { 0 });
     }
 
+    fn replace<'a>(old: &'a SellOffer, quoted: &'a Quote) -> Submission<'a> {
+        Submission::Menu {
+            original: Some(old),
+            quoted,
+        }
+    }
+
+    #[test]
+    fn one_read_of_the_book_prices_each_viewer_without_their_own_orders() {
+        let (mut m, mut e, path) = setup("best-offers");
+        m.config.dynamic.enabled = false;
+        m.config.items.insert(
+            ITEM.into(),
+            Price {
+                buy: 1_000,
+                sell: 0,
+            },
+        );
+        post(&mut m, &mut e, 2, false, 1, 180);
+        post(&mut m, &mut e, 2, false, 1, 181);
+        post(&mut m, &mut e, 3, false, 1, 190);
+        post(&mut m, &mut e, 1, true, 1, 100);
+        post(&mut m, &mut e, 4, true, 1, 90);
+        let best = e.orders.best_offers(e.now);
+        // Buy from the cheapest other seller, sell to the best other bid, less 3% tax.
+        for (who, buy, sell) in [(1, 180, 88), (2, 190, 97), (3, 180, 97), (4, 180, 97)] {
+            let price = m.unit_prices_over(&e, &best, who, ITEM, 0);
+            assert_eq!((price.buy, price.sell), (buy, sell), "viewer {who}");
+        }
+        fs::remove_dir_all(path).ok();
+    }
+
+    #[test]
+    fn a_steady_offer_under_the_market_price_is_no_price_change() {
+        let (mut m, mut e, path) = setup("steady-offer");
+        m.config.items.insert(
+            ITEM.into(),
+            Price {
+                buy: 1_000,
+                sell: 0,
+            },
+        );
+        post(&mut m, &mut e, 2, false, 1, 50);
+        let now = e.now;
+        for minute in 0..4 {
+            m.tick_with_orders(now + minute * 60_000, Some(&e));
+        }
+        assert_eq!(m.change(ITEM, now + 3 * 60_000, 60), Some(0.0));
+        fs::remove_dir_all(path).ok();
+    }
+
+    #[test]
+    fn edit_bid_reuses_remaining_escrow_and_charges_only_fills_and_rest() {
+        let (mut m, mut e, _) = setup("edit-bid");
+        m.config.orders.max_orders_per_player = 1;
+        post(&mut m, &mut e, 1, true, 6, 170);
+        post(&mut m, &mut e, 2, false, 1, 165);
+        post(&mut m, &mut e, 3, false, 3, 180);
+        let old = e.orders.bids[&1].order.clone();
+        assert_eq!(old.remaining_qty, 5);
+        let mut bag = Inventory::new(0);
+        let bid = order(true, ITEM, 5, 220);
+        let (_, quote) = m
+            .order_preview(&e, 1, &mut bag, &bid, Some(&old), 0)
+            .unwrap();
+        assert_eq!((quote.qty, quote.total), (3, 540));
+        assert_eq!(
+            old.replacement_terms(&e, &bid, &quote).0,
+            "Extra cost · 130 coins"
+        );
+        // 850 held, 540 filled, 440 held after replacement. Only 130 more needed.
+        e.transfer("pay", 1, 4, 98_851).unwrap();
+        let before = e.orders.clone();
+        assert!(
+            m.submit_order(
+                &mut e,
+                &player(1),
+                &mut bag,
+                bid.clone(),
+                replace(&old, &quote),
+                0
+            )
+            .is_err()
+        );
+        assert_eq!(e.orders, before);
+        e.transfer("pay", 4, 1, 1).unwrap();
+        m.submit_order(
+            &mut e,
+            &player(1),
+            &mut bag,
+            bid.clone(),
+            replace(&old, &quote),
+            0,
+        )
+        .unwrap();
+        assert_eq!(e.balance(1), 0);
+        assert_eq!(e.orders.waiting(1), 4);
+        assert_eq!(e.orders.bids[&3].escrow_coins, 440);
+        assert_eq!(e.orders.bids.len(), 1);
+        assert!(
+            m.submit_order(&mut e, &player(1), &mut bag, bid, replace(&old, &quote), 0)
+                .is_err()
+        );
+        assert_eq!(e.orders.waiting(1), 4);
+    }
+
+    #[test]
+    fn edit_offer_returns_surplus_to_mail_and_only_takes_extra_inventory() {
+        let (mut m, mut e, _) = setup("edit-ask");
+        post(&mut m, &mut e, 1, false, 10, 230);
+        post(&mut m, &mut e, 2, true, 2, 200);
+        let old = e.orders.asks[&1].clone();
+        let mut bag = Inventory::new(0);
+        bag.space = 0;
+        let ask = order(false, ITEM, 6, 190);
+        let (_, quote) = m
+            .order_preview(&e, 1, &mut bag, &ask, Some(&old), 0)
+            .unwrap();
+        m.submit_order(&mut e, &player(1), &mut bag, ask, replace(&old, &quote), 0)
+            .unwrap();
+        assert_eq!(e.balance(1), 100_388);
+        assert_eq!(e.orders.waiting(1), 4);
+        assert_eq!(e.orders.waiting(2), 2);
+        let old = e.orders.asks[&3].clone();
+        assert_eq!(old.remaining_qty, 4);
+        let ask = order(false, ITEM, 7, 190);
+        let mut bag = Inventory::new(3);
+        let (_, quote) = m
+            .order_preview(&e, 1, &mut bag, &ask, Some(&old), 0)
+            .unwrap();
+        let before = e.orders.clone();
+        bag.take_limit = 2;
+        assert!(
+            m.submit_order(
+                &mut e,
+                &player(1),
+                &mut bag,
+                ask.clone(),
+                replace(&old, &quote),
+                0
+            )
+            .is_err()
+        );
+        assert_eq!(bag.count, 3);
+        assert_eq!(e.orders, before);
+        bag.take_limit = 3;
+        m.submit_order(&mut e, &player(1), &mut bag, ask, replace(&old, &quote), 0)
+            .unwrap();
+        assert_eq!(bag.count, 0);
+        assert_eq!(e.orders.asks[&4].remaining_qty, 7);
+        assert_eq!(e.orders.waiting(1), 4);
+    }
+
+    #[test]
+    fn failed_edit_keeps_old_offer_and_returns_only_taken_items_that_fit() {
+        let (mut m, mut e, _) = setup("edit-rollback");
+        post(&mut m, &mut e, 1, false, 5, 230);
+        post(&mut m, &mut e, 2, true, 2, 200);
+        let old = e.orders.asks[&1].clone();
+        let mut bag = Inventory::new(4);
+        bag.space = 1;
+        let ask = order(false, ITEM, 9, 190);
+        let (_, quote) = m
+            .order_preview(&e, 1, &mut bag, &ask, Some(&old), 0)
+            .unwrap();
+        e.remove_account_for_test(1);
+        let error = m
+            .submit_order(&mut e, &player(1), &mut bag, ask, replace(&old, &quote), 0)
+            .unwrap_err();
+        assert_eq!(error, "Unknown account.");
+        assert_eq!(bag.count, 1);
+        assert_eq!(e.orders.waiting(1), 3);
+        assert_eq!(e.orders.waiting(2), 0);
+        assert_eq!(e.orders.asks[&1], old);
+        assert_eq!(e.orders.bids[&2].escrow_coins, 400);
+    }
+
+    #[test]
+    fn editing_an_offer_obeys_playtime_and_remaining_daily_allowance() {
+        let (mut m, mut e, _) = setup("edit-guard");
+        post(&mut m, &mut e, 1, false, 10, 230);
+        m.config.guard.daily_items.insert(ITEM.into(), 2);
+        m.config.guard.new_player_hours = 1;
+        let old = e.orders.asks[&1].clone();
+        let mut bag = Inventory::new(0);
+        let ask = order(false, ITEM, 10, 100);
+        let (_, locked) = m
+            .order_preview(&e, 1, &mut bag, &ask, Some(&old), 3599)
+            .unwrap();
+        assert_eq!(locked.npc_qty, 0);
+        let (_, quote) = m
+            .order_preview(&e, 1, &mut bag, &ask, Some(&old), 3600)
+            .unwrap();
+        assert_eq!(quote.npc_qty, 2);
+        m.submit_order(
+            &mut e,
+            &player(1),
+            &mut bag,
+            ask,
+            replace(&old, &quote),
+            3600,
+        )
+        .unwrap();
+        let next = &e.orders.asks[&2];
+        assert_eq!(next.remaining_qty, 8);
+        let ask = order(false, ITEM, 8, 99);
+        let (_, capped) = m
+            .order_preview(&e, 1, &mut bag, &ask, Some(next), 3600)
+            .unwrap();
+        assert_eq!(capped.npc_qty, 0);
+    }
+
+    #[test]
+    fn edited_bid_loses_priority_and_refunds_the_difference() {
+        let (mut m, mut e, _) = setup("edit-fifo");
+        post(&mut m, &mut e, 1, true, 5, 200);
+        post(&mut m, &mut e, 2, true, 5, 200);
+        let old = e.orders.bids[&1].order.clone();
+        let bid = order(true, ITEM, 4, 200);
+        let mut bag = Inventory::new(0);
+        let (_, quote) = m
+            .order_preview(&e, 1, &mut bag, &bid, Some(&old), 0)
+            .unwrap();
+        m.submit_order(&mut e, &player(1), &mut bag, bid, replace(&old, &quote), 0)
+            .unwrap();
+        assert_eq!(e.balance(1), 99_200);
+        post(&mut m, &mut e, 3, false, 1, 190);
+        assert_eq!(e.orders.waiting(2), 1);
+        assert_eq!(e.orders.waiting(1), 0);
+    }
+
+    #[test]
+    fn edits_reject_changed_quotes_partial_fills_expiry_and_lowered_limits() {
+        let (mut m, mut e, _) = setup("edit-stale");
+        post(&mut m, &mut e, 1, false, 4, 220);
+        let old = e.orders.asks[&1].clone();
+        let mut bag = Inventory::new(0);
+        let ask = order(false, ITEM, 3, 180);
+        let (_, quote) = m
+            .order_preview(&e, 1, &mut bag, &ask, Some(&old), 0)
+            .unwrap();
+        assert!(
+            m.order_preview(&e, 2, &mut bag, &ask, Some(&old), 0)
+                .is_err()
+        );
+        m.config.orders.max_orders_per_player = 0;
+        assert!(
+            m.order_preview(&e, 1, &mut bag, &ask, Some(&old), 0)
+                .is_err()
+        );
+        m.config.orders.max_orders_per_player = 12;
+        post(&mut m, &mut e, 2, true, 1, 200);
+        let before = e.orders.clone();
+        assert!(
+            m.submit_order(
+                &mut e,
+                &player(1),
+                &mut bag,
+                ask.clone(),
+                replace(&old, &quote),
+                0
+            )
+            .is_err()
+        );
+        assert_eq!(e.orders, before);
+        e.cancel_order(2, 2).unwrap();
+        post(&mut m, &mut e, 2, true, 1, 220);
+        let before = e.orders.clone();
+        assert!(
+            m.submit_order(
+                &mut e,
+                &player(1),
+                &mut bag,
+                ask.clone(),
+                replace(&old, &quote),
+                0
+            )
+            .is_err()
+        );
+        assert_eq!(e.orders, before);
+        let current = e.orders.asks[&1].clone();
+        e.now = current.expires_ms;
+        assert!(
+            m.order_preview(&e, 1, &mut bag, &ask, Some(&current), 0)
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn depth_merges_equal_prices_before_limiting_and_excludes_expired_and_own_orders() {
+        let (mut m, mut e, _) = setup("depth");
+        for _ in 0..7 {
+            submit(
+                &mut m,
+                &mut e,
+                1,
+                &mut Inventory::new(50),
+                order(false, STONE, 50, 1),
+            )
+            .unwrap();
+        }
+        submit(
+            &mut m,
+            &mut e,
+            2,
+            &mut Inventory::new(64),
+            order(false, STONE, 64, 2),
+        )
+        .unwrap();
+        assert_eq!(
+            e.orders.tiers(STONE, false, 4, 0, 2),
+            [(1, 350, 7), (2, 64, 1)]
+        );
+        assert_eq!(e.orders.tiers(STONE, false, 1, 0, 1), [(2, 64, 1)]);
+        assert!(
+            e.orders
+                .tiers(STONE, false, 4, 72 * 3_600_000, 5)
+                .is_empty()
+        );
+        for (qty, price) in [(10, 160), (20, 180), (5, 180), (1, 155)] {
+            post(&mut m, &mut e, 3, true, qty, price);
+        }
+        assert_eq!(
+            e.orders.tiers(ITEM, true, 4, 0, 2),
+            [(180, 25, 2), (160, 10, 1)]
+        );
+    }
+
+    #[test]
+    fn bazaar_presets_confirm_once_and_escrow_exactly_the_displayed_quantity_and_value() {
+        use crate::smp_market_menu::{Click, Draft, Menus, Origin, Page};
+        let (mut m, mut e, _) = setup("bazaar");
+        let mut bag = Inventory::new(70);
+        let mut menus = Menus::default();
+        let shop = Default::default();
+        for (slot, buy, top, expected) in [(29, true, 179, 180), (33, false, 201, 200)] {
+            menus
+                .views
+                .insert(1, (Some(1), Page::Item(ITEM.into(), Origin::Search, 0)));
+            let Click::Create(_, side) = menus.click(&shop, &m, 1, slot, &Default::default())
+            else {
+                panic!("missing create button")
+            };
+            assert_eq!(side, buy);
+            let qty = Draft::new(side).quantities(bag.count)[1].1.clone();
+            assert!(qty.order(ITEM).is_none());
+            let order = qty.prices(top, 241)[1].1.order(ITEM).unwrap();
+            assert_eq!((order.qty, order.price), (64, expected));
+            let (_, quoted) = m.order_preview(&e, 1, &mut bag, &order, None, 0).unwrap();
+            m.submit_order(
+                &mut e,
+                &player(1),
+                &mut bag,
+                order,
+                Submission::Menu {
+                    original: None,
+                    quoted: &quoted,
+                },
+                0,
+            )
+            .unwrap();
+        }
+        assert_eq!(bag.count, 6);
+        assert_eq!(e.balance(1), 88_480);
+        assert_eq!(e.orders.bids[&1].escrow_coins, 11_520);
+        assert_eq!(e.orders.asks[&2].remaining_qty, 64);
+        assert_eq!(e.orders.asks[&2].unit_price, 200);
+        assert!(m.pending_orders.is_empty());
+    }
+
     #[test]
     fn worth_and_market_share_one_net_price_and_depth_per_side() {
         let (mut m, mut e, _) = setup("price-lines");
         let npc = vec![
-            ("Buy: 241 coins each".into(), "green"),
-            ("Sell: 159 coins each".into(), "gold"),
+            ("Buy: 241 coins each".into(), "red"),
+            ("Sell: 159 coins each".into(), "green"),
         ];
         assert_eq!(m.price_lines(Some(&e), ITEM, 4, e.now), npc);
         post(&mut m, &mut e, 1, false, 6, 195);
@@ -1291,11 +2082,8 @@ mod tests {
         assert_eq!(
             prices,
             [
-                (
-                    "Buy: 195 coins each (10 available, then 241)".into(),
-                    "green"
-                ),
-                ("Sell: 180 coins each (10 wanted, then 159)".into(), "gold"),
+                ("Buy: 195 coins each (10 available, then 241)".into(), "red"),
+                ("Sell: 180 coins each (10 wanted, then 159)".into(), "green"),
             ]
         );
         let out = m
@@ -1355,6 +2143,25 @@ mod tests {
     }
 
     #[test]
+    fn a_repeat_for_another_held_item_asks_again_instead_of_resting() {
+        let (mut m, mut e, _) = setup("confirm-hand");
+        post(&mut m, &mut e, 1, false, 2, 180);
+        let mut bag = Inventory::new(0);
+        let cmd = "order buy hand 2 190";
+        let place = |m: &mut Market, e: &mut Economy, bag: &mut Inventory, item| {
+            m.place(e, &player(2), bag, order(true, item, 2, 190), cmd, 0)
+                .unwrap()
+        };
+        place(&mut m, &mut e, &mut bag, ITEM);
+        // The market sells stone above this limit, so the order would only rest.
+        place(&mut m, &mut e, &mut bag, STONE);
+        assert_eq!(e.balance(2), 100_000);
+        assert!(e.orders.bids.is_empty());
+        place(&mut m, &mut e, &mut bag, STONE);
+        assert_eq!(e.balance(2), 99_620);
+    }
+
+    #[test]
     fn confirmed_bid_sweeps_asks_and_market_then_escrows_only_the_rest() {
         let (mut m, mut e, _) = setup("confirm-buy");
         post(&mut m, &mut e, 1, false, 2, 195);
@@ -1380,6 +2187,24 @@ mod tests {
     }
 
     #[test]
+    fn a_repeat_after_the_shown_fill_is_gone_asks_again_instead_of_resting() {
+        let (mut m, mut e, _) = setup("confirm-gone");
+        post(&mut m, &mut e, 1, false, 2, 180);
+        let mut bag = Inventory::new(0);
+        let bid = order(true, ITEM, 2, 190);
+        let cmd = "order buy diamond 2 190";
+        m.place(&mut e, &player(2), &mut bag, bid.clone(), cmd, 0)
+            .unwrap();
+        m.buy(&mut e, &player(3), &mut Inventory::new(0), &[ITEM, "2"]);
+        m.place(&mut e, &player(2), &mut bag, bid.clone(), cmd, 0)
+            .unwrap();
+        assert_eq!(e.balance(2), 100_000);
+        assert!(e.orders.bids.is_empty());
+        m.place(&mut e, &player(2), &mut bag, bid, cmd, 0).unwrap();
+        assert_eq!(e.balance(2), 99_620);
+    }
+
+    #[test]
     fn confirmation_requotes_after_the_offer_is_taken_and_respects_the_limit() {
         let (mut m, mut e, _) = setup("confirm-requote");
         post(&mut m, &mut e, 1, false, 2, 180);
@@ -1390,6 +2215,11 @@ mod tests {
             .unwrap();
         m.buy(&mut e, &player(3), &mut Inventory::new(0), &[ITEM, "2"]);
         post(&mut m, &mut e, 1, false, 1, 190);
+        // The repeat shows what would fill now instead of accepting it.
+        m.place(&mut e, &player(2), &mut bag, bid.clone(), cmd, 0)
+            .unwrap();
+        assert_eq!(e.orders.waiting(2), 0);
+        assert_eq!(e.balance(2), 100_000);
         m.place(&mut e, &player(2), &mut bag, bid, cmd, 0).unwrap();
         assert_eq!(e.orders.waiting(2), 1);
         assert_eq!(e.orders.bids[&3].escrow_coins, 200);
@@ -1671,14 +2501,11 @@ mod tests {
         assert_eq!(m.price(ITEM).sell, 196);
         post(&mut m, &mut e, 1, true, 1, 200);
         let prices = m.price_lines(Some(&e), ITEM, 2, e.now);
-        assert_eq!(prices[1], ("Sell: 196 coins each".into(), "gold"));
+        assert_eq!(prices[1], ("Sell: 196 coins each".into(), "green"));
         let mut bag = Inventory::new(1);
         let before = e.balance(2);
         let out = m.sell(&mut e, &player(2), &mut bag, &[ITEM]);
-        assert!(
-            out.iter()
-                .any(|o| matches!(o, Out::Reply(s) if s.contains("196 coins")))
-        );
+        assert!(out.iter().any(|o| o.plain().contains("196 coins")));
         assert_eq!(e.balance(2), before + 196);
         assert_eq!(e.orders.waiting(1), 0);
         assert_eq!(e.orders.bids[&1].order.remaining_qty, 1);
@@ -1806,8 +2633,8 @@ mod tests {
             order(true, ITEM, 1000, 200),
             order(false, ITEM, 6, 100),
             order(true, ITEM, 0, 300),
+            order(true, ITEM, 1, 0),
             order(false, "minecraft:shulker_box", 1, 100),
-            order(true, STONE, 1, 1),
         ] {
             assert!(m.place(&mut e, &me, &mut bag, bad, "order", 0).is_err());
         }
@@ -1834,11 +2661,12 @@ mod tests {
         post(&mut m, &mut e, 2, false, 4, 200);
         let buy = m.buy_quote(&e, 1, ITEM, 2);
         assert!(buy.players.iter().any(|f| f.tax > 0));
-        let buy_lore = buy.lore(&e);
+        let buy_lore = buy.lore();
         assert!(
             buy_lore
                 .iter()
-                .all(|(line, _)| !line.contains("Seller tax")),
+                .flatten()
+                .all(|span| !span.text.contains("fee")),
             "{buy_lore:?}"
         );
 
@@ -1846,11 +2674,12 @@ mod tests {
         let mut counts = Counts::default();
         counts.give(ITEM, 2);
         let sale = m.sale_quote(&e, 1, &counts, 0, None);
-        let sell_lore: Vec<_> = sale.lines.iter().flat_map(|q| q.lore(&e)).collect();
+        let sell_lore: Vec<_> = sale.lines.iter().flat_map(Quote::lore).collect();
         assert!(
             sell_lore
                 .iter()
-                .any(|(line, color)| line.contains("Seller tax:") && *color == "gold"),
+                .flatten()
+                .any(|span| span.text.contains("fee") && span.color == "red"),
             "{sell_lore:?}"
         );
     }
@@ -1868,7 +2697,7 @@ mod tests {
         let mut iron_bag = Inventory::new(0);
         let out = e.claim_orders_out(1, &mut iron_bag);
         let text = out.plain();
-        assert_eq!(text, "Claimed 50× Iron Ingot.");
+        assert_eq!(text, "Claimed 50 × Iron Ingot.");
         assert!(!text.contains("0 waiting"));
         assert!(!text.contains("minecraft:"));
 
@@ -1878,7 +2707,7 @@ mod tests {
         small_bag.space = 64;
         let partial = e.claim_orders_out(1, &mut small_bag);
         assert!(
-            partial.plain().contains("Claimed 64× Iron Ingot"),
+            partial.plain().contains("Claimed 64 × Iron Ingot"),
             "{partial:?}"
         );
         assert!(partial.plain().contains("36 left"), "{partial:?}");
@@ -1896,7 +2725,7 @@ mod tests {
         let out = e.cancel_order_to_bag(1, id, Some(&mut bag)).unwrap();
         assert_eq!(bag.count, 6);
         assert_eq!(e.orders.waiting(1), 4);
-        assert!(out.plain().contains("Returned 6× Diamond"), "{out:?}");
+        assert!(out.plain().contains("Returned 6 × Diamond"), "{out:?}");
         assert!(out.plain().contains("4 left"), "{out:?}");
         assert!(out.plain().contains("[Claim]"), "{out:?}");
 
@@ -1907,6 +2736,6 @@ mod tests {
         let out2 = e.cancel_order_to_bag(1, id2, Some(&mut roomy)).unwrap();
         assert_eq!(roomy.count, 5);
         assert_eq!(e.orders.waiting(1), 4); // only the earlier 4 overflow
-        assert_eq!(out2.plain(), "Offer cancelled. Returned 5× Diamond.");
+        assert_eq!(out2.plain(), "Offer #2 cancelled. Returned 5 × Diamond.");
     }
 }

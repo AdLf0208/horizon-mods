@@ -14,6 +14,7 @@ mod casino_glue;
 mod claims_glue;
 mod command_line;
 mod glue;
+mod loader_labels;
 pub mod nbt_codec;
 mod perm_glue;
 mod ping_glue;
@@ -31,6 +32,12 @@ use mod_api::{
 #[derive(Default)]
 struct Mod;
 
+fn acting_player_interacted(host: &dyn ServerHost) {
+    if let Some(player) = host.players().acting_player() {
+        glue::interaction(player.uuid());
+    }
+}
+
 fn cancel(canceled: bool) -> Flow {
     if canceled {
         Flow::Cancel
@@ -43,6 +50,16 @@ fn cancel(canceled: bool) -> Flow {
 impl Hooks for Mod {
     /// `/rtp` holds the chunks it looks at under a ticket of its own.
     fn register(&self, r: &mut dyn Registrar, _cx: &RegistrationContext) {
+        let lodestone = r.block_key("minecraft:lodestone");
+        r.block_part(lodestone, glue::loaders::Lodestone);
+        let item = r.item_key("minecraft:lodestone");
+        let _ = glue::loaders::ITEM.set(item);
+        r.item_part(item, glue::loaders::LoaderItem);
+        let _ = glue::loaders::TICKETS.set(r.register_ticket_controller_with_footprint(
+            glue::loaders::CONTROLLER,
+            false,
+            mod_api::TicketFootprint::Compact3x3,
+        ));
         let _ = host::TICKETS.set(r.register_ticket_controller("smp:rtp", false));
     }
 
@@ -77,9 +94,18 @@ impl Hooks for Mod {
         command_line::registered(event.commands);
         // A command that does nothing here isn't offered by the chat box.
         let off = glue::disabled_words(host);
-        event
-            .commands
-            .retain(|c| c.usage == "order claim" || !command_line::is_one_of(&c.usage, &off));
+        event.commands.retain(|c| {
+            if c.usage == "order claim" {
+                return true;
+            }
+            !command_line::is_one_of(&c.usage, &off)
+                && !(off.contains(&"team") && c.usage.starts_with("claim trust-team "))
+                && !(off.contains(&"orders")
+                    && matches!(
+                        c.usage.as_str(),
+                        "market mine" | "market mail" | "shop mine" | "shop mail"
+                    ))
+        });
     }
 
     /// The commands a permission node decides.
@@ -167,15 +193,12 @@ impl Hooks for Mod {
     #[listener(priority = -200)]
     fn server_chat(
         &self,
-        host: &mut dyn ServerHost,
+        _host: &mut dyn ServerHost,
         event: &mut mod_api::ServerChatEvent<'_>,
     ) -> Flow {
-        // A line typed for the market's search is that and nothing else.
-        if glue::search_heard(&mut Game::new(host), event.player, event.raw_text) {
-            return Flow::Cancel;
-        }
-        // A player whose chat goes to their team: the line is theirs alone, no ping and no public line.
-        if glue::team_chat_heard(event.player, event.raw_text, event.replies) {
+        glue::interaction(event.player);
+        // Private trading replies take precedence over team chat and pings.
+        if glue::private_chat_heard(event.player, event.raw_text, event.replies) {
             return Flow::Cancel;
         }
         smp_chat::heard(event.player, event.raw_text);
@@ -238,8 +261,29 @@ impl Hooks for Mod {
         }
     }
 
+    fn serverbound_packet_body(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::ServerboundPacketBodyEvent<'_>,
+    ) -> Flow {
+        if event.packet.id.path() != "sign_update" {
+            return Flow::Continue;
+        }
+        cancel(glue::sign_reply(&Game::new(host), event.player, event.body))
+    }
+
+    fn container_click(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::ContainerClickEvent<'_>,
+    ) -> Flow {
+        glue::interaction(event.player);
+        Flow::Continue
+    }
+
     /// A click in a menu a mod opened: the SMP's, when it is one.
     fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut mod_api::MenuClickedEvent) {
+        glue::interaction(event.uuid);
         let (uuid, window, slot, button, mode) = (
             event.uuid,
             event.window,
@@ -255,6 +299,15 @@ impl Hooks for Mod {
         glue::menu_closed(&mut Game::new(host), event.uuid, event.window);
     }
 
+    fn block_drops(
+        &self,
+        level: &dyn mod_api::LevelHost,
+        event: &mut mod_api::BlockDropsEvent<'_>,
+    ) -> Flow {
+        glue::loaders::drops(level, event);
+        Flow::Continue
+    }
+
     /// A player breaks a block: kept out of the land others claimed.
     fn break_block(
         &self,
@@ -268,6 +321,10 @@ impl Hooks for Mod {
             glue::Need::Break,
             &mut canceled,
         );
+        // Only what is let through counts as activity.
+        if !canceled {
+            acting_player_interacted(host);
+        }
         cancel(canceled && !event.cancelled)
     }
 
@@ -287,6 +344,17 @@ impl Hooks for Mod {
             event.click.pos,
             &mut canceled,
         );
+        if !canceled {
+            glue::used(event.click.player);
+        }
+        if !canceled
+            && event.click.hand == mod_api::Hand::Main
+            && event.click.stack.is_none()
+            && glue::loaders::interact(&mut Game::new(host), event.click.player, event.click.pos)
+        {
+            *event.cancellation_result = InteractionResult::Success;
+            return Flow::Cancel;
+        }
         cancel(canceled && !event.cancelled)
     }
 
@@ -303,6 +371,9 @@ impl Hooks for Mod {
             glue::Need::Toggles(&[smp_claim_settings::Toggle::Buckets]),
             &mut canceled,
         );
+        if !canceled {
+            acting_player_interacted(host);
+        }
         cancel(canceled && !event.cancelled)
     }
 
@@ -316,11 +387,15 @@ impl Hooks for Mod {
         let mut canceled = event.cancelled;
         glue::attack(
             &mut Game::new(host),
+            event.dimension,
             event.kind,
             event.entity,
             event.pos,
             &mut canceled,
         );
+        if !canceled {
+            acting_player_interacted(host);
+        }
         cancel(canceled && !event.cancelled)
     }
 
@@ -369,6 +444,9 @@ impl Hooks for Mod {
             event.state,
             &mut claimed,
         );
+        if !claimed && glue::loaders::refuse_placement(&mut game, event) {
+            return Flow::Cancel;
+        }
         cancel(claimed && !event.cancelled)
     }
 
@@ -384,6 +462,7 @@ impl Hooks for Mod {
         let HostSide::Server(host) = host else {
             return Flow::Continue;
         };
+        glue::used(event.click.player);
         let game = Game::new(host);
         let id = game.item_id(event.click.stack);
         claims_glue::aim_clicked(
@@ -425,6 +504,9 @@ impl Hooks for Mod {
             event.stack,
             &mut claimed,
         );
+        if !claimed && let Some(player) = host.players().acting_player() {
+            glue::used(player.uuid());
+        }
         claimed.then_some(InteractionResult::Fail)
     }
 
@@ -483,7 +565,8 @@ impl Hooks for Mod {
         let landing: Vec<[i32; 3]> = event.push.iter().map(step).collect();
         let piston = [event.piston.x, event.piston.y, event.piston.z];
         cancel(
-            !glue::world_allows(&dimension, piston, &kept, None)
+            glue::loaders::blocks_piston(&dimension, &kept)
+                || !glue::world_allows(&dimension, piston, &kept, None)
                 || !glue::world_allows(
                     &dimension,
                     piston,
@@ -493,14 +576,14 @@ impl Hooks for Mod {
         )
     }
 
-    /// An explosion's blocks: claimed land is spared, and so are the animals and frames there it would reach.
+    /// By default only the owner's TNT can break claimed blocks. Entity protection applies to every blast.
     fn explosion_detonate(
         &self,
         host: &mut dyn ServerHost,
         event: &mut mod_api::ExplosionDetonateEvent<'_>,
     ) {
         let game = Game::new(host);
-        glue::explosion(event.dimension, event.blocks);
+        glue::explosion(event.dimension, event.tnt_owner, event.blocks);
         claims_glue::blast(event.dimension, event.center);
         claims_glue::spare(&game, event.dimension, event.entities);
     }
@@ -595,6 +678,20 @@ impl Hooks for Mod {
         let mut canceled = event.cancelled;
         claims_glue::hanging_break(&mut Game::new(host), event.player, event.pos, &mut canceled);
         cancel(canceled && !event.cancelled)
+    }
+
+    fn player_login(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerLoginEvent<'_>,
+    ) -> Flow {
+        if !event.cancelled
+            && let Some(reason) = glue::afk::login_denial(host, event.player)
+        {
+            *event.reason = Some(mod_api::Text::literal(reason));
+            return Flow::Cancel;
+        }
+        Flow::Continue
     }
 
     /// A player joined: a newcomer or a player with no spawn point starts at a random spot.

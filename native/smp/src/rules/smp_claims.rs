@@ -436,13 +436,14 @@ impl Claims {
         }
     }
 
-    /// Takes out of an explosion's blocks those in a claim: explosions
-    /// spare claimed land, whoever lit them, unless its owner lets them in.
-    pub fn spare(&self, dimension: &str, blocks: &mut Vec<[i32; 3]>) {
+    /// TNT attributed to a player may break that player's blocks. Trust does
+    /// not grant demolition rights. Check each block even across a chunk edge.
+    pub fn spare(&self, dimension: &str, tnt_owner: Option<u128>, blocks: &mut Vec<[i32; 3]>) {
         if self.config.enabled && self.owners.get(dimension).is_some_and(|c| !c.is_empty()) {
             blocks.retain(|b| {
-                self.owner(dimension, b[0], b[2])
-                    .is_none_or(|o| self.allows(o, Toggle::Explosions))
+                self.owner(dimension, b[0], b[2]).is_none_or(|owner| {
+                    Some(owner) == tnt_owner || self.allows(owner, Toggle::Explosions)
+                })
             });
         }
     }
@@ -697,11 +698,8 @@ impl Claims {
                 &[
                     HelpRow::suggest("/claim", "/claim", "Claim the chunk you stand in."),
                     HelpRow::run("/claim info", "Check who owns this chunk."),
-                    HelpRow::run("/claim show", "Toggle nearby claim borders."),
-                    HelpRow::run(
-                        "/claim settings",
-                        "Manage visitor, world and PvP permissions.",
-                    ),
+                    HelpRow::run("/claim show", "Outline nearby claims."),
+                    HelpRow::run("/claim settings", "Change access to your claims."),
                     HelpRow::suggest("/unclaim", "/unclaim", "Release your claim on this chunk."),
                     HelpRow::run("/claims", "List your claimed chunks and trusted players."),
                     HelpRow::run("/claims map", "Show a chunk map around you."),
@@ -755,9 +753,23 @@ impl Claims {
                 None => {
                     let (held, limit) = (self.held(me.uuid), self.limit(played));
                     if held >= limit {
-                        vec![Out::Error(format!(
-                            "You hold {held} of {limit} chunks: play longer for more, or /unclaim one."
-                        ))]
+                        let next =
+                            self.config.chunks.iter().find(|&&[hours, slots]| {
+                                hours > played / 3600 && slots > held as i64
+                            });
+                        let hint = match next {
+                            Some(&[hours, _]) => format!(
+                                "{} more non-AFK playtime to claim another chunk.",
+                                smp_style::time_left((hours.saturating_mul(3600) - played) as u64)
+                            ),
+                            None => "Unclaim land to make room.".into(),
+                        };
+                        let status = if held > limit {
+                            format!("Your {held} chunks are protected.")
+                        } else {
+                            format!("You hold {held} of {limit} chunks.")
+                        };
+                        vec![Out::Error(format!("{status} {hint}"))]
                     } else {
                         self.data.chunks.insert(key(here, cx, cz), me_key);
                         let chunks = self.owners.entry(here.to_owned()).or_default();
@@ -770,7 +782,7 @@ impl Claims {
                     }
                 }
             },
-            ("claim", ["info"]) => vec![match self.chunk_owner(here, cx, cz) {
+            ("claim" | "claims", ["info"]) => vec![match self.chunk_owner(here, cx, cz) {
                 Some(u) => smp_style::header(format!("This chunk ({blocks}) is {}'s.", name_of(u))),
                 None => smp_style::ok(format!("This chunk ({blocks}) is free: /claim it.")),
             }],
@@ -809,7 +821,7 @@ impl Claims {
                 Some(u) => vec![Out::Error(format!("This chunk is {}'s.", name_of(u)))],
                 None => vec![Out::Error("This chunk isn't claimed.".into())],
             },
-            ("claims", ["map"]) => {
+            ("claim" | "claims", ["map"]) => {
                 let mut out = vec![smp_style::header(format!(
                     "Claims around chunk {cx} {cz}, north up (O you, # yours, + trusts you, X someone else's, - free):"
                 ))];
@@ -1292,10 +1304,16 @@ mod tests {
         .unwrap();
         assert!(c.spread_allowed(ow, [16, 64, 8], [15, 64, 8], None));
         assert!(!c.spread_allowed(ow, [15, 64, 8], [16, 64, 8], None));
-        // Explosions spare both claims, not the land around them.
-        let mut blocks = vec![[0, 64, 0], [20, 64, 0], [40, 64, 0], [-1, 64, 0]];
-        c.spare(ow, &mut blocks);
-        assert_eq!(blocks, vec![[40, 64, 0], [-1, 64, 0]]);
+        let blast = [[15, 64, 0], [16, 64, 0], [40, 64, 0], [-1, 64, 0]];
+        let damage = |dimension, player| {
+            let mut blocks = blast.to_vec();
+            c.spare(dimension, player, &mut blocks);
+            blocks
+        };
+        assert_eq!(damage(ow, None), blast[2..]);
+        assert_eq!(damage(ow, Some(A)), [blast[0], blast[2], blast[3]]);
+        assert_eq!(damage(ow, Some(B)), blast[1..]);
+        assert_eq!(damage("minecraft:the_nether", None), blast);
         assert!(c.protects("minecraft:item_frame") && c.protects("minecraft:cow"));
         c.config.protected_entities = vec!["minecraft:cow".into()];
         assert!(
@@ -1750,6 +1768,38 @@ mod tests {
     }
 
     #[test]
+    fn a_reduced_allowance_keeps_protection_until_another_chunk_is_earned() {
+        let d = dir();
+        let mut c = Claims::open(
+            &d,
+            Config {
+                chunks: vec![[0, 0], [1, 1], [2, 2]],
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let claim = |c: &mut Claims, x, seconds| {
+            c.command(
+                &player(A, 0),
+                &at(x, 0.0),
+                seconds,
+                &find,
+                &name_of,
+                0,
+                "claim",
+            )
+            .unwrap()
+        };
+        assert!(!matches!(claim(&mut c, 0.0, 3600)[0], Out::Error(_)));
+        let out = claim(&mut c, 16.0, 1800);
+        assert!(matches!(&out[0], Out::Error(s) if s.contains("1h 30m")));
+        assert_eq!(c.held(A), 1);
+        assert_eq!(c.relation("minecraft:overworld", 0, 0, B), Some(false));
+        assert!(!matches!(claim(&mut c, 16.0, 7200)[0], Out::Error(_)));
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
     fn no_new_claims_zone_keeps_existing_claims_and_blocks_new_ones() {
         // Legacy configs without the new fields load with defaults.
         let legacy: Config = serde_json::from_str(r#"{"free_radius": 1000}"#).unwrap();
@@ -2182,11 +2232,11 @@ mod tests {
         let mut c = alex_land(&d);
         let blocks = || vec![[2, 64, 2], [20, 64, 2]];
         let mut b = blocks();
-        c.spare(OW, &mut b);
+        c.spare(OW, None, &mut b);
         assert_eq!(b, vec![[20, 64, 2]]);
         c.flip(A, Toggle::Explosions);
         let mut b = blocks();
-        c.spare(OW, &mut b);
+        c.spare(OW, None, &mut b);
         assert_eq!(b, blocks());
         let _ = std::fs::remove_dir_all(d);
     }
@@ -2353,7 +2403,7 @@ mod tests {
     }
 
     #[test]
-    fn the_usage_line_names_settings() {
+    fn claim_help_links_to_settings() {
         let d = dir();
         let mut c = alex_land(&d);
         let out = c
@@ -2367,10 +2417,9 @@ mod tests {
                 "claim bogus",
             )
             .unwrap();
-        assert!(
-            out.iter()
-                .any(|line| line.plain().contains("/claim settings"))
-        );
+        assert!(out.iter().any(|entry| matches!(entry, Out::Rich(spans) if spans.iter().any(|span|
+            span.text == "/claim settings" && matches!(&span.click, Some((smp_style::SpanClick::Run(cmd), _)) if cmd == "/claim settings")
+        ))));
         let _ = std::fs::remove_dir_all(d);
     }
 }

@@ -196,7 +196,7 @@ impl Toggle {
             Toggle::Trading => "Trade with villagers and wandering traders.",
             Toggle::Fluids => "Water and lava may flow in from outside.",
             Toggle::Fire => "Fire and lava may spread in from outside.",
-            Toggle::Explosions => "Explosions may break your blocks.",
+            Toggle::Explosions => "Allow other explosions alongside your own TNT.",
             Toggle::Projectiles => "Arrows and other shots from outside may hit your blocks.",
             Toggle::Pistons => "Pistons outside may push blocks into your land.",
             Toggle::MobGriefing => {
@@ -348,6 +348,7 @@ pub struct Cell {
 
 pub const ROWS: u8 = 6;
 pub const SIZE: usize = 54;
+pub const BACK: usize = SIZE - 9;
 const INFO: usize = 25;
 const FILLER: &str = "minecraft:gray_stained_glass_pane";
 
@@ -612,6 +613,7 @@ mod tests {
             assert_eq!(at_slot(icon_slot(t) + 9), Some(t));
         }
         assert_eq!(at_slot(INFO), None);
+        assert!(!slots.contains(&BACK));
         assert_eq!(at_slot(0), None);
     }
 

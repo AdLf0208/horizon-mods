@@ -450,10 +450,13 @@ impl<'a> Game<'a> {
 
     /// How many plain `item` still fit; 0 for an unknown item.
     pub fn native_room_for(&mut self, item: &str) -> u32 {
+        self.room_in(&self.acting_stacks(), item)
+    }
+
+    pub(crate) fn room_in(&self, stacks: &[Option<ItemStack>], item: &str) -> u32 {
         let Some(max) = self.max_stack_size(item) else {
             return 0;
         };
-        let stacks = self.acting_stacks();
         self.carried_slots()
             .into_iter()
             .map(|i| match stacks.get(i) {
@@ -492,6 +495,25 @@ impl<'a> Game<'a> {
         self.give_stack_in_order(uuid, stack, false)
     }
 
+    /// Plan a delivery on a private copy, shared by mailbox previews and actual gives.
+    pub(crate) fn plan_insert(
+        &self,
+        slots: &mut [Option<ItemStack>],
+        stack: &ItemStack,
+        selected: usize,
+        prefer_selected_empty: bool,
+    ) -> u32 {
+        let max = self.h.max_stack_size(stack.item()).unwrap_or(64);
+        let empty = if prefer_selected_empty {
+            selected_first(selected)
+                .filter(|&i| i < MAIN)
+                .collect::<Vec<_>>()
+        } else {
+            (0..MAIN).collect()
+        };
+        insert(slots, stack, max, selected_first(selected), empty)
+    }
+
     fn give_stack_in_order(
         &mut self,
         uuid: u128,
@@ -518,15 +540,7 @@ impl<'a> Game<'a> {
             return Some(stack);
         };
         let mut after = before.clone();
-        let max = self.h.max_stack_size(stack.item()).unwrap_or(64);
-        let empty = if prefer_selected_empty {
-            selected_first(selected)
-                .filter(|&i| i < MAIN)
-                .collect::<Vec<_>>()
-        } else {
-            (0..MAIN).collect()
-        };
-        let added = insert(&mut after, &stack, max, selected_first(selected), empty);
+        let added = self.plan_insert(&mut after, &stack, selected, prefer_selected_empty);
         if added > 0
             && self
                 .h
@@ -653,7 +667,7 @@ impl<'a> Game<'a> {
 use mod_api::{Compound, Tag};
 
 /// A text component as NBT (`{text, italic: false, color}`: a name or lore line that isn't in italics).
-fn component(text: &str, color: &str) -> Tag {
+pub(crate) fn component(text: &str, color: &str) -> Tag {
     let mut c = Compound::new();
     c.insert("text".into(), Tag::String(text.into()));
     c.insert("italic".into(), Tag::Byte(0));
@@ -661,16 +675,38 @@ fn component(text: &str, color: &str) -> Tag {
     Tag::Compound(c)
 }
 
-const UI_HIDDEN_TOOLTIP_COMPONENTS: [&str; 5] = [
+fn styled_line(spans: &[crate::smp_style::Span]) -> Tag {
+    let Some((first, rest)) = spans.split_first() else {
+        return component("", "white");
+    };
+    let mut line = component(&first.text, first.color);
+    if !rest.is_empty()
+        && let Tag::Compound(root) = &mut line
+    {
+        let extra = rest
+            .iter()
+            .map(|span| component(&span.text, span.color))
+            .collect();
+        root.insert("extra".into(), Tag::List(extra));
+    }
+    line
+}
+
+const UI_HIDDEN_TOOLTIP_COMPONENTS: [&str; 6] = [
     "minecraft:attribute_modifiers",
     "minecraft:potion_contents",
     "minecraft:dyed_color",
     "minecraft:jukebox_playable",
     "minecraft:written_book_content",
+    "minecraft:bundle_contents",
 ];
 
-fn ui_tooltip_display() -> Tag {
+fn ui_tooltip_display(blank: bool) -> Tag {
     let mut c = Compound::new();
+    if blank {
+        c.insert("hide_tooltip".into(), Tag::Byte(1));
+        return Tag::Compound(c);
+    }
     c.insert(
         "hidden_components".into(),
         Tag::List(
@@ -700,13 +736,30 @@ impl Game<'_> {
     pub fn button_count(&self, item: &str, count: u32, name: &str, color: &str) -> ItemStack {
         let mut stack = self.named_stack(item, count, name, color);
         let mut patch = Compound::new();
-        patch.insert("minecraft:tooltip_display".into(), ui_tooltip_display());
+        patch.insert(
+            "minecraft:tooltip_display".into(),
+            ui_tooltip_display(name.trim().is_empty()),
+        );
         let _ = stack.apply_components(&patch);
         stack
     }
 
     pub fn button(&self, item: &str, name: &str, color: &str) -> ItemStack {
         self.button_count(item, 1, name, color)
+    }
+
+    pub fn trade_tooltip(
+        &self,
+        mut stack: ItemStack,
+        title: &[crate::smp_style::Span],
+        lines: &[Vec<crate::smp_style::Span>],
+    ) -> ItemStack {
+        let mut patch = Compound::new();
+        patch.insert("minecraft:custom_name".into(), styled_line(title));
+        let lore = lines.iter().map(|line| styled_line(line)).collect();
+        patch.insert("minecraft:lore".into(), Tag::List(lore));
+        let _ = stack.apply_components(&patch);
+        stack
     }
 
     /// Lines under an item's name in a menu.
@@ -717,6 +770,27 @@ impl Game<'_> {
             .collect();
         let mut patch = Compound::new();
         patch.insert("minecraft:lore".into(), Tag::List(lines));
+        let _ = stack.apply_components(&patch);
+        stack
+    }
+
+    /// Keep a listed item's original lore and components under auction annotations.
+    pub fn append_lore(&self, mut stack: ItemStack, lines: &[(String, &str)]) -> ItemStack {
+        if lines.is_empty() {
+            return stack;
+        }
+        let mut lore: Vec<_> = lines
+            .iter()
+            .map(|(text, color)| component(text, color))
+            .collect();
+        if let Some(Tag::List(original)) = stack
+            .components()
+            .and_then(|c| c.as_nbt().get(&"minecraft:lore".into()))
+        {
+            lore.extend(original.iter().cloned());
+        }
+        let mut patch = Compound::new();
+        patch.insert("minecraft:lore".into(), Tag::List(lore));
         let _ = stack.apply_components(&patch);
         stack
     }

@@ -11,7 +11,6 @@ use crate::{
     smp_claim_settings::{self, Toggle},
     smp_claims::Source,
     smp_perm::May,
-    text::{self, Text, TextExt},
 };
 use mod_api::{Dispensed, EntityRef, ItemStack};
 use std::collections::HashMap;
@@ -34,22 +33,6 @@ pub(crate) fn right_click(
     canceled: &mut bool,
 ) {
     smp_glue::guard(game, pos, Need::Click(stack), canceled);
-}
-
-/// A player hits the player at `pos` (`native_attack_entity`): kept when it is on land whose owner turned PvP
-/// off, for the owner and everyone else.
-pub(crate) fn pvp(game: &mut Game<'_>, pos: [f64; 3], canceled: &mut bool) {
-    let Some(who) = game.native_acting_player() else {
-        return;
-    };
-    let at = block_of(pos);
-    if smp_glue::with_claims(|c| c.pvp_off(&who.dimension, at[0], at[2])) == Some(true) {
-        *canceled = true;
-        game.native_action_bar(
-            who.uuid,
-            Text::literal("PvP is off on this land.").with_color(text::RED),
-        );
-    }
 }
 
 /// Whether using `stack` on a block puts something in the block beside it
