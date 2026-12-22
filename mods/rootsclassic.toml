@@ -57,6 +57,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "horizon", "foraging", "herbs", "food", "root"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "rootsclassic.hmod"
+sha256 = "3b48d0caef2b3a56b7c9418cd4941487258cee264335c162aa0f25d5df678a22"
+changelog = """Radiant daisy staff component: radiant_steps/start/motion/box/damage/blindness/bounce/axis rules and cast_radiant_daisy beam walk 200+100*size steps starting caster+look*0.5, first living entity in ±0.25 box takes 12+3*(potency+bounce) and blindness 40+20*(potency+bounce), skips player under disablePVP, occluding bounce costs 0.5 potency; 80 tests, 0 warnings; hosted red 50658583055 (26 missing radiant symbols), green 50660852050 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 (cow 1000.0->988.0 + blindness; off-line 10.0->10.0) and SELFTEST=radiant_daisy 50667945022 EXIT:1. Package built twice byte-identical (176,207 B, sha256 3b48d0caef2b3a56b7c9418cd4941487258cee264335c162aa0f25d5df678a22), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-20"
 game = "26.3"

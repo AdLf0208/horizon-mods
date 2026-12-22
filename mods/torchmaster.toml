@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-21"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "c02c2b2fe59076bb4d3a282dfe9bd3ba971f1ef4987b0c65a8abf6ff1e32865c"
+changelog = """Feral Flare Lantern random cell choice: LevelRef::with_random draws three bounded ints per attempt and targets radius-draw per axis (FeralFlareLanternBlockEntity.java:78-84), resolving the old 0.2.3 deviation; /flare phase R placement offsets differ between placements (-1 8 -1 then 1 -10 -4) and cube cleared 0. Red hosted 50767421547 (7x E0425 flare_cell EXIT:101); green 50786974506 (63 passed 0 failed, clippy 0 warnings, package x2 identical 63,573 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=flare-random FAIL EXIT:1 expected same first cell twice, saw 8 0 2 then 1 -6 6). Package sha256 c02c2b2fe59076bb4d3a282dfe9bd3ba971f1ef4987b0c65a8abf6ff1e32865c.
+"""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-18"
 game = "26.3"
