@@ -16,17 +16,25 @@ A client-side HUD for totems, ported from [TotemCounter](https://github.com/uku3
 
 It reads the totem sounds of players near you and your own inventory, and draws on the HUD. It changes nothing in the world and sends nothing anywhere. Some servers may disallow HUD mods, and this mod may trigger their anticheat: check their rules first.
 
-An unofficial port, not affiliated with uku. Original mod: https://github.com/uku3lig/totemcounter (uku, MIT License, version 1.13.0+mc26.2). The port keeps the original's MIT licence text with its copyright notice, ships the original's language files, draws the totem icon and the coloured experience bar from the player's copy of the game (it ships no Mojang textures), and credits the original in `LICENSE` and `NOTICE.md` inside the package. The behaviour the platform cannot reproduce (counters in the tab list, text-display nametags) is listed in the repository's `PARITY.md`.
+An unofficial port, not affiliated with uku. Original mod: https://github.com/uku3lig/totemcounter (uku, MIT License, version 1.13.0+mc26.2). The port keeps the original's MIT licence text and copyright notice. Its adaptation of ukulib `Ukutils.getTextCoords` is credited under MPL-2.0, with the ukulib source and licence embedded in the package. It ships the original's language files, draws the totem icon and the coloured experience bar from the player's copy of the game (it ships no Mojang textures), and credits both projects in `LICENSE` and `NOTICE.md` inside the package. The behaviour the platform cannot reproduce (counters in the tab list, text-display nametags) is listed in the repository's `PARITY.md`.
 """
 
 authors = ["uku", "Xileon-exe"]
 owners = ["Xileon-exe"]
 owner_ids = [193354266]
-license = "MIT"
+license = "MIT AND MPL-2.0"
 source = "https://github.com/Xileon-exe/Totem-Counter_horizon"
 icon = "icons/totemcounter.png"
 categories = ["utility"]
 tags = ["hud", "totem", "nametag", "pvp", "counter", "port"]
+
+[[versions]]
+version = "1.1.7"
+published = "2026-12-21"
+game = "26.3"
+file = "totem_counter.hmod"
+sha256 = "8f36dbe502b469f9fb3189c708c66b8962543457a0a10f0089b9c5fee4459335"
+changelog = "Credits the adapted ukulib code under MPL-2.0 and embeds its source and licence in the package. Rebuilt for Horizon Nightly 2026-12-20 (`c666da0`); no behaviour or setting change."
 
 [[versions]]
 version = "1.1.5"

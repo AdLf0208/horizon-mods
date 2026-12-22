@@ -31,6 +31,64 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.43"
+published = "2026-12-22"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "fad57fa9ae7903d8dd29d77dc2428bd9dfd6c6fc1351a0f4a751ac98d00f2b86"
+changelog = """The polished diorite slab pair (0.3.43): reinforced_polished_diorite_slab <-> minecraft:polished_diorite_slab conversion both ways, copying type and waterlogged (phase 152: top+waterlogged converts to reinforced with type=top,waterlogged=true, screen playing); 328 tests (+2); red 50849095367 (326 passed, 2 failed EXIT:101); green 50931567330 (fmt/clippy EXIT:0, 328 passed, 0 warnings, package x2 identical 518,992 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE frames=3); family inversion 50941631910 SELFTEST=polished-diorite-slab FAIL EXIT:1 at phase 152; 6 frames read-open/deleted. Package sha256 fad57fa9ae7903d8dd29d77dc2428bd9dfd6c6fc1351a0f4a751ac98d00f2b86.
+"""
+
+[[versions]]
+version = "0.3.42"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "7f5a7e964d6bbe7494bf24c97f586bb76b7d60a17b339f977a5224ccdb5cc6a8"
+changelog = """Polished deepslate slab pair copying type and waterlogged: PAIRS 128->129, converted_properties SLAB_PROPERTIES arm, item bound ReinforcedItem REINFORCED_POLISHED_DEEPSLATE_SLAB, six jar files byte-identical (blockstate, slab, slab-top, cube and item models, loot) plus 26.3 item definition, block declaration on minecraft:polished_deepslate_slab, lang/creative-tab/pickaxe entries, harness phase 151. In game placed minecraft:polished_deepslate_slab[type=top,waterlogged=true], owner-interact convert screen playing, parsed securitycraft:reinforced_polished_deepslate_slab[type=top,waterlogged=true]; inverted SELFTEST FAIL EXIT:1. Red hosted 50815473645 (324 passed 2 failed EXIT:101); green 50817264966 (326 passed 0 failed, clippy 0 warnings, package x2 identical 516,212 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 7f5a7e964d6bbe7494bf24c97f586bb76b7d60a17b339f977a5224ccdb5cc6a8."""
+
+[[versions]]
+version = "0.3.41"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f181ad8cb0dcf46ac7095d1556dab48a63926ed28cf9baa3d84eeea6465ef482"
+changelog = """Polished blackstone brick slab pair: reinforced_polished_blackstone_brick_slab <-> minecraft:polished_blackstone_brick_slab both ways (PAIRS 127->128, slab arm in converted_properties), copied type and waterlogged properties; phase 150 in game reads securitycraft:reinforced_polished_blackstone_brick_slab[type=top,waterlogged=true] from the vanilla block. Red hosted 50773317391 (322 passed 2 failed EXIT:101; fmt-only 50770953148); intermediate green attempts 50774926249/50785572742 failed pre-existing phase-24 flake; green 50790160530 (324 passed 0 failed, clippy 0 warnings, package x2 identical 513,390 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 131 PASS-* lines, inverted SELFTEST=polished-blackstone-brick-slab FAIL EXIT:1, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 f181ad8cb0dcf46ac7095d1556dab48a63926ed28cf9baa3d84eeea6465ef482."""
+
+[[versions]]
+version = "0.3.40"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "38122bc7126b5f261a601fe7fb43d70ae63542c15f3234c0ccb58bc76ed89e22"
+changelog = """Polished blackstone slab pair copies type and waterlogged from vanilla polished_blackstone_slab: runtime PAIRS 126->127, slab arm + two tests, support const, lib item part, six carried jar files + item definition + horizon/block declaration + lang/creative-tab/pickaxe tag; phase 149 in e2e. 322 tests, 0 clippy warnings; hosted red 50740910385 (320 passed 2 failed EXIT:101), green 50763076653 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (minecraft:polished_blackstone_slab[type=top,waterlogged=true] -> securitycraft:reinforced_polished_blackstone_slab[type=top,waterlogged=true]), inverted SELFTEST=polished-blackstone-slab FAIL EXIT:1 (expected waterlogged NOT to be copied, selftest must fail). Package built twice byte-identical (510,402 B, sha256 38122bc7126b5f261a601fe7fb43d70ae63542c15f3234c0ccb58bc76ed89e22), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.3.39"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f798f15670f25976d8c8bcc1dac0845f2324a2d2f410370f92603baf1adf24fc"
+changelog = """Polished andesite slab pair: reinforced_polished_andesite_slab converts both ways with minecraft:polished_andesite_slab copying type and waterlogged; PAIRS 125->126 plus converted_properties arm and two tests; 320 tests, 0 warnings; hosted red 50712138265 (318 passed 2 failed), green 50734693047 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (phase 148 top+waterlogged converted, parsed ctl block) and SELFTEST=polished-andesite-slab EXIT:1. Package built twice byte-identical (507,548 B, sha256 f798f15670f25976d8c8bcc1dac0845f2324a2d2f410370f92603baf1adf24fc), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.3.38"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "553bb02237218dd54db7b8e344fb8cede7034d2c8100c867be3ea9439d355763"
+changelog = """Reinforced oxidized cut copper slab pair (125th pair): converts minecraft:oxidized_cut_copper_slab to securitycraft:reinforced_oxidized_cut_copper_slab copying type + waterlogged (6 states), vanilla hardness 2.0, item/block/lang/tag; 318 tests, 0 warnings; hosted red 50683417406 (316 passed 2 failed), green 50685672110 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 phase 147 and SELFTEST=oxidized-cut-copper-slab 50698524573 EXIT:1. Package built twice byte-identical (504,734 B, sha256 553bb02237218dd54db7b8e344fb8cede7034d2c8100c867be3ea9439d355763), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.3.37"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "3c535631cbea085dc3811407116a183dd7058aef7364fbf112fb93ca32fc1abd"
+changelog = """Reinforced normal stone slab pair (124th pair): converts minecraft:stone_slab to securitycraft:reinforced_normal_stone_slab copying type + waterlogged (6 states), vanilla hardness 2.0, item/block/lang/tag; 316 tests, 0 warnings; hosted red 50666536652 (314 passed 2 failed), green 50671016549 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 phase 146 (stone_slab[type=top,waterlogged=true] -> reinforced_normal_stone_slab[type=top,waterlogged=true]) and SELFTEST=normal-stone-slab 50678834360 EXIT:1. Package built twice byte-identical (501,836 B, sha256 3c535631cbea085dc3811407116a183dd7058aef7364fbf112fb93ca32fc1abd), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.3.36"
 published = "2026-12-20"
 game = "26.3"

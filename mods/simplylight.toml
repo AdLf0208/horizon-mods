@@ -17,6 +17,15 @@ categories = ["decoration"]
 tags = ["port", "decoration", "lighting", "blocks"]
 
 [[versions]]
+version = "0.2.3"
+published = "2026-12-21"
+game = "26.3"
+file = "simplylight.hmod"
+sha256 = "c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2"
+changelog = """Block items behave like items, carried as item components: every block item is equippable in the HEAD slot (minecraft:equippable slot=head, upstream BaseBlockItem implements Equipable), and lamp-post items add +4.0 attack damage and -2.0 attack speed in the mainhand (minecraft:attribute_modifiers, upstream LampPostItem.createAttributes). Proved in game: using the lamp post in air wears it on the head while vanilla template item mangrove_roots wears nothing, and lamp post takes a cow from 10 to 5 health where a stick takes it to 9. Same blocks, states, recipes, loot tables, tags and assets as 0.2.2. Content-only mod (kind unchanged). Hosted proof run 50445883213 (twin 50440730683), package 697,366 B sha256 c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2.
+"""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-12-16"
 game = "26.3"
