@@ -97,7 +97,7 @@ impl Part {
             "claim" | "unclaim" | "claims" | "trust" | "untrust" => Part::Claims,
             "sidebar" => Part::Board,
             "nick" | "realname" => Part::Nicks,
-            "team" | "tc" | "teamspy" => Part::Teams,
+            "team" | "tc" | "th" | "teamspy" => Part::Teams,
             "pc" => Part::Chat,
             "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "warp" | "warps"
             | "setwarp" | "delwarp" | "tpa" | "tpahere" | "tpaccept" | "tpdeny" | "rules"

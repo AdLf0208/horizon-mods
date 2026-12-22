@@ -321,7 +321,6 @@ const DEFAULT_MESSAGES: &[(&str, &str)] = &[
     ("menu-title", "Block Log {page}/{pages}"),
     ("menu-previous", "&fPrevious page · {page}"),
     ("menu-next", "&fNext page · {page}"),
-    ("menu-close", "&fBack to Game"),
 ];
 
 /// The lines, after `messages.toml`.
