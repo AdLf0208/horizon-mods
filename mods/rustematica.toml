@@ -1,0 +1,51 @@
+id = "rustematica"
+kind = "native-mod"
+name = "Rustematica"
+summary = "Native schematic viewer and building assistant for Horizon: Litematica/Sponge ghosts, verification, Easy Place and .litematic capture."
+description = """Rustematica is a native Rust schematic viewer, verifier and building assistant for Horizon. It loads **Litematica (`.litematic`)** and **Sponge (`.schem` v2/v3)** schematics from Minecraft 1.20–26.3 and renders them as textured ghost builds using the player's own vanilla block models.
+
+## Features
+
+- **Textured ghost models**: stairs, slabs, doors, fences, walls, glass, panes, carpets, tripwire and other blocks render with the player's own runtime block models and textures. Placement opacity and status colour apply to every face, including translucent blocks.
+- **Stable translucency**: the engine's terrain-model path depth-tests ghosts so they do not show through real blocks and sorts translucent copies far-to-near.
+- **Automatic world verification** (works even with Compare off): correctly installed blocks are solid green (visible at night), uninstalled blocks are translucent with a thin outline, and wrongly installed blocks (wrong block or wrong state) are solid bright-red cubes.
+- **Placement controls**: rotate, mirror, move, layers, opacity, render styles, comparison modes, Free placement and Crosshair binding.
+- **Easy Place**: right-click or hold right-click a face next to a missing block. Rustematica selects the required hotbar item, or swaps it from the main inventory into the selected slot through the normal menu click path; the block is placed by the player's normal use action. If the item is missing from the inventory, Easy Place stays on and shows a hint.
+- **Schematic capture**: select two corners (`G`/`H` or `/rustematica sel1`, `sel2`) and run `/rustematica save-schema <name>` to write a `.litematic` with full block states, atomic writes, overwrite confirmation and `.bak` backups. Unloaded chunks are refused unless `export_unloaded_mode=1`.
+- **Quality of life**: materials list, six-tab GUI, rebindable key mappings under Controls, `/rustematica` commands with `/rtm` alias, English and Russian localization.
+
+## Multiplayer warning
+
+Easy Place and schematic overlays can alter gameplay or input on servers. Some servers may disallow schematic mods or placement helpers, and anticheats may react to them. Check the rules of any server before using them. Easy Place is off by default, only uses the normal player use path and does not bypass server checks. The mod does not hide itself from servers or provide a server opt-out.
+
+## What it does and does not do
+
+- Client-side only. No network requests, telemetry, external processes or automatic world edits; blocks are placed only through the player's normal client action.
+- Does not bundle Minecraft asset files, textures, models, code or generated game-data tables. Block-state defaults, blockstate files, models and sprites are read from the player's own game at runtime; the source only contains naming rules for requesting candidate model ids from the host.
+- Schematic capture stores blocks and full block states (stairs facing/half/shape, slab type/waterlogged, glass/panes, carpets, tripwire and more), but does not capture entities or block entities yet.
+- Not affiliated with Mojang, Microsoft or the Horizon project.
+
+## Requirements
+
+- Horizon Launcher 0.2.0 and Horizon Nightly for Minecraft 26.3 pinned to Horizon commit `c666da0ce8ba97d5542e9d321d40f9df10455e29` and mixins commit `c666da0ce8ba97d5542e9d321d40f9df10455e29`.
+- Native source package: the launcher builds it locally against the exact signed SDK. Native code runs with the player's permissions.
+
+## Source and licence
+
+MIT. Complete source and releases: https://github.com/Unknownday/rustematica (release tag `v1.0.0`)."""
+authors = ["Rustematica Contributors"]
+owners = ["Unknownday"]
+owner_ids = [117934701]
+license = "MIT"
+source = "https://github.com/Unknownday/rustematica"
+icon = "icons/rustematica.png"
+categories = ["utility", "game-mechanics"]
+tags = ["schematic", "litematica", "sponge", "building", "rust", "horizon", "easy-place", "verification"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-20"
+game = "26.3"
+file = "rustematica-1.0.0.hmod"
+sha256 = "dc3bb16d82730ff496356b2b05a7c745da02b0bc23e4b0a3a2fe30b6d803288c"
+changelog = "First release: schematic loading and rendering, working opacity, automatic verification with green/red statuses, Easy Place with hotbar and inventory auto-selection, and .litematic capture/save."
