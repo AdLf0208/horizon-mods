@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.29"
+published = "2026-12-22"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "90b8a3822d5f05d9fd312b6a90b35608e53600d695e8f5e1eb7e03c8c268b1d5"
+changelog = """Crystallized amber placement state (0.1.29): amber_placed_fossilized component check; on_block_placed_by sets fossilized=true via ServerHost::set_block_property; second silk break preserves block_entity_data; 47 tests (+1, red 51016237366 E0425, fmt fix 51015418872, clippy fix 51017482543, green 51018447505 Sengi + amberplace inversion 51021416140 EXIT:1; fmt/clippy/package x2 673,204 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 14 frames read-open/deleted). Package sha256 90b8a3822d5f05d9fd312b6a90b35608e53600d695e8f5e1eb7e03c8c268b1d5."""
+
+[[versions]]
 version = "0.1.27"
 published = "2026-12-22"
 game = "26.3"
