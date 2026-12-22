@@ -5,13 +5,20 @@
 //! online staff on `server_tick`.
 
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 
 use crate::store;
 
+pub mod pattern;
+
 const MAX_VEIN_BLOCKS: usize = 16;
 const MAX_TRACKED_COORDS: usize = 10_000;
+/// Player records kept. Records staff have a reason to look at are kept beyond it.
+pub const MAX_PLAYERS: usize = 2_000;
+/// Records over `MAX_PLAYERS` before a save trims again, so few saves pay for it.
+pub const TRIM_SLACK: usize = 200;
 
 const ORTHO_DIRS: [[i32; 3]; 6] = [
     [1, 0, 0],
@@ -285,6 +292,8 @@ pub struct DimScore {
     pub buried_veins: u64,
     pub exposed_veins: u64,
     pub last_vein: Option<LastVein>,
+    #[serde(skip_serializing_if = "pattern::Pattern::empty")]
+    pub pattern: pattern::Pattern,
     pub alert_watermark: f64,
     pub last_alert_ms: i64,
 }
@@ -299,8 +308,14 @@ impl DimScore {
 #[serde(default)]
 pub struct PlayerRecord {
     pub name: String,
+    /// When mining was last recorded, in Unix milliseconds. The oldest records go first.
+    pub seen: i64,
     pub overworld: DimScore,
     pub nether: DimScore,
+    #[serde(skip_serializing_if = "crate::aim::Report::empty")]
+    pub aim: crate::aim::Report,
+    #[serde(skip_serializing_if = "crate::decision::Report::empty")]
+    pub decisions: crate::decision::Report,
 }
 
 impl PlayerRecord {
@@ -319,9 +334,13 @@ impl PlayerRecord {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct XrayState {
-    pub players: HashMap<String, PlayerRecord>,
+    /// Shared with the snapshot being written, so that taking one copies no record.
+    pub players: HashMap<String, Arc<PlayerRecord>>,
     pub placed_targets: BoundedCoords,
     pub counted_targets: BoundedCoords,
+    pub aim_placed: BoundedCoords,
+    pub compared: BoundedCoords,
+    pub compared_side: BoundedCoords,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -435,19 +454,54 @@ where
     found
 }
 
+pub struct RockBreak<'a> {
+    pub position: [i32; 3],
+    pub at: i64,
+    pub veins: &'a [(Vec<[i32; 3]>, bool)],
+    pub sealed_faces: Option<u8>,
+}
+
 impl XrayState {
     pub fn record(&self, uuid: u128) -> Option<&PlayerRecord> {
-        self.players.get(&store::uuid_string(uuid))
+        self.players.get(&store::uuid_string(uuid)).map(|r| &**r)
+    }
+
+    /// The record under `key`, made if missing.
+    pub fn player_mut(&mut self, key: String) -> &mut PlayerRecord {
+        Arc::make_mut(self.players.entry(key).or_default())
+    }
+
+    pub fn get_player_mut(&mut self, key: &str) -> Option<&mut PlayerRecord> {
+        self.players.get_mut(key).map(Arc::make_mut)
     }
 
     pub fn set_name(&mut self, uuid: u128, name: &str) {
-        if let Some(rec) = self.players.get_mut(&store::uuid_string(uuid)) {
+        if let Some(rec) = self.get_player_mut(&store::uuid_string(uuid)) {
             rec.name = name.to_owned();
         }
     }
 
     pub fn reset(&mut self, uuid: u128) -> bool {
         self.players.remove(&store::uuid_string(uuid)).is_some()
+    }
+
+    /// Drops the least recently seen records over `max`, except those `keep` holds on to.
+    pub fn trim(&mut self, max: usize, keep: impl Fn(&str, &PlayerRecord) -> bool) {
+        let Some(excess) = self.players.len().checked_sub(max).filter(|&n| n > 0) else {
+            return;
+        };
+        let mut oldest: Vec<_> = self.players.iter().collect();
+        oldest.sort_unstable_by_key(|(id, record)| (record.seen, *id));
+        // `keep` looks through a record, so only the oldest are asked about.
+        let dropped: Vec<String> = oldest
+            .into_iter()
+            .filter(|(id, record)| !keep(id, record))
+            .take(excess)
+            .map(|(id, _)| id.clone())
+            .collect();
+        for id in dropped {
+            self.players.remove(&id);
+        }
     }
 
     pub fn mark_target_placed(&mut self, dim: Dimension, position: [i32; 3]) {
@@ -470,19 +524,26 @@ impl XrayState {
         &mut self,
         player: u128,
         dim: Dimension,
-        broken_pos: [i32; 3],
-        now_ms: i64,
-        veins: &[(Vec<[i32; 3]>, bool)],
+        rock: RockBreak<'_>,
         thresholds: Thresholds,
     ) -> Option<Alert> {
+        let RockBreak {
+            position: broken_pos,
+            at: now_ms,
+            veins,
+            sealed_faces,
+        } = rock;
         let (d_rock, d_vein) = dim.scores();
         let key = store::uuid_string(player);
-        let rec = self.players.entry(key).or_default();
+        let rec = Arc::make_mut(self.players.entry(key).or_default());
+        rec.seen = now_ms;
         let score = rec.dim_mut(dim);
         score.cusum = (score.cusum + d_rock).max(0.0);
         score.rock_broken = score.rock_broken.saturating_add(1);
 
+        let previous = score.last_vein.as_ref().map(|vein| vein.position);
         let mut newly_buried = false;
+        let mut separate = false;
         let mut alert_pos = broken_pos;
         for (vein, exposed) in veins {
             let mut any_fresh = false;
@@ -514,6 +575,13 @@ impl XrayState {
             } else {
                 newly_buried = true;
                 alert_pos = vein[0];
+                separate |= previous.is_none_or(|last| {
+                    last.into_iter()
+                        .zip(alert_pos)
+                        .map(|(a, b)| (f64::from(a) - f64::from(b)).powi(2))
+                        .sum::<f64>()
+                        > 4.0_f64.powi(2)
+                });
                 score.buried_veins = score.buried_veins.saturating_add(1);
                 score.cusum = (score.cusum + d_vein).max(0.0);
                 score.max_cusum = score.max_cusum.max(score.cusum);
@@ -525,6 +593,11 @@ impl XrayState {
             }
         }
 
+        if let Some(faces) = sealed_faces {
+            // One success per break. Adjacent pockets can belong to a single
+            // deposit even when their ore blocks are disconnected.
+            score.pattern.observe(dim, broken_pos[1], faces, separate);
+        }
         if !newly_buried {
             return None;
         }
@@ -555,7 +628,7 @@ impl XrayState {
             .players
             .iter()
             .filter(|(_, rec)| rec.peak_cusum() > 0.0)
-            .map(|(u, r)| (u.as_str(), r))
+            .map(|(u, r)| (u.as_str(), &**r))
             .collect();
         rows.sort_by(|a, b| {
             b.1.peak_cusum()
@@ -586,15 +659,31 @@ mod tests {
     }
 
     #[test]
+    fn records_over_the_bound_drop_oldest_first_and_spare_the_kept() {
+        let mut s = XrayState::default();
+        for seen in 1..=5 {
+            let record = s.player_mut(seen.to_string());
+            record.seen = seen;
+        }
+        s.trim(3, |id, _| id == "1");
+        let mut left: Vec<&str> = s.players.keys().map(String::as_str).collect();
+        left.sort_unstable();
+        assert_eq!(left, ["1", "4", "5"]);
+    }
+
+    #[test]
     fn exposed_cave_veins_score_zero() {
         let mut s = XrayState::default();
         for i in 0..10 {
             let alert = s.rock_break(
                 1,
                 Dimension::Overworld,
-                [i * 10, -50, -1],
-                i64::from(i) * 1000,
-                &[(vein(i * 10), true)],
+                RockBreak {
+                    position: [i * 10, -50, -1],
+                    at: i64::from(i) * 1000,
+                    veins: &[(vein(i * 10), true)],
+                    sealed_faces: Some(4),
+                },
                 DEFAULT_THRESHOLDS,
             );
             assert!(alert.is_none());
@@ -619,9 +708,12 @@ mod tests {
             if let Some(a) = s.rock_break(
                 1,
                 Dimension::Overworld,
-                [i * 10, -50, -1],
-                i64::from(i) * 1000,
-                &veins,
+                RockBreak {
+                    position: [i * 10, -50, -1],
+                    at: i64::from(i) * 1000,
+                    veins: &veins,
+                    sealed_faces: Some(4),
+                },
                 DEFAULT_THRESHOLDS,
             ) {
                 alerts.push(a);
@@ -631,9 +723,12 @@ mod tests {
         let dup = s.rock_break(
             1,
             Dimension::Overworld,
-            [0, -50, 2],
-            99_000,
-            &[(vein(0), false)],
+            RockBreak {
+                position: [0, -50, 2],
+                at: 99_000,
+                veins: &[(vein(0), false)],
+                sealed_faces: Some(4),
+            },
             DEFAULT_THRESHOLDS,
         );
         assert!(dup.is_none());
@@ -649,9 +744,12 @@ mod tests {
             if let Some(a) = s.rock_break(
                 1,
                 Dimension::Overworld,
-                [j * 100, -50, -1],
-                100_000 + i64::from(j) * 1000,
-                &[(vein(j * 100), false)],
+                RockBreak {
+                    position: [j * 100, -50, -1],
+                    at: 100_000 + i64::from(j) * 1000,
+                    veins: &[(vein(j * 100), false)],
+                    sealed_faces: Some(4),
+                },
                 DEFAULT_THRESHOLDS,
             ) {
                 alerts.push(a);
@@ -669,9 +767,12 @@ mod tests {
         let alert = s.rock_break(
             1,
             Dimension::Overworld,
-            [10, -50, -1],
-            1000,
-            &[(v, false)],
+            RockBreak {
+                position: [10, -50, -1],
+                at: 1000,
+                veins: &[(v, false)],
+                sealed_faces: Some(4),
+            },
             DEFAULT_THRESHOLDS,
         );
         assert!(alert.is_none());
@@ -693,9 +794,12 @@ mod tests {
             if s.rock_break(
                 2,
                 Dimension::Overworld,
-                [i, -58, 0],
-                i64::from(i) * 500,
-                &veins,
+                RockBreak {
+                    position: [i, -58, 0],
+                    at: i64::from(i) * 500,
+                    veins: &veins,
+                    sealed_faces: Some(4),
+                },
                 DEFAULT_THRESHOLDS,
             )
             .is_some()
@@ -715,9 +819,12 @@ mod tests {
         s.rock_break(
             3,
             Dimension::Nether,
-            [0, 15, -1],
-            1000,
-            &[(vec![[0, 15, 0], [0, 15, 1]], false)],
+            RockBreak {
+                position: [0, 15, -1],
+                at: 1000,
+                veins: &[(vec![[0, 15, 0], [0, 15, 1]], false)],
+                sealed_faces: Some(4),
+            },
             DEFAULT_THRESHOLDS,
         );
         let rec = s.record(3).unwrap();
@@ -728,15 +835,100 @@ mod tests {
     }
 
     #[test]
+    fn one_separate_vein_suffices_even_when_a_nearby_vein_is_last() {
+        let mut state = XrayState::default();
+        for (x, veins) in [
+            (-1, vec![(vein(0), false)]),
+            (4, vec![(vein(5), false), (vein(3), false)]),
+        ] {
+            state.rock_break(
+                1,
+                Dimension::Overworld,
+                RockBreak {
+                    position: [x, -50, 0],
+                    at: 1,
+                    veins: &veins,
+                    sealed_faces: (x == 4).then_some(4),
+                },
+                DEFAULT_THRESHOLDS,
+            );
+        }
+        let score = &state.record(1).unwrap().overworld;
+        assert_eq!(score.pattern.rocks, 1);
+        assert!(score.pattern.peak_bits > 0.);
+        assert_eq!(score.last_vein.as_ref().unwrap().position, [3, -50, 0]);
+    }
+
+    #[test]
+    fn clustered_discoveries_and_control_misses_do_not_raise_review() {
+        let mut state = XrayState::default();
+        for i in 0..4000 {
+            let veins = if i < 10 || i % 333 == 0 {
+                vec![(vein(i * 3), false)]
+            } else {
+                Vec::new()
+            };
+            state.rock_break(
+                1,
+                Dimension::Overworld,
+                RockBreak {
+                    position: [i * 3, -50, -1],
+                    at: i64::from(i),
+                    veins: &veins,
+                    sealed_faces: Some(4),
+                },
+                DEFAULT_THRESHOLDS,
+            );
+        }
+        let score = &state.record(1).unwrap().overworld;
+        assert!(score.max_cusum >= 15.0);
+        assert!(!score.pattern.crossed());
+    }
+
+    #[test]
+    fn spaced_finds_can_reach_review_without_a_cusum_alert() {
+        let mut state: XrayState =
+            serde_json::from_str(r#"{"players":{"00000000-0000-0000-0000-000000000001":{"overworld":{"rock_broken":100}}}}"#).unwrap();
+        let prior = &state.record(1).unwrap().overworld;
+        assert_eq!(prior.rock_broken, 100);
+        assert!(prior.pattern.empty());
+        for i in 0..3000 {
+            let veins = if i % 80 == 0 {
+                vec![(vein(i), false)]
+            } else {
+                Vec::new()
+            };
+            let alert = state.rock_break(
+                1,
+                Dimension::Overworld,
+                RockBreak {
+                    position: [i, -50, -1],
+                    at: i64::from(i),
+                    veins: &veins,
+                    sealed_faces: Some(4),
+                },
+                DEFAULT_THRESHOLDS,
+            );
+            assert!(alert.is_none());
+        }
+        assert!(state.record(1).unwrap().overworld.pattern.crossed());
+        assert!(state.reset(1));
+        assert!(state.record(1).is_none());
+    }
+
+    #[test]
     fn persistence_round_trip() {
         let mut s = XrayState::default();
         s.mark_target_placed(Dimension::Overworld, [5, -50, 5]);
         s.rock_break(
             7,
             Dimension::Overworld,
-            [42, -50, -1],
-            12345,
-            &[(vein(42), false)],
+            RockBreak {
+                position: [42, -50, -1],
+                at: 12345,
+                veins: &[(vein(42), false)],
+                sealed_faces: Some(4),
+            },
             DEFAULT_THRESHOLDS,
         );
         s.set_name(7, "Persisted");

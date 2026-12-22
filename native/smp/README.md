@@ -461,8 +461,9 @@ folder is untouched until the mod first runs on it; it changes no block and no p
 | `claims.json` | each claimed chunk (`<dimension> <chunk x> <chunk z>`) with its owner, whom each owner trusts, and `settings`: for each owner (UUID) the toggles of `/claim settings` that differ from their default (`{"<uuid>": {"doors": true}}`); a file without `settings` reads as every default, which is how claims behaved before |
 | `audit.log` | one JSON line per change, written before the change: `time` (ms), `kind` (`open`, `pay`, `grant`, `ah_listing_fee`...), `amount`, `from`/`to` with their balance before, `by` for an operator, `to_pool`/`from_pool` with `pool_before` and `reason` for a pool's movement, `flow` (`minted` or `burned`) for money the server made or destroyed (a market sale or purchase, the daily reward, `/eco give` and `take`); a trade's line (`trade`: both players, their items and money) comes before its swap, `trade_failed` after one that didn't go through |
 
-`economy.json` is written whole to a temporary file, flushed and renamed over the old one, at most once a server tick
-and when the world closes: a crash leaves the old file or the new one. If it can't be read, the economy stays off (the
+`economy.json` is written whole, as compact JSON on one line (`jq . economy.json` indents it), to a temporary file,
+flushed and renamed over the old one, at most once a server tick and when the world closes: a crash leaves the old file
+or the new one. If it can't be read, the economy stays off (the
 commands say so) rather than start from nothing.
 
 ## Permissions
@@ -600,3 +601,17 @@ server is the owners' decision.
 ### 0.39.2
 
 - New `/guide`: a chest menu that explains every part of the SMP, topic by topic, with each command and what it does. No mod API change.
+
+### 0.39.3
+
+- Set `market.recipe_sell` to `true` to link NPC payouts for crafted items to their ingredients.
+  Reversible storage conversions retain full value. Other recipes use `market.recipe_salvage_percent`
+  (default 85, range 1–100). The feature defaults to off.
+  A container the recipe hands back (milk bucket, honey bottle) comes off the value, and a crafted
+  item never pays more than its own sell price at the base price.
+
+### 0.39.4
+
+- `market.recipe_sell` from 0.39.3 is switched off: recipe-linked selling could create coins (rounding,
+  and recipes that share ingredients). A config that sets it gets an error at start and the market runs
+  as without it.

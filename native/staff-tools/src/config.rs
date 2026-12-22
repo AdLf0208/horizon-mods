@@ -5,6 +5,8 @@ use serde::Deserialize;
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Config {
+    /// Save private minute summaries for offline activity review.
+    pub log_activity: bool,
     pub freeze: Freeze,
     pub staff_mode: StaffMode,
     pub reports: Reports,
@@ -106,6 +108,12 @@ impl Default for Purge {
 pub struct Xray {
     /// Whether live Buried-Vein Wald CUSUM detection is active.
     pub enabled: bool,
+    /// Collect review-only evidence of concealed ore tracking.
+    pub aim_enabled: bool,
+    /// Matched mining decisions for staff review only.
+    pub decisions_enabled: bool,
+    /// Optional terrain-adjusted buried-vein review. Independent of staff alerts.
+    pub buried_review_enabled: bool,
     /// CUSUM threshold that triggers the first silent staff alert.
     pub alert_threshold: f64,
     /// Additional CUSUM increase required before repeating a staff alert.
@@ -118,6 +126,9 @@ impl Default for Xray {
     fn default() -> Self {
         Self {
             enabled: true,
+            aim_enabled: true,
+            decisions_enabled: true,
+            buried_review_enabled: false,
             alert_threshold: 15.0,
             repeat_step: 15.0,
             cooldown_seconds: 60,

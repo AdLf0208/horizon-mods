@@ -1,0 +1,37 @@
+id = "mobs_arena"
+kind = "native-mod"
+name = "Mobs Arena"
+summary = "PvE arenas in five days against Zombies and Skeletons, each ending with a boss."
+description = """
+PvE arenas in five days against Zombies and Skeletons, each ending with a boss.
+
+- Two challenges, Zombie and Skeleton, each with five arenas in their own dimensions: four growing waves, then a boss.
+- Enter from the Book of the Arenas or through the portal of each creature.
+- Progress is saved per world and creature, and each boss gives a trophy.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change.
+
+## Language
+
+Part of the in-game text is in Spanish only for now.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/mobs_arena"
+icon = "icons/mobs_arena.png"
+categories = ["adventure", "mobs"]
+tags = ["arena", "boss", "pve"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "mobs_arena-0.1.0.hmod"
+sha256 = "6dd549c1169ec6fbcd13e920d0a7cd756d977b6bba879f46c0836e1c0b20eee9"
+changelog = "First release."

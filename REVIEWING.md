@@ -34,11 +34,13 @@ This list is complete. Anything not on it does not block.
    - the mod is presented as a cheat or hack, or is built to get past an anticheat or hide/block server opt-out;
    - a server-opt-in feature (X-ray/ESP, aimbot/aim assist, survival movement or reach cheats, combat automation,
      or item duplication/protocol exploits) stays on where a server has not allowed it;
-   - a general utility/technical tweak leaves gameplay- or input-altering tweaks on by default or omits a clear
-     multiplayer warning on its page.
+   - a tier 3 feature that changes gameplay or input starts enabled and can also work without host opt-in.
+     Check each feature separately, including modes a player can enable manually on other servers.
+   - a tier 3 utility lacks the required multiplayer warning. Fix a missing warning under step 2.
    How a mod handles server opt-in or opt-out is not standardised yet, so don't block over how it is built.
 6. Hashes that don't match the files, or files that aren't staged (and that you can't stage yourself, step 2).
-7. Broken packaging, or a native mod without its build proof.
+7. Broken packaging, or a native mod without its author's [exact-SDK build proof](README.md).
+   Review the evidence provided. Authors don't need to set up a separate CI workflow.
 8. Failing automatic checks (that a small fix from step 2 doesn't cure).
 
 A "changes requested" review for a bug is a reviewer error: dismiss it and merge.
@@ -48,8 +50,12 @@ outside review. It is never a review verdict.
 
 ## Examples
 
-- **A world-edit mod whose undo leaves some blocks behind.** That is a bug. Leave a comment that describes it, and
-  merge.
+- **A host installs a world editor that gives LAN guests edit commands.** The host has opted in. Edit limits,
+  permissions and controls are up to the mod author. Don't request another toggle or a permissions redesign.
+- **A client includes a placement helper.** Check if it works on servers that haven't enabled it, even if the
+  mod also has server code. If it does, it must start off. A manifest label alone can't establish this.
+- **A world-edit mod whose undo leaves some blocks behind.** That is a bug. Merge if the checks pass.
+  Only comment if you have useful new information for the author.
 - **An icon that isn't square.** Crop or pad it yourself, push it to the pull request, comment "made the icon
   square", and merge.
 - **A mod that sends the player's session or files to an address its page doesn't mention.** Blocked: hidden network

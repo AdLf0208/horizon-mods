@@ -1,0 +1,33 @@
+id = "durability_alerts"
+kind = "native-mod"
+name = "Durability Alerts"
+summary = "Warns you on screen before a tool, weapon or piece of armour breaks."
+description = """
+Warns you on screen before a tool, weapon or piece of armour breaks.
+
+- A preventive alert at 20% and a critical alert at 5% by default; both thresholds can be changed.
+- Each notice shows the item's icon, its name and the uses left, once per threshold.
+- Choose the corner, the duration, the sounds and which kinds of items are watched.
+
+## Multiplayer
+
+Display only: it changes nothing in the world and sends no input. Some servers may still disallow HUD mods, so check a server's rules first.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/durability_alerts"
+icon = "icons/durability_alerts.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "durability"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "durability_alerts-0.1.0.hmod"
+sha256 = "03275d0a197f6fbe3495598b4e9c218bbf61431da0a5b90877fc6d1012c9cf97"
+changelog = "First release."

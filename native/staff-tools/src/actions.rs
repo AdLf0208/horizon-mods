@@ -8,7 +8,7 @@ use crate::freeze::Frozen;
 use crate::lastpos;
 use crate::reports::{Entry, PAGE};
 use crate::state::{self, Actor, message, notify, plain, record, tell};
-use crate::{perm, store};
+use crate::{observer, perm, store};
 
 /// Hides a vanished player from those without `staff-tools.vanish.see`, or shows them.
 pub fn apply_vanish(host: &mut dyn ServerHost, uuid: u128, vanished: bool) {
@@ -31,7 +31,22 @@ pub fn apply_vanish(host: &mut dyn ServerHost, uuid: u128, vanished: bool) {
     }
 }
 
-/// Vanishes `actor`'s player (or the one named) or shows them: false when nothing changed.
+pub fn save_vanish(uuid: u128, name: &str, original: Option<observer::Original>) -> bool {
+    let result = state::with(|s| match &mut s.vanish {
+        Ok(v) => v.set(uuid, name, original),
+        Err(e) => Err(e.clone()),
+    });
+    match result {
+        Some(Ok(())) => true,
+        Some(Err(e)) => {
+            eprintln!("[staff-tools] vanish: {e}");
+            false
+        }
+        None => false,
+    }
+}
+
+/// Keep the profile hidden until both the safe return and the file write succeed.
 pub fn set_vanish(
     host: &mut dyn ServerHost,
     actor: &Actor,
@@ -39,21 +54,47 @@ pub fn set_vanish(
     name: &str,
     vanished: bool,
 ) -> bool {
-    let saved = state::with(|s| match &mut s.vanish {
-        Ok(v) if v.is(uuid) == vanished => Ok(false),
-        Ok(v) => v.set(uuid, name, vanished).map(|()| true),
-        Err(e) => Err(e.clone()),
-    });
-    match saved {
-        Some(Ok(true)) => {}
-        Some(Ok(false)) | None => return false,
-        Some(Err(e)) => {
-            eprintln!("[staff-tools] vanish: {e}");
-            actor.answer(host, "vanish-broken", &[]);
+    if state::with(|s| s.vanished(uuid)) == Some(vanished) {
+        return false;
+    }
+    let original = if vanished {
+        let Some(original) = observer::before_vanish(host, uuid) else {
+            actor.answer(host, "observer-failed", &[]);
+            return false;
+        };
+        observer::note_mode(host, uuid);
+        Some(original)
+    } else {
+        if let Err(key) = observer::restore(host, uuid) {
+            actor.answer(host, key, &[]);
             return false;
         }
+        None
+    };
+    if !save_vanish(uuid, name, original) {
+        if !vanished && let Some(player) = host.player(uuid) {
+            observer::maintain(host, player);
+        }
+        actor.answer(host, "vanish-broken", &[]);
+        return false;
     }
+    state::with(|s| s.reset_observer(uuid));
     apply_vanish(host, uuid, vanished);
+    if vanished && let Some(player) = host.player(uuid) {
+        observer::maintain(host, player);
+        observer::show_hint(host, player);
+    }
+    announce_vanish(host, actor, uuid, name, vanished);
+    true
+}
+
+fn announce_vanish(
+    host: &mut dyn ServerHost,
+    actor: &Actor,
+    uuid: u128,
+    name: &str,
+    vanished: bool,
+) {
     let (own, staff, action) = if vanished {
         ("vanish-on", "vanish-staff-on", "vanish")
     } else {
@@ -62,7 +103,6 @@ pub fn set_vanish(
     tell(host, uuid, message(own, &[]));
     notify(host, perm::VANISH, Some(uuid), staff, &[("player", name)]);
     let _ = record(actor, action, None, "");
-    true
 }
 
 pub fn vanish_command(host: &mut dyn ServerHost, actor: &Actor, list: bool) {
@@ -78,6 +118,9 @@ pub fn vanish_command(host: &mut dyn ServerHost, actor: &Actor, list: bool) {
         return actor.answer(host, "needs-player", &[]);
     };
     let vanished = state::with(|s| s.vanished(uuid)).unwrap_or(false);
+    if vanished && observer::must_land(host, uuid) {
+        return actor.answer(host, "land-first", &[]);
+    }
     set_vanish(host, actor, uuid, &actor.name, !vanished);
 }
 
@@ -89,6 +132,9 @@ pub fn drop_lost_powers(host: &mut dyn ServerHost, uuid: u128) {
     else {
         return;
     };
+    if vanished || in_mode {
+        observer::note_mode(host, uuid);
+    }
     if in_mode && perm::denied(host, uuid, perm::MODE) {
         let actor = Actor::player(host, uuid);
         println!(
@@ -96,7 +142,8 @@ pub fn drop_lost_powers(host: &mut dyn ServerHost, uuid: u128) {
             actor.name,
             perm::MODE
         );
-        crate::modes::leave(host, &actor, uuid, true);
+        observer::lower(host, uuid);
+        crate::modes::leave(host, &actor, uuid, true, true);
     }
     let vanished = vanished && state::with(|s| s.vanished(uuid)) == Some(true);
     if vanished && perm::denied(host, uuid, perm::VANISH) {
@@ -106,7 +153,29 @@ pub fn drop_lost_powers(host: &mut dyn ServerHost, uuid: u128) {
             actor.name,
             perm::VANISH
         );
-        set_vanish(host, &actor, uuid, &actor.name, false);
+        state::with(|s| {
+            s.reset_observer(uuid);
+            if let Ok(vanish) = &mut s.vanish {
+                vanish.revoke(uuid);
+            }
+        });
+        apply_vanish(host, uuid, false);
+        announce_vanish(host, &actor, uuid, &actor.name, false);
+    } else if vanished {
+        return;
+    }
+    // A return still saved is settled at once: a revoked vanish, or one owed by an older version.
+    observer::lower(host, uuid);
+    if observer::saved(uuid).is_some() {
+        let in_mode = state::with(|s| s.in_mode.contains(&uuid)) == Some(true);
+        if observer::end(host, uuid, None, true, true).is_ok() && in_mode {
+            crate::modes::set_flight(host, uuid, true);
+        }
+        state::with(|s| {
+            if !in_mode && let Ok(vanish) = &mut s.vanish {
+                vanish.finish_return(uuid);
+            }
+        });
     }
 }
 

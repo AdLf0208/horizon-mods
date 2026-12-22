@@ -37,6 +37,14 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-22"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "2a58708bfea58210e1c354a1a122750034cff8e24b34586d76f5ce33a8792e0f"
+changelog = """Filter mod matching mode (0.2.20): FilterMod (IGNORE_MOD default / INCLUDE_ALL_OF_MOD), per-side filter_mod read by Gate, /moderndynamics mod <side> <ignore|include_all>, info readout, screen data slot + drawn mod button, attachment menu data slots 42->48; 52 tests (+2, red 51013476830 23 compile errors, intermediates 51017663919/51019077304, green 51020839616 GitHub + family inversion 51023853238 SELFTEST=mod FAIL EXIT:1, final package run 51028825523; fmt/clippy/package x2 143,395 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 15 frames read-open/deleted). Package sha256 2a58708bfea58210e1c354a1a122750034cff8e24b34586d76f5ce33a8792e0f."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-22"
 game = "26.3"

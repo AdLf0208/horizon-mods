@@ -62,7 +62,20 @@ pub fn write_json<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), Str
 /// waits for the file it reads. A failed write is tried again a second
 /// later, its error kept for [`take_errors`].
 pub fn save_json<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), String> {
-    let mut bytes = serde_json::to_vec_pretty(value).map_err(|e| e.to_string())?;
+    queue_write(
+        path,
+        serde_json::to_vec_pretty(value).map_err(|e| e.to_string())?,
+    )
+}
+
+/// [`save_json`] as compact JSON, for a file saved as often as the balances:
+/// about half the work of the pretty form.
+pub fn save_json_compact<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), String> {
+    queue_write(path, serde_json::to_vec(value).map_err(|e| e.to_string())?)
+}
+
+/// Hands `bytes` and a final newline to the writer thread.
+fn queue_write(path: &Path, mut bytes: Vec<u8>) -> Result<(), String> {
     bytes.push(b'\n');
     let mut q = WRITER.queue.lock().unwrap_or_else(|e| e.into_inner());
     if q.bytes.insert(path.to_path_buf(), bytes).is_none() {

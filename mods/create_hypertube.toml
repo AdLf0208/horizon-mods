@@ -28,6 +28,14 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "create_hypertube.hmod"
+sha256 = "896928ab8ef427421f24e29e6b82480b3295d59336e2ef118b88a4e79e1ee8b4"
+changelog = """Travel damage immunity + travelling break refusal (0.2.18): runtime damage_verdict / break_refused / IMMUNITY_TICKS, State immunity map armed at both ride ends, living_incoming_damage and break_block hooks, /create_hypertube immunity readout; 63 tests (+3, red 51004214809 60 passed/2 failed, fmt-only 51006941200, harness red 51008367880, green 51013882919, final 51029277744 GitHub SELLFTEST=16 EXIT:1; fmt/clippy/package x2 182,556 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 8 frames read-open/deleted). Package sha256 896928ab8ef427421f24e29e6b82480b3295d59336e2ef118b88a4e79e1ee8b4. Deviation: immunity keyed by entity id (not a persistent tag)."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-22"
 game = "26.3"

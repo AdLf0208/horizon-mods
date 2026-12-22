@@ -7,7 +7,7 @@
 // crate, for its tests.
 
 use super::smp_perm::{Grants, May};
-use super::smp_store::{Audit, read_json, save_json, uuid_string};
+use super::smp_store::{Audit, read_json, save_json_compact, uuid_string};
 use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};
@@ -691,7 +691,7 @@ impl Economy {
         if !self.dirty {
             return Ok(());
         }
-        save_json(&self.path, &self.accounts)?;
+        save_json_compact(&self.path, &self.accounts)?;
         self.dirty = false;
         Ok(())
     }
@@ -1208,6 +1208,20 @@ mod tests {
             .lines()
             .map(|l| serde_json::from_str(l).unwrap())
             .collect()
+    }
+
+    #[test]
+    fn balances_are_saved_as_one_line_of_json() {
+        let (mut e, dir) = economy("compact-save");
+        e.save().unwrap();
+        assert!(super::super::smp_store::flush_dir(&dir).is_empty());
+        let text = fs::read_to_string(dir.join("economy.json")).unwrap();
+        assert_eq!(text.find('\n'), Some(text.len() - 1), "{text}");
+        let saved: serde_json::Value = serde_json::from_str(&text).unwrap();
+        assert_eq!(
+            saved["accounts"]["00000000-0000-0000-0000-000000000002"],
+            serde_json::json!({"name": "Steve", "balance": 100})
+        );
     }
 
     #[test]

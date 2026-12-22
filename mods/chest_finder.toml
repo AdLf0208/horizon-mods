@@ -1,0 +1,37 @@
+id = "chest_finder"
+kind = "native-mod"
+name = "Chest Finder"
+summary = "Search for an item in nearby chests, barrels and shulker boxes without opening them."
+description = """
+Search for an item in nearby chests, barrels and shulker boxes without opening them.
+
+- Press G (rebindable) and type an item's name to list the containers that hold it, with amount, distance and coordinates.
+- Choose a result to mark it with a pulsing outline and a direction indicator.
+- Searches 8 to 64 blocks around you (32 by default), only in chunks that are already loaded. It never moves or changes an item.
+
+## Multiplayer
+
+**It does nothing on a server that has not installed it.** The container list comes only from the server's copy of the mod, so installing it there is the server's opt-in. The outline of the one container you choose is visible through walls: check a server's rules before using it.
+
+## Language
+
+Part of the in-game text is in Spanish only for now.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/chest_finder"
+icon = "icons/chest_finder.png"
+categories = ["utility", "storage"]
+tags = ["storage", "search"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "chest_finder-0.1.0.hmod"
+sha256 = "f0aeb1a46865bbeda642933ff8ca5ee187bfab0eb48da71b9410085f0fc7f5da"
+changelog = "First release."

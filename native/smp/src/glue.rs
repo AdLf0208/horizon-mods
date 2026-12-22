@@ -47,7 +47,7 @@ use std::{
 
 /// The mod's id, name and version.
 pub const NAME: &str = "SMP";
-pub const VERSION: &str = "0.39.1";
+pub const VERSION: &str = "0.39.3";
 
 /// `config.json` in `world/horizon-smp/`, written with its defaults the
 /// first time, and again with the keys a newer version adds (values kept).
@@ -254,6 +254,10 @@ static TICKS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0
 static BUSY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 /// Sleep-count changes decided inside a player's command, for the next
 /// second's tick.
+/// `/co record trade` lines for the Block Log mod, queued where a trade settles (inside `STATE`) and
+/// run at the start of the next region work, since a console command reaches this mod's own
+/// `run_mod_command`, which takes `STATE`.
+static TRADE_LOG: Mutex<Vec<String>> = Mutex::new(Vec::new());
 static PENDING_SLEEP: Mutex<Vec<smp_presence::Act>> = Mutex::new(Vec::new());
 /// Whether an `/rtp` waits for its land: the Overworld's tick reads it then.
 static RTP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -306,6 +310,14 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
     let write = smp_board::migrate(&mut config.board) | write;
     if write && let Err(e) = smp_store::write_json(&config_path, &config) {
         log::error!("[smp] {e}");
+    }
+    // Recipe-linked selling can create coins (rounding, and recipes that share
+    // ingredients), so it stays off until that is fixed. After the write: the
+    // owner's file keeps what they set.
+    if std::mem::take(&mut config.market.recipe_sell) {
+        log::error!(
+            "[smp] market.recipe_sell is switched off: recipe-linked selling can create coins"
+        );
     }
     log::info!("[smp] {NAME} {VERSION} on {}", dir.display());
     let (recipes, host_recipes_loaded) = crate::recipes_glue::load(host);
@@ -1265,6 +1277,49 @@ fn rtp_level_tick(game: &mut Game<'_>, smp_dir: &std::path::Path) {
     }
 }
 
+/// Block Log's `/co record trade` line for what `giver` handed over in a settled trade (items as
+/// `{"item", "count"}` objects, and coins); None for a side that gave nothing.
+fn trade_log_line(
+    giver: u128,
+    name: &str,
+    receiver: &str,
+    items: &serde_json::Value,
+    money: i64,
+) -> Option<String> {
+    let mut parts: Vec<String> = items
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|i| {
+            let id = i.get("item")?.as_str()?;
+            let count = i.get("count")?.as_i64()?;
+            Some(format!(
+                "{count} {}",
+                id.strip_prefix("minecraft:").unwrap_or(id)
+            ))
+        })
+        .collect();
+    if money > 0 {
+        parts.push(format!("{money} coins"));
+    }
+    (!parts.is_empty()).then(|| {
+        format!(
+            "co record trade {giver:032x} {name} {receiver} {}",
+            parts.join(", ")
+        )
+    })
+}
+
+/// Queues the line for `trade_log_line`, to run when no lock is held.
+fn log_trade(giver: u128, name: &str, receiver: &str, items: &serde_json::Value, money: i64) {
+    if let Some(line) = trade_log_line(giver, name, receiver, items, money) {
+        TRADE_LOG
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .push(line);
+    }
+}
+
 /// Runs all queued per-player region work for players local to `(game, level)` without holding
 /// `STATE` across host inventory/menu/block operations.
 fn process_region_work(
@@ -1273,6 +1328,11 @@ fn process_region_work(
     level: Option<mod_api::LevelRef>,
 ) {
     let now = crate::now_ms();
+    // 0. Settled trades, for the Block Log mod when it is installed (an unknown command does nothing).
+    let logged = std::mem::take(&mut *TRADE_LOG.lock().unwrap_or_else(|e| e.into_inner()));
+    for line in logged {
+        game.native_run_command(&line);
+    }
     // 1. Queued native menu closes (outside lock).
     let closes = {
         let mut guard = state(smp_dir.to_path_buf(), &*game.h);
@@ -1714,6 +1774,8 @@ fn process_trade_escrows(
                             Ok(())
                         });
                         if committed.is_ok() {
+                            log_trade(a.uuid, &a.name, &b.name, &a_items, a.money);
+                            log_trade(b.uuid, &b.name, &a.name, &b_items, b.money);
                             out.push(Out::Tell(
                                 a.uuid,
                                 format!(
@@ -2553,11 +2615,16 @@ fn market_console(smp: &Smp, economy: &Economy, item: Option<&str>, now: i64) ->
     if base.buy <= 0 && base.sell <= 0 {
         return vec![smp_style::info(format!("The market doesn't trade {name}."))];
     }
-    let ways = match (base.buy > 0, base.sell > 0) {
+    let ways = match (base.buy > 0, smp.market.can_npc_sell(&id)) {
         (true, true) => "to buy or sell",
         (true, false) => "to buy (the market doesn't buy it)",
         (false, true) => "to sell (the market doesn't sell it)",
-        (false, false) => unreachable!(),
+        // A sell-only item whose recipe link closed the sell side.
+        (false, false) => {
+            return vec![smp_style::info(format!(
+                "The market doesn't trade {name} right now."
+            ))];
+        }
     };
     if smp.market.config.dynamic.enabled {
         let mut sides = Vec::new();
@@ -2586,10 +2653,22 @@ fn market_console(smp: &Smp, economy: &Economy, item: Option<&str>, now: i64) ->
             )),
         ]
     } else {
-        vec![smp_style::header(format!(
+        let mut out = vec![smp_style::header(format!(
             "{name}: {} each, {ways}.",
             smp_market::each_money(economy, smp.market.each(&id))
-        ))]
+        ))];
+        // A recipe link pays its own price, not the one above.
+        if smp.market.recipe_link(&id).is_some() && smp.market.can_npc_sell(&id) {
+            let quote = if p.sell > 0 {
+                economy.money(p.sell)
+            } else {
+                "under 1 coin".to_owned()
+            };
+            out.push(smp_style::info(format!(
+                "Sells for {quote} each through its recipe."
+            )));
+        }
+        out
     }
 }
 
@@ -3513,6 +3592,8 @@ fn settle(game: &mut Game<'_>, smp: &mut Smp, uuid: u128) {
             let _ = economy.record(serde_json::json!({ "kind": "trade_failed", "why": &e }));
             fail(e)
         } else {
+            log_trade(a.uuid, &a.name, &b.name, &a_items, a.money);
+            log_trade(b.uuid, &b.name, &a.name, &b_items, b.money);
             let (_, acts) = smp.trades.end(uuid, "");
             // Ended as a success: the menus close, with their own line.
             for act in acts {
@@ -6390,6 +6471,31 @@ pub fn closed() {
 static STATE_TEST_LOCK: Mutex<()> = Mutex::new(());
 
 #[cfg(test)]
+mod trade_log_tests {
+    use super::*;
+
+    #[test]
+    fn a_trade_is_told_to_block_log_one_giver_at_a_time() {
+        let items = serde_json::json!([
+            { "item": "minecraft:diamond", "count": 3, "plain": true },
+            { "item": "minecraft:apple", "count": 12, "plain": true },
+        ]);
+        assert_eq!(
+            trade_log_line(0xab, "Alex", "Steve", &items, 20).as_deref(),
+            Some(
+                "co record trade 000000000000000000000000000000ab Alex Steve 3 diamond, 12 apple, 20 coins"
+            )
+        );
+        // Coins alone count; nothing at all is not a line.
+        assert!(trade_log_line(1, "Alex", "Steve", &serde_json::json!([]), 5).is_some());
+        assert_eq!(
+            trade_log_line(1, "Alex", "Steve", &serde_json::json!([]), 0),
+            None
+        );
+    }
+}
+
+#[cfg(test)]
 mod auction_provenance_tests {
     use super::*;
 
@@ -6842,6 +6948,31 @@ mod console_tests {
     }
 
     #[test]
+    fn a_config_cannot_switch_recipe_linked_selling_on() {
+        let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let world = scratch_world("recipe-sell");
+        let dir = world.join(smp_store::DIR);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("config.json"),
+            r#"{"market":{"enabled":true,"recipe_sell":true}}"#,
+        )
+        .unwrap();
+        let mut host = ConsoleTestHost::new();
+        host.world_dir = Some(world.clone());
+        assert!(
+            !state(dir, &host)
+                .as_ref()
+                .unwrap()
+                .market
+                .config
+                .recipe_sell
+        );
+        closed();
+        std::fs::remove_dir_all(world).unwrap();
+    }
+
+    #[test]
     fn legacy_config_hides_order_commands_until_enabled() {
         let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let world = scratch_world("order-commands");
@@ -6904,6 +7035,41 @@ mod console_tests {
         }
         closed();
         std::fs::remove_dir_all(world).unwrap();
+    }
+
+    #[test]
+    fn console_shows_a_linked_sell_quote_with_fixed_prices() {
+        use super::super::smp_recipes::{Recipe, normalize_inputs};
+        let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let world = scratch_world("linked-quote");
+        let host = ConsoleTestHost::new();
+        let mut smp = open(world.join(smp_store::DIR), &host);
+        let mut c = smp_market::Config {
+            items: [("test:timber", 10, 10), ("test:board", 3, 3)]
+                .map(|(id, buy, sell)| (id.to_string(), smp_market::Price { buy, sell }))
+                .into(),
+            recipe_sell: true,
+            ..Default::default()
+        };
+        c.dynamic.enabled = false;
+        smp.market = smp_market::Market::new(
+            c,
+            &[Recipe {
+                result: "test:board".into(),
+                count: 4,
+                inputs: normalize_inputs(vec![(vec!["test:timber".into()], 1)]).unwrap(),
+            }],
+        );
+        let economy = smp.economy.as_ref().unwrap();
+        let lines: Vec<String> = market_console(&smp, economy, Some("test:board"), 0)
+            .iter()
+            .map(Out::plain)
+            .collect();
+        // 85% of a quarter of 10 coins, rounded down; not the base 3.
+        assert!(
+            lines.iter().any(|l| l.contains("Sells for 2 coins")),
+            "{lines:?}"
+        );
     }
 
     #[test]

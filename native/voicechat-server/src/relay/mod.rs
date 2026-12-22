@@ -322,9 +322,8 @@ impl Server {
         }
     }
 
-    /// Whether `player` was on the server at the last tick.
-    pub fn knows(&self, player: u128) -> bool {
-        lock(&self.shared.state).players.contains_key(&player)
+    pub(super) fn participants(&self) -> std::collections::BTreeSet<u128> {
+        lock(&self.shared.state).clients.keys().copied().collect()
     }
 
     /// A player left the game.

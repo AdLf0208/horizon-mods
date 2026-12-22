@@ -11,9 +11,11 @@
 #![deny(unconditional_recursion)]
 
 mod actions;
+mod aim;
 mod command;
 mod config;
 mod deaths;
+mod decision;
 mod freeze;
 mod invrestore;
 mod invsee;
@@ -26,8 +28,12 @@ mod messages;
 mod migrate;
 mod modes;
 mod nbt_codec;
+mod observer;
 mod perm;
+mod player_activity;
+use player_activity::Event as ActivityEvent;
 mod reports;
+mod save;
 mod staffmode;
 mod state;
 mod store;
@@ -49,6 +55,22 @@ struct Mod;
 
 const PLAYER: &str = "minecraft:player";
 
+/// Saves what is unsaved and drops the state, waiting `save::CLOSE_WAIT` for the writer.
+fn close() {
+    state::with(|s| {
+        if let Ok(vanish) = &mut s.vanish {
+            vanish.retry();
+        }
+        if s.xray_dirty {
+            s.save_xray();
+        }
+    });
+    let Some(mut old) = state::replace(None) else {
+        return;
+    };
+    save::close_all(&mut old.xray_saver, None::<&mut save::Saver<()>>);
+}
+
 fn cancel(canceled: bool) -> Flow {
     if canceled {
         Flow::Cancel
@@ -57,14 +79,24 @@ fn cancel(canceled: bool) -> Flow {
     }
 }
 
-/// Frozen, or in staff mode: their hands are off the world.
+/// Observers and frozen players have their hands off the world. The staff kit stays locked.
 fn held(uuid: u128) -> bool {
-    state::with(|s| s.frozen(uuid) || s.in_mode.contains(&uuid)) == Some(true)
+    state::with(|s| {
+        s.frozen(uuid)
+            || s.in_mode.contains(&uuid)
+            || s.restores.contains(&uuid)
+            || s.observing(uuid)
+    }) == Some(true)
 }
 
 /// Frozen, in staff mode, or vanished: never pick up dropped items or XP orbs.
 fn no_pickup(uuid: u128) -> bool {
-    state::with(|s| s.frozen(uuid) || s.in_mode.contains(&uuid) || s.vanished(uuid)) == Some(true)
+    state::with(|s| {
+        s.frozen(uuid)
+            || s.in_mode.contains(&uuid)
+            || s.restores.contains(&uuid)
+            || s.vanished(uuid)
+    }) == Some(true)
 }
 
 /// Staff in staff mode, vanished staff, and (when configured) frozen players take no damage.
@@ -196,41 +228,24 @@ impl Hooks for Mod {
             return;
         };
         let pos = [event.pos.x, event.pos.y, event.pos.z];
-        if pos[1] > dim.y_max() {
-            return;
-        }
-        let Some((enabled, thresholds, old_str, new_str)) = state::with(|s| {
-            let mut resolve = |st: mod_api::BlockState| -> Option<std::sync::Arc<str>> {
-                if let Some(cached) = s.block_states.get(&st) {
-                    return Some(cached.clone());
-                }
-                let text: std::sync::Arc<str> = level.state_string(st)?.into();
-                s.block_states.insert(st, text.clone());
-                Some(text)
-            };
-            let old = resolve(event.old)?;
-            let new = resolve(event.new)?;
-            let cfg = &s.config.xray;
-            Some((
-                cfg.enabled,
-                crate::xray::Thresholds {
-                    alert_threshold: cfg.alert_threshold,
-                    repeat_step: cfg.repeat_step,
-                    cooldown_ms: cfg.cooldown_seconds.saturating_mul(1000),
-                },
-                old,
-                new,
-            ))
-        })
-        .flatten() else {
+        let Some(cfg) = state::with(|s| s.config.xray.clone()) else {
             return;
         };
-        if !enabled {
+        if !cfg.enabled || (!cfg.aim_enabled && !cfg.decisions_enabled && pos[1] > dim.y_max()) {
             return;
         }
-        let old_id = crate::xray::block_id(&old_str);
-        let new_id = crate::xray::block_id(&new_str);
+        let (Some(old_id), Some(new_id)) =
+            (level.state_block(event.old), level.state_block(event.new))
+        else {
+            return;
+        };
         if old_id == new_id {
+            return;
+        }
+        if cfg.aim_enabled || cfg.decisions_enabled {
+            aim::changed(level, uuid, dim, pos, old_id, new_id, &cfg);
+        }
+        if pos[1] > dim.y_max() {
             return;
         }
         // Player placed a target ore (Silk Touch / build) -> ignore it for future scoring.
@@ -266,10 +281,28 @@ impl Hooks for Mod {
             return;
         }
         if crate::xray::is_underground_rock(dim, old_id) {
+            let thresholds = crate::xray::Thresholds {
+                alert_threshold: cfg.alert_threshold,
+                repeat_step: cfg.repeat_step,
+                cooldown_ms: cfg.cooldown_seconds.saturating_mul(1000),
+            };
             let veins = crate::xray::discover_adjacent_veins(dim, pos, &mut read_block);
-            let now = crate::store::now_ms();
+            let sealed_faces = cfg.buried_review_enabled.then(|| {
+                crate::xray::pattern::sealed_faces(pos, |p| {
+                    level
+                        .block_state(p)
+                        .and_then(|state| level.state_block(state))
+                        .is_none_or(crate::xray::is_solid_opaque_terrain)
+                })
+            });
+            let rock = crate::xray::RockBreak {
+                position: pos,
+                at: crate::store::now_ms(),
+                veins: &veins,
+                sealed_faces,
+            };
             state::with(|s| {
-                let alert = s.xray.rock_break(uuid, dim, pos, now, &veins, thresholds);
+                let alert = s.xray.rock_break(uuid, dim, rock, thresholds);
                 if let Some(name) = s.online_names.get(&uuid).cloned() {
                     s.xray.set_name(uuid, &name);
                 }
@@ -296,7 +329,7 @@ impl Hooks for Mod {
             event.phase,
             mod_api::WorldPhase::WorldCloseFinal | mod_api::WorldPhase::WorldCloseFailed
         ) {
-            state::set(None);
+            close();
         }
     }
 
@@ -330,22 +363,42 @@ impl Hooks for Mod {
                 state::with(|s| s.restock_due.extend(keep));
             }
         }
+        let protected = state::with(|s| s.vanish.as_ref().map(|v| v.protected_players()).ok())
+            .flatten()
+            .unwrap_or_default();
+        for uuid in protected {
+            let Some(player) = host.player(uuid) else {
+                continue;
+            };
+            if state::is_local_player(host, player) && player.level(host) == Some(level) {
+                observer::settle_fall(host, player);
+            }
+        }
         // Per-second region-local housekeeping: lost-power flight/mode cleanup, staff-mode
         // restore retries, and vanish fire/air protection run in each player's owning region.
-        let Some((epoch, second_seeded, pending_uuids)) = state::with(|s| {
+        let Some((epoch, second_seeded, pending_uuids, sample_tick)) = state::with(|s| {
             let pending = if s.second_seeded {
                 s.second_pending.iter().copied().collect::<Vec<_>>()
             } else {
                 Vec::new()
             };
-            (s.second_epoch, s.second_seeded, pending)
+            let sample = s.ticks > 0
+                && s.config.xray.enabled
+                && (s.config.xray.aim_enabled || s.config.xray.decisions_enabled)
+                && s.ticks.is_multiple_of(aim::geometry::INTERVAL);
+            (
+                s.second_epoch,
+                s.second_seeded,
+                pending,
+                sample.then_some(s.ticks),
+            )
         }) else {
             return;
         };
-        if second_seeded && pending_uuids.is_empty() {
+        if second_seeded && pending_uuids.is_empty() && sample_tick.is_none() {
             return;
         }
-        let local_players: Vec<mod_api::PlayerRef> = if second_seeded {
+        let local_players: Vec<mod_api::PlayerRef> = if second_seeded && sample_tick.is_none() {
             pending_uuids
                 .into_iter()
                 .filter_map(|uuid| host.player(uuid))
@@ -359,6 +412,9 @@ impl Hooks for Mod {
                 .collect()
         };
         for player in local_players {
+            if let Some(tick) = sample_tick {
+                aim::sample(host, player, tick);
+            }
             let uuid = player.uuid();
             let todo = state::with(|s| {
                 s.second_pending.remove(&uuid);
@@ -366,17 +422,19 @@ impl Hooks for Mod {
                     return None;
                 }
                 s.player_second.insert(uuid, epoch);
-                Some((s.restores.contains(&uuid), s.vanished(uuid)))
+                Some(s.restores.contains(&uuid))
             })
             .flatten();
-            let Some((needs_restore, vanished)) = todo else {
+            let Some(needs_restore) = todo else {
                 continue;
             };
             actions::drop_lost_powers(host, uuid);
+            player_activity::sample(host, player, epoch);
             if needs_restore {
                 modes::restore(host, uuid);
             }
-            if vanished {
+            if state::with(|s| s.vanished(uuid)) == Some(true) {
+                observer::maintain(host, player);
                 let entity = player.entity();
                 if entity.fire_ticks(host).is_some_and(|t| t > 0) {
                     entity.clear_fire(host);
@@ -400,6 +458,11 @@ impl Hooks for Mod {
             let second = s.ticks % 20 == 0;
             if second {
                 s.second_epoch = s.second_epoch.wrapping_add(1);
+                if let Ok(vanish) = &mut s.vanish {
+                    vanish.retry();
+                }
+                // A save waiting for a thread that didn't start.
+                s.xray_saver.revive();
             }
             if s.ticks % 600 == 0 && s.xray_dirty {
                 s.save_xray();
@@ -494,6 +557,9 @@ impl Hooks for Mod {
         if !second {
             return;
         }
+        if ticks.is_multiple_of(1200) {
+            player_activity::flush();
+        }
         invrestore::expire_pending(host);
         // Single-threaded fallback for restores local to the global host (far players stay queued
         // for their owning region's `level_tick_post`), plus prune offline restores.
@@ -527,17 +593,11 @@ impl Hooks for Mod {
         for uuid in online {
             if let Some(player) = host.player(uuid) {
                 if state::is_local_player(host, player) {
-                    let todo = state::with(|s| {
-                        if s.player_second.get(&uuid) == Some(&epoch) {
-                            return None;
-                        }
-                        s.player_second.insert(uuid, epoch);
-                        Some(s.vanished(uuid))
-                    })
-                    .flatten();
-                    if let Some(vanished) = todo {
+                    let due = state::with(|s| s.player_second.insert(uuid, epoch) != Some(epoch));
+                    if due == Some(true) {
                         actions::drop_lost_powers(host, uuid);
-                        if vanished {
+                        if state::with(|s| s.vanished(uuid)) == Some(true) {
+                            observer::maintain(host, player);
                             let entity = player.entity();
                             if entity.fire_ticks(host).is_some_and(|t| t > 0) {
                                 entity.clear_fire(host);
@@ -549,27 +609,39 @@ impl Hooks for Mod {
                                 entity.set_air_supply(host, max);
                             }
                         }
+                        player_activity::sample(host, player, epoch);
                     }
                 } else {
                     far_pending.push(uuid);
                 }
-                let key = state::with(|s| {
-                    if s.frozen(uuid) {
-                        Some("frozen-bar")
-                    } else if s.vanished(uuid) {
-                        Some("vanish-subtitle")
-                    } else {
-                        None
-                    }
-                })
-                .flatten();
-                if let Some(key) = key {
-                    let _ = player.action_bar(host, message(key, &[]));
-                }
+                observer::show_hint(host, player);
             }
         }
         if !far_pending.is_empty() {
             state::with(|s| s.second_pending.extend(far_pending));
+        }
+    }
+
+    fn player_game_mode_cause(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerGameModeCauseEvent<'_>,
+    ) {
+        if matches!(event.cause, "command" | "switcher") {
+            observer::manual_change(host, event.player);
+        }
+    }
+
+    fn player_spawn_location(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerSpawnLocationEvent<'_>,
+    ) {
+        // Restore visibility before the join announcement and first Tab packet.
+        if state::with(|s| s.vanished(event.player)) == Some(true)
+            && let Some(player) = host.player(event.player)
+        {
+            player.hide_node(host, Some(&perm::node(perm::VANISH_SEE)));
         }
     }
 
@@ -584,9 +656,15 @@ impl Hooks for Mod {
         };
         let entity = player.entity().id() as i32;
         let Some((vanished, frozen)) = state::with(|s| {
+            s.aim.forget(uuid);
             s.entities.retain(|_, u| *u != uuid);
+            s.activity.remove(&uuid);
             s.entities.insert(entity, uuid);
             s.online_names.insert(uuid, name.to_owned());
+            s.reset_observer(uuid);
+            if s.vanished(uuid) {
+                s.returning_on_join.insert(uuid);
+            }
             s.xray.set_name(uuid, name);
             (s.vanished(uuid), s.frozen(uuid))
         }) else {
@@ -595,8 +673,14 @@ impl Hooks for Mod {
         if vanished {
             actions::apply_vanish(host, uuid, true);
         }
+        observer::confirm(host, uuid);
         actions::drop_lost_powers(host, uuid);
+        observer::leave_spectator(host, uuid);
         modes::restore(host, uuid);
+        if vanished && state::with(|s| s.vanished(uuid)) == Some(true) {
+            observer::maintain(host, player);
+            observer::show_hint(host, player);
+        }
         if frozen {
             actions::hold(host, uuid);
             tell(host, uuid, message("frozen-you", &[]));
@@ -626,7 +710,7 @@ impl Hooks for Mod {
         invsee_glue::left(host, uuid);
         if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
             let actor = Actor::player(host, uuid);
-            modes::leave(host, &actor, uuid, false);
+            modes::leave(host, &actor, uuid, false, true);
         }
         let position = host.player(uuid).and_then(|p| {
             let [x, y, z] = p.entity().position(host)?;
@@ -663,24 +747,32 @@ impl Hooks for Mod {
     ) {
         let uuid = event.player;
         state::with(|s| {
+            if let Ok(vanish) = &mut s.vanish {
+                vanish.retry();
+            }
+            s.aim.forget(uuid);
             s.entities.retain(|_, u| *u != uuid);
+            s.activity.remove(&uuid);
             s.online_names.remove(&uuid);
             s.in_mode.remove(&uuid);
-            s.restores.remove(&uuid);
-            s.restock_due.remove(&uuid);
-            s.player_second.remove(&uuid);
+            s.reset_observer(uuid);
+            s.before_kit.remove(&uuid);
             s.second_pending.remove(&uuid);
-            s.kit_used.remove(&uuid);
             s.teleport_visits.remove(&uuid);
             for visits in s.teleport_visits.values_mut() {
                 visits.remove(&uuid);
             }
-            s.report_menus.remove(&uuid);
+            s.restores.remove(&uuid);
+            s.restock_due.remove(&uuid);
+            s.player_second.remove(&uuid);
+            s.kit_used.remove(&uuid);
+            s.menus.remove(&uuid);
             s.anchors.remove(&uuid);
         });
     }
 
     fn player_died(&self, host: &mut dyn ServerHost, event: &mut mod_api::PlayerDiedEvent<'_>) {
+        state::with(|s| s.aim.forget(event.player));
         invrestore::capture_death(host, event.player, event.cause);
     }
 
@@ -693,7 +785,9 @@ impl Hooks for Mod {
         if let Some(player) = host.player(uuid) {
             let entity = player.entity().id() as i32;
             state::with(|s| {
+                s.aim.forget(uuid);
                 s.entities.retain(|_, u| *u != uuid);
+                s.activity.remove(&uuid);
                 s.entities.insert(entity, uuid);
             });
         }
@@ -708,9 +802,17 @@ impl Hooks for Mod {
         }
         if vanished {
             actions::apply_vanish(host, uuid, true);
+            if let Some(player) = host.player(uuid) {
+                observer::maintain(host, player);
+                observer::show_hint(host, player);
+            }
         }
         // A frozen player who died is held where they respawned.
         actions::anchor(host, uuid);
+    }
+
+    fn player_input(&self, host: &mut dyn ServerHost, event: &mut mod_api::PlayerInputEvent<'_>) {
+        player_activity::record(host, event.player, ActivityEvent::Input(event.flags));
     }
 
     /// A frozen player's commands, and social spy. Early, so no mod acts on a command a freeze
@@ -722,6 +824,7 @@ impl Hooks for Mod {
         event: &mut mod_api::PlayerCommandEvent<'_>,
     ) -> Flow {
         let (uuid, name, line) = (event.player, event.name, event.command);
+        player_activity::record(host, uuid, ActivityEvent::Social);
         let whisper = actions::private_message(line);
         let (anyone_vanished, log_whispers) = state::with(|s| {
             (
@@ -865,6 +968,7 @@ impl Hooks for Mod {
         event: &mut mod_api::ServerChatEvent<'_>,
     ) -> Flow {
         let uuid = event.player;
+        player_activity::record(host, uuid, ActivityEvent::Social);
         let on = state::with(|s| s.toggles.staffchat.contains(&store::uuid_string(uuid)));
         if on != Some(true) {
             return Flow::Continue;
@@ -925,6 +1029,7 @@ impl Hooks for Mod {
     ) {
         let uuid = event.player;
         state::with(|s| {
+            s.aim.forget(uuid);
             if !s.frozen(uuid) {
                 return;
             }
@@ -967,6 +1072,9 @@ impl Hooks for Mod {
         host: &mut dyn ServerHost,
         _event: &mut mod_api::BreakBlockEvent<'_>,
     ) -> Flow {
+        if let Some(uuid) = acting(host) {
+            player_activity::record(host, uuid, ActivityEvent::Action(player_activity::BREAK));
+        }
         acting_held(host)
     }
 
@@ -987,9 +1095,11 @@ impl Hooks for Mod {
             return Flow::Continue;
         };
         let uuid = event.click.player;
-        let Some((frozen, in_mode, vanished)) =
-            state::with(|s| (s.frozen(uuid), s.in_mode.contains(&uuid), s.vanished(uuid)))
-        else {
+        player_activity::record(host, uuid, ActivityEvent::Action(player_activity::USE));
+        let Some((frozen, in_mode, vanished)) = state::with(|s| {
+            let hands_off = s.frozen(uuid) || s.restores.contains(&uuid);
+            (hands_off, s.in_mode.contains(&uuid), s.vanished(uuid))
+        }) else {
             return Flow::Continue;
         };
         if !(frozen || in_mode || vanished) {
@@ -1004,7 +1114,7 @@ impl Hooks for Mod {
         // a container without opening it: its lid and sound would tell everyone.
         let looks =
             !frozen && modes::peek(host, uuid, event.click.pos, event.click.hand == Hand::Main);
-        if frozen || looks {
+        if frozen || looks || state::with(|s| s.observing(uuid)) == Some(true) {
             *event.cancellation_result = InteractionResult::Fail;
             return Flow::Cancel;
         }
@@ -1032,6 +1142,7 @@ impl Hooks for Mod {
             return Flow::Continue;
         };
         let uuid = event.click.player;
+        player_activity::record(host, uuid, ActivityEvent::Action(player_activity::USE));
         if !held(uuid) {
             return Flow::Continue;
         }
@@ -1052,7 +1163,11 @@ impl Hooks for Mod {
         let HostSide::Server(host) = host else {
             return None;
         };
-        let uuid = acting(host).filter(|&u| held(u))?;
+        let uuid = acting(host)?;
+        player_activity::record(host, uuid, ActivityEvent::Action(player_activity::USE));
+        if !held(uuid) {
+            return None;
+        }
         if state::with(|s| s.in_mode.contains(&uuid)) == Some(true)
             && event.hand == Hand::Main
             && let Some(tool) = event.stack.and_then(modes::tool_of)
@@ -1086,6 +1201,9 @@ impl Hooks for Mod {
         host: &mut dyn ServerHost,
         _event: &mut mod_api::AttackEntityEvent<'_>,
     ) -> Flow {
+        if let Some(uuid) = acting(host) {
+            player_activity::record(host, uuid, ActivityEvent::Action(player_activity::ATTACK));
+        }
         acting_held(host)
     }
 
@@ -1124,9 +1242,14 @@ impl Hooks for Mod {
     /// Nothing moves in their inventory or a container's. A mod's menu (`/invsee`) isn't asked.
     fn container_click(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::ContainerClickEvent<'_>,
     ) -> Flow {
+        player_activity::record(
+            host,
+            event.player,
+            ActivityEvent::Action(player_activity::INVENTORY),
+        );
         cancel(held(event.player))
     }
 
@@ -1135,9 +1258,11 @@ impl Hooks for Mod {
         host: &mut dyn ServerHost,
         event: &mut mod_api::CreativeSlotEvent<'_>,
     ) -> Flow {
-        let (locked, staff) =
-            state::with(|s| (s.frozen(event.player), s.in_mode.contains(&event.player)))
-                .unwrap_or_default();
+        let (locked, staff) = state::with(|s| {
+            let locked = s.frozen(event.player) || s.restores.contains(&event.player);
+            (locked, s.in_mode.contains(&event.player))
+        })
+        .unwrap_or_default();
         cancel(locked || staff && !modes::clears_non_kit_item(host, event))
     }
 
@@ -1242,7 +1367,7 @@ impl Hooks for Mod {
         let kit = event
             .item
             .stack(host)
-            .is_some_and(|stack| modes::tool_of(&stack).is_some());
+            .is_some_and(|stack| modes::is_kit(&stack));
         if !kit {
             return Flow::Continue;
         }
@@ -1257,9 +1382,10 @@ impl Hooks for Mod {
         event: &mut mod_api::LivingDropsEvent<'_>,
     ) -> Flow {
         if let Some(uuid) = event.player
-            && state::with(|s| s.in_mode.contains(&uuid)) == Some(true)
+            && state::with(|s| s.in_mode.contains(&uuid) || s.restores.contains(&uuid))
+                == Some(true)
         {
-            event.drops.retain(|d| modes::tool_of(&d.stack).is_none());
+            event.drops.retain(|d| !modes::is_kit(&d.stack));
             modes::died(uuid);
         }
         Flow::Continue
@@ -1308,6 +1434,26 @@ impl Hooks for Mod {
                     .is_some_and(|&u| damage_protected(s, u))
             }) == Some(true),
         )
+    }
+
+    /// The one fall after the kit's flight ends does no damage.
+    fn living_fall(
+        &self,
+        _context: &dyn mod_api::LoopContext,
+        event: &mut mod_api::LivingFallEvent<'_>,
+    ) -> Flow {
+        let Ok(entity) = i32::try_from(event.entity) else {
+            return Flow::Continue;
+        };
+        let protected = state::with(|s| {
+            let uuid = *s.entities.get(&entity)?;
+            Some(s.vanish.as_mut().ok()?.unprotect(uuid))
+        })
+        .flatten();
+        if protected == Some(true) {
+            event.multiplier = 0.0;
+        }
+        Flow::Continue
     }
 
     /// Mobs don't target vanished staff or staff in staff mode.
@@ -1422,6 +1568,76 @@ mod tests {
             Mod.player_command(host, &mut ran) == Flow::Continue,
             Mod.container_click(host, &mut clicked) == Flow::Continue,
         ]
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn closing_gives_stalled_writes_a_few_seconds_and_holds_no_lock() {
+        use std::io::Read;
+        use std::sync::mpsc;
+        use std::time::{Duration, Instant};
+        let _serial = state::test_serial();
+        let dir = store::scratch("close-stalled");
+        // Opening a pipe for writing waits for a reader.
+        let pipes = [dir.join(".xray.json.tmp")];
+        let mut state = State::open(&dir, None, Default::default(), Default::default());
+        for pipe in &pipes {
+            assert!(
+                std::process::Command::new("mkfifo")
+                    .arg(pipe)
+                    .status()
+                    .unwrap()
+                    .success()
+            );
+        }
+        state.xray_dirty = true;
+        state::set(Some(state));
+        let (done, closed) = mpsc::channel();
+        let started = Instant::now();
+        let closing = std::thread::spawn(move || {
+            close();
+            let _ = done.send(());
+        });
+        std::thread::sleep(Duration::from_millis(500));
+        let (answered, asked) = mpsc::channel();
+        std::thread::spawn(move || {
+            state::with(|_| ());
+            let _ = answered.send(());
+        });
+        let free = asked.recv_timeout(Duration::from_secs(1)).is_ok();
+        let in_time = closed.recv_timeout(Duration::from_secs(5)).is_ok();
+        let waited = started.elapsed();
+        // Let the writers go.
+        for pipe in &pipes {
+            if let Ok(mut reader) = std::fs::File::options().read(true).write(true).open(pipe) {
+                let _ = std::fs::remove_file(pipe);
+                std::thread::sleep(Duration::from_millis(100));
+                let mut rest = [0u8; 4096];
+                let _ = reader.read(&mut rest);
+            }
+        }
+        closing.join().unwrap();
+        assert!(free, "the state stayed locked");
+        assert!(in_time && waited < Duration::from_secs(5), "{waited:?}");
+    }
+
+    #[test]
+    fn closing_the_world_saves_the_mining_records_still_unsaved() {
+        let _serial = state::test_serial();
+        let dir = store::scratch("xray-close");
+        state::set(Some(State::open(
+            &dir,
+            None,
+            Default::default(),
+            Default::default(),
+        )));
+        state::with(|s| {
+            s.xray.players.entry(store::uuid_string(1)).or_default();
+            s.xray_dirty = true;
+        });
+        close();
+        let written: crate::xray::XrayState = store::read_json(&dir.join("xray.json")).unwrap();
+        assert_eq!(written.players.len(), 1);
     }
 
     #[test]
@@ -1550,7 +1766,11 @@ mod tests {
 
         // Vanish player 10 (not in staff mode and not frozen) and track both players' entities.
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.vanish
+                .as_mut()
+                .unwrap()
+                .set(10, "rdbt", Some(observer::Original::survival()))
+                .unwrap();
             s.entities.insert(100, 10);
             s.entities.insert(101, 11);
         });
@@ -1588,7 +1808,7 @@ mod tests {
 
         // Unvanishing restores normal damage.
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", false).unwrap();
+            s.vanish.as_mut().unwrap().set(10, "rdbt", None).unwrap();
         });
         assert!(!invulnerable_to(200, "minecraft:on_fire"));
         state::set(None);
@@ -1602,7 +1822,11 @@ mod tests {
         start(&dir);
 
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.vanish
+                .as_mut()
+                .unwrap()
+                .set(10, "rdbt", Some(observer::Original::survival()))
+                .unwrap();
         });
         assert!(state::with(|s| !s.in_mode.contains(&10) && !s.frozen(10)).unwrap());
 
@@ -1648,7 +1872,7 @@ mod tests {
 
         // Unvanishing restores item and XP pickup.
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", false).unwrap();
+            s.vanish.as_mut().unwrap().set(10, "rdbt", None).unwrap();
         });
         let mut restored_can_pickup = TriState::Default;
         let mut restored_pickup = mod_api::ItemPickedUpEvent {
@@ -1681,7 +1905,11 @@ mod tests {
         start(&dir);
 
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.vanish
+                .as_mut()
+                .unwrap()
+                .set(10, "rdbt", Some(observer::Original::survival()))
+                .unwrap();
             s.entities.insert(100, 10);
             s.entities.insert(101, 11);
         });

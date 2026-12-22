@@ -21,6 +21,23 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "37975602fded8bdf63a37b592d011be26c45d1b202af43021afafe6df6edc84f"
+changelog = """Inferium ore pair (0.2.40): mysticalagriculture:inferium_ore and deepslate_inferium_ore carried with blockstates/models/texture/loot (2..4 inferium_essence plain, ore on silk touch), c:ores/inferium block+item tags, 200-tick furnace smelt to 1 essence, pickaxe and stone-tool tags; in-game plain break drops 2 essence, silk drops one ore each, smelting completes in 200 ticks; 17 tests, red 51022324637 e2e failure, green 51023893630 Sengi + SELFTEST FAIL EXIT:1; fmt/clippy/package x2 325,554 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=33. Package sha256 37975602fded8bdf63a37b592d011be26c45d1b202af43021afafe6df6edc84f. Gaps: 2..5 break XP not expressible; ore worldgen not carried."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-22"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "c189a60d6a6ee1806824f241d85b50ed120a2caee2e030dba7ad7dc0d23d9631"
+changelog = """Prosperity material line (0.2.39): 864 carried files (ores, storage blocks, 12 crafts, recipes/tags/loot/smelting), 221/221 data_shape; 17 runtime tests; red 51004696750 e2e fail, green 51006032949 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 319,669 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 32 frames read-open/deleted. Package sha256 c189a60d6a6ee1806824f241d85b50ed120a2caee2e030dba7ad7dc0d23d9631.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-22"
 game = "26.3"

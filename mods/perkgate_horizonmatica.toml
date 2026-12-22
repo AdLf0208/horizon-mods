@@ -1,0 +1,31 @@
+id = "perkgate_horizonmatica"
+kind = "native-mod"
+name = "Perk Gate: Horizonmatica printer"
+summary = "On the Hub server, the Horizonmatica printer switches on only with the progression perk Printer. Does nothing elsewhere."
+description = """
+A small add-on for the Hub server. [Horizonmatica](https://playhorizon.dev/mods/horizonmatica) by keksi2k stays as it is: schematics, overlay, verifier and material lists work for everyone. Only its **printer** (automatic block placing) is kept off until the player has learnt the progression perk *Printer* on the server.
+
+Creative players and single player are not gated. It reads the perk list the server sends through `serverkeys`; Horizonmatica's own code is not changed.
+
+## What it does and doesn't do
+- **Network:** none of its own; it only reads what `serverkeys` received from the server.
+- **Files:** none.
+
+MIT licensed. The Ukrainian and Russian language files translate [Horizonmatica](https://github.com/keksi2k/horizonmatica)'s own texts (MIT, Copyright (c) 2026 keksi2k).
+"""
+authors = ["roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/perkgate-horizonmatica-horizon"
+icon = "icons/perkgate_horizonmatica.png"
+categories = ["utility"]
+tags = ["server", "perks", "add-on", "schematics"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-22"
+game = "26.3"
+file = "perkgate_horizonmatica-0.2.1.hmod"
+sha256 = "864475a371ed2f2f459eb37f72f096a07c05840da56391ffec9719ab2cd97c6e"
+changelog = "First registry release, for Horizon Nightly 2026-12-06 (11cd443)."

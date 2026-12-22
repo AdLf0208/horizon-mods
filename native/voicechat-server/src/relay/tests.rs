@@ -833,3 +833,16 @@ fn a_new_secret_does_not_refill_the_rate_buckets() {
     assert!(!st.spend_op(A));
     assert!(st.clients[&A].tokens < 1.0);
 }
+
+#[test]
+fn roster_only_tracks_requesters_and_drops_players_missing_from_the_tick() {
+    let s = server();
+    assert!(s.participants().is_empty());
+    ask_secret(&s, A);
+    ask_secret(&s, B);
+    assert_eq!(s.participants(), [A, B].into());
+    s.tick(world().into_iter().filter(|p| p.uuid != A).collect());
+    assert_eq!(s.participants(), [B].into());
+    s.message(A, proto::REQUEST_SECRET, &20i32.to_be_bytes());
+    assert!(for_player(&s.outgoing(64), A).is_empty());
+}

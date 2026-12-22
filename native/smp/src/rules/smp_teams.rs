@@ -1369,10 +1369,10 @@ mod tests {
     fn th_is_team_home() {
         let mut t = reds();
         say(&mut t, ALEX, 2, "team sethome base");
-        let (full, _) = run(&mut t, ALEX, 2, "team home base");
-        let (short, _) = run(&mut t, ALEX, 2, "th base");
-        assert!(!short.is_empty());
-        assert_eq!(format!("{short:?}"), format!("{full:?}"));
+        let full = run(&mut t, ALEX, 2, "team home base");
+        let short = run(&mut t, ALEX, 2, "th base");
+        assert!(matches!(short.1[..], [Act::Go { .. }]));
+        assert_eq!(short, full);
     }
 
     #[test]

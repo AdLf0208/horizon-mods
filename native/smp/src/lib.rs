@@ -105,7 +105,9 @@ impl Hooks for Mod {
         event: &mut mod_api::ReplaceVanillaCommandsEvent<'_>,
     ) {
         if !glue::disabled_words(host).contains(&"team") {
-            event.roots.extend(["team", "teammsg", "tm"].map(str::to_owned));
+            event
+                .roots
+                .extend(["team", "teammsg", "tm"].map(str::to_owned));
         }
     }
 

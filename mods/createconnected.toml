@@ -22,6 +22,39 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.13"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "a90ed47edf8777a364a831dd02e1065ddbb7abd18db270c52bfad073f289b13a"
+changelog = """Wrench turns the gearboxes too (0.1.13): runtime is_wrench_turnable and wrench_action use it, new unit test a_wrench_turns_the_gearboxes_too; e2e slice-15 phase with mob_griefing=false guard so the ender dragon cannot destroy the rig (harness fix, no product behaviour changed); 57 tests (+1, red 51022653704 56 passed/1 failed, intermediate e2e red 51025568902, green 51034005298 GitHub; fmt/clippy/package x2 66,211 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 a90ed47edf8777a364a831dd02e1065ddbb7abd18db270c52bfad073f289b13a."""
+
+[[versions]]
+version = "0.1.12"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "c8c02e606458e8613a83f58dec579e769eaa2bc0354a955227634de92fea5736"
+changelog = """Non-cross junction sneak-wrench dismantle (0.1.12): IWrenchable.onSneakWrenched inherited by parallel/six-way gearbox, kinetic bridge, bridge destination retarget; runtime is_dismantleable + DismantleAction destination_source, bridge_source_at, shared BridgeLink predicate; 56 tests (+2, red 51013100270 fmt-only then 51015712655 54 passed/2 failed, green 51016995725 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 65,690 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 4 frames read-open/deleted). Package sha256 c8c02e606458e8613a83f58dec579e769eaa2bc0354a955227634de92fea5736."""
+
+[[versions]]
+version = "0.1.11"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "bc9f92fa2dc06c1d2ec68611bdf327108650023e97fdffb252c2adb38a47cfc2"
+changelog = """Plain cross sneak-wrench dismantle (0.1.11): DismantleAction/dismantle_action (sneak wrench plain cross only; survival drops, creative none; non-sneak/encased/other none), right_click_block block_drops -> destroy_block -> give_stack (destroy before hand-over); 52 tests (+2, red 51002409775 50 passed/2 failed, fmt red 51004655599, e2e glue red 51005398024 fixed), green 51006974372 GitHub (fmt/clippy/package x2 64,438 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 bc9f92fa2dc06c1d2ec68611bdf327108650023e97fdffb252c2adb38a47cfc2."""
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "2c81aee72168147966cac8e9a7e309ed411d1e5d4d639019c43c76acb1756481"
+changelog = """Wrench turns on the cross family (0.1.10): runtime cross axis turn rules and sneaking guard; wrench east turns cross_connector axis y->z and back with shear pin fwd, stick unchanged, encased variant turns keeping id, sneak wrench strips; 50 tests (+2 red 50989196597 48 passed/2 failed, earlier fmt red 50987886109), green 50994321288 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted; e2e attempt 50991241613 readout flake kept). Package sha256 2c81aee72168147966cac8e9a7e309ed411d1e5d4d639019c43c76acb1756481.
+"""
+
+[[versions]]
 version = "0.1.9"
 published = "2026-12-22"
 game = "26.3"
