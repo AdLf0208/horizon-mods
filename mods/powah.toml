@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.76"
+published = "2026-12-22"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "c73a767f000429e30e103c1761b4c55e6d28748105b2dfad4b62e8bdd8bc95d2"
+changelog = """Magmator + thermo generator tank-area click (0.2.76): shared tank_button rectangles + magmator_tank_button/thermo_tank_button, energy_screen_click handles tank area, tank_capacity, shared machine_menu_button/tile_tank_menu_button; 263 tests (+4 incl 2 runtime at todo, red 51002082667 259 passed/4 failed), green 51009036599 GitHub + SELFTEST=magmatortankclick EXIT:1; earlier green attempts 51003554244/51005782447 disclosed; fmt/clippy/package x2 917,876 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 41 frames read-open/deleted. Package sha256 c73a767f000429e30e103c1761b4c55e6d28748105b2dfad4b62e8bdd8bc95d2."""
+
+[[versions]]
 version = "0.2.75"
 published = "2026-12-22"
 game = "26.3"
