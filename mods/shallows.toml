@@ -1,0 +1,38 @@
+id = "shallows"
+kind = "shader"
+name = "Shallows"
+summary = "A lightweight shader for Horizon, designed around natural lighting, expressive water, and a faithful vanilla aesthetic."
+description = """
+Shallows keeps the original block textures and biome colors. Its native Horizon shaders let you tune the view from both sides of the water.
+
+- In shallow water, you can see seagrass and gravel beneath the reflections of trees on the bank.
+- In the rain, rings spread across the surface. Look up from underwater to see them bend the sky. Nearby logs, stone and farmland catch the rain too.
+- On a sunny dive, the clouds fade from view while a soft glow lingers in the direction of the sun.
+
+You can tune water clarity, rain and shadows separately. For a lighter GPU load, turn off Shore Reflections (SSR) or lower Shadow Resolution.
+
+The launcher installs the English edition. For Chinese settings, use the [简体中文版](https://github.com/HellOwhatAs/Shallows/blob/main/README.zh-CN.md) instead. Keep one edition installed.
+
+Some servers restrict visual enhancements. Check the server rules before enabling optional effects in multiplayer.
+"""
+authors = ["HellOwhatAs"]
+owners = ["HellOwhatAs"]
+owner_ids = [88815487]
+license = "MIT"
+source = "https://github.com/HellOwhatAs/Shallows"
+icon = "icons/shallows.png"
+categories = ["vanilla-like", "reflections", "shadows"]
+tags = ["water", "underwater", "rain", "ripples", "reflections", "shadows", "clouds", "lightweight"]
+screenshots = [
+    "screenshots/shallows/1.jpg", "screenshots/shallows/2.jpg",
+    "screenshots/shallows/3.jpg", "screenshots/shallows/4.jpg",
+    "screenshots/shallows/5.jpg", "screenshots/shallows/6.jpg",
+    "screenshots/shallows/7.jpg", "screenshots/shallows/8.jpg",
+]
+
+[[versions]]
+version = "0.3.52"
+published = "2026-12-20"
+game = "26.3"
+file = "Shallows-0.3.52.hshader"
+sha256 = "0806d45611c8583353ef088749f3f72dd0705c2eb6f53818eb821150592a79d0"

@@ -17,6 +17,23 @@ icon = "icons/handcrafted.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.22"
+published = "2026-12-21"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "e6c16ba2ca298f61ab6a4212aeb4216b04b4eda6e78cdd47e4f61f32e7282a23"
+changelog = """Seven storage families' hopper faces: runtime storage_hopper_access + test; support; e2e hopper legs (push above, pull below, control). 53 tests, 0 clippy warnings; hosted red 50733221142 (E0425 cannot find storage_hopper_access EXIT:101), green product 50745420535 / acceptance 50754380453 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (hopper above after [null x5]; cupboard slot 0 after push diamond x1; hopper below after diamond x1; cupboard slot 0 after pull null; control hopper over a plain table kept its diamond), inverted SELFTEST FAIL EXIT:1 (observed handcrafted:white_bowl[pieces=2], selftest must fail). Package built twice byte-identical (652,312 B, sha256 e6c16ba2ca298f61ab6a4212aeb4216b04b4eda6e78cdd47e4f61f32e7282a23), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.21"
+published = "2026-12-21"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "4a25d1af0a0145b6ab90d5fae9a784ab68feada8f7c3db50f45f3596dd135a2d"
+changelog = """Crockery combo comparator output: COMBO_SLOTS, combo_signal, ComboPart comparator hooks + tick publish; one-slot container signal (documented extension; upstream Java combo answers no comparator); 52 tests, 0 warnings; hosted red 50718203924 (51 passed 1 failed), green 50720846174 SHOT_GATE=PASS frames=19 (read-open/deleted), default e2e PASS EXIT:0 (empty combo wire power 0 -> white bowl insert power 1 -> take bowl power 0; spruce differentials, wrong-material controls empty, unknown refused) and SELFTEST EXIT:1. Package built twice byte-identical (651,507 B, sha256 4a25d1af0a0145b6ab90d5fae9a784ab68feada8f7c3db50f45f3596dd135a2d), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.1.20"
 published = "2026-12-20"
 game = "26.3"
