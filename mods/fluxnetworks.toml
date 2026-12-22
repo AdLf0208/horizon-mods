@@ -31,6 +31,41 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-22"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "97c53f9fb24a14598043dc15f73509cebe27e68ba69a60521a6c6aac4f528eb6"
+changelog = """Device menu on every device type (0.2.37): menu_device_kind classifies plug, point, controller, basic and gargantuan storage (37-slot device menu, stone control playing); 140 tests; red 50945427951 E0425 menu_device_kind EXIT:101; green 50947923722 on GitHub (fmt/clippy EXIT:0, 140 passed, 0 warnings, package x2 identical 235,804 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1, 23 frames); family counterfactual 50962598634 on Sengi SELFTEST=menu-every-device FAIL EXIT:1; 6 frames read-open/deleted; controller/plug/point/basic/gargantuan storage screen:container 37 slots, stone controls screen:playing. Package sha256 97c53f9fb24a14598043dc15f73509cebe27e68ba69a60521a6c6aac4f528eb6.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-22"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "31f8ecfaabc609968670e3fe2b87e671ef0e2a56cd882c13a2548b9b51bc2a63"
+changelog = """The device menu open refusal for a blocked player (0.2.36): routing fix to PlayerRef::tell for device_right_click refusal; runtime device_open_refusal/ACCESS_DENIED + unit test; e2e MA0-MA6 (blocked click screen playing with access-denied lines 0->1, USER opens container 37 slots, menu-place/pickup differentials); 139 tests. Red 50826070958 (6 E0425 EXIT:101) + e2e reds 50836485761/50850852578; green 50927024630 (fmt/clippy EXIT:0, 139 passed, 0 warnings, package x2 identical 235,317 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST EXIT:1, 22 frames) + family run 50933283300 (SELFTEST=menu-open-access FAIL EXIT:1, 22 frames), all 44 frames read-open/deleted. Package sha256 31f8ecfaabc609968670e3fe2b87e671ef0e2a56cd882c13a2548b9b51bc2a63.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "84cacc88c12af199ea2dcc224e0840554b2760842325abee7dec2b4a8e0f898c"
+changelog = """Device access check on the menu: menu_cell_limit_for / menu_cell_pickup rules + menu_access_allowed, menu_slot_rules, menu_slot_pickup glue enforce BLOCKED/USER cell placement and take permissions; phases MA0-MA4 in game (blocked placement refused container empty carried flux_dust x16, USER placement lands container flux_dust x16 carried empty, blocked take refused cell 16 cursor empty, USER take allowed cell empty cursor 16). Red hosted 50683762495 (6x E0425 EXIT:101); intermediate attempts recorded (fmt 50686044963, unit 50687905442, e2e 50690009643/50709637955/50713483889/50717720403/50728033583/50737883865/50746124197/50753414350/50766684100); green 50785122561 (138 passed 0 failed, clippy 0 warnings, package x2 identical 234,369 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1); family 50798259332 (SELFTEST=menu-access FAIL EXIT:1, SHOT_GATE=PASS 1 frame read-open/deleted). Package sha256 84cacc88c12af199ea2dcc224e0840554b2760842325abee7dec2b4a8e0f898c."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "bf90ecc2e37413de0df50b4c0ffdfeabcb66b34d1e181105c33eb812a1094309"
+changelog = """Device menu surface: every device and controller declares one-slot block container with content menu type fluxnetworks:device_menu; DeviceMenuPart::menu_slot_rules governs cell (menu_cell_limit: mod items engine limit, others 0); block entity part lays out screen and right_click_block opens it via Player::open_menu; 137 tests, 0 warnings; hosted red 50634996961 (four E0425 menu_cell_limit), green 50667664286 SHOT_GATE=PASS frames=19 default e2e PASS EXIT:0 and SELFTEST=menu-surface 50672625190 EXIT:1. Package built twice byte-identical (233,010 B, sha256 bf90ecc2e37413de0df50b4c0ffdfeabcb66b34d1e181105c33eb812a1094309), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-20"
 game = "26.3"

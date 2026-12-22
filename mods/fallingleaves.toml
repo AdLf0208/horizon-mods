@@ -14,6 +14,31 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.22.0"
+published = "2026-12-21"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "b1c144da677b3681f4b7424a04c264e15f02b54a66617c0a4509394d1d92c467"
+changelog = """Modded leaf ids on the client ambient path: leaf_plan(config, block_id, spawner, tagged) gives an unknown block in #minecraft:leaves the default entry (regular kind, regular base chance) instead of LeafKind::None; spawner_kind reused (jungle zero factor still sheds nothing, known leaves keep kind, leafSettings entry still wins); ambient_leaf and /fallingleaves chance read leaves tag before plan; 76 tests, 0 warnings; hosted red 50698592858 (75 passed 1 failed), green 50712446254 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (tagged_leaves base=0.013333 factor=2.6 chance=0.034667; plain_leaves base=0 factor=1 chance=0; MT0=3550->MT1=3705 tagged sheds; MU0=3709->MU1=3709 untagged flat) and SELFTEST EXIT:1. Package built twice byte-identical (59,928 B, sha256 b1c144da677b3681f4b7424a04c264e15f02b54a66617c0a4509394d1d92c467), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.21.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "bcf1d5cc37dbd761334a117e57bdc534b4e775461d810009c455aeb6708b56a7"
+changelog = """registerParticles consumed: spawn_allowed = enabled && register_particles gates should_spawn/decay_trials/hit_burst_enabled, describe prints registerParticles; ambient leaf and snow routes gate on spawn_allowed; 75 tests, 0 warnings; hosted red 50677040138 (74 passed 1 failed), green 50678016496 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (registerParticles=false counts flat C_R0=1159 S_R0=276 -> C_R1=1159 S_R1=276; restored true grows C_R2=1160 S_R2=278 -> C_R3=1228 S_R3=357) and SELFTEST EXIT:1 with 44 inversions. Package built twice byte-identical (59,253 B, sha256 bcf1d5cc37dbd761334a117e57bdc534b4e775461d810009c455aeb6708b56a7), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.20.0"
+published = "2026-12-20"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "59f0338f115eae1c3314d6a57289127f881be8c23edb990d65d0b6d13372d06c"
+changelog = """Hit snow burst on the client: LeafPart::on_block_state_change queues position+old state in BREAK_SNOW_QUEUE, client_tick_pre runs six-trial binomial via hit_snow_trials(config) (6 when hit burst enabled and snowflake rate nonzero else 0) with client snowy_at/room_below reads spawning flakes through add_particle; removed server break_block hook and top_block_is_snow_server; 74 tests, 0 warnings; hosted red 50648298168 (73 passed 1 failed), green 50649464488 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (snow-break 380->384, no-snow 384 flat, server-write 384 flat) and inverted SELFTEST EXIT:1 with 42 inversions. Package built twice byte-identical (58,719 B, sha256 59f0338f115eae1c3314d6a57289127f881be8c23edb990d65d0b6d13372d06c), check/fits EXIT:0.
+"""
+
+[[versions]]
 version = "0.19.0"
 published = "2026-12-20"
 game = "26.3"
