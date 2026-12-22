@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "5f975144b2f99dfc9d310cd682a16b93a8e8c8207e9b06f6012b5e5eb6484f7b"
+changelog = """The tank's cross-dimension sharing (0.2.35): support.rs tank_shown fixed with is_none_or so the client copy is re-sent on first tick; e2e cross-dimension tank leg; manifests 0.2.35. In game run 50859892106: info-end-tank(0,100,8) public / 1 (1000 / 16000 mB minecraft:water), info-end-tank(8,100,8) public / 2 (0 / 16000 mB empty), water pixels in band public/1=2372 public/2=0; default e2e PASS EXIT:0, inverted SELFTEST=xdimtank fails EXIT:1. Pre-fix run 50842549469 exported tank-xdim-end-public1.png empty shell vs 0 pixels (red 0 vs 2372); fmt red 50856398361; final green 50859892106 (86 passed 0 failed, clippy 0 warnings, package x2 identical 159,751 B, CHECK/FITS EXIT:0, SHOT_GATE=PASS 39 frames, 2 frames read-open/deleted). Package sha256 5f975144b2f99dfc9d310cd682a16b93a8e8c8207e9b06f6012b5e5eb6484f7b."""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-21"
 game = "26.3"
