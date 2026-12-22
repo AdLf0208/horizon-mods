@@ -1,0 +1,34 @@
+id = "waila"
+kind = "native-mod"
+name = "Waila"
+summary = "Shows what block or creature you are looking at, its mod, its health and the right tool."
+description = """
+Shows what block or creature you are looking at, its mod, its health and the right tool.
+
+- A small box with the name and mod of what you are looking at, the tool that mines it and the breaking progress.
+- With the mod on the server too: a creature's health and the energy, fluids and items a block holds.
+- Choose its position and which lines to show.
+- New code written for Horizon, inspired by the idea of the "What Am I Looking At" mods; it includes no code or assets from them.
+
+## Multiplayer
+
+Block contents and health are shown only if the server has installed the mod. Some servers may still disallow HUD mods: check the rules first.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/waila"
+icon = "icons/waila.png"
+categories = ["utility"]
+tags = ["hud", "information"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "waila-0.1.0.hmod"
+sha256 = "ce8661676ed5a045a25bba7f9d608bde041d760fd2459338ab074d5a5c3af3f7"
+changelog = "First release."
