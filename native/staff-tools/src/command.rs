@@ -142,16 +142,7 @@ pub fn run(
     let actor = &actor;
     match literals.as_slice() {
         ["staff"] | ["staff", "help"] => {
-            let allowed = actor.uuid.is_none_or(|uuid| {
-                perm::NODES
-                    .iter()
-                    .any(|(node, level)| *level > 0 && perm::has(host, uuid, node))
-            });
-            if allowed {
-                send_help(host);
-            } else {
-                actor.answer(host, "no-permission", &[]);
-            }
+            send_help(host, actor, source);
         }
         ["vanish"] => actions::vanish_command(host, actor, false),
         ["vanish", "list"] => actions::vanish_command(host, actor, true),
@@ -758,98 +749,197 @@ fn send_usage(host: &mut dyn ServerHost, syntax: &str, cmd: &str, desc: &str) {
     let _ = host.commands().feedback(help_row(syntax, cmd, false, desc));
 }
 
-fn send_help(host: &mut dyn ServerHost) {
-    let mut title_style = TextStyle::default();
-    title_style.color = Some("gold".into());
-    title_style.bold = Some(true);
-    let _ = host
-        .commands()
-        .feedback(Text::literal("Staff Tools").with_style(title_style));
+fn help_lines(mut allowed: impl FnMut(&str) -> bool) -> Vec<Text> {
     let rows = [
-        ("/vanish", "/vanish", true, "hide from non-staff players"),
         (
+            perm::VANISH,
+            "/vanish",
+            "/vanish",
+            true,
+            "vanish or become visible again",
+        ),
+        (
+            perm::VANISH,
+            "/vanish list",
+            "/vanish list",
+            true,
+            "list vanished players",
+        ),
+        (
+            perm::INVSEE,
             "/invsee <player>",
             "/invsee ",
             false,
             "inspect and edit a player's inventory",
         ),
         (
+            perm::ENDERSEE,
             "/endersee <player>",
             "/endersee ",
             false,
             "inspect and edit a player's ender chest",
         ),
         (
-            "/invrestore <player> [list|history|<index>]",
+            perm::INVRESTORE,
+            "/invrestore <player> [list|history|<index>] [force]",
             "/invrestore ",
             false,
             "restore a pre-death snapshot",
         ),
         (
+            perm::REPORTS,
             "/reports menu",
             "/reports menu",
             true,
             "open the player reports chest menu",
         ),
         (
+            perm::REPORTS,
+            "/reports [page]",
+            "/reports",
+            true,
+            "read player reports",
+        ),
+        (
+            perm::FREEZE,
             "/freeze <player>",
             "/freeze ",
             false,
-            "hold a player in place (or /unfreeze)",
+            "hold a player in place",
         ),
-        ("/sc [message]", "/sc", true, "toggle or send staff chat"),
         (
+            perm::FREEZE,
+            "/freeze list",
+            "/freeze list",
+            true,
+            "list frozen players",
+        ),
+        (
+            perm::FREEZE,
+            "/unfreeze <player>",
+            "/unfreeze ",
+            false,
+            "release a frozen player",
+        ),
+        (
+            perm::CHAT,
+            "/sc [message]",
+            "/sc",
+            true,
+            "toggle or send staff chat",
+        ),
+        (
+            perm::SOCIALSPY,
             "/socialspy",
             "/socialspy",
             true,
             "toggle private message spy",
         ),
-        ("/staffmode", "/staffmode", true, "toggle staff mode tools"),
         (
+            perm::MODE,
+            "/staffmode",
+            "/staffmode",
+            true,
+            "toggle staff mode tools",
+        ),
+        (
+            perm::LAG,
             "/hotchunks [filter]",
             "/hotchunks",
             true,
             "inspect loaded chunks by entity or block load",
         ),
         (
+            perm::LAG,
             "/staff lag profile [seconds]",
             "/staff lag profile ",
             false,
             "profile chunks, entities, and mods",
         ),
         (
+            perm::LAG,
+            "/staff lag [chunks [filter]]",
+            "/staff lag",
+            true,
+            "show server load and hot chunks",
+        ),
+        (
+            perm::LAG,
+            "/staff lag report",
+            "/staff lag report",
+            true,
+            "read the profiler report",
+        ),
+        (
+            perm::LAG,
+            "/staff lag stop",
+            "/staff lag stop",
+            false,
+            "stop profiling",
+        ),
+        (
+            perm::LASTPOS,
             "/staff lastpos <player>",
             "/staff lastpos ",
             false,
             "view a player's last recorded position",
         ),
         (
+            perm::LOG,
             "/staff log [player] [page]",
             "/staff log",
             true,
             "read the staff action log",
         ),
         (
+            perm::XRAY,
             "/staff xray [player]",
             "/staff xray",
             true,
             "review mining patterns and buried finds",
         ),
         (
+            perm::XRAY,
             "/staff xray reset <player>",
             "/staff xray reset ",
             false,
             "reset a player's stored X-ray counters",
         ),
         (
+            perm::PURGE,
             "/staff purge <player>",
             "/staff purge ",
             false,
             "purge a player's staff records",
         ),
     ];
-    for (syntax, cmd, run, desc) in rows {
-        let _ = host.commands().feedback(help_row(syntax, cmd, run, desc));
+    let mut visible = Vec::new();
+    for (node, syntax, cmd, run, desc) in rows {
+        if allowed(node) {
+            visible.push(help_row(syntax, cmd, run, desc));
+        }
+    }
+    visible
+}
+
+fn send_help(host: &mut dyn ServerHost, actor: &Actor, source: &CommandSource) {
+    let visible = help_lines(|node| match actor.uuid {
+        Some(_) if node == perm::LAG => lag::authorized(host, source),
+        Some(uuid) => perm::has(host, uuid, node),
+        None => source.permission().level() >= perm::level(node),
+    });
+    if visible.is_empty() {
+        actor.answer(host, "no-permission", &[]);
+        return;
+    }
+    let mut title_style = TextStyle::default();
+    title_style.color = Some("gold".into());
+    title_style.bold = Some(true);
+    let _ = host
+        .commands()
+        .feedback(Text::literal("Staff Tools").with_style(title_style));
+    for row in visible {
+        let _ = host.commands().feedback(row);
     }
 }
 
@@ -900,5 +990,18 @@ pub fn open_menus(host: &mut dyn ServerHost) {
     }
     for (viewer, page) in ready {
         menu::open_reports(host, viewer, page);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn report_access_is_distinct_from_reviewing_reports() {
+        assert!(help_lines(|node| node == perm::REPORT).is_empty());
+        let rows = help_lines(|node| node == perm::REPORTS);
+        let commands: Vec<_> = rows.iter().map(|row| row.children[0].plain()).collect();
+        assert_eq!(commands, ["/reports menu", "/reports [page]"]);
     }
 }

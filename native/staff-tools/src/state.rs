@@ -66,6 +66,11 @@ pub struct State {
     pub entities: HashMap<i32, u128>,
     /// The online players in staff mode.
     pub in_mode: BTreeSet<u128>,
+    /// Vanished players currently in spectator mode.
+    pub observers: BTreeSet<u128>,
+    /// Temporary Observer sessions awaiting a loaded landing spot on login.
+    pub returning_on_join: BTreeSet<u128>,
+    pub before_kit: HashMap<u128, crate::observer::Original>,
     /// Joined players whose saved inventory hasn't been looked at yet (they were dead).
     pub restores: BTreeSet<u128>,
     /// Staff in staff mode who tossed a kit item: the kit is filled up at the tick's end.
@@ -91,8 +96,8 @@ pub struct State {
     pub invsee_close_due: BTreeSet<u128>,
     /// In-flight two-phase cross-region invsee stack moves.
     pub invsee_moves: Vec<crate::invsee_glue::CrossMove>,
-    /// The report menus open: viewer → (window, page).
-    pub report_menus: HashMap<u128, (i32, usize)>,
+    /// Open report lists and read-only container previews, keyed by viewer.
+    pub menus: HashMap<u128, crate::menu::View>,
     pub report_menus_pending: Vec<(u128, usize)>,
     /// Where each frozen player online is held: (dimension, feet). A teleport that isn't a staff
     /// command (an ender pearl thrown before the freeze, a portal they stood in) is undone.
@@ -157,6 +162,9 @@ impl State {
             toggles,
             entities: HashMap::new(),
             in_mode: BTreeSet::new(),
+            observers: BTreeSet::new(),
+            returning_on_join: BTreeSet::new(),
+            before_kit: HashMap::new(),
             restores: BTreeSet::new(),
             restock_due: BTreeSet::new(),
             kit_used: HashMap::new(),
@@ -170,7 +178,7 @@ impl State {
             invsee_redraw_due: BTreeSet::new(),
             invsee_close_due: BTreeSet::new(),
             invsee_moves: Vec::new(),
-            report_menus: HashMap::new(),
+            menus: HashMap::new(),
             report_menus_pending: Vec::new(),
             anchors: HashMap::new(),
             pull_back: Vec::new(),
@@ -200,6 +208,15 @@ impl State {
 
     pub fn vanished(&self, uuid: u128) -> bool {
         self.vanish.as_ref().is_ok_and(|v| v.is(uuid))
+    }
+
+    pub fn observing(&self, uuid: u128) -> bool {
+        self.vanished(uuid) && self.observers.contains(&uuid)
+    }
+
+    pub fn reset_observer(&mut self, uuid: u128) {
+        self.observers.remove(&uuid);
+        self.returning_on_join.remove(&uuid);
     }
 
     /// Cuts the records down to `MAX_PLAYERS` once there are over `xray_trim_over`.

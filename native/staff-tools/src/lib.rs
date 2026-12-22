@@ -28,6 +28,7 @@ mod messages;
 mod migrate;
 mod modes;
 mod nbt_codec;
+mod observer;
 mod perm;
 mod player_activity;
 use player_activity::Event as ActivityEvent;
@@ -57,6 +58,9 @@ const PLAYER: &str = "minecraft:player";
 /// Saves what is unsaved and drops the state, waiting `save::CLOSE_WAIT` for the writer.
 fn close() {
     state::with(|s| {
+        if let Ok(vanish) = &mut s.vanish {
+            vanish.retry();
+        }
         if s.xray_dirty {
             s.save_xray();
         }
@@ -75,14 +79,24 @@ fn cancel(canceled: bool) -> Flow {
     }
 }
 
-/// Frozen, or in staff mode: their hands are off the world.
+/// Observers and frozen players have their hands off the world. The staff kit stays locked.
 fn held(uuid: u128) -> bool {
-    state::with(|s| s.frozen(uuid) || s.in_mode.contains(&uuid)) == Some(true)
+    state::with(|s| {
+        s.frozen(uuid)
+            || s.in_mode.contains(&uuid)
+            || s.restores.contains(&uuid)
+            || s.observing(uuid)
+    }) == Some(true)
 }
 
 /// Frozen, in staff mode, or vanished: never pick up dropped items or XP orbs.
 fn no_pickup(uuid: u128) -> bool {
-    state::with(|s| s.frozen(uuid) || s.in_mode.contains(&uuid) || s.vanished(uuid)) == Some(true)
+    state::with(|s| {
+        s.frozen(uuid)
+            || s.in_mode.contains(&uuid)
+            || s.restores.contains(&uuid)
+            || s.vanished(uuid)
+    }) == Some(true)
 }
 
 /// Staff in staff mode, vanished staff, and (when configured) frozen players take no damage.
@@ -349,6 +363,17 @@ impl Hooks for Mod {
                 state::with(|s| s.restock_due.extend(keep));
             }
         }
+        let protected = state::with(|s| s.vanish.as_ref().map(|v| v.protected_players()).ok())
+            .flatten()
+            .unwrap_or_default();
+        for uuid in protected {
+            let Some(player) = host.player(uuid) else {
+                continue;
+            };
+            if state::is_local_player(host, player) && player.level(host) == Some(level) {
+                observer::settle_fall(host, player);
+            }
+        }
         // Per-second region-local housekeeping: lost-power flight/mode cleanup, staff-mode
         // restore retries, and vanish fire/air protection run in each player's owning region.
         let Some((epoch, second_seeded, pending_uuids, sample_tick)) = state::with(|s| {
@@ -397,10 +422,10 @@ impl Hooks for Mod {
                     return None;
                 }
                 s.player_second.insert(uuid, epoch);
-                Some((s.restores.contains(&uuid), s.vanished(uuid)))
+                Some(s.restores.contains(&uuid))
             })
             .flatten();
-            let Some((needs_restore, vanished)) = todo else {
+            let Some(needs_restore) = todo else {
                 continue;
             };
             actions::drop_lost_powers(host, uuid);
@@ -408,7 +433,8 @@ impl Hooks for Mod {
             if needs_restore {
                 modes::restore(host, uuid);
             }
-            if vanished {
+            if state::with(|s| s.vanished(uuid)) == Some(true) {
+                observer::maintain(host, player);
                 let entity = player.entity();
                 if entity.fire_ticks(host).is_some_and(|t| t > 0) {
                     entity.clear_fire(host);
@@ -432,6 +458,9 @@ impl Hooks for Mod {
             let second = s.ticks % 20 == 0;
             if second {
                 s.second_epoch = s.second_epoch.wrapping_add(1);
+                if let Ok(vanish) = &mut s.vanish {
+                    vanish.retry();
+                }
                 // A save waiting for a thread that didn't start.
                 s.xray_saver.revive();
             }
@@ -564,17 +593,11 @@ impl Hooks for Mod {
         for uuid in online {
             if let Some(player) = host.player(uuid) {
                 if state::is_local_player(host, player) {
-                    let todo = state::with(|s| {
-                        if s.player_second.get(&uuid) == Some(&epoch) {
-                            return None;
-                        }
-                        s.player_second.insert(uuid, epoch);
-                        Some(s.vanished(uuid))
-                    })
-                    .flatten();
-                    if let Some(vanished) = todo {
+                    let due = state::with(|s| s.player_second.insert(uuid, epoch) != Some(epoch));
+                    if due == Some(true) {
                         actions::drop_lost_powers(host, uuid);
-                        if vanished {
+                        if state::with(|s| s.vanished(uuid)) == Some(true) {
+                            observer::maintain(host, player);
                             let entity = player.entity();
                             if entity.fire_ticks(host).is_some_and(|t| t > 0) {
                                 entity.clear_fire(host);
@@ -591,23 +614,34 @@ impl Hooks for Mod {
                 } else {
                     far_pending.push(uuid);
                 }
-                let key = state::with(|s| {
-                    if s.frozen(uuid) {
-                        Some("frozen-bar")
-                    } else if s.vanished(uuid) {
-                        Some("vanish-subtitle")
-                    } else {
-                        None
-                    }
-                })
-                .flatten();
-                if let Some(key) = key {
-                    let _ = player.action_bar(host, message(key, &[]));
-                }
+                observer::show_hint(host, player);
             }
         }
         if !far_pending.is_empty() {
             state::with(|s| s.second_pending.extend(far_pending));
+        }
+    }
+
+    fn player_game_mode_cause(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerGameModeCauseEvent<'_>,
+    ) {
+        if matches!(event.cause, "command" | "switcher") {
+            observer::manual_change(host, event.player);
+        }
+    }
+
+    fn player_spawn_location(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerSpawnLocationEvent<'_>,
+    ) {
+        // Restore visibility before the join announcement and first Tab packet.
+        if state::with(|s| s.vanished(event.player)) == Some(true)
+            && let Some(player) = host.player(event.player)
+        {
+            player.hide_node(host, Some(&perm::node(perm::VANISH_SEE)));
         }
     }
 
@@ -627,6 +661,10 @@ impl Hooks for Mod {
             s.activity.remove(&uuid);
             s.entities.insert(entity, uuid);
             s.online_names.insert(uuid, name.to_owned());
+            s.reset_observer(uuid);
+            if s.vanished(uuid) {
+                s.returning_on_join.insert(uuid);
+            }
             s.xray.set_name(uuid, name);
             (s.vanished(uuid), s.frozen(uuid))
         }) else {
@@ -635,8 +673,14 @@ impl Hooks for Mod {
         if vanished {
             actions::apply_vanish(host, uuid, true);
         }
+        observer::confirm(host, uuid);
         actions::drop_lost_powers(host, uuid);
+        observer::leave_spectator(host, uuid);
         modes::restore(host, uuid);
+        if vanished && state::with(|s| s.vanished(uuid)) == Some(true) {
+            observer::maintain(host, player);
+            observer::show_hint(host, player);
+        }
         if frozen {
             actions::hold(host, uuid);
             tell(host, uuid, message("frozen-you", &[]));
@@ -666,7 +710,7 @@ impl Hooks for Mod {
         invsee_glue::left(host, uuid);
         if state::with(|s| s.in_mode.contains(&uuid)) == Some(true) {
             let actor = Actor::player(host, uuid);
-            modes::leave(host, &actor, uuid, false);
+            modes::leave(host, &actor, uuid, false, true);
         }
         let position = host.player(uuid).and_then(|p| {
             let [x, y, z] = p.entity().position(host)?;
@@ -703,21 +747,26 @@ impl Hooks for Mod {
     ) {
         let uuid = event.player;
         state::with(|s| {
+            if let Ok(vanish) = &mut s.vanish {
+                vanish.retry();
+            }
             s.aim.forget(uuid);
             s.entities.retain(|_, u| *u != uuid);
             s.activity.remove(&uuid);
             s.online_names.remove(&uuid);
             s.in_mode.remove(&uuid);
-            s.restores.remove(&uuid);
-            s.restock_due.remove(&uuid);
-            s.player_second.remove(&uuid);
+            s.reset_observer(uuid);
+            s.before_kit.remove(&uuid);
             s.second_pending.remove(&uuid);
-            s.kit_used.remove(&uuid);
             s.teleport_visits.remove(&uuid);
             for visits in s.teleport_visits.values_mut() {
                 visits.remove(&uuid);
             }
-            s.report_menus.remove(&uuid);
+            s.restores.remove(&uuid);
+            s.restock_due.remove(&uuid);
+            s.player_second.remove(&uuid);
+            s.kit_used.remove(&uuid);
+            s.menus.remove(&uuid);
             s.anchors.remove(&uuid);
         });
     }
@@ -753,6 +802,10 @@ impl Hooks for Mod {
         }
         if vanished {
             actions::apply_vanish(host, uuid, true);
+            if let Some(player) = host.player(uuid) {
+                observer::maintain(host, player);
+                observer::show_hint(host, player);
+            }
         }
         // A frozen player who died is held where they respawned.
         actions::anchor(host, uuid);
@@ -1043,9 +1096,10 @@ impl Hooks for Mod {
         };
         let uuid = event.click.player;
         player_activity::record(host, uuid, ActivityEvent::Action(player_activity::USE));
-        let Some((frozen, in_mode, vanished)) =
-            state::with(|s| (s.frozen(uuid), s.in_mode.contains(&uuid), s.vanished(uuid)))
-        else {
+        let Some((frozen, in_mode, vanished)) = state::with(|s| {
+            let hands_off = s.frozen(uuid) || s.restores.contains(&uuid);
+            (hands_off, s.in_mode.contains(&uuid), s.vanished(uuid))
+        }) else {
             return Flow::Continue;
         };
         if !(frozen || in_mode || vanished) {
@@ -1060,7 +1114,7 @@ impl Hooks for Mod {
         // a container without opening it: its lid and sound would tell everyone.
         let looks =
             !frozen && modes::peek(host, uuid, event.click.pos, event.click.hand == Hand::Main);
-        if frozen || looks {
+        if frozen || looks || state::with(|s| s.observing(uuid)) == Some(true) {
             *event.cancellation_result = InteractionResult::Fail;
             return Flow::Cancel;
         }
@@ -1204,9 +1258,11 @@ impl Hooks for Mod {
         host: &mut dyn ServerHost,
         event: &mut mod_api::CreativeSlotEvent<'_>,
     ) -> Flow {
-        let (locked, staff) =
-            state::with(|s| (s.frozen(event.player), s.in_mode.contains(&event.player)))
-                .unwrap_or_default();
+        let (locked, staff) = state::with(|s| {
+            let locked = s.frozen(event.player) || s.restores.contains(&event.player);
+            (locked, s.in_mode.contains(&event.player))
+        })
+        .unwrap_or_default();
         cancel(locked || staff && !modes::clears_non_kit_item(host, event))
     }
 
@@ -1311,7 +1367,7 @@ impl Hooks for Mod {
         let kit = event
             .item
             .stack(host)
-            .is_some_and(|stack| modes::tool_of(&stack).is_some());
+            .is_some_and(|stack| modes::is_kit(&stack));
         if !kit {
             return Flow::Continue;
         }
@@ -1326,9 +1382,10 @@ impl Hooks for Mod {
         event: &mut mod_api::LivingDropsEvent<'_>,
     ) -> Flow {
         if let Some(uuid) = event.player
-            && state::with(|s| s.in_mode.contains(&uuid)) == Some(true)
+            && state::with(|s| s.in_mode.contains(&uuid) || s.restores.contains(&uuid))
+                == Some(true)
         {
-            event.drops.retain(|d| modes::tool_of(&d.stack).is_none());
+            event.drops.retain(|d| !modes::is_kit(&d.stack));
             modes::died(uuid);
         }
         Flow::Continue
@@ -1377,6 +1434,26 @@ impl Hooks for Mod {
                     .is_some_and(|&u| damage_protected(s, u))
             }) == Some(true),
         )
+    }
+
+    /// The one fall after the kit's flight ends does no damage.
+    fn living_fall(
+        &self,
+        _context: &dyn mod_api::LoopContext,
+        event: &mut mod_api::LivingFallEvent<'_>,
+    ) -> Flow {
+        let Ok(entity) = i32::try_from(event.entity) else {
+            return Flow::Continue;
+        };
+        let protected = state::with(|s| {
+            let uuid = *s.entities.get(&entity)?;
+            Some(s.vanish.as_mut().ok()?.unprotect(uuid))
+        })
+        .flatten();
+        if protected == Some(true) {
+            event.multiplier = 0.0;
+        }
+        Flow::Continue
     }
 
     /// Mobs don't target vanished staff or staff in staff mode.
@@ -1689,7 +1766,11 @@ mod tests {
 
         // Vanish player 10 (not in staff mode and not frozen) and track both players' entities.
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.vanish
+                .as_mut()
+                .unwrap()
+                .set(10, "rdbt", Some(observer::Original::survival()))
+                .unwrap();
             s.entities.insert(100, 10);
             s.entities.insert(101, 11);
         });
@@ -1727,7 +1808,7 @@ mod tests {
 
         // Unvanishing restores normal damage.
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", false).unwrap();
+            s.vanish.as_mut().unwrap().set(10, "rdbt", None).unwrap();
         });
         assert!(!invulnerable_to(200, "minecraft:on_fire"));
         state::set(None);
@@ -1741,7 +1822,11 @@ mod tests {
         start(&dir);
 
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.vanish
+                .as_mut()
+                .unwrap()
+                .set(10, "rdbt", Some(observer::Original::survival()))
+                .unwrap();
         });
         assert!(state::with(|s| !s.in_mode.contains(&10) && !s.frozen(10)).unwrap());
 
@@ -1787,7 +1872,7 @@ mod tests {
 
         // Unvanishing restores item and XP pickup.
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", false).unwrap();
+            s.vanish.as_mut().unwrap().set(10, "rdbt", None).unwrap();
         });
         let mut restored_can_pickup = TriState::Default;
         let mut restored_pickup = mod_api::ItemPickedUpEvent {
@@ -1820,7 +1905,11 @@ mod tests {
         start(&dir);
 
         state::with(|s| {
-            s.vanish.as_mut().unwrap().set(10, "rdbt", true).unwrap();
+            s.vanish
+                .as_mut()
+                .unwrap()
+                .set(10, "rdbt", Some(observer::Original::survival()))
+                .unwrap();
             s.entities.insert(100, 10);
             s.entities.insert(101, 11);
         });

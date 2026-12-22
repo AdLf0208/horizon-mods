@@ -5,9 +5,11 @@ with operator levels, and with a permission handler such as `permissions` when o
 
 ## Commands
 
+`/staff` or `/staff help` lists the staff commands you can use. Players can use `/report` for reporting instructions.
+
 | Command | Node | Without a handler | What it does |
 |---|---|---|---|
-| `/vanish`, `/vanish list` | `staff-tools.vanish` | op 3 | out of the Tab list and the world for everyone without `staff-tools.vanish.see` (op 3); lasts over a rejoin and a restart |
+| `/vanish`, `/vanish list` | `staff-tools.vanish` | op 3 | Keep your hotbar and fly while hidden from everyone without `staff-tools.vanish.see` (op 3) across rejoins and restarts |
 | `/invsee <player>` | `staff-tools.invsee` | op 3 | their inventory in a chest menu, online or off; click to take or put a stack |
 | `/endersee <player>` | `staff-tools.endersee` | op 3 | the same for their ender chest |
 | `/invrestore <player> list`, `/invrestore <player> history`, `/invrestore <player> [index] [force]` | `staff-tools.invrestore` | op 3 | list, restore, or review who restored a player's pre-death inventory, armor, offhand, and XP (last 10 deaths saved automatically) |
@@ -112,14 +114,33 @@ attacking, no clicking in their inventory or containers, no picking up, and no c
 usual. The mod never changes their inventory. They take no damage while frozen (`/kill` and the void still apply). The freeze
 holds over leaving, rejoining and restarts until `/unfreeze`, and an offline player can be frozen.
 
+`/unfreeze` takes the player's name, their UUID, or the name they were frozen under, so a player who renamed while
+frozen can still be let go. `/freeze list` shows who is frozen.
+
 ## Staff mode
 
-`/staffmode` saves your inventory to disk and gives you the kit: vanish toggle, freeze (right-click a player),
-inventory (right-click a player; aimed by where you look, within 5 blocks, since the game doesn't tell mods of a click on a player) and random teleport. While in it you have night vision (full brightness, without particles or an icon), you can fly, and you can't build, use entities, attack,
-pick up or move items, and you take no damage. Right-clicking a chest or other container shows what is in it
-without opening it (no lid, no sound), as a menu you can't take from; doors, buttons and levers still work. A kit item you drop vanishes and comes back to its slot. It also vanishes you (`[staff_mode] vanish`).
+`/vanish` keeps your game mode, inventory and tools and lets you fly. Sneak works normally.
+Manual game mode changes with `/gamemode` or F3+F4 persist through rejoining and leaving vanish.
+While vanished, spectator mode lets you observe unseen (Observer). Other game modes keep your tools available (Interact).
 
-`/staffmode` again gives your inventory back. So does leaving the server. After a crash it comes back at your next
+Run `/vanish` again to appear and restore your flight settings. Flight ends where you are, and your next fall
+does no damage: until you stand, swim or climb, or for 60 seconds. Inside blocks or over the void you're told to
+land first.
+
+If `vanish.json` can't be written, a mode change stays in memory and is written again every second. A restart can
+still beat that, so at the first join afterwards you never get back a more powerful game mode than the one the
+server saved for you.
+
+`/staffmode` saves your inventory to disk and gives you the kit with vanish, freeze, inventory inspection
+and random teleport. It starts vanish when `[staff_mode] vanish` is enabled and you have
+permission. In Interact, right-click a player within five blocks to use freeze or inventory inspection.
+In staff mode you have night vision (full brightness, without particles or an icon), you can fly, and the kit is
+protected in both modes. Building, attacks, item pickup and inventory moves
+stay disabled. Right-click a chest to inspect its contents silently. Doors, buttons and levers work in Interact.
+
+`/staffmode` again gives your inventory back and ends the kit's flight and spectator the same way. So does leaving
+the server. Losing the permission does too; if you're then inside blocks or over the void, or you disconnect there,
+you're put back where you entered staff mode (else at the world spawn). A game mode someone else set stays. After a crash the inventory comes back at your next
 join. If the server's own save of you turns out to be from before you entered, that save is kept as it is (it
 matches the world, which rolled back too) and the mod's copy is set aside as
 `staffmode/<uuid>.<time>.bak`. Items something else gave you while in staff mode stay yours.
@@ -128,13 +149,9 @@ Leaving the server doesn't end a vanish: only `/vanish` and `/staffmode` do. A v
 players who can't see them as an unsigned line (a signed one fails validation for a player who doesn't know the
 sender), and a container they right-click is shown the same silent way.
 
-## Known limit
-
-A vanish is applied to a player once they have joined, so after a **server restart** a vanished player's first join
-is announced. Rejoins while the server runs stay quiet.
-
-`/unfreeze` takes the player's name, their UUID, or the name they were frozen under, so a player who renamed while
-frozen can still be let go. `/freeze list` shows who is frozen.
+The mod requests visibility filtering during spawn and reapplies it on login.
+Whether the first join announcement and player list update are hidden after a restart
+depends on when the server makes the player available to the spawn hook.
 
 ## Purge
 
