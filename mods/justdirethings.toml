@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "justdirethings.hmod"
+sha256 = "d86707a73ad71174a5679b2f8e1d5479ed24d7c6967f9a1179e2d3871baa6b2b"
+changelog = """The Clicker (0.2.26): runtime rules + 8 clicker tests, ClickerPart, machine slot, /justdirethings clicker, info line, clickert1 assets/data, e2e phase. In game: air cell not clicked; lever flipped by slot flint and steel (clicked 1, last consumed); stone broken once by slot pickaxe (clicked 2, last consumed, click attack). Red iterations 50784427016, 50787592146, 50800764591, 50812569764, 50823914669, 50839637207, 50849715903, 50851033745; green 50856007982 (113 passed 0 failed, clippy 0 warnings, package x2 identical 179,710 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 d86707a73ad71174a5679b2f8e1d5479ed24d7c6967f9a1179e2d3871baa6b2b."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-21"
 game = "26.3"
