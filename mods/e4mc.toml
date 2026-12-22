@@ -1,0 +1,47 @@
+id = "e4mc"
+kind = "native-mod"
+name = "e4mc (Horizon port)"
+summary = "Open to LAN, and anyone can join: a public e4mc.link address for your world. Unofficial Horizon port of e4mc by skyevg (MIT)."
+description = """Unofficial port of [e4mc](https://github.com/vgskye/e4mc-minecraft-architectury) by skyevg to [Horizon](https://github.com/horizon-rust/horizon). Not made or endorsed by skyevg or e4mc.link.
+
+Open your world to LAN (Esc → Open to LAN) and a few seconds later chat shows a public `*.e4mc.link` address. Anyone can join it from any Minecraft client: vanilla, Fabric or Horizon. Click the address to copy it.
+
+- `/e4mc stop` closes the address (players who joined through it are disconnected), `/e4mc start` opens it again, `/e4mc copy` copies it, `/e4mc status` says what it is doing, `/e4mc start <port>` shares a given port.
+- Settings: turn off automatic sharing, or hide the address in chat for streaming.
+
+## Network access
+
+This mod connects to the internet, which is what it is for:
+
+- `https://broker.e4mc.link/getBestRelay` (HTTPS), to pick the nearest e4mc relay, when you open a world to LAN or run `/e4mc start`.
+- That relay (an `*.e4mc.link` host) over QUIC, for as long as the world is shared. Players who join your address reach your world through it.
+- It listens for your own world's LAN announcement on 224.0.2.60:4445 and connects to your LAN world on 127.0.0.1.
+
+Nothing else is sent. The relays are run by e4mc.link, not by this port.
+
+## Differences from the Fabric mod
+
+- No Dialtone (e4mc's optional peer-to-peer mode): every player goes through the relay.
+- No restored `/ban`, `/whitelist` and `/pardon` on LAN worlds.
+- Horizon's launcher refuses mods that compile ring or aws-lc, and rustls always lists ring, so the mod has its own TLS 1.3 client (`src/tls13.rs`, `src/https.rs`) on RustCrypto. Certificates are checked by rustls-webpki against the Mozilla roots (webpki-roots). It is tested against rustls servers (ECDSA, Ed25519, RSA) and RFC 9001's test vectors.
+
+## Licence
+
+MIT, as the original: LICENSE in the source keeps skyevg's copyright notice. Small parts are adapted from quinn (MIT, LICENSE-quinn-MIT.txt); see NOTICE. The icon is e4mc's, from its MIT repository.
+"""
+authors = ["skyevg (original e4mc)", "Joshua (Horizon port)"]
+owners = ["ImJustJoshiin"]
+owner_ids = [128088240]
+license = "MIT"
+source = "https://github.com/ImJustJoshiin/e4mc-rust"
+icon = "icons/e4mc.png"
+categories = ["social", "utility"]
+tags = ["port", "horizon", "multiplayer", "lan"]
+
+[[versions]]
+version = "6.2.3"
+published = "2026-12-20"
+game = "26.3"
+file = "e4mc-6.2.3.hmod"
+sha256 = "d20ffc20b73ed1122da001d71127f3f85f8ebe88bceb5b6e97d7cc6071c549e3"
+changelog = "First Horizon release: port of e4mc 6.2.3 (relay sharing; no Dialtone)."
