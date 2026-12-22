@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-22"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "d58766843dcab783ec907cf30bfe13e85f09d2ef8c9bb92fdd4c9a8827d00fdd"
+changelog = """Extension fluid handler + fluid move upgrades (0.2.25): controller extension delegates FLUIDS to its controller (bucket click fills linked fluid_1 1000/32000 water and returns empty bucket; unlinked extension control keeps bucket); puller/pusher fluid move behaviors with 500 mB cap and pull target order; two new runtime rules. Red hosted 50799070478 (128 passed 2 failed EXIT:101; earlier 50791150163, 50803601670, 50809198004); green 50811031811 (130 passed 0 failed, clippy 0 warnings, package x2 identical 311,434 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic inversion EXIT:1); family inversions 50849451087 extensionfluid EXIT:1 and 50859930021 fluidmove EXIT:1; 15 frames read-open/deleted. Package sha256 d58766843dcab783ec907cf30bfe13e85f09d2ef8c9bb92fdd4c9a8827d00fdd."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-21"
 game = "26.3"
