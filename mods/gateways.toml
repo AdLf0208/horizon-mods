@@ -38,6 +38,15 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5cbb887989e9238dde8348949ebe18227ace16c513ea097266b7552080a5505a"
+changelog = """Tick-freeze holds gateway record (0.2.35): server running-state atomic cached from server_tick phase; on_server_tick/world_running; level_tick early return while frozen; /tick step N advances exactly N ticks; unfreeze resumes; in-game frozen 100 ticks timer 994->994 aggregate 1000->1000, step1 994->993, step5 993->988, unfreeze 988->968; 130 tests (+1); red 50971128652 (E0425/E0433 unit EXIT:101); green 50972934605 GitHub (fmt/clippy EXIT:0, 130 passed, 0 warnings, package x2 identical 110,266 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 18 frames read-open/deleted). Package sha256 5cbb887989e9238dde8348949ebe18227ace16c513ea097266b7552080a5505a.
+"""
+
+[[versions]]
 version = "0.2.34"
 published = "2026-12-21"
 game = "26.3"
