@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.39"
+published = "2026-12-22"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "500922f17669e9bcf5c666f6209565e6e9fedf8dbd2af3ef9d18edb2e6773fd2"
+changelog = """Pearl injector GUI (0.1.39): menu pearl_injector_menu with 18 pearl-only slots, InjectorMenuPart/InjectorPart screen, shared injector_slot_accepts rule, empty-hand click opens menu; in-game phase FM screen 300-317 54 slots, pearl into slot 300 accepted injector reads 1, stone refused in slot 301; red run 50849382428 (269 passed / 2 failed new tests), green run 50982534394 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, 271 tests, e2e PASS EXIT:0, SHOT_GATE frames=11, SELFTEST=injector-gui FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 500922f17669e9bcf5c666f6209565e6e9fedf8dbd2af3ef9d18edb2e6773fd2.
+"""
+
+[[versions]]
 version = "0.1.38"
 published = "2026-12-21"
 game = "26.3"
