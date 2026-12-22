@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.60"
+published = "2026-12-22"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "89c63abb029e470c3eeebb3afce33ee04ffdb9095efc4d77bc3a6e597fd0a191"
+changelog = """Hydra data model + twilight prediction rows (0.2.60): hydra model row and its twilight prediction table (sim cost 2560, base 1, hydra_trophy x4/hydra_chop x24/fiery_blood x16 rows); in-game self-aware hydra model runs twice (FE -611,840 each; base slot x27 then x28; fabricator consumes predictions with output unchanged; absent IDs refused); 88 tests +1 red run 50979175524 (87 passed / 1 failed), green 50980004209 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE frames=1, 1 frame read-open/deleted). Package sha256 89c63abb029e470c3eeebb3afce33ee04ffdb9095efc4d77bc3a6e597fd0a191.
+"""
+
+[[versions]]
 version = "0.2.59"
 published = "2026-12-22"
 game = "26.3"
