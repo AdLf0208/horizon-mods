@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "1c484641cbc670945bf4ce553638ae439a8d0c7a960bab8fb75fca029f6686ea"
+changelog = """The store's flush on world save and menu close (0.2.23): flush_store runtime and e2e leg; manifests 0.2.23. In game run 50840803388: redstone deposited inside debounce window absent before ctl save and present after; SIGKILL + relaunch kept gold + redstone and lost unflushed quartz; emerald absent before ctl close and present after; default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 47 frames read-open/deleted. Red 50796536578 (E0425 flush_store EXIT:101; fmt 50794810813); intermediate harness reds 50803188402/50815962549; green 50840803388 (93 passed 0 failed, clippy 0 warnings, package x2 identical 93,887 B, CHECK/FITS EXIT:0). Package sha256 1c484641cbc670945bf4ce553638ae439a8d0c7a960bab8fb75fca029f6686ea.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-18"
 game = "26.3"

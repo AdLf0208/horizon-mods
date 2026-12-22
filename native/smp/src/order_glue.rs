@@ -182,7 +182,6 @@ enum Action {
     Buy(u64, Button),
     Cancel(u64),
     Claim,
-    Close,
 }
 
 pub(super) struct View {
@@ -444,8 +443,6 @@ pub(super) fn open(
     );
     slots[51] = Some(g.with_lore(mail_btn, &mail_lore));
     actions.insert(51, Action::Claim);
-    slots[52] = Some(g.button(smp_style::icons::CLOSE, "Close", "red"));
-    actions.insert(52, Action::Close);
     // Reuse a window only when every click still refers to the same order
     // and quote. A queued click cannot accept a price or quantity change.
     if let Some(view) = smp.order_menus.get(&who)
@@ -717,11 +714,6 @@ pub(super) fn clicked(g: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32) {
                     "Offer filled or expired. Check the new prices.".into(),
                 )]
             }
-        }
-        Action::Close => {
-            g.native_close_menu(uuid);
-            smp.order_menus.remove(&uuid);
-            return;
         }
     };
     if let Err(err) = open(g, smp, uuid, location, Some(window)) {
