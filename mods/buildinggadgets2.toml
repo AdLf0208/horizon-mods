@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "32f7fb6994e67e36c645575bd5c6fb0e91760512bc028d32e89c7b0f9a68cd9e"
+changelog = """Destination fluid rule + exchange block-entity refusal (0.2.20): valid_destination fluid clause and exchange refuses block entities (DestroyFacts.block_entity, exchange_valid, has_block_entity support read); 120 tests (+4); red 50956705922 (116 passed, 2 failed EXIT:101); green 50966079314 on Sengi (fmt/clippy EXIT:0, 120 passed, 0 warnings, package x2 identical 136,618 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST all 31 phases rejected EXIT:1, 5 frames read-open/deleted); fixed e2e water rig 50958026801. Package sha256 32f7fb6994e67e36c645575bd5c6fb0e91760512bc028d32e89c7b0f9a68cd9e.
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-19"
 game = "26.3"
