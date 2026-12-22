@@ -43,6 +43,20 @@ screenshots = [
 ]
 
 [[versions]]
+version = "1.1.2"
+published = "2026-12-22"
+game = "26.3"
+file = "voice_chat.hmod"
+sha256 = "ee62e95b9c0e41317ffdd18668f30a394762e35c46b8b140f5bda536969f4ec7"
+signature = """
+untrusted comment: Voice Chat 1.1.2 package
+RUTft2SHrHvrqYCENl8xSHs1UX2QkyUq74xsgFTLj2qNW2r9EoGCLuNolhF6mg4e0kV3BmPwDPrQ7znHzv2hoXoyS/e7VQx4bww=
+trusted comment: timestamp:1797961317	file:voice_chat.hmod	hashed
+M2bRbBWV0unE3JVte0RECl4mz2RU+QLcyYIKfnQd/FX7dzPtR8ze6P5AM0fqrGxIe5oh5g2y7KJzY08bzT1lBg==
+"""
+changelog = "Fixes Horizon Launcher failing to build 1.1.1: the bundled dependency versions now match the pinned Horizon SDK. Everything else is the same as 1.1.1."
+
+[[versions]]
 version = "1.1.1"
 published = "2026-12-22"
 game = "26.3"
