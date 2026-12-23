@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-23"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "4a7801f2f5152b3da2abc80742d9b2ca6746cf9540bfe2e5518368df14436263"
+changelog = """Soldering recipe-selection screen (0.2.13): runtime button grid + selection_order + soldering list encode/decode (4 new tests, 101->105), support on_menu_extra_data, screen_draw/screen_click/menu_button shared selection path, lib.rs menu_extra_data hook; in game all 24 buttons select their own recipe, latch crafted consuming quarter slab + 3 redstone, bundled cable post assembles from its ingredients, dirt inventory yields no result; red 51035518423 (21 E0425), fmt red 51040940565, green 51042510299 GitHub (105 passed, 0 clippy warnings; package x2 287,538 B/CHECK/FITS EXIT:0; e2e PASS EXIT:0; SELFTEST FAIL EXIT:1; SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 4a7801f2f5152b3da2abc80742d9b2ca6746cf9540bfe2e5518368df14436263. Gaps: payment one tick late; multi-count result pays once; result ordering by item id; hexidecrubrometer not carried; client prediction sees main inventory only."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-22"
 game = "26.3"
