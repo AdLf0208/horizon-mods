@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "be1d6f545017831e18f7d3d4adfea8bd8f4651422ae18eaa4941cc0280439b29"
+changelog = """Advanced solar generator block-entity shape at c666da0: ADVANCED_SOLAR_SHAPE carries upstream BlockShapes.ADVANCED_SOLAR_GENERATOR's 17 boxes after move(0,1,0), rotated by SolarFacing; the tick publishes BlockEntityShapes (outline = collision) via BlockEntityRef::set_shapes through block_entity_identity; data declares shapes_from_block_entity; /mekanismgenerators shape <pos> prints outline and collision box counts/boxes from the level shape tables. In game the readout is outline 26 boxes, collision 26 boxes, union [-16,-15,-16,32,33,32], volume 5628.0000; the player-drop differential stops at 102.0625 where a full cube stops at 101.0; inverted SELFTEST=shape fails EXIT:1. Red 51397308119; hosted green run 51408494183 (GitHub ubuntu-24.04): 184 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 275,533 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 be1d6f545017831e18f7d3d4adfea8bd8f4651422ae18eaa4941cc0280439b29.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-23"
 game = "26.3"
