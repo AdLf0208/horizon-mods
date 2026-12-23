@@ -20,6 +20,15 @@ tags = ["port", "horizon"]
 
 
 [[versions]]
+version = "0.1.28"
+published = "2026-12-23"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "cf6825849807f8739a93a580f2232b1cee7a02979b610808bfa62ee8e7d95b79"
+changelog = """moreoverlays 0.1.28: number renderer independence from spawn_line_width — runtime NUMBER_STROKE_WIDTH (2 px, jar default) used by plan_numbers glyph strokes while plan_light crosses still follow the config width; e2e expect_same helper + two number-mode phases in scale_width_leg at width 2 and 64. Hosted green run 51432790688 (GitHub ubuntu-24.04): 139 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 79,212 B sha256 cf6825849807f8739a93a580f2232b1cee7a02979b610808bfa62ee8e7d95b79, CHECK/FITS EXIT:0, default e2e PASS EXIT:0 (number green 983->983 while crosses grew 837->3270), inverted SELFTEST EXIT:1 (207 assertions), 8 frames read-open/deleted + 57 prior-run measurement frames read-open/verdict/deleted, SHOT_GATE=PASS; red 51431418483 (138 passed/1 failed).
+"""
+
+[[versions]]
 version = "0.1.26"
 published = "2026-12-23"
 game = "26.3"
