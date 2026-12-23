@@ -20,6 +20,15 @@ icon = "icons/createdieselgenerators.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.14"
+published = "2026-12-23"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "5f7dcf1853ffc7d354d2ecb19da9af22185c5b70c86959ed3e3c09c1fe0d5299"
+changelog = """Oil scanner client half: item_model_property oil_scanner_state -> rotating/none/medium/high range_dispatch models driven by stored scan state, plus c666da0 re-cut (PlacementSource helpers, neighbor_changed LevelWriteHost, ModEnergyBuffer.facing). Hosted green run 51348336440 (GitHub): 74 tests, fmt/clippy clean, package built twice byte-identical 168,211 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=1 EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS; scanner_model family inversion 51352877607 FAIL EXIT:1. In game states: searching 0 rotating, high 3 high, empty 1 none, low 2 medium, stick/empty hand refused. Package sha256 5f7dcf1853ffc7d354d2ecb19da9af22185c5b70c86959ed3e3c09c1fe0d5299.
+"""
+
+[[versions]]
 version = "0.1.13"
 published = "2026-12-22"
 game = "26.3"
