@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-23"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "71ffd07267f1b63166392cfc47dd1cc9a353dc7d9b60fe186c51774d4dfabb2f"
+changelog = """botanypots 0.2.42: remaining four crops — runtime Crop table 69->73 with bamboo (dirt), chorus_flower (#botanypots:soil/end + carried loot table as drops), pitcher_plant (dirt, flower-or-pod seeds), sea_pickle (water), plus new unit test and coral census updated to 14 water crops; carry now 1378 files 0 pending incl data/botanypots/loot_table/botanypots/minecraft/crop/chorus_flower.json; e2e five new pots/phases + chorus-flower-pot frame and wider apron. Hosted green run 51434519572 (GitHub ubuntu-24.04): 78 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 550,063 B sha256 71ffd07267f1b63166392cfc47dd1cc9a353dc7d9b60fe186c51774d4dfabb2f, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS; red 51411435621 (77 passed/1 failed).
+"""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-23"
 game = "26.3"
