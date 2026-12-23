@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-23"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "4a01b32981c9ca83eb2ba00b5bfad4932a36141b9d1eabbd634e84a9cc5c97cb"
+changelog = """Grid redstone mode (0.2.50): grid redstone mode setting high/low/ignore gating the grid's work, comparator dust line and view parsed differentials; in game HIGH/LOW/IGNORE modes + dust line power 15->14 and the command refuses an unknown mode by name; 238 tests (+1, red 51023160751 237 passed/1 failed a_grid_setting_writes_its_redstone_mode, fmt red 51025001388, harness flake 51025912915, green 51033576029 GitHub 238 passed 0 clippy warnings + SELFTEST=gridredstone FAIL EXIT:1; fmt/clippy/package x2 818,003 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 29 frames read-open/deleted). Package sha256 4a01b32981c9ca83eb2ba00b5bfad4932a36141b9d1eabbd634e84a9cc5c97cb. Gaps: wired on drive and grid only; state_property pin gap; comparator reads last tick."""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-22"
 game = "26.3"
