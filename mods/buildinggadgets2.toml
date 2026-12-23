@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "e36db6bf1bbff0979915e48da78000e5bdc62fae226d75a0212ac8a3831eb5f1"
+changelog = """buildinggadgets2 0.2.26: anchored-list replay for Copy/Cut — runtime copy_plan/cut_plan return the saved anchor list when non-empty (BaseMode.collect), else 0.2.25 centring, with 2 tests; support `anchor save` collects the Copy/Cut plan at the looked-at block into ANCHOR_LIST (upstream PacketAnchor collects only for building/exchange; port command stand-in covers all five gadgets, recorded deviation); e2e copy_anchor_list phase (PHASES=42). Hosted green run 51438755305 (GitHub ubuntu-24.04): 142 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 148,076 B sha256 e36db6bf1bbff0979915e48da78000e5bdc62fae226d75a0212ac8a3831eb5f1, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (120 assertions rejected), 5 frames read-open/deleted, SHOT_GATE=PASS; red 51435476468 (140 passed/2 failed).
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-23"
 game = "26.3"
