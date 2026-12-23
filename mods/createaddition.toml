@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-23"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "d42df61f6b3dc2bc8ba564be6c680d8429df131fe4de4ba4cb5d8b048d62cb22"
+changelog = """createaddition 0.2.19: gauge needle quad corner fix — push_gauge fourth corner was at − along + side but engine fans quad (0,1,2)+(0,2,3), so corners must be one cycle at + (along − side) (old corner drew a wedge twice the jar's length whose visible half flipped with fill); new unit test a_gauges_needle_quad_is_the_jars_rectangle_from_the_pivot; e2e gauge phase (one formed accumulator at 0/1,000,000/2,000,000 FE parsed via /createaddition info plus block-removed differential) and held-wire phase (festive spool, parsed /createaddition signals pending 0/1/0) in same offscreen capture session. Hosted green run 51446614989 (GitHub ubuntu-24.04): 120 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 223,585 B sha256 d42df61f6b3dc2bc8ba564be6c680d8429df131fe4de4ba4cb5d8b048d62cb22, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 7 frames read-open/deleted, SHOT_GATE=PASS (gauge empty 188 px, half 198 up, full 180 down; held preview 0 -> 206 green -> 5); red 51431495884 (119 passed/1 failed).
+"""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-23"
 game = "26.3"
