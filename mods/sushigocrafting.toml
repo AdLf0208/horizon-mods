@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-23"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "56e03e6a39b6c1ce52c3c9174748460b0d800f0b0c409dcf59bcd50a63424a91"
+changelog = """Item_amount container-loot leg at c666da0: runtime container_loot_seed (FNV-1a over table/dimension/origin/opener/ordinal, SplitMix64-finalised) and container_amounts (one JavaRandom per fill in roll order, cut_amount per AmountItem, nothing for other items), both unit tested; loot.rs resolve_amount_keys resolves the 12 AmountItem keys at registration into a OnceLock and container_filled implements the stamped container_loot_filled hook with FILLS ordinal seeding the port stream; carried harness chest tables amount/plain; G4 chest leg opens via ctl interact and reads SNBT; SELFTEST=loot inversion. Red 51399871280 (128 passed; 2 failed, both new tests); hosted green run 51405294055 (GitHub ubuntu-24.04): 130 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 435,249 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (cheese chest carries sushigocrafting:amount 222; stick chest has no components), inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=47 with 2 read-open/deleted, verdict recorded. Package sha256 56e03e6a39b6c1ce52c3c9174748460b0d800f0b0c409dcf59bcd50a63424a91.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-23"
 game = "26.3"
