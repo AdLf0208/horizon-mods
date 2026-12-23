@@ -1,0 +1,39 @@
+id = "oniricraft"
+kind = "native-mod"
+name = "Oniricraft"
+summary = "Sleep and enter a distorted dream of the place around your bed, full of anomalies to find."
+description = """
+Sleep and enter a distorted dream of the place around your bed, full of anomalies to find.
+
+- Each dream copies the area around your bed and changes it according to what you did in the last days of play.
+- Find anomalies to earn time and Lucidity. A dream starts with 60 seconds and each anomaly adds 30.
+- Essences, the Mask of Morpheus, Oneiric Incense, a Dreamer Level and a Codex (J) that records what you find.
+- Dying in a dream leaves after-effects when you wake up.
+- Your recent play history is kept in your player data in the world; it is not sent anywhere else. Settings in `config/oniricraft-common.toml`.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change.
+
+## Language
+
+Part of the in-game text is in Spanish only for now.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/oniricraft"
+icon = "icons/oniricraft.png"
+categories = ["adventure", "magic"]
+tags = ["dream", "dimension", "exploration"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "oniricraft-0.1.0.hmod"
+sha256 = "6956cb63eaa30c4ce43aa0000f39efc9a255aa67f867ed0f4997b14b2ac6726b"
+changelog = "First release."

@@ -1,0 +1,44 @@
+id = "player_activity"
+kind = "mod"
+name = "Player Activity"
+summary = "See what your friends are up to: the chest, inventory or crafting screen they have open, with its items and cursor, and who is typing or away."
+description = """See what your friends are up to in [Horizon](https://github.com/horizon-rust/horizon).
+
+- **Open screens:** the screen a player has open floats in front of them: their inventory, a chest, a crafting table, a furnace, an anvil and so on, with its title, items and cursor. Point at an item and others see its tooltip too, in your language. The inventory shows the player with their skin, armor, dyes and armor trims.
+- **Chatting and away:** dots float over players who are typing, and Zzz over players who are away. Away players are also marked in the Tab list.
+- **Poses:** hands and heads move to match.
+
+## Using it
+
+- The server and everyone who wants to see or share activity need the mod, in the same version.
+- A screen faces the player who has it open, so look over their shoulder to read it, or turn on "Screens on both sides".
+- In Options > Mods you can turn each part off, stop sharing your items or your activity, or change how long it takes to count as away.
+
+What you type is never sent, only that you are typing. While sharing is on, players near you see the items on the screen you have open.
+
+## Not available
+
+- Enchantment glint and potion colors on the items, and elytra and capes on the player.
+
+## Credit and license
+
+Inspired by [What Are They Up To (Watut)](https://modrinth.com/mod/what-are-they-up-to) by Corosus. This is independent new code. It contains none of that mod's code, text, sounds or images, and its author did not make or endorse it.
+
+MIT license. The icon is a pixelated screenshot of the mod in the game. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+"""
+authors = ["ImJustJoshiin"]
+owners = ["ImJustJoshiin"]
+owner_ids = [128088240]
+license = "MIT"
+source = "https://github.com/ImJustJoshiin/player-activity-horizon"
+icon = "icons/player_activity.png"
+categories = ["social", "utility"]
+tags = ["horizon", "multiplayer", "inventory", "activity"]
+
+[[versions]]
+version = "0.9.1"
+published = "2026-12-22"
+game = "26.3"
+file = "player_activity-0.9.1.hmod"
+sha256 = "98ad197db116e6a7dfa90b69629ac4b76caa26086a39b9008b4ad19adc1d7369"
+changelog = "First release."

@@ -220,7 +220,6 @@ impl Roulette {
             for c in &mut cells[36..45] {
                 *c = filler("minecraft:gray_stained_glass_pane");
             }
-            cells[36] = icon("minecraft:arrow", "Back to the table", Color::White);
             cells[40] = pocket(0, t.bet == Some(Bet::Number(0)));
             return;
         }
@@ -344,10 +343,6 @@ pub fn click(seat: &mut Seat, slot: usize) -> Click {
         let bet = match slot {
             0..36 => Bet::Number(slot as u8 + 1),
             40 => Bet::Number(0),
-            36 => {
-                seat.view = View::Roulette;
-                return Click::Show;
-            }
             _ => return Click::Nothing,
         };
         t.bet = Some(bet);

@@ -1,0 +1,53 @@
+id = "let_me_despawn"
+kind = "native-mod"
+name = "Let Me Despawn"
+summary = "Let mobs that picked up or equipped items despawn naturally again."
+description = """
+When a mob is given an item and the mob equips or picks it up it becomes
+persistent in the world and will not despawn naturally. One of the largest
+contributors to entity lag in Minecraft are persistent mobs, and mods make it
+worse by adding and spawning more mobs.
+
+LMD tweaks the despawn check to allow mobs that pick up or equip items from the
+ground to naturally despawn like any other mob. Any picked up or equipped item
+is dropped back on the ground when the entity despawns, to make sure you don't
+lose your items in case the mob picks them up after your death.
+
+You can still prevent mobs from naturally despawning by naming them with a name
+tag.
+
+A port of the Fabric mod [let-me-despawn](https://github.com/frikinjay/let-me-despawn)
+by frikinjay, behaviour for behaviour: the same 128-block (64 for water ambient
+mobs) distance, the same 600-tick no-action timer, the same 1-in-800 roll, the
+same 32-block near-player guard, and the same rule that a name-tagged mob never
+despawns.
+
+Horizon has no hook for "a mob picked this up", so this port drops every piece
+of equipment the mob wears rather than only the item it picked up. In practice a
+mob that spawned with a helmet and later picked up a sword drops both.
+
+Only mobs in loaded chunks are seen, because the check runs from the entity
+tick; a mob that walks past the simulation distance unloads with its chunk and
+is not touched, which is also what vanilla does.
+
+The original is LGPL-3.0.
+The Horizon port was written by an AI coding agent (Capy) from the original's
+LGPL-3.0 source, and tested in game.
+"""
+authors = ["frikinjay (original let-me-despawn)", "jiaozhu114 (Horizon port)"]
+owners = ["jiaozhu114"]
+owner_ids = [291204502]
+license = "LGPL-3.0"
+source = "https://github.com/jiaozhu114/let-me-despawn-horizon"
+icon = "icons/let_me_despawn.png"
+categories = ["utility"]
+
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-23"
+game = "26.3"
+file = "let_me_despawn.hmod"
+sha256 = "d51ab527b247610153365327c0c3458012840bbb3a51e230a0d3de12faa57cbd"
+changelog = "The despawn check now stays with monsters. Vanilla only discards a mob when Mob.removeWhenFarAway is true, and it is false for animals; taming a horse or a wolf sets the persistence flag, so 0.1.0 could remove a tamed horse that was idle with its owner more than 32 blocks away. The mod API has no call for that predicate, and only monsters pick up gear, so the check now continues only when entity.classification is MobCategory::Monster. Otherwise unchanged from 0.1.0: the 128-block distance, the 600-tick no-action timer, the 1-in-800 roll, the 32-block near-player guard, equipment dropped before removal, and a name-tagged mob still never despawns."

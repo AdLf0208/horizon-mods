@@ -1,0 +1,31 @@
+id = "lunge_animation_fix"
+kind = "mod"
+name = "Lunge Animation Fix"
+summary = "Stops an item swapped in during a spear lunge from doing the spear's jab pose in first person."
+description = """
+Switch from a spear to another item in the middle of a lunge and vanilla keeps playing the spear's jab on the new item, because the first-person jab is chosen from the current swing and not from the item in hand. Lunge Animation Fix keeps the new item still for the rest of the lunge instead.
+
+- Client side and first person only. Nothing changes for other players or the server.
+- Spears keep their normal jab.
+- This is a deliberate difference from vanilla.
+
+Limits in this first version: it assumes the main hand is the right one. A Fabric build for Minecraft 26.3, 26.4 and 26.4.1 is on the source page.
+
+Licence: Dough, see LICENSE in the source repository.
+"""
+authors = ["norithh"]
+owners = ["norithh"]
+owner_ids = [279371027]
+license = "LicenseRef-Dough"
+source = "https://github.com/norithh/lunge-animation-fix"
+icon = "icons/lunge_animation_fix.png"
+categories = ["utility"]
+tags = ["client", "rendering", "spear"]
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-23"
+game = "26.3"
+file = "lunge_animation_fix-0.1.4.hmod"
+sha256 = "82f102e44cf6e927668875d3649c41b2db40cab2e4c548cf4abd680e4a79fb01"
+changelog = "First release."

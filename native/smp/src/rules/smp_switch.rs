@@ -89,7 +89,7 @@ impl Part {
     /// what isn't the SMP's.
     pub fn of_command(word: &str) -> Option<Part> {
         Some(match word {
-            "balance" | "bal" | "pay" | "baltop" | "eco" | "money" => Part::Economy,
+            "balance" | "bal" | "pay" | "baltop" | "eco" | "money" | "chunkloader" => Part::Economy,
             "worth" | "sell" | "buy" | "shop" | "market" | "order" | "orders" => Part::Market,
             "ah" => Part::Auction,
             "trade" => Part::Trades,
@@ -124,6 +124,7 @@ struct Data {
     off: BTreeMap<String, Off>,
 }
 
+#[cfg_attr(test, derive(Default))]
 pub struct Switches {
     path: PathBuf,
     data: Data,

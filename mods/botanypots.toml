@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-23"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "b90bafa6336d58db3e67810fe748bfff01f9d8cb74e0f423db4e70e98c402e76"
+changelog = """Nether roots trio for the crop table (crimson_roots, warped_roots, nether_sprouts) on nylium-or-nether soil, plus the c666da0 re-cut (mixins 4b21053b, launcher 0.2.114; ModContainer.facing and ScreenSlot fixes). Hosted green run 51343281896 (GitHub): 76 tests, fmt/clippy clean, package built twice byte-identical 548,017 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 36 frames captured with shot gate PASS (new nether-roots-pot frame read-open/verified, PNGs deleted). In game crimson roots read soil=minecraft:netherrack seed=minecraft:crimson_roots required=1200 and grew +46/40 ticks (stone control 0, harvest one and pot reset); warped roots +47 on warped nylium; nether sprouts +46. Package sha256 b90bafa6336d58db3e67810fe748bfff01f9d8cb74e0f423db4e70e98c402e76.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-22"
 game = "26.3"

@@ -1,0 +1,40 @@
+id = "cobblemon_league"
+kind = "native-mod"
+name = "Cobblemon League"
+summary = "Optional add-on for Cobblemon: a trainer league, wandering trainers, level caps, prizes and a League Card."
+description = """
+A single-player or server-wide trainer journey for [Cobblemon](https://playhorizon.dev/mods/cobblemon).
+
+- **Journey** — Twelve league trainers in order, from level 10 to 80, or your own campaigns from a server file.
+- **Wandering trainers** — 1,536 optional trainers of twelve kinds appear by biome and level. Some challenge you on sight.
+- **Level cap** — Your Pokémon grow as far as your next league trainer allows. Free roam lifts the cap after a journey.
+- **League Card** — Progress, a map of nearby trainers and a list of those you have beaten.
+- **Association, blocks and prizes** — An envoy that trades cards and journeys, a rod that keeps trainers away, a spawner for builders, prize tables and 25 achievements.
+
+**Installation** — Needs [cobblemon](https://playhorizon.dev/mods/cobblemon) 1.8.4-horizon.20261220.1 (declared as a dependency) and the same Horizon Nightly. Open Mods in the launcher, install Cobblemon and this mod, and select Build. Review the native-code warning before confirming. Native mods run with your account's permissions. Install it on both the client and the server. Every feature starts on: change or turn it off in /cobblemonconfig.
+
+**Multiplayer** — The league only works where the server has the mod and keeps it on, and the server sets the caps, spawn rates and prizes. Some servers may not allow these helpers or their anticheat may react to them, so check the server's rules first.
+
+**Files and network** — Options are saved with Cobblemon's in config/cobblemon. A server can add trainers in config/cobblemon/league.json and league_roaming.json. The second file may list console commands to run after a win, written by the server's own administrator. It makes no network requests of its own beyond the game connection.
+
+Inspired by [Radical Cobblemon Trainers](https://gitlab.com/srcmc/rct/mod) by HDainester (srcmc). This is a rewrite that copies nothing of it: its trainers, teams, series, textures, texts and code are not included. The trainers here were made for this package.
+
+The card, block art and icon were made with AI (OpenAI image generation).
+
+Unofficial and non-commercial, not made or endorsed by The Cobblemon Team or by the authors above. Made by Jean Vitor and MNS Tech. Texts in English, Brazilian Portuguese, Spanish, Russian and Ukrainian."""
+authors = ["Jean Vitor", "MNS Tech"]
+owners = ["mnstechbr"]
+owner_ids = [293702222]
+license = "MPL-2.0"
+source = "https://github.com/mnstechbr/cobblemon-horizon"
+icon = "icons/cobblemon_league.png"
+categories = ["adventure", "mobs"]
+tags = ["pokemon", "cobblemon", "trainers", "league", "addon"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-23"
+game = "26.3"
+file = "cobblemon_league.hmod"
+sha256 = "c065cfc575413b51a974685b338effbdbd323e568c992ea4f3372c8458df2115"
+changelog = "First release. Built for Horizon Nightly 2026-12-20 (c666da0), game 26.3. Needs Cobblemon 1.8.4-horizon.20261220.1."

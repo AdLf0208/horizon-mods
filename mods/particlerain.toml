@@ -1,0 +1,59 @@
+id = "particlerain"
+kind = "mod"
+name = "Particle Rain (unofficial port)"
+summary = "Rain, snow and sandstorms made of real particles instead of flat weather curtains. An unofficial port of Particle Rain by PigCart."
+description = """
+## Particle Rain for Horizon
+
+![A sandstorm in motion](https://raw.githubusercontent.com/sivorytks/particle-rain-horizon/main/docs/screenshots/sandstorm-motion.webp)
+
+An unofficial port of [Particle Rain](https://modrinth.com/mod/particle-rain) by PigCart ([source](https://github.com/PigCart/particle-rain), MIT) to Horizon, as a sandboxed WebAssembly mod. It is not affiliated with PigCart or Horizon and is not endorsed by them.
+
+Textures, sounds, translations and effect definitions come from Particle Rain (MIT). The list of common `c:` biome tags comes from Fabric API (Apache-2.0). Developed with the AI coding agent Claude Code, with human direction and testing.
+
+### Features
+
+- All 16 effects of Particle Rain 4.0.5: rain, heavy rain, snow, blizzard, dust, sandstorm haze, ripples, splashes, streaks on walls, mist, tumbleweeds and more.
+- Wind, gusts, and the snow and sandstorm sounds.
+- The original's settings screens, opened with `/particlerain` or from the mod list: toggle, tune, add and reset effects.
+- English and Russian.
+- Client only: works on any server.
+
+### Differences from the original
+
+- Vanilla rain and vanilla snow are restored together.
+- A block-model effect you add yourself is drawn as two crossed planes; the built-in tumbleweed uses the real model.
+- End flashes do not light the particles.
+- Iris, WindLink, Rain Shield and Mod Menu support is not ported, and shader packs are untested.
+
+### Compatibility
+
+Built for Horizon Nightly 2026-12-20 (`c666da0`), Minecraft 26.3. Checked on Windows x64.
+
+[Описание на русском](https://github.com/sivorytks/particle-rain-horizon/blob/main/README.ru.md)
+"""
+authors = ["sivorytks"]
+owners = ["sivorytks"]
+owner_ids = [212354936]
+license = "MIT"
+source = "https://github.com/sivorytks/particle-rain-horizon"
+icon = "icons/particlerain.png"
+categories = ["decoration"]
+tags = ["port", "weather", "rain", "snow", "sandstorm", "particles", "ambience", "client-side"]
+screenshots = [
+  "screenshots/particlerain/1.jpg",
+  "screenshots/particlerain/2.jpg",
+  "screenshots/particlerain/3.jpg",
+  "screenshots/particlerain/4.jpg",
+  "screenshots/particlerain/5.jpg",
+  "screenshots/particlerain/6.jpg",
+  "screenshots/particlerain/7.jpg",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "particlerain.hmod"
+sha256 = "0945b7fe2052524356a34a4599bdbaa696d0958c9c241802a6d1398678708a9c"
+changelog = "First release."

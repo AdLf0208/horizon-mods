@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-23"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "b830b7eb60e05bbea6ab4432ec45f5963002226fdaa673b07e565546053c313c"
+changelog = """Filter-mode slice (0.2.31): mod/tag filter in-game legs and deny on the tag. In game after mod:minecraft filter: target dirt 20, stone 0, chips 0, source chips 8; after tag:c:stone target stone 20, dirt 20; after deny on: target stone 0, chips 8, source stone 20; family inversion SELFTEST_FILTERMODE FAIL EXIT:1. 86 tests, 0 clippy warnings; hosted green 51033238227 (default) + 51038539693 Sengi (family inversion), fmt/clippy/package x2 136,974 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 11 frames read-open/deleted. Package sha256 b830b7eb60e05bbea6ab4432ec45f5963002226fdaa673b07e565546053c313c."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-22"
 game = "26.3"

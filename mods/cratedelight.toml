@@ -22,9 +22,9 @@ categories = ["food", "storage"]
 tags = ["homestead", "port"]
 
 [[versions]]
-version = "26.07.01-horizon.3"
-published = "2026-11-19"
+version = "26.7.1-horizon.3"
+published = "2026-12-22"
 game = "26.3"
 file = "cratedelight.hmod"
-sha256 = "77f2fd261c1dc23378a7f80c6e8fe3f5b43a99b751f8c2b07c22850f44fda8a8"
-changelog = "A content package checked against the unified farmersdelight 0.5.1. It no longer points at the retired farmersdelight_native: farmersdelight and expandeddelight are optional dependencies, used only by eight recipes. LICENSE and NOTICE are inside the package. The blueberry crate gets the block model the original lacks. The categories Food and Storage are back. Supersedes #698."
+sha256 = "1c4089becedfde7fc6bd3123c1f00deef25c622f87c3ce5e90c5638c502f9160"
+changelog = "Same content as 26.07.01-horizon.3 by lavoide: only the version number is rewritten, without the leading zero, so current Horizon builds accept it."

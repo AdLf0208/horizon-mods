@@ -1,0 +1,38 @@
+id = "cobblemon_battle_plus"
+kind = "native-mod"
+name = "Cobblemon Battle+"
+summary = "Optional add-on for Cobblemon battles: effects, move details, catch chances, controller menus and a refreshed look."
+description = """
+More information in [Cobblemon](https://playhorizon.dev/mods/cobblemon) battles.
+
+- **Battle extras** — Weather, terrain, hazards and effect icons, revealed moves, ability notices, remaining team, plates over the fighters, an XP summary, controller and arrow-key menus, battle speed and redrawn buttons. Each part has its own option.
+- **Move inspector** — Hold G over a move to read its power, accuracy, priority, effects and type match-up, with a damage estimate.
+- **Catch rate** — Hold a ball to see the chance of a catch in the field. Hold G to see it in battle and compare it with the other balls you carry.
+
+**Installation** — Needs [cobblemon](https://playhorizon.dev/mods/cobblemon) 1.8.4-horizon.20261220.1 (declared as a dependency) and the same Horizon Nightly. Open Mods in the launcher, install Cobblemon and this mod, and select Build. Review the native-code warning before confirming. Native mods run with your account's permissions. Install it on both the client and the server. Every feature starts on: change or turn it off in /cobblemonconfig.
+
+**Multiplayer** — Battle extras and catch rate only work where the server has the mod and keeps them on. The move inspector is a client option. Opponents' hidden moves, items and stats are never sent: the panel shows only what the battle has revealed. Some servers may not allow these helpers or their anticheat may react to them, so check the server's rules first.
+
+**Files and network** — Options are saved with Cobblemon's in config/cobblemon. If you turn on the battle log file, each finished battle is written to a local text file in the mod's data folder. It makes no network requests of its own beyond the game connection.
+
+Features modelled on three Java mods. [Cobblemon Catch Rate Display](https://github.com/Akkiruk/catchrate-display) by Akkiruk, MIT. [Cobblemon Move Inspector](https://modrinth.com/mod/cobblemon-move-inspector) by Starlotte, MIT (declared in its jar). [Cobblemon Battle Extras](https://modrinth.com/mod/cobblemon-battle-extras) by Raguto & Yemagh, all rights reserved: this is a rewrite that copies nothing of it. The notices are in the NOTICE file.
+
+The battle buttons, tiles and log frame were redrawn with AI (OpenAI GPT) from the style of Cobblemon's own GUI in [cobblemon-assets](https://gitlab.com/cable-mc/cobblemon-assets) by The Cobblemon Team, under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/). They keep that licence (LICENSE-ASSETS). The effect icons and the mod's icon were also made with AI. Code is under MPL 2.0.
+
+Unofficial and non-commercial, not made or endorsed by The Cobblemon Team or by the authors above. Made by Jean Vitor and MNS Tech. Texts in English, Brazilian Portuguese, Spanish, Russian and Ukrainian."""
+authors = ["Jean Vitor", "MNS Tech"]
+owners = ["mnstechbr"]
+owner_ids = [293702222]
+license = "MPL-2.0 AND CC-BY-NC-3.0"
+source = "https://github.com/mnstechbr/cobblemon-horizon"
+icon = "icons/cobblemon_battle_plus.png"
+categories = ["utility", "mobs"]
+tags = ["pokemon", "cobblemon", "battles", "hud", "addon"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-23"
+game = "26.3"
+file = "cobblemon_battle_plus.hmod"
+sha256 = "81db6cafba3b784960d548800499eb1aad57cb31f9887036ff646f48c4174810"
+changelog = "First release. Built for Horizon Nightly 2026-12-20 (c666da0), game 26.3. Needs Cobblemon 1.8.4-horizon.20261220.1."

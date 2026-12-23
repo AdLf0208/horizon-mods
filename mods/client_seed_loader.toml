@@ -37,6 +37,20 @@ categories = ["utility", "worldgen"]
 tags = ["lod", "far-terrain", "seed", "multiplayer", "client-side"]
 
 [[versions]]
+version = "0.1.1"
+published = "2026-12-23"
+game = "26.3"
+file = "client_seed_loader.hmod"
+sha256 = "6d106001e73f1a092fff252a6984fda939e03027987ba81066210cbfe4ca69f9"
+signature = """
+untrusted comment: signature from minisign secret key
+RURT3SlabG4f0YbbmdJ3cEZYzviEXnV/MR+mPSUYdSqf7Xqki6GAMMQifALAyM+4hwPS8fUqHtINgVQKFtjIZnb2BYSTwulkcAM=
+trusted comment: timestamp:1798016029	file:client_seed_loader.hmod	hashed
+H8VBObXhaZNfjJq6xbwzNnVIXf7jBPJk9rVgiADMi1uW4Dh4sNLbIVvsTcLQbZmoVfX7b6Xqu9NdhwPq8JJvBA==
+"""
+changelog = "Updated for Nightly 2026-12-20. Seed messages only show in chat when something is wrong. Built with exact-build SDK c666da0 for game 26.3."
+
+[[versions]]
 version = "0.1.0"
 published = "2026-11-24"
 game = "26.3"
