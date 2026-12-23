@@ -32,6 +32,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-23"
+game = "26.3"
+file = "rftoolsbase.hmod"
+sha256 = "f3e3f5a216c22e26a6a41aae085fa0d5d48c5fcbea942743f8f21c9a42873448"
+changelog = """Rftoolsbase re-cut from 7ec3f5b to c666da0 + mixins 4b21053b and rebuilt hosted: adaptations Screen.slots to ScreenSlot, ModContainer/ModEnergyBuffer facing None; standing blocked rows re-measured unchanged at c666da0 (no-client-text-readout, no-cross-mod-api, capability-reconfigure, no-smartwrench-selector-block, no-open-book-handle, beacon/lectern/jukebox shapes); harness tag expectations adjusted (redstone resolves to three tags; anvil one tag; diamond six). Hosted green run 51381643924 (GitHub ubuntu-24.04): 93 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 114,356 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 24 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 f3e3f5a216c22e26a6a41aae085fa0d5d48c5fcbea942743f8f21c9a42873448.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-19"
 game = "26.3"
