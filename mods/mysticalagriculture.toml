@@ -21,6 +21,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-23"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "852a426d4e0a96afba7414cfdbd8494a813b8d761a23de74f634922ff1a105e1"
+changelog = """Inferium growth accelerator at c666da0: upstream GrowthAcceleratorBlock extends BaseBlock (no block entity), so it is a plain block with a self-rescheduling scheduled tick via BlockPart on_place/tick_block/schedule_block_tick; runtime adds the accelerator rules and 4 tests (scan column 2..=11 for range 9, (int)(10x0.9..1.1)x20 tick rate, first-bonemealable selection, one age step capped at 7); recorded pin gap: block_random_tick needs a ServerHost a Part cannot reach, so one age step of the first bonemealable age-bearing block is advanced without light/probability roll; carried blockstate/model/item model/texture/declaration/self-drop/recipe (3 with wrong-centre control)/c:stones tag. In game crop above age 2 vs control 0, crop 12 above stays 0, break drops exactly 1, recipe gives 3; SELFTEST expects no acceleration and fails EXIT:1. Red 51387545756; hosted green run 51400290328 (GitHub ubuntu-24.04): 21 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 347,796 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 35 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 852a426d4e0a96afba7414cfdbd8494a813b8d761a23de74f634922ff1a105e1.
+"""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-23"
 game = "26.3"
