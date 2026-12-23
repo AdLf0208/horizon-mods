@@ -1,0 +1,31 @@
+id = "fullbright_nofog"
+kind = "native-mod"
+name = "Fullbright & NoFog"
+summary = "Toggle full brightness and the world's fog with a key (G / N), /fullbright or /nofog."
+description = """
+Toggle full brightness and the world's fog with a key, a command or the mod's settings page. Both are off until you turn them on.
+
+- **Fullbright**: G, or `/fullbright` (`/fb`). Your brightness slider is never changed.
+- **NoFog**: N, or `/nofog`. `/nofog fluids` also clears the fog in water, lava and powder snow.
+- Keys can be rebound in Options > Controls.
+
+It changes only what you see, writes only its own settings, and sends nothing. Works with Horizon's mod API only, so it carries over to newer Nightlies while the parts it uses stay the same.
+
+**Multiplayer:** Fullbright is the same switch as Horizon's own, which Horizon holds off on other people's servers, so it does nothing there. NoFog does work on servers when you turn it on, including against the fog of Blindness and Darkness. Some servers may disallow it or flag it, so check the rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-fullbright-nofog"
+icon = "icons/fullbright_nofog.png"
+categories = ["utility"]
+tags = ["fullbright", "gamma", "brightness", "fog", "no-fog"]
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "fullbright_nofog-2.0.0.hmod"
+sha256 = "fe7e3c88819f24a9a3583c64e58c54a551c8ef753809c0542b92449a0af9751a"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. Built and checked on Nightlies 2026-12-20 (`c666da0`) and 2026-12-23 (`fe2aeab`)."
