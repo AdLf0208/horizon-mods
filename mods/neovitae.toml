@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-23"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "43a514c9ba1abb1c470bbf8a0501062ec9f0477644811db85279f0a69b924d79"
+changelog = """Inscription Tool Water recipe: Water Scribe Tool altar recipe (c:storage_blocks/lapis, 1000 LP, craftSpeed 5, drainSpeed 5, minTier 2; mage altar tier 2 [600,101,0] consumes one lapis block and after 220 ticks reads slot neovitae:water_scribe_tool x1 with lp 0, apprentice ring [608,101,0] keeps the lapis block and stays inert as the differential) plus c666da0 re-cut fixes (DataMapType::new, ModContainer facing None, neighbor_changed LevelWriteHost spikes retract immediately). Hosted green run 51360169953 (GitHub ubuntu-24.04, branch 1a433af): 131 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 266,168 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1(x1...), 30 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 43a514c9ba1abb1c470bbf8a0501062ec9f0477644811db85279f0a69b924d79.
+"""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-22"
 game = "26.3"
