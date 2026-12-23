@@ -43,6 +43,15 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-23"
+game = "26.3"
+file = "rftoolsbuilder.hmod"
+sha256 = "89f906d58d98267ff88d851ababc4d1c2095e833a84aebce874d64ce30292a2f"
+changelog = """MapColor id-to-RGB readout at c666da0: carries the jar's ShapeBlockInfo.getColor rule over BlockStates::map_color_rgba (base shade 2; palette, lava/nether-brick/support constants, per-block MapColor, x1.2->0.825 clamp, pure red 0xD20000) with a new /rftoolsbuilder rgb <state> readout, and the projector draws ghost/scan cells as flat MapColor planes by default (models only under renderBlockModels). In game grass reads map colour 1 rgba 7fb238ff, stone 11 707070ff, redstone_block 4 ff0000ff tint d20000; red ghost planes counted 49665 red pixels collapsing to 0 under rendermodelson. c666da0 re-cut fixes (ScreenSlot Option, removed unfulfilled needless_update expectations; harness load-only rftoolsbase shim declaring machine_frame). Red 51345701348; hosted green run 51393233839 (GitHub ubuntu-24.04): 184 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 222,032 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=rgb EXIT:1, 17 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 89f906d58d98267ff88d851ababc4d1c2095e833a84aebce874d64ce30292a2f.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-22"
 game = "26.3"
