@@ -7,8 +7,8 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use mod_api::{
-    BlockChangeCause, BlockState, Compound, ConfigFileError, ConfigPath, LevelHost, PlayerRef,
-    ServerHost, Tag,
+    BlockChangeCause, BlockState, Compound, ConfigFileError, ConfigPath, ItemStack, LevelHost,
+    PlayerRef, ServerHost, Tag,
 };
 
 use crate::causes::{self, Who};
@@ -704,4 +704,147 @@ pub fn session(host: &dyn ServerHost, player: u128, name: &str, kind: TextKind) 
 /// The player has left: their name isn't needed any more.
 pub fn left(player: u128) {
     with(|s| s.names.remove(&player));
+}
+
+// ---- items ----
+
+/// A player dropped `stack` (`Drop`) or picked up `count` of it (`Pickup`).
+pub fn item_moved(
+    host: &dyn ServerHost,
+    player: u128,
+    stack: &ItemStack,
+    count: i64,
+    action: Action,
+) {
+    if count <= 0 || !with(|s| s.config.log_items).unwrap_or(false) {
+        return;
+    }
+    let Some(p) = host.player(player) else { return };
+    let Some(place) = player_place(host, p) else {
+        return;
+    };
+    let (item, components) = containers::kind_of(host, stack);
+    let mut c = change(player_actor(host, p), place, action, &item);
+    c.amount = count;
+    c.data = (!components.is_empty()).then_some(components);
+    with(|s| s.log(Record::Change(c)));
+}
+
+// ---- fire and TNT ----
+
+/// A player lit `what` (`minecraft:fire`, `minecraft:tnt`) at `pos`.
+pub fn ignited(player: u128, dimension: &str, pos: [i32; 3], what: &str) {
+    with(|s| {
+        if !s.config.log_ignitions {
+            return;
+        }
+        let actor = Actor::Player {
+            uuid: player,
+            name: s
+                .names
+                .get(&player)
+                .cloned()
+                .unwrap_or_else(|| format!("{player:032x}")),
+        };
+        let place = Place {
+            world: dimension.to_owned(),
+            pos,
+        };
+        s.log(Record::Change(change(actor, place, Action::Ignite, what)));
+    });
+}
+
+// ---- other storage ----
+
+/// A player used a container that isn't read as one: an ender chest opened, a book put on a lectern
+/// or taken off it, a plant put in a flower pot or taken out.
+pub fn storage_used(
+    host: &dyn ServerHost,
+    player: u128,
+    dimension: &str,
+    pos: [i32; 3],
+    action: Action,
+    material: &str,
+) {
+    if !with(|s| s.config.log_containers).unwrap_or(false) {
+        return;
+    }
+    let Some(p) = host.player(player) else { return };
+    let place = Place {
+        world: dimension.to_owned(),
+        pos,
+    };
+    let c = change(player_actor(host, p), place, action, material);
+    with(|s| s.log(Record::Change(c)));
+}
+
+/// A book on a lectern, put there or taken.
+pub fn lectern(host: &dyn ServerHost, player: u128, pos: [i32; 3], book: &str, action: Action) {
+    let Some(world) = host.player(player).and_then(|p| p.dimension(host)) else {
+        return;
+    };
+    storage_used(host, player, &world.to_string(), pos, action, book);
+}
+
+// ---- deaths, movement, trades ----
+
+/// A player died, with the key of the death message when the game knows it.
+pub fn player_died(host: &dyn ServerHost, player: u128, cause: Option<&str>) {
+    if !with(|s| s.config.log_deaths).unwrap_or(false) {
+        return;
+    }
+    let cause = cause
+        .map(|c| c.strip_prefix("death.attack.").unwrap_or(c))
+        .filter(|c| !c.is_empty())
+        .map(|c| format!("({})", c.replace('_', " ")))
+        .unwrap_or_default();
+    player_text(host, player, TextKind::Death, cause);
+}
+
+/// A player was teleported, by a command, a pearl, a portal...
+pub fn teleported(host: &dyn ServerHost, player: u128, from: [f64; 3], to: [f64; 3], cause: &str) {
+    if !with(|s| s.config.log_movement).unwrap_or(false) {
+        return;
+    }
+    let at = |p: [f64; 3]| format!("{} {} {}", p[0].floor(), p[1].floor(), p[2].floor());
+    let message = format!(
+        "from {} to {} ({})",
+        at(from),
+        at(to),
+        cause.replace('_', " ")
+    );
+    player_text(host, player, TextKind::Teleport, message);
+}
+
+/// A player came back after dying.
+pub fn respawned(host: &dyn ServerHost, player: u128) {
+    if !with(|s| s.config.log_movement).unwrap_or(false) {
+        return;
+    }
+    player_text(host, player, TextKind::Respawn, String::new());
+}
+
+/// A line of `kind` for a player online, where they stand.
+fn player_text(host: &dyn ServerHost, player: u128, kind: TextKind, message: String) {
+    let Some(p) = host.player(player) else { return };
+    let name = player_actor(host, p).name().to_owned();
+    if let Some(record) = line(host, player, &name, kind, message) {
+        with(|s| s.log(record));
+    }
+}
+
+/// What `/trade` logged through `/co record trade`: `giver` handed `what` to `receiver`.
+pub fn traded(host: &dyn ServerHost, giver: u128, name: &str, receiver: &str, what: &str) {
+    if !with(|s| s.config.log_trades).unwrap_or(false) {
+        return;
+    }
+    if let Some(record) = line(
+        host,
+        giver,
+        name,
+        TextKind::Trade,
+        format!("{what} to {receiver}"),
+    ) {
+        with(|s| s.log(record));
+    }
 }

@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-23"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "6e112eab5992fedf50abed9161448b48c4ff3792e17607c40508694050ca045b"
+changelog = """The ores generate (0.2.36): four ore worldgen families carried via worldgen/feature/ (configured features, placed features, biome modifiers); jar bigreactors:oregen_* modifier types rewritten to neoforge:add_features (underground_ores), c:end_stones/c:netherracks -> block_match end_stone/netherrack, three-anchor height absolute; in game overworld chunk 27 yellorite + 14 deepslate, nether 21 benitoite, end 68 anglesite, placed blob 6 blocks, SELFTEST=worldgen FAIL EXIT:1; 181 tests, red 51022204804 (flaky machine e2e), green 51030368374 GitHub; fmt/clippy/package x2 412,596 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 9 frames read-open/deleted. Package sha256 6e112eab5992fedf50abed9161448b48c4ff3792e17607c40508694050ca045b."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-22"
 game = "26.3"

@@ -1,0 +1,38 @@
+id = "cobblemon_essentials"
+kind = "native-mod"
+name = "Cobblemon Essentials"
+summary = "Optional add-on for Cobblemon: XP for captures, safe pastures and Pokédex marks on name labels."
+description = """
+Three independent helpers for [Cobblemon](https://playhorizon.dev/mods/cobblemon).
+
+- **Capture XP** — Your team earns experience when you catch a Pokémon, in battle or in the field. The server sets the amount, who takes part and whether EVs count.
+- **Safe pastures** — Pokémon left in a pasture take no damage. The server can list damage types that still hurt them.
+- **Catch indicator** — Name labels show if you have caught, seen or never met that Pokémon, with optional shiny, alpha, gender and size marks in the order you choose.
+
+**Installation** — Needs [cobblemon](https://playhorizon.dev/mods/cobblemon) 1.8.4-horizon.20261220.1 (declared as a dependency) and the same Horizon Nightly. Open Mods in the launcher, install Cobblemon and this mod, and select Build. Review the native-code warning before confirming. Native mods run with your account's permissions. Install it on both the client and the server. Every feature starts on: change or turn it off in /cobblemonconfig.
+
+**Multiplayer** — Capture XP and safe pastures only work where the server has the mod and keeps them on. The catch indicator is a client option that reads your own Pokédex. Some servers may not allow these helpers or their anticheat may react to them, so check the server's rules first.
+
+**Files and network** — The mod reads and saves its options with Cobblemon's in config/cobblemon. It makes no network requests of its own beyond the game connection.
+
+Features modelled on three Java mods. [Cobblemon Capture XP](https://github.com/timinc-cobble/cobblemon-capture-xp) by Timothy Metcalfe (timinc), MIT. [Cobblemon: SafePastures](https://modrinth.com/mod/cobblemon-safepastures) by chadlymasterson, MIT. [Catch Indicator](https://modrinth.com/mod/catch-indicator) by LevelsFR, all rights reserved: this is a rewrite that copies nothing of it. The package has new code and texts only. The notices are in its NOTICE file.
+
+The icon was made with AI (OpenAI).
+
+Unofficial and non-commercial, not made or endorsed by The Cobblemon Team or by the authors above. Made by Jean Vitor and MNS Tech. Texts in English, Brazilian Portuguese, Spanish, Russian and Ukrainian."""
+authors = ["Jean Vitor", "MNS Tech"]
+owners = ["mnstechbr"]
+owner_ids = [293702222]
+license = "MPL-2.0"
+source = "https://github.com/mnstechbr/cobblemon-horizon"
+icon = "icons/cobblemon_essentials.png"
+categories = ["utility", "mobs"]
+tags = ["pokemon", "cobblemon", "capture", "pasture", "addon"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-23"
+game = "26.3"
+file = "cobblemon_essentials.hmod"
+sha256 = "d56458ed60be2d349dd4caba31ea29aaf89a2c1542de3d0ffef320436932ce58"
+changelog = "First release. Built for Horizon Nightly 2026-12-20 (c666da0), game 26.3. Needs Cobblemon 1.8.4-horizon.20261220.1."

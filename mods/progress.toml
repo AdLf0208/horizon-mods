@@ -1,0 +1,43 @@
+id = "progress"
+kind = "native-mod"
+name = "Progress"
+summary = "One install for the Progress server: brings its 8 client mods (login check, keys and perk screens, stack sizes, building, schematics, Create, map)."
+description = """
+The mod to install for players of the Progress server. It has no code of its own: it lists the server's client mods as dependencies, pinned by version, so the launcher installs all of them with it:
+
+- **Progress: Login** (`hub_authme`): the server's access check;
+- **Progress: Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
+- **Progress: Stack Sizes** (`stackoptimized`): the server's stack sizes;
+- **Progress: Building** (`hub_effortless`): build modes, opened by the server per player;
+- **Horizonmatica** by keksi2k, with **Progress: Printer Gate** (`perkgate_horizonmatica`);
+- **Progress: Atlas** (`hub_atlas`): minimap and world map, surface only;
+- **Create** (`create_rs`) by leanwrldd.
+
+## Before you install
+
+- **It needs Horizon Nightly 2026-12-06 (`11cd443`).** Make a new instance and pick the Dec 6 update as its version, then install Progress into it. On a newer build the mods are left out until they are updated.
+- **Add the server yourself** in Multiplayer: a mod can't add it for you.
+- **Check Horizonmatica's keys** in Options › Controls: some defaults may clash with the map on M.
+
+## Multiplayer warning
+
+Progress brings a minimap and world map (Progress: Atlas), building helpers (Progress: Building) and a schematic printer (Horizonmatica). They are meant for the Progress server, where the server decides who may use them. Other servers may forbid such tools or flag them with their anticheat: check a server's rules before using them anywhere else.
+
+Native mods run with your account's permissions; each one's page links its source.
+"""
+authors = ["roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/progress-horizon"
+icon = "icons/progress.png"
+categories = ["utility", "social"]
+tags = ["progress", "server", "survival", "modpack", "create"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-22"
+game = "26.3"
+file = "progress-1.0.0.hmod"
+sha256 = "95a393e23e630190f63dcdf7085f2fc2a0e867f039657ef739af7ce3d9cfa946"
+changelog = "First release: the Progress server's 8 client mods as dependencies, for Horizon Nightly 2026-12-06 (11cd443)."

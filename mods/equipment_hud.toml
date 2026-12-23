@@ -1,0 +1,33 @@
+id = "equipment_hud"
+kind = "native-mod"
+name = "Equipment HUD"
+summary = "Keeps your armour and both hands on screen with their durability."
+description = """
+Keeps your armour and both hands on screen with their durability.
+
+- Helmet, chestplate, leggings, boots and both hands, with a bar, a percentage or numbers.
+- Choose the corner, orientation, scale, opacity and spacing.
+- Can hide with the inventory, menus or chat; H (rebindable) hides or shows it.
+
+## Multiplayer
+
+Display only: it changes nothing in the world and sends no input. Some servers may still disallow HUD mods, so check a server's rules first.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/equipment_hud"
+icon = "icons/equipment_hud.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "armor", "durability"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "equipment_hud-0.1.0.hmod"
+sha256 = "72a9691bf7c792d698ce154419bd003b51c46847e0509b1c8d43a56b42985256"
+changelog = "First release."

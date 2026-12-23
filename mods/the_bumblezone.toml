@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.16"
+published = "2026-12-23"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "85424aafd7e739097b159b90901c7c29c8f63f42b58800ab77a47234cc845048"
+changelog = """Re-cut to the c666da0 pin with the surface-rule ceiling-face material verified: the depth-0 hive ceiling face at (-484,112,300) reads minecraft:honeycomb_block with the porous/filled variants absent, while the existing surface columns keep their recorded materials; the e2e probe/terrain model now carries the plain-ceiling branch (hive ceil0 plain). Hosted green run 51342602536 (Sengi, c666da0/4b21053b/launcher 0.2.114): 48 tests, fmt/clippy clean, package built twice byte-identical 131,378 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 12 frames read-open/deleted. Package sha256 85424aafd7e739097b159b90901c7c29c8f63f42b58800ab77a47234cc845048.
+"""
+
+[[versions]]
 version = "0.1.15"
 published = "2026-12-22"
 game = "26.3"

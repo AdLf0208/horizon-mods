@@ -1,0 +1,40 @@
+id = "cobblemon_explorer"
+kind = "native-mod"
+name = "Cobblemon Explorer"
+summary = "Optional add-on for Cobblemon: handheld devices for local spawns, fishing and tracking wild Pokémon."
+description = """
+Handheld devices that help you find Pokémon in [Cobblemon](https://playhorizon.dev/mods/cobblemon).
+
+- **Navigator** — Lists what can appear where you stand, the conditions each species needs and the best ones nearby.
+- **Finder** — A radar for wild Pokémon with filters such as type, level, shiny or uncaught, and a compass that follows the one you pick.
+- **Fishing navigator** — Shows what your rod and bait can catch in the closest water.
+
+Craft them, dye the navigator in 16 colours, or look for a worn one in ancient cities and while fishing.
+
+**Installation** — Needs [cobblemon](https://playhorizon.dev/mods/cobblemon) 1.8.4-horizon.20261220.1 (declared as a dependency) and the same Horizon Nightly. Open Mods in the launcher, install Cobblemon and this mod, and select Build. Review the native-code warning before confirming. Native mods run with your account's permissions. Install it on both the client and the server. Every feature starts on: change or turn it off in /cobblemonconfig.
+
+**Multiplayer** — The radar lists wild Pokémon that may be behind blocks, so the whole mod only works where the server has it installed, and the server can turn it off. The server answers every search, sets the range and can hide species you have not met. Some servers may not allow these helpers or their anticheat may react to them, so check the server's rules first.
+
+**Files and network** — Options are saved with Cobblemon's in config/cobblemon. A server can rename regions in config/cobblemon/explorer.json. It makes no network requests of its own beyond the game connection.
+
+Port of [Cobblemon PokéNav (CobbleNav)](https://github.com/MeAlam1/cobblenav) 2.5.0 by MeAlam and gatekeep, under its licence, MPL 2.0. The crafting recipes follow the original. Its code, textures, models and texts are not included: they were written again for Horizon.
+
+The device art and the icon were made with AI (OpenAI image generation).
+
+Unofficial and non-commercial, not made or endorsed by The Cobblemon Team or by the authors above. Made by Jean Vitor and MNS Tech. Texts in English, Brazilian Portuguese, Spanish, Russian and Ukrainian."""
+authors = ["MeAlam", "gatekeep", "Jean Vitor", "MNS Tech"]
+owners = ["mnstechbr"]
+owner_ids = [293702222]
+license = "MPL-2.0"
+source = "https://github.com/mnstechbr/cobblemon-horizon"
+icon = "icons/cobblemon_explorer.png"
+categories = ["adventure", "utility"]
+tags = ["pokemon", "cobblemon", "exploration", "fishing", "addon"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-23"
+game = "26.3"
+file = "cobblemon_explorer.hmod"
+sha256 = "fe41d1c2c103b54d8ec1a96bef8558c09a814b415f22f85b778b124145942218"
+changelog = "First release. Built for Horizon Nightly 2026-12-20 (c666da0), game 26.3. Needs Cobblemon 1.8.4-horizon.20261220.1."

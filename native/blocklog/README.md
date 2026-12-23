@@ -17,6 +17,13 @@ keeps everything in one SQLite file and writes from a thread of its own, so the 
 | `command` | Commands, in full (`/msg` included), except the roots in `skip-commands`, logged without their arguments | `player_command` |
 | `session` (`+session`, `-session`) | Logins and logouts, with where | `player_logged_in`, `player_leaving` |
 | `sign` | The text a player wrote on a sign, as the other mods left it | `sign_changed` |
+| `drop` / `pickup` | Items a player dropped, and picked up (by kind and count) | `item_toss`, `item_picked_up_post`, `item_picked_up_partial` |
+| `ignite` | Fire a player placed (flint and steel, a fire charge) and TNT a player lit; the blast's own changes stay `#tnt` | `block_ignite`, `tnt_primed` |
+| `click` / `+container` / `-container` | An ender chest opened, a book put on a lectern or taken off it, a plant put in a flower pot (these have no storage to read, so a rollback leaves them out, as it does item frames) | `ender_chest_opened`, `player_insert_lectern_book`, `player_take_lectern_book`, `player_flower_pot_manipulate` |
+| `trade` | What each player handed over in a `/trade` (items and coins), told by the smp mod | `/co record trade` |
+| `death` | A player died, with the cause when the game names one | `player_died` |
+| `teleport` | A teleport, a pearl, a chorus fruit, a portal or a gateway, with where from and to | `player_teleport_cause` |
+| `respawn` | A player respawned | `player_respawned` |
 
 The listeners of moments another mod can cancel (chat, commands, signs, deaths, hanging entities) run last
 (`#[listener(priority = i32::MIN)]`), so the log keeps only what every other mod let through. A rollback's own writes
@@ -36,6 +43,7 @@ aren't logged: the rows it undid are marked instead, and show `(rolled back)` in
 | `... #items` | `blocklog.rollback.items` (nobody) | With a rollback or restore: move items too (see below: this can duplicate items) |
 | `/co apply` / `/co cancel` | the node of the preview's kind (`blocklog.rollback` or `blocklog.restore`) | Apply your preview (worked out again from its rows, so rows another operation has handled since aren't written twice), or cancel it (the real blocks show again) |
 | `/co undo` | the node of the operation it reverts | Revert your last rollback (a restore of the same rows) or restore (a rollback); items go back as far as they really moved |
+| `/co record trade ...` | `blocklog.record` (nobody; the console has it) | Write a line another mod settled: `trade <uuid> <giver> <receiver> <what...>`. The smp mod runs it after a `/trade`; nobody types it. Without the smp mod nothing calls it |
 | `/co purge t:<time> u:<player>` | `blocklog.purge` (4) | Delete everything older than `<time>` (at least a day), or every row of these players (any age, or older than `t:` when it's given too) |
 | `/co help` | `blocklog.inspect` (3) | The commands |
 
@@ -55,7 +63,7 @@ CoreProtect's syntax, any order:
 | `t:` | `t:2w5d7h2m10s`, `t:1.5h`, `t:3d-1d` | Within this long ago (`w d h m s`), or between two ages |
 | `r:` | `r:10`, `r:#nether`, `r:#global` | Within 10 blocks of you (in x and z, all heights), one world, or everywhere (the default) |
 | `u:` with a cause | `u:#creeper,#tnt` | Changes nobody made by hand, by their `#` name |
-| `a:` | `a:-block`, `a:container,click` | `block`, `+block`, `-block`, `container`, `+container`, `-container`, `click`, `kill`, `chat`, `command`, `session`, `+session`, `-session`, `sign`. Without `a:`, a lookup shows all but chat, commands, sessions and signs; a rollback or restore takes blocks and containers only (kills with an explicit `a:kill`) |
+| `a:` | `a:-block`, `a:container,click` | `block`, `+block`, `-block`, `container`, `+container`, `-container`, `click`, `kill`, `drop`, `pickup`, `ignite`, `chat`, `command`, `session`, `+session`, `-session`, `sign`, `trade`, `death`, `teleport` (or `move`), `respawn`. Without `a:`, a lookup shows everything (chat, commands and sessions only to those who hold `blocklog.lookup.chat`); a rollback or restore takes blocks and containers only (kills with an explicit `a:kill`) |
 | `b:` (or `i:`) | `b:diamond_ore,chest` | Only these blocks, items or entities |
 | `e:` | `e:stone,Notch` | Leave these out: a player's name leaves the player out, anything else a block, item or entity |
 | a number | `2` | The page |
@@ -121,6 +129,11 @@ lines-per-page = 7
 batch-size = 1000           # the most records one write holds
 flush-ms = 500              # how long the writer gathers records before it writes them
 log-signs = true
+log-items = true            # items players drop and pick up: a lot of rows on a busy server
+log-ignitions = true        # fire and TNT players light
+log-trades = true           # /trade, when the smp mod is installed
+log-deaths = true
+log-movement = true         # teleports, portals, respawns
 log-explosions = true       # the changes nobody made by hand, by cause
 log-fire = true
 log-fluids = true

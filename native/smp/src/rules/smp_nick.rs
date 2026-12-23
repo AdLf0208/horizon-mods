@@ -336,6 +336,7 @@ impl Nicks {
         };
         let word = words[at];
         if word == "*"
+            || (at == 1 && word == "help" && words.len() == 2)
             || (at == 1
                 && words[0] == "trade"
                 && ["accept", "deny", "cancel", "money"].contains(&word))

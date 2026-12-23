@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-23"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "9792baa0771805bfb2b441675076c0b89e7b86c303fa4d0a332dda7ee30d811c"
+changelog = """The framed divided slope (0.2.43): FRAMED_DIVIDED_SLOPE (FRAMES 35): half-slope wedge frame boxes, half-slope and vertical-half-slope cuts, per-part click routing and draw, wrench secondary type cycle, six glue spots, carried block declaration/blockstate/item model/loot/lang/tab/axe tag, README 35; in game framed_divided_slope placed/read back exact (alt_slope=false,facing=north,slope_type=bottom), west click consumed gold, east click consumed diamond, south view left gold/right cyan, break drops 1 divided slope + 1 gold + 1 diamond; 207 tests (+2, red 51022999354 205 passed/2 failed, cancelled 51025729223, green 51026114912 GitHub; fmt/clippy/package x2 239,789 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=103). Package sha256 9792baa0771805bfb2b441675076c0b89e7b86c303fa4d0a332dda7ee30d811c. Gaps: jar recipe SS (framed_half_slope ingredient) not carried; wrench type cycle unit-tested only; other divided shapes not ported; waterlogging not expressible."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-22"
 game = "26.3"

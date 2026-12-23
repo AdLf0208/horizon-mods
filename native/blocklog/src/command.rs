@@ -29,8 +29,10 @@ pub const RESTORE: &str = "blocklog.restore";
 pub const PURGE: &str = "blocklog.purge";
 /// `#items`: a rollback or restore that moves items, which can duplicate them.
 pub const ITEMS: &str = "blocklog.rollback.items";
+/// `/co record`: other mods write a line of their own to the log (`/trade`).
+pub const RECORD: &str = "blocklog.record";
 /// Each node with the operator level that holds it by default; None for nobody.
-const NODES: [(&str, Option<u8>); 7] = [
+const NODES: [(&str, Option<u8>); 8] = [
     (INSPECT, Some(3)),
     (LOOKUP, Some(3)),
     (LOOKUP_CHAT, Some(3)),
@@ -40,6 +42,9 @@ const NODES: [(&str, Option<u8>); 7] = [
     // Items a rollback writes back are new to the anti-dupe ledger, and a duplicate when players
     // already took them: no operator level holds it, a role must grant it.
     (ITEMS, None),
+    // Writes lines into the log: the server's console, which another mod's command runs as, or a
+    // role that grants it. Nobody's operator level.
+    (RECORD, None),
 ];
 
 fn node(name: &str) -> PermissionNode {
@@ -85,6 +90,7 @@ pub fn usages(commands: &mut Vec<NodeCommand>) {
         ("co restore <params:text>", RESTORE),
         ("co rs <params:text>", RESTORE),
         ("co purge <params:text>", PURGE),
+        ("co record <params:text>", RECORD),
     ];
     for (usage, name) in usages {
         let level = default_level(name).unwrap_or(4);
@@ -212,6 +218,7 @@ pub fn run(
         // What these finish is checked against the pending operation's kind.
         "apply" | "cancel" | "undo" => &[ROLLBACK, RESTORE],
         "purge" => &[PURGE],
+        "record" => &[RECORD],
         // The help is for anyone who holds any of the nodes.
         "help" => &[INSPECT, LOOKUP, LOOKUP_CHAT, ROLLBACK, RESTORE, PURGE],
         _ => return false,
@@ -261,9 +268,25 @@ pub fn run(
         "cancel" => cancel(host, source),
         "undo" => undo(host, source),
         "purge" => purge(host, source, &text_argument(invocation, "params")),
+        "record" => record(host, &text_argument(invocation, "params")),
         _ => send_help(host),
     }
     true
+}
+
+/// `/co record trade <giver-uuid> <giver> <receiver> <what...>`: what `/trade` settled, one line a
+/// giver. The uuid is the giver's, with or without dashes.
+fn record(host: &mut dyn ServerHost, params: &str) {
+    let mut words = params.split_whitespace();
+    let (kind, uuid, giver, receiver) = (words.next(), words.next(), words.next(), words.next());
+    let what = words.collect::<Vec<_>>().join(" ");
+    let parsed = uuid.and_then(|u| u128::from_str_radix(&u.replace('-', ""), 16).ok());
+    match (kind, parsed, giver, receiver) {
+        (Some("trade"), Some(uuid), Some(giver), Some(receiver)) if !what.is_empty() => {
+            glue::traded(host, uuid, giver, receiver, &what);
+        }
+        _ => reply(host, &message("bad-parameter", &[("word", params)])),
+    }
 }
 
 fn send_help(host: &mut dyn ServerHost) {
@@ -442,6 +465,15 @@ fn box_around(world: String, [x, z]: [i32; 2], r: i32) -> Area {
     }
 }
 
+/// The kinds of text a lookup without `a:` shows: all of them, the private ones (chat, commands,
+/// sessions) only to those who may read them.
+fn default_texts(may_read_private: bool) -> Vec<TextKind> {
+    TextKind::ALL
+        .into_iter()
+        .filter(|k| may_read_private || !k.is_private())
+        .collect()
+}
+
 fn lookup(host: &mut dyn ServerHost, source: &CommandSource, words: &str) {
     let words: Vec<&str> = words.split_whitespace().collect();
     let params = match params::parse(&words) {
@@ -469,7 +501,14 @@ fn lookup(host: &mut dyn ServerHost, source: &CommandSource, words: &str) {
         }
     } else {
         match filter_of(host, source, &params) {
-            Ok(filter) => filter,
+            Ok(mut filter) => {
+                // Without `a:`, everything: the private text (chat, commands, sessions) only for
+                // those who may read it, so a lookup never fails for what it wasn't asked for.
+                if !params.any_action {
+                    filter.texts = default_texts(allowed(host, source, LOOKUP_CHAT));
+                }
+                filter
+            }
             Err(line) => {
                 reply(host, &line);
                 return;
@@ -1347,6 +1386,14 @@ pub fn inspecting(host: &mut dyn ServerHost, player: u128) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_lookup_without_a_shows_every_kind_of_text_its_asker_may_read() {
+        assert_eq!(default_texts(true), TextKind::ALL);
+        let public = default_texts(false);
+        assert!(public.contains(&TextKind::Sign) && public.contains(&TextKind::Death));
+        assert!(!public.contains(&TextKind::Chat) && !public.contains(&TextKind::Command));
+    }
 
     #[test]
     fn help_links_offer_shortcuts_and_only_run_inspection_and_menu() {

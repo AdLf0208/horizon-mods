@@ -19,8 +19,9 @@ pub const SIZE: usize = ROWS as usize * 9;
 /// The own side's buttons, and the other side's status.
 pub const MONEY: usize = 37;
 pub const OTHER_MONEY: usize = 43;
-pub const CONFIRM: usize = 45;
-pub const CANCEL: usize = 48;
+pub const CANCEL: usize = 45;
+// Keep the former cancel slot (48) inert even if the other player has confirmed.
+pub const CONFIRM: usize = 46;
 pub const OTHER_STATUS: usize = 52;
 
 /// The menu slot of the `i`th square of an offer: the own side on the left
@@ -620,10 +621,14 @@ mod tests {
 
     #[test]
     fn every_way_out_ends_the_trade_with_nothing_moved() {
-        // Cancel button, /trade cancel; closing and leaving go through
+        // Back to Game, /trade cancel; closing and leaving go through
         // `end` from the glue.
         let (e, mut t) = open();
-        let (out, acts) = t.click(B, Some(CANCEL), None);
+        t.click(A, None, Some((3, ("minecraft:diamond", 5))));
+        t.click(A, Some(CONFIRM), None);
+        assert_eq!(t.layout(B)[45], Cell::Cancel);
+        assert!(t.click(B, Some(48), None).1.is_empty());
+        let (out, acts) = t.click(B, Some(45), None);
         assert_eq!(acts, [Act::Close(A), Act::Close(B)]);
         assert!(matches!(&out[0], Out::Tell(A, s) if s.contains("Nothing was exchanged")));
         assert!(t.open.is_empty());

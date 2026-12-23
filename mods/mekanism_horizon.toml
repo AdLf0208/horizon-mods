@@ -1,0 +1,57 @@
+id = "mekanism_horizon"
+kind = "native-mod"
+name = "Mekanism: Horizon Edition"
+summary = "All of Mekanism for Horizon: machines, ore processing, chemicals, energy, generators, reactors, QIO, MekaSuit and tools. In testing."
+description = """
+A native Rust port of [Mekanism](https://github.com/mekanism/Mekanism) (10.8, Minecraft 26.3) by Aidan C. Brady and the Mekanism contributors, with all four modules in one mod: **Mekanism**, **Generators**, **Additions** and **Tools**. Mekanism's own textures, models, sounds, translations, recipes and loot tables are converted from its source, and everything keeps Mekanism's ids (`mekanism:`, `mekanismgenerators:`, `mekanismadditions:`, `mekanismtools:`).
+
+**Testing wanted.** This is a large port and it is still being tested: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
+
+### What's ported
+
+- **Ore processing** up to 5x: enrichment chamber, crusher, purification and injection chambers, chemical washer, dissolution chamber, crystallizer, and the factories (basic to ultimate) with auto-sort.
+- **Energy and logistics**: energy cubes, universal cables, mechanical pipes, pressurized tubes, logistical transporters and sorters, thermodynamic conductors, with shared transmitter networks and per-side configuration, redstone control and upgrades.
+- **Chemicals**: oxidizer, infuser, electrolytic separator, rotary condensentrator, pigment machines, nucleosynthesizer, SPS, chemical tanks.
+- **Generators and reactors**: solar, wind, heat, bio and gas-burning generators, industrial turbine, thermoelectric boiler, fission and fusion reactors.
+- **Multiblocks and storage**: dynamic tank, induction matrix, evaporation plant, bins, QIO (drives, dashboard, importer, exporter, portable QIO), teleporter, digital miner, security desk.
+- **Gear**: MekaSuit and Meka-Tool with modules, jetpack, atomic disassembler, configurator, flamethrower, Tools' armour, tools and paxels, Additions' balloons, plastic blocks, glow panels and obsidian TNT.
+
+The port's [parity audit](https://github.com/thomasxd24/horizon-mekanism/blob/main/docs/PARITY.md) tracks every block, item, screen and config option against Mekanism's source.
+
+### Not there yet
+
+A few features wait for Horizon's mod API ([API gaps](https://github.com/thomasxd24/horizon-mekanism/blob/main/docs/API_GAPS.md)): energy above 2,147,483,647 J in one buffer, Additions' baby mobs and the Robit, plastic road speed, the MekaSuit's swim boost and QIO block tints. Some screens and visuals still differ from Mekanism.
+
+### Good to know
+
+- It is a native mod: the launcher compiles it for your instance and its code runs with your rights.
+- Don't turn it on together with the registry's other Mekanism entries (`mekanism`, `mekanismgenerators`, `mekanismtools`...): that is a different, independent port using the same namespaces, and the game won't load both.
+- No network or file access beyond the game's own APIs.
+
+### Credits and licence
+
+Based on Mekanism by Aidan C. Brady and the Mekanism contributors (MIT, Copyright (c) 2017-2025 Aidan C. Brady). Textures and models by CyanideX, Ridanisaurus, Cheapshot and Archadia. Mekanism's licence travels in the package (`LICENSE-MEKANISM`); this port is MIT too. Unofficial: not made or supported by the Mekanism team.
+"""
+authors = ["Aidan C. Brady", "Mekanism contributors", "thomasxd24"]
+owners = ["thomasxd24"]
+owner_ids = [11338924]
+license = "MIT"
+source = "https://github.com/thomasxd24/horizon-mekanism"
+icon = "icons/mekanism_horizon.png"
+screenshots = ["screenshots/mekanism_horizon/1.jpg", "screenshots/mekanism_horizon/2.jpg", "screenshots/mekanism_horizon/3.jpg"]
+categories = ["technology"]
+tags = ["mekanism", "port", "machines", "energy", "ore-processing", "chemicals", "generators", "multiblock", "automation", "testing"]
+key = "RWQE/aH0Z+eq1xhK0sU6Pgxu5QVgPXPMCST8ZVeMSIMYeZ5vzSuXQ0tH"
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanism_horizon-0.1.0.hmod"
+sha256 = "49d629f5930ee56371bbe270b3052c9454ceafd34068866222b30907bda0ff29"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq1/HF4SugJkEbtLNUyb1BlzR0jAzJTX+5+DBvSh6a/RofnW1jjY/GNvQWt+eiXV+4z6C7GrbY3qihGc5qtiq//gE=
+trusted comment: mekanism_horizon 0.1.0 (thomasxd24/horizon-mekanism@8ebb8cf)
+z0cxowjgvcCU+8YMrc6l5giDa+7vwMmoxB2m+rOC50fZmgHl4Yzc15Tjheoaup4DYG/itycrcef2jQAhxYfIAg=="""
+changelog = "First registry release, built by CI from thomasxd24/horizon-mekanism@8ebb8cf (Horizon c666da0, Mixins 4b21053). All four Mekanism modules; in testing."

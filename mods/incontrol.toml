@@ -48,6 +48,14 @@ changelog = """Loot biome conditions implemented for loot.json rules (biome and 
 """
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-23"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "13b051ffd5ab5bb51c350a85aa246c077cf12455d0b197be950ef51e622f33b3"
+changelog = """Loot damage-source conditions (0.2.43): source/explosion/projectile/fire/magic keys on loot.json rules read from LootContextParams.DAMAGE_SOURCE; upstream addProjectileCheck defect corrected (both branches tested EXPLOSION -> direct entity projectile check); in game phase56 player_attack kill 5 / lava kill 0, every flag flips (explosion, arrow projectile vs melee, in_fire, magic), phases.json damage-source entry skipped; 266 tests (+2, red 51028868521 9 compile errors, correction 51033821170 arrow routing harness fix, green 51041244505 GitHub 266 passed 0 clippy warnings; fmt/clippy/package x2 146,353 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 28 frames read-open/deleted). Package sha256 13b051ffd5ab5bb51c350a85aa246c077cf12455d0b197be950ef51e622f33b3."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-22"
 game = "26.3"

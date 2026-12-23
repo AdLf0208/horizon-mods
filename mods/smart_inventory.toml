@@ -1,0 +1,38 @@
+id = "smart_inventory"
+kind = "native-mod"
+name = "Smart Inventory"
+summary = "Sort, Quick Stack, Restock and Deposit All buttons for your inventory and chests."
+description = """
+Sort, Quick Stack, Restock and Deposit All buttons for your inventory and chests.
+
+- Nothing moves on its own: every action needs a click on its button.
+- Sort by category, name, type, count or durability; right-click the button to change the order.
+- Quick Stack stores what the chest already has, Restock fills your stacks, Deposit All stores the rest.
+- Alt+click locks a slot, Ctrl+Alt+click marks a favourite and Ctrl+Z undoes the last action while nothing else has changed.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change. Some servers may disallow inventory helpers: check the rules first.
+
+## Language
+
+Part of the in-game text is in Spanish only for now.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/smart_inventory"
+icon = "icons/smart_inventory.png"
+categories = ["utility", "storage"]
+tags = ["inventory", "sorting", "storage"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "smart_inventory-0.1.0.hmod"
+sha256 = "732f069d1c668fbf7dde17823c429231378efa7389a3878267748c97bd5f8d75"
+changelog = "First release."
