@@ -39,6 +39,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-23"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "6b80d778c1ce94dd86a1fc506d3439f5b8d4c0923d86e1c03a9fa2db0c1e0bf0"
+changelog = """Advanced pump searchDownward in game (AP11) + c666da0 re-cut (ModContainer/ModEnergyBuffer facing, ScreenSlot, PlacementSource yaw adaptations): switch off keeps the below layer water and tank 1000 mB/924 FE, switch on drains the below layer 2000 mB/824 FE; red 51341901874 compile, green 51343677551 GitHub 140 tests, fmt/clippy clean, package built twice byte-identical 138,795 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=1 EXIT:1, 24 frames read-open/deleted; AP11 family inversion run 51349514906 FAIL EXIT:1. Package sha256 6b80d778c1ce94dd86a1fc506d3439f5b8d4c0923d86e1c03a9fa2db0c1e0bf0.
+"""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-22"
 game = "26.3"
