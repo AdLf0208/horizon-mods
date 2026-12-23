@@ -23,6 +23,15 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-23"
+game = "26.3"
+file = "toolbelt.hmod"
+sha256 = "14ccb7cecea18e0a8f0443b5f601735f6741fe16a403cb1e1166e6983d2707c8"
+changelog = """Creative-tab lane readback at c666da0: edit_creative_mode_tab_contents hook appends belt and pouch to minecraft:tools_and_utilities (upstream ToolBelt.java:145-152) and with server config creativeTabProbe=lane exercises InsertBefore/InsertAfter/Remove; /toolbelt creativetabs parses creative_tabs(), built_creative_tabs(), tabs_showing(belt), both tools-tab tails with indexes, the removed probe stack and the search list; runtime CreativeTabProbe/parse/label/tail_of added with two unit tests; SELFTEST=creativetab inversion run 51370159597 FAIL EXIT:1. Delivered hosted runs 51363455629 and rebuild 51379694160 (GitHub ubuntu-24.04): 47 tests, fmt/clippy EXIT:0, package built twice byte-identical 82,145 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 16 frames read-open/deleted with per-frame verdicts recorded in shots-verdicts-51379694160.txt, SHOT_GATE=PASS. Package sha256 14ccb7cecea18e0a8f0443b5f601735f6741fe16a403cb1e1166e6983d2707c8.
+"""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-15"
 game = "26.3"
