@@ -40,6 +40,15 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-23"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "ef7c3caf4e5564486af29bc63c00c311f33b8a3e008254350c1ac0e4caf9eba5"
+changelog = """integratedcrafting 0.2.22: interface facing follows placement — runtime facing_from_look(yaw) (game look sectors: 0 south, 90 west, 180 north, 270 east; non-finite none) + 3 tests; support on_state_for_placement reads PlacementSource::Player { yaw } from the pin's state_for_placement v2 Part context and answers state_with_property facing side (dispenser directional keeps default); lib BlockPart::state_for_placement forwards; e2e phase AM places interface looking east, asserts facing=east and EAST chest supplies planks while WEST stays empty, SELFTEST=1 inversion. Hosted green run 51434124903 (GitHub ubuntu-24.04): 131 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 97,977 B sha256 ef7c3caf4e5564486af29bc63c00c311f33b8a3e008254350c1ac0e4caf9eba5, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 26 frames read-open/deleted, SHOT_GATE=PASS; red 51428987093.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-23"
 game = "26.3"
