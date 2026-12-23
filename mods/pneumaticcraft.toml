@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-23"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "cec526050544c062b0d7d678e5b6d650406761c7aa6cf0bed96f0df3da6f9db0"
+changelog = """PneumaticCraft fluid mixer family at c666da0: two 16,000 mB input tanks plus one output tank, one output slot, 3,000 mL tier-one air handler and no heat exchanger; carried recipes biodiesel (25 + 25 mB -> 50 mB + glycerol at 2 bar/300 ticks) and obsidian (1,000 water + 1,000 lava -> 1 obsidian at 0.5 bar/40 ticks); fill routed between inputs, progress 100*(1+min(p-req,1.5)), 2.5 mL air per bar, batch completes when outputs fit; c666da0 re-cut fixes (neighbor_changed LevelWriteHost, ModContainer/ModEnergyBuffer facing None). Hosted green run 51379708954 (GitHub ubuntu-24.04): 154 tests, fmt/clippy clean, package built twice byte-identical 463,032 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 cec526050544c062b0d7d678e5b6d650406761c7aa6cf0bed96f0df3da6f9db0.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-23"
 game = "26.3"
