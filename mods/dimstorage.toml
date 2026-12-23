@@ -41,6 +41,15 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-23"
+game = "26.3"
+file = "dimstorage.hmod"
+sha256 = "91ae74566cfce35af9a8b0c772e3153449257889472ffaf2ac8818d31371033c"
+changelog = """dimstorage 0.2.36: re-cut to c666da0/4b21053b with breaking-API glue fixes (ModContainer.facing, Screen.slots Vec<Option<ScreenSlot>>); the chest now opens its own mod menu type dimstorage:dim_chest (54 slots, 12 state data slots) via new data/dimstorage/horizon/menu/dim_chest.json, reviving chest buttons; e2e lava-channel drain leg (empty bucket on End public/2 lava tank returns lava bucket, empties public/2, public/1 keeps water), SELFTEST=xdimtankbucketdrainlava + harness repairs (End chests after teleport, bounded re-capture, drain_to_empty, loot-leg baseline). Hosted green run 51430321085 (GitHub ubuntu-24.04): 86 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 161,389 B sha256 91ae74566cfce35af9a8b0c772e3153449257889472ffaf2ac8818d31371033c, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 47 frames read-open/deleted (3 this slice), SHOT_GATE=PASS.
+"""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-22"
 game = "26.3"
