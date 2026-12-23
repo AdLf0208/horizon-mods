@@ -1,0 +1,34 @@
+id = "colored_bars"
+kind = "native-mod"
+name = "Colored Bars"
+summary = "The armour and heart bars keep filling with new colours once they are full."
+description = """
+The armour and heart bars keep filling with new colours once they are full.
+
+- When the ten armour icons are full, the next points paint over them in gold, then turquoise, violet and more.
+- The armour bar also counts toughness and the Protection levels you wear: full netherite with no enchantments is already part gold.
+- With more than ten hearts, a single row changes colour instead of stacking rows. Absorption keeps its own row, and poison, wither and freezing keep their look.
+- Works with any mod that raises health, armour or Protection. Each bar can be turned off in the settings.
+
+## Multiplayer
+
+Display only: it changes nothing in the world and sends no input. Some servers may still disallow HUD mods, so check a server's rules first.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/colored_bars"
+icon = "icons/colored_bars.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "armor", "health"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-23"
+game = "26.3"
+file = "colored_bars-0.1.0.hmod"
+sha256 = "3a692b029c94eec0994d6826dcb02f6653c3de57b98e75f3dfe006758b8295f7"
+changelog = "First release."

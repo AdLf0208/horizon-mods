@@ -1,0 +1,46 @@
+id = "world_map_waypoints"
+kind = "native-mod"
+name = "World Map & Waypoints"
+summary = "A world map that fills in as you explore, with waypoints and a navigation HUD."
+description = """
+A full-screen world map that fills in as you explore, with waypoints and a navigation HUD.
+
+- Only places you have been near are drawn. Each world and each dimension keeps its own map.
+- Terrain is drawn with the colours of the textures you play with, with relief and water depth. A biome view and a coordinate grid are one click away.
+- Right-click the map to create a waypoint with a name, colour, icon, coordinates and note. Search, edit, hide or delete them from the side list. A waypoint is added where you die, unless you turn it off.
+- A compass, a panel with the name, distance and direction of your destination, and markers floating in the world. The HUD can be moved or hidden.
+- With the mod on the server too, villages and other structures you come near get an icon. Buried ones appear only when you are inside.
+- Press M to open it; the key can be changed. English and Spanish.
+- It cannot teleport you, and it does not show ores, players or mobs.
+
+## Multiplayer
+
+The map, the waypoints and the HUD work on their own; structure icons need the mod on the server. Some features may be disallowed by servers or trigger anticheats: check the server's rules first.
+
+## Files
+
+The map and the waypoints of a single-player world are saved inside that world's folder, and those of a server in the mod's own data folder. No internet access; the only messages are to the server you play on, to ask for structures near you.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/world_map_waypoints"
+icon = "icons/world_map_waypoints.png"
+screenshots = [
+  "screenshots/world_map_waypoints/map.jpg",
+  "screenshots/world_map_waypoints/biomes.jpg",
+  "screenshots/world_map_waypoints/hud.jpg",
+]
+categories = ["utility", "adventure"]
+tags = ["map", "world-map", "waypoints", "navigation", "hud"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-23"
+game = "26.3"
+file = "world_map_waypoints-0.2.1.hmod"
+sha256 = "29f2bdbf7005a81ad46c1d03b6bfe1330e4def8ca02be41871f754d41edc96f0"
+changelog = "First public release."

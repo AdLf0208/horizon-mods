@@ -47,6 +47,15 @@ changelog = """bridgingmod 0.2.7: entity_place payload fidelity — listener rec
 """
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-23"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "436bf331d3ddf3d613f1d549debf6f0dc36bd945385a64f10847b15f86aabab9"
+changelog = """Gap 4 entity_place notification via PlayerRef::place_canceled at c666da0: the bridged write posts EntityPlaceEvent after placement-state/survival/obstruction/rights checks and before the write, so a cancelled placement writes nothing and spends nothing; server-config key cancelBridgedPlacement (default false, marked not upstream), an ANNOUNCING cell scoping the synchronous dispatch, and the pure cancels_announced decision; Hooks::entity_place cancels only the announced placement while the toggle is on and continues otherwise. Phase 9: cancel on -> gap air, dirt 60/60, /bridgingmod last = place cancelled at [0, 99, -1]; cancel off -> gap dirt, 60/59; inverted SELFTEST=place-cancel fails EXIT:1. Red 51408543756; hosted green run 51412351629 (GitHub ubuntu-24.04, workflow_dispatch selftest_name=place-cancel): 27 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 39,608 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, frame read-open/deleted, SHOT_GATE=PASS. Package sha256 436bf331d3ddf3d613f1d549debf6f0dc36bd945385a64f10847b15f86aabab9.
+"""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-23"
 game = "26.3"

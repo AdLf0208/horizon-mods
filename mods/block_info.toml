@@ -1,0 +1,31 @@
+id = "block_info"
+kind = "native-mod"
+name = "Block Info"
+summary = "A small box about the block or mob under your crosshair: name, right tool, crop growth, health and more."
+description = """
+Block Info shows a small box about whatever your crosshair is on. For blocks: the name and icon, the tool they want and its tier, and the mod they come from. Crops also show how far they have grown. Mobs show their name and health. Harvestability, hardness, block states, coordinates and registry ids can be switched on too.
+
+- **I** shows or hides the box, **O** opens its settings with a live preview.
+- Move and scale it, choose its background and colours, turn every line on or off, and hide single blocks or whole mods.
+- `/blockinfo` and `config/block_info.cfg` hold the same settings.
+
+It reads the block or mob within your reach, and takes mob health from the packets the server already sends. It sends nothing and opens no connections. It writes only its own settings. Works with Horizon's mod API only, so it carries over to newer Nightlies while the parts it uses stay the same.
+
+**Multiplayer:** some servers may disallow this kind of information, mob health above all. Check the server's rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-block-info"
+icon = "icons/block_info.png"
+categories = ["utility"]
+tags = ["hud", "block-info", "crosshair", "mob-health", "crop-growth"]
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "block_info-2.0.0.hmod"
+sha256 = "01efcde413824362c4d309b6965f4ce8f4aa7a497e3b4393619e518ebd329f9e"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. Built and checked on Nightlies 2026-12-20 (`c666da0`) and 2026-12-23 (`fe2aeab`)."

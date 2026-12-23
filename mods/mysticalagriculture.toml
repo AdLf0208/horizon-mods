@@ -21,6 +21,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-23"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "21e909f278cde48d15d0f70955b6610b5c4938efc3dee8742fb2f6253fcc3b6d"
+changelog = """mysticalagriculture 0.2.43: prudentium growth accelerator — runtime PRUDENTIUM_GROWTH_ACCELERATOR/_RANGE 18 (ModBlocks.java:77) and accelerator_range(block) per tier (inferium 9, prudentium 18) + 2 tests; support Accelerator BlockPart reads range from ticking block's state instead of shared constant; content carried (949 files, 0 pending; block/item/models/texture/self-drop/recipe ESE/SDS/ESE -> 3 + prudentium gemstone item and shapeless recipe); e2e prudentium accelerator phase + craft cases. Hosted green run 51434324887 (GitHub ubuntu-24.04): 23 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 353,910 B sha256 21e909f278cde48d15d0f70955b6610b5c4938efc3dee8742fb2f6253fcc3b6d, CHECK/FITS EXIT:0, default e2e PASS EXIT:0 (accelerated age 2 > control 0; crop 21 above 0; break drops 1), inverted SELFTEST FAIL EXIT:1, 36 frames read-open/deleted, SHOT_GATE=PASS; red 51430330642 (21 passed/2 failed).
+"""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-23"
 game = "26.3"

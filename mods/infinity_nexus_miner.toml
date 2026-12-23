@@ -1,0 +1,37 @@
+id = "infinity_nexus_miner"
+kind = "mod"
+name = "Infinity Nexus Miner"
+summary = "Miner and compact miner blocks for Horizon with a Data Core, recipes, upgrades, renderer and particles."
+description = """
+Infinity Nexus Miner adds the Infinity Nexus mining machines to Horizon.
+
+- Miner and compact miner blocks with a 4x4 ore display, recipes and upgrades.
+- Data Core stores mined ore data and works with the miner blocks.
+- Block entity renderer, portal particles and full-cube shapes.
+- Requires Infinity Nexus Core 1.x; install both mods together.
+
+This is a WebAssembly mod built for Horizon 26.3 (API 0.2). The source is in the `infinity_nexus_miner` folder of the linked repository.
+"""
+authors = ["Reavik"]
+owners = ["Reaviik"]
+owner_ids = [122496671]
+license = "MIT"
+source = "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_miner"
+icon = "icons/infinity_nexus_miner.png"
+categories = ["technology"]
+tags = ["miner", "technology", "infinity-nexus"]
+key = "RWQRyqcorcKuCzWDVbpzxZcGL6yi+Rw3qsQmc7QD/mockumFd5+gYqq7"
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "infinity_nexus_miner.hmod"
+sha256 = "b4d2533b296b06ef6ce0234d4558ea2897d9fdb50bc397cb15b0cc7aba259147"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQRyqcorcKuC7y1UBbpbLc/+B+h74gsWvXdhqolRzRrIyhiaYKrBKYaqnj+Gkn3UA/AKj0q+mj/V1qY/0wKtWNcYobrNCTgYg4=
+trusted comment: timestamp:1798048945	file:infinity_nexus_miner.hmod	hashed
+DriHLg3OZlOmCSEale6A7nkFSzygSc4clAT+n426KLcZZea8zxyZzCOhUIE4FS6jlK+z+9wEs5LEqNPjq3nsCA==
+"""
+changelog = "First release: miner and compact miner blocks, Data Core, recipes, upgrades, block entity renderer and portal particles."

@@ -1,0 +1,37 @@
+id = "hud_layout"
+kind = "native-mod"
+name = "HUD Layout"
+summary = "Drag other mods' HUD boxes anywhere on screen, without changing those mods."
+description = """
+Press **B** in a world to open an editor over your HUD and drag other mods' boxes where you want them. Right-click a box to send it back. Positions follow the nearest edge or the centre, so they survive window and GUI scale changes.
+
+It moves anything a mod draws in a HUD layer of its own, and the boxes of Coordinates HUD and FPS Counter. Vanilla's HUD, waypoint labels and name tags stay where they are.
+
+It writes only its own settings (`config/hud_layout.txt`) and sends nothing. It changes the game's own code, so each version works on exactly one Nightly: 2.0.0 on 2026-12-20 (`c666da0`, Minecraft 26.3) and 2.0.1 on 2026-12-23 (`fe2aeab`, 26.4.1).
+
+**Multiplayer:** it only changes where things are drawn on your screen. Some servers may still disallow such mods, so check the rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-hud-layout"
+icon = "icons/hud_layout.png"
+categories = ["utility"]
+tags = ["hud", "layout", "editor", "customization"]
+
+[[versions]]
+version = "2.0.1"
+published = "2026-12-23"
+game = "26.4.1"
+file = "hud_layout-2.0.1.hmod"
+sha256 = "b678cb9af4dd794830e8918969e5d0d4288cd05382974501375c809a66aa3e82"
+changelog = "For Horizon Nightly 2026-12-23 (`fe2aeab`, Minecraft 26.4.1). Otherwise the same as 2.0.0."
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "hud_layout-2.0.0.hmod"
+sha256 = "2eda4d419fee1ba48b00ff75b5648205238b97360189cbd36ad83fc8ef76aa5d"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. For Nightly 2026-12-20 (`c666da0`, Minecraft 26.3)."

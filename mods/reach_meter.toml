@@ -1,0 +1,31 @@
+id = "reach_meter"
+kind = "native-mod"
+name = "Reach Meter"
+summary = "One HUD line: the distance to the block or entity under your crosshair, next to your reach."
+description = """
+Adds one small line to the HUD: how far the block or entity under your crosshair is, next to your reach, as in `3.50 / 4.50`. The line disappears when nothing is in reach.
+
+- **R** shows or hides it.
+- Put it under the crosshair, at the top centre or in any corner, with 0 to 3 decimals, with or without the limit.
+- Settings are in Options > Mods and `config/reach_meter.cfg`.
+
+Display only: it never changes your reach, writes only its own settings, and sends nothing. Works with Horizon's mod API only, so it carries over to newer Nightlies while the parts it uses stay the same.
+
+**Multiplayer:** some servers may disallow mods that show extra information. Check the server's rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-reach-meter"
+icon = "icons/reach_meter.png"
+categories = ["utility"]
+tags = ["hud", "reach", "distance", "crosshair"]
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "reach_meter-2.0.0.hmod"
+sha256 = "f0c8d60dc4524811f13cf418579496163038fa82e2c05b8d360aacdede11f341"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. Built and checked on Nightlies 2026-12-20 (`c666da0`) and 2026-12-23 (`fe2aeab`)."
