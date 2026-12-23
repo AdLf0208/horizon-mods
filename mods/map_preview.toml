@@ -14,7 +14,7 @@ All in Mods > Map Preview > Config.
 
 Client side only: it works in single player and on any server. A preview needs the map's picture on your client: the server sends it for maps you carry, as vanilla does, so a map you've never carried may show no preview until you pick it up once.
 
-The mod API doesn't show a client mod a map's pixels, so besides the mod API this mod patches one game function (input_hud_begin) to read the game's own map data and palette. It works on the Horizon build it is made for.
+It uses only the mod API and patches nothing in the game.
 
 Source: https://github.com/selfmonoraque5/map-preview
 
@@ -28,6 +28,14 @@ icon = "icons/map_preview.png"
 categories = ["utility"]
 tags = ["maps", "tooltip", "inventory", "preview", "client-side"]
 screenshots = ["screenshots/map_preview/1.jpg", "screenshots/map_preview/2.jpg"]
+
+[[versions]]
+version = "2.0.10"
+published = "2026-12-23"
+game = "26.4.1"
+file = "map_preview-2.0.10.hmod"
+sha256 = "fab893add8ebf12debde8dd1c8597d9039c9e773685ce93b09f04b9929bfd619"
+changelog = "No game patch any more: map pictures and colours now come from the mod API, so it keeps working on later Nightlies where nothing it uses changed. A map's preview shows at once instead of a frame later, and the tooltip's map background is measured the way the game draws it, for packs with a larger texture. Built for Nightly 2026-12-23 fe2aeab (Minecraft 26.4)."
 
 [[versions]]
 version = "2.0.9"
