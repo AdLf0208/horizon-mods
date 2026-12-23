@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "building"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-23"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "93fbe2c842ca78385efd6504e96e7882c6d098e7ff8cef702f632409c0148f47"
+changelog = """bridgingmod 0.2.7: entity_place payload fidelity — listener records every payload (pos, state, placed_against, placer) as `place posted pos=[x,y,z] state=… against=… placer=player|none`, readable via new `/bridgingmod payload`; pure formatter payload_line + record_placement; cancel toggle unchanged; harness phase 10 asserts bridged-vs-vanilla differential (bridged dirt into stone-supported gap posts pos=[0,99,-1] state=minecraft:dirt against=minecraft:stone placer=player vs vanilla click at [2,100,0]) and SELFTEST=place-payload inversion. Hosted green run 51439935769 (GitHub ubuntu-24.04, selftest_name=place-payload): 29 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 40,562 B sha256 93fbe2c842ca78385efd6504e96e7882c6d098e7ff8cef702f632409c0148f47, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS; red 51426867930.
+"""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-23"
 game = "26.3"
