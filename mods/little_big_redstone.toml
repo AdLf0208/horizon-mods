@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "f57882e422f53b14d851451d939697023c73bccf0dd525dc1f8883077f609b5b"
+changelog = """Note-board menu opened on empty-hand use at c666da0: BlockPart::use_without_item opens a 9x6 chest menu via ServerHost::open_menu titled the chip block name, one sticky note item per saved note (text as display name), declining the logic-array/floppy-disk items so their use_on still runs; runtime microchip_title, NOTE_BOARD_ROWS, Circuit::note_board_slots and place_note slot bound with 3 tests. In game empty-hand use opens the Red Microchip menu with 54 board slots; notes added by /lbr note add appear in slots 300/301 as colour items and note remove 0 empties 300 while keeping 301. Hosted green runs 51378976320 and 51386914401 (GitHub ubuntu-24.04): 164 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 438,082 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=board EXIT:1, 22 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 f57882e422f53b14d851451d939697023c73bccf0dd525dc1f8883077f609b5b.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-22"
 game = "26.3"
