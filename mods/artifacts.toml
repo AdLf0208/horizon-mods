@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.55"
+published = "2026-12-23"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "92687162d8f56bea03a4647fd78fb0d77aad03738f7b814f9b0c2868a29af9a5"
+changelog = """Withered Bracelet wear at c666da0: WITHERED_BRACELET_MAX_DAMAGE (450) and WITHERED_BRACELET_DAMAGE_PER_ACTIVATION (1) with saturating wear helpers and a unit test; the attack_entity withered-bracelet branch wears the worn offhand stack by one point per wither application after the effect and cooldown and empties the slot at the break point; item JSON carries minecraft:max_damage 450 and damage 0. In game offhand reads damage 1/450, carried bracelet untouched, and at 449 the next wither application empties the offhand slot. Red 51388924987; hosted green run 51410254297 (GitHub ubuntu-24.04): 95 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 171,258 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 24 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 92687162d8f56bea03a4647fd78fb0d77aad03738f7b814f9b0c2868a29af9a5.
+"""
+
+[[versions]]
 version = "0.2.54"
 published = "2026-12-23"
 game = "26.3"
