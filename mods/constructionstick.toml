@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-23"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "bff2170aba3e9874c87eee81f5ddbee25982210c3cfc20e5357c550de8246dc1"
+changelog = """Orientation and placement survival rules at c666da0: phase 37 (clicked centre stair forced facing=south, player looking north) places minecraft:oak_stairs[facing=north,half=top] and /constructionstick last prints placement=facing=north placed=facing=north survive=true; phase 38 ceiling click places 0 torches (offhand remains 64, survive=false) while floor differential places 3 torches (64->61, survive=true); inverted SELFTEST=orientation fails EXIT:1. c666da0 re-cut and pin workaround: the world-load resolver refuses a carried recipe result naming a mod-native component, so the smithing upgrade list is carried in minecraft:custom_data and read as fallback. Hosted green runs 51391603680 and 51395203926 (GitHub ubuntu-24.04): 95 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 176,216 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=orientation EXIT:1, 31 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 bff2170aba3e9874c87eee81f5ddbee25982210c3cfc20e5357c550de8246dc1.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-21"
 game = "26.3"
