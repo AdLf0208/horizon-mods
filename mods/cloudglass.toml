@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.4"
+published = "2026-12-23"
+game = "26.3"
+file = "cloudglass.hmod"
+sha256 = "c1f7fff9c5a188a17d51417b29d49e38e7dc58e06140f3d2b057e917a7542a88"
+changelog = """New-pin 0.2.4 slice: note-block state instrument "HAT" declared for all 16 cloud-glass blocks (note block above orange cloud glass reads instrument=hat vs stone control basedrum), ordered creative-tab contents (black first, white last) via edit_creative_mode_tab_contents/CreativeModeTabs, and /cloudglass map readback via BlockStates::map_color + map_color_rgba; re-cut to c666da0/mixins 4b21053b/launcher 0.2.114. Hosted green run 51349085364 (GitHub): 15 tests, fmt/clippy clean, package built twice byte-identical 69,035 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=instrument EXIT:1, 7 frames read-open/deleted; in-game maps orange id=15 rgba=152,89,36,255, white id=8, stone id=11. Package sha256 c1f7fff9c5a188a17d51417b29d49e38e7dc58e06140f3d2b057e917a7542a88.
+"""
+
+[[versions]]
 version = "0.2.3"
 published = "2026-12-16"
 game = "26.3"
