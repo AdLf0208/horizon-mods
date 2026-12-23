@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.32"
+published = "2026-12-23"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "771ddc86815bef34c11477b0bcf31efa1283b26e6cedc4cb1b7cd2472b20edda"
+changelog = """Insert-side filter-mode legs on the east INSERT card of a two-card node (mod/tag/deny rules; source chips stayed and tag deny refused stone while non-member chips passed) plus SELFTEST_INSERTFILTERMODE; c666da0 re-cut fixes for the "only the level in place answers" link path (Pending stores Selected{at,advanced}, paired action reads no far level, drain_deferred retries an owed write, partner_joins trusts the saved link) and harness interact_retry. Hosted green run 51364494871 (GitHub ubuntu-24.04): 87 unit tests, fmt/clippy clean 0 warnings, package built twice byte-identical 138,339 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 12 frames read-open/deleted, SHOT_GATE=PASS. In game mod:minecraft admitted dirt 20 and refused chips (source chips 8); tag:c:stone admitted stone 20 and deny on the tag refused stone while a non-member chip stack passed 8. Package sha256 771ddc86815bef34c11477b0bcf31efa1283b26e6cedc4cb1b7cd2472b20edda.
+"""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-23"
 game = "26.3"
