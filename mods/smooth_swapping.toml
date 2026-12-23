@@ -1,0 +1,32 @@
+id = "smooth_swapping"
+kind = "mod"
+name = "Smooth Swapping"
+summary = "Items moved in an inventory fly from slot to slot instead of jumping. A WebAssembly port: nothing to build."
+description = """
+An unofficial port of [Smooth Swapping](https://github.com/Schauweg/Smooth-Swapping) by Schauweg and Riflusso (Fabric, 26.3) as an ordinary sandboxed WebAssembly mod.
+
+- Shift-clicks (crafting results included), number keys, the off-hand key and double-click gathering are animated.
+- So are slots sorted or swapped by other mods.
+- Settings in Options > Mods > Smooth Swapping: on or off, the speed (10 to 500 %) and one of four curves.
+- It only draws: it never clicks, moves items or sends packets.
+
+**Differences from the Java mod.** Four ready-made curves instead of the curve editor, and no test inventory. The creative inventory is not animated, as in the original.
+
+**Credits.** Smooth Swapping is by Schauweg and Riflusso, under LGPL-3.0-or-later; this port keeps that licence, the original icon and most of its translations. Not affiliated with them, Mojang or Microsoft.
+"""
+authors = ["Mafinovich", "Schauweg", "Riflusso"]
+owners = ["Mafinovich"]
+owner_ids = [113459390]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/Mafinovich/smooth-swapping-horizon"
+icon = "icons/smooth_swapping.png"
+categories = ["utility"]
+tags = ["inventory", "animation", "port"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "smooth_swapping-1.0.0.hmod"
+sha256 = "d8ca245a9d4eacd41bd8fd8a359dcd6c4304e33ac94ca7fb8c0e4fd8563cc503"
+changelog = "First release, made for Nightly c666da0 (December 20)."
