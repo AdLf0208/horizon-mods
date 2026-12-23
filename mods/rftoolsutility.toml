@@ -28,6 +28,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.71"
+published = "2026-12-23"
+game = "26.3"
+file = "rftoolsutility.hmod"
+sha256 = "b02fb3f8039b8a5c7330a4d6d6925c4fd524051ef40ba83f32ea8c4979511560"
+changelog = """Tablet block-monitor line: runtime::tablet_line now renders the screen's resolved redstone monitor value (redstone_module_text) for channel slots, feeding the tablet_screen_line from ServerHost resolved_redstones, with AI12 harness phase; c666da0 re-cut (ModContainer/ModEnergyBuffer facing). New-pin content loader refuses recipes naming unknown items, so 33 carried recipes and 26 advancements that reference parent rftoolsbase items (parent not yet in registry) are skipped by tools/assemble_content.py with a printed reason until the parent ships. Hosted green run 51353933667 (Sengi): 434 tests, fmt/clippy clean, package built twice byte-identical 468,487 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST tablet_monitor FAIL EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS. In game screen channel=-1 value=15/analog gives tablet line=15, line=0 beside stone, text on/off. Package sha256 b02fb3f8039b8a5c7330a4d6d6925c4fd524051ef40ba83f32ea8c4979511560.
+"""
+
+[[versions]]
 version = "0.2.70"
 published = "2026-12-22"
 game = "26.3"
