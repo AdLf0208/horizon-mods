@@ -1,0 +1,31 @@
+id = "visible_traders"
+kind = "native-mod"
+name = "Visible Traders"
+summary = "Preview locked villager trades (levels 2-5) with independent per-villager rolls."
+description = """
+Shows a villager's locked future trades (levels 2 to 5) directly inside the normal trading screen using a darkened, non-clickable row style (no lock icons or `Lv N` labels).
+
+- **Tooltips & NBT:** preserves real item counts, discounts, tooltips, and components (including enchanted books).
+- **Gameplay change (MC 1.21-style rolls):** gives each villager its own deterministic seed (`horizon:attachments`) for levels 2-5 instead of sharing MC 26.3's global `random_sequence`. Breaking and replacing a novice villager's workstation (0 XP) rerolls future trades too, and leveling one villager does not shift another villager's preview.
+- **Level-up parity:** replaces session RNG during level-up so unlocked trades match the preview and cartographer maps retain real IDs and decorations.
+- **Multiplayer warning:** Check server rules first. Some features (previewing locked trades and changing villager trade generation) may be disallowed or trigger anticheats. Because this mod alters server-side trade generation, install it on both the server and clients.
+- **Native source mod:** pinned to Horizon Nightly `c666da0` (Minecraft 26.3) and Horizon Mixins `4b21053`. The launcher compiles it locally against the signed SDK after you accept the native-code prompt; it runs with your account's permissions.
+- **Credits:** MIT License. Original Rust implementation inspired by [Visible Traders](https://modrinth.com/mod/visible-traders) by Ramixin (MIT).
+"""
+authors = ["pyshic"]
+owners = ["pyshicDev"]
+owner_ids = [195886285]
+license = "MIT"
+source = "https://github.com/pyshicDev/visible_traders"
+icon = "icons/visible_traders.png"
+screenshots = ["screenshots/visible_traders/1.png"]
+categories = ["utility", "game-mechanics"]
+tags = ["villagers", "trading", "trades", "preview"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-23"
+game = "26.3"
+file = "visible_traders-0.1.0.hmod"
+sha256 = "7c60becd706c3dd728c20ecc432a06307e6861a0eeaf9a386b89555d2a58efaf"
+changelog = "Initial release pinned to Nightly 2026-12-19 (c666da0) and Horizon Mixins 4b21053b. Previews locked villager trades (Lv 2-5) and separates per-villager rolls (MC 1.21-style)."

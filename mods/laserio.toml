@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-23"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "ca48e1c188f9f5541c91655ce7da235935e83c8afee22ffe2b2f2f1f2f5091f9"
+changelog = """laserio 0.2.33: count-filter item spec in runtime/laser (ItemFilter::Count parsed/saved from count:<item>:<n>, SideFilter::count_amt, capped_insert caps insert destination when no explicit /laserio cap, /laserio filter … count and filterlist … count:<id>:<n>), IFCOUNT e2e phase on IFM rig + SELFTEST_INSERTFILTERCOUNT inversion. Hosted green run 51427457991 (GitHub ubuntu-24.04): 90 unit tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 139,245 B sha256 ca48e1c188f9f5541c91655ce7da235935e83c8afee22ffe2b2f2f1f2f5091f9, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (target stayed 18 dirt with count 5 below pre-load 18), 14 frames read-open/deleted, SHOT_GATE=PASS; red 51411540739.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-23"
 game = "26.3"

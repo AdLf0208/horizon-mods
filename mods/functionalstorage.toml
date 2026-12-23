@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-23"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "d0c979bf1752827a1c1e559ffcc96117fd71f688dcf6aba629eca42192322b22"
+changelog = """functionalstorage 0.2.29: ender drawer upgrades + creative shared-store rule — ender drawer container/menu/screen carry shared view plus upstream's 3 utility slots (storage slots 0, getUtilitySlotAmount 3); tick applies creative rule to shared store (flag `vends` in store compound so every drawer of a frequency answers it) while limit stays handler's own 8,192; stash_ender carries upgN stacks and placement restores them; ender.json slots 1->4; fixed port defect where creative sync branch raised 15 to 64 on a full creative view + regression assertion. Hosted green run 51431867777 (GitHub ubuntu-24.04): 145 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 357,105 B sha256 d0c979bf1752827a1c1e559ffcc96117fd71f688dcf6aba629eca42192322b22, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, family inversion run 51438423958 EXIT:1, 19 frames read-open/deleted, SHOT_GATE=PASS; red 51408414021 (142 passed/3 failed).
+"""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-23"
 game = "26.3"

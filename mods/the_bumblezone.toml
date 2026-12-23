@@ -26,6 +26,15 @@ changelog = """the_bumblezone 0.1.18: prove decoration path — terrain_stages()
 """
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-23"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "20d18368c9512cce1088696274522c2c5ddc201ec791f7cba91bd107c5621548"
+changelog = """the_bumblezone 0.1.17: implement the beehive_beeswax_boundaries Rust FeatureType (writes the_bumblezone:beehive_beeswax over bottom 7 / top 6 layers at the jar's per-row chance) via Registrar::register_feature_type and LevelRef::place_feature; carried placed feature in hive_pillar step 0; /the_bumblezone features now names the carried placed id; fixed upstream defect where the jar added origin.y to absolute layer indices. Hosted green run 51429130749 (GitHub ubuntu-24.04): 50 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 135,812 B sha256 20d18368c9512cce1088696274522c2c5ddc201ec791f7cba91bd107c5621548, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 13 frames read-open/deleted, SHOT_GATE=PASS; zero jar-derived asset bytes.
+"""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-23"
 game = "26.3"

@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "commands"]
 
 [[versions]]
+version = "0.2.14"
+published = "2026-12-23"
+game = "26.3"
+file = "crashutilities.hmod"
+sha256 = "d6c1b6c864d7e6b267842530038169d462901422ac9ad089dc0ad347a1e09112"
+changelog = """crashutilities 0.2.14: /cu unstuck and /cu unstuck <name> now land the player on the world spawn via LevelRef::respawn_data + EntityRef::teleport_to_level ([x+0.5,y,z+0.5]) and report upstream's exact `Sent Player <name> to Spawn`; safe-spot scan kept only as fallback when spawn read is None; pure rules spawn_destination/spawned_message in runtime.rs with tests; help text + harness legs updated (spawn set from Overworld, floor staged, player buried, both forms asserted, SELFTEST inverts expected y). Hosted green run 51436155216 (GitHub ubuntu-24.04): 64 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 58,303 B sha256 d6c1b6c864d7e6b267842530038169d462901422ac9ad089dc0ad347a1e09112, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS; red 51428388863.
+"""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-23"
 game = "26.3"

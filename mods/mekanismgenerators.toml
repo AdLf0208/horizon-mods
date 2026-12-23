@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "7c5d1b69dbe7e0205a6331d73fb53bb3ad9c1c374c9ae92fe533e0bccf6a170d"
+changelog = """mekanismgenerators 0.2.26: Heat Generator's own outline/collision from upstream BlockShapes.HEAT_GENERATOR (16 boxes, rotated with facing) via shapes_from_block_entity + BlockEntityRef::set_shapes following advanced-solar pattern; SolarFacing renamed HorizontalFacing (shared), publish_shape/in_place_level moved to lib.rs shared by both generators. Hosted green run 51433787995 (GitHub ubuntu-24.04): 188 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 277,370 B sha256 7c5d1b69dbe7e0205a6331d73fb53bb3ad9c1c374c9ae92fe533e0bccf6a170d, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=shape EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS (shape reads 33 engine boxes, union volume 3642.0000 vs cube 4096); red 51428823568 (12 errors).
+"""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-23"
 game = "26.3"

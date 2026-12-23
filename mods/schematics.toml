@@ -1,0 +1,35 @@
+id = "schematics"
+kind = "native-mod"
+name = "Schematics"
+summary = "Load schematics in every common format, see them as ghost blocks in the world, check what is missing, paste them and save areas."
+description = """
+Load schematics, see them in the world as see-through ghost blocks, check what is missing, paste them and save areas.
+
+Reads `.litematic`, `.schem` (Sponge versions 1 to 3), `.schematic` (numeric ids of 1.12 and before), `.nbt`, `.mcstructure` (Bedrock, translated on a best-effort basis) and `.bp`. Put files in `schematics/` in the game folder.
+
+- **M**: the menu: load a file, then move, turn, mirror or paste the placement.
+- **In the world**: missing blocks show as ghosts, wrong blocks red, wrong states orange, extra blocks magenta.
+- **Materials**: what it takes, what is missing and what you carry.
+- **Save area**: a stick's left and right clicks set two corners; save them as `.litematic`, `.schem` or `.nbt`.
+- **Page Up / Page Down**: one layer at a time. **/schematics** (or **/sch**): the same from chat.
+
+It reads and writes files in `schematics/` and its own settings and placements in `horizon-mods/.horizon-mod-data/schematics/`. It opens no connections. A pasted schematic's block entities and entities are placed as the file describes them (a command block keeps its command), so paste only files you trust. Works with Horizon's mod API only, so it carries over to newer Nightlies while the parts it uses stay the same.
+
+**Multiplayer:** pasting on a server sends ordinary `/setblock` and `/summon` commands as you, only when you press paste, and needs permission there. Some servers may disallow schematic mods or see many commands as spam, so check the rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-schematics"
+icon = "icons/schematics.png"
+categories = ["utility", "management"]
+tags = ["schematics", "building", "litematic", "schem", "ghost-blocks", "material-list"]
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "schematics-2.0.0.hmod"
+sha256 = "53467f76a1af53b9cf6917b259aaf2267eb32d61ffeeb39eb968d79b688206ef"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. Built and checked on Nightlies 2026-12-20 (`c666da0`) and 2026-12-23 (`fe2aeab`)."
