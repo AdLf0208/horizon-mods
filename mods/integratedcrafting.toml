@@ -40,6 +40,15 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-23"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "baf5d8f0c157012c2421cf1fe8d6d0149e3b4c6616ed478146769deba9bc220d"
+changelog = """Priority command fallback in game at c666da0: `/integratedcrafting priority <pos> <n>` sets the pending priority the next request carries and the following request returns plain, resetting to 0; phase AK asserts the priority-4 job line, next plain request and priority-0 reset. c666da0 re-cut adaptations (ModContainer facing None, ScreenSlot Option glue; interface crafting recipe gated with neoforge:conditions mod_loaded integrateddynamics so it loads in a pack with the parent while the standalone arena loads; chunk-loaded arena floor and retrying open_interface_screen harness fixes). Hosted green run 51372930627 (GitHub ubuntu-24.04): 124 tests, fmt/clippy EXIT:0, package built twice byte-identical 94,793 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST AK EXIT:1, 24 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 baf5d8f0c157012c2421cf1fe8d6d0149e3b4c6616ed478146769deba9bc220d.
+"""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-19"
 game = "26.3"
