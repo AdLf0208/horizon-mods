@@ -22,10 +22,18 @@ authors = ["fhfelipefh"]
 owners = ["fhfelipefh"]
 owner_ids = [62291929]
 license = "CC0-1.0"
-source = "https://github.com/fhfelipefh/SandStorm/tree/horizon-v0.1.2/horizon"
+source = "https://github.com/fhfelipefh/SandStorm/tree/horizon-v0.1.3/horizon"
 icon = "icons/sandstorm.png"
 categories = ["adventure", "technology"]
 tags = ["survival", "desert", "machines"]
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-23"
+game = "26.3"
+file = "sandstorm-0.1.3.hmod"
+sha256 = "c4769e870b9dd8f90cb6097ad32fc7dd73e4f6e69be84a92a29be701e62bb1d9"
+changelog = "Generators now store the energy they produce; missing item tooltips added."
 
 [[versions]]
 version = "0.1.2"
