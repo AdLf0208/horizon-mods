@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.30"
+published = "2026-12-23"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "3c83853bb012fa5ba9cd75744bd62080b04d41b5689228d354578a9b406bd7ca"
+changelog = """Ancient vase (0.1.30): deeperdarker:ancient_vase block carried with waterlogged state; in game vase reads waterlogged=false then true when placed in water, bare-hand break drops nothing, iron-pickaxe break rolls jar pools (redstone 5, rotten_flesh 8, no vase) and XpTotal 0->3, silk-touch keeps exactly the vase; 48 tests, red 51035278536 E0425 VASE_EXPERIENCE_BOUND/vase_experience, fmt fix 51038865919, green 51040113225 Sengi; fmt/clippy/package x2 675,500 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 15 frames read-open/deleted. Package sha256 3c83853bb012fa5ba9cd75744bd62080b04d41b5689228d354578a9b406bd7ca. Caveats: vase family inversion not dispatched (generic inversion); XP draw position-seeded deviation."""
+
+[[versions]]
 version = "0.1.29"
 published = "2026-12-22"
 game = "26.3"
