@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.70"
+published = "2026-12-23"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "bc486bad35c56dcaece5f818f2511ac0f58196984d8953f784f691404e14fdab"
+changelog = """Creative catalog readback at c666da0: `/chisel creativetabs` reads creative_tabs(), built_creative_tabs(), tabs_showing() and creative_search_items() with parsed per-line facts plus runtime catalog_request/CatalogInputs/CatalogReadback pure rules and 4 tests; gen_content.py walks item-model parents (+117 block models, 11,321 content files); phase 79 asserts against the carried tab file with a flint control and SELFTEST=creativetab inverts it (phase 77 grid inversion renamed creativetabgrid); c666da0 re-cut. Hosted green run 51370964619 (GitHub ubuntu-24.04, dispatch selftest_name=creativetab): 231 tests, fmt/clippy 0 warnings, package built twice byte-identical 3,778,758 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=creativetab EXIT:1, 26 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 bc486bad35c56dcaece5f818f2511ac0f58196984d8953f784f691404e14fdab.
+"""
+
+[[versions]]
 version = "0.2.69"
 published = "2026-12-22"
 game = "26.3"
