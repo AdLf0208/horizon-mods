@@ -1,0 +1,36 @@
+id = "better_enchants"
+kind = "native-mod"
+name = "Better Enchants"
+summary = "Enchantments go to higher levels with a bigger effect, and tooltips show the real damage and protection."
+description = """
+Enchantments go to higher levels with a bigger effect, and tooltips show the real damage and protection.
+
+- Sharpness, Smite, Bane of Arthropods, Impaling, Power and Density reach level X; Protection, Feather Falling and Efficiency reach VIII. 25 enchantments go higher in total.
+- Combine two equal items or books in an anvil to climb the new levels. The enchanting table can offer some of them too.
+- Damage enchantments hit harder at each level, and protection keeps counting past the game's usual cap.
+- A weapon's tooltip shows the attack damage it really deals with its enchantments, and each enchantment says what it does in numbers. Armour shows how much damage it takes off.
+
+The mod carries no game data: it reads the enchantments of your own copy of the game when a world opens and changes only their numbers. A data pack in the world that redefines the same enchantment wins.
+
+## Multiplayer
+
+The server needs the mod for the new levels and effects; each player needs it too, to see the real numbers and the right anvil preview.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/better_enchants"
+icon = "icons/better_enchants.png"
+categories = ["game-mechanics", "equipment"]
+tags = ["enchantments", "tooltip", "anvil"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-23"
+game = "26.3"
+file = "better_enchants-0.1.1.hmod"
+sha256 = "0e931f8cb2fb08584a2ebd89e3c8d69c041600a5a0a8f931fb4c14079cffb8f6"
+changelog = "First release."
