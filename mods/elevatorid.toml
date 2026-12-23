@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-23"
+game = "26.3"
+file = "elevatorid.hmod"
+sha256 = "af5076a690094f4d7155c43ab35a1d62c63e520e0babf4f845242a28467af427"
+changelog = """elevatorid 0.2.17: c666da0 unblock — BE-published camouflage collision/outline on shapes_from_block_entity + BlockEntityRef::set_shapes; new pure src/camo.rs (5 tests), elevator block entity type owning 16 blocks with camo part, shapes_from_block_entity true on all 16 declarations, adopt/readout glue and /elevatorid shape <pos>. Hosted green run 51431651967 (GitHub ubuntu-24.04): 57 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 200,220 B sha256 af5076a690094f4d7155c43ab35a1d62c63e520e0babf4f845242a28467af427, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SELFTEST=shape FAIL EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS; red 51345289533 (52 passed/6 failed).
+"""
+
+[[versions]]
 version = "0.2.16"
 published = "2026-12-18"
 game = "26.3"
