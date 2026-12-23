@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "dd76c55db3d062100f4b1c1f75a7666bd0579a215899334c2bc620fa48e23ccc"
+changelog = """redstonepen 0.2.25: support rule's piston/hopper exceptions from upstream canBePlacedOnFace (RedstoneTrack.java:346-355) — pure FaceSupport (Sturdy, Piston{facing}, MovingPiston, Hopper) + supported() in runtime.rs; neighbour classification by block id/facing in support_faces (support.rs); e2e support-exception phase + SELFTEST_SUPPORT_EXCEPTION=1 alias. Hosted green run 51449093674 (GitHub ubuntu-24.04): 90 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 124,745 B sha256 dd76c55db3d062100f4b1c1f75a7666bd0579a215899334c2bc620fa48e23ccc, CHECK/FITS EXIT:0, default e2e PASS EXIT:0 (hopper top supports, other faces not; piston base all but extending face; chest differential removed), inverted leg FAIL EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS; red 51434375346 (88 passed/2 failed).
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-23"
 game = "26.3"
