@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.42"
+published = "2026-12-23"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "8c18665521ea930b6467c3edb6110c2b05e7d215f08ae0f649a4486f89831447"
+changelog = """Blazing generator infusable factor on rod ceilings at c666da0: an infused blazing generator reads rftmax=62 vs plain 60 from the same 60,000-quality rod, matching the artefact's float computation (int)(60*(0.5*0.1+1.0f)) = 62 because f32 1.05 truncates to 62.999996; red run 51347188674 measured 62 vs the old expected 63. c666da0 re-cut fixes (PlacementSource look, ScreenSlot Option<ScreenSlot>, ModContainer/ModEnergyBuffer facing, six-arg block capability provider with offer.offer, harness close_any_screen and receiver manifest). Hosted green run 51395048137 (GitHub ubuntu-24.04, selftest_name=blazing-infusable): 280 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 300,832 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=blazing-infusable EXIT:1, frame read-open/deleted, SHOT_GATE=PASS. Package sha256 8c18665521ea930b6467c3edb6110c2b05e7d215f08ae0f649a4486f89831447.
+"""
+
+[[versions]]
 version = "0.1.41"
 published = "2026-12-22"
 game = "26.3"
