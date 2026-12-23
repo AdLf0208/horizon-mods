@@ -25,6 +25,14 @@ categories = ["game-mechanics"]
 tags = ["light", "torch"]
 
 [[versions]]
+version = "0.1.1"
+published = "2026-12-23"
+game = "26.3"
+file = "dynamic_light-0.1.1.hmod"
+sha256 = "2d41152d31e4d43a0319c9b4fba59a5da8cbdef173e1f072f42dcda6158e971a"
+changelog = "Fixed: when players shared the same spot and one of them left, disconnected or put the light away, the others were left in the dark."
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-22"
 game = "26.3"
