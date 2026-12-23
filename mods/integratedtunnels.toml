@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-23"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "2cfee618d3a05a2964a45cf126fae6093d1deed69ace8ddd6c5bcaa92f0cec3b"
+changelog = """Fluid mirror of the round trip fixed (FluidEnd::External/OwnChannel + credit_fluid_import keeping the network channel at 1000 mB instead of double-saving); re-cut to c666da0 with the breaking block-capability discovery/mixins/energy-buffer-facing adaptations. Hosted green run 51347597822 (GitHub): 107 tests, fmt/clippy clean, package built twice byte-identical 152,575 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 20 frames read-open/deleted, SHOT_GATE=PASS. In-game DB14: Tunnel Cable reads fluids 1 stack 1000 mB before/after importer pull and after face none. Package sha256 2cfee618d3a05a2964a45cf126fae6093d1deed69ace8ddd6c5bcaa92f0cec3b.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-22"
 game = "26.3"
