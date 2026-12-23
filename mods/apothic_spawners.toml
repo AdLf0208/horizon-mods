@@ -1,0 +1,27 @@
+id = "apothic_spawners"
+kind = "native-mod"
+name = "Apothic Spawners"
+summary = "A Horizon port of apothic_spawners."
+description = """
+A port of [apothic_spawners](https://github.com/Shadows-of-Fire/Apothic-Spawners).
+
+First publication of Apothic Spawners: a configurable spawner block with its own block entity (delays, counts, ranges, health, echoing, ignore flags, redstone control, no-AI, silent, youthful, burning), modifier items with their quartz inverses, spawn-egg setting, the silk-touch drop that keeps the stats, the in-place vanilla-spawner bridge, and the unstable detonation (a 60-tick countdown, then a radius-8 blast, a cluster of the contained mob and the unstable loot table). 0.2.17 clears the PR #2865 review: all static Mojang-derived species tables are removed; the cage draws the contained mob's spawn egg via runtime ClientHost::item_key and BlockEntityDrawContext::item; carried assets are regenerated (0 jar-derived asset bytes); LICENSE keeps MIT plus upstream Stormraven Studios attribution and the clean-room split, with no upstream art. Proven hosted in run 51384201527 at c666da0: 41 tests pass, fmt/clippy clean, two builds byte-identical 68,577 B sha256 01bb13dfdabb04523045a468f547f12ed5d85e82a3d25711186686a95acec60a, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST EXIT:1, 22 frames read-open/deleted.
+"""
+authors = ["AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/apothic_spawners"
+icon = "icons/apothic_spawners.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-23"
+game = "26.3"
+file = "apothic_spawners.hmod"
+sha256 = "01bb13dfdabb04523045a468f547f12ed5d85e82a3d25711186686a95acec60a"
+changelog = """Compliance fix for PR #2865 review: all static Mojang-derived species tables removed from src (grep MOB_DISPLAYS|MOB_BABIES|GAITS|bake_layer|model_part clean); the cage draws the contained mob's spawn egg resolved at runtime via ClientHost::item_key and BlockEntityDrawContext::item; carried assets regenerated with 0 jar-derived asset bytes; LICENSE keeps MIT and adds Copyright (c) 2024-2025 Stormraven Studios, LLC (upstream a5401df) plus the campaign clean-room split with no upstream art; affected older version records removed from the entry; carried advancement tree dropped as blocked(no-advancement-trigger-registration); re-cut to Horizon c666da0 + mixins 4b21053b + launcher 0.2.114 (game 26.3). Hosted green run 51384201527 (GitHub ubuntu-24.04): 41 tests, fmt/clippy EXIT:0, package built twice byte-identical 68,577 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 22 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 01bb13dfdabb04523045a468f547f12ed5d85e82a3d25711186686a95acec60a."""
+
