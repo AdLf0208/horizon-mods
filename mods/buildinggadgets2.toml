@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "8f2a99876ae0f91c4dd50da9e4b4ebe216fa2462b99b7c6fc8554227de3defbc"
+changelog = """Anchor logic on the destruction and building gadgets at c666da0: the anchor component and plan_base rule now center plans; in game destruction plans 3 stones in the anchor's layer, moved click plans 2, anchor save + one extra stone makes the anchored click plan 4 (the anchor's layer, not the click's 2) and clear returns 2; building plans 4, moved rig 2, saved list 4 over the filled row, and 0 after clear; SELFTEST inverts every count across all 39 phases (114 assertions). c666da0 re-cut fixes (PlacementSource, ScreenSlot Option, ModContainer facing expectation removal). Red 51041956509; hosted green run 51397310175 (GitHub ubuntu-24.04): 138 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 147,312 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 8f2a99876ae0f91c4dd50da9e4b4ebe216fa2462b99b7c6fc8554227de3defbc.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-22"
 game = "26.3"
