@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismcovers.hmod"
+sha256 = "7e1ba42bb7a0d907dd0cd1732051a491825e285b8fe3487d0fc340c4581f54e6"
+changelog = """c666da0 re-cut and hosted proof of mekanismcovers: manifest pin moved to c666da0/4b21053b with harness on launcher 0.2.114/prepared 26.3; appearance family stays blocked(block_appearance) with exact re-measurement (no appearance hook for foreign blocks; set_shapes/update_shape/light_emission/block_entity_submit are own-block-only), package fixes (nested pair Cargo.toml, SELFTEST marker, no packed Cargo.lock). Hosted green run 51376310329 (GitHub): 19 tests, fmt/clippy EXIT:0, package built twice byte-identical 36,573 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS. Package sha256 7e1ba42bb7a0d907dd0cd1732051a491825e285b8fe3487d0fc340c4581f54e6.
+"""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-16"
 game = "26.3"
