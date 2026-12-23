@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-23"
+game = "26.3"
+file = "minecolonies.hmod"
+sha256 = "fc748816ea0f03b06c87208e3abb22524884f5b51dfdcaaa876c3efe4387d15c"
+changelog = """Cook serves the colony's hungry at c666da0: runtime hungry_request(requests, citizens) finds the first open meal request whose citizen is on the roster and still hungry, and cook_work serves before it bakes — one bread from the colony store for that citizen through the existing level-end pickup queue (Pickup { eat: true }), where Colony::deliver_meal restores it and settles the request; the cook bakes when nobody needs serving or no bread is present; phase AH with COOK_SERVE_SELFTEST. In game Bo driven to 0/60 with request 'Bo needs minecraft:bread'; no-cook 400-tick counterfactual keeps the bread and request open; cook employed feeds Bo to 58/60 with requests: none; Eli still reads courier's hut present. Red 51384911821; hosted green 51386644547 (GitHub ubuntu-24.04, selftest_name=cook_serve): 188 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 154,093 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 fc748816ea0f03b06c87208e3abb22524884f5b51dfdcaaa876c3efe4387d15c.
+"""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-23"
 game = "26.3"
