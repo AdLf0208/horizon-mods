@@ -1,0 +1,40 @@
+id = "perf_boost"
+kind = "native-mod"
+name = "Performance Boost"
+summary = "Switches costly video settings to fast values, puts yours back when off, and adds dynamic resolution."
+description = """
+Trades visual extras for speed, and gives your own settings back when you turn it off.
+
+- **`/boost off|balanced|max`** picks the level. Max, the default, lowers render distance to at most 12, simulation distance to at most 6, and entity distance, particles, clouds, shadows and more. It never makes a setting costlier than you had it.
+- **Your settings are kept** on disk before anything changes, and come back with `/boost off`. Run that before you remove the mod.
+- **Dynamic resolution** lowers the world's resolution only while the graphics card holds the frame rate under your target. The HUD stays sharp.
+- `/boost cap off` leaves your render and simulation distance alone.
+
+How much it helps depends on your computer and settings. It writes the game's video settings and its own files, and sends nothing itself. It changes the game's own code, so each version works on exactly one Nightly: 2.0.0 on 2026-12-20 (`c666da0`, Minecraft 26.3) and 2.0.1 on 2026-12-23 (`fe2aeab`, 26.4.1).
+
+**Multiplayer:** it only lowers what your game draws. Some servers may still disallow client mods, so check the rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-perf-boost"
+icon = "icons/perf_boost.png"
+categories = ["optimization", "utility"]
+tags = ["performance", "fps", "dynamic-resolution", "video-settings"]
+
+[[versions]]
+version = "2.0.1"
+published = "2026-12-23"
+game = "26.4.1"
+file = "perf_boost-2.0.1.hmod"
+sha256 = "1c3aedadeb1c2af3a01286a5219f794a91fbf8766dd3c7ec275e0b121167772d"
+changelog = "For Horizon Nightly 2026-12-23 (`fe2aeab`, Minecraft 26.4.1). Otherwise the same as 2.0.0."
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "perf_boost-2.0.0.hmod"
+sha256 = "a4458bdc6459b3180b940a38efb8b229c34a7ccb1e22139bcf8951a9be04e66f"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. For Nightly 2026-12-20 (`c666da0`, Minecraft 26.3)."

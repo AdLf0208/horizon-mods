@@ -30,6 +30,15 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.68"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "66c18703c051ecb4ef4a1bb8f7fbe9be86f675d56a7610fe6be95f324837414b"
+changelog = """mekanism 0.2.68: Thermal Evaporation Tower formation covers the jar's variable 4x3x4..4x18x4 cuboid with free wall port placement via the pin's Pattern surface; runtime gains evap_tower_layers/height and corner-aware evap_tower_casings_valid; support derives the cuboid from the connected casing shell (matched=1 origin/height or matched=0); tools/e2e-tower.sh builds 4x5x4 tower with controller west, valve east, broken top, 4x2x4 stub and no-controller cases. Hosted green run 51424255510 (GitHub ubuntu-24.04): 266 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 462,922 B sha256 66c18703c051ecb4ef4a1bb8f7fbe9be86f675d56a7610fe6be95f324837414b, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=tower EXIT:1, 22 frames read-open/deleted, SHOT_GATE=PASS; red 51412614244 (263 passed/3 failed).
+"""
+
+[[versions]]
 version = "0.2.67"
 published = "2026-12-23"
 game = "26.3"

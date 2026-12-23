@@ -1,0 +1,31 @@
+id = "hitbox_colors"
+kind = "native-mod"
+name = "Hitbox Colors"
+summary = "Recolour the F3+B hitboxes, with their own colours for in reach and under the crosshair."
+description = """
+Recolours the entity hitboxes the game shows with F3+B.
+
+- 14 presets (including an animated rainbow) or any custom colour, opacity and line width.
+- Hide the eye line or view arrow, and show boxes for everything, only mobs and players, or only players.
+- A box can turn another colour while that entity is within your attack reach, and a third while it is under your crosshair.
+
+Nothing is drawn unless you have hitboxes on, and boxes stay hidden behind blocks as the game's own are. It never changes hitbox size, reach or aim, writes only its own settings, and sends nothing. Works with Horizon's mod API only, so it carries over to newer Nightlies while the parts it uses stay the same.
+
+**Multiplayer:** some servers may disallow hitbox or reach displays. Check the server's rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-hitbox-colors"
+icon = "icons/hitbox_colors.png"
+categories = ["utility"]
+tags = ["hitbox", "colors", "f3", "reach"]
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "hitbox_colors-2.0.0.hmod"
+sha256 = "02715f471325147f2affa42511098427515b8ee10148c9b3f058a17899e3306d"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. Built and checked on Nightlies 2026-12-20 (`c666da0`) and 2026-12-23 (`fe2aeab`)."

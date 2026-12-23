@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-23"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "88c63c5858e34ce95a1f6f5f50d1813cb6322ca7788ad69385c5f9c00e156f74"
+changelog = """constructionstick 0.2.33: angel's air path placement state — runtime air_click(look, feet) models BlockHitResult.miss(look, fromVector(look), blockPosition()) + test; support PlacementOrigin::of_air and use_in_air now pass the origin so the air path's placement state is vanilla getStateForPlacement from the air hit (source-state base dropped); e2e phases 39a/39b (look north -> facing=north, south -> facing=south) + SELFTEST=angelairstate. Hosted green run 51436789424 (GitHub ubuntu-24.04): 96 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 177,064 B sha256 88c63c5858e34ce95a1f6f5f50d1813cb6322ca7788ad69385c5f9c00e156f74, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS; red 51434913963.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-23"
 game = "26.3"

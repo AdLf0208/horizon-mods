@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.64"
+published = "2026-12-23"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "c6e3310c0abc0d8f80b710bf65b9d8189e065be0fa2b5218d6dfa94a7c95dcd3"
+changelog = """hostilenetworks 0.2.64: re-cut to c666da0/4b21053b (ModContainer.facing/ModEnergyBuffer.facing None, typed ScreenSlot) and the naga model row (jar twilightforest/naga.json: variants [], sim_cost 1024, matrix input, twilight_prediction x1, rows naga_trophy x4 / naga_scale x16) + table test; e2e phase 70. Hosted green run 51433807177 (GitHub ubuntu-24.04): 92 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 90,378 B sha256 c6e3310c0abc0d8f80b710bf65b9d8189e065be0fa2b5218d6dfa94a7c95dcd3, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS (two runs at 1755264->1510528 FE = -244,736 = 239x1024 each; predictions consumed); red 51431426828 (91 passed/1 failed).
+"""
+
+[[versions]]
 version = "0.2.63"
 published = "2026-12-23"
 game = "26.3"

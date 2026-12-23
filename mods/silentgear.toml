@@ -30,6 +30,15 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-23"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "03494592c416ebbfde5abf86406217c202467ca9aca73dcced57edc8892ed52c"
+changelog = """silentgear 0.2.45: station bow chain — part_material keeps a uniform part material's own operations (string cord's draw MULTIPLY_BASE no longer lost), bare_part cord->string; STATION_ITEMS + bow/bow_limbs/bow_blueprint/crossbow_limbs/cord; carried gear/{bow_main,bow}.json byte-identical; e2e GS bow phase + SELFTEST=gear-station-bow. Hosted green run 51429202844 (GitHub ubuntu-24.04, selftest_name=gear-station-bow): 201 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 251,484 B sha256 03494592c416ebbfde5abf86406217c202467ca9aca73dcced57edc8892ed52c, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 14 frames read-open/deleted, SHOT_GATE=PASS; red 51385576904 (199 passed/2 failed).
+"""
+
+[[versions]]
 version = "0.2.44"
 published = "2026-12-23"
 game = "26.3"
