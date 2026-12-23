@@ -30,6 +30,15 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-23"
+game = "26.3"
+file = "silentgear.hmod"
+sha256 = "0e057182ab842b1479e895d129e5b3ae6bc02b91d1ce8e6457e44375c776f991"
+changelog = """Sword station material chain (assemble_for_gear/station_gear slot-mapped part_material and bare_part; 4 new tests) plus c666da0 re-cut and the arrow_loose hook fix (c666da0 ItemInfo::is matches content items by vanilla template so BowItem.releaseUsing also fired for silentgear:bow beside the port's release; arrow_loose cancels the engine shot). Hosted green run 51354642859 (GitHub): 197 tests, fmt/clippy clean, package built twice byte-identical 249,855 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=gear-station-sword EXIT:1, 11 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 0e057182ab842b1479e895d129e5b3ae6bc02b91d1ce8e6457e44375c776f991.
+"""
+
+[[versions]]
 version = "0.2.43"
 published = "2026-12-22"
 game = "26.3"
