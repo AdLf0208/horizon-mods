@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-23"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "d893a734594483caad259f9c9bb1ed544dd394b1a22cccaa0491965ef93433f5"
+changelog = """Framed drawer family verified at c666da0 (front-framed style, controller menu/fluid menus, extension/fluid extension menus, compacting/fluid/upgrade/void/armory/ender fronts) plus c666da0 re-cut adaptations (block_entity_capability 4-arg provider, ModContainer.facing None, PlacementSource yaw helper, Screen.slots Option<ScreenSlot>). Hosted green run 51353247329 (GitHub): 143 tests, fmt/clippy clean, package built twice byte-identical 355,678 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, family inversion run 51363815111 FAIL EXIT:1, 18 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 d893a734594483caad259f9c9bb1ed544dd394b1a22cccaa0491965ef93433f5.
+"""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-22"
 game = "26.3"
