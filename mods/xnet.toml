@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-23"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "60cbacf98e8bd8dc1c119d913fdea2cf0b475a6a16c9f81df9457edd216cdd68"
+changelog = """Connector screen per-side priority widget at c666da0: phase BL east at priority 1 took all ten stone with south at 0, and after wrapping the priority to 0 south took all ten; family inversion run 51378497389 (SELFTEST=connectorpriority) FAIL EXIT:1; c666da0 re-cut adaptations (PlacementContext.source PlacementSource with controller_facing, ModEnergyBuffer.facing Some("facing")/None) and harness load-only rftoolsbase:machine_frame shim when the parent package is absent. Hosted green run 51365099337 (GitHub ubuntu-24.04): 149 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 216,959 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic inverted SELFTEST EXIT:1, 18 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 60cbacf98e8bd8dc1c119d913fdea2cf0b475a6a16c9f81df9457edd216cdd68.
+"""
+
+[[versions]]
 version = "0.2.47"
 published = "2026-12-23"
 game = "26.3"
