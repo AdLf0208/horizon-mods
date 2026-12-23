@@ -33,6 +33,15 @@ categories = ["equipment", "technology"]
 tags = ["port", "tools", "armour", "equipment"]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "3d9d895f8d115c3cccc7e0ff20f14606f87b48614ab392a01f57a33ac340f8b1"
+changelog = """Paxel recipe kind: CraftingRecipeKind Part whose assemble applies upstream's proportional durability scaling (paxel preserves durability based on remaining durability of constituent tools; half-damaged steel tools keep 500 of 1000 durability), plus c666da0 re-cut (breaking surface absent from mod source). Hosted green run 51363622891 (GitHub): 19 tests, fmt/clippy EXIT:0, package built twice byte-identical 391,585 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (72/72 items, steel sword exceeds stick damage), SELFTEST EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 3d9d895f8d115c3cccc7e0ff20f14606f87b48614ab392a01f57a33ac340f8b1.
+"""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-15"
 game = "26.3"
