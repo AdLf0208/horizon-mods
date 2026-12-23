@@ -30,6 +30,15 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.67"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "653a383670b94a5b8de407f71bc5f23aa0ccbf8bb88c545d0f88a3483dfc388e"
+changelog = """Thermal Evaporation Tower at c666da0: the three tower blocks (controller, casing, valve) are registered, runtime declares the jar's minimum 4x3x4 tower shell plus casing rules (frame edges, casing walls, ignored top corners, air inner), /mekanism pattern evap <origin> matches it through Pattern::matches_level, /mekanism survive <block> <pos> reads LevelRef::can_survive, and the Digital Miner refuses a replacement whose default state cannot survive at the mined position. c666da0 re-cut fixes (16 capability registrars migrated to offer.offer, ModContainer/ModEnergyBuffer facing None, carried never-carried digital-miner leds texture after a full model-reference sweep). Red 51359476392; hosted green run 51390044624 (GitHub ubuntu-24.04): 264 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 460,930 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (matched=1 origin=0,64,0 formed then matched=0 broken; survive true on floor / false over air), inverted SELFTEST=tower EXIT:1, 21 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 653a383670b94a5b8de407f71bc5f23aa0ccbf8bb88c545d0f88a3483dfc388e.
+"""
+
+[[versions]]
 version = "0.2.66"
 published = "2026-12-22"
 game = "26.3"
