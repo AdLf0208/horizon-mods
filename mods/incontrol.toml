@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-23"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "72d9116c15ea2ab3e0ef8626b684eae11a67a8366d7c08f462b537888b8d710f"
+changelog = """Loot biome conditions implemented for loot.json rules (biome and biometags keys; parse + LootQuery biome/biome_tags + LevelRef::biome_at/biome_in_tag resolution), plus c666da0 re-cut and phase-16 harvest retry harness fix. Hosted green run 51349466505 (Sengi): 270 tests, fmt/clippy clean, package built twice byte-identical 148,956 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 29 frames captured/read-open (22 phase scenes, 7 no-claim frames) and deleted, SHOT_GATE=PASS. In-game rows: biome the_end=5/plains=0/list=5; biometags is_end=5/is_overworld=0. Package sha256 72d9116c15ea2ab3e0ef8626b684eae11a67a8366d7c08f462b537888b8d710f.
+"""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-22"
 game = "26.3"
