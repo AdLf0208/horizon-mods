@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-23"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "1e3f7038e7363f56204f95aac530a65c737f3df7b699c8dc311c81a34101d0c7"
+changelog = """Thermopneumatic processing plant (0.2.19): carried block/recipe/tanks/heat; turns 100 mB lpg + coal into 1,000 mB plastic when heated while the same feed unheated stays untouched, and 50 mB plastic + pressure tube into a reinforced pressure tube only once it has air pressure (2.441 bar); 144 tests (+9, red 51025909869 135 passed/9 failed, intermediates 51024995568/51029507274/51033714009, green 51034764049 Sengi + final 51040629588 GitHub; fmt/clippy/package x2 443,824 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 1e3f7038e7363f56204f95aac530a65c737f3df7b699c8dc311c81a34101d0c7."""
+
+[[versions]]
 version = "0.2.18"
 published = "2026-12-22"
 game = "26.3"
