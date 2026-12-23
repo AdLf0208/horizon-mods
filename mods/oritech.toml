@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.65"
+published = "2026-12-23"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "7ac9ef50a2f4b5bc8f672355c266a89150125ec495759aa3acf1f468e98900eb"
+changelog = """Bonemealable crop filter closes blocked(no-bonemeal-validity-query) using BlockStates::is_bonemealable: laser_immature_crop/laser_crop_skips hold any bonemealable block outside the age table while stone control fires, plus c666da0 re-cut faces (ModContainer/ModEnergyBuffer facing None) and carried Combi Addon fluid_strange_pale_2 texture/mcmeta. Hosted green run 51351354765 (GitHub): 326 tests, fmt/clippy clean, package built twice byte-identical 674,343 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=bonemeal EXIT:1, 9 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 7ac9ef50a2f4b5bc8f672355c266a89150125ec495759aa3acf1f468e98900eb.
+"""
+
+[[versions]]
 version = "0.2.64"
 published = "2026-12-23"
 game = "26.3"
