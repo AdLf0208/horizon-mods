@@ -32,6 +32,15 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "mininggadgets.hmod"
+sha256 = "8544ee77b60586f8d8a1dbd144683e9c07013cf5fdc43498b1b1d2e6077253e8"
+changelog = """Freeze-delay slider for the mining gadget settings: FREEZE_DELAY_MIN/MAX 0..10 component `mininggadgets:freeze_delay` read/written via settings screen (SETTINGS_FREEZE_SLIDER [16,92,120,10], drag/press routing, Freeze: N readout, per-ghost idle captured at each touch and read by sweep_ghosts) plus c666da0 re-cut adaptations (ModContainer facing Some("facing"), Screen.slots Option<ScreenSlot>, strict i32 tag read). Hosted green run 51370487343 (GitHub ubuntu-24.04): 113 tests, fmt/clippy EXIT:0, package built twice byte-identical 206,652 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (P2 no-drag control regrew after 9 ticks; freeze 2 drag regrew after 4 ticks, differential 5 >= 3), inverted SELFTEST EXIT:1, 19 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 8544ee77b60586f8d8a1dbd144683e9c07013cf5fdc43498b1b1d2e6077253e8.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-22"
 game = "26.3"
