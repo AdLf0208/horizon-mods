@@ -1,8 +1,10 @@
 id = "stackoptimized"
 kind = "native-mod"
-name = "StackOptimized"
+name = "Progress: Stack Sizes"
 summary = "Per-item maximum stack sizes from one config file, with item-safety rules. Install on the server and every client."
 description = """
+Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
+
 Sets the maximum stack size of any item or group of items, as a server owner chooses (`config/stackoptimized.toml`, `/stackgui`, `/setmaxstacksize`). A Horizon port of the idea of the Spigot plugin StackOptimized; new code, nothing of the plugin is copied.
 
 - Changes the items' **default** `max_stack_size` component, so the game treats the new size as the normal one.
@@ -25,7 +27,7 @@ license = "MIT"
 source = "https://github.com/roman25565/stackoptimized-horizon"
 icon = "icons/stackoptimized.png"
 categories = ["utility", "management"]
-tags = ["stack-size", "items", "server", "config"]
+tags = ["stack-size", "items", "server", "config", "progress"]
 
 [[versions]]
 version = "2.2.0"

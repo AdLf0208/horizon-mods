@@ -39,7 +39,10 @@ pub(super) fn usages(commands: &mut Vec<Usage>) {
         "team disband",
         "team disband confirm",
         "team info [team:word]",
-        "team list [page:integer]",
+        "team help",
+        "team list",
+        "team list <filter:word>",
+        "team search <name:word> [page:integer]",
         "team pvp on",
         "team pvp off",
         "team chat <message:text>",
@@ -124,13 +127,13 @@ pub(super) fn command(
     };
     for act in acts {
         match act {
-            Act::Go { place, what } => {
+            Act::Go { place, name, team } => {
                 let body = bodies.iter().find(|b| b.uuid == me.uuid);
                 match (&mut smp.places, body) {
                     _ if !smp.switches.on(Part::Places) => {
                         out.push(smp_switch::refusal(Part::Places))
                     }
-                    (Ok(p), Some(body)) => out.extend(p.go(body, place, what, now)),
+                    (Ok(p), Some(body)) => out.extend(p.team_home(body, place, name, team, now)),
                     (Ok(_), None) => out.push(Out::Error("You are not in the world.".into())),
                     (Err(_), _) => out.push(Out::Error(
                         "Homes and warps are off: their file can't be read (see the server log)."
@@ -198,6 +201,7 @@ pub(super) fn sync_trust(smp: &mut Smp) {
                 HashSet::new()
             });
         }
+        super::reconcile_homes(smp);
     }
 }
 
@@ -213,11 +217,12 @@ fn queue(team: u64, from: u128, text: &str) {
 /// A player's chat line (`server_chat`): taken for their team when their chat is switched to it. True when
 /// taken, and the public chat doesn't get it. While Teams is off the line is still taken, never made public, and
 /// the sender's chat goes back to public with a word.
-pub(super) fn chat_heard(from: u128, text: &str, replies: &mut Vec<Text>) -> bool {
-    let mut state = super::STATE.lock().unwrap_or_else(|e| e.into_inner());
-    let Some(s) = state.as_mut() else {
-        return false;
-    };
+pub(super) fn chat_heard(
+    s: &mut super::Smp,
+    from: u128,
+    text: &str,
+    replies: &mut Vec<Text>,
+) -> bool {
     let on = s.switches.on(Part::Teams);
     let Ok(teams) = &mut s.teams else {
         return false;
@@ -239,37 +244,6 @@ pub(super) fn chat_heard(from: u128, text: &str, replies: &mut Vec<Text>) -> boo
         queue(k, from, text);
     }
     true
-}
-
-/// A player's hit on the entity `target` (`attack_entity`): cancelled between teammates while their team's pvp is
-/// off.
-pub(super) fn friendly_fire(game: &mut Game<'_>, target: i32, canceled: &mut bool) {
-    let Some(who) = game.native_acting_player() else {
-        return;
-    };
-    let blocked = {
-        let state = super::STATE.lock().unwrap_or_else(|e| e.into_inner());
-        let Some(teams) = state
-            .as_ref()
-            .filter(|s| s.switches.on(Part::Teams))
-            .and_then(|s| s.teams.as_ref().ok())
-            .filter(|t| t.config.enabled && t.team_of(who.uuid).is_some())
-        else {
-            return;
-        };
-        game.native_server_players()
-            .iter()
-            .find(|p| p.entity_id == target)
-            .is_some_and(|victim| teams.friendly_fire_blocked(who.uuid, victim.uuid))
-    };
-    if blocked {
-        *canceled = true;
-        game.native_action_bar(
-            who.uuid,
-            Text::literal("Your team's PvP is off: its owner turns it on with /team pvp on.")
-                .with_color(text::RED),
-        );
-    }
 }
 
 /// Each tick: the chat lines queued are delivered, and once a second the invitations nobody answered expire.

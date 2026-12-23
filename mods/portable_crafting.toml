@@ -1,0 +1,33 @@
+id = "portable_crafting"
+kind = "native-mod"
+name = "Portable Crafting"
+summary = "A portable workbench: open a 3x3 crafting table anywhere."
+description = """
+A portable workbench: open a 3x3 crafting table anywhere.
+
+- Craft the Portable Workbench and right-click with it to open the game's own crafting table screen.
+- The recipe book, shift-click and every recipe work as usual.
+- Items left in the grid go back to your inventory when you close it. The workbench doesn't wear out.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/portable_crafting"
+icon = "icons/portable_crafting.png"
+categories = ["game-mechanics"]
+tags = ["crafting", "tool"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "portable_crafting-0.1.0.hmod"
+sha256 = "79286923ee431fbc5b2fccf0c521af163508fe55a2e8f79b72581030b0746746"
+changelog = "First release."

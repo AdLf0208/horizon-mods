@@ -1,0 +1,34 @@
+id = "building_wand"
+kind = "native-mod"
+name = "Building Wand"
+summary = "A wand that builds lines, walls, floors and cubes from two points, using blocks you carry."
+description = """
+A wand that builds lines, walls, floors and cubes from two points, using blocks you carry.
+
+- Right-click two points, see the preview, then confirm.
+- Four modes: line, wall, floor and cube.
+- Spends the blocks in your inventory and shows how many are needed, available and missing.
+- Limits in `config/building_wand.toml`: 64 blocks per use and 16 blocks of distance by default. Replacing blocks always starts off.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change. A server can lower the limits or forbid replacing blocks.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/building_wand"
+icon = "icons/building_wand.png"
+categories = ["game-mechanics"]
+tags = ["building", "tool"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "building_wand-0.1.0.hmod"
+sha256 = "e3c06ba684037602605d069f4993b038a1464fec10a900ff32c3daee4235d87c"
+changelog = "First release."

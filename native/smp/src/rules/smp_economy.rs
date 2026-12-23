@@ -7,10 +7,13 @@
 // crate, for its tests.
 
 use super::smp_perm::{Grants, May};
-use super::smp_store::{Audit, read_json, save_json, uuid_string};
+use super::smp_store::{Audit, read_json, save_json_compact, uuid_string};
 use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};
+
+#[path = "smp_popular.rs"]
+mod popular;
 
 /// Amounts above this are refused: far beyond any economy, far below overflow.
 pub const MAX_AMOUNT: i64 = 1_000_000_000_000;
@@ -127,6 +130,8 @@ pub enum Out {
     Rich(Vec<super::smp_style::Span>),
     Error(String),
     Tell(u128, String),
+    /// Rich formatted line sent to a specific player (with a subtle chime in game).
+    TellRich(u128, Vec<super::smp_style::Span>),
     /// A line to every player (and the server's log).
     All(String),
     /// A line that runs a command when clicked: its text and the command (`/home base`).
@@ -142,7 +147,9 @@ impl Out {
             | Self::Tell(_, s)
             | Self::All(s)
             | Self::Click(s, _) => s.clone(),
-            Self::Rich(spans) => spans.iter().map(|s| s.text.as_str()).collect(),
+            Self::Rich(spans) | Self::TellRich(_, spans) => {
+                spans.iter().map(|s| s.text.as_str()).collect()
+            }
         }
     }
 }
@@ -153,15 +160,39 @@ pub struct Economy {
     pub orders: super::smp_orderbook::Orders,
     path: PathBuf,
     audit: Audit,
+    popular: popular::Popular,
     dirty: bool,
     /// Counts the changes to the accounts, so the sidebar knows when to
     /// look again.
     revision: u64,
     /// Milliseconds since 1970, for the log (the glue sets it each call).
     pub now: i64,
+    /// Players currently connected, refreshed once a second so order fills can
+    /// send live alerts to online owners and persist a join summary for offline ones.
+    pub online: std::collections::HashSet<u128>,
+    /// When each player was last told about fills.
+    pub(crate) fills_told: std::collections::HashMap<u128, i64>,
 }
 
 impl Economy {
+    /// Seed existing accounts without opening a world or writing the join audit.
+    #[cfg(test)]
+    pub(crate) fn for_menu_test(accounts: Accounts, audit_path: PathBuf) -> Self {
+        Self {
+            config: Config::default(),
+            accounts,
+            orders: Default::default(),
+            path: PathBuf::new(),
+            audit: Audit::new(audit_path),
+            popular: Default::default(),
+            dirty: false,
+            revision: 0,
+            now: 0,
+            online: Default::default(),
+            fills_told: Default::default(),
+        }
+    }
+
     /// The economy kept in `dir` (`world/horizon-smp/`); an error when
     /// `economy.json` exists and can't be read: the economy then stays off
     /// rather than start from nothing.
@@ -175,9 +206,12 @@ impl Economy {
             orders,
             path,
             audit: Audit::new(dir.join("audit.log")),
+            popular: popular::Popular::open(dir),
             dirty: false,
             revision: 0,
             now: 0,
+            online: Default::default(),
+            fills_told: Default::default(),
         };
         economy.retire()?;
         // Games the last run left undecided: their stakes go back.
@@ -686,12 +720,18 @@ impl Economy {
     }
 
     /// Writes `economy.json` when it changed (end of a tick, world closing).
+    /// Changes when the popular counts may have.
+    pub fn popular_generation(&self) -> u64 {
+        self.popular.generation
+    }
+
     pub fn save(&mut self) -> Result<(), String> {
         self.audit.sync();
+        self.popular.refresh(self.now);
         if !self.dirty {
             return Ok(());
         }
-        save_json(&self.path, &self.accounts)?;
+        save_json_compact(&self.path, &self.accounts)?;
         self.dirty = false;
         Ok(())
     }
@@ -757,7 +797,15 @@ impl Economy {
 
     /// `1,250 coins`.
     pub fn money(&self, amount: i64) -> String {
-        format!("{} {}", Self::number(amount), self.config.currency)
+        format!("{} {}", Self::number(amount), self.currency_unit(amount))
+    }
+
+    pub fn currency_unit(&self, amount: i64) -> &str {
+        if amount.unsigned_abs() == 1 && self.config.currency == "coins" {
+            "coin"
+        } else {
+            &self.config.currency
+        }
     }
 
     pub fn number(amount: i64) -> String {
@@ -1208,6 +1256,20 @@ mod tests {
             .lines()
             .map(|l| serde_json::from_str(l).unwrap())
             .collect()
+    }
+
+    #[test]
+    fn balances_are_saved_as_one_line_of_json() {
+        let (mut e, dir) = economy("compact-save");
+        e.save().unwrap();
+        assert!(super::super::smp_store::flush_dir(&dir).is_empty());
+        let text = fs::read_to_string(dir.join("economy.json")).unwrap();
+        assert_eq!(text.find('\n'), Some(text.len() - 1), "{text}");
+        let saved: serde_json::Value = serde_json::from_str(&text).unwrap();
+        assert_eq!(
+            saved["accounts"]["00000000-0000-0000-0000-000000000002"],
+            serde_json::json!({"name": "Steve", "balance": 100})
+        );
     }
 
     #[test]

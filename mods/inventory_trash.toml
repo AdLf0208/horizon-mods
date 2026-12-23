@@ -1,0 +1,37 @@
+id = "inventory_trash"
+kind = "native-mod"
+name = "Inventory Trash"
+summary = "A trash slot beside your inventory, with the last item recoverable."
+description = """
+A trash slot beside your inventory, with the last item recoverable.
+
+- Press Delete over an item in your inventory to send the whole stack to the trash slot.
+- The slot keeps the last item: click it to get it back. When another item takes its place, **the earlier one is gone for good**.
+- Its content is saved with your player.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change.
+
+## Language
+
+Part of the in-game text is in Spanish only for now.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/inventory_trash"
+icon = "icons/inventory_trash.png"
+categories = ["utility"]
+tags = ["inventory", "trash"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "inventory_trash-0.1.0.hmod"
+sha256 = "571f1bdf66e17549ae003ce64c5dd8ba3f110e35b1a3923dd2604cc50ba2b48e"
+changelog = "First release."

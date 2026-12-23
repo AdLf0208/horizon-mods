@@ -1,8 +1,10 @@
 id = "hub_atlas"
 kind = "native-mod"
-name = "Hub Atlas"
+name = "Progress: Atlas"
 summary = "A locked-down fork of World Atlas for one server: surface map only, player radar only, minimap, world map, waypoints and PNG export."
 description = """
+Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
+
 A fork of [World Atlas](https://playhorizon.dev/mods/world_atlas) 0.4.1 by **publicusr** ([source](https://github.com/publicusr/atlas), MIT), changed for the Hub server. All credit for the map itself goes to publicusr; if you want the full mod, install World Atlas.
 
 Changes from World Atlas 0.4.1:
@@ -33,7 +35,7 @@ license = "MIT"
 source = "https://github.com/roman25565/hub-atlas-horizon"
 icon = "icons/hub_atlas.png"
 categories = ["utility"]
-tags = ["minimap", "world-map", "waypoints", "fork", "server"]
+tags = ["minimap", "world-map", "waypoints", "fork", "server", "progress"]
 
 [[versions]]
 version = "0.4.1-hub.3"

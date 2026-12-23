@@ -846,7 +846,8 @@ fn plan_rows(rows: Vec<PlanRow>, op: Op, with_items: bool) -> Plan {
                     });
                 }
             }
-            Action::Click => {}
+            // Never undone (`UNDOABLE`).
+            Action::Click | Action::Drop | Action::Pickup | Action::Ignite => {}
         }
     }
     let mut items: Vec<ItemTarget> = items

@@ -30,6 +30,55 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-22"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "1d6db00c078357e722ab60e6a3179d0a7b547c9c437e2250a05ee5940e587f31"
+changelog = """Ice rider's charge (0.2.17): ICE_CHARGE_FUSE_TICKS 15, ICE_CHARGE_DAMAGE_PER_STAGE 2.5, charge_damage/charge_fuse_ticks/ChargeFuse::after; rider_attack and charge_tick accept both dragon kinds and projectile_impact resolves the owner's kind; destroy_area_charge attacks cells with the dragon's element; in-game ice charge deals 7.5, freezes basin water 15->13 with ice 2, fire charge keeps water 15 and sets fire; 112 tests (+2, red 51024029515 110 passed/2 failed, green 51028941652 Sengi; fmt/clippy/package x2 298,856 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 22 frames read-open/deleted). Package sha256 1d6db00c078357e722ab60e6a3179d0a7b547c9c437e2250a05ee5940e587f31. Gaps: vanilla fireball charge, area entity status/damage-type registrars, 1-in-5 roll not modelled; Pi inversions not reached (riderless strike harness flake)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-22"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "fe6088ec4c34cda6707498549890b8121f330eebef4b0e5c658c45e27073538e"
+changelog = """Ice dragon loot tables + corpse harvest (0.2.16): DragonKind/dead_loot_table/harvest_items/ice dragon_loot rows, ice skull entity+item+renderer, both-kind harvest in glue; 110 tests (+5 across red 50987796190 105 passed/3 new fail), green 51013290303 Sengi + both new SELFTEST inversions EXIT:1; fmt/clippy/package x2 298,231 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0. Package sha256 fe6088ec4c34cda6707498549890b8121f330eebef4b0e5c658c45e27073538e."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-22"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "4c34c3b227dcb440a30935999ecae5aa4e47b307821467a2ce1e855f9302d3c3"
+changelog = """Frozen blocks + dragon ice spikes (0.2.15): nine frozen_*/dragon_ice blocks carried (65 files), remaining transformBlockIce rows and 1/9 spike cap; in-game 9 frozen-family blocks each give/place id, 50-day ice dragon row turns stone/dirt/grass/gravel/sand/log into frozen_stone/frozen_dirt/frozen_grass/frozen_gravel/frozen_splinters and spikes 9, fire dragon row unchanged stone/dirt/grass/gravel/sand/oak_log spikes 0; 105 tests (+4); red 50797279581 (101 passed 4 failed) + package reds 50826566255/50829383214; green 50937242037 GitHub (fmt/clippy EXIT:0, 105 passed, 0 warnings, package x2 identical 272,889 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 19 frames read-open/deleted). Package sha256 4c34c3b227dcb440a30935999ecae5aa4e47b307821467a2ce1e855f9302d3c3."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-21"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "8f19c5011a5cf9396120f1db772ad9bbd7b577e07520524fe8bafbb4b7421103"
+changelog = """Ice dragon breath, ice half: shared breath runs for iceandfire:ice_dragon with the jar's ice branch (water -> minecraft:ice, same plants -> air, damage stage x 2.5 attackDamageIce = 7.5 at 50 days, target's fire cleared; FROZEN effect not registered - blocked(no-mob-effect-registrar)). 3 new runtime tests (102 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50713170132 (99 passed 3 failed EXIT:101), green 50770459909 (102 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=18 read-open/deleted, inverted SELFTEST=1 FAIL EXIT:1). In-game: grown 50-day ice dragon drops 8.0 7.5 8.0 7.5, health 1024.0 -> 417.0; pre-burned drops 1.0 8.0 7.5, health 1022.0 -> 590.5; ice dragon ring water 3->0 ice ->3 fire 3->3; fire dragon ring water 3->3 ice ->0 fire 3->32. Package 225,948 B sha256 8f19c5011a5cf9396120f1db772ad9bbd7b577e07520524fe8bafbb4b7421103."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "0c0a66c84ef5d09f9fd4ea65af595e70a8b80931bb0f5e4764dcfd35ac449582"
+changelog = """Ice dragon entity kind and renderer: FIRE_DRAGON/ICE_DRAGON constants + is_dragon_kind, kind gates opened in glue (breath/charge/harvest remain fire-gated), ICE_PARTS 110-box model_data, IceDragonRenderer, entity type data, icedragon/blue_1.png texture and lang; 99 tests, 0 warnings; hosted red 50635090939 (97 passed 2 failed), green 50679849304 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (224,617 B, sha256 0c0a66c84ef5d09f9fd4ea65af595e70a8b80931bb0f5e4764dcfd35ac449582), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "97788252d04ae32213cd0119a73d3dd2cb69695713e86def5a15b522480af04c"
+changelog = """Dragon skull trophy + stage component: iceandfire:dragon_skull content entity (box 0.9x0.65), DragonSkullComponent item with harvest stage/age and jar defaults 4/75, placement one block along clicked face, break returns dragon_skull_fire item, sneak turn yaw, head-only renderer; 97 tests, 0 warnings; hosted red 50619112556 (88 passed 7 failed), green 50628480587 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (50-day corpse skull placed on wall reads DragonStage 3/DragonAge 50, sneak turn, break returns dragon_skull_fire, plain wall none) and SELFTEST EXIT:1. Package built twice byte-identical (187,339 B, sha256 97788252d04ae32213cd0119a73d3dd2cb69695713e86def5a15b522480af04c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-20"
 game = "26.3"

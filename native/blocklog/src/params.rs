@@ -30,11 +30,12 @@ pub struct Params {
     /// From `t:`: the oldest age (seconds) a result may have, and the youngest (`t:2d-1d`).
     pub time: Option<(i64, i64)>,
     pub radius: Option<Radius>,
-    /// The block and container actions asked for; empty with no `a:` means all of them.
+    /// The world-change actions asked for; empty with no `a:` means all of them.
     pub actions: Vec<Action>,
-    /// The chat, command and session kinds asked for (`a:chat`, `a:command`, `a:session`).
+    /// The kinds of text asked for (`a:chat`, `a:command`, `a:session`, `a:death`...); empty with no
+    /// `a:` means all of them.
     pub texts: Vec<TextKind>,
-    /// Whether an `a:` was given: without one, a lookup shows block and container actions only.
+    /// Whether an `a:` was given: without one, a lookup shows every action and kind of text.
     pub any_action: bool,
     pub include: Vec<String>,
     pub exclude: Vec<String>,
@@ -130,6 +131,9 @@ fn add_action(params: &mut Params, word: &str) -> Result<(), Refused> {
         "-container" => &[Action::ContainerRemove],
         "click" | "interact" => &[Action::Click],
         "kill" => &[Action::Kill],
+        "drop" => &[Action::Drop],
+        "pickup" => &[Action::Pickup],
+        "ignite" | "fire" => &[Action::Ignite],
         "chat" => {
             params.texts.push(TextKind::Chat);
             &[]
@@ -152,6 +156,22 @@ fn add_action(params: &mut Params, word: &str) -> Result<(), Refused> {
         }
         "sign" => {
             params.texts.push(TextKind::Sign);
+            &[]
+        }
+        "trade" => {
+            params.texts.push(TextKind::Trade);
+            &[]
+        }
+        "death" => {
+            params.texts.push(TextKind::Death);
+            &[]
+        }
+        "teleport" | "move" => {
+            params.texts.push(TextKind::Teleport);
+            &[]
+        }
+        "respawn" => {
+            params.texts.push(TextKind::Respawn);
             &[]
         }
         _ => return Err(refused("bad-action", word)),
@@ -311,6 +331,24 @@ mod tests {
         assert_eq!(params.texts, [TextKind::Chat, TextKind::Login]);
         assert!(params.any_action);
         assert_eq!(parse(&["r:#global"]).unwrap().radius, Some(Radius::Global));
+    }
+
+    #[test]
+    fn the_new_actions_are_named() {
+        let params = parse(&["a:drop,pickup,ignite,trade,death,teleport,respawn"]).unwrap();
+        assert_eq!(
+            params.actions,
+            [Action::Drop, Action::Pickup, Action::Ignite]
+        );
+        assert_eq!(
+            params.texts,
+            [
+                TextKind::Trade,
+                TextKind::Death,
+                TextKind::Teleport,
+                TextKind::Respawn
+            ]
+        );
     }
 
     #[test]

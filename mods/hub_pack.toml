@@ -1,0 +1,35 @@
+id = "hub_pack"
+kind = "modpack"
+name = "Hub Server Pack"
+summary = "The client mods for the Hub server in one install: login check, server keys and perk screens, stack sizes, building, schematics, Create and a map."
+description = """
+One install for players of the Hub server (Horizon Nightly 2026-12-06, `11cd443`). It installs 8 mods, all from the Horizon registry, pinned by version:
+
+- **AuthMe (device + key)** (`hub_authme`): the server's access check;
+- **Server Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
+- **Stack Optimized** (`stackoptimized`): the server's stack sizes;
+- **Effortless Building (Hub)** (`hub_effortless`): build modes, opened by the server per player;
+- **Horizonmatica** by keksi2k, with **Perk Gate: Horizonmatica printer** (`perkgate_horizonmatica`);
+- **Hub Atlas** (`hub_atlas`): minimap and world map, surface only;
+- **Create** (`create_rs`) by leanwrldd.
+
+Every mod is its own registry project, with its own page, source and licence. The only override turns Horizonmatica's selection stick off (its `tool` setting), as on the server.
+
+Install the pack, press Build and confirm the native-code warning: native mods run with your account's permissions. Some of these mods only do something on a server that runs their server half. The full list is in the source repository.
+"""
+authors = ["roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/hub-pack-horizon"
+icon = "icons/hub_pack.png"
+categories = ["multiplayer"]
+tags = ["server", "survival", "building", "map", "create"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-22"
+game = "26.3"
+file = "hub_pack-1.0.0.hpack"
+sha256 = "25bc62dcb8195948c16954ff82e16185eb6bb418186326bca108a62ee61cded9"
+changelog = "First release: 8 registry mods for the Hub server on Horizon Nightly 2026-12-06 (11cd443)."

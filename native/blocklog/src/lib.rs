@@ -30,7 +30,7 @@ use mod_api::{
     RegistrationContext, ServerHost, ServerTickPhase, WorldPhase,
 };
 
-use crate::record::TextKind;
+use crate::record::{Action, TextKind};
 
 #[derive(Default)]
 struct Mod;
@@ -305,6 +305,157 @@ impl Hooks for Mod {
             event.placed,
             event.taken,
         );
+    }
+
+    // ---- items, fire, other storage, deaths, movement ----
+
+    /// An item a player dropped, once every other mod let it go.
+    #[listener(priority = i32::MIN)]
+    fn item_toss(&self, host: &mut dyn ServerHost, event: &mut mod_api::ItemTossEvent) -> Flow {
+        if let Some(stack) = event.item.stack(&*host) {
+            glue::item_moved(
+                host,
+                event.player,
+                &stack,
+                i64::from(stack.count()),
+                Action::Drop,
+            );
+        }
+        Flow::Continue
+    }
+
+    /// A whole stack a player picked up.
+    fn item_picked_up_post(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::ItemPickedUpPostEvent<'_>,
+    ) {
+        let left = event.remaining.as_ref().map_or(0, |s| i64::from(s.count()));
+        let count = i64::from(event.original.count()) - left;
+        glue::item_moved(host, event.player, event.original, count, Action::Pickup);
+    }
+
+    /// Part of a stack a player picked up.
+    fn item_picked_up_partial(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::ItemPickedUpPartialEvent<'_>,
+    ) {
+        let left = event.remaining.as_ref().map_or(0, |s| i64::from(s.count()));
+        let count = i64::from(event.original.count()) - left;
+        glue::item_moved(host, event.player, event.original, count, Action::Pickup);
+    }
+
+    /// Fire a player placed (flint and steel, a fire charge).
+    #[listener(priority = i32::MIN)]
+    fn block_ignite(
+        &self,
+        _level: &dyn LevelHost,
+        event: &mut mod_api::BlockIgniteEvent<'_>,
+    ) -> Flow {
+        if let Some(player) = event.player {
+            let pos = [event.pos.x, event.pos.y, event.pos.z];
+            glue::ignited(player, event.dimension.key().id(), pos, "minecraft:fire");
+        }
+        Flow::Continue
+    }
+
+    /// TNT a player lit.
+    #[listener(priority = i32::MIN)]
+    fn tnt_primed(&self, host: &mut dyn ServerHost, event: &mut mod_api::TntPrimedEvent) -> Flow {
+        if let Some(player) = event.player
+            && let Some(world) = host.player(player).and_then(|p| p.dimension(host))
+        {
+            glue::ignited(player, &world.to_string(), event.pos, "minecraft:tnt");
+        }
+        Flow::Continue
+    }
+
+    fn ender_chest_opened(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::EnderChestOpenedEvent,
+    ) {
+        if let Some(world) = host.player(event.player).and_then(|p| p.dimension(host)) {
+            let world = world.to_string();
+            glue::storage_used(
+                host,
+                event.player,
+                &world,
+                event.pos,
+                Action::Click,
+                "minecraft:ender_chest",
+            );
+        }
+    }
+
+    fn player_insert_lectern_book(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerInsertLecternBookEvent<'_>,
+    ) {
+        glue::lectern(
+            host,
+            event.player,
+            event.pos,
+            event.book,
+            Action::ContainerAdd,
+        );
+    }
+
+    fn player_take_lectern_book(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerTakeLecternBookEvent<'_>,
+    ) {
+        glue::lectern(
+            host,
+            event.player,
+            event.pos,
+            event.book,
+            Action::ContainerRemove,
+        );
+    }
+
+    fn player_flower_pot_manipulate(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerFlowerPotManipulateEvent<'_>,
+    ) {
+        if event.plant.is_empty() {
+            return;
+        }
+        if let Some(world) = host.player(event.player).and_then(|p| p.dimension(host)) {
+            let world = world.to_string();
+            glue::storage_used(
+                host,
+                event.player,
+                &world,
+                event.pos,
+                Action::ContainerAdd,
+                event.plant,
+            );
+        }
+    }
+
+    fn player_died(&self, host: &mut dyn ServerHost, event: &mut mod_api::PlayerDiedEvent<'_>) {
+        glue::player_died(host, event.player, event.cause);
+    }
+
+    fn player_teleport_cause(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerTeleportCauseEvent<'_>,
+    ) {
+        glue::teleported(host, event.player, event.from, event.to, event.cause);
+    }
+
+    fn player_respawned(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::PlayerRespawnedEvent<'_>,
+    ) {
+        glue::respawned(host, event.player);
     }
 
     // ---- chat, commands, sessions ----

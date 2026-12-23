@@ -18,6 +18,7 @@ use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 /// `config.json`'s `claims` section.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -143,27 +144,43 @@ struct Data {
 }
 
 pub struct Claims {
-    pub config: Config,
     path: PathBuf,
     data: Data,
     changed: bool,
-    /// `data.chunks` by dimension, then (chunk x, chunk z): asked on every
-    /// fluid flow, so a lookup allocates nothing.
-    owners: HashMap<String, HashMap<(i32, i32), u128>>,
-    /// `data.trust` as (owner, trusted) pairs: asked on every flow across a
-    /// border between two claims, so a lookup allocates nothing.
-    trusted: HashSet<(u128, u128)>,
-    /// The (owner, trusted) pairs the teams add (`/claim trust-team`), set by `set_team_trust`: asked beside
-    /// `trusted`, so a lookup still allocates nothing.
-    team_trusted: HashSet<(u128, u128)>,
-    /// `data.settings` as, for each owner, the bits of the toggles that differ from their default: asked on
-    /// every flow and spread, so a lookup allocates nothing.
-    flipped: HashMap<u128, u32>,
+    homes_dirty: bool,
+    /// Who owns what and who may do what there. Region threads read the same one without the SMP's lock
+    /// (`smp_glue::with_claims`), so a change makes a new one (`Arc::make_mut`).
+    land: Arc<Land>,
     /// When each player was last told a chunk isn't theirs.
     told: HashMap<u128, i64>,
     /// Pending `/unclaim` confirmation for a grandfathered chunk in the
     /// no-new-claims zone: player UUID -> ((dimension, cx, cz), timestamp ms).
     pending_unclaim: HashMap<u128, ((String, i32, i32), i64)>,
+}
+
+/// What the claims answer the world's hooks from.
+#[derive(Clone)]
+pub struct Land {
+    pub config: Config,
+    /// `Data::chunks` by dimension, then (chunk x, chunk z): asked on every
+    /// fluid flow, so a lookup allocates nothing.
+    owners: HashMap<String, HashMap<(i32, i32), u128>>,
+    /// `Data::trust` as (owner, trusted) pairs: asked on every flow across a
+    /// border between two claims, so a lookup allocates nothing.
+    trusted: HashSet<(u128, u128)>,
+    /// The (owner, trusted) pairs the teams add (`/claim trust-team`), set by `set_team_trust`: asked beside
+    /// `trusted`, so a lookup still allocates nothing.
+    team_trusted: HashSet<(u128, u128)>,
+    /// `Data::settings` as, for each owner, the bits of the toggles that differ from their default: asked on
+    /// every flow and spread, so a lookup allocates nothing.
+    flipped: HashMap<u128, u32>,
+}
+
+impl std::ops::Deref for Claims {
+    type Target = Land;
+    fn deref(&self) -> &Land {
+        &self.land
+    }
 }
 
 /// What sent a projectile, for `Claims::impact_allowed`.
@@ -228,14 +245,17 @@ impl Claims {
             })
             .collect();
         Ok(Self {
-            config,
             path,
             data,
             changed: false,
-            owners,
-            trusted,
-            flipped,
-            team_trusted: HashSet::new(),
+            homes_dirty: true,
+            land: Arc::new(Land {
+                config,
+                owners,
+                trusted,
+                flipped,
+                team_trusted: HashSet::new(),
+            }),
             told: HashMap::new(),
             pending_unclaim: HashMap::new(),
         })
@@ -286,7 +306,7 @@ impl Claims {
             .collect();
         let mut lines = Vec::new();
         for (dimension, cx, cz, owner) in inside {
-            if let Some(c) = self.owners.get_mut(&dimension) {
+            if let Some(c) = self.land_mut().owners.get_mut(&dimension) {
                 c.remove(&(cx, cz));
             }
             self.data.chunks.remove(&key(&dimension, cx, cz));
@@ -310,6 +330,77 @@ impl Claims {
         Ok(())
     }
 
+    /// Persistent homes require actual trust, independent of temporary staff privileges.
+    pub fn allows_home(&self, who: u128, at: &Place) -> bool {
+        let (cx, cz) = chunk_of(&at.landing());
+        !self.config.enabled
+            || self.chunk_owner(&at.dimension, cx, cz).is_none_or(|owner| {
+                owner == who || self.trusts(owner, who) || self.allows(owner, Toggle::Homes)
+            })
+    }
+
+    /// [`Self::save`], on disk when it returns.
+    pub fn save_now(&mut self) -> Result<(), String> {
+        if self.changed {
+            smp_store::write_json(&self.path, &self.data)?;
+            self.changed = false;
+        }
+        Ok(())
+    }
+
+    pub fn mark_homes_dirty(&mut self) {
+        self.homes_dirty = true;
+    }
+
+    pub fn take_homes_dirty(&mut self) -> bool {
+        std::mem::take(&mut self.homes_dirty)
+    }
+
+    /// The land as it is now, to read without the SMP's lock.
+    pub fn land(&self) -> &Arc<Land> {
+        &self.land
+    }
+
+    fn land_mut(&mut self) -> &mut Land {
+        Arc::make_mut(&mut self.land)
+    }
+
+    /// Flips `toggle` for `owner` and returns its new value. Only a value that differs from the default is
+    /// kept in `claims.json`.
+    pub fn flip(&mut self, owner: u128, toggle: Toggle) -> bool {
+        let on = !self.allows(owner, toggle);
+        self.homes_dirty |= toggle == Toggle::Homes && !on;
+        let key = smp_store::uuid_string(owner);
+        let flipped = &mut Arc::make_mut(&mut self.land).flipped;
+        let bits = flipped.entry(owner).or_insert(0);
+        let set = self.data.settings.entry(key.clone()).or_default();
+        if on == toggle.default_on() {
+            *bits &= !toggle.bit();
+            set.remove(toggle.key());
+        } else {
+            *bits |= toggle.bit();
+            set.insert(toggle.key().to_owned(), on);
+        }
+        if *bits == 0 {
+            flipped.remove(&owner);
+        }
+        if set.is_empty() {
+            self.data.settings.remove(&key);
+        }
+        self.changed = true;
+        on
+    }
+
+    /// Replaces the pairs the teams trust (empty: none, as while teams are off).
+    pub fn set_team_trust(&mut self, pairs: HashSet<(u128, u128)>) {
+        self.homes_dirty |= !self.team_trusted.is_subset(&pairs);
+        if self.team_trusted != pairs {
+            self.land_mut().team_trusted = pairs;
+        }
+    }
+}
+
+impl Land {
     /// Who holds the chunk of this block, if anyone.
     pub fn owner(&self, dimension: &str, x: i32, z: i32) -> Option<u128> {
         self.chunk_owner(dimension, x >> 4, z >> 4)
@@ -367,30 +458,6 @@ impl Claims {
         need.iter().any(|&t| self.allows(owner, t))
     }
 
-    /// Flips `toggle` for `owner` and returns its new value. Only a value that differs from the default is
-    /// kept in `claims.json`.
-    pub fn flip(&mut self, owner: u128, toggle: Toggle) -> bool {
-        let on = !self.allows(owner, toggle);
-        let key = smp_store::uuid_string(owner);
-        let bits = self.flipped.entry(owner).or_insert(0);
-        let set = self.data.settings.entry(key.clone()).or_default();
-        if on == toggle.default_on() {
-            *bits &= !toggle.bit();
-            set.remove(toggle.key());
-        } else {
-            *bits |= toggle.bit();
-            set.insert(toggle.key().to_owned(), on);
-        }
-        if *bits == 0 {
-            self.flipped.remove(&owner);
-        }
-        if set.is_empty() {
-            self.data.settings.remove(&key);
-        }
-        self.changed = true;
-        on
-    }
-
     /// Whether the players on the land at (`x`, `z`) are kept from hurting each other: it is claimed and its
     /// owner turned PvP off.
     pub fn pvp_off(&self, dimension: &str, x: i32, z: i32) -> bool {
@@ -436,13 +503,14 @@ impl Claims {
         }
     }
 
-    /// Takes out of an explosion's blocks those in a claim: explosions
-    /// spare claimed land, whoever lit them, unless its owner lets them in.
-    pub fn spare(&self, dimension: &str, blocks: &mut Vec<[i32; 3]>) {
+    /// TNT attributed to a player may break that player's blocks. Trust does
+    /// not grant demolition rights. Check each block even across a chunk edge.
+    pub fn spare(&self, dimension: &str, tnt_owner: Option<u128>, blocks: &mut Vec<[i32; 3]>) {
         if self.config.enabled && self.owners.get(dimension).is_some_and(|c| !c.is_empty()) {
             blocks.retain(|b| {
-                self.owner(dimension, b[0], b[2])
-                    .is_none_or(|o| self.allows(o, Toggle::Explosions))
+                self.owner(dimension, b[0], b[2]).is_none_or(|owner| {
+                    Some(owner) == tnt_owner || self.allows(owner, Toggle::Explosions)
+                })
             });
         }
     }
@@ -462,13 +530,8 @@ impl Claims {
         kind == "minecraft:end_crystal" || self.config.protected_entities.iter().any(|e| e == kind)
     }
 
-    fn trusts(&self, owner: u128, who: u128) -> bool {
+    pub fn trusts(&self, owner: u128, who: u128) -> bool {
         self.trusted.contains(&(owner, who)) || self.team_trusted.contains(&(owner, who))
-    }
-
-    /// Replaces the pairs the teams trust (empty: none, as while teams are off).
-    pub fn set_team_trust(&mut self, pairs: HashSet<(u128, u128)>) {
-        self.team_trusted = pairs;
     }
 
     /// Whether any claim lies within `r` blocks (x and z) of `at`, not counting
@@ -562,7 +625,9 @@ impl Claims {
                 owner != uuid && !self.trusts(owner, uuid) && !self.lets_visitors(owner, need)
             })
     }
+}
 
+impl Claims {
     /// Whether `who` may do what `need` names at `pos`: the owner, those they trust and holders of the override
     /// always may, a visitor when the owner has any toggle of `need` on (none: never). When not, the line to
     /// tell them: at most one each 2 s, so holding a click doesn't flood their chat.
@@ -697,11 +762,8 @@ impl Claims {
                 &[
                     HelpRow::suggest("/claim", "/claim", "Claim the chunk you stand in."),
                     HelpRow::run("/claim info", "Check who owns this chunk."),
-                    HelpRow::run("/claim show", "Toggle nearby claim borders."),
-                    HelpRow::run(
-                        "/claim settings",
-                        "Manage visitor, world and PvP permissions.",
-                    ),
+                    HelpRow::run("/claim show", "Outline nearby claims."),
+                    HelpRow::run("/claim settings", "Change access to your claims."),
                     HelpRow::suggest("/unclaim", "/unclaim", "Release your claim on this chunk."),
                     HelpRow::run("/claims", "List your claimed chunks and trusted players."),
                     HelpRow::run("/claims map", "Show a chunk map around you."),
@@ -755,13 +817,28 @@ impl Claims {
                 None => {
                     let (held, limit) = (self.held(me.uuid), self.limit(played));
                     if held >= limit {
-                        vec![Out::Error(format!(
-                            "You hold {held} of {limit} chunks: play longer for more, or /unclaim one."
-                        ))]
+                        let next =
+                            self.config.chunks.iter().find(|&&[hours, slots]| {
+                                hours > played / 3600 && slots > held as i64
+                            });
+                        let hint = match next {
+                            Some(&[hours, _]) => format!(
+                                "{} more non-AFK playtime to claim another chunk.",
+                                smp_style::time_left((hours.saturating_mul(3600) - played) as u64)
+                            ),
+                            None => "Unclaim land to make room.".into(),
+                        };
+                        let status = if held > limit {
+                            format!("Your {held} chunks are protected.")
+                        } else {
+                            format!("You hold {held} of {limit} chunks.")
+                        };
+                        vec![Out::Error(format!("{status} {hint}"))]
                     } else {
                         self.data.chunks.insert(key(here, cx, cz), me_key);
-                        let chunks = self.owners.entry(here.to_owned()).or_default();
+                        let chunks = self.land_mut().owners.entry(here.to_owned()).or_default();
                         chunks.insert((cx, cz), me.uuid);
+                        self.homes_dirty |= !self.allows(me.uuid, Toggle::Homes);
                         self.changed = true;
                         vec![smp_style::ok(format!(
                             "Claimed this chunk ({blocks}), {} of {limit}. /trust <player> lets a friend build.",
@@ -770,7 +847,7 @@ impl Claims {
                     }
                 }
             },
-            ("claim", ["info"]) => vec![match self.chunk_owner(here, cx, cz) {
+            ("claim" | "claims", ["info"]) => vec![match self.chunk_owner(here, cx, cz) {
                 Some(u) => smp_style::header(format!("This chunk ({blocks}) is {}'s.", name_of(u))),
                 None => smp_style::ok(format!("This chunk ({blocks}) is free: /claim it.")),
             }],
@@ -798,7 +875,7 @@ impl Claims {
                         ))]
                     } else {
                         self.pending_unclaim.remove(&me.uuid);
-                        if let Some(chunks) = self.owners.get_mut(here) {
+                        if let Some(chunks) = self.land_mut().owners.get_mut(here) {
                             chunks.remove(&(cx, cz));
                         }
                         self.data.chunks.remove(&key(here, cx, cz));
@@ -809,7 +886,7 @@ impl Claims {
                 Some(u) => vec![Out::Error(format!("This chunk is {}'s.", name_of(u)))],
                 None => vec![Out::Error("This chunk isn't claimed.".into())],
             },
-            ("claims", ["map"]) => {
+            ("claim" | "claims", ["map"]) => {
                 let mut out = vec![smp_style::header(format!(
                     "Claims around chunk {cx} {cz}, north up (O you, # yours, + trusts you, X someone else's, - free):"
                 ))];
@@ -867,18 +944,20 @@ impl Claims {
                 ))],
                 Some((u, _)) if u == me.uuid => vec![Out::Error("That's you.".into())],
                 Some((u, name)) => {
+                    let trusted = &mut Arc::make_mut(&mut self.land).trusted;
                     let set = self.data.trust.entry(me_key.clone()).or_default();
                     let changed = if command == "trust" {
-                        self.trusted.insert((me.uuid, u));
+                        trusted.insert((me.uuid, u));
                         set.insert(smp_store::uuid_string(u))
                     } else {
-                        self.trusted.remove(&(me.uuid, u));
+                        trusted.remove(&(me.uuid, u));
                         set.remove(&smp_store::uuid_string(u))
                     };
                     if set.is_empty() {
                         self.data.trust.remove(&me_key);
                     }
                     self.changed |= changed;
+                    self.homes_dirty |= changed && command == "untrust";
                     vec![match (command, changed) {
                         ("trust", true) => smp_style::ok(format!(
                             "{name} may now build and open things on your land."
@@ -1292,12 +1371,18 @@ mod tests {
         .unwrap();
         assert!(c.spread_allowed(ow, [16, 64, 8], [15, 64, 8], None));
         assert!(!c.spread_allowed(ow, [15, 64, 8], [16, 64, 8], None));
-        // Explosions spare both claims, not the land around them.
-        let mut blocks = vec![[0, 64, 0], [20, 64, 0], [40, 64, 0], [-1, 64, 0]];
-        c.spare(ow, &mut blocks);
-        assert_eq!(blocks, vec![[40, 64, 0], [-1, 64, 0]]);
+        let blast = [[15, 64, 0], [16, 64, 0], [40, 64, 0], [-1, 64, 0]];
+        let damage = |dimension, player| {
+            let mut blocks = blast.to_vec();
+            c.spare(dimension, player, &mut blocks);
+            blocks
+        };
+        assert_eq!(damage(ow, None), blast[2..]);
+        assert_eq!(damage(ow, Some(A)), [blast[0], blast[2], blast[3]]);
+        assert_eq!(damage(ow, Some(B)), blast[1..]);
+        assert_eq!(damage("minecraft:the_nether", None), blast);
         assert!(c.protects("minecraft:item_frame") && c.protects("minecraft:cow"));
-        c.config.protected_entities = vec!["minecraft:cow".into()];
+        c.land_mut().config.protected_entities = vec!["minecraft:cow".into()];
         assert!(
             c.protects("minecraft:end_crystal"),
             "a list from before crystals"
@@ -1478,7 +1563,7 @@ mod tests {
                 .iter()
                 .all(|o| o.plain().chars().all(|ch| ch == '-' || ch == 'O'))
         );
-        c.config.enabled = false;
+        c.land_mut().config.enabled = false;
         let out = ask(&mut c, &alex, 8.0, 8.0);
         assert!(
             matches!(&out[0], Out::Error(e) if e.contains("off")),
@@ -1578,7 +1663,7 @@ mod tests {
         assert!(!c.claimed_anywhere(3, -20));
         // Negative coordinates name their own chunk.
         assert!(!c.claimed_anywhere(-1, 3));
-        c.config.enabled = false;
+        c.land_mut().config.enabled = false;
         assert!(!c.claimed_anywhere(3, 3));
         let _ = std::fs::remove_dir_all(d);
     }
@@ -1661,7 +1746,7 @@ mod tests {
         )
         .unwrap();
         assert!(c.join_blocked(ow, 5, 5, &steve, &[]));
-        c.config.enabled = false;
+        c.land_mut().config.enabled = false;
         assert!(!c.join_blocked(ow, 5, 5, &steve, &[]));
         let _ = std::fs::remove_dir_all(d);
     }
@@ -1750,6 +1835,38 @@ mod tests {
     }
 
     #[test]
+    fn a_reduced_allowance_keeps_protection_until_another_chunk_is_earned() {
+        let d = dir();
+        let mut c = Claims::open(
+            &d,
+            Config {
+                chunks: vec![[0, 0], [1, 1], [2, 2]],
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let claim = |c: &mut Claims, x, seconds| {
+            c.command(
+                &player(A, 0),
+                &at(x, 0.0),
+                seconds,
+                &find,
+                &name_of,
+                0,
+                "claim",
+            )
+            .unwrap()
+        };
+        assert!(!matches!(claim(&mut c, 0.0, 3600)[0], Out::Error(_)));
+        let out = claim(&mut c, 16.0, 1800);
+        assert!(matches!(&out[0], Out::Error(s) if s.contains("1h 30m")));
+        assert_eq!(c.held(A), 1);
+        assert_eq!(c.relation("minecraft:overworld", 0, 0, B), Some(false));
+        assert!(!matches!(claim(&mut c, 16.0, 7200)[0], Out::Error(_)));
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
     fn no_new_claims_zone_keeps_existing_claims_and_blocks_new_ones() {
         // Legacy configs without the new fields load with defaults.
         let legacy: Config = serde_json::from_str(r#"{"free_radius": 1000}"#).unwrap();
@@ -1827,7 +1944,8 @@ mod tests {
         assert!(!matches!(&out[0], Out::Error(_)), "{out:?}");
 
         // Adding the Nether to no_new_claims_dimensions blocks new Nether claims in the ring.
-        c.config
+        c.land_mut()
+            .config
             .no_new_claims_dimensions
             .push("minecraft:the_nether".into());
         let nether2 = Place {
@@ -1973,7 +2091,7 @@ mod tests {
         c.check(&player(B, 0), OW, [5, 64, 5], need, &name_of, now) == Ok(())
     }
 
-    const VISITOR: [Toggle; 13] = [
+    const VISITOR: [Toggle; 14] = [
         Toggle::BreakBlocks,
         Toggle::PlaceBlocks,
         Toggle::Doors,
@@ -1987,29 +2105,25 @@ mod tests {
         Toggle::Frames,
         Toggle::Vehicles,
         Toggle::Trading,
+        Toggle::Homes,
     ];
 
     #[test]
     fn each_visitor_toggle_opens_only_its_own_action() {
         let d = dir();
         let mut c = alex_land(&d);
-        // Without settings every visitor action is refused but trading, as before settings.
+        let open = |t| matches!(t, Toggle::Trading | Toggle::Homes);
         for t in VISITOR {
-            assert_eq!(
-                steve_may(&mut c, &[t]),
-                t == Toggle::Trading,
-                "{t:?} default"
-            );
+            assert_eq!(steve_may(&mut c, &[t]), open(t), "{t:?} default");
         }
-        for on in VISITOR.into_iter().filter(|t| *t != Toggle::Trading) {
+        for on in VISITOR.into_iter().filter(|t| !open(*t)) {
             assert!(c.flip(A, on));
             for t in VISITOR {
-                let want = t == on || t == Toggle::Trading;
+                let want = t == on || open(t);
                 assert_eq!(steve_may(&mut c, &[t]), want, "{on:?} on, asking {t:?}");
             }
             assert!(!c.flip(A, on));
         }
-        // Trading is the one that starts on.
         assert!(!c.flip(A, Toggle::Trading));
         assert!(!steve_may(&mut c, &[Toggle::Trading]));
         let _ = std::fs::remove_dir_all(d);
@@ -2182,11 +2296,11 @@ mod tests {
         let mut c = alex_land(&d);
         let blocks = || vec![[2, 64, 2], [20, 64, 2]];
         let mut b = blocks();
-        c.spare(OW, &mut b);
+        c.spare(OW, None, &mut b);
         assert_eq!(b, vec![[20, 64, 2]]);
         c.flip(A, Toggle::Explosions);
         let mut b = blocks();
-        c.spare(OW, &mut b);
+        c.spare(OW, None, &mut b);
         assert_eq!(b, blocks());
         let _ = std::fs::remove_dir_all(d);
     }
@@ -2263,7 +2377,7 @@ mod tests {
         assert!(!c.pvp_off(OW, 5, 5));
         // Claims off: nothing is kept.
         c.flip(A, Toggle::Pvp);
-        c.config.enabled = false;
+        c.land_mut().config.enabled = false;
         assert!(!c.pvp_off(OW, 5, 5));
         let _ = std::fs::remove_dir_all(d);
     }
@@ -2353,7 +2467,7 @@ mod tests {
     }
 
     #[test]
-    fn the_usage_line_names_settings() {
+    fn claim_help_links_to_settings() {
         let d = dir();
         let mut c = alex_land(&d);
         let out = c
@@ -2367,10 +2481,9 @@ mod tests {
                 "claim bogus",
             )
             .unwrap();
-        assert!(
-            out.iter()
-                .any(|line| line.plain().contains("/claim settings"))
-        );
+        assert!(out.iter().any(|entry| matches!(entry, Out::Rich(spans) if spans.iter().any(|span|
+            span.text == "/claim settings" && matches!(&span.click, Some((smp_style::SpanClick::Run(cmd), _)) if cmd == "/claim settings")
+        ))));
         let _ = std::fs::remove_dir_all(d);
     }
 }

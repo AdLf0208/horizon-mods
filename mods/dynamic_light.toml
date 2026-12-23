@@ -1,0 +1,33 @@
+id = "dynamic_light"
+kind = "native-mod"
+name = "Dynamic Light"
+summary = "Torches and other light-emitting blocks light the way while you hold them."
+description = """
+Torches and other light-emitting blocks light the way while you hold them.
+
+- Hold a light-emitting block in either hand and it lights your surroundings as you walk.
+- The light has the level of the brightest block you hold.
+- It works by moving an invisible light block with you, removed when you put the item away, leave or change world.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/dynamic_light"
+icon = "icons/dynamic_light.png"
+categories = ["game-mechanics"]
+tags = ["light", "torch"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "dynamic_light-0.1.0.hmod"
+sha256 = "a8d0815e7eefeeee19f62fdbc49dd1d36e6e16683a2bd86296806afff579ad17"
+changelog = "First release."
