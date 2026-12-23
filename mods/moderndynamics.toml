@@ -37,6 +37,15 @@ categories = ["technology", "storage"]
 tags = ["port", "pipes", "item-transport", "automation"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-23"
+game = "26.3"
+file = "moderndynamics.hmod"
+sha256 = "0b3dd40e02473e1a701006933523b9239544dea803c7fcea526a81717148d099"
+changelog = """Debug tool family (gap 5) at c666da0: adds the modedynamics:debug_tool item (declaration, model, drawn texture, lang; no creative tab or recipe as upstream) whose right-click on a pipe prints its network via runtime::debug_readout (header, `node x,y,z` per pipe, `endpoint x,y,z face`, `no node` for a lone pipe), plus debug_lines_at/use_item_on and `/moderndynamics debug <pos>`. Red 51382498386; hosted green run 51392800675 (GitHub ubuntu-24.04): 56 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 148,500 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST=1 EXIT:1; family inversion 51400267608 (selftest_name=debug) FAIL EXIT:1 (`endpoint 52,100,-6 east`), 32 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 0b3dd40e02473e1a701006933523b9239544dea803c7fcea526a81717148d099.
+"""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-23"
 game = "26.3"
