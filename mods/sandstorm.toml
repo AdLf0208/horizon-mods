@@ -1,0 +1,36 @@
+id = "sandstorm"
+kind = "native-mod"
+name = "SandStorm"
+summary = "Desert survival with sci-fi machines, sandworms, cyborgs and orbital tech."
+description = """
+Desert survival on a hostile planet: you start in a crashed ship with a suit, a datapad and little water.
+
+- A Sandstorm world type with ruins, bunkers and dungeons.
+- Energy, water and processing machines, automation and quantum storage.
+- Sandworms, hostile robots, cyber companions and vehicles.
+- A questline of 47 quests in the survival datapad.
+
+Horizon edition of the SandStorm Fabric mod by the same author.
+
+## Multiplayer
+
+The server needs the mod as well as the players. The mod includes a flashlight (night vision), a geological scanner and an automation command, which some servers may not want; check the server rules first.
+
+This port is new: terrain is approximated and some effects differ from the Java edition. No Minecraft code or assets are included.
+"""
+authors = ["fhfelipefh"]
+owners = ["fhfelipefh"]
+owner_ids = [62291929]
+license = "CC0-1.0"
+source = "https://github.com/fhfelipefh/SandStorm/tree/horizon-v0.1.2/horizon"
+icon = "icons/sandstorm.png"
+categories = ["adventure", "technology"]
+tags = ["survival", "desert", "machines"]
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-23"
+game = "26.3"
+file = "sandstorm-0.1.2.hmod"
+sha256 = "c6d8b0fca27520a969c62f524d069017b33c79dbe415a79e14e732c7081ff4a9"
+changelog = "First release."
