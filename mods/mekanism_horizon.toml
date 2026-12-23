@@ -5,7 +5,7 @@ summary = "All of Mekanism for Horizon: machines, ore processing, chemicals, ene
 description = """
 A native Rust port of [Mekanism](https://github.com/mekanism/Mekanism) (10.8, Minecraft 26.3) by Aidan C. Brady and the Mekanism contributors, with all four modules in one mod: **Mekanism**, **Generators**, **Additions** and **Tools**. Mekanism's own textures, models, sounds, translations, recipes and loot tables are converted from its source, and everything keeps Mekanism's ids (`mekanism:`, `mekanismgenerators:`, `mekanismadditions:`, `mekanismtools:`).
 
-**Testing wanted.** This is a large port and it is still being tested: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
+**Testing wanted.** Version 0.2.0 matches Mekanism on 291 of the 423 audited features (122 still differ, 10 wait for Horizon's mod API) and passes 42 in-game tests, but this is a large port and it is still being tested: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
 
 ### What's ported
 
@@ -42,6 +42,19 @@ screenshots = ["screenshots/mekanism_horizon/1.jpg", "screenshots/mekanism_horiz
 categories = ["technology"]
 tags = ["mekanism", "port", "machines", "energy", "ore-processing", "chemicals", "generators", "multiblock", "automation", "testing"]
 key = "RWQE/aH0Z+eq1xhK0sU6Pgxu5QVgPXPMCST8ZVeMSIMYeZ5vzSuXQ0tH"
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanism_horizon-0.2.0.hmod"
+sha256 = "9a4acbe55ae46ba458ac42902c9e83736d4454803d52d6f5218245b2d2aae2a3"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq19O2G3wXYrXRQvbexRvS3QIJ+m+8A/wH4AfpYBpIRP2nJMXPBEr54VwbbqwXZe+L7/evlao+RYygChyzm50yKQY=
+trusted comment: mekanism_horizon 0.2.0 (thomasxd24/horizon-mekanism@9914e5c)
+FBaqoFx3AYeOFx9A13fVjDaKR0dSpDjaXMpIHOcgXrKR6jqJZDI+FfIXA0aNoO8vCX5q8QyieDpuJhPO0Sq0AA=="""
+changelog = """Secured blocks can't be dug by other players. Modification station fixed. Upgrades install over 20 ticks. Module Tweaker and helmet options. SPS effects. Jetpack, scuba tank and free runners drawn on the player. QIO drive array drives, Meka-Tool blast outline, fluid tank light. Digital miner config screen. QIO crafting grids, sorting, exporter round robin and the portable dashboard's frequency list. /mek build. Teleporter portal and particles, radial menu icons. Other players' gear sounds. Security desk with no cap on trusted players. Screens laid out like Mekanism, with each label drawn once. Multiblock rendering, settings and more parity fixes. Built by CI from thomasxd24/horizon-mekanism@9914e5c (Horizon c666da0)."""
 
 [[versions]]
 version = "0.1.0"

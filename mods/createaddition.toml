@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-23"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "f6b72e485d7eb327bb771da1299f1c6454542d05533e3ee1f141a0e2340e6b49"
+changelog = """Wire/gauge renderer migrated from [[native.mixin]] to the stamped RenderPipeline at c666da0: deleted src/mixins/{world_drawn,render_needs}.rs; registered the createaddition:wire RenderPipeline (Translucent, WorldDepth::Tested) with handle resolution in client_setup/client_resources_reloaded and quads submitted from submit_custom_geometry via pipeline_quads, plus assets/createaddition/shaders/pipeline/wire.wgsl; src/render.rs emits world-space PipelineQuads with per-corner brightness in uv.y (lightmap carried, no stated difference); new copper-wire pixel assertion in the default e2e leg: 974 copper-dominant pixels mean rgb(71,33,27) with wire, 0 after /createaddition unlink. Re-cut fixes (capability closure arity, LevelWriteHost, ModEnergyBuffer facing, PlacementSource yaw). Red 51400731391 (112 passed; 7 failed); hosted green run 51409936786 (GitHub ubuntu-24.04): 119 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 223,105 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 3 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 f6b72e485d7eb327bb771da1299f1c6454542d05533e3ee1f141a0e2340e6b49.
+"""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-18"
 game = "26.3"
