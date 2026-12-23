@@ -22,6 +22,15 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.14"
+published = "2026-12-23"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "ce4ad40bd50cb2b54aaba183be733f7a842d0b70d3d6a545765bed2628349910"
+changelog = """Vertical gearbox item variants and drop mapping at c666da0: runtime::vertical_gearbox_variant(id, axis) maps horizontal (x|z) parallel/six-way gearboxes to their vertical item and None for axis=y; block_drops hook rewrites the matching drop stack keeping its count; two items carried (iron-ingot template, block gearbox); c666da0 pin adaptations (engine derives SimpleWaterloggedBlock from the declared waterlogged property, harness survival floor/bucket/removal/craft fixes). Red 51348599920; hosted green 51383611872 (GitHub ubuntu-24.04): 59 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 69,829 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=1 EXIT:1, 6 frames read-open/deleted; family inversion 51386815907 (SELFTEST=gearboxdrop) FAIL EXIT:1; SHOT_GATE=PASS. Package sha256 ce4ad40bd50cb2b54aaba183be733f7a842d0b70d3d6a545765bed2628349910.
+"""
+
+[[versions]]
 version = "0.1.13"
 published = "2026-12-22"
 game = "26.3"
