@@ -40,6 +40,15 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.72"
+published = "2026-12-23"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "ba9360032df830eb79e7cce58b89b2ea89711c41d625089694a609b723a50491"
+changelog = """Laser Relay exact 23-box block-entity shape and Double Crusher mod screen at c666da0: all five relay blocks declare shapes_from_block_entity and their block entities publish SHAPE_U's 23 boxes rotated per facing via BlockEntityRef::set_shapes (64-box limit) at the level tick — collision covers 472 unit voxels facing up and north vs the old 16-box 464, and the north box set turned away from up sums 82.250 vs 89.812; mod_screen_open ClientSetup lets /actuallyadditions screen <pos> open the mod's own screen drawn in screen_render_post, ctl screen reads the Auto-split: off button and a press flips the same flag as /actuallyadditions autosplit. c666da0 re-cut fixes (ModContainer/ModEnergyBuffer facing None, PlacementSource, JavaString reads, use_animation &dyn Host; carried crop loot upgraded block_state_property -> match_block). Hosted green run 51374814003 (GitHub ubuntu-24.04): 282 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 807,227 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 23 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 ba9360032df830eb79e7cce58b89b2ea89711c41d625089694a609b723a50491.
+"""
+
+[[versions]]
 version = "0.2.70"
 published = "2026-12-22"
 game = "26.3"
