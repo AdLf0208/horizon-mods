@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.63"
+published = "2026-12-23"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b5088e9583ea5102cc34ee6ab94cfa233d57c7fbd5e4c5b578dc18a432557f8d"
+changelog = """Minotaur data model (0.2.63): MINOTAUR row in MODELS with sim_cost 512, Prediction Matrix input, hostilenetworks:twilight_prediction x1 base drop, rows twilightforest:raw_meef x32 and twilightforest:maze_map_focus x1 (both absent items consumed writing nothing); 91 tests (+1, red 51033239189 90 passed/1 failed, green 51034765109 Sengi; fmt/clippy/package x2 89,637 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=1). In game readout exact, FE -122,368 per inference (239x512), base slot x32->x33->x34, each prediction consumed by rows 0/1 with outputs unchanged, both ids refused. Package sha256 b5088e9583ea5102cc34ee6ab94cfa233d57c7fbd5e4c5b578dc18a432557f8d."""
+
+[[versions]]
 version = "0.2.62"
 published = "2026-12-22"
 game = "26.3"

@@ -19,10 +19,21 @@ pub const GRAY: &str = "gray";
 pub const DARK_GRAY: &str = "dark_gray";
 pub const RED: &str = "red";
 
+pub fn time_left(seconds: u64) -> String {
+    if seconds < 60 {
+        return format!("{seconds}s");
+    }
+    let minutes = seconds.div_ceil(60);
+    match (minutes / 60, minutes % 60) {
+        (0, m) => format!("{m}m"),
+        (h, 0) => format!("{h}h"),
+        (h, m) => format!("{h}h {m}m"),
+    }
+}
+
 /// Unified UI icon dictionary shared across all SMP menus so paired/linked
 /// buttons and shared concepts always use the exact same item icon.
 pub mod icons {
-    pub const PORTAL: &str = "minecraft:compass";
     pub const CLAIM: &str = "minecraft:chest";
     pub const MINE: &str = "minecraft:player_head";
     pub const NAV: &str = "minecraft:arrow";
@@ -76,6 +87,52 @@ impl Span {
         self.click = Some((SpanClick::Suggest(cmd.into()), hover.into()));
         self
     }
+}
+
+/// The default chest has 160 pixels between its title insets. Keep the
+/// page number visible when shortening a long item name or search.
+pub fn money_title(label: &str, balance: i64) -> String {
+    fn width(c: char) -> usize {
+        match c {
+            'i' | '.' | ',' | ':' | '!' | '|' => 2,
+            'l' => 3,
+            ' ' | 't' | 'I' | '[' | ']' => 4,
+            'f' | 'k' | '(' | ')' => 5,
+            '@' | '~' => 7,
+            '·' => 4,
+            _ if c.is_ascii() => 6,
+            _ => 10,
+        }
+    }
+    let wallet = format!("{}c", super::smp_board::compact(balance));
+    let label = label.strip_suffix(" · 1/1").unwrap_or(label);
+    let (name, page) = match label.rsplit_once(" · ") {
+        Some((name, page))
+            if page.contains('/') && page.chars().all(|c| c.is_ascii_digit() || c == '/') =>
+        {
+            (name, format!(" · {page}"))
+        }
+        _ => (label, String::new()),
+    };
+    let available = 160usize.saturating_sub(wallet.chars().chain(page.chars()).map(width).sum());
+    let mut name = name.to_owned();
+    let mut used: usize = name.chars().map(width).sum();
+    if used + 8 > available {
+        while used + 14 > available && !name.is_empty() {
+            used -= width(name.pop().unwrap());
+        }
+        name.push_str("...");
+        used += 6;
+    }
+    let pad = " ".repeat((available.saturating_sub(used) / 4).max(2));
+    format!("{name}{page}{pad}{wallet}")
+}
+
+pub fn trade_item(count: u32, id: &str) -> Span {
+    Span::bold(
+        format!("{count} × {}", super::smp_market::title_name(id)),
+        WHITE,
+    )
 }
 
 pub fn rich(spans: Vec<Span>) -> Out {

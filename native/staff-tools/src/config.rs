@@ -5,6 +5,8 @@ use serde::Deserialize;
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Config {
+    /// Save private minute summaries for offline activity review.
+    pub log_activity: bool,
     pub freeze: Freeze,
     pub staff_mode: StaffMode,
     pub reports: Reports,

@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.54"
+published = "2026-12-23"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ca242fee67bcb086bf64a1b52f4ce120265bf97adbc9dd34bf387da1a7832d8b"
+changelog = """Crystal Heart hurt wear (upstream durability 600) on every accepted hit, worn in the off-hand; re-cut to c666da0/mixins 4b21053b/launcher 0.2.114 and ctl off-hand slot expectations fixed for the new pin. Hosted green run 51344699259 (Sengi, c666da0): 94 tests, fmt/clippy clean, package built twice byte-identical 170,709 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 24 frames read-open/deleted; all strict gates incl --shots/--vision/--ci/verify-sdk-package exit 0. Package sha256 ca242fee67bcb086bf64a1b52f4ce120265bf97adbc9dd34bf387da1a7832d8b.
+"""
+
+[[versions]]
 version = "0.2.53"
 published = "2026-12-22"
 game = "26.3"

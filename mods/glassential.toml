@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-23"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "43419cbf67763e754207e53d409a40d9070f5612013f310fad3f9af03cb0ed40"
+changelog = """One-way placement default + tinted faces (0.2.31): glass_sprite_block rule (tinted variant uses minecraft:tinted_glass sprite), placement-default phase SELFTEST=oneway-placement and six-face tinted-vs-plain pixel loop; in game looking-down placement opaque_face=up, looking-east west, tinted sums below plain (down 206<322); 137 tests (+1, red 51015362014 fmt, 51016676889 136 passed/1 failed, harness reds 51018773747/51021726570/51024728763, green 51030193066 GitHub 137 passed 0 clippy warnings + named inversion 51041238157 SELFTEST=oneway-placement FAIL EXIT:1; fmt/clippy/package x2 682,864 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 14 frames read-open/deleted). Package sha256 43419cbf67763e754207e53d409a40d9070f5612013f310fad3f9af03cb0ed40."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-22"
 game = "26.3"

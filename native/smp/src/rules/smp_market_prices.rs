@@ -24,6 +24,7 @@
 // to the game as `game::smp_market_prices`; also a module of this crate, for
 // its tests.
 
+use super::smp_market::Price;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -135,7 +136,80 @@ impl Dynamic {
     }
 }
 
-/// One point of history: its start (ms), the mid price then, the items
+/// Honest time-to-sell estimate for a Sell Offer, derived from actual 24h buyer demand
+/// and active offers queued at or below the target price.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SellTime {
+    /// Expected to fill in under 1 hour.
+    UnderHour,
+    /// Expected to fill in `1..=23` hours.
+    Hours(u64),
+    /// Expected to fill in `1..=7` days.
+    Days(u64),
+    /// Very slow relative to expiry (> 7 days) or zero recent buyers.
+    Slow { no_buyers: bool },
+}
+
+impl SellTime {
+    pub fn estimate(qty: u32, queue_ahead: u64, bought_24h: u64) -> Self {
+        if bought_24h == 0 {
+            return Self::Slow { no_buyers: true };
+        }
+        let total = queue_ahead.saturating_add(u64::from(qty));
+        let hours = (total as f64) * 24.0 / (bought_24h as f64);
+        if hours < 1.0 {
+            Self::UnderHour
+        } else if hours < 24.0 {
+            Self::Hours((hours.ceil() as u64).clamp(1, 23))
+        } else if hours <= 168.0 {
+            Self::Days(((hours / 24.0).ceil() as u64).clamp(1, 7))
+        } else {
+            Self::Slow { no_buyers: false }
+        }
+    }
+
+    /// Compact estimate for per-item lines (e.g. `< 1h`, `~3h`, `~2d`, `slow`).
+    pub fn short(self) -> String {
+        match self {
+            Self::UnderHour => "< 1h".into(),
+            Self::Hours(h) => format!("~{h}h"),
+            Self::Days(d) => format!("~{d}d"),
+            Self::Slow { .. } => "slow".into(),
+        }
+    }
+
+    /// Full honest phrase for summary lines.
+    pub fn label(self) -> String {
+        match self {
+            Self::UnderHour => "< 1h".into(),
+            Self::Hours(h) => format!("~{h}h"),
+            Self::Days(d) => format!("~{d}d"),
+            Self::Slow { no_buyers: true } => "Slow demand · no recent buyers".into(),
+            Self::Slow { no_buyers: false } => "Slow demand · may take days".into(),
+        }
+    }
+
+    pub fn color(self) -> &'static str {
+        match self {
+            Self::UnderHour | Self::Hours(_) => "aqua",
+            Self::Days(_) => "gray",
+            Self::Slow { .. } => "yellow",
+        }
+    }
+
+    /// Rank for taking the slowest (most conservative) estimate in a batch.
+    pub fn rank(self) -> u64 {
+        match self {
+            Self::UnderHour => 0,
+            Self::Hours(h) => h,
+            Self::Days(d) => d * 24,
+            Self::Slow { no_buyers: false } => 10_000,
+            Self::Slow { no_buyers: true } => 20_000,
+        }
+    }
+}
+
+/// One point of history: its start (ms), the closing reference price, the items
 /// traded (both sides) and the items players sold.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(from = "(i64, f64, u32, u32)", into = "(i64, f64, u32, u32)")]
@@ -187,6 +261,10 @@ pub struct Track {
     pub factor: f64,
     pub minutes: Vec<Point>,
     pub hours: Vec<Point>,
+    // Aligned to the newest points. Older books have only reference prices.
+    // Keep the four-field point arrays readable by previous servers.
+    pub minute_quotes: Vec<(i64, i64)>,
+    pub hour_quotes: Vec<(i64, i64)>,
     /// The log of the factor when this minute began (the minute's band is
     /// around it).
     pub open: f64,
@@ -196,6 +274,10 @@ pub struct Track {
     /// The hour being summed.
     pub hour_volume: u32,
     pub hour_sold: u32,
+    /// P2P order-book buyer fills over the last 24h (`(minute_ms, qty)`), kept
+    /// separate from NPC curve `volume`/`sold` so NPC elasticity invariants hold.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub p2p_buys: Vec<(i64, u32)>,
 }
 
 /// `market_prices.json`.
@@ -357,21 +439,24 @@ impl Book {
         0.01 / Self::depth(config, id, mid)
     }
 
-    /// The area under the curve for exactly `n` (no stopping): a buy on
-    /// the floored curve (`buy_curve`), a sell on the plain curve down to
-    /// `min_factor`, each side then against the mid by the spread. At a
-    /// bound the price stops and the rest of the `n` go at it. The value
-    /// and the log factor after.
-    fn fill_curve(
+    /// The area under the curve for `qty` (possibly fractional, e.g. recipe
+    /// decomposition of planks into logs) without stopping: a buy on the
+    /// floored curve (`buy_curve`), a sell on the plain curve down to
+    /// `min_factor`, each side then against the mid by the spread. At a bound
+    /// the price stops and the rest of `qty` goes at it. Returns `(value, s1)`.
+    pub(crate) fn fill_curve_f64(
         &self,
         config: &Dynamic,
         id: &str,
         mid: f64,
         delta: f64,
-        n: u32,
+        qty: f64,
         buy: bool,
     ) -> (f64, f64) {
         let s0 = self.factor(id).ln();
+        if qty <= 0.0 || !qty.is_finite() {
+            return (0.0, s0);
+        }
         let sign = if buy { 1.0 } else { -1.0 };
         let spread = side(config, buy);
         let floor = buy_min(config);
@@ -388,9 +473,9 @@ impl Book {
             } else {
                 mid * s0.exp()
             };
-            return (f64::from(n) * each * spread, s0);
+            return (qty * each * spread, s0);
         }
-        let reach = (f64::from(n) * delta).min(bound.max(0.0));
+        let reach = (qty * delta).min(bound.max(0.0));
         let s1 = s0 + sign * reach;
         let curve = if buy {
             buy_curve(mid, delta, s0, s1, floor)
@@ -398,8 +483,22 @@ impl Book {
             mid / delta * (s1.exp() - s0.exp()).abs()
         };
         let at = if buy { s1.exp().max(floor) } else { s1.exp() };
-        let flat = (f64::from(n) - reach / delta).max(0.0) * mid * at;
+        let flat = (qty - reach / delta).max(0.0) * mid * at;
         ((curve + flat) * spread, s1)
+    }
+
+    /// The area under the curve for exactly `n` (no stopping): delegates to
+    /// [`Self::fill_curve_f64`].
+    pub(crate) fn fill_curve(
+        &self,
+        config: &Dynamic,
+        id: &str,
+        mid: f64,
+        delta: f64,
+        n: u32,
+        buy: bool,
+    ) -> (f64, f64) {
+        self.fill_curve_f64(config, id, mid, delta, f64::from(n), buy)
     }
 
     /// Largest purchase prefix where no additional whole-coin charge exceeds
@@ -528,6 +627,45 @@ impl Book {
         value
     }
 
+    /// Commits a continuous (possibly fractional) trade of `qty` units of `id`
+    /// onto its curve and family, used when recipe-linked derived sales push
+    /// volume onto their base ingredients.
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "one trade's facts, read in one place"
+    )]
+    pub(crate) fn trade_f64(
+        &mut self,
+        config: &Dynamic,
+        id: &str,
+        family: &[String],
+        mid: f64,
+        delta: f64,
+        qty: f64,
+        buy: bool,
+    ) -> f64 {
+        if qty <= 0.0 || !qty.is_finite() {
+            return 0.0;
+        }
+        let (value, s1) = self.fill_curve_f64(config, id, mid, delta, qty, buy);
+        let factor = s1.exp();
+        self.track(id).factor = factor;
+        for other in family {
+            self.track(other).factor = factor;
+        }
+        let vol = qty.round().clamp(0.0, f64::from(u32::MAX)) as u32;
+        if vol > 0 {
+            let t = self.track(id);
+            t.volume = t.volume.saturating_add(vol);
+            t.hour_volume = t.hour_volume.saturating_add(vol);
+            if !buy {
+                t.sold = t.sold.saturating_add(vol);
+                t.hour_sold = t.hour_sold.saturating_add(vol);
+            }
+        }
+        value
+    }
+
     /// Items made of one another share one factor: each family's takes the
     /// first member's that has one (after a config adds a family).
     /// At load: each minute's band opens where its price is, and a book
@@ -586,11 +724,8 @@ impl Book {
         }
     }
 
-    /// The minute timer: every minute since the last one, each item's
-    /// factor drawn back toward 1 and kept in bounds, the minute's band set,
-    /// a point written (and an hour's at each hour). `mids`: the items
-    /// traded, with their base mid. Whether a minute passed.
-    pub fn tick(&mut self, config: &Dynamic, mids: &BTreeMap<String, f64>, now: i64) -> bool {
+    /// Close the minute at the supplied prices before opening the next trading band.
+    pub fn tick(&mut self, config: &Dynamic, prices: &BTreeMap<String, Price>, now: i64) -> bool {
         let minute = now.div_euclid(MINUTE_MS) * MINUTE_MS;
         if self.minute == 0 {
             self.minute = minute;
@@ -605,23 +740,32 @@ impl Book {
         let decay = 0.5f64.powf(gap / (config.half_life_hours * 60.0));
         let (lo, hi) = (config.min_factor.ln(), config.max_factor.ln());
         let closed = self.minute;
-        for (id, mid) in mids {
+        for (id, price) in prices {
             let t = self.track(id);
             let log = (t.factor.max(1e-9).ln() * decay).clamp(lo, hi);
             t.factor = log.exp();
             t.open = log;
             let p = Point {
                 t: closed,
-                price: mid * t.factor,
+                price: price.reference(),
                 volume: std::mem::take(&mut t.volume),
                 sold: std::mem::take(&mut t.sold),
             };
+            let sides = (price.buy, price.sell);
+            t.minute_quotes.push(sides);
             t.minutes.push(p);
             if t.minutes.len() > MINUTES {
                 let extra = t.minutes.len() - MINUTES;
                 t.minutes.drain(..extra);
+                t.minute_quotes
+                    .drain(..t.minute_quotes.len().saturating_sub(MINUTES));
+            }
+            let cutoff = minute - 24 * HOUR_MS;
+            if !t.p2p_buys.is_empty() {
+                t.p2p_buys.retain(|(ts, _)| *ts >= cutoff);
             }
             if minute.div_euclid(HOUR_MS) != closed.div_euclid(HOUR_MS) {
+                t.hour_quotes.push(sides);
                 t.hours.push(Point {
                     t: closed.div_euclid(HOUR_MS) * HOUR_MS,
                     price: p.price,
@@ -631,11 +775,13 @@ impl Book {
                 if t.hours.len() > HOURS {
                     let extra = t.hours.len() - HOURS;
                     t.hours.drain(..extra);
+                    t.hour_quotes
+                        .drain(..t.hour_quotes.len().saturating_sub(HOURS));
                 }
             }
         }
         // Items no longer traded go.
-        self.items.retain(|id, _| mids.contains_key(id));
+        self.items.retain(|id, _| prices.contains_key(id));
         self.minute = minute;
         true
     }
@@ -648,6 +794,78 @@ impl Book {
             },
             None => &[],
         }
+    }
+
+    pub fn chart_history(
+        &self,
+        id: &str,
+        span: Span,
+    ) -> impl DoubleEndedIterator<Item = (&Point, Option<Price>)> {
+        let points = self.history(id, span);
+        let quotes = self.items.get(id).map_or(&[][..], |track| match span {
+            Span::Minute => track.minute_quotes.as_slice(),
+            Span::Hour => track.hour_quotes.as_slice(),
+        });
+        points.iter().enumerate().map(move |(i, point)| {
+            let quote = quotes.len().checked_sub(points.len() - i).map(|index| {
+                let (buy, sell) = quotes[index];
+                Price { buy, sell }
+            });
+            (point, quote)
+        })
+    }
+
+    /// Records P2P order-book buyer demand without touching the NPC price curve
+    /// or NPC `volume`/`sold` counters. Bucketed by minute for bounded size.
+    pub fn record_order_buy(&mut self, id: &str, n: u32, now: i64) {
+        if n == 0 {
+            return;
+        }
+        let bucket = now.div_euclid(MINUTE_MS) * MINUTE_MS;
+        let cutoff = bucket - 24 * HOUR_MS;
+        let t = self.track(id);
+        t.p2p_buys.retain(|(ts, _)| *ts >= cutoff);
+        if let Some((_, qty)) = t.p2p_buys.last_mut().filter(|(ts, _)| *ts == bucket) {
+            *qty = qty.saturating_add(n);
+        } else {
+            t.p2p_buys.push((bucket, n));
+        }
+    }
+
+    /// Items of `id` bought by players (NPC buys + P2P fills) over the last 24h.
+    /// Uses minute precision where available, falling back to hourly history if
+    /// minute points don't yet span the full 24 hours.
+    pub fn bought_24h(&self, id: &str, now: i64) -> u64 {
+        let Some(t) = self.items.get(id) else {
+            return 0;
+        };
+        let since = now - 24 * HOUR_MS;
+        let live = u64::from(t.volume.saturating_sub(t.sold));
+        let minutes: u64 = t
+            .minutes
+            .iter()
+            .rev()
+            .take_while(|p| p.t >= since)
+            .map(|p| u64::from(p.volume.saturating_sub(p.sold)))
+            .sum();
+        let oldest_minute = t.minutes.first().map(|p| p.t).unwrap_or(i64::MAX);
+        let earlier_hours: u64 = if oldest_minute > since {
+            t.hours
+                .iter()
+                // An hour the minutes reach into is counted by them.
+                .filter(|p| p.t >= since && p.t + HOUR_MS <= oldest_minute)
+                .map(|p| u64::from(p.volume.saturating_sub(p.sold)))
+                .sum()
+        } else {
+            0
+        };
+        let p2p: u64 = t
+            .p2p_buys
+            .iter()
+            .filter(|(ts, _)| *ts >= since)
+            .map(|(_, qty)| u64::from(*qty))
+            .sum();
+        live + minutes + earlier_hours + p2p
     }
 
     /// Items of `id` traded in the last `hours` (minutes for a day, hours
@@ -698,9 +916,15 @@ impl Book {
         hours + minutes
     }
 
-    /// The change of `id`'s mid over the last `minutes`, in percent (None
+    /// The change of `id`'s price over the last `minutes`, in percent (None
     /// without a point that old).
-    pub fn change(&self, id: &str, now: i64, minutes: u32, mid_now: f64) -> Option<f64> {
+    /// The last price written to `id`'s history, player offers included: what
+    /// [`Self::change`] compares with, so both ends are the same price.
+    pub fn latest(&self, id: &str) -> Option<f64> {
+        Some(self.items.get(id)?.minutes.last()?.price)
+    }
+
+    pub fn change(&self, id: &str, now: i64, minutes: u32, price_now: f64) -> Option<f64> {
         let t = self.items.get(id)?;
         let at = now - i64::from(minutes) * MINUTE_MS;
         let then = if minutes <= MINUTES as u32 {
@@ -708,7 +932,7 @@ impl Book {
         } else {
             t.hours.iter().find(|p| p.t >= at)?
         };
-        (then.price > 0.0).then(|| (mid_now / then.price - 1.0) * 100.0)
+        (then.price > 0.0).then(|| (price_now / then.price - 1.0) * 100.0)
     }
 
     /// The day's movers and news, for the chat and Discord: the three
@@ -799,16 +1023,16 @@ mod tests {
         }
     }
 
-    fn mids() -> BTreeMap<String, f64> {
-        [("minecraft:diamond", 250.0), ("minecraft:wheat", 2.0)]
+    fn closes() -> BTreeMap<String, Price> {
+        [("minecraft:diamond", 250), ("minecraft:wheat", 2)]
             .iter()
-            .map(|(k, v)| (k.to_string(), *v))
+            .map(|(k, v)| (k.to_string(), Price { buy: *v, sell: *v }))
             .collect()
     }
 
     fn book() -> Book {
         let mut b = Book::default();
-        b.tick(&Dynamic::default(), &mids(), T0);
+        b.tick(&Dynamic::default(), &closes(), T0);
         b
     }
 
@@ -897,7 +1121,7 @@ mod tests {
             held += if buy { i64::from(n) } else { -i64::from(n) };
             if step % 7 == 0 {
                 now += MINUTE_MS * (1 + rand(30) as i64);
-                b.tick(&Dynamic::default(), &mids(), now);
+                b.tick(&Dynamic::default(), &closes(), now);
             }
         }
         // Back to no items: sold at the end, a minute at a time.
@@ -906,7 +1130,7 @@ mod tests {
             coins += c;
             held -= i64::from(n);
             now += MINUTE_MS;
-            b.tick(&Dynamic::default(), &mids(), now);
+            b.tick(&Dynamic::default(), &closes(), now);
         }
         assert!(coins <= 0, "{coins}");
     }
@@ -945,14 +1169,14 @@ mod tests {
         for m in 1..=600 {
             b.trade(&c, D, &[], 250.0, delta(), 640, true);
             // At the bound the rest goes at it: the most it ever asks.
-            b.tick(&c, &mids(), T0 + m * MINUTE_MS);
+            b.tick(&c, &closes(), T0 + m * MINUTE_MS);
             assert!(b.factor("minecraft:diamond") <= c.max_factor + 1e-9);
         }
         // At the bound (less a minute's drift).
         let top = b.factor("minecraft:diamond");
         assert!((top - c.max_factor).abs() < 0.01, "{top}");
         // Six hours of quiet: halfway back (in the log).
-        b.tick(&c, &mids(), T0 + 600 * MINUTE_MS + 6 * HOUR_MS);
+        b.tick(&c, &closes(), T0 + 600 * MINUTE_MS + 6 * HOUR_MS);
         let f = b.factor("minecraft:diamond");
         assert!((f.ln() - top.ln() / 2.0).abs() < 1e-6, "{f}");
     }
@@ -995,7 +1219,7 @@ mod tests {
         let mut b = book();
         for m in 1..=12 {
             b.trade(&c, D, &[], 250.0, delta(), 2, true);
-            b.tick(&c, &mids(), T0 + m * MINUTE_MS);
+            b.tick(&c, &closes(), T0 + m * MINUTE_MS);
         }
         let now = T0 + 12 * MINUTE_MS;
         assert_eq!(b.volume("minecraft:diamond", now, 24), 24);
@@ -1007,6 +1231,45 @@ mod tests {
         let back: Book = serde_json::from_str(&json).unwrap();
         assert_eq!(back.history("minecraft:diamond", Span::Minute).len(), 12);
         assert!((back.factor("minecraft:diamond") - b.factor("minecraft:diamond")).abs() < 1e-12);
+    }
+
+    #[test]
+    fn legacy_closes_and_new_sides_survive_hour_rollover_and_reload() {
+        let mut book: Book = serde_json::from_value(serde_json::json!({
+            "minute": 7_140_000,
+            "items": {"minecraft:diamond": {
+                "minutes": [[7080000, 248.5, 4, 3]],
+                "hours": [[0, 250.0, 8, 2]]
+            }}
+        }))
+        .unwrap();
+        let prices = BTreeMap::from([(
+            D.to_owned(),
+            Price {
+                buy: 260,
+                sell: 215,
+            },
+        )]);
+        book.tick(&Dynamic::default(), &prices, 7_200_000);
+        let saved = serde_json::to_value(&book).unwrap();
+        assert_eq!(
+            saved["items"][D]["minutes"][0],
+            serde_json::json!([7080000, 248.5, 4, 3])
+        );
+        let loaded: Book = serde_json::from_value(saved).unwrap();
+        for span in [Span::Minute, Span::Hour] {
+            let quotes: Vec<_> = loaded.chart_history(D, span).map(|(_, p)| p).collect();
+            assert_eq!(
+                quotes,
+                [
+                    None,
+                    Some(Price {
+                        buy: 260,
+                        sell: 215
+                    })
+                ]
+            );
+        }
     }
 
     #[test]
@@ -1023,7 +1286,7 @@ mod tests {
                     b.trade(&c, "minecraft:wheat", &[], 2.0, w, n, false);
                 }
                 now += MINUTE_MS;
-                b.tick(&c, &mids(), now);
+                b.tick(&c, &closes(), now);
             }
         }
         assert!(b.history("minecraft:wheat", Span::Hour).len() >= 47);
@@ -1239,5 +1502,79 @@ mod tests {
         b.trade(&c, D, &[], 1.0, dl, 64, false);
         assert!((b.factor(D) - 0.01).abs() < 1e-12, "{}", b.factor(D));
         assert_eq!(b.items[D].sold, 0);
+    }
+
+    #[test]
+    fn the_first_part_of_an_hour_counts_once_in_demand() {
+        let mut b = book();
+        let now = 48 * HOUR_MS;
+        let t = b.track(D);
+        // Recording began at 45:30: the hour and its minute hold the same sale.
+        t.minutes.push(Point {
+            t: 45 * HOUR_MS + 30 * MINUTE_MS,
+            price: 100.0,
+            volume: 7,
+            sold: 0,
+        });
+        t.hours.push(Point {
+            t: 45 * HOUR_MS,
+            price: 100.0,
+            volume: 7,
+            sold: 0,
+        });
+        assert_eq!(b.bought_24h(D, now), 7);
+    }
+
+    #[test]
+    fn bought_24h_and_sell_time_reflect_real_demand_and_queue() {
+        let mut b = book();
+        let now = 48 * HOUR_MS;
+        // Older hourly demand (within 24h) + recent minute demand + P2P order volume.
+        {
+            let t = b.track(D);
+            t.hours.push(Point {
+                t: now - 26 * HOUR_MS,
+                price: 100.0,
+                volume: 500,
+                sold: 0,
+            });
+            t.hours.push(Point {
+                t: now - 10 * HOUR_MS,
+                price: 100.0,
+                volume: 100,
+                sold: 40,
+            });
+            t.minutes.push(Point {
+                t: now - 5 * MINUTE_MS,
+                price: 100.0,
+                volume: 20,
+                sold: 5,
+            });
+        }
+        let factor_before = b.factor(D);
+        b.record_order_buy(D, 25, now);
+        assert_eq!(
+            b.factor(D),
+            factor_before,
+            "P2P volume must not shift NPC factor"
+        );
+        assert_eq!(
+            b.items[D].volume, 0,
+            "P2P volume must stay separate from NPC curve volume"
+        );
+        // 60 (hourly within 24h) + 15 (minutes) + 25 (P2P) = 100 bought in 24h.
+        assert_eq!(b.bought_24h(D, now), 100);
+
+        assert_eq!(
+            SellTime::estimate(10, 0, 0),
+            SellTime::Slow { no_buyers: true }
+        );
+        assert_eq!(SellTime::estimate(2, 0, 100), SellTime::UnderHour);
+        assert_eq!(SellTime::estimate(25, 0, 100), SellTime::Hours(6));
+        assert_eq!(SellTime::estimate(25, 175, 100), SellTime::Days(2));
+        assert_eq!(
+            SellTime::estimate(800, 0, 100),
+            SellTime::Slow { no_buyers: false }
+        );
     }
 }

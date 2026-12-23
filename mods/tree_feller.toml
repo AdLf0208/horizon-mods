@@ -1,0 +1,33 @@
+id = "tree_feller"
+kind = "native-mod"
+name = "Tree Feller"
+summary = "Lumberjack, an axe enchantment that fells a whole tree when you break its base."
+description = """
+Lumberjack, an axe enchantment that fells a whole tree when you break its base.
+
+- Get Lumberjack from the enchanting table, books or trades.
+- Break the lowest log and the connected logs of the tree fall too, with their normal drops and axe wear.
+- It needs natural leaves next to the logs, so buildings are left alone. Up to 128 logs per tree.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/tree_feller"
+icon = "icons/tree_feller.png"
+categories = ["game-mechanics"]
+tags = ["enchantment", "trees", "axe"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "tree_feller-0.1.0.hmod"
+sha256 = "7f3826d547565bf771562ee22fffda57aa60c310b800b2c57290bd3c1a23b10f"
+changelog = "First release."

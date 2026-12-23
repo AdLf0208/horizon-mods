@@ -94,7 +94,7 @@ pub fn capture_death(host: &mut dyn ServerHost, uuid: u128, cause: Option<&str>)
     let mut slots = Vec::new();
     let mut unencoded_slots = Vec::new();
     for (slot, stack) in held {
-        if (slot as usize) >= SLOTS || modes::tool_of(&stack).is_some() {
+        if (slot as usize) >= SLOTS || modes::is_kit(&stack) {
             continue;
         }
         match encode_stack(host, &stack) {

@@ -106,6 +106,8 @@ struct Data {
     homes: BTreeMap<String, BTreeMap<String, Place>>,
     /// Seconds played here, by player UUID.
     played: BTreeMap<String, i64>,
+    /// Subset of played seconds spent marked AFK, saved alongside the total.
+    afk_seconds: BTreeMap<String, i64>,
     /// The last `/rtp` (ms), by player UUID.
     rtp: BTreeMap<String, i64>,
     /// Players with a spawn point of their own (a bed, a respawn anchor or a
@@ -117,6 +119,22 @@ struct Data {
     /// and hadn't let go of when the server stopped: let go once at the next
     /// start. `/rtp` holds its chunks with tickets now, never saved.
     forced: BTreeSet<(i32, i32)>,
+    /// Lines a player still has to be told, by player UUID.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    notices: BTreeMap<String, Vec<String>>,
+}
+
+impl Place {
+    /// Where a teleport here lands: `tp` is given three decimals.
+    pub fn landing(&self) -> Place {
+        let round = |v: f64| format!("{v:.3}").parse().unwrap_or(v);
+        Place {
+            dimension: self.dimension.clone(),
+            x: round(self.x),
+            y: round(self.y),
+            z: round(self.z),
+        }
+    }
 }
 
 /// The world border, `[min_x, min_z, max_x, max_z]`.
@@ -200,6 +218,8 @@ const JOIN_CANDIDATES: usize = 24;
 enum To {
     /// A place, and what it is (`home "base"`).
     Place(Place, String),
+    /// A named home and, for shared homes, its original team serial.
+    Home(Place, String, Option<u64>),
     /// The spawn point: `/spawn` fuzzes it by `spawn_radius`.
     Spawn(Place),
     /// A player, wherever they are when the warmup ends.
@@ -429,12 +449,32 @@ impl Places {
     /// (never replaced by an empty one).
     pub fn open(dir: &Path, config: Config) -> Result<Self, String> {
         let path = dir.join("places.json");
-        let data = smp_store::read_json(&path)?;
+        let mut data: Data = smp_store::read_json(&path)?;
+        // Import observed idle time only at the first upgrade. Read after the
+        // old server's final save so live homes and playtime cannot be lost.
+        let history = dir.join("historical-afk.json");
+        let mut changed = false;
+        if data.afk_seconds.is_empty() && smp_store::exists(&history) {
+            #[derive(Default, Deserialize)]
+            struct History {
+                afk_seconds: BTreeMap<String, i64>,
+            }
+            match smp_store::read_json::<History>(&history) {
+                Ok(mut previous) => {
+                    previous.afk_seconds.retain(|key, seconds| {
+                        *seconds > 0 && data.played.get(key).is_some_and(|total| *seconds <= *total)
+                    });
+                    data.afk_seconds = previous.afk_seconds;
+                    changed = !data.afk_seconds.is_empty();
+                }
+                Err(error) => log::warn!("[smp] Skipping AFK history: {error}"),
+            }
+        }
         Ok(Self {
             config,
             path,
             data,
-            changed: false,
+            changed,
             welcome_queue: Vec::new(),
             settling: Vec::new(),
             placed: HashSet::new(),
@@ -469,18 +509,26 @@ impl Places {
         Ok(())
     }
 
-    /// Counts a second played for each of these players.
-    pub fn played(&mut self, uuids: &[u128], now: i64) {
-        for &u in uuids {
-            *self
-                .data
-                .played
-                .entry(smp_store::uuid_string(u))
-                .or_default() += 1;
+    /// Include the last partial minute in the normal world-close save.
+    pub fn finish_session(&mut self) {
+        self.changed |= self.played_at.is_some();
+    }
+
+    /// One second played. AFK time earns nothing; `afk_seconds` is what older versions counted.
+    pub fn played(&mut self, uuid: u128, now: i64, afk: bool) {
+        if afk {
+            return;
         }
-        if !uuids.is_empty() {
-            self.played_at.get_or_insert(now);
-        }
+        let key = smp_store::uuid_string(uuid);
+        *self.data.played.entry(key).or_default() += 1;
+        self.played_at.get_or_insert(now);
+    }
+
+    pub fn active_seconds(&self, uuid: u128) -> i64 {
+        let key = smp_store::uuid_string(uuid);
+        let total = self.data.played.get(&key).copied().unwrap_or_default();
+        let idle = self.data.afk_seconds.get(&key).copied().unwrap_or_default();
+        total.saturating_sub(idle.max(0)).max(0)
     }
 
     /// The seconds a player has played here.
@@ -559,10 +607,83 @@ impl Places {
         (wait > 0).then(|| (wait + 999) / 1000)
     }
 
-    /// A teleport to `place` (`what` says where, as "team home \"base\""), with the warmup, cooldown and `/back`
-    /// of any other.
-    pub fn go(&mut self, me: &Body, place: Place, what: String, now: i64) -> Vec<Out> {
-        self.start(me, To::Place(place, what), now)
+    /// Drops the homes `allowed` refuses; returns each one's owner and name.
+    pub fn retain_homes(&mut self, allowed: impl Fn(u128, &Place) -> bool) -> Vec<(u128, String)> {
+        let mut removed = Vec::new();
+        self.data.homes.retain(|key, homes| {
+            let Some(who) = smp_store::parse_uuid(key) else {
+                return true;
+            };
+            homes.retain(|name, at| {
+                let keep = allowed(who, at);
+                if !keep {
+                    removed.push((who, name.clone()));
+                }
+                keep
+            });
+            !homes.is_empty()
+        });
+        self.changed |= !removed.is_empty();
+        removed
+    }
+
+    /// Keeps `line` for `uuid` until they are on to read it.
+    pub fn notify(&mut self, uuid: u128, line: String) {
+        let key = smp_store::uuid_string(uuid);
+        self.data.notices.entry(key).or_default().push(line);
+        self.changed = true;
+    }
+
+    pub fn take_notices(&mut self, uuid: u128) -> Vec<String> {
+        if self.data.notices.is_empty() {
+            return Vec::new();
+        }
+        let lines = self.data.notices.remove(&smp_store::uuid_string(uuid));
+        self.changed |= lines.is_some();
+        lines.unwrap_or_default()
+    }
+
+    pub fn team_home(
+        &mut self,
+        me: &Body,
+        place: Place,
+        name: String,
+        team: u64,
+        now: i64,
+    ) -> Vec<Out> {
+        self.start(me, To::Home(place, name, Some(team)), now)
+    }
+
+    /// Recheck both the saved destination and the traveller during warmup.
+    pub fn check_home_trips(
+        &mut self,
+        allowed: impl Fn(u128, &Place) -> bool,
+        team_home: impl Fn(u128, u64, &str, &Place) -> bool,
+        out: &mut Vec<Out>,
+    ) {
+        self.pending.retain(|p| {
+            let To::Home(at, name, team) = &p.to else {
+                return true;
+            };
+            let exists = match team {
+                Some(serial) => team_home(p.uuid, *serial, name, at),
+                None => {
+                    self.data
+                        .homes
+                        .get(&smp_store::uuid_string(p.uuid))
+                        .and_then(|homes| homes.get(name))
+                        == Some(at)
+                }
+            };
+            if exists && allowed(p.uuid, at) {
+                return true;
+            }
+            out.push(Out::Tell(
+                p.uuid,
+                "Teleport cancelled. This home is no longer available.".into(),
+            ));
+            false
+        });
     }
 
     /// Starts a teleport's warmup, or says why not.
@@ -1117,14 +1238,16 @@ impl Places {
                 &[
                     ("/sethome [name]", "Save a home where you stand."),
                     ("/home [name]", "Teleport to a saved home."),
-                    ("/homes", "List your homes (click to teleport)."),
+                    ("/homes", "Browse your homes."),
+                    ("/homes search <name>", "Find a home."),
                     ("/delhome [name]", "Delete a saved home."),
                 ],
                 None,
             ),
             "warp" | "warps" | "setwarp" | "delwarp" => {
                 let mut entries = vec![
-                    ("/warps", "List available server warps."),
+                    ("/warps", "Browse server warps."),
+                    ("/warps search <name>", "Find a warp."),
                     ("/warp <name>", "Teleport to a server warp."),
                 ];
                 if me.may.has(May::WarpManage) {
@@ -1151,15 +1274,22 @@ impl Places {
                 ],
                 None,
             ),
-            "rtp" | "wild" => smp_style::help_rows(
-                "Random Teleport",
-                &[smp_style::HelpRow::suggest(
+            "rtp" | "wild" => {
+                use smp_style::HelpRow;
+                let mut rows = vec![HelpRow::suggest(
                     "/rtp",
                     "/rtp",
-                    "Teleport to a random safe spot in the Overworld.",
-                )],
-                Some("Alias: /wild"),
-            ),
+                    "Find a random spot in the Overworld.",
+                )];
+                if self.config.rtp_near_distance > 0 {
+                    rows.push(HelpRow::suggest(
+                        "/rtp near",
+                        "/rtp near",
+                        "Stay close to spawn.",
+                    ));
+                }
+                smp_style::help_rows("Random Teleport", &rows, Some("Also available as /wild"))
+            }
             _ => vec![Out::Error("You may not use this command.".into())],
         };
         // Read-only and non-positional commands work without an in-world body (including console).
@@ -1190,13 +1320,26 @@ impl Places {
                 }
                 return Some(out);
             }
-            ("warps", []) => {
-                let names: Vec<&str> = self.data.warps.keys().map(String::as_str).collect();
-                return Some(if names.is_empty() {
-                    vec![smp_style::info("No warps yet.")]
-                } else {
-                    vec![smp_style::header(format!("Warps: {}", names.join(", ")))]
-                });
+            ("warps", [] | [_] | ["search", _]) => {
+                if self.data.warps.is_empty() {
+                    return Some(vec![smp_style::info("No warps yet.")]);
+                }
+                let query = words[1..]
+                    .last()
+                    .copied()
+                    .unwrap_or_default()
+                    .to_ascii_lowercase();
+                let mut out = vec![smp_style::header("Warps")];
+                for name in self.data.warps.keys().filter(|name| name.contains(&query)) {
+                    out.push(Out::Click(format!(" - {name}"), format!("/warp {name}")));
+                }
+                if out.len() == 1 {
+                    return Some(vec![Out::Click(
+                        "No matching warps. Show all".into(),
+                        "/warps".into(),
+                    )]);
+                }
+                return Some(out);
             }
             ("delwarp", [name]) if me.may.has(May::WarpManage) => {
                 return Some(
@@ -1263,23 +1406,39 @@ impl Places {
                 self.changed = true;
                 vec![smp_style::ok("The spawn is here now.")]
             }
-            ("homes", []) => {
+            ("homes", [] | [_] | ["search", _]) => {
+                let query = words[1..]
+                    .last()
+                    .copied()
+                    .unwrap_or_default()
+                    .to_ascii_lowercase();
                 let homes = self.data.homes.get(&key);
                 let names: Vec<&str> = homes
                     .into_iter()
                     .flat_map(|h| h.keys())
+                    .filter(|name| name.contains(&query))
                     .map(String::as_str)
                     .collect();
                 let limit = self.home_limit(me.uuid);
+                if names.is_empty() && homes.is_some_and(|h| !h.is_empty()) {
+                    return Some(vec![Out::Click(
+                        "No matching homes. Show all".into(),
+                        "/homes".into(),
+                    )]);
+                }
                 if names.is_empty() {
                     return Some(vec![smp_style::info(format!(
                         "Your homes (0 of {limit}): none yet, /sethome [name]"
                     ))]);
                 }
-                let mut out = vec![smp_style::header(format!(
-                    "Your homes ({} of {limit}), click one to go there:",
-                    names.len()
-                ))];
+                let mut out = vec![smp_style::header(if query.is_empty() {
+                    format!(
+                        "Your homes ({} of {limit}), click one to go there:",
+                        names.len()
+                    )
+                } else {
+                    format!("Matching homes ({})", names.len())
+                })];
                 out.extend(
                     names
                         .iter()
@@ -1300,7 +1459,7 @@ impl Places {
                 let has = homes.is_some_and(|h| h.contains_key(&name));
                 match command {
                     "home" => match homes.and_then(|h| h.get(&name)).cloned() {
-                        Some(p) => self.start(body, To::Place(p, format!("home \"{name}\"")), now),
+                        Some(p) => self.start(body, To::Home(p, name, None), now),
                         None => vec![Out::Error(format!(
                             "No home \"{name}\": /homes lists yours."
                         ))],
@@ -1562,6 +1721,10 @@ impl Places {
                         }
                         (spot, "a random spot".to_owned())
                     }
+                    To::Home(place, name, team) => {
+                        let prefix = if team.is_some() { "team " } else { "" };
+                        (Some(place.clone()), format!("{prefix}home \"{name}\""))
+                    }
                     To::Place(place, what) => (Some(place.clone()), what.clone()),
                     To::Spawn(place) => {
                         spread = self.config.spawn_radius.max(0);
@@ -1736,13 +1899,75 @@ mod tests {
         let (_, go) = p.tick(&there, 23_000);
         assert_eq!(go[0].to, place(0.0));
         assert_eq!(go[0].done, "Teleported to where you were.");
-        p.played(&[A], 0);
+        p.played(A, 0, false);
         let out = p.command(&player(A, 0), &there, 0, "playtime").unwrap();
         assert_eq!(
             out,
             vec![smp_style::header("You have played here for 0 min.")]
         );
         assert_eq!(duration(7_500), "2 h 05 min");
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn home_search_only_links_the_senders_matching_destinations() {
+        let d = dir();
+        let mut p = Places::open(&d, Config::default()).unwrap();
+        let here = [body(A, 7.0), body(B, 5.0)];
+        for (u, line) in [
+            (A, "sethome farm"),
+            (A, "sethome base"),
+            (B, "sethome farm2"),
+        ] {
+            p.command(&player(u, 0), &here, 0, line).unwrap();
+        }
+        let out = p
+            .command(&player(A, 0), &here, 0, "homes search AR")
+            .unwrap();
+        assert_eq!(out.len(), 2);
+        assert!(matches!(&out[1], Out::Click(_, cmd) if cmd == "/home farm"));
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn observed_idle_time_is_imported_once_without_replacing_live_playtime() {
+        let d = dir();
+        let key = smp_store::uuid_string(A);
+        smp_store::write_json(
+            &d.join("places.json"),
+            &serde_json::json!({"played": {&key: 3600}}),
+        )
+        .unwrap();
+        smp_store::write_json(
+            &d.join("historical-afk.json"),
+            &serde_json::json!({"afk_seconds": {&key: 600}}),
+        )
+        .unwrap();
+        let mut p = Places::open(&d, Config::default()).unwrap();
+        assert_eq!(p.active_seconds(A), 3000);
+        p.played(A, 0, true);
+        p.save(1000).unwrap();
+        let restored = Places::open(&d, Config::default()).unwrap();
+        assert_eq!(restored.played_seconds(A), 3600);
+        assert_eq!(restored.active_seconds(A), 3000);
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn existing_playtime_survives_and_afk_time_adds_nothing() {
+        let d = dir();
+        smp_store::write_json(
+            &d.join("places.json"),
+            &serde_json::json!({"played": {(smp_store::uuid_string(A)): 3600}}),
+        )
+        .unwrap();
+        let mut p = Places::open(&d, Config::default()).unwrap();
+        p.played(A, 0, true);
+        p.played(A, 1_000, false);
+        p.save(61_000).unwrap();
+        let p = Places::open(&d, Config::default()).unwrap();
+        assert_eq!(p.played_seconds(A), 3601);
+        assert_eq!(p.active_seconds(A), 3601);
         let _ = std::fs::remove_dir_all(d);
     }
 
@@ -1772,7 +1997,7 @@ mod tests {
         assert!(!matches!(&out[0], Out::Error(_)));
         p.save(0).unwrap();
         for _ in 0..10 * 3600 {
-            p.played(&[A], 0);
+            p.played(A, 0, false);
         }
         assert_eq!(p.home_limit(A), 3);
         // Time played is written once a minute.
@@ -1973,7 +2198,18 @@ mod tests {
         p.command(&player(A, 3), &here, 0, "setspawn").unwrap();
         p.command(&player(A, 3), &here, 0, "setwarp Shop").unwrap();
         let out = p.command(&player(A, 0), &here, 0, "warps").unwrap();
-        assert_eq!(out, vec![smp_style::header("Warps: shop")]);
+        assert_eq!(
+            out,
+            vec![
+                smp_style::header("Warps"),
+                Out::Click(" - shop".into(), "/warp shop".into())
+            ]
+        );
+        assert_eq!(
+            p.command(&player(A, 0), &here, 0, "warps search HOP")
+                .unwrap(),
+            out
+        );
         p.command(&player(A, 0), &[body(A, 50.0)], 0, "spawn")
             .unwrap();
         p.command(&player(A, 0), &[body(A, 50.0)], 0, "spawn")
@@ -2537,7 +2773,7 @@ mod tests {
         assert_eq!(go.len(), 1);
         assert_eq!(go[0].uuid, A);
         // A has played: a second join does not draw another random start.
-        p.played(&[A], 2_000);
+        p.played(A, 2_000, false);
         p.arrived(A);
         assert!(p.tick(&here, 5_000).1.is_empty());
         // After a death without a bed, A gets one again.

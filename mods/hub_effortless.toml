@@ -1,8 +1,10 @@
 id = "hub_effortless"
 kind = "native-mod"
-name = "Effortless Building (Hub)"
+name = "Progress: Building"
 summary = "A Rust port of Requios's Effortless Building: build modes, mirror, array, radial menu and undo, paid from the inventory, opened per player by the server."
 description = """
+Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
+
 A Rust port of [Effortless Building](https://github.com/Requios/effortless-building) by **Requios** (LGPL-3.0, [Modrinth](https://modrinth.com/mod/effortless-building)), made for the Hub server. The build modes' algorithms and undo/redo are translated from the original's 1.21.1 sources into Rust; no code, textures, sounds or language text of the original are shipped. All credit for the idea and the modes goes to Requios.
 
 - **Build modes:** line, wall, floor, cube, diagonal line and wall, slope floor, circle, cylinder, sphere.
@@ -32,7 +34,7 @@ license = "LGPL-3.0-only"
 source = "https://github.com/roman25565/hub-effortless-horizon"
 icon = "icons/hub_effortless.png"
 categories = ["utility"]
-tags = ["building", "build-modes", "mirror", "undo", "survival", "port"]
+tags = ["building", "build-modes", "mirror", "undo", "survival", "port", "progress"]
 
 [[versions]]
 version = "0.4.1"

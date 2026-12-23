@@ -42,14 +42,14 @@ const DEFAULTS: &[(&str, &str)] = &[
         "&cYou can't act on {player}: their rank isn't below yours.",
     ),
     // Vanish.
-    (
-        "vanish-on",
-        "&bYou vanished: other players can't see you, in the Tab list or the world; staff still can.",
-    ),
+    ("vanish-on", "&bVanished. &7Only staff can see you."),
     ("vanish-off", "&bYou are visible again."),
     ("vanish-staff-on", "&7[Staff] {player} vanished."),
     ("vanish-staff-off", "&7[Staff] {player} is visible again."),
-    ("vanish-subtitle", "&bVanished: only staff see you"),
+    ("observer-hint", "&bVanished &7· Spectator"),
+    ("vanish-hint", "&bVanished"),
+    ("land-first", "&eLand first."),
+    ("observer-failed", "&cCouldn't switch modes. Try again."),
     ("vanish-list", "&7Vanished: &f{players}"),
     ("vanish-none", "&7Nobody is vanished."),
     (
@@ -211,8 +211,8 @@ const DEFAULTS: &[(&str, &str)] = &[
     ("reports-menu-time", "&7{time} UTC"),
     ("reports-menu-reason", "&f{reason}"),
     ("reports-menu-at", "&8{at}"),
-    ("menu-previous", "&fPrevious page"),
-    ("menu-next", "&fNext page"),
+    ("menu-previous", "&fPrevious page · {page}"),
+    ("menu-next", "&fNext page · {page}"),
     // Last positions.
     (
         "lastpos-online",

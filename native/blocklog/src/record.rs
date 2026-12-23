@@ -16,16 +16,25 @@ pub enum Action {
     ContainerAdd = 4,
     /// A living entity was killed (`kill`).
     Kill = 5,
+    /// A player dropped an item (`drop`).
+    Drop = 6,
+    /// A player picked an item up (`pickup`).
+    Pickup = 7,
+    /// A player lit a fire or a TNT block (`ignite`).
+    Ignite = 8,
 }
 
 impl Action {
-    pub const ALL: [Action; 6] = [
+    pub const ALL: [Action; 9] = [
         Action::Break,
         Action::Place,
         Action::Click,
         Action::ContainerRemove,
         Action::ContainerAdd,
         Action::Kill,
+        Action::Drop,
+        Action::Pickup,
+        Action::Ignite,
     ];
 
     pub fn from_code(code: i64) -> Option<Self> {
@@ -34,6 +43,11 @@ impl Action {
 
     pub fn is_container(self) -> bool {
         matches!(self, Action::ContainerAdd | Action::ContainerRemove)
+    }
+
+    /// Whether a lookup line names how many (items), not just what.
+    pub fn is_counted(self) -> bool {
+        self.is_container() || matches!(self, Action::Drop | Action::Pickup)
     }
 
     /// The message key of the verb a lookup line uses.
@@ -45,6 +59,9 @@ impl Action {
             Action::ContainerRemove => "verb-remove",
             Action::ContainerAdd => "verb-add",
             Action::Kill => "verb-kill",
+            Action::Drop => "verb-drop",
+            Action::Pickup => "verb-pickup",
+            Action::Ignite => "verb-ignite",
         }
     }
 }
@@ -58,15 +75,27 @@ pub enum TextKind {
     Logout = 3,
     /// A sign's new text, as its editor wrote it.
     Sign = 4,
+    /// Items and coins two players swapped with `/trade`.
+    Trade = 5,
+    /// A player died, with the death message.
+    Death = 6,
+    /// A teleport, a portal or a change of world, with where from and to.
+    Teleport = 7,
+    /// A respawn, or the spawn point a bed or an anchor set.
+    Respawn = 8,
 }
 
 impl TextKind {
-    pub const ALL: [TextKind; 5] = [
+    pub const ALL: [TextKind; 9] = [
         TextKind::Chat,
         TextKind::Command,
         TextKind::Login,
         TextKind::Logout,
         TextKind::Sign,
+        TextKind::Trade,
+        TextKind::Death,
+        TextKind::Teleport,
+        TextKind::Respawn,
     ];
 
     pub fn from_code(code: i64) -> Option<Self> {
@@ -80,12 +109,19 @@ impl TextKind {
             TextKind::Login => "verb-login",
             TextKind::Logout => "verb-logout",
             TextKind::Sign => "verb-sign",
+            TextKind::Trade => "verb-trade",
+            TextKind::Death => "verb-death",
+            TextKind::Teleport => "verb-teleport",
+            TextKind::Respawn => "verb-respawn",
         }
     }
 
     /// Chat, commands and sessions: what `blocklog.lookup.chat` gates.
     pub fn is_private(self) -> bool {
-        !matches!(self, TextKind::Sign)
+        matches!(
+            self,
+            TextKind::Chat | TextKind::Command | TextKind::Login | TextKind::Logout
+        )
     }
 }
 

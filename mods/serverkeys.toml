@@ -1,8 +1,10 @@
 id = "serverkeys"
 kind = "native-mod"
-name = "Server Keys"
+name = "Progress: Keys"
 summary = "Rebindable keys and screens for server-side mods: a perk sky screen, a storage terminal and key actions, sent to the server that owns them."
 description = """
+Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
+
 One client mod for the keys and screens of server-side mods on a Horizon server (made for the Hub server's progression, global storage and other mods).
 
 - **Keys:** every server action is a game key mapping in Options › Controls (Server keys). A press only tells the server which key was pressed; the server mod decides and checks everything.
@@ -25,7 +27,7 @@ license = "MIT"
 source = "https://github.com/roman25565/serverkeys-horizon"
 icon = "icons/serverkeys.png"
 categories = ["utility"]
-tags = ["server", "keybinds", "perks", "gui"]
+tags = ["server", "keybinds", "perks", "gui", "progress"]
 
 [[versions]]
 version = "0.14.5"

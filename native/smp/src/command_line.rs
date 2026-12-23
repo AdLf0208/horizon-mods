@@ -246,6 +246,20 @@ mod tests {
         assert!(usages.iter().all(|u| !u.contains("item:word")));
         assert!(usages.iter().all(|u| !u.contains("player:word")));
         assert!(usages.iter().all(|u| !u.contains("part:word")));
+        for root in ["market", "shop", "orders", "order", "ah"] {
+            for suffix in ["search", "search <words:text>"] {
+                let usage = format!("{root} {suffix}");
+                assert!(usages.contains(&usage.as_str()), "{usage}");
+            }
+        }
+        for root in ["market", "shop"] {
+            assert!(usages.contains(&format!("{root} <item:item>").as_str()));
+        }
+        for root in ["market", "shop", "orders", "order"] {
+            for action in ["mine", "mail"] {
+                assert!(usages.contains(&format!("{root} {action}").as_str()));
+            }
+        }
         for side in ["buy", "sell"] {
             for item in ["<item:item>", "hand"] {
                 let usage = format!("order {side} {item} <count:integer> <price:integer>");
