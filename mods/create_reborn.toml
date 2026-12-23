@@ -19,6 +19,15 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.39"
+published = "2026-12-23"
+game = "26.3"
+file = "create_reborn.hmod"
+sha256 = "10c19bac7ddf5a2d1562f1ac95702124fca8d147e745fd002a9e22cc5f7c423f"
+changelog = """create_reborn 0.1.39: mixer head visual — jar-observed whisk head (centre post + two crossed wire planes) with a `head` state (idle|turning) written by the settle pass from solved speed, selecting the turning model (wires rotated 45 degrees) while the mixer runs; filter-slot gate recorded blocked(no-conflicting-carried-pair) with census evidence (ports/_shared/evidence/create_reborn/filter-census.log). Hosted green run 51431810654 (GitHub ubuntu-24.04): 184 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 184,007 B sha256 10c19bac7ddf5a2d1562f1ac95702124fca8d147e745fd002a9e22cc5f7c423f, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (head=idle vs head=turning), 12 frames read-open/deleted, SHOT_GATE=PASS; red 51411363273.
+"""
+
+[[versions]]
 version = "0.1.38"
 published = "2026-12-23"
 game = "26.3"

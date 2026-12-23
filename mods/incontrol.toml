@@ -39,6 +39,15 @@ categories = ["utility"]
 tags = ["port", "rules"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-23"
+game = "26.3"
+file = "incontrol.hmod"
+sha256 = "24c2caa00f9dbede7ef9a1ed1363e91f83c8178f8767b2f649ac63cd940eaed3"
+changelog = """incontrol 0.2.45: loot `structure`/`hasstructure` rule keys — LootRule.structures/has_structure (written id list + boolean), LootQuery.structures, LootRule::names_structures and both checks in matches before the random draw (any-of; reaching.is_empty()==wanted refused); rewrite_drops reads structures_at at the roll origin only when a rule names a structure key; e2e phase 58 + frame. Hosted green run 51428075547 (GitHub ubuntu-24.04): 274 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 150,725 B sha256 24c2caa00f9dbede7ef9a1ed1363e91f83c8178f8767b2f649ac63cd940eaed3, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 30 frames read-open/deleted, SHOT_GATE=PASS; red 51386150348.
+"""
+
+[[versions]]
 version = "0.2.44"
 published = "2026-12-23"
 game = "26.3"

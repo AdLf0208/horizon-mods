@@ -1,12 +1,13 @@
 id = "tree_feller"
 kind = "native-mod"
 name = "Tree Feller"
-summary = "Lumberjack, an axe enchantment that fells a whole tree when you break its base."
+summary = "Lumberjack, an axe enchantment that fells a whole tree, leaves included, when you break its base."
 description = """
-Lumberjack, an axe enchantment that fells a whole tree when you break its base.
+Lumberjack, an axe enchantment that fells a whole tree, leaves included, when you break its base.
 
 - Get Lumberjack from the enchanting table, books or trades.
 - Break the lowest log and the connected logs of the tree fall too, with their normal drops and axe wear.
+- The leaves that no other log holds up break at once, with the drops of natural decay: Fortune, Silk Touch and axe wear don't apply to them. Leaves of a neighbouring tree and leaves placed by players stay.
 - It needs natural leaves next to the logs, so buildings are left alone. Up to 128 logs per tree.
 
 ## Multiplayer
@@ -23,6 +24,17 @@ source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/tree_feller"
 icon = "icons/tree_feller.png"
 categories = ["game-mechanics"]
 tags = ["enchantment", "trees", "axe"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-23"
+game = "26.3"
+file = "tree_feller-0.2.0.hmod"
+sha256 = "f77379380975b315cc2ac397a7f37baac1f5a448058b38bd6433418b18d5be77"
+changelog = """
+- Felling a tree now breaks its leaves at once too, with the drops of natural decay. Fortune, Silk Touch and axe wear don't apply to them.
+- Leaves held up by another tree and leaves placed by players stay.
+"""
 
 [[versions]]
 version = "0.1.0"

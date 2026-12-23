@@ -22,6 +22,15 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.15"
+published = "2026-12-23"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "d72ce3800df7601a2b441c54a15a808eafb5e2e2084bba2f53f03d675ababeff"
+changelog = """createconnected 0.1.15: kinetic bridge blocked-front destroy with drops — upstream KineticBridgeBlock.tick: a bridge source whose destination position is blocked is destroyed with destroyBlock(pos, true) (loot drops as item entities), replacing silent drop-free removal; pure rule runtime::bridge_front_action (Keep|MakeDestination|DestroySourceWithDrops) + test; glue calls LevelRef::destroy_block(host, pos, true, None, false); e2e phase with blocked front, valid-destination control, ctl collect of drop, bridge-blocked frame + harness robustness fixes. Hosted green run 51440690311 (GitHub ubuntu-24.04): 60 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 70,603 B sha256 d72ce3800df7601a2b441c54a15a808eafb5e2e2084bba2f53f03d675ababeff, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 7 frames read-open/deleted, SHOT_GATE=PASS; red 51426608655 (59 passed/1 failed).
+"""
+
+[[versions]]
 version = "0.1.14"
 published = "2026-12-23"
 game = "26.3"

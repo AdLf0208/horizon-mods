@@ -35,6 +35,15 @@ categories = ["storage"]
 tags = ["port", "storage"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-23"
+game = "26.3"
+file = "storagedelight.hmod"
+sha256 = "0c8cdec59c90cddc49ad12755d5bc97250f3826090761ca7d8b0655ba92c6291"
+changelog = """storagedelight 0.2.6: re-cut to c666da0/4b21053b (ModContainer.facing, PlacementContext.source, KeysHost::item_key_id, Screen.slots ScreenSlot) and the creative catalog readback — /storagedelight client (creative catalog + creative_search_items), /storagedelight catalog [on|off] (creative_tabs/built_creative_tabs, tabs_showing, edit toggle), edit_creative_mode_tab_contents (InsertBefore apple / InsertAfter stick); runtime 28->34 tests; harness check_creative_catalog + SELFTEST=creativetab + ONLY=creativetab. Hosted green run 51433729314 (GitHub ubuntu-24.04): 34 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 899,551 B sha256 0c8cdec59c90cddc49ad12755d5bc97250f3826090761ca7d8b0655ba92c6291, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=creativetab EXIT:1, 14 frames read-open/deleted, SHOT_GATE=PASS; red 51373918858.
+"""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-17"
 game = "26.3"

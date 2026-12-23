@@ -40,6 +40,15 @@ changelog = """buildinggadgets2 0.2.26: anchored-list replay for Copy/Cut — ru
 """
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "2c2556080bf923f31f6e1e44f955c6dfaf1657a34559d0ce100ef5edea978a15"
+changelog = """buildinggadgets2 0.2.25: copy_plan/cut_plan now take the anchor and collect around plan_base(anchor, click); use_on_copy/use_on_cut read the anchor component; anchor save accepts the Copy/Paste and Cut/Paste gadgets (position + side, empty list); e2e gained copy_anchor/cut_anchor phases (PHASES=41). Red run 51410337190 (2 new anchor tests failed, 138 passed/2 failed); hosted green run 51427553800 (GitHub ubuntu-24.04): fmt/clippy EXIT:0 (0 warnings), 140 passed/0 failed, package built twice byte-identical 147,614 B sha256 2c2556080bf923f31f6e1e44f955c6dfaf1657a34559d0ce100ef5edea978a15, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (117 assertions), 5 frames read-open/deleted, SHOT_GATE=PASS.
+"""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-23"
 game = "26.3"

@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.56"
+published = "2026-12-23"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "3d08ccbee6d7f4a8017048226d922b0554df344cc011d1218119f3bc4d577df2"
+changelog = """artifacts 0.2.56: Lucky Scarf wear — runtime LUCKY_SCARF_MAX_DAMAGE 256, LUCKY_SCARF_DAMAGE_PER_ORE_MINED 1, saturating lucky_scarf_damage_after_wear/lucky_scarf_breaks_after_wear + test; lib Hooks::break_block wears worn+enabled offhand scarf 1 point per state in #c:ores, empties slot at 256; data item JSON max_damage 256/damage 0; e2e scarf-wear phase (carried control, stone differential, ore wear, break edge at 255) + harness fixes (mode save/restore, natural_health_regeneration pinned off around Warp Drive exact health reads). Hosted green run 51448406848 (GitHub ubuntu-24.04): 96 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 172,439 B sha256 3d08ccbee6d7f4a8017048226d922b0554df344cc011d1218119f3bc4d577df2, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 25 frames read-open/deleted, SHOT_GATE=PASS; red 51430227799.
+"""
+
+[[versions]]
 version = "0.2.55"
 published = "2026-12-23"
 game = "26.3"

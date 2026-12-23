@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.66"
+published = "2026-12-23"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "f0f5b3e152b68c712399b7ceb63dcc70506cb266a78a334855d814fc5fb6239e"
+changelog = """oritech 0.2.66: exo chestplate inventory-tick power distribution — runtime EXO_DISTRIBUTE_PERIOD/MINIMUM, exo_distribute_due (% 10 beat), exo_distribute (10 FE floor, pack output limit, target room) + 2 tests; support exo_distribute_slots (pin's 41 carried slots, pack's 102 skipped), exo_distribute_tick (worn-slot via acting_player, level clock, one move_energy transaction per target) + slot-walk test; lib attaches ExoChestplatePart (ItemPart::inventory_tick) to oritech:exo_chestplate; e2e phase EX1 + SELFTEST=exodist + frame. Hosted green run 51424858225 (GitHub ubuntu-24.04, selftest_name=exodist): 329 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 676,752 B sha256 f0f5b3e152b68c712399b7ceb63dcc70506cb266a78a334855d814fc5fb6239e, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST_EXODIST FAIL EXIT:1, 10 frames read-open/deleted, SHOT_GATE=PASS; red 51385004937 (326 passed/2 failed).
+"""
+
+[[versions]]
 version = "0.2.65"
 published = "2026-12-23"
 game = "26.3"

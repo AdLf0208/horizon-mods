@@ -1,0 +1,31 @@
+id = "durability_hud"
+kind = "native-mod"
+name = "Durability HUD"
+summary = "Your worn armor and both hands on screen as icons with their durability, in any layout and place."
+description = """
+Keeps your worn armor and the items in both hands on screen, each as its icon with the durability it has left. Text runs from green to red with wear and turns to a warning colour when a piece is nearly broken; items without durability show their count.
+
+- **H** shows or hides it (or shows it only while held), **Y** opens its settings with a live preview.
+- A column or a row, nine positions with offset and scale, four text styles, four backgrounds, and a choice of slots.
+- `/durability` and `config/durability_hud.cfg` hold the same settings.
+
+It reads only your own equipment, writes only its own settings, and sends nothing. Works with Horizon's mod API only, so it carries over to newer Nightlies while the parts it uses stay the same.
+
+**Multiplayer:** some servers may disallow HUD mods. Check the server's rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-durability-hud"
+icon = "icons/durability_hud.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "durability", "armor", "equipment"]
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "durability_hud-2.0.0.hmod"
+sha256 = "5bbbc55960f8665ca2e5989ec3b2d1b86eb358f9391d5941ca17219bef903922"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. Built and checked on Nightlies 2026-12-20 (`c666da0`) and 2026-12-23 (`fe2aeab`)."
