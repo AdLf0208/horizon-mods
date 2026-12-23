@@ -30,6 +30,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "95f7bd17462d96a16ec56da8ddb34aeb30475f6423b4543b8a17d1e613fbe82f"
+changelog = """Track explosion drop when the carried loot list is empty: runtime DustDrop Raise/Add + dust_drop(shape,carried) now adds the missing redstone ItemDrop when an explosion emptied the track's carried list; TNT explosion phase + SELFTEST_TRACK_EXPLOSION inversion; c666da0 re-cut (neighbor_changed LevelWriteHost, PlacementSource look/yaw). Hosted green run 51356864681 (GitHub): 88 tests, fmt/clippy clean, package built twice byte-identical 123,459 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST_TRACK_EXPLOSION FAIL EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS. In game a blasted track drops 1 redstone (selftest expects 2 and fails). Package sha256 95f7bd17462d96a16ec56da8ddb34aeb30475f6423b4543b8a17d1e613fbe82f.
+"""
+
+[[versions]]
 version = "0.2.22"
 published = "2026-12-22"
 game = "26.3"
