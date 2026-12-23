@@ -1,0 +1,38 @@
+id = "compact_blocks"
+kind = "mod"
+name = "Compact Blocks"
+summary = "Pack 9 blocks into 1, up to three times, and unpack them whenever you want."
+description = """
+Pack 9 blocks into 1, up to three times, and unpack them whenever you want.
+
+- Fill the crafting grid with 9 of the same block to get one compact block. Do it again with 9 compact blocks: ×9 has steel corners, ×81 a golden frame and ×729 a turquoise frame.
+- Put a compact block alone in the crafting grid to get the 9 back.
+- 17 materials: cobblestone, cobbled deepslate, stone, andesite, diorite, granite, tuff, calcite, blackstone, basalt, netherrack, end stone, soul sand, dirt, sand, red sand and gravel.
+- The more compact a block is, the longer it takes to mine. Compact sand and gravel don't fall.
+- The frames are drawn over the game's own textures, so the blocks follow your resource pack.
+- English and Spanish.
+
+It is a content mod: data only, no code. Removing it removes its blocks and items from your worlds, so unpack them first.
+
+## Multiplayer
+
+The server needs the mod as well as the players.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/compact_blocks"
+icon = "icons/compact_blocks.png"
+categories = ["storage", "decoration"]
+tags = ["compressed", "storage", "blocks"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-23"
+game = "26.3"
+file = "compact_blocks-0.1.0.hmod"
+sha256 = "5e0920e6858c772d0102a39fb7cb4ea011051966dc16d524eb686b66b08e0531"
+changelog = "First release."
