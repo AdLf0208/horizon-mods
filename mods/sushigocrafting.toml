@@ -34,6 +34,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-23"
+game = "26.3"
+file = "sushigocrafting.hmod"
+sha256 = "f070dd10582570ed3c5cc3db816e07863b969027fac37d0bbb72c17a7a04fcc8"
+changelog = """Fish buckets and spawn eggs at c666da0: FishItemPart (ItemPart::use_on) for shrimp/tuna buckets and spawn eggs (a mod fish bucket poured into water spawns the mod fish and leaves an empty bucket while a vanilla cod bucket spawns cod; spawn eggs place their fish, consumed in survival and kept in creative; generated egg models/textures and creative tab; 3 runtime tests), plus c666da0 re-cut adaptations (ModContainer.facing, ScreenSlot, PlacementSource) and carried big_crop.json model parent. Hosted green run 51364677818 (GitHub): 128 tests, fmt/clippy clean, package built twice byte-identical 431,851 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=bucket EXIT:1, frames captured with verdict, SHOT_GATE=PASS. Package sha256 f070dd10582570ed3c5cc3db816e07863b969027fac37d0bbb72c17a7a04fcc8.
+"""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-22"
 game = "26.3"
