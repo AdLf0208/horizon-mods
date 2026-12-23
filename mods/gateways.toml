@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-23"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "ecef76ce99a651f75eab8199845e988485ea94900c650d448c818d4e875e0fb1"
+changelog = """The boss-bar status lines as the jar's translation keys (0.2.36): carried translation keys and marker pack for the boss-bar status lines; /bossbar list with the boss marker pack prints GATEWAYS-E2E-BOSS-MARKER, cleared pack prints Wave: 1/4 | Time: 27.4s | Enemies: 5; starting line arguments 1 4.5s; plate status saved data carries boss.gateways.endless.top/bot with live with arguments; 130 tests, 0 clippy warnings; hosted run 51028610596 GitHub (attempt 1 ladder success/e2e hit a completion-spawner placement flake, rerun --failed passed on same head; earlier 51024226802 failed only the harness argument read), package x2 111,894 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 18 frames read-open/deleted. Package sha256 ecef76ce99a651f75eab8199845e988485ea94900c650d448c818d4e875e0fb1."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-22"
 game = "26.3"
