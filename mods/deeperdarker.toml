@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.31"
+published = "2026-12-23"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "fdbb3d8672df1386fff5588117babf5cf20adbefbc46cef0d9e178493a63d2c2"
+changelog = """Resonance enchant veto at c666da0: the supports_enchantment veto rejects /enchant protection on the resonarium chestplate ('Resonarium Chestplate cannot support that enchantment', stack unchanged) while the diamond control applies Protection I; /enchant unbreaking on resonarium applies Unbreaking I; direct-component protection 4 changes no magic damage (10.0 vs 10.0) while the diamond control reduces it to 8.4 and the enchant table offers [0,0,0] vs real offers. c666da0 re-cut fixes (use_animation &dyn Host, ModContainer facing None, armor slot 501->561, chain->iron_chain recipe rename, item-less plant-half loot drops head item). Red 51344741710; hosted green run 51391424136 (GitHub ubuntu-24.04): 49 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 677,883 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1; family inversion 51399112923 (selftest_name=enchantveto) FAIL EXIT:1; 30 frames read-open/deleted across both runs with verdict files recorded, SHOT_GATE=PASS. Package sha256 fdbb3d8672df1386fff5588117babf5cf20adbefbc46cef0d9e178493a63d2c2.
+"""
+
+[[versions]]
 version = "0.1.30"
 published = "2026-12-23"
 game = "26.3"
