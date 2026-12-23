@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-23"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "47ee2f2933f4ba807c4d121bb3c0e77ab724f29669ae5e9309ad9972cf132603"
+changelog = """Box of Eternal Closure's lid family re-proven at c666da0 (closed box lid reads 0, empty-hand click opens and releases the stored spirit, closed/open frames recorded) plus c666da0 re-cut fixes (PlacementContext.source -> PlacementSource, Screen.slots -> Vec<Option<ScreenSlot>>, carried infuser recipe tables included via cfg(test) since native compile excludes data, CARRIED_COUNT 26) and the unloaded-End-chunk e2e fix. Hosted green run 51356114436 (Sengi): 185 tests, fmt/clippy clean, package built twice byte-identical 440,568 B (ad677a5f); delivered 438,054 B sha256 47ee2f2933f4ba807c4d121bb3c0e77ab724f29669ae5e9309ad9972cf132603 after the established post-mirror packaging corrections (probe Cargo.lock stripped, LICENSE-NOTICE refreshed; runtime byte-identical 5f76777feb59). CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 17 frames read-open/deleted, SHOT_GATE=PASS.
+"""
+
+[[versions]]
 version = "0.2.32"
 published = "2026-12-21"
 game = "26.3"
