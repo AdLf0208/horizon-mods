@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-23"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "c46193d788153893b8e3724f9bff588ddcc400624db159c60c82898c3c22e5c0"
+changelog = """neovitae 0.2.38: fire_tool altar recipe — runtime FIRE_SCRIBE_TOOL constant, fire_tool RECIPES row (magma cream -> fire scribe tool, 1,000 LP, craftSpeed 5, drainSpeed 5, minTier 2; RECIPES 17->18) + unit test; carried jar item model (110 B) and texture (365 B) byte-identical, 26.3 item definition, horizon/item registration, lang "Inscription Tool: Fire", creative-tab entry; e2e phase AT (mage craft + apprentice differential + zero-magma-cream control) + 2 frames. Hosted green run 51434057334 (GitHub ubuntu-24.04): 133 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 269,418 B sha256 c46193d788153893b8e3724f9bff588ddcc400624db159c60c82898c3c22e5c0, CHECK/FITS EXIT:0, default e2e PASS EXIT:0 (mage altar gives fire_scribe_tool x1 / lp 0 after 220 ticks; apprentice keeps magma cream / 1000 LP), inverted SELFTEST FAIL EXIT:1, 34 frames read-open/deleted, SHOT_GATE=PASS; red 51431706318.
+"""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-23"
 game = "26.3"
