@@ -40,6 +40,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-23"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "c6b251552f0a54d77d20a9c5e49bade31706082754c183ccd1dff5ab548a6944"
+changelog = """Five more crop rows at c666da0: moss_block on #botanypots:soil/moss plus pink_petals, spore_blossom, small_dripleaf and big_dripleaf on the dirt tag (each 1200 ticks, no drops override), CROPS [Crop; 64] -> [Crop; 69] with a new unit test; a seven-pot e2e phase covering the moss block + sand control, spore blossom full cycle + frame + stone control, pink petals, small dripleaf harvest and big dripleaf; recorded README count drift fixed (sixty-one -> sixty-nine), carried content unchanged (1377 files). Red 51384986023 (76 passed; 1 failed, exactly the new test); hosted green run 51388678821 (GitHub ubuntu-24.04): 77 tests, fmt/clippy EXIT:0, package built twice byte-identical 548,679 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (moss +44/40 ticks with sand control 0; spore blossom +44, bone meal to ready, harvest exactly one and reset keeping seed, stone control 0; pink petals +46; small dripleaf +45; big dripleaf +44), SELFTEST EXIT:1, frame read-open/deleted, SHOT_GATE=PASS. Package sha256 c6b251552f0a54d77d20a9c5e49bade31706082754c183ccd1dff5ab548a6944.
+"""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-23"
 game = "26.3"
