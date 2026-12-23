@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-23"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "ff1c2a4e5185d6ecd9e17aa27dc26857fc1057602948492657036ac82b10d3fd"
+changelog = """Wire's gold tint at c666da0: tint leg parsed gold=1328 stone=324656 strongest=(243,202,67) (r/g 1.203, g/b 3.015) with inverted SELFTEST=goldtint; c666da0 re-cut fixes (neighbor_changed LevelWriteHost, ModContainer facing None) and golden_leaves loot upgraded to 26.3 match_block/blocks/state in assemble_content.py; phase-V wolf anger harness accepts either account or reference UUID representation while refusing both in baseline. Hosted green run 51362981063 (GitHub ubuntu-24.04): 132 tests, fmt/clippy EXIT:0 0 warnings, package built twice byte-identical 200,755 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=goldtint EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 ff1c2a4e5185d6ecd9e17aa27dc26857fc1057602948492657036ac82b10d3fd.
+"""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-22"
 game = "26.3"
