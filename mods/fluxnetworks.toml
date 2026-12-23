@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-23"
+game = "26.3"
+file = "fluxnetworks.hmod"
+sha256 = "15213bbcf1509a687cc54a9e6700d6c3302210ee19df5c48089c347b9ed45a84"
+changelog = """Menu cell rides a device break (0.2.38): carried_cell_slots + saved_cell/with_cell, block_drops carries the menu cell, block_container_keeps_contents glue; in game cell before break flux_dust x16 -> cell after break and place flux_dust x16, empty cell stays empty; 142 tests (+2, red 51026704946 E0425, fmt red 51023386657, green 51029161859 GitHub + family inversion 51039228148 SELFTEST=menu-cell-carry FAIL EXIT:1; fmt/clippy/package x2 238,124 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 24 frames each run read-open/deleted). Package sha256 15213bbcf1509a687cc54a9e6700d6c3302210ee19df5c48089c347b9ed45a84."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-22"
 game = "26.3"
