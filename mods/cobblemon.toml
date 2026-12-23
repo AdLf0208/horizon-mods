@@ -5,7 +5,7 @@ summary = "Cobblemon 1.8.4 for Horizon Nightly 2026-12-20 (c666da0), game 26.3. 
 description = """
 **Cobblemon 1.8.4 for Horizon Nightly 2026-12-20 (c666da0) · Game 26.3**
 
-The latest port is **1.8.4-horizon.20261220**. If you still play on Nightly 2026-12-13 (7ec3f5b), choose **1.8.4-horizon.20261213**. The last eight digits identify the Horizon Nightly used to build the port.
+The latest port is **1.8.4-horizon.20261220.1**. If you still play on Nightly 2026-12-13 (7ec3f5b), choose **1.8.4-horizon.20261213**. The last eight digits identify the Horizon Nightly used to build the port.
 
 Catch wild Pokémon with Poké Balls crafted from Apricorns. Build a team, train and evolve your Pokémon, battle trainers and other players, trade, and store your collection in a PC. Ride across land, water and sky, fish for Pokémon, grow berries, cook and revive fossils.
 
@@ -26,6 +26,14 @@ source = "https://github.com/mnstechbr/cobblemon-horizon"
 icon = "icons/cobblemon.png"
 categories = ["adventure", "mobs"]
 tags = ["pokemon", "cobblemon", "creatures", "battles", "port"]
+
+[[versions]]
+version = "1.8.4-horizon.20261220.1"
+published = "2026-12-23"
+game = "26.3"
+file = "cobblemon.hmod"
+sha256 = "a902d02ddc2bdd7f44fbf67b4088cd265af72379be909899e467dc15a4731a29"
+changelog = "Built for Horizon Nightly 2026-12-20 (c666da0), game 26.3. Lets the optional Essentials, Battle+, Explorer and League add-ons plug into battles, name labels, the Pokédex and trainers; nothing changes without them. Arrow keys and Enter now work in the battle menus. Fixes the missing icon on some advancements."
 
 [[versions]]
 version = "1.8.4-horizon.20261220"
