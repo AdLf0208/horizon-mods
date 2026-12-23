@@ -38,6 +38,15 @@ categories = ["utility"]
 tags = ["port", "building"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-23"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "f977368730cfe99114dbef553f28bf9715802d5c842c7f5b828e1e2f0ee016ac"
+changelog = """Bridgingmod 0.2.5 at c666da0 closes Gap 1 placed-state fidelity via LevelRef::state_for_placement and Gap 2 survival half via LevelRef::can_survive + is_unobstructed (replacing the entities_in approximation), with /bridgingmod probe, state <pos>, cansurvive <pos> <state:text>; in game the probe reads stone_slab bottom state with survives=true/unobstructed=true, torch survives on stone and not in air, cactus gap click refused (4/4) while dirt bridges (45/44); red run 51345797863, hosted green 51383377133 (GitHub workflow_dispatch selftest_name=survival): 25 tests, fmt/clippy EXIT:0, package built twice byte-identical 37,875 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted survival leg FAIL with selftest marker EXIT:1 (earlier green 51379774215 generic SELFTEST), 2 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 f977368730cfe99114dbef553f28bf9715802d5c842c7f5b828e1e2f0ee016ac.
+"""
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-18"
 game = "26.3"
