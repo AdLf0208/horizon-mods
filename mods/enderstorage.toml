@@ -31,6 +31,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "6f22b0a71da53770de9a80fd0f9be1385fe21b8cc43af683df8cdea7927d2849"
+changelog = """Frozen-tick tank flush family proven at c666da0: tank stores persist in tanks.dat across save/relaunch (tanks.dat after save water 1001 mB; close flushed at 2002 mB; a bucket poured after the save is SIGKILLed unsaved and relaunch reads the saved 1002 mB, not 2002), plus c666da0 re-cut with ModContainer.facing None and harness improvements (marker-bracketed info replies, action-bar read poll, quick-craft drag re-gated, debounce-aware warm tank window). Hosted green run 51365357069 (GitHub): 93 tests, fmt/clippy clean, package built twice byte-identical 94,915 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, frames read-open/deleted, SHOT_GATE=PASS. Package sha256 6f22b0a71da53770de9a80fd0f9be1385fe21b8cc43af683df8cdea7927d2849.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-22"
 game = "26.3"
