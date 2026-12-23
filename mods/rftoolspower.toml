@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.43"
+published = "2026-12-23"
+game = "26.3"
+file = "rftoolspower.hmod"
+sha256 = "b38f6cac7f98a58f47b5e2ef449dbad61b8065990bf99429541a504c7d3a794c"
+changelog = """rftoolspower 0.1.43: blazing agitator infusable level — reads saved infusable (0..256) into tickBlazingRod's (1 + factor/10) on both rod gains (runtime Agitator.infused, factor passed, INFUSE_NONE removed); support carries level under upstream's `infusable` key, applies placed item's rftoolspower:infusable_data component for the agitator too, and restores it on a broken machine's item (agitator_drop_patch); e2e phase FP + SELFTEST=agitator-infusable. Hosted green run 51435676808 (GitHub ubuntu-24.04): 282 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 301,795 B sha256 b38f6cac7f98a58f47b5e2ef449dbad61b8065990bf99429541a504c7d3a794c, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 14 frames read-open/deleted, SHOT_GATE=PASS; red 51412274247 (280 passed/1 failed).
+"""
+
+[[versions]]
 version = "0.1.42"
 published = "2026-12-23"
 game = "26.3"
