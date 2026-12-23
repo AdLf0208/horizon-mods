@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-23"
+game = "26.3"
+file = "xnet.hmod"
+sha256 = "cadac47596f806c89fad573b7ead3503fc5fd3019ddf796320324a5257e9ca66"
+changelog = """xnet 0.2.49: wireless router owner pairing — wireless publications are keyed by owner+name and bridge only when the remote publication is public or owned by the routing-side router's owner; runtime gains wireless_owner_key/wireless_visible/parse_access + 3 tests; network saves owner/access keys, adds /xnet owner, /xnet access, owner/access in /xnet info and a set_placed_by part saving the placer UUID; e2e AA owner/guest/public/re-owned windows, D relaunch owner assertions, P placement-owner leg, SELFTEST=wirelessowner. Hosted green run 51413014728 (GitHub ubuntu-24.04): 152 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 219,943 B sha256 cadac47596f806c89fad573b7ead3503fc5fd3019ddf796320324a5257e9ca66, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, green 19 frames + counterfactual run 51426997598 19 frames all read-open/verdict/hashes recorded/deleted, SHOT_GATE=PASS; red 51400761112 (149 passed/3 failed).
+"""
+
+[[versions]]
 version = "0.2.48"
 published = "2026-12-23"
 game = "26.3"
