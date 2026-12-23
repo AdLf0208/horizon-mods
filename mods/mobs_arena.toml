@@ -1,12 +1,13 @@
 id = "mobs_arena"
 kind = "native-mod"
 name = "Mobs Arena"
-summary = "PvE arenas in five days against Zombies and Skeletons, each ending with a boss."
+summary = "PvE arenas in five days against Zombies, Skeletons and Spiders, each ending with a boss."
 description = """
-PvE arenas in five days against Zombies and Skeletons, each ending with a boss.
+PvE arenas in five days against Zombies, Skeletons and Spiders, each ending with a boss.
 
-- Two challenges, Zombie and Skeleton, each with five arenas in their own dimensions: four growing waves, then a boss.
-- Enter from the Book of the Arenas or through the portal of each creature.
+- Three challenges, Zombie, Skeleton and Spider, each with five arenas in their own dimensions: four growing waves, then a boss.
+- Enter only through the portal of each creature; the Book of the Arenas shows your progress and how to build the portals.
+- Enemies give their normal experience but drop no items, and they do not hurt each other.
 - Progress is saved per world and creature, and each boss gives a trophy.
 
 ## Multiplayer
@@ -27,6 +28,20 @@ source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/mobs_arena"
 icon = "icons/mobs_arena.png"
 categories = ["adventure", "mobs"]
 tags = ["arena", "boss", "pve"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-23"
+game = "26.3"
+file = "mobs_arena-0.2.1.hmod"
+sha256 = "535c137a59123cdd6330bae5785d0dd347ed34cef3ce357ab5b9ce034198dbe0"
+changelog = """
+- New challenge: Spider, with five arenas, its own portal, a leaping boss and a trophy.
+- Arenas are entered only through the portals; the book shows your progress and lets you leave an arena. Days already beaten can no longer be replayed from it.
+- Enemies give their normal experience and no longer hurt each other.
+- Fixed: dying outside the arenas erased the arena progress.
+- Fixed: leaving an arena on top of its portal could send you straight back in.
+"""
 
 [[versions]]
 version = "0.1.0"
