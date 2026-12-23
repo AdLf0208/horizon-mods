@@ -33,6 +33,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "b8b0b6113e7def47bbded3dd5531da2ab1eb873a1db33add597dc41340e1ae72"
+changelog = """c666da0 re-cut of mekanismgenerators (ModEnergyBuffer/ModContainer facing None, ScreenSlot Option<ScreenSlot>; advanced_solar.json fixed, legacy recipe ingredient objects converted to string form, two unknown items gated with neoforge:item_exists, parent branch staged from its c666da0-green branch); re-gated blocked families remain unchanged (disperser plane blocked on parent surface, steam-as-chemical/heat blocked on capability types). Hosted green run 51372552925 (GitHub): 180 tests, fmt/clippy clean, package built twice byte-identical 271,156 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 b8b0b6113e7def47bbded3dd5531da2ab1eb873a1db33add597dc41340e1ae72.
+"""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-19"
 game = "26.3"
