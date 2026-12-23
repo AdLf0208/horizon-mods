@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.18"
+published = "2026-12-23"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "fb3b1394b07387ddc38e145d80faab71204e2672fc951314f006b0e736317096"
+changelog = """the_bumblezone 0.1.18: prove decoration path — terrain_stages() returns VanillaStages { surface: true, features: true, .. } and BzChunkGenerator::vanilla_stages answers it; unit test the_generator_runs_the_biomes_decoration pins surface+features on, carvers/structures off; e2e decoration phase finds hive_pillar chunk, force-loads, reads y0 for the_bumblezone:beehive_beeswax before any /place (BZ_WAX_DECORATED; plain honeycomb probe empty; control refuses dimension), material-agnostic ceiling probes. Hosted green run 51451641321 (GitHub ubuntu-24.04): 51 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 136,292 B sha256 fb3b1394b07387ddc38e145d80faab71204e2672fc951314f006b0e736317096, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 15 frames read-open/deleted, SHOT_GATE=PASS, provenance 0 jar-derived asset bytes; red 51438512884 (50 passed/1 failed).
+"""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-23"
 game = "26.3"
