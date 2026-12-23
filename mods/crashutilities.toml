@@ -29,6 +29,15 @@ categories = ["utility"]
 tags = ["port", "commands"]
 
 [[versions]]
+version = "0.2.13"
+published = "2026-12-23"
+game = "26.3"
+file = "crashutilities.hmod"
+sha256 = "38e9c9bd6d1c8f7194c0898383e6429b21596e8604d485639a6f0bcde0381af3"
+changelog = """c666da0 re-cut with three-block re-gate at c666da0 (census-propagation-drift, no-playerdata-listing, offline-playerdata-load, memoryCheck heap and regex remain blocked), harness adaptations (scoped /forceload released before level-bound writes, in-place restaging for dim-scope census, parked status/ticket observations), and newly workable `unstuck` via LevelRef::respawn_data recorded for the next slice. Hosted green run 51410520499 (GitHub ubuntu-24.04): 62 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 57,907 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, frame read-open/deleted, SHOT_GATE=PASS. Package sha256 38e9c9bd6d1c8f7194c0898383e6429b21596e8604d485639a6f0bcde0381af3.
+"""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-16"
 game = "26.3"
