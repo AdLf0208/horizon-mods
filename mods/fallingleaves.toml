@@ -14,6 +14,15 @@ icon = "icons/fallingleaves.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.22.2"
+published = "2026-12-23"
+game = "26.3"
+file = "fallingleaves.hmod"
+sha256 = "a2bdc62f3d0023609f719dc94f014a0216129d86ed6f3f7a482ffa9f38a8b39c"
+changelog = """Exact upstream hit-burst binomial at c666da0: removed the recorded +1 floor; break_leaf_burst is now binomial over 3 trials (binomial_count(BREAK_TRIALS, draws)) so a zero roll leaves the spawned counter flat; e2e gained leg 4d (40 mined leaves, distinct positions, isolated) and single-break legs retry up to 8 mines so the zero roll cannot flake; tint legs 4c/4c2/4c3/4c4 still pass. Red 51392214026 (75 passed; 1 failed, exactly the new test); hosted green run 51395328522 (GitHub ubuntu-24.04): 76 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 60,071 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (break-binomial window: breaks=40 flat=4 total=58 within the binomial), SELFTEST FAIL EXIT:1 (50 inversions including 11 of 40 mined leaves shed nothing), 5 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 a2bdc62f3d0023609f719dc94f014a0216129d86ed6f3f7a482ffa9f38a8b39c.
+"""
+
+[[versions]]
 version = "0.22.1"
 published = "2026-12-23"
 game = "26.3"
