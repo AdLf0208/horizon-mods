@@ -35,6 +35,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-23"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "888611cf4ab6a2b147e71ae8f2be1c2f153a0a667723836449c142099f2705c9"
+changelog = """neovitae 0.2.37: carry the earth_tool altar recipe (minecraft:obsidian in c:obsidians -> neovitae:earth_scribe_tool x1 at 1,000 LP, craftSpeed 5 / drainSpeed 5, minTier 2, 200 ticks) with the jar's item model/texture, 26.3 definition, registration, lang, creative tab and c:obsidians tag; phase AS proves mage altar gives the tool and lp 0 while apprentice ring keeps obsidian/lp 1000, inverted SELFTEST EXIT:1. Hosted green run 51403997178 (GitHub ubuntu-24.04): 132 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 267,902 B sha256 888611cf4ab6a2b147e71ae8f2be1c2f153a0a667723836449c142099f2705c9, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 32 frames read-open/deleted, SHOT_GATE=PASS.
+"""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-23"
 game = "26.3"

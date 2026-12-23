@@ -29,6 +29,15 @@ changelog = """moreoverlays 0.1.28: number renderer independence from spawn_line
 """
 
 [[versions]]
+version = "0.1.27"
+published = "2026-12-23"
+game = "26.3"
+file = "moreoverlays.hmod"
+sha256 = "756edd661ba67e525522b1e997ee6caaddd1adafdaba27739f27e5289730cf0a"
+changelog = """moreoverlays 0.1.27: adopt the jar's declared spawn_line_width range (LINE_WIDTH_MIN 0.0, LINE_WIDTH_MAX f32::MAX, Config.class defineInRange) with the draw bounded to a measured MAX_DRAW_WIDTH 4096 where the GPU line expansion stays valid; line_width_range_leg and check_width_ceiling in e2e. Hosted green run 51415078585 (GitHub ubuntu-24.04): 138 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 78,674 B sha256 756edd661ba67e525522b1e997ee6caaddd1adafdaba27739f27e5289730cf0a, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS.
+"""
+
+[[versions]]
 version = "0.1.26"
 published = "2026-12-23"
 game = "26.3"

@@ -1,0 +1,29 @@
+id = "sky_lyrics"
+kind = "native-mod"
+name = "Sky Lyrics"
+summary = "The lyrics of the song you are playing, synced and floating in 3D in the sky. Uses playerctl and lrclib.net."
+description = """
+Floats the words of the song you are playing in the sky, in real 3D: hills and trees pass in front of them. Words appear as they are sung, by word, letter, line or karaoke style, in any font on your system, with glow, outline, gradients and nine ready-made looks. **K** opens the settings with a live preview, **J** shows or hides the words.
+
+**What it runs and sends:** once a second it runs the program `playerctl` to read the current song from your music player (Spotify, a browser, mpv and others), so it needs `playerctl` installed and is for Linux in practice. When it has no lyrics for a song, it sends the song's artist, title, album and length to [lrclib.net](https://lrclib.net), a free lyric database. This is **on by default**; turn off "Look up lyrics online" in Options > Mods or on the K screen and nothing is sent.
+
+It reads the fonts on your system and your own `.lrc` files, and writes its settings and lyric cache in `config/sky_lyrics.cfg` and `config/sky_lyrics/`. It sends nothing to the game server. Works with Horizon's mod API only, so it carries over to newer Nightlies while the parts it uses stay the same.
+
+**Multiplayer:** it only draws on your own screen. Some servers may still disallow client mods, so check the rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-sky-lyrics"
+icon = "icons/sky_lyrics.png"
+categories = ["decoration", "utility"]
+tags = ["music", "lyrics", "sky", "spotify", "mpris"]
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "sky_lyrics-2.0.0.hmod"
+sha256 = "21e237ba4aef1a5e9502ac2dcaf40ed9cc1a87c6aff62d70e15295ddbe42d478"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. Built and checked on Nightlies 2026-12-20 (`c666da0`) and 2026-12-23 (`fe2aeab`)."

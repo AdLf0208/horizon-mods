@@ -20,6 +20,15 @@ icon = "icons/createnewage.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.7"
+published = "2026-12-23"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "d574b2d612b58e66deb6aec6dcf67708fc485bebf155d9f715990081e52f74d3"
+changelog = """createnewage 0.1.7: re-cut to c666da0/4b21053b and basic_motor block half — recipe 6x iron nugget + magnetite_block + create_reborn:{andesite_casing,shaft} -> 1 basic_motor with pure rules/tests (54->59); place/readback facing=up and facing=north, pickaxe tag matches / axe does not, pickaxe loot 1 vs bare-hand drops {}, advancement grants and re-grants. Hosted green run 51446890655 (GitHub ubuntu-24.04): 59 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 62,699 B sha256 d574b2d612b58e66deb6aec6dcf67708fc485bebf155d9f715990081e52f74d3, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS; red 51430543125 (54 passed/5 failed). Kinetic half stays blocked(parent-surface: create_reborn:kinetic_network_join: 0 horizon:kinetic providers / 0 with_mod_block_entity).
+"""
+
+[[versions]]
 version = "0.1.6"
 published = "2026-12-23"
 game = "26.3"

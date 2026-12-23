@@ -17,6 +17,15 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.32"
+published = "2026-12-23"
+game = "26.3"
+file = "deeperdarker.hmod"
+sha256 = "9564a18ab14181581aae52ec9bc31d25747e42db881400929f463873964c521b"
+changelog = """deeperdarker 0.1.32: ancient compass temple tracking — runtime TempleTracker (Untracked/Empty/Linked), needle_bearing (vanilla CompassAngleState.calculate at rest), temple_distance, compass_target (same-dimension/not-on-centre filter), compass_readout + constants; lib TempleTrackerComponent descriptor, AncientCompassTracker ItemPart (inventory_tick searches once, writes slot via player_update_inventory_slot), component_types declaration, /deeperdarker compass [nonce]; e2e compass phases + SELFTEST=compass inversion + ancient-compass frame. Hosted green run 51429896523 (GitHub ubuntu-24.04): 52 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 684,414 B sha256 9564a18ab14181581aae52ec9bc31d25747e42db881400929f463873964c521b, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=1 EXIT:1, family inversion run 51438601869 EXIT:1 (bearing present vs none), 32 frames read-open/deleted both runs, SHOT_GATE=PASS; red 51413730876.
+"""
+
+[[versions]]
 version = "0.1.31"
 published = "2026-12-23"
 game = "26.3"

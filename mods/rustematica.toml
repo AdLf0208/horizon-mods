@@ -1,8 +1,12 @@
 id = "rustematica"
 kind = "native-mod"
 name = "Rustematica"
-summary = "Native schematic viewer and building assistant for Horizon: Litematica/Sponge ghosts, verification, Easy Place and .litematic capture."
+summary = "Native Horizon schematic viewer and builder: Litematica/Sponge ghosts, folder auto-refresh, verification, Easy Place and .litematic capture."
 description = """Rustematica is a native Rust schematic viewer, verifier and building assistant for Horizon. It loads **Litematica (`.litematic`)** and **Sponge (`.schem` v2/v3)** schematics from Minecraft Java Edition 1.20 through 26.3 and renders them as textured ghost builds using the player's own block models at runtime.
+
+## Where to put schematics
+
+Put `.litematic` / `.schem` files into **`%APPDATA%\\rustematica\\schemas\\`** (on Windows: `C:\\Users\\<name>\\AppData\\Roaming\\rustematica\\schemas\\`). Rustematica automatically picks up new, changed and removed files from this folder about every 2 seconds (press **Reload** on the **Schemas** tab or run `/rustematica reload` for an immediate refresh). Open the **Schemas** tab in game (`O`), select the schematic and press **Add placement**. Schematics saved with `/rustematica save-schema <name>` are written to the same folder. On first launch, data from the previous `%APPDATA%\\rustematic\\` (1.0.2) and older `%APPDATA%\\horizon_schematic\\` folders is copied into `%APPDATA%\\rustematica\\` automatically if the new folder does not exist yet.
 
 ## Supported versions
 
@@ -15,6 +19,7 @@ description = """Rustematica is a native Rust schematic viewer, verifier and bui
 - **Textured ghost models**: stairs, slabs, doors, fences, walls, glass, panes, carpets, tripwire and other blocks render with the player's own runtime block models and textures. Placement opacity and status colour apply to every face, including translucent blocks.
 - **Stable translucency**: the engine's terrain-model path depth-tests ghosts so they do not show through real blocks and sorts translucent copies far-to-near.
 - **Optimized rendering**: resolved block-state render records (block-state handle, model handles and part transforms) are cached per state and reused across frames, avoiding repeated blockstate parsing, model lookups, part-list cloning and transform setup.
+- **Auto-refresh from the schemas folder**: new, changed and deleted `.litematic` / `.schem` files in `%APPDATA%\\rustematica\\schemas\\` are detected about every 2 seconds. New schematics appear in the list, changed files reload and update existing placements in place (their comparison cache resets), and deleted files unload their schematics and placements. Failed reloads keep the previous cached schema and show the error in the status bar; manual **Reload** / `/rustematica reload` still forces an immediate full refresh.
 - **Automatic world verification** (works even with Compare off): correctly installed blocks are solid green (visible at night), uninstalled blocks are translucent with a thin outline, and wrongly installed blocks (wrong block or wrong state) are solid bright-red cubes.
 - **Placement controls**: rotate, mirror, move, layers, opacity, render styles, comparison modes, Free placement and Crosshair binding.
 - **Easy Place**: right-click or hold right-click a face next to a missing block. Rustematica selects the required hotbar item, or swaps it from the main inventory into the selected slot through the normal menu click path; the block is placed by the player's normal use action. If the item is missing from the inventory, Easy Place stays on and shows a hint.
@@ -40,7 +45,7 @@ Easy Place and schematic overlays can alter gameplay or input on servers. Some s
 
 ## Source and licence
 
-MIT. Complete source and releases: https://github.com/Unknownday/rustematica (release tag `v1.0.1`)."""
+MIT. Complete source and releases: https://github.com/Unknownday/rustematica (release tag `v1.0.4`)."""
 authors = ["Unknownday"]
 owners = ["Unknownday"]
 owner_ids = [117934701]
@@ -49,6 +54,22 @@ source = "https://github.com/Unknownday/rustematica"
 icon = "icons/rustematica.png"
 categories = ["utility", "game-mechanics"]
 tags = ["schematic", "litematica", "sponge", "building", "rust", "horizon", "easy-place", "verification"]
+
+[[versions]]
+version = "1.0.4"
+published = "2026-12-23"
+game = "26.3"
+file = "rustematica-1.0.4.hmod"
+sha256 = "1d517b9b35ce77fbc578318a52da16943e6b284f67013fd15e7a49c46b4add16"
+changelog = "Automatic refresh of %APPDATA%\\rustematica\\schemas\\ about every 2 seconds: new schematics are added, changed files reload and update existing placements in place, deleted files unload their schematics and placements with them, and failed reloads keep the previous cached schema with an error in the status bar. Manual Reload / /rustematica reload still forces a full refresh."
+
+[[versions]]
+version = "1.0.3"
+published = "2026-12-23"
+game = "26.3"
+file = "rustematica-1.0.3.hmod"
+sha256 = "663879f909c1aa673d4b66de515d946b4b2bb169007b2fb4f4004de1722c322f"
+changelog = "Schematic storage folder restored to %APPDATA%\\rustematica\\schemas\\ with automatic migration from the mistaken %APPDATA%\\rustematic\\ folder (1.0.2) and older %APPDATA%\\horizon_schematic\\; README, mod description and in-game messages point to %APPDATA%\\rustematica\\schemas\\."
 
 [[versions]]
 version = "1.0.1"

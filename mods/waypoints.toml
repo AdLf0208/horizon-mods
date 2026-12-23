@@ -1,0 +1,33 @@
+id = "waypoints"
+kind = "native-mod"
+name = "Waypoints"
+summary = "Place waypoints with N, manage them with M, and see their name and distance in the world."
+description = """
+Mark places and find your way back.
+
+- **N**: save where you stand with a name, colour and dimension.
+- **M**: the list, filtered by dimension, to hide, edit or delete each waypoint.
+- **In the world**: each visible waypoint shows its name, distance and a marker in its colour.
+- **When you die**: a red `Death` waypoint marks the spot. The newest 5 stay; rename one to keep it for good.
+- **Options > Mods**: turn the in-world labels and the death waypoints on or off.
+
+Waypoints are stored on your computer, separately for each world and server, in `horizon-mod-data/waypoints/`. Those from version 1 are copied over the first time you open a world or server, except for friends' worlds joined with a long invite code. It opens no connections and sends nothing. Works with Horizon's mod API only, so it carries over to newer Nightlies while the parts it uses stay the same.
+
+**Multiplayer:** some servers may disallow waypoint mods. Check the server's rules first.
+"""
+authors = ["Nirokx"]
+owners = ["Nirokx"]
+owner_ids = [95123456]
+license = "MIT"
+source = "https://github.com/Nirokx/horizon-waypoints"
+icon = "icons/waypoints.png"
+categories = ["adventure", "utility"]
+tags = ["waypoints", "navigation", "markers", "hud"]
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-23"
+game = "26.3"
+file = "waypoints-2.0.0.hmod"
+sha256 = "ed41be0643fe9e04c86c59b34f9beaec80e4367be82edc9d0a4d5bc4a93f8905"
+changelog = "Version 2 in the current `.hmod` format, rebuilt on Horizon's mod SDK. Built and checked on Nightlies 2026-12-20 (`c666da0`) and 2026-12-23 (`fe2aeab`)."
