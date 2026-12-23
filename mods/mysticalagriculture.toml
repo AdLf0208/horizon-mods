@@ -21,6 +21,15 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-23"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "6a6dd8b4bbeae413cba23bcbe645fd38dbf53f78e2c6bba288f5ca1da6499284"
+changelog = """Inferium material chain: inferium_block, inferium_ingot_block, inferium_gemstone_block plus gemstone/nugget items with 3x3 storage/uncraft, nugget recraft/uncraft and shard-ring crafts (47 generated content files: blocks/items/models, loot tables, 9 recipes, tags); hosted green run 51342290056 (GitHub): 17 tests, fmt/clippy clean, package built twice byte-identical 340,313 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (each block drops exactly 1 of itself; storage/uncraft/gemstone/nugget and empty controls), SELFTEST EXIT:1, 34 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 6a6dd8b4bbeae413cba23bcbe645fd38dbf53f78e2c6bba288f5ca1da6499284.
+"""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-22"
 game = "26.3"
