@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.67"
+published = "2026-12-24"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "aab1d3f190096842e54fe97934632a4673c7139bae73127d3a8ac8d9a081ba06"
+changelog = """oritech 0.2.67: ee172b7 re-cut and the exo chestplate's unbreakable flag — the carried exo_chestplate item declaration gains the components patch {"minecraft:unbreakable": {}} matching upstream DataComponents.UNBREAKABLE, with a failing-first test and phase EX2 proving a survival 4-damage mob_attack hit leaves the exo chestplate at damage 0 with no durability_left while the iron chestplate control goes 0 -> 1 and 240 -> 239; SELFTEST=unbreakable inverts the check. Hosted green run 51624787671 (GitHub ubuntu-24.04, head 54b6741): 330 tests, package 677,974 B sha256 aab1d3f190096842e54fe97934632a4673c7139bae73127d3a8ac8d9a081ba06, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 11 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.66"
 published = "2026-12-23"
 game = "26.3"
