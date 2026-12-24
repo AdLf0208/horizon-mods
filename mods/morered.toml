@@ -35,7 +35,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.15"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "morered.hmod"
 sha256 = "28353eb8cb7a389f68cfbb209e012027bd5ca1b3e6eae8919f22cfcd14315bf9"
 changelog = """morered 0.2.15: ee172b7 re-cut, the hexidecrubrometer and its carried soldering recipe — AttachFace/hex_placement/hex_reading_direction/hex_power runtime rules with four tests, hexidecrubrometer wired into the signal-block part (43 blocks) with floor/ceiling/wall placement and 192 states, the carried hexidecrubrometer_from_soldering recipe added (25 soldering recipes selected and taken with ingredients consumed) and 26.4.1 wall-placement/right-click harness hardening. Hosted green run 51620643888 (GitHub ubuntu-24.04, head f1dba5ab): 111 tests, package 312,329 B sha256 28353eb8cb7a389f68cfbb209e012027bd5ca1b3e6eae8919f22cfcd14315bf9, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
