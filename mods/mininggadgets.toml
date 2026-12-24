@@ -32,6 +32,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "mining", "laser", "energy"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mininggadgets.hmod"
+sha256 = "1c4fbc0ad8b5ba695be9ec7256ac2a2bb36e0504267955c16364c49659229efe"
+changelog = """Update mininggadgets 0.2.25 to Horizon ee172b7 (game 26.4.1): the standalone settings screen now has its Visuals page (upstream MiningVisualsScreen), the last implementable settings control. The Visuals button opens a second page with six 0..255 sliders (outer and inner RGB laser colours) plus a two-colour preview and a Shrink/Fade break-style button, all stored on the gadget as mininggadgets:color_outer, mininggadgets:color_inner and mininggadgets:break_type components and read by the beam draw and the renderblock ghost draw; /mininggadgets info reads back colors <outer>/<inner> and break <style>. Also re-cut to the ee172b7 SDK + mixins 4b21053b + launcher 0.2.123 + game 26.4.1: Screen.slots uses [f32; 2], the table faces use block_container_facing, and encode_payload takes &T. Package: 183 files, 212991 B, sha256 1c4fbc0ad8b5ba695be9ec7256ac2a2bb36e0504267955c16364c49659229efe (two builds byte-identical, check and fits EXIT:0). Hosted green run 51652760108 on GitHub ubuntu-24.04: 120 unit tests passed, fmt/clippy EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 21 frames read-open with verdict recorded and PNGs deleted (SHOT_GATE=PASS). In game, the outer-green drag (16,52 -> 86,52) followed by outer-red drag (86,38 -> 16,38) read back colors 00FF00/FFFFFF with 330 green beam pixels and 0 red in the aimed frame (default red beam frame and stone-held control agree), the Break press read back break fade with the ghost draw trace style=Fade scale=1 vs Shrink scale=0.7777778, both restored, and every earlier phase stayed green. The volume slider is blocked(no-audio-capture): the pin has ClientHost::play_local_sound but ctl audio record refuses without a live output device and the laser sound loop is not carried; the exact probes are in the default leg."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-23"
 game = "26.3"
