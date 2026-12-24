@@ -21,7 +21,7 @@ categories = ["utility"]
 [[versions]]
 version = "0.1.40"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "create_reborn.hmod"
 sha256 = "4f73463e086c0ecba48467ff4aa122372b0d602599bd69a2670a3e67b2d79d21"
 changelog = """create_reborn 0.1.40: ee172b7 re-cut and the mechanical drill — Kind::Drill with DrillState/DrillTick, DRILL_TIME 60, four output slots and tick_drill/drill_add (5 tests); DrillPart breaks the block one cell along facing through level.destroy_block, collects drops, spills overflow and saves Progress/Target; generated blockstate/model/textures, jar-shaped recipe, loot, creative tab and craft_check drill recipe; ee172b7 removes ModContainer.facing from the machine containers. Hosted green run 51608346831 (GitHub ubuntu-24.04, head ed2607d4): 191 tests, package 189,766 B sha256 4f73463e086c0ecba48467ff4aa122372b0d602599bd69a2670a3e67b2d79d21, default e2e PASS EXIT:0 (driven drill breaks stone into cobblestone in its container; undriven control keeps stone and collects nothing; drill crafts), inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 13 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
