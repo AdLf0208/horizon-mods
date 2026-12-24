@@ -1,0 +1,71 @@
+id = "controlling"
+kind = "native-mod"
+name = "Controlling"
+summary = "Search, sort and filter your key binds, and find keys that clash."
+description = """
+A port of the Fabric mod [Controlling](https://modrinth.com/mod/controlling) by Jaredlll08 ([source](https://github.com/jaredlll08/Controlling), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+The more mods you have, the longer the Key Binds screen gets. Finding one action means scrolling through all of them. When two actions share a key, you have to look for the other one yourself.
+
+Controlling replaces that screen with one you can search. Type part of a name and only the matching actions stay. Buttons at the bottom sort the list, show only the clashes, show only the actions without a key, or list the keys that are still free. Actions from your other mods are in the same list.
+
+## Features
+
+- **Search as you type.** The cursor is in the search box when the screen opens. Type part of an action's name and the list shrinks to what matches.
+- **Search by key or category.** Start with `key:` to find what is on a key, or `category:` to see one group of actions. `name:` does the same as plain text. You can use more than one at once.
+- **Suggestions.** A small list under the box offers search words and values that exist. Pick one with the arrow keys and Enter, or click it. Parts of a search that the mod does not know are underlined.
+- **Show Conflicts.** Lists only the actions that share a key with another action. Press the button again to see everything.
+- **Show Unbound.** Lists only the actions that have no key.
+- **Clashes stand out.** An action that shares its key gets a yellow bar and yellow brackets. Point at it to read which other actions use that key.
+- **Sort.** One button goes through the orders: none, action A to Z, action Z to A, key A to Z and key Z to A.
+- **Toggle Free.** Switches to a list of every key that nothing uses yet. You can search that list too. Press the button again to go back.
+- **Safer Reset Keys.** The first press changes the button to **Confirm?**. Only the second press resets all keys. Each action also has its own Reset button.
+
+## Getting started
+
+1. Open **Options > Controls > Key Binds**. The new screen is there right away.
+2. Type part of an action's name, for example `drop`.
+3. Click the button next to the action and press a key or a mouse button. Esc removes the key instead.
+4. Press **Show Conflicts** to see if anything clashes.
+
+## Keys
+
+- **Jump to the search box** (`Ctrl + F` (`Cmd + F` on macOS)): Only inside the Key Binds screen. Puts the cursor back in the search box.
+- **Clear the search** (`Right mouse button` on the box): Empties the search box.
+- **Leave the box or the screen** (`Esc`): The first press leaves the search box, the next one closes the screen.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Tab and arrow keys don't move between the buttons.
+- Horizon can store a key together with Shift, Ctrl or Alt. The screen shows such keys, but a key you set here is always a single key.
+- Show Conflicts compares only the main key. Two actions on the same key with different Shift, Ctrl or Alt keys are listed together.
+
+Ported along with it: [Searchables](https://github.com/jaredlll08/Searchables) by Jaredlll08 (MIT), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-controlling#readme).
+
+**Build requirement.** 26.3.4 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Jaredlll08", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-controlling"
+icon = "icons/controlling.png"
+categories = ["utility"]
+tags = ["keybinds", "controls", "search", "port"]
+screenshots = ["screenshots/controlling/search.jpg", "screenshots/controlling/keys.jpg"]
+
+[[versions]]
+version = "26.3.4"
+published = "2026-12-24"
+game = "26.4.1"
+file = "controlling-26.3.4.hmod"
+sha256 = "c17b632edb73200f0f3032ece2b0d83654b3d612d73e676d3b6835e8f0287012"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

@@ -1,0 +1,76 @@
+id = "armorposer"
+kind = "native-mod"
+name = "Armor Poser"
+summary = "Pose armor stands from a screen: arms, legs, rotation, size, presets and more."
+description = """
+A port of the Fabric mod [Armor Poser](https://modrinth.com/mod/armor-poser) by Mrbysco ([source](https://github.com/Mrbysco/Armor-Poser), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Armor stands in Java Edition only stand straight, with no arms. To pose one you need long commands and a lot of trial and error. So most stands in most builds look the same.
+
+Armor Poser gives every armor stand its own screen. Sneak, right-click a stand, and set the angle of each arm and leg while you watch it move. Pick one of 24 ready poses or save your own. You can turn, resize and move the stand, hide it, and line up the item it holds so that it lies flat on a table.
+
+## Features
+
+- **Pose every part.** Head, body, arms and legs each have X, Y and Z angles. Type a number, or click a field and scroll. Hold Shift to scroll in steps of 10.
+- **Switches.** Turn **Invisible**, **Base Plate**, **Gravity**, **Show Arms**, **Small** and **Name Visible** on or off for each stand.
+- **Turn, resize and move.** Change the rotation and scale, and move the stand by small amounts. Moving it up or down needs gravity off.
+- **24 ready poses.** Walking, Sitting, Salute, Facepalm and more, plus Random. Search and sort them, then press **Apply**.
+- **Your own poses.** **Save** keeps a pose under a name you choose. You can include the position offset and the switches. Saved poses work in all your worlds.
+- **Copy, paste and mirror.** Copy a pose from one stand and paste it on another. Mirror the whole pose, only the arms or only the legs.
+- **Swap and align items.** Swap what the main hand holds with the off hand or the head. Align buttons place a held block, item or tool so that it looks like it stands or lies on the surface.
+- **Rename and lock.** Type a name at the top of the screen for 1 level, or for free in Creative. **Lock Interaction** protects the stand from damage, and its items can't be taken until you unlock it.
+- **Find stands nearby.** **List in range** shows visible and invisible stands within 1 to 30 blocks. **Locate** turns you to a stand and outlines it for a few seconds. **Modify** opens its screen. The game's F3 debug options also get an entry, `armorposer:show_armor_stands`, that outlines every stand.
+- **Groups.** Put stands into one of eight colored groups or into groups you name. Then change the pose of all members nearby at once.
+- **Limits for servers.** Server owners can keep single features for operators, allow named players, and set the smallest and largest scale.
+- **Names that do things.** An option for servers and worlds. Place an armor stand item named `arms`, `baseless`, `small`, `levitation` or `locked`, and the stand starts that way. It starts off.
+
+## Getting started
+
+1. Place an armor stand.
+2. Sneak and right-click the stand. The screen opens.
+3. Turn on **Show Arms**, then press **Poses**, choose one and press **Apply**.
+4. Click an angle field and scroll to change it. The stand moves as you do.
+5. Press **Done** to keep the pose, or **Cancel** to put the stand back as it was.
+
+## Keys
+
+- **Open the screen** (`Sneak + right-click` on an armor stand): Not a key you can change.
+- **Change a number** (`Scroll` on a clicked field): Changes the angle by 1, or by 10 with Shift. Scale changes by 0.1 and position by 0.01.
+- **Next angle field** (`Tab`): Goes to the next angle field. Shift + Tab goes back.
+- **Remove a saved pose** (`Delete`): In the pose list, with one of your own poses selected. The game asks first.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- In multiplayer the server decides if stands can be edited. It needs the mod as well.
+- The pose list can't be moved through with the arrow keys.
+- The config files have the same names and options as the Fabric mod: `config/armorposer-common.toml` and `config/armorposer-client.toml`.
+
+Ported along with it: [Puzzles Lib and Forge Config API Port](https://github.com/Fuzss/puzzleslib) by Fuzss (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-armor-poser#readme).
+
+**Build requirement.** 16.0.2-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Mrbysco", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-armor-poser"
+icon = "icons/armorposer.png"
+categories = ["decoration", "utility"]
+tags = ["armor-stand", "building", "port"]
+screenshots = ["screenshots/armorposer/screen.jpg"]
+
+[[versions]]
+version = "16.0.2-horizon.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "armorposer-16.0.2-horizon.1.hmod"
+sha256 = "e2b0ccf32992a1ae7cd217a81846838359e01974dd78b7e5d08cea7489c020c8"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
