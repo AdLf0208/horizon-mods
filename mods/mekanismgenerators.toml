@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-25"
+game = "26.4.1"
+file = "mekanismgenerators.hmod"
+sha256 = "8db67a8126568233da5a649c226f92cba3da29145e88f2c6c00caea7031cdf23"
+changelog = """The Wind, Bio and Gas-Burning Generators' outline and collision are now their own upstream BlockShapes (21, 6 and 23 boxes, rotated with facing, volumes 5468.765, 3936.199 and 2785.51415552 px^3 instead of the barrel template's 4096 px^3 cube), published by each block entity through shapes_from_block_entity + BlockEntityRef::set_shapes. Proven hosted on Horizon ee172b7 / game 26.4.1 (launcher 0.2.123): 204 unit tests, clippy 0 warnings, package check/fits EXIT:0, two byte-identical builds (282063 B, sha256 8db67a8126568233da5a649c226f92cba3da29145e88f2c6c00caea7031cdf23), full e2e PASS + EXIT:0 with 6 read-open frames and the inverted SELFTEST=wind-shape EXIT:1."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-24"
 game = "26.4.1"
