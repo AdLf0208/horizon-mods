@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.44"
+published = "2026-12-24"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "2640bb0f4f334c9e1c1411e00375f9f380fb6470a712c15ffbb238bf6541dc32"
+changelog = """mysticalagriculture 0.2.44: ee172b7 re-cut and the tertium growth accelerator — runtime accelerator_range gains the tertium row (27, CropTier.THREE), the Accelerator BlockPart registers on tertium_growth_accelerator, and content carry adds the tertium growth accelerator block/recipe/drop plus the tertium gemstone item and shapeless recipe; e2e proves accelerated age 2 > control 0 with the crop 30 blocks above at 0, break drops exactly 1 of itself, and the recipe crafts 3 with a wrong-centre control. Hosted green run 51605718150 (GitHub ubuntu-24.04, head 88d7cd23): 24 tests, package 358,945 B sha256 2640bb0f4f334c9e1c1411e00375f9f380fb6470a712c15ffbb238bf6541dc32, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 37 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.43"
 published = "2026-12-23"
 game = "26.3"
@@ -273,17 +281,17 @@ sha256 = "65651a995e9ff33cefb2e05fd68353f57ac30ee973f0da9311731efe9e57e5bd"
 changelog = """MysticalAgriculture 0.2.2 recut + tier-1 inferium farmland @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49600370811 SUCCESS route github/full GHcore91 Circle29631/30000 (first49598346115 new silk break crop above farmland harness cell cleared product unchanged): gate no Next-slice heading notes scoped Gaps bullet2 quoted inferium+essence farmland tiers crafting/moisture/watering-can refill drop formula accepts runtime::Ground only pure tests tiers today licence0 dispatch0 manifest retired0a875da v0.2.1 30400B bdb1fb31 recut required registry main head0.2.1 no open submit PR (#1809 MERGED) repo AdLf0208/mystical_agriculture exists. Landed repin-port.sh --bump patch --apply 0.2.1->0.2.2 unused main + tier-1 inferium_farmland farmland template jar blockstate/models verbatim tags shapeless silk/dirt+25%essence loot no Rust change carry TDD red --check exit1 12pending -> green51files0pending data_shape5/5 blocked(custom recipe type mysticalagriculture:farmland_till) pin NotMatchable notes2221 blocked(watering_can) tiers2-5 not ported. Evidence ladder0x 9tests farmland PASS moisture7 bound crop planted silk->1 farmland plain->dirt+5essence20 headline green SELFTEST FAIL age-7 crop dropped1 selftest expects0 EXIT1 no e2e-shots text only. Package34016B 65651a99 x2 identical deployed root check/fits0 gates slice0 e2e strict0 verify1of1 skills PASS cleanup target36K tmp deleted report var/migration/slice-mysticalagriculture-repop.md publishable yes Update fresh manual gh (no open PR checked)."""
 
 [[versions]]
-version = "0.2.0"
-published = "2026-11-10"
-game = "26.3"
-file = "mysticalagriculture.hmod"
-sha256 = "0d6c760670641b4d6aa84e122e82c62e571e85cfaa4cf6e99957452fbe3bcaee"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.1"
 published = "2026-11-21"
 game = "26.3"
 file = "mysticalagriculture.hmod"
 sha256 = "bdb1fb31d9b6d5db40e8057626cfdd0541b01418ef7345be33badbce432e38d1"
 changelog = """Slice 2, the carried crop loot table in 26.3's dialect, the port's first SDK-format in-game leg — and a measurement that corrects an assumption the campaign was working from. The table is converted to 26.3's singular `condition` with `match_block`, matching vanilla's own `wheat.json`. But running the published 0.2.0 package's own bytes at this pin shows the old array form **still rolled correctly** — age 7 gave 1 essence and 1 seed, age 0 gave 0 essence and 1 seed — so this is dialect parity, not a behaviour repair, and `notes.md` records the measurement instead of the claim it was briefed with. The leg is the port's first SDK-format run: the crop drops its essence and seeds through the native hook, a content-only copy proves the table on its own, and both legs carry a selftest that inverts the expectation."""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-10"
+game = "26.3"
+file = "mysticalagriculture.hmod"
+sha256 = "0d6c760670641b4d6aa84e122e82c62e571e85cfaa4cf6e99957452fbe3bcaee"
+changelog = """First release"""
