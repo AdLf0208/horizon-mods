@@ -40,6 +40,14 @@ categories = ["technology"]
 tags = ["port", "crafting", "automation"]
 
 [[versions]]
+version = "0.2.24"
+published = "2026-12-25"
+game = "26.4.1"
+file = "integratedcrafting.hmod"
+sha256 = "4a0a8a945b90e2a9107fbe8b2cff738fc79ec3d047e25fcd625f590b9632ab9f"
+changelog = """The interface draws its own title and "Inventory" label (Screen.own_labels true) in screen_draw, in the carried jar panel's dark inlay 85,85,85 instead of Horizon's plain label grey 64,64,64. Proven in game under --offscreen (hosted run 51676781390, package 102321 B, sha256 4a0a8a945b90e2a9107fbe8b2cff738fc79ec3d047e25fcd625f590b9632ab9f): the title row at GUI (8,6).. read 1701 pixels of 85,85,85 and 0 of 64,64,64, and the Inventory row at (8,73).. read 936 and 0, where the previous package read 0 and 1701 / 0 and 936; the inverted leg expects Horizon's grey and fails naming the observed 1701 / 0. Re-cut already at Horizon ee172b7 + mixins 4b21053b, launcher 0.2.123, game 26.4.1; 137 unit tests passed, clippy 0 warnings, check/fits exit 0, package built twice byte-identical."""
+
+[[versions]]
 version = "0.2.23"
 published = "2026-12-24"
 game = "26.4.1"
