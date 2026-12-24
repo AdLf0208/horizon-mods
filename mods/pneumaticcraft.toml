@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.21"
+published = "2026-12-24"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "a1cc589967a49b907822ab8a7b008214c0440973870922f4a7c537c63ec88e29"
+changelog = """pneumaticcraft 0.2.21: the assembly system — adds pneumaticcraft:assembly_controller, assembly_platform, assembly_drill and assembly_laser plus the assembly_program_drill and assembly_program_laser items; the controller is a 2,000 mL tier-one air handler (3.5 bar minimum, 2 mL per executing tick) that finds the platform and its drill or laser beside it, runs the installed program and drives the six-step drill or 105-step laser arm until the platform's stack matches one of the jar's four drill or four laser recipes and is replaced by its output. Hosted green run 51448692661 (GitHub ubuntu-24.04): 166 tests, 29 e2e phases, package 538,107 B sha256 a1cc589967a49b907822ab8a7b008214c0440973870922f4a7c537c63ec88e29, default e2e PASS EXIT:0, inverted SELFTEST fails at the drill PASS/EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions (sha256 hashes and verdict in VISUAL-VERDICT.txt), PNGs deleted."""
+
+[[versions]]
 version = "0.2.20"
 published = "2026-12-23"
 game = "26.3"
@@ -153,17 +161,17 @@ sha256 = "e1f9fef2e3ea4932b35e50bab776f6465ac7ceb1968650f9bc144ca799bb4eb0"
 changelog = """PneumaticCraft 0.2.2 recut + pneumatic wrench @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49667256468 SUCCESS route github/full GHcore87 Circle29631/30000 released0.2.110 (resume prior attempts49599475448 interact EXIT1 49606356867 rc1 49609362367 links2 49611646659 compile101 49617762106 launch EXIT3 + this session49642869580 TubePart attached twice dump 49644217356/49646912561/49649495730 PCW core-south closed8/49654555998/49656028714/49657481621 PCW east closed32 links1/49658851343/49660578351 PCT diag/49662309000 PASS template SELFTEST env bug kept; first green49664305475 identical bytes): gate no Next heading scoped first Gaps row wrench expressible modules blocked(menu/BE-inventory) camouflage blocked(custom model loader) waterlogging blocked(pipe template) junction not carried licence0 dispatch0 manifest0.2.1@0a875da retired recut repin 0.2.2@7ec3f5b46c/e59da909 merge only #1994 MERGED main0.2.1 0.2.2 unused repo AdLf0208/pneumaticcraft_repressurized. Landed split TubePart/TubeBlockPart duplicate refused BE-only never reaches use_item_on ctl look-at arm+use-item merged-outline centre tube-tick CLIENTS|KNOWN_SHAPE Pipe neighbour updates flipped closed fixed control socket-death wait REGFILTER_SELFTEST->SELFTEST alias FAIL re-print after dump. Evidence fmt/unit40/clippy0 PASS FE/air pair + wrench closes tube side links2->1 next tube auto-closes links1 closed tube does not vent EXIT0 SELFTEST FAIL ring kept4000mL expected EXIT1 no e2e-shots headless. Package234682B e1f9fef2 x2 cmp identical deployed root version0.2.2@7ec3f5b check0 gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target1.8G tmp230K deleted report var/migration/slice-pneumaticcraft-repop.md publishable yes (GPL source travels) Update fresh manual gh (no open PR checked; main head0.2.1-at-gate; 0.2.2 record anchored on latest main)."""
 
 [[versions]]
-version = "0.2.0"
-published = "2026-11-10"
-game = "26.3"
-file = "pneumaticcraft.hmod"
-sha256 = "d10319383b43121399194569ac1faf8e1e7800e53677725a98abfd12e74f56eb"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.1"
 published = "2026-11-21"
 game = "26.3"
 file = "pneumaticcraft.hmod"
 sha256 = "5daf76015e34001b741b9dfbc7f7d656c779d63d6bed0371c10f323674f53fbd"
 changelog = """Slice 2, pressure tubes and the network between them: the three tubes, their six-sided connection state, per-tube volumes and tiers, network dispersion by volume, and the dead-end leak. Deferred within the same gap line: the pneumatic wrench and closed sides, tube modules, camouflage, waterlogging and the junction. One trap is recorded for every future cable-like port: a block-entity write made **during** a tick is overwritten by that entity's own write-back — a four-handler network at 25 bar lost about 200,000 mL in 40 ticks that way — so the port now applies writes in `level_tick_post` as deltas on the target's current value. Proven in game: a pair moves 2,216 mL for 5,560 FE in 139 ticks; a chain at 24.90 bar feeds a dynamo from 3,648 to 9,490 FE; a ring of four splits 4,000 mL into four 1,000 mL tubes; a dead end vents to 16 mL over 221 ticks; and each tube tier keeps upstream's volume when it is alone."""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-10"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "d10319383b43121399194569ac1faf8e1e7800e53677725a98abfd12e74f56eb"
+changelog = """First release"""
