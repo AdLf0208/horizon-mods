@@ -41,6 +41,14 @@ categories = ["storage", "technology"]
 tags = ["port", "storage", "ender-chest", "dimensional"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-25"
+game = "26.4.1"
+file = "dimstorage.hmod"
+sha256 = "4404a3f27003be94972f63d5e1f734c75404e5d6bb74ea66e2563c7b0bb2ef74"
+changelog = """0.2.37 — re-cut for Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + mixins 4b21053b491513f3991272cca1898e39889de06c (launcher 0.2.123, game 26.4.1; supersedes 0.2.36 on c666da0/26.3). Package: dimstorage.hmod, 161,931 B, sha256 4404a3f27003be94972f63d5e1f734c75404e5d6bb74ea66e2563c7b0bb2ef74. Adapted to the breaking ee172b7 surface: mod_api::ScreenSlot was removed (Screen.slots is now Vec<Option<[f32; 2]>>, built by the new unit-tested chest_screen_slots() helper) and ModContainer.facing was removed from both container declarations. Proves the chest's vanilla-path interactions on its own dimstorage:dim_chest menu type (which replaced minecraft:generic_9x6 in 0.2.36): a hopper under a chest on a fresh channel pulls 3 emeralds deposited through the chest's 54-slot menu while another channel keeps its own 2 diamonds; a comparator beside a chest holding 1 emerald drives its wire to power 1 and 0 beside an empty one (vanilla barrel control echoes 1); a shift-click in the chest's own menu quick-moves slot 300's 5 emeralds into the player inventory, with /dimstorage info reading 0/54 slots. The 54-slot screen layout is pinned by a new unit test. Hosted proof (branch test/github-actions-dimstorage @ 829a4dc): ladder green on run 51673940284 with 87 unit tests passed (0 failed), 0 clippy warnings, package built twice byte-identical, check and fits EXIT:0; default e2e PASS + EXIT:0 (SHOT_GATE=PASS frames=49). Named inverted leg SELFTEST=chestvanillapaths on run 51678174341 EXIT:1 (FAIL: expected 0 x minecraft:emerald at 0,99,92; got [{"count":3,"item":"minecraft:emerald"}]). 4 frames read-open against the parsed assertions (menu with 5 emeralds, after-move empty slot with 5 emeralds in the hotbar, small red indicator lamp, 26.4.1 red gift chest), verdict + sha256 hashes recorded and all PNGs deleted locally."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-23"
 game = "26.3"
