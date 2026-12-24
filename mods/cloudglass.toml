@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-24"
+game = "26.3"
+file = "cloudglass.hmod"
+sha256 = "457b913c12a9be0bca51096c4410f492223cac0a6bb4adf9cf01c616d2dffb90"
+changelog = """cloudglass 0.2.6: ee172b7 re-cut and a real filled-map pixel readout for the map_color part — /cloudglass map <pos> [map_id] now reads LevelRef::map_data (MapState.colors 128x128 packed pixels) via new pure helpers map_pixel_index/map_pixel_id/map_pixel_shade (18 tests), decoding explicit-id and held filled maps to pixel, pixel_id and pixel_rgba; phase asserts orange cloud glass reads pixel_id 61 (state alone 15), white 8, stone differential 11, with SELFTEST=map inverting the orange claim. Hosted green runs 51611514508 and 51614682209 (GitHub ubuntu-24.04): 18 tests, package 73,423 B sha256 457b913c12a9be0bca51096c4410f492223cac0a6bb4adf9cf01c616d2dffb90, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 16 frames read-open across both runs with sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-23"
 game = "26.3"
@@ -55,12 +63,12 @@ sha256 = "8b21c75aa48eaf5dd76f8948758ca5cfe48c53d43315026e1b3c4e6ce3dbc9e8"
 changelog = """CloudGlass 0.2.3 recut + beacon tint/note-block parts @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49686291110 SUCCESS route github/full override (auto-route circle spend-Circle-first, circle dispatch HTTP403 recorded, GHSLICE_BACKEND=github quoted) released0.2.110 (TDD red49666145638 white beam above orange block): gate notes-tail verbatim no remaining family implementable except two cosmetic content-schema gaps blocked(content-schema) by design not work licence0 dispatch0 manifest0.2.2@0a875da retired 59244B bc86c31e recut 7ec3f5b re-gate: no instrument field BlockProperties but note_block_play mutable NoteInstrument::Hat + beacon_color_multiplier BlockPart exist -> both landed native glue bump0.2.3. Landed runtime beacon_color + beam part all16 blocks is_cloud_glass + note_block_play hat hook tests10->12. Evidence PASS beacon red-minus-blue air-11.9 glass-12.7 orange57.7 note reply instrument=harp cloud... stone basedrum tint eye150.8 vs off219.5 EXIT0 SELFTEST FAIL white dropped1 expected nothing EXIT1 screenshots read-opened orange beam/full orange eye sha manifest notes PNGs deleted blocked proof blocked(ctl-sound-observation) no ctl readout names played sound hat unit-proven play path proven note state template harp deviation recorded. Package62342B 8b21c75a x2 identical deployed root version0.2.3 check0 gates slice0 e2e10strict0 verify1of1 skills PASS cleanup tmps shots5runs deleted report var/migration/slice-cloudglass-topup.md publishable yes Update fresh manual gh unless open PR at publish. Port complete pending pin instrument field confirmation."""
 
 [[versions]]
-version = "0.2.0"
-published = "2026-11-10"
+version = "0.2.2"
+published = "2026-11-21"
 game = "26.3"
 file = "cloudglass.hmod"
-sha256 = "4a8b9fb7617faacad05ce489793d47a321a528fd2290cc7549671837b40bc497"
-changelog = "First release (port 0.1.0: the sixteen carried blocks, their items, recipes, drops and walking behaviour, all inside one .hnmod)"
+sha256 = "bc86c31e60c7f540329ed01dbf3bf03c2a920b822084ba3763e59780e9fc6f06"
+changelog = """Slice 2, the eye overlay: standing in cloud glass now tints the whole frame, which is the one behaviour the port was missing and the only reason the mod exists visually. The colour is the block's own declared tint at half alpha, drawn over the frame. Proven where it has to be proven — in pixels, since no registry or command read can see an overlay: with cloud glass only at the player's eye the frame moves 154.8 toward the tint, with vanilla glass at the eye it stays at 222.3, and with cloud glass only at the feet it stays at 242.6, so an implementation that reads the wrong block position fails rather than looking plausible. The previous package fails the same assertion at the same spot. One honest deviation is recorded: the SDK has no layer above the camera overlays, so the fill draws in the crosshair layer in first person and the hotbar layer elsewhere, which is the same paint position as upstream's own choice."""
 
 [[versions]]
 version = "0.2.1"
@@ -68,12 +76,12 @@ published = "2026-11-20"
 game = "26.3"
 file = "cloudglass.hmod"
 sha256 = "af0a220fda3d19b06fe3803d56cacdd84d0140f50687bf8084476dd5f8effc5c"
-changelog = "Slice 2: the in-game leg, and with it the parity coverage — all 16 variants placed and read back, all 16 loot tables mined for their self-drop, all 31 carried recipes crafted with their ingredients consumed (two stick controls stay empty), the two content tags matched positively and negatively, and collision measured against vanilla glass. The eye tint remains a recorded gap."
+changelog = """Slice 2: the in-game leg, and with it the parity coverage — all 16 variants placed and read back, all 16 loot tables mined for their self-drop, all 31 carried recipes crafted with their ingredients consumed (two stick controls stay empty), the two content tags matched positively and negatively, and collision measured against vanilla glass. The eye tint remains a recorded gap."""
 
 [[versions]]
-version = "0.2.2"
-published = "2026-11-21"
+version = "0.2.0"
+published = "2026-11-10"
 game = "26.3"
 file = "cloudglass.hmod"
-sha256 = "bc86c31e60c7f540329ed01dbf3bf03c2a920b822084ba3763e59780e9fc6f06"
-changelog = """Slice 2, the eye overlay: standing in cloud glass now tints the whole frame, which is the one behaviour the port was missing and the only reason the mod exists visually. The colour is the block's own declared tint at half alpha, drawn over the frame. Proven where it has to be proven — in pixels, since no registry or command read can see an overlay: with cloud glass only at the player's eye the frame moves 154.8 toward the tint, with vanilla glass at the eye it stays at 222.3, and with cloud glass only at the feet it stays at 242.6, so an implementation that reads the wrong block position fails rather than looking plausible. The previous package fails the same assertion at the same spot. One honest deviation is recorded: the SDK has no layer above the camera overlays, so the fill draws in the crosshair layer in first person and the hotbar layer elsewhere, which is the same paint position as upstream's own choice."""
+sha256 = "4a8b9fb7617faacad05ce489793d47a321a528fd2290cc7549671837b40bc497"
+changelog = """First release (port 0.1.0: the sixteen carried blocks, their items, recipes, drops and walking behaviour, all inside one .hnmod)"""
