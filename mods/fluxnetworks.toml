@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-24"
+game = "26.4.1"
+file = "fluxnetworks.hmod"
+sha256 = "05196517312bb0576fb80c76d75542835b2cf8ee8c664be6626578066411f99c"
+changelog = """Device comparator signal and 26.4.1 re-cut (0.2.40): flux devices now answer a comparator beside them with their buffer's fill strength (0 to 15, the same value the /fluxnetworks info comparator column prints), announced only when the strength changes (runtime comparator_strength/comparator_announce, COMPARATOR table + reconcile_comparators in level_tick_post with update_neighbors(OutputSignal), DevicePart/ControllerPart has_analog_output/analog_output). Re-cut to Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1; SDK migration (Screen.slots Option<[f32; 2]> without ScreenSlot, no facing on ModEnergyBuffer/ModContainer, block_entity_capability_offer, neighbor_changed on LevelTicksHost). Proven in game (hosted green 51622456751, family inversion 51627760935 SELFTEST=comparator FAIL EXIT:1): a basic storage read wire 0/8/15 with lamp off/on/on at 0/1,000,000/2,000,000 FE, readout comparator equal at every step, and the same rig read a vanilla chest 0 empty and 1 with one diamond; 144 tests (+2), fmt/clippy 0 warnings, package x2 byte-identical 241,591 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST EXIT:1, SHOT_GATE=PASS 25 frames each run read-open/verdict/PNGs deleted. Package sha256 05196517312bb0576fb80c76d75542835b2cf8ee8c664be6626578066411f99c."""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-23"
 game = "26.3"
