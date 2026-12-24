@@ -1,0 +1,41 @@
+id = "powah_horizon"
+kind = "native-mod"
+name = "Powah! Horizon"
+summary = "Unofficial port of Powah! Rearchitected: generators, reactor, energy cells, cables, ender network, energizing and wireless charging."
+description = """
+An unofficial native Rust port of [Powah! (Rearchitected)](https://github.com/Technici4n/Powah) for Horizon on Minecraft 26.4.1, made from the original's 26.3 branch. It uses the original's textures, models, translations, recipes and loot tables, and keeps its numbers, its `powah:` ids and its quirks.
+
+### What's in it
+
+- **Generators:** Furnator, Magmator, Thermo Generator, Solar Panel and the Reactor, in seven tiers.
+- **Storage and transport:** Energy Cells, batteries, Energy Cables, Ender Cells and Ender Gates with their channels.
+- **Charging:** Energy Hopper, Energy Discharger and Player Transmitter with its Binding Cards.
+- **Energizing:** the Energizing Orb and Rods, with the original's recipes.
+- **The rest:** the Wrench, materials, uraninite ore generation, recipes, loot and advancements.
+
+### Good to know
+
+- Don't turn it on together with the registry's `powah`: that is a different, independent port that owns the same ids. Moving a world from it hasn't been tested, so back the world up first.
+- It is a native mod: the launcher compiles it for your instance and its code runs with your rights. It makes no network requests.
+- Not there: the guidebook's pages (they need GuideME), waterlogging, Curios slots, and data packs adding heat sources or coolants. The [README](https://github.com/SmileZ115/powah_horizon#differences-from-the-original) lists the differences.
+
+### Credits and licence
+
+Powah! was created by owmii and is maintained by Technici4n, with shartte and other contributors; its textures are by the original's artists, among them Cyn and SammySemicolon. The original and this port are LGPL-3.0-only. Unofficial: not made or supported by Powah!'s authors, so please report problems [to this port](https://github.com/SmileZ115/powah_horizon/issues).
+"""
+authors = ["owmii", "Technici4n", "shartte", "SmileZ115"]
+owners = ["SmileZ115"]
+owner_ids = [86538154]
+license = "LGPL-3.0-only"
+source = "https://github.com/SmileZ115/powah_horizon"
+icon = "icons/powah_horizon.png"
+categories = ["technology"]
+tags = ["powah", "port", "energy", "generators", "reactor", "cables", "storage", "wireless"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "powah_horizon-0.1.0.hmod"
+sha256 = "9a99c8f571c9b01ffedde14928ef68c8b1e3a6865a449ebf07bb597f9ace8ee4"
+changelog = "First version, for Horizon Nightly 2026-12-24 (ee172b7, Minecraft 26.4.1)."
