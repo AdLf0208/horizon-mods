@@ -32,6 +32,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-24"
+game = "26.4.1"
+file = "rftoolsbase.hmod"
+sha256 = "8ce24f2730137972ffc754b58fcf6530dec03da5f3acd201831b9021f13fe294"
+changelog = """Rftoolsbase re-cut from c666da0 to ee172b7 + mixins 4b21053b (launcher 0.2.123, game 26.4.1) and rebuilt hosted: adapted src/lib.rs to Screen.slots Vec<Option<[f32; 2]>> and removed ModContainer/ModEnergyBuffer facing fields; no product behaviour changed. Hosted green run 51654464653 (GitHub ubuntu-24.04): 93 tests passed, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 114,644 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0 (A-AN including AM screen energy=600 capacity=60000 mode=power and stone control energy=none), inverted SELFTEST EXIT:1, 24 frames read-open with verdict recorded and PNGs deleted, SHOT_GATE=PASS. Monitor-log GUI re-check reproduced blocked(no-client-text-readout) at ee172b7; other standing blocked rows unchanged (no-cross-mod-api, capability-reconfigure, no-smartwrench-selector-block, no-open-book-handle, beacon/lectern/jukebox shapes). Package sha256 8ce24f2730137972ffc754b58fcf6530dec03da5f3acd201831b9021f13fe294."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-23"
 game = "26.3"
