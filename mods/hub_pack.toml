@@ -1,21 +1,27 @@
 id = "hub_pack"
 kind = "modpack"
-name = "Hub Server Pack"
-summary = "The client mods for the Hub server in one install: login check, server keys and perk screens, stack sizes, building, schematics, Create and a map."
+name = "Progress: Server Pack"
+summary = "The client mods of the Progress server in one install: login check, keys and perk screens, stack sizes, building, schematics, Create and a map."
 description = """
-One install for players of the Hub server (Horizon Nightly 2026-12-06, `11cd443`). It installs 8 mods, all from the Horizon registry, pinned by version:
+One install for players of the Progress server. It installs 8 mods, all from the Horizon registry, pinned by version and checksum (version 2.0.0, for Horizon 26.4.1):
 
-- **AuthMe (device + key)** (`hub_authme`): the server's access check;
-- **Server Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
-- **Stack Optimized** (`stackoptimized`): the server's stack sizes;
-- **Effortless Building (Hub)** (`hub_effortless`): build modes, opened by the server per player;
-- **Horizonmatica** by keksi2k, with **Perk Gate: Horizonmatica printer** (`perkgate_horizonmatica`);
-- **Hub Atlas** (`hub_atlas`): minimap and world map, surface only;
+- **Progress: Login** (`hub_authme`): the server's access check;
+- **Progress: Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
+- **Progress: Stack Sizes** (`stackoptimized`): the server's stack sizes;
+- **Progress: Building** (`hub_effortless`): build modes, opened by the server per player;
+- **Horizonmatica+** (`horizonmatica_plus`, from keksi2k's Horizonmatica), with **Progress: Printer Gate** (`perkgate_horizonmatica`);
+- **Progress: Atlas** (`hub_atlas`): minimap and world map, surface only;
 - **Create** (`create_rs`) by leanwrldd.
 
-Every mod is its own registry project, with its own page, source and licence. The only override turns Horizonmatica's selection stick off (its `tool` setting), as on the server.
+The same set comes as the mod `progress`. Every mod is its own registry project, with its own page, source and licence. The only override turns Horizonmatica+'s selection stick off (its `tool` setting), as on the server.
+
+**Version 2.0.0 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 (then "Hub Server Pack") is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
 
 Install the pack, press Build and confirm the native-code warning: native mods run with your account's permissions. Some of these mods only do something on a server that runs their server half. The full list is in the source repository.
+
+## Multiplayer warning
+
+The pack brings a minimap and world map, building helpers and a schematic printer. They are meant for the Progress server, where the server decides who may use them. Other servers may forbid such tools or flag them with their anticheat: check a server's rules before using them anywhere else.
 """
 authors = ["roman25565"]
 owners = ["roman25565"]
@@ -24,7 +30,15 @@ license = "MIT"
 source = "https://github.com/roman25565/hub-pack-horizon"
 icon = "icons/hub_pack.png"
 categories = ["multiplayer"]
-tags = ["server", "survival", "building", "map", "create"]
+tags = ["progress", "server", "survival", "building", "map", "create"]
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hub_pack-2.0.0.hpack"
+sha256 = "299e3eff95583c686a897c6c606e42a090cb83a254cfbc267a038143b5ba5fe3"
+changelog = "The 26.4.1 set, renamed Progress: Server Pack: new versions of our mods, Horizonmatica+ 0.6.2 instead of keksi2k's Horizonmatica (26.3 only), create_rs 0.1.10. Needs launcher 0.2.125+."
 
 [[versions]]
 version = "1.0.0"
