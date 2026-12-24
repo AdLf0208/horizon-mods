@@ -1,0 +1,37 @@
+id = "autopickup"
+kind = "mod"
+name = "AutoPickup"
+summary = "What you break, kill or harvest goes straight into your inventory, and only yours."
+description = """
+Block drops, mob loot and experience go straight to the player who earned them, instead of lying on the ground.
+
+- Picks up block drops, block XP, mob loot and mob XP. Each can be turned on or off.
+- Loot from a mob several players fought can be split between them.
+- The contents of broken chests, chest boats and minecarts go to whoever broke them.
+- If your inventory is full, what doesn't fit drops as usual.
+- `/autopickup gui` opens a menu with your own settings. Operators also get the server's settings and each player's overrides.
+
+It runs on the server side only: single player, a LAN host or a dedicated server. Players who join don't need it. Java players who have the Java version can use its own settings screen and toggle key.
+
+It works with tree, vein and harvest mods, tested with Panda's Falling Tree's, Vein Miner, Horizon Ultimine, Tree Feller, VeinSweep, Prismine, Right Click Harvest and Right-Click Crops. Items go to the inventory, not into a backpack.
+
+**Multiplayer:** it only works where the host has installed it, and does nothing on other servers. Some servers may disallow mods like this, so check the rules first.
+
+This is the Horizon version of my Java mod, [Simple AutoPickup](https://github.com/Lukarbonite/AutoPickup), with the same settings, commands and config files.
+"""
+authors = ["Lukarbonite"]
+owners = ["lukehinojosa"]
+owner_ids = [89804715]
+license = "AGPL-3.0-only"
+source = "https://github.com/Lukarbonite/AutoPickup/tree/multi-version/horizon"
+icon = "icons/autopickup.png"
+categories = ["utility", "game-mechanics"]
+tags = ["port", "server-side", "loot", "inventory"]
+
+[[versions]]
+version = "1.4.21"
+published = "2026-12-24"
+game = "26.4.1"
+file = "autopickup-horizon-1.4.21.hmod"
+sha256 = "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872"
+changelog = "First Horizon release."
