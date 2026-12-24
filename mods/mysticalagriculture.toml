@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-25"
+game = "26.4.1"
+file = "mysticalagriculture.hmod"
+sha256 = "3e6c8c0380c0227757cccefa55b9b04de4c04dd8787838715d43a23c303f6015"
+changelog = """The imperium growth accelerator (tier 4, range 36): on its scheduled tick it steps the first bonemealable block in the column y+2..=38 above it, drops itself when broken, and is crafted from imperium essence, stones and an imperium gemstone (3 at a time); the imperium gemstone (prosperity gemstone + 2 imperium essence) is carried with it. Re-cut to SDK ee172b7 / game 26.4.1. Hosted proof: run 51672015421, fmt/unit (25 passed)/clippy (0 warnings)/package build x2 byte-identical/check/fits EXIT:0, default e2e PASS + EXIT:0 (accelerated age 2 > control age 0; crop 39 above stayed 0; 1-of-itself break; all recipes with empty controls), inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=38. Package sha256 3e6c8c0380c0227757cccefa55b9b04de4c04dd8787838715d43a23c303f6015 (363829 bytes). The supremium and awakened supremium accelerators stay gaps."""
+
+[[versions]]
 version = "0.2.44"
 published = "2026-12-24"
 game = "26.4.1"
