@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.25"
+published = "2026-12-24"
+game = "26.4.1"
+file = "enderstorage.hmod"
+sha256 = "dceadb3612495f4648821fcb1e3d981618879ec8891df98e05234b284058b40a"
+changelog = """enderstorage 0.2.25: ee172b7 re-cut and hosted re-proof of the crafted ender tank, ender pouch and pouch menu — the container declaration drops the removed ModContainer.facing field (world-fixed 27-slot store), and the carried ender_tank/ender_pouch shaped recipes are re-proved in a real crafting table (ingredients consumed, grid emptied, wrong-pattern controls empty, crafted pouch opens its 27-slot menu). Re-gated blocked(dye-pad-subhit-region) and blocked(cauldron-whole-level-fill); grid crafting carrying wool colours/recolour_recipe is unblocked at ee172b7 by prepare_item_craft_result. Hosted green runs 51605117321 plus named inversions 51610002844 (SELFTEST=crafttank) and 51625642298 (SELFTEST=craftpouch) on GitHub ubuntu-24.04: 93 tests, package 95,061 B sha256 dceadb3612495f4648821fcb1e3d981618879ec8891df98e05234b284058b40a, default e2e PASS EXIT:0, both named inversions EXIT:1, 68 frames read-open across the runs with sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.24"
 published = "2026-12-23"
 game = "26.3"
@@ -54,7 +62,9 @@ published = "2026-12-18"
 game = "26.3"
 file = "enderstorage.hmod"
 sha256 = "b31f9e326afb4aee9963bb85ac12b2397346f6a9fa806ef0243c5c2d2ed48446"
-changelog = """Add the chest lid animation: runtime::lid_step / lid_x_rot_at (vanilla ChestLidController 0.1/tick + cubic angle from upstream TileEnderChest.getRadianLidAngle), support LidAnim/lid_angle via BlockEntityDrawContext animation_time/partial, mod_container_viewers -> chest open property via set_block_property, e2e lid leg with panorama world views and tealbox classifier, 3 new tests. Lid leg: open=true while menu open / open=false after, teal box closed n=19850 h=187 | open n=29990 h=197 | closed again n=19850 h=187.\n\nProven hosted: red 50368119050 unit EXIT:101 E0425 lid_step x4 + lid_x_rot_at x4; green 50374247222 and final package run 50378946570 at 7ec3f5b: 92 unit tests pass (was 89), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1. Package 92,897 B sha256 b31f9e326afb4aee9963bb85ac12b2397346f6a9fa806ef0243c5c2d2ed48446."""
+changelog = """Add the chest lid animation: runtime::lid_step / lid_x_rot_at (vanilla ChestLidController 0.1/tick + cubic angle from upstream TileEnderChest.getRadianLidAngle), support LidAnim/lid_angle via BlockEntityDrawContext animation_time/partial, mod_container_viewers -> chest open property via set_block_property, e2e lid leg with panorama world views and tealbox classifier, 3 new tests. Lid leg: open=true while menu open / open=false after, teal box closed n=19850 h=187 | open n=29990 h=197 | closed again n=19850 h=187.
+
+Proven hosted: red 50368119050 unit EXIT:101 E0425 lid_step x4 + lid_x_rot_at x4; green 50374247222 and final package run 50378946570 at 7ec3f5b: 92 unit tests pass (was 89), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1. Package 92,897 B sha256 b31f9e326afb4aee9963bb85ac12b2397346f6a9fa806ef0243c5c2d2ed48446."""
 
 [[versions]]
 version = "0.2.17"
