@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-24"
+game = "26.4.1"
+file = "neovitae.hmod"
+sha256 = "91f3820c6ada756d8aae780b27ec63d8af01f5ba9f114a8432973e251d5f5587"
+changelog = """neovitae 0.2.39: ee172b7 re-cut and the Inscription Tool: Air altar recipe — AIR_SCRIBE_TOOL constant plus the carried air_scribe_tool item (model, texture, item definition, registration, lang, tab) and the jar's air_tool recipe (one ghast tear, 1,000 LP, 5 a tick, minTier 2); spikes migrate to neighbor_changed_v2 and ModContainer drops facing; phase AU crafts the tool on the mage altar (lp 0, slot neovitae:air_scribe_tool x1), the zero-ghast-tear control keeps the slot empty and the apprentice differential keeps the ghast tear with lp 1000, with SELFTEST inverting the tool slot. Hosted green run 51631242279 (GitHub ubuntu-24.04, head f4db415): 134 tests, package 270,844 B sha256 91f3820c6ada756d8aae780b27ec63d8af01f5ba9f114a8432973e251d5f5587, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 36 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.38"
 published = "2026-12-23"
 game = "26.3"
@@ -258,17 +266,17 @@ sha256 = "516a6c809d4b10f58231482bd087b2a3b02817f2b47420692d3a195a947948ca"
 changelog = """NeoVitae 0.2.3 recut + reserve auto-move @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49792025650 SUCCESS route github override (gate route GH circle token invalid/suspended, dispatch router flipped circle HTTP401 twice -> --backend github same branch; red49790008667 E0599 no method move_reserve EXIT101): gate no Next-slice tail next workable Gaps row verbatim reserve auto-move tier-0 bootstrap leech licence0 dispatch0 manifest0.2.2 at retired0a875da package57571B e0453f44 recut repin-port --bump patch 0.2.3 pin7ec3f5b SDK staged e2e shared-pair refs horizon-7ec3f5b CLONE layout-portable Cargo version synced no pin breakage 29-test baseline passed unchanged. Family AraVitaeTile.tickReserve landed. Evidence fmt0 31 tests clippy0 EXIT0 e2e PASS EXIT0 phase I reserve200 full tank then lp200 reserve0 after emptying differential inverted SELFTEST FAIL tank200 expected201 EXIT1. Package57960B 516a6c80 x2 cmp identical deployed root version0.2.3 inside check0 fits --build made-for0 verify1of1 31tests clippy0 skills gate. Gates slice strict0 e2e7/7 skills strict PASS. Cleanup upstream clone66M tmp build60K target60K deleted hosted-only. Report var/migration/slice-neo_vitae-topup.md."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "neovitae.hmod"
-sha256 = "3f0e610056b6fa12a56cb0f733d81108d0bb8507e97de37563423c15b9f1adb2"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.2"
 published = "2026-11-21"
 game = "26.3"
 file = "neovitae.hmod"
 sha256 = "e0453f447ebc0db5e3111b7f237b03038ebfde43d26784875c01f1b042a26d57"
 changelog = """Carry-dialect repair: four loot tables were in the 1.21.1 dialect — the array `"conditions"`, `bonus_rolls` and `1.0` rolls — so those blocks dropped nothing. Converted to 26.3's singular `"condition"` and integral rolls, and `rune_blank` now drops itself beside a vanilla control that drops one. The port carries no crafting recipe (its altar crafting is its own path), so the in-game proof here is the drop family."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "3f0e610056b6fa12a56cb0f733d81108d0bb8507e97de37563423c15b9f1adb2"
+changelog = """First release"""
