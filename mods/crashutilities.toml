@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "commands"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-24"
+game = "26.3"
+file = "crashutilities.hmod"
+sha256 = "d3431c57d9658802519157a8ef36921ba701c256300844067f7b90a36fb8ec0b"
+changelog = """crashutilities 0.2.15: ee172b7 re-cut and census-propagation-drift probe — a TDD-red-first plain cu chunks counts implementation was probed in game and reverted because same-run census equality fails at ee172b7 (bylocation ENTITY_TICKING 227 vs counts ENTITY_TICKING 225, delta 2; FULL 0 vs absent), matching the pin's per-update ticket snapshot propagation; src/runtime.rs and src/lib.rs are byte-identical to 0.2.14 after revert, so the slice is an evidence-only re-cut on the new pin. Hosted green run 51616923323 (GitHub ubuntu-24.04): 64 tests, package 58,370 B sha256 d3431c57d9658802519157a8ef36921ba701c256300844067f7b90a36fb8ec0b, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 1 frame read-open against parsed assertions (iopen menu slot 300 diamond x3), sha256 and verdict recorded, PNG deleted; first run on the re-cut bytes."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-23"
 game = "26.3"
