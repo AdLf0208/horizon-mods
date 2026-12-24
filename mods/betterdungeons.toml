@@ -34,6 +34,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dungeons"]
 
 [[versions]]
+version = "0.2.11"
+published = "2026-12-25"
+game = "26.4.1"
+file = "betterdungeons.hmod"
+sha256 = "92de328f9472117b2e999c31b7a77c4a034ede05f0337f2ddda9fdf4146e781f"
+changelog = """Re-cut at the current campaign pin Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1 (from 7ec3f5b / 26.3). Package: betterdungeons.hmod, 537103 bytes, sha256 92de328f9472117b2e999c31b7a77c4a034ede05f0337f2ddda9fdf4146e781f (built twice byte-identical, cargo horizon-mod check and fits --build ee172b7 exit 0). Hosted proof: GitHub Actions run 51681962984 (ladder success, 66 unit tests, 0 clippy warnings, fmt clean; e2e success, PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=2 read-open and deleted). In-game at 26.4.1: /place structure betterdungeons:small_dungeon assembles the carried jigsaw templates (20 stone bricks, 4 polished andesite, 107 mossy cobblestone, 331 cave air, 1 skeleton spawner, 2 chests with minecraft:chests/simple_dungeon, yellow/cyan glass processed away), /betterdungeons status reports the registered types and 227 templates / 33 pools / 12 processor lists / 5-piece sample, and the unmodified control game refuses the structure with 26.4.1's registry message and places nothing. The e2e harness now captures offscreen frames in the default leg and accepts 26.4.1's control-refusal wording. The two known blocked rows (set_block outside chunk_box; yungsapi structure-tag consumer) were re-gated at ee172b7 and remain absent. Licence: LGPL-3.0-only (complete corresponding source in the port)."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-15"
 game = "26.3"
