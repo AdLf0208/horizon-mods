@@ -1,0 +1,77 @@
+id = "bedrock_miner"
+kind = "native-mod"
+name = "Auto Bedrock Breaker"
+summary = "Breaks bedrock with pistons and redstone torches, one block at a time or a whole area."
+description = """
+A port of the Fabric mod [Auto Bedrock Breaker](https://github.com/ItsTheLemon/Auto-Bedrock-Breaker) by LXYan2333 and ItsTheLemon ([source](https://github.com/ItsTheLemon/Auto-Bedrock-Breaker), GPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Bedrock can't be mined, but there is a known piston trick that removes it. By hand it needs fast and exact timing, and most tries fail. This mod does the trick for you.
+
+You hit a bedrock block once. The mod places a torch and a piston, breaks them at the right moment, and the bedrock is gone. Then it picks up the parts it placed. For a whole floor, you mark two corners and type one command. The mod then walks around in the box, mines, collects drops and eats until the box is empty.
+
+## Features
+
+- **One click per block.** Turn the mod on and hit bedrock with the attack button. The mod builds the piston trick, retries if it fails, and tells you above the hotbar what happened.
+- **Three ways to break.** *Vanilla Fast* is quick and works from above or below. *Vanilla All Direction* also works from the sides, but is slower. *Carpet Accurate* is for servers with Carpet Extra and accurate placement.
+- **Auto Mine.** Press Left Alt + B + A, and the mod breaks everything in reach inside your box while you walk around yourself.
+- **Full automation.** `/bedrockbreaker automate on` does the walking too. It finds its way, goes to the next spot, picks up drops, climbs out of pits, and stops when the box is clean.
+- **Clears the rest of the box.** By default it also mines every other breakable block in the box with your pickaxe. Turn off *autoMineClearNonTargets* to take only bedrock.
+- **Saves your pickaxe.** A pickaxe with 150 durability or less left is not used any more. The mod switches to the next good one, or stops and says so.
+- **Auto eat.** During the automation it pauses when you are 3 bars hungry and eats from your inventory. It likes golden carrots best and leaves harmful food alone.
+- **Status panel and overlay.** While the automation runs, a panel at the top left shows progress, time left, speed and pickaxe durability. The box, the route and the current blocks are drawn in the world.
+- **Limits you set.** Lists of allowed and blocked blocks, and areas outside of which the mod does nothing.
+- **Follows the server.** If the server has the original Bedrock Miner, its block lists count more than yours.
+
+## Getting started
+
+1. Put the mod in your mods folder and join a world in survival mode.
+2. Carry at least 2 pistons, a redstone torch, a slime block and an Efficiency V diamond or netherite pickaxe. You also need Haste II, for example from a beacon.
+3. Press **Left Alt + B + M** to turn the mod on.
+4. Stand next to bedrock with free space around it and hit it once.
+5. For an area, press **Left Alt + B + C** and open the *Auto Mine* tab. Stand in one corner and click *Set here* at *autoMinePos1*. Do the same in the other corner for *autoMinePos2*.
+6. Type `/bedrockbreaker automate on`. Stop it with `/bedrockbreaker automate off`.
+
+## Keys
+
+- **toggleEnabled** (`Left Alt + B + M`): Turns the mod on or off.
+- **openConfigGui** (`Left Alt + B + C`): Opens the settings.
+- **autoMineEnabled** (`Left Alt + B + A`): Turns Auto Mine on or off. Turning it on also turns the mod on.
+
+## Multiplayer
+
+It places and breaks blocks for you with a game trick. Many servers forbid that. It starts off. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- This is a port of the Auto Bedrock Breaker version, so it has the area automation that Fabric Bedrock Miner does not have.
+- It is a client mod only. It follows the lists of a server with the original mod, but can't be put on a server itself.
+- MaLiLib is built in. You do not install it or the Kotlin mod.
+- The mod needs free space next to the block for the piston and the torch.
+
+The original mod is Fabric-Bedrock-Miner by LXYan2333, itself a rework of earlier bedrock miner mods. Auto Bedrock Breaker is ItsTheLemon's own Fabric version of it, and this is the port of that version.
+
+Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa and sakura-ryoko (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker#readme).
+
+**Build requirement.** 1.1.0-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["LXYan2333 and ItsTheLemon", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "GPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker"
+icon = "icons/bedrock_miner.png"
+categories = ["utility"]
+tags = ["bedrock", "automation", "mining", "port"]
+screenshots = ["screenshots/bedrock_miner/work.jpg", "screenshots/bedrock_miner/work2.jpg", "screenshots/bedrock_miner/area2.jpg", "screenshots/bedrock_miner/config.jpg"]
+
+[[versions]]
+version = "1.1.0-h1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "bedrock_miner-1.1.0-h1.hmod"
+sha256 = "8c704b16857f00fad66e352d4b086182261422bb223a80febe97daca6ba5bcc9"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
