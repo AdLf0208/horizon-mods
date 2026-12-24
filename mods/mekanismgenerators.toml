@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mekanismgenerators.hmod"
+sha256 = "ed2ac99ef77e57a1bff73354655f4e1ce0424dcc91a9d0094ba202995e262e67"
+changelog = """mekanismgenerators 0.2.28: ee172b7 re-cut and the Solar Generator block-entity 10-box panel shape — runtime SOLAR_GENERATOR_SHAPE/solar_generator_shape with four tests, solar_generator publishes the shape via set_shapes and the declaration sets shapes_from_block_entity; the level reads upstream's 10-box outline/collision (union [0,0,0,16,8,16], volume 828 vs cube 4096) and a dropped player stops at 100.5 vs 101.0 on stone; ee172b7 adaptation removes ModContainer/ModEnergyBuffer facing fields and ScreenSlot; four obsolete neoforge:item_exists recipe conditions removed for 26.4.1. Hosted green run 51631911947 (GitHub ubuntu-24.04, head d7685663): 192 tests, package 278,520 B sha256 ed2ac99ef77e57a1bff73354655f4e1ce0424dcc91a9d0094ba202995e262e67, default e2e PASS EXIT:0, inverted SELFTEST=solar-shape EXIT:1, SHOT_GATE=PASS with 6 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-23"
 game = "26.3"
