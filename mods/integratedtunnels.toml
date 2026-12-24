@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-24"
+game = "26.4.1"
+file = "integratedtunnels.hmod"
+sha256 = "f0ce705259bdc7e16feaf64e7f206e0ffc9bf9ce16a83c15b72f0eaa6f558916"
+changelog = """integratedtunnels 0.2.34: ee172b7 re-cut and API adaptation — the three capability registrations move to the pin's lazy forms (block_capability_offer for ITEMS and FLUIDS, block_capability_offer_before_game for ENERGY with offer.offer(...)), ModEnergyBuffer.facing dropped, tools/e2e.sh repointed to horizon-ee172b7/26.4.1; DB16's filtered-slot-view behaviour is re-proved in game on ee172b7 (hopper inserts cobblestone past a dirt store under a cobblestone filter, then dirt merges after the filter is cleared). Hosted green run 51606431833 (GitHub ubuntu-24.04, head f2ecc87): 107 tests, package 152,663 B sha256 f0ce705259bdc7e16feaf64e7f206e0ffc9bf9ce16a83c15b72f0eaa6f558916, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 22 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-23"
 game = "26.3"
@@ -233,17 +241,17 @@ sha256 = "ff47ca81f293f38833dd29078cb84ea7789149ad7017992085a39051c262129d"
 changelog = """IntegratedTunnels 0.2.4 recut + NBT fidelity in the store @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49776565072 SUCCESS route github (Circle suspended): gate no Next-slice section rows gated 1/2/6/7/9/10 blocked pin cites 3/4 re-gate next fake_player player_inventory player_ender_chest stamped row5 no upstream read row8 NBT fidelity workable manifest0a875da retired recut repin-port --bump patch 0.2.4 at pin mixins unchanged. Landed runtime Store generic per-entry state glue keeps real component patch ItemStack::to_nbt damaged tool/filled shulker crosses instead of skipped/flattened TDD red 11 compile errors -> green29 (28+2-1) clippy0 fmt0. Evidence unit29 fmt0 clippy0 native0 e2e PASS EXIT0 inverted SELFTEST FAIL B store+sink=6400 expected6401 EXIT1 phaseH diamond pickaxe damage10 crosses sink reads damage10 in-run inverted damage0 fails required no screenshots headless. Package50463B ff47ca81 46entries x2 byte-identical deployed root packed manifest0.2.4 pin check0 fits made-for0 (--build nightly exit2 releases list box not package). Gates slice0 e2e5strict0 skills PASS verify1of1 cleanup target896M lock tmp deleted."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "integratedtunnels.hmod"
-sha256 = "87ab0b4b23892527a1c8ba6550a7b084d3fe058384f35ce860c5427e1639bfaa"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.3"
 published = "2026-11-21"
 game = "26.3"
 file = "integratedtunnels.hmod"
 sha256 = "1dbd235c13792d22c1478643cc79b1b4f09bf418144f74883125d576dc176fa9"
 changelog = """Slice 2, the fluid tunnel: a fluid importer and a fluid exporter on a tunnel cable face, plus a slotless fluid channel beside the item store. It is the jar's own face-mounted protocol — the same carrier and the same once-per-part tick move — with the rate defaulting to 1,000 mB. The energy half is deliberately not taken: the pin has no vanilla FE block to feed or drain, so a transfer could not be given a fail-capable in-game assertion, and an untestable transfer is worse than a stated gap. Proven in game: a full water cauldron behind a fluid importer drains into the channel as 1,000 mB and the source becomes an empty cauldron; a fluid exporter fills an empty cauldron to level 3 with the channel back to zero and the thousand millibuckets conserved; removing the exporter leaves the channel full and the sink empty while removing the importer leaves a refilled source full; both fluid part ids give and read back; and the carried loot table rolls the cable. The readout had to become marker-based because the chat history caps at a hundred lines and the old count-based wait saturated once the fluid phases ran."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "integratedtunnels.hmod"
+sha256 = "87ab0b4b23892527a1c8ba6550a7b084d3fe058384f35ce860c5427e1639bfaa"
+changelog = """First release"""
