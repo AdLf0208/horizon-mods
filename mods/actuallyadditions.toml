@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.73"
+published = "2026-12-24"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "7e9ee5278c6a14ac0d1cae74cebd1809cdff0a7f0e3ec000c3d381391f7141bd"
+changelog = """actuallyadditions 0.2.73: the Fluid Laser Relay — the third LaserType ships as actuallyadditions:laser_relay_fluids, a fill-only 10,000 mB tank sharing the relay link graph and Laser Wrench, moving fluid through the linked network and, in input-only mode, draining neighbouring fluid handlers at the jar's 10,000 mB rate with an even receiver split; its block, carried model/texture/loot and the Atomic Reconstructor's 2,000 CF conversion from an energy relay ship. Hosted green run 51438340817 (GitHub ubuntu-24.04): 287 tests, package 815,374 B sha256 7e9ee5278c6a14ac0d1cae74cebd1809cdff0a7f0e3ec000c3d381391f7141bd, default e2e 72 phases PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 24 frames read-open against the parsed assertions, sha256 hashes and verdict recorded in VISUAL-VERDICT.txt, PNGs deleted."""
+
+[[versions]]
 version = "0.2.72"
 published = "2026-12-23"
 game = "26.3"
