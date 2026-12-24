@@ -42,7 +42,7 @@ tags = ["port", "crafting", "automation"]
 [[versions]]
 version = "0.2.23"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "integratedcrafting.hmod"
 sha256 = "76d2fe0dcc8f63716090cb39afc1fd5aff3cb4f48d06dbc34001f1f3d3e4d1b0"
 changelog = """integratedcrafting 0.2.23: ee172b7 re-cut and the interface screen drawn from its carried GUI texture — Screen.own_background + screen_draw draw the carried 176x141 part_interface_crafting.png (530 B) continued to the 176x226 panel with slot frames and three settings buttons, via runtime PANEL_SPRITE/PANEL_TEXTURE/panel_fills/slot_frames (5 tests); e2e phase AN asserts the panel border pixel at GUI (2,2) is the carried white bevel 255,255,255 (vanilla 198,198,198) with SELFTEST=1 expecting vanilla; ee172b7 adaptation uses Registrar::block_container_facing and Screen.slots. Hosted green run 51615433246 (GitHub ubuntu-24.04, head c30d5eb): 135 tests, package 101,462 B sha256 76d2fe0dcc8f63716090cb39afc1fd5aff3cb4f48d06dbc34001f1f3d3e4d1b0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 27 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
