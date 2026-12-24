@@ -33,6 +33,14 @@ categories = ["equipment", "technology"]
 tags = ["port", "tools", "armour", "equipment"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mekanismtools.hmod"
+sha256 = "12a80b8dc18d25d2009f5cee1a051fe274aa84ba085918d96ecb61c188cc8365"
+changelog = """mekanismtools 0.2.9: ee172b7 re-cut (game 26.4.1) plus Gap 2 / shield plate / shield pose / EMI alias re-gate — manifest and harness paths moved to ee172b7/0.2.123/26.4.1, e2e break phases hardened with a bounded break_ready setup retry, and all blocked rows re-gated as blocked(parent-symbol: mekanism:ingot_<metal>, no shield plate texture route, held_use_pose shield flag, no recipe-viewer alias/defaults registration) with fresh ee172b7 citations. Hosted green run 51610282437 (GitHub ubuntu-24.04, head aa8f5217): 19 tests, package 391,620 B sha256 12a80b8dc18d25d2009f5cee1a051fe274aa84ba085918d96ecb61c188cc8365, default e2e PASS EXIT:0 (72/72 items and break timings), inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 6 frames read-open against parsed shield assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-23"
 game = "26.3"
