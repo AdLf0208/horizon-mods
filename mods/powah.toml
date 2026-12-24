@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.77"
+published = "2026-12-24"
+game = "26.4.1"
+file = "powah.hmod"
+sha256 = "c62c2169c1c4a8e1f56ea27bfe35ae51d19adb6cc6e98aa44c4602b14c59f216"
+changelog = """0.2.77 — re-cut at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1. Package powah.hmod, 919,206 B, sha256 c62c2169c1c4a8e1f56ea27bfe35ae51d19adb6cc6e98aa44c4602b14c59f216 (built twice byte-identical, BUILD_CMP=identical; cargo horizon-mod check EXIT:0; fits --build ee172b7 EXIT:0). Hosted Tier G green run 51662607016 (ladder=success e2e=success): fmt EXIT:0, 263 unit tests passed, clippy EXIT:0 with 0 warnings, default tools/e2e.sh PASS + EXIT:0 across every carried recipe and machine family at 26.4.1, inverted SELFTEST=magmatortankclick EXIT:1 with the (selftest: must fail) marker (magmator tank read 1000 mB vs the artefact's 1000). 41 frames captured in the same default e2e leg, SHOT_GATE=PASS, all 41 read-open against the parsed assertions, verdict + sha256 hashes recorded at ports/_shared/evidence/powah/shots-51662607016/read-verdict.txt, PNGs deleted locally. Blocked-family re-gates measured at ee172b7: mod-BE fluid-tank fill surface fluid_util::interact_with_fluid_handler exists (horizon-mod-vocab/src/block/fluid_util.rs:44) and is already used by the port (blocked(mod-fluid-tank) discharged); uraninite configured and placed worldgen features are carried and LevelRef::place_feature/place_placed_feature exist (blocked(uraninite-worldgen) discharged). Evidence in ports/_shared/evidence/powah/recut-ee172b7/blocked-regate.txt and var/migration/slice-powah-recut-ee172b7.md."""
+
+[[versions]]
 version = "0.2.76"
 published = "2026-12-22"
 game = "26.3"
