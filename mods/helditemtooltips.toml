@@ -1,0 +1,67 @@
+id = "helditemtooltips"
+kind = "native-mod"
+name = "Held Item Tooltips"
+summary = "Shows enchantments, potion effects and other tooltip lines above the hotbar when you switch items."
+description = """
+A port of the Fabric mod [Held Item Tooltips](https://modrinth.com/mod/held-item-tooltips) by Fuzss ([source](https://github.com/Fuzss/held-item-tooltips), MPL-2.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+When you switch to another item, Minecraft shows its name above the hotbar for a moment. That is all. If you carry two diamond pickaxes, one with Silk Touch and one with Fortune, you have to open the inventory to know which one is in your hand.
+
+This mod adds the rest of the tooltip under the name. Scroll to a sword and you read its enchantments. Scroll to a potion and you see the effect and how long it lasts. Scroll to a shulker box and you see what is inside. After about two seconds the text fades out again, so your screen stays clear.
+
+## Features
+
+- **Item details above the hotbar.** Enchantments, potion effects, shulker box contents, music disc titles, armor trims, banner patterns, firework details, book authors, lore and more show under the item's name when you switch to it.
+- **Durability.** Tools, weapons and armor that have been used show how much durability is left. The number stays up to date while the text is visible.
+- **Short by default.** At most 4 lines show. If there is more, the last line says how many lines are hidden. You can allow 1 to 12 lines.
+- **You choose the kinds of lines.** There are eight kinds, each with its own switch. Attack damage and other attributes, the item id and the number of components start off.
+- **You choose what matters most.** Each kind has a priority. When there is not enough room, the kind with the lowest priority is cut first. A second number sets the order from top to bottom.
+- **Same items are added up.** Several stacks of the same item in a shulker box show as one line with the total.
+- **Time, size and place.** Set how long the text stays, or keep it on screen all the time. Make it bigger or smaller and move it.
+- **Background.** Choose one dark box behind all lines, a box that follows each line's width, or none. How dark it is follows the game's text background setting.
+- **Text style for each kind.** Give any kind of line its own color, or make it bold, italic, underlined or struck through.
+- **Leave out items.** Items on a blacklist show only their name. You can use tags and `*` to cover many items at once.
+- **Makes room for messages.** While the game shows a message above the hotbar, the text shrinks to 1 line, or 2 in Creative.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Put an enchanted tool or a potion in your hotbar.
+3. Switch to it. The details show above the hotbar under the name.
+4. Open **Options > Mods > Held Item Tooltips > Config** to change it. To keep the text on screen, set *Display Time* to 0.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- When an item has several kinds of details, such as enchantments and lore, their order can differ from the Fabric mod. This port uses the order of the item's normal tooltip.
+- With *Attribute Modifiers* on, an item that was made to hide or reword single attribute lines still shows them in the normal way.
+- *Additional Tooltip Lines* works with Horizon mods that add tooltip lines.
+
+Ported along with it: [Puzzles Lib and Forge Config API Port](https://github.com/Fuzss/puzzleslib) by Fuzss (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-held-item-tooltips#readme).
+
+**Build requirement.** 26.3.0-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Fuzss", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MPL-2.0"
+source = "https://github.com/ItsTheLemon/horizon-held-item-tooltips"
+icon = "icons/helditemtooltips.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "tooltip", "hotbar", "port"]
+screenshots = ["screenshots/helditemtooltips/slot1.jpg", "screenshots/helditemtooltips/slot3.jpg", "screenshots/helditemtooltips/slot4.jpg", "screenshots/helditemtooltips/slot5.jpg", "screenshots/helditemtooltips/config.jpg"]
+
+[[versions]]
+version = "26.3.0-horizon.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "helditemtooltips-26.3.0-horizon.1.hmod"
+sha256 = "cc82e1362429afadbea2bc48f3ba925ccfd7f4a29b92f74971ffb8e05a7cc052"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

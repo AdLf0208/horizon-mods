@@ -1,0 +1,72 @@
+id = "extremesoundmuffler"
+kind = "native-mod"
+name = "Extreme Sound Muffler"
+summary = "Mute or lower almost any single sound, everywhere or only around a place."
+description = """
+A port of the Fabric mod [Extreme Sound Muffler](https://modrinth.com/mod/extreme_sound_muffler) by LeoBeliik ([source](https://github.com/LeoBeliik/ExtremeSoundMuffler), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Some sounds in Minecraft are fine once and terrible after an hour. The villagers in your trading hall, the pistons of a farm, the rain on the roof. The game only has sliders for whole groups, so to quiet one noisy mob you would lose others you need to hear.
+
+With this mod you pick single sounds. When something annoys you, open the list of recent sounds. The culprit is near the top. Mute it or turn it down, and everything else stays as loud as it was. If a sound only bothers you in one place, set an anchor there and it is quiet only around that spot.
+
+## Features
+
+- **Recent sounds.** The first list you see holds what you just heard, newest on top. You don't need to know the name of a sound to find it.
+- **Volume for each sound.** Click the muffle button to mute a sound, then click or drag on its row to set a volume from 0% to 90%. Click the button again to give the sound back its full volume.
+- **Listen before you muffle.** The play button next to a sound plays it once at normal volume, so you can check that it is the right one.
+- **Five lists and a search.** *Recent*, *All*, *Muffled*, *Mods* and *Blocks*. Type in the search box to filter the list you are in. Right-click the box to clear it.
+- **Muffle a whole block.** In *Blocks* one click covers the break, fall, hit, place and step sound of a block. Other blocks that use the same sounds get quiet too.
+- **Muffle a whole mod.** In *Mods* one click covers all sounds of a mod, or of Minecraft itself. This works when the shown name, in small letters, is also the id of the mod. To set a volume other than the default, change it in *Muffled*.
+- **Anchors.** An anchor is a spot with a range of 1 to 32 blocks, and its sounds are muffled only when they come from inside that range. You can make many, name them, move them and delete them. Each singleplayer world has its own.
+- **Mute a place completely.** In the *ANCHORS* tab the *Recent* list has an extra row called *EVERYTHING*. It muffles every sound inside that anchor.
+- **Pause it.** One button stops all muffling and starts it again without losing your lists. It is always on again when you join a world.
+- **A button in the inventory.** A small button in the survival inventory and in the Creative inventory tab opens the mod. Hold the right mouse button on it to drag it somewhere else, or switch it off in the settings file.
+- **Light or dark.** The screen has a light and a dark look, and its buttons can sit on the left instead of the right.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Wait until you hear a sound you don't like.
+3. Open your inventory and click the small speaker button.
+4. Find the sound in *Recent*. Use the play button to check it, then click the muffle button next to it.
+5. To make it quieter instead of silent, click or drag on the row of the sound.
+6. For one place only, open the *ANCHORS* tab, make a new anchor, press *Set Anchor* to use where you stand, give it a name, accept, and muffle sounds there.
+
+## Keys
+
+- **Open sound muffler screen** (`not set`): Opens the mod without the inventory. Pressing it again closes the screen.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- A muffled sound can't get louder than it would be without the mod at the volume you set for its category. In the Fabric mod it can.
+- The shared folder for muffled sounds is the right one on macOS only. On Windows and Linux it is not the folder the Fabric mod uses, so lists are not shared with it. The normal lists work everywhere.
+- The *Mods* list shows your Horizon mods and Minecraft.
+- In *Blocks*, wall versions such as wall torches are not listed on their own. They are covered by the standing block.
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-extreme-sound-muffler#readme).
+
+**Build requirement.** 4.6.0-horizon.4 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["LeoBeliik", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-extreme-sound-muffler"
+icon = "icons/extremesoundmuffler.png"
+categories = ["utility"]
+tags = ["sound", "mute", "port"]
+screenshots = ["screenshots/extremesoundmuffler/screen.jpg", "screenshots/extremesoundmuffler/inventory.jpg"]
+
+[[versions]]
+version = "4.6.0-horizon.4"
+published = "2026-12-24"
+game = "26.4.1"
+file = "extremesoundmuffler-4.6.0-horizon.4.hmod"
+sha256 = "8d14aaff1b3b64422fe2835d351f6f6e532b9d35cb5cd82ae0b898d31e0e3d23"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

@@ -1,0 +1,64 @@
+id = "elytra_chestplate_swapper"
+kind = "native-mod"
+name = "Elytra Chestplate Swapper"
+summary = "Swap between your elytra and chestplate with one key."
+description = """
+A port of the Fabric mod [Elytra Chestplate Swapper](https://modrinth.com/mod/elytra-chestplate-swapper) by Saphjyr ([source](https://github.com/Saphjyr/ElytraChestplateSwapper2), CC0-1.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+An elytra and a chestplate use the same armor slot. So every flight starts and ends in the inventory: open it, find the other item, put it on, put the old one away. That is slow, and it is dangerous when you land next to a fight.
+
+This mod does the whole change with one key. Press it before you jump and the elytra is on. Press it again after you land and the chestplate is back on. The item you took off goes into the slot the other one came from, so your inventory stays in order.
+
+## Features
+
+- **One key, both ways.** If you wear a chestplate, the key puts on your elytra. If you wear an elytra, it puts on your chestplate. With nothing in the chest slot, it puts on the elytra.
+- **The two items trade places.** What you take off goes into the exact slot the new item came from. Nothing is dropped and nothing moves to a random slot.
+- **Works in the world and in the inventory.** Press the key while you play, in your survival inventory, or in the Inventory tab of the Creative menu. Chat, chests, the pause menu and the other Creative tabs ignore it.
+- **A fixed search order.** If you carry more than one, the mod takes the first it finds. It looks through the main inventory from the top left, then the off hand, then the hotbar. Put your best one furthest to the top left.
+- **The off hand counts too.** An elytra or chestplate in your off hand can be put on. The old item then goes to your off hand.
+- **Leaves other items alone.** If you wear something in the chest slot that is not an elytra or a chestplate, the key does nothing. It also does nothing when you don't carry the other item.
+- **Items from other mods.** Any item that lets you glide counts as an elytra. Any chest armor with "chestplate" in its item id counts as a chestplate.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Put an elytra in your inventory and wear a chestplate.
+3. Press the grave key (the one left of 1 on a US keyboard). The elytra goes on and the chestplate takes its old slot.
+4. Press the key again to change back.
+5. If that key is hard to reach on your keyboard, open **Options > Controls > Key Binds**, find *Elytra Chestplate Swapper* and change *Swap elytra*.
+
+## Keys
+
+- **Swap elytra** (Grave key (left of 1)): Swaps the elytra and the chestplate
+
+## Multiplayer
+
+It moves inventory items for you when you press the key. Some servers don't allow that. Check the rules first. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- There are no known differences in what it does. The default key, the search order and the places where it works are the same as in the Fabric mod.
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-elytra-chestplate-swapper#readme).
+
+**Build requirement.** 2.1.0 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Saphjyr", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC0-1.0"
+source = "https://github.com/ItsTheLemon/horizon-elytra-chestplate-swapper"
+icon = "icons/elytra_chestplate_swapper.png"
+categories = ["equipment", "utility"]
+tags = ["elytra", "armor", "inventory", "port"]
+screenshots = ["screenshots/elytra_chestplate_swapper/elytra.jpg", "screenshots/elytra_chestplate_swapper/chestplate.jpg", "screenshots/elytra_chestplate_swapper/before.jpg"]
+
+[[versions]]
+version = "2.1.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "elytra_chestplate_swapper-2.1.0.hmod"
+sha256 = "4f3ab18dddb05c6ec07fa42179a0e7ea1a5310bc98d2d50edd1c9e67b540cd29"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
