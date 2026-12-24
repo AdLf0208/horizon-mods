@@ -33,7 +33,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.35"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "laserio.hmod"
 sha256 = "3879535f3c5627dd03927e0e989b046d226f3371121df063181c6a35b61a5e76"
 changelog = """laserio 0.2.35: ee172b7 re-cut and extract count-filter keep-at-count — runtime::keep_at_count(filter_count, amt_in_inv, per_op) implements upstream's amtAllowedToRemove = amtInInv - filterCount capped by the per-op stack (LaserNodeBE.java:967), wired into run_card with the count entry and already-holding count; unit test plus EFCOUNT e2e (source dirt 5, target dirt 15) and SELFTEST_EXTRACTFILTERCOUNT inversion. Hosted green run 51627229733 (GitHub ubuntu-24.04): 91 tests, package 139,840 B sha256 3879535f3c5627dd03927e0e989b046d226f3371121df063181c6a35b61a5e76, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 15 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
