@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.59"
+published = "2026-12-24"
+game = "26.4.1"
+file = "artifacts.hmod"
+sha256 = "1f6c1028d43d1b77efbaadda661ea9fbfe2c01347ecf3ad74c091524d4d325a0"
+changelog = """artifacts 0.2.59: the Rooted Boots' food-point wear — Hooks::player_tick_post's apply_rooted_boots branch now wears the worn off-hand Rooted Boots by 1 for every food point replenished on #artifacts:rooted_boots_grass (max damage 400, 1 per restored food point), empties the slot at the break point and leaves a carried pair untouched; new runtime constants/helpers and rooted_boots_wear_matches_upstream test; e2e covers carried untouched, worn boots damage 1/400 with food rising on grass, stone-floor control at 1/400, and breakage at 399 emptying the off hand. Hosted green run 51669314001 (GitHub ubuntu-24.04, head 13a52d7): 98 tests, 0 clippy warnings, package 173,555 B sha256 1f6c1028d43d1b77efbaadda661ea9fbfe2c01347ecf3ad74c091524d4d325a0 (two builds byte-identical, check EXIT:0, fits EXIT:0 at ee172b7 / game 26.4.1), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 27 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.58"
 published = "2026-12-24"
 game = "26.4.1"
