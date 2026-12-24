@@ -7,12 +7,12 @@ An unofficial Horizon port of [Jade](https://github.com/Snownee/Jade) by Snownee
 
 A tooltip at the top of the screen shows what the crosshair is on:
 
-- **Blocks**: icon, name, originating mod; crop growth; beehive honey and bees, composter level, respawn anchor charges, farmland moisture, egg hatching, cake slices; redstone power, repeater delay, comparator mode, lever state; note block, jukebox disc, spawner mob; container contents (merged by item, up to 18 icons); furnace and brewing stand progress; whether your held item can harvest the block; a mining progress bar.
+- **Blocks**: icon, name, originating mod; crop growth; beehive honey and bees, composter level, respawn anchor charges, farmland moisture, egg hatching, cake slices; redstone power, repeater delay, comparator mode, lever state; note block, jukebox disc, spawner mob; container contents (merged by item, up to 18 icons); furnace and brewing stand progress; stored energy and capacity of modded blocks exposing the `ENERGY` capability; the inspected face of modded blocks with a block entity, and whether it exposes energy; whether your held item can harvest the block; a mining progress bar.
 - **Entities**: name, health, originating mod; animal growth, breeding cooldown and love mode, time to the next egg; tamed animal owner; horse speed and jump height, llama strength; villager profession and level, zombie villager cure time; active effects; item frame contents; primed TNT fuse.
 
 Numpad 0 shows or hides the tooltip (rebindable in Options > Controls). Theme (Vanilla, Dark, Light, Waila), position, size and one toggle per kind of information are in Options > Mods > Jade for Horizon > Config.
 
-**What it does and doesn't do.** On the client it only reads what the player is looking at and draws on the HUD. Health, animal, villager and horse data, effects, container contents and furnace/brewing progress are only known to the server: when the mod is also installed on the server, the client asks for them a few times per second over the mod's own payloads (`jade_horizon:peek_entity` and `jade_horizon:peek_block`, answered with `jade_horizon:entity_info` and `jade_horizon:block_info`), only for a target within 24 blocks, and the server answers with that target's data. A locked container (vanilla `lock`, on it or on the other half of a double chest) has its contents left out, for every player. Nothing else is sent, and it makes no other network access. Without the mod on the server, the tooltip still works without those lines. It doesn't change the world or any block, item or entity.
+**What it does and doesn't do.** On the client it only reads what the player is looking at and draws on the HUD. Health, animal, villager and horse data, effects, container contents, stored energy and furnace/brewing progress are only known to the server: when the mod is also installed on the server, the client asks for them a few times per second over the mod's own payloads (`jade_horizon:peek_entity` and `jade_horizon:peek_block`, answered with `jade_horizon:entity_info` and `jade_horizon:block_info`), only for a target within 24 blocks, and the server answers with that target's data. A locked container (vanilla `lock`, on it or on the other half of a double chest) has its contents left out, for every player. Nothing else is sent, and it makes no other network access. Without the mod on the server, the tooltip still works without those lines. It doesn't change the world or any block, item or entity.
 
 Not ported from Jade: its hundreds of integrations with other Java mods (Create, Mekanism…), which have no Horizon counterpart.
 
@@ -27,6 +27,14 @@ icon = "icons/jade_horizon.png"
 categories = ["utility"]
 tags = ["hud", "tooltip", "waila", "jade", "port", "qol"]
 screenshots = ["screenshots/jade_horizon/1.png", "screenshots/jade_horizon/2.png", "screenshots/jade_horizon/3.png"]
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-24"
+game = "26.3"
+file = "jade_horizon-0.1.4.hmod"
+sha256 = "d6b2738f4410564941aff263f8f552b2fa22805f3bb45051a0bb5a5da84520ad"
+changelog = "Shows the stored energy of modded blocks and the inspected face, each with its own toggle. Update the client and the server together: mixed with 0.1.3, the server-side lines are missing. Built for Horizon Nightly 2026-12-13 (7ec3f5b), also fits 2026-12-24 (ee172b7)."
 
 [[versions]]
 version = "0.1.3"
