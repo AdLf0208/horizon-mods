@@ -5,9 +5,9 @@ summary = "On the Hub server, the Horizonmatica printer switches on only with th
 description = """
 Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
 
-A small add-on for the Hub server. [Horizonmatica](https://playhorizon.dev/mods/horizonmatica) by keksi2k stays as it is: schematics, overlay, verifier and material lists work for everyone. Only its **printer** (automatic block placing) is kept off until the player has learnt the progression perk *Printer* on the server.
+A small add-on for the Progress server, for [Horizonmatica+](https://playhorizon.dev/mods/horizonmatica_plus) (`horizonmatica_plus`). Schematics, overlay, verifier and material lists work for everyone. Only the **printer** (automatic block placing) is kept off until the player has learnt the progression perk *Printer* on the server, and from 0.3.0 the perk's tier sets how fast it places.
 
-Creative players and single player are not gated. It reads the perk list the server sends through `serverkeys`; Horizonmatica's own code is not changed.
+Creative players and single player are not gated. It reads the perk list the server sends through `serverkeys`. Version 0.2.1 (for 26.3) gates keksi2k's original Horizonmatica instead.
 
 ## What it does and doesn't do
 - **Network:** none of its own; it only reads what `serverkeys` received from the server.
@@ -23,6 +23,14 @@ source = "https://github.com/roman25565/perkgate-horizonmatica-horizon"
 icon = "icons/perkgate_horizonmatica.png"
 categories = ["utility"]
 tags = ["server", "perks", "add-on", "schematics", "progress"]
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "perkgate_horizonmatica-0.3.0.hmod"
+sha256 = "d46b096e1ebe19839e20976e72879219aa8ad434a74ba5b09ef414d0d544ea92"
+changelog = "For Horizon 26.4.1: rebuilt on the public mod API only (pinned to fe2aeab), so it carries forward to later builds; checked on Nightly 2026-12-24 (ee172b7). Now gates Horizonmatica+ (`horizonmatica_plus`, optional dependency) instead of the 26.3-only Horizonmatica, and the perk tier sets how fast its printer places."
 
 [[versions]]
 version = "0.2.1"
