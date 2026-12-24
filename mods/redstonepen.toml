@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-25"
+game = "26.4.1"
+file = "redstonepen.hmod"
+sha256 = "3b31f0e26579ff3b66ba4903866b5176c8ca0306d1d5e6a2a0e8afa2fc1724d4"
+changelog = """The basic gauge is carried: it shows the strongest neighbouring signal in its power state 0..15, seeded at placement and re-solved on neighbour changes, with upstream's 16 power textures, shaped recipe, loot and pickaxe tag. It is a display, not a signal source. The track's block definition now sets redstone_conductor false like upstream's thin track, so a gauge beside a 9-power track reads 9 instead of the previous cell's conducted 10. Every earlier family is unchanged. Package redstonepen.hmod 141,022 B sha256 3b31f0e26579ff3b66ba4903866b5176c8ca0306d1d5e6a2a0e8afa2fc1724d4; hosted proof run 51684558294 (fmt EXIT:0, 92 unit tests passed, clippy 0 warnings, package built twice byte-identical, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST_GAUGE EXIT:1, SHOT_GATE=PASS with 9 frames), pin ee172b7 / game 26.4.1."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-24"
 game = "26.4.1"
