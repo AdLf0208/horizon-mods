@@ -9,7 +9,7 @@ Shows a villager's locked future trades (levels 2 to 5) directly inside the norm
 - **Gameplay change (MC 1.21-style rolls):** gives each villager its own deterministic seed (`horizon:attachments`) for levels 2-5 instead of sharing MC 26.3's global `random_sequence`. Breaking and replacing a novice villager's workstation (0 XP) rerolls future trades too, and leveling one villager does not shift another villager's preview.
 - **Level-up parity:** replaces session RNG during level-up so unlocked trades match the preview and cartographer maps retain real IDs and decorations.
 - **Multiplayer warning:** Check server rules first. Some features (previewing locked trades and changing villager trade generation) may be disallowed or trigger anticheats. Because this mod alters server-side trade generation, install it on both the server and clients.
-- **Native source mod:** pinned to Horizon Nightly `c666da0` (Minecraft 26.3) and Horizon Mixins `4b21053`. The launcher compiles it locally against the signed SDK after you accept the native-code prompt; it runs with your account's permissions.
+- **Native source mod:** pinned builds available for Horizon Stable `ee172b7` (Minecraft 26.4.1) and Nightly `c666da0` (Minecraft 26.3), using Horizon Mixins `4b21053`. The launcher compiles it locally against the signed SDK after you accept the native-code prompt; it runs with your account's permissions.
 - **Credits:** MIT License. Original Rust implementation inspired by [Visible Traders](https://modrinth.com/mod/visible-traders) by Ramixin (MIT).
 """
 authors = ["pyshic"]
@@ -29,3 +29,11 @@ game = "26.3"
 file = "visible_traders-0.1.0.hmod"
 sha256 = "7c60becd706c3dd728c20ecc432a06307e6861a0eeaf9a386b89555d2a58efaf"
 changelog = "Initial release pinned to Nightly 2026-12-19 (c666da0) and Horizon Mixins 4b21053b. Previews locked villager trades (Lv 2-5) and separates per-villager rolls (MC 1.21-style)."
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "visible_traders-0.2.0.hmod"
+sha256 = "bb69e3e15ba823a410a59add5c6cc2707d59c0d2f0010fc8fbb05dd81d50f1c6"
+changelog = "Update for stable Horizon release ee172b7 (Minecraft 26.4.1)."
