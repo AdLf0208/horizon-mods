@@ -3,14 +3,99 @@ kind = "mod"
 name = "Infinity Nexus Miner"
 summary = "Miner and compact miner blocks for Horizon with a Data Core, recipes, upgrades, renderer and particles."
 description = """
-Infinity Nexus Miner adds the Infinity Nexus mining machines to Horizon.
+Infinity Nexus Miner adds the Infinity Nexus mining machines to Horizon: the **Miner** and the **Compact Miner**. Both machines use a tier component from Infinity Nexus Core, accept Core upgrades, have nine output slots and produce ore drops and crystals while consuming energy.
 
-- Miner and compact miner blocks with a 4x4 ore display, recipes and upgrades.
-- Data Core stores mined ore data and works with the miner blocks.
-- Block entity renderer, portal particles and full-cube shapes.
-- Requires Infinity Nexus Core 1.x; install both mods together.
+Version 1.0.2 targets Horizon 26.4.1 (API 0.2) and requires Infinity Nexus Core 1.0.1 installed alongside; version 1.0.0 targets Horizon 26.3 with Core 1.0.0. Install matching Core and Miner versions together.
 
-This is a WebAssembly mod built for Horizon 26.3 (API 0.2). The source is in the `infinity_nexus_miner` folder of the linked repository.
+## Machines
+
+### Miner
+
+The Miner is the full multiblock machine. It needs a component in its component slot and a valid structure around it before it can work. It samples random blocks from a volume beneath itself; the radius and depth of that volume grow with the component level, so the Miner must be placed at a height where the volume reaches the ground. A sampled block that has a mining recipe is converted into the recipe drops with Fortune applied; blocks without a recipe produce nothing. The last sampled block is displayed spinning above the Miner with a glass overlay, and portal particles appear while the structure is valid.
+
+### Compact Miner
+
+The Compact Miner is the single-block alternative. It needs no structure: it needs a Data Core in its Data Core slot and works only from ores that are marked as complete in that Data Core. Each operation picks a random complete ore and produces that ore's drops at the machine's tier, with Fortune and a small tier bonus applied.
+
+### Energy, fuel and upgrades
+
+- Each machine has 9 output slots (0-8) and 4 upgrade slots for Speed, Strength, Muffler and Pusher Upgrades from Infinity Nexus Core.
+- Energy buffer: 150,000. The machines expose an energy capability and accept or emit up to 100,000 per transfer.
+- Each solid fuel item burned from the fuel slot adds 5x its burn time to the energy buffer while it fits.
+- Energy cost per operation is `(level + 1) * 100 * (max(speed, 2) + level) + strength * 10`, where `level` is the component tier minus 1 (0-8), `speed` is the total Speed value and `strength` is the total Strength value. Each Speed Upgrade adds 1 to speed, each Pusher Upgrade adds 4, and each Strength Upgrade adds 1 to strength.
+- Operation time is 120 ticks for the Compact Miner and for the Miner with a valid structure (240 ticks for the Miner without one), divided by the component tier plus the speed value, with a minimum of 1 tick. With an Ancestral Component and a speed value of 16, an operation always takes 1 tick.
+- A redstone signal pauses the machine. The GUI shows energy, progress and status indicators.
+- Each operation consumes one durability or use from the component in the component slot, following the Core component rules (Infinity never runs out; Ancestral uses its counter or unlimited mode).
+- Breaking a machine as a player drops its inventory contents.
+
+## Component tiers and structure
+
+The component in the component slot defines the machine tier. The Miner requires a structure made of the matching structure block tier:
+
+| Component | Structure block | Structure size |
+| --- | --- | --- |
+| Redstone | Wood Structure | 5 x 5 x 4 |
+| Basic | Stone Structure | 5 x 5 x 4 |
+| Reinforced | Copper Structure | 7 x 7 x 6 |
+| Logical | Iron Structure | 7 x 7 x 6 |
+| Advanced | Gold Structure | 9 x 9 x 8 |
+| Refined | Quartz Structure | 9 x 9 x 8 |
+| Integral | Diamond Structure | 11 x 11 x 10 |
+| Infinity | Emerald Structure | 11 x 11 x 10 |
+| Ancestral | Netherite Structure | 11 x 11 x 10 |
+
+- The structure consists of four corner pillars, a base ring and a cross of structure blocks around the Miner. Orientation and glow of the placed structure blocks are set automatically.
+- Press the "A" button in the Miner GUI to assemble the structure. It requires a component in the component slot, the player within 8 blocks, and every missing position to be air or another structure block. One structure block of the current tier is consumed from the structure slot (slot 17) for each position placed.
+- The structure slot (slot 17) only accepts structure blocks. The Miner re-checks its structure periodically while running and stops if the structure becomes invalid. The Compact Miner does not use a structure.
+
+## Data Core
+
+The Data Core is a single-stack item that records which ores the Compact Miner may produce.
+
+- Right-click an ore block with the Data Core to register it. Up to 16 ores can be registered. Ores are recognized through mining recipes, or by block id, tags or name as fallback.
+- While the Data Core is anywhere in your inventory, breaking an ore adds 1 to its count, up to 256 per ore. Breaking an ore that is not registered yet registers it if there is space.
+- The tooltip summarizes registered ores (`n/16`), complete ores and total mined count. Holding Shift lists up to 12 registered ores with their `count/256`, marking complete ones with `[OK]`.
+- Only complete ores (256/256) are rolled by the Compact Miner; with no complete ore it stays idle.
+- The data is stored in the item's `infinity_nexus_miner:miner_ores` data component.
+
+## Fortune, Silk Touch and crystals
+
+- Put a pickaxe or an enchanted book in the fortune slot (slot 14 on the Miner, 15 on the Compact Miner) to apply its Fortune level (up to IX) to recipes that allow Fortune. The slot accepts pickaxes, enchanted books and other enchanted items.
+- Silk Touch is disabled by default. Set `miner_can_be_use_silk_touch = true` in `config/infinity_nexus_miner-common.toml` and run `/reload` or restart. With it enabled, a pickaxe or book with Silk Touch in the fortune slot makes the machine output the block itself instead of its recipe drops when a block item is available.
+- Operations can also roll bonus crystals. Higher component levels improve the roll. The crystals are Amber Crystal (tier 1), Marine Crystal (2), Citrine Crystal (3), Rubium Crystal (4), Demetrium Crystal (5), Agate Crystal (6), Darium Crystal (7) and Termurium Crystal (8). Termurium Crystal has an enchantment glint.
+- At component tiers 4-6, the Compact Miner also has a 30% chance per operation to add 1 extra item to the output; at tiers 7-9, the same 30% chance adds 2 extra items.
+
+## Output transfer
+
+- The Miner has a Linking Tool slot (slot 15) that accepts only a Linking Tool. When the tool points to an inventory in the same dimension, the Miner pushes its output slots into that inventory when output slots 7 or 8 contain items; if the output is full, it keeps retrying while the machine is not paused. If the tool points at the Miner itself, the Miner drops one Linking Tool item on the ground instead.
+- With a Pusher Upgrade installed, the Miner ejects its output slots into the adjacent inventory on the side set by the Pusher Upgrade.
+- Without a Linking Tool or Pusher, output stays in the nine output slots.
+
+## Recipes and blocks
+
+- 68 mining recipes ship with the mod: 10 for vanilla blocks and 58 for blocks from other mods. Recipes use block ids or generic `#c:ores/...` tags, require a minimum component tier (`#infinity_nexus_core:up_1` to `up_8`) and state whether Fortune applies. A recipe for another mod's block only matches when that block or tag exists in the world.
+- Recipes are data-driven (`infinity_nexus_miner:mining`), so other mods can add recipes for their own blocks.
+- 55 crafting recipes for the machines, structure blocks, decorative blocks and other items.
+- Decorative blocks: 10 color variants (purple, yellow, white, red, orange, blue, pink, green, ancient and the christmas/RGB set) of Light Crystal (light level 15), Clear Glass and Crystal Block, plus the replaceable `structural_block`.
+- 42 blocks and 51 items in total.
+
+## JEI and Jade
+
+- JEI information pages cover the Miner, Compact Miner, Data Core and the 8 crystals (Amber Crystal to Termurium Crystal), in English, Brazilian Portuguese and Simplified Chinese.
+- Jade shows its automatic block tooltip for the Miner and Compact Miner: block name, mod name and the harvest/tool line.
+
+## Not yet implemented
+
+- JEI recipe categories, catalysts, click areas and recipe transfer are not implemented.
+- Jade does not show machine contents, energy or configured faces.
+- Owner tracking and "miner is full" notifications are not implemented.
+- No commands are registered.
+- The recipe preview slot (slot 18) is not present.
+
+## Links
+
+- Wiki page: [Infinity Nexus Miner wiki](https://infinitywiki.netlify.app/src/miner/miner.html)
+- Source code: [Reaviik/InfinityRustMods - infinity_nexus_miner](https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_miner)
 """
 authors = ["Reavik"]
 owners = ["Reaviik"]
@@ -20,6 +105,14 @@ source = "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_m
 icon = "icons/infinity_nexus_miner.png"
 categories = ["technology"]
 tags = ["miner", "technology", "infinity-nexus"]
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-24"
+game = "26.4.1"
+file = "infinity_nexus_miner.hmod"
+sha256 = "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4"
+changelog = "Update for Horizon 26.4.1 (SDK fe2aeab, API 0.2): adds JEI information pages for the Miner, Compact Miner, Data Core and crystals (English, Brazilian Portuguese and Simplified Chinese) and Jade block tooltips; fixes Miner and Compact Miner progress stalling with an Infinity Component installed (requires Core 1.0.1); structure models now use vanilla block textures instead of copied base textures; Copper Structure and Netherite Structure rename (assets, recipes and tags); language encoding fix."
 
 [[versions]]
 version = "1.0.0"

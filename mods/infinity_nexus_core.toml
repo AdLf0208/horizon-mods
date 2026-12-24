@@ -3,24 +3,86 @@ kind = "mod"
 name = "Infinity Nexus Core"
 summary = "Shared library for Infinity Nexus mods: components, upgrades, linking tool, fake blocks and utilities."
 description = """
-<h1 style="font-family:monospace;font-size:22px;color:#f7c948;background-color:#2d3d22;border:4px solid #6b8c4a;text-align:center;line-height:1.5;padding-left:12px">INFINITY NEXUS CORE</h1><p style="text-align:center">[📖 INFINITY NEXUS WIKI  
-<span style="color:#d9cba8;font-size:11px;font-weight:400">Guides, recipes, commands and config</span>](https://infinitywiki.netlify.app/)</p><p style="text-align:center;color:#d9cba8;font-size:14px">Shared library for Infinity Nexus mods — common components, GUI renderers, energy, fluids, and automation utilities.</p>
+Infinity Nexus Core is the shared library and foundation of the Infinity Nexus mods on Horizon. It provides the components, upgrades, tools, blocks and Rust API modules that addons such as Infinity Nexus Miner and Infinity Nexus Cables are built on. The Core is not a gameplay mod on its own, but it registers a small set of items and blocks that addons and players use directly.
 
-<div style="border:3px solid #8b6b4b;background-color:#111"><p><img src="https://i.imgur.com/jT93uep.png" alt="Infinity Nexus Core" style="display:block;width:100%"></p><div style="background-color:#1a1108;color:#f5f0e1;font-size:13px;line-height:2;padding-left:12px">Infinity Nexus Core — the shared foundation for Infinity Nexus mods.</div></div>
+Version 1.0.1 targets Horizon 26.4.1 (API 0.2); version 1.0.0 targets Horizon 26.3. It is a WebAssembly mod with registry capabilities enabled and is required by the other Infinity Nexus addons (Core 1.x).
 
-<div style="display:flex;flex-wrap:wrap;gap:8px"><div style="flex:1;min-width:120px;background-color:#f5f0e1;border:3px solid #8b6b4b;border-radius:4px;text-align:center;line-height:1.8;color:#2c1e0f"><span style="font-family:monospace;font-size:10px;color:#3a2e1e;font-weight:700">AUTHOR</span><br><strong style="color:#2c1e0f">Reavik</strong></div><div style="flex:1;min-width:120px;background-color:#f5f0e1;border:3px solid #8b6b4b;border-radius:4px;text-align:center;line-height:1.8;color:#2c1e0f"><span style="font-family:monospace;font-size:10px;color:#3a2e1e;font-weight:700">CATEGORY</span><br><strong style="color:#2c1e0f">Library</strong></div><div style="flex:1;min-width:120px;background-color:#f5f0e1;border:3px solid #8b6b4b;border-radius:4px;text-align:center;line-height:1.8;color:#2c1e0f"><span style="font-family:monospace;font-size:10px;color:#3a2e1e;font-weight:700">MOD ID</span><br><strong style="font-family:monospace;font-size:12px;color:#2c1e0f">infinity_nexus_core</strong></div><div style="flex:1;min-width:120px;background-color:#f5f0e1;border:3px solid #8b6b4b;border-radius:4px;text-align:center;line-height:1.8;color:#2c1e0f"><span style="font-family:monospace;font-size:10px;color:#3a2e1e;font-weight:700">LOADER</span><br><strong style="color:#2c1e0f">Horizon</strong></div></div>
+## Components
 
- <h2 style="font-family:monospace;font-size:16px;color:#f7c948;background-color:#2a1f14;border:3px solid #8b6b4b;padding-left:12px;line-height:2">▤ ABOUT</h2>
+Components are installed in machines to set their tier. There are nine components:
 
-<div style="background-color:#f5f0e1;border:3px solid #8b6b4b;border-radius:4px;padding-left:14px;color:#2c1e0f;font-size:15px;line-height:1.7"><p style="color:#2c1e0f"><strong>Infinity Nexus Core</strong><br>This is a base library for Infinity Nexus mods. It contains shared classes used by several mods, making them simpler to update and maintain.</p><p style="color:#2c1e0f">The Core is not a gameplay mod by itself. It provides the common foundation used by the other mods, including components, upgrades, tools, GUI helpers, energy and fluid handling, and automation utilities.</p></div>
+| Level | Component | Base durability | Rarity |
+| --- | --- | --- | --- |
+| 1 | Redstone Component | 1000 | Common |
+| 2 | Basic Component | 2000 | Common |
+| 3 | Reinforced Component | 4000 | Uncommon |
+| 4 | Logical Component | 8000 | Uncommon |
+| 5 | Advanced Component | 16000 | Rare |
+| 6 | Refined Component | 32000 | Rare |
+| 7 | Integral Component | 64000 | Epic |
+| 8 | Infinity Component | Unlimited | Epic |
+| 9 | Ancestral Component | Uses | Epic |
 
-<div style="background-color:#f5f0e1;border:3px solid #8b6b4b;border-radius:4px;padding-left:14px;color:#2c1e0f;font-size:15px;line-height:1.7"><p style="color:#2c1e0f"><strong>Included in the Core</strong><br>Component tiers and upgrades.<br>Energy, fluid, and tooltip renderers for GUIs.<br>WrappedHandler support.<br>Fake player helpers.<br>Slot machine types.<br>Energy storage.<br>Shared tools and utilities.</p></div>
+- Components stack to 1 and can receive any enchantment.
+- Hold Shift over a component to see its level and base durability.
+- Right-click a machine with a component to install it in the machine's component slot.
+- Each machine operation consumes 1 durability from the installed component. When a component runs out of durability it breaks and is consumed.
+- The Infinity Component has no durability limit and is never consumed by operations.
+- The Ancestral Component uses a counter (default 1): each operation consumes one use, and the component is consumed when its last use is spent.
+- An Ancestral Component can be made endless. Hold it in your main hand, put an Infinity Component in your off-hand and use the Ancestral Component: it is repaired to 0 damage, becomes unlimited (the tooltip shows an infinity symbol), gains an enchantment glint, and consumes 1 Infinity Component from the off-hand.
 
-<h2 style="font-family:monospace;font-size:16px;color:#f7c948;background-color:#2a1f14;border:3px solid #8b6b4b;padding-left:12px;line-height:2">ⓘ COMPATIBILITY</h2>
+Components are crafted in 3x3 recipes; from the Basic Component upward, each recipe is built around the previous component tier. The Ancestral Component recipe uses echo shards, copper ingots and an Infinity Component.
 
-<div style="display:flex;flex-wrap:wrap;gap:10px"><div style="flex:1;min-width:140px;background-color:#f5f0e1;border:3px solid #8b6b4b;border-radius:4px;text-align:center;color:#2c1e0f;line-height:2"><strong>Client</strong><br><span style="color:#2e7d32">✔</span></div><div style="flex:1;min-width:140px;background-color:#f5f0e1;border:3px solid #8b6b4b;border-radius:4px;text-align:center;color:#2c1e0f;line-height:2"><strong>Server</strong><br><span style="color:#2e7d32">✔</span></div></div>
+## Upgrades
 
-<p style="text-align:center;color:#8a7a62;font-size:12px">Infinity Nexus Core · Made with ❤ for the community</p>"""
+Upgrades are Uncommon items that go into the upgrade slots of Infinity Nexus machines. Hold Shift for the description.
+
+| Upgrade | Max stack | Effect |
+| --- | --- | --- |
+| Speed Upgrade | 4 | Speeds up the machine |
+| Strength Upgrade | 4 | Strength upgrade for machines |
+| Muffler Upgrade | 1 | Reduces machine sounds |
+| Pusher Upgrade | 1 | Ejects items from the machine; shift + right-click in air to change the eject direction |
+
+- A Pusher Upgrade stores its own eject direction, shown in its tooltip. Shift + right-clicking in the air cycles the direction and prints it in chat.
+- Machines sum the number of Speed Upgrades in their upgrade slots, and each Pusher Upgrade adds 4 to that same speed value.
+- Machines check for a Muffler Upgrade to silence their sounds.
+
+## Linking Tool
+
+The Linking Tool is an unbreakable, single-stack item that stores a target position and dimension for addons.
+
+- Shift + right-click a block to save its coordinates and dimension in the tool's `infinity_nexus_core:linkingtool_coords` data component. The tool is renamed to `w=0,x=<x>,y=<y>,z=<z>`, and the chat confirms `X: <x>, Y: <y>, Z: <z>`.
+- Addons read the saved target from that component (`LinkTarget` and `LINKINGTOOL_COORDS_COMPONENT` in the Core API). The target is not read from the item name, so renaming the tool in an anvil does not change the destination.
+- The tooltip keeps the original rename example (`w=0,x=30,y=80,z=-77,face=up`) with the allowed sides (`north`, `south`, `east`, `west`, `up`, `down`) and the 100-block action radius note.
+
+## Fake blocks and guide
+
+- Fake blocks: `fake_stone` (Stone), `fake_grass_block` (Grass Block) and `fake_dirt` (Dirt). They are simple placeholder blocks with hardness 2.0, blast resistance 6.0, no tool requirement, and they drop themselves.
+- `infinity_nexus_core:guide` (Infinity Nexus Guide): a single-stack item with no special behavior in this version.
+
+## Addon API
+
+Addons depend on the Core as a Rust library and are compiled together with it in the same WebAssembly group. The public modules are:
+
+- `components`, `content`, `items`, `tags`: data component ids, shared content and item tags `#infinity_nexus_core:up_1` to `#infinity_nexus_core:up_9`. `up_1` matches all nine components, and `up_N` matches components of level N or higher.
+- `energy`: `ModEnergyStorage` and `EnergyUtils` for energy stored in items, blocks and recipes.
+- `fluid`, `fluid_type`: fluid transfer helpers and `BaseFluidType`.
+- `handler`, `inventory`, `item_stack_handler_utils`, `wrapped_handler`: `RestrictedItemStackHandler`, `WrappedHandler`, item-stack handler utilities and linked-inventory helpers.
+- `machine`: helpers to install a machine's component or upgrades (`set_machine_level`, `set_upgrade_level`).
+- `menu`, `renderer`, `slots`: `machine_screen` and `machine_screen_at` menu builders, `MachineMenuPart`, `screen_slot`, `InfoArea`, `EnergyInfoArea`, `FluidTankRenderer`, `TooltipMode`, `SlotKind` and `SlotPolicy`.
+- `fake_player`: `IFFakePlayer` for machines that need a fake player context.
+- `utils`: shared helpers such as `ModUtils`, `SoundUtils`, `MouseUtil`, `ProgressUtils` and `SendParticlesPath`.
+
+## Links and versions
+
+- Wiki page: [Infinity Nexus Core wiki](https://infinitywiki.netlify.app/src/core/core.html)
+- Source code: [Reaviik/InfinityRustMods - infinity_nexus_core](https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_core)
+- 1.0.1 (Horizon 26.4.1, API 0.2): menu screen slot API updated for API 0.2; empty-slot icons and equipment slots use ScreenExtras; fixed Infinity Component use being rejected by block entity writeback, which could stall machine progress (the Infinity Component no longer gains damage).
+- 1.0.0 (Horizon 26.3): first release of the Core library.
+
+Install Infinity Nexus Core together with the addons you use; they require Core 1.x.
+"""
 authors = ["Reavik"]
 owners = ["Reaviik"]
 owner_ids = [122496671]
@@ -29,6 +91,14 @@ source = "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_c
 icon = "icons/infinity_nexus_core.png"
 categories = ["library"]
 tags = ["library", "infinity-nexus"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "infinity_nexus_core.hmod"
+sha256 = "2f775284a3f2f28e41c67b5f29972a7813386c29b02d724d2b549f93cbd464ce"
+changelog = "Update for Horizon 26.4.1 (SDK fe2aeab, API 0.2): menu screen slot API updated for API 0.2; empty-slot icons and equipment slots use ScreenExtras; fixed Infinity Component use being rejected by block entity writeback, which could stall machine progress (the Infinity Component no longer gains damage)."
 
 [[versions]]
 version = "1.0.0"

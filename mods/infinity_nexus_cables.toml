@@ -1,0 +1,101 @@
+id = "infinity_nexus_cables"
+kind = "mod"
+name = "Infinity Nexus Cables"
+summary = "Configurable cables for items, fluids, energy, redstone and entities with per-face control, four tiers and facades."
+description = """
+Infinity Nexus Cables adds 28 configurable cables to Horizon across seven types and four tiers, plus the Cable Wrench and Facade items. Cables move items, fluids, energy, redstone signals and entities between blocks, and every face can be configured individually from an in-game GUI.
+
+Version 1.0.1 targets Horizon 26.4.1 (API 0.2) and requires Infinity Nexus Core 1.0.1 installed alongside.
+
+## Cable types and tiers
+
+| Type | What it moves | T1 | T2 | T3 | T4 |
+| --- | --- | --- | --- | --- | --- |
+| Item Cable | Items between inventories | 8 | 16 | 32 | 64 |
+| Fluid Cable | Fluids between tanks and cauldrons | 1,000 mB | 2,000 mB | 4,000 mB | 8,000 mB |
+| Energy Cable | Energy between energy storages | 1,000 | 4,000 | 16,000 | 64,000 |
+| Redstone Cable | Redstone signals | 20 ticks | 15 ticks | 10 ticks | 5 ticks |
+| Entity Cable | Entities between entity endpoints | 1 | 2 | 4 | 8 |
+| Universal Cable | Items, fluids, energy, entities and redstone | Same as T1 | Same as T2 | Same as T3 | Same as T4 |
+| Gas Cable | Not yet implemented (inert) | - | - | - | - |
+
+- Item, Fluid, Energy and Entity values are the default transfer amount per operation; Redstone values are the signal update interval.
+- Every type and tier has a transfer interval of 20 ticks (T1), 15 (T2), 10 (T3) or 5 (T4) and performs 1 operation per cycle. A network can span up to 64 hops.
+- Entity Cables only move entities up to a maximum size: 1.0 x 1.0 blocks (T1), 1.5 x 2.0 (T2), 2.5 x 3.0 (T3) and 4.0 x 4.0 (T4).
+- Universal Cables carry items, fluids, energy and entities and propagate redstone signals. Their GUI shows the item, fluid, energy, redstone, gas and entity pages; the gas page has no effect yet.
+- Item, Fluid and Energy Cables connect to blocks that expose the matching capability (item handlers, fluid handlers or energy storage; Item Cables also connect to beehives) and to cables of the same type. Universal Cables connect to those item, fluid and energy blocks too, but only connect to other Universal Cables.
+- Redstone and Universal Cables also connect to blocks with redstone-related states (such as `powered`, `lit` or `extended`) and to blocks that emit a redstone signal toward the cable, including redstone blocks.
+- Entity Cables (and Universal Cables) connect to air blocks marked as entity endpoints with the Cable Wrench.
+- Gas Cables are registered and appear in the creative tab, but gas transport is not implemented in this port. Their first-tier recipe also requires `mekanism:alloy_infused`, so without Mekanism they cannot be crafted at all. Gas Cables are inert for now.
+
+## Configuring a face
+
+- Right-click a cable face without holding Shift, with an empty hand or any item other than the Cable Wrench or a Facade, to open its configuration GUI (176 x 166). It opens when the clicked face is connected or disabled; if the clicked face connects to another cable, it does not open unless that face is disabled.
+- Every face has a mode for each channel: `INSERT` (push into the adjacent block), `EXTRACT` (pull from the adjacent block) or `DISABLED`.
+- Depending on the channel, settings include `Max amount` per operation, `Keep here` (amount kept in the source), `Keep destination` (amount kept in the destination), a slot mask (Item and Fluid channels) and filters. A max amount of 0 means unlimited on transfer channels; redstone values are capped at 15.
+- Item filters accept item ids and `#tags` and support components, NBT matching and ignoring durability. Fluid filters accept fluid ids and `#tags`. Entity filters accept entity ids and `#tags`, a mob group (`ALL`, `PASSIVE`, `HOSTILE`), a mob age (`ALL`, `BABY`, `ADULT`) and entity categories (players, mobs, items and XP; all enabled by default). Filters can be inverted.
+- Distribution modes: `NEAREST` (closest target first), `RANDOM` (shuffled target order) and `ROUND_ROBIN` (rotating target order).
+- Redstone and Universal Cable pages show the signal update interval, maximum network distance (64 hops), signal mode (`IGNORED` always active, `HIGH` only while powered, `LOW` only while not powered), comparator (`DIRECT` caps the signal at the max amount value when it is above 0; `=`, `!=`, `>`, `>=`, `<`, `<=` compare the signal with the max amount value) and transform (`DIRECT`, `NEGATE`, `PULSE`, `FLIP`). `INSERT` faces filter the network signal before sending and `EXTRACT` faces filter the signal read from the adjacent block.
+
+## Cable Wrench and entity endpoints
+
+- Right-click a cable face with the Cable Wrench to toggle the face's channels between `INSERT` and `EXTRACT`.
+- Shift + right-click a cable face to force a connection when disconnected or disable it when connected.
+- For Entity and Universal Cables, shift + right-clicking a face that points into air creates or removes an entity endpoint. An `EXTRACT` endpoint pulls entities occupying that air block; an `INSERT` endpoint places entities there when they fit without collisions.
+- Shift + left-click a cable that has a facade on the clicked face with the Cable Wrench to remove all facades and drop one Facade item.
+
+## Facades
+
+- Right-click a block with an empty Facade to copy its appearance (Shift + right-click with a filled Facade replaces its appearance instead). Air, block entities, liquids and blocks without a model are rejected; `waterlogged` and `powered` are normalized to false. The item is renamed `Facade (<block>)`.
+- Right-click a cable that has no facade yet with a filled Facade to apply that appearance to all six faces. This consumes 1 Facade unless you are in creative mode, and does nothing if every face already matches.
+- Right-click a cable face that already has a facade with a Facade item to copy that face's facade into the held item (`Facade cloned: ...`); if the clicked face has no facade, nothing is copied. Hold Shift to apply the held Facade to all six faces instead.
+- Shift + right-click in the air with a filled Facade to clear it back to empty.
+- Breaking a covered cable drops one Facade item. Facades are cosmetic and do not change connections or transport.
+
+## Cauldrons and beehives
+
+- Fluid and Universal Cables can insert into and extract from water, lava and powder snow cauldrons when the fluid has a bucket item.
+- Item and Universal Cables can extract honeycomb from beehives and bee nests: the hive exposes one honeycomb per honey level (up to 5), and extracting lowers its honey level by the extracted amount. Inserting honeycomb back is not supported.
+
+## Recipes
+
+- 30 recipes cover the 28 cables, the Cable Wrench and the Facade.
+- First-tier cables are crafted from iron ingots, redstone dust and a type-specific core item (chest, bucket, gold ingot, redstone block or ender pearl) and give 8 cables. Higher tiers combine two cables of the previous tier with a slimeball.
+- A Universal Cable is crafted from one T1 cable of each transfer type (item, fluid, energy, redstone and entity) plus a slimeball.
+- The Cable Wrench uses iron ingots and sticks. The Facade recipe gives 4 from iron nuggets and glass.
+
+## Not yet in this port
+
+- Gas transport: Gas Cables and the gas page in the GUI exist, but no gas is moved.
+- Network hops panel and metrics screen (the keybind and strings exist in the language file only).
+- Tooltip overlay integration, a 3D wrench overlay showing extraction status and an action to copy an entity ID.
+- Per-face facade rendering and `renderCableUnderFacade`: covered cables render a full block of the facade state, and there is no option to show the cable behind the facade.
+- A configuration file is not generated: the runtime options are fixed defaults (entity endpoint extraction only at the endpoint block, entity scan radius 1, bosses, players and named entities allowed, empty blocked entity list).
+- The `/incstress` command and game tests.
+
+## Notes
+
+- Connection state is recalculated every tick, and each transfer or redstone cycle runs a fresh breadth-first search without caching a network graph.
+- Chunk loading is not checked: blocks in unloaded chunks are treated as absent (no block or capability), so networks that cross unloaded chunks skip those neighbors and endpoints.
+
+## Links
+
+- Wiki page: [Infinity Nexus Cables wiki](https://infinitywiki.netlify.app/src/cables/cables.html)
+- Source code: [Reaviik/InfinityRustMods - infinity_nexus_cables](https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_cables)
+"""
+authors = ["Reavik"]
+owners = ["Reaviik"]
+owner_ids = [122496671]
+license = "MIT"
+source = "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_cables"
+icon = "icons/infinity_nexus_cables.png"
+categories = ["technology"]
+tags = ["cables", "technology", "infinity-nexus"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "infinity_nexus_cables.hmod"
+sha256 = "59688d3d7a3dfe5e23f7e49fd45b9e454d1b6949dfb3833629543c40ce971523"
+changelog = "First release: 28 cables across seven types and four tiers with item, fluid, energy, redstone and entity transport, per-face configuration GUI, Cable Wrench and facades. Rebuilt for Horizon 26.4.1 against Infinity Nexus Core 1.0.1 (SDK fe2aeab, API 0.2)."
