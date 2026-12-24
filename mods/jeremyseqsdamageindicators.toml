@@ -1,0 +1,63 @@
+id = "jeremyseqsdamageindicators"
+kind = "native-mod"
+name = "JeremySeq's Damage Indicators"
+summary = "Damage numbers, a hit marker, and an arrow that shows where the damage came from."
+description = """
+A port of the Fabric mod [JeremySeq's Damage Indicators](https://github.com/JeremySeq/DamageIndicators) by JeremySeq ([source](https://github.com/JeremySeq/DamageIndicators), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+In a fight Minecraft tells you very little. Something hits you from behind and you have to turn around to find it. You hit a mob and don't know if that was a weak hit or a strong one, or if your arrow landed at all.
+
+This mod answers those questions on your screen. A red arrow around the crosshair points to where the damage came from. A small X shows when your hit lands. Numbers rise from whatever got hurt. You can also turn on a health readout over mobs and a red edge around the screen when you are hit. Every part can be switched off or changed.
+
+## Features
+
+- **Damage direction arrow.** When you lose health, an arrow around the crosshair points to where the hit came from, and it turns as you turn. It fades out in a little over a second. You can change its picture, color, opacity, distance and time.
+- **Hit marker.** A short X at the crosshair when something loses health because of you. It is white for a normal hit, yellow for a critical hit and red for a kill. Size, thickness, gap, time and all three colors can be changed.
+- **Damage numbers.** A number rises from anything alive within 50 blocks that loses health, also when you didn't cause it. It fades after one second and doesn't show through walls.
+- **Colors by damage.** The number is yellow up to 7 damage, orange above 7, red above 10 and black above 15.
+- **Health over mobs.** Shows health as text over the head, for example 8 / 20, up to 20 blocks away with a clear view. It starts off. When you turn it on, it shows only for the creature you look at, or for all nearby ones if you choose that.
+- **Blood overlay.** A red edge around the screen that fades after you are hit. It starts off. It works only while the direction arrow is also on.
+- **Changes work at once.** The mod checks its settings file every second. Save the file while the game runs and you see the change right away.
+- **Out of the way when you want.** The arrow, hit marker and blood overlay are hidden when you hide the HUD with F1, and in the third person view from the front.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Hit a mob. You see the X at the crosshair and a number over the mob.
+3. Let a mob hit you from the side. The red arrow points to it.
+4. To change something, open `jeremyseqsdamageindicators.toml` in the `config` folder of the game with a text editor. Each line has an explanation above it.
+5. Save the file. The game takes the new values within a second.
+
+## Multiplayer
+
+It shows other creatures' damage and health, which some servers don't allow. Check the rules of a server before you use it there. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Horizon's own server doesn't say who hit you. The arrow then points to where the knockback came from. A hit without knockback, such as from `/damage` or one blocked by a shield, shows no arrow.
+- In the same case, a hit from exactly due east shows no arrow.
+- For other players, the second number of the health text is always 20.
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-damage-indicators#readme).
+
+**Build requirement.** 2.3.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["JeremySeq", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-damage-indicators"
+icon = "icons/jeremyseqsdamageindicators.png"
+categories = ["utility"]
+tags = ["hud", "combat", "damage", "port"]
+screenshots = ["screenshots/jeremyseqsdamageindicators/hit.jpg", "screenshots/jeremyseqsdamageindicators/hurt.jpg", "screenshots/jeremyseqsdamageindicators/blood.jpg"]
+
+[[versions]]
+version = "2.3.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "jeremyseqsdamageindicators-2.3.1.hmod"
+sha256 = "91d526b3e1ebd8c8d9f6e19e2789ed18f0fbb8cbfb2560c48a159ce553551b50"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

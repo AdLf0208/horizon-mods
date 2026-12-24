@@ -1,0 +1,78 @@
+id = "itemswapper"
+kind = "native-mod"
+name = "ItemSwapper"
+summary = "Hold R to swap the held block for a related one, from your inventory or shulker boxes."
+description = """
+A port of the Fabric mod [ItemSwapper](https://modrinth.com/mod/itemswapper) by tr7zw ([source](https://github.com/tr7zw/ItemSwapper), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+When you build, you change blocks all the time: planks, stairs, slabs, a trapdoor, back to planks. The hotbar has nine slots, so you keep opening the inventory to move things around. With shulker boxes it is worse. You have to place one, open it, take the block and break the box again.
+
+With ItemSwapper you hold R. A palette opens around what is in your hand. With oak planks you see logs, stairs, slabs, doors, fences and everything else made of oak. Move the mouse to the one you want, let go of R, and it is in your hand. The old item goes to where the new one was. You can keep walking while the palette is open.
+
+## Features
+
+- **Palettes for blocks.** Hold R with a block in your hand to see its whole family. Normal icons are items you carry. Red ones are items you don't have.
+- **Jump to related palettes.** Icons at the side lead to related palettes, for example from oak to spruce, and *Overview* opens a directory of everything. Right-click an item to see another palette it belongs to. For example, oak stairs lead to the stairs of all woods.
+- **Lists for tools and food.** Tools, weapons, armor, food, potions, arrows, buckets and records open as a list of what you carry. Move the mouse or use the wheel, then let go. A right-click goes from tools to weapons and back.
+- **Your inventory without opening it.** With an empty hand, or an item that has no palette, R shows your inventory. Pick a stack and it goes to your hand.
+- **Items out of shulker boxes.** The mod takes items out of shulker boxes you carry, without placing them. It leaves one item behind when it takes the last stack of a kind, so the box stays sorted. This works in your own worlds and where the server has the mod.
+- **Look into a shulker box.** Open the inventory view and right-click a shulker box to see what is in it. Pick a stack to trade it with the one in your hand.
+- **Put away and refill.** *Clear Slot* puts the stack in your hand into a shulker box you carry, next to similar items if it can. *Restock All* fills up your stacks from your boxes. Both also have a key you can set.
+- **Last Item.** One icon brings back the last item you swapped to. Right-click it to open the palette it came from.
+- **Pick block from boxes.** Pick block (middle mouse button) also finds the block in a shulker box you carry. While you hold a tool or weapon it works as in the normal game, unless you change that.
+- **Every item in Creative.** In Creative you can take any item from any palette, also if you don't have it. You can turn this off.
+- **Palettes by color.** An experimental option adds a brush icon that finds blocks with a color close to the one in your hand, and four matching shades. It starts off.
+- **Asks before it works on a server.** On a server without the mod it first asks if you want to use it there. It remembers your answer in a whitelist or a blacklist, and you can remove entries in the settings.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Put oak planks and oak stairs in your inventory, and hold the planks in your hand.
+3. Hold **R**. The oak palette opens.
+4. Move the mouse to the stairs and let go of **R**. The stairs are now in your hand.
+5. On a server, answer the question that comes up the first time. Say yes only if the server allows the mod.
+6. Open **Options > Mods > ItemSwapper > Config** for the settings.
+
+## Keys
+
+- **Switch Item** (R): Hold it to open the palette or list for your item. Let go to take what you picked.
+- **Open Inventory** (`not set`): Hold it to open the inventory view, whatever is in your hand
+- **Restock** (`not set`): Fills up your stacks from the shulker boxes you carry
+- **Store Away** (`not set`): Puts the stack in your hand into a shulker box you carry. In the inventory screen it takes the stack under the mouse.
+
+## Multiplayer
+
+It moves inventory items for you. Some servers don't allow that. Check the rules first. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Controllers, ViveCraft, Amecs and Litematica are not supported. *Controller Speed* is in the settings but does nothing.
+- *Preview Mode* is in the settings but does nothing.
+- Shulker boxes may not work on a Fabric server that has ItemSwapper. They work in your own worlds.
+- For blocks with a moving texture, the color palette looks only at the first picture of the texture.
+
+Ported along with it: [TRender](https://github.com/tr7zw/TRender) by tr7zw (MIT).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-item-swapper#readme).
+
+**Build requirement.** 1.0.0-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["tr7zw", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-item-swapper"
+icon = "icons/itemswapper.png"
+categories = ["utility", "storage"]
+tags = ["inventory", "building", "hotbar", "port"]
+screenshots = ["screenshots/itemswapper/wheel2.jpg", "screenshots/itemswapper/wheel.jpg", "screenshots/itemswapper/config.jpg"]
+
+[[versions]]
+version = "1.0.0-horizon.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "itemswapper-1.0.0-horizon.1.hmod"
+sha256 = "4cb40e65bd0b2c29f12d88288106ac0356706aed8f463d7e28d3236ff32a74e6"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

@@ -1,0 +1,68 @@
+id = "mobnumericalindicator"
+kind = "native-mod"
+name = "Mob Numerical Indicator"
+summary = "Health and armor of mobs as clear numbers above their heads."
+description = """
+A port of the Fabric mod [Mob Numerical Indicator](https://modrinth.com/mod/mob-numerical-indicator) by Armaninyow ([source](https://github.com/armaninyow/Mob-Numerical-Indicator), CC0-1.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Minecraft shows your own hearts, but not those of the mob in front of you. You can't tell if a zombie needs one more hit or five, or how much its armor helps it. Rows of small hearts over every head would be hard to read.
+
+This mod uses short numbers instead: a heart with the health next to it, and an armor icon with the armor points. By default you see them when you look at a mob or when it is hurt, so a peaceful field of cows stays clean. Hit something and a small red number shows how much health it lost.
+
+## Features
+
+- **Health as a number.** A heart icon and the health left, rounded up, float over the mob. The heart changes its look when the mob is poisoned, withered, frozen or has absorption, and in hardcore worlds.
+- **Armor points.** Mobs that wear armor get an armor icon with their points. You can also show a 0 for mobs that could wear armor but don't.
+- **Air under water.** When a mob is losing air, a bubble icon shows about how many seconds of air it has left.
+- **Effects with time left.** Status effects show as icons in a row above the health, each with its seconds left. This works in your own worlds. See the differences below for servers.
+- **Lost and healed health.** A red number such as -7 or a green one such as +2 slides past the heart for one second when the health changes.
+- **Choose when it shows.** Show the numbers when a mob is hurt, when you look at it, or always. If you turn off all of the conditions, *Show Always* turns itself on.
+- **Invisible mobs stay hidden.** A mob with invisibility shows nothing, even with *Show Always* on. You can change that.
+- **Size and place.** Set the size from 25% to 200%, move the numbers up or down, and set how far away they show, from 4 to 64 blocks. They get smaller with distance.
+- **No looking through walls.** The numbers show only with a clear line to the mob. Glass, bars and barriers don't block it.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Look at any mob within 16 blocks. A heart with a number shows over it.
+3. Hit the mob. The number goes down and a red number shows the loss.
+4. Open **Options > Mods > Mob Numerical Indicator > Config** to change when and how the numbers show, then save.
+
+## Multiplayer
+
+It shows the health of other creatures, which some servers don't allow. Check the rules of a server before you use it there. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- *Show When Aggressive* is in the settings but does nothing, because the game never tells your side which target a mob has. If it is the only condition left on, you see no numbers at all. The Fabric mod has the same problem.
+- Effects, and the poisoned, withered and absorption hearts, need the world's host to run the mod. In your own worlds that is you. On most servers they don't show. Health, armor, air and the frozen heart still do.
+- When you join someone else's LAN world, effects of other players are not shown.
+- Effects that never run out are not shown.
+- The armor of another player shows when they have armor points, whatever they wear.
+- Other players are treated as having 20 health at most.
+
+Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-mob-numerical-indicator#readme).
+
+**Build requirement.** 2.2.0 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Armaninyow", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC0-1.0"
+source = "https://github.com/ItsTheLemon/horizon-mob-numerical-indicator"
+icon = "icons/mobnumericalindicator.png"
+categories = ["utility", "mobs"]
+tags = ["hud", "health", "mobs", "port"]
+screenshots = ["screenshots/mobnumericalindicator/close.jpg", "screenshots/mobnumericalindicator/mobs.jpg", "screenshots/mobnumericalindicator/config.jpg"]
+
+[[versions]]
+version = "2.2.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mobnumericalindicator-2.2.0.hmod"
+sha256 = "54f6be751747308e8bdb14fcd6a6ca40e4c4b9977f22a4340f5f7a230380dc0b"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
