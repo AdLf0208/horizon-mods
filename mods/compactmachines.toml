@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-25"
+game = "26.4.1"
+file = "compactmachines.hmod"
+sha256 = "31851b4d07d76ea2e7dbb4af9e92fa23a4c060703ace29f00b70440c03cd3d4c"
+changelog = """Re-cut to Horizon ee172b7 / game 26.4.1 and the machine's cow-bell note-block instrument (0.2.33): both machine block declarations carry "instrument": "COW_BELL" from the jar's NoteBlockInstrument.COW_BELL, so a note block on a machine plays and displays cow_bell while stone keeps basedrum; 97 tests (+1 red 51676826205 96 passed/1 failed, fmt-red 51674993717), green hosted run 51677414281 (fmt/clippy/package x2 131,069 B byte-identical/CHECK/FITS ee172b7 EXIT:0, e2e PASS EXIT:0 with instrument=cow_bell vs basedrum, SELFTEST EXIT:1, 7 frames read-open/deleted). Package sha256 31851b4d07d76ea2e7dbb4af9e92fa23a4c060703ace29f00b70440c03cd3d4c."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-22"
 game = "26.3"
@@ -193,14 +201,6 @@ sha256 = "f01c516675eaa43a628dfa879c246140699dac4b6e69ebc3e18024dc6fd735b1"
 changelog = """CompactMachines 0.2.7 compact dimension itself @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.6+0.2.5 on PR #2703): src/support.rs + lib.rs port registers own dimension compactmachines:compact_world void ChunkGenerator + DimensionSettings every new room lives there; room shells written from compact level own tick via level_tick_post hook because pin refuses block writes to level not in place native_set_block_caused native_hooks/shared.rs; level opened from server_tick when nothing visited it yet restart case; site validation relocation never move into unbuilt room invariant unchanged; tools/e2e.sh compact-dimension phase arrival dimension compactmachines:compact_world shell/air probes store line exit back Overworld machine relaunch /compactmachines teleport re-entry earlier phases re-targeted Nether-room phase adapted SELFTEST inversion moved new phase. Hosted run 50077047451 SUCCESS unit 55 passed fmt/clippy0 package check/fits0 e2e default PASS EXIT:0 inverted SELFTEST FAIL expected Overworld but room opened from Overworld machine arrived compactmachines:compact_world EXIT:1; red-first kept run 50050956479 failed new assertion against 0.2.6 before product change; parked-level write stall diagnosed runs 50057426535/50064333300 store built=0 + pin source. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend); single backend: no other backend tried. Visual: headless (cannot read exported e2e frame), no visual claim. Package 85,882 B sha f01c516675eaa43a628dfa879c246140699dac4b6e69ebc3e18024dc6fd735b1 x2 byte-identical hosted ladder deployed by mirror sha verified; gates slice strict0 e2e strict skills notes vision ci verify-sdk1/1. Next jar own compact_world data 48-tall machine_void_air layer machine biome fixed time 18000 with room-grid-y ruling."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "compactmachines.hmod"
-sha256 = "3088104a0e02b3a8887cf09b8b7743d8b522fdbf12c554794097c4fa9cb7cc09"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.3"
 published = "2026-12-15"
 game = "26.3"
@@ -215,3 +215,11 @@ game = "26.3"
 file = "compactmachines.hmod"
 sha256 = "0ce22800355b08221d3f8203e737d4c09db0ce2e547fdad59d95f81b7a80c161"
 changelog = """Carry-dialect repair: four loot tables were in the 1.21.1 dialect, so those blocks dropped nothing. Converted to 26.3's singular `"condition"` and integral rolls. Proven in game: `wall` crafts eight with its polished deepslate consumed (that recipe was already 26.3), and `wall` drops itself beside a vanilla control that drops one."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "3088104a0e02b3a8887cf09b8b7743d8b522fdbf12c554794097c4fa9cb7cc09"
+changelog = """First release"""
