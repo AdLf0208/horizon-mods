@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-25"
+game = "26.4.1"
+file = "bigreactors.hmod"
+sha256 = "30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5"
+changelog = """0.2.38 re-cuts the port to Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c (launcher 0.2.123, game 26.4.1) and lands the reprocessor's four remaining jar fluid rows. All five data/bigreactors/recipe/reprocessor/*.json recipes now run in game: cyanite_to_blutonium (2 cyanite ingots + 1000 mB water -> blutonium ingot), blutonium_to_ludicrite (2 blutonium ingots + 1000 mB cyanite fluid -> ludicrite ingot), ludicrite_to_ridiculite (2 ludicrite ingots + 1000 mB magentite fluid -> ridiculite ingot), ridiculite_to_inanite (2 ridiculite ingots + 1000 mB rossinite fluid -> inanite ingot) and rossinite_to_insanite (16 benitoite crystals + 2000 mB rossinite fluid -> insanite ingot), each 40 ticks at 25 FE/tick (1000 FE) with the 5000 mB tank capped and one fluid at a time. In-game phases T7-T10 prove the four fluid rows from the mod's own buckets with exact tank fill and drain, waste consumption, product id/count, progress reset and 1000 FE spend; SELFTEST=reproc-fluid inverts T7. Glue adapts to the ee172b7 SDK (11 block_capability_offer registrations, removed facing fields), and the runtime grows to 147 tests (182 total). Hosted green run 51670934523 (head 662c944, GitHub Actions): fmt EXIT:0, clippy EXIT:0 with 0 warnings, 182 unit tests passed, 0 failed (EXIT:0), package built twice byte-identical (416,285 B, sha256 30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5), check EXIT:0, fits EXIT:0 for ee172b7/26.4.1, default in-game e2e PASS + EXIT:0 with all carried families proven, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 9 frames read-open against the parsed assertions, verdict recorded and PNGs deleted. Blocked rows at this pin: the reactor and energizer computer ports stay blocked(computer-peripheral-surface) (no computer/peripheral hook, capability, trait, handle, function or type in the ee172b7 SDK), and the fluidizer's four fluid mixing rows stay not ported (no fluid-container feed for its two fluid injectors). Package: 416,285 B, sha256 30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-24"
 game = "26.3"
