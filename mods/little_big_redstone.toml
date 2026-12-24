@@ -31,7 +31,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.26"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "little_big_redstone.hmod"
 sha256 = "4262d5798f94a16a6a8a0b6d2d0e86f8e50aafdffc7a9c8eb5c3d093a8169a96"
 changelog = """little_big_redstone 0.2.26: ee172b7 re-cut and the note-board menu click — runtime note_click(cursor_hold, slot_occupied) and a_board_click_places_or_takes_a_note plus Hooks::menu_clicked route board slot 0..53 to place a cursor note via ItemPlace::MenuSlot or take a saved note back to the cursor, with player slots loading/unloading the cursor; the e2e board-edit phase pins a red note (status note 0: red at 0,0), takes it back (sticky_notes []) and SELFTEST=board-edit inverts the placed-note assertion. Hosted green run 51610468886 (GitHub ubuntu-24.04): 165 tests, package 441,883 B sha256 4262d5798f94a16a6a8a0b6d2d0e86f8e50aafdffc7a9c8eb5c3d093a8169a96, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 23 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
