@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.36"
+published = "2026-12-25"
+game = "26.4.1"
+file = "laserio.hmod"
+sha256 = "895d92d70bcd7e635955507c1552c1f7dbf2383121367f0b39c96bacec889cba"
+changelog = """The stock card now takes its keep-at level from a count filter entry when no explicit /laserio stock level was set (upstream LaserNodeBE.java:1372 getFilterAmt), composing runtime::stock_level with the landed stock_want / first_item stock path; an explicit level still wins. Package sha256 895d92d70bcd7e635955507c1552c1f7dbf2383121367f0b39c96bacec889cba (140266 bytes, two hosted builds byte-identical, check/fits EXIT:0). Proven on hosted run 51672103572: 92 unit tests, clippy 0 warnings, default e2e PASS + EXIT:0 with SFCOUNT asserting source dirt 18 and target dirt 20 from count:minecraft:dirt:20 with no explicit stock level, inverted SELFTEST_STOCKFILTERCOUNT EXIT:1 naming the target at 20 vs its pre-load 18, SHOT_GATE=PASS frames=16 read-open with verdict recorded. Re-cut at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123."""
+
+[[versions]]
 version = "0.2.35"
 published = "2026-12-24"
 game = "26.4.1"
