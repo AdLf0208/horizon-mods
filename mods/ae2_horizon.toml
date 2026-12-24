@@ -9,6 +9,8 @@ ME Terminals provide searchable item storage, manual crafting and automatic craf
 
 The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 9 limits transfers to 4,096 positions including air and rejects occupied regions. Back up your worlds before upgrading.
 
+Preview 10 introduces [add-on API 0.2.0](https://github.com/gtlux34/ae2-horizon/blob/21624b457fa54042a82cd54a44af8b9b0d7a6bbb/docs/API_02.md) for storage, energy and crafting integrations. Optional WebAssembly add-ons must be built against the exact installed AE2 module.
+
 Tested on Horizon Nightly `nightly-2026-12-24-ee172b7` for Minecraft 26.4.1. For Minecraft 26.3 use 0.8.7-preview.6.1.
 
 ### Credits and licenses
@@ -21,9 +23,17 @@ owners = ["gtlux34"]
 owner_ids = [123337524]
 icon = "icons/ae2_horizon.png"
 license = "LGPL-3.0-or-later AND CC-BY-NC-SA-3.0"
-source = "https://github.com/gtlux34/ae2-horizon/tree/3989a7c6d158dcee0641c11fbbe34775b4a8e71b"
+source = "https://github.com/gtlux34/ae2-horizon/tree/21624b457fa54042a82cd54a44af8b9b0d7a6bbb"
 categories = ["storage", "technology"]
 tags = ["ae2", "me-storage", "inscriber", "certus-quartz", "meteorites"]
+
+[[versions]]
+version = "0.8.7-preview.10"
+published = "2026-12-24"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.10.hmod"
+sha256 = "7f62fc77cd228f45e5da3e6889875946137574dd29b15c109741f3b3800abad5"
+changelog = "Adds API 0.2.0 for stock and energy notifications, crafting previews, CPU selection, job controls, custom storage cells, upgrade effects, cable parts and resource types. Rebuild optional add-ons against this AE2 module before upgrading."
 
 [[versions]]
 version = "0.8.7-preview.9"
