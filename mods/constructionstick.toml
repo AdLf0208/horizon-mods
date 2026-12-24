@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-24"
+game = "26.4.1"
+file = "constructionstick.hmod"
+sha256 = "0644364dccfadd716a912e8e81927d1da7611ad1b3bf595a9973738a5af738d0"
+changelog = """constructionstick 0.2.34: ee172b7 re-cut and the angel fall guard exact fall distance — angel_air_allowed(creative, fall_distance: Option<f64>, angel_falling) now implements upstream's exact rule !creative && !AngelFalling && fallDistance > 10 (strict > 10.0, None refuses nothing, creative/AngelFalling bypass), with use_in_air passing entity.fall_distance(host) and the config value instead of the old on_ground approximation; tools/e2e.sh phases 36/36b/36c prove falling past ten places 0 blocks and takes damage, ground and short-airborne falls place 1 block, drained 1 stone and take damage, and SELFTEST=angelfall inverts phase 36. Hosted green run 51608198320 (GitHub ubuntu-24.04): 96 tests, package 177,165 B sha256 0644364dccfadd716a912e8e81927d1da7611ad1b3bf595a9973738a5af738d0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 29 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-23"
 game = "26.3"
@@ -126,14 +134,6 @@ sha256 = "01ab73cccc44f008a5c53493ed92f331a26c739c3056addb422f7f0fea4a9fa1"
 changelog = """ConstructionStick 0.2.7 off-hand loose pool pays last @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49698646318 SUCCESS route github/full override (route circle spend-Circle-first 29562, Circle account SUSPENDED 403 watch timeout3630 recorded not bytes failure; attempt49688978671 harness jq null bug fixed .offhand.count//0) released0.2.110: gate tail row re-gated upstream containers=shulker/bundle inventory items not open chest container-items blocked(no-item-container-surface) item_container_slots/extract+bundle 0 hits surface.json internal trait only open-chest stamped not upstream semantics not landed licence0 dispatch0 manifest already7ec3f5b 0.2.6 no recut delivered96455B a0c8d8bf=main head PR #2416 closed 0.2.7 unused repo AdLf0208/construction_sticks. Landed runtime take_split glue counts/pays off hand slot40 after main inventory e2e phase8 SELFTEST=offhand TDD red E0425 take_split x5 -> green21 (20+1) clippy/fmt0. Evidence ladder21 EXIT0x4 PASS stone main0 offhand3 -> plane stone after3 offhand0 EXIT0 SELFTEST EXIT1 no shots text only. Package97275B 01ab73cc x2 identical deployed root 0.2.7 check/fits0 gates slice0 e2e11strict0 verify1of1 skills PASS cleanup target798M tmp deleted report var/migration/slice-constructionstick-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "constructionstick.hmod"
-sha256 = "c26a23f8d2883533e7e7ad17cf115df05960d484b91a8ee1d209997bd593e175"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.6"
 published = "2026-12-15"
 game = "26.3"
@@ -148,3 +148,11 @@ game = "26.3"
 file = "constructionstick.hmod"
 sha256 = "73c1fd3e91f0bb0b2ecaa9c34650480dfda8c3cbb71d6bd4ccd54294076e4938"
 changelog = """Slice 2, the sticks' tier durability and stack size, so the wear finally trips, plus every carried recipe proven in a table. The items were on the stick template, so `max_damage` was 0 and nothing ever wore; each now declares its vanilla tier's uses — 59, 131, 250, 1,561 and 2,031 — and stacks one per slot, as upstream's do. Proven in game: all ten recipes craft with their result id and count and their ingredients consumed; two given sticks are two stacks of one; three blocks leave `minecraft:damage: 3` on the stack; and a stick at damage 58 places exactly one block and is gone. The slice also found a 26.3 collision the parity rule exists for: the jar's metal-stick pattern is exactly vanilla's `copper_spear` recipe, so vanilla won the identical grid and the four metal sticks were uncraftable — the tip moves to the centre with the same ingredients and result, recorded under upstream defects fixed. Two harness facts are noted: `worldborder set 60000000` is refused and leaves a narrow border that blocks a table, and `item replace … hotbar.0` overwrites the supply."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "c26a23f8d2883533e7e7ad17cf115df05960d484b91a8ee1d209997bd593e175"
+changelog = """First release"""
