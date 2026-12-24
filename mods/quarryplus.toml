@@ -39,6 +39,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-24"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "dd89a2c37ab4a26bc865c527ed439cc9bf9c659c614f5979c556ed4f4e3d8781"
+changelog = """quarryplus 0.2.41: Advanced pump Efficiency now scales its FE capacity as 1024 x 2^efficiency (upstream AdvPumpEntity.updateMaxEnergyWithEnchantment), saturating in i32; /quarryplus info and /quarryplus energy use the scaled denominator, and /quarryplus enchant accepts the advanced pump and clamps stored FE. Phase AP14 proves efficiency 0 clamps 32768 FE to 1024/1024 while efficiency 5 holds 32768/32768 and drains one source for 100 FE to 32668/32768 with 1000 mB in the tank; the carried advanced pump recipe (AQ) still crafts in a table. Hosted green run 51446599853 (GitHub): 141 tests, 59 phases, package 139,372 B sha256 dd89a2c37ab4a26bc865c527ed439cc9bf9c659c614f5979c556ed4f4e3d8781, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 27 frames read-open against the parsed assertions (sha256 hashes and verdict in shots-51446599853/VISUAL-VERDICT.txt), PNGs deleted."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-23"
 game = "26.3"
