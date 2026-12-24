@@ -23,7 +23,7 @@ tags = ["port", "farming", "crops", "essence"]
 [[versions]]
 version = "0.2.44"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "mysticalagriculture.hmod"
 sha256 = "2640bb0f4f334c9e1c1411e00375f9f380fb6470a712c15ffbb238bf6541dc32"
 changelog = """mysticalagriculture 0.2.44: ee172b7 re-cut and the tertium growth accelerator — runtime accelerator_range gains the tertium row (27, CropTier.THREE), the Accelerator BlockPart registers on tertium_growth_accelerator, and content carry adds the tertium growth accelerator block/recipe/drop plus the tertium gemstone item and shapeless recipe; e2e proves accelerated age 2 > control 0 with the crop 30 blocks above at 0, break drops exactly 1 of itself, and the recipe crafts 3 with a wrong-centre control. Hosted green run 51605718150 (GitHub ubuntu-24.04, head 88d7cd23): 24 tests, package 358,945 B sha256 2640bb0f4f334c9e1c1411e00375f9f380fb6470a712c15ffbb238bf6541dc32, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 37 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
