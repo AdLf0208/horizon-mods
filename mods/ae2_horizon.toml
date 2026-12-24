@@ -7,21 +7,31 @@ An unofficial Horizon port of [Applied Energistics 2](https://github.com/Applied
 
 ME Terminals provide searchable item storage, manual crafting and automatic crafting requests. Item and fluid cells, ME Drives, controllers, smart cables and energy machines build the powered network. Import and Export Buses transfer items to adjacent inventories, and the Network Tool displays channels and power use. The Pattern Encoding Terminal, crafting CPUs, Pattern Providers and Molecular Assemblers automate crafting and processing. Wireless terminals access the network through nearby access points. Portable cells store items or fluids without a network. P2P tunnels and quantum bridges connect more distant parts of an installation. The Inscriber prints circuits and processors. Meteorites in new Overworld chunks contain Certus Quartz and a Mysterious Cube, and the Meteorite Compass points to the closest indexed cube.
 
-Tested on Horizon Nightly `nightly-2026-12-20-c666da0` for Minecraft 26.3.
+The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 9 limits transfers to 4,096 positions including air and rejects occupied regions. Back up your worlds before upgrading.
+
+Tested on Horizon Nightly `nightly-2026-12-24-ee172b7` for Minecraft 26.4.1. For Minecraft 26.3 use 0.8.7-preview.6.1.
 
 ### Credits and licenses
 Original Applied Energistics 2 by TeamAppliedEnergistics, AlgorithmX2 and the [AE2 contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors). The Rust implementation builds on [Joeypc6's AE2-Sunrise](https://github.com/Joeypc6/AE2-Sunrise/tree/a5c364f). The code is distributed under LGPL 3.0 or later.
 
-The [AE2 26.3.3-alpha NeoForge](https://modrinth.com/mod/ae2/version/xByGLM4z) textures and models are credited to Ridanisaurus Rid (copyright 2020) and AlgorithmX2 et al. (copyright 2013–2020), including the Inscriber, Import Bus, Export Bus and flat ME Interface models by Sea_Kerman. The art and Horizon adaptations are distributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The catalog icon uses the original Applied Energistics 2 artwork, credited to TeamAppliedEnergistics and AlgorithmX2 et al. under the same license. The AE2 text and translations are under CC0 1.0, as described in the [upstream notices](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/v26.3.3-alpha/README.md#license).
+The [AE2 26.3.3-alpha](https://modrinth.com/mod/ae2/version/xByGLM4z) and [26.4.1-alpha NeoForge](https://modrinth.com/mod/ae2/version/4pgZQmq7) textures and models are credited to Ridanisaurus Rid (copyright 2020) and AlgorithmX2 et al. (copyright 2013–2020), including the Inscriber, Import Bus, Export Bus and flat ME Interface models by Sea_Kerman. The art and Horizon adaptations are distributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The catalog icon uses the original Applied Energistics 2 artwork, credited to TeamAppliedEnergistics and AlgorithmX2 et al. under the same license. The AE2 text and translations are under CC0 1.0, as described in the [upstream notices](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/v26.3.3-alpha/README.md#license).
 """
 authors = ["TeamAppliedEnergistics", "AlgorithmX2 et al.", "Joeypc6"]
 owners = ["gtlux34"]
 owner_ids = [123337524]
 icon = "icons/ae2_horizon.png"
 license = "LGPL-3.0-or-later AND CC-BY-NC-SA-3.0"
-source = "https://github.com/gtlux34/ae2-horizon/tree/f9a2d8442830ad899b143ff0d163645fdc4355b7"
+source = "https://github.com/gtlux34/ae2-horizon/tree/3989a7c6d158dcee0641c11fbbe34775b4a8e71b"
 categories = ["storage", "technology"]
 tags = ["ae2", "me-storage", "inscriber", "certus-quartz", "meteorites"]
+
+[[versions]]
+version = "0.8.7-preview.9"
+published = "2026-12-24"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.9.hmod"
+sha256 = "65b8db0bb8c8f250467df1580925214b617277b4cd9cd56707778b353769e3db"
+changelog = "Updates to Minecraft 26.4.1. Adds spatial storage, the Spatial Anchor, an add-on API, an in-game guide, tools, paint, upgrades, the Name Press, creative cell, chests and Tiny TNT. Spatial transfers check power and protected blocks before committing."
 
 [[versions]]
 version = "0.8.7-preview.6.1"
