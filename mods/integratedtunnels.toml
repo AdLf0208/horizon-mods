@@ -40,7 +40,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.34"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "integratedtunnels.hmod"
 sha256 = "f0ce705259bdc7e16feaf64e7f206e0ffc9bf9ce16a83c15b72f0eaa6f558916"
 changelog = """integratedtunnels 0.2.34: ee172b7 re-cut and API adaptation — the three capability registrations move to the pin's lazy forms (block_capability_offer for ITEMS and FLUIDS, block_capability_offer_before_game for ENERGY with offer.offer(...)), ModEnergyBuffer.facing dropped, tools/e2e.sh repointed to horizon-ee172b7/26.4.1; DB16's filtered-slot-view behaviour is re-proved in game on ee172b7 (hopper inserts cobblestone past a dirt store under a cobblestone filter, then dirt merges after the filter is cleared). Hosted green run 51606431833 (GitHub ubuntu-24.04, head f2ecc87): 107 tests, package 152,663 B sha256 f0ce705259bdc7e16feaf64e7f206e0ffc9bf9ce16a83c15b72f0eaa6f558916, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 22 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
