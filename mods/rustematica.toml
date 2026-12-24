@@ -1,27 +1,28 @@
 id = "rustematica"
 kind = "native-mod"
 name = "Rustematica"
-summary = "Native Horizon schematic viewer and builder: Litematica/Sponge ghosts, folder auto-refresh, verification, Easy Place and .litematic capture."
-description = """Rustematica is a native Rust schematic viewer, verifier and building assistant for Horizon. It loads **Litematica (`.litematic`)** and **Sponge (`.schem` v2/v3)** schematics from Minecraft Java Edition 1.20 through 26.3 and renders them as textured ghost builds using the player's own block models at runtime.
+summary = "Native Rust port of Litematica for Horizon: full-detail textured ghosts, import/auto-refresh, verification, Easy Place and .litematic capture."
+description = '''Rustematica is a **native Rust port of [Litematica](https://modrinth.com/mod/litematica) by masa** to Horizon (reference source: Litematica Ornithe 1.12.2, version `0.40.1`). It loads **Litematica (`.litematic`)** and **Sponge (`.schem` v2/v3)** schematics from Minecraft Java Edition 1.20 through 26.4.1 and renders them with the player's own block models at runtime. Licensed under **LGPL-3.0-only**, the same license as Litematica; source and releases: https://github.com/Unknownday/rustematica.
 
 ## Where to put schematics
 
-Put `.litematic` / `.schem` files into **`%APPDATA%\\rustematica\\schemas\\`** (on Windows: `C:\\Users\\<name>\\AppData\\Roaming\\rustematica\\schemas\\`). Rustematica automatically picks up new, changed and removed files from this folder about every 2 seconds (press **Reload** on the **Schemas** tab or run `/rustematica reload` for an immediate refresh). Open the **Schemas** tab in game (`O`), select the schematic and press **Add placement**. Schematics saved with `/rustematica save-schema <name>` are written to the same folder. On first launch, data from the previous `%APPDATA%\\rustematic\\` (1.0.2) and older `%APPDATA%\\horizon_schematic\\` folders is copied into `%APPDATA%\\rustematica\\` automatically if the new folder does not exist yet.
+Use **Import...** on the **Schemas** tab to open the system file dialog and copy the chosen `.litematic` / `.schem` into `%APPDATA%\rustematica\schemas\`, or put files there directly. **Open folder** opens that folder in the desktop file manager. Rustematica picks up new, changed and removed files automatically about every 2 seconds (press **Reload** or run `/rustematica reload` for an immediate refresh). Open the **Schemas** tab in game (`O`), select the schematic and press **Add placement**. Schematics saved with `/rustematica save-schema <name>` are written to the same folder. On first launch, data from the previous `%APPDATA%\rustematic\` (1.0.2) and older `%APPDATA%\horizon_schematic\` folders is copied into `%APPDATA%\rustematica\` automatically.
 
 ## Supported versions
 
-- **Horizon runtime:** Minecraft Java Edition 26.3 (Horizon commit `c666da0ce8ba97d5542e9d321d40f9df10455e29`).
-- **Schematic input:** all Java Edition releases from 1.20 through 26.3: 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3.
+- **Horizon runtime:** Minecraft Java Edition 26.4.1 (Horizon commit `fe2aeab55844548807f4d4569ef6d4eae54906b1`, mixins `4b21053b491513f3991272cca1898e39889de06c`).
+- **Schematic input:** all Java Edition releases from 1.20 through 26.4.1: 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4.1.
 - Old block ids and block-state properties are normalized from the running game's registries; missing defaults are filled and removed properties are dropped at runtime.
 
 ## Features
 
-- **Textured ghost models**: stairs, slabs, doors, fences, walls, glass, panes, carpets, tripwire and other blocks render with the player's own runtime block models and textures. Placement opacity and status colour apply to every face, including translucent blocks.
-- **Stable translucency**: the engine's terrain-model path depth-tests ghosts so they do not show through real blocks and sorts translucent copies far-to-near.
-- **Optimized rendering**: resolved block-state render records (block-state handle, model handles and part transforms) are cached per state and reused across frames, avoiding repeated blockstate parsing, model lookups, part-list cloning and transform setup.
-- **Auto-refresh from the schemas folder**: new, changed and deleted `.litematic` / `.schem` files in `%APPDATA%\\rustematica\\schemas\\` are detected about every 2 seconds. New schematics appear in the list, changed files reload and update existing placements in place (their comparison cache resets), and deleted files unload their schematics and placements. Failed reloads keep the previous cached schema and show the error in the status bar; manual **Reload** / `/rustematica reload` still forces an immediate full refresh.
-- **Automatic world verification** (works even with Compare off): correctly installed blocks are solid green (visible at night), uninstalled blocks are translucent with a thin outline, and wrongly installed blocks (wrong block or wrong state) are solid bright-red cubes.
-- **Placement controls**: rotate, mirror, move, layers, opacity, render styles, comparison modes, Free placement and Crosshair binding.
+- **Full-detail rendering for huge schematics**: placements larger than 512 blocks are rendered in Litematica style by adding every exposed block face to chunk section meshes (`add_section_geometry`) using the player's own baked block models and sprite names (`block_sprites`): real textures, biome tints, multi-layer faces, snow layers as thin slabs, torches as their real cuboid models; no downsampling and no missing blocks. They render in the terrain pass within loaded chunks (render distance) as solid textured blocks; Horizon's section quads blend by texture alpha only, so placement opacity is not applied to huge placements.
+- **Small placements (<=512 blocks)** keep the per-frame textured model-instance path (`draw_model_instances`): placement opacity and status colour apply to every face, translucent models are depth-tested and sorted far-to-near.
+- **Import and folder tools**: **Import...** opens the system file dialog and copies the chosen `.litematic` / `.schem` into the schemas folder (identical file is reused, a different duplicate gets a ` (2)` suffix without overwriting), reloads the folder immediately and selects the imported schema; **Open folder** opens the schemas folder.
+- **Auto-refresh from the schemas folder** about every 2 seconds; failed reloads keep the previous cached schema and show the error in the status bar.
+- **Automatic world verification** (works even with Compare off): correctly installed blocks are green; uninstalled blocks use natural textures with Compare off and red/pink status colours with Compare on; wrong blocks/states are red. Auto-verification is tick-budgeted (~1 ms/tick) and does not freeze the client; manual Verify stays synchronous.
+- **Performance**: spatial render index for small placements; huge placement section meshes are cached as immutable snapshots and rebuilt only when placement/comparison state changes (debounced 120 ms); cached model/tint lookups; outline deduplication.
+- **Placement controls**: rotate, mirror, move, layers, opacity (small placements), render styles, comparison modes, Free placement and Crosshair binding.
 - **Easy Place**: right-click or hold right-click a face next to a missing block. Rustematica selects the required hotbar item, or swaps it from the main inventory into the selected slot through the normal menu click path; the block is placed by the player's normal use action. If the item is missing from the inventory, Easy Place stays on and shows a hint.
 - **Schematic capture**: select two corners (`G`/`H` or `/rustematica sel1`, `sel2`) and run `/rustematica save-schema <name>` to write a `.litematic` with full block states, atomic writes, overwrite confirmation and `.bak` backups. Unloaded chunks are refused unless `export_unloaded_mode=1`.
 - **Quality of life**: materials list, six-tab GUI, rebindable key mappings under Controls, `/rustematica` commands with `/rtm` alias, English and Russian localization.
@@ -33,27 +34,35 @@ Easy Place and schematic overlays can alter gameplay or input on servers. Some s
 
 ## What it does and does not do
 
-- Client-side only. No network requests, telemetry, external processes or automatic world edits; blocks are placed only through the player's normal client action.
+- Client-side only. No network requests or telemetry, and no automatic world edits; blocks are placed only through the player's normal client action. The **Import...** button opens the system file dialog (Windows `GetOpenFileNameW` via `comdlg32`/`user32`/`ole32`, macOS `osascript`, Linux `zenity`/`kdialog`) on a worker thread; **Open folder** starts the desktop file manager (`explorer.exe`, `open` or `xdg-open`). These OS calls run only when the player presses the corresponding button, and Import copies only the chosen `.litematic`/`.schem` file into the schemas folder. No other external processes are started.
 - Does not bundle Minecraft asset files, textures, models, code or generated game-data tables. Block-state defaults, blockstate files, models and sprites are read from the player's own game at runtime; the source only contains naming rules for requesting candidate model ids from the host.
 - Schematic capture stores blocks and full block states (stairs facing/half/shape, slab type/waterlogged, glass/panes, carpets, tripwire and more), but does not capture entities or block entities yet.
-- Not affiliated with Mojang, Microsoft or the Horizon project.
+- Rustematica is a port of Litematica by masa and is not affiliated with Mojang, Microsoft, masa or the Horizon project.
 
 ## Requirements
 
-- Horizon Launcher 0.2.0 and Horizon Nightly for Minecraft 26.3 pinned to Horizon commit `c666da0ce8ba97d5542e9d321d40f9df10455e29` and mixins commit `c666da0ce8ba97d5542e9d321d40f9df10455e29`.
+- Horizon Launcher 0.2.117 and Horizon Nightly `nightly-2026-12-23-fe2aeab` for Minecraft 26.4.1, pinned to Horizon commit `fe2aeab55844548807f4d4569ef6d4eae54906b1` and mixins commit `4b21053b491513f3991272cca1898e39889de06c`.
 - Native source package: the launcher builds it locally against the exact signed SDK. Native code runs with the player's permissions.
 
 ## Source and licence
 
-MIT. Complete source and releases: https://github.com/Unknownday/rustematica (release tag `v1.0.4`)."""
+LGPL-3.0-only (same as Litematica). Complete source and releases: https://github.com/Unknownday/rustematica (release tag `v1.1.1`; port metadata `ported_from = litematica 0.40.1`).'''
 authors = ["Unknownday"]
 owners = ["Unknownday"]
 owner_ids = [117934701]
-license = "MIT"
+license = "LGPL-3.0-only"
 source = "https://github.com/Unknownday/rustematica"
 icon = "icons/rustematica.png"
 categories = ["utility", "game-mechanics"]
 tags = ["schematic", "litematica", "sponge", "building", "rust", "horizon", "easy-place", "verification"]
+
+[[versions]]
+version = "1.1.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "rustematica-1.1.1.hmod"
+sha256 = "991399e2b21c235295ca7d1f63318cc454944305096d7749a48cd0fb08b3510a"
+changelog = "Huge placements (>512 blocks) render as full-detail textured block faces in chunk section meshes (add_section_geometry + block_sprites) — no downsampling or missing blocks, Litematica-style chunk rendering; support for Horizon Launcher 0.2.117 / Minecraft 26.4.1 (Horizon fe2aeab, mixins 4b21053); Import... file dialog and Open folder buttons on the Schemas tab with safe copy into %APPDATA%\\rustematica\\schemas\\; budgeted auto-verify and spatial render index optimizations; documented as a native Rust port of Litematica and licensed under LGPL-3.0-only (same as Litematica). 1.1.1 fixes wall holes around snow layers, slabs, stairs, torches, signs and other partial blocks: face culling now only uses opaque full cubes."
 
 [[versions]]
 version = "1.0.4"
