@@ -23,6 +23,14 @@ categories = ["equipment", "storage"]
 tags = ["port", "inventory", "storage", "tools"]
 
 [[versions]]
+version = "0.2.16"
+published = "2026-12-24"
+game = "26.4.1"
+file = "toolbelt.hmod"
+sha256 = "f79df2af2ced34634fc0f8a949dd2271c972133643eb6a8ed94efc95fc0dcf76"
+changelog = """Re-cut to Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 (mixins 4b21053b491513f3991272cca1898e39889de06c unchanged, game 26.4.1, launcher 0.2.123), package 82,155 B sha256 f79df2af2ced34634fc0f8a949dd2271c972133643eb6a8ed94efc95fc0dcf76. All 570 used surface entries keep the same hash at the new pin; no behaviour code changed. Hosted green run 51653445173 (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04): fmt EXIT:0, 47 unit tests passed / 0 failed EXIT:0, clippy EXIT:0 (0 warnings), package build x2 byte-identical, check EXIT:0 (native-1/ee172b7/4b21053b for 26.4.1), fits EXIT:0 (ee172b7 made for), native-build EXIT:0, prepare EXIT:0 on 26.4.1 resources. In-game default e2e PASS + EXIT:0 on the recut bytes: belt storage, refusals, both click paths, menu, swap key, radial wheel, dyed belt, both crafting recipes, anvil chain 2 to 9, tooltip, server config, and the no-package control leg. Inverted SELFTEST FAIL + EXIT:1 (the nocircles check is alive). SHOT_GATE=PASS frames=16: all 16 frames read-opened against their parsed assertions, per-frame verdicts and sha256 hashes recorded in ports/_shared/evidence/toolbelt-topup15/shots-verdicts-51653445173.txt, PNGs deleted locally. Wearing re-gate at ee172b7 (evidence-only): wearing blocked(no worn-belt equip/client-readback surface at ee172b7), worn tick/renderer and showBeltOnPlayers/beltItemScale blocked(no worn-belt source), radial-from-worn blocked(no client worn-belt readback), pointer warp blocked(mod_screen_pointer_warp), hopper composition blocked(vanilla hopper does not compose into ITEM_ITEMS handler), sewing-kit upgrades blocked(sewingkit not in registry). The ee172b7 surface adds no slot registrar, mod-slot equip path or client/ctl worn readback."""
+
+[[versions]]
 version = "0.2.15"
 published = "2026-12-23"
 game = "26.3"
