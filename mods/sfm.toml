@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-25"
+game = "26.4.1"
+file = "sfm.hmod"
+sha256 = "7f1b95ad38f1ec2ee1480728fda40a0ee56bb14b3a225f1bd243367c5a09df0f"
+changelog = """0.2.30 — re-cut to Horizon ee172b7 (mixins 4b21053b, launcher 0.2.123, game 26.4.1) and the real tunnelled manager. `sfm:tunnelled_manager` is now a second manager with its own block entity type and tick queue: it runs the same SFML programs over the manager's cable network and answers each face from the block on the opposite side like the tunnelled cables (a plain manager has no face capability, proved as the in-game differential). Its three carried crafting recipes (cross, ring, uncraft) and three advancements are proved in game. Package: sfm.hmod 201,530 B, sha256 7f1b95ad38f1ec2ee1480728fda40a0ee56bb14b3a225f1bd243367c5a09df0f. TDD red hosted run 51655093275 (174 passed; 1 failed) -> green hosted run 51675373988 (fmt/clippy EXIT:0, 175 unit tests passed, package twice byte-identical, check/fits EXIT:0, default e2e PASS + EXIT:0, inverted SELFTEST EXIT:1, 10 frames read-open with verdict recorded and PNGs deleted, SHOT_GATE=PASS). Everything else is unchanged: same language subset, same content otherwise, same gaps."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-23"
 game = "26.3"
@@ -135,17 +143,17 @@ sha256 = "50261fe2f603d4ae7506bb72c3da9747b830c70e254f8e092e3eeb808376deaa"
 changelog = """SFM 0.2.3 recut + per-block EACH @7ec3f5b MPL-2.0 rank0 dispatch0 OURS-on-main Update hosted run49795404377 SUCCESS route github override (route printed circle, Circle dispatch HTTP401 twice suspended -> GH same branch push run @4da2c01): gate no Next-slice section Gaps row per-block EACH licence0 dispatch0 main0.2.1/0.2.2 0.2.3 unused repo resolved manifest0a875da retired recut repin-port --bump patch 0.2.3 at pin mixins unchanged SDK restaged. Family EACH after FROM/TO per-block quantity/retention tracker previously inert TDD red 36p/2f -> green38/38 shared path unchanged. Evidence fmt/clippy0 38 passed native 2910ab3045c2 0 e2e PASS EXIT0 A-J plus K input shared1 FROM EACH +2 output S2 4->4->5 inverted SELFTEST FAIL chest B gained diamonds EXIT1 no visual claim headless no frames no e2e-shots. Local check0 fits7ec3f5b0 verify1of1. Package49526B 50261fe2 x2 identical version0.2.3 at new pin. Gates slice strict0 e2e11/11 skills PASS (check-slice reads last12 lines so SELFTEST verdict extracted verbatim to repin logs beside untouched log). Cleanup target802M scratch deleted. Next disk+label gun items manager disk slot label-gun labelling asserted /sfm show labels after break/relaunch. Report var/migration/slice-super_factory_manager_sfm-topup.md."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "sfm.hmod"
-sha256 = "9ba622c09210596837d425f0f2b77076196ab917e6252022ed12e28176edb03b"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.2"
 published = "2026-11-21"
 game = "26.3"
 file = "sfm.hmod"
 sha256 = "a7ba227a4a9fe66f7f077168a87511ec8bfb363bebe9dd104437bdab21679f33"
 changelog = """Carry-dialect repair: two recipes and two loot tables were in the 1.21.1 dialect. The recipes used the object ingredient form 26.3 rejects, so they never crafted, and the tables carried the array `"conditions"`, so the blocks dropped nothing. Converted. Proven in game: `cable` crafts sixteen with its black dye consumed and the grid emptied, and `cable` drops itself beside a vanilla control that drops one."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "9ba622c09210596837d425f0f2b77076196ab917e6252022ed12e28176edb03b"
+changelog = """First release"""
