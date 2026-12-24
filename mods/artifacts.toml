@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.60"
+published = "2026-12-25"
+game = "26.4.1"
+file = "artifacts.hmod"
+sha256 = "6ec077ce5faeedcfbac301fec75d5396d7ca59123ee017a5f4938ec76e39c882"
+changelog = """artifacts 0.2.60: the Superstitious Hat's per-kill wear — new Hooks::mob_died listener wears the killer's worn off-hand Superstitious Hat by 1 on every completed kill (KillBasedDurabilityCategory(300), damagePerKill 1), empties the slot at the break point (never a spent 300/300 stack) and leaves a merely carried hat untouched; runtime constants SUPERSTITIOUS_HAT_MAX_DAMAGE/DAMAGE_PER_KILL, damage/break helpers and superstitious_hat_wear_matches_upstream unit test; item content gains minecraft:max_damage 300 and minecraft:damage 0; e2e kills a summoned NoAI cow with an unenchanted iron sword to prove carried 0/300 untouched, worn 1/300 (durability_left 299, slot 564) and breakage at 299 emptying the off hand. Hosted green run 51683505865 (GitHub ubuntu-24.04, head d4152c6, pin ee172b7 / game 26.4.1): 99 tests, 0 clippy warnings, fmt EXIT:0, package 174,465 B sha256 6ec077ce5faeedcfbac301fec75d5396d7ca59123ee017a5f4938ec76e39c882 (two builds byte-identical, check EXIT:0, fits EXIT:0), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 28 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.59"
 published = "2026-12-24"
 game = "26.4.1"
