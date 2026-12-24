@@ -5,7 +5,7 @@ summary = "All of Mekanism for Horizon: machines, ore processing, chemicals, ene
 description = """
 A native Rust port of [Mekanism](https://github.com/mekanism/Mekanism) (10.8, Minecraft 26.3) by Aidan C. Brady and the Mekanism contributors, with all four modules in one mod: **Mekanism**, **Generators**, **Additions** and **Tools**. Mekanism's own textures, models, sounds, translations, recipes and loot tables are converted from its source, and everything keeps Mekanism's ids (`mekanism:`, `mekanismgenerators:`, `mekanismadditions:`, `mekanismtools:`).
 
-**Testing wanted.** Version 0.2.0 matches Mekanism on 291 of the 423 audited features (122 still differ, 10 wait for Horizon's mod API) and passes 42 in-game tests, but this is a large port and it is still being tested: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
+**Testing wanted.** Version 0.2.1 matches Mekanism on 294 of the 426 audited features (122 still differ, 10 wait for Horizon's mod API) and passes 46 in-game tests, but this is a large port and it is still being tested: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
 
 ### What's ported
 
@@ -42,6 +42,19 @@ screenshots = ["screenshots/mekanism_horizon/1.jpg", "screenshots/mekanism_horiz
 categories = ["technology"]
 tags = ["mekanism", "port", "machines", "energy", "ore-processing", "chemicals", "generators", "multiblock", "automation", "testing"]
 key = "RWQE/aH0Z+eq1xhK0sU6Pgxu5QVgPXPMCST8ZVeMSIMYeZ5vzSuXQ0tH"
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-24"
+game = "26.3"
+file = "mekanism_horizon-0.2.1.hmod"
+sha256 = "b959e665123836ca723f165bee553780b11bc2be142d5325850ab3eb8ed6ceff"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq12bgWtx0EcPrpv2p3ClL01ayVGoy1Z7IOh2HHnRQeJI5vIHJ4jqe0WZ4EYNZeZTi9UbndSw2qlXH8uLWrhYr/Q0=
+trusted comment: mekanism_horizon 0.2.1 (thomasxd24/horizon-mekanism@19556a2)
+XILQdi2jqIc2iEhLBqpr3H5XhRe2AVbUplpbw/0ZID2BX0k5HYaw9xvhxEgXZCwGOXOquvEHyNXoDChBJq0nAw=="""
+changelog = """The creative tab and search list every upgrade and module type with its own icon and type tooltip, instead of one plain Upgrade and Module. Creative fluid and chemical tanks prefilled with each fluid and chemical. Gauges draw the fluid's or chemical's own texture instead of a flat colour. Pigments have their colours. Mekanism's buckets show their fluid instead of a white square. Built from thomasxd24/horizon-mekanism@19556a2 (Horizon c666da0)."""
 
 [[versions]]
 version = "0.2.0"
