@@ -30,6 +30,32 @@ icon = "icons/jei_horizon.png"
 categories = ["optimization", "library", "management"]
 
 [[versions]]
+version = "0.5.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "jei_horizon-0.5.0.hmod"
+sha256 = "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b"
+changelog = """
+Built for Horizon Nightly 2026-12-24 (ee172b7, Minecraft 26.4.1). Previously for build c666da0.
+
+JEI keys follow the game's own rules: bindings changed in Options > Controls (R, U, A…) are matched the way the game defines them, modifiers included (key_mapping_matches).
+
+JEI keys on mouse buttons: bind a JEI action (recipes, uses, bookmark, transfer…) to the middle or a side mouse button and it now works.
+
+Controller support: the item list, bookmarks, buttons, recipe slots and the + are D-pad focus targets that A clicks; LB/RB switch category tabs.
+
+Cleaner drag & drop: while dragging an ingredient, vanilla's white slot highlight is hidden; only JEI's green highlight shows where a drop gives the item (cheat mode).
+
+LICENSE now names icon.png (JEI's logo) in the attribution, as the registry reviewer asked.
+
+Which file?
+jei_horizon-0.5.0.hmod → Horizon Nightly 2026-12-24 (ee172b7).
+
+If the mods menu says "Not loaded: built against another version", update Horizon to Nightly 2026-12-24.
+
+Found a bug, something missing, or something that works differently from the original JEI? Open an issue."""
+
+[[versions]]
 version = "0.4.9"
 published = "2026-12-19"
 game = "26.3"
