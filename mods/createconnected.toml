@@ -24,7 +24,7 @@ categories = ["utility"]
 [[versions]]
 version = "0.1.16"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "createconnected.hmod"
 sha256 = "595853de9856f1b38792c7a5e3a0556b7b65fc6255e7743cdf9cae0d4dc8b9ab"
 changelog = """createconnected 0.1.16: ee172b7 re-cut and wrong-facing kinetic bridge destination destroys its source — runtime BridgeFront/bridge_front/bridge_front_action now compare the front with the wanted destination by whole state (id and facing): a wrong-facing destination half removes itself and destroys the source with exactly one kinetic_bridge drop, while a correct [facing=east] destination keeps both halves; new unit test and slice-19 survival e2e phase with bridge-wrong-facing.png, plus harness robustness (floor fill retry/readback, ender dragon kill). Hosted green run 51608954220 (GitHub ubuntu-24.04): 61 tests, package 71,443 B sha256 595853de9856f1b38792c7a5e3a0556b7b65fc6255e7743cdf9cae0d4dc8b9ab, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 8 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
