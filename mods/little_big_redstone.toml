@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-24"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "4262d5798f94a16a6a8a0b6d2d0e86f8e50aafdffc7a9c8eb5c3d093a8169a96"
+changelog = """little_big_redstone 0.2.26: ee172b7 re-cut and the note-board menu click — runtime note_click(cursor_hold, slot_occupied) and a_board_click_places_or_takes_a_note plus Hooks::menu_clicked route board slot 0..53 to place a cursor note via ItemPlace::MenuSlot or take a saved note back to the cursor, with player slots loading/unloading the cursor; the e2e board-edit phase pins a red note (status note 0: red at 0,0), takes it back (sticky_notes []) and SELFTEST=board-edit inverts the placed-note assertion. Hosted green run 51610468886 (GitHub ubuntu-24.04): 165 tests, package 441,883 B sha256 4262d5798f94a16a6a8a0b6d2d0e86f8e50aafdffc7a9c8eb5c3d093a8169a96, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 23 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-23"
 game = "26.3"
@@ -145,17 +153,17 @@ sha256 = "57c31d129b0bad22dd0d8aeb8794c7ed874c93a0de8056012a803d28cde80806"
 changelog = """LittleBigRedstone 0.2.3 RS-NOR latch @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49775137435 SUCCESS route github: gate no Next-slice section next workable coverage row other14 components not ported chose RS NOR latch licence0 dispatch0 main0.2.1+0.2.2 481bec30 no open PR repo exists manifest0a875da retired recut repin-port --bump patch 0.2.3 at pin 0.2.3 unused pin nine hooks present no new hook needed. TDD red49770551716 50p/2f not-yet-implemented latch output rule EXIT101 baseline, 0.2.2 e2e still PASS on new pin. Evidence green fmt0 56 passed (37 runtime+19 support) clippy0 e2e PASS EXIT0 inverted SELFTEST FAIL expected power0 got power15 EXIT1. No screenshots harness takes none. Package59203B 57c31d12 x2 byte-identical version0.2.3 check0 fits made-for0 verify1of1 uses.json 313 entries deployed root. Gates slice0 e2e7strict0 skills PASS. Test branch ef346d9 slice subset+workflow only main untouched b31d6a1 no jar content committed 4 PNGs mod own textures already main. Cleanup target60K tmp deleted. Report var/migration/slice-little_big_redstone-topup.md next T flip-flop in notes."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "little_big_redstone.hmod"
-sha256 = "70214068c2bb7df78a0a59a0e95be642611552bef4d06f3bde3e20284857ea22"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.2"
 published = "2026-11-21"
 game = "26.3"
 file = "little_big_redstone.hmod"
 sha256 = "481bec309448c22afc34196d1d32c87828545437d6577c7d78787f0cdb4c8cb8"
 changelog = """Slice 2, the six-gate logic family: OR, XOR, NAND, NOR and NOT beside the existing AND. Each gate carries its own rule from the jar's own guide — OR and XOR are analog with XOR's odd parity, NOT/NAND/NOR are boolean, every gate takes 2 to 10 inputs clamped and NOT exactly 1 — and each has its saved compound type with `input_count`. A `/lbr circuit` action drives an output port so the guide's analog rule is observable in game. Proven in game: the truth tables per gate, analog 3+5 reading 5, XOR four-input parity (2 then 4 then 3 then 2 then 1 inputs), NAND `15,0` reading 1, NOR `0,0` reading 1, the `status` readout naming a gate and its input count, and refusals that leave the circuit unchanged."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "70214068c2bb7df78a0a59a0e95be642611552bef4d06f3bde3e20284857ea22"
+changelog = """First release"""
