@@ -1,0 +1,43 @@
+id = "horizonmatica_plus"
+kind = "native-mod"
+name = "Horizonmatica+"
+summary = "Horizonmatica by keksi2k on the mod API only, for newer Horizon builds: schematic overlay, verifier, material list and printer."
+description = """
+The same mod as [Horizonmatica](https://playhorizon.dev/mods/horizonmatica) by **keksi2k** ([source](https://github.com/keksi2k/horizonmatica)), rewritten to use only Horizon's public mod API, so it runs on newer builds (Minecraft 26.4.1 and later). Load `.litematic` schematics as a ghost overlay, check what is built against them, save areas, see the material list, and let the printer place blocks for you.
+
+**If keksi2k keeps updating the original Horizonmatica for current Horizon builds, this mod will be removed**, so the registry doesn't carry two copies of the same mod. Please report problems with this version to its own repository, not to keksi2k.
+
+## How it differs from the original
+
+- **Printer:** blocks that face a direction are placed only when you stand on the side that gives that facing. In survival it takes blocks from the hotbar, as the original does.
+- **Overlay:** chests, signs and banners show as coloured boxes instead of their models, and a very large schematic is drawn nearest-first, a part at a time.
+- **Default keys:** F7 menu, End rendering, Insert printer, Delete material list, `\\` move mode, PgUp/PgDn/Home layers (the original's M, V, K, J and N clash with maps, voice chat and other mods). All can be changed in Options › Controls.
+- **Its own id and data folder** (`horizonmatica_plus`), so it can't be mixed up with the original.
+
+## What it does and doesn't do
+
+- **Network:** none of its own; the printer clicks like a player, through the game's normal packets.
+- **Files:** schematics in the game folder's `schematics/`, settings in `horizon-mods/.horizon-mod-data/horizonmatica_plus/`.
+
+## Multiplayer warning
+
+A schematic printer places blocks for you. Many servers forbid that or flag it with their anticheat: check a server's rules before using the printer there.
+
+MIT, as the original: keksi2k's copyright and licence are kept; the changes are by roman25565.
+"""
+authors = ["keksi2k", "roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/horizonmatica-plus"
+icon = "icons/horizonmatica_plus.png"
+categories = ["utility", "decoration"]
+tags = ["schematics", "litematica", "printer", "building", "progress"]
+
+[[versions]]
+version = "0.6.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "horizonmatica_plus-0.6.2.hmod"
+sha256 = "e8e62e29bd4dd9a4c70c5a9f9ce6fd64a33e1e00d73fcddd19d08b390bd87232"
+changelog = "First release: keksi2k's Horizonmatica (0.5.5) rewritten on the mod API only, for Horizon 26.4.1 and later builds."
