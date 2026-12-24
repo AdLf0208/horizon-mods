@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-25"
+game = "26.4.1"
+file = "glassential.hmod"
+sha256 = "af1a29d06a01380a3f575f9c25520b1b67da79c10ede89bd63d6f19b80b93766"
+changelog = """0.2.34 - the brush's eyedropper now falls back to a non-colour-able block's map colour. A sneak click on diamond_block stores Color=6085589 (0x5CDBD5) and stone stores Color=7368816 (0x707070), keeping the brush's other settings and area flag, while a MapColor.NONE block (glass) still copies nothing and opens no screen; upstream's client-only BlockColors tint handler remains a recorded gap. Proved in the hosted 26.4.1 game (run 51675136173 default PASS + EXIT:0, generic inversion EXIT:1; named SELFTEST=eyedrop-map-color run 51679033659 exits 1 as required). Package glassential.hmod 686318 B, sha256 af1a29d06a01380a3f575f9c25520b1b67da79c10ede89bd63d6f19b80b93766, two hosted builds byte-identical, check/fits EXIT:0, 140 unit tests, 0 clippy warnings."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-24"
 game = "26.4.1"
