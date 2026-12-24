@@ -3,9 +3,9 @@ kind = "native-mod"
 name = "Mekanism: Horizon Edition"
 summary = "All of Mekanism for Horizon: machines, ore processing, chemicals, energy, generators, reactors, QIO, MekaSuit and tools. In testing."
 description = """
-A native Rust port of [Mekanism](https://github.com/mekanism/Mekanism) (10.8, Minecraft 26.3) by Aidan C. Brady and the Mekanism contributors, with all four modules in one mod: **Mekanism**, **Generators**, **Additions** and **Tools**. Mekanism's own textures, models, sounds, translations, recipes and loot tables are converted from its source, and everything keeps Mekanism's ids (`mekanism:`, `mekanismgenerators:`, `mekanismadditions:`, `mekanismtools:`).
+A native Rust port of [Mekanism](https://github.com/mekanism/Mekanism) (10.8) for Horizon on Minecraft 26.4.1 (version 0.2.1 for 26.3), by Aidan C. Brady and the Mekanism contributors, with all four modules in one mod: **Mekanism**, **Generators**, **Additions** and **Tools**. Mekanism's own textures, models, sounds, translations, recipes and loot tables are converted from its source, and everything keeps Mekanism's ids (`mekanism:`, `mekanismgenerators:`, `mekanismadditions:`, `mekanismtools:`).
 
-**Testing wanted.** Version 0.2.1 matches Mekanism on 294 of the 426 audited features (122 still differ, 10 wait for Horizon's mod API) and passes 46 in-game tests, but this is a large port and it is still being tested: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
+**Testing wanted.** Version 0.3.0 matches Mekanism on 294 of the 426 audited features (122 still differ, 10 wait for Horizon's mod API) and passes 46 in-game tests, but this is a large port and it is still being tested: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
 
 ### What's ported
 
@@ -42,6 +42,19 @@ screenshots = ["screenshots/mekanism_horizon/1.jpg", "screenshots/mekanism_horiz
 categories = ["technology"]
 tags = ["mekanism", "port", "machines", "energy", "ore-processing", "chemicals", "generators", "multiblock", "automation", "testing"]
 key = "RWQE/aH0Z+eq1xhK0sU6Pgxu5QVgPXPMCST8ZVeMSIMYeZ5vzSuXQ0tH"
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mekanism_horizon-0.3.0.hmod"
+sha256 = "bb41a8b664d75669130444e216c32100d474ca75f8cd3df58d637324028fd865"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq1zvIbXFZtx3JBKu54wYK0n28tAMP8uuJ+EazbckFEhE20wRQ+ZF0cDEaYavAP4uXDm3jClmRnfe0ixKkqVVtuA4=
+trusted comment: mekanism_horizon 0.3.0 (thomasxd24/horizon-mekanism@987a224)
+QB4t3j86CWHT3jejPC0wxjbALFWM6fSS0XzjDVHg+TmKuiJcf1PjrOCdlxoITZo4Tm2ux+kWCEbmVuUwOXYhCw=="""
+changelog = """Runs on Horizon Nightly 2026-12-23 (Minecraft 26.4.1), whose mod API changed; 0.2.1 stays the version for Nightly 2026-12-20 (26.3). No gameplay changes. Port to the new API by @NikitaMGrimm. Built by CI from thomasxd24/horizon-mekanism@987a224 (Horizon 4d72ee1)."""
 
 [[versions]]
 version = "0.2.1"
