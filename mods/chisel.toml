@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.73"
+published = "2026-12-25"
+game = "26.4.1"
+file = "chisel.hmod"
+sha256 = "b5149091aae83fd4b174fa5404ec7f8edcdd9a09579aea9806719138f1b18a2a"
+changelog = """chisel 0.2.73: the creative-tab Search edit lane — /chisel creativetabedit searchafter|searchremove|off now drives edit_creative_mode_tab_contents for minecraft:search only, pushing InsertAfter anchored on the pre-hook catalog's chisel:chisel stack with a distinct custom-named flint (so Search never deduplicates it against the vanilla flint and chisel/andesite membership stays 1/1) and Remove of that named stack, while the category-tab edit lane and declared tab stay untouched; phase 79c proves search 3329 -> 3330 -> 3329 through F3+T client reloads with built 1294 and tab 1294 unchanged, and SELFTEST=creativetabsearchedit inverts the Search count to EXIT:1. Hosted green run 51673699326 (GitHub ubuntu-24.04, head aa89a8c1): 235 tests, fmt/clippy EXIT:0 with 0 warnings, package built twice byte-identical 3,782,868 B sha256 b5149091aae83fd4b174fa5404ec7f8edcdd9a09579aea9806719138f1b18a2a, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 29 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.72"
 published = "2026-12-24"
 game = "26.4.1"
