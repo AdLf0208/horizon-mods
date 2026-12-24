@@ -40,6 +40,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-24"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "4aed4d4c9a20e4054cb72db0ae0067bfdfb50b31c47c660e94fa57056432f1e7"
+changelog = """botanypots 0.2.43: ee172b7 re-cut and the gameplay config file — runtime GameplayConfig/CONFIG_DEFAULT/parse_config/required_growth_ticks_with/tool_growth_modifier_with/harvest_tool_damage with six tests, src/pot.rs live config static and apply_config_text wiring global/efficiency growth modifiers and damage_harvest_tool into reading and harvest, register_configs/config_loading/config_reloading in lib.rs, and the config e2e phase proving required growth 1200 -> 600 at global 2.0, bone meal at growth 600 ready, efficiency 0.10 -> 800, damage flag false keeping the hoe at damage 1 and default_harvest_stack accepted; ee172b7 adaptation updates Screen.slots and drops ModContainer.facing. Hosted green run 51615869203 (GitHub ubuntu-24.04, head d73c6c5): 84 tests, package 553,408 B sha256 4aed4d4c9a20e4054cb72db0ae0067bfdfb50b31c47c660e94fa57056432f1e7, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with all 39 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.42"
 published = "2026-12-23"
 game = "26.3"
