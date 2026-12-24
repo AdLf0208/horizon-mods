@@ -37,6 +37,20 @@ categories = ["utility", "worldgen"]
 tags = ["lod", "far-terrain", "seed", "multiplayer", "client-side"]
 
 [[versions]]
+version = "0.1.2"
+published = "2026-12-24"
+game = "26.4.1"
+file = "client_seed_loader.hmod"
+sha256 = "b4a66ad182eb278e9fd958352e86ed8e615a26e7cc830e06cdbf2087d94b1405"
+signature = """
+untrusted comment: signature from minisign secret key
+RURT3SlabG4f0RiySQkkw8R2PX5cvOewSquQVeNx7Z8Xheomkkmfqj9YHCBbu4qOw8akWGbrjuAqh3IenO1k8f0YUvm2SDiq2QQ=
+trusted comment: timestamp:1798087421	file:client_seed_loader.hmod	hashed
+mh8SpBumTv2jRP/bDt4ljJv+epLVR4GkTTav6V0WrPi4xaalLeiMXcS40gmHBCpmIULoIUMdp7Kw5DlixSEwAQ==
+"""
+changelog = "Updated for Nightly 2026-12-23. Old stored server chunks are checked against the server before far terrain uses them. Built with exact-build SDK fe2aeab for game 26.4.1."
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-23"
 game = "26.3"
