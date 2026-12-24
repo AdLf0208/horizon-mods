@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.58"
+published = "2026-12-24"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "877e4cbcf2a6afa6776d8968eb773411e9c509fcb00363e9a726df0e31e089a1"
+changelog = """artifacts 0.2.58: ee172b7 re-cut and the Pickaxe Heater's ore-mined wear — Hooks::break_block wears a worn off-hand Pickaxe Heater by 1 when the broken block is in #c:ores (max damage 256, 1 per ore mined), empties the slot at the break point and leaves a carried heater untouched; new runtime constants/helpers and pickaxe_heater_wear_matches_upstream test; e2e covers carried untouched, stone control, worn ore 1/256 with smelted iron ingot and break at 255. Hosted green run 51621165147 (GitHub ubuntu-24.04, head f157e1d): 97 tests, package 172,839 B sha256 877e4cbcf2a6afa6776d8968eb773411e9c509fcb00363e9a726df0e31e089a1, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 26 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.56"
 published = "2026-12-23"
 game = "26.3"
@@ -279,7 +287,9 @@ published = "2026-12-17"
 game = "26.3"
 file = "artifacts.hmod"
 sha256 = "8c28cd2002cdd9e4ef53e138dc3aae2413536a513e3f55462e3556c5fdb8ad22"
-changelog = """Add artifacts:snorkel (minecraft:water_breathing amplifier 0, 619-tick refresh while worn and air replenishing, ticking down under water; effect withdrawn only on unequip/disable); content assets/item/horizon item/lang/tab.\n\nProven hosted: red 50311353317 unit EXIT:101 exact 22 errors; green 50313440580 at 7ec3f5b: 54 tests pass (51 runtime + 3 schema), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, in-game carried none / worn 618t / under water 612t / resurfaced 617t / off none with vanilla-give control, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1. Package 89,366 B sha256 8c28cd2002cdd9e4ef53e138dc3aae2413536a513e3f55462e3556c5fdb8ad22."""
+changelog = """Add artifacts:snorkel (minecraft:water_breathing amplifier 0, 619-tick refresh while worn and air replenishing, ticking down under water; effect withdrawn only on unequip/disable); content assets/item/horizon item/lang/tab.
+
+Proven hosted: red 50311353317 unit EXIT:101 exact 22 errors; green 50313440580 at 7ec3f5b: 54 tests pass (51 runtime + 3 schema), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, in-game carried none / worn 618t / under water 612t / resurfaced 617t / off none with vanilla-give control, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1. Package 89,366 B sha256 8c28cd2002cdd9e4ef53e138dc3aae2413536a513e3f55462e3556c5fdb8ad22."""
 
 [[versions]]
 version = "0.2.22"
@@ -372,17 +382,17 @@ sha256 = "3488a85d2b184d59b5339d65236eb99bdb57873a5f2639684f6e4e6e829cd49e"
 changelog = """Artifacts 0.2.2 recut + player_inventory_changed @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49608745176 SUCCESS route github/full (Circle ladder route403 GH fallback49598281494 red101 E0425 worn_from_inventory_changed baseline24 intact; prior49602049107 ladder green e2e hosted path derivation fixed tools/e2e.sh layout +README pin text gh-slice subset excludes README local-only form noted): gate no Next heading scoped migration gap2 quoted player_inventory_changed cheaper hook not adopted obvious next needs in-game differential licence0 dispatch0 manifest0b14f8a retired recut registry main head0.2.1 9382fa0c=delivered 0.2.2 unused per-part inventory_changed present pin carried ADDITIONAL refresh tick retained respawn repair tooltip blocked(no ctl tooltip readback) cooldowns blocked(no upstream spec/no tick source damage) custom slots blocked(no custom slot registry). Recut repin-port.sh --bump patch --apply 7ec3f5b46c 0.2.2. Evidence unit25 clippy/fmt/native0 attack_speed4.0 carried ->5.2 worn PASS claws carried nothing worn offhand504 attack5.2 once hoppers safe fall13 jump0.588 pendant cancels lightning not fall EXIT0 SELFTEST FAIL expected attack_speed4.0 got5.2 EXIT1 no e2e-shots text only. Package24462B 3488a85d x2 identical after rm Cargo.lock stale-lock discarded deployed version-inside0.2.2 check0 fits made-for uses.json has player_inventory_changed gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target24K stale build26801 deleted report var/migration/slice-artifacts-repop.md publishable yes Update fresh manual gh (no open PR checked)."""
 
 [[versions]]
-version = "0.2.0"
-published = "2026-11-10"
-game = "26.3"
-file = "artifacts.hmod"
-sha256 = "72ebd4a225639317da2e7defd95ec3018c8b207e961a2b1ba057f7ddf8ddcae3"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.1"
 published = "2026-11-20"
 game = "26.3"
 file = "artifacts.hmod"
 sha256 = "9382fa0cc62bddf15cf410c5811063a1e14c27489a7f355815b00ab5c5726442"
 changelog = """Slice 3: the off hand is now the only worn slot. Until this version any artifact anywhere in the inventory counted, so carrying one was the same as wearing it — the Feral Claws gave +30% attack speed from a backpack slot. Now only the off hand grants an effect, and a carried duplicate adds nothing. Equip path unchanged; the off hand is not replaced when occupied, and an unknown id is refused."""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-10"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "72ebd4a225639317da2e7defd95ec3018c8b207e961a2b1ba057f7ddf8ddcae3"
+changelog = """First release"""
