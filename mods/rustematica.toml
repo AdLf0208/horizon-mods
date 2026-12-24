@@ -18,6 +18,9 @@ Use **Import...** on the **Schemas** tab to open the system file dialog and copy
 
 - **Full-detail rendering for huge schematics**: placements larger than 512 blocks are rendered in Litematica style by adding every exposed block face to chunk section meshes (`add_section_geometry`) using the player's own baked block models and sprite names (`block_sprites`): real textures, biome tints, multi-layer faces, snow layers as thin slabs, torches as their real cuboid models; no downsampling and no missing blocks. They render in the terrain pass within loaded chunks (render distance) as solid textured blocks; Horizon's section quads blend by texture alpha only, so placement opacity is not applied to huge placements.
 - **Small placements (<=512 blocks)** keep the per-frame textured model-instance path (`draw_model_instances`): placement opacity and status colour apply to every face, translucent models are depth-tested and sorted far-to-near.
+- **Schematic preview**: the Schemas tab shows an isometric preview of the selected schematic built from the whole schematic (no block cap), coloured with the running game's block map colours and cached as one image upload.
+- **Block outlines**: the **Block outline** toggle on the Settings tab outlines every visible schematic block, including huge section-mesh placements.
+- **Per-world placements**: placed schematics and selections are stored per world in `<world>/rustematica/schematics.json` (external servers: `%APPDATA%\rustematica\worlds\<server>-<hash>\rustematica\schematics.json`); legacy global placements are migrated once into the first world opened.
 - **Import and folder tools**: **Import...** opens the system file dialog and copies the chosen `.litematic` / `.schem` into the schemas folder (identical file is reused, a different duplicate gets a ` (2)` suffix without overwriting), reloads the folder immediately and selects the imported schema; **Open folder** opens the schemas folder.
 - **Auto-refresh from the schemas folder** about every 2 seconds; failed reloads keep the previous cached schema and show the error in the status bar.
 - **Automatic world verification** (works even with Compare off): correctly installed blocks are green; uninstalled blocks use natural textures with Compare off and red/pink status colours with Compare on; wrong blocks/states are red. Auto-verification is tick-budgeted (~1 ms/tick) and does not freeze the client; manual Verify stays synchronous.
@@ -25,7 +28,7 @@ Use **Import...** on the **Schemas** tab to open the system file dialog and copy
 - **Placement controls**: rotate, mirror, move, layers, opacity (small placements), render styles, comparison modes, Free placement and Crosshair binding.
 - **Easy Place**: right-click or hold right-click a face next to a missing block. Rustematica selects the required hotbar item, or swaps it from the main inventory into the selected slot through the normal menu click path; the block is placed by the player's normal use action. If the item is missing from the inventory, Easy Place stays on and shows a hint.
 - **Schematic capture**: select two corners (`G`/`H` or `/rustematica sel1`, `sel2`) and run `/rustematica save-schema <name>` to write a `.litematic` with full block states, atomic writes, overwrite confirmation and `.bak` backups. Unloaded chunks are refused unless `export_unloaded_mode=1`.
-- **Quality of life**: materials list, six-tab GUI, rebindable key mappings under Controls, `/rustematica` commands with `/rtm` alias, English and Russian localization.
+- **Quality of life**: materials list, six-tab draggable floating menu window (enlarged in 1.3.0, kept inside the screen), English and Russian localization of every tab, button, hint and status (follows the game language or switches with the Settings button and is saved in `config.json`), long-hover tooltips (650 ms) explaining every control including disabled buttons, rebindable key mappings under Controls, `/rustematica` commands with `/rtm` alias.
 - **Non-conflicting default keys**: `O` screen, `N` next placement, `R` rotate, `M` mirror, `]` / `[` layer up/down, `K` Easy Place, `C` verify, `G`/`H` selection points, `V` move toggle; all rebindable under Controls.
 
 ## Multiplayer warning
@@ -46,7 +49,7 @@ Easy Place and schematic overlays can alter gameplay or input on servers. Some s
 
 ## Source and licence
 
-LGPL-3.0-only (same as Litematica). Complete source and releases: https://github.com/Unknownday/rustematica (release tag `v1.1.1`; port metadata `ported_from = litematica 0.40.1`).'''
+LGPL-3.0-only (same as Litematica). Complete source and releases: https://github.com/Unknownday/rustematica (release tag `v1.3.0`; port metadata `ported_from = litematica 0.40.1`).'''
 authors = ["Unknownday"]
 owners = ["Unknownday"]
 owner_ids = [117934701]
@@ -55,6 +58,14 @@ source = "https://github.com/Unknownday/rustematica"
 icon = "icons/rustematica.png"
 categories = ["utility", "game-mechanics"]
 tags = ["schematic", "litematica", "sponge", "building", "rust", "horizon", "easy-place", "verification"]
+
+[[versions]]
+version = "1.3.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "rustematica-1.3.0.hmod"
+sha256 = "da4e2745719cfd790a1f73978ea5694ab248d819f12776b0e712bb656a058c3b"
+changelog = "1.3.0: enlarged draggable floating menu window (about 411 x 224 GUI pixels at 427 x 240, clamped on screen), Russian localization of every tab, button, row, hint, status and preview label (follows the game language, or switch with the Settings button and save to config.json), and long-hover tooltips (650 ms) describing every control including disabled buttons. Also since 1.1.1: isometric schematic preview panel on the Schemas tab (full build without block cap since 1.2.2), Block outline toggle, per-world placement storage with one-time migration of legacy global placements (1.2.0), draggable floating menu window and outlines on every visible schematic block (1.2.1), Settings tab cleanup."
 
 [[versions]]
 version = "1.1.1"
