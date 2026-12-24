@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-24"
+game = "26.4.1"
+file = "glassential.hmod"
+sha256 = "de63db957bc0baf4c4fa51dd93a390696fcb040a6ed155a9b230e49d944c23fe"
+changelog = """glassential 0.2.33: ee172b7 re-cut, the painter's dark mode and pass-through — Light:"dark" stores dark on the block entity with lit=false and block light 0, Pass:"all" publishes an empty collision via BlockEntityRef::set_shapes while Pass:"none" stays solid (Pass::lets_player pure rule with tests), shapes_from_block_entity moves to the top-level block declaration, gravity's player fall cut moves to player_tick_post for 26.4 fall accumulation; dark-mode and pass-through phases prove the red-painted cube Light=dark/light 0 and the player falling to y=80 vs control y=81, with named SELFTEST=dark-mode EXIT:1. Hosted green run 51632087932 (GitHub ubuntu-24.04, head b30569a): 138 tests, package 685,170 B sha256 de63db957bc0baf4c4fa51dd93a390696fcb040a6ed155a9b230e49d944c23fe, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 32 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-23"
 game = "26.3"
@@ -228,17 +236,17 @@ sha256 = "a5251d92b9be6ddaebd74cad2309ba706b4958dbfae977528117e36a6972c84b"
 changelog = """Glassential 0.2.3 recut + lava lamp step damage/bubble column @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49695397040 SUCCESS route github/full forced GHSLICE_BACKEND=github (auto Circle dispatch 403 recorded) released0.2.110: gate licence0 dispatch0 precheck3 continuation registry main0.2.2 no open PR 0.2.3 unused repo AdLf0208/glassential_renewed manifest0a875da retired recut repin-port.sh --bump patch --apply 7ec3f5b rows re-gated blocked(should_hide_adjacent_fluid_face no position/level) blocked(getEntityInsideCollisionShape #44) gravity same next workable row verbatim lava lamp step damage hotFloor1.0 unless sneaking + water-above bubble column not ported block_step_on exists pin. Landed both parts unit17->23. Evidence fmt/clippy/unit/package/native0 standing glass_lava_lamp health20->15 tinted15->9 glowstone9->9 stone9->9 above lava minecraft:bubble_column[drag=true] glowstone water stays PASS EXIT0 SELFTEST FAIL NEGATIVE drops=0 EXIT1 no screenshots harness none stated. Package137916B a5251d92 x2 identical deployed root version0.2.3 check0 gates slice0 e2e13strict0 verify1of1 skills PASS cleanup target136K clone7.3M tmp deleted report var/migration/slice-glassential-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "glassential.hmod"
-sha256 = "ea2478abbcf37e715eacffe89f5a21dcfdc722489fedeb0e8b7ac70b42640b7c"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.2"
 published = "2026-11-21"
 game = "26.3"
 file = "glassential.hmod"
 sha256 = "2728a87ba5c469623230c137d16e0b1ca9b7e72ab99e1c836f16277e9f44fe92"
 changelog = """Slice 3, the clear-fluid glass's face connections: its six up/down/east/west/north/south booleans are now derived at placement and on every neighbour change, where before all 128 of those states were dead data reachable only by `/setblock`. A face links only to the same block, which is upstream's own rule, and the block owns the state like the smart glass owns its powered flag. Proven in game: an isolated pane connects to nothing; a second pane links both ways; a middle pane links on both sides; a stacked pane links up and down; breaking one clears the end face again; and the differential — a clear *fake* glass beside it — links neither way. The second half of the gap line stays blocked and is recorded as such: fluid-face occlusion needs an occlusion shape that content 0.2 cannot declare, and the hook gives no direction or position. No upstream defect was fixed: the jar's placement sets NORTH twice, but the redundancy changes no behaviour, so it is documented rather than corrected."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "ea2478abbcf37e715eacffe89f5a21dcfdc722489fedeb0e8b7ac70b42640b7c"
+changelog = """First release"""
