@@ -1,0 +1,69 @@
+id = "zoomify_port"
+kind = "native-mod"
+name = "Zoomify"
+summary = "A smooth, adjustable zoom on the C key, with scroll to zoom further."
+description = """
+A port of the Fabric mod [Zoomify](https://modrinth.com/mod/zoomify) by isXander ([source](https://github.com/isXander/Zoomify), LGPL-3.0-or-later). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Vanilla has no zoom without a spyglass. To read a far sign or check a distant build, you have to walk there.
+
+Zoomify gives you a zoom key. Hold C and the view moves in smoothly. Scroll to go further in or back out. Let go and you are back. You can change the speed, the curve, the feel of the mouse and how it works with the spyglass.
+
+## Features
+
+- **Hold to zoom.** Hold C to zoom 4 times. It can also be a toggle.
+- **Scroll zoom.** Turn the mouse wheel while zoomed to zoom more or less, in 10 steps each way.
+- **Smooth transitions.** Choose from 14 curves and set the time for zooming in and out.
+- **Easy aiming.** Mouse sensitivity and view bobbing are reduced while zoomed. A cinematic camera glide is optional.
+- **Second zoom.** F6 switches on a separate, slow zoom that hides the HUD. Useful for screenshots and videos.
+- **Spyglass rules.** Combine the zoom with the spyglass, replace it, or only zoom while you hold or carry one. Set when the overlay shows and the sound plays.
+- **Presets.** Make it feel like the default, OptiFine or OK Zoomer.
+- **The original's settings file.** `config/zoomify.json` from Fabric works.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Hold **C** to zoom.
+3. Scroll while you hold it.
+4. Type `/zoomify` to change the settings.
+
+## Keys
+
+- **Zoom (Hold)** (`C`): Zooms while held. Becomes a toggle if you set Zoom Key Behavior to Toggle.
+- **Secondary Zoom** (`F6`): Turns the second zoom on or off.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- *Keybind Scrolling* is in the settings but does nothing. Scroll zoom uses the mouse wheel. The Java mod does not register these keys either.
+- There is no Controlify support.
+- The spyglass rules are not applied while you spectate another player.
+
+Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-zoomify#readme).
+
+**Build requirement.** 2.17.2-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["isXander", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/ItsTheLemon/horizon-zoomify"
+icon = "icons/zoomify_port.png"
+categories = ["utility"]
+tags = ["zoom", "camera", "port"]
+screenshots = ["screenshots/zoomify_port/before.jpg", "screenshots/zoomify_port/zoom.jpg", "screenshots/zoomify_port/second.jpg", "screenshots/zoomify_port/config.jpg"]
+
+[[versions]]
+version = "2.17.2-horizon.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "zoomify_port-2.17.2-horizon.1.hmod"
+sha256 = "a128d2b8efc6a23edccccf1f2cbe0ab7201e5fcb345016872352bdf22e054652"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
