@@ -16,7 +16,7 @@ categories = ["utility"]
 [[versions]]
 version = "0.22.3"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "fallingleaves.hmod"
 sha256 = "d7d06ddc4eba0b248df0ec46fdc478eca65da525ce0cf2f8e74da8ae38d2c8a3"
 changelog = """fallingleaves 0.22.3: ee172b7 re-cut and can_occlude re-gate — the port was re-cut to Horizon ee172b7/mixins 4b21053b/launcher 0.2.123/game 26.4.1 and proved green in hosted run 51608366356 (GitHub ubuntu-24.04, 76 tests); the spawn y-offset can_occlude read is re-checked and remains blocked(no can_occlude read) at ee172b7 (BlockStatesHost has no occlusion read; FeatureContext::can_occlude is only lent to worldgen features), so no product Rust changed and the re-cut package is 60,077 B sha256 d7d06ddc4eba0b248df0ec46fdc478eca65da525ce0cf2f8e74da8ae38d2c8a3, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 5 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
