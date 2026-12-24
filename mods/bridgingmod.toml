@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "building"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-24"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "27aabe2816f5d67898e32d9e73f71cabeda262abd19a4ce9932a2dfd1dd2d46b"
+changelog = """bridgingmod 0.2.9: ee172b7 re-cut and entity_place placement payload — src/support.rs now formats EntityPlaceEvent.placement with placement_text/placement_kind/cell_text/PlacementCell/PlacementText (placement=single, placement=multi cells=[x, y, z]=<state>;... or placement=unknown(<name>)) and payload_line appends it after placer, read via /bridgingmod payload; tools/e2e.sh phase 11 asserts the parsed placement field with a differential and SELFTEST=place-placement. Measured blocked(multi-placement announcement): bridged bed posts placement=single while vanilla posts multi, because the only mod-facing announcement path at ee172b7 always passes Placement::Single. Hosted green run 51608937042 (GitHub ubuntu-24.04): 31 tests, package 41,973 B sha256 27aabe2816f5d67898e32d9e73f71cabeda262abd19a4ce9932a2dfd1dd2d46b, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (observed placement=single), SHOT_GATE=PASS with 1 frame read-open against parsed assertions, sha256 and verdict recorded, PNG deleted."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-23"
 game = "26.3"
@@ -88,4 +96,4 @@ published = "2026-11-18"
 game = "26.3"
 file = "bridgingmod.hmod"
 sha256 = "dd184f6b2a392024d25aeeea9952ae9650acd5466a812ebfabb9e821dfb3b1bd"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""
