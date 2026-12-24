@@ -31,7 +31,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.6"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "cloudglass.hmod"
 sha256 = "457b913c12a9be0bca51096c4410f492223cac0a6bb4adf9cf01c616d2dffb90"
 changelog = """cloudglass 0.2.6: ee172b7 re-cut and a real filled-map pixel readout for the map_color part — /cloudglass map <pos> [map_id] now reads LevelRef::map_data (MapState.colors 128x128 packed pixels) via new pure helpers map_pixel_index/map_pixel_id/map_pixel_shade (18 tests), decoding explicit-id and held filled maps to pixel, pixel_id and pixel_rgba; phase asserts orange cloud glass reads pixel_id 61 (state alone 15), white 8, stone differential 11, with SELFTEST=map inverting the orange claim. Hosted green runs 51611514508 and 51614682209 (GitHub ubuntu-24.04): 18 tests, package 73,423 B sha256 457b913c12a9be0bca51096c4410f492223cac0a6bb4adf9cf01c616d2dffb90, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 16 frames read-open across both runs with sha256 hashes and verdict recorded, PNGs deleted."""
