@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-24"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "bde3eb9fa1d6cf6032884de43012878469982b156163f2613c0e1e1291f32950"
+changelog = """createaddition 0.2.20: ee172b7 re-cut, tower gauge controller-only and API adaptation — network::gauge_blocks now keeps an accumulator only where tower.controller == pos (lone block = Tower::single), matching the jar's ModularAccumulatorRenderer.renderDial controller-only guard, so a 1x3 tower publishes one gauge at its controller instead of one per block; two unit tests added and the default e2e tower phase asserts 100 <= GT < 300, GS >= 100 and |GT-GS| <= 60 with SELFTEST=gauge-tower counterfactual. ee172b7 adaptations: removed ModEnergyBuffer.facing, neighbor_changed takes &mut dyn LevelTicksHost, block_capability_before_game closures rewritten to the 4-arg form. Hosted green run 51609104023 (GitHub ubuntu-24.04): 122 tests, package 224,640 B sha256 bde3eb9fa1d6cf6032884de43012878469982b156163f2613c0e1e1291f32950, DEFAULT e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 14 frames read-open against parsed assertions (tower shows one cyan needle on the controller block, single reference same 203 pixels), sha256 hashes and verdict recorded in VERDICT.md, PNGs deleted."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-23"
 game = "26.3"
