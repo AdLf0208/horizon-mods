@@ -31,7 +31,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.34"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "constructionstick.hmod"
 sha256 = "0644364dccfadd716a912e8e81927d1da7611ad1b3bf595a9973738a5af738d0"
 changelog = """constructionstick 0.2.34: ee172b7 re-cut and the angel fall guard exact fall distance — angel_air_allowed(creative, fall_distance: Option<f64>, angel_falling) now implements upstream's exact rule !creative && !AngelFalling && fallDistance > 10 (strict > 10.0, None refuses nothing, creative/AngelFalling bypass), with use_in_air passing entity.fall_distance(host) and the config value instead of the old on_ground approximation; tools/e2e.sh phases 36/36b/36c prove falling past ten places 0 blocks and takes damage, ground and short-airborne falls place 1 block, drained 1 stone and take damage, and SELFTEST=angelfall inverts phase 36. Hosted green run 51608198320 (GitHub ubuntu-24.04): 96 tests, package 177,165 B sha256 0644364dccfadd716a912e8e81927d1da7611ad1b3bf595a9973738a5af738d0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 29 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
