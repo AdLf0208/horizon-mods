@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-24"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "28353eb8cb7a389f68cfbb209e012027bd5ca1b3e6eae8919f22cfcd14315bf9"
+changelog = """morered 0.2.15: ee172b7 re-cut, the hexidecrubrometer and its carried soldering recipe — AttachFace/hex_placement/hex_reading_direction/hex_power runtime rules with four tests, hexidecrubrometer wired into the signal-block part (43 blocks) with floor/ceiling/wall placement and 192 states, the carried hexidecrubrometer_from_soldering recipe added (25 soldering recipes selected and taken with ingredients consumed) and 26.4.1 wall-placement/right-click harness hardening. Hosted green run 51620643888 (GitHub ubuntu-24.04, head f1dba5ab): 111 tests, package 312,329 B sha256 28353eb8cb7a389f68cfbb209e012027bd5ca1b3e6eae8919f22cfcd14315bf9, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.13"
 published = "2026-12-23"
 game = "26.3"
@@ -119,17 +127,17 @@ The 7ec3f5b surface is name-additive for this port (no removed or changed member
 """
 
 [[versions]]
-version = "0.2.2"
-published = "2026-11-10"
-game = "26.3"
-file = "morered.hmod"
-sha256 = "9f3370b86a092635e2d9b33071e231e7e0090ddc9add7794860d5ea961fdda5c"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.3"
 published = "2026-11-21"
 game = "26.3"
 file = "morered.hmod"
 sha256 = "1dfa52998bcd77825a093dd1f8292425f132aaf691363d9ecd860c205ea1f4fb"
 changelog = """Carry-dialect repair: 46 data files were still in the 1.21.1 dialect. Four recipes used the `{"item": …}` / `{"tag": …}` ingredient form 26.3 rejects, so they never crafted, and 42 loot tables carried the array `"conditions"`, `bonus_rolls` and `1.0` rolls, so their blocks dropped nothing. All converted to the 26.3 shapes. Proven in game: `redwire_post` crafts with its red alloy consumed and the grid emptied, and `redwire_post` drops itself beside a vanilla control that drops one too."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-10"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "9f3370b86a092635e2d9b33071e231e7e0090ddc9add7794860d5ea961fdda5c"
+changelog = """First release"""
