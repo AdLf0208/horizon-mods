@@ -39,7 +39,7 @@ tags = ["port", "pipes", "item-transport", "automation"]
 [[versions]]
 version = "0.2.24"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "moderndynamics.hmod"
 sha256 = "772a2ba5a5e11cbe5ba25af7ff3e3822f6e6525af4433645a317402c2f087d5c"
 changelog = """moderndynamics 0.2.24: ee172b7 re-cut, cable debug readout re-proof and 26.4 waterlogged-removal fix — src/lib.rs adapts to the ee172b7 SDK (ScreenSlot removed, ModEnergyBuffer.facing dropped, machine-extender providers moved to the 6-arg block_capability_offer), Pipe::use_item_on/use_without_item return Pass so the 26.4 auto-open-menu contract no longer swallows placement, and a new runtime::holds_water with Pipe/Cable remove_block returns minecraft:water for waterlogged states (26.4 water_fluid_ordinal/exported_fluid read waterlogged rows as Lava; fixed in the port). e2e DBGC proves the cable debug readout (nodes 60/61, endpoint 61,100,-6 east; lone cable no node), phase Y gives back water on removal with vanilla slab differential, and SELFTEST=debug inverts the endpoint line. Hosted green run 51653702103 plus family inversion 51656754224 (GitHub ubuntu-24.04): 59 tests, package 150,192 B sha256 772a2ba5a5e11cbe5ba25af7ff3e3822f6e6525af4433645a317402c2f087d5c, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 17 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
