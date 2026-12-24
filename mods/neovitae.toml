@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.40"
+published = "2026-12-25"
+game = "26.4.1"
+file = "neovitae.hmod"
+sha256 = "7d2ad84f4c481bda57240eedea02d25673e07179aa135093ef5c4eb544b8b712"
+changelog = """0.2.40 — the Inscription Tool: Tenebrae (the `tenebrae_tool` altar recipe) on Horizon ee172b7 (game 26.4.1). The Ara Vitae turns one coal block (the pin's built-in `c:storage_blocks/coal` tag) into the carried `neovitae:tenebrae_scribe_tool` for 2,000 LP at 20 LP a tick (100 ticks, drain 10) on the master altar; the same insert on the mage ring leaves the coal block working with no progress (minTier 3). The item is carried from the 1.1.51 jar (114 B model, 369 B texture) and registered with its 26.4.1 definition, lang line ("Inscription Tool: Tenebrae") and creative tab entry. Same feature set otherwise and the same gaps (Anima, the crafting tree, the rituals). Package sha256: 7d2ad84f4c481bda57240eedea02d25673e07179aa135093ef5c4eb544b8b712 (272,516 bytes), built twice in the hosted workflow and cmp-identical; `check` and `fits --build ee172b7` exit 0. Hosted GitHub Actions run 51671285196: ladder 135 passed, fmt/clippy clean, default e2e PASS + EXIT:0 (phase AV, 38 exported frames, SHOT_GATE=PASS), inverted SELFTEST FAIL + EXIT:1."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-24"
 game = "26.4.1"
