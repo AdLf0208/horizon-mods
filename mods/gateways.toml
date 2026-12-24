@@ -38,6 +38,14 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-24"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "81a54fb47aaf050547cdfb37675e485146da72aff84e787f0b05ecca57b9f1aa"
+changelog = """gateways 0.2.37: ee172b7 re-cut and the pearl tooltip scroll — runtime scroll_index (rem_euclid) threads a scroll offset through pearl_tooltip/normal_lines/endless_lines with endless modifier entity/reward sections guarded as upstream, support registers client_tick_post and screen_mouse_scrolled_pre so a notch over the shift-held pearl tooltip steps modifiers and cancels the event; e2e proves base 157 px, one notch 117 px, back 157 px with byte-identical frame_diff 0, and SELFTEST inverts the unchanged-height expectation. Hosted green run 51630567226 (GitHub ubuntu-24.04, head f5aea465): 133 tests, package 114,734 B sha256 81a54fb47aaf050547cdfb37675e485146da72aff84e787f0b05ecca57b9f1aa, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 37 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-23"
 game = "26.3"
