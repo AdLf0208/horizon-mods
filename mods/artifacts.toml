@@ -33,7 +33,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.58"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "artifacts.hmod"
 sha256 = "877e4cbcf2a6afa6776d8968eb773411e9c509fcb00363e9a726df0e31e089a1"
 changelog = """artifacts 0.2.58: ee172b7 re-cut and the Pickaxe Heater's ore-mined wear — Hooks::break_block wears a worn off-hand Pickaxe Heater by 1 when the broken block is in #c:ores (max damage 256, 1 per ore mined), empties the slot at the break point and leaves a carried heater untouched; new runtime constants/helpers and pickaxe_heater_wear_matches_upstream test; e2e covers carried untouched, stone control, worn ore 1/256 with smelted iron ingot and break at 255. Hosted green run 51621165147 (GitHub ubuntu-24.04, head f157e1d): 97 tests, package 172,839 B sha256 877e4cbcf2a6afa6776d8968eb773411e9c509fcb00363e9a726df0e31e089a1, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 26 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
