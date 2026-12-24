@@ -1,0 +1,62 @@
+id = "nochatrestrictions"
+kind = "native-mod"
+name = "No Chat Restrictions"
+summary = "Lets you use chat and multiplayer even if your Microsoft account settings switch them off."
+description = """
+A port of the Fabric mod [No Chat Restrictions](https://modrinth.com/mod/no-chat-restrictions) by Aizistral ([source](https://github.com/Aizistral-Studios/No-Chat-Restrictions), WTFPL). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+A Microsoft account can carry settings that switch off chat, limit it to friends, or grey out the Multiplayer button. This often happens with child accounts and family groups. The game checks those settings when it starts and takes the features away, even on a server you run yourself.
+
+No Chat Restrictions makes your own game skip those checks. You join a server, press the chat key and type as usual. There is no menu, no key and nothing on the screen. You only notice it because chat and multiplayer work.
+
+## Features
+
+- **Chat stays open.** If the account's settings say that chat is not allowed, the game no longer hides or blocks it. You can read and send messages.
+- **No friends-only chat.** If the account only allows chat with friends, that limit is lifted too. You see messages from everyone on the server.
+- **Multiplayer stays open.** The Multiplayer button on the title screen can be clicked, even if the account's settings would grey it out.
+- **Works from the first start.** It is on as soon as it is installed. The change is made again whenever the game reads your account's settings.
+- **One switch to turn it off.** Set `enableMod` to `false` in `config/NoChatRestrictions.json` and the game follows your account's settings again.
+- **Same config file.** The file has the same name and layout as in the Fabric mod, so you can copy yours over.
+
+## Getting started
+
+1. Install the mod and start the game.
+2. Click **Multiplayer** on the title screen and join a server.
+3. Press your chat key and send a message.
+4. To turn the mod off, close the game, open `config/NoChatRestrictions.json`, set `enableMod` to `false` and start again.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- It only lifts checks in your own game. It does not get around a server's bans, mutes or rules.
+- A ban notice that was already waiting can still show once.
+- The Fabric mod also lifts the Realms block and the forced name change. This port only changes chat and the Multiplayer button.
+- `allowTelemetry` and `allowProfanityFilter` are still in the config file, but they do nothing here. Horizon does not start Mojang's telemetry, and the port leaves the profanity filter alone.
+- If the config file is broken, the Fabric mod crashes the game. This port writes an error to the log, leaves the file as it is and uses the defaults.
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-no-chat-restrictions#readme).
+
+**Build requirement.** 1.4.0-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Aizistral", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "WTFPL"
+source = "https://github.com/ItsTheLemon/horizon-no-chat-restrictions"
+icon = "icons/nochatrestrictions.png"
+categories = ["utility", "social"]
+tags = ["chat", "multiplayer", "port"]
+screenshots = ["screenshots/nochatrestrictions/sent.jpg", "screenshots/nochatrestrictions/typing.jpg", "screenshots/nochatrestrictions/chat_options.jpg"]
+
+[[versions]]
+version = "1.4.0-horizon.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "nochatrestrictions-1.4.0-horizon.1.hmod"
+sha256 = "01fd1f30c6a2cdbd665bf392f9e848bccbf930b5f32f199e5a795dd9e5fca2ea"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

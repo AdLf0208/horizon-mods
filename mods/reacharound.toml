@@ -1,0 +1,73 @@
+id = "reacharound"
+kind = "native-mod"
+name = "Reacharound"
+summary = "Place blocks past the edge you stand on, like in Bedrock Edition."
+description = """
+A port of the Fabric mod [Reacharound](https://modrinth.com/mod/reacharound) by spAnser ([source](https://github.com/spAnser/reacharound), CC-BY-NC-SA-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+In Java Edition you cannot place a block in front of the one you stand on unless you can see its side. So to build a bridge you sneak, lean over the edge and aim at a thin strip of block. Bedrock Edition lets you stand at the edge and just place the next one.
+
+Reacharound brings that to Java. Walk to the edge, look at the empty space just past it, and an outline shows where the next block will go. Click, step forward and click again. It also works straight down, under the block you stand on, and straight up, on top of a ceiling above you.
+
+## Features
+
+- **Place past the edge.** When your crosshair just misses the edge of a block, the next block goes in front of it. Stand still, look down past the edge and click.
+- **Place below and above.** Look down past the edge to put a block under the one you stand on. Look up past a ceiling's edge to put a block on top of it. **Axis** can limit the mod to sideways only or up and down only.
+- **Outline in the world.** A see-through box shows the exact spot before you click. You can keep the lines, the filled sides or both, and change colors and line thickness.
+- **Marker at the crosshair.** A small text marker around the crosshair can show the same thing, with one shape for sideways and one for up and down. It starts off. Pick one of two styles or type your own.
+- **Red when something is in the way.** If a mob or player stands where the block would go, the outline and marker turn red. All four of the red and normal outline colors can be changed.
+- **Either hand.** The block in your main hand is used first. If there is none, the off hand is used. You can switch the off hand out.
+- **Knows slabs.** Next to a top slab, a new slab goes in the top half as well. Under a top slab, the empty half below it is filled first.
+- **Stays out of the way.** It only steps in when you aim at nothing. If your crosshair is on a block, placing works as always.
+- **Toggle key.** Bind a key to switch it on and off in the middle of a build. A line in chat says which it is now.
+
+## Getting started
+
+1. Check that the server you play on allows placement helpers.
+2. Open **Options > Mods > Reacharound > Config**, turn **Enabled** on and save.
+3. Hold a block and walk to the edge of a platform.
+4. Look down until your crosshair just passes the edge. A dark outline appears in the gap.
+5. Use the item as if you were placing the block. It fills the outline.
+
+## Keys
+
+- **Toggle Reacharound** (`not set`): Switches the mod on or off and says so in chat. The change is only kept for the next start once you press Save in the settings screen.
+
+## Multiplayer
+
+Placement helpers can be against a server's rules or set off its anticheat. Check the rules first. It is off until you turn it on. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- The original starts turned on. This port starts turned off, because some servers do not allow placement helpers.
+- The Config button is in **Options > Mods**, so you need no extra menu mod.
+- If the config file cannot be read, the port uses the defaults. The original crashes.
+- Whether a click worked is judged by the game's own guess before the server answers. If the server says no, the block goes away again.
+
+The core of Reacharound comes from [Quark](https://github.com/VazkiiMods/Quark) by Vazkii. The licence allows no commercial use.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-reacharound#readme).
+
+**Build requirement.** 1.4.2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["spAnser", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC-BY-NC-SA-3.0"
+source = "https://github.com/ItsTheLemon/horizon-reacharound"
+icon = "icons/reacharound.png"
+categories = ["game-mechanics", "utility"]
+tags = ["building", "placement", "bridging", "port"]
+screenshots = ["screenshots/reacharound/edge.jpg", "screenshots/reacharound/placed.jpg", "screenshots/reacharound/config.jpg"]
+
+[[versions]]
+version = "1.4.2"
+published = "2026-12-24"
+game = "26.4.1"
+file = "reacharound-1.4.2.hmod"
+sha256 = "cfadd6c6e455fcd2afa1e54e46f3c6b5739f266ec0b23661c598b64e8df4efca"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
