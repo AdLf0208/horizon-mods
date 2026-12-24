@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-24"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "e81bcb36789fe89e51a6b2aa8d553f9a37d1b8140bef5dc9deea8720bf26342a"
+changelog = """functionalstorage 0.2.30: ee172b7 re-cut and the ender void upgrade — ender_upgrade_due (every 10 ticks) and void_consumed (one void upgrade from a utility slot into the shared store's void flag) plus tick_ender; the ee172b7 API adaptation updates Screen.slots, the block_entity_capability closure and drops ModContainer.facing, and clear_kept_container fixes barrel-template break spill; e2e fills two ender drawers to 8192/8192, installs the void upgrade, proves the overflow leaves 8192/8192 with 0 stone in hand while the no-void twin holds 64, and SELFTEST=void inverts the capped readout. Hosted green run 51631906413 plus inversion 51637659785 (GitHub ubuntu-24.04, head 0dc9be8f): 148 tests, package 358,235 B sha256 e81bcb36789fe89e51a6b2aa8d553f9a37d1b8140bef5dc9deea8720bf26342a, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 40 frames read-open across both runs with sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-23"
 game = "26.3"
@@ -196,17 +204,17 @@ sha256 = "780aa3e0ad699b29a3948c0bc45035d8460d816af5806322a26ff9d8ff2a2afe"
 changelog = """FunctionalStorage 0.2.3 recut @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update GH-primary run49598662873 SUCCESS route github/full GHcore93 Circle29631/30000: gate no Next-slice heading notes tail scoped=brief Task2 recut next workable gap quoted front-shows-item-without-count SDK BlockEntityDrawContext::text later slice deferred Next; licence0 dispatch0 precheck3 already-ported manifest0.2.2 horizon0a875da retired package99246B 244f5b8a merge main head0.2.2 ours 0.2.3 unused repo AdLf0208/functional_storage exists breaking grep NONE_USED. Recut repin-port.sh --bump patch --apply 0.2.3@7ec3f5b46c mixins unchanged Cargo aligned no source fixes. Evidence unit34 clippy/fmt0 e2e PASS left click68->67 stone hand1 sneaking10->0 emptied locked readout functionalstorage:spruce_1:0/2048 stone locked all10 drawer recipes craft SELFTEST FAIL drawer stored158 not0 EXIT1 no e2e-shots harness no frames text only. Package99377B 780aa3e0 x2 identical deployed root version-inside0.2.3 check0 fits7ec3f5b0 gates slice0 e2e8strict0 skills PASS cleanup target100K tmp deleted report var/migration/slice-functionalstorage-repop.md publishable yes Update fresh manual gh (no open PR checked; main records ascending 0.2.1/0.2.2 inserted newest-first top)."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "functionalstorage.hmod"
-sha256 = "9b7d86b920c0d6d09fc292cce3296792150915f7830c3f08ef6b2672cd845854"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.2"
 published = "2026-11-21"
 game = "26.3"
 file = "functionalstorage.hmod"
 sha256 = "244f5b8aed23b1fe98cf2bbd348bb011df470bcd2fdc32087df6718f767d1df0"
 changelog = """Slice 2: the faithful left-click take, and the locked drawer's kind. The 0.1.0 ruling — that a block-entity write from `left_click_block` was reverted, so a take would duplicate — was re-checked at the new pin, as the campaign requires for a blocked item, and it no longer holds: the write persists. So upstream's take is back: one item, a whole stack while sneaking, the front panel only, inside a three-tick window; and a locked drawer keeps its kind when it is emptied, then takes its own kind back. Proven in game: a left click moves the drawer 68 to 67 with one stone in hand; a sneaking click takes the locked drawer's ten; the emptied locked drawer still reads its kind; and all ten drawer recipes craft, consume their ingredients and refuse a wrong shape."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "functionalstorage.hmod"
+sha256 = "9b7d86b920c0d6d09fc292cce3296792150915f7830c3f08ef6b2672cd845854"
+changelog = """First release"""
