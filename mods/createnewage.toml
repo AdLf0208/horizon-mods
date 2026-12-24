@@ -20,6 +20,14 @@ icon = "icons/createnewage.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.8"
+published = "2026-12-24"
+game = "26.4.1"
+file = "createnewage.hmod"
+sha256 = "be9ee20dfcabc8a085f1199fbb213e1351dc61e0c7cda387acf1f35b223a35e1"
+changelog = """createnewage 0.1.8: ee172b7 re-cut and the basic motor kinetic source on horizon:kinetic — the motor is registered as the port's own generating shaft node along its facing axis (16 rpm / 32 SU while its FE buffer > 0, 0.0 / 0 SU dry) with /createnewage motor charge|readout, new runtime motor math and four tests (63 total); the ee172b7 API adaptation updates BlockEntityPart: BlockPart, the 4-arg block_capability provider, and the 26.4.1 advancement-refusal wording. Hosted green run 51621310214 (GitHub ubuntu-24.04, head dad5348): 63 tests, package 66,304 B sha256 be9ee20dfcabc8a085f1199fbb213e1351dc61e0c7cda387acf1f35b223a35e1, default e2e PASS EXIT:0 (motor kinetic_speed_at=0.0 dry, 16.0 charged and on the driven lower motor), inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 1 frame read-open against parsed assertions, sha256 and verdict recorded, PNG deleted."""
+
+[[versions]]
 version = "0.1.7"
 published = "2026-12-23"
 game = "26.3"
@@ -89,4 +97,3 @@ game = "26.3"
 file = "createnewage.hmod"
 sha256 = "4d66c359cd371fd71250d2496ba7e6564c38b8ab84639ee854b6787773df419e"
 changelog = """Create New Age first slice 0.1.0 @7ec3f5b BSD-3-Clause rank0 hosted/local-fallback proof (Tier G skipped no-repo at slice time; repo AdLf0208/createnewage created by owner ruling after landing): gate licence jar mods.toml BSD-3 + Modrinth FTeXqI9v no code/assets split BSD covers assets regenerated anyway 0 jar-derived bytes (3 generated PNGs vs 87 jar textures 0 identical provenance) jar sha a217ea21 licence-cache ledger added licence0 dispatch0 precheck3 honest (no audit row parent keyed upstream create) registry 404 both id guesses census 36 blocks 17 items 55 recipes (22 create-machine) parent create_reborn slice1 creative_motor/shaft/cogwheel only wiring create_reborn: ids only. Landed copper_wire_block + copper_wire upstream recipes 2x2 shapeless drop-self loot TDD red largest... unit5/5 clippy/fmt0 package x2 sha 4d66c359 check0 fits made-for. In-game PASS craft 4wire->block slot200 consumed place readback loot drop1 uncraft4 unknown refused SELFTEST FAIL naming observed block EXIT1 control unmodded PASS screenshot read-opened sha3bb8d615 verdict recorded PNG deleted. Package11914B 4d66c359 version0.1.0 gates slice0 (repin evidence assembled orchestrator-side from hosted mirror verdict excerpts) skills PASS cleanup export1006M native version target1.7G PNG deleted report var/migration/slice-createnewage-first.md. FIRST PUBLICATION kind native-mod (code will be needed for energy network)."""
-
