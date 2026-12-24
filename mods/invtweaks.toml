@@ -1,0 +1,26 @@
+id = "invtweaks"
+kind = "native-mod"
+name = "Inventory HUD Tweaks"
+summary = "A Horizon port of invtweaks."
+description = """
+A port of [invtweaks](https://github.com/JDKDigital/InvTweaksRefoxed) by LobsterJonn, MutantGumdrop, Yuitakaa, StanleyMines, Landmaster, JimeoWan, Kobata.
+
+invtweaks 0.1.9: first publication of the Inventory Tweaks ReFoxed port at the ee172b7 campaign pin (game 26.4.1, mixins 4b21053b), adding the /OTHER fallback destination order with upstream A1-D9 / D9-A1 grid syntax alongside /LOCKED, /FROZEN and per-container sort-range rules, server-side inventory sort/condense, throw-all, quick-stack and external container sort; hosted TDD red 51667980556 (5 /OTHER rules failed) -> green 51680941316 (fmt/clippy 0 warnings/61 tests/package x2 byte-identical/check/fits ee172b7 made for/e2e PASS/control PASS/SELFTEST=other-fallback EXIT:1/SHOT_GATE=PASS 1 frame read-open and deleted); /invtweaks other D9-A1 then /invtweaks sort put apple in slot 35 and stone in 34 leaving 9/10 empty, rules read back other: D9-A1; package 34,892 B sha256 e67be185c2459ef307dba0832ed7ad3982d09ab6ee360258aea9b8e45144d754, verify-sdk-package 1/1. Full slice record in ports/invtweaks/notes.md and var/migration/slice-invtweaks-topup.md.
+"""
+authors = ["LobsterJonn, MutantGumdrop, Yuitakaa, StanleyMines, Landmaster, JimeoWan, Kobata, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "Apache-2.0"
+source = "https://github.com/AdLf0208/invtweaks"
+icon = "icons/invtweaks.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.9"
+published = "2026-12-25"
+game = "26.4.1"
+file = "invtweaks.hmod"
+sha256 = "e67be185c2459ef307dba0832ed7ad3982d09ab6ee360258aea9b8e45144d754"
+changelog = """invtweaks 0.1.9: first publication of the Inventory Tweaks ReFoxed port at the ee172b7 campaign pin (game 26.4.1, mixins 4b21053b), adding the /OTHER fallback destination order with upstream A1-D9 / D9-A1 grid syntax alongside /LOCKED, /FROZEN and per-container sort-range rules, server-side inventory sort/condense, throw-all, quick-stack and external container sort; hosted TDD red 51667980556 (5 /OTHER rules failed) -> green 51680941316 (fmt/clippy 0 warnings/61 tests/package x2 byte-identical/check/fits ee172b7 made for/e2e PASS/control PASS/SELFTEST=other-fallback EXIT:1/SHOT_GATE=PASS 1 frame read-open and deleted); /invtweaks other D9-A1 then /invtweaks sort put apple in slot 35 and stone in 34 leaving 9/10 empty, rules read back other: D9-A1; package 34,892 B sha256 e67be185c2459ef307dba0832ed7ad3982d09ab6ee360258aea9b8e45144d754, verify-sdk-package 1/1. Full slice record in ports/invtweaks/notes.md and var/migration/slice-invtweaks-topup.md."""
