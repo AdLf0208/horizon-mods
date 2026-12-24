@@ -1,0 +1,52 @@
+id = "blockmeter"
+kind = "mod"
+name = "Block Meter"
+summary = "Measure block-aligned cuboids and read their dimensions in the world."
+description = """
+Block Meter is a client-side measuring tool for Horizon 26.3. Select two block corners to draw an inclusive cuboid, then read its X, Y, and Z dimensions directly in the world.
+
+## Features
+- Held-item and item-free two-corner measurement with a live second-corner preview.
+- Bright 3 px cuboid lines and fixed-size shadowed dimension labels.
+- 16-color selection, fixed-color or color-cycling mode, and saved preferences.
+- Undo, clear, targeted deletion, disabled-state visibility, and configurable reach (7–200 blocks).
+- Up to 64 local measurements.
+
+## Controls
+- M: toggle Block Meter and capture the held item.
+- Right-click with the captured item, or Mouse 4: select corners without item.
+- Shift+M: undo; Ctrl+M: clear; G: open color settings.
+- Sneak + right-click: delete a targeted box.
+
+Configure settings via Options > Mods > Block Meter > Config and bindings via Options > Controls > Keybinds > Block Meter.
+
+## Compatibility
+Client-side sandboxed WebAssembly, targeting Horizon Nightly 2026-12-20 (build c666da0), Minecraft/Horizon 26.3. No native trust required. It changes no world data and measurements are local, not synchronized between players. Per-box editing, mining restrictions, commands, distant-label scaling, Inner Diagonal and cross-player synchronization are not included.
+
+## Credits
+An unofficial independent Rust port of [Block Meter v23](https://github.com/ModProg/BlockMeter/releases/tag/v23) by MadeOke, Giselbaer and ModProg, maintained for Horizon by BlackD14 under MIT. No upstream Java source, compiled code, artwork, icon or localization files are bundled in the .hmod.
+
+All three gallery images are original Horizon runtime screenshots, showing the color settings, a single cuboid measurement, and multiple measurements with different colors and dimensions."""
+authors = ["MadeOke", "Giselbaer", "ModProg", "BlackD14"]
+owners = ["BlackD14"]
+owner_ids = [44439014]
+license = "MIT"
+source = "https://github.com/BlackD14/blockmeter_horizon"
+icon = "icons/blockmeter.png"
+categories = ["utility"]
+tags = ["measurement", "building", "dimensions", "client-side", "port"]
+screenshots = ["screenshots/blockmeter/1.png", "screenshots/blockmeter/2.png", "screenshots/blockmeter/3.jpg"]
+key = "RWS3hHaq0Yu6GELKVVme/0cvtt+/0BV1pnKOdl+H1V33dFDGGiu97QEq"
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-24"
+game = "26.3"
+file = "blockmeter-0.1.0.hmod"
+sha256 = "336a7717c62462493da3954e5dcb99bbcf5ed972bb172cdd094d68c1414e9e7b"
+signature = """
+untrusted comment: signature from minisign secret key\r
+RUS3hHaq0Yu6GHU2QnXaN775S1GxL2nEHVv/MDpBWZlEDWGPysVpkMZ6OrntdlfBSBrH/YFjiEa7rw7yemLJzv375ZrHccnfzQs=\r
+trusted comment: Block Meter 0.1.0\r
+H2W86DwlX73afDwMzPETClS9eXdxgstUdoFJBMu7gfF1YKNzDsu7nB87uvQ5PfYm2WSysmqzIC6J4w+kkrIaDw=="""
+changelog = "Initial Horizon release: two-corner measurements, live cuboid preview, dimension labels, 16-color preferences, targeted deletion, undo/clear and configurable reach. Built and runtime-tested on Horizon Nightly 2026-12-20 (c666da0)."
