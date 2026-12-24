@@ -37,7 +37,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.39"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "neovitae.hmod"
 sha256 = "91f3820c6ada756d8aae780b27ec63d8af01f5ba9f114a8432973e251d5f5587"
 changelog = """neovitae 0.2.39: ee172b7 re-cut and the Inscription Tool: Air altar recipe — AIR_SCRIBE_TOOL constant plus the carried air_scribe_tool item (model, texture, item definition, registration, lang, tab) and the jar's air_tool recipe (one ghast tear, 1,000 LP, 5 a tick, minTier 2); spikes migrate to neighbor_changed_v2 and ModContainer drops facing; phase AU crafts the tool on the mage altar (lp 0, slot neovitae:air_scribe_tool x1), the zero-ghast-tear control keeps the slot empty and the apprentice differential keeps the ghast tear with lp 1000, with SELFTEST inverting the tool slot. Hosted green run 51631242279 (GitHub ubuntu-24.04, head f4db415): 134 tests, package 270,844 B sha256 91f3820c6ada756d8aae780b27ec63d8af01f5ba9f114a8432973e251d5f5587, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 36 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
