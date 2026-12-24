@@ -32,7 +32,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.72"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "chisel.hmod"
 sha256 = "78d8d461ac13f210292889430e7c2bf303930c45ff5500684216901b6e9b424f"
 changelog = """chisel 0.2.72: ee172b7 re-cut and the creative-tab edit lane — /chisel creativetabedit drives edit_creative_mode_tab_contents InsertBefore/InsertAfter/Remove/off on the port's own chisel:creative tab, with the client catalog reloaded through F3+T (ctl key chord) rather than /reload so the edit is reflected in the built catalog and tabs_showing; phase 79b proves tab 1294 unchanged, built 1295 first minecraft:flint second chisel:chisel on insert, built 1293 on remove, and off restores 1294, with SELFTEST=creativetabedit inverting the count. Hosted green run 51629500839 (GitHub ubuntu-24.04, head a71fe0d0): 234 tests, package 3,781,965 B sha256 78d8d461ac13f210292889430e7c2bf303930c45ff5500684216901b6e9b424f, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 28 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
