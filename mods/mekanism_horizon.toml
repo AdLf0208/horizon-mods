@@ -5,7 +5,7 @@ summary = "All of Mekanism for Horizon: machines, ore processing, chemicals, ene
 description = """
 A native Rust port of [Mekanism](https://github.com/mekanism/Mekanism) (10.8) for Horizon on Minecraft 26.4.1 (version 0.2.1 for 26.3), by Aidan C. Brady and the Mekanism contributors, with all four modules in one mod: **Mekanism**, **Generators**, **Additions** and **Tools**. Mekanism's own textures, models, sounds, translations, recipes and loot tables are converted from its source, and everything keeps Mekanism's ids (`mekanism:`, `mekanismgenerators:`, `mekanismadditions:`, `mekanismtools:`).
 
-**Testing wanted.** Version 0.3.0 matches Mekanism on 294 of the 426 audited features (122 still differ, 10 wait for Horizon's mod API) and passes 46 in-game tests, but this is a large port and it is still being tested: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
+**Testing wanted.** Version 0.5.0 matches Mekanism on 337 of the 426 audited features (85 still differ, 4 wait for Horizon's mod API) and passes 80 in-game tests, but this is a large port and it is still being tested: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
 
 ### What's ported
 
@@ -14,19 +14,19 @@ A native Rust port of [Mekanism](https://github.com/mekanism/Mekanism) (10.8) fo
 - **Chemicals**: oxidizer, infuser, electrolytic separator, rotary condensentrator, pigment machines, nucleosynthesizer, SPS, chemical tanks.
 - **Generators and reactors**: solar, wind, heat, bio and gas-burning generators, industrial turbine, thermoelectric boiler, fission and fusion reactors.
 - **Multiblocks and storage**: dynamic tank, induction matrix, evaporation plant, bins, QIO (drives, dashboard, importer, exporter, portable QIO), teleporter, digital miner, security desk.
-- **Gear**: MekaSuit and Meka-Tool with modules, jetpack, atomic disassembler, configurator, flamethrower, Tools' armour, tools and paxels, Additions' balloons, plastic blocks, glow panels and obsidian TNT.
+- **Gear**: MekaSuit and Meka-Tool with modules, jetpack, atomic disassembler, configurator, flamethrower, Tools' armour, tools and paxels, Additions' balloons, baby mobs, plastic blocks, glow panels and obsidian TNT.
 
 The port's [parity audit](https://github.com/thomasxd24/horizon-mekanism/blob/main/docs/PARITY.md) tracks every block, item, screen and config option against Mekanism's source.
 
 ### Not there yet
 
-A few features wait for Horizon's mod API ([API gaps](https://github.com/thomasxd24/horizon-mekanism/blob/main/docs/API_GAPS.md)): energy above 2,147,483,647 J in one buffer, Additions' baby mobs and the Robit, plastic road speed, the MekaSuit's swim boost and QIO block tints. Some screens and visuals still differ from Mekanism.
+A few features wait for Horizon's mod API ([API gaps](https://github.com/thomasxd24/horizon-mekanism/blob/main/docs/API_GAPS.md)): the Robit, and the MekaSuit's and jetpack's body models on armour stands and mobs. Some screens and visuals still differ from Mekanism.
 
 ### Good to know
 
 - It is a native mod: the launcher compiles it for your instance and its code runs with your rights.
 - Don't turn it on together with the registry's other Mekanism entries (`mekanism`, `mekanismgenerators`, `mekanismtools`...): that is a different, independent port using the same namespaces, and the game won't load both.
-- No network or file access beyond the game's own APIs.
+- No network access. The only files it opens itself are its own saved settings (`horizon-mods/.horizon-mod-data/mekanism_horizon`), read at start; the rest goes through the game's APIs. Pasting in its text fields reads the clipboard.
 
 ### Credits and licence
 
@@ -42,6 +42,19 @@ screenshots = ["screenshots/mekanism_horizon/1.jpg", "screenshots/mekanism_horiz
 categories = ["technology"]
 tags = ["mekanism", "port", "machines", "energy", "ore-processing", "chemicals", "generators", "multiblock", "automation", "testing"]
 key = "RWQE/aH0Z+eq1xhK0sU6Pgxu5QVgPXPMCST8ZVeMSIMYeZ5vzSuXQ0tH"
+
+[[versions]]
+version = "0.5.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mekanism_horizon-0.5.0.hmod"
+sha256 = "bdd751710e7e6cbb1074bd20ce124182a59e0683a8223d236924bf5ee10866b4"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq1zOiHFUW8V5KNX59rvE3uIcvshujKYRScoE0LCKqXIY8czYjRScsZwLAueCr4nneRmHi7d8tKbogL6aD1pck9QA=
+trusted comment: mekanism_horizon 0.5.0 (thomasxd24/horizon-mekanism@4c817d5)
+3GEk2Co9luW/URbceB38x2a3CE8MAvONyLsqzrss/ZQB64o3dHo+q86GocbsfPyJ8VVuUTykZr9SjxbS/ER8Cw=="""
+changelog = """Check your base: the electric pump, seismic vibrator, fluidic plenisher and laser now take energy at their back only, as in Mekanism, so move cables that fed another side. New: baby mobs, Mekanism's upgrade window with counts per type, public, trusted and private frequencies, QIO scrolling, sorting and shift-crafting, filter windows for the logistical sorter and Oredictionificator, flying flamethrower flames, visible balloons, experience containment, 64-bit energy, and many of Mekanism's config options as settings. Machines, bins and tanks keep their contents when broken or crafted up a tier. Screens follow Mekanism's layouts. Includes the unpublished 0.4.0. Built by CI from thomasxd24/horizon-mekanism@4c817d5 (Horizon 4d72ee1)."""
 
 [[versions]]
 version = "0.3.0"
