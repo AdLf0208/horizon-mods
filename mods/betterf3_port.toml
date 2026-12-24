@@ -1,0 +1,70 @@
+id = "betterf3_port"
+kind = "native-mod"
+name = "BetterF3"
+summary = "Turns the F3 screen into tidy, color coded modules that you can arrange yourself."
+description = """
+A port of the Fabric mod [BetterF3](https://modrinth.com/mod/betterf3) by cominixo and TreyRuffy ([source](https://github.com/TreyRuffy/BetterF3), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+The F3 screen is a wall of white text. The line you want is somewhere in it, and the crosshair, boss bar and scoreboard get in the way.
+
+BetterF3 sorts it into blocks such as Coordinates, Location, Entities and System, with colored names and values and a soft background behind each line. It slides in when you press F3. You decide which blocks show, in which order and in which colors.
+
+## Features
+
+- **Color coded modules.** Two columns of modules: Minecraft, FPS, Graphics, Server, Coordinates, Chunks, Location, Entities, Sounds, Help, Targeted, System and more. Each line has a background.
+- **Your own layout.** Press F3 + M to move modules up or down, delete them, add new ones or add a separator.
+- **Your own colors.** Change the name and value color of each module. Coordinates, FPS, chunks and help have extra colors. Single lines can be turned off.
+- **Slide animation.** The text slides in and out. You can change the speed or turn it off.
+- **Clear view.** The boss bar and the sidebar are hidden while F3 is open. You can also hide the debug crosshair.
+- **Render distance keys.** F3 + F changes your render distance, F3 + Ctrl + F the simulation distance. Hold Shift to go down.
+- **Start with F3 open.** You can have the screen open when you join a world, with the TPS or ping chart if you like.
+- **The original's settings file.** `config/betterf3.json` from Fabric is read and written.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Press **F3**.
+3. Press **F3 + M** to open the menus. Choose Left Modules, Right Modules or General Settings.
+
+## Keys
+
+- **BetterF3 Options** (`F3 + M`): Opens the menus.
+- **Cycle render distance** (`F3 + F`): One step up. Hold Shift to go down.
+- **Cycle simulation distance** (`F3 + Ctrl + F`): One step up. Hold Shift to go down.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- There is no Java Version line, because Horizon does not run on Java.
+- *Always Enable the Profiler* is in the settings but does nothing, because Horizon has no profiler pie chart.
+- *Performance Optimizations* is saved but changes nothing here.
+- Memory numbers are measured for the whole game process, so they do not match Java's numbers. *Available Buffers* always shows 0.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-betterf3#readme).
+
+**Build requirement.** 20.0.0-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["cominixo and TreyRuffy", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-betterf3"
+icon = "icons/betterf3_port.png"
+categories = ["utility"]
+tags = ["f3", "debug", "hud", "port"]
+screenshots = ["screenshots/betterf3_port/f3.jpg", "screenshots/betterf3_port/modules.jpg", "screenshots/betterf3_port/menu.jpg"]
+
+[[versions]]
+version = "20.0.0-horizon.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "betterf3_port-20.0.0-horizon.1.hmod"
+sha256 = "5e86150a5ac2cf9dc57d38f53dea24c677eed8f732907cb8aa85d1e6596a0af7"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

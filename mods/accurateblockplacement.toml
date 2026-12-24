@@ -1,0 +1,69 @@
+id = "accurateblockplacement"
+kind = "native-mod"
+name = "Accurate Block Placement"
+summary = "Places one block on every new spot you aim at while you hold the use button."
+description = """
+A port of the Fabric mod [Accurate Block Placement](https://modrinth.com/mod/accurate-block-placement-reborn) by Clayborn, Flourick, KadTheHunter and contributors ([source](https://github.com/KadTheHunter/AccurateBlockPlacement-Reborn), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+When you bridge or build a long row by holding the use button, the game waits a moment between blocks. If you move or turn fast, you skip spots. So you end up clicking over and over.
+
+With this mod you hold the button and each new spot your crosshair reaches gets one block. You do not get extra blocks on the same spot. Bridging, floors and walls go down as fast as you can aim. It can also remove the pause between blocks you break in creative.
+
+## Features
+
+- **One block per new spot.** While you hold the use button, a block is placed as soon as your crosshair points at a new spot. It starts off, so turn it on first.
+- **Catches up after the first pause.** If you aim at more spots during the first short delay, they are filled once it ends.
+- **Chests still open.** A fresh click on a chest or a bed works as usual. While you keep holding to place blocks, the mod does not open them by accident.
+- **Other items too.** Tools, buckets, armor stands, item frames and spawn eggs are also used once per spot. Each group has its own switch.
+- **Faster breaking in creative.** An optional mode removes the 5 tick pause between broken blocks. It starts off.
+- **Toggle keys.** You can bind one key for placement and one for breaking. A message tells you the new state, on the HUD or in chat.
+- **The original's settings.** Settings are kept in `accurateblockplacement.properties`, with the same names as in the Fabric mod.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Turn it on: **Options > Mods > Accurate Block Placement > Config**, switch on accurate placement. It starts off, because some servers don't allow it.
+3. Hold blocks, look at the floor and hold the use button.
+4. Walk or turn. Each new spot you aim at gets a block.
+5. To switch it in game, bind the keys under **Options > Controls**, in the Accurate Block Placement category.
+
+## Keys
+
+- **Toggle Placement Mode** (`not set`): Switches between accurate placement and normal placement.
+- **Toggle Breaking Mode** (`not set`): Turns fast block breaking on or off.
+
+## Multiplayer
+
+It places blocks for you while you hold the button. Some servers don't allow that. It starts off. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Accurate placement starts off. In the Fabric mod it starts on.
+- The settings screen is part of the mod. Open it from **Options > Mods**, so you need no Mod Menu.
+- Blocks added by other mods are not treated as ones you can use bone meal on.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-accurate-block-placement#readme).
+
+**Build requirement.** 1.4.9 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Clayborn, Flourick, KadTheHunter and contributors", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-accurate-block-placement"
+icon = "icons/accurateblockplacement.png"
+categories = ["utility"]
+tags = ["building", "placement", "port"]
+screenshots = ["screenshots/accurateblockplacement/placed.jpg", "screenshots/accurateblockplacement/config.jpg"]
+
+[[versions]]
+version = "1.4.9"
+published = "2026-12-25"
+game = "26.4.1"
+file = "accurateblockplacement-1.4.9.hmod"
+sha256 = "9d54bed61db19aebc77ce1ff5f1ecd9f8d695e586738255bdd045ddce4cd10ae"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

@@ -1,0 +1,60 @@
+id = "chatanimation"
+kind = "native-mod"
+name = "ChatAnimation"
+summary = "New chat messages slide and fade in, and the chat box slides into place."
+description = """
+A port of the Fabric mod [ChatAnimation](https://modrinth.com/mod/chatanimation) by Ezzenix ([source](https://github.com/Ezzenix/ChatAnimation), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+In the normal game, new chat messages just appear. The whole chat jumps up a line, and it is easy to miss that something new arrived.
+
+With ChatAnimation a new message slides up and fades in. The text box slides into place when you open the chat. It is a small change that makes the chat easier to follow, and you can tune or turn off each part.
+
+## Features
+
+- **Messages slide in.** New messages move up into place. You set how long it takes, from 10 to 800 ms.
+- **Messages fade in.** New messages go from faint to clear. This can be turned off on its own.
+- **Input box animation.** The text box slides in when you open the chat, with its own duration.
+- **No indicator line.** The colored bar at the left of some messages is hidden. You can bring it back.
+- **Stays still while you read.** When you have scrolled up in the chat, new messages do not slide.
+- **Built in settings screen.** Switches and sliders with reset buttons. Settings are kept in `config/chatanimation.json`, the same file as the Fabric mod.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Press **T** to open the chat and watch the text box slide in.
+3. Send a message and watch it appear.
+4. To change the speed, open **Options > Mods > ChatAnimation > Config**.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- The settings screen is part of the mod, so you need no Mod Menu and no EmLib.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0), [EmLib](https://github.com/Ezzenix/emlib) by Ezzenix (MIT).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-chatanimation#readme).
+
+**Build requirement.** 1.3.5-horizon.4 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Ezzenix", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-chatanimation"
+icon = "icons/chatanimation.png"
+categories = ["social", "decoration"]
+tags = ["chat", "animation", "port"]
+screenshots = ["screenshots/chatanimation/open1.jpg", "screenshots/chatanimation/old.jpg", "screenshots/chatanimation/config.jpg"]
+
+[[versions]]
+version = "1.3.5-horizon.4"
+published = "2026-12-25"
+game = "26.4.1"
+file = "chatanimation-1.3.5-horizon.4.hmod"
+sha256 = "dc0426804377ca6f766b5e830669cc0df4ce3e7196828f8c0dd002e007bd0304"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
