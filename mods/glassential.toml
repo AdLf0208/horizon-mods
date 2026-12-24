@@ -32,7 +32,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.33"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "glassential.hmod"
 sha256 = "de63db957bc0baf4c4fa51dd93a390696fcb040a6ed155a9b230e49d944c23fe"
 changelog = """glassential 0.2.33: ee172b7 re-cut, the painter's dark mode and pass-through — Light:"dark" stores dark on the block entity with lit=false and block light 0, Pass:"all" publishes an empty collision via BlockEntityRef::set_shapes while Pass:"none" stays solid (Pass::lets_player pure rule with tests), shapes_from_block_entity moves to the top-level block declaration, gravity's player fall cut moves to player_tick_post for 26.4 fall accumulation; dark-mode and pass-through phases prove the red-painted cube Light=dark/light 0 and the player falling to y=80 vs control y=81, with named SELFTEST=dark-mode EXIT:1. Hosted green run 51632087932 (GitHub ubuntu-24.04, head b30569a): 138 tests, package 685,170 B sha256 de63db957bc0baf4c4fa51dd93a390696fcb040a6ed155a9b230e49d944c23fe, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 32 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
