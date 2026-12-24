@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-24"
+game = "26.4.1"
+file = "integrateddynamics.hmod"
+sha256 = "f8b50be309cd1131d2ab9fd950042601c59b7d6b19b5cea4565da8233a39b022"
+changelog = """integrateddynamics 0.2.48: ee172b7 re-cut and the Audio Writer sound aspect — runtime AudioWriterAspect (Instrument/Sound, default harp), audio_sound_from_input and audio_written_sound map note-block sound ids to an instrument note-12 play, support records WrittenAudio::Sound via LevelWriteHost::play_sound and prints audio_written east=sound:<id>, and /integrateddynamics aspect accepts sound for the Audio Writer while the Audio Reader refuses it; new phase BG asserts the store string triggers the bell sound and the Audio Reader reads bell:12, with SELFTEST=BG inverting to harp. Hosted green run 51612271059 (GitHub ubuntu-24.04, head 31181a40): 135 tests, package 276,198 B sha256 f8b50be309cd1131d2ab9fd950042601c59b7d6b19b5cea4565da8233a39b022, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 13 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.46"
 published = "2026-12-21"
 game = "26.3"
