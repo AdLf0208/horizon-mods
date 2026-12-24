@@ -30,6 +30,14 @@ categories = ["technology"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.69"
+published = "2026-12-24"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "f2c89ab9dc92b4a68a49d734cbc68e4ccadc6e74f70c41cdeb2ae7e2cb33be86"
+changelog = """mekanism 0.2.69: the Chemical Oxidizer's output tank is now on the shared eject route, so sulfur dioxide can be pushed straight into a neighbouring chemical handler on a configured eject face; the generic neighbour push skips eject-claimed faces to avoid double delivery, with two new unit tests and a hosted in-game leg covering main, eject-off and no-target controls plus an inverted selftest. Hosted green run 51447482245 (GitHub ubuntu-24.04): 268 tests, 174 e2e phases, package 463,720 B sha256 f2c89ab9dc92b4a68a49d734cbc68e4ccadc6e74f70c41cdeb2ae7e2cb33be86, default e2e PASS EXIT:0, inverted SELFTEST=eject EXIT:1, SHOT_GATE=PASS with 23 frames read-open against parsed assertions (sha256 hashes and verdict in shots-51447482245/VISUAL-VERDICT.txt), PNGs deleted."""
+
+[[versions]]
 version = "0.2.68"
 published = "2026-12-23"
 game = "26.3"
