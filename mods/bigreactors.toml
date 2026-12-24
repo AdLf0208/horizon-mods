@@ -34,6 +34,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-24"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "3961e9f2d10ce694b244e00f3faeecbb95e480ba44298376d056e5c9bae65e9b"
+changelog = """bigreactors 0.2.37: c666da0 re-cut and computer-port re-gate — src/lib.rs adapts to the c666da0 SDK capability-provider contract (queried BlockSide, CapabilityOffer via offer_when_present, facing: None on the block container/energy declarations); three turbine rotor-shaft parent models carried (basic/rotorshaft_z_4c, reinforced/rotorshaft_z_4c, turbine/rotor_shaft_z_4c) because the c666da0 package builder refuses a missing model parent; src/runtime.rs byte-identical (146 runtime tests, 181 total); README synced; both computer ports re-gated blocked(computer-peripheral-surface) (no computer/peripheral surface in the SDK). Hosted green run 51446575625 (GitHub ubuntu-24.04): 181 tests, clippy 0 warnings, fmt clean, package twice byte-identical 415,248 B sha256 3961e9f2d10ce694b244e00f3faeecbb95e480ba44298376d056e5c9bae65e9b, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 9 frames read-open/deleted, SHOT_GATE=PASS; red 51427771067/51431733408/51434153617/51438713746."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-23"
 game = "26.3"
