@@ -1,0 +1,31 @@
+id = "christmas_village"
+kind = "native-mod"
+name = "Christmas Village"
+summary = "A snowy Christmas village with a giant decorated tree is built around the world spawn, once per world."
+description = """
+A Christmas village waits at your world spawn.
+
+The first time a player comes near the spawn, a snowy plaza is built around it, with a giant decorated tree, light garlands, spruce chalets and villagers who already have a trade. It follows the shape of the ground and is built **once per world**.
+
+**Before you add it to an existing world:** it builds over whatever stands within 64 blocks of the world spawn. Make a backup first, or use a new world.
+
+Only vanilla blocks are used, so the village stays if you remove the mod. To remember that the village is built, the mod writes one small file in the world's folder (`christmas_village/placed`).
+
+Made with the help of AI coding tools.
+"""
+authors = ["AoiShidaStr"]
+owners = ["AoiShidaStr"]
+owner_ids = [187015624]
+license = "MIT"
+source = "https://github.com/AoiShidaStr/horizon-mods-aoishida/tree/main/christmas_village"
+icon = "icons/christmas_village.png"
+categories = ["worldgen", "decoration"]
+tags = ["christmas", "village", "structures"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-24"
+game = "26.3"
+file = "christmas_village-1.0.0.hmod"
+sha256 = "0f12cdcaceac16dc95163a77bfc26b607ff88f79861602719cf6556f51794747"
+changelog = "First release."
