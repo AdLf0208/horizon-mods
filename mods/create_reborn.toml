@@ -19,6 +19,14 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.41"
+published = "2026-12-25"
+game = "26.4.1"
+file = "create_reborn.hmod"
+sha256 = "23927c1c58a62d4fb5d887353063551aa533accf10abf9ecad5b7a5907280e5f"
+changelog = """The depot (`create_reborn:depot`): the stationary single-stack container the weighted ejector's crafting recipe depends on. Block + block item + block entity on the `minecraft:iron_block` template with a generated single-variant blockstate, tray model/textures/item definition/lang (zero jar-derived asset bytes); the jar's shapeless `andesite_alloy + andesite_casing -> depot` recipe and drop-self loot table. `DepotSlot`/`depot_insert`/`depot_take` in `runtime.rs` (four unit tests, TDD red first on the hosted ladder), `register_depot`/ `depot_container`/`click_depot`/`DepotPart` in `machine.rs`, a `right_click_block` dispatch on the non-kinetic depot before the solver read, and a `depot_phase` in-game leg proving right-click insert (`{"slots":[{"count":1,"item":"minecraft:andesite"}]}`), empty-handed take back into the inventory (`{"slots":[null]}`), the crafted depot recipe in a real crafting table and an untouched control depot. Hosted proof (run 51682007911, GitHub Actions, `test/github-actions-create_reborn` at `ee172b7`, game 26.4.1): fmt/clippy (0 warnings)/195 unit tests green, package built twice byte-identical (`193,270` B, sha256 `23927c1c58a62d4fb5d887353063551aa533accf10abf9ecad5b7a5907280e5f`), `CHECK_EXIT=0`, `FITS_EXIT=0`, default e2e `PASS` + `EXIT:0` and inverted `SELFTEST` `EXIT:1` on the depot container readback, `SHOT_GATE=PASS` with 14 frames read-open and verdict recorded. Red run 51668543875 failed 3 new depot unit tests (192 passed); intermediate hosted runs are recorded in notes.md."""
+
+[[versions]]
 version = "0.1.40"
 published = "2026-12-24"
 game = "26.4.1"
