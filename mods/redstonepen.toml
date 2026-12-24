@@ -32,7 +32,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.26"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "redstonepen.hmod"
 sha256 = "4daa646ce05d19e4d2bd17711a32ba0f452e6483e9c50133c97a5ae81b9a6a89"
 changelog = """redstonepen 0.2.26: ee172b7 re-cut and the one-arm stub contract — neighbor_changed migrates to the ee172b7 LevelTicksHost signature, a new unit test plus in-game one-arm phase proves a pen sneak click narrows a powered straight track to redstonepen:track[axis=x,bend=west,power=15] carrying its source at 15, breaking the stub drops exactly one redstone, SELFTEST_ONE_ARM inverts the erasure assertion, and every earlier family stays green. Hosted green run 51615443667 (GitHub ubuntu-24.04, head 33f570f3): 91 tests, package 124,873 B sha256 4daa646ce05d19e4d2bd17711a32ba0f452e6483e9c50133c97a5ae81b9a6a89, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
