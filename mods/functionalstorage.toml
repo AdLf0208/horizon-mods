@@ -32,7 +32,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.30"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "functionalstorage.hmod"
 sha256 = "e81bcb36789fe89e51a6b2aa8d553f9a37d1b8140bef5dc9deea8720bf26342a"
 changelog = """functionalstorage 0.2.30: ee172b7 re-cut and the ender void upgrade — ender_upgrade_due (every 10 ticks) and void_consumed (one void upgrade from a utility slot into the shared store's void flag) plus tick_ender; the ee172b7 API adaptation updates Screen.slots, the block_entity_capability closure and drops ModContainer.facing, and clear_kept_container fixes barrel-template break spill; e2e fills two ender drawers to 8192/8192, installs the void upgrade, proves the overflow leaves 8192/8192 with 0 stone in hand while the no-void twin holds 64, and SELFTEST=void inverts the capped readout. Hosted green run 51631906413 plus inversion 51637659785 (GitHub ubuntu-24.04, head 0dc9be8f): 148 tests, package 358,235 B sha256 e81bcb36789fe89e51a6b2aa8d553f9a37d1b8140bef5dc9deea8720bf26342a, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 40 frames read-open across both runs with sha256 hashes and verdict recorded, PNGs deleted."""
