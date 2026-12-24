@@ -27,6 +27,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-25"
+game = "26.4.1"
+file = "bwncr.hmod"
+sha256 = "bf4f447feff889c6c3b7cc9452c3139d4fd831d5bfb205a9e0c4efd0b85e7129"
+changelog = """Re-cut at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1. No behaviour change: src/ is byte-identical to 0.2.5 and none of the breaking surface ids touches this port; only the manifest pin, version, README and harness defaults moved. Both pin-triggered blocked rows (no-post-hook-sound-counter, no-list-setting-kind) were re-probed at ee172b7 and remain absent. Hosted proof: run 51675983749 (backend=github, ladder=success e2e=success), fmt EXIT:0, 25 unit tests passed, clippy 0 warnings, package built twice byte-identical (27610 bytes, sha256 bf4f447feff889c6c3b7cc9452c3139d4fd831d5bfb205a9e0c4efd0b85e7129), check/fits EXIT:0, default e2e PASS + EXIT:0 (defaults, five upstream sound rules, custom list + config rewrite, Options > Mods toggles, live listen prints, debug log lines, client-local listen feed with LAN guest isolation, unmodded control), inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=1 (Options > Mods frame read-open, verdict recorded, PNG deleted); verify-sdk-package 1/1 EXIT:0. Supersedes 0.2.5 (ours on main; Update)."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-16"
 game = "26.3"
