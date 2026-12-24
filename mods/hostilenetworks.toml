@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.65"
+published = "2026-12-24"
+game = "26.4.1"
+file = "hostilenetworks.hmod"
+sha256 = "9010ceaa218042aca0c711e9114fb7c5cfdbff03ce821d85402cb759f76982cd"
+changelog = """hostilenetworks 0.2.65: ee172b7 re-cut and the towerwood borer family — the slice adds the towerwood borer host model data and in-game proof on the new pin, with all gates green on hosted run 51608618827 (GitHub ubuntu-24.04); package 90,732 B sha256 9010ceaa218042aca0c711e9114fb7c5cfdbff03ce821d85402cb759f76982cd, 1 frame read-open against parsed assertions with sha256 and verdict recorded, PNGs deleted. Full slice record in ports/hostilenetworks/notes.md and var/migration/slice-hostilenetworks-towerwood_borer.md."""
+
+[[versions]]
 version = "0.2.64"
 published = "2026-12-23"
 game = "26.3"
@@ -387,17 +395,17 @@ sha256 = "4e21a957c1913d745fb206f2f04d5ee691dac0a8c0f92dde9fbd5c50efc93ac3"
 changelog = """HostileNetworks 0.2.4 recut + skeleton model row @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49607834731 SUCCESS route github/full GHcore97 Circle29631/30000 (49600897199 failed harness put-held-stack fixed ctl select + Put-message assert; TDD red49598409423 31passed skeleton FAILED101): gate notes tail Next absent scoped Gaps row3 quoted other58 entity+10 block models optional drops silk upgrade_conditions subset skeleton gap1 blocked(no-deep-learner-item-container) gap2 re-gated blocked(no-player-handle-on-entity-interact) args no player licence0 dispatch0 precheck3 continuation manifest0.2.3@0a875da retired 64607B 8843ad11 recut 0.2.4 unused main heads0.2.1/0.2.3 merge no open PR owners AdLf0208 repo AdLf0208/hostile_neural_networks exists. Recut repin-port.sh --bump patch --apply 7ec3f5b46c 0.2.4 no pin-breakage fixes + skeleton row128FE/t arrow32 bone24 skull4 optional reliquary excluded. Evidence unit32 fmt/clippy0 skeleton model set1923362FE model hostilenetworks:skeleton tier self_aware data1254 after run1892770FE slots data_model+overworld_prediction+prediction (-239x128) Put prediction slot0 fabricated iron_ingotx8 bonex24 PASS skeleton same loop bone24 arrow/skull untouched EXIT0 SELFTEST FAIL expected overworld_predictionx1 got0 EXIT1 headline legs green no e2e-shots text only. Package64890B 4e21a957 x2 identical deployed version-inside0.2.4@7ec3f5b check0 gates slice0 e2e6strict0 skills PASS cleanup target64K tmp deleted report var/migration/slice-hostilenetworks-repop.md publishable yes Update fresh manual gh (no open PR checked)."""
 
 [[versions]]
-version = "0.2.1"
-published = "2026-11-10"
-game = "26.3"
-file = "hostilenetworks.hmod"
-sha256 = "c76c0996af962e3d702c40760855aba385e82f954a4aec0e3339377a8f295522"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.3"
 published = "2026-11-21"
 game = "26.3"
 file = "hostilenetworks.hmod"
 sha256 = "8843ad1134f20f53917ad45fc873348b1cdf65cc4a260442ca09d65ee603c432"
 changelog = """Slice 2, training mode's model-data upgrades. A finished training run now upgrades the model by one data point, produces no base drop and no prediction, and costs the jar's 300 ticks at 1.2x — measured in game as an energy fall of exactly 299 ticks times 154 FE with the finishing tick free, `fail input`, and the model reading 20 to 21. A self-aware model refuses to start (`fail cannot_train`, runtime 0, input not consumed, energy unchanged), which is upstream's own rule. The slice also fixes a real defect: 0.2.1's training run produced the inference loot and left the model's data untouched. A flaw in the unpublished 0.2.2 is corrected too — it stamped an explicit `data: 0` on a model after an inference run, and the data write is now gated on a gain. Two gaps were checked against the artefact and deliberately left: the kill/break data path needs the Deep Learner's item container, and attunement is blocked because the entity-interact hooks carry no player at this pin. Proven in game: all three carried recipes craft with their ingredients consumed and two negative controls stay empty, every carried item gives and reads back with an unknown id refused, and both machines drop to a survival pickaxe beside a vanilla stone-to-cobblestone differential."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "c76c0996af962e3d702c40760855aba385e82f954a4aec0e3339377a8f295522"
+changelog = """First release"""
