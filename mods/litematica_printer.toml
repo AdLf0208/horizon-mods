@@ -1,0 +1,76 @@
+id = "litematica_printer"
+kind = "native-mod"
+name = "Litematica Printer"
+summary = "Places the blocks of your Litematica schematic for you as you walk past. Needs Litematica."
+description = """
+A port of the Fabric mod [Litematica Printer](https://github.com/aria1th/litematica-printer) by aria1th and EatMyVenom ([source](https://github.com/aria1th/litematica-printer), CC0-1.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Litematica shows you a build as ghost blocks, but you still place every block by hand. For a big wall or a floor of a thousand blocks, that is a lot of clicking.
+
+This add-on places the blocks for you. You hold the use key and walk along the schematic, and the ghost blocks around you turn into real ones, taken from your inventory. It turns stairs, repeaters and observers the right way, sets repeater delays, and waits with redstone parts that would fire too early. You still bring the materials and move around. It needs Litematica.
+
+## Features
+
+- **Prints around you.** While easy place mode is on and you hold the use key, it places the schematic's blocks within 4 blocks of you. You set the range for each axis, the number of blocks per round, and the delay between rounds. Your normal reach still counts.
+- **Right direction and state.** Blocks that depend on where you look are placed the right way round, because the printer tells the server the look it needs. It also sets repeater delays, comparator modes, note block notes, levers, and open doors, gates and trapdoors.
+- **Careful with redstone.** Pistons, observers and TNT wait until the blocks around them are ready, so they do not fire while you build. These checks can be switched off one by one.
+- **Small jobs.** It lights candles and campfires, stacks candles and sea pickles, charges respawn anchors, lights nether portals, and fills shelves and chiseled bookshelves as in the schematic.
+- **Print without holding a key.** *printerAutoPrint* makes it print on its own while easy place mode is on. It starts off.
+- **Break wrong blocks.** *printerBreakBlocks* mines blocks that do not match the schematic with your best tool. By default it leaves extra blocks alone. It starts off.
+- **Clear fluids and snow.** *printerClearFluids* closes water sources with sponges and lava sources with slime blocks, or both with cobblestone. It can also put string into snow layers. It does not print while this is on.
+- **Fill containers.** *printerAllowInventoryOperations* fills an open hopper, dropper or chest with the items the schematic has in it. This helps with item filters. It stops printing while it is on.
+- **Verifier checks contents.** Litematica's verifier also marks containers whose contents differ from the schematic. You can switch this off.
+- **Tells you what it waits for.** Switch on *ShowDebugMessages* to get a chat message when a block can't be placed, with the reason.
+
+## Getting started
+
+1. Install Litematica for Horizon and this mod in your mods folder.
+2. Load a schematic with Litematica and carry the blocks it needs.
+3. Press **M + C** and turn on *easyPlaceMode* in the *Generic* tab.
+4. Stand near the schematic, look at it and hold the use key (right click). Blocks appear around you.
+5. If the server drops blocks, raise *easyPlaceModeDelay* in the same tab.
+
+## Keys
+
+- **printerToggleKey** (`not set`): Switches *printerOff*. When that is on, the printer rests and Litematica's own easy place works.
+- **printerAutoPrintToggleKey** (`not set`): Switches *printerAutoPrint*.
+- **printerInventoryOperationsToggleKey** (`not set`): Switches container filling.
+- **printerBreakBlocksToggleKey** (`not set`): Switches breaking of wrong blocks.
+- **printerClearFluidsToggleKey** (`not set`): Switches fluid clearing.
+- **printerClearFluidsUseCobblestoneToggleKey** (`not set`): Switches cobblestone for fluid clearing.
+- **printerClearSnowLayerToggleKey** (`not set`): Switches snow layer clearing.
+- **printerBedrockBreakingToggleKey** (`not set`): Switches bedrock breaking.
+
+## Multiplayer
+
+It places blocks for you. Many servers forbid that. It does nothing until you turn on easy place mode. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Bedrock breaking does not work in singleplayer.
+- *printerAutoPrint*, which prints without holding a key, is an addition of this port. It starts off.
+- It works with Litematica for Horizon only. Its options are part of Litematica's settings, as in the original.
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-litematica-printer#readme).
+
+**Build requirement.** 7.2.3-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["aria1th and EatMyVenom", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC0-1.0"
+source = "https://github.com/ItsTheLemon/horizon-litematica-printer"
+icon = "icons/litematica_printer.png"
+categories = ["utility"]
+tags = ["schematic", "building", "automation", "port"]
+screenshots = ["screenshots/litematica_printer/before.jpg", "screenshots/litematica_printer/during.jpg", "screenshots/litematica_printer/after.jpg"]
+
+[[versions]]
+version = "7.2.3-h1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "litematica_printer-7.2.3-h1.hmod"
+sha256 = "8b91be18a295fa7ed39a22c7b7426fb6913de5518912afc07ed6c4ef8e8431e0"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

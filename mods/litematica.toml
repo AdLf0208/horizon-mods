@@ -1,0 +1,90 @@
+id = "litematica"
+kind = "native-mod"
+name = "Litematica"
+summary = "Load, place and build from schematics: ghost blocks, material lists, a verifier, and saving your own builds."
+description = """
+A port of the Fabric mod [Litematica](https://modrinth.com/mod/litematica) by masa and sakura-ryoko ([source](https://github.com/sakura-ryoko/litematica), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Building from a picture or a video is slow. You count blocks, look away, lose your place, and find a mistake three layers later. Litematica puts the plan into your world, so you build on top of it.
+
+You load a schematic file, which is a saved build, and it stands in front of you as ghost blocks. As you place real blocks, the matching ghosts disappear. Blocks you got wrong get a red tint, and blocks that should not be there get a pink one. A list tells you how many of each item you still need. You can also mark your own builds and save them as files to share or to build again.
+
+## Features
+
+- **Ghost blocks.** A loaded schematic shows in the world at its real size, with its block entities and entities. You can hide the blocks and keep only the colors, or make the ghosts see-through.
+- **Colors for mistakes.** Missing blocks are tinted blue, wrong blocks red, right blocks in a wrong state orange, and extra blocks pink. You can change each color and switch each kind off.
+- **Placements.** Put any number of schematics in the world, or one schematic many times. Move, rotate, mirror, lock, disable or remove each one. Parts of a schematic have their own settings.
+- **Layers.** Show only one layer, a range of layers, or everything above or below a height. Page Up and Page Down step through them, along any of the three axes.
+- **Material list.** Shows every item a schematic needs, how many you carry, and how many are missing. Shulker boxes and bundles you carry are counted too. You can pin the list to the screen or write it to a file.
+- **Schematic verifier.** Compares a finished build with the schematic and lists wrong, missing and extra blocks. Select an entry to see markers at those places in the world.
+- **Pick block.** Middle click on a ghost block takes the right item into your hand. In creative it gives you the item. In survival it takes it from your inventory. A setting limits which hotbar slots it may use.
+- **Easy place.** With this mode on, you hold the use key and look at ghost blocks, and the right block goes in the right spot with the right direction. It starts off.
+- **Save your own builds.** Hold a stick and click two corners to mark an area. Then save it as a `.litematic` file. An area can have several boxes.
+- **Common file types.** Loads `.litematic`, `.schem`, `.schematic` and vanilla structure `.nbt` files. The Schematic Manager can convert and export them.
+- **Creative tools.** In creative mode you can paste a schematic, fill, replace, delete or move an area, and clone a selection. On servers these use commands, so you need the right to run them. If the server has Servux, they can go through that.
+- **Block info.** Hold I while you look at a block to compare the schematic's block with the real one. Containers show their contents.
+
+## Getting started
+
+1. Put the mod in your mods folder and start the game once. It makes a `schematics` folder in your game folder.
+2. Put a schematic file, such as a `.litematic`, into the `schematics` folder.
+3. Join a world and press **M**, then click *Load Schematics*. Pick your file and click *Load Schematic*. It appears where you stand.
+4. Press **M + P** to see your placements. Click *Configure* to move, rotate or mirror it.
+5. Build over the ghost blocks. Press **M + L** for the list of materials.
+6. To save a build, press **M** and set the tool mode to *Area Selection*. Hold a stick, left click one corner and right click the other, then press **Ctrl + Alt + S**.
+
+## Keys
+
+- **openGuiMainMenu** (`M`): Opens the main menu.
+- **openGuiSettings** (`M + C`): Opens the settings.
+- **openGuiSchematicPlacements** (`M + P`): Opens the list of placements.
+- **openGuiMaterialList** (`M + L`): Opens the material list of the selected placement.
+- **openGuiSchematicVerifier** (`M + V`): Opens the verifier of the selected placement.
+- **openGuiSelectionManager** (`M + S`): Opens the area selections.
+- **openGuiAreaSettings** (`Numpad *`): Opens the editor of the selected area.
+- **openGuiPlacementSettings** (`Numpad -`): Opens the settings of the selected placement.
+- **toggleAllRendering** (`M + R`): Shows or hides everything the mod draws.
+- **toggleSchematicRendering** (`M + G`): Shows or hides the schematics.
+- **layerNext / layerPrevious** (`Page Up` / `Page Down`): Moves the shown layer.
+- **layerModeNext / layerModePrevious** (`M + Page Up` / `M + Page Down`): Changes the layer mode.
+- **pickBlockFirst** (`Middle click`): Takes the item of the ghost block you look at.
+- **pickBlockToggle** (`M + Middle click`): Switches the schematic pick block on or off.
+
+## Multiplayer
+
+Easy place helps you place blocks and starts off. Some servers don't allow it, so check the rules first. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Ghost blocks do not show while a shader pack is on.
+- A change of *debugHudMode* only works after you restart the game.
+- Items in ender chests are only counted in singleplayer.
+- *renderAOModernEnable* has no effect.
+- These options are in the list but do nothing in this port: *materialListContainerScan* with its two sub-options, *pickBlockIgnoreNbt*, *renderThreadNoTimeout*, *schematicOverlayEnableResorting*, *schematicVerifierUseBlockModels* and *debugLogging*.
+- MaLiLib is built in. You do not install it on its own.
+
+Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa and sakura-ryoko (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-litematica#readme).
+
+**Build requirement.** 0.29.2-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["masa and sakura-ryoko", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-litematica"
+icon = "icons/litematica.png"
+categories = ["utility"]
+tags = ["schematic", "building", "litematic", "port"]
+screenshots = ["screenshots/litematica/ghost.jpg", "screenshots/litematica/front.jpg", "screenshots/litematica/materials.jpg", "screenshots/litematica/menu.jpg", "screenshots/litematica/config.jpg"]
+
+[[versions]]
+version = "0.29.2-h1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "litematica-0.29.2-h1.hmod"
+sha256 = "6a0cd82b33240d9b816d66ee5bf1ab256cf43a76c71672835e1e063dba470a33"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

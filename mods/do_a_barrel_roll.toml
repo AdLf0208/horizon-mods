@@ -1,0 +1,84 @@
+id = "do_a_barrel_roll"
+kind = "native-mod"
+name = "Do a Barrel Roll"
+summary = "Fly the elytra like a plane: the mouse rolls and pitches, and the view tilts with you."
+description = """
+A port of the Fabric mod [Do a Barrel Roll](https://modrinth.com/mod/do-a-barrel-roll) by enjarai ([source](https://codeberg.org/enjarai/do-a-barrel-roll), GPL-3.0-only). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+In the normal game, an elytra flies like a walking player looks around: you can turn and look up or down, but you never tilt. Loops and rolls are not possible, because the view stops when you look straight up.
+
+With this mod you fly more like a small plane. Move the mouse sideways and the whole view rolls. Pull the mouse back while you are tilted and you go through a curve. Keep pulling and you fly a loop. You steer left and right with A and D. When you land, the view levels out and everything is normal again.
+
+## Features
+
+- **Real rolls.** While you glide, the mouse rolls you left and right and moves your nose up and down. There is no limit, so loops and upside down flight work.
+- **Every axis on keys.** A and D turn the nose left and right. You can also put pitch and roll on keys, in the game's key settings.
+- **Banking.** When you tilt, you slowly turn to that side, as a plane does. You can change how strong this is or turn it off.
+- **Automatic righting.** If you like, the view turns itself upright again when you are tilted by 90 degrees or less. This helps against motion sickness. It starts off.
+- **Momentum mouse.** The mouse can work like a stick: the further you push it, the faster you keep turning. A line at the crosshair shows how far. It starts off.
+- **Choose when it starts.** The mod can start with the elytra, need one more jump, or be switched in flight with a jump.
+- **Horizon line.** A line around your crosshair shows where level is. It starts off.
+- **Thrust.** An option to speed up with W without rockets. It starts off, and it only works where the server or world allows it.
+- **Server rules.** Servers with the original mod can allow thrust or keep the mod switched on. The mod follows that and tells you.
+- **Your own formulas.** If you like math, you can change the formulas behind banking and control strength in the *Advanced* tab.
+
+## Getting started
+
+1. Put the mod in your mods folder and start the game.
+2. Put on an elytra, jump from a high place, and press jump again in the air.
+3. Move the mouse left or right to roll, and up or down to move the nose. Use A and D to turn.
+4. Press **I** to turn the mod off or on.
+5. Open **Options > Mods > Do a Barrel Roll > Config** to change the sensitivity.
+
+## Keys
+
+- **Toggle Enabled** (`I`): Turns the mod on or off.
+- **Yaw Left** (`A`): Turns the nose to the left.
+- **Yaw Right** (`D`): Turns the nose to the right.
+- **Pitch Up** (`not set`): Moves the nose up.
+- **Pitch Down** (`not set`): Moves the nose down.
+- **Roll Left** (`not set`): Rolls to the left.
+- **Roll Right** (`not set`): Rolls to the right.
+- **Thrust Forward** (`W`): Speeds up, if thrusting is on and allowed.
+- **Thrust Backward** (`not set`): Thrust the other way.
+- **Toggle Thrusting** (`not set`): Turns thrusting on or off.
+- **Open Config** (`not set`): Opens the settings.
+
+## Multiplayer
+
+It changes how the elytra is steered. Some servers don't allow that. Check the rules first. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- It is a client mod only. On a server with the original mod it follows that server's rules.
+- You do not see other players roll, even on a server with the original mod. Your own roll is sent to such a server.
+- Controllers are not supported. The *Controller Sensitivity* options are in the settings but do nothing.
+- *Force Mod Installed* and *Installed Check Timeout* do nothing in your own world. They only matter on a server that runs the original mod.
+- The settings screen is built in. You do not need to install YACL or Mod Menu.
+- If rolling with the mouse feels off, please report it.
+
+Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-do-a-barrel-roll#readme).
+
+**Build requirement.** 3.8.5-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["enjarai", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "GPL-3.0-only"
+source = "https://github.com/ItsTheLemon/horizon-do-a-barrel-roll"
+icon = "icons/do_a_barrel_roll.png"
+categories = ["transportation", "game-mechanics"]
+tags = ["elytra", "flight", "camera", "port"]
+screenshots = ["screenshots/do_a_barrel_roll/roll1.jpg", "screenshots/do_a_barrel_roll/config.jpg"]
+
+[[versions]]
+version = "3.8.5-h1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "do_a_barrel_roll-3.8.5-h1.hmod"
+sha256 = "935f57f45c645825ecc04e9a1521137450ebcee0ea787b7eec404cd5367c0616"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
