@@ -1,11 +1,13 @@
 id = "create_rs"
 kind = "native-mod"
-name = "Create (Rust)"
+name = "Create"
 summary = "Create's rotating machines, logistics, contraptions and trains, rewritten from scratch in Rust for Horizon. Beta."
 description = """
 A from-scratch Rust rewrite of [Create](https://github.com/Creators-of-Create/Create) for Horizon. Horizon has no Java
 runtime, so Create's jar can't run here: this ports Create 6.0.10's gameplay rules to Horizon's native mod API, block
-by block. Its blocks and items keep Create's own `create:` ids (the mod's id is `create_rs`).
+by block. Its blocks and items keep Create's own `create:` ids (the mod's id is `create_rs`). It's an independent
+rewrite by saint (leanwrldd on GitHub), not made or endorsed by the Create Team.
+
 **It's a beta: expect bugs, and use a throwaway world.** A world opened later without the mod loses its
 Create blocks.
 
@@ -30,15 +32,18 @@ language text or Ponder scene structures. On the first launch the launcher downl
 with your consent (`--allow-jar-downloads`, or the launcher's prompt), checks it against its SHA-512 and layers its
 assets under the mod's files. The mod reads Create's words and Ponder structures from that jar by key and by path.
 
-**Played in game for this version:** Create's blocks textured from the jar, the goggles' overlay, Water Wheels in
-their wood, the Ponder library and scenes with Create's titles and captions. Earlier versions: trains, Blaze Burner,
-Encased Fan air flow, bells, Depot and Press, minecart contraptions.
+**Played in game for this version:** riding a turning Mechanical Bearing platform, a Press on a Depot, planks changing a
+Water Wheel's wood, the diving gear under water, a Ponder scene, and the Sequenced Gearshift, Display Link, Schedule, List
+Filter and Clipboard screens. Earlier versions: trains, Blaze Burner, Encased Fan air flow, bells, minecart contraptions,
+the goggles' overlay, the schematic hologram.
 
 **Known limits**
 
 - The first build downloads Rust and takes about 20 to 30 minutes.
+- Worlds from Minecraft 26.3 versions of the mod weren't tested in this one: back up first.
 - The first launch downloads Create's jar (about 19 MB) from Modrinth, once, with your consent.
-- In Ponder scenes, shafts, cogwheels, gearboxes, belts and the Hose Pulley don't draw (they do in the world).
+- In Ponder scenes, belts don't move and don't show their dye, and a belt with an andesite casing looks brass.
+- Clicking with a Bracket or a Creative Crate can briefly show the item as placed or used up.
 - One native mixin (`local_player_solid`, at `remote_send_state`): it collides the local player with moving
   contraptions before its movement goes to the server, which nothing on the mod API can do yet.
 
@@ -51,7 +56,7 @@ All Rights Reserved and isn't in this package: it is read from the player's own 
 Bugs: [the bug form](https://github.com/leanwrldd/Create-Horizon/issues/new/choose), with what you did, what you
 expected and `logs/latest.log`.
 """
-authors = ["The Creators of Create", "leanwrldd"]
+authors = ["The Creators of Create", "saint"]
 owners = ["leanwrldd"]
 owner_ids = [136717263]
 license = "MIT"
@@ -59,6 +64,20 @@ source = "https://github.com/leanwrldd/Create-Horizon"
 icon = "icons/create_rs.png"
 categories = ["technology", "transportation", "storage"]
 tags = ["create", "port", "kinetics", "machines", "automation", "contraptions", "trains", "beta"]
+
+[[versions]]
+version = "0.1.9"
+published = "2026-12-24"
+game = "26.4.1"
+file = "create_rs.hmod"
+sha256 = "c896ccb9bc989ac3ab716a48db641e26a2a762d113b0f1a73a52294b8390a434"
+changelog = """GitHub release v0.1.0-beta6, built for Horizon Nightly 2026-12-23 (fe2aeab, Minecraft 26.4.1) and
+horizon-mixins 4b21053. 0.1.7 is made for Nightly 2026-12-06. New since 0.1.7 (0.1.8 was a GitHub release only): Ponder
+scenes draw their shafts, cogwheels, gearboxes, belts, pipes, fluids and the Hose Pulley. Planks clicked on a Water
+Wheel, small or large, change its wood. Item Vaults that belong together join into one, with Create's connected textures.
+Fixed: the schematic hologram shows each block's own colour and shape; clicking a casing in survival no longer looks as
+if it used the casing up; the Hand Crank's handle winds up and runs down; Sand Paper is held flat with the item being
+polished. The mod is now named Create (the id stays create_rs). NOTICE.md is up to date."""
 
 [[versions]]
 version = "0.1.7"
