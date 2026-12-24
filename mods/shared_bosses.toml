@@ -1,0 +1,29 @@
+id = "shared_bosses"
+kind = "native-mod"
+name = "Shared Bosses"
+summary = "Bosses gain one more full health bar for each extra player nearby when they appear."
+description = """
+Bosses stay a challenge when you play with friends.
+
+When a Wither, Warden, Elder Guardian or Ender Dragon appears, it gains **one more full health bar for each extra player** within 100 blocks (spectators don't count). Alone, nothing changes. Health is set once, when the boss appears, and stops at the game's limit of 1024.
+
+Server side: players don't need to install it. Written from scratch.
+
+Made with the help of AI coding tools.
+"""
+authors = ["AoiShidaStr"]
+owners = ["AoiShidaStr"]
+owner_ids = [187015624]
+license = "MIT"
+source = "https://github.com/AoiShidaStr/horizon-mods-aoishida/tree/main/shared_bosses"
+icon = "icons/shared_bosses.png"
+categories = ["game-mechanics"]
+tags = ["boss", "multiplayer", "balance"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-24"
+game = "26.3"
+file = "shared_bosses-1.0.0.hmod"
+sha256 = "f5a7270293937949f438de8912fc18df861f6041d09173e00582d2079f9afa03"
+changelog = "First release."
