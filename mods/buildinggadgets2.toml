@@ -33,7 +33,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "0.2.28"
 published = "2026-12-24"
-game = "26.3"
+game = "26.4.1"
 file = "buildinggadgets2.hmod"
 sha256 = "898d973a3a56b87d25b7762565fcb592f5ad7dada3d820b48ce752699389e3a3"
 changelog = """buildinggadgets2 0.2.28: ee172b7 re-cut, Screen/ModContainer API adaptation and the flowing-fluid Exchange/Copy/Cut clause — state_liquid_fluid decodes vanilla water/lava source and flowing levels (workaround for the ee172b7 host fluid read returning None for flowing vanilla states), Exchange plans 1 cell with the existing source and 2 cells with a flowing neighbour, Copy/Cut water rigs 2->3, ScreenSlot removed (template slots), select_block waits three ticks for the sneak race, and redprint store/modes/manager phases stay green. Hosted green run 51632644580 (GitHub ubuntu-24.04, head 7b1a879): 145 tests, package 151,361 B sha256 898d973a3a56b87d25b7762565fcb592f5ad7dada3d820b48ce752699389e3a3, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 5 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
