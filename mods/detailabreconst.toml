@@ -1,0 +1,76 @@
+id = "detailabreconst"
+kind = "native-mod"
+name = "Detail Armor Bar Reconstructed"
+summary = "An armor bar that shows what each piece is made of, its enchantments, trims and wear."
+description = """
+A port of the Fabric mod [Detail Armor Bar Reconstructed](https://modrinth.com/mod/detail-armor-bar-reconstructed) by coredex-source ([source](https://github.com/coredex-source/DetailArmorBarReconstructed), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+The normal armor bar is ten grey chestplates. It tells you how many armor points you have and nothing else. You cannot see which piece gives them, whether it is enchanted, or that your boots are about to break.
+
+With this mod every icon on the bar is drawn as the piece it comes from. A diamond chestplate gives diamond icons, golden boots give golden ones, and an elytra gets its own icon at the end. Enchanted pieces glow in the color of their protection type, trims show as a colored accent, and you get a sound and a message when a piece is nearly worn out.
+
+## Features
+
+- **Icons that match your armor.** Each icon looks like the armor that gives those points: leather, copper, chainmail, iron, gold, diamond, netherite or turtle shell. Dyed leather keeps its dye color. If two pieces share one icon, each gets half.
+- **Elytra on the bar.** A worn elytra gives no armor points, but it still gets its own icon after your armor icons. You can switch this off.
+- **Protection colors.** Pieces with Protection, Projectile Protection, Blast Protection or Fire Protection get a colored effect on their icons. It can be a moving aura, a pulsing outline or a fixed outline. You pick the color for each type, or one color for all.
+- **Thorns.** Icons from pieces with Thorns get a spiky overlay. It flashes red when you lose health while you wear Thorns.
+- **Mending.** Icons from pieces with Mending have small white sparkles.
+- **Armor trims.** Trimmed armor shows the color of its trim material on the bar. All eleven trim materials are covered.
+- **Durability alerts.** When a worn piece drops to 25%, 10% or 5% durability you hear a sound, see a message in the corner, and its icons flash. Each step can be switched on or off, and there is a 50% step too. Alerts can come once per step or keep repeating.
+- **Durability HUD.** An optional list in a corner of the screen with each worn piece and its durability in percent. The number goes from white to yellow to red. You choose the corner, the offset and the spacing.
+- **More than 20 armor points.** If you have more armor than one row can show, small icons beside the bar mark the extra rows. You can stack full rows on top of each other instead.
+- **Inventory overlay.** An optional colored border on enchanted armor items in your inventory, with the same colors as the bar.
+- **Move and reorder.** Shift the bar by up to 200 pixels each way, or fill it from right to left.
+- **Resource packs.** Resource packs made for the original mod can define their own icons for armor and items.
+
+## Getting started
+
+1. Put the mod in your mods folder and start the game.
+2. Join a world and put on armor. The bar above your hearts changes at once.
+3. Mix a few materials, or wear an enchanted piece, to see each icon change.
+4. Open **Options > Mods > Detail Armor Bar Reconstructed > Config** to change the look.
+5. Turn on *Durability HUD* in the *Features* tab if you want exact percentages on screen.
+
+## Keys
+
+- **key.detailab.open_config** (`not set`): Opens the settings screen. The original has no readable name for this key, so the key list shows it like this.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Support for the OverflowingBars mod isn't included, as it doesn't exist on Horizon.
+- The *Low Durability Warning* switch in the *Features* tab does nothing. It does nothing in the original version 5.3.2 either. Use the *Durability* tab for warnings.
+- Trim colors come from ready-made images. A resource pack that replaces `armor_trim.png` does not change them.
+- The inventory overlay is drawn on armor items only. The original checks every item.
+
+It continues [Detail Armor Bar](https://github.com/RedLime/DetailArmorBar) by RedLime.
+
+Ported along with it: [EclipseUI](https://github.com/coredex-source) by coredex-source (MIT).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-detail-armor-bar-reconstructed#readme).
+
+**Build requirement.** 5.3.2-horizon.4 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["coredex-source", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-detail-armor-bar-reconstructed"
+icon = "icons/detailabreconst.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "armor", "durability", "port"]
+screenshots = ["screenshots/detailabreconst/mixed.jpg", "screenshots/detailabreconst/mixed2.jpg", "screenshots/detailabreconst/config.jpg"]
+
+[[versions]]
+version = "5.3.2-horizon.4"
+published = "2026-12-24"
+game = "26.4.1"
+file = "detailabreconst-5.3.2-horizon.4.hmod"
+sha256 = "d2f2b97ff9b7ed8d19b436d05ffd28aeab13cb1c038bb50cb79c0bffbeaf2548"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

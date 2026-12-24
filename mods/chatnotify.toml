@@ -1,0 +1,72 @@
+id = "chatnotify"
+kind = "native-mod"
+name = "ChatNotify"
+summary = "Plays a sound and highlights the message when your name or a word you pick comes up in chat."
+description = """
+A port of the Fabric mod [ChatNotify](https://modrinth.com/mod/chatnotify) by TerminalMC ([source](https://github.com/TerminalMC/ChatNotify), Apache-2.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+On a busy server, chat moves fast. Someone says your name and it is gone before you look. The game has no way to tell you.
+
+ChatNotify watches chat for you. When your name comes up, it turns yellow in the message and a bell plays. That works from the start. After that you can add your own words, such as a friend's name or an item you want to trade, and give each one its own color, sound and rules.
+
+## Features
+
+- **Your name is watched.** The first notification already holds your profile name and your display name. Both are updated by themselves. You can add nicknames to it.
+- **Your own words.** A normal trigger matches a whole word and ignores capital letters. Add as many triggers and notifications as you like.
+- **Patterns and message types.** A regex trigger matches a pattern. A translation key trigger matches a kind of game message, such as players joining, deaths, advancements or private messages. Pick the kind from a list.
+- **Trigger editor.** Shows your recent chat messages and which of them your trigger would match. Use it to see if a trigger works before you save it.
+- **Color and style.** The matched word gets the color you choose. Bold, italic, underline, strikethrough and obfuscate can be set too. A style target lets you color a different part of the message.
+- **Any sound.** Pick from sorted lists of note blocks, explosions and more, or search all sounds in the game. Volume and pitch are set for each notification, with a button to test them.
+- **Rules for when it stays quiet.** With **Inclusion**, all the extra triggers must match as well. With **Exclusion**, one match is enough to stop the notification.
+- **Show it somewhere else.** A notification can write above the hotbar, show a title or a toast, copy text to your clipboard, or put text in your chat box without sending it. It can also replace the message or hide it.
+- **Automatic replies.** A notification can send chat messages or commands after a delay you set. None are set up at the start.
+- **Cooldown.** Set a wait time so that one notification doesn't go off again and again.
+- **Your own messages.** Choose if lines you send yourself may trigger a notification, for all notifications or for each one. Your own name in your own message doesn't count.
+- **More than chat.** Titles, subtitles and the text above the hotbar can be watched too. These start off.
+
+## Getting started
+
+1. Join a world. Your name is watched already.
+2. Type `/chatnotify`, or open **Options > Mods > ChatNotify > Config**.
+3. Add a notification on the **Notifications** tab and type a word as its trigger.
+4. Click the color and sound buttons next to it to change them. Right-click them to turn color or sound on or off.
+5. Press **Done** to save. **Cancel** drops your changes.
+6. The next message with that word is colored and plays the sound.
+
+## Multiplayer
+
+Automatic replies send chat messages for you. Some servers don't allow that. None are set up at the start. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Chat height can't go above 100%. The original lets you make the chat taller.
+- Messages for the CommandKeys mod aren't sent. That response type is on the screen but does nothing.
+- **Sender Detection** on the Detection tab does nothing. The port always knows your own messages by comparing them with what you sent in the last few seconds.
+- With **Restyle** on All Instances, a word that appears more than once in a message is colored only where it appears last. A style target colors every place it is found.
+- The config file has the same name and format as the Fabric mod: `config/chatnotify.json`. Older versions of it are converted.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-chat-notify#readme).
+
+**Build requirement.** 3.104.2-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["TerminalMC", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "Apache-2.0"
+source = "https://github.com/ItsTheLemon/horizon-chat-notify"
+icon = "icons/chatnotify.png"
+categories = ["social", "utility"]
+tags = ["chat", "notifications", "sound", "port"]
+screenshots = ["screenshots/chatnotify/mention.jpg", "screenshots/chatnotify/options.jpg"]
+
+[[versions]]
+version = "3.104.2-horizon.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "chatnotify-3.104.2-horizon.1.hmod"
+sha256 = "c594f57e68bf060572192b3e4bfe23b98269ffc5a4c78ac323744b0dc47b0ec7"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

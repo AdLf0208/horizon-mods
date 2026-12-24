@@ -1,0 +1,69 @@
+id = "crosshairaddons"
+kind = "native-mod"
+name = "Crosshair Addons"
+summary = "Small icons at your crosshair for elytra flight, rocket boost, hits, shields and aimed-at players."
+description = """
+A port of the Fabric mod [Crosshair Addons](https://modrinth.com/mod/crosshair-addons-public) by Walksy ([source](https://github.com/Walksy/Crosshair-Addons), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+In a fight or in the air you look at the crosshair, but the things you need to know are elsewhere. Did the arrow hit? Is the elytra on? How long will this rocket still push?
+
+This mod answers those questions with small pixel icons right at the crosshair. An elytra icon sits below it while you wear one. A little rocket shrinks as the boost runs out. A cross flashes when your arrow hits, and brackets close around the crosshair when you aim at a player. The icons invert the colors behind them as the crosshair does, so they stay readable. You can redraw, move, resize or switch off every one.
+
+## Features
+
+- **Elytra icon.** Shows below the crosshair for as long as you wear an elytra. It is an easy way to see that you swapped your chestplate.
+- **Rocket boost timer.** When a firework rocket pushes you in flight, a rocket icon appears and gets shorter until the boost ends. The game adds a random bit to each rocket's life, so the end is a close estimate.
+- **Hit marker.** A cross flashes on the crosshair when an arrow of yours hits a player. Switch on *Play On Attack* to see it for other hits on players too.
+- **Entity indicator.** Four corner brackets appear when your crosshair is on an entity from your list. The list has only players at first. Add any entity you like, or turn on *Show All Entities*.
+- **Shield indicator.** Shows a shield when the player you aim at is blocking. It starts off.
+- **Shield break.** Plays a short breaking shield animation when your axe disables another player's shield. It starts off.
+- **Draw your own icons.** *Edit Animation* opens a pixel editor for each icon. Paint cell by cell, pick colors, change the grid size and the pixel size, and add frames to make an animation.
+- **Place them on the screen.** *Edit HUD* shows all icons on the game screen. Drag them, resize them, hide them or reset their position.
+- **True screen center.** The game can draw the crosshair a pixel or two off the middle. *Center Crosshair* fixes that and moves the icons with it.
+- **Room for the attack indicator.** If an icon would cover the game's attack indicator below the crosshair, the indicator moves down. You set the gap.
+
+## Getting started
+
+1. Put the mod in your mods folder and start the game.
+2. Join a world and put on an elytra. The wing icon appears below the crosshair.
+3. Glide and use a firework rocket to see the boost timer.
+4. Open **Options > Mods > Crosshair Addons > Config** to switch icons on or off.
+5. Press *Edit HUD* there to move the icons, or *Edit Animation* on an icon to redraw it.
+
+## Multiplayer
+
+The entity indicator tells you when you aim at a player, which some servers may not allow. Turn it off there. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- The settings screen has this mod's options only. WalksyLib's own pages for its look, its keys and other mods are not there.
+- The glass and blur look of the settings screen is close to the original, not the same. It has no Tab key focus and no narration, and singleplayer does not pause while it is open.
+- With the HUD hidden (F1) in first person, the icons are drawn in their plain color without the inverting effect.
+- With *Center Crosshair* on, the icons in the HUD editor can sit a tiny bit off from where they are in play.
+- The shield indicator only knows about players that the game is drawing. A player who is not drawn counts as not blocking.
+
+Ported along with it: [WalksyLib](https://github.com/Walksy/WalksyLib) by Walksy (MIT).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-crosshair-addons#readme).
+
+**Build requirement.** 2.2.3-horizon.2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Walksy", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-crosshair-addons"
+icon = "icons/crosshairaddons.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "crosshair", "elytra", "pvp", "port"]
+screenshots = ["screenshots/crosshairaddons/elytra.jpg", "screenshots/crosshairaddons/rocket.jpg", "screenshots/crosshairaddons/entity.jpg", "screenshots/crosshairaddons/config.jpg"]
+
+[[versions]]
+version = "2.2.3-horizon.2"
+published = "2026-12-24"
+game = "26.4.1"
+file = "crosshairaddons-2.2.3-horizon.2.hmod"
+sha256 = "a410c3d6369d7c307f15507596981956bc9a7c25fab38ecf05bffd853be5d7f7"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
