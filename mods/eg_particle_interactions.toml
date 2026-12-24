@@ -1,0 +1,71 @@
+id = "eg_particle_interactions"
+kind = "native-mod"
+name = "Particle Interactions"
+summary = "New particles when you place, break and use blocks and items, from falling petals to sparks."
+description = """
+A port of the Fabric mod [Particle Interactions](https://modrinth.com/mod/particle-interactions) by Enchanted_Games ([source](https://github.com/Enchanted-Games/block-place-particles), CC-BY-NC-4.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+In the normal game, a cherry tree and a stone wall break the same way: into tiny squares. Placing a block, stripping a log or lighting a fire shows little or nothing at all.
+
+Particle Interactions gives these moments their own look. Leaves break into leaves, flowers into petals and grass into blades. Flint and steel throws sparks that bounce on the floor. Furnaces glow, campfires send up embers, and running through tall grass stirs it up. Nothing about how the game plays changes. It is only for the eyes.
+
+## Features
+
+- **Blocks break into what they are.** Leaves, petals, grass blades, sticks, moss, snow, dust, honey, slime and redstone each have their own particles. Many kinds of leaves have their own shape. Other blocks still give bits of themselves.
+- **Placing shows too.** A placed block throws out particles along its edges. Under water it lets off bubbles as well. Both amounts can be changed.
+- **Plants rustle.** Walk or run through grass, flowers, crops, vines, cobwebs or thin snow and bits fly up. You can change the list of blocks.
+- **Tools at work.** Stripping a log, tilling soil and making a path each throw up matching bits. Flint and steel makes sparks, a fire charge makes smoke, and the brush raises dust.
+- **Fire and heat.** Fires and campfires give off sparks and embers. Furnaces and blast furnaces glow at the front, and smokers smoke.
+- **Sparks from metal.** Using an anvil or grindstone throws sparks. Minecarts close to full speed spark at the wheels, and lightning leaves sparks and arcs where it hits.
+- **Water and lava.** Buckets splash when you empty them. Bubbles pop on lava, and seagrass sends up small streams of bubbles.
+- **Small touches.** Repeaters, comparators and redstone dust puff when you change them. Item frames give off dust, honey drips when you fill a bottle, and sand and gravel leave a trail as they fall.
+- **Particles act like things.** They bounce, react to water and can give off more particles. Each of these can be switched off to save work.
+- **Change it to your taste.** Nearly every effect has its own switch, and most have a slider for amount or chance. Resource packs can change the mod's particles too.
+
+## Getting started
+
+1. Install the mod and join a world. Everything is on from the start.
+2. Break some leaves and a flower, then place a few blocks.
+3. Light a campfire with flint and steel and watch the sparks.
+4. To change something, open **Options > Mods > Particle Interactions > Config** and pick a tab.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- *Particle z-fighting fix* and *Firefly fixes* are in the settings but do nothing. They do not reach the game's own particles.
+- Some crumbs are not lined up to pixels as in the original.
+- *Show config button in options screen* does nothing. The Config button is always in **Options > Mods**.
+- *Render distance (blocks)* for falling blocks does nothing. Falling blocks follow the general distance for ambient particles, which is 3 chunks.
+- In the Debug group only *Show particle emitter bounds* works. The other four options do nothing.
+- The last option in the block tab, for falling leaves, shows its internal name (`leaves_particle_behaviour`) in place of a proper label. It works: the mod's leaves, the normal game's leaves, or none.
+
+The original's licence, CC BY-NC 4.0, does not allow commercial use, so neither does this port.
+
+Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-particle-interactions#readme).
+
+**Build requirement.** 0.10.5 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Enchanted_Games", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC-BY-NC-4.0"
+source = "https://github.com/ItsTheLemon/horizon-particle-interactions"
+icon = "icons/eg_particle_interactions.png"
+categories = ["decoration"]
+tags = ["particles", "visual", "effects", "port"]
+screenshots = ["screenshots/eg_particle_interactions/leaves.jpg", "screenshots/eg_particle_interactions/place.jpg", "screenshots/eg_particle_interactions/break.jpg", "screenshots/eg_particle_interactions/config.jpg"]
+
+[[versions]]
+version = "0.10.5"
+published = "2026-12-24"
+game = "26.4.1"
+file = "eg_particle_interactions-0.10.5.hmod"
+sha256 = "9767abeeaa7e1233df0f081dbd1c0fd8ceabc6653d702c1552ba972db42512c2"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

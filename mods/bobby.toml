@@ -1,0 +1,68 @@
+id = "bobby"
+kind = "native-mod"
+name = "Bobby"
+summary = "See farther than the server allows: chunks you have visited are saved and shown again beyond its view distance."
+description = """
+A port of the Fabric mod [Bobby](https://modrinth.com/mod/bobby) by Johni0702 ([source](https://github.com/Johni0702/bobby), LGPL-3.0-or-later). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+A server decides how much land it sends you. Many send only 5 to 10 chunks, so the world ends in fog close by, even if your computer could show far more.
+
+Bobby remembers. Every chunk you leave behind is saved on your computer and stays on the screen, out to your own render distance. The more you travel, the more you see: your base stays on the horizon, and the road you came along does not vanish behind you. When you come back another day, the land is still there.
+
+## Features
+
+- **See past the server's limit.** Your own Render Distance setting decides how far you see. The server's limit no longer cuts it off. Land you have not visited stays empty.
+- **Saved between visits.** Chunks are stored in the `.bobby` folder in your game folder, sorted by server and dimension. They load again, nearest first, when you come back.
+- **Singleplayer too.** Set **Singleplayer Server View Distance** to a low number. The game then only works on the land close to you, and Bobby shows the rest from its store.
+- **Real chunks take over.** As soon as the server sends a chunk again, the saved copy is replaced with the real one.
+- **Several worlds on one server.** Some servers have many worlds with the same name, such as lobbies and minigames. **Dynamic World Management** keeps them apart and joins two stores when they turn out to be the same world.
+- **Tell saved land apart.** **Taint Fake Chunks** changes the light in saved chunks so you can see which ones they are.
+- **Clean up by itself.** Set a number of days, and saved areas you have not been near for that long are deleted.
+- **Update old land.** After a game update, `/bobby upgrade` brings your saved chunks to the new version. A chat message tells you when it is needed.
+- **Use a world as a map.** Put a world in your saves folder under the folder name `bobby-fallback`. Where you have no saved chunk, Bobby shows that world's land.
+- **The original's settings file.** `config/bobby.conf` from Fabric works. If you edit it while you play, the change is picked up within about a second.
+
+## Getting started
+
+1. Install the mod. It is on for servers right away.
+2. Open the video settings and raise **Render Distance** above what the server sends, for example to 20.
+3. Join the server and travel some way in one direction.
+4. Turn around. The land you crossed is still there.
+5. For singleplayer, open **Options > Mods > Bobby > Config**, set **Singleplayer Server View Distance** to for example 5, save, then leave the world and join it again.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Saved chunks show how the land looked when you last saw it. Mobs and players are not saved.
+- A chunk is saved when it leaves the server's view. Land that is still close to you when you quit is not saved by that visit.
+- *Max Render Distance* is in the settings but does nothing. In the original it needs the Sodium mod.
+- The Config button is in **Options > Mods**, so you need no extra menu mod.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-bobby#readme).
+
+**Build requirement.** 5.2.17 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Johni0702", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/ItsTheLemon/horizon-bobby"
+icon = "icons/bobby.png"
+categories = ["optimization", "utility"]
+tags = ["render-distance", "chunks", "multiplayer", "port"]
+screenshots = ["screenshots/bobby/before.jpg", "screenshots/bobby/after.jpg", "screenshots/bobby/config.jpg"]
+
+[[versions]]
+version = "5.2.17"
+published = "2026-12-24"
+game = "26.4.1"
+file = "bobby-5.2.17.hmod"
+sha256 = "d5248f6ccfee0fa0933bf77eaaf234b95dea6dee3a2c3a87b69ad67be4726536"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

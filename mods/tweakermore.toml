@@ -1,0 +1,85 @@
+id = "tweakermore"
+kind = "native-mod"
+name = "TweakerMore"
+summary = "A big box of tweaks: container helpers, info overlays, render switches and small fixes, each with its own hotkey."
+description = """
+A port of the Fabric mod [TweakerMore](https://modrinth.com/mod/tweakermore) by Fallen_Breath ([source](https://github.com/Fallen-Breath/tweakermore), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Technical players keep running into small things the normal game does not tell you or does not let you change. How long until this hopper moves again? What is in that shulker box? Why does the fog hide my build? TweakerMore collects answers to many of these in one mod.
+
+It is a long list of switches. After you install it, nothing changes until you turn something on. Then you may see a number float over a hopper, a small icon on each shulker box, or a storage room without beacon beams. Most switches can have their own hotkey, so you can flip them while you play.
+
+## Features
+
+- **Info views.** Floating text over blocks. It shows hopper cooldown, comparator signal, beacon effects, command block content, structure block names, growth chances of crops and copper, and the update order of redstone dust. Each view has its own switch, and you choose if it shows for the block you point at, in a cone, or all around you.
+- **Explosion warning.** *infoViewRespawnBlockExplosion* shows the damage a bed or respawn anchor would do in the wrong dimension, and the health you would have left.
+- **Shulker box hints.** Shows on the icon of a shulker box which item is inside and how full it is. The tooltip can also list enchantments, potion effects and the fill level.
+- **Container helpers.** When you open a container, the mod can empty it, fill it with the item you carry most of, or put back items it already has inside, and then close it. A hint on the screen tells you which helpers are on.
+- **Works with Litematica.** Picks the right block before you place it, refuses blocks that do not match the schematic, and takes missing materials out of a chest you open.
+- **Piston order.** With *pistorder* on, right click a piston with an empty hand. Numbers show in which order it moves blocks. P clears them.
+- **Render switches.** Turn off beacon beams, fog under water, dark sky, redstone particles, the vignette, the hurt tilt, entity models and more. You can also remove the distance limit for block entities and entities.
+- **Your own sky and view.** Set a fixed time of day, weather or field of view, for your screen only. *fakeNightVision* makes everything bright.
+- **Signs.** Adds cancel and clear buttons to the sign screen, lets you paste several lines, and copies the text of a sign you look at. You can also ask for a held key before an old sign opens.
+- **Size of the HUD.** Scale the boss bar, scoreboard, player list and F3 text. Raise the chat height and keep more chat and command history.
+- **Safe AFK.** *safeAfk* leaves the server when you take damage and your health is low.
+- **Small helpers.** Auto respawn, a limit on how fast you use firework rockets, creative pick block with block state, a shorter break delay in creative, copy an item as a `/give` command, and more.
+
+## Getting started
+
+1. Put the mod in your mods folder and start the game.
+2. Join a world and press **K + C**. The settings open.
+3. Search for *infoView* and turn on *infoView* and *infoViewHopper*.
+4. Look at a working hopper. Its cooldown floats above it.
+5. To use an option while you play, set a hotkey next to its switch.
+
+## Keys
+
+- **openTweakerMoreConfigGui** (`K + C`): Opens the settings.
+- **infoViewRenderingKey** (`Right Alt`): Hold it to see the info views that are set to *View hotkey held*.
+- **pistorderClearDisplay** (`P`): Removes the piston numbers.
+- **copyItemDataToClipBoard** (`F3 + I`): Copies the item under the mouse as a `/give` command. Turn on its switch first.
+- **creativePickBlockWithState** (`Left Alt`): Hold it with middle click in creative to keep the block's state. Turn on its switch first.
+- **signEditingRequireHotkey** (`Left Alt`): Hold it to edit a sign that is already placed. Turn on its switch first.
+- **copySignTextToClipBoard** (`not set`): Copies the text of the sign you look at.
+- **refreshInventory** (`not set`): Asks the server to send your inventory again.
+- **windowSizeApply** (`not set`): Sets the game window to your chosen size.
+- **Hotkeys of the switches** (`not set`): Most switches have their own hotkey field in the settings.
+
+## Multiplayer
+
+Some tweaks act for you or show more than the normal game does. All of them start off. Check a server's rules before you turn one on there. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Seven options are marked *Not available on Horizon yet* and do nothing: *disableDarknessEffect*, *disableHoneyBlockEffect*, *disableSignTextLengthLimit*, *preciseItemEntityModel*, *preciseItemEntityModelYawSnap*, *prioritizedCommandSuggestions* and *rememberServerListScrollPositionOnRefresh*.
+- These options are in the list without that mark, but do nothing either: *autoVillagerTradeFavorites*, *connectionSimulatedDelay*, *disableCreativeFlyClimbingCheck*, *disableResourcePackListResetOnFailure*, *fixHoverTextScale*, *infoViewScanningPerSecond*, *keepMessageHistoryOnReconfiguration*, *multiplayerForcedEnabled*, *playerSkinBlockingLoading*, *yeetServerIpReversedDnsLookup* and *applyTweakerMoreOptionLabelGlobally*.
+- Options for mods that do not exist on Horizon, such as OptiFine and ReplayMod, do nothing.
+- *particleLimit* can lower the limit of particles, not raise it.
+- The container helpers work without Item Scroller. The original needs it for them.
+- MaLiLib is built in. You do not install it on its own.
+
+Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa and sakura-ryoko (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-tweakermore#readme).
+
+**Build requirement.** 3.34.0-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Fallen_Breath", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-tweakermore"
+icon = "icons/tweakermore.png"
+categories = ["utility"]
+tags = ["tweaks", "hotkeys", "overlay", "port"]
+screenshots = ["screenshots/tweakermore/inv.jpg", "screenshots/tweakermore/world.jpg", "screenshots/tweakermore/config.jpg"]
+
+[[versions]]
+version = "3.34.0-h1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "tweakermore-3.34.0-h1.hmod"
+sha256 = "b978becd58c8f680d3f000a81b5506e2935ce470d86b4ee51988b6fecc7c8afa"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
