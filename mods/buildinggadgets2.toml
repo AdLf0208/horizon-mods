@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-24"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "93a3666f664ca7e6e0dd52be79af11c0778642f1917529cc48184857634332a3"
+changelog = """buildinggadgets2 0.2.27: the redprint world store now uses upstream's stack-UUID key — a redprint stack carries its UUID in template_data, a second save of the same stack under a new name (or another stack under an existing name) is refused with upstream's "This name is already in use..." message, /buildinggadgets2 redprint list names only registered redprints, and redprint give <name> <targets> hands the stored 3-cell redprint to the dispatcher-resolved target player. Loading a given redprint onto a Cut/Paste gadget reads "cut 3 cells", while a removed name loads nothing even from a stack still carrying the cells; the paste/cut write stays held blocked(no-cancellable-placement). Hosted green run 51474650777 (GitHub ubuntu-24.04): 144 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 150,265 B sha256 93a3666f664ca7e6e0dd52be79af11c0778642f1917529cc48184857634332a3, CHECK/FITS EXIT:0, native build EXIT:0, default e2e PASS EXIT:0 (42 phases), inverted SELFTEST 42/42 phases rejected EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS; red 51454948367."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-23"
 game = "26.3"
