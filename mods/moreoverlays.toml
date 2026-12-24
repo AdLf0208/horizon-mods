@@ -18,6 +18,13 @@ icon = "icons/moreoverlays.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.29"
+published = "2026-12-24"
+game = "26.4.1"
+file = "moreoverlays.hmod"
+sha256 = "a11db19b383dd34b6854596ee515eeca16cae32bb385c06686cfe360ec977aef"
+changelog = """moreoverlays 0.1.29: ON_GROUND empty-spawn halves of isValidEmptySpawnBlock — runtime empty_spawn (not full collision, no fluid) and on_ground (valid spawn below plus empty feet and headroom); support reads empty_spawn for the cell and headroom, counts the empty= veto on the parsed light pass veto line and prints emptyCell/emptyAbove/cellLiquid/aboveLiquid/fits in /moreoverlays placement; e2e empty_spawn_leg proves a flower and short grass keep their crosses (pin-faithful artefact rule), a waterlogged slab is refused and a full stone headroom vetoes even with ignoreLayer=true (837 -> 421 red). Hosted green run 51624114195 on ee172b7/game 26.4.1: 141 tests, 0 warnings, package twice byte-identical 80,692 B sha256 a11db19b383dd34b6854596ee515eeca16cae32bb385c06686cfe360ec977aef, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (216 inversions), SHOT_GATE=PASS frames=170, 8 frames read-open/verdict recorded/PNGs deleted."""
 
 [[versions]]
 version = "0.1.28"
