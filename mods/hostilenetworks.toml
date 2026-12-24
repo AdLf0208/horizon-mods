@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.66"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hostilenetworks.hmod"
+sha256 = "2f52f3d2f409a752b5704a47c4495918bb8e5ac2157238d899351b5b313a662c"
+changelog = """hostilenetworks 0.2.66: the troll host model family — adds the sixty-fourth data model hostilenetworks:troll (sim cost 1024, Prediction Matrix input, twilight_prediction x1 base drop, one carried twilightforest:magic_beans x4 row consumed writing nothing), with all gates green on hosted run 51671130371 (GitHub ubuntu-24.04; fmt/clippy/94 tests/package x2 byte-identical/check/fits/e2e PASS/SELFTEST EXIT:1/SHOT_GATE=PASS); package 90,875 B sha256 2f52f3d2f409a752b5704a47c4495918bb8e5ac2157238d899351b5b313a662c, 1 frame read-open against parsed assertions with sha256 and verdict recorded, PNGs deleted. Full slice record in ports/hostilenetworks/notes.md and var/migration/slice-hostilenetworks-hy4.md."""
+
+[[versions]]
 version = "0.2.65"
 published = "2026-12-24"
 game = "26.4.1"
