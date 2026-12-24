@@ -32,10 +32,10 @@ language text or Ponder scene structures. On the first launch the launcher downl
 with your consent (`--allow-jar-downloads`, or the launcher's prompt), checks it against its SHA-512 and layers its
 assets under the mod's files. The mod reads Create's words and Ponder structures from that jar by key and by path.
 
-**Played in game for this version:** riding a turning Mechanical Bearing platform, a Press on a Depot, planks changing a
-Water Wheel's wood, the diving gear under water, a Ponder scene, and the Sequenced Gearshift, Display Link, Schedule, List
-Filter and Clipboard screens. Earlier versions: trains, Blaze Burner, Encased Fan air flow, bells, minecart contraptions,
-the goggles' overlay, the schematic hologram.
+**Played in game for this version:** riding a turning Mechanical Bearing platform, Sticky Mechanical Pistons and a gantry in
+single player, the platform and the piston also as a guest on a dedicated server; a train running a curve and stopping at
+its station. Earlier versions: a Press on a Depot, Water Wheel woods, the diving gear, Ponder scenes and Create's screens,
+Blaze Burner, Encased Fan air flow, bells, the goggles' overlay, the schematic hologram.
 
 **Known limits**
 
@@ -44,8 +44,9 @@ the goggles' overlay, the schematic hologram.
 - The first launch downloads Create's jar (about 19 MB) from Modrinth, once, with your consent.
 - In Ponder scenes, belts don't move and don't show their dye, and a belt with an andesite casing looks brass.
 - Clicking with a Bracket or a Creative Crate can briefly show the item as placed or used up.
-- One native mixin (`local_player_solid`, at `remote_send_state`): it collides the local player with moving
-  contraptions before its movement goes to the server, which nothing on the mod API can do yet.
+- You can't stand on a moving train or minecart contraption yet. Turning platforms, pistons and gantries carry you.
+- On a server or as a guest: standing still in the air on a structure gets you kicked for flying after about 4 seconds, unless
+  the server has `allow-flight=true`, and riding a fast piston down can hurt a little.
 
 **Credit and licence**
 
@@ -64,6 +65,18 @@ source = "https://github.com/leanwrldd/Create-Horizon"
 icon = "icons/create_rs.png"
 categories = ["technology", "transportation", "storage"]
 tags = ["create", "port", "kinetics", "machines", "automation", "contraptions", "trains", "beta"]
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-24"
+game = "26.4.1"
+file = "create_rs.hmod"
+sha256 = "f7e3c4b6944a970b091ba50807ccdba6ddf1f1e4fa77426486dd162cd095ff06"
+changelog = """GitHub release v0.1.0-beta7, built for Horizon Nightly 2026-12-23 (fe2aeab, Minecraft 26.4.1) and
+horizon-mixins 4b21053. The native mixin is gone: the player is moved with turning platforms, pistons and other structures
+through the mod API, so the mod is no longer tied to one exact Nightly. No new machines, and nothing should play differently
+from 0.1.9. Known, as in 0.1.9: you can't stand on a moving train or minecart contraption; as a guest, standing still in the
+air on a structure gets you kicked for flying after about 4 seconds unless the server has allow-flight=true."""
 
 [[versions]]
 version = "0.1.9"
