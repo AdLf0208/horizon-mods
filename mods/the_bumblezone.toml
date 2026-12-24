@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.19"
+published = "2026-12-24"
+game = "26.4.1"
+file = "the_bumblezone.hmod"
+sha256 = "004fd3784f50ecba0d6fc32e61eb025a9ce69f177718f56b7f973fe0c1c267e6"
+changelog = """the_bumblezone 0.1.19: re-cut at the campaign pin ee172b7b26ebc080a62d0914363e5e3c4de68c84 (mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1; package 136,577 B, sha256 004fd3784f50ecba0d6fc32e61eb025a9ce69f177718f56b7f973fe0c1c267e6, two hosted builds byte-identical). Proves the four thinned boundary rows of the carried beehive_beeswax_boundaries feature during chunk-generation decoration: at the hive_pillar chunk [3456,0,4224] (chunk 216,264), 128 server-side cell probes at y 5/6 (floor, wax_layer_threshold 1/3 and 2/3) and y 250/251 (ceiling, 2/3 and 1/3) along z=8 and x=8 match the independent placed-feature random oracle (tools/wax_oracle.py, --selftest verified against the pin's Java oracle vectors) bit-for-bit; the always-filled rows y 4/252 are all wax and the interior cell is not wax. Adds the new oracle tool and fixes the decoration chunk search to read only new chat lines (removing the 0.1.18 stale-chat match), plus ee172b7/26.4.1 control refusal wording. Hosted green run 51668535537 (GitHub ubuntu-24.04): 51 unit tests passed, fmt/clippy EXIT:0 (0 warnings), CHECK/FITS EXIT:0 (*ee172b7 made for*), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, control refuses the dimension, SHOT_GATE=PASS frames=17, 17 frames read-open with verdict recorded and PNGs deleted; zero jar-derived asset bytes."""
+
+[[versions]]
 version = "0.1.18"
 published = "2026-12-23"
 game = "26.3"
