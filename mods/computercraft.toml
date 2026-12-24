@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.87"
+published = "2026-12-25"
+game = "26.4.1"
+file = "computercraft.hmod"
+sha256 = "f0224f916981263ecb2e891371f53d94098b21d7d654d2d42e1b03fb96c4ae13"
+changelog = """0.2.87 (re-cut at ee172b7 / game 26.4.1): follows a metamethod-local alias whose source is a field expression in the Lua subset's assignment-intermediate __index resolution. The alias chain now records (frame, root, path) for a plain-name or resolved field source and resolve_alias_slot returns the composed in-tree field path, so `local box={v={}} local t=setmetatable({},{__index=function() local x=box.v return x end}) t.a.b=1 print(box.v.b)` prints exactly 1 as stock Lua 5.5.1 does; an alias chain, a deep field path, a field assignment and a field return of a field alias all adopt, while a rebound alias, an equal-content twin field and a call-local field alias stay copy-local. Hosted proof run 51680788883 (github, ubuntu-24.04): fmt EXIT:0, clippy EXIT:0 (0 warnings), 579 passed / 0 failed, package 368357 B sha256 f0224f916981263ecb2e891371f53d94098b21d7d654d2d42e1b03fb96c4ae13 built twice byte-identical, check EXIT:0, fits EXIT:0 (ee172b7 made for), default e2e PASS + EXIT:0 with phase CY, inverted SELFTEST=newindexaliasfield FAIL + EXIT:1, SHOT_GATE=PASS (16 frames read-open, verdict recorded, PNGs deleted)."""
+
+[[versions]]
 version = "0.2.86"
 published = "2026-12-22"
 game = "26.3"
@@ -135,7 +143,7 @@ file = "computercraft.hmod"
 sha256 = "190791f67779f952161db4be52f72ab93afdca4e1ad956b51b24bd67926c8822"
 changelog = """- Slice 75: a method's non-first multi-return field consumed by a later protected parameter (`table.sort(b.v)`): the pcall function arm now arms `pending_param_fields` from the expanded arguments' field provenances at parameter `index - 1`, and the gate accepts a later argument that carries only a tracked field. Pure `runtime.rs`, no new Horizon API.
 - Manifest trim: collapsed the 0.2.0–0.2.49 history to a pointer line (72,298 → 50,957 B), closing the pre-existing exact-build-only `fits` red.
-- Hosted TDD: red run 50152112904 (`520 passed; 1 failed` at `src/runtime.rs:20818`, left `["true\t3\t1\t2"]` right `["true\t1\t2\t3"]`); final green run 50169520927: 521 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` with every phase-CC line, inverted `SELFTEST=pcallmethodsecond` `FAIL: … expected [true 3 1 2], got [true 1 2 3]` `EXIT:1`.
+- Hosted TDD: red run 50152112904 (`520 passed; 1 failed` at `src/runtime.rs:20818`, left `["true	3	1	2"]` right `["true	1	2	3"]`); final green run 50169520927: 521 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` with every phase-CC line, inverted `SELFTEST=pcallmethodsecond` `FAIL: … expected [true 3 1 2], got [true 1 2 3]` `EXIT:1`.
 - Delivered package 0.2.70: 341,337 B, sha256 `190791f6...`, deployed from the hosted artifact; gates check-slice strict0, check-e2e-logs 135/135, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
 - Next slice: a method return's computed key that is a call expression (`return b[pick()]`)."""
 
