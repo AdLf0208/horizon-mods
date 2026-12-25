@@ -20,6 +20,14 @@ categories = ["game-mechanics"]
 tags = ["homestead", "port"]
 
 [[versions]]
+version = "0.4.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "fallingtrees.hmod"
+sha256 = "5264bff547476780ffd468101d7de83c9841b584c9bee090fce6aaec9d122fef"
+changelog = "Carries forward to newer Nightlies: one of the mod's own types had the name of a type in Horizon's mod API, so the launcher's check took it for a change in the API and left 0.4.1 out after Nightly 2026-12-24. No gameplay changes."
+
+[[versions]]
 version = "0.4.1"
 published = "2026-12-24"
 game = "26.4.1"
