@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.19"
+published = "2026-12-25"
+game = "26.4.1"
+file = "elevatorid.hmod"
+sha256 = "4552fded6713172ee2a2843b2298dec0b10039be7659f5c9534a54ab5c9f0435"
+changelog = """elevatorid 0.2.19: the options screen is now the block entity's own `elevatorid:options` mod menu, opened via `PlayerRef::open_menu(BlockEntityRef)`, with an eight-widget button grid (Directional, Hide Arrow, North, East, South, West, Reset Camo, Press). Widget presses route from `screen_click` to `menu_button_valid`/`menu_button` and `MenuPart::menu_button_click`, counting data slots 0/1 and applying the choice; the mod menu keeps its 18 indicator items in the block entity's own item slots (seeded on open, redraw after every press, kept on break). New pure `src/widgets.rs` (6 tests, 63 total); re-cut to campaign pin Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c (game 26.4.1, launcher 0.2.123) and adapted to the ee172b7 SDK (`Screen.slots` `[f32;2]`, `ModContainer` without `facing`). Hosted green run 51710838278 (GitHub ubuntu-24.04): fmt/unit 63 passed/clippy EXIT:0 (0 warnings), package twice byte-identical 208,814 B sha256 4552fded6713172ee2a2843b2298dec0b10039be7659f5c9534a54ab5c9f0435, check/fits EXIT:0, default e2e PASS EXIT:0 (`ctl screen` title White Elevator, `ctl ui` Press 0/0 -> 1/1 -> 2/2 -> 3/3, server `elevatorid widget 10 66 -6 = button 3 click 3`), SELFTEST=widget FAIL EXIT:1 naming the observed screen, SHOT_GATE=PASS 6 frames read-open and deleted; red 51451866712 (57 passed/6 failed)."""
+
+[[versions]]
 version = "0.2.17"
 published = "2026-12-23"
 game = "26.3"
@@ -44,7 +52,9 @@ published = "2026-12-18"
 game = "26.3"
 file = "elevatorid.hmod"
 sha256 = "33310ad6724790fc355c16187a7974f76c2ce3eed12c6f8491434a00aa99ef11"
-changelog = """Add GUI remainder: pure rule gui_slot_visible (hide-arrow + facing widgets exist only while directional, upstream ElevatorScreen:64-70) wired into gui_items; e2e phase with clicks proving directional toggle off/on, slots 1-5 empty then restored, hidden-widget clicks inert, south facing slot, inert reset-camo slot + screenshot; 52 tests (was 51). Re-gates at 7ec3f5b: camouflage blocked(BlockPart no shape override), mobSpawn blocked(no deterministic spawn census route), upstream widget set blocked(menu_button needs mod block entity/mod-menu screen hooks BE-gated).\n\nProven hosted: red 50386845295 51 passed/1 failed EXIT:101; green 50399385886 at 7ec3f5b: 52 tests pass, 0 warnings, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, SELFTEST=gui FAIL/EXIT:1 naming observed state/slot1=none with 5 read-open frames. Package 192,565 B sha256 33310ad6724790fc355c16187a7974f76c2ce3eed12c6f8491434a00aa99ef11."""
+changelog = """Add GUI remainder: pure rule gui_slot_visible (hide-arrow + facing widgets exist only while directional, upstream ElevatorScreen:64-70) wired into gui_items; e2e phase with clicks proving directional toggle off/on, slots 1-5 empty then restored, hidden-widget clicks inert, south facing slot, inert reset-camo slot + screenshot; 52 tests (was 51). Re-gates at 7ec3f5b: camouflage blocked(BlockPart no shape override), mobSpawn blocked(no deterministic spawn census route), upstream widget set blocked(menu_button needs mod block entity/mod-menu screen hooks BE-gated).
+
+Proven hosted: red 50386845295 51 passed/1 failed EXIT:101; green 50399385886 at 7ec3f5b: 52 tests pass, 0 warnings, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, SELFTEST=gui FAIL/EXIT:1 naming observed state/slot1=none with 5 read-open frames. Package 192,565 B sha256 33310ad6724790fc355c16187a7974f76c2ce3eed12c6f8491434a00aa99ef11."""
 
 [[versions]]
 version = "0.2.14"
