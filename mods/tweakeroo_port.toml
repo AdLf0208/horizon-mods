@@ -64,7 +64,7 @@ Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-tweakeroo#readme).
 
-**Build requirement.** 0.30.2-h2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 0.30.2-h3 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["masa and sakura-ryoko", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -75,6 +75,14 @@ icon = "icons/tweakeroo_port.png"
 categories = ["utility"]
 tags = ["tweaks", "building", "freecam", "port"]
 screenshots = ["screenshots/tweakeroo_port/gamma.jpg", "screenshots/tweakeroo_port/camera.jpg", "screenshots/tweakeroo_port/config.jpg"]
+
+[[versions]]
+version = "0.30.2-h3"
+published = "2026-12-25"
+game = "26.4.1"
+file = "tweakeroo_port-0.30.2-h3.hmod"
+sha256 = "7b50aa015cf2405dbd51a9033e21a9b07f76155a49265a0da0b4d120c73e4a11"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "0.30.2-h2"
