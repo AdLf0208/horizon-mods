@@ -31,6 +31,14 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-25"
+game = "26.4.1"
+file = "bibliocraft.hmod"
+sha256 = "824c2494969370c74a3830ff4f36099e5dbd7e9f55958a0687b6d9f55ccf35b3"
+changelog = """The slotted book (0.2.27): bibliocraft:slotted_book, a held one-per-stack glinting book carrying a one-slot item container on its minecraft:container component, opened by a use click into the blockless bibliocraft:slotted_book menu (1 container slot at [80,34], 176x223 layout) whose slot 0 is backed by MenuSlotPlace::HeldItem so its contents persist across close and reopen; another slotted book is refused in its slot and view-only in the inventory; shapeless book + #bibliocraft:labels recipe, item definition (written_book model), lang keys and tab entry. Pin findings fixed: ee172b7's packer requires the MIT gold_chain.png the hanging gold lantern models reference, and ee172b7 opens a content block's declared menu on a Pass use so the label's plain click now sets use_block=False (label-over-stone no longer opens the label menu). 126 tests (+2); red 51676230224 (unit EXIT:101, 11 E0425, e2e skipped); interim 51688743486 (craft_check take), 51692414319 and 51698567811 (label-over-stone); green 51707016634 (fmt/clippy EXIT:0, 126 passed, 0 warnings, package x2 identical 5,026,587 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1 naming the slotted book, SHOT_GATE=PASS 24 frames, slotted-book.png read-open/deleted). Package sha256 824c2494969370c74a3830ff4f36099e5dbd7e9f55958a0687b6d9f55ccf35b3."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-22"
 game = "26.3"
@@ -165,17 +173,17 @@ sha256 = "62f380b2d314587515e11ff95bda6cdcea2b13a0a66b84326d81a77767538f64"
 changelog = """Bibliocraft 0.2.4 recut + enchanting bonus derivation @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49687533635 SUCCESS route github/full override (route said circle, circle dispatch HTTP403 twice recorded) released0.2.110 (TDD red49666451903 E0432 unresolved super::enchant_power EXIT101 baseline18 intact same run headline e2e PASS recut bytes): gate Gaps verbatim bookcase enchanting-table bonus blocked(enchant_power_bonus never dispatched) licence0 dispatch0 manifest0.2.3@0a875da retired 41697B fe1eba2d recut repin-port.sh --bump patch --apply 0.2.4@7ec3f5b46c/e59da909 Cargo aligned merge author repo AdLf0208/bibliocraft_legacy main registry head re-checked at publish 0.2.4 unused. Landed runtime enchant_power=filledx0.125 + test part answers tick cache comparator pattern 19passed; filled count blocked(count_bookshelves) engine-side: dispatched at pin bookshelves.rs57 but OBSERVED 0 real launches runs49676634486/49678906410/49679943811/49681090308 + unconditional-2.0 diagnostic49684161889 also 0 vanilla0 pin fixture expects1 — code contract-correct unit-proven not faked. Evidence PASS enchanting bonus counts0 empty EXIT0 SELFTEST FAIL expected99 found0 EXIT1 headline green screenshot read-opened enchanting table centred bookcase east no particles consistent sha7a239aa6 PNG deleted. Package42749B 62f380b2 x2 cmp identical deployed root version0.2.4 gates slice0 e2e6strict0 skills PASS cleanup target44K tmp screenshots deleted report var/migration/slice-bibliocraft-topup.md publishable yes Update fresh manual gh unless open PR found at publish."""
 
 [[versions]]
-version = "0.2.0"
-published = "2026-11-18"
-game = "26.3"
-file = "bibliocraft.hmod"
-sha256 = "48544f9e8306b7ffa4c2934e0f6c46756aaf40eb29540d9dc2f99e9fae33105e"
-changelog = "First publication in the SDK format."
-
-[[versions]]
 version = "0.2.3"
 published = "2026-11-21"
 game = "26.3"
 file = "bibliocraft.hmod"
 sha256 = "fe1eba2d6982952cdba1041874471857f3cbddfccdda2dfae454e61572e88185"
 changelog = """Slice 2, the bookcase and the shelf become storage. The bookcase takes 16 slots of books only and answers a comparator with the highest slot holding a redstone book; the shelf takes 4 slots of anything; both are reachable by hoppers on every face, spill their contents when broken, and the redstone book item ships with its shapeless recipe. Proven in game with the values read from the world rather than the code: the bookcase menu shows 16 slots, a plain book in slot 5 leaves the wire at 0 while a redstone book in slot 3 raises it to 3 and moving it to slot 1 drops it back to 0, the bookcase refuses stone where the shelf accepts it, a hopper moves three books and the break drops two, and a vanilla barrel beside it shows 27 slots and takes the stone the bookcase refused. The enchanting bonus is left as a measured gap rather than faked: the pin declares the hook but the game never calls it and counts a static tag of provider blocks instead, so putting the bookcase in that tag would make an empty bookcase worth a whole bookshelf — the leg asserts the gap so it fails when the pin fixes it. Two findings are recorded for other ports: opening a mod container needs the mod's own `right_click_block` calling `open_menu`, because a plain click opens nothing even with the menu declared, and a block whose contents the engine already spills must not also carry `block_entity_data` or it double-carries."""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-18"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "48544f9e8306b7ffa4c2934e0f6c46756aaf40eb29540d9dc2f99e9fae33105e"
+changelog = """First publication in the SDK format."""
