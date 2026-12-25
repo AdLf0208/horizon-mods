@@ -28,6 +28,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-25"
+game = "26.4.1"
+file = "comforts.hmod"
+sha256 = "e15255f07b9f919859bcc8da44d30438873f7f93d81701cfa1f9af2f4ff837dd"
+changelog = """comforts 0.2.15: the sleepingBagEffects lower clamps proven in game (D16) on the re-cut campaign pin ee172b7 / game 26.4.1. With sleepingBagEffects = ["minecraft:speed;0;0"], a full night in a fresh sleeping bag leaves minecraft:speed at amplifier 0 (power 0 clamped to 1, minus one) with duration_ticks in (0, 20] (0 s clamped to 1 s x 20); SELFTEST=effects-lower-clamp inverts the duration bound and exits 1. The port is re-cut from 7ec3f5b / 26.3 to ee172b7 / 26.4.1 (all 16 dyed bags, 16 hammocks, rope_and_nail and the config family unchanged), and the e2e harness now counts the hammock head drop from floor + inventory (26.4.1 lets the player pick it up while mining), aims every ctl break with look-at-block, and polls the D16 wake up to 240 ticks. No Rust change (48 unit tests, 0 clippy warnings). Hosted green run 51692815407 (GitHub ubuntu-24.04, head 1576744): package 174,949 B sha256 e15255f07b9f919859bcc8da44d30438873f7f93d81701cfa1f9af2f4ff837dd (two builds byte-identical, check EXIT:0, fits EXIT:0 at ee172b7 / game 26.4.1), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 21 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted; family inversion run 51698065301 FAIL EXIT:1 with `(17 0)`."""
+
+[[versions]]
 version = "0.2.14"
 published = "2026-12-21"
 game = "26.3"
@@ -115,17 +123,17 @@ sha256 = "1ac1c243cb525455e6eac5b2f63bfc0864c25d3c4c56ea1e7f5c3d1405ed288f"
 changelog = """Comforts 0.2.3 hammocks @7ec3f5b LGPL-3.0-or-later rank1 dispatch0 OURS-on-main Update hosted run49774276396 SUCCESS route github: gate hammock resume dyed bags+continue-sleeping landed not redone, harness-only fixes diagnosed: 49737742061 re-hang click missed wall lever 0.5 box ray eye0.62 fixed aim one cell east look-at-block assert both ropes, 49765291255 rope recipe gave 3 strings upstream AA /AX / A needs 4 slots 100,101,103,108, 49769296761 ceiling click consumed rope no block leg replaced floor-top click OPEN GAP recorded not claimed, G2 red bag given main inventory hotbar full fixed clear @s before G2/H gives, 49734322504 line106 give stick exit1 superseded not redone. Evidence ladder 35 passed clippy -D warnings0 fmt0 native0 e2e PASS EXIT0 SELFTEST FAIL EXIT1. Package110834B 1ac1c243 191entries version0.2.3 at pin check/fits dialect51 files generators --check green gates slice ok evidence repin-7ec3f5b e2e7strict0 skills PASS verify1of1 refreshed sdk logs 0.2.0 copies kept. Shots read-opened hashes cea614e1/34f98ad4 final + 53c9e027/55c12cb4 + f1d666dd/f4c7bf88 earlier runs deleted. Cleanup target798M PNGs temp clones removed."""
 
 [[versions]]
-version = "0.2.0"
-published = "2026-11-10"
-game = "26.3"
-file = "comforts.hmod"
-sha256 = "b9f3b8963a47e6069a4a94da87b905d396bf278a17445296a8a6b465924d38ef"
-changelog = "First release"
-
-[[versions]]
 version = "0.2.1"
 published = "2026-11-21"
 game = "26.3"
 file = "comforts.hmod"
 sha256 = "1bec3751abbdd259ada3e9cc10f1f02b1618209cd971e50b6c5a9e9293196bb9"
 changelog = """Carry-dialect repair: the `sleeping_bed` recipe was in the 1.21.1 object ingredient form 26.3 rejects, so it could not be crafted. Converted to bare ids. Proven in game: `sleeping_bed` crafts with its white wool consumed and the grid emptied. Its loot table was already in the 26.3 shape and is untouched."""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-10"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "b9f3b8963a47e6069a4a94da87b905d396bf278a17445296a8a6b465924d38ef"
+changelog = """First release"""
