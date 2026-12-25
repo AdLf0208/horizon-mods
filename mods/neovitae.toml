@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-25"
+game = "26.4.1"
+file = "neovitae.hmod"
+sha256 = "df6289861efd5f335d4612f26b06fba669616756f34c8bc25a6486efa67c5b5c"
+changelog = """0.2.41 — the Teleposer Focus (the `teleposer_focus` altar recipe) on Horizon ee172b7 (game 26.4.1). The Ara Vitae turns one `minecraft:ender_eye` into the carried `neovitae:teleposer_focus` for 2,000 LP at 10 LP a tick (200 ticks, drain 10) on the mage altar; the same insert on the apprentice ring leaves the ender eye working with no progress (minTier 2). The item is carried from the 1.1.51 jar (115 B model, 445 B texture) and registered with its 26.4.1 definition, lang line ("Teleposer Focus") and creative tab entry. Same feature set otherwise and the same gaps (Anima, the crafting tree, the rituals). Package sha256: df6289861efd5f335d4612f26b06fba669616756f34c8bc25a6486efa67c5b5c (274,180 bytes), built twice in the hosted workflow and cmp-identical; `check` and `fits --build ee172b7` exit 0. Hosted GitHub Actions run 51686305101: ladder 136 passed, fmt/clippy clean, default e2e PASS + EXIT:0 (phase AW, 40 exported frames, SHOT_GATE=PASS), inverted SELFTEST FAIL + EXIT:1."""
+
+[[versions]]
 version = "0.2.40"
 published = "2026-12-25"
 game = "26.4.1"
