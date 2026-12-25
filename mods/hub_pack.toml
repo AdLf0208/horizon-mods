@@ -3,11 +3,11 @@ kind = "modpack"
 name = "Progress: Server Pack"
 summary = "The client mods of the Progress server in one install: login check, keys and perk screens, stack sizes, building, schematics, Create and a map."
 description = """
-One install for players of the Progress server. It installs 8 mods, all from the Horizon registry, pinned by version and checksum (version 2.0.0, for Horizon 26.4.1):
+One install for players of the Progress server. It installs 8 mods, all from the Horizon registry, pinned by version and checksum (version 2.1.0, for Horizon 26.4.1):
 
 - **Progress: Login** (`hub_authme`): the server's access check;
 - **Progress: Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
-- **Progress: Stack Sizes** (`stackoptimized`): the server's stack sizes;
+- **Progress: Stack Sizes** (`stackoptimized`): the server's stack sizes (every item to 64, tools stay at 1);
 - **Progress: Building** (`hub_effortless`): build modes, opened by the server per player;
 - **Horizonmatica+** (`horizonmatica_plus`, from keksi2k's Horizonmatica), with **Progress: Printer Gate** (`perkgate_horizonmatica`);
 - **Progress: Atlas** (`hub_atlas`): minimap and world map, surface only;
@@ -15,7 +15,7 @@ One install for players of the Progress server. It installs 8 mods, all from the
 
 The same set comes as the mod `progress`. Every mod is its own registry project, with its own page, source and licence. The only override turns Horizonmatica+'s selection stick off (its `tool` setting), as on the server.
 
-**Version 2.0.0 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 (then "Hub Server Pack") is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
+**Versions 2.x need Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 (then "Hub Server Pack") is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
 
 Install the pack, press Build and confirm the native-code warning: native mods run with your account's permissions. Some of these mods only do something on a server that runs their server half. The full list is in the source repository.
 
@@ -31,6 +31,14 @@ source = "https://github.com/roman25565/hub-pack-horizon"
 icon = "icons/hub_pack.png"
 categories = ["multiplayer"]
 tags = ["progress", "server", "survival", "building", "map", "create"]
+
+[[versions]]
+version = "2.1.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hub_pack-2.1.0.hpack"
+sha256 = "4b7f8cff88c61afc356b8d8dfde7752b6eab9afdb5c8cbec4210b9d2e56b2700"
+changelog = "Progress: Stack Sizes 2.3.0 (every item to 64), as the server now runs."
 
 [[versions]]
 version = "2.0.0"
