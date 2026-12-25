@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.33"
+published = "2026-12-25"
+game = "26.4.1"
+file = "deeperdarker.hmod"
+sha256 = "cc51e05b693c1c1f710a453b807654ab358a17aa3d0cc5ee0dbf753731667fb3"
+changelog = """deeperdarker 0.1.33: potion family — the jar's brewing mixes and effects as content, on the ee172b7 / 26.4.1 re-cut. The ee172b7 SDK now declares content potions: data/deeperdarker/horizon/potion/{glowing,sculk_affinity,long_sculk_affinity}.json (3600 glowing; 3600/9600 sculk_affinity), the deeperdarker:sculk_affinity mob effect (data/deeperdarker/horizon/mob_effect/sculk_affinity.json, beneficial 0x00ffd0, generated 18x18 icon) and five minecraft:brewing recipes (awkward + gleam_gel -> glowing; awkward + soul_crystal and invisibility + soul_dust -> sculk_affinity; sculk_affinity + redstone and long_invisibility + soul_dust -> long_sculk_affinity), plus the jar lang keys. Runtime BrewingMix/BREWING_MIXES/brew_output table unit-tested. Re-cut fixes: ItemPart::use_animation takes ClientHost, ModContainer.facing removed, game 26.4.1. Hosted green run 51694751868 (GitHub ubuntu-24.04, test-pipeline potions): 57 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 689,849 B sha256 cc51e05b693c1c1f710a453b807654ab358a17aa3d0cc5ee0dbf753731667fb3, CHECK/FITS EXIT:0 (ee172b7), default e2e PASS EXIT:0 (all five mixes parsed from minecraft:potion_contents, reagents consumed, stick leaves awkward, vanilla sugar yields swiftness, glowing 3528t and sculk_affinity 3529t applied on drink from ctl effects), inverted SELFTEST=potions EXIT:1 (glowing still awkward), 17 frames read-open/deleted, SHOT_GATE=PASS."""
+
+[[versions]]
 version = "0.1.32"
 published = "2026-12-23"
 game = "26.3"
