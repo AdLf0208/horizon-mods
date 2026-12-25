@@ -20,6 +20,14 @@ categories = ["utility"]
 tags = ["homestead", "port"]
 
 [[versions]]
+version = "0.3.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "carryon.hmod"
+sha256 = "96738a7d9b99ff9daa27c0078b782d1c9b2cbaec291d5ba6621dbfea0cb44b47"
+changelog = "Carries forward to newer Nightlies: one of the mod's own types had the name of a type in Horizon's mod API, so the launcher's check took it for a change in the API and left 0.3.1 out after Nightly 2026-12-24. No gameplay changes."
+
+[[versions]]
 version = "0.3.1"
 published = "2026-12-24"
 game = "26.4.1"
