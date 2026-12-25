@@ -28,6 +28,14 @@ categories = ["transportation", "technology"]
 tags = ["port", "travel", "tubes"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-25"
+game = "26.4.1"
+file = "create_hypertube.hmod"
+sha256 = "a37d1701d0125821a00f51b59aa1f2c4a889607efa4fdf70f2d634e1359bf7b4"
+changelog = """create_hypertube 0.2.20: kinetic power and the accelerator. The package is re-cut to the campaign pin Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c (game 26.4.1), and carries the jar's hypertube_accelerator block (blockstate, models, textures, item, loot table, minecraft:iron_ingot-adapted recipe, mineable tags, lang) registered on the pin's horizon:kinetic rotation network as a consuming cog on its facing axis, together with the entrance's consuming cog. A rider passing a powered accelerator gains travel_speed(|rpm|)/2 (and loses it in brake mode, floored at 0.4333) as HyperAcceleratorBlock.handleTravelPath does, and the accelerator's active state follows the network speed. In game, leg AI on the same 20-tube run: unpowered reads rate=0.5, active=false; a 64 rpm source on the pin's network resolves 64.0 at the accelerator, which reads active=true, makes the ride report ride=0.8499 (0.5 + travel_speed(64)/2 = 0.85) and measures 0.85 blocks a tick; the consumed and accelerator recipes both craft and all three blocks drop themselves. Known changes: the redundant waterlogged property that the mangrove_roots template already carries was removed from the accelerator declaration (run 51685361682), and the e2e harness clears the arena carry layer before AE and polls the kinetic readout. Hosted green run 51708501456 (GitHub Actions, ubuntu-24.04): 70 tests, 0 clippy warnings, fmt/clippy/check/fits EXIT:0, package built twice byte-identical (200,479 B, sha256 a37d1701d0125821a00f51b59aa1f2c4a889607efa4fdf70f2d634e1359bf7b4), default e2e PASS EXIT:0, inverted SELFTEST=1 EXIT:1, SHOT_GATE=PASS with 9 frames read-open against the parsed assertions (verdict and hashes in ports/_shared/evidence/create_hypertube/visual-verdict-51708501456.txt), PNGs deleted."""
+
+[[versions]]
 version = "0.2.19"
 published = "2026-12-24"
 game = "26.3"
