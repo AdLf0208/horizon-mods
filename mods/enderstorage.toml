@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-25"
+game = "26.4.1"
+file = "enderstorage.hmod"
+sha256 = "e49b36ca5728fd5da047ef7747ec97c12d76d0c86f6382c1d6b6c4f4aedfa193"
+changelog = """Implement the three carried colour-carrying grid recipes (recolour_ender_chest, recolour_ender_tank and recolour_ender_pouch) through ee172b7's prepare_item_craft_result hook: placing one frequency-carrying ender chest, tank or pouch in the 3x3 crafting grid with dyes strictly above it replaces the corresponding wool colour band(s) on the crafted item's enderstorage:frequency component, keeping the other two colours and any personal owner. Replaces the previously unported grid crafting carrying colours. Built against SDK ee172b7 / mixins 4b21053b for Minecraft 26.4.1; package 98,606 B sha256 e49b36ca5728fd5da047ef7747ec97c12d76d0c86f6382c1d6b6c4f4aedfa193, two builds byte-identical, 97 unit tests passed, clippy clean, hosted ladder and e2e green (PASS + EXIT:0) with wrong-pattern controls and both generic SELFTEST=1 and named SELFTEST=craftrecolour inversions (FAIL + EXIT:1), 63 exported frames read open and PNGs deleted. The three wool dye pads, cauldron eject and pouch quick-craft drag remain blocked at this pin. Supersedes PR/version 0.2.25 (dceadb3612495f4648821fcb1e3d981618879ec8891df98e05234b284058b40a)."""
+
+[[versions]]
 version = "0.2.25"
 published = "2026-12-24"
 game = "26.4.1"
