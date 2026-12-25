@@ -1,0 +1,26 @@
+id = "overloadedarmorbar"
+kind = "native-mod"
+name = "OverloadedArmorBar"
+summary = "A Horizon port of overloadedarmorbar."
+description = """
+A port of [overloadedarmorbar](https://github.com/Tfarcenim/OverloadedArmorBar) by Tfarcenim.
+
+overloadedarmorbar 0.1.4: proves the two previously unrun in-game legs on the delivered bytes at pin ee172b7 (game 26.4.1). (1) Changed tier colour in the drawn frame: `/oab config showEmptyArmorIcons=true alwaysShowArmorBar=true colorValues=#FFFFFF,#00FF00,#FFC747,#27FFE3,#00FF00,#7F00FF` writes the client config, `/oab hud` reports `primary=#00FF00`, and the armor-green.png frame reads green=720 pixels with orange=0 (baseline green=0 on the default palette); SELFTEST=1 expecting the orange row to remain ends EXIT:1. (2) External client-toml reload: writing `$SCRATCH/game/config/overloadedarmorbar-client.toml` behind the port's back (no `/oab` call) with flags on and the default palette, then waiting past the 1 s poll, gives `/oab hud` `empty=5 emptydraw=5` and raises the armor_empty pixel count 9 -> 999, while a same-text rewrite control keeps `emptydraw=0` and 9 pixels; SELFTEST=1 inverts the reload and ends EXIT:1. Unmodded control has no `/oab` readback and 0 orange/green/empty pixels. 22 unit tests, clippy 0 warnings, fmt EXIT:0. Package built twice byte-identical: overloadedarmorbar.hmod 18,011 B, sha256 eac5577d70d2f797f90d3b0c4f8b3eb19844beda91ee8722218abf5c5512f4f1; CHECK/FITS EXIT:0 (ee172b7 made for); hosted GitHub run 51707004191 default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 9 frames read-open against parsed assertions, sha256 recorded, PNGs deleted. The package also refreshes README.md to the 0.1.4 ee172b7 hosted state; no Rust logic changed (config_reloading -> config::loaded and health_hud -> config::snapshot already existed; a unit rule pins the external toml text to empty=5/emptydraw=5 and flags-off emptydraw=0).
+"""
+authors = ["Tfarcenim, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "CC0-1.0"
+source = "https://github.com/AdLf0208/overloadedarmorbar"
+icon = "icons/overloadedarmorbar.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-25"
+game = "26.4.1"
+file = "overloadedarmorbar.hmod"
+sha256 = "eac5577d70d2f797f90d3b0c4f8b3eb19844beda91ee8722218abf5c5512f4f1"
+changelog = """overloadedarmorbar 0.1.4: proves the two previously unrun in-game legs on the delivered bytes at pin ee172b7 (game 26.4.1). (1) Changed tier colour in the drawn frame: `/oab config showEmptyArmorIcons=true alwaysShowArmorBar=true colorValues=#FFFFFF,#00FF00,#FFC747,#27FFE3,#00FF00,#7F00FF` writes the client config, `/oab hud` reports `primary=#00FF00`, and the armor-green.png frame reads green=720 pixels with orange=0 (baseline green=0 on the default palette); SELFTEST=1 expecting the orange row to remain ends EXIT:1. (2) External client-toml reload: writing `$SCRATCH/game/config/overloadedarmorbar-client.toml` behind the port's back (no `/oab` call) with flags on and the default palette, then waiting past the 1 s poll, gives `/oab hud` `empty=5 emptydraw=5` and raises the armor_empty pixel count 9 -> 999, while a same-text rewrite control keeps `emptydraw=0` and 9 pixels; SELFTEST=1 inverts the reload and ends EXIT:1. Unmodded control has no `/oab` readback and 0 orange/green/empty pixels. 22 unit tests, clippy 0 warnings, fmt EXIT:0. Package built twice byte-identical: overloadedarmorbar.hmod 18,011 B, sha256 eac5577d70d2f797f90d3b0c4f8b3eb19844beda91ee8722218abf5c5512f4f1; CHECK/FITS EXIT:0 (ee172b7 made for); hosted GitHub run 51707004191 default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 9 frames read-open against parsed assertions, sha256 recorded, PNGs deleted. The package also refreshes README.md to the 0.1.4 ee172b7 hosted state; no Rust logic changed (config_reloading -> config::loaded and health_hud -> config::snapshot already existed; a unit rule pins the external toml text to empty=5/emptydraw=5 and flags-off emptydraw=0)."""
