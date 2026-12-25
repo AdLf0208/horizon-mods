@@ -1,0 +1,42 @@
+id = "wasmcraft"
+kind = "native-mod"
+name = "wasmCraft"
+summary = "Programmable computers and turtles. Every computer is a sandboxed WebAssembly machine: Lua built in, Rust and C compiled in."
+description = '''
+wasmCraft adds computers, turtles, monitors, disk drives and wireless modems to Horizon.
+
+Place a computer and it boots into a Lua shell with an editor, so you can type `turtle.forward()` and watch a robot move. If you've played ComputerCraft, the APIs will be familiar: turtles dig, build and craft, monitors join into screens up to 8 × 6 blocks, and computers talk over rednet and find themselves with GPS.
+
+Underneath, every computer is a sandboxed WebAssembly machine, and the Lua OS is just its default program. Write programs in Rust or C, compile them to WebAssembly, and they run on the same hardware with the same APIs. A Rust SDK covers turtles, peripherals, rednet and GPS, and Rust and Lua programs share one network. The examples include a fleet of turtles run from a Rust dashboard, and Doom compiled from C.
+
+**What's included**
+
+- Computers with a 51 × 19 colour terminal, a shell, an editor and 1 MB of storage
+- Turtles that move, dig, place, attack, refuel and craft, with tools and modems on either side
+- Monitors with touch, disk drives and floppies, wireless modems, redstone
+- `wasm program.wasm` runs your own WebAssembly programs, which can draw images on the terminal
+- Each computer is capped at 64 MiB of memory and has no Internet access
+
+[Source, guides and examples on GitHub](https://github.com/botBehavior/wasmCraft)
+
+This is an alpha for Minecraft 26.4.1. Guides, the Lua reference, the Rust SDK and the machine interface are documented in the repository.
+
+wasmCraft is not affiliated with ComputerCraft, CC: Tweaked, Mojang Studios or Microsoft.
+'''
+authors = ["botbehavior"]
+owners = ["botBehavior"]
+owner_ids = [48933813]
+license = "Apache-2.0"
+source = "https://github.com/botBehavior/wasmCraft"
+icon = "icons/wasmcraft.png"
+categories = ["technology"]
+tags = ["computers", "turtles", "lua", "computercraft", "programming", "webassembly", "automation"]
+screenshots = ["screenshots/wasmcraft/1.jpg", "screenshots/wasmcraft/2.jpg", "screenshots/wasmcraft/3.jpg", "screenshots/wasmcraft/4.jpg"]
+
+[[versions]]
+version = "0.3.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "wasmcraft-0.3.1.hmod"
+sha256 = "8ed68178bce7a520504ab4d5ac043d67a74a21e772d7585dab4ddbf5cdca33ab"
+changelog = "For Minecraft 26.4.1. Running computers are saved against a crash every five minutes, as documented. Clients and servers must both run 0.3.1; back up your world before moving it from 26.3."
