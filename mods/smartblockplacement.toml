@@ -1,0 +1,69 @@
+id = "smartblockplacement"
+kind = "native-mod"
+name = "Smart Block Placement"
+summary = "Hold the use key to place clean lines of blocks, without stray blocks towards you."
+description = """
+A port of the Fabric mod [Smart Block Placement](https://modrinth.com/mod/smartblockplacement) by Enderium ([source](https://github.com/Ender-Fake/SmartBlockPlacement), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+If you hold the use key in the normal game, a block is placed every few ticks, no matter where you look. Move too slowly and you stack blocks towards your own face. Move too fast and you leave gaps. So most people click once for every block.
+
+Smart Block Placement ties placing to your aim. Hold the use key, move your view along a wall or floor, and a block goes down each time the crosshair reaches a new spot. Hold still and nothing more is placed. Floors, walls and long rows become one calm movement.
+
+## Features
+
+- **Hold and move.** Keep the use key down and move your view. A block is placed as soon as you aim at a new block or a new side. There is no waiting time between blocks, so the line keeps up with your hand.
+- **No stacking towards you.** After a block is placed, the mod does not put the next one on its near side. The row stays one block thick.
+- **Holding still is safe.** Aiming at the same spot does not place again. Let go and press again to start a new line.
+- **Works with either hand.** It works with a block in your main hand or your off hand.
+- **Faster or slower item use.** **Usage Delay** sets how long the game waits between uses while you hold the key on doors, levers and items. It does not slow down block placing.
+- **Creative only.** One switch limits the mod to Creative mode, so Survival plays as normal.
+- **Toggle key.** One key turns it on and off while you play. A message above the hotbar shows the new state, and the choice is saved.
+- **Same config file.** `config/smartblockplacement.properties` is the same as in the Fabric mod.
+
+## Getting started
+
+1. Check that the server you play on allows placement helpers.
+2. Press the grave accent key in a world, or open **Options > Mods > Smart Block Placement > Config** and turn **Smart Placement** on.
+3. Hold a stack of blocks and place the first one of a row.
+4. Keep the use key down and move your crosshair slowly along the row.
+5. Let go to end the line.
+
+## Keys
+
+- **Enable Smart Placement** (Grave accent (`)): Turns smart placement on or off. You can also change this key in the settings screen.
+
+## Multiplayer
+
+Placement helpers can be against a server's rules or set off its anticheat. Check the rules first. It is off until you turn it on. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- The original starts turned on. This port starts turned off, because some servers do not allow it.
+- *Usage Delay* goes back to 4 ticks at each start, as in the original.
+- The Config button is in **Options > Mods**, so you need no extra menu mod.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-smart-block-placement#readme).
+
+**Build requirement.** 2.1.0 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Enderium", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-smart-block-placement"
+icon = "icons/smartblockplacement.png"
+categories = ["game-mechanics", "utility"]
+tags = ["building", "placement", "port"]
+screenshots = ["screenshots/smartblockplacement/wall.jpg", "screenshots/smartblockplacement/start.jpg", "screenshots/smartblockplacement/config.jpg"]
+
+[[versions]]
+version = "2.1.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "smartblockplacement-2.1.0.hmod"
+sha256 = "f9ed4f26cc452d62a23e63dec7d1f5096dec7296f3776dc7f80cbe6380952d2d"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
