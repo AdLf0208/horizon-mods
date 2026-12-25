@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.33"
+published = "2026-12-25"
+game = "26.4.1"
+file = "minecolonies.hmod"
+sha256 = "8278496a9fb5d18385d2a00ed3c586cd4464faf109aba8c790f5881a3b8d4754"
+changelog = """Re-cut at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c (launcher 0.2.123, game 26.4.1; ScreenSlot -> [f32; 2] screen slot positions, ModContainer.facing removed) and carries the Builder's Hut (minecolonies:blockhutbuilder, upstream's *Builder's Hut*, regenerated art, XTX/XBX/XXX recipe with a wooden door): BUILDER_HUT, HUTS 9 -> 10, Job::Builder.building()/building_label(), the tenth hut block-entity type, asset/content/recipe/craft-check generation, and phase W's refusal-without-hut, present, ring-build, survival break/drop and missing assertions plus BUILDER_HUT_SELFTEST; also ships 0.2.32's cook-walk work, which was built but never published. Red 51669396246 (189 passed; 1 failed - the_builder_has_its_own_hut); hosted green 51681204270 (GitHub ubuntu-24.04): 190 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 157,662 B sha256 8278496a9fb5d18385d2a00ed3c586cd4464faf109aba8c790f5881a3b8d4754, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=1 EXIT:1, 8 frames read-open/deleted, SHOT_GATE=PASS; family inversion run 51687063669 (-f selftest_name=builder_hut) PASS + inverted SELFTEST=builder_hut EXIT:1 at '(selftest: must fail) the Builder's Hut must still read missing although it stands'."""
+
+[[versions]]
 version = "0.2.31"
 published = "2026-12-23"
 game = "26.3"
