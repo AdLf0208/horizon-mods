@@ -57,7 +57,7 @@ Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-minihud#readme).
 
-**Build requirement.** 0.41.3-h2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 0.41.3-h3 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["masa and sakura-ryoko", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -68,6 +68,14 @@ icon = "icons/minihud.png"
 categories = ["utility"]
 tags = ["hud", "light-level", "overlay", "technical", "port"]
 screenshots = ["screenshots/minihud/overlay.jpg", "screenshots/minihud/start.jpg", "screenshots/minihud/config.jpg"]
+
+[[versions]]
+version = "0.41.3-h3"
+published = "2026-12-25"
+game = "26.4.1"
+file = "minihud-0.41.3-h3.hmod"
+sha256 = "cab0ba056cb0283c8100fbd004301ff4b219190e6bec236ab1f2f038e9702c5c"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "0.41.3-h2"
