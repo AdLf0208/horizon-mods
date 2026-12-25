@@ -1,31 +1,129 @@
 id = "autopickup"
 kind = "mod"
 name = "AutoPickup"
-summary = "What you break, kill or harvest goes straight into your inventory, and only yours."
+summary = "Instantly collect items from mined blocks directly into your inventory with the AutoPickup mod. Mob loot & more configurable!"
 description = """
-Block drops, mob loot and experience go straight to the player who earned them, instead of lying on the ground.
-
-- Picks up block drops, block XP, mob loot and mob XP. Each can be turned on or off.
-- Loot from a mob several players fought can be split between them.
-- The contents of broken chests, chest boats and minecarts go to whoever broke them.
-- If your inventory is full, what doesn't fit drops as usual.
-- `/autopickup gui` opens a menu with your own settings. Operators also get the server's settings and each player's overrides.
-
-It runs on the server side only: single player, a LAN host or a dedicated server. Players who join don't need it. Java players who have the Java version can use its own settings screen and toggle key.
-
-It works with tree, vein and harvest mods, tested with Panda's Falling Tree's, Vein Miner, Horizon Ultimine, Tree Feller, VeinSweep, Prismine, Right Click Harvest and Right-Click Crops. Items go to the inventory, not into a backpack.
-
-**Multiplayer:** it only works where the host has installed it, and does nothing on other servers. Some servers may disallow mods like this, so check the rules first.
+**AutoPickup** is a highly configurable server-side mod that automates the collection of items and experience orbs. It features a multi-tier permission system and extensive mod compatibility to ensure drops are attributed to the correct players, even when using vein and tree mining mods or engaging in group combat.
 
 This is the Horizon version of my Java mod, [Simple AutoPickup](https://github.com/Lukarbonite/AutoPickup), with the same settings, commands and config files.
-"""
+
+**Multiplayer:** it only works where the host has installed it, and does nothing on other servers. Players who join don't need it. Some servers may disallow mods like this, so check the rules first.
+
+## ✨ Features
+
+### Core Functionality
+
+- **🎒 Seamless Collection:** Items from broken blocks and mob kills are instantly added to your inventory
+- **⭐ Smart Experience Handling:** Experience is held for a moment, so tools take durability damage *before* Mending activates
+- **🚀 Lag-Free:** Collected items and experience never spawn as entities, reducing server load
+- **📦 Overflow Protection:** If your inventory is full, what doesn't fit drops as usual
+- **🔧 Granular Control:** Toggle individual features independently via commands or the menu
+
+### Advanced Features
+
+- **👥 Mob Loot Splitting:** Share mob drops and XP with the other players who fought the mob
+- **🎮 Per-Player Permissions:** Server admins can override settings for specific players
+- **🛶 Boats and Minecarts:** Break a chest boat or chest minecart and everything inside goes to you too
+- **🔌 Extensive Mod Compatibility:** Works automatically with Panda's Falling Tree's, Vein Miner, Horizon Ultimine, Right Click Harvest and more
+- **🚜 Farm-Safe:** Only picks up what your own actions break. Automated farms running nearby are never siphoned into your inventory
+- **☕ Java Friendly:** Java players can join with or without the Java mod. If they have it, its own settings screen and toggle key work here too
+
+## ⚙️ Configuration
+
+AutoPickup uses a flexible three-tier permission system:
+
+1. **Server Defaults:** Global fallback settings
+2. **Admin Overrides:** Per-player forced settings (highest priority)
+3. **Player Preferences:** Individual player choices (only if the server allows them)
+
+### 🖥️ Configuration Menu
+
+Use `/autopickup gui`. It works for every player, even without the mod. Operators can also change the server's settings and each online player's overrides there.
+
+In worlds you own, your settings are also in **Options > Mods > AutoPickup > Config**.
+
+**Settings available:**
+
+- Master Toggle
+- Block Item Pickup (also covers item frames, shearing, boats and minecarts)
+- Block Experience Pickup
+- Mob Loot Pickup
+- Mob Experience Pickup
+- Split Mob Loot (share drops with the other attackers)
+- Split Mob XP (share experience with the other attackers)
+
+**Note:** Your own settings only apply if the server admin has enabled the corresponding "Allow" setting for that feature.
+
+### 📜 Commands
+
+| Command | Description |
+|:--|:--|
+| `/autopickup` | Display the server's settings and your own, and where each value comes from |
+| `/autopickup gui` | Open the configuration menu |
+| `/autopickup global <key> <true/false> [silent]` | Set a server value (operators) |
+| `/autopickup setPlayerConfig <targets> <key/all> <true/false/reset> [silent]` | Operators set overrides for any player. Other players can set their own preferences, if allowed |
+
+Keys are not case sensitive, and `silent` suppresses the confirmation message.
+
+| Key | Description | Default |
+|:--|:--|:--|
+| `master` | Master toggle: disables the mod entirely if false | `true` |
+| `blocks` | Autopickup items from broken blocks | `true` |
+| `blockXp` | Autopickup experience from broken blocks | `true` |
+| `mobLoot` | Autopickup loot from killed mobs | `false` |
+| `mobXp` | Autopickup experience from killed mobs | `false` |
+| `splitMobLoot` | Share mob loot among attackers | `false` |
+| `splitMobXp` | Share mob XP among attackers | `false` |
+
+For `global`, each key also has an `allow_` version, such as `allow_mobLoot`, that lets players choose that setting themselves. They are all `true` by default. When one is `false`, the server value applies to every player who has no override.
+
+### 📂 Configuration Files
+
+- **Server Config:** `config/autopickup/global_config.json`
+- **Player Overrides:** `config/autopickup/player_overrides.json`
+- **Player Preferences:** `horizon-mod-data/autopickup/preferences/<player-uuid>.json`, inside the world's folder
+
+## ✅ Compatibility
+
+AutoPickup hooks into core Minecraft mechanics and works seamlessly with most mods out of the box. These have been tested:
+
+| Mod | Notes |
+|:--|:--|
+| **Panda's Falling Tree's** | The whole tree is collected when you cut it |
+| **Tree Feller** | The whole felled tree is collected |
+| **Vein Miner** | The whole vein or shape is collected |
+| **Horizon Ultimine** | All ultimined blocks are collected |
+| **VeinSweep** | The whole vein is collected |
+| **Prismine** | The whole vein or shape is collected |
+| **Right Click Harvest** | Right-click crop harvests are picked up |
+| **Right-Click Crops** | Right-click crop harvests are picked up |
+
+Other mods work too if they break blocks as the player, or drop everything on a block the player just broke or clicked.
+
+**Note:** Items go to the inventory, not into a backpack. A pickup upgrade like the one in Sophisticated Backpacks doesn't see them.
+
+## 🎮 Mob Loot Splitting
+
+When **Split Mob Loot** or **Split Mob XP** is enabled, rewards from mob kills are shared among participants:
+
+1. **Damage Tracking:** The mod tracks the last 10 unique players who damaged each mob
+2. **Eligibility Check:** Only players who are online, not spectating and in the same dimension as the killer take part. They need **Master**, the **Mob Pickup** feature and its **Split** feature enabled
+3. **Distribution:** Items and experience are split evenly, and the killer receives any remainder. Items that don't fit in inventories drop at the mob's location
+
+**Example:** Players A (killer), B and C all damaged a zombie. All three have Master and Mob Loot on, but only A and B have Split Mob Loot on. A and B share the loot, and C gets nothing because they disabled splitting.
+
+## 📜 License
+
+This project is licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0). You are free to use it in modpacks, modify it for personal use, and distribute modified versions (which must also be AGPL-3.0).
+
+Found a bug? [Report it on GitHub](https://github.com/Lukarbonite/AutoPickup/issues)."""
 authors = ["Lukarbonite"]
 owners = ["lukehinojosa"]
 owner_ids = [89804715]
 license = "AGPL-3.0-only"
 source = "https://github.com/Lukarbonite/AutoPickup/tree/multi-version/horizon"
 icon = "icons/autopickup.png"
-categories = ["utility", "game-mechanics"]
+categories = ["utility", "mobs", "game-mechanics"]
 tags = ["port", "server-side", "loot", "inventory"]
 
 [[versions]]
