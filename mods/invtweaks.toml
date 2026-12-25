@@ -16,6 +16,13 @@ icon = "icons/invtweaks.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.10"
+published = "2026-12-25"
+game = "26.4.1"
+file = "invtweaks.hmod"
+sha256 = "2bb784b2f931ef686edfa4c057b8b9d0aea82dee86305c80c419969ddc6bbe85"
+changelog = """invtweaks 0.1.10: selftest-marker and /OTHER grid proof slice at the ee172b7 pin (game 26.4.1, mixins 4b21053b), no Rust product code change (src/lib.rs and src/runtime.rs byte-identical to 0.1.9; 61 tests; 0 clippy warnings); the 0.1.10 package now also packs LICENSE-NOTICE.md (the 0.1.9 archive was packed on the temporary moreoverlays override repo and omitted it). Harness: every one of the ten e2e families now prints the compacted `(selftest: must fail); (selftest, must fail)` marker from its inverted assertion and accepts SELFTEST=1 or SELFTEST=<family>; a new FAMILY=other-grid leg proves the vertical /OTHER grid order (D9-A1v -> apple slot 35, stone slot 26, 9/10 empty) and the /OTHER condense destination (D9-A1: 18+30 stone -> slot 35 = 48) with an unmodded control; FAMILY=all matrix mode runs all ten families in one hosted run. Hosted red 51685520579 (inverted leg failed without the compacted marker -> workflow failure), single-family greens 51687669430 (sort), 51691616007 (other-grid), 51695294529 (quickstack), final green 51710234148 (FAMILY=all, SELFTEST_NAME=1: fmt EXIT:0, clippy 0 warnings, 61 tests, package x2 byte-identical, check/fits ee172b7 made for, default+control PASS/EXIT:0 on all 10 families, inverted matrix EXIT:1 with FAIL ... ((selftest: must fail); (selftest, must fail)) on all 10, SHOT_GATE=PASS 10 frames read-open, verdict recorded, PNGs deleted); package 35,772 B sha256 2bb784b2f931ef686edfa4c057b8b9d0aea82dee86305c80c419969ddc6bbe85, verify-sdk-package 1/1. Full slice record in ports/invtweaks/notes.md and var/migration/slice-invtweaks-hy4.md."""
 
 [[versions]]
 version = "0.1.9"
