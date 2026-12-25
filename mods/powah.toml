@@ -34,6 +34,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "power"]
 
 [[versions]]
+version = "0.2.78"
+published = "2026-12-25"
+game = "26.4.1"
+file = "powah.hmod"
+sha256 = "9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0"
+changelog = """0.2.78 — the magmator's and the thermo generator's tank and FE gauge hover tooltips, on top of 0.2.77 at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1. Package powah.hmod, 922,273 B, sha256 9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0 (built twice byte-identical, BUILD_CMP=identical; cargo horizon-mod check EXIT:0; fits --build ee172b7 EXIT:0). Hosted Tier G green run 51692684609 (ladder=success e2e=success): fmt EXIT:0, 266 unit tests passed, clippy EXIT:0 with 0 warnings, default tools/e2e.sh PASS + EXIT:0 across every carried recipe and machine family at 26.4.1, inverted SELFTEST=magmatortanktooltip EXIT:1 with the (selftest: must fail) marker (the magmator tank hover drew 1120 text pixels over 587 plain). Hovering the magmator's 14 x 65 lava tank shows Fluid: Lava / Stored: 1,000/4k mB / Gain: 10k FE/100 mb and its 14 x 39 FE gauge shows Stored: 5,000/20k FE / Generates: 20 FE/t / Max Extract: 80 FE/t; the thermo generator's coolant tank shows Coolant: Water / Stored: 1,000/4k mB / Temp: 0 C and its FE gauge the same three lines; a plain-point hover shows none. Tank fluid code and map value travel as two extra menu data slot pairs (data_slots 8 -> 12). 47 frames captured in the same default e2e leg, SHOT_GATE=PASS, all 47 read-open against the parsed assertions, verdict + sha256 hashes recorded at ports/_shared/evidence/powah/shots-51692684609/read-verdict.txt, PNGs deleted locally. Evidence in var/migration/slice-powah-hy4.md."""
+
+[[versions]]
 version = "0.2.77"
 published = "2026-12-24"
 game = "26.4.1"
