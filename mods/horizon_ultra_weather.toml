@@ -6,6 +6,8 @@ summary = "Native WGSL skies, weather appearance, water, soft shadows and local 
 description = """
 Beta shader-only pack for Horizon Nightly 2026-12-13 (7ec3f5b), shader API 0.2. Frozen R22 graphics payload tested on RTX 3060 Ti Raster; final metadata-only repack has identical graphics files. Vendor-neutral interface; other GPUs untested.
 Includes configurable skies, water optics, wet materials, adaptive exposure and local emissive bloom. Standard grass. No bundled game files, DLSS/FSR, or weather simulation mod. Based on Daybreak 0.4.1 by hildlabs (MIT notice retained: https://github.com/hildlabs/horizon-shaders/releases/tag/v0.4.1), via Polaris and Rain Pass. Project noncommercial licence permits free unmodified sharing and explicitly grants the Horizon registry hosting/review permission.
+
+Cinematic gallery and [22-second gameplay trailer (1080p, MP4)](https://github.com/neposredstvennok73-prog/horizon-ultra/releases/download/v0.8.0-beta.r22/Horizon-Ultra-Weather-R22-Trailer-1080p-compact.mp4); genuine R22 Raster screenshots and footage captured on RTX 3060 Ti at the highest Cinematic preset. No post-processing or ray tracing.
 """
 authors = ["Zetnik", "Astra / Kontur", "hildlabs (Daybreak)"]
 owners = ["neposredstvennok73-prog"]
@@ -15,6 +17,8 @@ source = "https://github.com/neposredstvennok73-prog/horizon-ultra"
 icon = "icons/horizon_ultra_weather.png"
 categories = ["semi-realistic", "shadows"]
 tags = ["shadows", "water", "bloom", "clouds", "rain"]
+
+screenshots = ["screenshots/horizon_ultra_weather/01-jungle-coast.jpg", "screenshots/horizon_ultra_weather/04-golden-hour.jpg", "screenshots/horizon_ultra_weather/02-shoreline.jpg", "screenshots/horizon_ultra_weather/03-rainfall.jpg", "screenshots/horizon_ultra_weather/05-starlit-coast.jpg"]
 
 [[versions]]
 version = "0.8.0"
