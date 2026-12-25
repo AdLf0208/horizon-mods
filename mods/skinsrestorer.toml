@@ -11,7 +11,7 @@ SkinsRestorer lets players on a Horizon server change their skin. A stored skin 
 
 The lookup runs in the background on the server tick, so the server never waits on Mojang. Skins are stored in `config/skinsrestorer/skins.json`.
 
-This is a server-side native mod for the Horizon mod API. It is made for Nightly `7ec3f5b` (2026-12-13), a signed build with the `player_login_profile` hook and the `profiles` service from horizon-rust/horizon#18587. It is based on SkinsRestorer and licensed under GPL-3.0.
+This is a server-side native mod for the Horizon mod API. It is made for Nightly `0342a42` (2026-12-25), a signed build with the `player_login_profile` hook and the `profiles` service from horizon-rust/horizon#18587. It is based on SkinsRestorer and licensed under GPL-3.0.
 """
 authors = ["cakePhone"]
 owners = ["cakePhone"]
@@ -61,3 +61,16 @@ RURHsQhWQuIBjDwxeeSWZkjvbhU4yUXm6pJWbXmzC+DWYVP03utJHG9a/ugyIW95ZLhZA4pyxxB0WIJv
 trusted comment: timestamp:1797639752	file:skinsrestorer-1.0.3.hmod	hashed
 RlXUZae/ydQt+kaLcDpjoxQYl8GB6RYS/q8AKaZCBlQR5PDk27sNupd/ZtfloN99ej5rWeTUOVclmuSUuq/rAA=="""
 changelog = "Rebuilt against Nightly 7ec3f5b (2026-12-13). Relaxes exact dependency pins so yanked crates no longer block lock updates, refreshes Cargo.lock to match the Nightly's dependency graph, and pins the new SDK. Same /skin commands and login-time skin replacement."
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "skinsrestorer-1.1.0.hmod"
+sha256 = "492e6516b916b3667a3d4c617bb12e5c19cb8753055ec1cc1a1d84d5f065354f"
+signature = """
+untrusted comment: signature from minisign secret key
+RURHsQhWQuIBjFVu4N4uUoqSCwZsZ/lxAMpcEHDNHNjqG4x4GsbdkSv7UDYCQUpelsk7S1LpBIZZbXL+fHHDwVBN/B2iK9vRqQI=
+trusted comment: timestamp:1798239559	file:skinsrestorer-1.1.0.hmod	hashed
+JBQAHHwkvelVbebTAqJ/gHJoHmfCD4yOlRbntCLUUjGBEcIXg1mCO0dnuCJNzdkgX3bYnNbnJs+xkcrPsTRtBA=="""
+changelog = "Rebuilt against Nightly 0342a42 (2026-12-25) for Minecraft 26.4.1. No mod code changes were needed: same /skin commands and login-time skin replacement."
