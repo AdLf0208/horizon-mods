@@ -69,7 +69,7 @@ Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-litematica#readme).
 
-**Build requirement.** 0.29.2-h2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 0.29.2-h3 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["masa and sakura-ryoko", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -80,6 +80,14 @@ icon = "icons/litematica.png"
 categories = ["utility"]
 tags = ["schematic", "building", "litematic", "port"]
 screenshots = ["screenshots/litematica/house.jpg", "screenshots/litematica/front.jpg", "screenshots/litematica/materials.jpg", "screenshots/litematica/menu.jpg", "screenshots/litematica/config.jpg"]
+
+[[versions]]
+version = "0.29.2-h3"
+published = "2026-12-25"
+game = "26.4.1"
+file = "litematica-0.29.2-h3.hmod"
+sha256 = "213efccaab4d3db1b8b59132a15e52833d6e9f8e7f0b62930fa4a74e9995352c"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "0.29.2-h2"
