@@ -57,7 +57,7 @@ Ported along with it: [TRender](https://github.com/tr7zw/TRender) by tr7zw (MIT)
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-item-swapper#readme).
 
-**Build requirement.** 1.0.0-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 1.0.0-horizon.2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["tr7zw", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -68,6 +68,14 @@ icon = "icons/itemswapper.png"
 categories = ["utility", "storage"]
 tags = ["inventory", "building", "hotbar", "port"]
 screenshots = ["screenshots/itemswapper/palette.jpg", "screenshots/itemswapper/wheel2.jpg", "screenshots/itemswapper/config.jpg"]
+
+[[versions]]
+version = "1.0.0-horizon.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "itemswapper-1.0.0-horizon.2.hmod"
+sha256 = "933b58b164bf782e848ec37c5e8ed0704fd944cd0cfacb1fa60379c3a5d5c1b7"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "1.0.0-horizon.1"

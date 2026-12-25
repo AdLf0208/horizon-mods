@@ -62,7 +62,7 @@ Ported along with it: [libIPN](https://codeberg.org/Inventory-Profiles-Next-Mod/
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-inventory-profiles-next#readme).
 
-**Build requirement.** 2.3.8-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 2.3.8-h2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["blackd and jsnimda", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -73,6 +73,14 @@ icon = "icons/inventoryprofilesnext.png"
 categories = ["storage", "utility"]
 tags = ["inventory", "sorting", "port"]
 screenshots = ["screenshots/inventoryprofilesnext/before-after.jpg", "screenshots/inventoryprofilesnext/config.jpg"]
+
+[[versions]]
+version = "2.3.8-h2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "inventoryprofilesnext-2.3.8-h2.hmod"
+sha256 = "965ec18f0d45c700edfb9a460e09cf9cb9d652fd0c7a7d2bd0d56d336452df49"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "2.3.8-h1"

@@ -55,7 +55,7 @@ The original's licence, CC BY-NC-SA 4.0, does not allow commercial use, so neith
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-jade#readme).
 
-**Build requirement.** 26.3.5-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 26.3.5-h2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["Snownee", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -66,6 +66,14 @@ icon = "icons/jade_port.png"
 categories = ["utility"]
 tags = ["hud", "tooltip", "information", "port"]
 screenshots = ["screenshots/jade_port/chest.jpg", "screenshots/jade_port/furnace.jpg", "screenshots/jade_port/horse.jpg", "screenshots/jade_port/config.jpg"]
+
+[[versions]]
+version = "26.3.5-h2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "jade_port-26.3.5-h2.hmod"
+sha256 = "2e616025f741bf284b92a8a7a3b2e68d836076c6f398014b90d96b608a5091d6"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "26.3.5-h1"
