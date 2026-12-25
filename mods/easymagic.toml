@@ -20,6 +20,14 @@ categories = ["magic"]
 tags = ["homestead", "port"]
 
 [[versions]]
+version = "0.4.3"
+published = "2026-12-25"
+game = "26.4.1"
+file = "easymagic.hmod"
+sha256 = "34c164fde6abfc593ea03f97cf4ee340e80473c3b17ac83459e140298402be28"
+changelog = "For Minecraft 26.4.1 (Nightly 2026-12-25, 0342a42). A reopened enchanting table shows the item and lapis it kept again: Horizon opens the table through another function now, which the mod's hook has moved to. Tables that are gone drop what they kept in every part of a level that Horizon ticks on its own thread. 0.4.2 stays the version for 26.3."
+
+[[versions]]
 version = "0.4.2"
 published = "2026-12-10"
 game = "26.3"
