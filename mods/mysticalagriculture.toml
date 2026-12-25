@@ -21,6 +21,14 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "essence"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-25"
+game = "26.4.1"
+file = "mysticalagriculture.hmod"
+sha256 = "1f40873250311f26531556a3b9d53331c1e00bd3dc871219e8128dbf15f6d328"
+changelog = """The supremium growth accelerator (tier 5, range 45): on its scheduled tick it steps the first bonemealable block in the column y+2..=47 above it, drops itself when broken, and is crafted from supremium essence, stones and a supremium gemstone (3 at a time); the supremium gemstone (prosperity gemstone + 2 supremium essence) is carried with it. The awakened supremium accelerator stays blocked on awakened supremium essence (the awakening altar is not ported). Hosted proof at SDK ee172b7 / game 26.4.1: TDD red run 51682868145 (24 passed; 2 failed on the two new supremium range tests, EXIT:101), green run 51684138152 (fmt/unit 26 passed/clippy 0 warnings/package build x2 byte-identical/check/fits EXIT:0, default e2e PASS + EXIT:0 with accelerated age 2 > control age 0, crop 48 above stayed 0, 1-of-itself break and all recipes with empty controls, inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=39). Package 368752 bytes, sha256 1f40873250311f26531556a3b9d53331c1e00bd3dc871219e8128dbf15f6d328."""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-25"
 game = "26.4.1"
