@@ -50,7 +50,7 @@ Ported along with it: [Where Is It](https://github.com/JackFred2/WhereIsIt) by J
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-chest-tracker#readme).
 
-**Build requirement.** 2.8.4 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 2.8.4-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["JackFred", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -61,6 +61,14 @@ icon = "icons/chesttracker.png"
 categories = ["storage", "utility"]
 tags = ["chests", "search", "inventory", "port"]
 screenshots = ["screenshots/chesttracker/list.jpg", "screenshots/chesttracker/found.jpg", "screenshots/chesttracker/barrel.jpg"]
+
+[[versions]]
+version = "2.8.4-h1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "chesttracker-2.8.4-h1.hmod"
+sha256 = "0ccd02644f15619ec2e01996c12147efd93ea56bfcd25c33982b1375eaa796b0"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "2.8.4"

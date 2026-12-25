@@ -45,7 +45,7 @@ Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnoth
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-chatshot#readme).
 
-**Build requirement.** 1.0.11 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 1.0.11-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["DeDiamondPro", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -56,6 +56,14 @@ icon = "icons/chatshot.png"
 categories = ["social", "utility"]
 tags = ["chat", "screenshot", "clipboard", "port"]
 screenshots = ["screenshots/chatshot/button.jpg", "screenshots/chatshot/chat.jpg"]
+
+[[versions]]
+version = "1.0.11-h1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "chatshot-1.0.11-h1.hmod"
+sha256 = "f41262f2946d66c27b84e58f3ff5d305674aeae5171e123f53e9cfac04b3e050"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "1.0.11"

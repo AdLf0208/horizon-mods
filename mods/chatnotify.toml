@@ -51,7 +51,7 @@ Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) 
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-chat-notify#readme).
 
-**Build requirement.** 3.104.2-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 3.104.2-horizon.2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["TerminalMC", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -62,6 +62,14 @@ icon = "icons/chatnotify.png"
 categories = ["social", "utility"]
 tags = ["chat", "notifications", "sound", "port"]
 screenshots = ["screenshots/chatnotify/name.jpg", "screenshots/chatnotify/options.jpg"]
+
+[[versions]]
+version = "3.104.2-horizon.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "chatnotify-3.104.2-horizon.2.hmod"
+sha256 = "d4b94c5c908727e5fac5ed9392276970954a434436429eb3fb8b1da42135c809"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "3.104.2-horizon.1"
