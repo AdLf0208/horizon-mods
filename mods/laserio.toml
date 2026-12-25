@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-25"
+game = "26.4.1"
+file = "laserio.hmod"
+sha256 = "f2cca26bae85982b0b6b0def14fd3b572f3b744caaadfad6997467e29eae49db"
+changelog = """0.2.37: a sensor card now takes its threshold from its count filter entry (count:<item-id>:<n>), upstream's `getFilterAmt` read by `LaserNodeBE.senseItems`: the sensed amounts of the stacks that rule accepts are matched at least n, or exactly n when the card's exact flag is set via `/laserio countfilter`, while cards without a count entry keep the port-owned threshold int. Proven in game on the W rig (5 dirt dark, 10 dirt lit under count:minecraft:dirt:10, 12 dirt dark under exact and lit again at-least, with a failing SELFTEST_SENSORFILTERCOUNT inversion) on the ee172b7 / 26.4.1 pin."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-25"
 game = "26.4.1"
