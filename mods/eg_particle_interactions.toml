@@ -50,7 +50,7 @@ Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnoth
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-particle-interactions#readme).
 
-**Build requirement.** 0.10.5 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 0.10.5-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["Enchanted_Games", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -61,6 +61,14 @@ icon = "icons/eg_particle_interactions.png"
 categories = ["decoration"]
 tags = ["particles", "visual", "effects", "port"]
 screenshots = ["screenshots/eg_particle_interactions/leaves.jpg", "screenshots/eg_particle_interactions/place.jpg", "screenshots/eg_particle_interactions/config.jpg"]
+
+[[versions]]
+version = "0.10.5-h1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "eg_particle_interactions-0.10.5-h1.hmod"
+sha256 = "7e74b96d753151940597e60fd5f297d2d475fce82ac3740de15607f7b65b882c"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "0.10.5"
