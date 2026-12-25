@@ -353,6 +353,49 @@ def entry_texts(base, head, main):
     return changes, path, [b""] * 3
 
 
+HOLDS = {
+    "label": "the needs-changes label is still present",
+    "review": "a reviewer with write access still requests changes",
+}
+
+
+class ReviewHold(Refused):
+    def __init__(self, reason):
+        self.reason = reason
+        super().__init__(HOLDS[reason])
+
+
+def review_api(*args):
+    # A missing answer is an operational failure, not a normal policy refusal.
+    try:
+        return gh("api", *args)
+    except Refused as e:
+        raise RuntimeError("could not verify review holds") from e
+
+
+def review_hold(repo, n, pr):
+    if any(label["name"].lower() == "needs-changes" for label in pr["labels"]):
+        return "label"
+    # REST returns reviews in submission order. A comment or a new commit does
+    # not clear a request. Only the same account's verdict replaces it.
+    rows = review_api("--paginate", f"repos/{repo}/pulls/{n}/reviews?per_page=100",
+                      "--jq", ".[] | {state, id: .user.id, login: .user.login}")
+    pending = {}
+    for line in rows.splitlines():
+        review = json.loads(line)
+        if review["state"] == "CHANGES_REQUESTED":
+            pending[review["id"]] = review["login"]
+        elif review["state"] in ("DISMISSED", "APPROVED"):
+            pending.pop(review["id"], None)
+    for uid, login in pending.items():
+        if not login:
+            continue  # Deleted account.
+        access = json.loads(review_api(f"repos/{repo}/collaborators/{login}/permission"))
+        if access["permission"] in ("admin", "write", "maintain") and access["user"]["id"] == uid:
+            return "review"
+    return ""
+
+
 def decide(env):
     if env["RUN_EVENT"] != "pull_request" or env["RUN_PATH"] != ".github/workflows/check.yml":
         raise Refused(f"not a pull request's check ({env['RUN_EVENT']}, {env['RUN_PATH']})")
@@ -362,7 +405,7 @@ def decide(env):
     lines = gh("api", "--paginate", f"repos/{repo}/pulls?state=open&base=main&per_page=100", "--jq",
                ".[] | {number, sha: .head.sha, repo: .head.repo.full_name, ref: .head.ref}")
     n = pick([json.loads(line) for line in lines.splitlines() if line], sha, env["HEAD_REPO"], env["HEAD_BRANCH"])
-    pr = json.loads(gh("api", f"repos/{repo}/pulls/{n}"))
+    pr = json.loads(review_api(f"repos/{repo}/pulls/{n}"))
     if (pr["state"], pr["base"]["ref"], pr["head"]["sha"]) != ("open", "main", sha):
         raise Refused(f"#{n} is not open into main at {sha}")
     if pr.get("draft"):
@@ -383,6 +426,9 @@ def decide(env):
     id_, kind, versions = eligible(changes, *texts, blob(main, "revoked.toml"), pr["user"]["id"], *lists, native)
     out = {"pr": n, "kind": KINDS[kind], "id": id_, "base": main}
     out.update({k: blob_id(main, p) for k, p in authorizing(id_, kind == NATIVE).items()})
+    hold = review_hold(repo, n, pr)
+    if hold:
+        return {**out, "hold": hold}
     if kind == NATIVE:
         pins = released_pins()
         if not pins:
@@ -461,7 +507,7 @@ def merge(env):
     directly, which could name the parent, would not pass the required `check`. So main is fetched once, the decision
     is authorized at that commit (its blobs of the entry, revoked.toml and the owner lists are the decided ones, and
     the live pull request is open into main, not a draft, at the checked head), and the call follows at once. The
-    window left is that call's own latency, under a second; the workflow's `owner-update-merge` group runs one merge
+    label and review reads are also non-atomic with the merge. The workflow's `owner-update-merge` group runs one merge
     at a time, so no other owner update lands in it. A maintainer's push in it would still be squashed under: so after
     the merge its parent is read, and when that is not the authorized commit the decision is checked again there,
     together with the commit's changes (only the entry) and the pull request's base. Anything wrong fails the job
@@ -473,8 +519,11 @@ def merge(env):
     main = fetch_main()
     paths = authorizing(d["id"], d["native"] == "true")
     blobs = {k: blob_id(main, p) for k, p in paths.items()}
-    pr = json.loads(gh("api", f"repos/{repo}/pulls/{d['pr']}"))
+    pr = json.loads(review_api(f"repos/{repo}/pulls/{d['pr']}"))
     authorize(d, main, blobs, pr, repo)
+    hold = review_hold(repo, d["pr"], pr)
+    if hold:
+        raise ReviewHold(hold)
     result = json.loads(gh("api", "-X", "PUT", f"repos/{repo}/pulls/{d['pr']}/merge", "-f", "merge_method=squash",
                            "-f", f"sha={d['sha']}", token=env["MERGE_TOKEN"]))
     commit = str(result.get("sha", ""))
@@ -496,11 +545,15 @@ RULES = re.compile(r"R[0-9]{1,2}(,R[0-9]{1,2})*")
 MARKER = "<!-- native-auto-merge -->"
 
 
-def report_plan(mode_, verdict, rules, merged, sha, head, repo):
+def report_plan(mode_, verdict, rules, merged, sha, head, repo, hold=""):
     """The comment on a native update that did not merge by itself and whether to label it `needs-review`, or None
     when there is nothing to say: it merged, the switch is off, or the pull request's head is no longer `sha` (the
     run for the new head reports). Fixed text: only the mode, the verdict, rule ids and the commit."""
-    if merged == "true" or head != sha or mode_ not in ("shadow", "on"):
+    if merged == "true" or head != sha:
+        return None
+    if hold in HOLDS:
+        return f"{MARKER}\nThis update at {sha} waits for a reviewer because {HOLDS[hold]}.", True
+    if mode_ not in ("shadow", "on"):
         return None
     rules = rules if RULES.fullmatch(rules) else ""
     if verdict not in ("pass", "refused") or (verdict == "refused" and not rules):
@@ -539,7 +592,7 @@ def report(env):
                   'if .state == "open" and (.merged | not) then .head.sha else "" end').strip()
 
     plan = report_plan(mode(env.get("NATIVE_AUTO_MERGE", "")), env.get("VERDICT", ""), env.get("RULES", ""),
-                       env.get("MERGED", ""), sha, head(), repo)
+                       env.get("MERGED", ""), sha, head(), repo, env.get("HOLD", ""))
     if plan is None:
         return "nothing to report"
     body, label = plan
@@ -668,6 +721,9 @@ def main():
         try:
             commit, problems = merge(os.environ)
         except (Refused, subprocess.CalledProcessError) as e:
+            if isinstance(e, ReviewHold):
+                with open(output, "a") as f:
+                    f.write(f"hold={e.reason}\n")
             message = f"#{os.environ.get('PR', '?')} waits for a reviewer: {e}"
             print(message)
             with open(summary, "a") as f:
@@ -713,7 +769,7 @@ def main():
         f.write(f"sha={os.environ['HEAD_SHA']}\n")
         f.writelines(f"{k}={v}\n" for k, v in out.items())
     with open(summary, "a") as f:
-        what = "the package check decides" if out.get("native") else "every rule holds"
+        what = HOLDS.get(out.get("hold")) or ("the package check decides" if out.get("native") else "every rule holds")
         f.write(f"#{out['pr']}: an owner's update of {out['kind']}; {what}.\n")
     return 0
 

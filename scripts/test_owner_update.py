@@ -395,7 +395,7 @@ class MainNative(unittest.TestCase):
 D = {"pr": "5", "sha": "3" * 40, "base": "4" * 40, "id": "pack", "native": "true", "entry": "1" * 40,
      "revoked": "2" * 40, "owners": "6" * 40, "transfers": "7" * 40}
 BLOBS = {k: D[k] for k in ("entry", "revoked", "owners", "transfers")}
-LIVE = {"state": "open", "merged": False, "draft": False, "base": {"ref": "main", "repo": {"full_name": "o/r"}},
+LIVE = {"labels": [], "state": "open", "merged": False, "draft": False, "base": {"ref": "main", "repo": {"full_name": "o/r"}},
         "head": {"sha": "3" * 40}}
 
 
@@ -442,13 +442,18 @@ class Merge(unittest.TestCase):
         self.assertRegex(ou.landed(D, main, [main], {}, changes, {**after, "base": {"ref": "x"}})[0],
                          "did not merge into main")
 
-    def merged(self, live=LIVE, blobs=BLOBS, after_parent="8" * 40):
+    def merged(self, live=LIVE, blobs=BLOBS, after_parent="8" * 40, reviews=()):
         calls = []
 
         def gh(*args, token=None):
             calls.append((args, token))
             if args[:3] == ("api", "-X", "PUT"):
                 return json.dumps({"merged": True, "sha": "c" * 40})
+            if args[:3] == ("api", "--paginate", "repos/o/r/pulls/5/reviews?per_page=100"):
+                return "\n".join(json.dumps(dict(id=i, login=str(i), state=state)) for i, state in reviews)
+            if args[1].startswith("repos/o/r/collaborators/"):
+                uid = int(args[1].split("/")[-2])
+                return json.dumps(dict(permission="write" if uid == 1 else "read", user=dict(id=uid)))
             if args == ("api", "repos/o/r/pulls/5"):
                 return json.dumps(live if len(calls) == 1 else {"merged": True, "base": {"ref": "main"}})
             raise AssertionError(args)
@@ -476,7 +481,47 @@ class Merge(unittest.TestCase):
         put = [(args, token) for args, token in calls if "PUT" in args]
         self.assertEqual(put, [(("api", "-X", "PUT", "repos/o/r/pulls/5/merge", "-f", "merge_method=squash", "-f",
                                  "sha=" + "3" * 40), "app")])
-        self.assertEqual([token for _, token in calls if _ is not put[0][0]], [None, None])
+        self.assertEqual([token for _, token in calls if _ is not put[0][0]], [None, None, None])
+
+    def test_decision_holds_before_native_inspection(self):
+        env = dict(RUN_EVENT="pull_request", RUN_PATH=".github/workflows/check.yml", GH_REPO="o/r",
+                   HEAD_REPO="o/f", HEAD_BRANCH="x", HEAD_SHA=D["sha"], NATIVE_AUTO_MERGE="on")
+        pr = {**LIVE, "user": {"id": 42}, "labels": [{"name": "needs-changes"}]}
+        run = dict(id=1, name="check", app={"slug": "github-actions"}, status="completed", conclusion="success")
+        api = [json.dumps(dict(number=5, sha=D["sha"], repo="o/f", ref="x")), json.dumps(pr),
+               json.dumps({"check_runs": [run]}), "a" * 40]
+        with mock.patch.object(ou, "gh", side_effect=api), mock.patch.object(ou, "fetch_main", return_value=D["base"]), \
+                mock.patch.object(ou, "git", return_value=D["sha"].encode()), mock.patch.object(ou, "listed"), \
+                mock.patch.object(ou, "blob"), mock.patch.object(ou, "blob_id", return_value="b" * 40), \
+                mock.patch.object(ou, "entry_texts", return_value=([], PATH, [b""] * 3)), \
+                mock.patch.object(ou, "eligible", return_value=("pack", ou.NATIVE, ["1.1.0"])):
+            decision = ou.decide(env)
+        self.assertEqual(decision["hold"], "label")
+        self.assertNotIn("native", decision)
+        self.assertNotIn("pins", decision)
+
+    def test_review_api_outage_fails_the_job(self):
+        with mock.patch.object(ou, "gh", side_effect=ou.Refused("503")), self.assertRaises(RuntimeError):
+            ou.review_hold("o/r", 5, LIVE)
+
+    def test_label_added_after_decision(self):
+        with self.assertRaisesRegex(ou.ReviewHold, "needs-changes"):
+            self.merged(live={**LIVE, "labels": [{"name": "needs-changes"}]})
+
+    def test_outsider_cannot_block_or_release(self):
+        request = (1, "CHANGES_REQUESTED")
+        self.merged(reviews=[(2, "CHANGES_REQUESTED")])
+        with self.assertRaisesRegex(ou.ReviewHold, "write access"):
+            self.merged(reviews=[request, (1, "COMMENTED"), (2, "APPROVED")])
+        for state in ("APPROVED", "DISMISSED"):
+            self.merged(reviews=[request, (1, state)])
+
+    def test_hold_report_is_bound_to_the_head(self):
+        for hold, reason in ou.HOLDS.items():
+            body, label = ou.report_plan("off", "", "", "", D["sha"], D["sha"], "o/r", hold)
+            self.assertIn(reason, body)
+            self.assertTrue(label)
+            self.assertIsNone(ou.report_plan("on", "", "", "", D["sha"], "a"*40, "o/r", hold))
 
     def test_no_merge_call_when_the_authorization_fails(self):
         for live, blobs in (({**LIVE, "draft": True}, BLOBS), (LIVE, {**BLOBS, "owners": "9" * 40})):

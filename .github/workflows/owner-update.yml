@@ -50,6 +50,7 @@ jobs:
       pull-requests: read
       checks: read
     outputs:
+      hold: ${{ steps.decide.outputs.hold }}
       pr: ${{ steps.decide.outputs.pr }}
       sha: ${{ steps.decide.outputs.sha }}
       kind: ${{ steps.decide.outputs.kind }}
@@ -152,7 +153,7 @@ jobs:
     # A native update only when its packages passed and the switch is on; `inspect` is skipped for the others.
     if: >-
       ${{ !cancelled() && github.event_name == 'workflow_run' && needs.decide.result == 'success'
-      && needs.decide.outputs.pr != '' && (needs.decide.outputs.native != 'true'
+      && needs.decide.outputs.hold == '' && needs.decide.outputs.pr != '' && (needs.decide.outputs.native != 'true'
       || (vars.NATIVE_AUTO_MERGE == 'on' && needs.inspect.result == 'success'
       && needs.inspect.outputs.verdict == 'pass')) }}
     runs-on: ubuntu-latest
@@ -161,6 +162,7 @@ jobs:
       contents: read
       pull-requests: write
     outputs:
+      hold: ${{ steps.merge.outputs.hold }}
       merged: ${{ steps.merge.outputs.merged }}
     env:
       GH_REPO: ${{ github.repository }}
@@ -223,7 +225,7 @@ jobs:
     needs: [decide, inspect, merge]
     # always(): a merge that was cancelled still gets its comment. queue: max keeps every waiting report: a slower
     # run for an older head must not displace the current head's, and it writes nothing once it sees the new head.
-    if: ${{ always() && github.event_name == 'workflow_run' && needs.decide.outputs.native == 'true' }}
+    if: ${{ always() && github.event_name == 'workflow_run' && (needs.decide.outputs.native == 'true' || needs.decide.outputs.hold || needs.merge.outputs.hold) }}
     concurrency:
       group: owner-update-report-${{ needs.decide.outputs.pr }}
       queue: max
@@ -250,6 +252,7 @@ jobs:
           NATIVE_AUTO_MERGE: ${{ vars.NATIVE_AUTO_MERGE }}
           VERDICT: ${{ needs.inspect.outputs.verdict }}
           RULES: ${{ needs.inspect.outputs.rules }}
+          HOLD: ${{ needs.merge.outputs.hold || needs.decide.outputs.hold }}
           MERGED: ${{ needs.merge.outputs.merged }}
         run: python3 -I scripts/owner_update.py report
 
