@@ -1,0 +1,34 @@
+id = "modmenu_unofficial"
+kind = "native-mod"
+name = "Mod Menu - (Unofficial)"
+summary = "Unofficial port of Mod Menu: a searchable list of your mods with their details, links, updates and settings."
+description = '''
+Unofficial Horizon port of [Mod Menu](https://modrinth.com/mod/modmenu) 21.0.3 (MIT) by Prospector, haykam821, gniftygnome, TerraformersMC and contributors. They did not make this port and do not support it.
+
+- A list of your mods, with a search box, sorting and filters.
+- The description, authors, links and licence of each, and a button to its settings.
+- A mark on the mods that have an update in the Horizon registry.
+- Mods can add badges, a parent and links with `[properties]` in their manifest; the README lists them.
+
+What differs from the original: the colours are those of the Horizon launcher, and updates come from the Horizon registry.
+
+## Network
+
+The Horizon registry is read for updates; an option turns it off. Links open in your browser. Nothing else is sent.
+'''
+authors = ["Kriby45"]
+owners = ["Kriby45"]
+owner_ids = [357443224]
+license = "MIT"
+source = "https://github.com/Kriby45/modmenu-horizon"
+icon = "icons/modmenu_unofficial.png"
+categories = ["utility"]
+tags = ["port", "menu", "settings"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "modmenu_unofficial-1.0.0.hmod"
+sha256 = "2f028638503f062be92229156f2eaaadf12198aaad8a42d42b963b01cde69473"
+changelog = "First version."
