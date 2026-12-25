@@ -8,15 +8,14 @@ A calculator in the chat with Minecraft shortcuts: `/calc 2*sb+5`, or just `=2*s
 - Math with `stack`, `sb`, `dub`, `ans`, your own variables and functions; green results copy on click.
 - Stacks and shulker boxes, portal coordinates, distances, farm rates, item sorters, comparator signals, redstone timing, piglin bartering.
 - Crafting plans with the crafting table, furnace and stonecutter, counting what you carry (shulker boxes and bundles included).
-- A tracker on the HUD for several goals, with saved projects.
+- A tracker on the HUD for several goals, with saved projects; `/calc track` lists them.
 - Remembers what you saw in containers you opened (on your computer only): `/calc find <item>`.
+- Misspelled an item? The answer suggests the right one, and a click corrects the command.
 - Optional, unbound keys to plan or track the item under the cursor.
 
 **Multiplayer:** client side only. The HUD, the container memory and the `=` shortcut send nothing to the server; `/calc share` sends your last result to chat when you run it. Some servers may disallow helper mods, so check a server's rules first. The `=` shortcut (off by default), the HUD and the container memory each have a switch in the mod's settings.
 
-The features and command names follow [CalcMod](https://modrinth.com/plugin/calcmod) by js802025 (MIT); none of its code is used. No game data is part of the package: recipes and the barter loot table are read from your own game while you play. The icon is Ionicons' `calculator-outline` (MIT).
-
-**Pinned to `f1bb66f`**, a Horizon build with a published signed SDK (`sdk-f1bb66f`).
+The features and command names follow [CalcMod](https://modrinth.com/plugin/calcmod) by js802025 (MIT); none of its code is used. No game data is part of the package: recipes and the barter loot table are read from your own game. The barter odds need a single-player world opened once; after that they work on servers too.
 """
 authors = ["ZiQu-dev"]
 owners = ["ZiQu-dev"]
@@ -26,6 +25,14 @@ source = "https://github.com/ZiQu-dev/horizon-calculator"
 icon = "icons/calc_is_short_for_calculator.png"
 categories = ["utility"]
 tags = ["calculator", "crafting", "hud", "quality-of-life"]
+
+[[versions]]
+version = "0.4.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "calc_is_short_for_calculator-0.4.0.hmod"
+sha256 = "1f5506596a0c5e8886856e98b2119231b4f6f7a2dffb312de492d9ea68157617"
+changelog = "For Minecraft 26.4.1, pinned to ee172b7b26ebc080a62d0914363e5e3c4de68c84. Suggests the right item for a misspelled one, lists goals with /calc track and barter odds with /calc barter list, reads the barter table on 26.4.1, hides the tracker under the open chat, corrects the help about the = shortcut, new icon."
 
 [[versions]]
 version = "0.3.5"
