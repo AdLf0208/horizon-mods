@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.88"
+published = "2026-12-25"
+game = "26.4.1"
+file = "computercraft.hmod"
+sha256 = "71124d48afc2f5f7b247ac9549f33f2ba4efe487d7451957113b0460f345bbd2"
+changelog = """0.2.88: follows a metamethod-local alias of a field of the __index function's own first parameter in the Lua subset's assignment-intermediate __index resolution. The first-parameter origin now carries its field path (origin_is_first_parameter no longer requires an empty path); the assignment walk verifies the answered table against get_at_path(&base, &origin.path) and continues the store at origin.path plus the remaining keys, while a live check at return publication drops an origin whose parameter field was replaced during the call. So `local t=setmetatable({v={}},{__index=function(p) local x=p.v return x end}) t.a.b=1 print(t.v.b)` prints exactly 1 as stock Lua 5.5.1 does; an alias chain, a deep parameter field path, a plain-assignment field source and a field return of a field alias all adopt, while an equal-content twin field, a rebound alias, a distinguishable replaced parameter field and a call-local field alias stay copy-local. Hosted proof run 51698125246 (github, ubuntu-24.04): fmt EXIT:0, clippy EXIT:0 (0 warnings), 581 passed / 0 failed, package 369346 B sha256 71124d48afc2f5f7b247ac9549f33f2ba4efe487d7451957113b0460f345bbd2 built twice byte-identical, check EXIT:0, fits EXIT:0 (ee172b7 made for), default e2e PASS + EXIT:0 with phase CZ, inverted SELFTEST=newindexparamfield FAIL + EXIT:1, SHOT_GATE=PASS (17 frames read-open, verdict recorded, PNGs deleted)."""
+
+[[versions]]
 version = "0.2.87"
 published = "2026-12-25"
 game = "26.4.1"
