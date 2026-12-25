@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.45"
+published = "2026-12-25"
+game = "26.4.1"
+file = "framedblocks.hmod"
+sha256 = "2d45a89c14bda7e877f7c3a64d0f07997a2cab0994d58fda0ee585ef1090c5c9"
+changelog = """FramedBlocks 0.2.45 — campaign-pin re-cut to Horizon ee172b7 / horizon-mixins 4b21053b / game 26.4.1 (launcher 0.2.123). No Rust product change: src/lib.rs and src/runtime.rs are byte-identical to 0.2.43; the manifest [native] pins moved c666da0/26.3 -> ee172b7/26.4.1 and version 0.2.44 -> 0.2.45, .horizon/sdk staged from sdk/ee172b7, and the in-game harness defaults re-pointed to the ee172b7 shared ctl and the prepared 26.4.1 resources. Harness repairs for the 26.4.1 run: phase 22 clears the collapsible fixture cell with setblock air and asserts it is air, tp_home verifies the [100,200,102] viewpoint before the applicator clicks, and phase 24's open/withdraw clicks aim at the explicit up face of 100 199 102. Hosted proof (run 51698325368, branch test/github-actions-framedblocks head 464041ec): fmt EXIT:0; cargo test 208 passed, 0 failed; clippy -D warnings EXIT:0 (0 warnings); package built twice byte-identical 243,228 B sha256 2d45a89c14bda7e877f7c3a64d0f07997a2cab0994d58fda0ee585ef1090c5c9; cargo horizon-mod check EXIT:0 (native-1/ee172b7/4b21053b for 26.4.1); fits EXIT:0 (ee172b7 made for); default e2e PASS + E2E EXIT:0 with SHOT_GATE=PASS frames=103; inverted SELFTEST FAIL + E2E EXIT:1. All 35 frames and phases 1-55 proven in game at 26.4.1 (including slab edge, divided slope, reload, applicator, recipe and drop legs). Frames divsl-both.png (sha256 7cf275fa520209cc9ebcd93d20ebc9ffbc3dbce87ed5f4adcb23f73fb903de70) and slabcorner-corner.png (sha256 a958b0c72b938f01579e6136594a87711d8a993117d681e9b711962ae2755b64) read-open, verdict agrees with parsed counts, PNGs deleted."""
+
+[[versions]]
 version = "0.2.43"
 published = "2026-12-23"
 game = "26.3"
