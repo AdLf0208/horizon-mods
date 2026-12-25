@@ -56,7 +56,7 @@ Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker#readme).
 
-**Build requirement.** 1.1.0-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 1.1.0-h2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["LXYan2333 and ItsTheLemon", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -67,6 +67,14 @@ icon = "icons/bedrock_miner.png"
 categories = ["utility"]
 tags = ["bedrock", "automation", "mining", "port"]
 screenshots = ["screenshots/bedrock_miner/done.jpg", "screenshots/bedrock_miner/area2.jpg", "screenshots/bedrock_miner/config.jpg"]
+
+[[versions]]
+version = "1.1.0-h2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "bedrock_miner-1.1.0-h2.hmod"
+sha256 = "884ae18d08c4f9dc6f5651fe41decccdd33c379ccf259a641b6ac2a4eaac9563"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "1.1.0-h1"
