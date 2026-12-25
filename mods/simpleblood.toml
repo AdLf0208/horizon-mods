@@ -48,7 +48,7 @@ Simple Blood is all rights reserved. Lythroo [gave permission](https://github.co
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-simple-blood#readme).
 
-**Build requirement.** 1.4.0 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 1.4.0-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["Lythroo", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -59,6 +59,14 @@ icon = "icons/simpleblood.png"
 categories = ["decoration", "utility"]
 tags = ["blood", "particles", "combat", "visual", "port"]
 screenshots = ["screenshots/simpleblood/mobs.jpg", "screenshots/simpleblood/wall.jpg", "screenshots/simpleblood/water.jpg", "screenshots/simpleblood/config.jpg", "screenshots/simpleblood/compare.jpg"]
+
+[[versions]]
+version = "1.4.0-h1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "simpleblood-1.4.0-h1.hmod"
+sha256 = "ae39b0ffa97bbb1568a8ae2e4aebd3a6cd5e847aab3eca78e677a5ace655a5b0"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42). Fixed: it can now be built together with other mods that patch the same functions, such as Jade and Litematica."
 
 [[versions]]
 version = "1.4.0"

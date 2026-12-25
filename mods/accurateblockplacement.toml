@@ -48,7 +48,7 @@ Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) 
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-accurate-block-placement#readme).
 
-**Build requirement.** 1.4.9 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 1.4.9-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["Clayborn, Flourick, KadTheHunter and contributors", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -59,6 +59,14 @@ icon = "icons/accurateblockplacement.png"
 categories = ["utility"]
 tags = ["building", "placement", "port"]
 screenshots = ["screenshots/accurateblockplacement/compare.jpg", "screenshots/accurateblockplacement/config.jpg"]
+
+[[versions]]
+version = "1.4.9-h1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "accurateblockplacement-1.4.9-h1.hmod"
+sha256 = "98e54e2ed65d5c8081539bd5e39e10c8b91ab7a7bd49597c9bbf58116eba0ed7"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "1.4.9"
