@@ -49,7 +49,7 @@ Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) 
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-betterf3#readme).
 
-**Build requirement.** 20.0.0-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 20.0.0-horizon.2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
 """
 authors = ["cominixo and TreyRuffy", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -60,6 +60,14 @@ icon = "icons/betterf3_port.png"
 categories = ["utility"]
 tags = ["f3", "debug", "hud", "port"]
 screenshots = ["screenshots/betterf3_port/f3.jpg", "screenshots/betterf3_port/modules.jpg", "screenshots/betterf3_port/menu.jpg"]
+
+[[versions]]
+version = "20.0.0-horizon.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "betterf3_port-20.0.0-horizon.2.hmod"
+sha256 = "1440971ba47cafb763be131915490e150636f624e39ce52cbd64be5d711ff419"
+changelog = "The code that reads the date now has a Windows version. Before, the mod could not be built on Windows. Nothing else changed."
 
 [[versions]]
 version = "20.0.0-horizon.1"
