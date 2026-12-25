@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-25"
+game = "26.4.1"
+file = "bhc.hmod"
+sha256 = "c056313bd11476c37a054736303d47ba3dfd0b91905707e14950ef26f9863039"
+changelog = """bhc 0.2.12 — the Heart Amulet and Soul Amulet land at pin ee172b7 (game 26.4.1). Items bhc:heart_amulet (four canister slots) and bhc:soul_heart_amulet (five: red, yellow, green, blue, soul), carried with the jar's MIT textures, models, lang and the bhc:heart_amulets tag; recipes: heart_amulet from 3 glass (#c:glass_blocks/colorless) + 2 string (#c:strings) + any heart (#c:hearts), and soul_heart_amulet shapeless from heart_amulet + bhc:soul_heart_crystal (upstream's custom bhc:amulet_shapeless carried as vanilla crafting_shapeless). Each amulet is a real 4/5-slot item container whose colour canister slots appear on the survival inventory through the pin's mod inventory-slot surface (MenusRegistrar::inventory_slot + a PlaceProvider over ItemPlace::Nested); while an amulet is carried its container is the authority for the health bonus (2 health per stored canister, the existing bhc:extra_health formula), with the inventory scan as the fallback when none is carried. Also re-cut to Horizon ee172b7 + horizon-mixins 4b21053b, game 26.4.1. Hosted Tier G run 51709218290 (github, success): 69 tests passed, 0 clippy warnings, package built twice byte-identical 83,412 B sha256 c056313bd11476c37a054736303d47ba3dfd0b91905707e14950ef26f9863039, check+fits exit 0, default e2e PASS EXIT:0 (heart amulet with four red canisters in its red slot and an empty inventory -> max health 28; four more carried outside add nothing; soul amulet with four red + one soul -> 30; both recipes crafted), inverted SELFTEST FAIL EXIT:1, two read-open frames."""
+
+[[versions]]
 version = "0.2.11"
 published = "2026-12-16"
 game = "26.3"
