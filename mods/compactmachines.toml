@@ -38,6 +38,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-25"
+game = "26.4.1"
+file = "compactmachines.hmod"
+sha256 = "55decc90a5c5b0919efda592f45cd4a953944ec9b705e7f7f754095c16a46835"
+changelog = """Carry `minecraft:custom_name` through a machine: a `new_machine` (or bound `machine`) item placed with the vanilla `minecraft:custom_name` component saves that text component as its block entity's `"CustomName"` NBT (the jar's `applyImplicitComponents`/`saveAdditional`), keeps it through a room click, rebind or dye, and copies it back onto the machine's drop as `minecraft:custom_name` (the jar's `getCloneItemStack`/`collectImplicitComponents`); an unnamed machine's drop carries no custom name. Hosted proof on 26.4.1 at ee172b7 (run 51707961566, 99 unit tests, fmt/clippy clean, package built twice byte-identically 132481 B sha256 55decc90a5c5b0919efda592f45cd4a953944ec9b705e7f7f754095c16a46835, check/fits exit 0): the e2e gives a named `new_machine`, places it, asserts `data get block 0 100 0 CustomName` reads "Bedroom Vault Machine", breaks it in survival and asserts the drop carries `minecraft:custom_name` with that text while a plain machine's drop carries none (the differential); SELFTEST=1 inverts the named-drop expectation and ends EXIT:1; 7 frames read-open with verdict recorded."""
+
+[[versions]]
 version = "0.2.33"
 published = "2026-12-25"
 game = "26.4.1"
