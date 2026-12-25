@@ -35,6 +35,14 @@ categories = ["storage"]
 tags = ["port", "storage"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-25"
+game = "26.4.1"
+file = "storagedelight.hmod"
+sha256 = "78d97eb4fc5cc91c9cad4d8a219481801d6f339e3ce526a61c29a743a662f5a8"
+changelog = """storagedelight 0.2.7: re-cut to Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1 (fixed the two ee172b7 breaking items: ModContainer.facing removed, Screen.slots reshaped to Vec<Option<[f32; 2]>> with empty-slot icons moved to ScreenExtras). Package 899,493 B sha256 78d97eb4fc5cc91c9cad4d8a219481801d6f339e3ce526a61c29a743a662f5a8, two hosted builds byte-identical, CHECK_EXIT=0, FITS_EXIT=0 (ee172b7 made for), 34 unit tests passed. Creative-mode tab server catalog: /storagedelight catalog on + reload builds minecraft:apple,storagedelight:oak_drawer,minecraft:stick via edit_creative_mode_tab_contents around the carried base tab; harness now scrolls the mod tab to row 0 before the screenshot. Hosted green run 51682717876 (GitHub ubuntu-24.04): 34 passed/0 failed, fmt/clippy EXIT:0 with 0 warnings, default e2e PASS EXIT:0 (169/169 blocks, fuel, comparator, all 169 recipes, catalog), inverted SELFTEST EXIT:1 (including selftest-creativetab), 14 frames read-open with sha256 verdicts recorded and PNGs deleted, SHOT_GATE=PASS. Blocked rows at this pin: on-screen marker row blocked(no-client-catalog-rebuild) (/reload rebuilds only the logical server's catalog, functions.rs:726; client update_catalog_permissions needs permission >= 2, 0 in survival launch), piglin anger blocked(no piglin-anger surface), creative search #tag blocked(no mod-item tag search), and ctl screen .title remains a deviation (no setter for the block-owned menu; the drawn title is upstream's). Red runs 51653660604 (compile), 51654427585 (fmt), 51454050656/51659589240/51667064303/51668896627/51678531515 (pin-gap isolation)."""
+
+[[versions]]
 version = "0.2.6"
 published = "2026-12-23"
 game = "26.3"
@@ -73,5 +81,4 @@ published = "2026-11-18"
 game = "26.3"
 file = "storagedelight.hmod"
 sha256 = "991ffada5cf8b646226b4cf9db74a336a72ae4b1967d692c1867db398737869d"
-changelog = "First publication in the SDK format."
-
+changelog = """First publication in the SDK format."""
