@@ -22,6 +22,14 @@ icon = "icons/createconnected.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.17"
+published = "2026-12-25"
+game = "26.4.1"
+file = "createconnected.hmod"
+sha256 = "3014befebea9c6c244d394f36535d2ea22389e98848d395d89565a1f949e3f75"
+changelog = """createconnected 0.1.17: the inverted clutch is carried with its redstone-driven powered state and both shapeless conversion recipes against create_reborn:clutch. Its powered state follows hasNeighborSignal(pos) through InvertedClutchPart::neighbor_changed_v2, and Met::InlineClutch / clutch_couples make it relay rotation along its axis only while powered — the inverse of the parent clutch's powered=false pass condition. Both 2x2 conversion recipes craft in game, a lever on/off differential drives the pin fwd then stop with exact /ccp readout, the parent clutch differential passes fwd unpowered and stops powered, and survival pickaxe loot drops exactly 1. Upstream's 1.21.1 recipe-ingredient object and loot-table condition shape were corrected to 26.4.1 forms. 66 unit tests (5 new). Hosted green run 51693081424 (GitHub ubuntu-24.04): fmt EXIT:0, 66 tests EXIT:0, clippy 0 warnings EXIT:0, package x2 identical 77,566 B sha256 3014befebea9c6c244d394f36535d2ea22389e98848d395d89565a1f949e3f75, check EXIT:0, fits EXIT:0 (ee172b7), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 9 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.1.16"
 published = "2026-12-24"
 game = "26.4.1"
