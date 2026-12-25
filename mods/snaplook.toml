@@ -1,0 +1,34 @@
+id = "snaplook"
+kind = "mod"
+name = "SnapLook"
+summary = "Hold V to glide out to the third-person back view; let go to glide back."
+description = """
+Hold a key to see yourself from behind, and let go to return. It is the F5 back view, reached without cycling.
+
+- **Hold V** to glide out to third person, release to glide back to the view you came from.
+- Rebind the key, turn the glide off, or set its speed (0.05 to 0.5 seconds) in **Options > Mods > SnapLook > Config**.
+- Pressing F5 while holding takes over until you press the key again.
+
+The camera stops at the same distance as F5 and keeps the game's collision with blocks.
+
+**What it does not do:** it sends nothing over the network, reads no files and adds no blocks, items or entities.
+The "may add blocks, items, mob effects and entity types" notice comes from a capability every mod has to declare.
+
+It is a client-side WebAssembly mod, built for Horizon Nightly 2026-12-25 (`0342a42`).
+"""
+authors = ["Kartvya69"]
+owners = ["Kartvya69"]
+owner_ids = [148194098]
+license = "MIT"
+source = "https://github.com/Kartvya69/SnapLook/tree/v0.1.1"
+icon = "icons/snaplook.png"
+categories = ["utility"]
+tags = ["camera", "third-person", "perspective", "keybind"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "snaplook.hmod"
+sha256 = "5b73a2f92247fb190b7df1894bf4a80b732a032c3ee0409fa80ffbc511cab387"
+changelog = "First listed release: hold a key for the third-person back view, with an optional short glide."
