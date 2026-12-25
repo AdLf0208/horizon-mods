@@ -52,7 +52,7 @@ Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) 
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-reacharound#readme).
 
-**Build requirement.** 1.4.2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 1.4.2-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["spAnser", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -63,6 +63,14 @@ icon = "icons/reacharound.png"
 categories = ["game-mechanics", "utility"]
 tags = ["building", "placement", "bridging", "port"]
 screenshots = ["screenshots/reacharound/outline.jpg", "screenshots/reacharound/config.jpg"]
+
+[[versions]]
+version = "1.4.2-h1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "reacharound-1.4.2-h1.hmod"
+sha256 = "762909f916c191b0e632e995947840f8cfcf014ff4f0ec6d43592270c68b00b4"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "1.4.2"

@@ -41,7 +41,7 @@ Some servers may not allow some of these features, and an anticheat may flag the
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-no-chat-restrictions#readme).
 
-**Build requirement.** 1.4.0-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 1.4.0-horizon.2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["Aizistral", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -52,6 +52,14 @@ icon = "icons/nochatrestrictions.png"
 categories = ["utility", "social"]
 tags = ["chat", "multiplayer", "port"]
 screenshots = ["screenshots/nochatrestrictions/sent.jpg", "screenshots/nochatrestrictions/chat_options.jpg"]
+
+[[versions]]
+version = "1.4.0-horizon.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "nochatrestrictions-1.4.0-horizon.2.hmod"
+sha256 = "76d96154a8832e5514f5bc8c388ca8e7536bde7d2207e0d4c85f5b4fc7a2d695"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "1.4.0-horizon.1"
