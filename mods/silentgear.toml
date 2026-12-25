@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-25"
+game = "26.4.1"
+file = "silentgear.hmod"
+sha256 = "ff0246329ef6b89965a4f083b8dfc123d1866ee08ee151dd20827da1ab912b03"
+changelog = """Re-cut to campaign pin Horizon ee172b7 / mixins 4b21053b / launcher 0.2.123 (game 26.4.1) and landed the station armour chain's helmet with lining: carried the jar's data/silentgear/recipe/gear/helmet_plates.json (helmet blueprint + five materials -> silentgear:helmet_plates) and data/silentgear/recipe/gear/helmet_with_lining.json (plates + lining part type -> silentgear:helmet), and made a bare silentgear:lining stand for the jar's leather lining so the armour fold sees its lining part. Proven in game at a vanilla crafting table: helmet blueprint + five iron ingots compounds one silentgear:helmet_plates carrying silentgear:part with durability 250, harvest_speed 6, enchantment_value 14, harvest_tier iron and five iron materials with the reusable blueprint returned; plates + lining fills the result slot with silentgear:helmet x1 whose server NBT gear component reads durability 165, armor 2, armor_toughness 0 with parts main iron + lining leather, and shift-clicking it out leaves helmet 1, plates 0, lining 0; a sword blade on the helmet recipe reads an empty result slot; SELFTEST=gear-station-helmet inverts that mismatch expectation to EXIT:1. Unit tests 205 passed; hosted ladder + full e2e green; package 252798 B sha256 ff0246329ef6b89965a4f083b8dfc123d1866ee08ee151dd20827da1ab912b03 (two builds byte-identical)."""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-23"
 game = "26.3"
