@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.74"
+published = "2026-12-25"
+game = "26.4.1"
+file = "chisel.hmod"
+sha256 = "2e462f4c1d778fcbaa45b3b078da0f43dc0835a8c731ac16dcdafccdc12f49fe"
+changelog = """**0.2.74 - the creative-tab Append edit lane.** Slice 82 adds the remaining `CreativeTabEdit::Append` mode on the port's own tab and `minecraft:search`, behind `/chisel creativetabedit append` (plus a Search-only `searchappend` mode): a plain `minecraft:flint` control stack is appended at the end of the chisel tab and a distinct named flint stack at the end of Search, with `off` (default) leaving the declared catalog untouched. Hosted proof (run 51691645930, pin ee172b7 / game 26.4.1): fmt/clippy (0 warnings)/236 unit tests `EXIT:0`, package built twice byte-identical (3,783,292 B, sha256 2e462f4c1d778fcbaa45b3b078da0f43dc0835a8c731ac16dcdafccdc12f49fe), check/fits `EXIT:0`, default e2e `PASS` + `EXIT:0`, inverted `SELFTEST=creativetabappend` `FAIL` + `EXIT:1`, `SHOT_GATE=PASS` (30 frames read-open, verdict MATCH, PNGs deleted). Phase 79d reads `built 1295 first chisel:chisel second chisel:array/andesite` and `search 3330 chisel 1 andesite 1` while `tab 1294` stays, and `off` restores `built 1294` / `search 3329`."""
+
+[[versions]]
 version = "0.2.73"
 published = "2026-12-25"
 game = "26.4.1"
