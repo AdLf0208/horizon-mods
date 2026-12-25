@@ -1,0 +1,78 @@
+id = "minihud"
+kind = "native-mod"
+name = "MiniHUD"
+summary = "Shows the info lines you choose and draws overlays such as light levels and ranges in the world."
+description = """
+A port of the Fabric mod [MiniHUD](https://modrinth.com/mod/minihud) by masa and sakura-ryoko ([source](https://github.com/sakura-ryoko/minihud), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+The F3 screen shows far more than you need and hides the game behind it. And some things it never shows: where mobs can spawn, how far your beacon reaches, or where a slime chunk is.
+
+MiniHUD puts only the lines you choose in a corner of your screen. It also draws overlays in the world, such as light levels, ranges, chunk and structure boxes, and building guides. Out of the box you see the real time, your coordinates and facing. Everything else is a switch you turn on.
+
+## Features
+
+- **Info lines.** 64 lines to pick from: FPS, coordinates, speed, light level, biome, server TPS, mob caps, the block or mob you look at, horse stats, furnace XP and more. Each can have its own hotkey.
+- **Light level overlay.** Numbers or markers on blocks show where mobs can spawn.
+- **Range overlays.** See the reach of beacons, conduits and lightning rods.
+- **Chunk overlays.** Slime chunks, region borders, spawn chunks, random tick areas, biome borders, a block grid and spawnable column heights.
+- **Structure boxes.** Outlines of villages, mineshafts, monuments and other structures. Needs singleplayer or a server with Servux.
+- **Shapes.** Draw spheres, circles, boxes, lines, cones and despawn or spawn spheres as building guides. Edit, save, import and export them.
+- **Inventory preview.** Hold Left Alt to see inside a container or mob without opening it, once turned on.
+- **Item tooltips.** Extra lines for bee nests, bundles, food, lodestone compasses and more, and previews of shulker boxes and maps.
+- **Villager info.** Shows trades such as enchanted books above villagers, and zombie cure timers. Needs server data.
+- **Your Fabric setup.** `minihud.json`, `malilib.json` and saved shapes are read and written.
+
+## Getting started
+
+1. Install the mod and join a world. You see a few lines in the top left.
+2. Hold **H** and press **C** to open the settings.
+3. On the info lines tab, turn on the lines you want.
+4. On the renderers tab, turn on for example **overlayLightLevel**.
+5. Press **H** to hide or show everything.
+
+## Keys
+
+- **mainRenderingToggle** (`H`): Shows or hides all of MiniHUD.
+- **openConfigGui** (`H + C`): Opens the settings.
+- **inventoryPreview** (`Left Alt`): Hold to preview a container. Turn on inventoryPreviewEnabled first.
+- **inventoryPreviewToggleScreen** (`Middle click`): Keeps the preview open.
+- **moveShapeToPlayer** (`not set`): Moves a shape to you.
+- **shapeEditor** (`not set`): Opens the shape editor.
+
+## Multiplayer
+
+Overlays that show structures, spawns or other hidden things may not be allowed on some servers. All overlays start off. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- These switches draw nothing, because Horizon has no renderer for them: debugSupportingBlock, debugSkylightSectionsEnabled, debugChunkLoading, debugChunkSectionOctree, debugChunkSectionPaths and debugChunkSectionVisibility.
+- debugDataMainToggle and the 13 debug data views (paths, brains, POI, raids, game events and so on) do nothing.
+- Both numbers in the loaded chunks line are the same.
+- On a server without Servux some lines have no data, such as weather. Structure boxes and villager info do not show there.
+- Structure boxes are limited, so with very many nearby only the closest are drawn.
+
+Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa and sakura-ryoko (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-minihud#readme).
+
+**Build requirement.** 0.41.3-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["masa and sakura-ryoko", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-minihud"
+icon = "icons/minihud.png"
+categories = ["utility"]
+tags = ["hud", "light-level", "overlay", "technical", "port"]
+screenshots = ["screenshots/minihud/light.jpg", "screenshots/minihud/start.jpg", "screenshots/minihud/config.jpg"]
+
+[[versions]]
+version = "0.41.3-h1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "minihud-0.41.3-h1.hmod"
+sha256 = "405d16d6e4564d4157212ddff70b0d937576c86c7cc12059bdcedf504fd28180"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
