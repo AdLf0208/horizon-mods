@@ -1,0 +1,26 @@
+id = "darkmodeeverywhere"
+kind = "native-mod"
+name = "Dark Mode Everywhere"
+summary = "A Horizon port of darkmodeeverywhere."
+description = """
+A port of [darkmodeeverywhere](https://github.com/TeamAOF/DarkModeEverywhere) by Buuz135.
+
+Dark Mode Everywhere 0.1.0 — first publication (client-ui / client tier, MIT, native-mod) on Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123. First workable mechanics family from the jar: the default GUI darkening rule (upstream dark_position_tex DivideFactor 5.5) applied on the client through the stamped screen_render_post hook and DrawContext::fill with straight-alpha black 0xD1000000 over the open screen's container panel. Pure runtime.rs maps the jar's five mode lang keys to divisors and keeps 4 unit tests. 0 jar-derived asset bytes (no shader, lang, mixin or jar icon copied). Hosted proof run 51711477721: fmt EXIT:0, 4/4 tests passed, clippy 0 warnings, package build x2 byte-identical 5,855 B sha256 474bf2aa627837aa4368c3eb569626044e53649bac7a3cf9d604ebe0669a7903, cargo horizon-mod check EXIT:0, fits EXIT:0, default e2e PASS + EXIT:0 (inventory panel mean luminance 139.46 unmodded control vs 25.21 port, ratio 0.1808), inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=2 read-open PASS-VISUAL with PNGs deleted. jar inventory: 39,416 B, 39 entries (18 class, 0 png, 0 data); jar sha256 cbb814b1d7188ada37ec9236a38efabeba0c56a1a36ad750b6bc272049fabbb2.
+"""
+authors = ["Buuz135, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/darkmodeeverywhere"
+icon = "icons/darkmodeeverywhere.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "darkmodeeverywhere.hmod"
+sha256 = "474bf2aa627837aa4368c3eb569626044e53649bac7a3cf9d604ebe0669a7903"
+changelog = """Dark Mode Everywhere 0.1.0 — first publication (client-ui / client tier, MIT, native-mod) on Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123. First workable mechanics family from the jar: the default GUI darkening rule (upstream dark_position_tex DivideFactor 5.5) applied on the client through the stamped screen_render_post hook and DrawContext::fill with straight-alpha black 0xD1000000 over the open screen's container panel. Pure runtime.rs maps the jar's five mode lang keys to divisors and keeps 4 unit tests. 0 jar-derived asset bytes (no shader, lang, mixin or jar icon copied). Hosted proof run 51711477721: fmt EXIT:0, 4/4 tests passed, clippy 0 warnings, package build x2 byte-identical 5,855 B sha256 474bf2aa627837aa4368c3eb569626044e53649bac7a3cf9d604ebe0669a7903, cargo horizon-mod check EXIT:0, fits EXIT:0, default e2e PASS + EXIT:0 (inventory panel mean luminance 139.46 unmodded control vs 25.21 port, ratio 0.1808), inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=2 read-open PASS-VISUAL with PNGs deleted. jar inventory: 39,416 B, 39 entries (18 class, 0 png, 0 data); jar sha256 cbb814b1d7188ada37ec9236a38efabeba0c56a1a36ad750b6bc272049fabbb2."""
