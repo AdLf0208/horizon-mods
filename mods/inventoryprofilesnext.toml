@@ -1,0 +1,83 @@
+id = "inventoryprofilesnext"
+kind = "native-mod"
+name = "Inventory Profiles Next"
+summary = "Sorts and moves items, locks slots and refills your hand when something runs out or breaks."
+description = """
+A port of the Fabric mod [Inventory Profiles Next](https://modrinth.com/mod/inventory-profiles-next) by blackd and jsnimda ([source](https://codeberg.org/Inventory-Profiles-Next-Mod/IPN), AGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Sorting chests by hand takes a long time. A pickaxe breaks in the middle of mining. You shift click the wrong item out of your hotbar.
+
+Inventory Profiles Next handles these chores. Press R to sort what is under your mouse. Scroll to move items. Lock the slots you never want touched. If you turn on auto refill, a new stack or tool is put in your hand when one runs out or is about to break.
+
+## Features
+
+- **Sorting.** Press R or click the sort buttons. Sort normally, in columns or in rows, by name, id or amount, or with your own rule files.
+- **Moving and throwing.** Move all matching items between inventory and chest, or throw them out. Scroll the mouse wheel to move single items or stacks. Hold Shift and left click to swipe items across.
+- **Locked slots.** Hold Left Alt and click a slot to lock it. Locked slots are left alone by sorting, moving and throwing.
+- **Auto refill.** When your stack is used up, a tool is near breaking, armor is near breaking or food runs out, a replacement moves into place. It starts off.
+- **Profiles.** Save sets of gear and switch between them with a key or the bar in the inventory.
+- **Villager trading.** Bookmark trades, then run all bookmarked trades with one key.
+- **Crafting helpers.** A checkbox keeps the crafting grid filled while you craft. Also works with the stonecutter and anvil bulk renaming.
+- **Move the buttons.** An editor lets you place every button where you want it.
+- **Your Fabric files.** Settings, profiles, locked slots and bookmarks in `config/inventoryprofilesnext/` are read and written.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Open your inventory or a chest.
+3. Point at it and press **R** to sort.
+4. Hold **Left Alt** and click a slot to lock it.
+5. Press **R + C** to open all settings. Turn on **Enable Auto Refill** there if you want it.
+
+## Keys
+
+- **Sort Inventory** (`R`): Sorts the part under the mouse.
+- **Move All Items** (`R + T`): Moves matching items to the other side.
+- **Throw All Items** (`R + M`): Throws matching items out.
+- **Scroll Items From Player to Chest** (`Mouse wheel up`): Moves items with the wheel.
+- **Scroll Items From Chest to Player** (`Mouse wheel down`): Moves them back.
+- **Open Config Menu** (`R + C`): Opens the settings.
+- **Show GUI overlay Config** (`R + G`): Lets you move the buttons.
+- **Toggle Auto Refill for the Active Hotbar Slot** (`Left Ctrl + R`): Turns refill off or on for one slot.
+- **Add Global Bookmark** (`B`): Bookmarks a villager trade.
+- **Do Global Trades** (`T`): Runs the bookmarked trades.
+- **Select and Apply Next Profile** (`R + Z`): Switches to the next profile.
+- **Save the current state as "Saved" Profile** (`R + P`): Saves your current gear.
+
+## Multiplayer
+
+It moves items for you, and some servers don't allow that. Refilling your hand starts off. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- A used totem of undying is only replaced in singleplayer, not on servers. Horizon's mod registry requires this.
+- *Enable Auto Refill* and the continuous crafting checkbox start off, because some servers don't allow them. In the Fabric mod they start on.
+- *Enable Update Checks* is in the settings but does nothing. The mod does not contact the author's server.
+- The three debug screens and libIPN's demo screen are left out. There are no Controlify snap points.
+- In your own singleplayer world, items returned from a closing crafting grid can land in an empty locked slot.
+
+Ported along with it: [libIPN](https://codeberg.org/Inventory-Profiles-Next-Mod/libIPN) by blackd and jsnimda (AGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-inventory-profiles-next#readme).
+
+**Build requirement.** 2.3.8-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["blackd and jsnimda", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "AGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-inventory-profiles-next"
+icon = "icons/inventoryprofilesnext.png"
+categories = ["storage", "utility"]
+tags = ["inventory", "sorting", "port"]
+screenshots = ["screenshots/inventoryprofilesnext/before-after.jpg", "screenshots/inventoryprofilesnext/config.jpg"]
+
+[[versions]]
+version = "2.3.8-h1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "inventoryprofilesnext-2.3.8-h1.hmod"
+sha256 = "1119c11109f2ef97d392f26dc4f633b4136fcfe545fa9b690502c4606605fa60"
+changelog = "Made for Horizon Nightly 2026-12-24 (ee172b7)."

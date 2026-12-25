@@ -1,0 +1,85 @@
+id = "tweakeroo_port"
+kind = "native-mod"
+name = "Tweakeroo (1:1 port)"
+summary = "Many small switches for placing and breaking blocks, seeing better, previews and a free camera."
+description = """
+A port of the Fabric mod [Tweakeroo](https://modrinth.com/mod/tweakeroo) by masa and sakura-ryoko ([source](https://github.com/sakura-ryoko/tweakeroo), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+Some things in Minecraft are slow or awkward: placing long rows of blocks, turning a stair the right way, seeing in the dark, or checking what is in a chest. Tweakeroo is a large box of small switches that fix these.
+
+Every tweak starts off. You press X + C, turn on the ones you want, and give them hotkeys if you like. Some tweaks act for you or give you an advantage, so check the rules before you use them on a server.
+
+## Features
+
+- **Better placing.** Fast placement, flexible placement to offset or rotate a block, placement in lines, planes and grids, scaffold placement and more.
+- **Breaking limits.** Break only in a plane, line, column, layer or grid, or only certain block types.
+- **Free camera.** Fly the camera around while your player stays put. Save camera spots as presets.
+- **See better.** Gamma override, clearer water and lava, less darkness, zoom, and invisible entities drawn.
+- **Previews.** Look into containers in the world, and preview shulker boxes, bundles and maps in your inventory.
+- **Hands and hotbar.** Restock an empty stack, switch tools and weapons, swap tools that are almost broken, swap hotbar rows.
+- **Automatic clicks.** Hold or repeat attack and use, or click fast while you hold the button.
+- **Disables.** Turn off things such as fog, rain, particles, the boss bar, the scoreboard or block break cooldown. The menu calls this tab *Yeets*.
+- **The original's settings file.** Your Tweakeroo config from Fabric works here.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Press **X + C** to open the menu.
+3. On the *Tweaks* tab, turn a tweak on.
+4. To switch it while you play, give it a key in the same row.
+
+## Keys
+
+- **openConfigGui** (`X + C`): Opens the menu.
+- **openCameraPresetEditorGui** (`X + P`): Opens the camera presets.
+- **flexibleBlockPlacementOffset** (`Left Ctrl`): Hold to place beside or behind the block, with flexible placement on.
+- **flexibleBlockPlacementRotation** (`Left Alt`): Hold to choose the direction, with flexible placement on.
+- **inventoryPreview** (`Left Alt`): Hold to look into a container, with inventory preview on.
+- **areaSelectionOffset** (`Left Shift`): Used with the area selector.
+- **placementRestrictionModePlane to Layer** (`Z + 1` to `Z + 6`): Plane, face, column, line, diagonal, layer.
+- **Tweak toggles and zoom** (`not set`): Set your own keys in the menu.
+
+## Multiplayer
+
+Some tweaks act for you or give you an advantage, and many servers don't allow those. Every tweak starts off. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- A used totem of undying is only replaced in singleplayer, not on servers. Horizon's mod registry requires this.
+- *tweakSelectiveBlocksRendering* and the *selectiveBlocks* options do nothing.
+- *tweakRenderEdgeChunks*, *tweakPlayerListAlwaysVisible* and *tweakSpectatorTeleport* do nothing.
+- In the Yeets tab, *disableObserver*, *disableSlimeBlockSlowdown* and *disableVillagerTradeLocking* do nothing.
+- *tweakChatBackgroundColor* colors the chat's text box, not the lines behind the messages.
+- *tweakBlockReachOverride* and *tweakEntityReachOverride* only add reach in singleplayer. On a server the server's reach stays the limit.
+- In the Fixes tab, *macHorizontalScroll* and *ravagerClientBlockBreakFix* do nothing.
+- With *clientPlacementValidation* on, a block that cannot stay that way is refused. Other facing directions are not tried.
+- If the game saves its options while your inventory is open, the scale from *tweakCustomInventoryScreenScale* may stay.
+- Free camera cannot show your hands in third person view.
+- Server data through Servux has not been tried with a real Servux server.
+- Not every tweak has been tried in a game yet. MaLiLib is built in, so you do not install it.
+
+Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa and sakura-ryoko (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-tweakeroo#readme).
+
+**Build requirement.** 0.30.2-h2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["masa and sakura-ryoko", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-tweakeroo"
+icon = "icons/tweakeroo_port.png"
+categories = ["utility"]
+tags = ["tweaks", "building", "freecam", "port"]
+screenshots = ["screenshots/tweakeroo_port/gamma.jpg", "screenshots/tweakeroo_port/camera.jpg", "screenshots/tweakeroo_port/config.jpg"]
+
+[[versions]]
+version = "0.30.2-h2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "tweakeroo_port-0.30.2-h2.hmod"
+sha256 = "865bfeb18edd624bb0833e44ee9af0d9b48e4b76dd99be7b5386ff746ecef697"
+changelog = "Made for Horizon Nightly 2026-12-24 (ee172b7)."
