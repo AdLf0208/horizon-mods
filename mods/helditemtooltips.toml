@@ -46,7 +46,7 @@ Ported along with it: [Puzzles Lib and Forge Config API Port](https://github.com
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-held-item-tooltips#readme).
 
-**Build requirement.** 26.3.0-horizon.1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 26.3.0-horizon.2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["Fuzss", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -57,6 +57,14 @@ icon = "icons/helditemtooltips.png"
 categories = ["utility", "equipment"]
 tags = ["hud", "tooltip", "hotbar", "port"]
 screenshots = ["screenshots/helditemtooltips/tooltip.jpg", "screenshots/helditemtooltips/config.jpg"]
+
+[[versions]]
+version = "26.3.0-horizon.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "helditemtooltips-26.3.0-horizon.2.hmod"
+sha256 = "58ce7111e7cdb3d83b1c63903afac273c8aceb04f1d0936f9a9d898d6ec2e805"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "26.3.0-horizon.1"
