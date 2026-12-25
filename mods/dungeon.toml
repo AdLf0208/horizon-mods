@@ -1,0 +1,46 @@
+id = "dungeon"
+kind = "native-mod"
+name = "Dungeon Explorer"
+summary = "A companion for SkyBlock's Catacombs: map, secrets and score, puzzle and terminal solvers, leap menu, timers, and what chests are worth."
+description = '''
+A companion for the Catacombs of Hypixel SkyBlock. `/de` or Right Shift opens its menu. **Everything but the practice terminals is off until you turn it on.**
+
+- The map of the dungeon, its rooms, secrets, score and party.
+- Solvers that show the answer of puzzles, devices and terminals. You make each click yourself.
+- Timers and titles for the fights of floors 6 and 7.
+- What the chests of a run and those at Croesus are worth.
+- A leap menu, a party HUD, and `/termsim` to practise the terminals.
+
+## Multiplayer
+
+**Servers may forbid some of this.** Some features may be disallowed or trigger anticheats on the server you join: read its rules first and turn off what they do not allow. What changes your input, or writes to other players, is off until you turn it on. Nothing is drawn through walls. Not affiliated with Hypixel or Mojang.
+
+Optional switches can refuse a wrong click, leap with a key, write to the party or start the next run. Each is off at first.
+
+## Network
+
+- `hysky.de`: prices; nothing about you is sent.
+- `api.hypixel.net`: the public page of the mayor, without a key.
+
+## Credits
+
+Features inspired by NoammAddons, Odin and Devonian. Developed with Claude: Opus 5.6.
+
+After the features of NoammAddons (Noamm, GPL-3.0), Devonian (DocilElm and Ch1ck3nNeedsRNG, GPL-3.0) and Odin (odtheking, BSD-3-Clause); room columns after dtMap (rice.who, BSD-3-Clause); blood room places from predever. Written anew in Rust; their authors did not make this mod and do not support it. What differs: nothing shows through walls.
+'''
+authors = ["Kriby45"]
+owners = ["Kriby45"]
+owner_ids = [357443224]
+license = "GPL-3.0-or-later"
+source = "https://github.com/Kriby45/dungeon-horizon"
+icon = "icons/dungeon.png"
+categories = ["utility"]
+tags = ["skyblock", "hypixel", "dungeons", "map"]
+
+[[versions]]
+version = "0.1.2-beta"
+published = "2026-12-25"
+game = "26.4.1"
+file = "dungeon-0.1.2-beta.hmod"
+sha256 = "5035f05b6eb3364e06c188cac47cd5d988eda99f25cef5af3a830349c8569364"
+changelog = "First version."
