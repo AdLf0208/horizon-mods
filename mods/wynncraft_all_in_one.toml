@@ -1,0 +1,72 @@
+id = "wynncraft_all_in_one"
+kind = "native-mod"
+name = "Wynncraft All in One (unofficial)"
+summary = "One mod for Wynncraft: map, quests, item rolls, raids, look up, voiced dialogue and weapon moves, with features of Wynntils, WynnExtras and more. Unofficial."
+description = """
+One mod for [Wynncraft](https://wynncraft.com), in place of a folder full of them. **M** opens the map and the settings; every part has its own switch.
+
+**This mod is not made or supported by Wynncraft or by the teams of the mods named below.** Please report its bugs on [its own page](https://github.com/Csanad213/wynncraft-all-in-one-horizon/issues) and not to them.
+
+## Features
+
+- **Map and minimap** with quests, services, caves, gathering nodes, guild territories and waypoints
+- **Quests:** what to do next for the tracked activity, a marker to it, daily and weekly objectives
+- **Items:** roll percentages and ranges, reroll chances, comparing, an item guide, a crafter, a build planner and ability trees
+- **Inventory:** locked slots, favourites, tiers and uses on icons, search in banks, a memory of the bank pages you have opened
+- **Overlays:** health and mana, effect timers, raid times, wars, lootruns and class bars
+- **Lists** over the content book, trade market, seaskipper and guild log
+- **Voiced dialogue** from Voices of Wynn, heard from where the speaker stands
+- **Weapon and body moves** for attacks and all 20 class spells
+- **Look up** for players, guilds, rankings and loot pools
+
+[PORT.md](https://github.com/Csanad213/wynncraft-all-in-one-horizon/blob/main/PORT.md) says what was left out, and what has been checked on Wynncraft and what has not.
+
+## Minecraft versions
+
+The mod runs in Horizon, which is made for Minecraft 26.4.1, and works on servers from **1.21.11 to 26.4.1**: Horizon translates what an older server sends before the mod reads it. Checked on Wynncraft as 26.4.1 and as 1.21.11; the versions between use the same translation and have not been tried one by one. It is not a Fabric or Forge mod, so it can't be put into Minecraft: Java Edition itself.
+
+## Multiplayer: check the server's rules first
+
+This mod is made for a multiplayer server. **Some of its features may not be allowed on a server or may trigger an anticheat, so check the server's rules before you join with it.** These change your input and are off until you turn them on in the settings:
+
+- one-press spell keys (one spell for each press, no repeating)
+- holding back healing potions while your health is high
+- the click guard in guild raids
+
+## Network
+
+- `audio.voicesofwynn.com`: the recording of each line of dialogue, as an NPC says it. **On by default**, so that server sees your address and which lines you hear. Turn it off under Settings, Chat, Voices.
+- `api.wynncraft.com`: when you look something up.
+- `api.wynnpool.com`: item weights, off by default.
+
+It sends nothing else. There is no telemetry.
+
+## Credits
+
+- [Wynntils](https://github.com/Wynntils/Wynntils) (LGPL-3.0): map, waypoint, quest, party, inventory, tooltip and overlay features ported to Rust; icons and map borders
+- [WynnExtras](https://github.com/JulianH06/WynnExtras) by JulianH06 (GPL-3.0): raid, bank, war, look up, crafter and other features ported to Rust
+- [Voices of Wynn](https://github.com/Team-VoW/WynncraftVoiceProject) (AGPL-3.0): the list of recordings; the recordings are not in the mod
+- [Wynntils Static-Storage](https://github.com/Wynntils/Static-Storage) (MIT): map pictures and places
+- [WynnVista](https://github.com/bob10234/WynnVista) by bob10234 (MIT): places of the distant scenery
+
+WynnAnimated, WynnHandScale, Wynnventory, Weather Changer and ItemPhysic Lite gave ideas for some features. Those parts are written anew, with none of their code, pictures or other files.
+
+The [notices](https://github.com/Csanad213/wynncraft-all-in-one-horizon/blob/main/assets/wynncraft_all_in_one/notice.txt) list each part with its licence.
+"""
+authors = ["Csanad213"]
+owners = ["Csanad213"]
+owner_ids = [237392283]
+license = "GPL-3.0-only AND LGPL-3.0-only AND AGPL-3.0-only AND MIT"
+source = "https://github.com/Csanad213/wynncraft-all-in-one-horizon"
+icon = "icons/wynncraft_all_in_one.png"
+categories = ["utility"]
+tags = ["wynncraft", "map", "minimap", "quests", "hud", "tooltips", "port"]
+screenshots = ["screenshots/wynncraft_all_in_one/tracker.jpg", "screenshots/wynncraft_all_in_one/content-book.jpg", "screenshots/wynncraft_all_in_one/market.jpg", "screenshots/wynncraft_all_in_one/seaskipper.jpg", "screenshots/wynncraft_all_in_one/quests.jpg", "screenshots/wynncraft_all_in_one/spells.jpg"]
+
+[[versions]]
+version = "0.19.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "wynncraft_all_in_one.hmod"
+sha256 = "78b3c95d68e4a2362efb269f85aef91e54d4ee6f5ce2c4adfa84f21af8119256"
+changelog = "First version in the registry. Made for Horizon Nightly 2026-12-25 (0342a42)."
