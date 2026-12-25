@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.63"
+published = "2026-12-25"
+game = "26.4.1"
+file = "extended_industrialization.hmod"
+sha256 = "1b468fb13d4436b896971d8448d0d073530c32a31132ab8e01e1fd48bddf3950"
+changelog = """Re-cut at Horizon ee172b7 (game 26.4.1, launcher 0.2.123) and carried the farmers' output auto-extract: a formed farmer now has a saved output face (farmerout <pos> <face>) and pushes its occupied output slots into the adjacent container on that face on its tick, leaving only what the neighbour did not take. The electric and steam farmers' readouts report the output face; the coverage row's last not-ported farmer family is now tested in game. Also adapted the lethal coil's block use to ee172b7's block-part routing and contributed the kill-wither advancement through data_pack_files, restoring the coil's kill criterion on the 26.4.1 pin. Delivered package: ports/extended_industrialization/extended_industrialization.hmod, 555127 B, sha256 1b468fb13d4436b896971d8448d0d073530c32a31132ab8e01e1fd48bddf3950 (built twice byte-identical, CHECK_EXIT=0, FITS_EXIT=0, 295 unit tests, clippy 0 warnings). Hosted proof: GitHub Actions run 51685531864 on test/github-actions-extended_industrialization, full default e2e PASS EXIT:0 with SHOT_GATE=PASS frames=17 read-open and verified, and inverted SELFTEST=farmerout EXIT:1 proving the auto-extract assertion can fail."""
+
+[[versions]]
 version = "0.1.60"
 published = "2026-12-22"
 game = "26.3"
