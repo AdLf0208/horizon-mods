@@ -8,7 +8,7 @@
 #
 # <pins>: "<horizon commit>=<horizon-mixins commit or ->" pairs, space-separated (owner_update.py's `pins`). GH_REPO
 # names the repository whose releases the URLs must be. Prints the checker's JSON (or a fixed one when a package's
-# SHA-256 is not its entry's) and exits 0 when the update is in the subset, 1 when it is refused, 3 when it couldn't
+# SHA-256 is not its entry's) and exits 0 when the update is in the subset, 1 when it is refused, 42 for texture review, 3 when it couldn't
 # be checked.
 set -uo pipefail
 if [ $# -ne 8 ]; then
@@ -52,6 +52,17 @@ status=0
 ( ulimit -v $((4 << 20)); exec env -i PATH=/usr/bin:/bin timeout 300 "$checker" --id "$id" --version "$version" \
     --old "$dir/old.hmod" --old-sha256 "$old_sha" --new "$dir/new.hmod" --new-sha256 "$new_sha" "${args[@]}" \
 ) > "$dir/result.json" || status=$?
+# Only an otherwise passing update can merge. No token, no file cache, and
+# no package-controlled output in the JSON stream.
+if [ "$status" = 0 ]; then
+  (ulimit -v 4194304; exec env -i PATH=/usr/bin:/bin OPENBLAS_NUM_THREADS=1 timeout 300 \
+    python3 -I "$(dirname "$0")/texture_review.py" "$dir/new.hmod") >&2 || status=$?
+  case $status in
+    0) ;;
+    42) exit 42 ;;
+    *) echo "texture scan incomplete" >&2; exit 3 ;;
+  esac
+fi
 case $status in
   0 | 1) cat "$dir/result.json"; exit $status ;;
   *) echo "native-subset failed ($status)" >&2; exit 3 ;;

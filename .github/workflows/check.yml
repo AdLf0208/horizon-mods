@@ -121,6 +121,24 @@ jobs:
           cargo horizon-mod registry check base head --files files 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=1
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit $status
+      # Advisory only. The privileged owner workflow repeats this on the
+      # hash-verified native package and never trusts a PR job's output.
+      - name: Compare new mod textures with Minecraft
+        env:
+          GH_TOKEN: ""
+        run: |
+          echo "## Texture review" >> "$GITHUB_STEP_SUMMARY"
+          echo "::stop-commands::$(openssl rand -hex 16)"
+          status=0
+          sudo apt-get install -y --no-install-recommends python3-numpy python3-pil || status=$?
+          if [ "$status" = 0 ]; then
+            (ulimit -v 4194304; exec env -i PATH=/usr/bin:/bin OPENBLAS_NUM_THREADS=1 timeout 300 \
+              python3 -I base/scripts/texture_review.py base head files) > "$RUNNER_TEMP/textures.txt" || status=$?
+            sed 's/^/    /' "$RUNNER_TEMP/textures.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$status" != 0 ] && [ "$status" != 42 ]; then
+            echo "Texture scan incomplete. Check the package manually." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: The index it would publish
         run: |
           cargo horizon-mod registry build head --files files --out index.json --generated "$(date -u +%FT%TZ)"

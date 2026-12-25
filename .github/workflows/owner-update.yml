@@ -105,6 +105,9 @@ jobs:
             scripts
             tools/native-subset
       # Before any package is downloaded.
+      - name: Install image readers
+        run: sudo apt-get install -y --no-install-recommends python3-numpy python3-pil
+      - run: /usr/bin/python3 -I scripts/test_texture_review.py
       - name: Build the checker from main
         run: cargo build --locked --release --manifest-path tools/native-subset/Cargo.toml
       - name: Check both packages (no token)
@@ -128,6 +131,7 @@ jobs:
           rules=""
           case $status in
             0) verdict=pass ;;
+            42) verdict=textures ;;
             1)
               verdict=refused
               rules="$(jq -r '.rules | join(",")' result.json 2>/dev/null)" || rules=""
@@ -295,6 +299,8 @@ jobs:
           sparse-checkout: |
             scripts
             tools/native-subset
+      - name: Install image readers
+        run: sudo apt-get install -y --no-install-recommends python3-numpy python3-pil
       - name: Build the checker
         run: cargo build --locked --release --manifest-path tools/native-subset/Cargo.toml
       - name: Check every pair (no token)
@@ -320,6 +326,7 @@ jobs:
             scripts/native-inspect.sh tools/native-subset/target/release/native-subset "$id" "$version" \
               "$old_url" "$old_sha" "$new_url" "$new_sha" "$PINS" > result.json || status=$?
             case $status in
+              42) check="texture review" ;;
               0) check=pass; passed=$((passed + 1)); [ "$entry" = eligible ] && both=$((both + 1)) ;;
               1)
                 check="$(jq -r '.rules | join(", ")' result.json 2>/dev/null)" || check=""

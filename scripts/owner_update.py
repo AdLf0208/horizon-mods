@@ -555,6 +555,9 @@ def report_plan(mode_, verdict, rules, merged, sha, head, repo, hold=""):
         return f"{MARKER}\nThis update at {sha} waits for a reviewer because {HOLDS[hold]}.", True
     if mode_ not in ("shadow", "on"):
         return None
+    if verdict == "textures":
+        return (f"{MARKER}\nThis update at {sha} waits for a reviewer. Some images resemble Minecraft textures. "
+                "See the texture scan in the workflow log. Simple shapes can match by accident.", True)
     rules = rules if RULES.fullmatch(rules) else ""
     if verdict not in ("pass", "refused") or (verdict == "refused" and not rules):
         verdict = "error"

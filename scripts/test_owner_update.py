@@ -563,6 +563,12 @@ class Merge(unittest.TestCase):
 
 
 class Report(unittest.TestCase):
+    def test_texture_match_is_advisory(self):
+        body, label = self.plan(verdict="textures")
+        self.assertTrue(label)
+        self.assertIn("waits for a reviewer", body)
+        self.assertIn("Minecraft textures", body)
+
     def plan(self, mode="shadow", verdict="pass", rules="", merged="", head="3" * 40):
         return ou.report_plan(mode, verdict, rules, merged, "3" * 40, head, "o/r")
 
