@@ -1,13 +1,13 @@
 id = "more_chat_history"
 kind = "native-mod"
 name = "Chat Memory and History"
-summary = "Raises the chat history to 16384 messages, keeps it between sessions and keeps 1000 saved commands."
+summary = "Raises the chat history to 16384 messages, brings it back when you rejoin or restart and keeps 1000 saved commands."
 description = """
 Keeps up to 16384 chat messages instead of vanilla's 100, so you can scroll back through a long session.
 
 - Chat messages, wrapped lines and the up-arrow history of sent messages all keep 16384 entries.
-- The chat is saved to `chat_history.log` in the game folder and shown again next session, under a grey divider. Only the text is kept, not colours or click events.
-- A settings page (Options > Mods): keep the chat between sessions, cap the log's size, and a keyboard click on chat messages with its volume. The log holds everything the chat shows, private messages included.
+- The chat is saved in the game folder and comes back when you join a world or server, under a grey divider. Only the text is kept, not colours or click events. The file holds everything the chat shows, private messages included, in plain text.
+- A settings page (Options > Mods): keep the chat, cap the file's size, split it into one chat per world and server, and a keyboard click on chat messages with its volume.
 - The click is picked at random from six Pixabay sounds (Pixabay Content License, not MIT; credits in the README).
 - The saved command history (`command_history.txt`) keeps 1000 commands instead of 50.
 - Scrolling, search and resizing work as before.
@@ -17,7 +17,8 @@ and the session history of [Chat Patches](https://modrinth.com/mod/chatpatches) 
 This is a native mod: the limit comes from Horizon's `chat_history_capacity` hook, and two mixins replace chat functions to save the chat and the commands.
 
 The two mixin helpers that copy Horizon's function bodies are LGPL-3.0-or-later (Horizon's licence), the rest of the mod is
-MIT; the licence texts and the notice are in the package. 0.5.3 is pinned to Nightly 2026-12-06 (`11cd443`).
+MIT; the licence texts and the notice are in the package. 0.6.0 is for Minecraft 26.4.1 (Nightly 2026-12-24, `ee172b7`), 0.5.3 for 26.3 (Nightly 2026-12-06, `11cd443`).
+The icon is composed from Ionicons' `chatbubble` (MIT).
 """
 authors = ["ZiQu-dev"]
 owners = ["ZiQu-dev"]
@@ -59,3 +60,11 @@ game = "26.3"
 file = "more_chat_history-0.5.3.hmod"
 sha256 = "2da9e42ea9828857a979851a490ca5459b4b17f8a404264e3f07282ffeb502b0"
 changelog = "Settings page and a message sound. The history limit uses the chat_history_capacity hook. Restoring no longer lets older messages push newer lines out. The two files that copy Horizon function bodies are marked LGPL-3.0-or-later, with the notice and licence texts in the package. Pinned to Nightly 2026-12-06 (11cd443)."
+
+[[versions]]
+version = "0.6.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "more_chat_history-0.6.0.hmod"
+sha256 = "644d9da6fd02fc5c3067fb7ad4e1311800c029d57a6d5050bbf722c511fb3583"
+changelog = "The chat comes back on every join, not only the first after a start. Optional separate chat for each world and server. Message sounds start at once and no longer rattle in a burst. New icon. For Minecraft 26.4.1, pinned to Nightly 2026-12-24 (ee172b7)."
