@@ -19,6 +19,14 @@ icon = "icons/create_reborn.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.42"
+published = "2026-12-25"
+game = "26.4.1"
+file = "create_reborn.hmod"
+sha256 = "bd07d06c0a5c24fcc28a4a2ce6450c908ffa4722e46c2d77e0f398c18b1abfd4"
+changelog = """The weighted ejector (`create_reborn:weighted_ejector`): the kinetic terminal that charges from rotational force and launches the item placed on it to the block directly in front (jar ponder `create.ponder.weighted_ejector.text_5/6/7`). Block + block item + block entity on the `minecraft:end_rod` template (`facing` + the port's `speed` enum), generated `weighted_ejector_casing/top/inner` textures and model, 12-variant blockstate, item definition and lang (zero jar-derived asset bytes); the jar's shaped `A/D/I` recipe (`minecraft:gold_ingot` as the recorded `c:plates/gold` substitute, `create_reborn:depot`, `create_reborn:cogwheel`) and drop-self loot table. `Kind::WeightedEjector`, `WeightedEjectorState`/`EjectorTick`/`tick_weighted_ejector` (`EJECTOR_CHARGE_TICKS = 30`, `EJECTOR_COOLDOWN_TICKS = 20`; three unit tests, TDD red first on the hosted ladder), `register_weighted_ejector`/ `ejector_container`/`click_weighted_ejector`/`WeightedEjectorPart`/ `ejector_readout` in the glue, right-click insert and empty-hand take, `/crb ejector <x> <y> <z>` readout, and the `weighted_ejector_phase` in-game leg proving a driven ejector `speed=fwd` + `/crb speed` `rpm=32 class=fwd`, `/crb ejector` `charge=30 cooldown=0 item=empty`, the launched `minecraft:andesite x1 at 11.735,100.0,98.5` item entity in the target cell with the driven slot `{"slots":[null]}`, an undriven control ejector that keeps its `minecraft:andesite` at rest and reads `charge=0 cooldown=0 item=minecraft:andesite`, and the crafted ejector recipe in a real crafting table with consumption. Also fixes the generated depot + weighted ejector model faces (bare strings -> `{"texture": ...}` objects), found by read-open of the first green run's frames (magenta missing texture) and re-proven textured in the accepted run. Hosted proof (run 51709886365, GitHub Actions, `test/github-actions-create_reborn` at `ee172b7`, game 26.4.1): fmt/clippy (0 warnings)/199 unit tests green, package built twice byte-identical (`198,945` B, sha256 `bd07d06c0a5c24fcc28a4a2ce6450c908ffa4722e46c2d77e0f398c18b1abfd4`), `CHECK_EXIT=0`, `FITS_EXIT=0`, default e2e `PASS` + `EXIT:0` and inverted `SELFTEST` `EXIT:1` on the ejected item entity, `SHOT_GATE=PASS` with 15 frames read-open and verdict recorded. Red run 51687939392 failed the new tick unit test (197 passed; 1 failed); intermediate hosted runs are recorded in notes.md."""
+
+[[versions]]
 version = "0.1.41"
 published = "2026-12-25"
 game = "26.4.1"
