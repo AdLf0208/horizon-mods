@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-25"
+game = "26.4.1"
+file = "enderio.hmod"
+sha256 = "447264208c0b7ceb302593f345d5bc78861c082201293a064bfc4cd9174c00b9"
+changelog = """Re-cut to the 2026-12-24 campaign pin (Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1) with the same shipped behaviour and no product-code changes; re-pointed the e2e harness at the ee172b7 control binary and 26.4.1 resources, and fixed three harness races exposed by 26.4.1 (marker-bounded chat reads requiring the unique marker before accepting a line, and bounded interact retries when opening the crafting table). Hosted ladder (fmt/clippy/196 unit tests), package build x2 byte-identical, check/fits (ee172b7 made for), full e2e across all carried conduit/machine/recipe families and inverted SELFTEST (EXIT:1) passed, with 38 screenshots read-open against parsed assertions. Package: 258 entries, 310762 bytes, sha256 447264208c0b7ceb302593f345d5bc78861c082201293a064bfc4cd9174c00b9."""
+
+[[versions]]
 version = "0.2.41"
 published = "2026-12-22"
 game = "26.3"
