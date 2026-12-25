@@ -1,0 +1,75 @@
+id = "buildedit"
+kind = "native-mod"
+name = "BuildEdit"
+summary = "A building tool written in Rust, inspired by Axiom: select, copy, paint and shape, with undo for everything."
+description = """
+A building tool written in Rust, inspired by [Axiom](https://axiom.moulberry.com). It opens as a full-screen editor in your own worlds. Press **Right Shift**, then select, copy, paint and shape your world while you fly through it. Undo takes back every step.
+
+**This is not a port of Axiom.** It is an independent mod. None of the Axiom mod's code or assets are in it, and it is not affiliated with or endorsed by Axiom or Moulberry.
+
+## Getting started
+
+1. Open a world of your own with **cheats on**. Try it in a copy first if you care about the world.
+2. Press **Right Shift**. The same key closes the editor.
+3. Drag with the **left mouse button** to look around, **scroll** to move towards what you point at, and fly with W A S D, Space and Shift.
+4. Pick a tool on the left. Its settings appear beside it. Rest the mouse on anything to read what it does.
+5. Use the tool with the **right mouse button** in the world. On a trackpad, that is a two-finger click.
+6. **Ctrl+Z** undoes. **Ctrl+K** searches all tools, blocks and settings.
+
+The [guide](https://github.com/ItsTheLemon/BuildEdit/blob/main/docs/GUIDE.md) explains every tool, with moving pictures.
+
+## Features
+
+- **Copy and paste with a preview.** See the real blocks before you place them. Move, turn, scale and flip them with handles. Undoing a paste gives you the preview back, so you can move it and place it again.
+- **Selections.** Box, lasso, freehand and magic select, on blocks or in the air.
+- **Paint.** Painter, noise, gradients and biomes, with block mixes by percent and a preview of the pattern.
+- **Terrain.** Raise, smooth, roughen, sculpt, slopes, rocks, water and lava.
+- **Build.** Shapes, paths, hanging cables, text in any font, stamps and 3D modelling.
+- **Block properties.** Right-click any block in the side panels to turn it, flip it or waterlog it. Its picture shows the change.
+- **Masks.** Change only what you want, by simple rules, blocks or a script.
+- **Your own tools.** Put one together from rules without code, or write it in Lua with its own sliders.
+- **Files.** Opens and saves `.bp`, `.litematic`, `.schem` and structure files.
+
+## Multiplayer
+
+BuildEdit works in your own worlds only. On somebody else's server its edits and all of its switches, such as long reach, are off. Some servers may still not allow mods like this, and an anticheat may flag them, so check the server's rules before you join with it.
+
+## Network
+
+The only thing it loads from the internet is a picture you place as a note by typing its web address. It asks before it contacts a host for the first time. There is no telemetry and no update check.
+
+## Known limits
+
+- This is a first version. Back up a world you care about before large edits.
+- Made and tested on a Mac. Windows and Linux are not tried yet.
+- Chests, signs and beds show as plain boxes until they are placed.
+
+## Licence and credits
+
+Free and open source under the GNU LGPL, version 3. Use it, share it and change it; if you pass on a changed version, share its source under the same licence.
+
+- A few parts follow the Horizon port of [Litematica](https://github.com/sakura-ryoko/litematica) (masa, sakura-ryoko; LGPL-3.0).
+- The layout of `.bp` files follows Moulberry's open-source [AxiomPaperPlugin](https://github.com/Moulberry/AxiomPaperPlugin) (MIT).
+- Lua runs on [piccolo](https://github.com/kyren/piccolo) by kyren (MIT). The font is Archivo (OFL-1.1).
+
+[NOTICE](https://github.com/ItsTheLemon/BuildEdit/blob/main/NOTICE) lists every part with its licence.
+
+**Build requirement.** 0.1.0 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
+"""
+authors = ["ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0-or-later AND LGPL-3.0-only AND MIT"
+source = "https://github.com/ItsTheLemon/BuildEdit"
+icon = "icons/buildedit.png"
+categories = ["utility"]
+tags = ["building", "world-editor", "terrain", "schematics"]
+screenshots = ["screenshots/buildedit/gradient.jpg", "screenshots/buildedit/paste.jpg", "screenshots/buildedit/noise.jpg", "screenshots/buildedit/path.jpg"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "buildedit-0.1.0.hmod"
+sha256 = "97659daf0c16730be346546d5329c2d9a8d4873eb025c0277c50f02689c64856"
+changelog = "First release. Made for Horizon Nightly 2026-12-25 (0342a42)."
