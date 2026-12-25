@@ -28,6 +28,14 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "structures"]
 
 [[versions]]
+version = "0.2.6"
+published = "2026-12-25"
+game = "26.4.1"
+file = "betterstrongholds.hmod"
+sha256 = "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb"
+changelog = """Re-cut to Horizon ee172b7 (Minecraft 26.4.1, mixins 4b21053b, launcher 0.2.123) and fixed the jar's hall_doorway template-pool weights (1100/250/200, above the pin's 1..150 weight decode) by rescaling them /10 so the pool is no longer left out and the stronghold grows its rooms again. Hosted ladder (package built twice byte-identical, 275,262 B, sha256 4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb, CHECK_EXIT:0, FITS_EXIT:2 content-only), default e2e PASS + EXIT:0 and inverted SELFTEST EXIT:1 at 26.4.1: locate/place/read-back, leg, ore/rare, banner and ruin processors, carried chest loot (prison_lg, 8 stacks, frame read-open), enhanced terrain adaptation census 116426 >= 116270, control refusal without the package."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-18"
 game = "26.3"
@@ -60,4 +68,4 @@ published = "2026-11-18"
 game = "26.3"
 file = "betterstrongholds.hmod"
 sha256 = "af46f8648342f25380cfe0739a819e15f8a768dc31e3e1c5c7b02797fc214022"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""
