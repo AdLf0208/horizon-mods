@@ -1,0 +1,44 @@
+id = "dlss_upscaling"
+kind = "native-mod"
+name = "Upscaling with NVIDIA DLSS (unofficial)"
+summary = "NVIDIA DLSS Super Resolution and DLAA in place of the game's own upscaler, for RTX cards on Windows. Off until you turn it on."
+description = """
+Horizon can draw the world smaller than your screen and rebuild it at full size. This mod gives that last step to NVIDIA DLSS, for a sharper picture in motion.
+
+**You need** Windows, an NVIDIA RTX graphics card with a recent driver, and in Options > Video Settings the Vulkan graphics API and TAA on.
+
+**Horizon version:** 0.1.0 works only with Horizon Nightly 2026-12-25 (`0342a42`, Minecraft 26.4.1). Every other Nightly needs a new version of this mod.
+
+**Use it:** open Options > Mods > this mod > Config and turn **NVIDIA DLSS** on. The game's **Upscaling** setting picks the mode: Quality, Balanced, Performance, Ultra Performance, or DLAA when it is off.
+
+## What it downloads
+
+The mod holds no NVIDIA file. The first time you turn the setting on and join a world, it downloads `nvngx_dlss.dll` (56 MiB) from NVIDIA's own repository on github.com (`raw.githubusercontent.com/NVIDIA/DLSS`, version 310.9.16), checks its exact size and SHA-256, and keeps it in `%LOCALAPPDATA%\\horizon-dlss-upscaling`. It is used under [NVIDIA's RTX SDKs licence](https://github.com/NVIDIA/DLSS/blob/v310.9.16/LICENSE.txt), which you accept by turning the setting on. With the setting off, nothing is downloaded. The mod makes no other connection and sends nothing about you.
+
+If anything is missing, a message says why and the game's own upscaler does the picture.
+
+## Known limits
+
+- A shader pack with its own post-processing keeps its own picture, without DLSS, unless it asks for the game's upscaler (`[frame] antialiasing = \"engine\"`), which has not been tested with this version.
+- No Ray Reconstruction, Frame Generation or Linux.
+- On an HDR screen, the brightest highlights may be clipped.
+- With the mod installed and the setting off, the game still does a little extra work each frame. Remove the mod if you do not use it.
+
+This mod is not made, sponsored or approved by NVIDIA. NVIDIA, GeForce RTX and NVIDIA DLSS are trademarks of NVIDIA Corporation. Written with an AI assistant (Claude Code)."""
+authors = ["Evan-lhm"]
+owners = ["Evan-lhm"]
+owner_ids = [182446547]
+license = "MIT"
+source = "https://github.com/Evan-lhm/horizon-dlss-upscaling"
+icon = "icons/dlss_upscaling.png"
+categories = ["utility"]
+tags = ["dlss", "dlaa", "upscaling", "nvidia", "rtx", "performance"]
+screenshots = ["screenshots/dlss_upscaling/1.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "dlss_upscaling-0.1.0.hmod"
+sha256 = "80c6a3ed1c0d67fe1185db2521de761d59d6a56512ee5216cb0e6e8d4179304d"
+changelog = "First release. Made for Horizon Nightly 2026-12-25 (0342a42)."
