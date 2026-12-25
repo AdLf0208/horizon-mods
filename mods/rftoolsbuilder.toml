@@ -43,6 +43,14 @@ categories = ["technology"]
 tags = ["port", "building", "automation"]
 
 [[versions]]
+version = "0.2.39"
+published = "2026-12-25"
+game = "26.4.1"
+file = "rftoolsbuilder.hmod"
+sha256 = "d2315173642de6f170703af439dd8c3548561a5811efb2631862fc6328c27cc8"
+changelog = """Mover card-derived grab volume at ee172b7 (0.2.39): re-cut to Horizon ee172b7 + mixins 4b21053b, game 26.4.1 (ScreenSlot removed -> Screen::slots is Vec<Option<[f32; 2]>>, needless ..Default::default() struct updates removed). New pure rules entity_box_intersects (strict AABB overlap on all three axes) and grab_in_aabb (uuids whose box overlaps the vehicle card's own cells-derived AABB; empty vehicle grabs nothing), wired into mover_tick with EntityRef::uuid (API 373, mints/resolves stable ids for freshly summoned mobs instead of known_uuid returning None) plus EntityRef::bounding_box and a once-per-move frozen grabbed-id map. Unit tests 184 -> 190. In-game e2e: 2-cell vehicle card mover, NoAI cow straddling the card AABB's east edge (x=MX+1.0) vs one outside at x=MX-0.5 (inside the old fixed 3x3); /rftoolsbuilder move sends exactly the straddling cow to the destination (destination 1 / source 1) and leaves the outside cow at the source; second move refused with no vehicle card and destination unchanged; infusion move 750 FE at infusion 0.5 with its cow arriving; hilight pixel ratio 18/27 after the 200-tick chat fade wait. Hosted green run 51692499406 (GitHub ubuntu-24.04, ROUTE_DECISION backend=github kind=full): fmt/clippy EXIT:0 (0 warnings), 190 tests passed, package built twice byte-identical 227,385 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=1 FAIL EXIT:1, 18 frames read-open/verdict recorded/PNGs deleted, SHOT_GATE=PASS. Package sha256 d2315173642de6f170703af439dd8c3548561a5811efb2631862fc6328c27cc8."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-23"
 game = "26.3"
