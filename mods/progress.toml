@@ -3,25 +3,25 @@ kind = "native-mod"
 name = "Progress"
 summary = "One install for the Progress server: brings its 8 client mods (login check, keys and perk screens, stack sizes, building, schematics, Create, map)."
 description = """
-The mod to install for players of the Progress server. It has no code of its own: it lists the server's client mods as dependencies, pinned by version, so the launcher installs all of them with it:
+The mod to install for players of the Progress server. It has no code of its own: it lists the server's client mods as dependencies, pinned by version, so the launcher installs all of them with it. The same set also comes as the modpack **Progress: Server Pack** (`hub_pack`).
 
 - **Progress: Login** (`hub_authme`): the server's access check;
 - **Progress: Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
-- **Progress: Stack Sizes** (`stackoptimized`): the server's stack sizes;
-- **Progress: Building** (`hub_effortless`): build modes, opened by the server per player;
-- **Horizonmatica** by keksi2k, with **Progress: Printer Gate** (`perkgate_horizonmatica`);
+- **Progress: Stack Sizes** (`stackoptimized`): the server's stack sizes (every item to 64, tools stay at 1);
+- **Progress: Building** (`hub_effortless`): build modes, opened by the server per player (menu on numpad Enter);
+- **Horizonmatica+** (`horizonmatica_plus`, from keksi2k's Horizonmatica), with **Progress: Printer Gate** (`perkgate_horizonmatica`);
 - **Progress: Atlas** (`hub_atlas`): minimap and world map, surface only;
 - **Create** (`create_rs`) by leanwrldd.
 
 ## Before you install
 
-- **It needs Horizon Nightly 2026-12-06 (`11cd443`).** Make a new instance and pick the Dec 6 update as its version, then install Progress into it. On a newer build the mods are left out until they are updated.
+- **Version 2.1.0 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
 - **Add the server yourself** in Multiplayer: a mod can't add it for you.
-- **Check Horizonmatica's keys** in Options › Controls: some defaults may clash with the map on M.
+- If the launcher's window doesn't bring the dependencies, install the modpack *Progress: Server Pack* instead: it holds the same mods.
 
 ## Multiplayer warning
 
-Progress brings a minimap and world map (Progress: Atlas), building helpers (Progress: Building) and a schematic printer (Horizonmatica). They are meant for the Progress server, where the server decides who may use them. Other servers may forbid such tools or flag them with their anticheat: check a server's rules before using them anywhere else.
+Progress brings a minimap and world map (Progress: Atlas), building helpers (Progress: Building) and a schematic printer (Horizonmatica+). They are meant for the Progress server, where the server decides who may use them. Other servers may forbid such tools or flag them with their anticheat: check a server's rules before using them anywhere else.
 
 Native mods run with your account's permissions; each one's page links its source.
 """
@@ -33,6 +33,14 @@ source = "https://github.com/roman25565/progress-horizon"
 icon = "icons/progress.png"
 categories = ["utility", "social"]
 tags = ["progress", "server", "survival", "modpack", "create"]
+
+[[versions]]
+version = "2.1.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "progress-2.1.0.hmod"
+sha256 = "4d25d2503aa565faaa601176a04e70ec369f3f1ee14239a20d0a6be4726e4d51"
+changelog = "The 26.4.1 set: hub_authme 0.6.1, serverkeys 0.14.6, stackoptimized 2.3.0 (every item to 64), hub_effortless 0.4.2, Horizonmatica+ 0.6.2 (replaces keksi2k's Horizonmatica, which stops at 26.3), perkgate_horizonmatica 0.3.0, hub_atlas 0.4.1-hub.4, create_rs 0.1.10. Needs launcher 0.2.125+."
 
 [[versions]]
 version = "1.0.0"
