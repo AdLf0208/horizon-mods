@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-25"
+game = "26.4.1"
+file = "naturesaura.hmod"
+sha256 = "b49d80becd543238427c1604865f9ee862537fe8c52e692d422b93d584205865"
+changelog = """The aura bottle's fill behaviour (ItemAuraBottle): an empty bottle / the rebottling bottle's right-click in air reads the radius-30 area aura and gives a typed naturesaura:aura_bottle (its naturesaura:aura_bottle_data names the dimension's aura type: overworld, nether, end or other) draining exactly 20,000 aura from the fullest spot in that radius when the area is at least 100,000, a naturesaura:vacuum_bottle with no drain when the area is at most -100,000, and nothing in between; a dispenser of empty glass bottles fills its dispensed bottle the same way from the area at the dispenser's front. A complete altar's own 10,000-aura container stays unchanged across the fill (the chunk spots, not the altar, are the source). Proven in game in phase AS (spot 0 -> -20000 and area 1,000,000 -> 980,000 for the overworld-typed bottle; the empty window gives nothing; a -200,000 area gives the vacuum bottle with no drain; the dispenser's typed bottle), with a SELFTEST=aura-bottle inverted leg that fails on the bottle type (EXIT:1). Re-cut to Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123 (package 208,108 B, sha256 b49d80becd543238427c1604865f9ee862537fe8c52e692d422b93d584205865; 134 tests; hosted run 51683783400; phase AB Nether ore-spawn and phase AH ancient-leaves harness timing repaired for 26.4.1)."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-23"
 game = "26.3"
@@ -90,7 +98,9 @@ published = "2026-12-17"
 game = "26.3"
 file = "naturesaura.hmod"
 sha256 = "f987431f08ff87abda9a8b0cb873ad05e7140f47e370ed7fa8494999c6f9a356"
-changelog = """Add the altar's last two recipes (iron block -> naturesaura:infused_iron_block; gold block -> naturesaura:tainted_gold_block) with exact aura drain (200,000->64,900 = 700x193=135,100; 100,000->71,125 = 2,625x11=28,875) and dirt control left at 50,000 untouched.\n\nProven hosted: red 50273711297 118 passed/exactly 3 new tests failed EXIT:101; green 50301644199 at 7ec3f5b 121 tests fmt/clippy clean (0 warnings), package built twice byte-identical check/fits exit 0, default e2e PASS/EXIT:0; family inversion run 50310010289 FAIL/EXIT:1 (infused_iron_block x1 vs expected iron_block x1). Package 180,181 B sha256 f987431f08ff87abda9a8b0cb873ad05e7140f47e370ed7fa8494999c6f9a356."""
+changelog = """Add the altar's last two recipes (iron block -> naturesaura:infused_iron_block; gold block -> naturesaura:tainted_gold_block) with exact aura drain (200,000->64,900 = 700x193=135,100; 100,000->71,125 = 2,625x11=28,875) and dirt control left at 50,000 untouched.
+
+Proven hosted: red 50273711297 118 passed/exactly 3 new tests failed EXIT:101; green 50301644199 at 7ec3f5b 121 tests fmt/clippy clean (0 warnings), package built twice byte-identical check/fits exit 0, default e2e PASS/EXIT:0; family inversion run 50310010289 FAIL/EXIT:1 (infused_iron_block x1 vs expected iron_block x1). Package 180,181 B sha256 f987431f08ff87abda9a8b0cb873ad05e7140f47e370ed7fa8494999c6f9a356."""
 
 [[versions]]
 version = "0.2.32"
