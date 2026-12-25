@@ -20,6 +20,14 @@ categories = ["storage", "equipment"]
 tags = ["homestead", "port"]
 
 [[versions]]
+version = "0.5.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "sophisticatedcore.hmod"
+sha256 = "a63c441a2af8933c57e45fa582cfee50b81406f82781820d2c8b76c87b8de0a9"
+changelog = "Carries forward to newer Nightlies: one of the mod's own types had the name of a type in Horizon's mod API, so the launcher's check took it for a change in the API and left 0.5.0 out after Nightly 2026-12-24. No gameplay changes."
+
+[[versions]]
 version = "0.5.0"
 published = "2026-12-24"
 game = "26.4.1"
