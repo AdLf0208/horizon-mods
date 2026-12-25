@@ -33,6 +33,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.67"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hostilenetworks.hmod"
+sha256 = "c6265ef1412af126abcbff8ec47f1ba10d59ea824679adc7519438eb8ec2f70c"
+changelog = """hostilenetworks 0.2.67: the winter_wolf host model family — adds the sixty-fifth data model hostilenetworks:winter_wolf (sim cost 1024, Prediction Matrix input, twilight_prediction x1 base drop, one carried twilightforest:arctic_fur x16 row consumed writing nothing), with all gates green on hosted run 51682293354 (GitHub ubuntu-24.04; fmt/clippy/95 tests/package x2 byte-identical/check/fits/e2e PASS/SELFTEST EXIT:1/SHOT_GATE=PASS); package 91,048 B sha256 c6265ef1412af126abcbff8ec47f1ba10d59ea824679adc7519438eb8ec2f70c, 1 frame read-open against parsed assertions with sha256 and verdict recorded, PNGs deleted. Full slice record in ports/hostilenetworks/notes.md and var/migration/slice-hostilenetworks-hy4.md."""
+
+[[versions]]
 version = "0.2.66"
 published = "2026-12-25"
 game = "26.4.1"
