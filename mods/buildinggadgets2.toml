@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-25"
+game = "26.4.1"
+file = "buildinggadgets2.hmod"
+sha256 = "14cc74d7f58d06efacde6955984299d5f852cd9a8b60e6e6f9da35ac0beb1241"
+changelog = """buildinggadgets2 0.2.29: the held-cell preview — while the building gadget is held, the client reads its own main-hand stack with components through the stamped local_equipment (MainHand), builds the same plan_anchored plan and energy cap the server's held click uses in client_tick_post, resolves a texture-less preview_cell model (white concrete, tintindex: 0 on all six faces) via standalone_models + model_baking_completed through RenderAssets::model, and draws ModelInstance green ghosts at AfterTranslucentBlocks in render_level_stage. Proved in game on the delivered bytes across the same --offscreen default e2e leg: the grid range-2 plan around the clicked stone shows 8 green ghost cubes with the building gadget holding stone (held frame: 45735 green pixels, 9 ghost regions — the 9th is a camera/chat split face, assertion is a floor of 8), 0 when an ordinary stone is held (stone frame: 0 green pixels, 0 ghost regions), and the inverted SELFTEST rejects all 43 phases (128 assertions, EXIT:1). Hosted green run 51697387783 (GitHub ubuntu-24.04, head cce37724): 149 tests, fmt/clippy EXIT:0 with 0 warnings, package built twice byte-identical 156,277 B sha256 14cc74d7f58d06efacde6955984299d5f852cd9a8b60e6e6f9da35ac0beb1241, CHECK/FITS EXIT:0 (ee172b7 made for), native build EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted. Red runs 51678975141/51681285433 (fmt), 51682853995/51683813327 (compile), 51684660311 (TDD red: 146 passed, 3 failed, EXIT:101). The block writes stay held (blocked: no-cancellable-placement), the other four gadgets have no preview yet, and the destination RenderBlock clause stays blocked(no-render-block-surface)."""
+
+[[versions]]
 version = "0.2.28"
 published = "2026-12-24"
 game = "26.4.1"
