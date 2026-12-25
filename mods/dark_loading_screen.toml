@@ -1,0 +1,59 @@
+id = "dark_loading_screen"
+kind = "native-mod"
+name = "Dark Loading Screen"
+summary = "Turns the loading screen dark and lets you pick its colors and fade times."
+description = """
+A port of the Fabric mod [Dark Loading Screen](https://modrinth.com/mod/dark-loading-screen) by A5b84 ([source](https://github.com/A5b84/dark-loading-screen), LGPL-3.0-or-later). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+The loading screen is a bright flash, and it is worse at night. Dark Loading Screen makes it dark.
+
+It works as soon as you install it. You can also pick your own colors for the background, the bar and the logo, and change how long the screen fades in and out.
+
+## Features
+
+- **Dark by default.** A dark background with a red bar.
+- **Your own colors.** Background, bar, bar background, bar border and logo.
+- **Fade times.** Set how long the screen fades in and out, up to 5 seconds.
+- **Preview.** See the loading screen with your values before you save.
+- **The original's settings file.** `config/dark-loading-screen.json` is read and written.
+
+## Getting started
+
+1. Install the mod and start the game.
+2. To change colors, open **Options > Mods > Dark Loading Screen > Config**.
+3. Press **Preview** to check, then **Save & Quit**.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- The logo is Horizon's mark, not the Mojang logo. Its violet line keeps its own color.
+- A logo color other than white has not been checked.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-dark-loading-screen#readme).
+
+**Build requirement.** 1.6.20-h3 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["A5b84", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/ItsTheLemon/horizon-dark-loading-screen"
+icon = "icons/dark_loading_screen.png"
+categories = ["utility", "decoration"]
+tags = ["loading-screen", "dark-mode", "port"]
+screenshots = ["screenshots/dark_loading_screen/prev2.jpg", "screenshots/dark_loading_screen/config.jpg", "screenshots/dark_loading_screen/prev1.jpg"]
+
+[[versions]]
+version = "1.6.20-h3"
+published = "2026-12-25"
+game = "26.4.1"
+file = "dark_loading_screen-1.6.20-h3.hmod"
+sha256 = "4d87279969adef111a0dbe8d4658a4de7f1e49aaff1d91c2aa949a7020464aac"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

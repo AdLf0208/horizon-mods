@@ -1,0 +1,76 @@
+id = "jade_port"
+kind = "native-mod"
+name = "Jade (1:1 port)"
+summary = "Shows what you are looking at, with details such as health, crop growth and container contents."
+description = """
+A port of the Fabric mod [Jade](https://modrinth.com/mod/jade) by Snownee ([source](https://github.com/Snownee/Jade), CC-BY-NC-SA-4.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
+You look at a block or a mob and want to know what it is, which tool breaks it or how far a crop has grown. Jade shows that in a small box at the top of the screen.
+
+It names the block or mob and the mod it comes from, and adds details such as health, growth and contents.
+
+## Features
+
+- **What you look at.** Name, icon and mod of blocks, entities and fluids.
+- **Tool and breaking.** Shows which tool you need and how far the breaking is.
+- **Mobs.** Health, armor, effects, horse stats, owners, growing and breeding times.
+- **Blocks.** Crop growth, furnace and brewing progress, redstone power, beehives, container contents and more.
+- **Your own look.** Themes, position, size, opacity and icon placement.
+- **Plugin settings.** Turn single lines on or off.
+- **Profiles.** Keep up to four setups and switch between them.
+- **Mod name on items.** Item tooltips show which mod an item is from.
+
+## Getting started
+
+1. Install the mod and join a world.
+2. Look at any block or mob.
+3. Press **Numpad 0** to open the settings.
+
+## Keys
+
+- **Open Config** (`Numpad 0`): Opens the settings.
+- **Show Overlay** (`Numpad 1`): Shows or hides the box.
+- **Toggle Fluid** (`Numpad 2`): Turns fluid info on or off.
+- **Narrate Target** (`Numpad 5`): Reads the target aloud.
+- **Show Details** (`Left Shift`): Hold it to see more.
+- **Use Profile #0 to #3** (`not set`): Switches profiles, if profiles are on.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- On servers without Jade, information that only the server knows, such as container contents, is missing.
+- A Fabric server with Jade does not send this information to this port.
+- *Show Recipes* and *Show Uses* do nothing, because there is no recipe viewer it can open.
+- Add-ons made for Jade on Fabric do not work.
+- Fluids are drawn as a flat color, not with their texture.
+- The file name printed after making server overrides cannot be clicked.
+- Narration, copying text and looking up player names online have not been tried.
+
+The original's licence, CC BY-NC-SA 4.0, does not allow commercial use, so neither does this port.
+
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-jade#readme).
+
+**Build requirement.** 26.3.5 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+"""
+authors = ["Snownee", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC-BY-NC-SA-4.0"
+source = "https://github.com/ItsTheLemon/horizon-jade"
+icon = "icons/jade_port.png"
+categories = ["utility"]
+tags = ["hud", "tooltip", "information", "port"]
+screenshots = ["screenshots/jade_port/furnace.jpg", "screenshots/jade_port/chest.jpg", "screenshots/jade_port/crop.jpg", "screenshots/jade_port/horse.jpg", "screenshots/jade_port/config.jpg"]
+
+[[versions]]
+version = "26.3.5"
+published = "2026-12-25"
+game = "26.4.1"
+file = "jade_port-26.3.5.hmod"
+sha256 = "c89298ae200b1702925fb18cada893cbe22a43032d8d84e96e8d55b8ede22b18"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
