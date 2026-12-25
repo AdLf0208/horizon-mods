@@ -20,6 +20,14 @@ categories = ["worldgen"]
 tags = ["homestead", "port"]
 
 [[versions]]
+version = "0.4.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "yungsbridges.hmod"
+sha256 = "afd0948c51c5afeda7c4cfb061a1fa912df5b9e2fdd72c96fc8661ca3e1ae4f2"
+changelog = "For Minecraft 26.4.1 (Nightly 2026-12-25, 0342a42). The chunks waiting for a bridge are kept for the whole server, since Horizon can tick far apart parts of a level on threads of their own, and are forgotten when another world opens. 0.4.1 stays the version for 26.3."
+
+[[versions]]
 version = "0.4.1"
 published = "2026-11-20"
 game = "26.3"
