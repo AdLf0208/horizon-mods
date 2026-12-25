@@ -29,6 +29,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.51"
+published = "2026-12-25"
+game = "26.4.1"
+file = "xnet.hmod"
+sha256 = "76fb62c73d3dbf469097fe50e8fc0f3eb3e4f59b9fd240f95456523143de93ee"
+changelog = """xnet 0.2.51: the wireless router's FE buffer and per-tier publish cost. The wireless router declares its own 100,000 FE buffer (receive 5,000/tick) and pays the jar's per-published-channel cost - 20 FE at antenna tier 1, 50 at tier 2, 200 with the dish - out of that buffer once per 10-tick publish cycle (runtime.rs WIRELESS_PUBLISH_COST_* / wireless_publish_cost / publish_cycle, network.rs pay_wireless_publish, Controllers::paid_publish_cycle), so an unfunded bridge publishes nothing while a charged one moves exactly 10; /xnet charge fills the router's buffer (energy <n>/100000 FE), SELFTEST=wirelesscost inverts the drained readback. Also re-cut to the campaign pin ee172b7 (mixins 4b21053b, game 26.4.1) with the pin's block_energy_facing migration, and the four carried replacement models' face texture references fixed (#texture) so cables/connectors/antennas render their carried textures instead of the missing-texture checker. Proven hosted: green run 51707056897 (head 49f5530; 154 tests, fmt/clippy EXIT:0, package x2 byte-identical 222,155 B sha256 76fb62c73d3dbf469097fe50e8fc0f3eb3e4f59b9fd240f95456523143de93ee, check/fits EXIT:0, default e2e PASS EXIT:0, generic inverted SELFTEST EXIT:1, SHOT_GATE=PASS 19 frames read-open/verdict/deleted), family counterfactual run 51711829707 (SELFTEST=wirelesscost FAIL EXIT:1, same package); red 51439810601 (16 E0425 compile errors on the new tests)."""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-23"
 game = "26.3"
