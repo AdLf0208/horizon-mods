@@ -1,9 +1,9 @@
 id = "hpa"
 kind = "native-mod"
 name = "HypixelPackAdaptable - (HPA)"
-summary = "Lets resource packs change Hypixel SkyBlock's items, armour, menus and blocks. Reads the packs made for Catharsis."
+summary = "Gives Hypixel SkyBlock a new look with your resource packs: items, armour, menus and blocks. Works with the packs made for Catharsis."
 description = '''
-Lets resource packs change how Hypixel SkyBlock looks. It reads the packs made for Catharsis.
+Gives Hypixel SkyBlock a new look with your resource packs. It works with the packs made for Catharsis.
 
 A pack can change:
 
@@ -16,6 +16,8 @@ A pack can change:
 No resource pack is included. An option turns off every pack.
 
 ## Credits
+
+Based on the features of Catharsis. Developed with Claude: Opus 5.6.
 
 Based on [Catharsis](https://modrinth.com/mod/catharsis) 1.0.0-beta.23 (MIT) by meowdding and contributors, adapted: rewritten in Rust for Horizon, with a name and an icon of its own. It includes their menu definitions. They did not make this mod and do not support it.
 
@@ -33,6 +35,14 @@ source = "https://github.com/Kriby45/hpa-horizon"
 icon = "icons/hpa.png"
 categories = ["utility"]
 tags = ["port", "skyblock", "resourcepack"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hpa-1.0.1.hmod"
+sha256 = "7f0035f1217510ca6c0919a8e6cd89ad2c8527db056dffa7a9212261887350e1"
+changelog = "New description and credits. Nothing else changed."
 
 [[versions]]
 version = "1.0.0"
