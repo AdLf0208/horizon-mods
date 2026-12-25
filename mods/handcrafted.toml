@@ -17,6 +17,14 @@ icon = "icons/handcrafted.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.23"
+published = "2026-12-25"
+game = "26.4.1"
+file = "handcrafted.hmod"
+sha256 = "845c159177280e4186262638add14aaefe81eacdcbbdfcc4c3fb3eaf99271cd3"
+changelog = """0.1.23 — re-cut at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1. Package handcrafted.hmod, 652,869 B, sha256 845c159177280e4186262638add14aaefe81eacdcbbdfcc4c3fb3eaf99271cd3 (built twice byte-identical, BUILD_CMP=identical; cargo horizon-mod check EXIT:0; fits --build ee172b7 EXIT:0). Product delta: the wood_bowl recipe now carries the jar's pattern "# #" / " / " (key "#" = #minecraft:wooden_slabs, key "/" = #minecraft:planks; 2 slabs + 1 planks -> 3 wood_bowl) instead of the generated "# #" / " # " with an unused "/" key, which the ee172b7 recipe validator rejects as an unused key symbol; all 196 shaped recipes verified key-clean. Hosted Tier G green run 51706728625 (ladder=success e2e=success): fmt EXIT:0, 53 unit tests passed, clippy EXIT:0 with 0 warnings, default tools/e2e.sh PASS + EXIT:0 across every carried recipe and furniture/crockery/storage family at 26.4.1, including the storage menu's double-click gather (cupboard slots 300/305=0/0, carried minecraft:diamond x5 in a 32 ms click pair; vanilla barrel identical; slow 1 s-apart control leaves 2/3), the wood bowl craft, and inverted SELFTEST EXIT:1. 29 frames captured in the same default e2e leg, SHOT_GATE=PASS, storage-double-click.png and storage-menu.png read-open against the parsed assertions, verdict + sha256 hashes recorded at ports/_shared/evidence/handcrafted/topup/ee172b7-double-click/vision-verdict.txt, PNGs deleted locally. Evidence in ports/_shared/evidence/github-actions-probes/handcrafted/run-51706728625/ and var/migration/slice-handcrafted-hy4.md."""
+
+[[versions]]
 version = "0.1.22"
 published = "2026-12-21"
 game = "26.3"
@@ -56,4 +64,3 @@ game = "26.3"
 file = "handcrafted.hmod"
 sha256 = "7bee7abca947f9a3ddffe311075ea7f343f59177ae6ab1079a407e2ba76012f1"
 changelog = """27-slot storage container over seven storage-shaped families (77 block ids): runtime storage table, generic_9x3 menu, chest grid with tests; one container block-entity type over 77 blocks, 27-slot container, StoragePart tick/sizes slots, lays out vanilla chest screen and opens menu on click; pickup-delay wait in combo-take leg. In game cupboard container before open 27 slots, barrel screen container, cupboard menu 27 container + 36 player slots, menu slot 300 diamond readback, preserved across close/reopen, oak desk shares container, break drops block + exactly one stored diamond; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50311484405 two storage tests failed EXIT:101; in-game red rounds fixed; green 50448516636 (groundbox): 49 tests, clippy 0 warnings, package x2 byte-identical 646,680 B sha256 7bee7abca947f9a3ddffe311075ea7f343f59177ae6ab1079a407e2ba76012f1, check/fits EXIT:0; 18 frames read-open."""
-
