@@ -6,6 +6,7 @@ description = """
 Spatial GUI transforms flat inventory, creative, and container screens (chests, furnaces, smokers, crafting tables, workstations) into interactive 3D planes floating in the game world.
 
 - **Third-Person Over-the-Shoulder Mode:** Your camera smoothly swings behind and beside your player model while the menu floats in 3D world space with a subtle drop shadow, then smoothly returns when closed.
+- **Player Model & Presets:** In third person your player turns toward the menu and the head follows the cursor (visual only). `Instant` and `Facing Camera` presets, and 3D can be turned off separately for the inventory and for containers.
 - **First-Person Mode:** Keeps your normal first-person perspective and hand visible while projecting the opened UI directly in front of you in 3D space.
 - **Analytic Ray-Plane Cursor Mapping:** Mouse coordinates are unprojected onto the 3D plane every frame so slot clicks, drags, shift-clicks, and tooltips align accurately.
 - **Clean World & Flat Overlays:** Clears dark screen tint and background blur behind the 3D GUI, while keeping F3 debug text and advancement/recipe toasts flat.
@@ -24,15 +25,23 @@ license = "MIT"
 source = "https://github.com/liqttt/horizon-spatial-gui"
 icon = "icons/spatial_gui.png"
 screenshots = [
-  "screenshots/spatial_gui/third_person_smoker.jpg",
+  "screenshots/spatial_gui/third_person_furnace.jpg",
   "screenshots/spatial_gui/third_person_chest.jpg",
-  "screenshots/spatial_gui/third_person_crafting.jpg",
+  "screenshots/spatial_gui/third_person_creative.jpg",
   "screenshots/spatial_gui/first_person_chest.jpg",
-  "screenshots/spatial_gui/first_person_crafting.jpg",
-  "screenshots/spatial_gui/first_person_smoker.jpg",
+  "screenshots/spatial_gui/first_person_creative.jpg",
+  "screenshots/spatial_gui/first_person_furnace.jpg",
 ]
 categories = ["utility"]
 tags = ["gui", "inventory", "3d", "camera"]
+
+[[versions]]
+version = "0.1.5"
+published = "2026-12-25"
+game = "26.4.1"
+file = "spatial_gui.hmod"
+sha256 = "0cf28423d4a7c23be3bd2800f003a001b7f64e0225a116c2a0ac08c37ee1e2c4"
+changelog = "For Horizon Nightly 2026-12-25 (0342a42, Minecraft 26.4.1). Fixes the reversed screen angle; if you changed a screen angle before, set it to 360 minus your old value. The player turns toward the menu, with Instant and Facing Camera presets, a grouped config page and more placement and animation settings."
 
 [[versions]]
 version = "0.1.3"
