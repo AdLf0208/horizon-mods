@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-25"
+game = "26.4.1"
+file = "integrateddynamics.hmod"
+sha256 = "864a92ffe91052560edfa88779febc0975861522f6067a3d1d259d9de8d3f956"
+changelog = """Integrated Dynamics 0.2.49 — slice 60: the Extra-Dimensional Reader's `playercount` aspect on Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123. New part item `integrateddynamics:part_extradimensional_reader` placed on a Logic Cable face by right-click or the operator part command (saved as `extradimensional_<face>` in the cable block entity), with its `playercount` aspect (default when placed; `/integrateddynamics aspect <pos> <face> playercount`) reading the server's online player count shared across dimensions. The count is exact in `info` as `extradimensional east=playercount:1` (one harness player) and joins the aspects line as `east=playercount`, while the cable channel clamps to 0..15 (`value 1; status active`); an uncarried aspect such as `ticktime` is refused by name. The jar's item model, block model, two part textures and five lang keys are carried; its recipe needs `variable_transformer_input` (gap 1) and is not carried. Also fixes a port defect found while wiring the part: replacing a saved-flag part on a cable face (or clearing it to none) now clears every saved part flag on that face, and `part ... none` clears the face even when its state property is already none. Hosted proof run 51713211432 (workflow_dispatch selftest_name=BH, test/github-actions-integrateddynamics): fmt EXIT:0; 138 tests passed, 0 failed; clippy EXIT:0 with 0 warnings; package built twice byte-identical 281,238 B sha256 864a92ffe91052560edfa88779febc0975861522f6067a3d1d259d9de8d3f956, cargo horizon-mod check EXIT:0 and fits EXIT:0; default e2e PASS + EXIT:0 (BH: held extra-dimensional readers 1, parts east=extradimensional_reader, aspects east=playercount, extradimensional east=playercount:1, value 1 active, ticktime refused with unknown aspect (playercount)); inverted SELFTEST=BH FAIL + EXIT:1 naming the observed 1; SHOT_GATE=PASS 14 frames read-open with verdicts recorded and PNGs deleted. Red run 51673308247 unit EXIT:101 with 20 compile errors for the new API."""
+
+[[versions]]
 version = "0.2.48"
 published = "2026-12-24"
 game = "26.4.1"
