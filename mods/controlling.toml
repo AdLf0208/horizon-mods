@@ -50,7 +50,7 @@ Ported along with it: [Searchables](https://github.com/jaredlll08/Searchables) b
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-controlling#readme).
 
-**Build requirement.** 26.3.4 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 26.3.4-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["Jaredlll08", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -61,6 +61,14 @@ icon = "icons/controlling.png"
 categories = ["utility"]
 tags = ["keybinds", "controls", "search", "port"]
 screenshots = ["screenshots/controlling/found.jpg", "screenshots/controlling/keys.jpg"]
+
+[[versions]]
+version = "26.3.4-h1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "controlling-26.3.4-h1.hmod"
+sha256 = "347d4dd79d90953adf7562ff2d75c7b52b7199fd02d17d977524d48e38166d81"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "26.3.4"
