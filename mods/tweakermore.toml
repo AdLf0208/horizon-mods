@@ -64,7 +64,7 @@ Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-tweakermore#readme).
 
-**Build requirement.** 3.34.0-h2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
+**Build requirement.** 3.34.0-h3 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["Fallen_Breath", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -75,6 +75,14 @@ icon = "icons/tweakermore.png"
 categories = ["utility"]
 tags = ["tweaks", "hotkeys", "overlay", "port"]
 screenshots = ["screenshots/tweakermore/containers.jpg", "screenshots/tweakermore/inv.jpg", "screenshots/tweakermore/config.jpg"]
+
+[[versions]]
+version = "3.34.0-h3"
+published = "2026-12-25"
+game = "26.4.1"
+file = "tweakermore-3.34.0-h3.hmod"
+sha256 = "f519e32ab98a0c4185edc8cf80444ad1e8c1250263d985d61eb7c4c2053e9e63"
+changelog = "Updated for Horizon Nightly 2026-12-25 (0342a42)."
 
 [[versions]]
 version = "3.34.0-h2"
