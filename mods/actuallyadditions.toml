@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.76"
+published = "2026-12-27"
+game = "26.4.1"
+file = "actuallyadditions.hmod"
+sha256 = "dc55a38325cfa471fbe27a6cbd89f74d4a159b5f357f7186daae14deb7abc1c5"
+changelog = """**0.2.76 — the Shock Suppressor.** The last machine of the jar's energy list ships: a 300,000 FE buffer (400 FE a call in, none out), no slots, and the exact 22-box `VoxelShapes.SUPPRESSOR_SHAPE` published by its block entity (1,596 voxels; the declaration holds a 16-box subset). While no neighbour signal powers it, an explosion's listed positions and entities within 5 blocks each cost 300 FE to spare, paid from the buffer directly until it holds less than 300 FE: in game a 30,000 FE suppressor kept all 56 stone blocks of a 3×4×5 cube and an in-range cow standing against TNT two blocks away, spending 14,400 FE (300 × 48 listed positions/entities: 10 cube stone + 37 air + 1 cow), while the same rig uncharged lost 10 cube blocks and hurt the cow (0 FE), a redstone-powered rig lost blocks and spent nothing (30,000 FE kept), TNT 14 blocks away destroyed its witness cube without a charge (30,000 FE kept), and 600 FE paid for exactly two positions before the cube lost blocks. Its own craft (`OAO/ACA/OAO`: four `#c:obsidians`, four Empowered Void Crystals, one Advanced Coil) crafts in a vanilla table. Hosted green run 52013986542 (GitHub ubuntu-24.04): 293 tests, fmt/clippy EXIT:0, package built twice byte-identical 826,005 B sha256 `dc55a38325cfa471fbe27a6cbd89f74d4a159b5f357f7186daae14deb7abc1c5`, CHECK/FITS EXIT:0 (ee172b7 made for, game 26.4.1), default e2e 75 phases PASS EXIT:0, inverted SELFTEST=shock EXIT:1, SHOT_GATE=PASS with 27 frames read-open against the parsed assertions, sha256 hashes and verdict recorded in `shots-52013986542/VISUAL-VERDICT.txt`, PNGs deleted; official texture_review: No matching Minecraft textures found."""
+
+[[versions]]
 version = "0.2.75"
 published = "2026-12-26"
 game = "26.4.1"
