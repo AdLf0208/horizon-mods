@@ -35,6 +35,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-26"
+game = "26.4.1"
+file = "naturesaura.hmod"
+sha256 = "4c96c8fa9333180656b427594d53ecdbad9fe82ed8b6226809fde47c1357c225"
+changelog = """PR #4024 second texture round: two more jar textures replaced with our own drawings in tools/gen_textures.py (7 own textures now, --check exit 0) — block/nether_grass_top.png (old 1d057bd1da84a003ccd3211922a8cb145d4100aa68434482e464e99a62da0588 -> new 001f8c16a7f06d95f77c137e395c5c38dd6b929df9f9f91829ae077ebf6b3d26, was vanilla block/grass_block_top.png recoloured pixel for pixel) and item/bottle_two_the_rebottling.png (old 071812f21968490ec8a5cadbcf51b6e4b9dee033cb7b09a6823ce1b0536ecd15 -> new b45f62cfb6c5c37016917eb505630bb4c433ec03b1cfd95634fdfa8541b0d96e, was vanilla item/glass_bottle.png shifted 3 px with the cork removed). tools/assemble_content.py excludes both from the jar carry; the whole-assets scan of all 32 textures against 4,010 vanilla 26.4.1 textures (exact, ±8 px shifts, affine/functional recolour, crop NCC) found no other derivative, both new textures have zero exact colour overlap with vanilla, and the registry texture_review.py scanner on the delivered .hmod reports No matching Minecraft textures found. (exit 0). Per the review, the 0.2.41 and 0.2.42 version records were removed from the entry because both packages contain the replaced textures; versions are now 0.2.43, 0.2.39, ... Pin unchanged at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123. Hosted green run 51960942882 (GitHub ubuntu-24.04): 135 tests, fmt/clippy EXIT:0 0 warnings, package built twice byte-identical 203,988 B sha256 4c96c8fa9333180656b427594d53ecdbad9fe82ed8b6226809fde47c1357c225, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=bottletint FAIL EXIT:1, 8 frames read-open/deleted, SHOT_GATE=PASS."""
+
+[[versions]]
 version = "0.2.39"
 published = "2026-12-23"
 game = "26.3"
