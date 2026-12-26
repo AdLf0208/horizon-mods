@@ -7,11 +7,11 @@ An unofficial Horizon port of [Applied Energistics 2](https://github.com/Applied
 
 ME Terminals provide searchable item storage, manual crafting and automatic crafting requests. Item and fluid cells, ME Drives, controllers, smart cables and energy machines build the powered network. Import and Export Buses transfer items to adjacent inventories, and the Network Tool displays channels and power use. The Pattern Encoding Terminal, crafting CPUs, Pattern Providers and Molecular Assemblers automate crafting and processing. Wireless terminals access the network through nearby access points. Portable cells store items or fluids without a network. P2P tunnels and quantum bridges connect more distant parts of an installation. The Inscriber prints circuits and processors. Meteorites in new Overworld chunks contain Certus Quartz and a Mysterious Cube, and the Meteorite Compass points to the closest indexed cube.
 
-The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 9 limits transfers to 4,096 positions including air and rejects occupied regions. Back up your worlds before upgrading.
+The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 12.1 limits transfers to 4,096 positions including air and rejects occupied regions. Back up your worlds before upgrading.
 
-Preview 10 introduces [add-on API 0.2.0](https://github.com/gtlux34/ae2-horizon/blob/21624b457fa54042a82cd54a44af8b9b0d7a6bbb/docs/API_02.md) for storage, energy and crafting integrations. Optional WebAssembly add-ons must be built against the exact installed AE2 module.
+Preview 12.1 adds a live Spatial Anchor map and a recovery journal for spatial transfers. Quantum bridges join networks within a dimension. Across dimensions, the terminal can show remote stock read-only. [Add-on API 0.4](https://github.com/gtlux34/ae2-horizon/blob/37933a7d145de5d464c0a3faa3133ac8376ce2eb/docs/API_04.md) exposes a read-only grid status on ME Interfaces. Rebuild optional linked WebAssembly add-ons against the exact installed AE2 module.
 
-Tested on Horizon Nightly `nightly-2026-12-24-ee172b7` for Minecraft 26.4.1. For Minecraft 26.3 use 0.8.7-preview.6.1.
+Tested on Horizon Nightly `nightly-2026-12-25-0342a42` for Minecraft 26.4.1. For Minecraft 26.3 use 0.8.7-preview.6.1.
 
 ### Credits and licenses
 Original Applied Energistics 2 by TeamAppliedEnergistics, AlgorithmX2 and the [AE2 contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors). The Rust implementation builds on [Joeypc6's AE2-Sunrise](https://github.com/Joeypc6/AE2-Sunrise/tree/a5c364f). The code is distributed under LGPL 3.0 or later.
@@ -23,9 +23,17 @@ owners = ["gtlux34"]
 owner_ids = [123337524]
 icon = "icons/ae2_horizon.png"
 license = "LGPL-3.0-or-later AND CC-BY-NC-SA-3.0"
-source = "https://github.com/gtlux34/ae2-horizon/tree/21624b457fa54042a82cd54a44af8b9b0d7a6bbb"
+source = "https://github.com/gtlux34/ae2-horizon/tree/37933a7d145de5d464c0a3faa3133ac8376ce2eb"
 categories = ["storage", "technology"]
 tags = ["ae2", "me-storage", "inscriber", "certus-quartz", "meteorites"]
+
+[[versions]]
+version = "0.8.7-preview.12.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.12.1.hmod"
+sha256 = "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952"
+changelog = "Adds the Spatial Anchor map, safer spatial recovery, read-only stock across dimensions and API 0.4. Improves crafting, Certus reactions, the bilingual guide and terminal performance. Fixes the Condenser, menu scaling, block occlusion, plane models and item animations. Powder colors now use the built-in sprites at runtime. Rebuild linked add-ons for this version."
 
 [[versions]]
 version = "0.8.7-preview.10"
