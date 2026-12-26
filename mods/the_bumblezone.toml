@@ -17,6 +17,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.1.20"
+published = "2026-12-26"
+game = "26.4.1"
+file = "the_bumblezone.hmod"
+sha256 = "8dba7b6cc74c72629affa044d40ef8da1e3e92575d0f76796e48e69b65341dcc"
+changelog = """the_bumblezone 0.1.20: carries the jar's second custom feature type, the_bumblezone:carvable_wax_roads (configured feature biome the_bumblezone:floral_meadow, placed feature with the jar's empty placement list, installed in floral_meadow step 0 from the jar's feature contract; package 145,473 B, sha256 8dba7b6cc74c72629affa044d40ef8da1e3e92575d0f76796e48e69b65341dcc, two hosted builds byte-identical at pin ee172b7b26ebc080a62d0914363e5e3c4de68c84, mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1). The new FeatureType scans each chunk column from y 70 to 20 for the topmost dirt-family block with an empty-collision block above it (the 26.4.1 minecraft:substrate_overworld tag, the merge of the split 1.21.1 #minecraft:dirt family), checks the zoomed biome at y 70 through a pure-Rust SHA-256 seed hash and BiomeZoom::quart_at_block, and draws OpenSimplex2 noise3_ImproveXZ (bit-exact with the reference) to write carvable_wax[carving=bricks] or [carving=flower] in the jar's two bands with its z-skip. In the force-loaded floral_meadow chunk (-15,0) at [-240,0,0], seed 20261105, before any /place feature, the server probes read carving=bricks at (-239,42,10) and carving=flower at (-238,42,9), the differential grass-block column (-237,39,1) whose y=70 biome is bumbling_beepartments stays untouched, the interior air cell (-239,100,10) stays empty, and /the_bumblezone features the_bumblezone:floral_meadow prints the 22-entry contract with carried the_bumblezone:carvable_wax_roads (step 0); the unmodded control refuses the dimension and the carvable_wax block, and the inverted SELFTEST=1 leg ends EXIT:1. Independent oracle tools/wax_roads_oracle.py (--selftest against reference noise/zoom vectors, --plan, --check-e2e). Hosted green run 52000241614 (GitHub ubuntu-24.04, branch 878feae): 54 unit tests passed, fmt/clippy EXIT:0 (0 warnings), CHECK_EXIT=0, FITS_EXIT=0 (*ee172b7 made for*), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=23 read-open with verdict recorded and PNGs deleted; zero jar-derived asset bytes (tools/check_provenance.py). The jar does not list carvable_wax_roads in hive_pillar; it is carried in its jar-declared biome floral_meadow step 0 rather than fabricating a hive_pillar step."""
+
+[[versions]]
 version = "0.1.19"
 published = "2026-12-24"
 game = "26.4.1"
