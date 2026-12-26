@@ -3,17 +3,17 @@ kind = "mod"
 name = "Show the Lyrics Horizon"
 summary = "Play your own songs in Minecraft with synced lyrics floating to the beat."
 description = """
-Show the Lyrics Horizon convierte Minecraft en tu reproductor de música. Pon tus canciones en el paquete de recursos Mi Música y el mod las reproduce mientras juegas, con la letra sincronizada en pantalla y en el mundo.
+Show the Lyrics Horizon turns Minecraft into your music player. Place your songs into the "Mi Música" (My Music) resource pack, and the mod will play them while you play the game, displaying synchronized lyrics both on-screen and within the game world.
 
-• Letras sincronizadas al ritmo de cada canción
-• Listas propias: créalas en la pestaña Listas, añade canciones con + y ordénalas
-• Ajuste fino del retraso de la letra
-• Modo foto para capturar el momento
+• Lyrics synchronized to the rhythm of each song
+• Custom playlists: create them in the "Playlists" tab, add songs using the "+" button, and arrange them as you like
+• Fine-tune the lyrics' timing (delay)
+• Photo mode to capture the moment
 
-Controles:
-J abre el menú · M reproduce o detiene · N siguiente · B anterior · K muestra u oculta la letra · coma y punto ajustan la letra · Y cambia de lista · O saca una foto
+Controls:
+J – Open menu · M – Play/Pause · N – Next track · B – Previous track · K – Show/Hide lyrics · Comma and period keys – Adjust lyrics timing · Y – Switch playlist · O – Take a photo
 
-Requiere el paquete de recursos Mi Música (MiMusica-1.13.0.zip), que trae las herramientas para añadir tus canciones y buscar sus letras."""
+Requires the "Mi Música" resource pack (MiMusica-1.16.0.zip), which includes the tools needed to add your own songs and find their lyrics."""
 authors = ["redere1234"]
 owners = ["redere1234"]
 owner_ids = [50257986]
@@ -21,6 +21,58 @@ license = "MIT"
 source = "https://github.com/redere1234/show-the-lyrics-horizon"
 icon = "icons/musica.png"
 categories = ["social", "utility", "adventure"]
+
+[[versions]]
+version = "1.26.2"
+published = "2026-12-26"
+game = "26.4.1"
+file = "musica-1.26.2.hmod"
+sha256 = "c1754593f9f71b63c6004e5303f33a26d6e8dca6e503305af9b8910367765dcc"
+changelog = """
+Version 1.26.2 Updates
+
+Server: A player without the mod (using standard Java Edition, or someone who has left) no longer interrupts the music. The wait time before each song and votes to skip now only account for connected players who have the mod and are listening together.
+
+Version 1.26.1 Updates
+
+Videos that cannot be embedded (error 150/101): Many official videos from record labels restrict playback to YouTube itself. The companion now searches for other uploads of the same song and tests them until it finds one that works.
+
+The companion now opens via `localhost` instead of `127.0.0.1`, which YouTube recognizes more reliably as a valid embedding source.
+Clearer error message for error 153 (page opened as a local file).
+
+Version 1.26.0 Updates
+
+YouTube and YouTube Music support via an optional companion (based on an idea and initial version from a fan, now integrated and improved): paste a link and press Enter in the 'J' menu search bar; lyrics from LRCLIB are automatically fetched and selected based on the video title and duration; playback delay settings are saved per video.
+
+YouTube lyrics now scroll smoothly (previously, they updated in 200ms jumps).
+
+Switching from YouTube to your own local tracks now takes ~1 second instead of 4 seconds, and ensures both sources never play simultaneously.
+
+YouTube playback automatically stops if the world is a server with shared music, preventing audio conflicts.
+
+The companion is available in Spanish and has minimal dependencies—it only requires Node.js.
+
+Now supports `m.youtube.com` links.
+Updated README and packages: The source README previously referenced version 1.20.0 / SDK 7ec3f5b.
+
+GitHub Actions now handles the compilation of both `.hmod` files (client and server), runs Rust and companion tests, and publishes everything to the Releases section. 
+
+Updates for versions 1.17.0 through 1.25.0
+
+1.25.0: Two .hmod files (for client and dedicated server) — join any server without being disconnected.
+
+1.24.0: Listen independently while on a server; your local world reverts to its original mode.
+
+1.23.x: In-game jukebox, player avatars, movable mini-player, and a more compact queue.
+
+1.22.0: Server-side music via a continuous audio stream (Horizon c666da0) with more precise synchronization.
+
+1.21.0: Support for songs lasting an hour or longer; ability to remove your own tracks from the queue.
+
+1.20.0: Simultaneous playback for everyone; MP3 support; ability to seek/scrub through a track for all users.
+
+1.17.0–1.19.x: Shared music on servers, including synchronization fixes.
+Full release notes can be found in docs/cambios/."""
 
 [[versions]]
 version = "1.16.0"
