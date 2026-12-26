@@ -14,11 +14,11 @@ All in Mods > Map Preview > Config.
 
 Client side only: it works in single player and on any server. A preview needs the map's picture on your client: the server sends it for maps you carry, as vanilla does, so a map you've never carried may show no preview until you pick it up once.
 
-It uses only the mod API and patches nothing in the game.
+Since 2.0.10 it uses only the mod API and patches nothing in the game.
 
 Source: https://github.com/selfmonoraque5/map-preview
 
-The map frame, glass and background modes were contributed by FitchWorks. Inspired by Map Tooltip by VendoAU (https://modrinth.com/mod/map-tooltip) and Map In Slot by Crec0 (https://modrinth.com/mod/map-in-slot). Written from scratch for Horizon: it contains none of their code or assets and is not made or endorsed by them."""
+The map frame, glass and background modes and the drawing with GPU textures were contributed by FitchWorks. Inspired by Map Tooltip by VendoAU (https://modrinth.com/mod/map-tooltip) and Map In Slot by Crec0 (https://modrinth.com/mod/map-in-slot). Written from scratch for Horizon: it contains none of their code or assets and is not made or endorsed by them."""
 authors = ["selfmonoraque5"]
 owners = ["selfmonoraque5"]
 owner_ids = [86315101]
@@ -28,6 +28,14 @@ icon = "icons/map_preview.png"
 categories = ["utility"]
 tags = ["maps", "tooltip", "inventory", "preview", "client-side"]
 screenshots = ["screenshots/map_preview/1.jpg", "screenshots/map_preview/2.jpg"]
+
+[[versions]]
+version = "2.0.11"
+published = "2026-12-26"
+game = "26.4.1"
+file = "map_preview-2.0.11.hmod"
+sha256 = "90ccca6657f7420f55d59bd01a95ba3fab3e781c41240c2737e4e30789edc22d"
+changelog = "Faster and sharper: map pictures are drawn as GPU textures instead of many small rectangles (contributed by FitchWorks, selfmonoraque5/map-preview#4). With an inventory full of maps, about 30% less CPU time per frame in the \"Full slot\" style and about 10% less in the default style. Tooltips, and full and bordered slots at High resolution, use every pixel of the map. Leaving a world frees its maps. Built for Nightly 2026-12-25 0342a42 (Minecraft 26.4)."
 
 [[versions]]
 version = "2.0.10"
