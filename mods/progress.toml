@@ -1,7 +1,7 @@
 id = "progress"
 kind = "native-mod"
 name = "Progress"
-summary = "One install for the Progress server: brings its 8 client mods (login check, keys and perk screens, stack sizes, building, schematics, Create, map)."
+summary = "One install for the Progress server: its 9 client mods (login check, keys and perk screens, stack sizes, building, schematics, Create, map, FPS profiler)."
 description = """
 The mod to install for players of the Progress server. It has no code of its own: it lists the server's client mods as dependencies, pinned by version, so the launcher installs all of them with it. The same set also comes as the modpack **Progress: Server Pack** (`hub_pack`).
 
@@ -11,11 +11,12 @@ The mod to install for players of the Progress server. It has no code of its own
 - **Progress: Building** (`hub_effortless`): build modes, opened by the server per player (menu on numpad Enter);
 - **Horizonmatica+** (`horizonmatica_plus`, from keksi2k's Horizonmatica), with **Progress: Printer Gate** (`perkgate_horizonmatica`);
 - **Progress: Atlas** (`hub_atlas`): minimap and world map, surface only;
+- **FPS Profiler** (`fpsprof`): `/fps` measures FPS; once a minute it sends the server you play on a short summary (FPS, long frames, chunk count, ping, blocks put back, render distance; no coordinates, chat, inventory, hardware or IP). On by default, off with `/fps report off`; only a server that runs its server half gets anything;
 - **Create** (`create_rs`) by leanwrldd.
 
 ## Before you install
 
-- **Version 2.2.1 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
+- **Version 2.3.0 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
 - **Add the server yourself** in Multiplayer: a mod can't add it for you.
 - If the launcher's window doesn't bring the dependencies, install the modpack *Progress: Server Pack* instead: it holds the same mods.
 
@@ -33,6 +34,14 @@ source = "https://github.com/roman25565/progress-horizon"
 icon = "icons/progress.png"
 categories = ["utility", "social"]
 tags = ["progress", "server", "survival", "modpack", "create"]
+
+[[versions]]
+version = "2.3.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "progress-2.3.0.hmod"
+sha256 = "d67a9b9a416ed28119ede86a1367ac44d86d6175fabbfbbf2b378711a346660d"
+changelog = "Adds FPS Profiler (fpsprof 0.3.0): a short FPS and ping summary for the server once a minute, off with /fps report off. The rest as 2.2.1."
 
 [[versions]]
 version = "2.2.1"
