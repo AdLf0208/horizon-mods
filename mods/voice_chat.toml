@@ -43,6 +43,20 @@ screenshots = [
 ]
 
 [[versions]]
+version = "1.1.3"
+published = "2026-12-26"
+game = "26.3"
+file = "voice_chat.hmod"
+sha256 = "52860f39a2e991f8f80c7618d4959d6c41c058f8b6b9358752cc2f09c394041b"
+signature = """
+untrusted comment: Voice Chat 1.1.3 package
+RUTft2SHrHvrqa8cC31PL7QUmyTKwGxvTibR+fQYRsFz3AR/i6j/mIUAQlnhQ6+mCb+XoItL5ZYMGlDz6x82AkOOIZCpb9F58w4=
+trusted comment: timestamp:1798292320	file:voice_chat.hmod	hashed
+Pe4IakwmdzhRAE0G097+TftEJQhFx0kGQs/x8s4oa2TzYKkcX8I6VNpDPqOENiUhu1E2M+VwFNxlRC4R3yWHDw==
+"""
+changelog = "Rebuilds the package so Horizon Launcher accepts it on current Nightlies. The 1.1.2 package still carried a marker for a removed API type the mod never used, which could block the launcher from building it. Gameplay is unchanged from 1.1.2."
+
+[[versions]]
 version = "1.1.2"
 published = "2026-12-22"
 game = "26.3"
