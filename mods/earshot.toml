@@ -9,14 +9,14 @@ Proximity voice chat for Horizon. Talk to the players near you on servers that r
 - **Push to talk** (Mouse 4), held or toggled, or **voice activation** with an adjustable threshold and a live mic level.
 - A **mic test**: hear yourself as the others would.
 - **Whisper** (Mouse 5, held): only players close by hear you.
-- **Voice groups**: create one (normal, open or isolated, with an optional password), join one with a click; a panel lists the members and lights up whoever is talking.
+- **Voice groups**: create one (normal, open or isolated, with an optional password), join one with a click; the list shows who is in each group by their faces, and a panel lists your group's members and lights up whoever is talking.
 - **Noise reduction**, **per-player volume**, **mute** and **deafen**.
 - A **mic icon** on the HUD, and a **speaker icon** beside other players' name tags: green while they talk, red if they turned voice chat off, grey and crossed out if they have no voice chat.
 - Opus audio and the encryption each server expects (AES-128-GCM for Simple Voice Chat; RSA key exchange and AES-128-CBC for Plasmo Voice).
 
 On Plasmo Voice servers, proximity voice, positions, push to talk, voice activation and mute work; Plasmo's own groups, broadcasts and addons aren't supported yet. Whisper and voice groups are Simple Voice Chat features.
 
-Keys: V opens the voice menu, M mutes, N deafens; rebind them in Controls. Mods > Earshot > Config has a voice chat switch and debug info.
+Keys: V opens the voice menu, M mutes, N deafens; rebind them in Controls. Mods > Earshot > Config has a voice chat switch, debug info, and the position, distance and size of the group panel and the microphone icon (either can be hidden).
 
 **Network use:** when you join a server that runs Simple Voice Chat or Plasmo Voice, Earshot asks it for a voice key over the game connection (for Plasmo Voice, by sending a public key made new for each voice connection), then sends and receives encrypted voice over UDP to the address the server names (default port 24454 for Simple Voice Chat; Plasmo Voice servers name their own). It contacts nothing else, and stays quiet on servers without either. With voice chat off, Earshot doesn't register Plasmo Voice's channel or answer the server, and switching it off drops the Plasmo Voice connection, its key and anything not yet sent. From 2.0.6, muting closes the microphone within a moment (tested on Windows), and it is only opened while voice chat is on and you're not muted, once a server's voice session or the mic test needs it. Nothing is ever sent while you're muted. 2.0.4 and older keep the microphone open while muted.
 
@@ -38,6 +38,14 @@ icon = "icons/earshot.png"
 categories = ["social", "utility"]
 tags = ["voice-chat", "proximity", "multiplayer", "audio", "simple-voice-chat", "plasmo-voice"]
 screenshots = ["screenshots/earshot/1.jpg", "screenshots/earshot/2.jpg", "screenshots/earshot/3.jpg", "screenshots/earshot/4.jpg", "screenshots/earshot/5.jpg", "screenshots/earshot/6.jpg"]
+
+[[versions]]
+version = "2.2.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "earshot-2.2.0.hmod"
+sha256 = "ac61a06b17d52d766ffd00aa64f8e9eb6faa018b2bfa79c2cd2958decbd6fff7"
+changelog = "The group list shows each group's members by their faces, up to six and +N for the rest, with their names when you point at a group (selfmonoraque5/earshot#5). The group panel and the microphone icon can each go in any corner or be hidden, with a distance from that corner and a size from 50% to 200%, in the mod's settings (selfmonoraque5/earshot#6); nothing moves until you change it. Built for Nightly 2026-12-25 0342a42. It uses only the mod API, so it keeps working on later Nightlies where nothing it uses changed."
 
 [[versions]]
 version = "2.1.8"
