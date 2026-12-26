@@ -5,7 +5,7 @@ summary = "On the Hub server, the Horizonmatica printer switches on only with th
 description = """
 Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
 
-A small add-on for the Progress server, for [Horizonmatica+](https://playhorizon.dev/mods/horizonmatica_plus) (`horizonmatica_plus`). Schematics, overlay, verifier and material lists work for everyone. Only the **printer** (automatic block placing) is kept off until the player has learnt the progression perk *Printer* on the server, and from 0.3.0 the perk's tier sets how fast it places.
+A small add-on for the Progress server, for [Horizonmatica+](https://playhorizon.dev/mods/horizonmatica_plus) (`horizonmatica_plus`). Until the player has learnt the progression perk *Printer* on the server, Horizonmatica+ stays locked: its menu, keys and `/hm` commands, and from 0.3.1 also its selection tool, easy place and outlines. The perk's tier sets how fast the printer places.
 
 Creative players and single player are not gated. It reads the perk list the server sends through `serverkeys`. Version 0.2.1 (for 26.3) gates keksi2k's original Horizonmatica instead.
 
@@ -23,6 +23,14 @@ source = "https://github.com/roman25565/perkgate-horizonmatica-horizon"
 icon = "icons/perkgate_horizonmatica.png"
 categories = ["utility"]
 tags = ["server", "perks", "add-on", "schematics", "progress"]
+
+[[versions]]
+version = "0.3.1"
+published = "2026-12-26"
+game = "26.4.1"
+file = "perkgate_horizonmatica-0.3.1.hmod"
+sha256 = "56f3658651f19d6002ab90afea474da1b4c8bc0f4927fe60211ba82c7456de20"
+changelog = "Needs Horizonmatica+ 0.6.3: without the perk its selection tool, easy place and outlines are off too, not only the menu, keys and printer. For Horizon 26.4.1, mod API only (pinned to fe2aeab); checked on Nightly 2026-12-24 (ee172b7)."
 
 [[versions]]
 version = "0.3.0"
