@@ -1,0 +1,80 @@
+id = "fpvfreecam"
+kind = "native-mod"
+name = "FPV Freecam"
+summary = "Fly a simulated FPV drone as your camera, with a gamepad or a real radio controller."
+description = """
+A port of the Fabric mod [FPV Freecam](https://modrinth.com/mod/fpv-freecam) by Kieran Beals ([source](https://git.kieranbeals.com/kieran/fpv-freecam), MPL-2.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
+
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same flight physics, the same screens and the same settings. Anything that still differs is listed below.
+
+FPV pilots fly small racing drones through a camera on the drone. This mod puts that into Minecraft. Press a button on your controller and the camera leaves your player and becomes a drone, with motors, weight, drag and a battery. It doesn't hold itself level: you tilt it, and it goes where you tilt it.
+
+You need a gamepad or a radio controller. There are no keyboard flight controls, the same as in the original.
+
+## Features
+
+- **Real drone physics.** Motors that need time to spin up, drag, battery sag, prop wash when you drop fast, and thinner air high up.
+- **Gamepads and radio controllers.** Bind each button by pressing it and each stick by moving it. The stick's range is measured for you. Every controller keeps its own bindings.
+- **Betaflight-style rates.** Base rate, max rate boost and expo for roll, pitch and yaw, with a live graph of the curve.
+- **Crashes.** Touch something gently and you scrape along it, hit it hard and you crash. You choose what happens next.
+- **You choose what is solid.** Water, lava, leaves, glass, doors, entities, vines and grass can each be on or off.
+- **3D mode.** Reverse thrust below the middle of the stick, for flying upside down.
+- **Stick display and F3 lines.** See your sticks while you fly, and speed, throttle, battery sag and rates in F3.
+- **Your player stays safe.** Take damage and you are back in your body at once.
+
+## Getting started
+
+1. Connect your controller and open **Options > Mods > FPV Freecam > Config**.
+2. Click **Controller** until it shows yours. For a radio, bind the arm button and the four sticks.
+3. **On a gamepad, turn on *Invert Throttle*** if pushing the left stick up lowers the power. It starts off, the same as in the original.
+4. Close the menu and press the arm button (**Start** on a gamepad). The drone starts at your eyes and always faces south, as in the original.
+5. Give it throttle. The left stick is throttle and turning, the right stick is tilting.
+6. To stop, press **Escape** or any movement key.
+
+It is hard at first, like a real drone. Lower the *Max Rate Boost* values and raise *Expo* for a calmer start.
+
+## Controls
+
+- **Arm** (`Start`): Launches the drone, or starts the motors again.
+- **Disarm** (`Back`): Stops the motors. The camera stays with the drone.
+- **Reset** (not set): Back to your player.
+- **Throttle, yaw** (left stick): Power, and turning left and right.
+- **Pitch, roll** (right stick): Tilting forward, back and to the sides.
+- **Camera angle** (`Up` and `Down` arrow keys): Tilts the camera while you fly. The new angle is saved.
+- **Leave** (`Escape` or a movement key): Back to your player.
+
+## Multiplayer
+
+It works on your side only and sends nothing extra to the server. Your player stands still while you fly, and only the chunks around your player are loaded. Many servers don't allow a free camera, because it lets you look around where your player isn't. Check the rules first. Some servers may not allow some of these features, and an anticheat may flag them. The mod does nothing until you choose a controller in its settings.
+
+## Differences from the Fabric mod
+
+- Controllers are read by another library (gilrs instead of GLFW or SDL). A radio may number its axes and buttons differently, so bind them again if you copied your config from Fabric.
+- Horizon has controller support of its own. While the drone flies, or while you bind something, your controller belongs to this mod and does nothing else.
+- The settings screen is built in. You do not need to install YACL or Mod Menu.
+- The F3 lines stand in Horizon's own F3 layout. Opening the F3 options stores the mod's entry there, so the list counts as customized.
+- It was tested in game with Horizon's virtual controller, **not yet with a real gamepad or radio**. If yours acts up, please [report it](https://github.com/ItsTheLemon/horizon-fpv-freecam/issues) with its name.
+
+Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+All settings with their defaults, and moving pictures, are in the [README](https://github.com/ItsTheLemon/horizon-fpv-freecam#readme).
+
+**Build requirement.** 0.5.263-h1 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
+"""
+authors = ["Kieran Beals", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MPL-2.0"
+source = "https://github.com/ItsTheLemon/horizon-fpv-freecam"
+icon = "icons/fpvfreecam.png"
+categories = ["transportation", "game-mechanics"]
+tags = ["fpv", "drone", "freecam", "camera", "port"]
+screenshots = ["screenshots/fpvfreecam/banking.jpg", "screenshots/fpvfreecam/config.jpg", "screenshots/fpvfreecam/f3.jpg"]
+
+[[versions]]
+version = "0.5.263-h1"
+published = "2026-12-26"
+game = "26.4.1"
+file = "fpvfreecam-0.5.263-h1.hmod"
+sha256 = "c8daa4ef61de11946e375f03b314b266735630c2fbb54d7634ed360952912a87"
+changelog = "First release, made for Horizon Nightly 2026-12-25 (0342a42)."
