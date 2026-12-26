@@ -20,6 +20,9 @@ One mod for [Wynncraft](https://wynncraft.com), in place of a folder full of the
 - **Lists** over the content book, trade market, seaskipper and guild log
 - **Voiced dialogue** from Voices of Wynn, heard from where the speaker stands
 - **Weapon and body moves** for attacks and all 20 class spells
+- **Chat:** items shared the way Wynntils does, tabs, speech bubbles, clickable coordinates
+- **World:** weather by region, boxes at gathering nodes for the held tool, recorded paths
+- **Handy:** a wheel for your own commands, zoom, to-do list, reminders, calculator, the nearest service of a kind
 - **Look up** for players, guilds, rankings and loot pools
 
 [PORT.md](https://github.com/Csanad213/wynncraft-all-in-one-horizon/blob/main/PORT.md) says what was left out, and what has been checked on Wynncraft and what has not.
@@ -36,13 +39,16 @@ This mod is made for a multiplayer server. **Some of its features may not be all
 - continuing a dialogue when its voice is done (one press of sneak for each line; it never picks an answer)
 - holding back healing potions while your health is high
 - the click guard in guild raids
+- the sell guard (holds back a sale with something valuable in it until you hold Ctrl)
+- swapping attack and use
+- turning bank pages with the mouse wheel (one notch, one click)
 
 The **party and guild beacons** (on by default) can be seen through walls, as markers on the screen. They only show players whose place Wynncraft itself tells you, through its public API or as members of your own party, and no other players, mobs or blocks.
 
 ## Network
 
 - `audio.voicesofwynn.com`: the recording of each line of dialogue, as an NPC says it. **On by default**, so that server sees your address and which lines you hear. Turn it off under Settings, Chat, Voices.
-- `api.wynncraft.com`: when you look something up, and every 15 seconds while you play on Wynncraft, to ask where the party and guild members are who share their place with you. **On by default.** Wynncraft knows you by your address. Turn off the party and guild beacons and the party bars under Settings, Overlays, and it stops.
+- `api.wynncraft.com`: when you look something up, and every 15 seconds while you play on Wynncraft, to ask where the party and guild members are who share their place with you. **On by default.** Wynncraft knows you by your address. Turn off the party and guild beacons and the party bars under Settings, Overlays, and it stops. With "Guilds that hold territories" on (off by default) it also asks every two minutes who holds each territory.
 - `wynn-party.wynn-all-in-one.workers.dev`: this mod's own small server ([its code](https://github.com/Csanad213/wynncraft-all-in-one-horizon/tree/main/server)), only while you are in a party on Wynncraft, every 3 to 15 seconds. It is sent your mana, and a code made of your name and each member's in place of the names; someone who knows both names could work the code out. It keeps a value in memory for 15 seconds, writes nothing down, and like every server sees your address. **On by default.** Turn it off under Settings, Overlays, "Share mana with party members who have this mod".
   The same server also shares market prices, whether or not you are in a party. While you look through Wynncraft's trade market, it is sent the names and prices of the items listed there, at most once a minute, and the mod fetches the shared list once an hour. Your name and what you carry are not sent. It keeps a price for two weeks, with a code made of your address and a secret, so that one sender counts once per item. **On by default.** Turn it off with Share seen market prices with players of this mod in the settings.
 - `api.wynnpool.com`: item weights, off by default.
@@ -74,6 +80,14 @@ icon = "icons/wynncraft_all_in_one.png"
 categories = ["utility"]
 tags = ["wynncraft", "map", "minimap", "quests", "hud", "tooltips", "port"]
 screenshots = ["screenshots/wynncraft_all_in_one/tracker.jpg", "screenshots/wynncraft_all_in_one/content-book.jpg", "screenshots/wynncraft_all_in_one/market.jpg", "screenshots/wynncraft_all_in_one/seaskipper.jpg", "screenshots/wynncraft_all_in_one/quests.jpg", "screenshots/wynncraft_all_in_one/spells.jpg"]
+
+[[versions]]
+version = "0.28.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "wynncraft_all_in_one.hmod"
+sha256 = "ee301e2302f1dec6bf1ebfdc1152647e0557586e70ad8ce63b70b42b257a6f20"
+changelog = "Class bars and warnings no longer cover the spell clicks. New: items shared in chat as Wynntils does, speech bubbles, named bank pages, pouch keys, weather by region, boxes at gathering nodes, recorded paths, guilds that hold territories, rewards since a mythic, place names, a wheel for your own commands, a zoom key, a to-do list, reminders, the nearest service on the map, items and builds to remember, and more. A sell guard, swapped clicks and bank pages by wheel change input and are off by default."
 
 [[versions]]
 version = "0.26.0"
