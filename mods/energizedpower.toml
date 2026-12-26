@@ -1,0 +1,45 @@
+id = "energizedpower"
+kind = "mod"
+name = "Energized Power"
+summary = "Generators, cables, machines, fluids, conveyor belts, auto crafters and teleporters: a port of JDDev0's mod."
+description = """
+A port of [Energized Power](https://github.com/JDDev0/EnergizedPower) by JDDev0 (MIT). JDDev0 did not make this port and does not support it.
+
+### What is in it
+
+- **Power:** coal engine, solar panels, heat, thermal and lightning generators, cables, transformers, battery boxes and batteries.
+- **Machines:** crushing, pulverizing, sawing, pressing, smelting, assembling, growing crystals and plants, filtering and more, with upgrade modules. A recipe list beside each screen puts the ingredients in.
+- **Fluids and items:** tanks, pipes, pumps, conveyor belts, silos, experience storages and auto crafters.
+- **Travel and more:** teleporters, battery box minecarts, weather and time controllers, pocket charger and coal engine.
+- **World:** the guide book, an electrician villager, structures, paintings and advancements.
+
+It gives and takes FE, so it can power machines of other mods.
+
+### Good to know
+
+- Which faces of a machine give and take can't be set, and there is no config file.
+- Auto crafters make shaped, shapeless and transmute recipes only.
+- Some numbers are estimates, because they were not found in the original's data or documents, such as the price of a teleport. The README lists them all.
+- Some textures were drawn anew for this port.
+
+### State
+
+Tried in single player only. Not every machine was tried, and multiplayer was not. The server and every player need the mod. Please report problems in the source repository.
+
+Made with AI help (Claude), from the original's data files and documents. Its Java was not read."""
+authors = ["JDDev0 (original mod)", "Igor (port)"]
+owners = ["igoriv91"]
+owner_ids = [82478789]
+license = "MIT"
+source = "https://github.com/igoriv91/energized-power-horizon"
+icon = "icons/energizedpower.png"
+categories = ["technology"]
+tags = ["energy", "solar", "cables", "battery", "port", "tech"]
+
+[[versions]]
+version = "0.3.1"
+published = "2026-12-26"
+game = "26.4.1"
+file = "energizedpower-0.3.1.hmod"
+sha256 = "92c015a8fa67ec33ab0e06a37cf7bede5108cb71f59a2721b42b3737ebaca3b1"
+changelog = "The whole mod: machines, fluids, conveyor belts, auto crafters, teleporters, the guide book and the electrician."
