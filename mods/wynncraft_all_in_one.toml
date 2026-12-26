@@ -41,9 +41,14 @@ The **party and guild beacons** (on by default) can be seen through walls, as ma
 - `audio.voicesofwynn.com`: the recording of each line of dialogue, as an NPC says it. **On by default**, so that server sees your address and which lines you hear. Turn it off under Settings, Chat, Voices.
 - `api.wynncraft.com`: when you look something up, and every 15 seconds while you play on Wynncraft, to ask where the party and guild members are who share their place with you. **On by default.** Wynncraft knows you by your address. Turn off the party and guild beacons and the party bars under Settings, Overlays, and it stops.
 - `wynn-party.wynn-all-in-one.workers.dev`: this mod's own small server ([its code](https://github.com/Csanad213/wynncraft-all-in-one-horizon/tree/main/server)), only while you are in a party on Wynncraft, every 3 to 15 seconds. It is sent your mana, and a code made of your name and each member's in place of the names; someone who knows both names could work the code out. It keeps a value in memory for 15 seconds, writes nothing down, and like every server sees your address. **On by default.** Turn it off under Settings, Overlays, "Share mana with party members who have this mod".
+  The same server also shares market prices, whether or not you are in a party. While you look through Wynncraft's trade market, it is sent the names and prices of the items listed there, at most once a minute, and the mod fetches the shared list once an hour. Your name and what you carry are not sent. It keeps a price for two weeks, with a code made of your address and a secret, so that one sender counts once per item. **On by default.** Turn it off with Share seen market prices with players of this mod in the settings.
 - `api.wynnpool.com`: item weights, off by default.
 
 It sends nothing else. There is no telemetry.
+
+## Support
+
+The mod is free, with nothing locked. If you like it, you can [buy its maker a coffee on Ko-fi](https://ko-fi.com/csanad213_wynncraft_all_in_one). The mod has a button for it in the main menu (it can be turned off under Settings, Overlays), and in its own menu; the game asks before it opens the page.
 
 ## Credits
 
@@ -66,6 +71,22 @@ icon = "icons/wynncraft_all_in_one.png"
 categories = ["utility"]
 tags = ["wynncraft", "map", "minimap", "quests", "hud", "tooltips", "port"]
 screenshots = ["screenshots/wynncraft_all_in_one/tracker.jpg", "screenshots/wynncraft_all_in_one/content-book.jpg", "screenshots/wynncraft_all_in_one/market.jpg", "screenshots/wynncraft_all_in_one/seaskipper.jpg", "screenshots/wynncraft_all_in_one/quests.jpg", "screenshots/wynncraft_all_in_one/spells.jpg"]
+
+[[versions]]
+version = "0.23.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "wynncraft_all_in_one.hmod"
+sha256 = "776a4b5b238c2920364e173a4481ea92bc97c836e452fbd7acbbb4084dc9a030"
+changelog = "Hovering an item shows its trade market price, also as seen by other players of this mod. This sharing is on by default and can be turned off in the settings."
+
+[[versions]]
+version = "0.22.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "wynncraft_all_in_one.hmod"
+sha256 = "af3957ad8abccff68c89c7ac9dbf13403af7fd496982245015ba735759f612d9"
+changelog = "A support page and buttons for Ko-fi. The mod stays free, with nothing locked."
 
 [[versions]]
 version = "0.21.0"
