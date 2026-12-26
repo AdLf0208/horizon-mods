@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.31"
+published = "2026-12-26"
+game = "26.4.1"
+file = "functionalstorage.hmod"
+sha256 = "31fe92912c099771f7d90d2b30aabef728a89edacfb0a690b715e3493c91c7db"
+changelog = """functionalstorage 0.2.31: ender utility behaviour upgrades — EnderUtility/EnderUtilityPass and ender_utility_pass give the ender drawer its four-tick FUNCTIONAL_BEHAVIOR pass (puller/pusher/collector) beside the ten-tick void-consume cadence; tick_ender wires pull_items/push_items/collect_items and the redstone rule onto the shared EnderInventoryHandler store while the handler limit stays 8,192; e2e installs a puller in menu slot 301 with 4 stone in the north chest and proves the drawer reads 4/8192 minecraft:stone with chest 0 while the no-upgrade twin stays 0/8192 empty with chest 4, and SELFTEST=enderutility inverts the pulled count. Hosted green run 51710332475 plus family inversion 51760155525 (GitHub ubuntu-24.04, head 9d1d24f2): 150 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 359,493 B sha256 31fe92912c099771f7d90d2b30aabef728a89edacfb0a690b715e3493c91c7db, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 42 frames read-open across both runs with sha256 hashes and verdict recorded, PNGs deleted, SHOT_GATE=PASS."""
+
+[[versions]]
 version = "0.2.30"
 published = "2026-12-24"
 game = "26.4.1"
