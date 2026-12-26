@@ -31,6 +31,14 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-26"
+game = "26.4.1"
+file = "bibliocraft.hmod"
+sha256 = "440333ef16dd956750907243e954431b7884a9f28a3234353d6305a3957a3996"
+changelog = """Texture compliance fix for the reviewer-blocked 0.2.27 PR: the package no longer ships any Mojang-derived texture bytes. The typewriter page, gold chain and fancy-crafter glass textures are now the port's own deterministic generated art painted by tools/gen_content.py (own palettes and silhouettes; old sha256 typewriter_page 382f144dbcd068ce69d9aac11800baf82610cfcb85da5e335b416b8c45f1a3d1 -> new fcc54ad719404c677fc8ef4173c01ba7db6390235bf6ae976813746a48f159ff; gold_chain 3694ae06d2ca83c2ed37c7c18af6f883be86305c1e2d15712bb090b188f1c5a5 -> d46a08aac98606edd60d30afe3a137206ff523f78a27601dc39c13609f7cf134; fancy_crafter_glass c5068d89db8de36ccf66cb2accbeaf778f8f64180f662ba90e79d70956f7bbd9 -> d7f20ded76ceef4c1f4b6b55c780047c8a810e3382335bce35185c65930f0587), with tools/gen_content.py --check reproducing assets/ and data/ byte-for-byte; all 26 delivered textures were scanned against Minecraft 26.4.1 assets and none is byte- or pixel-identical to vanilla. Also fixes a pre-existing e2e lamp-placement fall race in place_lamp_at (stand on the y=80 platform). Proven hosted on AdLf0208/bibliocraft_legacy run 51895394887: fmt EXIT:0, 126 tests passed / 0 failed, clippy EXIT:0 with 0 warnings, package build twice byte-identical 5,026,423 B sha256 440333ef16dd956750907243e954431b7884a9f28a3234353d6305a3957a3996, CHECK_EXIT=0, FITS_EXIT=0, default e2e PASS + EXIT:0, inverted SELFTEST EXIT:1 naming the slotted book, SHOT_GATE=PASS with 24 frames read-open and deleted. No product behaviour changed since 0.2.27 (126 tests, same families). Package sha256 440333ef16dd956750907243e954431b7884a9f28a3234353d6305a3957a3996."""
+
+[[versions]]
 version = "0.2.26"
 published = "2026-12-22"
 game = "26.3"
@@ -165,17 +173,17 @@ sha256 = "62f380b2d314587515e11ff95bda6cdcea2b13a0a66b84326d81a77767538f64"
 changelog = """Bibliocraft 0.2.4 recut + enchanting bonus derivation @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49687533635 SUCCESS route github/full override (route said circle, circle dispatch HTTP403 twice recorded) released0.2.110 (TDD red49666451903 E0432 unresolved super::enchant_power EXIT101 baseline18 intact same run headline e2e PASS recut bytes): gate Gaps verbatim bookcase enchanting-table bonus blocked(enchant_power_bonus never dispatched) licence0 dispatch0 manifest0.2.3@0a875da retired 41697B fe1eba2d recut repin-port.sh --bump patch --apply 0.2.4@7ec3f5b46c/e59da909 Cargo aligned merge author repo AdLf0208/bibliocraft_legacy main registry head re-checked at publish 0.2.4 unused. Landed runtime enchant_power=filledx0.125 + test part answers tick cache comparator pattern 19passed; filled count blocked(count_bookshelves) engine-side: dispatched at pin bookshelves.rs57 but OBSERVED 0 real launches runs49676634486/49678906410/49679943811/49681090308 + unconditional-2.0 diagnostic49684161889 also 0 vanilla0 pin fixture expects1 — code contract-correct unit-proven not faked. Evidence PASS enchanting bonus counts0 empty EXIT0 SELFTEST FAIL expected99 found0 EXIT1 headline green screenshot read-opened enchanting table centred bookcase east no particles consistent sha7a239aa6 PNG deleted. Package42749B 62f380b2 x2 cmp identical deployed root version0.2.4 gates slice0 e2e6strict0 skills PASS cleanup target44K tmp screenshots deleted report var/migration/slice-bibliocraft-topup.md publishable yes Update fresh manual gh unless open PR found at publish."""
 
 [[versions]]
-version = "0.2.0"
-published = "2026-11-18"
-game = "26.3"
-file = "bibliocraft.hmod"
-sha256 = "48544f9e8306b7ffa4c2934e0f6c46756aaf40eb29540d9dc2f99e9fae33105e"
-changelog = "First publication in the SDK format."
-
-[[versions]]
 version = "0.2.3"
 published = "2026-11-21"
 game = "26.3"
 file = "bibliocraft.hmod"
 sha256 = "fe1eba2d6982952cdba1041874471857f3cbddfccdda2dfae454e61572e88185"
 changelog = """Slice 2, the bookcase and the shelf become storage. The bookcase takes 16 slots of books only and answers a comparator with the highest slot holding a redstone book; the shelf takes 4 slots of anything; both are reachable by hoppers on every face, spill their contents when broken, and the redstone book item ships with its shapeless recipe. Proven in game with the values read from the world rather than the code: the bookcase menu shows 16 slots, a plain book in slot 5 leaves the wire at 0 while a redstone book in slot 3 raises it to 3 and moving it to slot 1 drops it back to 0, the bookcase refuses stone where the shelf accepts it, a hopper moves three books and the break drops two, and a vanilla barrel beside it shows 27 slots and takes the stone the bookcase refused. The enchanting bonus is left as a measured gap rather than faked: the pin declares the hook but the game never calls it and counts a static tag of provider blocks instead, so putting the bookcase in that tag would make an empty bookcase worth a whole bookshelf — the leg asserts the gap so it fails when the pin fixes it. Two findings are recorded for other ports: opening a mod container needs the mod's own `right_click_block` calling `open_menu`, because a plain click opens nothing even with the menu declared, and a block whose contents the engine already spills must not also carry `block_entity_data` or it double-carries."""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-18"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "48544f9e8306b7ffa4c2934e0f6c46756aaf40eb29540d9dc2f99e9fae33105e"
+changelog = """First publication in the SDK format."""
