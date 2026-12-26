@@ -24,6 +24,14 @@ icon = "icons/refined_storage_horizon.png"
 categories = ["storage", "technology", "utility"]
 
 [[versions]]
+version = "2.1.9"
+published = "2026-12-26"
+game = "26.4.1"
+file = "refined_storage_horizon-2.1.9.hmod"
+sha256 = "c9c813cb985800a0c646ff717458e7e3066d55a867ef338c2f1e26bc862edfcd"
+changelog = "Built for Horizon Nightly 2026-12-20 (c666da0). Adapted to the SDK changes (screen slots, container facing and placement angles). Removed the two scrollbar textures copied from Minecraft (and the same knob inside icons.png); scrollbars now draw the game's own container/creative_inventory/scroller and scroller_disabled sprites. No feature changes."
+
+[[versions]]
 version = "2.1.7"
 published = "2026-12-14"
 game = "26.3"
