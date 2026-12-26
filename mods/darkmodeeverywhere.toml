@@ -16,6 +16,13 @@ icon = "icons/darkmodeeverywhere.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.1"
+published = "2026-12-26"
+game = "26.4.1"
+file = "darkmodeeverywhere.hmod"
+sha256 = "450f22d1b7fa5dd373c15087d0b319355d9275c044be65a2365d7bb29270e8b9"
+changelog = """Dark Mode Everywhere 0.1.1 — the enabled toggle and five-mode selector (client-ui / client tier, MIT, native-mod) on Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123. Adds the jar's second en_us.json family: the `enabled` toggle (`config.darkmodeeverywhere.enabled`) and the mode selector for the five `gui.darkmodeeverywhere.*` modes (Dark, Light, Perfect Dark, Less Perfect Dark, Toasted Light). Both are registered client settings on Options > Mods (`enabled` toggle + `mode` choice, synced by `setting_changed` and `level_tick_post`) and exposed through the stamped client command surface (`register_client_commands` + `command`): `/darkmodeeverywhere status | mode <id> | enabled <true|false> | on | off`, with chat readbacks via `host.chat_line`. Pure runtime.rs holds the mode ids/indices/divisors, Settings overlay rule and command parser with 10 unit tests. 0 jar-derived asset bytes (no shader, lang, mixin or jar icon copied). Hosted proof run 51988731310: fmt EXIT:0, 10/10 tests passed, clippy 0 warnings, package build x2 byte-identical 11,169 B sha256 450f22d1b7fa5dd373c15087d0b319355d9275c044be65a2365d7bb29270e8b9, cargo horizon-mod check EXIT:0, fits EXIT:0, default e2e PASS + EXIT:0 (inventory panel mean luminance 139.77 unmodded control; default Dark 25.26 ratio 0.1807; mode light 139.80 ratio 1.0002 >= 0.90; mode dark restored 25.25 ratio 0.1807 < 0.25; enabled false 139.73 ratio 0.9997; enabled true 25.26 ratio 0.1807; toasted_light 0.6680; less_perfect_dark 0.3320; perfect_dark 0.0656; every chat reply asserted from ctl messages), inverted SELFTEST EXIT:1 (light mode panel is not darkened), SHOT_GATE=PASS frames=12 read-open PASS-VISUAL with PNGs deleted. TDD red run 51761584452: 4 passed, 4 failed, EXIT:101. Supersedes 0.1.0 (PR #4045 merged 2026-12-25)."""
 
 [[versions]]
 version = "0.1.0"
