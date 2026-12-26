@@ -16,6 +16,13 @@ icon = "icons/apothic_spawners.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.2.18"
+published = "2026-12-26"
+game = "26.4.1"
+file = "apothic_spawners.hmod"
+sha256 = "a54b3cfb34325654f03c794baa32a233a406def6044357da11c692082d69080c"
+changelog = """Update Apothic Spawners 0.2.18 (SDK-v2, Horizon ee172b7 / mixins 4b21053b, game 26.4.1; code MIT, assets-ARR with 0 jar-derived bytes): the two previously inert spawner stats `ignore_conditions` and `ignore_light` now work. The port implements vanilla's `Monster.isDarkEnoughToSpawn` from the pin's own light reads (`LevelRef::brightness` Sky/Block, `get_sky_darken`, `is_thundering`, the dimension's `monster_spawn_light_level` range and `monster_spawn_block_light_limit`) and gates each spawn candidate on it; `ignore_light` bypasses the light half, `ignore_conditions` bypasses the condition check, and non-monster species pass. Package sha256 8478e55124c7b0891f7ede223b529ddb687028355375509dddbb297db4657bc8 (70,026 B). Hosted proof: ladder green on run 51760235500 (fmt EXIT:0, clippy 0 warnings EXIT:0, 43 unit tests passed, package build x2 byte-identical, check/fits EXIT:0) and full e2e green (default PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 24 frames read-open and deleted): daylight bedrock spawner with both flags off spawns 0 zombies, `ignore_light:1b` spawns 4 (frame diff 33312 px), `ignore_conditions:1b` spawns 6; all earlier families re-ran green."""
 
 [[versions]]
 version = "0.2.17"
@@ -24,4 +31,3 @@ game = "26.3"
 file = "apothic_spawners.hmod"
 sha256 = "01bb13dfdabb04523045a468f547f12ed5d85e82a3d25711186686a95acec60a"
 changelog = """Compliance fix for PR #2865 review: all static Mojang-derived species tables removed from src (grep MOB_DISPLAYS|MOB_BABIES|GAITS|bake_layer|model_part clean); the cage draws the contained mob's spawn egg resolved at runtime via ClientHost::item_key and BlockEntityDrawContext::item; carried assets regenerated with 0 jar-derived asset bytes; LICENSE keeps MIT and adds Copyright (c) 2024-2025 Stormraven Studios, LLC (upstream a5401df) plus the campaign clean-room split with no upstream art; affected older version records removed from the entry; carried advancement tree dropped as blocked(no-advancement-trigger-registration); re-cut to Horizon c666da0 + mixins 4b21053b + launcher 0.2.114 (game 26.3). Hosted green run 51384201527 (GitHub ubuntu-24.04): 41 tests, fmt/clippy EXIT:0, package built twice byte-identical 68,577 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 22 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 01bb13dfdabb04523045a468f547f12ed5d85e82a3d25711186686a95acec60a."""
-
