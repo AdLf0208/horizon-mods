@@ -1,0 +1,36 @@
+id = "hypixel_rust_pack"
+kind = "modpack"
+name = "Hypixel Rust Pack"
+summary = "Kriby45's Hypixel SkyBlock mods in one install: Hypixel Quality Life, Dungeon Explorer, HypixelPackAdaptable and Mod Menu."
+description = '''
+The four Hypixel SkyBlock mods by Kriby45 in one install:
+
+- **Hypixel Quality Life - (HQL)** (`hql`): items and recipes, storage, prices, a HUD, events and help for each skill;
+- **Dungeon Explorer** (`dungeon`): map, secrets and score, solvers, timers and chest values for the Catacombs;
+- **HypixelPackAdaptable - (HPA)** (`hpa`): lets the resource packs made for Catharsis change how SkyBlock looks;
+- **Mod Menu - (Unofficial)** (`modmenu_unofficial`): a list of your mods and their settings.
+
+Each mod is its own registry project, with its own page, source, licence and credits. The pack only installs them, pinned by version and checksum. It holds **no resource pack** and changes no setting.
+
+For Horizon 26.4.1. After installing, press **Compile** and confirm the native-code warning: native mods run with your account's permissions.
+
+## Multiplayer
+
+**Servers may forbid some of this.** Read your server's rules first and turn off what they do not allow. Not affiliated with Hypixel or Mojang.
+'''
+authors = ["Kriby45"]
+owners = ["Kriby45"]
+owner_ids = [357443224]
+license = "MIT"
+source = "https://github.com/Kriby45/hypixel-rust-pack-horizon"
+icon = "icons/hypixel_rust_pack.png"
+categories = ["multiplayer"]
+tags = ["skyblock", "hypixel"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "hypixel_rust_pack-1.0.0.hpack"
+sha256 = "b549e95acc95089a802923332f11b9b861eb3b895214212356b698fb2e0965b1"
+changelog = "First version."
