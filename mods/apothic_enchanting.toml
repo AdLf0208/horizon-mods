@@ -16,6 +16,13 @@ icon = "icons/apothic_enchanting.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
 
+[[versions]]
+version = "0.1.2"
+published = "2026-12-26"
+game = "26.4.1"
+file = "apothic_enchanting.hmod"
+sha256 = "f29ecd61ca2d0eb6a1959d1095aba3d0ce8fd111f07a136c160b18b9455fc9cf"
+changelog = """Apothic Enchanting 0.1.2 (Horizon ee172b7 / mixins 4b21053b, game 26.4.1; code MIT, no new jar-derived assets): adds the Deepshelf (apothic_enchanting:deepshelf, "Abyssal Bookshelf") as a content block on the minecraft:bookshelf template with blockstate/models/item/block declaration/loot table/axe tag/creative tab/lang, DEEPSHELF_STATS(70, 5, 5, 5) in runtime.rs (jar enchanting_stats/deepshelf.json: maxEterna 70, eterna 5, quanta 5, arcana 5, clues 0), DeepshelfPower BlockPart (enchant power 2.5), stat row, unit test and e2e phase; also makes the table screen's three offer labels (level + xp cost) and stats line legibly drawn, closing the 0.1.1 disclosed visual gap. Package sha256 f29ecd61ca2d0eb6a1959d1095aba3d0ce8fd111f07a136c160b18b9455fc9cf (45,506 B, 44 entries, version inside 0.1.2). Hosted proof: run 51931151789 on test/github-actions-apothic_enchanting — ladder green (fmt EXIT:0, clippy 0 warnings, 28 unit tests passed, package build x2 byte-identical, check/fits EXIT:0) and full e2e green (default EXIT:0, inverted SELFTEST EXIT:1, 5 screenshot frames read-open and deleted): Deepshelf one = eterna=5 quanta=20 arcana=5 clues=1, vanilla bookshelf differential = 2/15/0, two Deepshelves = 10/25/10, removal = 0/15/0; Hellshelf 3/18 (6/21 for two), Seashelf 3/15/3 (6/15/6 for two), table 30 Eterna with 15 bookshelves, survival press enchants a diamond sword (ench=2), spends one lapis and charges 134 points, no-lapis refused, vanilla table untouched."""
 
 [[versions]]
 version = "0.1.1"
