@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.74"
+published = "2026-12-26"
+game = "26.4.1"
+file = "actuallyadditions.hmod"
+sha256 = "5572b166e725510de5b20c43d61ccf080f9332e911c9a28ab0e96132c9e3db0b"
+changelog = """actuallyadditions 0.2.74: the Item Laser Relay's own laser recipe, re-cut at ee172b7 (26.4.1) — the jar's actuallyadditions:laser/laser_relay_item (2,000 CF: a dropped Fluid Laser Relay becomes actuallyadditions:laser_relay_item) ships, closing the relay chain; in game the Atomic Reconstructor's 2,000 CF conversion plus its 1,000 CF gate turned a dropped fluid relay into a basic item relay (3,040 CF charged leaving 40), while a dropped stick in the same beam stayed a stick and left 2,040 CF. The re-cut fixed the ee172b7 API breaks (41 removed facing literal fields on ModContainer/ModEnergyBuffer; use_animation taking &dyn ClientHost) and the 26.4.1 harness repairs (generated-ore stance pocket, Display Stand modifier feeds via item replace block container.0). Hosted green run 51706928708 (GitHub ubuntu-24.04): 288 tests, package built twice byte-identical 816,248 B sha256 5572b166e725510de5b20c43d61ccf080f9332e911c9a28ab0e96132c9e3db0b, CHECK/FITS EXIT:0 (ee172b7 made for, game 26.4.1), fmt/clippy EXIT:0, default e2e 73 phases PASS EXIT:0, inverted SELFTEST=laser-item EXIT:1, SHOT_GATE=PASS with 25 frames read-open against the parsed assertions, sha256 hashes and verdict recorded in shots-51706928708/VISUAL-VERDICT.txt, PNGs deleted."""
+
+[[versions]]
 version = "0.2.73"
 published = "2026-12-24"
 game = "26.3"
