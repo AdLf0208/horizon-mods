@@ -30,6 +30,14 @@ categories = ["equipment", "game-mechanics"]
 tags = ["port", "tools", "gear", "crafting"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-26"
+game = "26.4.1"
+file = "silentgear.hmod"
+sha256 = "4c373594b016cb283580087fba650fd080811cb476eaa7d35e5c7f4486e6634a"
+changelog = """silentgear 0.2.48 — PR #4008 second texture compliance round and version-record cleanup. Changes: - Replaced the 11 Minecraft-derived item textures listed in the PR #4008 second review (NikitaMGrimm, 2026-12-26): elytra/main_generic_hc.png and part/rod.png are deleted and their models name minecraft:item/elytra and minecraft:item/stick directly; the nine tool textures (sword, pickaxe, axe, shovel, hoe, trident, crossbow, shears, bow) are repainted with our own silhouettes and blue-steel/wood palette by tools/gen_textures.py, with matching own _highlight overlays. - A wider scan of the whole assets/ tree found and fixed the same defect in dagger/main_generic_hc.png (cropped iron_sword), arrow/main_generic_hc.png (cropped arrow), part/fletching.png (recoloured feather), part/lining_cloth.png (recoloured leather), shield/main_generic_hc.png, blueprint.png/blueprint_paper.png and all 21 blueprint_<gear>.png icons (white silhouettes matching vanilla item/GUI-slot masks); all repainted as own art, blueprint icons as a two-tone ink-rim/pale-cyan stencil. python3 tools/gen_textures.py --check exits 0; the 67-PNG tree and 67-PNG package have zero vanilla byte/pixel/recolour/crop/shift matches against the 4010 prepared 26.4.1 vanilla PNGs. - Per review, the noncompliant 0.2.46 and 0.2.47 [[versions]] records were removed from the existing PR #4008 branch entry; the entry now lists 0.2.48, 0.2.45, ... (newest first) and 0.2.48 is the only new record. - Hosted proof (GitHub Actions, pin ee172b7b26ebc080a62d0914363e5e3c4de68c84, mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, run 51952681555, head 27ba705ba4991abc30cf83d59e201a4db818906a, branch test/github-actions-silentgear): fmt EXIT:0; unit 209 passed / 0 failed EXIT:0; clippy -D warnings EXIT:0 (0 warnings); package build x2 byte-identical (BUILD_CMP=identical); check EXIT:0; fits EXIT:0; default e2e PASS + EXIT:0; inverted SELFTEST=gear-station-chestplate FAIL + EXIT:1; SHOT_GATE=PASS frames=18 (all frames read-open with the native read tool, verdicts recorded, PNGs deleted). - Package: 246,033 B, sha256 4c373594b016cb283580087fba650fd080811cb476eaa7d35e5c7f4486e6634a (333 entries; 67 texture PNGs, zero vanilla-derived texture bytes)."""
+
+[[versions]]
 version = "0.2.47"
 published = "2026-12-26"
 game = "26.4.1"
