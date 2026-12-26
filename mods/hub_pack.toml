@@ -3,7 +3,7 @@ kind = "modpack"
 name = "Progress: Server Pack"
 summary = "The client mods of the Progress server in one install: login check, keys and perk screens, stack sizes, building, schematics, Create and a map."
 description = """
-One install for players of the Progress server. It installs 8 mods, all from the Horizon registry, pinned by version and checksum (version 2.1.0, for Horizon 26.4.1):
+One install for players of the Progress server. It installs 8 mods, all from the Horizon registry, pinned by version and checksum (version 2.2.0, for Horizon 26.4.1):
 
 - **Progress: Login** (`hub_authme`): the server's access check;
 - **Progress: Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
@@ -31,6 +31,14 @@ source = "https://github.com/roman25565/hub-pack-horizon"
 icon = "icons/hub_pack.png"
 categories = ["multiplayer"]
 tags = ["progress", "server", "survival", "building", "map", "create"]
+
+[[versions]]
+version = "2.2.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "hub_pack-2.2.0.hpack"
+sha256 = "754b1f44ea9ba6d2c0a6ecf4d7035e4fcf0052c7ccde913dcd655fc92a81248e"
+changelog = "hub_effortless 0.4.3, Horizonmatica+ 0.6.3 and perkgate_horizonmatica 0.3.1, as the server now runs: without the server's grant or perk the build modes and Horizonmatica+ stay off."
 
 [[versions]]
 version = "2.1.0"
