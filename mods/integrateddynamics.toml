@@ -36,6 +36,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-26"
+game = "26.4.1"
+file = "integrateddynamics.hmod"
+sha256 = "7cea7ec3f2a18021c1415765e6683344f288ea9fb07f24dd8f0e5cf742630258"
+changelog = """Integrated Dynamics 0.2.50 — slice 61: the Extra-Dimensional Reader's `tps` double aspect on Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123. The Extra-Dimensional Reader gains its `tps` aspect (`aspect.integrateddynamics.read.double.extradimensional.tps`, the server's ticks per second over all worlds), selected with `/integrateddynamics aspect <pos> <face> tps`. It reads the pin's `ConfigServerHost::tick_stats()` tick rate and average milliseconds per tick and reports min(rate, 1000/mspt) as a double: exact in `info` as `extradimensional east=tps:20` and carried into every touching Variable Store as the double typed value `double:20`, with no redstone channel level (`value 0; status inactive`). The part's `aspects` line joins `east=tps`, and uncarried aspects (`ticktime`, `random`) are refused by name with the carried list `(playercount|tps)`. The jar's `part_extradimensional_reader` recipe still needs `variable_transformer_input` (gap 1) and is not carried. Hosted proof run 51944837798 (workflow_dispatch selftest_name=BI, test/github-actions-integrateddynamics @ 180bcdf73ffbd8bd1e608ed3f02fd396ba4a0990): fmt EXIT:0; 140 tests passed, 0 failed; clippy EXIT:0 with 0 warnings; package built twice byte-identical 282,248 B sha256 7cea7ec3f2a18021c1415765e6683344f288ea9fb07f24dd8f0e5cf742630258 (BUILD_CMP=identical), cargo horizon-mod check EXIT:0 and fits EXIT:0; default e2e PASS + EXIT:0 (BI: aspect tps, aspects east=tps, extradimensional east=tps:20, Variable Store variable double:20, value 0 inactive, random refused with unknown aspect (playercount|tps)); inverted SELFTEST=BI FAIL + EXIT:1 naming the observed double (stored variable double:20, expected double:0); SHOT_GATE=PASS 15 frames read-open with verdicts recorded and PNGs deleted. Red run 51940618420 fmt EXIT:0, unit EXIT:101 with E0599 Tps and E0425 extra_dimensional_tps compile errors."""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-25"
 game = "26.4.1"
