@@ -31,6 +31,7 @@ The mod runs in Horizon, which is made for Minecraft 26.4.1, and works on server
 This mod is made for a multiplayer server. **Some of its features may not be allowed on a server or may trigger an anticheat, so check the server's rules before you join with it.** These change your input and are off until you turn them on in the settings:
 
 - one-press spell keys (one spell for each press, no repeating)
+- continuing a dialogue when its voice is done (one press of sneak for each line; it never picks an answer)
 - holding back healing potions while your health is high
 - the click guard in guild raids
 
@@ -71,6 +72,14 @@ icon = "icons/wynncraft_all_in_one.png"
 categories = ["utility"]
 tags = ["wynncraft", "map", "minimap", "quests", "hud", "tooltips", "port"]
 screenshots = ["screenshots/wynncraft_all_in_one/tracker.jpg", "screenshots/wynncraft_all_in_one/content-book.jpg", "screenshots/wynncraft_all_in_one/market.jpg", "screenshots/wynncraft_all_in_one/seaskipper.jpg", "screenshots/wynncraft_all_in_one/quests.jpg", "screenshots/wynncraft_all_in_one/spells.jpg"]
+
+[[versions]]
+version = "0.26.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "wynncraft_all_in_one.hmod"
+sha256 = "1f33373349e95b173c7578126ccb95aa95d4fec0c7818ee45e312b7b737dc77a"
+changelog = "Voices of Wynn recognizes Wynncraft's dialogue, only one beam for the tracked activity, a waypoint editor that keeps the icon in the middle of the map, a sound for placed markers, and a setting (off by default) that presses sneak to continue a dialogue when its voice is done."
 
 [[versions]]
 version = "0.24.0"
