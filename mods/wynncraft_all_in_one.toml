@@ -16,7 +16,7 @@ One mod for [Wynncraft](https://wynncraft.com), in place of a folder full of the
 - **Quests:** what to do next for the tracked activity, a marker to it, daily and weekly objectives
 - **Items:** roll percentages and ranges, reroll chances, comparing, an item guide, a crafter, a build planner and ability trees
 - **Inventory:** locked slots, favourites, tiers and uses on icons, search in banks, a memory of the bank pages you have opened
-- **Overlays:** health and mana, effect timers, raid times, wars, lootruns and class bars
+- **Overlays:** health and mana, effect timers, experience, raid times, wars, lootruns and class bars
 - **Lists** over the content book, trade market, seaskipper and guild log
 - **Voiced dialogue** from Voices of Wynn, heard from where the speaker stands
 - **Weapon and body moves** for attacks and all 20 class spells
@@ -35,7 +35,8 @@ The mod runs in Horizon, which is made for Minecraft 26.4.1, and works on server
 
 This mod is made for a multiplayer server. **Some of its features may not be allowed on a server or may trigger an anticheat, so check the server's rules before you join with it.** These change your input and are off until you turn them on in the settings:
 
-- one-press spell keys (one spell for each press, no repeating)
+- walking while the mod's own map is open: your movement keys go on working there
+- one-press spell keys. Once they are on, holding a key casts that same spell again until you let go, also without mana, when Wynncraft takes health instead. The repeating has its own switch.
 - continuing a dialogue when its voice is done (one press of sneak for each line; it never picks an answer)
 - holding back healing potions while your health is high
 - the click guard in guild raids
@@ -61,7 +62,7 @@ The mod is free, with nothing locked. If you like it, you can [buy its maker a c
 
 ## Credits
 
-- [Wynntils](https://github.com/Wynntils/Wynntils) (LGPL-3.0): map, waypoint, quest, party, inventory, tooltip and overlay features ported to Rust; icons and map borders
+- [Wynntils](https://github.com/Wynntils/Wynntils) (LGPL-3.0): map, waypoint, quest, party, inventory, tooltip and overlay features ported to Rust; icons, bars and map borders
 - [WynnExtras](https://github.com/JulianH06/WynnExtras) by JulianH06 (GPL-3.0): raid, bank, war, look up, crafter and other features ported to Rust
 - [Voices of Wynn](https://github.com/Team-VoW/WynncraftVoiceProject) (AGPL-3.0): the list of recordings; the recordings are not in the mod
 - [Wynntils Static-Storage](https://github.com/Wynntils/Static-Storage) (MIT): map pictures and places
@@ -80,6 +81,14 @@ icon = "icons/wynncraft_all_in_one.png"
 categories = ["utility"]
 tags = ["wynncraft", "map", "minimap", "quests", "hud", "tooltips", "port"]
 screenshots = ["screenshots/wynncraft_all_in_one/tracker.jpg", "screenshots/wynncraft_all_in_one/content-book.jpg", "screenshots/wynncraft_all_in_one/market.jpg", "screenshots/wynncraft_all_in_one/seaskipper.jpg", "screenshots/wynncraft_all_in_one/quests.jpg", "screenshots/wynncraft_all_in_one/spells.jpg"]
+
+[[versions]]
+version = "0.28.2"
+published = "2026-12-26"
+game = "26.4.1"
+file = "wynncraft_all_in_one.hmod"
+sha256 = "8741d222f849fc3aa7106c384c1aaddf3037edadf7ffe8c787a6dfbe352c0932"
+changelog = "Colour codes no longer show as letters, and marker beams reach the top of the world. New: class bars as in Wynntils, an experience bar, M always opens the map, and walking while the map is open (changes input, off by default). With the spell keys on (off by default), holding a key casts the same spell again."
 
 [[versions]]
 version = "0.28.0"
