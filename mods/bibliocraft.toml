@@ -31,6 +31,14 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-26"
+game = "26.4.1"
+file = "bibliocraft.hmod"
+sha256 = "440333ef16dd956750907243e954431b7884a9f28a3234353d6305a3957a3996"
+changelog = """Texture compliance fix for the reviewer-blocked 0.2.27 PR: the package no longer ships any Mojang-derived texture bytes. The typewriter page, gold chain and fancy-crafter glass textures are now the port's own deterministic generated art painted by tools/gen_content.py (own palettes and silhouettes; old sha256 typewriter_page 382f144dbcd068ce69d9aac11800baf82610cfcb85da5e335b416b8c45f1a3d1 -> new fcc54ad719404c677fc8ef4173c01ba7db6390235bf6ae976813746a48f159ff; gold_chain 3694ae06d2ca83c2ed37c7c18af6f883be86305c1e2d15712bb090b188f1c5a5 -> d46a08aac98606edd60d30afe3a137206ff523f78a27601dc39c13609f7cf134; fancy_crafter_glass c5068d89db8de36ccf66cb2accbeaf778f8f64180f662ba90e79d70956f7bbd9 -> d7f20ded76ceef4c1f4b6b55c780047c8a810e3382335bce35185c65930f0587), with tools/gen_content.py --check reproducing assets/ and data/ byte-for-byte; all 26 delivered textures were scanned against Minecraft 26.4.1 assets and none is byte- or pixel-identical to vanilla. Also fixes a pre-existing e2e lamp-placement fall race in place_lamp_at (stand on the y=80 platform). Proven hosted on AdLf0208/bibliocraft_legacy run 51895394887: fmt EXIT:0, 126 tests passed / 0 failed, clippy EXIT:0 with 0 warnings, package build twice byte-identical 5,026,423 B sha256 440333ef16dd956750907243e954431b7884a9f28a3234353d6305a3957a3996, CHECK_EXIT=0, FITS_EXIT=0, default e2e PASS + EXIT:0, inverted SELFTEST EXIT:1 naming the slotted book, SHOT_GATE=PASS with 24 frames read-open and deleted. No product behaviour changed since 0.2.27 (126 tests, same families). Package sha256 440333ef16dd956750907243e954431b7884a9f28a3234353d6305a3957a3996."""
+
+[[versions]]
 version = "0.2.27"
 published = "2026-12-25"
 game = "26.4.1"
