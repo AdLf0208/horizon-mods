@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.62"
+published = "2026-12-26"
+game = "26.4.1"
+file = "artifacts.hmod"
+sha256 = "b96a432120d2c06b921aed46449ff4006f80e4f5a26c9454e0978bda52d2d650"
+changelog = """artifacts 0.2.62: texture compliance fix for PR #4154 — the everlasting beef and eternal steak textures are now the port's own gold outline only on a transparent background (35 opaque pixels each, four-shade gold palette, drawn by tools/gen_textures.py; the 108/105 vanilla beef/cooked_beef pixels are gone), and the item models layer them over the game's own sprites (layer0 minecraft:item/beef and minecraft:item/cooked_beef, layer1 artifacts:item/everlasting_beef and artifacts:item/eternal_steak). Old -> new texture sha256: everlasting_beef.png e09c60e54059d7fa32cfb152f441acc200db60dd286b6c408f2832c300117650 -> 49b305de75d910f1ce5b1074a4ed6d25a7f031c3510e2c8e741c4ad64ab30d29; eternal_steak.png 9d831710b8d0bab5d1f84773adac83c4bb762acb862f5c27637949e7fdef4510 -> 39e1efd2ebd7678974751fbed2120f7efa8a5da4604b755ff528ad350877c612. Whole-tree scan of all 33 artifacts textures against 4,010 prepared 26.4.1 vanilla textures (exact, recolour, shift, overlay, 6,484,253 crop windows) reports zero vanilla-derived textures; registry texture_review.py on the delivered package prints "No matching Minecraft textures found." (exit 0); the old 0.2.61 package is flagged (2 partial matches, exit 42). The 0.2.61 [[versions]] record is removed from the PR entry because that package contains the replaced textures. Hosted green run 51981278948 (GitHub Actions ubuntu-24.04, head 25af9be, pin ee172b7 / game 26.4.1): 100 tests, 0 clippy warnings, fmt EXIT:0, package 175,160 B sha256 b96a432120d2c06b921aed46449ff4006f80e4f5a26c9454e0978bda52d2d650 (two builds byte-identical, CHECK_EXIT=0, FITS_EXIT=0), default e2e PASS EXIT:0 (new beef-steak-overlay frame shows both gold-outlined icons over the vanilla sprites), inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 30 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
 version = "0.2.60"
 published = "2026-12-25"
 game = "26.4.1"
