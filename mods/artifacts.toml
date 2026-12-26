@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.61"
+published = "2026-12-26"
+game = "26.4.1"
+file = "artifacts.hmod"
+sha256 = "2808f793c0dd426448ed1c73fcb6b9743161cf5a7a01527ea4ff964606ee4039"
+changelog = """artifacts 0.2.61: the Power Glove's per-attack wear — every landed melee attack with the enabled Power Glove worn in the off hand wears it by 1 point of its 1500 durability (AttackBasedDurabilityCategory(1500), damagePerAttack 1, ArtifactHooks.damageItemsWhenAttacking), and the attack at damage 1499 empties the off-hand slot (never a spent 1500/1500 glove); a merely held or carried glove is untouched. Runtime constants POWER_GLOVE_MAX_DAMAGE/DAMAGE_PER_ATTACK, power_glove_damage_after_attack/power_glove_breaks_after_attack helpers and power_glove_wear_matches_upstream unit test; item content data/artifacts/horizon/item/power_glove.json gains minecraft:max_damage 1500 and minecraft:damage 0; README updated to 0.2.61. Hosted green run 51936131188 (GitHub Actions ubuntu-24.04, head ab0cac21, pin ee172b7 / game 26.4.1): 100 tests, 0 clippy warnings, fmt EXIT:0, package 175,145 B sha256 2808f793c0dd426448ed1c73fcb6b9743161cf5a7a01527ea4ff964606ee4039 (two builds byte-identical, CHECK_EXIT=0, FITS_EXIT=0), default e2e PASS EXIT:0 (held glove 0/1500 untouched, three worn hits 3/1500 with durability_left 1497 slot 564, attack at 1499 leaves offhand null slot 564), inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 29 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted. Same head was green in run 51760198650 before its 1-day shots artifact expired; identical package sha256."""
+
+[[versions]]
 version = "0.2.60"
 published = "2026-12-25"
 game = "26.4.1"
