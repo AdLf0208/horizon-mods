@@ -1,9 +1,9 @@
 id = "hub_pack"
 kind = "modpack"
 name = "Progress: Server Pack"
-summary = "The client mods of the Progress server in one install: login check, keys and perk screens, stack sizes, building, schematics, Create and a map."
+summary = "The client mods of the Progress server in one install: login check, keys and perk screens, stack sizes, building, schematics, Create, a map and an FPS profiler."
 description = """
-One install for players of the Progress server. It installs 8 mods, all from the Horizon registry, pinned by version and checksum (version 2.2.1, for Horizon 26.4.1):
+One install for players of the Progress server. It installs 9 mods, all from the Horizon registry, pinned by version and checksum (version 2.3.0, for Horizon 26.4.1):
 
 - **Progress: Login** (`hub_authme`): the server's access check;
 - **Progress: Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
@@ -11,6 +11,7 @@ One install for players of the Progress server. It installs 8 mods, all from the
 - **Progress: Building** (`hub_effortless`): build modes, opened by the server per player;
 - **Horizonmatica+** (`horizonmatica_plus`, from keksi2k's Horizonmatica), with **Progress: Printer Gate** (`perkgate_horizonmatica`);
 - **Progress: Atlas** (`hub_atlas`): minimap and world map, surface only;
+- **FPS Profiler** (`fpsprof`): `/fps` measures FPS; once a minute it sends the server you play on a short summary (FPS, long frames, chunk count, ping, blocks put back, render distance; no coordinates, chat, inventory, hardware or IP). On by default, off with `/fps report off`; only a server that runs its server half gets anything;
 - **Create** (`create_rs`) by leanwrldd.
 
 The same set comes as the mod `progress`. Every mod is its own registry project, with its own page, source and licence. The only override turns Horizonmatica+'s selection stick off (its `tool` setting), as on the server.
@@ -31,6 +32,14 @@ source = "https://github.com/roman25565/hub-pack-horizon"
 icon = "icons/hub_pack.png"
 categories = ["multiplayer"]
 tags = ["progress", "server", "survival", "building", "map", "create"]
+
+[[versions]]
+version = "2.3.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "hub_pack-2.3.0.hpack"
+sha256 = "718579d35c8fafbdcde15560e4d880e18beabdab1d83a7dcbd544c9a12a34094"
+changelog = "Adds FPS Profiler (fpsprof 0.3.0): a short FPS and ping summary for the server once a minute, off with /fps report off. The rest as 2.2.1."
 
 [[versions]]
 version = "2.2.1"
