@@ -36,6 +36,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["farming", "crops", "growth", "accelerator", "plant", "agriculture", "harvest", "tick", "speed", "hopper"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-26"
+game = "26.4.1"
+file = "seedheart-0.1.3.hmod"
+sha256 = "3b49f4f3b14f93ab6c139bc1fae2460bb5990caf26a32642c7164cf317b321c1"
+changelog = """Seed Heart 0.1.3: fixed water-surface placement without cancelling solid-block clicks (`use_on` only intercepts when vanilla would replace `minecraft:water`, walking up to the surface source), replaced `clear` with exact-slot decrement (`player.selected_slot` / offhand `40` + `set_inventory_slot`) verified after block placement, aligned `es_es`/`fr_fr`/`ja_jp` item names (15 languages total)."""
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-26"
 game = "26.4.1"
