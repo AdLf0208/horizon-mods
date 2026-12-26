@@ -59,6 +59,7 @@ Easy place helps you place blocks and starts off. Some servers don't allow it, s
 ## Differences from the Fabric mod
 
 - Ghost blocks do not show while a shader pack is on.
+- The one-block selection box that Simple mode starts with at 0, 0, 0 stays hidden until you set a corner. The Fabric mod draws it from the first start on.
 - A change of *debugHudMode* only works after you restart the game.
 - Items in ender chests are only counted in singleplayer.
 - *renderAOModernEnable* has no effect.
@@ -69,7 +70,7 @@ Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa
 
 All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-litematica#readme).
 
-**Build requirement.** 0.29.2-h3 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
+**Build requirement.** 0.29.2-h4 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
 authors = ["masa and sakura-ryoko", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
@@ -80,6 +81,14 @@ icon = "icons/litematica.png"
 categories = ["utility"]
 tags = ["schematic", "building", "litematic", "port"]
 screenshots = ["screenshots/litematica/house.jpg", "screenshots/litematica/front.jpg", "screenshots/litematica/materials.jpg", "screenshots/litematica/menu.jpg", "screenshots/litematica/config.jpg"]
+
+[[versions]]
+version = "0.29.2-h4"
+published = "2026-12-26"
+game = "26.4.1"
+file = "litematica-0.29.2-h4.hmod"
+sha256 = "ba178e97d46ce80464ddbfa5e022e2656a7c0006dac1b7333d83e6cb64fb19b5"
+changelog = "The unused selection box at 0, 0, 0 no longer shows until you set a corner."
 
 [[versions]]
 version = "0.29.2-h3"
