@@ -1,13 +1,16 @@
 id = "papillon_kill"
 kind = "mod"
 name = "Papillon Kill Animations"
-summary = "Kill a player and their body plays one of 28 animations, at random."
+summary = "Kill a player and their body plays one of 44 animations, at random, with sounds and effects."
 description = """
-Kill a player, and their body plays one of **28 animations**: backflip, rocket, disco, puppet, ragdoll, drill, pancake,
+Kill a player, and their body plays one of **44 animations**: backflip, rocket, disco, puppet, ragdoll, drill, pancake,
 butterfly and more, at random and never the same twice in a row.
 
 - The body keeps its skin, armour and items. Once the server has taken it away, a glowing shape of it goes on.
 - Press F5 and type `/papillonkill` to see them one after the other on your own body.
+- Each has its own sounds and particles, all the game's own.
+- Swords, arrows, end crystals and respawn anchors all count. When you die, your own body plays one too.
+- Settings turn off the sounds, the effects or your own death.
 - Players only: monsters and animals die as ever.
 
 **Multiplayer:** it works on any server and only on your own screen: nothing is sent, and hits, reach and timing stay the
@@ -29,6 +32,19 @@ categories = ["decoration", "utility"]
 tags = ["pvp", "kill", "animation", "death", "emote"]
 
 [[versions]]
+version = "1.1.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "papillon_kill-1.1.0.hmod"
+sha256 = "737eecadba7734b4a5e3488df42112893ef6b4d488792717a8a6bcd820857f75"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIvxGr1iAM8Xa7bs90IWB6TUKlCe0ArQDBTpDjsh04voNS1SsFFcGmNlRJxyIeClDZDtV9iVTZvUefIXqVP+PdwQ=
+trusted comment: timestamp:1798280853	file:papillon_kill-1.1.0.hmod	hashed
+pcsZTdXlb/1Gpgsg3RGfsSXd8DAMcQ77uIGEGSzQVfbtCxa1QXMbRim+at/ZeYeEemlsJyJPCyfPivhyd4MWBQ=="""
+changelog = "16 new animations (44 in all), with the game's own sounds and particles for each. Kills by end crystals and respawn anchors count, and your own death is animated too. New settings for each, and the Discord link."
+
+[[versions]]
 version = "1.0.0"
 published = "2026-12-25"
 game = "26.4.1"
@@ -40,4 +56,3 @@ RUQnIFtA7/srIkMZ//C0MYXIRV3tfFTUKVGV+UCTDxcbSLRUW6obmvhC56acC2G4/KeKwTeMV2PAzIjh
 trusted comment: timestamp:1798240623	file:papillon_kill-1.0.0.hmod	hashed
 wJcmEZafD2jaCz3ep7urMNCHBi9Rl0a6/T0SmVfEUWD1oVmel5EzqXDwIYM5Y3JWX9A+oi8xkvqqwJx9rykCDQ=="""
 changelog = "First release, for Horizon's 2026-12-25 (0342a42bd8279d6d5ba4b06ef6f3271b797f5667)."
-
