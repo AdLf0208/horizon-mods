@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-26"
+game = "26.4.1"
+file = "pneumaticcraft.hmod"
+sha256 = "e1a6f0c1eb1c7e0bf03bf7bb21e7ecfac8b8eafd145a1826b40666ffdc14e13c"
+changelog = """pneumaticcraft 0.2.22: the storage/transport tanks family — adds pneumaticcraft:small_tank, medium_tank, large_tank and huge_tank, one fluid tank each of 32,000 / 64,000 / 128,000 / 512,000 mB reached on every face through the real fluid capability, with wrench-toggled up/down vertical connections and a per-tick capacity/32 mB transfer down a connected stack (upwards for lighter-than-air fluids). Hosted green run 51760919581 (GitHub ubuntu-24.04, head e823a1d99c5bcfa78745628f99b52e910e892500): fmt/clippy EXIT:0, 172 tests (6 new fluid_tank::tests), package built twice byte-identical 582,028 B sha256 e1a6f0c1eb1c7e0bf03bf7bb21e7ecfac8b8eafd145a1826b40666ffdc14e13c, CHECK_EXIT=0, FITS_EXIT=0, 30 e2e phases PASS EXIT:0, inverted SELFTEST fails at the small-tank assertion EXIT:1, SHOT_GATE=PASS with 8 frames read-open against parsed assertions (sha256 hashes and verdict in ports/_shared/evidence/pneumaticcraft/shots-51760919581/VISUAL-VERDICT.txt), PNGs deleted."""
+
+[[versions]]
 version = "0.2.21"
 published = "2026-12-24"
 game = "26.3"
