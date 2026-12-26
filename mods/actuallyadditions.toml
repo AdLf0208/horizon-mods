@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.75"
+published = "2026-12-26"
+game = "26.4.1"
+file = "actuallyadditions.hmod"
+sha256 = "ddd7dad962e54544d2ecdc6490ad720407d0d0aed30aae2f8d76fc192c064b11"
+changelog = """actuallyadditions 0.2.75: PR #4148 texture compliance — own Black Quartz Ore overlay and own Oil Generator top animation. The two textures the reviewer blocked on 0.2.74 are replaced by the port's own: block/black_quartz_ore.png (old 650 B sha256 c6bdc49e896572ebd3b541b1c25bd711929d3358dccbcef1c15486e98f2662a4, stone with ore drawn on it, 189/256 px unchanged) is now 219 B sha256 9fb8029bb39b445ead52911c3110f0b36598a75902b66a4ea106417b5841be8f, only the 67 ore-spot pixels on a transparent background (0/256 pixels equal stone), layered over minecraft:block/stone in models/block/black_quartz_ore.json (layer0 stone, layer1 ore); block/oil_generator_top_animation.png (old 2,075 B sha256 f306090ae490e55079a63879f09607880cedc4a5df0669f5e1cac52ed72913f4, lava_still frame 0 recoloured, corr 0.9949) is now 565 B sha256 bb89bb90e59bbbd5fea18710da1be7fe34420533c8eb7ac2e6890372aac414b7, the port's own four-frame oil painting (corr <= 0.03 with lava_still, 0/256 same pixels). Both are written deterministically by tools/gen_textures.py (--check OK); official texture_review: No matching Minecraft textures found. Also the 8 macro_rules! in src/ were expanded into explicit impls so the package satisfies native-subset R17/R19; R12 remains named only for the required native.game 26.3 -> 26.4.1 of the ee172b7 re-cut (Cargo.toml differs only in version). Hosted green run 51977538417 (GitHub ubuntu-24.04, head 97c0305dbf87383aacfa8ee6c200f31d48cba036): 288 tests, fmt/clippy EXIT:0, package built twice byte-identical 815,302 B sha256 ddd7dad962e54544d2ecdc6490ad720407d0d0aed30aae2f8d76fc192c064b11, CHECK/FITS EXIT:0 (ee172b7 made for, game 26.4.1), default e2e 74 phases PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 26 frames read-open against the parsed assertions, sha256 hashes and verdict recorded in shots-51977538417/VISUAL-VERDICT.txt, PNGs deleted."""
+
+[[versions]]
 version = "0.2.74"
 published = "2026-12-26"
 game = "26.4.1"
