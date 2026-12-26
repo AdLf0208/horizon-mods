@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.75"
+published = "2026-12-26"
+game = "26.4.1"
+file = "chisel.hmod"
+sha256 = "848ec963514994729070afaabbca5e191709fa5eb3dc0145a64b4e0dcaca7f29"
+changelog = """**0.2.75 - the standalone SearchAppend edit lane proven in game.** Slice 83 asserts the Search-only `searchappend` edit mode (`/chisel creativetabedit searchappend`): Search grows 3329 -> 3330 with `chisel 1 andesite 1` membership kept, while the chisel tab's built/default counts stay 1294; `searchremove`/`off` restore 3329. Hosted proof (run 51888093141 on test/github-actions-chisel, pin ee172b7 / game 26.4.1): fmt `EXIT:0`, clippy `EXIT:0` (0 warnings), 236 unit tests `EXIT:0`, package built twice byte-identical (3,783,430 B, sha256 `848ec963514994729070afaabbca5e191709fa5eb3dc0145a64b4e0dcaca7f29`), `CHECK_EXIT=0`, `FITS_EXIT=0`, default e2e `PASS` + `EXIT:0`, inverted `SELFTEST=creativetabsearchappend` `FAIL: the standalone Search append has 3330 items, expected 3329` + `EXIT:1` (run 51760032076, same package sha), `SHOT_GATE=PASS` (31 frames read-open, verdict MATCH, PNGs deleted). The harness now waits 4 s wall-clock after the F3+T settle so the edit-lane frames show the chat HUD rather than the reload overlay; phase 79e reads `search 3330 chisel 1 andesite 1` while `built 1294` and `tab 1294` stay."""
+
+[[versions]]
 version = "0.2.74"
 published = "2026-12-25"
 game = "26.4.1"
