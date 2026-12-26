@@ -1,0 +1,47 @@
+id = "papillon_compass"
+kind = "mod"
+name = "Papillon Compass"
+summary = "One compass for biomes and structures: pick one in a list, follow the needle."
+description = """
+A compass that finds the nearest **biome** or **structure** of your choice.
+
+- **Craft it**: a compass with an amethyst shard on each of its four sides.
+- **Right click**: a list of the dimension's biomes and structures, in two tabs, with a search field.
+- **Follow the needle**: the place's name and distance show above the hotbar while you hold the compass. The target
+  stays in the item, and each compass has its own.
+
+It works in the Overworld, the Nether and the End, and with the biomes and structures data packs and other mods add. The
+search is spread over the ticks, so the server doesn't freeze.
+
+**Multiplayer:** the server does the search, so it works in single player, LAN worlds and servers that install the mod.
+You still join servers that don't have it; there it does nothing. Finding structures is an advantage: hosts choose
+whether to allow it.
+
+An original mod: it shares its idea with Java's biome and structure compasses, and its code, texts and art are its own.
+English and French. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+
+**Discord:** https://discord.com/invite/K5HhUzF38W
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_compass"
+icon = "icons/papillon_compass.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "utility"]
+tags = ["compass", "biome", "structure", "exploration", "locate"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "papillon_compass-1.0.0.hmod"
+sha256 = "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIoOKnLavaHhXjyYNTGVohXGNM/SdEgVKRMDtTP0QLa60qDIG7Egpi8PyqYOL8tHL8b7TRgkRG8/R40qwfHBNPwo=
+trusted comment: timestamp:1798239312	file:papillon_compass-1.0.0.hmod	hashed
++URbQQeiH/vcWfrQc32zEHvR6eQ0tq/nWKrVNS1NdfyhquqekM2pA8gwuYyngJAZS2vUw58Hwi9HqnFc/8vhAA=="""
+changelog = "First release, for Horizon's 2026-12-25 (0342a42bd8279d6d5ba4b06ef6f3271b797f5667)."
+
