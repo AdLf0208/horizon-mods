@@ -30,6 +30,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.76"
+published = "2026-12-26"
+game = "26.4.1"
+file = "chisel.hmod"
+sha256 = "3c60fba02f0accd1d85f6e9df4ef456f82665afd45f6c2965c5493d29498f872"
+changelog = """**0.2.76 - texture compliance: the four Minecraft-derived pillar faces replaced.** Review of PR #4136 blocked 0.2.75 because `block/pillar/blackstone.png` and `blackstone_top.png` were Minecraft's quartz pillar recoloured; a full scan of the carried tree also found `nether_brick.png` / `nether_brick_top.png` derived from purpur pillar. All four are replaced with the port's own drawings from `tools/gen_assets.py`, the tree + package scan reports zero vanilla-derived textures (exact, recolour, shift, overlay, crop), and the 0.2.75 record is removed from PR #4136. Hosted proof (run 51973539989 on test/github-actions-chisel, pin ee172b7 / game 26.4.1): fmt `EXIT:0`, clippy `EXIT:0` (0 warnings), 236 unit tests `EXIT:0`, package built twice byte-identical (3,782,736 B, sha256 `3c60fba02f0accd1d85f6e9df4ef456f82665afd45f6c2965c5493d29498f872`), `CHECK_EXIT=0`, `FITS_EXIT=0`, default e2e `PASS` + `EXIT:0`, inverted `SELFTEST=1` `FAIL` + `EXIT:1`, `SHOT_GATE=PASS` (33 frames read-open, verdict MATCH, PNGs deleted). Old -> new texture sha256: `blackstone.png` ffa3ba1ae8ff35f6e7cb12b994b0342278414317eb21bce154fb4b4e8743dfaa -> 17eddfc11c9895b5f8251758b465244d4f10be18d53350e3f63b1eaa64f3d89e; `blackstone_top.png` dc308660f3204110631dd5e167d7d1fe8571ab60a3c51ba63ddce20fb80e5313 -> 85463ab0ca74a2945b2af41031b7fd2753894557c477267a602092b7d64056d8; `nether_brick.png` bc53dbfe26ccf7e09b655817b8c60dbfbe7f7fc46302cdc5c1fd1b2f8d97fc25 -> fd2fa745277e2fc45b6b460bf96a39e2efb4fa5b6d33acd683e0ef3a8215280c; `nether_brick_top.png` 19356d13646c78fca29e4a65928fa792046a67fc9eb9620acc148d16beefa4ad -> 63035a4d8a77ec033c3e7a9930643221ab33084b19fd06dfe4ad1f70d5b95a60."""
+
+[[versions]]
 version = "0.2.75"
 published = "2026-12-26"
 game = "26.4.1"
