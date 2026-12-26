@@ -1,0 +1,51 @@
+id = "villagers_in_a_box"
+kind = "mod"
+name = "Villagers in a Box"
+summary = "Carry villagers in your inventory with their trades, and put them to work in compact blocks: trading, breeding, farming, fishing, iron and more."
+description = """
+Pick up a villager with an empty hand, carry it as an item with its trades, and put it to work in a block.
+
+### Blocks
+
+- **Trading post:** trade with a villager that stays put. Its workstation gives it the profession.
+- **Nursery** and **daycare:** breed villagers and let babies grow up, with hoppers in and out.
+- **Market stall:** makes the trade you choose on its own.
+- **Iron farm:** a villager, a zombie and the iron of one golem every 40 seconds.
+- **Healer:** infects and cures a villager for its discount.
+- **Crop farm, ranch, bakery and fishery:** villagers that work for you, for one emerald every 20 minutes.
+
+Upgrades make the blocks faster, quieter or more productive. Without them, rates follow vanilla.
+
+### Trading screen
+
+- **C** rolls new trades for a villager that has never traded.
+- **Space** puts in the payment for the chosen offer again.
+- With a find upgrade in the trading post, a search field looks for the trade you want.
+
+Recipes are in the game's crafting and smithing tables. A recipe viewer helps. The full guide is in the README.
+
+### Multiplayer
+
+The server and every player need the mod. It was played in single player only so far. Changing trades and carrying villagers may be against a server's rules: check them first.
+
+### Credits
+
+Inspired by the idea of Easy Villagers, a mod for Minecraft Java Edition by henkelmax. This is original work, not a port: it has none of that mod's code, textures, models, sounds or text, and no connection with its author. Made with AI help (Claude).
+
+In English and Brazilian Portuguese."""
+authors = ["Igor"]
+owners = ["igoriv91"]
+owner_ids = [82478789]
+license = "MIT"
+source = "https://github.com/igoriv91/villagers-in-a-box"
+icon = "icons/villagers_in_a_box.png"
+categories = ["game-mechanics", "mobs", "utility"]
+tags = ["villagers", "trading", "automation", "farming", "breeding", "iron-farm", "vanilla-plus"]
+
+[[versions]]
+version = "0.20.3"
+published = "2026-12-26"
+game = "26.4.1"
+file = "villagers_in_a_box-0.20.3.hmod"
+sha256 = "181577c02803ed80b7ea2ffce8bf1548988eeba7c1bacfd836ffea99e7df15bb"
+changelog = "First release."
