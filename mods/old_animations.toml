@@ -1,0 +1,34 @@
+id = "old_animations"
+kind = "native-mod"
+name = "1.7 Old Animations"
+summary = "Classic Minecraft 1.7 Old Animations: 1.7 sword blockhit animation on blocks, punch-while-eating/drinking, and punch-while-drawing-bow."
+description = """
+Brings classic **Minecraft 1.7 Old Animations** to Horizon as a lightweight, zero-dependency client-side native mod. Pairs seamlessly with Horizon's built-in **Options -> Horizon Settings -> PvP & HUD -> Combat feel: Legacy (1.8.9)**.
+
+- **1.7 Sword Blockhitting (Blockhit on Blocks)**: Hold Left-Click + Right-Click with a sword aimed at a block (or click while blocking) to play the classic 1.7.10 continuous block-swing animation.
+- **1.7 Punch-While-Eating & Drinking**: Hold Left-Click against a block while eating food or drinking potions/milk/honey to swing in 1.7 style.
+- **1.7 Punch-While-Drawing-Bow**: Hold Left-Click against a block while drawing a bow to play the classic 1.7 bow-punch animation.
+- **In-game controls**: Press `F7` to toggle on/off, or use `/oldanim` (`toggle`, `blockhit`, `consume`, `bow`, `speed <3-12>`). All commands are strictly client-side.
+
+**Fair play & compatibility:** 100% client-side visual only via `render_hand`. Sends zero extra packets and never alters clicks, reach, or attack timing. Preserves custom resource packs, OptiFine CIT, enchantment glint, and shader packs.
+
+Independent clean-room Rust implementation for Horizon; contains no code or assets from Minecraft or any other mod.
+
+Native source mod: install it on the launcher's Mods page, press Build there, and confirm the native-code warning.
+"""
+authors = ["vtlinneverdie-max"]
+owners = ["vtlinneverdie-max"]
+owner_ids = [284268053]
+license = "MIT"
+source = "https://github.com/vtlinneverdie-max/horizon-1.7-old-animations"
+icon = "icons/old_animations.png"
+categories = ["utility"]
+tags = ["mc-1-7", "old-animations", "blockhit", "pvp", "animation", "first-person"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "old_animations-0.1.0.hmod"
+sha256 = "98c40d963793b801fff7910fe5be018e733e62c60fbd439cbf1894ed871f54d0"
+changelog = "Initial 0.1.0 release for Horizon Nightly 0342a42 (Minecraft 26.4.1)."
