@@ -9,7 +9,8 @@ One mod for [Wynncraft](https://wynncraft.com), in place of a folder full of the
 
 ## Features
 
-- **Map and minimap** with quests, services, caves, gathering nodes, guild territories and waypoints
+- **Map and minimap** with quests, services, caves, gathering nodes, guild territories and waypoints; towns with the level they are for
+- **Party and guild:** health of party members, mana of those who have this mod too, and a beacon where party and guild members are
 - **Quests:** what to do next for the tracked activity, a marker to it, daily and weekly objectives
 - **Items:** roll percentages and ranges, reroll chances, comparing, an item guide, a crafter, a build planner and ability trees
 - **Inventory:** locked slots, favourites, tiers and uses on icons, search in banks, a memory of the bank pages you have opened
@@ -33,10 +34,13 @@ This mod is made for a multiplayer server. **Some of its features may not be all
 - holding back healing potions while your health is high
 - the click guard in guild raids
 
+The **party and guild beacons** (on by default) can be seen through walls, as markers on the screen. They only show players whose place Wynncraft itself tells you, through its public API or as members of your own party, and no other players, mobs or blocks.
+
 ## Network
 
 - `audio.voicesofwynn.com`: the recording of each line of dialogue, as an NPC says it. **On by default**, so that server sees your address and which lines you hear. Turn it off under Settings, Chat, Voices.
-- `api.wynncraft.com`: when you look something up.
+- `api.wynncraft.com`: when you look something up, and every 15 seconds while you play on Wynncraft, to ask where the party and guild members are who share their place with you. **On by default.** Wynncraft knows you by your address. Turn off the party and guild beacons and the party bars under Settings, Overlays, and it stops.
+- `wynn-party.wynn-all-in-one.workers.dev`: this mod's own small server ([its code](https://github.com/Csanad213/wynncraft-all-in-one-horizon/tree/main/server)), only while you are in a party on Wynncraft, every 3 to 15 seconds. It is sent your mana, and a code made of your name and each member's in place of the names; someone who knows both names could work the code out. It keeps a value in memory for 15 seconds, writes nothing down, and like every server sees your address. **On by default.** Turn it off under Settings, Overlays, "Share mana with party members who have this mod".
 - `api.wynnpool.com`: item weights, off by default.
 
 It sends nothing else. There is no telemetry.
@@ -62,6 +66,14 @@ icon = "icons/wynncraft_all_in_one.png"
 categories = ["utility"]
 tags = ["wynncraft", "map", "minimap", "quests", "hud", "tooltips", "port"]
 screenshots = ["screenshots/wynncraft_all_in_one/tracker.jpg", "screenshots/wynncraft_all_in_one/content-book.jpg", "screenshots/wynncraft_all_in_one/market.jpg", "screenshots/wynncraft_all_in_one/seaskipper.jpg", "screenshots/wynncraft_all_in_one/quests.jpg", "screenshots/wynncraft_all_in_one/spells.jpg"]
+
+[[versions]]
+version = "0.21.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "wynncraft_all_in_one.hmod"
+sha256 = "c9cb877ab4f3202ddd1eb772d1c8cc270305adefc2864c07537f588c819452c2"
+changelog = "Health of party members, mana of those who have this mod too, beacons on party and guild members, town levels on the map and names you can press to mark a place, and a better level search for items."
 
 [[versions]]
 version = "0.19.1"
