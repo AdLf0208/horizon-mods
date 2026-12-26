@@ -1,0 +1,29 @@
+id = "inventory_hud_next"
+kind = "mod"
+name = "Inventory HUD Next"
+summary = "Armor & tool durability around the hotbar, 3x9 Inventory HUD, Potions HUD, empty slots and arrow counter."
+description = """
+WebAssembly HUD mod for Horizon:
+- Armor & held tools durability around the hotbar or in screen corners
+- 3x9 Inventory HUD and empty slots counter
+- Potions / status effects HUD with timers
+- Bow/crossbow arrow counter and held item total count
+- Native Horizon Settings (English & Russian) and keybinds (O, I, U)
+
+Inspired by Inventory HUD+; an independent clean-room implementation for Horizon sharing no code or assets with it, and not affiliated with or endorsed by its author.
+"""
+authors = ["Reizyk"]
+owners = ["Reizyk"]
+owner_ids = [152797135]
+license = "MIT"
+source = "https://github.com/Reizyk/inventory-hud-next"
+icon = "icons/inventory_hud_next.png"
+categories = ["utility"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "inventory_hud_next-1.0.0.hmod"
+sha256 = "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2"
+changelog = "Initial 1.0.0 release for Horizon Nightly 0342a42."
