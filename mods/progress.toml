@@ -15,7 +15,7 @@ The mod to install for players of the Progress server. It has no code of its own
 
 ## Before you install
 
-- **Version 2.1.0 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
+- **Version 2.2.0 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
 - **Add the server yourself** in Multiplayer: a mod can't add it for you.
 - If the launcher's window doesn't bring the dependencies, install the modpack *Progress: Server Pack* instead: it holds the same mods.
 
@@ -33,6 +33,14 @@ source = "https://github.com/roman25565/progress-horizon"
 icon = "icons/progress.png"
 categories = ["utility", "social"]
 tags = ["progress", "server", "survival", "modpack", "create"]
+
+[[versions]]
+version = "2.2.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "progress-2.2.0.hmod"
+sha256 = "2ce53513cbd22d12b559dc3d4e5f65435b1c949cc672e2e90c7c3db4c5f4f312"
+changelog = "hub_effortless 0.4.3, Horizonmatica+ 0.6.3 and perkgate_horizonmatica 0.3.1, the versions the Progress server now runs; the rest as 2.1.0. Still no code of its own."
 
 [[versions]]
 version = "2.1.0"
