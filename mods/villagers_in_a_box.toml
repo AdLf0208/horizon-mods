@@ -43,6 +43,19 @@ categories = ["game-mechanics", "mobs", "utility"]
 tags = ["villagers", "trading", "automation", "farming", "breeding", "iron-farm", "vanilla-plus"]
 
 [[versions]]
+version = "0.20.4"
+published = "2026-12-26"
+game = "26.4.1"
+file = "villagers_in_a_box-0.20.4.hmod"
+sha256 = "22c2dd98d7a2a5db9a76c11c4e83d58e6ba8cc032e9e6d76f1f09dbddadeef1d"
+changelog = """
+- Carts and boats no longer take mobs out of a block, which in a healer also duplicated the villager.
+- Lightning no longer turns a villager in a block into a witch.
+- The zombie in a block stays in Peaceful, and keeps nobody from sleeping.
+- The wither doesn't break a block while somebody lives in it.
+- The trading post takes the workstations of other mods' professions."""
+
+[[versions]]
 version = "0.20.3"
 published = "2026-12-26"
 game = "26.4.1"
