@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-26"
+game = "26.4.1"
+file = "evilcraft.hmod"
+sha256 = "591a9e2b44c782d3b9e83ac4176ebca2024d6301208820a200439ba58c441f80"
+changelog = """0.2.37 - the Box of Eternal Closure's BER render bounding box: block_entity_render_bounding_box widens the box's client culling bounds from the block's own unit cube to cover the drawn spirit's model (1.5 blocks) and the beam out to the target's eye point (0.25-block margin), and /evilcraft box reports the same span as `bb <min> <max>` - an idle box reads its own unit cube `bb 226.0 101.0 -17.0 227.0 102.0 -16.0`, a pulling box `bb 226.0 101.0 -17.0 235.3 103.0 -15.8`, and the unit cube again once the target leaves. Review fix: assets/evilcraft/textures/entity/beam.png (Minecraft's end_crystal_beam recoloured purple, carried since 0.2.36) is removed; the beam now draws the game's own `entity/end_crystal/end_crystal_beam` sprite tinted purple (0xA679B2), so the package carries no Mojang-derived bytes. The crafting-table prover also retries a missed open under the 26.4.1 hosted load with diagnostics. 195 tests, two identical hosted builds, hosted e2e green with phase BL, SELFTEST=1 and SELFTEST=boxbb accepted, frames read-open and deleted."""
+
+[[versions]]
 version = "0.2.36"
 published = "2026-12-25"
 game = "26.4.1"
