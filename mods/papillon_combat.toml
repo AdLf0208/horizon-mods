@@ -1,0 +1,46 @@
+id = "papillon_combat"
+kind = "mod"
+name = "Papillon Combat Animations"
+summary = "Charged swings hit everyone in their arc, in three-step combos with their own animations."
+description = """
+Real swings for swords, axes, maces, tridents and hoes: a charged hit takes everyone in its arc, and swings follow each
+other in three-step combos, each with its own animation in your view and on every player's body.
+
+- The hit on whoever you aim at is the game's own. Up to five others in the arc take the same hit, through the game's
+  own attack: armour, enchantments, teams and protection mods count as ever.
+- The weapon must be charged. The arc never goes past your own reach or through walls.
+- It takes monsters, whatever is after you, and players where PvP is on. Never animals, villagers or pets.
+- Two switches in Options > Mods > Papillon Combat Animations turn the animations off.
+
+**Multiplayer:** the arcs work only where the server has the mod: single player, LAN worlds and servers that install it.
+On a server without it only the animations play, on your own screen: hits, reach and timing stay the game's. Some servers
+disallow combat mods of any kind or may flag them: check their rules first.
+
+An original mod: it shares its idea with Java's combat overhauls, and its code, animations, texts and art are its own.
+English and French. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+
+**Discord:** https://discord.com/invite/K5HhUzF38W
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_combat"
+icon = "icons/papillon_combat.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["equipment", "game-mechanics"]
+tags = ["combat", "melee", "combo", "sword", "animation"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "papillon_combat-1.0.0.hmod"
+sha256 = "582fdfe4b73ea61a50c2bedcecfc2af96b0ae8e81d9fa9e8790d043f69d96f69"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIlLIyzFgzM/EbCd6ghn9zhjDNP4ibxt6da6yzsOSHh4yjGdwX/OhC1fhB5Nkteov3xm0ECXZup3YkaGcb2lUfwc=
+trusted comment: timestamp:1798240001	file:papillon_combat-1.0.0.hmod	hashed
+Qs/XzKurkl5X1L1yc9crI+mA9Xez1btX7hk//uIPVAUbSGTQNkZ56Us8/v54aJsinfXK6I9xsXSfj4F6SI88DQ=="""
+changelog = "First release, for Horizon's 2026-12-25 (0342a42bd8279d6d5ba4b06ef6f3271b797f5667)."
+
