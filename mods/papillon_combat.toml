@@ -1,16 +1,17 @@
 id = "papillon_combat"
 kind = "mod"
 name = "Papillon Combat Animations"
-summary = "Charged swings hit everyone in their arc, in three-step combos with their own animations."
+summary = "Six-step combos for every weapon, with 18 animated swings. Charged ones hit everyone in their arc."
 description = """
-Real swings for swords, axes, maces, tridents and hoes: a charged hit takes everyone in its arc, and swings follow each
-other in three-step combos, each with its own animation in your view and on every player's body.
+Real swings for swords, axes, maces, tridents and hoes: swings follow each other in six-step combos,
+each with its own animation in your view and on every player's body, and a charged hit takes everyone in its arc.
 
 - The hit on whoever you aim at is the game's own. Up to five others in the arc take the same hit, through the game's
   own attack: armour, enchantments, teams and protection mods count as ever.
-- The weapon must be charged. The arc never goes past your own reach or through walls.
+- Every swing is animated, but the weapon must be charged to hit around. The arc never goes past your own reach or through walls.
 - It takes monsters, whatever is after you, and players where PvP is on. Never animals, villagers or pets.
-- Two switches in Options > Mods > Papillon Combat Animations turn the animations off.
+- Two switches in Options > Mods > Papillon Combat Animations turn off the first-person effect or the
+  body's animations.
 
 **Multiplayer:** the arcs work only where the server has the mod: single player, LAN worlds and servers that install it.
 On a server without it only the animations play, on your own screen: hits, reach and timing stay the game's. Some servers
@@ -32,6 +33,19 @@ categories = ["equipment", "game-mechanics"]
 tags = ["combat", "melee", "combo", "sword", "animation"]
 
 [[versions]]
+version = "1.1.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "papillon_combat-1.1.0.hmod"
+sha256 = "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srItsmgzNrR+s4C+9QhoMccPOIY2DO3J8yV7wkbpX4jKUdExamUscbzTan3Yfwlqs48eO37K3Y99wb3Z5kpET+QgU=
+trusted comment: timestamp:1798280244	file:papillon_combat-1.1.0.hmod	hashed
+eXM88rrCPEJZ73lld8NnccGynP90p4eIG26XfuIDdm0Fq0xHMSK7SVZbid7+qshT7qYOHdcs6P6nZx55zLexAQ=="""
+changelog = "13 new swings and six-step combos for every weapon. Swings are animated even when the weapon is not charged. The settings name the first-person effect clearly and have the Discord link."
+
+[[versions]]
 version = "1.0.0"
 published = "2026-12-25"
 game = "26.4.1"
@@ -43,4 +57,3 @@ RUQnIFtA7/srIlLIyzFgzM/EbCd6ghn9zhjDNP4ibxt6da6yzsOSHh4yjGdwX/OhC1fhB5Nkteov3xm0
 trusted comment: timestamp:1798240001	file:papillon_combat-1.0.0.hmod	hashed
 Qs/XzKurkl5X1L1yc9crI+mA9Xez1btX7hk//uIPVAUbSGTQNkZ56Us8/v54aJsinfXK6I9xsXSfj4F6SI88DQ=="""
 changelog = "First release, for Horizon's 2026-12-25 (0342a42bd8279d6d5ba4b06ef6f3271b797f5667)."
-
