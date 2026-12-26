@@ -10,7 +10,7 @@ Use **Import...** on the **Schemas** tab to open the system file dialog and copy
 
 ## Supported versions
 
-- **Horizon runtime:** Minecraft Java Edition 26.4.1 (Horizon commit `fe2aeab55844548807f4d4569ef6d4eae54906b1`, mixins `4b21053b491513f3991272cca1898e39889de06c`).
+- **Horizon runtime:** Minecraft Java Edition 26.4.1 (Horizon commit `0342a42bd8279d6d5ba4b06ef6f3271b797f5667`, mixins `4b21053b491513f3991272cca1898e39889de06c`).
 - **Schematic input:** all Java Edition releases from 1.20 through 26.4.1: 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4.1.
 - Old block ids and block-state properties are normalized from the running game's registries; missing defaults are filled and removed properties are dropped at runtime.
 
@@ -44,12 +44,12 @@ Easy Place and schematic overlays can alter gameplay or input on servers. Some s
 
 ## Requirements
 
-- Horizon Launcher 0.2.117 and Horizon Nightly `nightly-2026-12-23-fe2aeab` for Minecraft 26.4.1, pinned to Horizon commit `fe2aeab55844548807f4d4569ef6d4eae54906b1` and mixins commit `4b21053b491513f3991272cca1898e39889de06c`.
+- Horizon Launcher 0.2.137 and Horizon Nightly `nightly-2026-12-25-0342a42` for Minecraft 26.4.1, pinned to Horizon commit `0342a42bd8279d6d5ba4b06ef6f3271b797f5667` and mixins commit `4b21053b491513f3991272cca1898e39889de06c`.
 - Native source package: the launcher builds it locally against the exact signed SDK. Native code runs with the player's permissions.
 
 ## Source and licence
 
-LGPL-3.0-only (same as Litematica). Complete source and releases: https://github.com/Unknownday/rustematica (release tag `v1.4.0`; port metadata `ported_from = litematica 0.40.1`).'''
+LGPL-3.0-only (same as Litematica). Complete source and releases: https://github.com/Unknownday/rustematica (release tag `v1.4.1`; port metadata `ported_from = litematica 0.40.1`).'''
 authors = ["Unknownday"]
 owners = ["Unknownday"]
 owner_ids = [117934701]
@@ -58,6 +58,14 @@ source = "https://github.com/Unknownday/rustematica"
 icon = "icons/rustematica.png"
 categories = ["utility", "game-mechanics"]
 tags = ["schematic", "litematica", "sponge", "building", "rust", "horizon", "easy-place", "verification"]
+
+[[versions]]
+version = "1.4.1"
+published = "2026-12-26"
+game = "26.4.1"
+file = "rustematica-1.4.1.hmod"
+sha256 = "bcce358658315b2c6c6b2904a8e656f96fa57996a6f02ac7a12435ca9e470cd6"
+changelog = "1.4.1: Updated for Horizon Nightly 2026-12-25 (0342a42) and Horizon Launcher 0.2.137. Pins Horizon commit 0342a42bd8279d6d5ba4b06ef6f3271b797f5667 and mixins 4b21053b491513f3991272cca1898e39889de06c for Minecraft Java Edition 26.4.1; the mod source builds unchanged against the content API 0.2 surface. Release package rebuilt and checked against the new SDK (155 unit tests passing, 2 ignored; native build verified with Horizon Launcher 0.2.137)."
 
 [[versions]]
 version = "1.4.0"
