@@ -1,0 +1,45 @@
+id = "extendedcrafting"
+kind = "mod"
+name = "Extended Crafting"
+summary = "Crafting tables up to 9x9, tables and crafters that work by themselves, combination crafting, the Quantum Compressor and singularities. A port."
+description = """
+A port of [Extended Crafting](https://github.com/BlakeBr0/ExtendedCrafting) by BlakeBr0 (MIT). BlakeBr0 did not make this port and does not support it.
+
+### What is in it
+
+- **Crafting tables** of 3x3, 5x5, 7x7 and 9x9, and automatic ones that remember three recipes.
+- **Crafting Core and pedestals:** joins the items around it into one, with power.
+- **Quantum Compressor:** packs thousands of one material into a singularity. All of them make the Ultimate Singularity.
+- **Ender and Flux Crafters**, fed by the alternators around them.
+- **Handheld Crafting Table** and **Recipe Maker**, which writes recipes for data packs.
+
+Item ids, recipe types and recipe files are the original's, so data packs and singularity files made for it can be used.
+
+### Good to know
+
+- The mod makes no energy. The machines need another mod that gives FE.
+- JEI can't show these kinds of recipes yet, so each screen has its own list beside it. Click a recipe to lay it out.
+- An automatic machine forgets its saved recipes when it is mined.
+- No CraftTweaker, Jade or guide book support.
+
+### State
+
+An early version, played for a short time in single player only. Not every machine was tried, and multiplayer was not. The server and every player need the mod. The README lists every known difference from the original; please report problems there.
+
+Made with AI help (Claude), after reading the original's MIT source."""
+authors = ["BlakeBr0 (original mod)", "Igor (port)"]
+owners = ["igoriv91"]
+owner_ids = [82478789]
+license = "MIT"
+source = "https://github.com/igoriv91/extended-crafting-horizon"
+icon = "icons/extendedcrafting.png"
+categories = ["technology", "game-mechanics"]
+tags = ["crafting", "automation", "singularity", "port", "tech", "recipes"]
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-26"
+game = "26.4.1"
+file = "extendedcrafting-0.1.2.hmod"
+sha256 = "2196b40c35e3f1a150297b06c74a6d4a1eb437c7bfd0634fe928cceba69bf45c"
+changelog = "First version of the port."
