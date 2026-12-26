@@ -31,6 +31,14 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.38"
+published = "2026-12-26"
+game = "26.4.1"
+file = "evilcraft.hmod"
+sha256 = "647f01b8266a7bdbddddcdd1ef8cb5747f4aed912c72e0e3bcef5f8c9ab073dc"
+changelog = """0.2.38 - PR #3985 texture-compliance fix: the four older Mojang-derived textures the reviewer found are replaced with the port's own pixel art, painted from scratch by tools/gen_textures.py (stdlib-only, --check green): block/dark_ore.png (was block/redstone_ore recoloured, 206/256 px), block/dark_ore_deepslate.png (was block/deepslate_redstone_ore recoloured, 201/256 px), item/blook.png (was item/book recoloured red) and block/undead_log_stripped.png (was block/stripped_oak_log recoloured red). A whole-tree scan against the prepared 26.4.1 vanilla atlas also found six further silhouette/recolour derivatives, all replaced by the same generator: item/weather_container.png (glass_bottle/potion), item/weather_container_overlay.png (potion_overlay), item/bowl_of_promises_empty.png and item/bowl_of_promises_dusted.png (bowl), item/dark_gem_crushed.png (dust pile) and item/environmental_accumulation_core.png (ender_eye/ender_pearl). Every replacement has zero exact pixel matches and zero identical non-opaque alpha masks against every vanilla texture (the full tree was scanned for exact, recolour, shift and crop matches); the package carries zero vanilla-derived texture bytes. Per the reviewer's record cleanup, the 0.2.36 and 0.2.37 records are removed from the PR entry (0.2.36 still carried the old beam.png and 0.2.37 carried the four old textures); this 0.2.38 record sits above the older compliant versions. Hosted green run 51952627795 (ee172b7 / 26.4.1): 195 tests, 0 clippy warnings, fmt EXIT:0, two byte-identical builds 445,604 B sha256 e2bd0f34482e6da5d91276165f996430c7c0143e031daef60d63b1e127d3212e, CHECK_EXIT=0, FITS_EXIT=0, default e2e PASS + EXIT:0 with 20 frames (SHOT_GATE=PASS) and inverted SELFTEST=1 FAIL + EXIT:1. Delivered evilcraft.hmod 442,784 B sha256 647f01b8266a7bdbddddcdd1ef8cb5747f4aed912c72e0e3bcef5f8c9ab073dc after the established post-mirror probe Cargo.lock strip (runtime byte-identical b35c214952d4; no code changed)."""
+
+[[versions]]
 version = "0.2.37"
 published = "2026-12-26"
 game = "26.4.1"
