@@ -14,7 +14,7 @@ A Rust port of [Effortless Building](https://github.com/Requios/effortless-build
 - Interface in English, Ukrainian and Russian.
 
 ## Server permissions (off by default)
-The mod is on both sides (install it on the server and the clients). The server half decides which modes each player may use: until a server opens them, a player has only vanilla placing and single blocks. Operators (level 2), the console and other server mods open modes with `effortless modes <player> <list|none|all>`; the grants are kept in `config/effortless/grants.txt`. On a server without the server half the modes stay closed.
+The mod is on both sides (install it on the server and the clients). The server half decides which modes each player may use: until a server opens them, a player has only vanilla placing. Operators (level 2), the console and other server mods open modes with `effortless modes <player> <list|none|all>`; the grants are kept in `config/effortless/grants.txt`. On a server without the server half the modes stay closed.
 
 ## Multiplayer warning
 Placing many blocks at once is a building helper. Some servers don't allow them: check a server's rules before you use it there. The mod doesn't hide itself
@@ -35,6 +35,14 @@ source = "https://github.com/roman25565/hub-effortless-horizon"
 icon = "icons/hub_effortless.png"
 categories = ["utility"]
 tags = ["building", "build-modes", "mirror", "undo", "survival", "port", "progress"]
+
+[[versions]]
+version = "0.4.3"
+published = "2026-12-26"
+game = "26.4.1"
+file = "hub_effortless-0.4.3.hmod"
+sha256 = "d154928f8fda978d2b7c78645c46436354e981261265bca0096dbf8ab1060f4d"
+changelog = "In survival and adventure a player without a server grant now has only vanilla placing (before, single-block mode stayed on), and the client starts with no modes until the server sends its grant. For Horizon 26.4.1, mod API only (pinned to fe2aeab); checked on Nightly 2026-12-24 (ee172b7)."
 
 [[versions]]
 version = "0.4.2"
