@@ -1,18 +1,19 @@
 id = "rreturn"
 kind = "native-mod"
 name = "RReturn"
-summary = "Rewinds the world and player state to the last checkpoint on death."
+summary = "Timeline-rewind and checkpoint rollback mod with Return by Death and interactive scrubbing."
 description = """
-Rewinds the world and player state to the last checkpoint when the player dies. Blocks, containers, entities, weather, time, dimensions, and inventory are restored to their state at the checkpoint.
+Rewinds the world and player state to checkpoints on death or on demand, or interactively scrubs through recent gameplay in real time. Blocks, containers, entities, scheduled ticks, RNG state, weather, time, dimensions, open screens, chat, and inventory are restored deterministically.
 
 ### How it works
-- **Return by Death:** On fatal damage, the world rolls back to the last checkpoint instead of showing the death screen.
-- **Checkpoints:** An initial checkpoint is created when entering a world. New checkpoints are saved automatically during safe periods, after combat, and after defeating a boss, or on a fixed timer.
-- **Multiplayer modes:** On a LAN or server world, a key player's death rewinds the world for everyone on it. Supports single key player, multiple key players, all players, or rotating key player, with an optional rollback cooldown.
-- **Manual control:** With cheats enabled, `F6` (`/rreturn set`) creates a checkpoint, `F7` (`/rreturn load`) rolls back, and `F8` switches the key player mode.
-- **World data:** Checkpoints and logs are stored inside the world save folder (`rreturn/`) and mod settings are saved in the client configuration.
-
-Settings and keybinds are in **Options > Mods**."""
+- **Return by Death:** On fatal damage, the world rolls back to the last checkpoint instead of showing the death screen (can be toggled in settings).
+- **Save slots & branches:** Checkpoints are managed through a Slots tab with screenshot previews by default, backed by deduplicated branch and commit storage with `Detached HEAD` and isolated autosaves. Branch mode can be enabled in settings.
+- **Automatic checkpoints:** Saves on world entry and automatically during safe periods, after combat, after defeating a boss, or on a fixed timer.
+- **Interactive timeline scrubbing (`U`):** Disabled by default with zero overhead when off. When enabled, rewinds and fast-forwards up to 20 minutes of gameplay with smooth playback of blocks, mobs, particles, open UI screens, virtual cursor, streaming reversed audio, and cross-dimension transitions.
+- **Multiplayer:** Runs on the host/server; a key player's death rewinds the world for everyone on it. Supports single, multiple, all, or rotating key players, per-player rollback overrides, and an optional cooldown.
+- **Controls:** With operator/cheat permission, `F7` (`/rreturn set`) saves, `F8` (`/rreturn load`) rolls back, `M` (`/rreturn menu`) opens world settings, and `U` enters scrub mode. Global defaults for new worlds are in **Options > Mods**.
+- **Mod API:** Exposes `rreturn::api` (v1) and `/rreturn api` for selective block, entity, player, attachment, and custom state rollback rules.
+- **World data:** Checkpoints, branches, and logs are stored in the world folder (`rreturn/`, `logs/rreturn/`); global defaults are stored in `config/rreturn.json`."""
 authors = ["Reset171"]
 owners = ["Reset171"]
 owner_ids = [266536455]
@@ -21,6 +22,22 @@ source = "https://github.com/Reset171/RReturn"
 icon = "icons/rreturn.png"
 categories = ["utility", "adventure", "game-mechanics"]
 tags = ["rewind", "checkpoint", "return-by-death", "timeline", "survival", "save-states", "death", "multiplayer"]
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "rreturn-0.3.0.hmod"
+sha256 = "ed39071139dc6b9eb678c07240a1c1b125d7d3be769412a266a3cbc46773dea1"
+changelog = """
+- Updated to Horizon 0342a42 (nightly-2026-12-25, Minecraft 26.4.1).
+- Added screenshot-backed save slots (default) and deduplicated branches with commit history and Detached HEAD.
+- Added interactive timeline scrubbing (U, disabled by default) with UI screen rewind, virtual cursor, streaming reversed audio, speed control, cross-dimension support, and optional disk buffer.
+- Redesigned settings menu (M) with search, per-player rules, separate global/world scopes, death rollback toggle, and status HUD badge.
+- Added public Mod API v1 (rreturn::api) and /rreturn api CLI.
+- Changed default keybinds to F7 (save), F8 (load), M (menu), U (scrub) to avoid Horizon key conflicts.
+- Sped up saves and rollbacks via non-blocking hotkeys, background LZ4 checkpoints, CoW caching, byte-exact .mca comparison, VanillaTerrain reuse, and Streaming::fork().
+- Reduced scrubbing RAM usage with Zlib cold compression and sparse CoW; fixed chunk lighting sync, entity ID collisions, audio channel leaks, and UI rollback sync."""
 
 [[versions]]
 version = "0.1.2"
