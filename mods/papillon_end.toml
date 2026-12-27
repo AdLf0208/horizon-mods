@@ -1,0 +1,56 @@
+id = "papillon_end"
+kind = "native-mod"
+name = "Papillon End"
+summary = "Seven End biomes, giant towns, six giant dungeons with their bosses, relics and a second world, the Dawn."
+description = """
+**Papillon End** gives you a reason to stay in the End once the dragon is dead.
+
+- **Seven biomes**: giant chorus forest, crystal fields, void marsh, obsidian desert, star glacier, amber grove and ember
+  wastes, each with its own rock, plants and monsters.
+- **Towns**: builder cities, and the Wanderers' villages, up to giant towns of nine islands joined by bridges. They trade in
+  ender shards.
+- **Six giant dungeons, one for each boss**: a fortress over catacombs, a pyramid with a maze, a crystal tower, a volcano, a
+  colosseum and a flying cathedral, with rooms, guards and chests to loot on the way.
+- **Six bosses**: the Void Worm, the Shulker Queen, the aurora, void and obsidian dragons, and the Void Guardian. The Ender
+  Dragon gets a second phase too.
+- **Gear above netherite** (voidite, then dragon scale) and **relics** with powers, one in each kind of ruin.
+- **The Dawn**: another dimension with four biomes, palaces and its own ore, behind the gates of the End.
+- **The Codex**, a guide you get when you enter the End: twelve steps in order, how to beat each boss, and the way through
+  each dungeon.
+
+**The new End biomes need a new world** made with the world type **Papillon End** (Create World, More; on a server,
+`level-type=papillon_end:papillon_end`). In a world you already have you still get the cities, towns, dungeons, ores and the
+Dawn, in End chunks nobody has visited yet.
+
+**Multiplayer:** the server and every player need the same version. Tested in single player only so far.
+
+It is the Horizon version of End Awakening, a Java mod by the same author, rewritten in Rust with new textures. English and
+French. A native mod: the launcher builds it for you, and it runs with the game's own rights.
+
+**Discord:** https://discord.com/invite/K5HhUzF38W
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_end"
+icon = "icons/papillon_end.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "worldgen", "mobs"]
+tags = ["end", "bosses", "dungeons", "biomes", "structures", "dimension", "dragons"]
+screenshots = ["screenshots/papillon_end/dungeons.jpg", "screenshots/papillon_end/giant_town.jpg", "screenshots/papillon_end/dawn.jpg"]
+
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "papillon_end-1.0.0.hmod"
+sha256 = "e464d4735ba40388e43393b2dce60d6a6d206fda82f4f0b47e6d40859880a2d9"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIocxwdo+vrPPL+F4wk0x63pz3WaT9oOZlfpj5wvlahC+/mMrFKAMZC2Fm0n4jwLgmLaAMBGl7/TJ4qjPlnyBpAM=
+trusted comment: timestamp:1798385901	file:papillon_end-1.0.0.hmod	hashed
+PwbkbSmKLoVxfCfgU2bGXM4FfUZqSoC82dhgVcBPJyh0k/iOm5FDhhPKp0OHQ0slS5GS2Q3FMiLFIWEwRB10Bw=="""
+changelog = "First release: seven End biomes, builder cities and giant towns, six giant dungeons with their bosses, relics, gear above netherite, the Dawn dimension and a guide book in twelve steps. Native, build proof in VALIDATION.md."
+
