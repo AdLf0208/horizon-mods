@@ -7,7 +7,7 @@ Use a PNG file from your computer as your skin; other players with the mod see i
 
 - Set the file's path in `config/custom_skin.toml`; choose the classic or slim model in the mod's settings.
 - **Files and network:** it reads only the PNG you set and sends its pixels, over the game's own connection, to the server you are playing on, which passes them to players with the mod. It contacts no other address.
-- It uses two mixins on the game's skin drawing, so each version works only with the exact Horizon build it was made for (Nightly 2026-12-20).
+- It uses two mixins on the game's skin drawing, so each version works only with the exact Horizon build it was made for (0.1.1: Nightly 2026-12-25).
 
 ## Multiplayer
 
@@ -23,6 +23,14 @@ source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/custom_skin"
 icon = "icons/custom_skin.png"
 categories = ["decoration"]
 tags = ["skin", "player"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-27"
+game = "26.4.1"
+file = "custom_skin-0.1.1.hmod"
+sha256 = "22c5092deede8660f87bc46b159d78c4a2cd723e8d1f7b7b6f5a667f7a81abe5"
+changelog = "Update to Minecraft 26.4.1 (Horizon 0342a42). No other changes."
 
 [[versions]]
 version = "0.1.0"
