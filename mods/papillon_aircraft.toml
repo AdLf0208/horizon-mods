@@ -1,23 +1,29 @@
 id = "papillon_aircraft"
 kind = "mod"
 name = "Papillon Aircraft"
-summary = "Craft a biplane, take off from any flat ground, and fly it for real."
+summary = "Craft planes, a jet, a gyrocopter and an airship, improve them, and fly them for real."
 description = """
-A **biplane** you craft, park and really fly.
+**Aircraft** you craft, park, improve and really fly.
 
-- **Craft it**: three wool, a furnace between two iron ingots, three planks.
-- **Right click the ground** to set it down, **right click the plane** to sit in it, hit it to take it back.
-- **Fly**: forward for more throttle, back for less, and look where you want to go. Sneak to get off.
-- **Real flight**: it needs a run to take off, gains speed in a dive, loses it in a climb, and stalls when too slow.
-- **Land** slowly and nearly level: a wall or a hard landing wrecks the plane, which drops as its item.
+- **Six aircraft**: a steady biplane, a quick racer, a jet, a seaplane that lands on water, a gyrocopter and an airship that
+  go straight up and stay there.
+- **Six parts to improve them**: right click a parked aircraft with one. A big engine flies faster, a fine propeller
+  gathers speed sooner, a reinforced hull takes harder knocks, wide wings need less run, a gyroscope turns tighter and a
+  strong landing gear forgives hard landings and brakes better. They stay with the aircraft, even as an item.
+- **Right click the ground** to set one down, **right click it** to sit in it, hit it to take it back.
+- **Take off**: hold forward for throttle and steer with left and right on the runway. When the dials say so, hold jump:
+  it climbs straight ahead, wherever you look, then follows your look.
+- **Fly**: look where you want to go. A dive gains speed, a climb costs it, and planes stall when too slow. Sneak gets you
+  off a plane; in the gyrocopter and the airship jump goes up, sneak goes down, and gets you off on the ground.
+- **Land** slowly and nearly level. A wall or a hard landing wrecks the aircraft: it hurts, and it drops as its item.
 
-The propeller, the engine's sound and the plane's lean follow the flight, and other players with the mod see them too.
-A setting turns the engine's sound off. One seat and no fuel in this first version.
+Dials show your speed, height, throttle and what to do next, and the view moves behind the aircraft when you get in. Both
+can be turned off, and so can the engine's sound. Other players with the mod see it all too. One seat and no fuel yet.
 
 **Multiplayer:** it works in single player, LAN worlds and servers that install the mod. You still join servers that
 don't have it; there it does nothing. Players without the mod don't see the planes.
 
-An original mod: it shares its idea with Java's aircraft mods, and its code, flight model, 3D model, texts and art are its
+An original mod: it shares its idea with Java's aircraft mods, and its code, flight model, 3D models, texts and art are its
 own. English and French. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
 
 **Discord:** https://discord.com/invite/K5HhUzF38W
@@ -30,7 +36,19 @@ source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_air
 icon = "icons/papillon_aircraft.png"
 key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
 categories = ["adventure", "transportation"]
-tags = ["plane", "aircraft", "biplane", "flight", "vehicle"]
+tags = ["plane", "aircraft", "biplane", "airship", "flight", "vehicle"]
+[[versions]]
+version = "1.1.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "papillon_aircraft-1.1.0.hmod"
+sha256 = "b10530dd1dc9f95154e4beb90b26d3a615d23c3b6ef64e0f590cfd034cf20dae"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srItGKpHWeNM5m9hq/wAIaBJxsI5MK7eLZDGPpYFjB7mgpX7o3wZG5FJlH189Zud1JIbAUUHtGps87pJkhue8f0QU=
+trusted comment: timestamp:1798379706	file:papillon_aircraft-1.1.0.hmod	hashed
+UejPQ6hsJTs85Bn35llR3CbimxlaXOJwYWpQHkBRo/HhXqDKkbxBZto/fz8Rw8O3n/B1dp9iaxv//UOevNR6AA=="""
+changelog = "Five new aircraft: a racer, a jet, a seaplane, a gyrocopter and an airship. Six parts to craft and fit to them. A real take-off: steer the roll with the keys, hold jump, and it climbs straight before it follows your look. Dials, a view from behind, and the pilot no longer walks along. Crashes count at any distance from the ground."
 
 [[versions]]
 version = "1.0.0"
@@ -44,4 +62,3 @@ RUQnIFtA7/srIrhlOCrBIAbzSlDo5bsBFwXZRxQPsQn6V+aNrK6cFZA8b3uCQklBpBNly2rhSEFX6hsT
 trusted comment: timestamp:1798320691	file:papillon_aircraft-1.0.0.hmod	hashed
 5wrFMkLwkbcpdNmvLCe6A2p5FHVIcnh7uETQ9BGkTZ5xi6o/xEALLc1CVctRXGsj1wdpFBnuZCnSyCXRRJMMCA=="""
 changelog = "First release."
-
