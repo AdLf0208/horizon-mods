@@ -1,0 +1,38 @@
+id = "transmuta"
+kind = "mod"
+name = "Transmuta"
+summary = "Alchemy: turn items into EMC and EMC into items, with collectors, condensers, matter tools and armour, rings and alchemical bags."
+description = """
+Turn what you have into **EMC**, and EMC into anything you have learned.
+
+- **Transmutation Table and Tablet**: burn an item to learn it and gain its EMC, then make it again. Your EMC and what you learned are saved with you and kept when you die.
+- **Philosopher's Stone**: changes blocks in the world, opens a crafting grid anywhere and makes the alchemical fuels.
+- **Machines**: Energy Collectors and Anti-Matter Relays MK1 to MK3, Energy Condensers MK1 and MK2, Alchemical Chest, Dark and Red Matter Furnaces, Dark Matter Pedestal.
+- **Gear**: dark and red matter tools that dig wider as they charge, the katar and the morning star, dark matter, red matter and gem armour.
+- **Trinkets**: rings, amulets, stones, Klein Stars, sixteen Alchemical Bags, the Gem of Eternal Density, the Watch of Flowing Time, the Repair Talisman, the Mercurial Eye, Divining Rods, Novas and the Interdiction Torch.
+- **Commands** for operators under `/transmuta`, and twelve settings in Options > Mods.
+
+Default keys: V charge, B mode, R projectile, C extra function. In English and French.
+
+**On a server**, the mod must be installed on the server too: it does nothing where the server does not have it. Some items let a player fly, break large areas or cause big explosions.
+
+Not included: values for items of other mods beyond what recipes and tags give, and compatibility with recipe viewers or accessory slots. The [README](https://github.com/Guedein/transmuta#differences-from-the-original) lists every difference from the original.
+
+**Credits.** An unofficial port of the MIT-licensed code and data of [ProjectE](https://github.com/sinkillerj/ProjectE) (Copyright (c) 2020 Sin Tachikawa) by SinKillerJ, pupnewfster, MaPePeR and its contributors, itself a remake of Equivalent Exchange 2 by x3n0ph0b3. It is not made, endorsed or supported by the ProjectE team: please report problems here, never to them. No art or sounds of ProjectE or EE2 are included. The pictures were made for this mod, most of them with an image AI, and the code was written with the help of an AI.
+"""
+authors = ["Guedein"]
+owners = ["Guedein"]
+owner_ids = [114861234]
+license = "MIT"
+source = "https://github.com/Guedein/transmuta"
+icon = "icons/transmuta.png"
+categories = ["technology", "magic", "equipment"]
+tags = ["emc", "transmutation", "alchemy", "tools", "port"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-27"
+game = "26.4.1"
+file = "transmuta.hmod"
+sha256 = "f96d13817fc293a4fbe0d9cd72e47572c68b81af262c493ba8783f5aaa434e6d"
+changelog = "First release."
