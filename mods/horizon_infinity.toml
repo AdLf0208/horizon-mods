@@ -1,0 +1,35 @@
+id = "horizon_infinity"
+kind = "modpack"
+name = "Horizon Infinity: Outlands"
+summary = "Explore new villages and temples, compress a quarry's worth of stone and build with glass, lamps, doors and paths."
+description = """
+Start a fresh Survival world and take a trip out from spawn. Look for a place to settle among the ruins and villages, bring home metals from Vast Ores and turn your finds into a base.
+
+- **Explore** with Papillon Compass, new villages, expanded temples and strongholds.
+- **Build** with Macaw's doors, fences and paths, Crystalix glass and Additional Lights. Try glowstone above blackstone for four lamps.
+- **Pack light** with VastCompressed. Nine cobblestone fit into one block. Put it back into the crafting grid to unpack it.
+- **Watch your tools** with Inventory HUD Next. Press I to toggle equipment values.
+
+This edition pins 54 registry packages for Minecraft 26.4.1. It needs no native compilation. The separate Workshop installer adds machines, quests and world packs. Keep its saves separate.
+
+**Release candidate.** Tested on Windows with Horizon nightly 0342a42. Some mineshaft and desert temple pieces are skipped on that build. If you play on a server, check its rules for vein mining, zoom and inventory tools first.
+
+[Mod list and test notes](https://github.com/allenplay7/horizon-infinity/tree/v0.1.0-rc.2/registry)
+"""
+authors = ["allenplay7"]
+owners = ["allenplay7"]
+owner_ids = [94701352]
+license = "MIT"
+source = "https://github.com/allenplay7/horizon-infinity/tree/v0.1.0-rc.2/registry"
+icon = "icons/horizon_infinity.png"
+screenshots = ["screenshots/horizon_infinity/badlands.png", "screenshots/horizon_infinity/temple.png"]
+categories = ["adventure"]
+tags = ["survival", "exploration", "building", "ores", "structures"]
+
+[[versions]]
+version = "0.1.0-rc.2"
+published = "2026-12-27"
+game = "26.4.1"
+file = "horizon_infinity-0.1.0-rc.2.hpack"
+sha256 = "dae4abb7c8f38b0662e6e76816f865e2119dffdca8a5d24f29937d386d1ba61e"
+changelog = "Includes 54 pinned mods and six display settings. Removes the recipe viewer after a timeout during a multiplayer join."
