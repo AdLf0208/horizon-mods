@@ -3,13 +3,13 @@ kind = "mod"
 name = "Papillon Kill Animations"
 summary = "Kill a player and their body plays one of 44 animations, at random, with sounds and effects."
 description = """
-Kill a player, and their body plays one of **44 animations**: backflip, rocket, disco, puppet, ragdoll, drill, pancake,
+Kill a player, and their body plays one of **44 animations**, three seconds each: backflip, rocket, disco, puppet, ragdoll, drill, pancake,
 butterfly and more, at random and never the same twice in a row.
 
 - The body keeps its skin, armour and items. Once the server has taken it away, a glowing shape of it goes on.
 - Press F5 and type `/papillonkill` to see them one after the other on your own body.
 - Each has its own sounds and particles, all the game's own.
-- Swords, arrows, end crystals and respawn anchors all count. When you die, your own body plays one too.
+- Any weapon counts: sword, mace, a block, bare hands, arrows, end crystals and respawn anchors. When you die, your own body plays one too.
 - Settings turn off the sounds, the effects or your own death.
 - Players only: monsters and animals die as ever.
 
@@ -30,6 +30,19 @@ icon = "icons/papillon_kill.png"
 key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
 categories = ["decoration", "utility"]
 tags = ["pvp", "kill", "animation", "death", "emote"]
+
+[[versions]]
+version = "1.1.1"
+published = "2026-12-27"
+game = "26.4.1"
+file = "papillon_kill-1.1.1.hmod"
+sha256 = "17414b4722159dc78d48025550b9cfed5dd27ed42e5902b9d3b4138e5073e231"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIpO08fdKR3OsdT5Xfgotvkv0f+sfFF/6Ocj4pa9/1yu6kiLsKAyKQ2P6Kj8bZI8pub4uv9xfcdSYcaRH2hdaggY=
+trusted comment: timestamp:1798371033	file:papillon_kill-1.1.1.hmod	hashed
+4N9p4R+mLl6WY/aokxw+Cyp/Vr473/wDKkHez4vWdM29EmM0pYW3vITzRSNlmyInIMS6IryII7HdRsjkoWaMCA=="""
+changelog = "Animations last twice as long: three seconds. Kills now play their animation on servers that show no death: when the loser is hidden, made a spectator, taken away, or named with you in the chat. Any weapon counts: sword, mace, a block or bare hands."
 
 [[versions]]
 version = "1.1.0"
