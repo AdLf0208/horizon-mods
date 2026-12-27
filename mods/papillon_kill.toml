@@ -4,7 +4,7 @@ name = "Papillon Kill Animations"
 summary = "Kill a player and their body plays one of 44 animations, at random, with sounds and effects."
 description = """
 Kill a player, and their body plays one of **44 animations**, three seconds each: backflip, rocket, disco, puppet, ragdoll, drill, pancake,
-butterfly and more, at random and never the same twice in a row.
+butterfly and more, at random, whatever the weapon: you see them all before one comes again. A totem that saves a player plays nothing.
 
 - The body keeps its skin, armour and items. Once the server has taken it away, a glowing shape of it goes on.
 - Press F5 and type `/papillonkill` to see them one after the other on your own body.
@@ -30,6 +30,19 @@ icon = "icons/papillon_kill.png"
 key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
 categories = ["decoration", "utility"]
 tags = ["pvp", "kill", "animation", "death", "emote"]
+
+[[versions]]
+version = "1.1.2"
+published = "2026-12-27"
+game = "26.4.1"
+file = "papillon_kill-1.1.2.hmod"
+sha256 = "6007d57600a585c239dc1536a3c93239cce47c4e567899df2ce35ba921e2096a"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIok0LoslZXik0v0JQSQ1YI2Llni8ljhrgn9fon+o3ypvNBXkwP9DvsjKGO8ZayRNWMNedz8zCp2dnKOssZVHTwk=
+trusted comment: timestamp:1798389565	file:papillon_kill-1.1.2.hmod	hashed
+69Gt48RmdaGRtscK+xZDbzUPMPS/t6sFtbfDO0IbhOVaJgQ1GvodGhnMUAj6D+hVdqp70zHrbjBytDNTITq9Cg=="""
+changelog = "Really at random: whatever the weapon, you see all 44 animations before one comes again, from one match to the next too. A totem of undying that saves you or the other player no longer plays an animation."
 
 [[versions]]
 version = "1.1.1"
