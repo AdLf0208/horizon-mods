@@ -1,0 +1,30 @@
+id = "skyport"
+kind = "mod"
+name = "skyport"
+summary = "Skyblocker port"
+description = "A mod for Hypixel SkyBlock; features are being introduced gradually, but all planned features will eventually be added.\n\nThe waypoints are ported from [Skyblocker](https://github.com/SkyblockerMod/Skyblocker) by the Skyblocker contributors (LGPL-3.0-or-later)."
+authors = ["Claude AdmiraL"]
+owners = ["admiral1941"]
+owner_ids = [214890857]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/admiral1941/skyport"
+icon = "icons/skyport.png"
+categories = ["utility"]
+tags = ["hypixel", "skyblock"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "skyport-0.1.0.hmod"
+sha256 = "eb71d2c6acf1be060f4f0656a67554a732ffb10643795d26c8d4a13f16fd1fc2"
+changelog = """
+The first part of the port is ready: customizable waypoints.
+`/sbw import` and `/sbw export`: share Skyblocker data strings (starting with `[Skyblocker-Waypoint-Data-V1]…`) via your clipboard.
+Waypoints are saved and appear as colored block outlines—optionally visible even through walls.
+What’s currently missing compared to the original:
+
+A settings menu.
+Island-based filtering (currently, all enabled groups are displayed).
+Sequential routes, labels, and beams above the waypoints.
+Import functionality for Skytils and Coleweight data."""
