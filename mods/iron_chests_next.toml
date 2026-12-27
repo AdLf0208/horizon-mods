@@ -1,0 +1,30 @@
+id = "iron_chests_next"
+kind = "mod"
+name = "Iron Chests Next"
+summary = "Larger tiered single chests (Copper, Iron, Gold, Diamond, Crystal, Obsidian, Dirt) and in-place upgrades."
+description = """
+Larger tiered single chests and in-place upgrade items for Minecraft Horizon.
+
+- **7 tiered chests**: Copper (45 slots), Iron (54), Gold (81), Diamond (108), Crystal (108, transparent with floating display items), Obsidian (108, blast-resistant), and Dirt Chest (1 slot for dirt variants).
+- **7 in-place upgrades**: Shift + Right-Click a single chest to upgrade it in place while preserving its items, facing direction, and custom name.
+- **Localized**: English and Russian translations included.
+- **Sandboxed WebAssembly**: no native build required.
+
+Based on the idea of [Iron Chests](https://github.com/progwml6/ironchest) by cpw and ProgWML6.
+
+All art and code are original, written from scratch for Horizon under the MIT License.
+"""
+authors = ["Reizyk"]
+owners = ["Reizyk"]
+license = "MIT"
+source = "https://github.com/Reizyk/iron-chests-next"
+icon = "icons/iron_chests_next.png"
+categories = ["storage", "utility"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "iron_chests_next-1.0.0.hmod"
+sha256 = "4a755277dd5caec518be0ac7d69c87bc3814e14f86c06e9dcaf832a8eecb94ec"
+changelog = "Initial 1.0.0 release for Horizon Nightly 2026-12-25 (0342a42)."
