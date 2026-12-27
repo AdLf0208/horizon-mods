@@ -1,0 +1,37 @@
+id = "viewmodel"
+kind = "mod"
+name = "View model"
+summary = "Adjust the position, rotation, and scale of each first-person hand and held item in Horizon."
+description = """
+View Model gives you independent control over how your main hand and off hand look in first person. Move, rotate, or resize each hand’s view model, or hide first-person arms while keeping held items and maps visible.
+
+Press **V** in a world to open the editor. Changes preview as you adjust the sliders and save when you close it. Use the mouse wheel or arrow keys for fine adjustments, or select **Reset to default** to restore the selected hand’s settings.
+
+You can rebind **Open View Model** under **Options → Controls → Key Binds**. The same settings are available under **Options → Mods → View Model for Horizon → Config**.
+
+Requires Horizon with mod API 0.2. View Model is client-side and supports English, Russian, and Spanish (Spain).
+
+Ported by **caskh**. Original Minecraft Java mod by **I-No-oNe**. [Original View Model](https://github.com/I-No-oNe/View-Model)
+"""
+authors = ["caskh"]
+owners = ["caskh"]
+owner_ids = [194096617]
+license = "MIT"
+source = "https://github.com/caskh/view-model"
+icon = "icons/viewmodel.png"
+categories = ["utility"]
+tags = ["items", "customization", "client-side", "hands", "model", "small", "first-person", "held-items"]
+screenshots = ["screenshots/viewmodel/1.png"]
+key = "RWSq9ddS2Hjwgij7Aou7ZtX1vkWoZVHnUDmnhPF69epG1ktiVkgrv5rY"
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-27"
+game = "26.3"
+file = "viewmodel-0.1.3.hmod"
+sha256 = "ef930f15646a78663ce262fe766b838205c91591444f7b823c8ed832cbdbfd42"
+signature = """
+untrusted comment: signature from minisign secret key
+RUSq9ddS2HjwguTnp6X2YpgFtMzQ/dCo7AKEUnqhEzM2C52pZXSG8PZJAf1Ftqd6HWmmv+Juu9TU+GpyZ9HJby7q6eGJPWG3dwo=
+trusted comment: timestamp:1798398684\tfile:viewmodel.hmod\thashed
+/Vqs2L6ChdSvSh2hGqWHpXZJvTw2Y8jXt46eCVDL0vYcwHD5FMJoKt/huCusrqh4AvjzFjI3J7e2mwt7X5XkBw=="""
