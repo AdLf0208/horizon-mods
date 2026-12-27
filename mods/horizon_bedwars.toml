@@ -1,0 +1,48 @@
+id = "horizon_bedwars"
+kind = "native-mod"
+name = "Horizon BedWars & Hub"
+summary = "Pure server-side BedWars mini-game with a persistent Lobby Hub and two built-in original MIT maps."
+description = """Pure server-side native mod (`side = "server"`, `api = "0.2"`) for Horizon (Minecraft `26.4.1`). Vanilla Horizon clients connect with **no client mod required**.
+
+## Features
+
+- **Three isolated dimensions in one save (`RuntimeLevel`)**:
+  - **Survival** (`minecraft:overworld`, `the_nether`, `the_end`) — inventory, ender chest, position, health, XP, and respawn saved independently; leaving in Survival preserves vanilla `playerdata`.
+  - **Lobby Hub** (`horizon_bedwars:lobby`) — floating hub with bilingual Mode Selector (`Survival`, `4-Team BedWars`, `2-Team BedWars`), NPCs, and anti-drop hotbar items.
+  - **BedWars Arena** (`horizon_bedwars:arena`) — instant reset, atomic bed removal (zero bed item drops), team wool sweep, persistent `placed_blocks.txt` tracking, and auto-reset when the last player disconnects.
+- **Two embedded original MIT maps** (no external downloads, hot-switchable from Lobby Mode Selector or `/bw map <id>`):
+  - `autumn_garden_4x5` — **Autumn Chinese Garden** (4 teams × up to 5 players, strict 90° symmetry, 0 wool blocks).
+  - `twin_castle_2x4` — **Medieval Twin Castle** (2 teams × up to 4 players, 64×256 corridor, 0 wool blocks).
+  - Custom maps can also be placed under `world/horizon-mod-data/horizon_bedwars/maps/<id>/` (`config.json` + `map.rle`).
+- **Configurable AI & OP 4 Admin Controls**:
+  - Toggle AI bots ON/OFF, adjust bot count per team (`0–3`), and toggle AI teammates ON/OFF right from the Team Selector GUI or commands (`/bw ai`, `/bw bots`, `/bw aiteammates`).
+  - Disable AI for pure PvP matches, including 2-player 1v1 duels on the 4-team map (`autumn_garden_4x5`).
+  - **All configuration controls require OP level 4** (console always allowed).
+- **Gameplay**:
+  - **XP + Diamond economy**: iron (`+1` lvl), gold (`+4` lvl), emerald (`+16` lvl) auto-convert to XP levels on pickup; diamonds buy team upgrades.
+  - **Bridge Egg** (`minecraft:egg`, 32 XP): 0.25-block raymarched 2-wide continuous wool bridges with diagonal/vertical linking.
+  - **Rescue Platform** (`minecraft:blaze_rod`, 20 XP): temporary 5×5 rounded team stained-glass + center slime-block platform (8s lifetime).
+  - **Classic slow regen**: food pinned at `20` with `0.0` saturation (full bar, infinite sprint, slow `4s / 0.5-heart` vanilla regen, no fast saturation regen).
+  - **3D A* Steve AI bots**: `minecraft:mannequin` models with collision-grid pathfinding (no wall phasing) and bot-vs-bot combat via `/damage`.
+
+Pinned to Horizon `0342a42bd8279d6d5ba4b06ef6f3271b797f5667`, horizon-mixins `4b21053b491513f3991272cca1898e39889de06c`, game `26.4.1`, mod API `0.2`.
+
+Licence: MIT (code and both embedded original maps).
+Source: https://github.com/zhuimeng1233/BedWars-for-RustMC
+"""
+authors = ["zhuimeng1233"]
+owners = ["zhuimeng1233"]
+owner_ids = [166492862]
+license = "MIT"
+source = "https://github.com/zhuimeng1233/BedWars-for-RustMC"
+icon = "icons/horizon_bedwars.png"
+categories = ["game-mechanics", "social"]
+tags = ["bedwars", "minigame", "server", "hub", "pvp", "horizon"]
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-28"
+game = "26.4.1"
+file = "horizon_bedwars-0.1.2.hmod"
+sha256 = "6fa8321152cb37a07225736c7bbd537f83626fbb9c9a83a50c6740f3410d3ad9"
+changelog = "Add AI bot toggle, per-team bot count (0-3), and AI teammates toggle in Team Selector & commands (supporting pure PvP 1v1 on 4-team maps), enforce OP level 4 on all configuration commands/controls, and remove debug wording for release."
