@@ -1,0 +1,59 @@
+id = "pixel_dusk"
+kind = "shader"
+name = "Pixel Dusk"
+summary = "Pixel-art clouds, violet and gold sunsets, deep blue nights with an aurora, mirror-like water and warm lantern light."
+description = """
+Pixel Dusk is a shader pack for Horizon's shader API 0.2. It works with plain Minecraft textures.
+
+## What's in it
+
+- **Pixel clouds.** 3D clouds on a pixel grid, which can drift in front of mountains and can be flown through.
+- **Skies for every hour.** Day, sunset, night, rain and snow, with stars and an aurora. The End has its own sky.
+- **Mirror-like water.** It reflects the world and the sky, with a visible bottom, foam and light ripples.
+- **Warm light.** Sun and moon shadows (soft or pixelated), sunbeams, glowing lamps, haze, and light through leaves.
+- **37 settings**, with four quality levels: Performance, Balanced, High and Ultra.
+
+## Speed
+
+Measured on a MacBook with an M4 Pro at 3024x1964, render distance 16:
+
+- High (default): 58-68 FPS
+- Performance, with Shadow Detail 1024 and Shadow Distance 96: 71-83 FPS
+
+Horizon's own Resolution Scale helps most on a high-resolution screen.
+
+## Good to know
+
+- Tested on Mac, not on Windows or Linux yet.
+- Distant hills can reflect a little redder than they look at sunset, and the Nether is quite dark. Sky Light in the settings brightens it.
+- The gallery was taken on **Ultra**.
+
+## Credits
+
+The code was written for Horizon. It includes "Hash without Sine" by David Hoskins (MIT), Catmull-Rom filter weights after Matt Pettineo's SampleTextureCatmullRom (MIT), and the interleaved gradient noise formula by Jorge Jimenez. An unofficial fan-made pack, not affiliated with Horizon, Mojang or Microsoft.
+"""
+authors = ["Aero-Apex"]
+owners = ["Aero-Apex"]
+owner_ids = [201588201]
+license = "MIT"
+source = "https://github.com/Aero-Apex/pixel-dusk"
+icon = "icons/pixel_dusk.png"
+categories = ["fantasy", "atmosphere", "reflections"]
+tags = ["clouds", "aurora", "sunset", "water", "shadows", "sun-rays", "stars", "bloom"]
+screenshots = [
+  "screenshots/pixel_dusk/1-cherry-grove-sunset.jpg",
+  "screenshots/pixel_dusk/2-aurora-over-the-cabin.jpg",
+  "screenshots/pixel_dusk/3-sunrise-in-the-gate.jpg",
+  "screenshots/pixel_dusk/4-autumn-valley.jpg",
+  "screenshots/pixel_dusk/5-savanna-sunset.jpg",
+  "screenshots/pixel_dusk/6-badlands-coast.jpg",
+  "screenshots/pixel_dusk/7-lightning-storm.jpg",
+]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-27"
+game = "26.4.1"
+file = "pixel_dusk-1.0.1.hshader"
+sha256 = "86ad76b4581e36fca88420a034bc651ee5968a3fde1bab18489bc0ba32613b79"
+changelog = "First version in the registry. The same picture as 1.0.0 on GitHub, with credits added for three small published formulas."
