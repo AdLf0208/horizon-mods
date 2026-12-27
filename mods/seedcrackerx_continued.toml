@@ -1,0 +1,46 @@
+id = "seedcrackerx_continued"
+kind = "native-mod"
+name = "SeedCrackerX Continued"
+summary = "Finds a world's seed on 26.4.1 from the structures and dungeons you walk past, without the hashed seed that servers no longer send."
+description = """
+Explore, and the mod works out the world's seed from the structures and dungeons in the chunks your game was sent. Minecraft 26.4 stopped sending the hashed seed that seed crackers relied on; this one does not need it.
+
+**Playing on a server? Some servers do not allow seed crackers, and an anticheat may react to them. Check the server's rules first.** On servers the outlines are hidden behind blocks. They go through walls only in single player and in worlds you host.
+
+- About four structures and a few dungeons are enough. The chat says what is still missing.
+- Outlines what it finds: shipwrecks, trial chambers, temples, igloos, witch huts, outposts, monuments, buried treasure, end cities and dungeons.
+- Remembers the seed of each world and server, and notices when a server was reset.
+- Works in the background on low-priority threads. A search uses one processor thread, or two if you choose Fast.
+- Settings are in Options > Mods; commands start with `/seedcracker`.
+
+In the game it found the right seed in four 26.4.1 worlds.
+
+**Something wrong?** No seed, a wrong one, or a structure that is not detected: [report it here](https://github.com/ThribhuwanR/seedcrackerx-horizon/issues/new/choose).
+
+**Credits.** A port of [SeedCrackerX](https://github.com/19MisterX98/SeedcrackerX) by 19MisterX98 and its contributors, with the SeedFinding libraries by KaptainWutax, Neil and Matthew Bolan. It started from [horizon-seedcrackerx](https://github.com/luhnox/horizon-seedcrackerx) 0.2.3 by luhnox. All are MIT, and so is this mod; `NOTICE.md` has their copyright notices and `CREDITS.md` says who made what. It is not an official SeedCrackerX release. Written with help from Claude, Anthropic's AI.
+
+**For reviewers**
+- Network: none. The online seed database of the original is not in this version.
+- Files: only its settings and `horizon-mod-data/seedcrackerx_continued/found/`, through the mod API: one small text file for each world with the seed and the places of what was found.
+- It starts no program and never asks the game for the seed, in single player either.
+- Only the public mod API: no mixins, loops or internals.
+- One `unsafe` block, in `src/threads.rs`: Windows' `SetThreadPriority`, to put the mod's own threads below the game's.
+- Through-wall outlines depend on the world being hosted by this game: `depth` in `src/game/session.rs`.
+"""
+authors = ["ThribhuwanR", "luhnox (first Horizon port)", "19MisterX98 and the SeedCrackerX contributors", "KaptainWutax, Neil and Matthew Bolan (SeedFinding)"]
+owners = ["ThribhuwanR"]
+owner_ids = [242196038]
+license = "MIT"
+source = "https://github.com/ThribhuwanR/seedcrackerx-horizon"
+icon = "icons/seedcrackerx_continued.png"
+screenshots = ["screenshots/seedcrackerx_continued/1.jpg", "screenshots/seedcrackerx_continued/2.jpg", "screenshots/seedcrackerx_continued/3.jpg", "screenshots/seedcrackerx_continued/4.jpg"]
+categories = ["utility"]
+tags = ["seed", "structures", "exploration", "dungeons"]
+
+[[versions]]
+version = "0.5.2"
+published = "2026-12-27"
+game = "26.4.1"
+file = "seedcrackerx_continued-0.5.2.hmod"
+sha256 = "dbe078390a07e437f1b2ce60d45b675a299978375e08cc69f695fa92e04334b6"
+changelog = "First listing."
