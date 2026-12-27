@@ -1,0 +1,47 @@
+id = "scguns"
+kind = "native-mod"
+name = "Scorched Guns"
+summary = "A port of Scorched Guns 2: the Gun Bench, five Antique guns with real bullets and headshots, ammo, and armed mobs."
+description = """
+A port of **[Scorched Guns 2](https://modrinth.com/mod/scorched-guns-2)** by Ribs498 and team to Horizon, for Minecraft
+26.4.1. This version has the **Antique tier**.
+
+## Features
+
+- Five guns with 3D models and first person animations: Flintlock Pistol, Hand Cannon, Musket, Blunderbuss and Doublet.
+- Gun Bench and Antique Blueprint, powder and ball, grapeshot and crafting parts.
+- Bullets that fly through the world: tracers, bullet holes, headshots, shields and falloff.
+- Bullets break fragile blocks, force iron doors, ring bells, trigger targets and light TNT.
+- Skeletons, zombies and pillagers pick up dropped guns and use them.
+- Ammo HUD, gun information in the tooltip, and a starter gun in the bonus chest.
+- Data files to add your own guns and ammo.
+
+## Controls
+
+Fire with left click, aim by holding right click, reload with R (changeable in Controls).
+
+On a server, both the server and the players need the mod. A native mod: the launcher builds it for you, and it runs with
+the game's own rights.
+
+## Credits
+
+- **[Scorched Guns 2](https://github.com/ribs498/Scorched-Guns-1.20.1)** by Ribs498 and team (GPL-3.0), based on
+  MrCrayfish's Gun Mod. Ported with their permission.
+- Horizon port by Pastelb96. Sounds are CC0.
+"""
+authors = ["Pastelb96", "Ribs498"]
+owners = ["PasteleiroB96"]
+owner_ids = [127914230]
+license = "GPL-3.0-only"
+source = "https://github.com/PasteleiroB96/Scorched-Guns-2-RUST"
+icon = "icons/scguns.png"
+categories = ["equipment", "adventure", "mobs"]
+tags = ["guns", "weapons", "scorched-guns", "ammo"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "scguns.hmod"
+sha256 = "ad8a459addec7eae4a108df76d2464bdfa162951ab2ad51f9360c1a5774bc4e0"
+changelog = "First release: the Antique tier with five guns, the Gun Bench, ammo and armed mobs."
