@@ -30,7 +30,7 @@ Usage: put schematics into `schematics/` next to `options.txt` of your instance 
 
 ⚠️ On other people's servers, automatic placing may break the rules or trip anti-cheat. The printer is off until you turn it on (`K` or `/hm printer on`). The *air place* options of the printer and easy place (off by default) are noticed by anti-cheat plugins such as Grim.
 
-**Version:** Horizonmatica is a `.hmod` on Horizon's mod API. The overlay, the printer and easy place also use game internals, so it is pinned to one Horizon build (currently Nightly 2026-12-06, `11cd443`). A new Nightly needs a new release.
+**Version:** Horizonmatica is a `.hmod` on Horizon's mod API. The overlay, the printer and easy place also use game internals, so it is pinned to one Horizon build (currently Nightly 2026-12-25, `0342a42`, Minecraft 26.4.1). A new Nightly needs a new release.
 
 ## Credits
 The idea, the way it's used, the file format and the behaviour come from **[Litematica](https://github.com/maruohon/litematica)** by masa (maruohon), maintained by **[Sakura-Ryoko](https://github.com/sakura-ryoko/litematica)**, and from **[Litematica Printer](https://github.com/aleksilassila/litematica-printer)** by aleksilassila. Horizonmatica is not an official project of these authors, isn't made or endorsed by them, and contains none of their code. Only the file format and the behaviour are re-created. If you like it, go and support the originals.
@@ -46,6 +46,27 @@ icon = "icons/horizonmatica.png"
 categories = ["utility"]
 tags = ["schematics", "litematica", "building", "printer", "material-list", "port"]
 key = "RWS+BRoCJslNCFapck3cbG2VFQcjlr1MUH5m3+CWA8zhJecoBoja7X94"
+
+[[versions]]
+version = "0.5.6"
+published = "2026-12-27"
+game = "26.4.1"
+file = "horizonmatica-0.5.6.hmod"
+sha256 = "76dac21e1dcb9ed0fbea658afa22c93cff48eec9eda7d69fc10a38cabb246fd9"
+signature = """
+untrusted comment: signature from minisign secret key
+RUS+BRoCJslNCGesg9lwuCtTRt8hLVJvtPIv7DNhARpk4GLm676mrctXBJVd7X21lrhsT0Wxr20WsCsAMORHGYbye2Ffnwux1QY=
+trusted comment: timestamp:1798366990	file:dist/horizonmatica-0.5.6.hmod	hashed
+WM4a2aA67TnCnKEH54tqqaU1WrDmnagxraNMwwap9bXauekcEK3WBANZNDe47Vf5+W1/f+VuKsqlLLmfywNjAA==
+"""
+changelog = """
+### Changed
+- **Minecraft 26.4.1:** built for Horizon Nightly 2026-12-25 (`0342a42`). Horizon builds on 26.3 need Horizonmatica 0.5.5.
+- The blocks new in 26.4 (calcite, packed ice brick and snow brick sets, icicles, ice crystals, brittle ice...) work in the overlay, the verifier, the material list and the printer.
+- Schematics you save carry 26.4.1's data version, so 26.3 and older versions may not read them.
+
+Built for Horizon Nightly 2026-12-25 (0342a42), Minecraft 26.4.1.
+"""
 
 [[versions]]
 version = "0.5.5"
