@@ -1,0 +1,44 @@
+id = "autohidehotbar"
+kind = "mod"
+name = "Auto-Hide Hotbar"
+summary = "Automatically dims or hides Minecraft's HUD when not in use to reduce OLED burn-in and keep the screen minimal."
+description = """
+Clean-room WebAssembly port of [Auto-Hide Hotbar](https://github.com/peterservices/AutoHideHotbar) 3.1.2 (MIT, original authors: Ticataco / peterservices, AlphaYT) for Horizon.
+
+Features:
+- Per-element inactivity modes (`Do Nothing`, `Decrease Opacity`, `Hide`): hotbar, health, hunger, armor, and experience bar
+- Configurable timings (250 ms steps for hotbar, 5-tick steps for status/XP bars) and 1% opacity steps
+- Separate opacity sliders for hotbar background, selection frame, item icons, status bars, locator bar, and effect backgrounds
+- Health and hunger thresholds (`All` / `Only Below Percent`)
+- Air bubbles modes (`Show`, `Opacity`, `Hide`) and mount jump bar idle hiding
+- Locator bar modes (`Show`, `Opacity`, `NoBackground`, `OpacityAndNoBackground`, `Hide`)
+- Status effect filtering (`Never`, `Ambient`, `Infinite`, `AmbientAndInfinite`, `All`) plus per-ID `effects_blacklist` (`SettingKind::TextList`), split into vanilla beneficial and harmful/neutral rows
+- Optional compact inventory stats overlay (HP, Food, Armor, Air when below max, Level)
+- Built-in grouped settings UI under Options > Mods > Auto-Hide Hotbar > Config (English and German)
+
+This is an unofficial port; the original authors did not make it and do not support it.
+
+Multiplayer: some features may be disallowed by servers or trigger anticheats. Check server rules before using this mod on a multiplayer server.
+"""
+authors = ["Lostpold88"]
+owners = ["Lostpold88"]
+owner_ids = [226571479]
+license = "MIT"
+source = "https://github.com/Lostpold88/autohidehotbar-horizon"
+icon = "icons/autohidehotbar.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "autohidehotbar-0.1.0.hmod"
+sha256 = "2dfa1f4148c4e1fd6708ce7776fc89ffe0c73c8e6375912ce9c92a44f7ff41d9"
+changelog = """
+Initial registry release built against Horizon SDK 050b30414bdb49c022cc73e0bcdee6af25f6ea6a (API 0.2, Minecraft 26.4.1).
+- Clean-room WebAssembly port of Auto-Hide Hotbar 3.1.2 (MIT)
+- Locator bar Opacity, NoBackground, OpacityAndNoBackground, and Hide modes
+- Beneficial/harmful status effect row split and per-ID effects_blacklist
+- Grouped settings UI with 1% opacity steps, 5-tick timing steps, separate hotbar_items_opacity and locator_opacity
+- Root icon.png included
+"""
