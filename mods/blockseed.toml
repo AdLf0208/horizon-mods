@@ -1,0 +1,45 @@
+id = "blockseed"
+kind = "mod"
+name = "Blockseed"
+summary = "A one-block World Type: an empty sky and a single block that grows back as something new, through eleven phases."
+description = """
+Start on a single block in an empty sky. Mine it, and it grows back as something new.
+
+## What's in it
+
+- **A World Type.** Choose *Blockseed: One Block* when you create a world. In any other world the mod does nothing.
+- **Eleven phases.** Meadow, Grove, Quarry, Foundry, Tides, Frostline, Geode, Ember, Hollow, Starforge and the endless Wildseed. A bar at the top shows how far you are.
+- **Gift chests** when a phase starts and halfway through it, with what you need next: lava and ice, saplings, villager eggs, a complete End portal. Small caches turn up in between.
+- **Visitors.** Animals and monsters that fit the phase hop onto the block.
+- **34 goals** on the Advancements screen. Eight of them stay hidden because they need other mods.
+- **A safety net.** Fall off and the block pulls you back up, for a few hearts.
+
+## With other mods
+
+It works alone. When Vast Ores, Silent's Gems or Energized Power is installed, their ores join the block. Those mods, Refined Storage, Extended Crafting, Villagers in a Box and Simply Light can also add parts to the gift chests. **Blockseed: One Block Pack** installs them all.
+
+## Good to know
+
+- All players in a world share the one block and its progress. Tested in single player only.
+- The Nether and the End are the normal ones.
+- It has no code to run: only data files and text.
+
+Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["Aero-Apex"]
+owners = ["Aero-Apex"]
+owner_ids = [201588201]
+license = "MIT"
+source = "https://github.com/Aero-Apex/blockseed"
+icon = "icons/blockseed.png"
+screenshots = ["screenshots/blockseed/start.jpg", "screenshots/blockseed/goals.jpg"]
+categories = ["adventure", "worldgen", "game-mechanics"]
+tags = ["one-block", "skyblock", "survival", "progression", "world-type"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "blockseed-1.0.0.hmod"
+sha256 = "c364622fe1fb7f38f152031aaa5c11adc8458eaa3a3f790e8c7e6dfc12dd95dc"
+changelog = "First version."
