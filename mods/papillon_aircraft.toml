@@ -1,0 +1,47 @@
+id = "papillon_aircraft"
+kind = "mod"
+name = "Papillon Aircraft"
+summary = "Craft a biplane, take off from any flat ground, and fly it for real."
+description = """
+A **biplane** you craft, park and really fly.
+
+- **Craft it**: three wool, a furnace between two iron ingots, three planks.
+- **Right click the ground** to set it down, **right click the plane** to sit in it, hit it to take it back.
+- **Fly**: forward for more throttle, back for less, and look where you want to go. Sneak to get off.
+- **Real flight**: it needs a run to take off, gains speed in a dive, loses it in a climb, and stalls when too slow.
+- **Land** slowly and nearly level: a wall or a hard landing wrecks the plane, which drops as its item.
+
+The propeller, the engine's sound and the plane's lean follow the flight, and other players with the mod see them too.
+A setting turns the engine's sound off. One seat and no fuel in this first version.
+
+**Multiplayer:** it works in single player, LAN worlds and servers that install the mod. You still join servers that
+don't have it; there it does nothing. Players without the mod don't see the planes.
+
+An original mod: it shares its idea with Java's aircraft mods, and its code, flight model, 3D model, texts and art are its
+own. English and French. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+
+**Discord:** https://discord.com/invite/K5HhUzF38W
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_aircraft"
+icon = "icons/papillon_aircraft.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "transportation"]
+tags = ["plane", "aircraft", "biplane", "flight", "vehicle"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "papillon_aircraft-1.0.0.hmod"
+sha256 = "eb60ec6ac49e3a058c2636f9e935a814047378654e8810b99d9f0073da6c79a8"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIrhlOCrBIAbzSlDo5bsBFwXZRxQPsQn6V+aNrK6cFZA8b3uCQklBpBNly2rhSEFX6hsTowvN3tATmD+AO1JF8QY=
+trusted comment: timestamp:1798320691	file:papillon_aircraft-1.0.0.hmod	hashed
+5wrFMkLwkbcpdNmvLCe6A2p5FHVIcnh7uETQ9BGkTZ5xi6o/xEALLc1CVctRXGsj1wdpFBnuZCnSyCXRRJMMCA=="""
+changelog = "First release."
+
