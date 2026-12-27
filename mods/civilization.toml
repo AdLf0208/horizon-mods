@@ -1,0 +1,54 @@
+id = "civilization"
+kind = "native-mod"
+name = "Civilization"
+summary = "Paleolithic survival in alpha. Knap stone tools, make cord and cook over a hearth. 旧石器时代生存测试版。打制石器、搓绳、生火做饭。"
+description = '''
+**0.1.0 is a test release covering most of the Paleolithic era. Later eras are not yet playable.**
+
+**0.1.0 是测试版。目前只完成了旧石器时代的大部分内容，后续时代尚未开放。**
+
+## Your first night
+
+Find flint in a pile of loose stones. Look for a quartzite pebble by a river, or use a chunk of basalt as a hammerstone. Time your strikes to knock off a sharp flake. Cut grass for plant fiber, twist it into cord and lash a blade to a handle.
+
+Collect cattail fluff for tinder. Strike flint against pyrite or use a bow drill, then tend the fire while you cook. A hearth has space for food under the ashes, on wooden spits and on a stone griddle. Watch for steam and take your food off before it burns.
+
+Press **J** in your survival inventory to open the **Field Journal**. It follows what you find and what you learn to do. Read a hint, reveal the full method or rotate a 3D demonstration. Each player keeps their own discoveries in that world.
+
+## 第一天
+
+空手右击碎石堆，找一块燧石。去河岸捡石英岩卵石，或用玄武岩块当锤石。拿着燧石潜行右击硬地，空手右击石核选型，再用锤石试敲。用第一片石刃割草取纤维，搓绳装柄。
+
+在生存背包里按 **J** 翻开《文明手记》。先读「探索线索」，想看完整做法时再展开。试着用香蒲绒接住火星，或用火弓钻出火种。把食物埋进灰里、插上烤签或摆上石板，看到蒸汽时记得收取。
+
+## Before you play · 试玩须知
+
+Choose English (US) or 简体中文 in Options → Language. 每位玩家都可以在「选项 → 语言」中独立选择简体中文或英语。
+
+Alpha for Minecraft 26.4.1 on Horizon `0342a42`. Use a fresh world or make a backup first. New resources generate in new chunks. Multiplayer requires the same version on the server and each client.
+
+Native Rust code runs with your account's permissions. The mod saves journal progress in the world and sends it to the player over the game connection. It does not contact external services.
+
+建议用新生存世界试玩，旧世界请先备份。联机时服务端和玩家要安装相同版本。原生代码会以你的用户权限运行，确认信任来源后再构建。
+
+AI tools assisted with development and documentation. Playing the mod requires no AI service.
+
+本项目使用了 AI 辅助开发和编写文档。游玩时无需 AI 服务。
+'''
+authors = ["lunaticabs"]
+owners = ["lunaticabs"]
+owner_ids = [77927794]
+license = "AGPL-3.0-only"
+source = "https://github.com/lunaticabs/civilization"
+icon = "icons/civilization.png"
+categories = ["game-mechanics", "food", "worldgen"]
+tags = ["survival", "stone-age", "knapping", "foraging", "cooking", "journal"]
+screenshots = ["screenshots/civilization/after.png", "screenshots/civilization/known-hammer.png", "screenshots/civilization/fire-bow.png", "screenshots/civilization/tree-after.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "civilization-0.1.0.hmod"
+sha256 = "c322a4dc0c174338cb71b20301707e7f33d899bcd24bec9791ce4a3fc04ec942"
+changelog = "First test release covering most of the Paleolithic era. Knap stone, start a fire and cook. Press J in your inventory for the Field Journal. 首个测试版，目前只完成了旧石器时代的大部分内容。打制石器、生火做饭，在生存背包里按 J 翻阅《文明手记》。"
