@@ -16,7 +16,9 @@ Default keys: V charge, B mode, R projectile, C extra function. In English and F
 
 **On a server**, the mod must be installed on the server too: it does nothing where the server does not have it. Some items let a player fly, break large areas or cause big explosions.
 
-Not included: values for items of other mods beyond what recipes and tags give, and compatibility with recipe viewers or accessory slots. The [README](https://github.com/Guedein/transmuta#differences-from-the-original) lists every difference from the original.
+**With other mods**: many of their items get an EMC value by themselves, from their recipes, their machines' recipes and the common tags. Ores and raw metals have none on purpose, and neither do items whose recipes are unclear; an operator can set one with `/transmuta setemc`.
+
+Not included: links with recipe viewers or accessory slots. The [README](https://github.com/Guedein/transmuta#differences-from-the-original) lists every difference from the original.
 
 **Credits.** An unofficial port of the MIT-licensed code and data of [ProjectE](https://github.com/sinkillerj/ProjectE) (Copyright (c) 2020 Sin Tachikawa) by SinKillerJ, pupnewfster, MaPePeR and its contributors, itself a remake of Equivalent Exchange 2 by x3n0ph0b3. It is not made, endorsed or supported by the ProjectE team: please report problems here, never to them. No art or sounds of ProjectE or EE2 are included. The pictures were made for this mod, most of them with an image AI, and the code was written with the help of an AI.
 """
@@ -28,6 +30,19 @@ source = "https://github.com/Guedein/transmuta"
 icon = "icons/transmuta.png"
 categories = ["technology", "magic", "equipment"]
 tags = ["emc", "transmutation", "alchemy", "tools", "port"]
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-27"
+game = "26.4.1"
+file = "transmuta.hmod"
+sha256 = "c50850e8132e4a08989310d3463d9a23121dbdd4429afa555e8e6d21ee3e89d9"
+changelog = """
+- New drawings for the Transmutation Table and Tablet, the Philosopher's Stone, the three alchemical fuels and their blocks.
+- Many items of other mods now have an EMC value, read from their recipes, their machines' recipes and common tags.
+- 73 newer Minecraft items have a value: cinnabar, sulfur, resin, pale moss, nautilus armor and others.
+- An item of another mod no longer takes away the value of Minecraft items that share its tag, such as blue dye.
+"""
 
 [[versions]]
 version = "1.0.1"
