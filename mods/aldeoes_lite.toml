@@ -1,0 +1,38 @@
+id = "aldeoes_lite"
+kind = "mod"
+name = "Aldeões Lite"
+summary = "Compact villager capture and automation cabinets (trading, farming, breeding, curing, incubating, iron forge, and inventory viewer) in pure Rust/WASM."
+description = """
+**Aldeões Lite** is an independent, clean-room **Rust/WASM** mod under the **MIT** license for **Horizon Nightly 2026-12-27** (SDK `050b304`, API `0.2`, Minecraft `26.4.1`).
+
+All Rust code, 3D models, procedural textures, GUI sprites, icon, recipes, and translations (`en_us` and `pt_br`) are original to this repository.
+
+## Features
+- **Villager capture (`aldeoes_lite:aldeao`)**: Shift + right-click any living awake villager (or press **V** while aiming at it) to pick it up as a 3D item preserving vanilla NBT (`VillagerData`, `Offers`, `Gossips`, `CustomName`, `Age`, `Inventory`, `equipment`). Right-click on the ground or use a Dispenser to place it back.
+- **8 original 3D cabinets with live interior rendering**:
+  - **Trading Counter (`balcao`)**: custom slate & emerald UI with live 3D villager portrait, scrollable offers, XP bar, Trade / Max, and cycle offers (**C**).
+  - **Auto Trading Counter (`auto_balcao`)**: automates trades every 20 ticks with hopper-protected preview slots.
+  - **Garden Cabinet (`horta`)**: grows wheat, carrots, potatoes (+2% poisonous potato), beetroot, torchflower, and pitcher pod; pauses when output is full.
+  - **Breeder Cabinet (`bercario`)**: 2 adults + 24 nutrition breed a baby villager using the block's real biome.
+  - **Purifier Chamber (`purificador`)**: villager + Golden Apple + Potion of Weakness applies curing trade discounts.
+  - **Iron Forge (`forja_ferro`)**: spawns an iron golem and harvests iron/poppies every 4800 ticks (pauses when full).
+  - **Incubator (`incubadora`)**: 2x growth speed with auto-eject.
+  - **Inventory Viewer (`visor_bau`)**: villager inventory (0..8) and hopper-protected armor slots (8..12) synced atomically to vanilla `equipment`.
+- **World-scoped persistence**: index saved to `<save>/horizon-mod-data/aldeoes_lite/maquinas.tsv` via `world_data_files()` with full cleanup on `world_lifecycle`.
+- **Commands**: `/aldeoes_lite info`, `/aldeoes_lite info <pos>`, `/aldeoes_lite list`, `/aldeoes_lite_client`."""
+authors = ["Aldeões Lite Contributors"]
+owners = ["markinhozz1"]
+owner_ids = [38191703]
+license = "MIT"
+source = "https://github.com/markinhozz1/aldeoes-lite-horizon"
+icon = "icons/aldeoes_lite.png"
+categories = ["utility", "management", "mobs"]
+tags = ["villagers", "trading", "automation", "farming", "utility", "mit", "rust-wasm"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "aldeoes_lite-0.1.0.hmod"
+sha256 = "8bd40df110a17e390456131c0f68843ae794b994ee7b9ea133c55a905c78243f"
+changelog = "Initial release v0.1.0 for Horizon Nightly 2026-12-27 (SDK 050b304, API 0.2, Minecraft 26.4.1). Adds villager capture (Shift+right-click or V) and 8 original 3D automation cabinets with world-scoped persistence and hopper protection."
