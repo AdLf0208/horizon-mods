@@ -1,0 +1,36 @@
+id = "armored_elytra"
+kind = "mod"
+name = "Armored Elytra"
+summary = "Shows the chestplate hidden in a PaperTweaks armored elytra together with the wings. A port of Armored Elytra by MrMelon54."
+description = """
+A Horizon port of the Java mod [Armored Elytra](https://modrinth.com/mod/armored-elytra) by MrMelon54 ([source](https://github.com/mrmelon54/armored_elytra)). The idea and the design are theirs. The code was written anew in Rust after reading the original's source, and none of its textures or icons are included. They don't make or endorse this port.
+
+An armored elytra is a chestplate and an elytra merged into one item by the server. The game draws only the wings. This mod draws the chestplate too.
+
+- **On you**: material, leather dye, armor trim and enchantment glint, in the world and on your character in the inventory.
+- **On the item**: a small chestplate in the corner of its icon.
+- **On other players**: only on servers that run the companion plugin, `ArmoredElytraSync`, a small open source Paper plugin in the same [repository](https://github.com/GeddesWorks/armored-elytra-horizon). Without it you see only your own.
+
+Each has its own switch in Options > Mods.
+
+**Differences from the original:** it reads armored elytras made by the PaperTweaks plugin, the only ones it has been tested with. The original supports more datapacks and plugins, and needs no server plugin for other players.
+
+It only draws. It sends nothing and changes nothing in the world. The armor and trims are drawn from your own copy of the game.
+"""
+authors = ["GeddesWorks"]
+owners = ["GeddesWorks"]
+owner_ids = [46685520]
+license = "GPL-3.0-only"
+source = "https://github.com/GeddesWorks/armored-elytra-horizon"
+icon = "icons/armored_elytra.png"
+categories = ["equipment", "decoration"]
+tags = ["elytra", "armor", "chestplate", "papertweaks", "port"]
+screenshots = ["screenshots/armored_elytra/other_player.png"]
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "armored_elytra-0.3.0.hmod"
+sha256 = "85780ea3db356b37487460f499a5528057c670f214c4c771dc29e10bc2866751"
+changelog = "First public release. Built for Horizon Nightly 2026-12-25 (0342a42), also fits 2026-12-24 (ee172b7)."
