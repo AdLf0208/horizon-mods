@@ -7,10 +7,13 @@ Turn what you have into **EMC**, and EMC into anything you have learned.
 
 - **Transmutation Table and Tablet**: burn an item to learn it and gain its EMC, then make it again. Your EMC and what you learned are saved with you and kept when you die.
 - **Philosopher's Stone**: changes blocks in the world, opens a crafting grid anywhere and makes the alchemical fuels.
-- **Machines**: Energy Collectors and Anti-Matter Relays MK1 to MK3, Energy Condensers MK1 and MK2, Alchemical Chest, Dark and Red Matter Furnaces, Dark Matter Pedestal.
+- **Machines**: sixteen collectors and sixteen relays, Energy Condensers MK1 to MK3, Alchemical Chest, Dark and Red Matter Furnaces, Dark Matter Pedestal.
 - **Gear**: dark and red matter tools that dig wider as they charge, the katar and the morning star, dark matter, red matter and gem armour.
 - **Trinkets**: rings, amulets, stones, Klein Stars, sixteen Alchemical Bags, the Gem of Eternal Density, the Watch of Flowing Time, the Repair Talisman, the Mercurial Eye, Divining Rods, Novas and the Interdiction Torch.
-- **Commands** for operators under `/transmuta`, and twelve settings in Options > Mods.
+- **For the end of the game**: twelve more fuels, twelve more matters and eighteen bigger stars. Power flowers send you EMC by themselves, EMC links trade with your hoppers, and pipes, storages and a refinery make EMC networks.
+- **Travel and storage**: four Alchemical Books take you to the places you saved. Sixteen coloured chests open your Alchemical Bags. The Arcane Transmutation Table and Tablet have a crafting grid, which JEI's "+" button fills.
+- **Extras**: endless fuel and steak, a book that shares what you know, an upgrader, an enchantment that turns what you mine into EMC, your EMC on screen, and a lock for the items you want to keep.
+- **Commands** for operators under `/transmuta`, and fourteen settings in Options > Mods.
 
 Default keys: V charge, B mode, R projectile, C extra function. In English and French.
 
@@ -18,9 +21,11 @@ Default keys: V charge, B mode, R projectile, C extra function. In English and F
 
 **With other mods**: many of their items get an EMC value by themselves, from their recipes, their machines' recipes and the common tags. Ores and raw metals have none on purpose, and neither do items whose recipes are unclear; an operator can set one with `/transmuta setemc`.
 
-Not included: links with recipe viewers or accessory slots. The [README](https://github.com/Guedein/transmuta#differences-from-the-original) lists every difference from the original.
+Not included: links with accessory slots. The sharing book was not tried with two players yet. The [README](https://github.com/Guedein/transmuta#differences-from-the-original) lists every difference from the original.
 
-**Credits.** An unofficial port of the MIT-licensed code and data of [ProjectE](https://github.com/sinkillerj/ProjectE) (Copyright (c) 2020 Sin Tachikawa) by SinKillerJ, pupnewfster, MaPePeR and its contributors, itself a remake of Equivalent Exchange 2 by x3n0ph0b3. It is not made, endorsed or supported by the ProjectE team: please report problems here, never to them. No art or sounds of ProjectE or EE2 are included. The pictures were made for this mod, most of them with an image AI, and the code was written with the help of an AI.
+**A bug, a problem, an idea?** [Tell me here](https://github.com/Guedein/transmuta/issues/new/choose), in English or French. Don't hold back: no report is too small, and opinions are welcome too.
+
+**Credits.** An unofficial port of the MIT-licensed code and data of [ProjectE](https://github.com/sinkillerj/ProjectE) (Copyright (c) 2020 Sin Tachikawa) by SinKillerJ, pupnewfster, MaPePeR and its contributors, itself a remake of Equivalent Exchange 2 by x3n0ph0b3. It is not made, endorsed or supported by the ProjectE team: please report problems to me, never to them. Since 1.2.0 it also ports the MIT-licensed code and data of [Project Expansion](https://github.com/DonovanDMC/ProjectExpansion) (Copyright (c) 2025 Donovan_DMC), whose author did not make or endorse it either. No art or sounds of ProjectE, Project Expansion or EE2 are included. The pictures were made for this mod, most of them with an image AI, and the code was written with the help of an AI.
 """
 authors = ["Guedein"]
 owners = ["Guedein"]
@@ -30,6 +35,25 @@ source = "https://github.com/Guedein/transmuta"
 icon = "icons/transmuta.png"
 categories = ["technology", "magic", "equipment"]
 tags = ["emc", "transmutation", "alchemy", "tools", "port"]
+
+[[versions]]
+version = "1.2.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "transmuta.hmod"
+sha256 = "dd3f2cdf0783b86d738abb07c7db458f900ccbe13116f1f8e6d08ef47b43838d"
+changelog = """
+This version adds the content of Project Expansion.
+
+- Twelve fuels, twelve matters and eighteen bigger stars.
+- Sixteen collectors, relays, compressed collectors, power flowers and EMC links, the Compact Sun and the Final Star.
+- Energy Condenser MK3, EMC storages, pipes, a wrench, the EMC refinery, the transmutation interface and ianthium, a new ore.
+- Four Alchemical Books to travel, sixteen coloured chests that open your Alchemical Bags, and the Arcane Transmutation Table and Tablet with a crafting grid that JEI's "+" button fills.
+- Infinite Fuel and Steak, the Knowledge Sharing Book, the Matter Upgrader and the Alchemical Collection enchantment.
+- Your EMC on screen, and Alt + click to lock an item.
+
+Energy Collectors and Anti-Matter Relays MK1 to MK3 can no longer be crafted: the new ones replace them. Those already placed still work.
+"""
 
 [[versions]]
 version = "1.0.2"
