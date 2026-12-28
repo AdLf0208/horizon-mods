@@ -1,0 +1,45 @@
+id = "mainframe"
+kind = "native-mod"
+name = "Mainframe"
+summary = "Computers and turtles with a graphical desktop: windows, files, editors, a network map and turtles you drive or give work to."
+description = '''
+Right-click a computer and you get a desktop with windows, a mouse and several programs running at once. The terminal and its Lua shell are there too, in a window.
+
+**What's included**
+
+- A desktop with windows, icons, menus, a taskbar and a password, also on monitors in the world, where you click it
+- Files, a text editor, a code editor for Lua, Paint, a picture viewer and a Task Manager
+- A network with a map of the land, your computers and turtles on it, and the files of the others
+- Turtles you drive by hand or give work to: go, mine, build a drawing, take, unload, refuel, come home, follow you. Save the work as a command and share its `.lua` file
+- Processors that make a turtle 2 or 4 times as fast, and a chunk anchor that keeps it working when nobody is near
+- Lua, rednet, GPS, monitors, disk drives, redstone, and your own WebAssembly programs
+
+Each computer is sandboxed, has 1 MB of storage and 64 MB of memory, and no access to the Internet.
+
+**Based on wasmCraft**
+
+The computers come from [wasmCraft](https://github.com/botBehavior/wasmCraft) by botbehavior (Apache-2.0). Mainframe carries a changed copy, so wasmCraft isn't needed, and the two mods don't share blocks or saves. botbehavior did not make Mainframe and does not support it.
+
+**State**
+
+An alpha for Minecraft 26.4.1, made with AI help (Claude). It was played in single player and on a dedicated server with one player, not yet with two at the same time. Servers and players need the same version. Back up worlds you care about, and please report problems on [GitHub](https://github.com/igoriv91/mainframe-horizon).
+
+Mainframe is not affiliated with ComputerCraft, CC: Tweaked, Mojang Studios or Microsoft.
+'''
+authors = ["igoriv91"]
+owners = ["igoriv91"]
+owner_ids = [82478789]
+license = "Apache-2.0"
+source = "https://github.com/igoriv91/mainframe-horizon"
+icon = "icons/mainframe.png"
+categories = ["technology"]
+tags = ["computers", "turtles", "desktop", "lua", "computercraft", "programming", "automation"]
+screenshots = ["screenshots/mainframe/1.jpg", "screenshots/mainframe/2.jpg", "screenshots/mainframe/3.jpg", "screenshots/mainframe/4.jpg", "screenshots/mainframe/5.jpg"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "mainframe-0.1.0.hmod"
+sha256 = "cab549362999d76c527a94b5a0e825c27ed7c2f394f6d4ce692854ae38f6acfb"
+changelog = "First release, for Minecraft 26.4.1 (Nightly 2026-12-28, a397cae)."
