@@ -1,0 +1,62 @@
+id = "cortinas"
+kind = "mod"
+name = "Cortinas"
+summary = "Curtains for windows and doors in 16 colors. Open them by hand or with redstone, walk through them, and watch them sway in the wind."
+description = """
+Curtains for windows and doors in all 16 colors.
+
+![A red curtain opens, sunlight fills the room, and the curtain closes again](https://raw.githubusercontent.com/joelr-2002/mc-curtain-mod-rust/main/docs/abrir.gif)
+
+## Features
+
+- **They open and close.** Right-click any piece and the whole curtain slides open or closed, with sound. It also opens when it gets redstone power and closes when it loses it.
+- **They block the light.** A closed curtain lets no light through, with or without shaders.
+- **They make way for you.** Walk through a closed curtain and the cloth parts around you, then falls back into place.
+- **They move with the wind.** Curtains sway outdoors and near openings to the outside. Rain and thunder make them sway harder.
+- **Any size.** Pieces of the same color that touch become a single curtain, up to 512 pieces.
+
+![A player walks out through a closed blue curtain and back in](https://raw.githubusercontent.com/joelr-2002/mc-curtain-mod-rust/main/docs/paso.gif)
+
+## How to use them
+
+- **Against a wall or window:** click the wall or window from the front.
+- **In the middle of a doorway:** click inside the opening, on a side, the top or the floor.
+- **Longer:** click the front of a curtain with another one of the same color, up to 32 blocks down.
+- **Wider:** place another one of the same color beside it.
+- **Take it down:** break the top piece. Everything hanging from it drops, and you get every piece back.
+
+## Crafting
+
+- 3 sticks in a row, with 3 wool of one color in the row below: 6 curtains of that color.
+- 8 curtains of any color around 1 dye: 8 curtains of the dye's color.
+
+They also have their own tab in the creative inventory. Names and subtitles are in US English and Spanish.
+
+## Multiplayer
+
+The server and every player need the mod.
+
+[Leer en español](https://github.com/joelr-2002/mc-curtain-mod-rust/blob/main/README.es.md)
+"""
+authors = ["joelr-2002"]
+owners = ["joelr-2002"]
+owner_ids = [119701694]
+license = "MIT"
+source = "https://github.com/joelr-2002/mc-curtain-mod-rust"
+icon = "icons/cortinas.png"
+categories = ["decoration"]
+tags = ["curtains", "furniture", "blocks", "building", "windows", "doors", "redstone", "animation", "wind", "colors"]
+screenshots = [
+  "screenshots/cortinas/1.jpg",
+  "screenshots/cortinas/2.jpg",
+  "screenshots/cortinas/3.jpg",
+  "screenshots/cortinas/4.png",
+]
+
+[[versions]]
+version = "0.3.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "cortinas-0.3.1.hmod"
+sha256 = "7cad8f2de83df187e1053ca6ad7252925a434062a460b59aa34eaf5dd28401fb"
+changelog = "First release on Horizon's registry: 16 colors, opening by hand or with redstone, cloth that parts as you walk through, and wind."
