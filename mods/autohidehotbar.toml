@@ -29,6 +29,18 @@ icon = "icons/autohidehotbar.png"
 categories = ["utility"]
 
 [[versions]]
+version = "0.1.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "autohidehotbar-0.1.1.hmod"
+sha256 = "c8df6b2b10058fb464f16670d45e3ccddca10ac10bffe2dcf6c559c3e0e00865"
+changelog = """
+Rebuilt against Horizon SDK 0ee5716f88bfaa425dfff7755b64244b5e99f17d (Nightly 2026-12-28, API 0.2, Minecraft 26.4.1).
+- Passes cargo horizon-mod fits cleanly on 0ee5716 (avoiding the false-positive GuiDraw::Text / text::Text check on 0.1.0)
+- No gameplay or settings changes since 0.1.0
+"""
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-27"
 game = "26.4.1"
