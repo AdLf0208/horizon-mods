@@ -7,11 +7,19 @@ authors = ["Kotost"]
 owners = ["Leks2000"]
 owner_ids = [107043945]
 license = "MIT"
-source = "https://github.com/Leks2000/kotost-fieldwork/tree/31b9ab8e69df903dceb4eb2914b09648aae7f382/kotost_highlands"
+source = "https://github.com/Leks2000/kotost-fieldwork/tree/f4690db5c1a8fdedd0ef8f91ad54eb89186ed854/kotost_highlands"
 icon = "icons/kotost_highlands.png"
 categories = ["worldgen"]
 tags = ["mountains", "rivers", "foliage"]
 screenshots = ["screenshots/kotost_highlands/1.jpg", "screenshots/kotost_highlands/2.jpg"]
+
+[[versions]]
+version = "0.3.2"
+published = "2026-12-29"
+game = "26.3"
+file = "kotost_highlands-0.3.2.hmod"
+sha256 = "d44a68b056457532ed10d264cd3475e77de4c9b67361f0ea0ac2109751bf5f6e"
+changelog = "Restore the original 16 px leaves on all three tree types, fix their item models and update ridge generation."
 
 [[versions]]
 version = "0.2.0"
