@@ -1,0 +1,39 @@
+id = "terminal_baus"
+kind = "native-mod"
+name = "Terminal de Baús"
+summary = "Link nearby chests to one terminal without cables, then search, store, take and craft from a panel you lay out yourself."
+description = """
+A terminal that joins your chests without cables. Click the Terminal with the Linker, then click each chest, barrel or shulker box within 5 blocks. The panel shows everything in them together, next to your real inventory and a real crafting grid.
+
+- **Signal Tower** carries the link 5 blocks farther, and one tower can reach another.
+- **Crafting** refills the grid from the linked chests after every craft.
+- **Recipe book**: the recipes you have unlocked, checked against your chests and inventory. Click one to lay it in the grid, or see what is missing.
+- **What can I make** lists the recipes your chests can cover right now.
+- **Where is it**: middle-click an item to make the chests that hold it glow.
+- **The panel** moves and resizes. Show items as icons, a list or cards, in 7 sizes; put the crafting grid and the inventory on any side or hide them; choose from 6 colours. It remembers your layout.
+- **The Handheld Terminal** opens the panel from anywhere in the same dimension while the terminal's area is loaded.
+
+Your items stay in your chests; only what you leave in the crafting grid is kept in the terminal. All recipes use vanilla items. **The panel's text is in Portuguese for now.**
+
+**Multiplayer:** the server or host and every player need the mod. It has only been tested in a simulation with four players on one terminal, not in a real game between two computers. Please report anything odd on the source page.
+
+The pictures are drawn outside the game with stand-in items and scenery.
+
+The chest network started from [lavoide's Horizon port](https://github.com/lavoide/horizon-ports) of [Tom's Simple Storage](https://github.com/tom5454/Toms-Storage) by tom5454, both under MIT; their copyright notices are kept in the file (LICENSE). How the screen handles is inspired by [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2), with none of its code or art. The textures are original and no Minecraft code or assets are included."""
+authors = ["Victor Allbertho"]
+owners = ["VictorAllbertho"]
+owner_ids = [177015060]
+license = "MIT"
+source = "https://github.com/VictorAllbertho/terminal-baus"
+icon = "icons/terminal_baus.png"
+screenshots = ["screenshots/terminal_baus/blocos.png", "screenshots/terminal_baus/painel.png"]
+categories = ["storage", "technology"]
+tags = ["chests", "terminal", "crafting", "wireless"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "terminal_baus.hmod"
+sha256 = "ecd6a6a260d194a9e646418ec01d6572de628f8b53aa2f31b0180d1a91b0a308"
+changelog = "First registry release."
