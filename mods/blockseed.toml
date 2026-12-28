@@ -9,9 +9,10 @@ Start on a single block in an empty sky. Mine it, and it grows back as something
 
 - **A World Type.** Choose *Blockseed: One Block* when you create a world. In any other world the mod does nothing.
 - **18 phases**, from Meadow to the endless Wildseed. A bar at the top shows how far you are.
-- **A quest book** on the G key, drawn as a map: 290 quests in 24 chapters. Some let you pick one of three rewards.
+- **A quest book** on the G key, drawn as a map: up to 435 quests in 32 chapters, depending on your mods. Some let you pick one of three rewards.
 - **Seeds** to spend in a shop with 58 offers and on five upgrades for the block, up to three twin blocks among them.
-- **Orders** to deliver, and **six boss trials** in a hall of their own.
+- **Orders** to deliver, and **ten boss trials** in a hall of their own.
+- **Six sky islands** with chests, wild bees and a boss each.
 - **Gift chests** when a phase starts and halfway through it, with what you need next.
 - **Visitors and surprises:** animals, monsters, ore blooms, travellers. You can switch them off.
 - **A safety net.** Fall off and the block pulls you back up, for a few hearts.
@@ -22,8 +23,8 @@ It works alone; chapters about missing mods stay hidden. When mods like Vast Ore
 
 ## Good to know
 
-- Needs the 2026-12-25 nightly or newer.
-- Worlds from 1.0.0 carry over: the block stays in the phase it was in.
+- Needs the 2026-12-28 nightly or newer.
+- Worlds from older versions carry over: the block stays in the phase it was in.
 - All players in a world share the block, its phase and its upgrades. Tested in single player on macOS only.
 - The Nether and the End are the normal ones.
 
@@ -35,9 +36,17 @@ owner_ids = [201588201]
 license = "MIT"
 source = "https://github.com/Aero-Apex/blockseed"
 icon = "icons/blockseed.png"
-screenshots = ["screenshots/blockseed/start.jpg", "screenshots/blockseed/book.jpg", "screenshots/blockseed/quest.jpg", "screenshots/blockseed/shop.jpg", "screenshots/blockseed/trial.jpg", "screenshots/blockseed/twins.jpg"]
+screenshots = ["screenshots/blockseed/start.jpg", "screenshots/blockseed/book.jpg", "screenshots/blockseed/quest.jpg", "screenshots/blockseed/islands.jpg", "screenshots/blockseed/shop.jpg", "screenshots/blockseed/trial.jpg", "screenshots/blockseed/twins.jpg"]
 categories = ["adventure", "worldgen", "game-mechanics"]
 tags = ["one-block", "skyblock", "survival", "progression", "world-type", "quests"]
+
+[[versions]]
+version = "1.0.3"
+published = "2026-12-28"
+game = "26.4.1"
+file = "blockseed-1.0.3.hmod"
+sha256 = "90991f3a2e1a38d043c7d569da8e45a853eff8fd973db8f4a3f56fe4285e597e"
+changelog = "Six sky islands with a boss each, four more trials, eight new quest chapters and the Crown of Creation. The trial hall can't be changed any more, waves can't be skipped, and the Heart of the Seed can be crafted."
 
 [[versions]]
 version = "1.0.2"

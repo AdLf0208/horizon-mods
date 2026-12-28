@@ -3,26 +3,28 @@ kind = "modpack"
 name = "Blockseed: One Block Pack"
 summary = "Grow a single block in an empty sky into machines, storage networks and boss fights, guided by a quest map. Nothing to compile."
 description = """
-You start on one block in an empty sky. Mine it, and it grows back as something new. Eighteen phases and a map of quests lead you from grass and wood to machines, storage networks, boss fights and, at the very end, a block that never runs out: **Creative Items**.
+You start on one block in an empty sky. Mine it, and it grows back as something new. Eighteen phases and a map of quests lead you from grass and wood to machines, storage networks, boss fights and, at the very end, the **Crown of Creation**.
 
 **To play:** Create New World > World > World Type: **Blockseed: One Block**. Press **G** for the quest book.
 
 ## What's in it
 
-- **Blockseed**, the one-block World Type with 290 quests, a shop, upgrades, orders and six boss trials.
+- **Blockseed**, the one-block World Type with 420 quests, a shop, upgrades, orders, six sky islands and ten boss trials.
 - **MetaAE2, MetaPower and MetaGear:** endless storage, machines that work by themselves, power without fuel, and armour that flies.
-- **Machines, storage and crafting:** Applied Energistics 2, Energized Power, Refined Storage, Extended Crafting, Infinity Nexus.
+- **MetaBees, MetaMachines, MetaSeeds and MetaMobs:** bees that bring you diamonds, 3 by 3 by 3 machines, crops of metal, creatures in cages.
+- **Apotheosis and MetaApotheosis:** gear with rarities, gems and bosses, and machines to manage it all.
+- **Machines, storage and crafting:** Applied Energistics 2, Energized Power, Extended Crafting, Infinity Nexus.
 - **Metals and gems:** Vast Ores, Vast Unify, Vast Compressed, Vast Depths, Silent's Gems. Their ores grow from the block too.
 - **Building, living and travelling:** Villagers in a Box, Simply Light, Macaw's Fences and Paths, Xtones, better fortresses, a new End island, a biplane.
 - **Handy extras:** JEI, Jade, AppleSkin +, Chunk Map, automatic pickup, zoom, prettier rain.
 - **A shader**, Pixel Dusk. It starts switched off: pick it in Options > Video Settings > Shaders > Shader Packs.
 
-All 47 mods and the shader come from this registry, pinned by version and checksum, and **none needs compiling**.
+All 55 mods and the shader come from this registry, pinned by version and checksum, and **none needs compiling**.
 
 ## Good to know
 
-- Needs the 2026-12-25 nightly or newer. Tested in single player on macOS with the 2026-12-28 nightly. Multiplayer, Windows and Linux are untested.
-- Worlds from 1.0.0 carry over. Let the game make its backup first.
+- Needs the 2026-12-28 nightly or newer. Tested in single player on macOS. Multiplayer, Windows and Linux are untested.
+- Worlds from older versions carry over. If you built with Refined Storage, take your items out first: it is no longer in the pack. Let the game make its backup first.
 - All players in a world share the one block.
 - The islands in the pictures were built with commands to show the pack's blocks. Some were taken with the shader on.
 
@@ -37,9 +39,17 @@ owner_ids = [201588201]
 license = "MIT"
 source = "https://github.com/Aero-Apex/blockseed"
 icon = "icons/blockseed_pack.png"
-screenshots = ["screenshots/blockseed_pack/dusk.jpg", "screenshots/blockseed_pack/island.jpg", "screenshots/blockseed_pack/book.jpg", "screenshots/blockseed_pack/creative_items.jpg", "screenshots/blockseed_pack/gear.jpg", "screenshots/blockseed_pack/trial.jpg"]
+screenshots = ["screenshots/blockseed_pack/dusk.jpg", "screenshots/blockseed_pack/island.jpg", "screenshots/blockseed_pack/islands.jpg", "screenshots/blockseed_pack/bees.jpg", "screenshots/blockseed_pack/book.jpg", "screenshots/blockseed_pack/creative_items.jpg", "screenshots/blockseed_pack/gear.jpg", "screenshots/blockseed_pack/trial.jpg"]
 categories = ["adventure", "technology", "kitchen-sink"]
 tags = ["one-block", "skyblock", "survival", "progression", "machines", "storage", "quests", "no-compile"]
+
+[[versions]]
+version = "1.0.3"
+published = "2026-12-28"
+game = "26.4.1"
+file = "blockseed_pack-1.0.3.hpack"
+sha256 = "9fbef52e3683060f7573ccfbcb5cd21390b1d490d28f2991e0dc655937549cac"
+changelog = "55 mods and a shader. Starts on Horizon a397cae: without Refined Storage 2.1.9, which the launcher refuses there, so take your items out of it before updating. New: MetaBees, MetaMachines, MetaSeeds, MetaMobs, MetaApotheosis, Apotheosis, six sky islands, ten trials, 420 quests and the Crown of Creation."
 
 [[versions]]
 version = "1.0.2"

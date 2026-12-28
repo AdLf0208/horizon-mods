@@ -1,0 +1,40 @@
+id = "metaapotheosis"
+kind = "mod"
+name = "MetaApotheosis"
+summary = "Storage and machines for the gear and gems of Apotheosis: a vault, a salvager, a reforger, a gem loom and a boss altar."
+description = """
+For players of [Apotheosis](https://github.com/Shadows-of-Fire/Apotheosis) on Horizon.
+
+- **Relic Vault:** 270 pieces of gear and gems, sorted by rarity, kind, affixes or sockets.
+- **Meta Salvager:** takes apart everything up to the rarity you choose. Gems come out whole.
+- **Meta Reforger:** rerolls a piece until it has the rarity and the affix you asked for, and pays from your vaults.
+- **Gem Loom:** joins equal gems up to Mythic.
+- **Boss Altar:** pay with gem dust, choose a rarity, fight a boss of Apotheosis.
+- **Creative Gem:** all seven Mythic gems in one socket.
+
+## Good to know
+
+- Needs the 2026-12-28 nightly or newer. Tested in single player on macOS only.
+- Needs the mod Apotheosis from this registry. Made and tested with its version 1.0.0.
+- The recipes use parts from MetaAE2, whose recipes use AE2. Without them the items can only be had in Creative mode.
+- Its code and pictures are its own. The idea of affixes, gems and rarities is that of Apotheosis by Shadows-of-Fire. Not made by or connected to its author or the makers of the Horizon port.
+
+Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["Aero-Apex"]
+owners = ["Aero-Apex"]
+owner_ids = [201588201]
+license = "MIT"
+source = "https://github.com/Aero-Apex/blockseed/tree/main/metaapotheosis"
+icon = "icons/metaapotheosis.png"
+screenshots = ["screenshots/metaapotheosis/machines.jpg"]
+categories = ["technology", "equipment"]
+tags = ["apotheosis", "gear", "gems", "storage", "bosses"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "metaapotheosis-1.0.0.hmod"
+sha256 = "55fabf608bedfa547986414388ff22c2ce099ce377ae73d4d7bdb6fb3b17e7cd"
+changelog = "First version in the registry."
