@@ -1,0 +1,35 @@
+id = "metamobs"
+kind = "mod"
+name = "MetaMobs"
+summary = "Catch a creature, keep it in a cage and get what it drops, without a mob farm and without lag."
+description = """
+- **Mob Net:** catches a creature. Right-click the ground to let it out again, with its name, colour and health.
+- **Mob Cage:** shows a small copy and gives the creature's own drops and experience. Takes up to four Meta Speed Cards and sends the drops to a Meta Vault nearby.
+- **Creative Cage:** four creatures at once.
+
+There is no real creature in a cage, so many cages cost almost nothing. Bosses, villagers and players can't be caught.
+
+## Good to know
+
+- Needs the 2026-12-28 nightly or newer. Tested in single player on macOS only.
+- The Mob Cage's recipe needs a part from MetaAE2, whose recipes use AE2. Without them cages can only be had in Creative mode.
+
+Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["Aero-Apex"]
+owners = ["Aero-Apex"]
+owner_ids = [201588201]
+license = "MIT"
+source = "https://github.com/Aero-Apex/blockseed/tree/main/metamobs"
+icon = "icons/metamobs.png"
+screenshots = ["screenshots/metamobs/cages.jpg"]
+categories = ["mobs", "technology"]
+tags = ["mobs", "drops", "cages", "automation"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "metamobs-1.0.0.hmod"
+sha256 = "9e48b3ffcd657e80a201c1d20048774e2194c2d3b7cdbcad4629dbe9e632160c"
+changelog = "First version in the registry."

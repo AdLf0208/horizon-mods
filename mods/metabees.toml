@@ -1,0 +1,40 @@
+id = "metabees"
+kind = "mod"
+name = "MetaBees"
+summary = "24 bees that collect resources: one diamond in the hive, and Diamond Bees bring diamond honeycomb for ever."
+description = """
+Put **one** diamond into a hive's Nectar Slot and Diamond Bees fly to it again and again. The diamond is never used up.
+
+1. Find a **Wild Nest** or a wild bee and catch the bee with a **Bee Jar**.
+2. Put it into an **Apiary** (3 bees) or a **Meta Apiary** (6 bees, speed cards, sends combs to a Meta Vault nearby).
+3. Put one of what you want into the Nectar Slot.
+4. Four combs in the **Comb Press** make the resource, with honey besides.
+5. On the **Honey Bench**, two different bees can have a third kind.
+
+There are ten basic bees, thirteen metabees and one legend. The **Bee Album** shows which ones you have found. Wild bees defend their nest; a campfire under it keeps them calm.
+
+## Good to know
+
+- Needs the 2026-12-28 nightly or newer. Tested in single player on macOS only.
+- Wild Nests appear in Blockseed worlds. In other worlds the first Meadow Bee has to come from Creative mode.
+- Only the Meta Apiary's recipe needs a part from MetaAE2.
+
+Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["Aero-Apex"]
+owners = ["Aero-Apex"]
+owner_ids = [201588201]
+license = "MIT"
+source = "https://github.com/Aero-Apex/blockseed/tree/main/metabees"
+icon = "icons/metabees.png"
+screenshots = ["screenshots/metabees/bees.jpg", "screenshots/metabees/nests.jpg"]
+categories = ["technology", "mobs"]
+tags = ["bees", "hives", "resources", "breeding", "automation"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "metabees-1.0.0.hmod"
+sha256 = "bcaeee7642847b7fbd275daf2149570e451f999bc14b40b728467367fbdb048c"
+changelog = "First version in the registry."
