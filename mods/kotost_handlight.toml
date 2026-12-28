@@ -1,0 +1,21 @@
+id = "kotost_handlight"
+kind = "native-mod"
+name = "Kotost Hand Light"
+summary = "Light the area around a held torch or glowing block in either hand."
+description = "Client-side visual lights that follow the player. Soul lights use a cooler tint. Fire sources go out underwater. No blocks are placed and the server needs no installation. Use one held-light mod at a time. Independent port using the MIT rules from [Better Dynamic Lights by DeportedToHell](https://github.com/DeportedToHell/MCRE-Mods/tree/dd8a13ebd07dd53b8ab13fea52b380282489ad13/betterdynamiclights). The original notice is included in LICENSE. The new integration uses GPL-3.0-or-later."
+authors = ["Kotost Games"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "GPL-3.0-or-later"
+source = "https://github.com/Leks2000/kotost-fieldwork/tree/f4690db5c1a8fdedd0ef8f91ad54eb89186ed854/kotost_handlight"
+icon = "icons/kotost_handlight.png"
+categories = ["utility"]
+tags = ["lighting", "client"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-29"
+game = "26.3"
+file = "kotost_handlight-0.1.1.hmod"
+sha256 = "4694164e46c020b437e74ffe871c9d2e04cf88c977743dafdd0a3b377008e10a"
+changelog = "First independent SDK release with hand and crouch offsets."

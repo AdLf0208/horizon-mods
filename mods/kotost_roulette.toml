@@ -1,0 +1,21 @@
+id = "kotost_roulette"
+kind = "native-mod"
+name = "Kotost Roulette"
+summary = "Stake in-game items on a server-verified spin with a configurable price list."
+description = "Run /roulette to select a stack and a more valuable prize. A loss consumes the stake. Only ordinary game items are involved. Install on the dedicated server and clients. Operators can change prices in config/kotost_roulette.txt. Items without a price and reserved technical items cannot be used."
+authors = ["Kotost Games"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "MIT"
+source = "https://github.com/Leks2000/kotost-fieldwork/tree/f4690db5c1a8fdedd0ef8f91ad54eb89186ed854/kotost_roulette"
+icon = "icons/kotost_roulette.png"
+categories = ["minigame"]
+tags = ["items", "multiplayer"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-29"
+game = "26.3"
+file = "kotost_roulette-0.2.1.hmod"
+sha256 = "10b802de6caa02c14a9714f969c7e9587e9845460e5d1467bc9bb381f4f6d65a"
+changelog = "Restore multiplayer inventory slots, expand item pricing and save pending payouts on clean shutdown."
