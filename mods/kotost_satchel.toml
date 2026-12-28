@@ -1,0 +1,22 @@
+id = "kotost_satchel"
+kind = "native-mod"
+name = "Kotost • Trail Satchel"
+summary = "Carry a backpack, sort its contents and use stored items as pickup filters."
+description = "Use a backpack in the main hand to open it. Crouch and use it to sort. Put sample items inside, then equip the bag in the off hand to collect matching pickups. Item components must match the sample.\n\nInstall on both sides. Five basic tiers offer 18 to 54 slots. Empty your bags before removal. Adapted from Vast Packs by voltzz900 (https://github.com/voltzz900/vast-packs). This adaptation adds crouch sorting, sample-based filtering, new item IDs and Russian translations. The original MIT licence is included. No inventory migration from the upstream package."
+authors = ["Kotost (adaptation)", "voltzz900"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "MIT"
+source = "https://github.com/Leks2000/kotost-fieldwork/tree/31b9ab8e69df903dceb4eb2914b09648aae7f382/kotost_satchel"
+icon = "icons/kotost_satchel.png"
+categories = ["storage"]
+tags = ["backpacks", "sorting", "filters"]
+screenshots = ["screenshots/kotost_satchel/1.jpg"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-28"
+game = "26.3"
+file = "kotost_satchel-0.2.0.hmod"
+sha256 = "16ab5204c810eaa7298cd2af8110f10d35d2dbc68e1926131b500f7a95ed32af"
+changelog = "Initial Fieldwork release for Horizon 26.3."
