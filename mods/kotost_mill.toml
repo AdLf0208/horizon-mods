@@ -1,0 +1,22 @@
+id = "kotost_mill"
+kind = "native-mod"
+name = "Kotost • Waterworks"
+summary = "Connect a water wheel to a mill with shafts and a gear. Split power between branches and feed the mill with hoppers."
+description = "Place a wheel over flowing water. Add one to eight shafts, a gear and a mill at the same height. A gear can turn a corner. Insert wheat from above and collect bread from below. Three wheat make one loaf. An overloaded drive stops when its total load exceeds ten. Check the brass dial to diagnose a stopped machine.\n\nInstall on both sides. Back up your world before introducing custom blocks."
+authors = ["Kotost"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "MIT"
+source = "https://github.com/Leks2000/kotost-fieldwork/tree/31b9ab8e69df903dceb4eb2914b09648aae7f382/kotost_mill"
+icon = "icons/kotost_mill.png"
+categories = ["technology"]
+tags = ["mill", "wheat", "automation"]
+screenshots = ["screenshots/kotost_mill/1.jpg", "screenshots/kotost_mill/2.jpg"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-28"
+game = "26.3"
+file = "kotost_mill-0.2.1.hmod"
+sha256 = "c1acdd1764e47c127f8c3b5dea45ab9aea72b95b1b5c00fa2e26f2417dc6522c"
+changelog = "Initial Fieldwork release for Horizon 26.3."
