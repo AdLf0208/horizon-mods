@@ -5,7 +5,7 @@ summary = "All of Mekanism for Horizon: machines, ore processing, chemicals, ene
 description = """
 A native Rust port of [Mekanism](https://github.com/mekanism/Mekanism) (10.8) for Horizon on Minecraft 26.4.1 (version 0.2.1 for 26.3), by Aidan C. Brady and the Mekanism contributors, with all four modules in one mod: **Mekanism**, **Generators**, **Additions** and **Tools**. Mekanism's own textures, models, sounds, translations, recipes and loot tables are converted from its source, and everything keeps Mekanism's ids (`mekanism:`, `mekanismgenerators:`, `mekanismadditions:`, `mekanismtools:`).
 
-**Testing wanted.** Version 0.6.1 matches Mekanism's code on 412 of the 427 audited features (13 wait for Horizon's mod API) and passes 92 in-game tests, but this is a large port and it is still being tested, and nobody has tried it with two players yet: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
+**Testing wanted.** Version 0.7.0 matches Mekanism's code on 412 of the 427 audited features (13 wait for Horizon's mod API) and passes 92 in-game tests, but this is a large port and it is still being tested, and nobody has tried it with two players yet: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
 
 ### What's ported
 
@@ -42,6 +42,19 @@ screenshots = ["screenshots/mekanism_horizon/1.jpg", "screenshots/mekanism_horiz
 categories = ["technology"]
 tags = ["mekanism", "port", "machines", "energy", "ore-processing", "chemicals", "generators", "multiblock", "automation", "testing"]
 key = "RWQE/aH0Z+eq1xhK0sU6Pgxu5QVgPXPMCST8ZVeMSIMYeZ5vzSuXQ0tH"
+
+[[versions]]
+version = "0.7.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "mekanism_horizon-0.7.0.hmod"
+sha256 = "81e009141fabfeb00d50cab23b9160eb4b79eeef61416e47c6c837a640a11867"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq16qQVW/Nhbf+KKuUDJdp9FIsi3ecapPMsG4vwQat5W77Sibwmy7f0j86+WFz4W29bqbwN/aVgRA4UQDTDJOvDQQ=
+trusted comment: mekanism_horizon 0.7.0 (thomasxd24/horizon-mekanism@15aa210)
+eB6PZJnYETEXJjV6NoUuToxgONfBJySAnFmEvDTfG97FCroll8D6TSS7T7yw4JSSOnl7RW9WMdsdshpMzqXhCg=="""
+changelog = """New: other mods, WebAssembly ones included, can move Mekanism's chemicals in and out of its tanks, machines, multiblock ports and items (docs/CHEMICAL_API_V1.md in the source). Nothing changes in the game until another mod uses it. Needs Nightly 2026-12-27 or newer. Worlds, items and settings stay the same. Known limits: machines and other blocks can't hold water or lava yet, walkie-talkies have no voice chat, gear on armour stands has no glint, and it hasn't been tried with two players. Built by CI from thomasxd24/horizon-mekanism@15aa210 (Horizon 32847fd)."""
 
 [[versions]]
 version = "0.6.1"
