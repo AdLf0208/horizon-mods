@@ -1,0 +1,22 @@
+id = "kotost_quarters"
+kind = "native-mod"
+name = "Kotost • Four Quarters"
+summary = "Follow the seasons through leaf colour, falling petals, frost and thaw over the course of a saved world."
+description = "Spring starts the year. Each season lasts eight game days by default. Change days.txt under horizon-mod-data/kotost_quarters in the world folder while the server is stopped. Values from 1 to 96 days are supported.\n\nInstall on both sides. The frost is a visual effect. It does not replace world blocks."
+authors = ["Kotost"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "MIT"
+source = "https://github.com/Leks2000/kotost-fieldwork/tree/31b9ab8e69df903dceb4eb2914b09648aae7f382/kotost_quarters"
+icon = "icons/kotost_quarters.png"
+categories = ["game-mechanics"]
+tags = ["seasons", "foliage", "frost"]
+screenshots = ["screenshots/kotost_quarters/1.jpg", "screenshots/kotost_quarters/2.jpg"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-28"
+game = "26.3"
+file = "kotost_quarters-0.2.0.hmod"
+sha256 = "d93337a3eaf8e4d1516eb6b30b64c3e8724aca092f5eee4d6c9f72f77d3092ba"
+changelog = "Initial Fieldwork release for Horizon 26.3."
