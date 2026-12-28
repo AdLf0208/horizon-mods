@@ -14,16 +14,24 @@ The camera stops at the same distance as F5 and keeps the game's collision with 
 **What it does not do:** it sends nothing over the network, reads no files and adds no blocks, items or entities.
 The "may add blocks, items, mob effects and entity types" notice comes from a capability every mod has to declare.
 
-It is a client-side WebAssembly mod, built for Horizon Nightly 2026-12-25 (`0342a42`).
+It is a client-side WebAssembly mod, built for Horizon Nightly 2026-12-28 (`0ee5716`).
 """
 authors = ["Kartvya69"]
 owners = ["Kartvya69"]
 owner_ids = [148194098]
 license = "MIT"
-source = "https://github.com/Kartvya69/SnapLook/tree/v0.1.1"
+source = "https://github.com/Kartvya69/SnapLook/tree/v0.1.2"
 icon = "icons/snaplook.png"
 categories = ["utility"]
 tags = ["camera", "third-person", "perspective", "keybind"]
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-28"
+game = "26.4.1"
+file = "snaplook.hmod"
+sha256 = "099704cef078720510f62d2b05fbb6e94f1da0ab82b4a3885c32b5b8edf10ff5"
+changelog = "Updated for Horizon Nightly 2026-12-28 (0ee5716). Controls and camera behavior are unchanged."
 
 [[versions]]
 version = "0.1.1"
