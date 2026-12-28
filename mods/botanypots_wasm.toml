@@ -35,6 +35,14 @@ screenshots = [
 ]
 
 [[versions]]
+version = "0.2.8"
+published = "2026-12-28"
+game = "26.4.1"
+file = "botanypots_wasm.hmod"
+sha256 = "6256db36fa392f1114bae4dfb1843598ce72f79df768faf921b68a4178ee65b4"
+changelog = "Fixed single-item shift-click duplication in menu_quick_move (ItemStack::count is NonZeroU32, so set_count(0) fails silently and returning Flow::Cancel duplicated the item). Single-item stacks now return Flow::Continue for Horizon's built-in quickMoveStack; multi-item stacks keep smart slot routing."
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-28"
 game = "26.4.1"
