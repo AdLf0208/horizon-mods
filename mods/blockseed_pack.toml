@@ -1,31 +1,35 @@
 id = "blockseed_pack"
 kind = "modpack"
 name = "Blockseed: One Block Pack"
-summary = "Grow a single block in an empty sky into powered machines, storage networks and 9x9 crafting tables. Nothing to compile."
+summary = "Grow a single block in an empty sky into machines, storage networks and boss fights, guided by a quest map. Nothing to compile."
 description = """
-You start on one block in an empty sky. Mine it, and it grows back as something new. Eleven phases take you from grass and wood to powered machines, a storage network and 9x9 crafting tables.
+You start on one block in an empty sky. Mine it, and it grows back as something new. Eighteen phases and a map of quests lead you from grass and wood to machines, storage networks, boss fights and, at the very end, a block that never runs out: **Creative Items**.
 
-**To play:** Create New World > World > World Type: **Blockseed: One Block**.
+**To play:** Create New World > World > World Type: **Blockseed: One Block**. Press **G** for the quest book.
 
 ## What's in it
 
-- **Blockseed**, the one-block World Type with gift chests, visiting mobs and 34 goals.
-- **Machines, storage and crafting:** Energized Power, Refined Storage, Extended Crafting.
-- **Metals and gems:** Vast Ores, Vast Unify, Vast Compressed, Silent's Gems. Their ores grow from the block too.
-- **Building and living:** Villagers in a Box, Simply Light, Macaw's Fences and Walls, Macaw's Paths and Pavings, Right-Click Crops.
-- **Handy extras:** JEI, AppleSkin +, GearBox WAILA, Chunk Map, Item Scroller, Clumps.
+- **Blockseed**, the one-block World Type with 290 quests, a shop, upgrades, orders and six boss trials.
+- **MetaAE2, MetaPower and MetaGear:** endless storage, machines that work by themselves, power without fuel, and armour that flies.
+- **Machines, storage and crafting:** Applied Energistics 2, Energized Power, Refined Storage, Extended Crafting, Infinity Nexus.
+- **Metals and gems:** Vast Ores, Vast Unify, Vast Compressed, Vast Depths, Silent's Gems. Their ores grow from the block too.
+- **Building, living and travelling:** Villagers in a Box, Simply Light, Macaw's Fences and Paths, Xtones, better fortresses, a new End island, a biplane.
+- **Handy extras:** JEI, Jade, AppleSkin +, Chunk Map, automatic pickup, zoom, prettier rain.
+- **A shader**, Pixel Dusk. It starts switched off: pick it in Options > Video Settings > Shaders > Shader Packs.
 
-All 19 mods come from this registry, pinned by version and checksum, and **none needs compiling**. The pack changes one setting: the WAILA panel sits a little lower, so it doesn't cover the phase bar.
+All 47 mods and the shader come from this registry, pinned by version and checksum, and **none needs compiling**.
 
 ## Good to know
 
-- Tested in single player on macOS with the 2026-12-24 nightly. Multiplayer, Windows and Linux are untested.
+- Needs the 2026-12-25 nightly or newer. Tested in single player on macOS with the 2026-12-28 nightly. Multiplayer, Windows and Linux are untested.
+- Worlds from 1.0.0 carry over. Let the game make its backup first.
 - All players in a world share the one block.
-- The islands in the pictures were built with commands to show the pack's blocks.
+- The islands in the pictures were built with commands to show the pack's blocks. Some were taken with the shader on.
 
 ## Credits
 
-Each mod belongs to its own authors; they are listed with links on the source page. Inspired by the idea of [All in One \\[Modded One Block\\]](https://www.curseforge.com/minecraft/modpacks/all-in-one-modded-one-block) by NaturaSpell. This is a separate pack that copies nothing from it and isn't connected to NaturaSpell. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+Each mod belongs to its own authors; they are listed with links on the source page. Inspired by the idea of [All in One \\[Modded One Block\\]](https://www.curseforge.com/minecraft/modpacks/all-in-one-modded-one-block) by NaturaSpell. This is a separate pack that copies nothing from it and isn't connected to NaturaSpell.
+Made with the help of Claude. Not affiliated with Mojang or Microsoft.
 """
 authors = ["Aero-Apex"]
 owners = ["Aero-Apex"]
@@ -33,9 +37,17 @@ owner_ids = [201588201]
 license = "MIT"
 source = "https://github.com/Aero-Apex/blockseed"
 icon = "icons/blockseed_pack.png"
-screenshots = ["screenshots/blockseed_pack/island.jpg", "screenshots/blockseed_pack/geode.jpg", "screenshots/blockseed_pack/gift.jpg", "screenshots/blockseed_pack/machines.jpg", "screenshots/blockseed_pack/farm.jpg", "screenshots/blockseed_pack/goals.jpg"]
+screenshots = ["screenshots/blockseed_pack/dusk.jpg", "screenshots/blockseed_pack/island.jpg", "screenshots/blockseed_pack/book.jpg", "screenshots/blockseed_pack/creative_items.jpg", "screenshots/blockseed_pack/gear.jpg", "screenshots/blockseed_pack/trial.jpg"]
 categories = ["adventure", "technology", "kitchen-sink"]
-tags = ["one-block", "skyblock", "survival", "progression", "machines", "storage", "no-compile"]
+tags = ["one-block", "skyblock", "survival", "progression", "machines", "storage", "quests", "no-compile"]
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-28"
+game = "26.4.1"
+file = "blockseed_pack-1.0.2.hpack"
+sha256 = "a951a8965af974808beb163fa4c7b8e923fcda11b9f60451b8f3dbb314851b95"
+changelog = "47 mods and a shader. A quest map with 290 quests, MetaAE2, MetaPower and MetaGear, a shop, upgrades, boss trials and seven more phases. Made for the 2026-12-28 nightly."
 
 [[versions]]
 version = "1.0.0"
