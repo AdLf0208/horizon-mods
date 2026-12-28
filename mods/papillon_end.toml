@@ -41,6 +41,19 @@ tags = ["end", "bosses", "dungeons", "biomes", "structures", "dimension", "drago
 screenshots = ["screenshots/papillon_end/dungeons.jpg", "screenshots/papillon_end/giant_town.jpg", "screenshots/papillon_end/dawn.jpg"]
 
 [[versions]]
+version = "1.0.3"
+published = "2026-12-28"
+game = "26.4.1"
+file = "papillon_end-1.0.3.hmod"
+sha256 = "13fb63f6922df7496bb16e6065b919d3b23fefe77f08acb0ad027f6108dfe202"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIkTcSru/alzGpWXdNPvGbLY1MpSzoab/7lQaKoAaSf+HCBagG/a/wlxI96dT2lKjZ3Ucxzkx8f5Id4xKi9UNcwQ=
+trusted comment: timestamp:1798454844	file:papillon_end-1.0.3.hmod	hashed
+bDIIhp1doajku8jAkF7a5vlwrYuEvF5F2VRaH1Gdl6IYwxZ8XPC+nyzlenllE1BV6MmrT5HbktWjO4nTVUmEBg=="""
+changelog = "Fixes 1.0.0 to 1.0.2, which could not be compiled by the launcher: two of the mod's files were missing from the package. Nothing else changes: your worlds and settings carry on."
+
+[[versions]]
 version = "1.0.2"
 published = "2026-12-28"
 game = "26.4.1"
