@@ -1,0 +1,30 @@
+id = "silkspawner"
+kind = "native-mod"
+name = "Silk Spawner"
+summary = "Mine mob spawners with Silk Touch to preserve their mob and settings, with 3D miniature mob models inside the item cage."
+description = """
+Silk Spawner is a lightweight, pure-trait native mod (**API 0.2**, **0 mixins**, update-proof) that lets you harvest mob spawners with **Silk Touch** and see a **3D miniature mob inside the cage** right in your inventory, hotbar, and hand.
+
+### Features
+- **Silk Touch Harvesting:** Mine any `minecraft:spawner` with a Silk Touch pickaxe (`>= 1`) to drop it with full `minecraft:block_entity_data` preserved (`SpawnData`, `SpawnPotentials`, `MinSpawnDelay`, `MaxSpawnDelay`, `SpawnCount`, `MaxNearbyEntities`, `RequiredPlayerRange`, `SpawnRange`).
+- **Survival Placement Fix:** Restores the full spawner NBT via `ItemPart::on_block_placed_by` + `entity.merge_data` so placed spawners keep their mob in Survival instead of being stripped to an empty cage.
+- **3D Miniature Mob Item Models:** Uses standard `minecraft:item_model` JSON models referencing `minecraft:block/spawner` directly for the outer cage (no redistributed Mojang textures) and original procedural 16×16 textures for 23 mobs (Zombie, Skeleton, Creeper, Spider, Cave Spider, Blaze, Enderman, Slime, Magma Cube, Pig, Cow, Sheep, Husk, Drowned, Stray, Bogged, Wither Skeleton, Piglin, Zombified Piglin, Vindicator, Pillager, Witch, Breeze) plus a generic glowing orb for any other or modded mob.
+- **Balanced & Vanilla-Safe:** Silk Touch harvesting drops `0` XP (no infinite XP exploit). Without Silk Touch, behavior is 100% vanilla. Trial spawners are untouched. Spawners with different mobs do not stack.
+- **Clean Architecture:** Zero mixins, zero `unsafe`, zero filesystem/network/process calls.
+"""
+authors = ["glitchsnake"]
+owners = ["glitchsnake"]
+owner_ids = [204201845]
+license = "MIT"
+source = "https://github.com/glitchsnake/silkspawner"
+icon = "icons/silkspawner.png"
+categories = ["game-mechanics", "utility"]
+tags = ["spawner", "silk-touch", "mob", "mobs", "pickaxe", "3d", "inventory", "vanilla-plus"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "silkspawner-0.1.0.hmod"
+sha256 = "9d338f10167cd18522f11f22fd8f85f35620955b0b5f26c6226ef4b93b10dc5f"
+changelog = """Initial release of Silk Spawner (0.1.0): pure-trait API 0.2 native mod (0 mixins) targeting Horizon 26.4.1 (0ee5716). Mine spawners with Silk Touch to preserve full NBT with 0 XP drop, restore NBT on Survival placement via ItemPart::on_block_placed_by, and display 24 data-driven 3D miniature mob models inside the item cage."""
