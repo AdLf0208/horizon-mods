@@ -1,0 +1,21 @@
+id = "kotost_appearance"
+kind = "native-mod"
+name = "Kotost Ears + Tail"
+summary = "Animated ears, an articulated tail and three local gestures for your own character."
+description = "Client only. View your local model in third person. Stand still, look ahead and keep both hands and the chest armour slot empty. Use keypad 1 to stroke an ear, 2 to scratch it or 3 to hold your tail. The controls can be rebound. Other players do not see these local cosmetics."
+authors = ["Kotost Games"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "GPL-3.0-or-later"
+source = "https://github.com/Leks2000/kotost-fieldwork/tree/433f7e15ff74bccf073d8fcfd6f64d7d7166e99e/kotost_appearance"
+icon = "icons/kotost_appearance.png"
+categories = ["decoration"]
+tags = ["cosmetic", "animation"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-29"
+game = "26.3"
+file = "kotost_appearance-0.1.1.hmod"
+sha256 = "2e2ac4bcfc78cc2de227992f75d3bf3ba3f76bd87162f5c4ba3e18e485a57a6c"
+changelog = "Initial native SDK release with animated ear and tail gestures."

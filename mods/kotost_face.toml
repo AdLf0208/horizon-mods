@@ -1,0 +1,21 @@
+id = "kotost_face"
+kind = "native-mod"
+name = "Kotost Face"
+summary = "A paladin face with blinking eyes, expressions and animated hair."
+description = "Install on the client and server for multiplayer. The Kingdoms paladin circlet enables this face for other players. Remove it to restore the usual skin. Without Kingdoms you can enable the local preview in settings. The server sends only the in-game entity ID and circlet state."
+authors = ["Kotost Games"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "GPL-3.0-or-later"
+source = "https://github.com/Leks2000/kotost-fieldwork/tree/433f7e15ff74bccf073d8fcfd6f64d7d7166e99e/kotost_face"
+icon = "icons/kotost_face.png"
+categories = ["decoration"]
+tags = ["cosmetic", "animation"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-29"
+game = "26.3"
+file = "kotost_face-0.1.1.hmod"
+sha256 = "cd91565fd2fdc8cf9424e82da4bee92f8971b7a21eb1bd304bc33898d64b5982"
+changelog = "Initial native SDK release with mirrored multiplayer circlet state."
