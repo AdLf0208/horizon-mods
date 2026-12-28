@@ -24,6 +24,19 @@ categories = ["utility", "adventure", "game-mechanics"]
 tags = ["rewind", "checkpoint", "return-by-death", "timeline", "survival", "save-states", "death", "multiplayer"]
 
 [[versions]]
+version = "0.3.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "rreturn-0.3.1.hmod"
+sha256 = "de6d8c8e8e626de7eba1588e6c6f5d5cac2cea0089ba446529488216915cf96d"
+changelog = """
+- Updated to Horizon a397cae (26.4.1) and adapted ordered.late_stand_cut and persist.passenger_slots.
+- Fixed chunk light leaks on rollback and scrubbing by scanning Arc::ptr_eq directly (bypassing touch=false set_section_light) and preserving light_edits, dirty_light, and seam_light queues.
+- Fixed mob, spawning, and pathfinding determinism: path_type_cache invalidation, SpawnScratch OpenOrder history, orb_grid/postprocess_ready/travel_sections resets, and SculkState runtime snapshots.
+- Fixed chunk streaming center/radius/tickets synchronization after walking across chunks during checkpoints and scrub commits.
+- Preserved structure_refs, structure_starts, postprocess, saved metadata, and non-NBT mob/block-entity runtime fields across scrub sealing and disk hydration (SCRUB_DISK_FORMAT_VER 12, RRCH v3)."""
+
+[[versions]]
 version = "0.3.0"
 published = "2026-12-27"
 game = "26.4.1"
