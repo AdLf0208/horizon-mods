@@ -10,17 +10,19 @@ Start a fresh Survival world and take a trip out from spawn. Look for a place to
 - **Pack light** with VastCompressed. Nine cobblestone fit into one block. Put it back into the crafting grid to unpack it.
 - **Watch your tools** with Inventory HUD Next. Press I to toggle equipment values.
 
-This edition pins 54 registry packages for Minecraft 26.4.1. It needs no native compilation. The separate Workshop installer adds machines, quests and world packs. Keep its saves separate.
+This edition pins 49 registry packages for Minecraft 26.4.1. It needs no native compilation. The separate Workshop installer adds machines, quests and world packs. Keep its saves separate.
+
+**Launcher 0.2.146.** After importing, scroll to the installed packs on Modpacks and choose Play. The sidebar icon returns to this screen. RC2 upgrades keep older extras. See the linked guide before joining a server.
 
 **Release candidate.** Tested on Windows with Horizon nightly 0342a42. Some mineshaft and desert temple pieces are skipped on that build. If you play on a server, check its rules for vein mining, zoom and inventory tools first.
 
-[Mod list and test notes](https://github.com/allenplay7/horizon-infinity/tree/v0.1.0-rc.2/registry)
+[Mod list and test notes](https://github.com/allenplay7/horizon-infinity/tree/v0.1.0-rc.4/registry)
 """
 authors = ["allenplay7"]
 owners = ["allenplay7"]
 owner_ids = [94701352]
 license = "MIT"
-source = "https://github.com/allenplay7/horizon-infinity/tree/v0.1.0-rc.2/registry"
+source = "https://github.com/allenplay7/horizon-infinity/tree/v0.1.0-rc.4/registry"
 icon = "icons/horizon_infinity.png"
 screenshots = ["screenshots/horizon_infinity/badlands.png", "screenshots/horizon_infinity/temple.png"]
 categories = ["adventure"]
@@ -33,3 +35,11 @@ game = "26.4.1"
 file = "horizon_infinity-0.1.0-rc.2.hpack"
 sha256 = "dae4abb7c8f38b0662e6e76816f865e2119dffdca8a5d24f29937d386d1ba61e"
 changelog = "Includes 54 pinned mods and six display settings. Removes the recipe viewer after a timeout during a multiplayer join."
+
+[[versions]]
+version = "0.1.0-rc.4"
+published = "2026-12-28"
+game = "26.4.1"
+file = "horizon_infinity-0.1.0-rc.4.hpack"
+sha256 = "33b4f2502db2bfc56bfb4464e182230e38179df8b42f741198458115ea68bf87"
+changelog = "Fix installation before an engine is installed. Omits ClickThrough, Clumps, Item Scroller, Nismo's Better Double Doors and Right-Click Crops because of removed clipboard imports. Retains all six display settings."
