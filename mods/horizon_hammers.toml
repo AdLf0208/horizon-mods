@@ -1,6 +1,6 @@
 id = "horizon_hammers"
 kind = "native-mod"
-name = "Horizon Hammers"
+name = "Just Hammers (Horizon)"
 summary = "Hammers that mine 3x3x1 up to 5x5x5. An unofficial port of Just Hammers."
 description = """
 Stone, iron, gold, diamond and netherite hammers, each in five sizes from 3x3x1 to 5x5x5. An outline shows what will be mined, and sneaking mines a single block. Hammers stop at 1 durability instead of breaking and are repaired in the crafting grid.
@@ -18,6 +18,14 @@ source = "https://github.com/D4ntyk/horizon-hammers"
 icon = "icons/horizon_hammers.png"
 categories = ["equipment"]
 tags = ["port"]
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-28"
+game = "26.4.1"
+file = "horizon_hammers.hmod"
+sha256 = "859bd55a0484a464afea1bc04ae738ca9b11067fbe3d7a8769e95c477784426a"
+changelog = "Renamed from Horizon Hammers to Just Hammers (Horizon). No gameplay changes; existing worlds keep their hammers."
 
 [[versions]]
 version = "0.2.2"
