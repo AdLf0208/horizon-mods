@@ -1,0 +1,40 @@
+id = "metagear"
+kind = "mod"
+name = "MetaGear"
+summary = "A drill that digs 3 by 3, a blade, a magnet, and armour that lets you fly."
+description = """
+Late-game tools and armour that never wear out.
+
+- **Meta Drill:** digs everything, 3 by 3. Right-click switches between 3 by 3 and one block. It leaves chests alone.
+- **Meta Blade:** a very sharp sword.
+- **Meta Magnet:** pulls items to you from 10 blocks away.
+- **Meta Helmet:** see in the dark, breathe under water.
+- **Meta Chestplate:** lets you fly.
+- **Meta Leggings:** run faster, fire does nothing.
+- **Meta Boots:** jump higher, falls do nothing.
+
+## Good to know
+
+- These are items, crafted and worn. They need the mod on the server as well, so nothing here works on a server that doesn't have it.
+- Needs the 2026-12-25 nightly or newer. Tested in single player on macOS only.
+- The recipes use parts from MetaAE2, whose recipes use AE2. Without them the items can only be had in Creative mode.
+
+Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["Aero-Apex"]
+owners = ["Aero-Apex"]
+owner_ids = [201588201]
+license = "MIT"
+source = "https://github.com/Aero-Apex/blockseed/tree/main/metagear"
+icon = "icons/metagear.png"
+screenshots = ["screenshots/metagear/gear.jpg"]
+categories = ["equipment"]
+tags = ["armor", "tools", "flight", "magnet"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "metagear-1.0.1.hmod"
+sha256 = "f3c7b3c218c37ac6d2e37ff89f64e4a63c6cd48463c8694dcac1c0e90e1d579f"
+changelog = "First version in the registry."

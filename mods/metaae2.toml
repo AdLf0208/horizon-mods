@@ -1,0 +1,51 @@
+id = "metaae2"
+kind = "mod"
+name = "MetaAE2"
+summary = "Vaults, machines that work by themselves and the endless Creative Items block, made to stand beside an AE2 network."
+description = """
+Endless storage and automatic machines, made to stand beside an [Applied Energistics 2](https://github.com/gtlux34/ae2-horizon) network.
+
+## Vaults
+
+One block, many kinds of items. Break it and everything stays inside.
+
+- **Meta Vault I to IV** hold 8, 16, 32 and 64 kinds. Click a smaller vault with a bigger one to swap them.
+- **Creative Items** holds 128 kinds with no limit. Keep 25,000 of something in it and that item becomes endless.
+- The **Meta Remote** opens a vault from anywhere in the same loaded area.
+- **With AE2:** put an ME Storage Bus on a vault, and every terminal in the network sees what is in it.
+
+## Machines
+
+Put one within 24 blocks of a vault. No cables, power or set-up needed.
+
+- **Miner:** mines the block in front, again and again.
+- **Crafter:** keeps as many of an item in stock as you ask for, parts included.
+- **Grower:** grows every plant whose seed or sapling is in the vault.
+- **Collector:** picks up items lying around.
+- **Port:** moves items between the vault and the chest or machine in front.
+
+## Good to know
+
+- Needs the 2026-12-25 nightly or newer. Tested in single player on macOS only.
+- The recipes use AE2's parts. Without AE2 the blocks work, but can only be had in Creative mode.
+- Its code and pictures are its own. Not made by or connected to the Applied Energistics team.
+
+Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["Aero-Apex"]
+owners = ["Aero-Apex"]
+owner_ids = [201588201]
+license = "MIT"
+source = "https://github.com/Aero-Apex/blockseed/tree/main/metaae2"
+icon = "icons/metaae2.png"
+screenshots = ["screenshots/metaae2/creative_items.jpg", "screenshots/metaae2/block.jpg", "screenshots/metaae2/machines.jpg", "screenshots/metaae2/terminal.jpg"]
+categories = ["storage", "technology"]
+tags = ["vault", "automation", "ae2", "creative"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "metaae2-1.0.1.hmod"
+sha256 = "b4a6466dba4bdfc1777815563401b083e309adee4ccbb807ba0201eddaf4585b"
+changelog = "First version in the registry."
