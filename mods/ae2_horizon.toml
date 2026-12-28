@@ -7,11 +7,13 @@ An unofficial Horizon port of [Applied Energistics 2](https://github.com/Applied
 
 ME Terminals provide searchable item storage, manual crafting and automatic crafting requests. Item and fluid cells, ME Drives, controllers, smart cables and energy machines build the powered network. Import and Export Buses transfer items to adjacent inventories, and the Network Tool displays channels and power use. The Pattern Encoding Terminal, crafting CPUs, Pattern Providers and Molecular Assemblers automate crafting and processing. Wireless terminals access the network through nearby access points. Portable cells store items or fluids without a network. P2P tunnels and quantum bridges connect more distant parts of an installation. The Inscriber prints circuits and processors. Meteorites in new Overworld chunks contain Certus Quartz and a Mysterious Cube, and the Meteorite Compass points to the closest indexed cube.
 
-The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 12.1 limits transfers to 4,096 positions including air and rejects occupied regions. Back up your worlds before upgrading.
+The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 13.2 allows up to 8,192 positions with at most 4,096 distinct pairs. Occupied destinations are refused. Back up your worlds before upgrading.
 
-Preview 12.1 adds a live Spatial Anchor map and a recovery journal for spatial transfers. Quantum bridges join networks within a dimension. Across dimensions, the terminal can show remote stock read-only. [Add-on API 0.4](https://github.com/gtlux34/ae2-horizon/blob/37933a7d145de5d464c0a3faa3133ac8376ce2eb/docs/API_04.md) exposes a read-only grid status on ME Interfaces. Rebuild optional linked WebAssembly add-ons against the exact installed AE2 module.
+The Spatial Anchor has a live map and spatial transfers keep a recovery journal. Quantum bridges support transfers within a dimension and read-only remote stock across dimensions. Pattern Providers have separate blocking and crafting locks. Crafting CPUs preserve their status display and use separate pause and resume commands.
 
-Tested on Horizon Nightly `nightly-2026-12-25-0342a42` for Minecraft 26.4.1. For Minecraft 26.3 use 0.8.7-preview.6.1.
+[Add-on API 0.6](https://github.com/gtlux34/ae2-horizon/blob/843d2b3cfd7fb2fca5b338197de3a95709799080/docs/API_06.md) supports custom resources, storage cells and transactional transfers. Horizon's ITEM_STORAGE can read counts for known keys on standard item cells. Direct writes are disabled. Wasm consumers must avoid page() on this SDK. Buses check sided extraction. Processing patterns with custom resources stay inactive until exact delivery is supported. Chemical cells and ME Requester Lite are separate add-ons. Rebuild linked WebAssembly add-ons against the exact installed AE2 module.
+
+Built for Horizon Nightly `nightly-2026-12-27-050b304` for Minecraft 26.4.1. Update the client and server together. For Minecraft 26.3 use 0.8.7-preview.6.1.
 
 ### Credits and licenses
 Original Applied Energistics 2 by TeamAppliedEnergistics, AlgorithmX2 and the [AE2 contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors). The Rust implementation builds on [Joeypc6's AE2-Sunrise](https://github.com/Joeypc6/AE2-Sunrise/tree/a5c364f). The code is distributed under LGPL 3.0 or later.
@@ -23,9 +25,17 @@ owners = ["gtlux34"]
 owner_ids = [123337524]
 icon = "icons/ae2_horizon.png"
 license = "LGPL-3.0-or-later AND CC-BY-NC-SA-3.0"
-source = "https://github.com/gtlux34/ae2-horizon/tree/37933a7d145de5d464c0a3faa3133ac8376ce2eb"
+source = "https://github.com/gtlux34/ae2-horizon/tree/843d2b3cfd7fb2fca5b338197de3a95709799080"
 categories = ["storage", "technology"]
 tags = ["ae2", "me-storage", "inscriber", "certus-quartz", "meteorites"]
+
+[[versions]]
+version = "0.8.7-preview.13.2"
+published = "2026-12-28"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.13.2.hmod"
+sha256 = "e59727172ba0e78b1485a800f57bfc94beb6c7e72cea38a3c349c199c1f18445"
+changelog = "Adds provider crafting locks, CPU status fixes, spatial and visual improvements and API 0.6 for sided resource adapters. Rejects unsafe chemical patterns. Speeds up cell indexing, terminal pattern lists and stock queries. Adds read-only ITEM_STORAGE for standard item cells on Nightly 050b304. Rebuild linked add-ons before upgrading."
 
 [[versions]]
 version = "0.8.7-preview.12.1"
