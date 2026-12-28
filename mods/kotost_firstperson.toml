@@ -1,0 +1,26 @@
+id = "kotost_firstperson"
+kind = "native-mod"
+name = "Kotost First Person"
+summary = "Your own body and held items in first person, with a clear view while gliding on elytra."
+description = """
+Look down to see your skin, legs and both arms. The body shifts back as you look down or crouch. Creative flight keeps the upright body. During elytra flight the body and wings leave the view and Horizon draws its own hands. Landing restores the model.
+
+The model holds your items by default. Switch to the game's hands during item use for eating, drinking and aiming, or choose them all the time in the mod settings.
+
+Client only. No other mod required. Use one first-person body renderer at a time. This native source mod is compiled by the launcher and runs with your user permissions."""
+authors = ["Kotost Games"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "MIT"
+source = "https://github.com/Leks2000/kotost-firstperson/tree/fa407d6f1b7dc1e87099afea90da87a125e69153/sdk"
+icon = "icons/kotost_firstperson.png"
+categories = ["decoration", "utility"]
+tags = ["first-person", "player-model", "body", "elytra", "immersion"]
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "kotost_firstperson-0.3.0.hmod"
+sha256 = "8e2dc1b1d30d3fc7da1e074c699648738a1effbe886f37252320a5d452777f65"
+changelog = "Port to the public first-person body hook. Keep upright creative flight, clear the view on elytra and switch hands during item use. Built for a397cae."
