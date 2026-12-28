@@ -1,13 +1,16 @@
 # Raster public beta; published release asset SHA-256 verified.
 id = "horizon_ultra_weather"
 kind = "shader"
-name = "Horizon Ultra Weather (Raster beta)"
-summary = "Native WGSL skies, weather appearance, water, soft shadows and local colored bloom."
+name = "Horizon Ultra (Beta)"
+summary = "Native Raster WGSL beta: reflective water, layered skies, moonlight and weather."
 description = """
-Beta shader-only pack for Horizon Nightly 2026-12-13 (7ec3f5b), shader API 0.2. Frozen R22 graphics payload tested on RTX 3060 Ti Raster; final metadata-only repack has identical graphics files. Vendor-neutral interface; other GPUs untested.
-Includes configurable skies, water optics, wet materials, adaptive exposure and local emissive bloom. Standard grass. No bundled game files, DLSS/FSR, or weather simulation mod. Based on Daybreak 0.4.1 by hildlabs (MIT notice retained: https://github.com/hildlabs/horizon-shaders/releases/tag/v0.4.1), via Polaris and Rain Pass. Project noncommercial licence permits free unmodified sharing and explicitly grants the Horizon registry hosting/review permission.
+Horizon Ultra 0.9.0-beta.1 is a Raster beta preview of a native WGSL shader pack for Horizon Nightly 7ec3f5b (shader API 0.2, Minecraft 26.3). It is still in development: graphics, compatibility and performance may change and the full integrated regression has not been completed. Individual component tests were performed on RTX 3060 Ti / Vulkan; other GPUs and newer engine builds are not certified.
 
-Cinematic gallery and [22-second gameplay trailer (1080p, MP4)](https://github.com/neposredstvennok73-prog/horizon-ultra/releases/download/v0.8.0-beta.r22/Horizon-Ultra-Weather-R22-Trailer-1080p-compact.mp4); genuine R22 Raster screenshots and footage captured on RTX 3060 Ti at the highest Cinematic preset. No post-processing or ray tracing.
+Includes reflective water and underwater optics, layered clouds and moonlight, improved snow and precipitation appearance, native grass and vanilla animated lava texture. Five complete numeric quality presets are available in the corresponding source bundle. Optional authored V9 rain resource pack is a separate manual download; the registry .hshader remains shader-only. No hardware ray tracing, DLSS/FSR, weather simulation mod or bundled game files are claimed.
+
+Gallery: genuine development screenshots from multiple component test builds, not a single final RC5 build. Overworld scenic views are RC2; the night frame shows the MoonClouds option; rain frames show RC2 + optional V9 and RC5 transmission with V8. The final End image is from an earlier development build with incomplete distant terrain. Actual appearance may differ. No Nether preview in this gallery.
+
+Original Daybreak 0.4.1 by hildlabs (MIT; original notice retained), via Polaris and Rain Pass. Project noncommercial licence permits free, unmodified sharing and explicitly grants registry review/hosting permission. Independent project, no endorsement. See source and the pre-release notes for compatibility, installation and exact checksums: https://github.com/neposredstvennok73-prog/horizon-ultra/releases/tag/v0.9.0-beta.1
 """
 authors = ["Zetnik", "Astra / Kontur", "hildlabs (Daybreak)"]
 owners = ["neposredstvennok73-prog"]
@@ -18,8 +21,15 @@ icon = "icons/horizon_ultra_weather.png"
 categories = ["semi-realistic", "shadows"]
 tags = ["shadows", "water", "bloom", "clouds", "rain"]
 
-screenshots = ["screenshots/horizon_ultra_weather/01-jungle-coast.jpg", "screenshots/horizon_ultra_weather/04-golden-hour.jpg", "screenshots/horizon_ultra_weather/02-shoreline.jpg", "screenshots/horizon_ultra_weather/03-rainfall.jpg", "screenshots/horizon_ultra_weather/05-starlit-coast.jpg"]
+screenshots = ["screenshots/horizon_ultra_weather/v090b1-04-birch-water.jpg", "screenshots/horizon_ultra_weather/v090b1-03-birch-bay.jpg", "screenshots/horizon_ultra_weather/v090b1-02-mushroom-river.jpg", "screenshots/horizon_ultra_weather/v090b1-01-mushroom-valley.jpg", "screenshots/horizon_ultra_weather/v090b1-05-moon-clouds.jpg", "screenshots/horizon_ultra_weather/v090b1-06-rain-atlas-v9.jpg", "screenshots/horizon_ultra_weather/v090b1-07-rain-transmission.jpg", "screenshots/horizon_ultra_weather/v090b1-08-end-development.jpg"]
 
+[[versions]]
+version = "0.9.0-beta.1"
+published = "2026-12-28"
+game = "26.3"
+file = "horizon-ultra-0.9.0-beta.1-raster.hshader"
+sha256 = "d207900764c7ed5183c2e0850dff74f4cd6bc868b56dc7336e4d4de9e936b64c"
+changelog = "Raster beta preview (component-tested RC5). Reflective water, star points, lunar cloud illumination, improved rain transmission and snow appearance; vanilla lava texture preserved. Full integrated regression pending; optional V9 rain resource pack separate. Screenshots are genuine previews from different development builds."
 [[versions]]
 version = "0.8.0"
 published = "2026-12-25"
