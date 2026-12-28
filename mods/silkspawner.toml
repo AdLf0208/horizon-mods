@@ -22,6 +22,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["spawner", "silk-touch", "mob", "mobs", "pickaxe", "3d", "inventory", "vanilla-plus"]
 
 [[versions]]
+version = "0.1.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "silkspawner-0.1.1.hmod"
+sha256 = "e5ad06af6cbd5b5bc10485f2838431c1f14c26393af54b0c08f90acdc37a0852"
+changelog = """Silk Spawner 0.1.1: replaced hardcoded English `minecraft:custom_name` with translatable non-italic `minecraft:item_name` using vanilla `entity.<ns>.<mob>` keys (with fallback) and added 30 language files (`en_us`, `en_gb`, `ru_ru`, `uk_ua`, `be_by`, `kk_kz`, `de_de`, `fr_fr`, `es_es`, `es_mx`, `pt_br`, `pt_pt`, `it_it`, `pl_pl`, `cs_cz`, `sk_sk`, `nl_nl`, `sv_se`, `tr_tr`, `id_id`, `vi_vn`, `zh_cn`, `zh_tw`, `ja_jp`, `ko_kr`, `ar_sa`, `th_th`, `ro_ro`, `hu_hu`, `fi_fi`)."""
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-28"
 game = "26.4.1"
