@@ -32,6 +32,13 @@ categories = ["adventure", "magic", "equipment"]
 tags = ["apotheosis", "rpg", "affixes", "gems", "bosses", "enchanting", "spawner", "world-tiers"]
 
 [[versions]]
+version = "1.0.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "apotheosis.hmod"
+sha256 = "0170b864eee7f5718892a993f573bd11be09f1f03e9d4d664a560bc375567d4d"
+changelog = "Fix worldgen overwriting existing player builds or block entities: tick_world_exploration now checks the entire structure footprint via is_area_natural and skips placement if any block is unloaded, non-natural, or has a block entity. Rebuilt against Horizon 050b304."
+[[versions]]
 version = "1.0.0"
 published = "2026-12-28"
 game = "26.4.1"
