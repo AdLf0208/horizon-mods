@@ -38,6 +38,14 @@ tags = ["photon", "port", "ray-tracing", "volumetric-clouds", "water", "pbr", "t
 screenshots = ["screenshots/rphoton/1.jpg", "screenshots/rphoton/2.jpg", "screenshots/rphoton/3.jpg", "screenshots/rphoton/4.jpg"]
 
 [[versions]]
+version = "0.1.2-beta"
+published = "2026-12-28"
+game = "26.4.1"
+file = "rphoton-0.1.2-beta-en.hshader"
+sha256 = "1c1c945fa994fe80a56b8bd2bb17b3ee5a1a925f4bdf7c98eb82cf81de95e0b2"
+changelog = "Removed the duplicate rt_enabled option (hardware ray tracing now follows Horizon's built-in Ray Tracing setting directly); lossless rendering optimizations across clouds, sky, shadows, TAA, FXAA, composite, volumetric fog, and PBR materials (+20% FPS on Low and +9.3% FPS on Ultra at 1920x1080, 32 chunks, RT off); verified on Horizon 26.4.1 (a397cae)."
+
+[[versions]]
 version = "0.1.1-beta"
 published = "2026-12-22"
 game = "26.3"
