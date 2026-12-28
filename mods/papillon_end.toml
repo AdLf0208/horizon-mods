@@ -1,9 +1,9 @@
 id = "papillon_end"
 kind = "native-mod"
-name = "Papillon End"
+name = "Papillon End Update"
 summary = "Seven End biomes, giant towns, six giant dungeons with their bosses, relics and a second world, the Dawn."
 description = """
-**Papillon End** gives you a reason to stay in the End once the dragon is dead.
+**Papillon End Update** gives you a reason to stay in the End once the dragon is dead.
 
 - **Seven biomes**: giant chorus forest, crystal fields, void marsh, obsidian desert, star glacier, amber grove and ember
   wastes, each with its own rock, plants and monsters.
@@ -18,7 +18,7 @@ description = """
 - **The Codex**, a guide you get when you enter the End: twelve steps in order, how to beat each boss, and the way through
   each dungeon.
 
-**The new End biomes need a new world** made with the world type **Papillon End** (Create World, More; on a server,
+**The new End biomes need a new world** made with the world type **Papillon End Update** (Create World, More; on a server,
 `level-type=papillon_end:papillon_end`). In a world you already have you still get the cities, towns, dungeons, ores and the
 Dawn, in End chunks nobody has visited yet.
 
@@ -40,6 +40,18 @@ categories = ["adventure", "worldgen", "mobs"]
 tags = ["end", "bosses", "dungeons", "biomes", "structures", "dimension", "dragons"]
 screenshots = ["screenshots/papillon_end/dungeons.jpg", "screenshots/papillon_end/giant_town.jpg", "screenshots/papillon_end/dawn.jpg"]
 
+[[versions]]
+version = "1.0.2"
+published = "2026-12-28"
+game = "26.4.1"
+file = "papillon_end-1.0.2.hmod"
+sha256 = "fc297e15078ba6bf42cd53ac32e35aeaf5764b6ea2ae97bd235478741f99e925"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIqmHIJbdQlZItHvEJR+DPegYEJXdzyLv2uF9odzOgbwgt2DWxIYSHNmFx6GZl3X40B4cRDrLo8Vi4g7QeRK17QA=
+trusted comment: timestamp:1798445752	file:papillon_end-1.0.2.hmod	hashed
+P2u5i/5p80xpXLcwyFs+/HAO7z5FINmn18j3ZkgoC0TLNyYIv/wWgi/yNLZ0XBRJczPbO6+Jvit78KB/LOayDg=="""
+changelog = "Rebuilt for Horizon's 2026-12-28 (0ee5716f88bfaa425dfff7755b64244b5e99f17d). No other change."
 
 [[versions]]
 version = "1.0.0"
@@ -53,4 +65,3 @@ RUQnIFtA7/srIocxwdo+vrPPL+F4wk0x63pz3WaT9oOZlfpj5wvlahC+/mMrFKAMZC2Fm0n4jwLgmLaA
 trusted comment: timestamp:1798385901	file:papillon_end-1.0.0.hmod	hashed
 PwbkbSmKLoVxfCfgU2bGXM4FfUZqSoC82dhgVcBPJyh0k/iOm5FDhhPKp0OHQ0slS5GS2Q3FMiLFIWEwRB10Bw=="""
 changelog = "First release: seven End biomes, builder cities and giant towns, six giant dungeons with their bosses, relics, gear above netherite, the Dawn dimension and a guide book in twelve steps. Native, build proof in VALIDATION.md."
-
