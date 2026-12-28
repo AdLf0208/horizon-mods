@@ -8,26 +8,26 @@ description = """Pure server-side native mod (`side = "server"`, `api = "0.2"`) 
 
 - **Three isolated dimensions in one save (`RuntimeLevel`)**:
   - **Survival** (`minecraft:overworld`, `the_nether`, `the_end`) — inventory, ender chest, position, health, XP, and respawn saved independently; leaving in Survival preserves vanilla `playerdata`.
-  - **Lobby Hub** (`horizon_bedwars:lobby`) — floating hub with bilingual Mode Selector (`Survival`, `4-Team BedWars`, `2-Team BedWars`), NPCs, and anti-drop hotbar items.
-  - **BedWars Arena** (`horizon_bedwars:arena`) — instant reset, atomic bed removal (zero bed item drops), team wool sweep, persistent `placed_blocks.txt` tracking, and auto-reset when the last player disconnects.
+  - **Lobby Hub** (`horizon_bedwars:lobby`) — data-driven circular hub (`hubs/default_hub/`, custom overrides supported via `/hub switch <id>` & `/hub rebuild`), 2-level Mode Selector (`Survival` / `BedWars` → map list; hotbar red bed jumps straight to map list), East **Player Showcase Plaza** (3 podium champion statues + Top 5 leaderboards), and automatic NPC drift recovery.
+  - **BedWars Arena** (`horizon_bedwars:arena`) — instant reset, atomic bed removal (zero bed item drops), team wool sweep, persistent `placed_blocks.txt` tracking, per-team chests & ender chests, `void_y = -31`, and auto-reset when the last player disconnects.
 - **Two embedded original MIT maps** (no external downloads, hot-switchable from Lobby Mode Selector or `/bw map <id>`):
-  - `autumn_garden_4x5` — **Autumn Chinese Garden** (4 teams × up to 5 players, strict 90° symmetry, 0 wool blocks).
-  - `twin_castle_2x4` — **Medieval Twin Castle** (2 teams × up to 4 players, 64×256 corridor, 0 wool blocks).
+  - `autumn_garden_4x5` (**v3.1**) — **Autumn Chinese Garden** (4 teams × up to 5 players, strict 90° symmetry, 6 emerald generators including 2 symmetric 2F pavilion pedestals, 8 symmetric chests, `void_y = -31`).
+  - `twin_castle_2x4` — **Medieval Twin Castle** (2 teams × up to 4 players, 64×256 corridor, 4 symmetric chests, `void_y = -31`).
   - Custom maps can also be placed under `world/horizon-mod-data/horizon_bedwars/maps/<id>/` (`config.json` + `map.rle`).
 - **Configurable AI & OP 4 Admin Controls**:
-  - Toggle AI bots ON/OFF, adjust bot count per team (`0–3`), and toggle AI teammates ON/OFF right from the Team Selector GUI or commands (`/bw ai`, `/bw bots`, `/bw aiteammates`).
-  - Disable AI for pure PvP matches, including 2-player 1v1 duels on the 4-team map (`autumn_garden_4x5`).
-  - **All configuration controls require OP level 4** (console always allowed).
+  - Toggle AI bots ON/OFF, set target **team size** (`1..max`, filling empty slots with AI), and toggle player-team AI fill right from the Team Selector GUI or commands (`/bw ai`, `/bw teamsize`, `/bw fillteam`, `/bw genrate`, `/bw voidy`, `/bw forcestart`, `/bw restart`, `/bw forceend`, `/hub help`).
+  - **All configuration and admin controls require OP level 4** (console always allowed), and internal commands run silently without OP chat echo.
 - **Gameplay**:
-  - **XP + Diamond economy**: iron (`+1` lvl), gold (`+4` lvl), emerald (`+16` lvl) auto-convert to XP levels on pickup; diamonds buy team upgrades.
-  - **Bridge Egg** (`minecraft:egg`, 32 XP): 0.25-block raymarched 2-wide continuous wool bridges with diagonal/vertical linking.
+  - **XP + Diamond economy**: iron (`+1` lvl), gold (`+4` lvl), emerald (`+16` lvl) auto-convert to XP levels on pickup; **time-scaled base generator output** (`1.0x → 1.5x → 2.0x → 2.5x`, starts at 10 min, +0.5x every 5 min, caps at 20 min, multiplies with diamond Forge upgrades).
+  - **Equipment & Upgrades**: team-dyed unbreakable armor, **Netherite Sword (`96 XP`)**, permanent **Netherite Armor (`128 XP`, leggings + boots)**, real **Sharpness I–II** and **Protection I–IV** diamond team upgrades.
+  - **Bridge Egg** (`minecraft:egg`, 32 XP): continuous 2-wide wool bridge launched from player standing elevation (safe to throw inside bases).
   - **Rescue Platform** (`minecraft:blaze_rod`, 20 XP): temporary 5×5 rounded team stained-glass + center slime-block platform (8s lifetime).
   - **Classic slow regen**: food pinned at `20` with `0.0` saturation (full bar, infinite sprint, slow `4s / 0.5-heart` vanilla regen, no fast saturation regen).
-  - **3D A* Steve AI bots**: `minecraft:mannequin` models with collision-grid pathfinding (no wall phasing) and bot-vs-bot combat via `/damage`.
+  - **3D A* Steve AI bots**: `minecraft:mannequin` models with role-based AI (`Rusher`/`Defender`/`Collector`/`Balanced`), flank-biased pathfinding, Defender patrol 3 blocks ahead of beds, zero equipment drops, and full kill attribution + XP credit to human players.
 
-Pinned to Horizon `0342a42bd8279d6d5ba4b06ef6f3271b797f5667`, horizon-mixins `4b21053b491513f3991272cca1898e39889de06c`, game `26.4.1`, mod API `0.2`.
+Pinned to Horizon `0ee5716f88bfaa425dfff7755b64244b5e99f17d` (`nightly-2026-12-28-0ee5716`), horizon-mixins `4b21053b491513f3991272cca1898e39889de06c`, game `26.4.1`, mod API `0.2`.
 
-Licence: MIT (code and both embedded original maps).
+Licence: MIT (code and both embedded original maps, with map pack attribution in root `LICENSE`).
 Source: https://github.com/zhuimeng1233/BedWars-for-RustMC
 """
 authors = ["zhuimeng1233"]
@@ -38,6 +38,14 @@ source = "https://github.com/zhuimeng1233/BedWars-for-RustMC"
 icon = "icons/horizon_bedwars.png"
 categories = ["game-mechanics", "social"]
 tags = ["bedwars", "minigame", "server", "hub", "pvp", "horizon"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "horizon_bedwars-0.2.1.hmod"
+sha256 = "e645f1a0c866865627b731d2b9f597fe298465e9e3e4b32ecdad2f8fd08f6aea"
+changelog = "Retarget native SDK pin to Horizon nightly-2026-12-28-0ee5716 (0ee5716f88bfaa425dfff7755b64244b5e99f17d), keeping horizon-mixins 4b21053b491513f3991272cca1898e39889de06c and mod API 0.2. Zero gameplay/source changes from 0.2.0; verified clean build and dedicated server startup."
 
 [[versions]]
 version = "0.1.2"
