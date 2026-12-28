@@ -1,0 +1,43 @@
+id = "botanypots_wasm"
+kind = "mod"
+name = "Botany Pots (WASM Edition)"
+summary = "Full sandboxed WebAssembly port of Botany Pots 21.1.44: 183 pots, GUI, 3D renderer, hopper export, 51 soils, and 82 crops incl. all 9 saplings."
+description = """
+An independent sandboxed **WebAssembly (`mod.wasm`)** Rust port of [Botany Pots `21.1.44`](https://github.com/Darkhax-Minecraft/BotanyPots) by Darkhax (`LGPL-2.1-only`) for Horizon (Minecraft `26.4.1`).
+
+Built purely on `horizon-mod-api` (no OS/FFI crates, no `[[native.mixin]]`) so the same package targets Desktop (Windows / Linux / macOS) as well as Android (ARM64 / Vulkan) and best-effort iOS (ARM64 / Metal).
+
+### Features
+- **All 183 pot variants** (`61` materials × `basic`, `hopper`, `waxed`) with exact hitbox (`[2, 0, 2, 14, 8, 14]`), `183` Minecraft `26.4.1` item defs, and `244` crafting recipes.
+- **Full interactive GUI** (`minecraft:generic_9x2` transport, 15 active slots + 3 hidden) matching `BotanyPotMenu.java` slot coordinates, clean non-overlapping labels (`Botany Pot` / `Hopper Pot` / `Waxed Pot` + `Inventory`), live progress bar + `%` tooltip, shift-click (`menu_quick_move`), and both empty-hand and held-item right-click.
+- **Z-fight-free 3D in-world renderer** (`block_entity_submit` + `block_entity_update_tag`): real soil block & translucent/emissive water/lava `fluid_box` fitted strictly inside `[3..13, 1..7, 3..13]`, age-staged growing crops (`0.40 → 0.72` plants/saplings, `0.30 → 0.56` full cubes), ghost NBT clearing, and GPU `keep()` caching.
+- **Hopper automation**: resolves each placed block's real `PotType`, auto-harvests into internal storage slots `3..15`, and exports downward via the `ITEMS` capability (`block_entity_tick_post` + `host.transaction`).
+- **51 vanilla soils & 82 crops**: all 73 vanilla Botany Pots `21.1.44` crops **plus built-in support for all 9 vanilla saplings/propagules** (`oak`, `spruce`, `birch`, `jungle`, `acacia`, `dark_oak`, `cherry`, `pale_oak`, `mangrove_propagule`) dropping logs, sticks, saplings, leaves, and apples (oak/dark oak).
+- **6 right-click pot interactions**, exact bone meal (`400..=600` ticks, `level_event(2011)` particles, sound), `minecraft:efficiency` level parsing, tool durability wear, comparator output (`0..=15`), and server config (`config/botanypots-server.toml`).
+
+### Compatibility Note
+This is a separate sandboxed WebAssembly edition alongside [`botanypots`](https://playhorizon.dev/mods/botanypots) (the native port by `AdLf0208`). Because both use the `botanypots:*` block namespace, **do not enable both at the same time**.
+
+Licensed **LGPL-2.1-only** (same as upstream). Original copyright and license notices travel in the package (`LICENSE`, `NOTICE`) and full corresponding source is published in the repository.
+"""
+authors = ["Darkhax", "Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "LGPL-2.1-only"
+source = "https://github.com/Simopich/horizon-botanypots"
+icon = "icons/botanypots_wasm.png"
+categories = ["game-mechanics", "food"]
+tags = ["port", "farming", "crops", "machines", "skyblock"]
+screenshots = [
+  "screenshots/botanypots_wasm/1.png",
+  "screenshots/botanypots_wasm/2.png",
+  "screenshots/botanypots_wasm/3.png",
+]
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-28"
+game = "26.4.1"
+file = "botanypots_wasm.hmod"
+sha256 = "8051fbde6d5dd887d8a2ae2f09361afd5e06f06695d8cee3b490395aee9becc2"
+changelog = "Set mod id to botanypots_wasm with namespaces = [\"botanypots\"] (keeping botanypots:* blocks, assets, and data), updated server config mod id to botanypots_wasm, and verified live saving/ticking/3D/GUI in Horizon 26.4.1."
