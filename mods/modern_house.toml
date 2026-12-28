@@ -1,0 +1,55 @@
+id = "modern_house"
+kind = "native-mod"
+name = "Modern House"
+summary = "Modern furniture that works: a kitchen, a TV with a remote, lamps wired to switches, and aquariums that grow around your fish."
+description = """
+Modern furniture that does something. 198 recipes, all in the recipe book, and eleven kinds of piece come in the 16 dye colours.
+
+**Living room and bedroom**
+
+- Sofas that join and turn corners, chairs, single and double beds, rugs, coffee and dining tables that join in every direction, and curtains that open together
+- A TV with five animated channels and a remote control
+- Bookcases and TV stands that store items
+
+**Kitchen and bathroom**
+
+- A refrigerator, cabinets and wall cabinets with doors that swing, a sink that fills buckets and bottles, a stove that works as a furnace, and a coffee maker
+- A shower that puts out fire, and a toilet (sit down and press Z)
+
+**Lights**
+
+- LED strips, wall sconces, table lamps, floor lamps, ceiling lamps and pendants
+- Garden posts that grow as you stack them, with up to four lanterns
+- A light switch you link to the lamps you choose
+
+**Aquariums**
+
+- Place them side by side, on top of each other or in depth. In a row they keep a lid; from two by two they open at the top
+- Add fish with a bucket or from your hand, and axolotls with their bucket. You can take them all back
+
+**And also:** glass doors that slide in pairs, a doorbell, wall and digital clocks, and a scarecrow with eight poses.
+
+To repaint a piece, sneak and right-click it with a dye. Stored items stay inside.
+
+**Multiplayer:** the server or host and every player need the mod. It has only been played in single player so far. Please report anything odd on the source page.
+
+The pictures are drawn outside the game from the mod's own models.
+
+**Credits:** the furniture idea was inspired by [Clutter](https://github.com/EmilsGithub/Clutter-Mod-Repository) by EmilSG. None of its art or data is used. Some helper code comes from [lavoide's Horizon ports](https://github.com/lavoide/horizon-ports) of Clutter and of [Tom's Simple Storage](https://github.com/tom5454/Toms-Storage) by tom5454, all under MIT; their notices are kept in LICENSE. One sound is a recording by Joseph Sardin, BigSoundBank.com (CC0). The textures and models are original, and no Minecraft code or assets are included."""
+authors = ["Victor Allbertho"]
+owners = ["VictorAllbertho"]
+owner_ids = [177015060]
+license = "MIT"
+source = "https://github.com/VictorAllbertho/modern-house"
+icon = "icons/modern_house.png"
+screenshots = ["screenshots/modern_house/living_room.png", "screenshots/modern_house/kitchen.png", "screenshots/modern_house/aquarium.png", "screenshots/modern_house/garden.png", "screenshots/modern_house/colours.png"]
+categories = ["decoration", "storage"]
+tags = ["furniture", "modern", "kitchen", "lamps", "aquarium"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "modern_house.hmod"
+sha256 = "6e65d9fa8c998af37059dd0c8caedc6ae8a8fbedb1d78fd1de6daa35c8244251"
+changelog = "First release."
