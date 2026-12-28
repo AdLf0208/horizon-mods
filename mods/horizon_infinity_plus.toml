@@ -1,0 +1,31 @@
+id = "horizon_infinity_plus"
+kind = "modpack"
+name = "Horizon Infinity: Plus"
+summary = "Keep the Outlands exploration pack and add food crates, Silk Touch spawners and craftable Nether Stars. Start a fresh world."
+description = """
+Take the Outlands exploration pack further. Turn nine apples into a crate at a crafting table, craft Nether Stars from shards and move a spawner with a Silk Touch pickaxe.
+
+This is the middle edition in the Horizon Infinity launcher lineup. It has 52 pinned packages. Choose Horizon Infinity: Outlands for the most tested setup. Each edition has its own instance. Keep worlds in the edition that created them.
+
+Choose **Import as an instance** once, then scroll to the installed packs on **Modpacks** and choose **Play** next to **Horizon Infinity: Plus**. If Home still points to your previous instance, use that installed row. Prepare Minecraft 26.4.1 and Horizon Nightly 2026-12-28.
+
+Check unusual spawners before moving them. Some modded foods need optional ingredients that this edition leaves out. Some mineshaft start pools are skipped. No native build required. Check server rules for vein mining, zoom and inventory tools.
+
+[Installation and version notes](https://github.com/allenplay7/horizon-infinity/tree/main/registry)
+"""
+authors = ["allenplay7"]
+owners = ["allenplay7"]
+owner_ids = [94701352]
+license = "MIT"
+source = "https://github.com/allenplay7/horizon-infinity/tree/launcher-0.1.0-rc.1/registry"
+icon = "icons/horizon_infinity_plus.png"
+categories = ["adventure"]
+tags = ["survival", "exploration", "building", "ores", "structures"]
+
+[[versions]]
+version = "0.1.0-rc.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "horizon_infinity_plus-0.1.0-rc.1.hpack"
+sha256 = "84010c9efb094a49b33e536dc5eb0607cef392e5901b8545f23eb2a68cb21f34"
+changelog = "First launcher release of the Plus edition. Includes 52 pinned registry mods and six display settings."

@@ -1,0 +1,31 @@
+id = "horizon_infinity_max"
+kind = "modpack"
+name = "Horizon Infinity: Max"
+summary = "Experimental. Plus with Regions Unexplored, AE2 storage, Chunk Map and Infinity Nexus Core. Use a new test world and avoid busy crafting CPUs."
+description = """
+Build an ME storage network, try Infinity Nexus components and map the biomes in Regions Unexplored. Includes the food crates, craftable Nether Stars and Silk Touch spawners from Plus.
+
+This is the largest experimental edition in the Horizon Infinity launcher lineup. It has 56 pinned packages. Choose Horizon Infinity: Outlands for the most tested setup. Each edition has its own instance. Keep worlds in the edition that created them.
+
+Choose **Import as an instance** once, then scroll to the installed packs on **Modpacks** and choose **Play** next to **Horizon Infinity: Max**. If Home still points to your previous instance, use that installed row. Prepare Minecraft 26.4.1 and Horizon Nightly 2026-12-28.
+
+**Experimental.** Start a disposable world. Opening a busy crafting CPU can stop the registry AE2 module. Avoid this screen while it works. The stock map can stall on large saves. Some modded recipes may compete. Some mineshaft start pools are skipped. No native build required. Check server rules for vein mining, zoom and inventory tools.
+
+[Installation and version notes](https://github.com/allenplay7/horizon-infinity/tree/main/registry)
+"""
+authors = ["allenplay7"]
+owners = ["allenplay7"]
+owner_ids = [94701352]
+license = "MIT"
+source = "https://github.com/allenplay7/horizon-infinity/tree/launcher-0.1.0-rc.1/registry"
+icon = "icons/horizon_infinity_max.png"
+categories = ["adventure"]
+tags = ["survival", "exploration", "building", "ores", "structures"]
+
+[[versions]]
+version = "0.1.0-rc.1"
+published = "2026-12-28"
+game = "26.4.1"
+file = "horizon_infinity_max-0.1.0-rc.1.hpack"
+sha256 = "cc908c2aaf38029c7620e5b527a024a7020612d7bcf3b85c9fd052caeaa4a127"
+changelog = "First launcher release of the Max edition. Includes 56 pinned registry mods and six display settings."
