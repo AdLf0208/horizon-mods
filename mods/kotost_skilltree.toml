@@ -1,0 +1,29 @@
+id = "kotost_skilltree"
+kind = "native-mod"
+name = "Kotost Skill Tree"
+summary = "Earn profession points by playing. Plan routes across 748 nodes, choose specializations, unlock synergies and socket gems in gear."
+description = """
+Start by mining, cooking, farming or fishing. Press **O** or use `/skilltree` to explore ten professions. Right-click a target to highlight a shortest path. Learn ten nodes including a starting class to choose a specialization. There are 20 specializations and 13 synergies. Players with different professions gain progress and mining bonuses when working together.
+
+**J** opens the jewelry screen. Craft rings, necklaces and quivers. Use an anvil to put gems in equipment. Install **Kotost Gems 0.2.0** (kotost_gems) for the gem items.
+
+Requires Horizon 26.3 build 0a875da on both the server and clients. Native code runs locally with the game's permissions. Back up the world and config before upgrading. Keep the player progress file under config. English and Russian.
+
+Adapted from [Passive Skill Tree 0.6.14a](https://www.curseforge.com/minecraft/mc-mods/passive-skill-tree) by Daripher under GPL-3.0. The Horizon port uses its data, images, jewelry and quiver recipes. Includes modified Horizon compatibility helpers. See NOTICE.md in the source."""
+authors = ["Kotost Games", "Daripher (original Passive Skill Tree)"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "GPL-3.0-or-later"
+source = "https://github.com/Leks2000/kotost-skilltree/tree/a778f8db1538892227b6ba78aecd6668537b2f02/sdk"
+icon = "icons/kotost_skilltree.png"
+categories = ["game-mechanics", "equipment"]
+tags = ["skills", "professions", "rpg", "gems", "progression"]
+screenshots = ["screenshots/kotost_skilltree/1.png", "screenshots/kotost_skilltree/2.png"]
+
+[[versions]]
+version = "0.7.2"
+published = "2026-12-28"
+game = "26.3"
+file = "kotost_skilltree-0.7.2.hmod"
+sha256 = "8bcc01cf40a34c02a5f057e262628eb17582507468085bc510342e518a8cc359"
+changelog = "Native SDK port with 748 nodes, ten professions, route tracking, mastery, partner bonuses and 19 accessories. Includes fixes for progress on exit and combat bonuses."
