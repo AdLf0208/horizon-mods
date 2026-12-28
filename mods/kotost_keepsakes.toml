@@ -1,0 +1,22 @@
+id = "kotost_keepsakes"
+kind = "native-mod"
+name = "Kotost • Keepsakes"
+summary = "Equip a pair of claws, a jumping charm or a lightning pendant in the off hand."
+description = "Use a relic with a free off hand to equip it. Carrying it in the inventory grants no bonus. The claws increase attack speed, Bunny Hoppers improve jumps and landings, and the pendant protects against lightning.\n\nInstall on both sides. This adaptation of Artifacts by Wouter Pauwels (https://github.com/ochotonida/artifacts) uses the Horizon port by AdLf0208 (https://github.com/AdLf0208/artifacts). This version adds a separate item namespace, Russian translations, crafting recipes and loot hooks. The original MIT licence and notices are included. It does not migrate upstream saves."
+authors = ["Kotost (adaptation)", "Wouter Pauwels", "AdLf0208"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "MIT"
+source = "https://github.com/Leks2000/kotost-fieldwork/tree/31b9ab8e69df903dceb4eb2914b09648aae7f382/kotost_keepsakes"
+icon = "icons/kotost_keepsakes.png"
+categories = ["equipment"]
+tags = ["relics", "loot", "equipment"]
+screenshots = ["screenshots/kotost_keepsakes/1.jpg", "screenshots/kotost_keepsakes/2.jpg"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-28"
+game = "26.3"
+file = "kotost_keepsakes-0.2.0.hmod"
+sha256 = "b82d2905285e2eddcb64e2827a3f51db4815a6ec1076db9c716314d3f879c7fc"
+changelog = "Initial Fieldwork release for Horizon 26.3."
