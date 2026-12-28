@@ -1,0 +1,23 @@
+id = "dmyxs_mob_health_bars"
+kind = "mod"
+name = "dmyx's Mob Health Bars"
+summary = "See health, armor and recent damage above the mob near your crosshair."
+description = """
+See a mob's current and maximum health in red, its armor in silver and a short trail after each hit. Press H to toggle bars or J to toggle names. Adjust the detection area and crosshair tolerance in Mod Settings.
+
+**Multiplayer warning** - Some servers restrict health overlays or flag them through anti-cheat. Check the server rules before joining. Both sides need the mod. Tested in singleplayer only.
+"""
+authors = ["dmyx"]
+owners = ["kkiras"]
+owner_ids = [114416323]
+license = "MIT"
+source = "https://github.com/kkiras/dmyxs-mob-health-bars"
+categories = ["utility"]
+icon = "icons/dmyxs_mob_health_bars.png"
+
+[[versions]]
+version = "0.7.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "dmyxs_mob_health_bars-0.7.0.hmod"
+sha256 = "424098e128935101b0d7dff26c14854992bbd197261c38b77db8605c52590bcd"
