@@ -1,0 +1,38 @@
+id = "metamachines"
+kind = "mod"
+name = "MetaMachines"
+summary = "Four machines of 3 by 3 by 3 blocks for crops, smelting, ores and power, all built from one frame."
+description = """
+Four big machines, each 3 by 3 by 3 blocks. Put the core down and right-click it: the missing blocks appear as ghosts. Sneak and right-click to build it from your inventory.
+
+- **Bloom Engine:** crops in the 9 by 9 around it grow 50% faster, up to 250% with four Meta Speed Cards. Other cards make it 17 by 17, or pick ripe crops and plant them again.
+- **Ember Forge:** smelts nine stacks at once, two ingots from each raw ore, up to three with cards.
+- **Sky Quarry:** makes ores out of power. In a Blockseed world only those of phases you have finished.
+- **Star Reactor:** burns nether stars, honeycomb and blaze rods for power (FE).
+
+Pipes, hoppers and cables work on every block of the frame.
+
+## Good to know
+
+- Needs the 2026-12-28 nightly or newer. Tested in single player on macOS only.
+- The recipes use parts from MetaAE2, whose recipes use AE2. Without them the items can only be had in Creative mode.
+
+Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["Aero-Apex"]
+owners = ["Aero-Apex"]
+owner_ids = [201588201]
+license = "MIT"
+source = "https://github.com/Aero-Apex/blockseed/tree/main/metamachines"
+icon = "icons/metamachines.png"
+screenshots = ["screenshots/metamachines/machines.jpg", "screenshots/metamachines/bloom.jpg"]
+categories = ["technology"]
+tags = ["multiblock", "machines", "farming", "ores", "power"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "metamachines-1.0.0.hmod"
+sha256 = "f3c0b93f37a5f8b22e426074ff3876e82d204bc535792487617048f35251cc2a"
+changelog = "First version in the registry."

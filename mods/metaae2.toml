@@ -20,13 +20,13 @@ Put one within 24 blocks of a vault. No cables, power or set-up needed.
 
 - **Miner:** mines the block in front, again and again.
 - **Crafter:** keeps as many of an item in stock as you ask for, parts included.
-- **Grower:** grows every plant whose seed or sapling is in the vault.
+- **Grower:** grows every plant whose seed or sapling is in the vault, those of MetaSeeds too.
 - **Collector:** picks up items lying around.
 - **Port:** moves items between the vault and the chest or machine in front.
 
 ## Good to know
 
-- Needs the 2026-12-25 nightly or newer. Tested in single player on macOS only.
+- Needs the 2026-12-28 nightly or newer. Tested in single player on macOS only.
 - The recipes use AE2's parts. Without AE2 the blocks work, but can only be had in Creative mode.
 - Its code and pictures are its own. Not made by or connected to the Applied Energistics team.
 
@@ -41,6 +41,14 @@ icon = "icons/metaae2.png"
 screenshots = ["screenshots/metaae2/creative_items.jpg", "screenshots/metaae2/block.jpg", "screenshots/metaae2/machines.jpg", "screenshots/metaae2/terminal.jpg"]
 categories = ["storage", "technology"]
 tags = ["vault", "automation", "ae2", "creative"]
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-28"
+game = "26.4.1"
+file = "metaae2-1.0.2.hmod"
+sha256 = "e81babde08207bf80d4bd4c40d202435fd38f765f4c916d0bcb1ff9e72db004c"
+changelog = "The Grower knows the crops of MetaSeeds, broken machines give their speed cards back, and a vault another mod builds over comes back with everything in it."
 
 [[versions]]
 version = "1.0.1"
