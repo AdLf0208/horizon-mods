@@ -1,0 +1,28 @@
+id = "horizon_hammers"
+kind = "native-mod"
+name = "Horizon Hammers"
+summary = "Hammers that mine 3x3x1 up to 5x5x5. An unofficial port of Just Hammers."
+description = """
+Stone, iron, gold, diamond and netherite hammers, each in five sizes from 3x3x1 to 5x5x5. An outline shows what will be mined, and sneaking mines a single block. Hammers stop at 1 durability instead of breaking and are repaired in the crafting grid.
+
+**Differences from the original:** The area is mined in survival mode only. Extra blocks are limited to those a pickaxe mines, and blocks with their own data, such as furnaces and chests, are skipped. The crafting grid uses one repair item at a time, and the repair amounts can't be configured. The tooltip has no durability line, and the hammer_no_smashy tag isn't supported. English and Polish only.
+
+An unofficial port of [Just Hammers](https://modrinth.com/mod/just-hammers) 26.4.0.1 by ErrorMikey, published under its licence, GPL-3.0-only ([source](https://github.com/nanite/JustHammers)). The original authors did not make this port and do not support it. The licence and credits are kept in the file (LICENSE, NOTICE).
+
+Its item textures are by [Rid](https://github.com/Ridanisaurus/) and come from the original mod. No Minecraft code is included."""
+authors = ["D4ntyk", "ErrorMikey", "Ridanisaurus"]
+owners = ["D4ntyk"]
+owner_ids = [75604885]
+license = "GPL-3.0-only"
+source = "https://github.com/D4ntyk/horizon-hammers"
+icon = "icons/horizon_hammers.png"
+categories = ["equipment"]
+tags = ["port"]
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-28"
+game = "26.4.1"
+file = "horizon_hammers.hmod"
+sha256 = "4c1206028b5502a0a3dae41f0cdfae8dfad2a78207e6f15a1b847999f76e9b8c"
+changelog = "First published version. For Nightly 2026-12-28 (0ee5716), Minecraft 26.4.1."
