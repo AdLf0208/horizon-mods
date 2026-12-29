@@ -1,0 +1,31 @@
+id = "info_lines"
+kind = "native-mod"
+name = "Info Lines"
+summary = "Three small lines in the corner: the clock, your coordinates and the way you face."
+description = """
+Three small lines in the top left corner: the clock, your coordinates and the way you face. They start hidden; **H** (rebindable in Controls) shows and hides them.
+
+The look follows [MiniHUD](https://github.com/sakura-ryoko/minihud) by masa and sakura-ryoko, who don't make or endorse this mod. It is new code with none of MiniHUD's in it, and it has no settings. For more lines, overlays and settings, use the full MiniHUD port listed here. Both use H by default, so pick one.
+
+No mixins, and no network, file or process access.
+
+## Multiplayer
+
+**Check the server's rules before using this on a server you do not run.** Some servers disallow HUD mods that show coordinates.
+"""
+authors = ["foxena"]
+owners = ["foxena"]
+owner_ids = [94677097]
+license = "MIT"
+source = "https://github.com/foxena/info-lines-horizon"
+icon = "icons/info_lines.png"
+categories = ["utility"]
+tags = ["hud", "coordinates", "clock"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "info_lines-1.0.0.hmod"
+sha256 = "fde977d051fd92c127293526132943424b7e5c33ae6b13330ef89550ecd73b47"
+changelog = "First release. For Minecraft 26.4.1, pinned to Horizon Nightly a397cae (a397caeaceaf33013856fcc42e439022effa5edb). Its unit test passes, and cargo horizon-mod build and check pass on this file against that SDK. The launcher native-build compiles it too (native-a397cae-55bb4da8b0f1)."
