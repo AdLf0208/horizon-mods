@@ -1,0 +1,37 @@
+id = "polytone_plus"
+kind = "native-mod"
+name = "Polytone Plus"
+summary = "Extends Horizon's built-in Polytone support: post_shaders, global_expressions, end_of_frame lens flare, shader compat, and block sound/map-color modifiers."
+description = """
+A clean-room, MIT-licensed native client mod that extends Horizon's built-in `horizon-polytone` resource-pack support so advanced Polytone resource packs (including Visual Effects+) work seamlessly.
+
+## What it adds
+- **`polytone/post_shaders/**.json`**: Mirrors modern `post_shaders` definitions into Horizon's `post_chains` pipeline (e.g. biome screen effects such as desert and mud storms).
+- **`polytone/global_expressions/**.json` & `g.value(...)`**: Parses pack global expressions and expands `g.value('...')` references (including multi-statement globals) into Horizon-compatible expressions.
+- **`post_effect/end_of_frame.json` + `polytone/shader_modifiers/post/**.json`**: Wires end-of-frame post chains (such as sun and moon lens flare) and their per-frame expression uniforms into Horizon's `PolytonePost` GPU pipeline.
+- **Core shader uniform compatibility**: Converts extra Polytone uniform blocks in `shaders/core/{sky,stars,entity,item}.{vsh,fsh}` into clean local GLSL fallbacks when Horizon's core pipelines do not bind those blocks, letting custom sky haze and starfield shaders compile cleanly instead of being rejected by wgpu.
+- **Expression compatibility**: Adapts methods absent from Horizon's `FrameHost` (`p.canSeeSky()`, `c.skyLight()`, `c.fluid()`) and `ParticleHost` (`o.inWater()`, `o.flying()`, `c.pitch()`, `c.yaw()`, `hasBlockTag(...)`) so boat splashes, water impact rings, petals, and biome screen shaders evaluate cleanly.
+- **`polytone/sound_events.csv` & `fluid_modifiers`**: Supplements missing `sounds.json` entries for packs declaring `sound_events.csv`, and forwards colormap/expression-based fluid fog modifiers to environment attributes.
+- **Block `sound_type` & `map_color` modifiers**: Reads `sound_type` and `map_color` from `polytone/block_modifiers/**.json` and applies them through Horizon's native block-sound and map-color hooks (hex colors matched against the game's runtime `MAP_COLORS` palette).
+
+## Good to know
+- Client-side only; changes only local resource-pack rendering, sounds, and map display.
+- `#![deny(unsafe_code)]`, zero external crates.io dependencies, zero network/process/filesystem I/O.
+- Written completely from scratch from public documentation with original code and original icon. No code, assets, text, or icons from Polytone or Minecraft are included. MIT licensed.
+- Native source mod pinned to Horizon Nightly 2026-12-28 (`a397cae`, Minecraft `26.4.1`, `horizon-mixins` `4b21053`). Install on the launcher's Mods page, click Build, and confirm the native-code prompt."""
+authors = ["NikitaRTN"]
+owners = ["NikitaRTN"]
+owner_ids = [94916071]
+license = "MIT"
+source = "https://github.com/NikitaRTN/polytone-plus"
+icon = "icons/polytone_plus.png"
+categories = ["decoration", "utility"]
+tags = ["resource-packs", "polytone", "visuals", "shaders", "particles", "client-side"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "polytone_plus-0.1.0.hmod"
+sha256 = "aeee2f9291c64bf23f3bf8d9b4dff8b4459b5ecdca77a5e0f2bdb44100d6dbbc"
+changelog = "Initial release for Horizon Nightly 2026-12-28 (a397cae), Minecraft 26.4.1, and horizon-mixins 4b21053."
