@@ -19,7 +19,7 @@ interaction does while detached (Off by default: the player neither digs nor pla
 there.
 
 A native mod: it needs a Horizon Nightly, not the v0.2.97 release. This version is built for Horizon
-7ec3f5b (2026-12-13) and horizon-mixins e59da909; the launcher builds it against that exact
+a397cae (2026-12-28) and horizon-mixins 4b21053; the launcher builds it against that exact
 build's signed SDK. Native code runs with your account's permissions; install only from authors you trust."""
 authors = ["hakergeniusz"]
 owners = ["hakergeniusz"]
@@ -30,6 +30,19 @@ icon = "icons/freecam.png"
 categories = ["utility"]
 tags = ["freecam", "camera", "spectator", "tripod", "port"]
 key = "RWR4cJC6Jj3EWGi26o29Rs3hAIPWqf8koFdXV4bBLF/Tm84QPfRAYjO5"
+
+[[versions]]
+version = "0.4.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "freecam-0.4.1.hmod"
+sha256 = "f9658584f938f49fa33c491d2ed89f73b471e607815efaabe9f5197cb9004af1"
+signature = """
+untrusted comment: signature from rsign secret key
+RUR4cJC6Jj3EWM78EA30/PyXWBFbIbYsvSulIfM6moy5iU4iplG4pjvm85Iux+xfHHGHQoznhpaycq8a/YeT9lKevn4/W9GmJQ0=
+trusted comment: timestamp:1798561086	file:/var/tmp/freecam-release/freecam-0.4.1.hmod	prehashed
+VzoXSsBgAmhsGjHADtrqQwy1nRFpKXAH3OrW350GK8cr5Elch1VUyKO6hgY8RLlDVCpXBSo6fKakbDjMqTxdCQ=="""
+changelog = """Fixes from PR #1 and moves to Horizon Nightly a397cae (Minecraft 26.4.1): the player no longer walks while the camera flies (fly keys swallowed in dispatch_mapped_key), quick F4 taps count, and the camera interpolates between ticks for smooth flight. Brain tests 21/21 pass against the a397cae SDK; cargo horizon-mod check passes on the signed package."""
 
 [[versions]]
 version = "0.4.0"
