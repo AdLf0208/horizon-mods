@@ -3,18 +3,20 @@ kind = "native-mod"
 name = "Realistic Survival"
 summary = "A more demanding survival: seasons, body temperature, thirst, clothing, and farming, husbandry and food storage that follow the climate."
 description = """
-**Alpha.** Expect bugs and balance changes; use a new world. Realistic Survival makes Minecraft harder on purpose. The climate, the seasons, thirst and food all push back, so every winter you get through, every herd you keep alive and every full cellar feels earned. Where you build, what you wear and what you store start to matter.
+**Alpha.** Expect bugs and balance changes; back up your worlds first. Multiplayer has not been tested. Realistic Survival makes Minecraft harder on purpose. The climate, the seasons, thirst and food all push back, so every winter you get through, every herd you keep alive and every full cellar feels earned. Where you build, what you wear and what you store start to matter.
 
 **What it does**
 
 - **Body temperature.** Biome, altitude, time of day, weather and wind set the air temperature. Clothes, wetness and shelter decide how you feel it. You acclimatize over time.
-- **Clothing.** Linen, straw and fur, each with its own warmth and its own breathability. Sew a wool or fur lining into any piece, coat it against rain.
+- **Clothing.** Linen, straw and fur, each with its own warmth and its own breathability. Sew a wool, down or fur lining into any piece, coat it against rain.
 - **Seasons.** Seasons last 28 days. Day length, the sun's path, light and foliage colors change smoothly through the year: oaks turn russet and birches golden in autumn. Snow falls and stays in winter.
 - **Wind.** In a windstorm, from 90 km/h, gusts push you when you are out in the open, mostly in exposed biomes and at altitude. Dust tinted by the ground warns you before the storm, and a storm makes the cold bite harder.
 - **Thirst.** Drink from rivers, rain or a flask. Raw water can make you sick: boil it or filter it.
 - **Farming.** Each crop has its own temperature range and season. Frost kills, heat scorches; mulch, fleece and shade cloth protect.
-- **Husbandry.** Each animal has its own comfort range. Stressed animals stop breeding, give less milk, eggs and wool, then lose health; they do not spawn where the climate would kill them.
-- **Shelter and heat.** Heat spreads block by block. A fireplace or a stove warms a room; air goes bad deep underground.
+- **Husbandry.** Each animal has its own comfort range. Stressed animals stop breeding, give less milk, eggs and wool, then lose health; they do not spawn where the climate would kill them. Each one has its role: cows for meat, sheep for wool, hens for eggs and down, horses for manure that keeps a field from freezing.
+- **Shelter and heat.** Heat spreads block by block. A fireplace or a stove warms a room; air goes bad deep underground and in closed rooms with a fire. Brown bubbles above the food bar say so.
+- **Season cards.** Each season draws up to three cards: two trials and one boon, sometimes a blight that hits the whole land. Live with a trial, protect your home from it, or lift it by completing its challenge, often far away: an abandoned mine, an ice cave, a pale garden. 50 cards, all explained in the survival notebook.
+- **Travel.** A compass bound to your home, a tent, a camp stove and a lined sleeping bag. A night in the cold without a lining costs you.
 - **Food storage.** Food spoils. Salt it, dry it, smoke it or put it in jars; keep it cool in a cellar or a blue ice fridge, where food freezes below 0 °C.
 - **Title screen and music.** Custom title screen with a dedicated theme, plus 26 situational ambient tracks included in the mod.
 
@@ -45,6 +47,21 @@ icon = "icons/realistic_survival.png"
 categories = ["game-mechanics", "food"]
 tags = ["survival", "seasons", "temperature", "thirst", "climate", "weather", "farming", "animals", "realistic", "hardcore"]
 screenshots = ["screenshots/realistic_survival/1.jpg", "screenshots/realistic_survival/2.jpg", "screenshots/realistic_survival/3.jpg", "screenshots/realistic_survival/4.jpg", "screenshots/realistic_survival/5.jpg", "screenshots/realistic_survival/6.jpg", "screenshots/realistic_survival/7.jpg", "screenshots/realistic_survival/8.jpg"]
+
+[[versions]]
+version = "0.1.0-alpha.5"
+published = "2026-12-29"
+game = "26.4.1"
+file = "realistic_survival-0.1.0-alpha.5.hmod"
+sha256 = "e0fcb0fa6ed0895201528f4978de3fd95d3baf8051df1486c901c6b1f9acf2fc"
+changelog = """
+- Minecraft 26.4.1, with ice caves at -30 °C: wear fur.
+- 50 season cards: trials, boons and blights, with challenges that send you far from home.
+- Travel: a compass bound to your home, a tent, a camp stove, sleeping bags and linings for beds.
+- Air quality shown by bubbles and breathing sounds.
+- Each animal has its role; milk, eggs and wool follow the season.
+- Food picked up the same day stacks again. Many fixes, and French texts proofread.
+"""
 
 [[versions]]
 version = "0.1.0-alpha.1"
