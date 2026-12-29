@@ -1,0 +1,40 @@
+id = "exdeorum"
+kind = "mod"
+name = "Ex Deorum"
+summary = "Full sandboxed WebAssembly port of Ex Deorum 5.1: sieves, barrels, crucibles, witch water, hammers, crooks, end cake, and FE mechanical machines."
+description = """
+An independent sandboxed **WebAssembly (`mod.wasm`)** Rust port of [Ex Deorum `5.1`](https://github.com/thedarkcolour/ExDeorum) by thedarkcolour (`GPL-3.0-only`) for Horizon (Minecraft `26.4.1`).
+
+Built purely on `horizon-mod-api` (no OS/FFI crates, no `[[native.mixin]]`) so the same package targets Desktop (Windows / Linux / macOS) as well as Android (ARM64 / Vulkan) and best-effort iOS (ARM64 / Metal).
+
+### Features
+- **81 blocks & 153 items**: all 12 vanilla wood variants plus stone/porcelain for Barrels, Sieves, Compressed Sieves, and Water Crucibles; Porcelain Crucible (lava); 20 compressed blocks; Dust & crushed blocks; Mechanical Sieve, Mechanical Hammer, End Cake, Infested Leaves, and Witch Water fluid; Hammers, Compressed Hammers, Crooks, 6 Mesh tiers, 7 Watering Cans, Silkworm, pebbles, ore chunks, and porcelain buckets.
+- **146 vanilla recipes & 79 loot tables** plus full Ex Deorum recipe tables: `694` sieve + `694` compressed sieve drops, `128` barrel compost recipes, `8` barrel mixing, `5` fluid mixing, Witch Water fluid transform (`1700` ticks), `78` water crucible, `9` lava crucible, `11` heat sources, `42` hammer, `13` compressed hammer, and `14` crook entries.
+- **Mechanical Hammer & Mechanical Sieve**: full custom GUIs (`exdeorum:mechanical_hammer` / `exdeorum:mechanical_sieve`), clickable Redstone Mode button (`IGN` / `LO` / `HI`) wired to real world redstone signals, real Horizon `ENERGY` capability (`40,000` FE buffer, drains and stops cleanly at `0` FE when power is disconnected), `facing`/`running` blockstate rendering with lit active front panel on Mechanical Hammer, and downward item export.
+- **Barrels, Crucibles & Witch Water**: authentic compost RGB lerp and brewing lerp, real Horizon `FLUIDS` capability (`1000 mB` barrels / `4000 mB` crucibles), wooden barrel burning (`350` ticks), world-placeable `exdeorum:witch_water` fluid with dedicated purple `FluidModel`, player Blindness/Slowness effects, and classic mob transformations (`skeleton` → `wither_skeleton`, etc.).
+- **Progression extras**: Infested Leaves visual green→white progress tinting and spreading, End Cake bites (`0..6`), Eye of Ender refill, and End teleportation, plus Watering Cans with refill, farmland moisturizing, and crop acceleration.
+
+Licensed **GPL-3.0-only** (same as upstream). Original copyright and license notices travel in the package (`LICENSE`, `NOTICE`) and full corresponding source is published in the repository.
+"""
+authors = ["thedarkcolour", "Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "GPL-3.0-only"
+source = "https://github.com/Simopich/horizon-exdeorum"
+icon = "icons/exdeorum.png"
+categories = ["game-mechanics", "technology"]
+tags = ["port", "skyblock", "machines", "resources", "automation"]
+screenshots = [
+  "screenshots/exdeorum/1.png",
+  "screenshots/exdeorum/2.png",
+  "screenshots/exdeorum/3.png",
+  "screenshots/exdeorum/4.png",
+]
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-29"
+game = "26.4.1"
+file = "exdeorum.hmod"
+sha256 = "93c58ea0ea344b371f7625a12b838ae80fc2f56e583ca30184f798a0ae0e0d1c"
+changelog = "Replaced all Minecraft-derived textures with original hand-drawn 16x16 pixel art (end_cake side/inner/bottom, porcelain_clay_ball, random_armor_trim, random_pottery_sherd, all 18 *_ore_chunk textures plus tin_ore_atm_style and tin_ore_cofh_style), deleted unused ore_chunk_base.png, and split witch_water_bucket into a fluid-only overlay (witch_water_bucket_fluid.png) layered over minecraft:item/bucket."
