@@ -1,0 +1,51 @@
+id = "advancedperipherals"
+kind = "native-mod"
+name = "Advanced Peripherals"
+summary = "Peripherals and turtle upgrades for Mainframe's computers: chat, players, ores, energy, inventories and more."
+description = '''
+A port of [Advanced Peripherals](https://github.com/IntelligenceModding/AdvancedPeripherals) by IntelligenceModding (Apache-2.0), for the computers and turtles of [Mainframe](https://github.com/igoriv91/mainframe-horizon). IntelligenceModding did not make this port and does not support it.
+
+**Beside a computer**
+
+- Chat Box: hears the chat and writes in it, to one player too, and as a toast
+- Player Detector: who is on, where, and who comes, goes and clicks it
+- Environment Detector: biome, light, time, weather, moon, and the entities around it
+- Geo Scanner: the blocks around it, and the ores of its chunk
+- Block Reader, Energy Detector and NBT Storage
+- Inventory Manager: moves items between a chest and the player whose Memory Card it has
+
+**On a turtle**
+
+- The first four, and a Chunk Controller that keeps its chunk loaded
+- Automata cores: the weak one digs, uses and collects, the End one goes back to places it knows, the husbandry one works with animals, and overpowered ones don't wear their tools
+
+The functions are the ones in the [original's documentation](https://docs.advanced-peripherals.de).
+
+**Good to know**
+
+- Not here: Smart Glasses, the ME and RS bridges and the colony integrator.
+- There is no config file: the numbers are the original's defaults.
+- A few behaviours are guesses, where the original's pages don't say. The README lists them.
+- Programs can see where the players of a server are, and read its public chat, as in the original.
+- On a server, check its rules before using it: some don't allow finding players or ores, or automation, and an anticheat may react to it.
+
+**State**
+
+An alpha for Minecraft 26.4.1, made with AI help (Claude) from the original's data files and documentation; its code was not read. It was played in single player, and a little on a dedicated server with one player, not with two at the same time. The server and every player need it, and Mainframe 0.2.0. Please report problems on [GitHub](https://github.com/igoriv91/advanced-peripherals-horizon).
+'''
+authors = ["IntelligenceModding (original mod)", "igoriv91 (port)"]
+owners = ["igoriv91"]
+owner_ids = [82478789]
+license = "Apache-2.0"
+source = "https://github.com/igoriv91/advanced-peripherals-horizon"
+icon = "icons/advancedperipherals.png"
+categories = ["technology"]
+tags = ["computers", "turtles", "peripherals", "lua", "mainframe", "automation", "port"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "advancedperipherals-0.1.0.hmod"
+sha256 = "268bf055c0b51ff6d06d199a76c16816992c718e45986248fa27b8cacbbf0b35"
+changelog = "First release: eight peripherals, a chunk controller and the automata cores."
