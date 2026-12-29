@@ -8,7 +8,9 @@ Horizon's own zoom, formerly an extra in Options > Horizon Extras.
 - Hold the key (Z by default) to zoom in at the starting zoom; let go and the view comes back.
 - While you hold it, the mouse wheel zooms further in or out (up to 10x) and the hotbar stays put.
 - Smooth zoom eases in and out like the spyglass; slower turning keeps aiming steady.
-- Settings: the key in Options > Controls; starting zoom, smooth zoom and slower turning in Options > Mods > Zoom.
+- Two more settings, off until you turn them on: hide the HUD while you zoom, and a middle click that goes back to the
+  starting zoom.
+- Settings: the key in Options > Controls; all others in Options > Mods > Zoom.
 
 It hears its own key and the mouse wheel while you hold it, and zooms the camera: nothing else.
 
@@ -27,6 +29,14 @@ source = "https://github.com/horizon-rust/horizon-mods/tree/main/native/zoom"
 icon = "icons/zoom.png"
 categories = ["utility"]
 tags = ["zoom", "camera", "spyglass"]
+
+[[versions]]
+version = "3.1.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "zoom-3.1.0.hmod"
+sha256 = "25dc3941c5e3b4c4649ae823732d5b8fbb7958e99e7de8c9cb0035d53e1a5b2a"
+changelog = "Two new settings, both off by default: Hide the HUD while you zoom, and Middle click resets, which goes back to the starting zoom. Made for Nightly 2026-12-28 (a397cae)."
 
 [[versions]]
 version = "3.0.5"

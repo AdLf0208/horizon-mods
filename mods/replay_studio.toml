@@ -10,6 +10,8 @@ Horizon's own Replay Studio editor, an official Horizon Extra, formerly built in
 - Editor over a playing replay: the top bar (File, Camera, View), the timeline (transport, clock, speed, ruler,
   scenes, keyframes, markers), a free camera and camera paths with lock to spline, drawn in the world. Edits are saved
   in the replay in the built-in Studio's format.
+- Speed and time-of-day rows under the timeline, undo and redo, copy and paste, timeline zoom, and field of view and
+  roll for the free camera.
 - `/replaystudio`: the built-in `/studio` commands (record, replay, freecam, keyframe, path).
 
 Recording, `.mcpr` files and playback stay in the game; the mod drives them through the game's replay calls and draws
@@ -33,6 +35,14 @@ source = "https://github.com/horizon-rust/horizon-mods/tree/main/native/replay-s
 icon = "icons/replay_studio.png"
 categories = ["utility"]
 tags = ["replay", "recording", "camera", "cinematic", "editor"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "replay_studio-0.2.0.hmod"
+sha256 = "6196d5ac1db317acb875c1b0130bf1b5bfde1667d7f09ac9838757c5294f9498"
+changelog = "New: speed and time-of-day rows under the timeline, undo and redo (Ctrl+Z, Ctrl+Y), copy and paste of points (Ctrl+C, Ctrl+V), timeline zoom with the wheel, and field of view and roll for the free camera. Camera paths are smoother: paths you saved before open as they are and still pass exactly through every keyframe, but the camera can move a little differently between them. Made for Nightly 2026-12-28 (a397cae)."
 
 [[versions]]
 version = "0.1.2"
