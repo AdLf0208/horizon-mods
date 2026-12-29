@@ -12,7 +12,7 @@ use crate::{
     smp_claims::Source,
     smp_perm::May,
 };
-use mod_api::{Dispensed, EntityRef, ItemStack};
+use mod_api::{Compound, Dispensed, EntityRef, ItemStack, Tag};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Mutex;
@@ -241,6 +241,24 @@ fn classify_owner(
     }
 }
 
+/// The player an ender pearl's data names as its thrower (`Owner`), when it has no owner entity here: it came back
+/// from a save before its thrower was in this region (a stasis chamber's pearl after they log back in), or its
+/// thrower is in another. `Source::Unknown` when it names none, and for every other kind of projectile.
+fn saved_thrower(kind: Option<&str>, data: Option<&Compound>) -> Source {
+    if kind != Some("minecraft:ender_pearl") {
+        return Source::Unknown;
+    }
+    match data.and_then(|c| c.get(&"Owner".into())) {
+        Some(Tag::IntArray(ints)) if ints.len() == 4 => {
+            let uuid = ints
+                .iter()
+                .fold(0, |acc, &i| acc << 32 | u128::from(i as u32));
+            Source::Player(uuid, false)
+        }
+        _ => Source::Unknown,
+    }
+}
+
 /// A projectile hits a block or an entity (`projectile_impact`): in
 /// another's claim, only a member's shot does anything (a mob's hit on an
 /// entity too, and nobody's from inside the claim): no button pressed,
@@ -271,11 +289,22 @@ pub(crate) fn impact(
         return;
     }
     let source = if owner == 0 {
-        let launched = LAUNCHED.lock().unwrap_or_else(|e| e.into_inner());
-        launched
+        let launched = LAUNCHED
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
             .as_ref()
-            .and_then(|m| m.get(&projectile))
-            .map_or(Source::Unknown, |(from, _)| Source::Launched(*from))
+            .and_then(|m| m.get(&projectile).map(|(from, _)| *from));
+        match launched {
+            Some(from) => Source::Launched(from),
+            None => {
+                let e = game.h.entity(projectile);
+                let kind = e
+                    .and_then(|e| e.kind(&*game.h))
+                    .map(|k| k.id(&*game.h).to_string());
+                let data = e.and_then(|e| e.nbt(game.h));
+                saved_thrower(kind.as_deref(), data.as_ref())
+            }
+        }
     } else {
         match game.h.entity(owner) {
             None => Source::Unknown,
@@ -780,5 +809,53 @@ mod tests {
         assert!(mob_place_blocked_kind("minecraft:silverfish"));
         assert!(!mob_place_blocked_kind("minecraft:snow_golem"));
         assert!(!mob_place_blocked_kind("minecraft:villager"));
+    }
+
+    /// A stasis pearl back from a save has no owner entity and no launch noted: only the UUID in its data says
+    /// whose it is, and that lets it land where its thrower may build, nowhere else.
+    #[test]
+    fn a_restored_pearl_lands_for_the_thrower_its_data_names() {
+        use crate::smp_claims::{Claims, Config};
+        let (holder, member) = (0x11u128 << 96 | 7, 0x8000_0001u128 << 64 | 0xffff_fffe);
+        let dir = std::env::temp_dir().join(format!("smp-restored-pearl-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("claims.json"),
+            format!(
+                r#"{{"chunks":{{"minecraft:overworld 300 300":"{holder:032x}"}},"trust":{{"{holder:032x}":["{member:032x}"]}}}}"#
+            ),
+        )
+        .unwrap();
+        let claims = Claims::open(&dir, Config::default()).unwrap();
+        let lands_as = |kind: &str, data: Option<&Compound>| {
+            let (at, source) = ([4808, 99, 4808], saved_thrower(Some(kind), data));
+            claims.impact_allowed("minecraft:overworld", at, None, source)
+        };
+        let lands = |data: Option<&Compound>| lands_as("minecraft:ender_pearl", data);
+        let thrown_by = |ints: Vec<i32>| {
+            let mut data = Compound::default();
+            data.insert("Owner".into(), Tag::IntArray(ints));
+            data
+        };
+        assert!(
+            lands(Some(&thrown_by(vec![0x11, 0, 0, 7]))),
+            "the claim's owner"
+        );
+        assert!(
+            lands(Some(&thrown_by(vec![0, i32::MIN + 1, 0, -2]))),
+            "a trusted player"
+        );
+        assert!(!lands(Some(&thrown_by(vec![0, 0, 0, 9]))), "a stranger");
+        assert!(!lands(Some(&thrown_by(vec![7]))), "no UUID");
+        assert!(!lands(Some(&Compound::default())), "no thrower named");
+        assert!(!lands(None), "no data");
+        let owners = thrown_by(vec![0x11, 0, 0, 7]);
+        for kind in ["firework_rocket", "wind_charge", "arrow"] {
+            assert!(
+                !lands_as(&format!("minecraft:{kind}"), Some(&owners)),
+                "{kind}"
+            );
+        }
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }
