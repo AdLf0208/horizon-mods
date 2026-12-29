@@ -1,0 +1,54 @@
+id = "veinbreaker"
+kind = "mod"
+name = "Veinbreaker"
+summary = "Vein and shape excavation with live 3D block previews, tool-safe durability, hunger exhaustion, and area farming for Horizon."
+description = """
+An original Rust/WASM vein-mining and shape-excavation mod for Horizon (`api = "0.2"`, Minecraft 26.3), inspired by FTB Ultimine.
+
+### Features
+- **7 excavation shapes**: `Shapeless` (26-neighbor connected vein mining that groups `stone` and `deepslate` ore variants), `Small Tunnel` (1x2), `Small Square` (3x3), `Mining Tunnel` (3x3), `Escape Tunnel` (upward stairs), `Staircase` (downward stairs), and `Large Tunnel` (3x3 deep).
+- **Live 3D block preview**: cyan wireframe outlines via `render_level_stage` (with subtle through-walls visibility for hidden vein blocks) plus an amber outline on the targeted origin block.
+- **Minimal HUD overlay**: shows active state, current shape, block count (`X / 64 blocks`), and tool-safety status.
+- **Survival-friendly rules**: re-entrancy guard, `save_tool` protection (keeps at least 1 durability remaining by default), hunger exhaustion (`add_exhaustion`), `min_food_level` stop threshold, and indestructible block blacklist.
+- **Grouped drop collection**: respects Fortune, Silk Touch, loot tables, and XP via `destroy_block_with_entity` + `give_stack`.
+- **Right-click area actions**: hoe (till dirt/grass), shovel (dirt paths), and axe (strip connected logs).
+- **Per-world config persistence** via `world_data_files` (`config.tsv`).
+- **Languages**: `en_us`, `pt_br`.
+
+### Controls
+- Hold `` ` `` / `~` (`key.keyboard.grave.accent`) to activate Veinbreaker.
+- Press `V` or hold `` ` `` + Scroll to cycle excavation shapes.
+
+### Commands
+- `/veinbreaker status` — Show current config values
+- `/veinbreaker toggle` — Enable or disable Veinbreaker
+- `/veinbreaker shape <name>` — Select excavation shape
+- `/veinbreaker limit <1..256>` — Set max blocks per excavation
+- `/veinbreaker save_tool <true|false>` — Protect tools from breaking at 1 durability
+- `/veinbreaker collect <true|false>` — Deliver drops directly into inventory
+- `/veinbreaker exhaustion <0.0..4.0>` — Set hunger exhaustion per extra block
+
+### Multiplayer notice
+Some servers may disallow these features or flag them through anticheat checks. Check the server rules before use.
+
+Veinbreaker runs with `side = "both"`: excavation runs authoritatively on the server, and the through-wall 3D block preview is automatically suppressed whenever the server disables the mod (`/veinbreaker toggle`, synced to clients via `veinbreaker:config`).
+
+### License
+MIT — original code and icon by `markinhozz1`.
+"""
+authors = ["markinhozz1"]
+owners = ["markinhozz1"]
+owner_ids = [38191703]
+license = "MIT"
+source = "https://github.com/markinhozz1/veinbreaker-horizon"
+icon = "icons/veinbreaker.png"
+categories = ["game-mechanics", "utility"]
+tags = ["veinminer", "ultimine", "mining", "excavation", "tunnel", "qol"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-29"
+game = "26.3"
+file = "veinbreaker.hmod"
+sha256 = "d123e90b56beb070ef10af1b4d664e8d06c867e1461ca7dba91798a2fc5a17b3"
+changelog = "Initial release: 7 excavation shapes, live 3D block previews, HUD overlay, tool-safe durability, hunger exhaustion, grouped drops, right-click AoE tool actions, and en_us/pt_br translations."
