@@ -1,19 +1,21 @@
 id = "polytone_plus"
 kind = "native-mod"
 name = "Polytone Plus"
-summary = "Extends Horizon's built-in Polytone support: expression colormaps, weather emitters, post shaders, global expressions, lens flare, block sounds and map colors."
+summary = "Extends Horizon's Polytone support: inline & color_modifier colormaps, lightmaps, post shaders, global expressions, lens flare, emitters, sounds, map colors."
 description = """
 A clean-room, MIT-licensed native client mod that extends Horizon's built-in `horizon-polytone` resource-pack support so advanced Polytone resource packs (including Visual Effects+) work seamlessly.
 
 ## What it adds
-- **Expression-only colormaps & legacy dimension colormaps**: Resolves string-expression `polytone/colormaps/**.json` definitions (with no `.png` backing image, such as dynamic day/night/rain biome sky, fog, and cloud colors) directly into `biome_modifiers` and `dimension_modifiers`, expanding `o.biomeIndex(...)` via `biome_id_mappers` and forwarding legacy `fog_colormap` / `sky_colormap` fields.
-- **Custom particle `force_spawn` & weather emitters**: Honors Polytone's `force_spawn: true` flag and invisible emitter particles via a `ParticleEngine::add_with` hook so rain and weather emitters still spawn regardless of the Particles setting or 32-block limiter.
+- **`color_modifier` & inline colormaps**: Synthesizes real RGBA8 PNG strips + `biome_id` definitions in pure Rust for `color_modifier.color` biome-index colormaps, extracts inline colormap objects from `colors.json`, `block_modifiers`, `fluid_modifiers`, `custom_particles`, and `particle_modifiers`, and rewrites `x_axis`/`y_axis` expressions on PNG colormaps.
+- **Expression-only colormaps & legacy dimension colormaps**: Resolves string-expression `polytone/colormaps/**.json` definitions (with no `.png` backing image, such as dynamic day/night/rain biome sky, fog, and cloud colors) directly into `biome_modifiers`, `dimension_modifiers`, and `fluid_modifiers`, expanding `o.biomeIndex(...)` via `biome_id_mappers` and forwarding legacy `fog_colormap` / `sky_colormap` fields.
+- **Polytone `lightmaps` & OptiFine `color.properties`**: Bridges `polytone/lightmaps/**.png` into Horizon's native `optifine/lightmap/world{0,-1,1}.png` slots, and mirrors `optifine/color.properties` into `polytone/color.properties` when absent.
+- **Custom particle `force_spawn`, weather emitters, GPU rain & wind sprites**: Honors Polytone's `force_spawn: true` flag, invisible emitters, and custom particles within 64 blocks via `ParticleEngine::add_with`, maps object-form `rotation_mode` cleanly, replaces procedural wind marker squares with drawn sprites, and adds CPU fallback physics/visibility for GPU rain.
 - **`polytone/post_shaders/**.json`**: Mirrors modern `post_shaders` definitions into Horizon's `post_chains` pipeline (e.g. biome screen effects such as desert and mud storms).
-- **`polytone/global_expressions/**.json` & `g.value(...)`**: Parses pack global expressions and expands `g.value('...')` references (including multi-statement globals) into Horizon-compatible expressions.
+- **`polytone/global_expressions/**.json` & `g.value(...)`**: Parses pack global expressions and expands `g.value('...')` references (including multi-statement globals) across post chains, `shader_modifiers/core/text.json`, colormaps, modifiers, and particles.
 - **`post_effect/end_of_frame.json` + `polytone/shader_modifiers/post/**.json`**: Wires end-of-frame post chains (such as sun and moon lens flare) and their per-frame expression uniforms into Horizon's `PolytonePost` GPU pipeline, aliasing `core/screenquad.vsh` to 26.4's `core/screentriangle.vsh`.
-- **Core shader uniform compatibility**: Converts extra Polytone uniform blocks in `shaders/core/{sky,stars,entity,item}.{vsh,fsh}` and their `#include`d pack headers into clean local GLSL fallbacks, neutralizing duplicate frozen celestials when `PolyGlobals` is unavailable.
-- **Expression compatibility**: Adapts methods absent from Horizon's `FrameHost` (`p.canSeeSky()`, `c.skyLight()`, `c.fluid()`) and `ParticleHost` (`o.inWater()`, `o.flying()`, `c.pitch()`, `c.yaw()`, `hasBlockTag(...)`, `colormap(...)`) so boat splashes, water impact rings, petals, and biome screen shaders evaluate cleanly.
-- **`polytone/sound_events.csv` & `fluid_modifiers`**: Supplements missing `sounds.json` entries for packs declaring `sound_events.csv`, and forwards colormap/expression-based fluid fog modifiers to environment attributes.
+- **Core shader uniform compatibility**: Converts extra Polytone uniform blocks in `shaders/core/{sky,stars,block,entity,item,particle}.{vsh,fsh}` and their `#include`d pack headers into clean local GLSL fallbacks, neutralizing duplicate frozen celestials in sky shaders.
+- **Expression compatibility**: Adapts methods absent from Horizon's `FrameHost` (`p.canSeeSky()`, `c.skyLight()`, `c.fluid()`) and `ParticleHost` (`o.inWater()`, `o.flying()`, `c.pitch()`, `c.yaw()`, `hasBlockTag(...)`, `colormap(...)`) across `custom_particles`, `particle_modifiers`, `entity_modifiers`, `block_modifiers`, and `colors.json` `particle.*`.
+- **`polytone/sound_events.csv` & `fluid_modifiers`**: Supplements missing `sounds.json` entries for packs declaring `sound_events.csv`, and forwards non-flat fluid fog colormaps and `fog_radius` expressions into Horizon-native environment attributes.
 - **Block `sound_type` & `map_color` modifiers**: Reads `sound_type` and `map_color` from `polytone/block_modifiers/**.json` and applies them through Horizon's native block-sound and map-color hooks (hex colors matched against the game's runtime `MAP_COLORS` palette).
 
 ## Good to know
@@ -29,6 +31,14 @@ source = "https://github.com/NikitaRTN/polytone-plus"
 icon = "icons/polytone_plus.png"
 categories = ["decoration", "utility"]
 tags = ["resource-packs", "polytone", "visuals", "shaders", "particles", "client-side"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "polytone_plus-0.2.0.hmod"
+sha256 = "8827e58dfba123ccb889306bb34f628b6392543eca778cda714521539f804c94"
+changelog = "Synthesize real RGBA8 PNG strips and biome_id definitions in pure Rust for color_modifier.color biome-index colormaps; extract inline colormap objects across colors.json, block_modifiers, fluid_modifiers, custom_particles, and particle_modifiers; rewrite PNG colormap x_axis/y_axis, particle_modifiers, colors.json particle.*, and shader_modifiers/core/text.json expressions; fix fluid_modifiers fog_colormap forwarding to use direct Horizon-native colormap IDs; bridge polytone/lightmaps/**.png to optifine/lightmap/world{0,-1,1}.png and optifine/color.properties to polytone/color.properties; add smart native fallback for object-form particle rotation_mode."
 
 [[versions]]
 version = "0.1.4"
