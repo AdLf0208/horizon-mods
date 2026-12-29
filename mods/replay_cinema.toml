@@ -1,0 +1,56 @@
+id = "replay_cinema"
+kind = "native-mod"
+name = "Replay Cinema"
+summary = "A replay editor with speed and time-of-day keyframes that renders your shots to MP4 video."
+description = """
+Record your play, film it again from any angle, and render it to an MP4.
+
+Built on [Replay Studio](https://github.com/Joansitoh/replay-studio) by Joansitoh and the Horizon contributors (MIT), Horizon's official replay editor. This is not the official Replay Studio, and they don't endorse it. **Use one or the other:** both open with F8.
+
+It adds:
+
+- **Video export** at 1080p, 1440p or 4K, 60 fps, every frame rendered in full however slow the computer is.
+- **Speed keyframes**, for slow motion and fast forward that ease in and out.
+- **Time-of-day keyframes**, to move the sun during a shot.
+- **Smoother camera paths**, copy and paste, undo and redo, and marks for the part to export.
+
+## Use
+
+1. **F8** opens the recordings. Record, play, stop, then open the recording.
+2. Fly with **F**, and add camera keyframes with **K**.
+3. Add speed and time-of-day keyframes on the timeline. **I** and **O** mark where the export starts and ends.
+4. **Export** in the top bar. The video goes to `exports/` in the game folder.
+
+## What it starts and writes
+
+- An export starts a **second, hidden copy of the game** that plays the replay and renders it. It works in a temporary folder under `exports/`, which links your resource packs and mods and copies your options, and which is removed at the end.
+- The hidden game runs **ffmpeg**, which you need to have installed, with x264.
+- "Open Exports Folder" starts your file manager.
+- The mod makes no network calls of its own.
+
+## Limits
+
+- Tested on Linux only. The Windows and macOS code paths have never been run.
+- No sound in the video.
+- One export holds about 3 minutes at 1080p60, 1 min 40 s at 1440p60 or 45 s at 4K60. 4K has not been tested.
+
+## Multiplayer
+
+The free camera works only while you watch a replay, never in a live world. Some servers still disallow replay tools, and an anticheat may flag them: check the server's rules first.
+"""
+authors = ["foxena"]
+owners = ["foxena"]
+owner_ids = [94677097]
+license = "MIT"
+source = "https://github.com/foxena/replay-cinema-horizon"
+icon = "icons/replay_cinema.png"
+categories = ["utility"]
+tags = ["replay", "recording", "camera", "cinematic", "video"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "replay_cinema-1.0.0.hmod"
+sha256 = "9c44199c486fe6cb703fa4c4171b7e52df16b7123fd28a3f2e4806bb2a2ab71c"
+changelog = "First release. For Minecraft 26.4.1, pinned to Horizon Nightly a397cae (a397caeaceaf33013856fcc42e439022effa5edb). Its 36 unit tests pass, cargo horizon-mod check passes on this file, and the launcher native-build compiles both mixin helpers against that build (native-a397cae-55bb4da8b0f1), which then exported a 521-frame 1080p60 video in game on Linux."
