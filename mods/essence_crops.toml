@@ -1,0 +1,40 @@
+id = "essence_crops"
+kind = "mod"
+name = "Essence Crops"
+summary = "Grow your resources! 136 essence crops, Infusion & Awakening Altars with 3D pedestal displays, 55 augments, Growth Accelerators, and 9 functional stations."
+description = """
+An unofficial Horizon (Rust/WASM, API 0.2) port and rebrand of [Mystical Agriculture](https://github.com/BlakeBr0/MysticalAgriculture) (8.0.30, MIT License).
+
+### Features
+- **136 essence crops** (58 Vanilla/MA/AE2/Create + 78 modded crops with safe fallbacks), real `age = 0..7` progression, pre-tinted textures, and right-click harvest.
+- **72 static blocks**: ores (`Inferium`, `Prosperity`, `Soulium` + deepslate), `Soulstone` variants, `Witherproof` blocks, 5 tiers of `Essence Farmland`, 6 tiers of `Growth Accelerator` (up to 60 blocks vertical range), and 9 functional stations.
+- **Infusion & Awakening Altars**: 190 Infusion recipes and 18 Awakening recipes, usable via GUI or physical multiblock activated with the `Wand`, with floating 3D `item_display` renders on pedestals and Essence Vessels.
+- **55 active Augments** installed via the `Tinkering Table` (`minecraft:custom_data.ma_augments`): passive effects, flight, step assist, no fall damage, Mining AoE, Tilling AoE, Pathing AoE, and Attack AoE.
+- **Machines & progression**: `Enchanter` (41 real `minecraft:stored_enchantments` books), `Seed Reprocessor` (136 recipes), `Soul Extractor` (39 recipes), `Soulium Spawner` (22 recipes), `Harvester` (9x9), `Soulium Dagger + Soul Jar`, `Experience Droplets/Capsules`, and `Infusion Crystal` (1,000 uses) / `Master Infusion Crystal` (infinite).
+
+### Commands
+- `/essence_crops info` — version and catalog summary
+- `/essence_crops recipes` — recipe counts across all stations
+- `/essence_crops crops` — list essence crops
+
+### Credits and licenses
+Original **Mystical Agriculture** (8.0.30) by **BlakeBr0**, licensed under **MIT** ([BlakeBr0/MysticalAgriculture](https://github.com/BlakeBr0/MysticalAgriculture)).
+
+This port (`essence_crops`) is licensed under **MIT**. Both `LICENSE` and `NOTICE` are included in the repository.
+"""
+authors = ["BlakeBr0", "markinhozz1"]
+owners = ["markinhozz1"]
+owner_ids = [38191703]
+license = "MIT"
+source = "https://github.com/markinhozz1/mysticalagriculture-horizon"
+icon = "icons/essence_crops.png"
+categories = ["game-mechanics", "magic", "equipment"]
+tags = ["essence-crops", "farming", "crops", "essence", "augments", "altar", "enchanter"]
+
+[[versions]]
+version = "8.0.30"
+published = "2026-12-29"
+game = "26.3"
+file = "essence_crops.hmod"
+sha256 = "447684ee41acfe3f9f2551dcd3e1c4ae588dd7786068b0d674276f1bfefb6df3"
+changelog = "Initial registry release as Essence Crops (essence_crops): 136 crops, 72 static blocks, 55 augments, 9 functional stations, floating 3D pedestal displays, and real Enchanter/Soul/XP mechanics."
