@@ -1,14 +1,16 @@
 id = "occultism_horizon"
 kind = "native-mod"
 name = "Occultism"
-summary = "Occultism by KliKli, ported to Horizon: ritual circles, spirits and their jobs, possessed creatures, the guide book, dimensional storage and the mineshaft."
+summary = "Occultism by KliKli, ported to Horizon (about 52.5% so far): ritual circles, spirits and their jobs, possessed creatures, the guide book and magical storage."
 description = """
 An unofficial, alpha port to Horizon of [Occultism](https://github.com/klikli-dev/occultism), the mod by KliKli ([klikli-dev](https://github.com/klikli-dev)), made with their permission. It isn't made or supported by KliKli, so please report problems [to this port](https://github.com/Dawnforger/occultism-horizon/issues), not to them. Occultism's code is MIT and some of its art is CC BY 3.0, both credited in the package's NOTICE.
+
+**How much is ported:** about **52.5%** of Occultism, the average of the feature-by-feature and per-sheet figures in the port's [parity sheet](https://github.com/Dawnforger/occultism-horizon/blob/main/docs/occultism-parity.xlsx).
 
 **What's in this alpha**
 
 - **Ritual circles.** All sixteen chalks, crafted as in Occultism, with glyphs that wear down as you use them, sacrificial bowls and a golden bowl, and Occultism's rituals and pentacles, with their sacrifices and item uses.
-- **The Dictionary of Spirits.** Occultism's guide book, with its ritual pages, pentacle previews placed in the world, and the ritual satchels that build a previewed circle for you.
+- **The Dictionary of Spirits.** Occultism's guide book, with its ritual pages, and pentacle previews placed in the world.
 - **Spirit names.** Books of binding carry their spirit's name, and what is made from them passes it on.
 - **Working foliots.** Summoned with a job and bound to a book of calling: the janitor gathers dropped items, the transporter moves stacks between containers, the lumberjack fells and replants trees, and the farmer harvests and replants crops, each bringing what it gathers to a container.
 - **Soul gems.** Capture a creature whole and let it out elsewhere.
@@ -20,6 +22,7 @@ An unofficial, alpha port to Horizon of [Occultism](https://github.com/klikli-de
 - **The Third Eye and otherworld goggles.** Raw iesnium in silver ore, otherworld logs among the oaks you chop.
 - **Dimensional storage.** The Storage Actuator in Occultism's terminal look with its crafting grid, stabilizer plates, stable wormholes, the Storage Accessor, and hoppers that pull from it.
 - **The dimensional mineshaft.** Miner spirits dig ores into it.
+- **The eldritch rituals.** Rainbow and void chalk that never wear and stand in for any glyph, the celestial and eldritch chalices that do a ritual at once, the trinity gem that holds even bosses, tier 5 stabilizers and stabilized storage, the ancient eldritch miner and its bedrock gem cluster, and Infuse with Unbreakable.
 - **Weather and time magic, and traders.** Djinni and afrit rituals that bring day, night, clear skies, rain or thunder, and spirits that trade stone for otherstone and otherrock, or gamble gems.
 - **Wild rituals.** The wild hordes, the Wild Hunt, the illager invasion and the trial breezes, whose followers shield their leader; random-animal possessions, and resurrections into allays and undead mounts.
 - **Equipment.** Silver and infused tools and armour, made infused in Occultism's upgrade rituals, the butcher knives and their extra drops, flaming paste, and silver and infused horse and nautilus armour.
@@ -27,9 +30,9 @@ An unofficial, alpha port to Horizon of [Occultism](https://github.com/klikli-de
 
 **Different from Occultism for now:** the book of calling has no screen (its mode and work area change when you use it, and its tooltip shows them); spirits take no item filters; the transporter doesn't open doors.
 
-**Not in yet:** familiars, the higher spirits' other jobs, satchels and tablets, and the dark storage blocks.
+**Not in yet:** familiars and the familiar glove, the higher spirits' other jobs, tablets, and the dark storage blocks.
 
-This is a native mod: the launcher builds it after asking you to trust its code, and it runs with your account's permissions. It contains no Minecraft code or assets. Pinned to game 26.3, Horizon SDK `0b14f8a` and horizon-mixins `e59da90`, and fits the Nightly of 2026-11-21 (`8f83e5c`); the full corresponding source is the linked repository.
+This is a native mod: the launcher builds it after asking you to trust its code, and it runs with your account's permissions. It contains no Minecraft code or assets. Pinned to game 26.4.1, Horizon SDK `0342a42` (Nightly 2026-12-25) and horizon-mixins `4b21053`; the full corresponding source is the linked repository.
 """
 authors = ["KliKli", "Dawnforger"]
 owners = ["Dawnforger"]
@@ -73,3 +76,11 @@ game = "26.3"
 file = "occultism_horizon-0.12.2-alpha.1.hmod"
 sha256 = "83089f9281a9997c2ee331b9e983e77e097bec597cee591059ff89f2eca1530d"
 changelog = "Much more of Occultism. Added: weather and time magic; otherstone, otherrock and gambler traders; the wild hordes, Wild Hunt, illager invasion and trial breezes; random-animal possessions and resurrections; flaming paste; silver and infused tools and armour, the butcher knives and their drops; large candles, golden pitayas, otherglass, the otherflower, otherrock and silver building blocks; copper, silver, dark and iesnium bowls (iesnium runs rituals four times as fast); the spirit lantern and torch; ritual particles and chalk-coloured spirit fire. Security, from the registry review: flaming paste no longer sets fire or pours lava beside the block it is used on, throws fireballs or primes TNT, and the spirit torch isn't put on walls, as none of these could go through the server's own checks (spawn protection, the world border, TNT's priming) at this SDK pin. Same id, namespace and saved worlds as 0.11.2-alpha.1."
+
+[[versions]]
+version = "0.14.1-alpha.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "occultism_horizon-0.14.1-alpha.1.hmod"
+sha256 = "b7fc4c3aa5a712c37d73c646a5df260d602746e24676caf354d01a272782fd3d"
+changelog = "Minecraft 26.4.1: pinned to Horizon Nightly 2026-12-25 (0342a42). Occultism's eldritch rituals: rainbow and void chalk, the celestial and eldritch chalices, the trinity gem, the bedrock gem cluster and the ancient eldritch miner, tier 5 stabilizers, stabilized storage and Infuse with Unbreakable. Ritual satchels build circles again, each block checked with the game's may_interact (spawn protection, the world border). Security, from the registry review: soul gems capture only for a player who may build and change the creature's block, never another player's pet, an invulnerable creature or an armor stand, and release only into the block the server checked, inside the world border (the trinity gem refuses the ender dragon); a ritual takes an ingredient only from a bowl its caster filled with that exact stack, and only while the caster may still change that bowl. Fixed: the Dictionary of Spirits and the Accessor's terminal open again; a held click no longer takes an offered item straight back; a sacrificial bowl takes any stack; an Actuator shows its fill past 32 million items. No Minecraft pictures in the package, also not recoloured: the mod makes those textures from the player's own when the game loads them, and the flames and a few blocks have new pictures. About 52.5% of Occultism is ported now. Same id, namespace and saved worlds as 0.12.2-alpha.1."
