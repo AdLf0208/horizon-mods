@@ -1,0 +1,33 @@
+id = "twerking"
+kind = "mod"
+name = "Twerk It Meal"
+summary = "Classic Skyblock twerk-to-grow mod: crouch (Shift) near saplings, crops, sugar cane, and cactus to bone-meal them."
+description = """
+A lightweight server-side sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) inspired by *Tree Growing Simulator* / *Twerk It Meal*.
+
+### Features
+- **Crouch to grow**: repeatedly pressing `Shift` near saplings, crops, bamboo, mushrooms, fungi, sugar cane, or cactus applies bone meal growth (`level.bone_meal`) with green particles (`level_event 2011`) and zero item cost.
+- **Sugar cane & cactus support**: grows vertical reeds up to `max_cane_cactus_height` (default `3`).
+- **Server config (`config/twerking-server.toml`)**: configurable `radius`, `chance`, `grow_sugar_cane_and_cactus`, and `max_cane_cactus_height`.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-twerking"
+icon = "icons/twerking.png"
+categories = ["game-mechanics", "food"]
+tags = ["skyblock", "farming", "utility"]
+screenshots = [
+  "screenshots/twerking/1.png",
+  "screenshots/twerking/2.png",
+  "screenshots/twerking/3.png",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "twerking.hmod"
+sha256 = "a9118ed07a6b132bd868ac0feea077ff2ff2fd19a54f709fde5e631b7191984c"
+changelog = "Initial release: crouch-to-grow via player_toggle_sneak, real bone meal growth for saplings/crops, sugar cane & cactus vertical growth, green particles, and server config."
