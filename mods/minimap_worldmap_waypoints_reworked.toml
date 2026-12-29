@@ -56,6 +56,14 @@ tags = ["minimap", "map", "world-map", "waypoints", "navigation", "hud", "portal
 
 
 [[versions]]
+version = "0.9.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "minimap_worldmap_waypoints_reworked-0.9.0.hmod"
+sha256 = "bba8e2fd6867522efb77416e7f6776c437a262c1dfee9339720ec4d7d8e4ffc0"
+changelog = "Adds remote player markers on both Minimap and World Map (cyan markers, ±4-block elevation arrows, clean tab-list usernames, vanilla invisibility support) and an in-game Friends list in Mod Settings (add/remove nicknames, highlight friends in green or hide them, persisted in settings.ini, 5 languages). Fixes missing maps on Hypixel (invisible barrier/light/structure_void roofs no longer exhaust the translucent depth cap, and sampler resets across proxy ClientLevel warps). Adds a visual 11-tile Player Marker selector, brighter hue-preserving terrain colors, larger minimap player icon and compact mob diamonds, wide-area corner loading without circular cutoff, and a big-world 128 MiB RAM/eviction overhaul (compact BiomeGrid, overview preservation without black holes, faster .mca caching and streaming)."
+
+[[versions]]
 version = "0.8.3"
 published = "2026-12-29"
 game = "26.4.1"
