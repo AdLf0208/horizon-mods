@@ -1,6 +1,6 @@
 """The casino on a real dedicated server: the built game runs `--dedicated` with the mod, two real clients (Alex and
 Steve, `horizon-ctl`) join it and play every game through the server's chest menus, as a stock client would.
-Run it with `SMP_PROOF=casino python3 native/tools/native.py proof --resources PATH smp` (proof.py hands over to it);
+Run it with `SMP_PROOF=casino python3 native/smp/proof.py --ctl CTL --engine ENGINE --resources PATH --out OUT` (proof.py hands over to it);
 `SMP_PROOF_HEADLESS=1` starts the clients without a GPU (no screenshots).
 
 Checked from the clients' own menus, chat, titles and action bar, and from the files the server wrote:
@@ -211,10 +211,10 @@ def blackjack(alex, out):
     return r
 
 
-def run(ctl, resources, out):
+def run(ctl, resources, out, engine=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    game = Path(ctl).with_name("horizon-client")
+    game = engine or Path(ctl).with_name("horizon-client")
     root = Path(tempfile.mkdtemp(prefix="smp-casino-proof-"))
     port = harness.free_port()
     server = harness.Server(game, resources, root / "server", port)

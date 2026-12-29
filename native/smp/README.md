@@ -605,11 +605,24 @@ tickets and protection hooks. The rules use the same world-side `horizon-smp/` d
 cd native/smp
 cargo horizon-mod check
 cargo test --locked
-horizon-launcher native-build . --instance "SMP" --trust-native-code
+horizon-launcher native-build . --server-output /path/to/export --version TAG --trust-native-code
 ```
 
-`proof.py` and `proof_casino.py` drive a game built with the mod and two clients using `horizon-ctl`. They exercise
-a dedicated server with fresh temporary worlds.
+Replace `TAG` with the installed build that matches the mod. This creates a [standalone server export](https://github.com/horizon-rust/horizon/blob/main/docs/modding/src/how-to/native-mods/12-standalone-server-export.md)
+with SMP. Choose a new output directory outside the mod source tree. Keep the engine in its export directory beside the native libraries and provenance. Use the same game
+build for the client and server, with `horizon-client` beside `horizon-ctl` and prepared resources for that build.
+From the repository root, run:
+
+```sh
+python3 native/smp/proof.py --ctl /path/to/horizon-ctl --engine /path/to/export/horizon-engine --resources /path/to/resources --out /path/to/proof-output
+SMP_PROOF=casino python3 native/smp/proof.py --ctl /path/to/horizon-ctl --engine /path/to/export/horizon-engine --resources /path/to/resources --out /path/to/casino-output
+```
+
+The main proof covers SMP alone. To include the staff integration checks for reports, last positions, inventory
+inspection and vanish (including SMP's hiding behavior), run the main proof again with `SMP_PROOF_STAFF=1` and
+an engine containing both SMP and staff-tools. The casino proof needs SMP only. `SMP_PROOF=rtp` and
+`SMP_PROOF=claims` select the other focused proofs. The clients run offscreen in fresh temporary worlds and
+logs and screenshots go in the requested output directory. These commands do not build either binary.
 
 ## The official server's engine
 
@@ -619,7 +632,7 @@ The server runs `horizon-server` as usual, with `[engine] path` pointing at a ga
 horizon-launcher native-build native/smp --server-output ./smp-engine --trust-native-code
 ```
 
-exports a standalone dedicated-server engine into `./smp-engine` (point `[engine] path` there), built against the
+exports a standalone dedicated-server engine into `./smp-engine` (set `[engine] path` to the absolute path of its `horizon-engine` executable), built against the
 prebuilt game of the commit `horizon-mod.toml` pins. It reads and changes no instance; `--instance` is the other
 route, for a client instance's build, and the two flags can't be combined. When to deploy it on the official
 server is the owners' decision.

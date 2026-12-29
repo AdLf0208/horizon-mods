@@ -27,8 +27,8 @@ Steve, `horizon-ctl --offscreen`) join it. Checked from the clients' own chat an
 - a farm's dump with no daily cap: 1,000 wheat (more than the old 640 a day) sold over four minutes, each minute's
   sale stopped by the 5% band, the price lower after each, and /worth showing no daily limit;
 - the web pages (web/market.json, web/economy.json) sent gzipped with the token to a stand-in for Kira;
-- /invsee: an operator takes a stack from an offline player's saved inventory, logged before the move and summed up in
-  staff.log;
+- with staff-tools: /invsee: an operator takes a stack from an offline player's saved inventory, logged before the move and summed up in
+  staff-tools staff.log;
 - the emergency switches: an operator turns the market off (its commands refuse), then everything but land
   protection (the economy refuses, the sidebar goes), then everything on again, each in audit.log;
 - nicknames, for operators only: a player can't pick one; an operator's refused ones (a player's name, too short, a
@@ -36,10 +36,9 @@ Steve, `horizon-ctl --offscreen`) join it. Checked from the clients' own chat an
   it off;
 - /rtp: refused in the Nether; in the Overworld the player lands 500 to 10,000 blocks from the spawn on solid ground
   (and stays there), a second /rtp is refused with the time left (5 minutes), and the chunk it held loaded is let go;
-- /smpadmin: a player who leaves has where he stood kept in last_positions.json; an operator reads his homes and
-  where he left while he is off, and a claim with who is trusted; a player gets vanilla's unknown command;
-- /report: a reason is needed; the report reaches the operator on and reports.log, a second one within two minutes is
-  refused; /reports and /ledger (one player's coin movements, the server's coins by hour) answer the operator only.
+- /smpadmin: an operator reads a player's homes and a claim with who is trusted;
+- /ledger answers operators only; with staff-tools, /staff lastpos tracks a player who leaves and /report and
+  /reports check delivery, persistence, permission and cooldown; /vanish checks SMP hides vanished players.
 
 `SMP_PROOF=rtp` runs one /rtp alone on a normal (not flat) world's fresh land instead, and what it cost the server's
 ticks: a performance report (`horizon-report`) over the search and landing against one over the same time before it.
@@ -50,6 +49,7 @@ The casino has its own proof (proof_casino.py): `SMP_PROOF=casino` runs it inste
 
 Everything runs in fresh temporary folders (the server's, each client's home, launcher and XDG folders), no audio.
 """
+import argparse
 import gzip
 import http.server
 import json
@@ -110,7 +110,7 @@ def scratch_env(root):
 
 
 class Server:
-    """`horizon-client --dedicated --nogui` in a scratch server folder, its console on stdin."""
+    """`horizon-engine --dedicated --nogui` in a scratch server folder, its console on stdin."""
 
     def __init__(self, game, resources, folder, port, properties=None):
         self.folder, self.lines, self.game, self.resources, self.port = folder, [], game, resources, port
@@ -437,12 +437,12 @@ def report(server, seconds):
     raise AssertionError(f"no report after {seconds} s: {server.lines[-20:]}")
 
 
-def rtp_alone(ctl, resources, out):
+def rtp_alone(ctl, resources, out, engine=None):
     """SMP_PROOF=rtp: one /rtp on a normal world's fresh land (view distance 8, as the official server), with the
     ticks' cost: a 30 s report from the /rtp on, against a 30 s report just before it."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    game = Path(ctl).with_name("horizon-client")
+    game = engine or Path(ctl).with_name("horizon-client")
     root = Path(tempfile.mkdtemp(prefix="smp-rtp-"))
     port = free_port()
     server = Server(game, resources, root / "server", port, {"level-type": "minecraft\\:normal", "view-distance": "8",
@@ -488,9 +488,8 @@ def rtp_alone(ctl, resources, out):
         shutil.rmtree(root, ignore_errors=True)
 
 
-def reports_and_ledger(server, alex, steve, data):
-    """/report (Steve, a player) reaches Alex (an operator) and reports.log; a reason is needed and two minutes pass
-    between reports; /reports and /ledger answer operators only; /ledger reads the coin movements audit.log holds."""
+def reports(server, alex, steve, data):
+    """Staff-tools reports reach staff, are persisted and respect the cooldown."""
     r = {}
     r["no_reason"] = steve.say("/report Alex")
     assert any("Say why: /report <player> <reason>" in l for l in r["no_reason"]), r
@@ -503,9 +502,17 @@ def reports_and_ledger(server, alex, steve, data):
     assert any("before your next report." in l for l in r["again"]), r
     saved = [json.loads(l) for l in (data / "reports.log").read_text().splitlines()]
     assert len(saved) == 1 and saved[0]["reason"] == "proof report" and saved[0]["by_name"] == "Steve", saved
-    assert any("[smp] report by Steve on Alex: proof report" in l for l in server.lines), server.lines[-20:]
+    assert any("[staff-tools] report: Steve reported Alex: proof report" in l for l in server.lines), server.lines[-20:]
     r["reports"] = alex.say("/reports")
     assert any("Steve reported Alex: proof report" in l for l in r["reports"]), r
+    r["not_op_reports"] = steve.say("/reports")
+    assert not any("Reports, newest first" in l for l in r["not_op_reports"]), r
+    return r
+
+
+def ledger(alex, steve):
+    """SMP ledger answers operators and reads the coin movement audit."""
+    r = {}
     r["not_op"] = steve.say("/ledger")
     assert not any("Coin movements" in l for l in r["not_op"]), r
     r["ledger"] = alex.say("/ledger Steve")
@@ -556,30 +563,38 @@ def claims(server, alex, steve):
     return r
 
 
-def smpadmin(alex, steve, data, port, ctl, resources, root):
-    """/smpadmin: Steve leaves and where he stood is kept in last_positions.json; Alex (an operator) reads Steve's
-    homes and where he left while he is off, and their own claim with Steve trusted; Steve, back on, gets vanilla's
-    unknown command."""
+def saved_positions(path):
+    if not path.is_file():
+        return {}
+    return {v["name"]: v for v in json.loads(path.read_text()).values()}
+
+
+def smpadmin(alex, steve, staff_data, port, ctl, resources, root):
+    """SMP homes and claims, plus staff-tools last positions when requested."""
     r = {}
     dim, at, _ = where(steve)
+    if staff_data is not None:
+        path = staff_data / "last_positions.json"
+        previous = saved_positions(path).get("Steve", {}).get("at", -1)
     steve.quit()
-    path, kept = data / "last_positions.json", {}
-    for _ in range(40):
-        time.sleep(0.5)
-        if path.is_file():
-            kept = {v["name"]: v for v in json.loads(path.read_text()).values()}
-            if "Steve" in kept:
+    if staff_data is not None:
+        for _ in range(40):
+            time.sleep(0.5)
+            kept = saved_positions(path)
+            steve_kept = kept.get("Steve")
+            if steve_kept and steve_kept["at"] > previous:
                 break
-    r["kept"] = kept
-    steve_kept = kept.get("Steve")
-    assert steve_kept and steve_kept["dimension"] == dim, (r, dim)
-    assert near([steve_kept["x"], steve_kept["y"], steve_kept["z"]], at), (r, at)
+        r["kept"] = kept
+        assert steve_kept and steve_kept["at"] > previous, (r, previous)
+        assert steve_kept["dimension"] == dim, (r, dim)
+        assert near([steve_kept["x"], steve_kept["y"], steve_kept["z"]], at), (r, at)
     r["homes"] = alex.say("/smpadmin homes Steve")
     assert any("Steve's homes (1 of 1):" in l for l in r["homes"]), r
     assert any(l.strip().startswith("base: overworld ") for l in r["homes"]), r
-    r["lastpos"] = alex.say("/smpadmin lastpos steve")
-    assert any("Steve last left " in l and " ago) at " in l for l in r["lastpos"]), r
-    assert not any("is on now" in l for l in r["lastpos"]), r
+    if staff_data is not None:
+        r["lastpos"] = alex.say("/staff lastpos steve")
+        assert any("Steve last left " in l and " ago) at " in l for l in r["lastpos"]), r
+        assert not any("is on now" in l for l in r["lastpos"]), r
     r["claims"] = alex.say("/smpadmin claims Alex")
     assert any("Alex's claims: 1 chunk in 1 area" in l for l in r["claims"]), r
     assert any(l.strip() == "Overworld:" for l in r["claims"]), r
@@ -590,11 +605,13 @@ def smpadmin(alex, steve, data, port, ctl, resources, root):
     steve = Client(ctl, resources, "Steve3", root)
     steve.name = "Steve"
     steve.join(port)
-    r["on_now"] = alex.say("/smpadmin lastpos Steve")
-    assert any("Steve is on now: " in l for l in r["on_now"]), r
-    r["player"] = steve.say("/smpadmin lastpos Alex")
-    assert not any("last left" in l or "is on now" in l for l in r["player"]), r
-    assert any("Unknown or incomplete command" in l for l in r["player"]), r
+    if staff_data is not None:
+        r["on_now"] = alex.say("/staff lastpos Steve")
+        assert any("Steve is on now: " in l for l in r["on_now"]), r
+        r["player"] = steve.say("/staff lastpos Alex")
+        assert not any("last left" in l or "is on now" in l for l in r["player"]), r
+    r["smp_player"] = steve.say("/smpadmin homes Alex")
+    assert any("Unknown or incomplete command" in l for l in r["smp_player"]), r
     return r, steve
 
 
@@ -916,7 +933,7 @@ def shop(server, alex):
 
 def invsee(alex, data):
     """Alex, an operator, opens offline Steve's inventory (his saved file): his 5 torches are there; a click takes
-    them whole into hers, logged before the move (audit.log) and summed up in staff.log when she closes it."""
+    them whole into hers, logged before the move and summed up in staff-tools staff.log when she closes it."""
     results = {}
     before = alex.count("minecraft:torch")
     alex.say("/invsee Steve")
@@ -932,9 +949,12 @@ def invsee(alex, data):
     assert all(e["item"] != "minecraft:torch" for slot, e in alex.menu().items() if slot < 41), alex.menu()
     alex.click(300 + 53)  # close
     time.sleep(1)
-    staff = (data / "staff.log").read_text()
-    results["staff"] = staff.strip().splitlines()[-1]
-    assert "Steve" in staff and "5 torch" in staff, staff
+    staff = [json.loads(line) for line in (data / "staff.log").read_text().splitlines()]
+    took = [entry for entry in staff if entry["action"] == "invsee-take"]
+    summary = [entry for entry in staff if entry["action"] == "invsee-summary"]
+    assert len(took) == 1 and took[0]["target_name"] == "Steve" and took[0]["detail"] == "5 minecraft:torch", took
+    assert summary and summary[-1]["target_name"] == "Steve" and "5" in summary[-1]["detail"] and "torch" in summary[-1]["detail"], summary
+    results["staff"] = summary[-1]
     return results
 
 
@@ -1144,14 +1164,14 @@ def vanish(server, alex, steve, out):
     r["refused"] = steve.say("/vanish")
     assert any("Unknown" in l or "Only operators" in l or "permission" in l for l in r["refused"]), r
     r["vanish"] = alex.say("/vanish")
-    assert any("You vanished" in l for l in r["vanish"]), r
+    assert any("Vanished." in l and "Only staff can see you" in l for l in r["vanish"]), r
     time.sleep(2.5)
     # Over a few seconds, not just once: the line never lapses.
     r["actionbar"] = []
     for _ in range(4):
         r["actionbar"].append(actionbar(alex))
         time.sleep(1)
-    assert all(s == "Vanished: only operators see you" for s in r["actionbar"]), r
+    assert all(s == "Vanished" for s in r["actionbar"]), r
     # On the action bar only: nothing in the middle of the screen.
     assert "Vanished" not in centre(alex), r
     assert "Vanished" not in actionbar(steve), r
@@ -1165,7 +1185,7 @@ def vanish(server, alex, steve, out):
     r["tpa"] = steve.say("/tpa Alex")
     assert any("Alex is not on." in l or "Alex isn't on." in l for l in r["tpa"]), r
     r["list"] = alex.say("/vanish list")
-    assert any("Vanished: Alex." in l for l in r["list"]), r
+    assert any("Vanished: Alex" in l for l in r["list"]), r
     r["back"] = alex.say("/vanish")
     assert any("You are visible again." in l for l in r["back"]), r
     time.sleep(3)
@@ -1191,7 +1211,7 @@ def health_at(c, x, z, kind="cow"):
     return near[0]["health"] if near else 0
 
 
-def claims_alone(ctl, resources, out):
+def claims_alone(ctl, resources, out, engine=None):
     """SMP_PROOF=claims: Alex claims a chunk and Steve, never trusted until the end, tries every way in from outside:
     a block placed and fire lit against its border, a dispenser's water and arrows, a snowball on an end crystal, an
     ender pearl, TNT by its animals and frames, shears on its sheep; each with a control that works outside (or for
@@ -1199,7 +1219,7 @@ def claims_alone(ctl, resources, out):
     3 s, never for one's own name, none once /pingsound is off."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    game = Path(ctl).with_name("horizon-client")
+    game = engine or Path(ctl).with_name("horizon-client")
     root = Path(tempfile.mkdtemp(prefix="smp-claims-"))
     port = free_port()
     server = Server(game, resources, root / "server", port)
@@ -1414,21 +1434,21 @@ def claims_alone(ctl, resources, out):
         shutil.rmtree(root, ignore_errors=True)
 
 
-def run(ctl, resources, out):
+def run(ctl, resources, out, engine=None):
     if os.environ.get("SMP_PROOF") == "casino":
         # The casino's own proof (proof_casino.py), apart: it plays its games for a few minutes.
         import importlib.util
         spec = importlib.util.spec_from_file_location("smp_proof_casino", Path(__file__).with_name("proof_casino.py"))
         casino = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(casino)
-        return casino.run(ctl, resources, out)
+        return casino.run(ctl, resources, out, engine)
     if os.environ.get("SMP_PROOF") == "rtp":
-        return rtp_alone(ctl, resources, out)
+        return rtp_alone(ctl, resources, out, engine)
     if os.environ.get("SMP_PROOF") == "claims":
-        return claims_alone(ctl, resources, out)
+        return claims_alone(ctl, resources, out, engine)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    game = Path(ctl).with_name("horizon-client")
+    game = engine or Path(ctl).with_name("horizon-client")
     root = Path(tempfile.mkdtemp(prefix="smp-proof-"))
     port = free_port()
     server = Server(game, resources, root / "server", port)
@@ -1437,6 +1457,7 @@ def run(ctl, resources, out):
     results = {}
     try:
         data = server.folder / "world" / "horizon-smp"
+        staff_data = server.folder / "horizon-mod-data" / "staff_tools" if os.environ.get("SMP_PROOF_STAFF") == "1" else None
         data.mkdir(parents=True)
         (data / "config.json").write_text(json.dumps({"gambling": {"enabled": True, "cooldown_seconds": 20,
                                                                          "lottery_seconds": 30},
@@ -1467,8 +1488,8 @@ def run(ctl, resources, out):
         time.sleep(2)
         config = json.loads((data / "config.json").read_text())
         results["config_keys"] = sorted(config)
-        assert results["config_keys"] == ["auction", "board", "casino", "claims", "currency", "gambling", "market", "nicks", "places", "presence", "report", "reports", "shop",
-                                          "starting_balance", "web"], config
+        assert results["config_keys"] == ["auction", "board", "casino", "chunk_loaders", "claims", "currency", "gambling", "market", "nicks", "places", "presence", "report", "shop", "starting_balance", "teams",
+                                          "web"], config
         results["welcome"] = steve.chat()
         assert any("Welcome to the server, Steve!" in l for l in results["welcome"]), results["welcome"]
         assert any("1. Be respectful to everyone." in l for l in results["welcome"]), results["welcome"]
@@ -1535,14 +1556,17 @@ def run(ctl, resources, out):
         results["places"] = places(server, alex, steve)
         results["rtp"] = rtp(server, steve, data)
         results["claims"] = claims(server, alex, steve)
-        results["smpadmin"], steve = smpadmin(alex, steve, data, port, ctl, resources, root)
-        results["reports_and_ledger"] = reports_and_ledger(server, alex, steve, data)
+        results["smpadmin"], steve = smpadmin(alex, steve, staff_data, port, ctl, resources, root)
+        results["ledger"] = ledger(alex, steve)
+        if staff_data is not None:
+            results["staff_reports"] = reports(server, alex, steve, staff_data)
         results["world_guard"] = world_guard(server, alex, steve)
         results["board"] = board(alex, steve, out)
         results["polish"] = polish(server, alex, steve, out)
         results["presence"] = presence(server, alex, steve)
         results["nicks"] = nicks(server, alex, steve, out)
-        results["vanish"] = vanish(server, alex, steve, out)
+        if staff_data is not None:
+            results["staff_vanish"] = vanish(server, alex, steve, out)
         results["coinflip"], alex_wins = coinflips(alex, steve)
         results["lottery"], alex_lotto = lottery(alex, steve, alex_wins)
         alex_after = 415 + (100 if alex_wins else -100) + (20 if alex_lotto else -30)
@@ -1593,7 +1617,8 @@ def run(ctl, resources, out):
         spent, results["market"] = market(server, alex, out, data)
         farmed, results["farm"] = farm(server, alex)
         added += farmed
-        results["invsee"] = invsee(alex, data)
+        if staff_data is not None:
+            results["staff_invsee"] = invsee(alex, staff_data)
         results["switches"] = switches(alex, data)
         sent = {path: (auth, doc) for path, auth, doc in receiver.got}
         results["pushed"] = sorted(sent)
@@ -1612,13 +1637,11 @@ def run(ctl, resources, out):
         # The old Treasury pool is gone; no fee or tax took anything.
         assert "treasury" not in economy.get("pools", {}), economy.get("pools")
         audit = [json.loads(l) for l in (data / "audit.log").read_text().splitlines()]
-        took = [a for a in audit if a["kind"] == "invsee_take"]
-        assert [(a["item"], a["count"], a["inventory"]) for a in took] == [("minecraft:torch", 5, "inventory")], took
         switched = [(a["kind"], a["parts"]) for a in audit if a["kind"].startswith("switch_")]
         assert [k for k, _ in switched] == ["switch_off", "switch_off", "switch_on"], switched
         assert switched[0][1] == ["market"] and "claims" not in switched[1][1], switched
         assert not json.loads((data / "switches.json").read_text())["off"], "everything on again"
-        kinds = [a["kind"] for a in audit if not a["kind"].startswith(("invsee_", "switch_"))]
+        kinds = [a["kind"] for a in audit if not a["kind"].startswith("switch_")]
         shop_kinds = ["eco_give", "buy 1 minecraft:iron_ingot", "buy 64 minecraft:cobblestone",
                       "sell 1 minecraft:iron_ingot", "sell 1 minecraft:iron_ingot", "sell 9 minecraft:diamond", "buy 1 minecraft:diamond",
                       *["sell 250 minecraft:wheat"] * 4]
@@ -1634,3 +1657,20 @@ def run(ctl, resources, out):
         if server.__dict__.get("process") and server.process.poll() is None:
             server.process.kill()
         shutil.rmtree(root, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Run the SMP proof against prepared binaries and resources")
+    parser.add_argument("--ctl", required=True, type=Path, help="path to horizon-ctl (horizon-client must be beside it)")
+    parser.add_argument("--engine", required=True, type=Path, help="path to the exported server engine with SMP")
+    parser.add_argument("--resources", required=True, type=Path, help="prepared Minecraft resources directory")
+    parser.add_argument("--out", required=True, type=Path, help="directory for logs and screenshots")
+    args = parser.parse_args()
+    ctl, resources, out = args.ctl.resolve(), args.resources.resolve(), args.out.resolve()
+    engine = args.engine.resolve()
+    for binary in (ctl, ctl.with_name("horizon-client"), engine):
+        if not binary.is_file() or not os.access(binary, os.X_OK):
+            parser.error(f"not an executable file: {binary}")
+    if not resources.is_dir():
+        parser.error(f"resources directory not found: {resources}")
+    run(ctl, resources, out, engine)

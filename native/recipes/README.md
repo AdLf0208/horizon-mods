@@ -16,7 +16,9 @@ launcher builds into the game. It keeps the settings of earlier versions: the sa
 (`horizon-mods/.horizon-mod-data/recipes/give`) and the same keys (`key.recipes.recipe`, `key.recipes.uses` in
 `horizon-mods.txt`).
 
-## Install
+## Install (historical)
+
+The following describes the retired launcher workflow and does not work with current launchers.
 
 In the Horizon launcher: Mods → Recipes → Install, then **Build** on the same page (once built, switch it
 on or off in the game under Options → Mods). The
@@ -27,8 +29,8 @@ launcher downloads its own Rust and builds the game with your native mods; see H
 
 The bundle hooks only Horizon's native hook points (`crates/horizon-client/src/game/native_hooks.rs`), which keep
 their names and signatures across releases. It needs the item panel and the recipe tables, so `compatibility.json`
-names version 2 (`"hooks": 2`): the launcher builds Recipes on any Horizon with that version or a later one, the
-player's own game by default, together with any other mod. `horizon_revision` is only the commit it was last tested
+names version 2 (`"hooks": 2`): the former launcher built Recipes for compatible Horizons, the
+player's own game by default, together with other mods. `horizon_revision` is only the commit it was last tested
 on.
 
 | File | What it is |
@@ -37,9 +39,12 @@ on.
 | `mixins/recipes/runtime.rs` | The viewer: search, pages per station, history, and its tests; added to the game as `game::official_recipes`, and this crate's library |
 | `mixins/recipes/glue.rs` | The viewer's edges in the game (`game::official_recipes_glue`): the game's tables and panel events in, the panel, give and place out |
 | `mixins/recipes/*.rs` | One small helper per hook |
-| `proof.py` (with `../tools/game.py`) | The proof: the built game driven with `horizon-ctl --offscreen` on fresh, temporary data |
+| `proof.py` (formerly with `../tools/game.py`) | Historical proof: drove the built game with `horizon-ctl --offscreen` on fresh, temporary data |
 
-## Build and prove
+## Build and prove (historical)
+
+These commands document the retired workflow. `native/tools/native.py` and its shared game runner are no
+longer in this repository, so the check, package and proof commands cannot run from this checkout.
 
 ```sh
 (cd native/recipes && cargo test)                    # the viewer
@@ -49,8 +54,8 @@ python3 native/tools/native.py package recipes       # native/target/recipes-<ve
 python3 native/tools/native.py proof recipes --resources /path/to/.local/horizon-client/26.3
 ```
 
-The proof needs resources prepared from your own Minecraft 26.3 (`horizon-prepare`); none are in this repository.
-It seeds an earlier version's setting ("Click gives items" on) in a temporary game folder, checks that Options > Mods
+The historical proof needed resources prepared from your own Minecraft 26.3 (`horizon-prepare`); none are in this repository.
+It seeded an earlier version's setting ("Click gives items" on) in a temporary game folder, checks that Options > Mods
 shows the mod, its keys and the setting, then opens the inventory: the panel shows items, a click on one in creative
 mode gives it, and with the setting turned off the same click opens its recipe page.
 
