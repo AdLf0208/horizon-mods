@@ -1,0 +1,55 @@
+id = "shared_soul"
+kind = "native-mod"
+name = "Shared Soul"
+summary = "Co-op mod where all players share the same health, hunger, inventory, armor, XP, effects and Ender Chest. If one dies, everyone dies."
+description = """
+Shared Soul is a co-op mod that makes every player in the world share the same health, hunger, inventory and more. You all still walk around, build and fight on your own.
+
+**What all players share**
+
+- Health and absorption: if one player takes damage, everyone loses health
+- Hunger and saturation: if one player eats, everyone gets the food
+- Inventory, hotbar, armor and off hand: if one player picks up a diamond, everyone has it
+- XP points and levels
+- Status effects, good and bad
+- The Ender Chest
+- Death: if one player dies, everyone dies. The inventory drops once, and when one player respawns, everyone does
+
+**Good to know**
+
+- A Totem of Undying saves the whole group, and is spent by the whole group
+- Works with any number of players, across dimensions
+- Items are never copied when several players grab the same stack at once
+- Poison, regeneration and natural healing count once, not once per player
+- The soul is saved with the world, and players can leave and come back at any time
+
+**Server-side.** Only the server or the person hosting the world installs it. Friends join without it.
+
+Back up your world before you start: joining merges everyone's inventories.
+"""
+authors = ["fenomp12"]
+owners = ["fenomp12"]
+owner_ids = [101055434]
+license = "MIT"
+source = "https://github.com/fenomp12/shared-soul"
+icon = "icons/shared_soul.png"
+categories = ["game-mechanics"]
+tags = ["co-op", "multiplayer", "survival", "challenge", "server-side"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "shared_soul-1.0.0.hmod"
+sha256 = "a10cb7b5e825fec10c6135449fa0b68a25e7a7168b29614f5f6e39b719c74bd8"
+changelog = """
+First release, for Horizon on Minecraft 26.4.1.
+
+- Shared health, absorption, hunger, saturation and exhaustion
+- Shared inventory, armor, off hand and Ender Chest, with durability, names and enchantments
+- Shared experience and status effects
+- One death kills everyone and drops the inventory once; one respawn brings everyone back
+- Totems of Undying save, and are spent by, the whole group
+- The shared state is saved with the world
+- Server-side only: players who join don't need the mod
+"""
