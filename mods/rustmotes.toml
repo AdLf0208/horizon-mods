@@ -1,0 +1,43 @@
+id = "rustmotes"
+kind = "mod"
+name = "Rustmotes"
+summary = "Play emotes in Horizon and see everyone else's on servers with Emotecraft."
+description = """
+**Rustmotes is a mod that supports Emotecraft.** Play emotes in Horizon and see everyone else's on servers with Emotecraft, whether they play on Horizon or Java.
+
+## What it does
+- Press **N** to open the emote wheel and pick an emote
+- 15 emotes from Emotecraft, plus our own cat
+- Emotes can play music, show 3D models and move the items in your hands
+- Set a key for any emote and change the wheel
+- Tells you when you join if the server has Emotecraft
+- Add your own Emotecraft or Blockbench emotes
+- **Find Emotes Online** opens Emotecraft's library in your browser
+
+## What it needs
+- Horizon for Minecraft 26.4.1
+- For others to see your emotes: a server with Emotecraft, and players with Rustmotes or Emotecraft. Without it, only you see them.
+
+## Good to know
+- The included emotes come without songs. To add one, put an .opus file with the same name next to an emote in your emotes folder.
+- Very long songs play only for you.
+
+## Credits
+Based on [Emotecraft](https://github.com/KosmX/emotes) by KosmX, maintained by dima_dencep and ZigyTheBird. Rustmotes is a separate project, not made by the Emotecraft team. License: GPL-3.0."""
+authors = ["kwent"]
+owners = ["kwent-theking"]
+owner_ids = [273445429]
+license = "GPL-3.0"
+source = "https://github.com/kwent-theking/rustmotes"
+icon = "icons/rustmotes.png"
+categories = ["social"]
+tags = ["emotes", "emotecraft", "dance", "animation", "multiplayer", "client-side"]
+screenshots = ["screenshots/rustmotes/1.png", "screenshots/rustmotes/2.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "rustmotes-0.1.0.hmod"
+sha256 = "8912b3525a23b26894530d89ef3a6b0aeea63b6a0a3fb3a7ccf2c0b58d076f28"
+changelog = "First release: emote wheel, 15 Emotecraft emotes and a cat, emote music, 3D models, and support for servers with Emotecraft."
