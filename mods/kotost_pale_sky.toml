@@ -1,0 +1,27 @@
+id = "kotost_pale_sky"
+kind = "shader"
+name = "Kotost · Pale Sky"
+summary = "Lavender clouds, a warm sun halo and soft shadows over misty valleys. A daytime WGSL shader for the Overworld."
+description = """
+Pale Sky softens distant terrain while keeping nearby ridges dark. Look toward the sun in the early morning to see layers of pale clouds above a warm horizon.
+
+Turn off the game's clouds to avoid a second layer. Keep the sky enabled. Adjust cloud cover, haze, saturation, glare and soft shadows in Shader Options. Set shadow strength to zero for a lighter GPU workload.
+
+The effect fades in rain and turns off at night, underwater and in other dimensions. It does not increase render distance. Requires Horizon Shader API 0.2 with frame.fog_render.
+"""
+authors = ["Kotost"]
+owners = ["Leks2000"]
+owner_ids = [107043945]
+license = "MIT"
+source = "https://github.com/Leks2000/kotost-pale-sky-shader"
+icon = "icons/kotost_pale_sky.png"
+categories = ["atmosphere", "shadows"]
+tags = ["clouds", "fog", "sunrise", "wgsl"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-29"
+game = "26.3"
+file = "Kotost-PaleSky-0.2.0.hshader"
+sha256 = "2e3448e980fc40443e2d7d74cc458dfba3e52b2668ba545cbdb73d8aa5a74118"
+changelog = "First public release. Adds layered clouds, a round sun, distance haze and adjustable soft shadows."
