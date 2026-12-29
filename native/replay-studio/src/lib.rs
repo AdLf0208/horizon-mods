@@ -286,6 +286,7 @@ impl ReplayStudio {
                 }
                 let keyframe = editor.freecam.keyframe(editor.position_ms);
                 let time = keyframe.time_ms;
+                editor.end_point_drag();
                 editor.project.track.insert(keyframe);
                 editor.selected_keyframe = editor
                     .project
@@ -430,6 +431,7 @@ impl ReplayStudio {
             }
             C::ClearKeyframes => {
                 if let Some(editor) = state.editor.as_mut() {
+                    editor.end_point_drag();
                     editor.project.track.keyframes.clear();
                     editor.selected_keyframe = None;
                     editor.freecam.locked_to_path = false;

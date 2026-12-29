@@ -103,7 +103,11 @@ impl CameraTrack {
                 }
             };
             let v2 = near(v1, value(at(idx + 1)));
-            let v0 = idx.checked_sub(1).map(|i| near(v1, value(at(i))));
+            // Back by the turn the segment before made, so a half turn keeps its direction.
+            let v0 = idx.checked_sub(1).map(|i| {
+                let v = value(at(i));
+                v1 - (near(v, v1) - v)
+            });
             let v3 = self.keyframes.get(idx + 2).map(|k| near(v2, value(k)));
             hermite(times, [v0, Some(v1), Some(v2), v3], time_ms)
         };
@@ -255,6 +259,26 @@ mod tests {
         track.insert(key(1000, [0.0; 3], 90.0, 0.0, 70.0));
         let mid = track.evaluate(500.0).unwrap();
         assert!((mid.yaw - 45.0).abs() < 1e-2 && mid.pitch.abs() < 1e-2);
+    }
+
+    #[test]
+    fn a_half_turn_keeps_its_direction_past_the_keyframe() {
+        for (a, b) in [(0.0, -180.0), (0.0, 180.0), (90.0, -90.0), (-90.0, 90.0)] {
+            let mut track = CameraTrack::default();
+            for (t, angle) in [(0, a), (1000, b), (2000, b)] {
+                let mut k = key(t, [0.0; 3], angle, 0.0, 70.0);
+                k.roll = angle;
+                track.insert(k);
+            }
+            let turn = |from: f64, to: f64, value: &dyn Fn(Pose) -> f32| {
+                let at = |t| f64::from(value(track.evaluate(t).unwrap()));
+                (at(to) - at(from) + 180.0).rem_euclid(360.0) - 180.0
+            };
+            for value in [&(|p: Pose| p.yaw) as &dyn Fn(Pose) -> f32, &|p: Pose| p.roll] {
+                let (before, after) = (turn(990.0, 999.0, value), turn(1001.0, 1010.0, value));
+                assert!(before * after > 0.0, "{a} to {b}: {before} then {after}");
+            }
+        }
     }
 
     #[test]

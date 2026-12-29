@@ -494,6 +494,7 @@ impl Editor {
 
     /// Removes keyframe `index`.
     pub fn remove_keyframe(&mut self, index: usize) -> bool {
+        self.end_point_drag();
         self.selected_keyframe = None;
         if index < self.project.track.keyframes.len() {
             self.project.track.keyframes.remove(index);
@@ -542,6 +543,14 @@ impl Editor {
         }
     }
 
+    /// Lets go of a dragged point. A drag knows its point by index, so anything else that changes
+    /// the points ends it first; a playhead drag goes on.
+    pub fn end_point_drag(&mut self) {
+        if self.drag != Some(Drag::Playhead) {
+            self.drag = None;
+        }
+    }
+
     fn travel(&mut self, back: bool) -> bool {
         self.commit();
         let (from, to) = if back {
@@ -553,6 +562,7 @@ impl Editor {
             return false;
         };
         to.push(std::mem::replace(&mut self.project, project));
+        self.end_point_drag();
         self.committed = self.project.clone();
         self.selected_keyframe = None;
         self.selected_value = None;
@@ -564,6 +574,7 @@ impl Editor {
 
     /// Adds a point at the playhead, at the value the row has there now.
     fn add_value(&mut self, row: Row) {
+        self.end_point_drag();
         let value = values::evaluate(self.project.row(row), f64::from(self.position_ms)).unwrap_or(
             match row {
                 Row::Speed => self.speed,
@@ -578,6 +589,7 @@ impl Editor {
     }
 
     fn remove_selected(&mut self) -> bool {
+        self.end_point_drag();
         if let Some((row, i)) = self.selected_value.take() {
             let points = self.project.row_mut(row);
             if i < points.len() {
@@ -591,6 +603,7 @@ impl Editor {
     }
 
     fn paste(&mut self) -> bool {
+        self.end_point_drag();
         match self.copied.clone() {
             Some(Copied::Camera(mut key)) => {
                 key.time_ms = self.position_ms;
@@ -743,6 +756,7 @@ impl Editor {
             Item::AddKeyframe => out.push(Effect::AddKeyframe),
             Item::AddMarker => out.push(Effect::AddMarker),
             Item::ClearKeyframes => {
+                self.end_point_drag();
                 self.project.track.keyframes.clear();
                 self.selected_keyframe = None;
                 out.push(Effect::Save);
@@ -1476,6 +1490,35 @@ mod tests {
             .collect();
         assert_eq!(keys, [(500, 2.0), (1000, 1.0)]);
         assert_eq!(e.selected_keyframe, Some(0));
+    }
+
+    #[test]
+    fn changing_the_points_ends_a_drag_of_one() {
+        let (w, h) = (640.0, 360.0);
+        let (start, tw) = track_bounds(w);
+        let y = Editor::row_y(Row::Speed, h) + ROW_H / 2.0;
+        let point = |time_ms, value| Point { time_ms, value };
+        // Undo, delete, paste and a new point can each leave another point at the drag's index.
+        for (key, modifiers) in [
+            ("key.keyboard.z", CONTROL),
+            ("key.keyboard.delete", 0),
+            ("key.keyboard.v", CONTROL),
+            ("key.keyboard.j", 0),
+        ] {
+            let mut e = editor(10_000);
+            *e.project.row_mut(Row::Speed) = vec![point(4000, 2.0), point(6000, 3.0)];
+            e.commit();
+            e.copied = Some(Copied::Value(Row::Speed, 1.5));
+            e.position_ms = 1000;
+            e.mouse_pressed([start + tw * 0.4, y], 0, w, h);
+            assert_eq!(e.drag, Some(Drag::Value(Row::Speed, 0)));
+            assert!(e.mouse_dragged([start + tw * 0.5, y], w));
+            e.key(key, modifiers);
+            let after = e.project.clone();
+            assert!(!e.mouse_dragged([start + tw * 0.8, y], w), "{key}");
+            assert!(e.mouse_released(0).is_empty(), "{key}");
+            assert!(e.project == after, "{key}");
+        }
     }
 
     #[test]
