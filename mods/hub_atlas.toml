@@ -1,7 +1,7 @@
 id = "hub_atlas"
 kind = "native-mod"
 name = "Progress: Atlas"
-summary = "A locked-down fork of World Atlas for one server: surface map only, player radar only, minimap, world map, waypoints and PNG export."
+summary = "A locked-down fork of World Atlas for one server: surface map only, players on the world map only, minimap, world map, waypoints and PNG export."
 description = """
 Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
 
@@ -11,6 +11,7 @@ Changes from World Atlas 0.4.1:
 - id and asset namespace `world_atlas` → `hub_atlas` (the registry id belongs to the original);
 - built as a native mod for Horizon 11cd443 instead of wasm;
 - settings locked and hidden: **surface map only** (no caves), **radar of players only** (no mobs, no items), no overlays and no seed exploring; the map bar keeps only PNG export. Minimap on/off and zoom keys stay;
+- **other players only on the world map**, never on the minimap: on a server with the server mod `hub_map_players` the open world map shows every player of the same dimension by name, elsewhere the players within 96 blocks;
 - **no coordinates** anywhere (map, minimap, waypoints; a shared waypoint is a code);
 - on a server that sends a perk list through `serverkeys`, the map, minimap and waypoints open only with the perk *Cartographer*; in single player and on servers without that list nothing is locked;
 - interface in English, Ukrainian and Russian.
@@ -23,7 +24,7 @@ from a server.
 
 ## What it does and doesn't do
 - **Files:** the map tiles and waypoints it saves in the mod's own data folder, and PNG exports you ask for.
-- **Network:** no connections of its own; it only reads the perk list `serverkeys` received over the game's connection.
+- **Network:** no connections of its own; it reads the perk list `serverkeys` received over the game's connection, and while the world map is open it asks the server you play on once a second where the other players are (an empty message; nothing is sent to a server without `hub_map_players`).
 - No telemetry, no downloads, nothing started.
 
 MIT, keeping publicusr's copyright (`LICENSE`); the changes are listed in `FORK.md`.
@@ -36,6 +37,14 @@ source = "https://github.com/roman25565/hub-atlas-horizon"
 icon = "icons/hub_atlas.png"
 categories = ["utility"]
 tags = ["minimap", "world-map", "waypoints", "fork", "server", "progress"]
+
+[[versions]]
+version = "0.4.1-hub.5"
+published = "2026-12-29"
+game = "26.4.1"
+file = "hub_atlas-0.4.1-hub.5.hmod"
+sha256 = "1127afed6923c61b719ae0528a9900ae4640ed7c80d86b50575bcd9c2f3b5f66"
+changelog = "Other players are no longer on the minimap, only on the world map, with their names. On a server with the server mod hub_map_players the open world map shows every player of the same dimension; elsewhere the players within 96 blocks, as before. Joins the same servers as hub.4."
 
 [[versions]]
 version = "0.4.1-hub.4"
