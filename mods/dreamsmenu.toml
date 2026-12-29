@@ -18,7 +18,7 @@ It swaps the blurry panorama for a real 3D scene built out of Minecraft blocks, 
 - Try on skins, and put one on your account if you want
 
 ## Good to know
-- For Minecraft 26.4.1, Nightly of December 28, 2026 (a397cae). It is a native mod, so the launcher builds it for that Nightly.
+- For Minecraft 26.4.1. It is a native mod, so each version fits one Nightly (see the version's notes) and the launcher builds it for that one.
 - **Sensitive to flashing lights?** Some cutscenes have short bright flashes and inverted colors. The ones for joining and leaving can be turned off, and the others skipped.
 - It talks only to Minecraft's own services, and only for skins: to look up a player's skin when you type a name, and to change your account's skin when you ask for that and confirm it. It collects nothing.
 - To pick a skin or a wallpaper it opens your system's file window (PowerShell on Windows, osascript on macOS, zenity or kdialog on Linux).
@@ -43,6 +43,22 @@ icon = "icons/dreamsmenu.png"
 categories = ["decoration", "utility"]
 tags = ["menu", "main-menu", "title-screen", "3d", "cutscenes", "music", "skins", "client-side", "port"]
 screenshots = ["screenshots/dreamsmenu/1.jpg", "screenshots/dreamsmenu/2.jpg", "screenshots/dreamsmenu/3.jpg", "screenshots/dreamsmenu/4.jpg", "screenshots/dreamsmenu/5.jpg", "screenshots/dreamsmenu/6.jpg"]
+
+[[versions]]
+version = "1.3.7"
+published = "2026-12-29"
+game = "26.4.1"
+file = "dreamsmenu-1.3.7-fbf1ec3.hmod"
+sha256 = "bd9ad71e906b5282c5791ab62fdcabaaad105c1951bb1538791b69ade0b1bce1"
+changelog = """
+For Nightly 2026-12-29 (fbf1ec3), Minecraft 26.4.1. Brings the fixes of the original's 1.3.7:
+- Joining a world while dead shows the death screen at once
+- A lost connection ends the arrival, and arrivals always end in first person
+- Leaving a world in third person starts where the camera is
+- Slow loading says why, and the game's own loading screen takes over after 90 seconds without progress
+- Esc right after Singleplayer or Multiplayer takes you back the way you came
+- A click on the monitor opens Options
+- Capes hang from the shoulders and follow the body"""
 
 [[versions]]
 version = "1.3.6"
