@@ -12,7 +12,7 @@ use crate::model::{Step, StepKind};
 pub const DEFAULT: &str = r#"# Punishments: settings, and the templates /punish offers.
 
 # The last lines of the ban screen.
-appeal = "Appeal on Discord with /appeal, or at playhorizon.dev/hub/appeal"
+appeal = "Appeal on Discord with /appeal, or at playhorizon.dev/appeal"
 
 # Commands a muted player can't use (the first word, or the first words, without the slash).
 muted-commands = ["msg", "tell", "w", "me", "teammsg", "tm", "say", "pc", "tc", "team chat"]
@@ -94,7 +94,7 @@ pub struct Template {
 }
 
 fn appeal() -> String {
-    "Appeal on Discord with /appeal, or at playhorizon.dev/hub/appeal".to_owned()
+    "Appeal on Discord with /appeal, or at playhorizon.dev/appeal".to_owned()
 }
 
 fn muted_commands() -> Vec<String> {
