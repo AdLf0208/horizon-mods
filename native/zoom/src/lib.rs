@@ -1,12 +1,14 @@
 //! Horizon's official Zoom: hold the key (Z by default) to zoom in, and turn the mouse wheel while
 //! holding it to zoom further in or out. Its settings keep the files of earlier versions
 //! (`horizon-mods/.horizon-mod-data/zoom/level`, `smooth`, `sensitivity`) and its key keeps the line
-//! `key.zoom.zoom:…` in `horizon-mods.txt`.
+//! `key.zoom.zoom:…` in `horizon-mods.txt`. The settings added since (`hide_hud`,
+//! `middle_reset`) start off.
 use std::sync::Mutex;
 
 use mod_api::{
     ClientHost, ClientTickPostEvent, Flow, Hooks, KeyConflictContext, KeyRegistration,
-    MouseScrollingEvent, RegistrationContext, Registrar, SettingSpec, ZoomEvent,
+    MouseButtonPreEvent, MouseScrollingEvent, RegistrationContext, Registrar, RenderGuiPreEvent,
+    SettingSpec, ZoomEvent,
 };
 
 /// The mod's id: its settings folder and its key's line.
@@ -21,11 +23,13 @@ pub const LEVEL_DEFAULT: f64 = 4.0;
 /// The wheel's limits.
 const MIN: f32 = 1.25;
 const MAX: f32 = 10.0;
+/// The middle mouse button.
+const MIDDLE: i32 = 2;
 /// Each wheel step multiplies the zoom by this.
 const STEP: f32 = 1.25;
 
 /// The settings the player picks on Zoom's page in Options > Mods.
-pub fn settings() -> [SettingSpec; 3] {
+pub fn settings() -> [SettingSpec; 5] {
     [
         SettingSpec::range(
             "level",
@@ -40,6 +44,10 @@ pub fn settings() -> [SettingSpec; 3] {
             .tooltip("zoom.setting.smooth.tooltip"),
         SettingSpec::toggle("sensitivity", "zoom.setting.sensitivity", true)
             .tooltip("zoom.setting.sensitivity.tooltip"),
+        SettingSpec::toggle("hide_hud", "zoom.setting.hide_hud", false)
+            .tooltip("zoom.setting.hide_hud.tooltip"),
+        SettingSpec::toggle("middle_reset", "zoom.setting.middle_reset", false)
+            .tooltip("zoom.setting.middle_reset.tooltip"),
     ]
 }
 
@@ -49,6 +57,8 @@ pub struct Settings {
     pub level: f32,
     pub smooth: bool,
     pub sensitivity: bool,
+    pub hide_hud: bool,
+    pub middle_reset: bool,
 }
 
 impl Default for Settings {
@@ -57,6 +67,8 @@ impl Default for Settings {
             level: LEVEL_DEFAULT as f32,
             smooth: true,
             sensitivity: true,
+            hide_hud: false,
+            middle_reset: false,
         }
     }
 }
@@ -76,6 +88,10 @@ pub struct Key {
     pub start: Option<Settings>,
 }
 
+fn starting_zoom(settings: &Settings) -> f32 {
+    settings.level.clamp(MIN, MAX)
+}
+
 impl State {
     /// Whether a press would start a hold now: the key is up in this state.
     pub fn idle(&self) -> bool {
@@ -89,7 +105,7 @@ impl State {
         } else if self.held.is_none()
             && let Some(settings) = key.start
         {
-            self.held = Some((settings.level.clamp(MIN, MAX), settings));
+            self.held = Some((starting_zoom(&settings), settings));
         }
     }
 
@@ -108,6 +124,23 @@ impl State {
     pub fn scroll(&mut self, key: Key, steps: f32) -> bool {
         self.key(key);
         self.wheel(steps)
+    }
+
+    /// A press of the middle button: back to the starting zoom, when the key is held and the player
+    /// turned this on. True when it does that instead of picking a block.
+    pub fn middle(&mut self) -> bool {
+        match &mut self.held {
+            Some((zoom, settings)) if settings.middle_reset => {
+                *zoom = starting_zoom(settings);
+                true
+            }
+            _ => false,
+        }
+    }
+
+    /// Whether the HUD is away: only while the key is held, and only if the player turned it on.
+    pub fn hides_hud(&self) -> bool {
+        self.held.is_some_and(|(_, settings)| settings.hide_hud)
     }
 
     /// The zoom in effect, none when the key is up.
@@ -141,6 +174,8 @@ impl Zoom {
             level: host.setting_f64("level").unwrap_or(LEVEL_DEFAULT) as f32,
             smooth: host.setting_bool("smooth").unwrap_or(true),
             sensitivity: host.setting_bool("sensitivity").unwrap_or(true),
+            hide_hud: host.setting_bool("hide_hud").unwrap_or(false),
+            middle_reset: host.setting_bool("middle_reset").unwrap_or(false),
         });
         Key { down, start }
     }
@@ -184,6 +219,20 @@ impl Hooks for Zoom {
             Flow::Continue
         }
     }
+
+    fn mouse_button_pre(&self, host: &mut dyn ClientHost, event: &mut MouseButtonPreEvent) -> Flow {
+        if i32::from(event.button) != MIDDLE {
+            return Flow::Continue;
+        }
+        let key = self.read_key(host);
+        let mut state = self.state();
+        state.key(key);
+        if state.middle() { Flow::Cancel } else { Flow::Continue }
+    }
+
+    fn render_gui_pre(&self, _: &dyn ClientHost, _: &mut RenderGuiPreEvent) -> Flow {
+        if self.state().hides_hud() { Flow::Cancel } else { Flow::Continue }
+    }
 }
 
 #[cfg(test)]
@@ -223,7 +272,7 @@ mod tests {
 
     #[test]
     fn reads_the_files_earlier_versions_wrote() {
-        let [level, smooth, sensitivity] = settings();
+        let [level, smooth, sensitivity, ..] = settings();
         use mod_api::SettingValue::{Range, Toggle};
         for (text, zoom) in [("2", 2.0), ("8\n", 8.0), ("10", 10.0)] {
             assert_eq!(level.read(Some(text)), Range(zoom));
@@ -301,6 +350,7 @@ mod tests {
                 level: 8.0,
                 smooth: false,
                 sensitivity: false,
+                ..Settings::default()
             }),
         });
         assert_eq!(
@@ -311,5 +361,37 @@ mod tests {
                 turn: 1.0
             })
         );
+    }
+
+    #[test]
+    fn the_added_settings_change_nothing_until_they_are_turned_on() {
+        let mut s = State::default();
+        s.key(press(4.0));
+        assert!(!s.hides_hud());
+        assert!(s.wheel(1.0));
+        assert!(!s.middle(), "the button still picks a block");
+        assert_eq!(factor(&s), Some(5.0));
+    }
+
+    #[test]
+    fn a_hidden_hud_and_the_middle_button() {
+        let on = Key {
+            down: true,
+            start: Some(Settings {
+                hide_hud: true,
+                middle_reset: true,
+                ..Settings::default()
+            }),
+        };
+        let mut s = State::default();
+        s.key(on);
+        assert!(s.hides_hud());
+        assert!(s.wheel(99.0));
+        assert_eq!(factor(&s), Some(10.0));
+        assert!(s.middle());
+        assert_eq!(factor(&s), Some(4.0));
+        s.key(UP);
+        assert!(!s.hides_hud());
+        assert!(!s.middle());
     }
 }

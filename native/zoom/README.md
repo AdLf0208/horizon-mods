@@ -12,8 +12,9 @@ computer.
 
 - **Key:** Options > Controls, under Zoom. Kept as `key.zoom.zoom:…` in `horizon-mods.txt`.
 - **Options > Mods > Zoom > Config:** starting zoom (2x to 10x, default 4x), smooth zoom (eased like the spyglass,
-  on), slower turning while zoomed (on). Kept in `horizon-mods/.horizon-mod-data/zoom/` (`level`, `smooth`,
-  `sensitivity`), the same files earlier versions used.
+  on), slower turning while zoomed (on), hide the HUD while zoomed (off), middle
+  click goes back to the starting zoom (off). Kept in `horizon-mods/.horizon-mod-data/zoom/`; `level`, `smooth` and
+  `sensitivity` are the same files earlier versions used.
 
 ## Build
 
