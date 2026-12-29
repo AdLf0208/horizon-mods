@@ -3,7 +3,7 @@ kind = "native-mod"
 name = "Progress"
 summary = "One install for the Progress server: its 9 client mods (login check, keys and perk screens, stack sizes, building, schematics, Create, map, FPS profiler)."
 description = """
-The mod to install for players of the Progress server. It has no code of its own: it lists the server's client mods as dependencies, pinned by version, so the launcher installs all of them with it. The same set also comes as the modpack **Progress: Server Pack** (`hub_pack`).
+The mod to install for players of the Progress server. It has no code of its own: it lists the server's client mods as dependencies, pinned by version (the map by a range), so the launcher installs all of them with it. The same set also comes as the modpack **Progress: Server Pack** (`hub_pack`).
 
 - **Progress: Login** (`hub_authme`): the server's access check;
 - **Progress: Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
@@ -16,7 +16,7 @@ The mod to install for players of the Progress server. It has no code of its own
 
 ## Before you install
 
-- **Version 2.3.0 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
+- **Version 2.3.1 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
 - **Add the server yourself** in Multiplayer: a mod can't add it for you.
 - If the launcher's window doesn't bring the dependencies, install the modpack *Progress: Server Pack* instead: it holds the same mods.
 
@@ -34,6 +34,14 @@ source = "https://github.com/roman25565/progress-horizon"
 icon = "icons/progress.png"
 categories = ["utility", "social"]
 tags = ["progress", "server", "survival", "modpack", "create"]
+
+[[versions]]
+version = "2.3.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "progress-2.3.1.hmod"
+sha256 = "cde12a3788801d2b201c0b6cae2f9ccb1fe9f3921f37d227d8d706d71c62347f"
+changelog = "Accepts Progress: Atlas (hub_atlas) 0.4.1-hub.4 and any newer 0.4.x. 2.3.0 asked for exactly hub.4, so the game stopped building once Atlas was updated to hub.5. The rest as 2.3.0."
 
 [[versions]]
 version = "2.3.0"
