@@ -1,0 +1,28 @@
+id = "animal_feeding_trough"
+kind = "native-mod"
+name = "Animal Feeding Trough (Horizon)"
+summary = "Troughs that feed the animals around them, so they breed on their own. An unofficial port of Animal Feeding Trough."
+description = """
+Put food into a trough by hand or with hoppers. Hungry animals nearby come, eat one piece and are ready to breed. There is a plain trough and one for each of the 13 woods. An axolotl eats only from a trough under water. Copper golems bring animal food to troughs, comparators read how full they are, and with no player near a trough gathers experience: sneak and use it with an empty hand to get it.
+
+**Differences from the original:** Copper golems put only animal food into troughs. Turtles go to the trough before they go to water or home. An animal that cannot get to a trough gives up for a while. Mules don't eat, as they never have young. Slabs of different woods don't make a trough; five slabs of one wood make that wood's trough, and any of those turns into the plain one.
+
+An unofficial port of [Animal Feeding Trough](https://modrinth.com/mod/animal_feeding_trough) 1.2.2 by Slexom, whose [repository](https://github.com/Slexom/animal-feeding-trough) is under CC0-1.0. The wooden troughs follow the idea of [More Feeding Trough Variants](https://modrinth.com/mod/more-feeding-trough-variants) by pnku and use none of its files. The original authors did not make this port and do not support it.
+
+In multiplayer, the server and every player need the mod. Multiplayer has not been tested yet."""
+authors = ["D4ntyk", "Slexom"]
+owners = ["D4ntyk"]
+owner_ids = [75604885]
+license = "CC0-1.0"
+source = "https://github.com/D4ntyk/feeding-trough-horizon"
+icon = "icons/animal_feeding_trough.png"
+categories = ["game-mechanics", "mobs", "food"]
+tags = ["port", "animals", "breeding", "farming", "feeding-trough", "automation", "copper-golem"]
+
+[[versions]]
+version = "1.3.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "animal_feeding_trough.hmod"
+sha256 = "7e470afd3f5e14366a48efcda4cf74efdc24e4c731e8bba4da089d4729ee85b8"
+changelog = "First published version. For Nightly 2026-12-28 (0ee5716), Minecraft 26.4.1."
