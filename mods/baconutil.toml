@@ -1,0 +1,32 @@
+id = "baconutil"
+kind = "native-mod"
+name = "BaconUtil"
+summary = "Freecam, a minimap and world map, waypoints, Auto Clicker for farms and a bunch of other client utilities."
+description = """
+Press **Right Shift** to open the menu. Click a module to toggle it or right click for settings. Right click Bind to reset a key.
+
+- Press **M** for the world map or **N** to save a waypoint. Maps and waypoints are saved locally. Cave layers only work in private singleplayer. Opening the world to LAN switches you back to the surface map.
+- Press **G** for Freecam, **B** for Fullbright or hold **C** to zoom.
+- Press **Ctrl + F** in your inventory or a chest to find an item.
+
+For farms, aim your player first. Right click Auto Clicker under Player, pick left or right click and set the delay in ms. It keeps clicking where your player is looking in menus and Freecam. Turn on AntiPause if you want to tab out without pausing the game.
+
+Auto Clicker, AntiPause, Auto Refill, Freecam and Fullbright start off. Check the server rules before using them in multiplayer. Some servers don't allow these features and they can trigger anticheat.
+
+Copy Screenshot is optional. It uses the system clipboard through osascript on macOS, PowerShell on Windows or wl-copy or xclip on Linux.
+"""
+authors = ["BaconCat1"]
+owners = ["BaconCat1"]
+owner_ids = [126538523]
+license = "GPL-3.0-only"
+source = "https://github.com/BaconCat1/baconutil"
+icon = "icons/baconutil.png"
+categories = ["utility"]
+tags = ["minimap", "waypoints", "freecam", "inventory", "zoom"]
+
+[[versions]]
+version = "0.6.2"
+published = "2026-12-29"
+game = "26.4.1"
+file = "baconutil.hmod"
+sha256 = "8c56671dcb46684b3542c29f292e0cfd87323136e5507fe4d1bf34aa141f2e9b"
