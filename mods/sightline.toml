@@ -1,0 +1,57 @@
+id = "sightline"
+kind = "mod"
+name = "Sightline"
+summary = "WAILA/HWYLA/Jade-style look-at HUD tooltip showing blocks, crops, harvest tools, entities, and container contents under the crosshair."
+description = """
+An original Rust/WASM HUD tooltip mod for Horizon (`api = "0.2"`, Minecraft 26.3), inspired by Jade (Snownee) / WAILA / HWYLA.
+
+### Features
+- **HUD layer `sightline:tooltip` (`AboveAll`)**: respects F1 and `render_gui_pre` automatically.
+- **Blocks**: friendly display name, origin mod name, 16x16 item icon, recommended harvest tool + tier (`✓`/`✗` against held item), and concise state badges (`Lit`, `Powered`, `Open`, `Waterlogged`, `Power`, `Moisture`, `Facing`).
+- **Progress bars**: crop growth (`age`), composter level, respawn anchor charges, cake slices, and beehive honey level.
+- **Singleplayer server enrichment**: reads `block_entity_data` for container previews (up to 9 slots + occupied/total count), furnace/smoker/blast furnace cook and fuel bars, brewing stand progress and blaze fuel, beehive bee count, spawner entity, sign text, custom names, and lock state.
+- **Entities**: health bar (`HP/Max` + absorption), status badges (`Baby`, `Tamed`, `Sitting`, `Glowing`, `Invisible`), equipment row, active effects count, dropped item stack count, and text display preview.
+- **Themes & in-game config**: 5 themes (`jade`, `dark`, `vanilla`, `minimal`, `translucent`), 6 screen anchors, opacity, and per-module toggles persisted to `config/sightline.cfg`.
+- **Languages**: `en_us`, `pt_br`.
+
+### Controls
+- `Numpad 0` — Open Sightline config screen
+- `Numpad 1` — Toggle overlay
+- `Numpad 2` — Toggle liquid display
+- `Numpad 3` — Show recipes hint (JEI)
+- `Numpad 4` — Show uses hint (JEI)
+- `Numpad 5` — Narrate current target in chat
+
+### Commands
+- `/sightlinec config` — Open in-game config screen
+- `/sightlinec toggle` — Toggle HUD overlay
+- `/sightlinec liquid` — Toggle liquid display
+- `/sightlinec theme <name>` — Switch theme (`dark`, `vanilla`, `jade`, `minimal`, `translucent`)
+- `/sightlinec anchor <pos>` — Switch screen anchor
+- `/sightlinec narrate` — Narrate current target in chat
+- `/sightlinec status` — Show current Sightline client status
+- `/sightline status` — Show server enrichment status
+- `/sightline inspect <pos>` — Inspect block entity data at coordinates
+
+### Multiplayer notice
+Some servers may disallow HUD overlays like this one or flag them through anticheat checks. Check the server rules before use.
+
+### License
+MIT — original code and icon by `markinhozz1`.
+"""
+authors = ["markinhozz1"]
+owners = ["markinhozz1"]
+owner_ids = [38191703]
+license = "MIT"
+source = "https://github.com/markinhozz1/jade-horizon"
+icon = "icons/sightline.png"
+categories = ["utility"]
+tags = ["sightline", "jade", "waila", "hwyla", "hud", "tooltip", "info", "qol"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-29"
+game = "26.3"
+file = "sightline.hmod"
+sha256 = "890ddcb257be8c2e484426e31c810e99afdac69948a7eb4918d86fdb44ed68ba"
+changelog = "Initial release: sightline:tooltip HUD layer, block/crop/tool/state providers, singleplayer container/furnace/brewing/beehive enrichment, entity health/status/equipment/effects, 5 themes, 6 anchors, in-game config screen, and en_us/pt_br translations."
