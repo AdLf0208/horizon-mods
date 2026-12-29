@@ -9,6 +9,7 @@ mod commands;
 mod editor;
 mod freecam;
 mod spline;
+mod values;
 mod view;
 
 use editor::{Editor, Effect, Project};
@@ -19,7 +20,7 @@ use mod_api::{
     CommandEvent, ComputeFovEvent, Flow, Hooks, KeyConflictContext, KeyRegistration,
     PlayerTurnEvent, REPLAY_MAX_SPEED, REPLAY_MIN_SPEED, RecordingError, RecordingInfo,
     RegisterClientCommandsEvent, Registrar, RegistrationContext, RenderHandEvent,
-    ReplayAdvancedEvent, ReplayClosedEvent, ReplayEditError, ReplayError, ReplayOpenFailedEvent,
+    ReplayAdvancedEvent, ReplayClosedEvent, ReplayEditError, ReplayError, ReplayOpenFailedEvent, SkyEnvironmentEvent,
     ReplayOpenedEvent, ScreenKeyPressedPreEvent, ScreenMouseButtonPressedPreEvent,
     ScreenMouseButtonReleasedPreEvent, ScreenMouseDraggedPreEvent, ScreenMouseScrolledPreEvent,
     ScreenRenderPostEvent, ScreenTransparentBackgroundEvent, SubmitCustomGeometryEvent, Text,
@@ -614,6 +615,9 @@ impl Hooks for ReplayStudio {
         for effect in std::mem::take(&mut state.effects) {
             self.apply(host, state, effect);
         }
+        if let Some(editor) = state.editor.as_mut() {
+            editor.commit_idle();
+        }
         if state
             .unsaved_since
             .is_some_and(|t| host.millis().saturating_sub(t) >= SAVE_DELAY_MS)
@@ -667,8 +671,29 @@ impl Hooks for ReplayStudio {
     fn replay_advanced(&self, host: &mut dyn ClientHost, _: &mut ReplayAdvancedEvent) {
         let mut guard = self.state();
         let state = &mut *guard;
-        if let (Some(editor), Some(replay)) = (state.editor.as_mut(), host.replay_state()) {
-            editor.sync(&replay);
+        let (Some(editor), Some(replay)) = (state.editor.as_mut(), host.replay_state()) else {
+            return;
+        };
+        editor.sync(&replay);
+        // Speed keyframes set how fast the replay plays.
+        if let Some(speed) =
+            values::evaluate(&editor.project.speed, f64::from(replay.position_ms))
+        {
+            let speed = speed.clamp(REPLAY_MIN_SPEED, REPLAY_MAX_SPEED);
+            if (speed - replay.speed).abs() > 1e-3 {
+                let _ = host.replay_set_speed(speed);
+            }
+        }
+    }
+
+    fn sky_environment(&self, _: &dyn ClientHost, event: &mut SkyEnvironmentEvent) {
+        let mut guard = self.state();
+        if let Some(editor) = guard.editor.as_mut() {
+            let at = f64::from(editor.position_ms);
+            if let Some(time) = values::evaluate(&editor.project.time_of_day, at) {
+                event.day_time = time.round() as i64;
+            }
+            editor.sky_time = event.day_time;
         }
     }
 
@@ -839,6 +864,15 @@ impl Hooks for ReplayStudio {
         let state = &mut *guard;
         if !state.editing() {
             return Flow::Continue;
+        }
+        let [w, h] = state.size;
+        if let Some(effects) = state
+            .editor
+            .as_mut()
+            .and_then(|e| e.scroll(event.screen.mouse, event.scroll[1].signum(), w, h))
+        {
+            state.effects.extend(effects);
+            return Flow::Cancel;
         }
         if let Some(editor) = state.editor.as_mut().filter(|e| e.freecam.active) {
             let steps = event.scroll[1].signum() as i32;
@@ -1017,7 +1051,7 @@ impl Hooks for ReplayStudio {
                 if event.key == "key.keyboard.escape" && editor.open_menu.take().is_some() {
                     return Flow::Cancel;
                 }
-                if let Some(effects) = editor.key(event.key) {
+                if let Some(effects) = editor.key(event.key, event.modifiers) {
                     state.effects.extend(effects);
                     return Flow::Cancel;
                 }

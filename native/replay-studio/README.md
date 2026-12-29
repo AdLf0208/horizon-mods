@@ -14,6 +14,12 @@ and [#18628](https://github.com/horizon-rust/horizon/issues/18628).
   go faster, the wheel for speed, the right button to look) and camera paths (keyframes, lock to spline), saved in
   the replay in the built-in Studio's format. Shortcuts: F free camera, K keyframe, Delete, L lock, M marker, T
   timeline, Home back to the player, P or F8 hides the editor, Esc closes the replay.
+- **Speed and time-of-day rows** under the timeline: J or N, or a click on the row's name, adds a point at the playhead;
+  drag it to move it, turn the wheel over it to change it, Delete or the right button removes it. The replay plays at
+  the speed row's speed, and the sky shows the time row's time.
+- **Editing:** Ctrl+Z and Ctrl+Y undo and redo, Ctrl+C and Ctrl+V copy the selected keyframe or point to the playhead.
+  The wheel over the timeline, or - and =, zoom it; over the sequence bar the wheel changes the selected keyframe's
+  field of view. [ and ] change the free camera's field of view, comma and period roll it.
 - **`/replaystudio`**, the built-in Studio's `/studio` commands under the mod's name: `record start [name]|stop|status`,
   `replay open ID|pause|resume|speed N|seek MS|status|close`, `freecam on|off`, `keyframe add|remove INDEX|clear`,
   `path lock|unlock`.

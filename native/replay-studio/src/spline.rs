@@ -5,7 +5,7 @@
 //! there before Horizon moved from MIT to the LGPL, so it is used here under the MIT licence:
 //! Copyright (c) 2026 Ludovic Marie and the Horizon contributors.
 
-use glam::{DQuat, DVec3, Quat, Vec3};
+use glam::{DQuat, DVec3, Quat};
 use serde::{Deserialize, Serialize};
 
 /// One camera pose on the timeline. Its JSON is the built-in Studio's, so paths saved by either
@@ -69,48 +69,54 @@ impl CameraTrack {
     }
 
     /// The camera at `time_ms`: the first or last keyframe outside them, the path between.
-    pub fn evaluate(&self, time_ms: u32) -> Option<Pose> {
+    /// Every value follows one smooth curve whose slope at a keyframe allows for how far apart
+    /// in time its neighbours are, so the camera never jerks where the spacing changes.
+    pub fn evaluate(&self, time_ms: f64) -> Option<Pose> {
         let first = self.keyframes.first()?;
         let last = self.keyframes.last()?;
-        if self.keyframes.len() == 1 || time_ms <= first.time_ms {
+        if self.keyframes.len() == 1 || time_ms <= f64::from(first.time_ms) {
             return Some(pose_of(first));
         }
-        if time_ms >= last.time_ms {
+        if time_ms >= f64::from(last.time_ms) {
             return Some(pose_of(last));
         }
         let idx = self
             .keyframes
             .iter()
-            .rposition(|k| k.time_ms <= time_ms)
+            .rposition(|k| f64::from(k.time_ms) <= time_ms)
             .unwrap_or(0);
-        let k1 = &self.keyframes[idx];
-        let k2 = &self.keyframes[idx + 1];
-        let dt = f64::from(k2.time_ms - k1.time_ms);
-        let t = if dt > 0.0 {
-            (f64::from(time_ms - k1.time_ms) / dt).clamp(0.0, 1.0)
-        } else {
-            0.0
+        let at = |i: usize| &self.keyframes[i];
+        let times = [
+            idx.checked_sub(1).map(|i| f64::from(at(i).time_ms)),
+            Some(f64::from(at(idx).time_ms)),
+            Some(f64::from(at(idx + 1).time_ms)),
+            self.keyframes.get(idx + 2).map(|k| f64::from(k.time_ms)),
+        ];
+        let curve = |value: &dyn Fn(&CameraKeyframe) -> f64, angle: bool| {
+            let v1 = value(at(idx));
+            // An angle goes the short way round from each keyframe to the next.
+            let near = |from: f64, v: f64| {
+                if angle {
+                    from + (v - from + 180.0).rem_euclid(360.0) - 180.0
+                } else {
+                    v
+                }
+            };
+            let v2 = near(v1, value(at(idx + 1)));
+            let v0 = idx.checked_sub(1).map(|i| near(v1, value(at(i))));
+            let v3 = self.keyframes.get(idx + 2).map(|k| near(v2, value(k)));
+            hermite(times, [v0, Some(v1), Some(v2), v3], time_ms)
         };
-        let p1 = DVec3::from_array(k1.position);
-        let p2 = DVec3::from_array(k2.position);
-        // Past either end, the missing neighbour is mirrored.
-        let p0 = idx.checked_sub(1).map_or(p1 - (p2 - p1), |i| {
-            DVec3::from_array(self.keyframes[i].position)
-        });
-        let p3 = self
-            .keyframes
-            .get(idx + 2)
-            .map_or(p2 + (p2 - p1), |k| DVec3::from_array(k.position));
-        let position = catmull_rom(p0, p1, p2, p3, t);
-        let rotation = k1.rotation().slerp(k2.rotation(), t as f32);
-        let (yaw, pitch, roll) = euler(rotation, k1.yaw, k2.yaw);
-        let fov = (f64::from(k1.fov) + f64::from(k2.fov - k1.fov) * t) as f32;
         Some(Pose {
-            position,
-            yaw,
-            pitch,
-            roll,
-            fov,
+            position: DVec3::new(
+                curve(&|k| k.position[0], false),
+                curve(&|k| k.position[1], false),
+                curve(&|k| k.position[2], false),
+            ),
+            yaw: curve(&|k| f64::from(k.yaw), true) as f32,
+            pitch: curve(&|k| f64::from(k.pitch), false).clamp(-90.0, 90.0) as f32,
+            roll: curve(&|k| f64::from(k.roll), true) as f32,
+            fov: curve(&|k| f64::from(k.fov), false).clamp(1.0, 170.0) as f32,
         })
     }
 
@@ -128,9 +134,9 @@ impl CameraTrack {
         let step = step_ms.max(20);
         let mut points: Vec<DVec3> = (start..=end)
             .step_by(step as usize)
-            .filter_map(|t| self.evaluate(t).map(|p| p.position))
+            .filter_map(|t| self.evaluate(f64::from(t)).map(|p| p.position))
             .collect();
-        if let Some(pose) = self.evaluate(end)
+        if let Some(pose) = self.evaluate(f64::from(end))
             && points.last() != Some(&pose.position)
         {
             points.push(pose.position);
@@ -149,28 +155,28 @@ fn pose_of(k: &CameraKeyframe) -> Pose {
     }
 }
 
-fn catmull_rom(p0: DVec3, p1: DVec3, p2: DVec3, p3: DVec3, t: f64) -> DVec3 {
-    let t2 = t * t;
-    let t3 = t2 * t;
-    0.5 * ((2.0 * p1)
-        + (-p0 + p2) * t
-        + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2
-        + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3)
-}
-
-/// Yaw, pitch and roll of `q`, the yaw kept within half a turn of the two keyframes' mean.
-fn euler(q: Quat, yaw1: f32, yaw2: f32) -> (f32, f32, f32) {
-    let forward = q * Vec3::new(0.0, 0.0, -1.0);
-    let pitch = -forward.y.asin().to_degrees();
-    let mean = (yaw1 + yaw2) * 0.5;
-    // Yaw 0 looks along +Z and 90 along -X, as the game's.
-    let yaw = (-forward.x).atan2(forward.z).to_degrees();
-    // One modular step, not a loop: a huge or non-finite mean would never get within half a turn.
-    let yaw = mean + ((yaw - mean + 180.0).rem_euclid(360.0) - 180.0);
-    let up = q * Vec3::new(0.0, 1.0, 0.0);
-    let right = forward.cross(up).normalize_or_zero();
-    let roll = right.y.atan2(up.y).to_degrees();
-    (yaw, pitch.clamp(-90.0, 90.0), roll)
+/// A cubic through points 1 and 2 at `t`, its slopes there from the points either side.
+fn hermite(times: [Option<f64>; 4], values: [Option<f64>; 4], t: f64) -> f64 {
+    let (Some(t1), Some(t2), Some(v1), Some(v2)) = (times[1], times[2], values[1], values[2])
+    else {
+        return 0.0;
+    };
+    let dt = (t2 - t1).max(1e-9);
+    let slope = (v2 - v1) / dt;
+    let m1 = match (times[0], values[0]) {
+        (Some(t0), Some(v0)) => (v2 - v0) / (t2 - t0).max(1e-9),
+        _ => slope,
+    };
+    let m2 = match (times[3], values[3]) {
+        (Some(t3), Some(v3)) => (v3 - v1) / (t3 - t1).max(1e-9),
+        _ => slope,
+    };
+    let u = ((t - t1) / dt).clamp(0.0, 1.0);
+    let (u2, u3) = (u * u, u * u * u);
+    (2.0 * u3 - 3.0 * u2 + 1.0) * v1
+        + (u3 - 2.0 * u2 + u) * dt * m1
+        + (3.0 * u2 - 2.0 * u3) * v2
+        + (u3 - u2) * dt * m2
 }
 
 /// The wireframe a keyframe draws: a pyramid from the camera to a 16:9 frame one block ahead,
@@ -213,23 +219,23 @@ mod tests {
     #[test]
     fn the_path_passes_through_its_keyframes() {
         let mut track = CameraTrack::default();
-        assert_eq!(track.evaluate(0), None);
+        assert_eq!(track.evaluate(0.0), None);
         track.insert(key(0, [0.0, 64.0, 0.0], 0.0, 0.0, 70.0));
         track.insert(key(2000, [20.0, 64.0, 0.0], 180.0, 0.0, 70.0));
         track.insert(key(1000, [10.0, 70.0, 20.0], 90.0, 10.0, 80.0));
         let times: Vec<u32> = track.keyframes.iter().map(|k| k.time_ms).collect();
         assert_eq!(times, [0, 1000, 2000]);
 
-        let at = track.evaluate(1000).unwrap();
+        let at = track.evaluate(1000.0).unwrap();
         assert!((at.position - DVec3::new(10.0, 70.0, 20.0)).length() < 1e-4);
         assert!((at.yaw - 90.0).abs() < 1e-3 && (at.pitch - 10.0).abs() < 1e-3);
         assert_eq!(at.fov, 80.0);
-        // Halfway between two keyframes, the field of view is halfway too.
-        let mid = track.evaluate(500).unwrap();
+        // Halfway between two keyframes, the field of view is about halfway too.
+        let mid = track.evaluate(500.0).unwrap();
         assert!(mid.position.x > 0.0 && mid.position.x < 10.0);
-        assert!((mid.fov - 75.0).abs() < 1e-3);
+        assert!((mid.fov - 76.25).abs() < 1e-3);
         // Outside the keyframes the camera holds the nearest one.
-        assert_eq!(track.evaluate(9000).unwrap().position.x, 20.0);
+        assert_eq!(track.evaluate(9000.0).unwrap().position.x, 20.0);
     }
 
     #[test]
@@ -247,7 +253,7 @@ mod tests {
         let mut track = CameraTrack::default();
         track.insert(key(0, [0.0; 3], 0.0, 0.0, 70.0));
         track.insert(key(1000, [0.0; 3], 90.0, 0.0, 70.0));
-        let mid = track.evaluate(500).unwrap();
+        let mid = track.evaluate(500.0).unwrap();
         assert!((mid.yaw - 45.0).abs() < 1e-2 && mid.pitch.abs() < 1e-2);
     }
 
@@ -276,7 +282,7 @@ mod tests {
         let mut track = CameraTrack::default();
         track.insert(key(0, [0.0; 3], 1e10, 0.0, 70.0));
         track.insert(key(1000, [0.0; 3], 1e10 + 360.0, 0.0, 70.0));
-        assert!(track.evaluate(500).is_some());
+        assert!(track.evaluate(500.0).is_some());
     }
 
     #[test]
@@ -285,5 +291,18 @@ mod tests {
         let track: CameraTrack = serde_json::from_slice(json).unwrap();
         assert_eq!(track.keyframes[0].time_ms, 250);
         assert_eq!(track.keyframes[0].position, [1.0, 2.0, 3.0]);
+    }
+
+    #[test]
+    fn uneven_keyframes_do_not_jerk() {
+        let mut track = CameraTrack::default();
+        for (t, x) in [(0, 0.0), (1000, 10.0), (5000, 12.0), (5500, 30.0)] {
+            track.insert(key(t, [x, 0.0, 0.0], 0.0, 0.0, 70.0));
+        }
+        let x = |t: f64| track.evaluate(t).unwrap().position.x;
+        for k in [1000.0, 5000.0] {
+            let (before, after) = (x(k) - x(k - 1.0), x(k + 1.0) - x(k));
+            assert!((before - after).abs() < 1e-3, "{before} {after}");
+        }
     }
 }

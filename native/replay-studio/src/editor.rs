@@ -7,12 +7,22 @@
 //! used here under the MIT licence: Copyright (c) 2026 Ludovic Marie and the Horizon contributors.
 
 use crate::freecam::Freecam;
-use crate::spline::CameraTrack;
+use crate::spline::{CameraKeyframe, CameraTrack};
+use crate::values::{self, Point, Row};
 use mod_api::{ClientHost, DrawContext, ReplayMarker, ReplayState, Text};
 use serde::{Deserialize, Serialize};
 
 pub const TOPBAR_H: f32 = 22.0;
-pub const TIMELINE_H: f32 = 76.0;
+pub const TIMELINE_H: f32 = 100.0;
+/// The value rows under the sequence bar, from the panel's top, and their height.
+const SPEED_Y: f32 = 69.0;
+const TIME_Y: f32 = 84.0;
+const ROW_H: f32 = 12.0;
+/// GLFW's Control bit.
+const CONTROL: u32 = 2;
+/// The shortest stretch of time the timeline zooms to.
+const MIN_VIEW_MS: f64 = 500.0;
+const UNDO_STEPS: usize = 200;
 const BTN_W: f32 = 18.0;
 const BTN_H: f32 = 16.0;
 const ITEM_H: f32 = 22.0;
@@ -31,6 +41,12 @@ pub struct Project {
     pub track: CameraTrack,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub splits: Vec<u32>,
+    /// Playback speed over the replay's time.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub speed: Vec<Point>,
+    /// The sky's time of day over the replay's time.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub time_of_day: Vec<Point>,
 }
 
 impl Project {
@@ -54,11 +70,27 @@ impl Project {
         }
         project.splits.sort_unstable();
         project.splits.dedup();
+        values::tidy(&mut project.speed, Row::Speed);
+        values::tidy(&mut project.time_of_day, Row::Time);
         Some(project)
     }
 
     pub fn bytes(&self) -> Vec<u8> {
         serde_json::to_vec_pretty(self).unwrap_or_default()
+    }
+
+    pub fn row(&self, row: Row) -> &Vec<Point> {
+        match row {
+            Row::Speed => &self.speed,
+            Row::Time => &self.time_of_day,
+        }
+    }
+
+    pub fn row_mut(&mut self, row: Row) -> &mut Vec<Point> {
+        match row {
+            Row::Speed => &mut self.speed,
+            Row::Time => &mut self.time_of_day,
+        }
     }
 }
 
@@ -112,6 +144,10 @@ enum Item {
     ClearKeyframes,
     ToggleTimeline,
     Split,
+    AddSpeed,
+    AddTime,
+    Undo,
+    Redo,
 }
 
 impl Menu {
@@ -128,7 +164,11 @@ impl Menu {
                 Item::ResetToPlayer,
                 Item::LockToPath,
                 Item::AddKeyframe,
+                Item::AddSpeed,
+                Item::AddTime,
                 Item::AddMarker,
+                Item::Undo,
+                Item::Redo,
                 Item::ClearKeyframes,
             ],
             Menu::View => &[Item::ToggleTimeline, Item::Split],
@@ -160,12 +200,20 @@ impl Item {
             Item::ClearKeyframes => "replay_studio.menu.clear_keyframes",
             Item::ToggleTimeline => "replay_studio.menu.timeline",
             Item::Split => "replay_studio.menu.split",
+            Item::AddSpeed => "replay_studio.menu.add_speed",
+            Item::AddTime => "replay_studio.menu.add_time",
+            Item::Undo => "replay_studio.menu.undo",
+            Item::Redo => "replay_studio.menu.redo",
         }
     }
 
     fn shortcut(self) -> &'static str {
         match self {
             Item::PauseMenu => "P",
+            Item::AddSpeed => "J",
+            Item::AddTime => "N",
+            Item::Undo => "Ctrl+Z",
+            Item::Redo => "Ctrl+Y",
             Item::Exit => "Esc",
             Item::ToggleFreecam => "F",
             Item::ResetToPlayer => "Home",
@@ -326,6 +374,14 @@ pub fn next_speed(speed: f64) -> f64 {
 enum Drag {
     Playhead,
     Keyframe(usize),
+    Value(Row, usize),
+}
+
+/// What copy holds for paste.
+#[derive(Clone, Debug)]
+enum Copied {
+    Camera(CameraKeyframe),
+    Value(Row, f64),
 }
 
 /// The editor of one open replay.
@@ -344,6 +400,17 @@ pub struct Editor {
     pub markers: Vec<ReplayMarker>,
     pub timeline_visible: bool,
     pub selected_keyframe: Option<usize>,
+    /// The selected point of a value row; never with a selected keyframe.
+    pub selected_value: Option<(Row, usize)>,
+    /// The sky's time now, which a new time-of-day point starts from.
+    pub sky_time: i64,
+    /// The stretch of time the timeline shows.
+    view: [f64; 2],
+    undo: Vec<Project>,
+    redo: Vec<Project>,
+    /// The project as last committed to the undo history.
+    committed: Project,
+    copied: Option<Copied>,
     pub selected_scene: usize,
     pub open_menu: Option<Menu>,
     /// The right button is held over the picture: the mouse turns the free camera.
@@ -363,7 +430,14 @@ impl Editor {
             playing: true,
             speed: 1.0,
             freecam: Freecam::default(),
+            committed: project.clone(),
             project,
+            selected_value: None,
+            sky_time: 6000,
+            view: [0.0, f64::from(duration_ms.max(1))],
+            undo: Vec::new(),
+            redo: Vec::new(),
+            copied: None,
             markers: Vec::new(),
             timeline_visible: true,
             selected_keyframe: None,
@@ -377,7 +451,10 @@ impl Editor {
 
     /// Takes the replay's clock, unless the playhead is being dragged.
     pub fn sync(&mut self, state: &ReplayState) {
-        self.duration_ms = state.duration_ms;
+        if self.duration_ms != state.duration_ms {
+            self.duration_ms = state.duration_ms;
+            self.view = [0.0, f64::from(state.duration_ms.max(1))];
+        }
         self.standalone = state.standalone;
         self.playing = !state.paused;
         self.speed = state.speed;
@@ -440,27 +517,206 @@ impl Editor {
     pub fn follow_path(&mut self) {
         if self.freecam.active
             && self.freecam.locked_to_path
-            && let Some(pose) = self.project.track.evaluate(self.position_ms)
+            && let Some(pose) = self.project.track.evaluate(f64::from(self.position_ms))
         {
             self.freecam.follow(pose);
         }
     }
 
+    /// Records the project as it is now as one step to undo back from.
+    pub fn commit(&mut self) {
+        if self.project != self.committed {
+            let before = std::mem::replace(&mut self.committed, self.project.clone());
+            self.undo.push(before);
+            if self.undo.len() > UNDO_STEPS {
+                self.undo.remove(0);
+            }
+            self.redo.clear();
+        }
+    }
+
+    /// Commits once an edit is whole: a drag is one step however far it goes.
+    pub fn commit_idle(&mut self) {
+        if self.drag.is_none() {
+            self.commit();
+        }
+    }
+
+    fn travel(&mut self, back: bool) -> bool {
+        self.commit();
+        let (from, to) = if back {
+            (&mut self.undo, &mut self.redo)
+        } else {
+            (&mut self.redo, &mut self.undo)
+        };
+        let Some(project) = from.pop() else {
+            return false;
+        };
+        to.push(std::mem::replace(&mut self.project, project));
+        self.committed = self.project.clone();
+        self.selected_keyframe = None;
+        self.selected_value = None;
+        if self.project.track.keyframes.is_empty() {
+            self.freecam.locked_to_path = false;
+        }
+        true
+    }
+
+    /// Adds a point at the playhead, at the value the row has there now.
+    fn add_value(&mut self, row: Row) {
+        let value = values::evaluate(self.project.row(row), f64::from(self.position_ms)).unwrap_or(
+            match row {
+                Row::Speed => self.speed,
+                Row::Time => self.sky_time as f64,
+            },
+        );
+        let time_ms = self.position_ms;
+        let value = row.clamp(value);
+        let i = values::insert(self.project.row_mut(row), Point { time_ms, value });
+        self.selected_value = Some((row, i));
+        self.selected_keyframe = None;
+    }
+
+    fn remove_selected(&mut self) -> bool {
+        if let Some((row, i)) = self.selected_value.take() {
+            let points = self.project.row_mut(row);
+            if i < points.len() {
+                points.remove(i);
+                return true;
+            }
+            return false;
+        }
+        self.selected_keyframe
+            .is_some_and(|i| self.remove_keyframe(i))
+    }
+
+    fn paste(&mut self) -> bool {
+        match self.copied.clone() {
+            Some(Copied::Camera(mut key)) => {
+                key.time_ms = self.position_ms;
+                self.project.track.insert(key);
+                self.selected_value = None;
+                let now = self.position_ms;
+                let keys = &self.project.track.keyframes;
+                self.selected_keyframe = keys.iter().position(|k| k.time_ms == now);
+                true
+            }
+            Some(Copied::Value(row, value)) => {
+                let time_ms = self.position_ms;
+                let i = values::insert(self.project.row_mut(row), Point { time_ms, value });
+                self.selected_value = Some((row, i));
+                self.selected_keyframe = None;
+                true
+            }
+            None => false,
+        }
+    }
+
+    fn copy(&mut self) {
+        if let Some((row, i)) = self.selected_value {
+            if let Some(p) = self.project.row(row).get(i) {
+                self.copied = Some(Copied::Value(row, p.value));
+            }
+        } else if let Some(key) = self
+            .selected_keyframe
+            .and_then(|i| self.project.track.keyframes.get(i))
+        {
+            self.copied = Some(Copied::Camera(key.clone()));
+        }
+    }
+
+    /// Shows less (`by` under 1) or more of the timeline, the playhead staying where it is.
+    fn zoom_timeline(&mut self, by: f64) {
+        let whole = f64::from(self.duration_ms.max(1));
+        let [a, b] = self.view;
+        let span = ((b - a) * by).clamp(MIN_VIEW_MS.min(whole), whole);
+        let head = f64::from(self.position_ms);
+        let part = ((head - a) / (b - a)).clamp(0.0, 1.0);
+        let from = (head - part * span).clamp(0.0, whole - span);
+        self.view = [from, from + span];
+    }
+
+    fn row_y(row: Row, height: f32) -> f32 {
+        height - TIMELINE_H + if row == Row::Speed { SPEED_Y } else { TIME_Y }
+    }
+
+    fn row_at(&self, at: [f32; 2], height: f32) -> Option<Row> {
+        [Row::Speed, Row::Time].into_iter().find(|&row| {
+            let y = Self::row_y(row, height);
+            self.timeline_visible && at[1] >= y && at[1] < y + ROW_H
+        })
+    }
+
+    fn value_at(&self, at: [f32; 2], width: f32, height: f32) -> Option<(Row, usize)> {
+        let row = self.row_at(at, height)?;
+        let i = self.project.row(row).iter().position(|p| {
+            self.shown(p.time_ms) && (at[0] - self.x_at(p.time_ms, width)).abs() <= 6.0
+        })?;
+        Some((row, i))
+    }
+
+    /// The wheel over the timeline: on a value row the point under the pointer, else the
+    /// selected one, changes; on the sequence bar the selected keyframe's field of view does.
+    /// None when the pointer isn't over the timeline.
+    pub fn scroll(
+        &mut self,
+        at: [f32; 2],
+        steps: f64,
+        width: f32,
+        height: f32,
+    ) -> Option<Vec<Effect>> {
+        if !self.timeline_visible || at[1] < height - TIMELINE_H {
+            return None;
+        }
+        if let Some(row) = self.row_at(at, height) {
+            let hit = self
+                .value_at(at, width, height)
+                .or(self.selected_value.filter(|(r, _)| *r == row));
+            if let Some((row, i)) = hit
+                && let Some(p) = self.project.row_mut(row).get_mut(i)
+            {
+                p.value = row.step(p.value, steps);
+                self.selected_value = Some((row, i));
+                self.selected_keyframe = None;
+                return Some(vec![Effect::Save]);
+            }
+        } else if at[1] >= height - TIMELINE_H + 42.0
+            && let Some(key) = self
+                .keyframe_at(at, width, height)
+                .or(self.selected_keyframe)
+                .and_then(|i| self.project.track.keyframes.get_mut(i))
+        {
+            key.fov = (key.fov - steps as f32 * 2.0).clamp(5.0, 130.0);
+            return Some(vec![Effect::Save]);
+        } else {
+            self.zoom_timeline(0.8f64.powf(steps));
+        }
+        Some(Vec::new())
+    }
+
+    fn shown(&self, time_ms: u32) -> bool {
+        let t = f64::from(time_ms);
+        t >= self.view[0] && t <= self.view[1]
+    }
+
     fn time_at(&self, x: f32, width: f32) -> u32 {
         let (start, w) = track_bounds(width);
         let norm = ((x - start) / w).clamp(0.0, 1.0);
-        (norm * self.duration_ms.max(1) as f32).round() as u32
+        let [a, b] = self.view;
+        (a + f64::from(norm) * (b - a)).round() as u32
     }
 
     fn x_at(&self, time_ms: u32, width: f32) -> f32 {
         let (start, w) = track_bounds(width);
-        start + (time_ms as f32 / self.duration_ms.max(1) as f32).clamp(0.0, 1.0) * w
+        let [a, b] = self.view;
+        start + ((f64::from(time_ms) - a) / (b - a)).clamp(0.0, 1.0) as f32 * w
     }
 
     fn keyframe_at(&self, at: [f32; 2], width: f32, height: f32) -> Option<usize> {
         let bar_y = height - TIMELINE_H + 24.0 + 18.0;
         self.project.track.keyframes.iter().position(|k| {
-            (at[0] - self.x_at(k.time_ms, width)).abs() <= 8.0
+            self.shown(k.time_ms)
+                && (at[0] - self.x_at(k.time_ms, width)).abs() <= 8.0
                 && (at[1] - (bar_y + 12.0)).abs() <= 10.0
         })
     }
@@ -496,15 +752,80 @@ impl Editor {
                 self.split_at(self.position_ms);
                 out.push(Effect::Save);
             }
+            Item::AddSpeed | Item::AddTime => {
+                self.add_value(if item == Item::AddSpeed {
+                    Row::Speed
+                } else {
+                    Row::Time
+                });
+                out.push(Effect::Save);
+            }
+            Item::Undo | Item::Redo => {
+                if self.travel(item == Item::Undo) {
+                    out.push(Effect::Save);
+                }
+            }
         }
     }
 
     /// A key pressed over the editor (vanilla's key name). None when the editor doesn't use it.
-    pub fn key(&mut self, key: &str) -> Option<Vec<Effect>> {
+    pub fn key(&mut self, key: &str, modifiers: u32) -> Option<Vec<Effect>> {
         let mut out = Vec::new();
+        if modifiers & CONTROL != 0 {
+            let changed = match key {
+                "key.keyboard.z" => self.travel(true),
+                "key.keyboard.y" => self.travel(false),
+                "key.keyboard.v" => self.paste(),
+                "key.keyboard.c" => {
+                    self.copy();
+                    false
+                }
+                // Control is also the free camera's boost.
+                _ => return None,
+            };
+            if changed {
+                out.push(Effect::Save);
+            }
+            return Some(out);
+        }
+        let tilt = |freecam: &mut Freecam, fov: f32, roll: f32| {
+            if freecam.active && !freecam.locked_to_path {
+                freecam.fov = (freecam.fov + fov).clamp(5.0, 130.0);
+                freecam.roll = (freecam.roll + roll).clamp(-180.0, 180.0);
+            }
+        };
+        match key {
+            "key.keyboard.equal" => {
+                self.zoom_timeline(0.8);
+                return Some(out);
+            }
+            "key.keyboard.minus" => {
+                self.zoom_timeline(1.25);
+                return Some(out);
+            }
+            "key.keyboard.left.bracket" => {
+                tilt(&mut self.freecam, -5.0, 0.0);
+                return Some(out);
+            }
+            "key.keyboard.right.bracket" => {
+                tilt(&mut self.freecam, 5.0, 0.0);
+                return Some(out);
+            }
+            "key.keyboard.comma" => {
+                tilt(&mut self.freecam, 0.0, -2.5);
+                return Some(out);
+            }
+            "key.keyboard.period" => {
+                tilt(&mut self.freecam, 0.0, 2.5);
+                return Some(out);
+            }
+            _ => {}
+        }
         let item = match key {
             "key.keyboard.escape" => Item::Exit,
             "key.keyboard.p" => Item::PauseMenu,
+            "key.keyboard.j" => Item::AddSpeed,
+            "key.keyboard.n" => Item::AddTime,
             "key.keyboard.f" => Item::ToggleFreecam,
             "key.keyboard.t" => Item::ToggleTimeline,
             "key.keyboard.m" => Item::AddMarker,
@@ -512,9 +833,7 @@ impl Editor {
             "key.keyboard.l" => Item::LockToPath,
             "key.keyboard.k" => Item::AddKeyframe,
             "key.keyboard.delete" => {
-                if let Some(i) = self.selected_keyframe
-                    && self.remove_keyframe(i)
-                {
+                if self.remove_selected() {
                     out.push(Effect::Save);
                 }
                 return Some(out);
@@ -538,7 +857,11 @@ impl Editor {
         if button == 1 {
             // Right button: over a keyframe it deletes it, over the picture it looks around.
             if self.timeline_visible && at[1] >= height - TIMELINE_H {
-                if let Some(i) = self.keyframe_at(at, width, height)
+                if let Some(hit) = self.value_at(at, width, height) {
+                    self.selected_value = Some(hit);
+                    self.remove_selected();
+                    out.push(Effect::Save);
+                } else if let Some(i) = self.keyframe_at(at, width, height)
                     && self.remove_keyframe(i)
                 {
                     out.push(Effect::Save);
@@ -624,9 +947,7 @@ impl Editor {
             if hit(x, 40.0) {
                 out.push(Effect::AddKeyframe);
             } else if hit(x + 43.0, 38.0) {
-                if let Some(i) = self.selected_keyframe
-                    && self.remove_keyframe(i)
-                {
+                if self.remove_selected() {
                     out.push(Effect::Save);
                 }
             } else if hit(x + 84.0, 38.0) {
@@ -635,7 +956,19 @@ impl Editor {
             }
         } else if let Some(i) = self.keyframe_at(at, width, height) {
             self.selected_keyframe = Some(i);
+            self.selected_value = None;
             self.drag = Some(Drag::Keyframe(i));
+        } else if let Some((row, i)) = self.value_at(at, width, height) {
+            self.selected_value = Some((row, i));
+            self.selected_keyframe = None;
+            self.drag = Some(Drag::Value(row, i));
+        } else if let Some(row) = self
+            .row_at(at, height)
+            .filter(|_| at[0] < track_bounds(width).0)
+        {
+            // The row's name is its button.
+            self.add_value(row);
+            out.push(Effect::Save);
         } else {
             let (start, w) = track_bounds(width);
             if at[0] >= start && at[0] <= start + w && at[1] >= panel_y + 24.0 {
@@ -689,6 +1022,22 @@ impl Editor {
                 self.drag = Some(Drag::Keyframe(i));
                 true
             }
+            Some(Drag::Value(row, i)) if i < self.project.row(row).len() => {
+                let points = self.project.row_mut(row);
+                if points
+                    .iter()
+                    .enumerate()
+                    .any(|(j, p)| j != i && p.time_ms == t)
+                {
+                    return true;
+                }
+                let mut point = points.remove(i);
+                point.time_ms = t;
+                let i = values::insert(points, point);
+                self.selected_value = Some((row, i));
+                self.drag = Some(Drag::Value(row, i));
+                true
+            }
             _ => false,
         }
     }
@@ -707,7 +1056,7 @@ impl Editor {
                         out.push(self.seek_to(t));
                     }
                 }
-                Some(Drag::Keyframe(_)) => out.push(Effect::Save),
+                Some(Drag::Keyframe(_) | Drag::Value(..)) => out.push(Effect::Save),
                 None => {}
             }
         }
@@ -864,7 +1213,7 @@ impl Editor {
             let add = [x, y, 40.0, BTN_H];
             let del = [x + 43.0, y, 38.0, BTN_H];
             let split = [x + 84.0, y, 38.0, BTN_H];
-            let selected = self.selected_keyframe.is_some();
+            let selected = self.selected_keyframe.is_some() || self.selected_value.is_some();
             let add_label = tr_text("replay_studio.timeline.add_keyframe");
             button(d, add, add_label, true, inside(at, add));
             let del_label = tr_text("replay_studio.timeline.delete_keyframe");
@@ -877,27 +1226,26 @@ impl Editor {
         let (start, tw) = track_bounds(w);
         let ruler_y = panel_y + 24.0;
         d.fill([start, ruler_y, tw, 16.0], 0x6600_0000);
-        let secs = (self.duration_ms as f32 / 1000.0).max(1.0);
-        let every = if secs > 60.0 {
-            10
-        } else if secs > 20.0 {
-            5
-        } else {
-            2
-        };
+        let [from, to] = self.view.map(|v| v / 1000.0);
+        let secs = (to - from).max(0.1);
         let template = tr(host, "replay_studio.timeline.seconds");
-        let per_sec = tw / secs;
-        // At most one tick per two pixels, so a long recording's ruler stays readable.
-        let step = ((2.0 / per_sec).ceil() as u32).max(1);
-        let mut s = 0;
-        while s as f32 <= secs {
-            let x = start + s as f32 * per_sec;
-            d.fill([x, ruler_y + 8.0, 1.0, 8.0], 0x6680_8090);
-            if s % every == 0 {
-                let label = crate::view::fill(&template, &[s.to_string()]);
-                d.text(&label, [x + 2.0, ruler_y + 1.0], SOFT, true);
-            }
-            s += step;
+        // At most one tick per four pixels and a label per forty, so any zoom stays readable.
+        let nice = |pixels: f64| {
+            let least = pixels * secs / f64::from(tw);
+            [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0, 60.0, 300.0, 600.0]
+                .into_iter()
+                .find(|&s| s >= least)
+                .unwrap_or(3600.0)
+        };
+        let (tick, label_every) = (nice(4.0), nice(40.0));
+        let x_of = |s: f64| start + ((s - from) / secs) as f32 * tw;
+        for i in (from / tick).ceil() as i64..=(to / tick).floor() as i64 {
+            d.fill([x_of(i as f64 * tick), ruler_y + 8.0, 1.0, 8.0], 0x6680_8090);
+        }
+        for i in (from / label_every).ceil() as i64..=(to / label_every).floor() as i64 {
+            let s = i as f64 * label_every;
+            let label = crate::view::fill(&template, &[((s * 10.0).round() / 10.0).to_string()]);
+            d.text(&label, [x_of(s) + 2.0, ruler_y + 1.0], SOFT, true);
         }
 
         // The sequence bar: its scenes, the cuts between them, keyframes and markers.
@@ -937,6 +1285,9 @@ impl Editor {
             }
         }
         for (i, k) in self.project.track.keyframes.iter().enumerate() {
+            if !self.shown(k.time_ms) {
+                continue;
+            }
             let color = if self.selected_keyframe == Some(i) {
                 0xFFFF_C83B
             } else {
@@ -944,7 +1295,7 @@ impl Editor {
             };
             diamond(d, self.x_at(k.time_ms, w), bar_y + bar_h * 0.5, 10.0, color);
         }
-        for m in &self.markers {
+        for m in self.markers.iter().filter(|m| self.shown(m.time_ms)) {
             diamond(
                 d,
                 self.x_at(m.time_ms, w),
@@ -954,9 +1305,38 @@ impl Editor {
             );
         }
 
+        // The value rows.
+        for row in [Row::Speed, Row::Time] {
+            let y = Self::row_y(row, h);
+            let key = match row {
+                Row::Speed => "replay_studio.timeline.speed",
+                Row::Time => "replay_studio.timeline.time",
+            };
+            let label = [0.0, y, start, ROW_H];
+            let color = if inside(at, label) { WHITE } else { MUTED };
+            d.text(&tr(host, key), [6.0, y + 2.0], color, true);
+            d.fill([start, y, tw, ROW_H], 0x4400_0000);
+            for (i, p) in self.project.row(row).iter().enumerate() {
+                if !self.shown(p.time_ms) {
+                    continue;
+                }
+                let color = match (self.selected_value == Some((row, i)), row) {
+                    (true, _) => 0xFFFF_C83B,
+                    (_, Row::Speed) => 0xFF4F_C3F7,
+                    (_, Row::Time) => 0xFFFF_9F5A,
+                };
+                let x = self.x_at(p.time_ms, w);
+                diamond(d, x, y + ROW_H * 0.5, 8.0, color);
+                d.text(&row.label(p.value), [x + 6.0, y + 2.0], color, true);
+            }
+        }
+
         // The playhead, from the ruler down.
+        if !self.shown(self.position_ms) {
+            return;
+        }
         let px = self.x_at(self.position_ms, w);
-        d.fill([px - 1.0, ruler_y, 2.0, bar_y + bar_h - ruler_y], ACCENT);
+        d.fill([px - 1.0, ruler_y, 2.0, h - ruler_y - 3.0], ACCENT);
         for i in 0..5 {
             let tw = ((5 - i) * 2 - 1) as f32;
             d.fill([px - tw * 0.5, ruler_y + i as f32, tw, 1.0], WHITE);
@@ -1141,5 +1521,51 @@ mod tests {
         // The built-in Studio's own JSON, with no cuts, reads as a project.
         let p = Project::read(Some(br#"{"keyframes":[]}"#)).unwrap();
         assert!(p.splits.is_empty());
+    }
+
+    #[test]
+    fn undo_and_redo_walk_the_edits() {
+        let mut e = editor(10_000);
+        e.position_ms = 1000;
+        e.key("key.keyboard.j", 0);
+        e.commit();
+        e.position_ms = 2000;
+        e.key("key.keyboard.n", 0);
+        e.commit();
+        assert_eq!(e.project.time_of_day.len(), 1);
+        e.key("key.keyboard.z", CONTROL);
+        assert_eq!((e.project.speed.len(), e.project.time_of_day.len()), (1, 0));
+        e.key("key.keyboard.z", CONTROL);
+        assert!(e.project.speed.is_empty());
+        e.key("key.keyboard.y", CONTROL);
+        e.key("key.keyboard.y", CONTROL);
+        assert_eq!(e.project.time_of_day[0].time_ms, 2000);
+    }
+
+    #[test]
+    fn copies_paste_at_the_playhead() {
+        let mut e = editor(10_000);
+        e.speed = 0.5;
+        e.key("key.keyboard.j", 0);
+        e.key("key.keyboard.c", CONTROL);
+        e.position_ms = 3000;
+        assert_eq!(e.key("key.keyboard.v", CONTROL), Some(vec![Effect::Save]));
+        assert_eq!(e.project.speed[1], Point { time_ms: 3000, value: 0.5 });
+    }
+
+    #[test]
+    fn the_zoomed_timeline_still_maps_both_ways() {
+        let mut e = editor(60_000);
+        e.position_ms = 30_000;
+        for _ in 0..10 {
+            e.key("key.keyboard.equal", 0);
+        }
+        let x = e.x_at(30_000, 640.0);
+        assert!(e.time_at(x, 640.0).abs_diff(30_000) < 20);
+        assert!(!e.shown(0));
+        for _ in 0..20 {
+            e.key("key.keyboard.minus", 0);
+        }
+        assert_eq!(e.view, [0.0, 60_000.0]);
     }
 }
