@@ -106,7 +106,7 @@ impl CameraTrack {
             // Back by the turn the segment before made, so a half turn keeps its direction.
             let v0 = idx.checked_sub(1).map(|i| {
                 let v = value(at(i));
-                v1 - (near(v, v1) - v)
+                if angle { v1 - (near(v, v1) - v) } else { v }
             });
             let v3 = self.keyframes.get(idx + 2).map(|k| near(v2, value(k)));
             hermite(times, [v0, Some(v1), Some(v2), v3], time_ms)

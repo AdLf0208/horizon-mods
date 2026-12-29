@@ -494,9 +494,9 @@ impl Editor {
 
     /// Removes keyframe `index`.
     pub fn remove_keyframe(&mut self, index: usize) -> bool {
-        self.end_point_drag();
         self.selected_keyframe = None;
         if index < self.project.track.keyframes.len() {
+            self.end_point_drag();
             self.project.track.keyframes.remove(index);
             true
         } else {
@@ -589,11 +589,11 @@ impl Editor {
     }
 
     fn remove_selected(&mut self) -> bool {
-        self.end_point_drag();
         if let Some((row, i)) = self.selected_value.take() {
             let points = self.project.row_mut(row);
             if i < points.len() {
                 points.remove(i);
+                self.end_point_drag();
                 return true;
             }
             return false;
@@ -603,9 +603,13 @@ impl Editor {
     }
 
     fn paste(&mut self) -> bool {
+        // Nothing to paste changes no point, so a drag of one goes on.
+        let Some(copied) = self.copied.clone() else {
+            return false;
+        };
         self.end_point_drag();
-        match self.copied.clone() {
-            Some(Copied::Camera(mut key)) => {
+        match copied {
+            Copied::Camera(mut key) => {
                 key.time_ms = self.position_ms;
                 self.project.track.insert(key);
                 self.selected_value = None;
@@ -614,14 +618,13 @@ impl Editor {
                 self.selected_keyframe = keys.iter().position(|k| k.time_ms == now);
                 true
             }
-            Some(Copied::Value(row, value)) => {
+            Copied::Value(row, value) => {
                 let time_ms = self.position_ms;
                 let i = values::insert(self.project.row_mut(row), Point { time_ms, value });
                 self.selected_value = Some((row, i));
                 self.selected_keyframe = None;
                 true
             }
-            None => false,
         }
     }
 
@@ -1518,6 +1521,28 @@ mod tests {
             assert!(!e.mouse_dragged([start + tw * 0.8, y], w), "{key}");
             assert!(e.mouse_released(0).is_empty(), "{key}");
             assert!(e.project == after, "{key}");
+        }
+    }
+
+    #[test]
+    fn a_key_that_changes_no_point_keeps_the_drag() {
+        let (w, h) = (640.0, 360.0);
+        let (start, tw) = track_bounds(w);
+        let y = Editor::row_y(Row::Speed, h) + ROW_H / 2.0;
+        // Paste with nothing copied, and delete with nothing selected.
+        for (key, modifiers) in [("key.keyboard.v", CONTROL), ("key.keyboard.delete", 0)] {
+            let mut e = editor(10_000);
+            *e.project.row_mut(Row::Speed) = vec![Point { time_ms: 4000, value: 2.0 }];
+            e.commit();
+            e.mouse_pressed([start + tw * 0.4, y], 0, w, h);
+            assert!(e.mouse_dragged([start + tw * 0.5, y], w));
+            if key.ends_with("delete") {
+                e.selected_value = None;
+            }
+            e.key(key, modifiers);
+            assert!(e.mouse_dragged([start + tw * 0.6, y], w), "{key}");
+            assert_eq!(e.mouse_released(0), [Effect::Save], "{key}");
+            assert_eq!(e.project.row(Row::Speed)[0].time_ms, 6000, "{key}");
         }
     }
 
