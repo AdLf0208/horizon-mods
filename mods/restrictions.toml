@@ -9,7 +9,7 @@ A port of [Restrictions](https://github.com/McJtyMods/Restrictions) (MIT, by McJ
 
 - Attractor and Pusher: the cells in front of the block, `pos + facing*1 … pos + facing*signal` (the block's own cell excluded), where `signal` is the strongest neighbouring redstone signal (0 means off). Each server tick, every mob whose **bounding box intersects** one of those cells gets a velocity impulse along the facing: **−0.1** blocks/tick for the attractor (toward the block) and **+0.1** for the pusher (away). A cell is tested by intersection when the entity has a bounding box, with the feet-cell test as the fallback for entity kinds that have none — so a tall mob is drawn in even when its feet are a cell lower. No line-of-sight test (upstream has none).
 - The block entity is created by the `block_entity` hook and ticks through `block_entity_ticks`; the facing is read from the block's `facing` property, and the redstone signal from the neighbouring cells each tick.
-- The carried models, textures, language, recipes and loot, shipped inside the one `.hnmod`.
+- The carried models, textures, language, recipes and loot, shipped inside the one `.hmod`.
 - `/restrictions` readout commands for the harness.
 
 **Not yet ported**

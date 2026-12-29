@@ -11,7 +11,7 @@ A port of [Flux Networks](https://github.com/SonarSonic/Flux-Networks) (MIT, by 
 - `fluxnetworks:flux_point` takes FE from the network's plugs and storages by priority, up to what the blocks beside it can accept, and pushes it there.
 - `fluxnetworks:basic_flux_storage`, `herculean_flux_storage` and `gargantuan_flux_storage`: network buffers of 2,000,000 / 16,000,000 / 128,000,000 FE with transfer limits of 20,000 / 120,000 / 720,000 FE per tick.
 - Every device declares its FE buffer as the block's energy capability (API 142), so a cable or machine from another mod can read and fill it, and the network runs its pass after each level tick.
-- `/fluxnetworks info|energy|network|priority` readout and configuration commands, plus the carried models, textures, language and recipes inside the one `.hnmod`.
+- `/fluxnetworks info|energy|network|priority` readout and configuration commands, plus the carried models, textures, language and recipes inside the one `.hmod`.
 
 **Not yet ported, and one deliberate deviation**
 

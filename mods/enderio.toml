@@ -10,7 +10,7 @@ A port of [Ender IO](https://github.com/Team-EnderIO/EnderIO) (Unlicense, by Tea
 - `enderio:conduit` (the `minecraft:stone` template: hardness 1.5, blast resistance 10, no occlusion, a 3 px core outline) with six boolean state properties — `down`, `up`, `north`, `south`, `west`, `east` — and a `multipart` blockstate that draws the 3 px core plus one 2 px arm per connected side. The block carries a self-drop loot table.
 - Connections: a face connects to another `enderio:conduit` or to a block with an item container reachable from the touching side (the pin's `native_container_slots`, API 48). The connection state is recomputed when a neighbour changes.
 - Per-side configuration (input / output / disabled), the network cycle that groups connected conduits, and item transfer along it, all through the hopper-rule helpers so a refused item stays where it is.
-- `/enderio info|config` readout and configuration commands, with the carried texture, models, language and loot inside the one `.hnmod`.
+- `/enderio info|config` readout and configuration commands, with the carried texture, models, language and loot inside the one `.hmod`.
 
 **Not yet ported**
 

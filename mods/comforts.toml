@@ -9,7 +9,7 @@ A port of [Comforts](https://github.com/illusivesoulworks/comforts) by Illusive 
 
 - One block, `comforts:sleeping_bed`, on the `minecraft:white_bed` template (bed class, `facing`/`part`/`occupied`), 3 px high, hardness 0.1, wool sounds, `occludes: false`, head-only self-drop, a 3-white-wool recipe, the `comforts:sleeping_bags` block and item tags, a creative tab and its icon.
 - Sleeping uses the engine's bed path (`AbstractBed` → `PlayerEffect::Sleep` → `try_sleep`): reach, obstruction, the monster check, the sleep list, the stat and the `slept_in_bed` trigger are vanilla's — minus the respawn point, which is the mod's whole point.
-- Upstream's sleeping config keys, and one `.hnmod` that carries and loads its own content.
+- Upstream's sleeping config keys, and one `.hmod` that carries and loads its own content.
 
 **Not yet ported**
 

@@ -10,7 +10,7 @@ A port of [Iron Jetpacks](https://github.com/BlakeBr0/IronJetpacks) by BlakeBr0 
 - `ironjetpacks:jetpack`, the 26.1 single jetpack item fixed to the iron tier: a chest item (right-click equips it), unbreakable, stack size 1, armor 3, with the upstream item model and texture.
 - **Flight:** while the jetpack is in the chest slot and the jump key is held the player rises, at `min(motionY + accel, speedVert) × throttle × sprint` with the upstream acceleration, cap, water and sprint rules; thrust ticks also zero the fall distance.
 - **Engine switch and tank:** an 800,000 FE item-backed tank in the stack's own `minecraft:custom_data`, the engine component (off by default, as upstream), and `/ironjetpacks fuel|engine` — `fuel` is operator-only, `engine` is open to the wearer (the pin has no key-to-server action path, so the command is the switch).
-- A pure 29-test flight model, the content (item, model, texture, recipes, tags, creative tab), and one `.hnmod` that carries both halves.
+- A pure 29-test flight model, the content (item, model, texture, recipes, tags, creative tab), and one `.hmod` that carries both halves.
 
 **Not yet ported**
 

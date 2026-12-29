@@ -11,7 +11,7 @@ A port of [Sushi Go Crafting](https://github.com/Buuz135/SushiGoCrafting) (MIT, 
 - Placement rotation: `subfacing` follows the placer's yaw, as upstream's placement code does.
 - The board's block entity (one item slot plus the saved knife-stroke count) and its one-slot container, reachable from every face, with no menu — upstream's shape exactly.
 - The interaction, in upstream's order: a knife on a loaded board adds a stroke; an ingredient on an empty board fills the slot; sneak with an empty hand takes the stack back. The sixth stroke cuts: the recipe's amount item, with `sushigocrafting:amount` rolled between the recipe's minimum and maximum, goes to the player and one ingredient leaves the slot.
-- The jar's six cutting-board recipes, the block and the eleven item models/textures, the lang strings, the tags and the loot table, all carried and shipped inside the one `.hnmod`.
+- The jar's six cutting-board recipes, the block and the eleven item models/textures, the lang strings, the tags and the loot table, all carried and shipped inside the one `.hmod`.
 - `/sushigocrafting board|clicks` readout and stroke setter for testing (upstream has no commands).
 
 **Not yet ported**

@@ -1,11 +1,11 @@
 id = "gravestone"
 kind = "mod"
 name = "Gravestone (assets)"
-summary = "Gravestone block, 3D model, obituary item, textures, and EN/RU localizations for Gravestone. Requires the Gravestone native mod."
+summary = "Gravestone assets and English/Russian text. Grave mechanics need gravestone_core, which is absent from the active catalogue."
 description = """
 The content module (`gravestone.hmod`) for **Gravestone**, providing the `gravestone:gravestone` block, 3D gravestone model, `gravestone:obituary` item, GUI assets, and English/Russian localizations.
 
-> **Important:** This is the asset/content pack only. For grave spawning on death, inventory restoration, and the readable obituary book screen to work, you must also install the **`gravestone_core`** native mod (`.hnmod`).
+> **Important:** This is the asset/content pack only. Grave spawning on death, inventory restoration, and the readable obituary book screen require the separate `gravestone_core` native mod. That mod is not in the active catalogue, so installing this pack alone does not provide those features.
 
 ### Credits & License
 - **wareal-nah** — Horizon implementation & obituary textures (MIT)

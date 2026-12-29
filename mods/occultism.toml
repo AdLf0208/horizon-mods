@@ -14,7 +14,7 @@ A port of [Occultism](https://github.com/klikli-dev/occultism) (MIT, by klikli-d
 - `occultism:spirit_fire` on the `minecraft:torch` template (vanilla's only fire-like class with no fire damage and a sturdy-face survival rule): no collision, instant break, light 12, wool sound, purple map colour, empty drops, and a declinable `color` state with the jar's 18 values (default `white`), with the jar's animated model and blockstate.
 - Ignition: flint and steel or a fire charge struck on a block with a `#occultism:start_spiritfire` item entity (datura) inside upstream's `AABB(-1,-1,-1,1,1,1)` around the clicked block's centre lights one spirit fire on the target and consumes **every** datura in that box, as upstream does. With no datura in range nothing happens and the lighter's own use runs.
 - Chalk: right-clicking a spirit fire with any of the jar's chalks (16 colours, pure and impure) sets the block's `color` property.
-- The datura item, the 33 chalk items, the spirit fire's own recipe, loot and language, carried inside the one `.hnmod`.
+- The datura item, the 33 chalk items, the spirit fire's own recipe, loot and language, carried inside the one `.hmod`.
 - `/occultism` readout commands for the harness.
 
 **Not yet ported**

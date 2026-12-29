@@ -7,7 +7,7 @@ A port of [Super Factory Manager](https://github.com/TeamDman/SuperFactoryManage
 
 **Implemented so far**
 
-- The Factory Manager and the plain inventory cable, with the carried models, textures and language entries, shipped inside the one `.hnmod`.
+- The Factory Manager and the plain inventory cable, with the carried models, textures and language entries, shipped inside the one `.hmod`.
 - A compiled SFML subset: `NAME "…"`, `EVERY <n> TICKS|SECONDS DO … END` (`SECONDS` is 20 ticks, offset 0, `LOCAL` alignment), `INPUT`/`OUTPUT` with an optional quantity, `EACH`, `RETAIN n [EACH]`, a resource list (`stone`, `minecraft:redstone`, `*ingot*`), `EXCEPT …`, a label list (bare or quoted), a `SIDE` list, and `FORGET`.
 - Upstream's defaults: `INPUT` takes all and leaves none, `OUTPUT` accepts all it is offered.
 - Item movement between the labelled inventories of one cable network, one program tick at a time, through the pin's hopper-rule helpers.

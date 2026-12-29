@@ -10,7 +10,7 @@ A port of [SecurityCraft](https://github.com/Geforce132/SecurityCraft) (MIT, by 
 - Place a keypad, open it and type a code on its on-screen keypad. The code is stored **salted and hashed**, never in plain text: the typed digits live in memory only while the screen is open, and the block entity's saved compound holds just the salt and the digest — closing the screen, submitting, or saving the world cannot write a passcode to disk.
 - The keypad powers a redstone signal for 60 ticks when the right code is entered, which opens a reinforced iron door placed beside it.
 - A wrong code leaves the door closed; a keypad with no door powers but opens nothing; an empty code stores nothing; a bare hand cannot open the reinforced door.
-- `/securitycraft info|code` for testing and for setting a code without the screen, with the carried keypad and door blocks, models, textures, language and recipe inside the one `.hnmod`.
+- `/securitycraft info|code` for testing and for setting a code without the screen, with the carried keypad and door blocks, models, textures, language and recipe inside the one `.hmod`.
 
 **Not yet ported**
 

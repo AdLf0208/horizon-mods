@@ -9,7 +9,7 @@ A port of [Theurgy](https://github.com/klikli-dev/theurgy) (MIT for the code, CC
 
 - `theurgy:pyromantic_brazier` (the `minecraft:copper_block` template, declaring `lit`): one fuel slot, ticking exactly as upstream's `PyromanticBrazierBlockEntity.tickServer` — burn down first (`remainingLitTime -= 1`), then, only when out, load the next item's burn time and consume one item (a crafting remainder such as a lava bucket's bucket replaces it). `lit = remaining > 0`, written to the block state only when it changes. One coal or charcoal is **1,600 ticks, 16 calcination crafts**.
 - `theurgy:calcination_oven` (the same template, declaring `lit`): input slot 0, output slot 1; the heat source is the block **below** being a lit brazier, sampled every tick.
-- The calcination recipes the jar ships for the carried items, with their alchemical salt outputs, plus the carried models, textures, language, recipes and loot inside the one `.hnmod`.
+- The calcination recipes the jar ships for the carried items, with their alchemical salt outputs, plus the carried models, textures, language, recipes and loot inside the one `.hmod`.
 - `/theurgy` readout commands for the harness.
 
 **Not yet ported**

@@ -8,7 +8,7 @@ A port of [Bad Wither No Cookie Reloaded](https://gitlab.com/kreezxil/BadWitherN
 **Implemented so far**
 
 - The decision data and the harness surface for upstream's sound silencing: the wither spawn (`entity.wither.spawn`, exact) and wither death (`entity.wither.death`, case-insensitive) sound names, plus the wandering trader's ambient and the llama's ambient, with `/bwncr listen|heard|silence` recording and printing the decisions the hook will use.
-- The three carried language files (`en_us`, `es_ar`, `pt_br`) from the jar, inside the one `.hnmod`.
+- The three carried language files (`en_us`, `es_ar`, `pt_br`) from the jar, inside the one `.hmod`.
 
 **Not yet ported, and this is the important part**
 

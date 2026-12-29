@@ -7,7 +7,7 @@ A port of [Integrated Dynamics](https://github.com/CyclopsMC/IntegratedDynamics)
 
 **Implemented so far**
 
-- `integrateddynamics:cable`, a non-occluding 4 px core (`CableModel.MIN..MAX`, hardness 3.0) with six `part_<face>` enum properties (`none|reader|writer`), a `status` property (`inactive|active`), a block entity holding the network channel, and the carried model, texture, language and recipe inside the one `.hnmod`.
+- `integrateddynamics:cable`, a non-occluding 4 px core (`CableModel.MIN..MAX`, hardness 3.0) with six `part_<face>` enum properties (`none|reader|writer`), a `status` property (`inactive|active`), a block entity holding the network channel, and the carried model, texture, language and recipe inside the one `.hmod`.
 - The **redstone reader** part and the **redstone writer** part: right-click a cable face with the part item to place one (a face already holding a part refuses), and `/integrateddynamics part <pos> <face> none` removes it. Every writer on a connected cable network emits the network's channel value on its own face; the network's channel is the strongest reading any reader on it produced.
 - The network walk: a bounded flood fill over connected cables (the safety cap counts **cables**, as it should — a long sparse line keeps its whole 1024-cable budget), recomputed after the level tick for the cables whose block entity ticked.
 - Placement rotation for the parts, the carried `part_redstone_reader`/`part_redstone_writer` items, and `/integrateddynamics` readout commands for the harness.

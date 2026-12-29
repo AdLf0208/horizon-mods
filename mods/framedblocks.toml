@@ -9,7 +9,7 @@ A port of [Framed Blocks](https://github.com/XFactHD/FramedBlocks) (LGPL-3.0-onl
 
 - `framedblocks:framed_cube`, the full-cube frame, with upstream's frame properties: wood map colour, `strength(2F)`, wooden sounds, ignitable by lava, and occlusion once a solid camo is set. Its default state is `alt=false`, `reinforced=false`, `solid_bg=false`, and those three flags are outside this slice.
 - Camouflage from `handleInteraction`: right-clicking an empty frame with a block item applies that block as the camo (consuming the item unless creative), and an empty-hand click on a framed block removes the camo and returns the block item.
-- The camo is stored as a block id on the frame's block entity and drawn as that block's default state, with the carried frame block, model, texture, language, recipe and loot inside the one `.hnmod`.
+- The camo is stored as a block id on the frame's block entity and drawn as that block's default state, with the carried frame block, model, texture, language, recipe and loot inside the one `.hmod`.
 - `/framedblocks` readout commands for the harness.
 
 **Not yet ported**

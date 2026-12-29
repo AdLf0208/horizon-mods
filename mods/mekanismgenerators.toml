@@ -11,7 +11,7 @@ A port of [Mekanism: Generators](https://github.com/mekanism/Mekanism) (MIT, by 
 - A 24,000 mB lava tank (this port's saved int `lava`; upstream's fluid capability is not declared in this slice, so only the fuel slot fills it).
 - A heat capacitor of 10 units, fed by 200 heat/t while lava burns, 30 per lava side and 100 in the Nether, cooled by the 0.5 thermal-efficiency factor, so the capacitor settles at its stable temperature and the generator reports 100 % efficiency.
 - The generator's FE buffer (160,000 FE, output only at up to 1,020 FE/t) declared as the block's energy capability, so another mod's cable can read and drain it.
-- `/mekanismgenerators info|energy` readout, plus the carried block model, texture and language entries, shipped inside the one `.hnmod`.
+- `/mekanismgenerators info|energy` readout, plus the carried block model, texture and language entries, shipped inside the one `.hmod`.
 
 **Not yet ported**
 
