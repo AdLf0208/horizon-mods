@@ -1,0 +1,30 @@
+id = "trashcans"
+kind = "mod"
+name = "Trash Cans"
+summary = "Original clean-room Item, Liquid, and Energy Trash Cans with ITEMS, FLUIDS, and ENERGY capabilities."
+description = """
+An original clean-room sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) adding void trash cans for items, liquids, and FE energy.
+
+### Features
+- **Item Trash Can**: `ITEMS` capability + 1-slot GUI showing total voided item count.
+- **Liquid Trash Can**: `FLUIDS` capability + right-click bucket voiding (`water`, `lava`, `powder_snow`).
+- **Energy Trash Can**: `ENERGY` capability that continuously accepts and voids FE.
+- **100% Original**: clean-room implementation and hand-drawn `16x16` pixel art (no external mod code or assets extracted).
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-trashcans"
+icon = "icons/trashcans.png"
+categories = ["game-mechanics", "technology"]
+tags = ["skyblock", "automation", "utility"]
+screenshots = ["screenshots/trashcans/1.png", "screenshots/trashcans/2.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "trashcans.hmod"
+sha256 = "549fb6c3e18b0dd6cc5a9da29d87ef5dab9bf08db8f34755665cedbeeaa89b9a"
+changelog = "Initial release: Item, Liquid, and Energy Trash Cans with ITEMS/FLUIDS/ENERGY capabilities, void counters, crafting recipes, and original 16x16 pixel art."
