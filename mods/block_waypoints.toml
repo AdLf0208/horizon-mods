@@ -1,0 +1,49 @@
+id = "block_waypoints"
+kind = "mod"
+name = "Block Waypoints"
+summary = "Waypoints made of real blocks, outlined in the world, with folders and icons, plus a saved world map and a corner map."
+description = """
+Mark the blocks that matter instead of a point in the air. A waypoint can be one block or a whole build: hold the key and sweep over it, and its shape is outlined in the world with a name, an icon and the distance.
+
+**Multiplayer:** some servers don't allow maps, waypoints or seeing other players. Check the server's rules before you use this mod there.
+
+## Waypoints
+
+- **H** makes a waypoint of the block you look at. Hold and sweep to add more blocks; press it on a waypoint's block to take that block out again.
+- **J** opens the list, with search, folders, colours, item icons, hide, delete and undo.
+- After you respawn, a waypoint marks where you died. The last five are kept.
+- Outlines, labels, size and range are in the settings, and one key (yours to choose) hides everything.
+
+## Maps
+
+- **M** opens the world map. It records the terrain around you and keeps it per world or server. Drag to move, wheel to zoom, right click for a new waypoint, click a waypoint to edit it.
+- The corner map is off at first; a button on the world map turns it on. Corner, size, zoom, shape and turning are in the settings.
+- Other players on the maps: **off at first**. When you turn it on, it shows only what the server already sends your game: players near you, and those on its locator bar.
+
+## Good to know
+
+- Client-side. Everything stays on your computer in the mod's own data folder; the mod sends nothing over the network.
+- The Nether is not recorded yet, and caves are not shown.
+- A new world with the same folder name as a deleted one starts with the old one's map and waypoints.
+- Using another minimap mod too? Put the two in different corners.
+- English and German.
+
+Modelled on the features that wWaypoints describes publicly. It is an independent mod with new code only, not made or endorsed by wWaypoints' authors, and shares no source, textures or files with it.
+"""
+authors = ["pittigs"]
+owners = ["pittigs"]
+owner_ids = [39408443]
+license = "MIT"
+source = "https://github.com/pittigs/block-waypoints"
+icon = "icons/block_waypoints.png"
+categories = ["utility"]
+tags = ["waypoints", "map", "minimap", "worldmap", "death", "client-side"]
+screenshots = ["screenshots/block_waypoints/world.png", "screenshots/block_waypoints/map.png", "screenshots/block_waypoints/list.png"]
+
+[[versions]]
+version = "0.3.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "block_waypoints-0.3.1.hmod"
+sha256 = "a915090b9c06338105c7f64d125939bca301332b4c4b256fa42d868b8c0ecbf1"
+changelog = "First version in the registry: block waypoints with folders and icons, death points, a saved world map and a corner map. Showing other players on the maps is now off at first."
