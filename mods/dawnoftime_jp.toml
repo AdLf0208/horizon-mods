@@ -1,0 +1,37 @@
+id = "dawnoftime_jp"
+kind = "native-mod"
+name = "Dawn of Time (Complete Horizon Port)"
+summary = "Complete Horizon port of all 638 Dawn of Time 1.11.0 blocks with smart clicked-face placement, 638 unique recipes, and 7 localizations."
+description = """
+Complete Horizon port of **all 638 blocks** from Dawn of Time 1.11.0 (MIT License), built as a clean, pure-trait **API 0.2** native mod (**0 mixins**, **0 unsafe**).
+
+### Features
+- **All 638 Blocks:** Japanese, Roman, Medieval, German, Persian, Pre-Columbian, Egyptian, and General architectural sets (tatami, shoji paper walls, sliding doors, roofs, lattices, emblems, futons, lanterns, teapots, mosaics, reliefs, sculptures, columns, and more).
+- **Smart Placement (`BlockPart::state_for_placement`, 0 mixins):** 166 directional blocks snap flush to the clicked wall face, nearest floor/ceiling block edge under the crosshair, or fall back to player yaw.
+- **Exact Hitboxes & Auto-Connecting Parts:** Proper non-occluding shapes/collisions (`occludes: false` on non-cube/protruding models), axis-rotating beams/pergolas/support beams, and auto-connecting paper walls, railings, fences, and walls.
+- **Survival-Ready Crafting & Drops:** **638/638** unique crafting recipe signatures (`0` collisions, `100%` reachable from vanilla items) and **638/638** self-dropping block loot tables.
+- **Multilingual Localization (`639/639` keys each, 0 BOM):** `en_us`, `ru_ru`, `pl_pl`, `pt_br`, `es_es`, `de_de`, `fr_fr`.
+- **Clean Assets:** Zero errors and zero warnings in Horizon resource loading (`2297` block textures).
+
+Original mod: [Dawn of Time](https://modrinth.com/mod/dawn-of-time) by Poulpinou & TheGoldenWorld (MIT).
+"""
+authors = ["Poulpinou", "TheGoldenWorld", "glitchsnake"]
+owners = ["glitchsnake"]
+owner_ids = [204201845]
+license = "MIT"
+source = "https://github.com/glitchsnake/dawnoftime_jp"
+icon = "icons/dawnoftime_jp.png"
+categories = ["decoration"]
+tags = ["japanese", "building", "architecture", "furniture", "roofs", "tatami", "port", "dawn-of-time"]
+
+[[versions]]
+version = "0.4.4"
+published = "2026-12-29"
+game = "26.4.1"
+file = "dawnoftime_jp-0.4.4.hmod"
+sha256 = "6c175c3078ce145c279d58147390e4c35f8f40ed7a97e5934219ec00fd3f3473"
+changelog = """Removed/replaced all 49 Mojang-derived textures flagged in review (0 Mojang pixels in package):
+- Deleted 4 exact copies (candle, candle_lit, chain, sandstone_column_top) and rewrote 15 model files to reference minecraft:block/*.
+- Replaced 16 recolours and iron_fancy_lantern_light with fresh procedural original textures matching local average palettes.
+- Cleaned all 29 pasted-piece textures via 4x4 patch matching against vanilla textures (preserving non-vanilla artwork and alpha masks).
+- Verified 638/638 unique recipes, 638/638 self-dropping loot tables, 639/639 keys in 7 languages, 0 warnings/errors in Horizon."""
