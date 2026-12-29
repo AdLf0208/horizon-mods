@@ -1,0 +1,35 @@
+id = "cursors_extended"
+kind = "native-mod"
+name = "Cursors Extended (Unofficial)"
+summary = "Minecraft-styled mouse cursors in menus: an arrow, a pointing hand, and a closed hand while you carry an item."
+description = """
+An unofficial port of [Cursors Extended](https://github.com/fishstiz/cursors_extended) by fishstiz (MIT). The idea and the cursor images are fishstiz's, who doesn't make or endorse this port. Please report problems with it to [this port's repository](https://github.com/foxena/cursors-extended-horizon/issues), not to them.
+
+It replaces the system's mouse pointer in menus with Minecraft-styled ones:
+
+- an arrow, and a pointing hand over buttons and items;
+- a closed hand while you carry an item, and a quick-move hand while you hold Shift over one;
+- a text beam, resize arrows, a crosshair and a "not allowed" sign, where the game asks for them.
+
+**Not included:** the original's settings screen, cursor scaling, animated cursors and resource pack cursors. Only its default cursor pack is here.
+
+**For reviewers and the curious:** three mixins, and one `unsafe` block that turns the game's event loop back into the winit type needed to make a cursor. No network, file or process access. It changes only the pointer, in menus, and sends nothing to servers.
+
+Tested on Linux (Wayland), not on Windows or macOS.
+"""
+authors = ["foxena"]
+owners = ["foxena"]
+owner_ids = [94677097]
+license = "MIT"
+source = "https://github.com/foxena/cursors-extended-horizon"
+icon = "icons/cursors_extended.png"
+categories = ["utility"]
+tags = ["port", "cursor", "cosmetic", "gui"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "cursors_extended-1.0.0.hmod"
+sha256 = "348acde0a52b33710bb5f0844e1342c010f1a5f0460c04912941b6b3ee48ccca"
+changelog = "First release. For Minecraft 26.4.1, pinned to Horizon Nightly a397cae (a397caeaceaf33013856fcc42e439022effa5edb). Its 2 unit tests pass, cargo horizon-mod check passes on this file, and the launcher native-build compiles all 3 mixin helpers against that build (native-a397cae-55bb4da8b0f1)."
