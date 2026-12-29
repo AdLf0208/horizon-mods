@@ -1,0 +1,42 @@
+id = "agritechtwo"
+kind = "mod"
+name = "Agritech (AT2)"
+summary = "Compact farming automation for Horizon: 30 Planters, 13 Raised Beds, 13 vacuum Crates, Cloche Dome, and 844 growth recipes."
+description = """
+An unofficial Horizon (Rust/WASM, API 0.2, Minecraft 26.3) port of [Agritech (AT2)](https://github.com/deonjonker123/AgritechTwo) (4.0.0.4, MIT License, by MisterD Modding).
+
+### Features
+- **30 Planters** (13 wood + 17 terracotta variants): 15-slot automated crop and sapling grower (`0` plant, `1` soil, `2` fertilizer, `3..15` output grid) with soil modifiers, hoe tilling inside slot `1`, downward auto-export, and **Cloche Dome** attachment (`1.15x` speed, `1.10x` yield; Shift+right-click empty hand to remove).
+- **13 Raised Beds**: 2-slot grower with real sky/daylight `1.25x` speed bonus and manual fertilizer boost.
+- **13 Crates**: 54-slot vacuum storage collecting nearby item entities (radius `2`, interval `20` ticks), toggleable via Shift+right-click or `/agritech toggle <pos>`.
+- **844 growth recipes** (628 crop + 216 tree), **18 soil tags**, **91 soil modifiers**, **8 fertilizers**, and **4 durability-aware farmland crafting recipes** (`agritechtwo:durability_shapeless`).
+- **Mystical Agriculture integration**: all 142 Mystical Agriculture seed recipes work on vanilla farmland, Farmer's Delight rich soil farmland, and all 5 essence farmlands (with tier-scaled growth speed).
+- **Live GUIs & 3D displays**: real-time progress bars and percentages via `screen_draw_v2`, plus unsaved `minecraft:item_display` soil, growing crop, and Cloche Dome overlays.
+- **Languages**: `en_us`, `ja_jp`, `pt_br`.
+
+### Commands
+- `/agritech info` — version and tracked block counts
+- `/agritech recipes` — crop, tree, soil, and fertilizer counts
+- `/agritech toggle <pos>` — toggle Crate vacuum auto-collection
+
+### Credits and licenses
+Original **Agritech (AT2)** (4.0.0.4) by **MisterD Modding**, licensed under **MIT** ([deonjonker123/AgritechTwo](https://github.com/deonjonker123/AgritechTwo)).
+
+This port (`agritechtwo`) is licensed under **MIT**. The original MIT copyright and permission notice (`LICENSE`) and attribution (`NOTICE`) are preserved in both the source repository and the release `.hmod` package.
+"""
+authors = ["MisterD Modding", "markinhozz1"]
+owners = ["markinhozz1"]
+owner_ids = [38191703]
+license = "MIT"
+source = "https://github.com/markinhozz1/agritech-horizon"
+icon = "icons/agritechtwo.png"
+categories = ["game-mechanics", "technology", "utility"]
+tags = ["agritech", "farming", "automation", "planter", "raised-bed", "crate", "cloche"]
+
+[[versions]]
+version = "4.0.0"
+published = "2026-12-29"
+game = "26.3"
+file = "agritechtwo.hmod"
+sha256 = "81fa08bc849b1710987c07633eaa1e05d0ec9e86d110ca7b9cad06af80078375"
+changelog = "Initial registry release: 30 Planters, 13 Raised Beds, 13 vacuum Crates, Cloche Dome, 844 growth recipes, full Mystical Agriculture integration, real-time progress GUIs, 3D world displays, and durability farmland recipes."
