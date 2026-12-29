@@ -1,6 +1,6 @@
 id = "dawnoftime_jp"
 kind = "native-mod"
-name = "Dawn of Time (Complete Horizon Port)"
+name = "Dawn of Time"
 summary = "Complete Horizon port of all 638 Dawn of Time 1.11.0 blocks with smart clicked-face placement, 638 unique recipes, and 7 localizations."
 description = """
 Complete Horizon port of **all 638 blocks** from Dawn of Time 1.11.0 (MIT License), built as a clean, pure-trait **API 0.2** native mod (**0 mixins**, **0 unsafe**).
@@ -23,6 +23,14 @@ source = "https://github.com/glitchsnake/dawnoftime_jp"
 icon = "icons/dawnoftime_jp.png"
 categories = ["decoration"]
 tags = ["japanese", "building", "architecture", "furniture", "roofs", "tatami", "port", "dawn-of-time"]
+
+[[versions]]
+version = "0.4.5"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dawnoftime_jp-0.4.5.hmod"
+sha256 = "5123ae06f927f79b977790e25372549f2b59ce08e6df77079580afd1321710ff"
+changelog = """Added 638 recipe unlock advancements (data/dawnoftime_jp/advancement/recipes/*.json) so all recipes automatically unlock and appear in the Survival recipe book when obtaining any ingredient."""
 
 [[versions]]
 version = "0.4.4"
