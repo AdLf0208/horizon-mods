@@ -1,0 +1,33 @@
+id = "optisolvex"
+kind = "shaderpack"
+name = "OptiSolvex"
+summary = "Performance-focused Minecraft shader pack enhancing lighting, shadows, and colors with high FPS."
+description = """
+OptiSolvex is a performance-focused shader pack designed to enhance Minecraft's lighting, shadows, and colors while maintaining high FPS on both low-end and modern PCs.
+
+How to use:
+1. Download and install OptiSolvex from Horizon.
+2. Open your Minecraft shader settings and select OptiSolvex.
+3. Adjust quality presets according to your hardware.
+
+Compatibility:
+- Supports Minecraft versions from 1.21 up to 26.4.1.
+- Requires a shader loader compatible with Horizon or Iris.
+"""
+authors = ["IAMMLUIXX"]
+owners = ["kawaychipi"]
+owner_ids = [76820464]
+license = "MIT"
+source = "https://github.com/IammLuixx/OptiSolvex_shader"
+icon = "icons/optisolvex.png"
+categories = ["semi-realistic", "potato", "low"]
+tags = ["performance", "fps", "low-end", "lightweight", "lighting", "shadows", "reflections", "ray-tracing", "presets", "spanish"]
+screenshots = ["screenshots/optisolvex/1.jpg", "screenshots/optisolvex/2.jpg", "screenshots/optisolvex/3.jpg"]
+
+[[versions]]
+version = "3.9.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "optisolvex-3.9.0.zip"
+sha256 = "8260b27c7d8ae5a8c35c8583116ebf0880090021f64cd51011436b5f40fa9de7"
+changelog = "Initial release of OptiSolvex Shader (v3.9) with performance-focused lighting, shadows, and colors."
