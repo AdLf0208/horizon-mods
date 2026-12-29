@@ -56,6 +56,14 @@ tags = ["minimap", "map", "world-map", "waypoints", "navigation", "hud", "portal
 
 
 [[versions]]
+version = "0.8.3"
+published = "2026-12-29"
+game = "26.4.1"
+file = "minimap_worldmap_waypoints_reworked-0.8.3.hmod"
+sha256 = "1ad556de3539c8f8161befd4f446eb9f9faec9f52a62fc74675f089bfd73cac8"
+changelog = "Updates to Minecraft 26.4.1 and Horizon Nightly 2026-12-28 (a397cae) with regenerated portable uses.json (removes spurious Screen/ScreenSlot entries that blocked Dec 23+ Nightlies; verified 0 diffs against Dec 29 fbf1ec3). Reserves minimap HUD corner via Corners::place so overlays like Earshot never overlap. Merges 13 community PRs by Excubitorum: fixed minimap rotation direction, Xaero-style minimap & arrow scaling, 5x7 pixel cardinal letters and classic red player arrow, flowers/crops/snow on live map, clean coarse minimap fragments, active server cache view/rebuild/delete fix, sharper north-west relief and flat ground cover, Far terrain toggle with clean explored edges, background local save backfill, static biome & far-terrain coloring from registries/colormaps, and weekly Nightly check workflow."
+
+[[versions]]
 version = "0.8.2"
 published = "2026-12-22"
 game = "26.3"
