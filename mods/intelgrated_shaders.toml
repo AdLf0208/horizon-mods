@@ -1,0 +1,36 @@
+id = "intelgrated_shaders"
+kind = "shader"
+name = "Intelgrated Shaders"
+summary = "Six presets for Intel integrated graphics, from a simple sky tint to animated water, moving clouds, soft shadows and auroras."
+description = """
+Start with Medium for copper sunsets, cool forest shade, amber torchlight and a glint of light on water. Choose General → Preset in the shader settings to change the look.
+
+Potato keeps the original terrain and water under a clear gradient sky. Low adds tinted water and warm lighting. High brings moving clouds, directional light, waves and a wet sheen in rain. Extra High adds mist, finer ripples and shifting bands of light underwater. Ultra adds high wisps, moving cloud shade and auroras on clear nights.
+
+Sun and moon shadows are optional on every preset and start off. Extra High and Ultra soften their edges. Sky colours, Light and shade, and Water sheen can be tuned separately.
+
+Tested on Intel Graphics RPL-S with Vulkan and Horizon 26.4.1. Try 1280 × 720 and 8 chunks on slower hardware.
+"""
+authors = ["Thijs226"]
+owners = ["Thijs226"]
+owner_ids = [178910307]
+license = "MIT"
+source = "https://github.com/Thijs226/intelgrated-shaders"
+icon = "icons/intelgrated_shaders.png"
+categories = ["vanilla-like", "atmosphere", "low"]
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "intelgrated_shaders-1.1.0.hshader"
+sha256 = "19ce6e2e91d30edd31ff8093100b5a5b1401058890526118d29099f8555028e9"
+changelog = "Six presets from Potato to Ultra with animated clouds and waves, rain sheen, underwater lighting, mist, auroras and optional sun and moon shadows."
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "intelgrated_shaders-1.0.1.hshader"
+sha256 = "a18c5127c4d570f0954ab0d6df3b7efcfc4ee32e77018ae60dde242448500351"
+changelog = "First registry release with a copper sky, cool shade, amber lamplight and adjustable water sheen."
