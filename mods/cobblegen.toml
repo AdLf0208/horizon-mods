@@ -1,0 +1,30 @@
+id = "cobblegen"
+kind = "mod"
+name = "Cobble Gen"
+summary = "Five-tier automatic cobblestone generator with upward chest export, comparator output, and buffer GUI."
+description = """
+A lightweight sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) adding five progressive cobblestone generator tiers (`Wood/Stone`, `Iron`, `Gold`, `Diamond`, `Netherite`).
+
+### Features
+- **5 Tiers**: `tier_1` (40t), `tier_2` (20t), `tier_3` (10t), `tier_4` (4t), `tier_5` (1t).
+- **Automation**: real `ITEMS` capability with automatic upward export into chests/hoppers.
+- **Buffer GUI & Comparator**: custom 1-slot GUI with progress bar and rate tooltip, plus comparator output (`0..=15`).
+- **Original Pixel Art**: 100% hand-drawn `16x16` textures.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-cobblegen"
+icon = "icons/cobblegen.png"
+categories = ["game-mechanics", "technology"]
+tags = ["skyblock", "automation", "resources"]
+screenshots = ["screenshots/cobblegen/1.png", "screenshots/cobblegen/2.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "cobblegen.hmod"
+sha256 = "26d75f784af91300ac2d7d5cc18c4a11eb74ab2b218d214820f5cadbf88d0b92"
+changelog = "Initial release: 5 generator tiers, ITEMS capability, upward export, comparator output, crafting recipes, and original 16x16 pixel art."
