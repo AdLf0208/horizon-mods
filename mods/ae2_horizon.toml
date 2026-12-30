@@ -7,13 +7,15 @@ An unofficial Horizon port of [Applied Energistics 2](https://github.com/Applied
 
 ME Terminals provide searchable item storage, manual crafting and automatic crafting requests. Item and fluid cells, ME Drives, controllers, smart cables and energy machines build the powered network. Import and Export Buses transfer items to adjacent inventories, and the Network Tool displays channels and power use. The Pattern Encoding Terminal, crafting CPUs, Pattern Providers and Molecular Assemblers automate crafting and processing. Wireless terminals access the network through nearby access points. Portable cells store items or fluids without a network. P2P tunnels and quantum bridges connect more distant parts of an installation. The Inscriber prints circuits and processors. Meteorites in new Overworld chunks contain Certus Quartz and a Mysterious Cube, and the Meteorite Compass points to the closest indexed cube.
 
-The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 13.2 allows up to 8,192 positions with at most 4,096 distinct pairs. Occupied destinations are refused. Back up your worlds before upgrading.
+Mount ME terminals on glass, covered or smart ME cables. Standalone terminals need a compatible cable behind the screen. Placing a terminal directly against an ME Drive no longer connects it.
+
+The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 14 allows up to 8,192 positions with at most 4,096 distinct pairs. Occupied destinations are refused. Back up your worlds before upgrading.
 
 The Spatial Anchor has a live map and spatial transfers keep a recovery journal. Quantum bridges support transfers within a dimension and read-only remote stock across dimensions. Pattern Providers have separate blocking and crafting locks. Crafting CPUs preserve their status display and use separate pause and resume commands.
 
-[Add-on API 0.6](https://github.com/gtlux34/ae2-horizon/blob/843d2b3cfd7fb2fca5b338197de3a95709799080/docs/API_06.md) supports custom resources, storage cells and transactional transfers. Horizon's ITEM_STORAGE can read counts for known keys on standard item cells. Direct writes are disabled. Wasm consumers must avoid page() on this SDK. Buses check sided extraction. Processing patterns with custom resources stay inactive until exact delivery is supported. Chemical cells and ME Requester Lite are separate add-ons. Rebuild linked WebAssembly add-ons against the exact installed AE2 module.
+[Add-on API 0.6](https://github.com/gtlux34/ae2-horizon/blob/22c9027d59ba5016c8fce2540cd9bfa2c1dda4b5/docs/API_06.md) supports custom resources, storage cells and transactional transfers. Horizon's ITEM_STORAGE can read counts for known keys on standard item cells. Direct writes are disabled. Wasm consumers must avoid page() on this SDK. Buses check sided extraction. Processing patterns with custom resources stay inactive until exact delivery is supported. Chemical cells and ME Requester Lite are separate add-ons. Rebuild linked WebAssembly add-ons against the exact installed AE2 module.
 
-Built for Horizon Nightly `nightly-2026-12-27-050b304` for Minecraft 26.4.1. Update the client and server together. For Minecraft 26.3 use 0.8.7-preview.6.1.
+Tested on Horizon Nightly `nightly-2026-12-29-fbf1ec3`. Built with the SDK from `nightly-2026-12-27-050b304` for Minecraft 26.4.1. Update the client and server together. For Minecraft 26.3 use 0.8.7-preview.6.1.
 
 ### Credits and licenses
 Original Applied Energistics 2 by TeamAppliedEnergistics, AlgorithmX2 and the [AE2 contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors). The Rust implementation builds on [Joeypc6's AE2-Sunrise](https://github.com/Joeypc6/AE2-Sunrise/tree/a5c364f). The code is distributed under LGPL 3.0 or later.
@@ -25,9 +27,17 @@ owners = ["gtlux34"]
 owner_ids = [123337524]
 icon = "icons/ae2_horizon.png"
 license = "LGPL-3.0-or-later AND CC-BY-NC-SA-3.0"
-source = "https://github.com/gtlux34/ae2-horizon/tree/843d2b3cfd7fb2fca5b338197de3a95709799080"
+source = "https://github.com/gtlux34/ae2-horizon/tree/22c9027d59ba5016c8fce2540cd9bfa2c1dda4b5"
 categories = ["storage", "technology"]
 tags = ["ae2", "me-storage", "inscriber", "certus-quartz", "meteorites"]
+
+[[versions]]
+version = "0.8.7-preview.14"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.14.hmod"
+sha256 = "7986c508ca10bf71f4c48edff824d09106c39a4860187334d4adca646f07ac48"
+changelog = "Fixes delayed Shift deposits, missing cable arms and overlapping connectors. Terminals need a compatible ME cable behind them or must be mounted on a cable. Raises crafting requests to 65,535 units and adjusts idle energy, recipes, block properties and terminal layouts. Rebuild linked Wasm add-ons."
 
 [[versions]]
 version = "0.8.7-preview.13.2"
