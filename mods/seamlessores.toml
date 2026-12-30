@@ -1,0 +1,70 @@
+id = "seamlessores"
+kind = "native-mod"
+name = "Seamless Ores"
+summary = "Gives the game's ores the look of the stone they are in: 47 ore variants for granite, diorite, andesite, tuff, dripstone, cinnabar, basalt and blackstone."
+description = """
+Seamless Ores adds ore variants for the stones that ore generates in, such as granite, andesite, tuff and dripstone. Each variant uses its stone as the background, so the ore matches the wall it sits in.
+
+This is the Horizon edition, written in Rust. It is a native mod for both the client and the server.
+
+## Ores
+
+| Stone | Ores |
+|---|---|
+| Granite, diorite, andesite, tuff, dripstone | Coal, iron, copper, gold, lapis, diamond, emerald, redstone |
+| Cinnabar | Iron, gold, redstone |
+| Basalt, blackstone | Nether gold, nether quartz |
+
+- In the first five stones, no ore is added or moved. An ore that the game places in one of them takes the look of that stone, and drops the same items and experience.
+- Cinnabar, basalt and blackstone get veins of their own, because the game has no ore there. Two sliders decide how much, down to none.
+- In Lush Caves, ore left bare in clay or moss becomes clay or moss. In Sulfur Caves, ore that touches sulfur or cinnabar becomes sulfur or cinnabar.
+- The variants are drawn with the ore textures the game is using, so they follow your resource pack.
+
+## Settings
+
+The ten settings are in **Options > Mods > Seamless Ores > Config**: a switch for each of the first five stones, the two sliders, Lush Caves, Sulfur Caves, and geology. Geology is off by default. It keeps ore out of rock it could not form in, such as coal in granite. Settings apply to new chunks, and in multiplayer the values of the server count.
+
+## Differences from the Java edition
+
+The ores and stones of other mods are not part of this edition, and neither are the settings that thin out copper and shrink the veins of the Nether.
+
+## What was tested
+
+On Windows, in single player, on Minecraft 26.4.1: the look of every ore from six sides, its drops and experience, the redstone ores, the settings page, and worlds of one seed with and without the mod in six areas. The mod was also tested together with Ore Detector Reborn, which found all 47 ores. Multiplayer servers, Linux and macOS have not been tested.
+
+## Known issues
+
+In Lush Caves, moss, clay and plants can end up in other places than without the mod. Now and then a vein reaches into the basalt or blackstone of a bastion.
+
+## Credits
+
+An original mod, not a fork or a port of another project."""
+authors = ["ChillPavz"]
+owners = ["ChillPavz"]
+owner_ids = [33653985]
+license = "All Rights Reserved"
+source = "https://github.com/ChillPavz/SeamlessOres/tree/horizon"
+icon = "icons/seamlessores.png"
+categories = [
+    "worldgen",
+    "decoration",
+]
+tags = [
+    "ores",
+    "stone",
+    "caves",
+    "nether",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "seamlessores-0.1.0.hmod"
+sha256 = "6e018dd55d6311f08a7e5feaa88ab7aae390904041526c1945bdfdce5cf5db8a"
+changelog = """
+The first release for Horizon.
+
+- 47 ores, each with the look of its stone.
+- Ore in cinnabar, basalt and blackstone, with a slider for how much.
+- Ten settings, one of them for geology."""
