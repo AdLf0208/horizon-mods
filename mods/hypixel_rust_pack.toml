@@ -1,14 +1,15 @@
 id = "hypixel_rust_pack"
 kind = "modpack"
 name = "Hypixel Rust Pack"
-summary = "Kriby45's Hypixel SkyBlock mods in one install: Hypixel Quality Life, Dungeon Explorer, HypixelPackAdaptable and Mod Menu."
+summary = "Kriby45's mods for Hypixel SkyBlock in one install: HQL, Dungeon Explorer, HPA, Mod Menu and Skin Cubes."
 description = '''
-The four Hypixel SkyBlock mods by Kriby45 in one install:
+The five mods by Kriby45 in one install:
 
 - **Hypixel Quality Life - (HQL)** (`hql`): items and recipes, storage, prices, a HUD, events and help for each skill;
 - **Dungeon Explorer** (`dungeon`): map, secrets and score, solvers, timers and chest values for the Catacombs;
 - **HypixelPackAdaptable - (HPA)** (`hpa`): lets the resource packs made for Catharsis change how SkyBlock looks;
-- **Mod Menu - (Unofficial)** (`modmenu_unofficial`): a list of your mods and their settings.
+- **Mod Menu - (Unofficial)** (`modmenu_unofficial`): a list of your mods and their settings;
+- **Skin Cubes** (`skin_cubes`): the outer layer of skins as solid cubes.
 
 Each mod is its own registry project, with its own page, source, licence and credits. The pack only installs them, pinned by version and checksum. It holds **no resource pack** and changes no setting.
 
@@ -26,6 +27,14 @@ source = "https://github.com/Kriby45/hypixel-rust-pack-horizon"
 icon = "icons/hypixel_rust_pack.png"
 categories = ["multiplayer"]
 tags = ["skyblock", "hypixel"]
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "hypixel_rust_pack-1.1.0.hpack"
+sha256 = "79aea9f6e16c056e48c6c8303756eb23725410a943b307e69dc253d6db3fffd1"
+changelog = "HQL 1.1.0, Dungeon Explorer 1.0.0, HPA 1.0.2, Mod Menu 1.0.1; Skin Cubes added. For Horizon fbf1ec3."
 
 [[versions]]
 version = "1.0.0"
