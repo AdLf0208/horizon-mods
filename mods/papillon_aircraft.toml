@@ -25,8 +25,6 @@ don't have it; there it does nothing. Players without the mod don't see the plan
 
 An original mod: it shares its idea with Java's aircraft mods, and its code, flight model, 3D models, texts and art are its
 own. English and French. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
-
-**Discord:** https://discord.com/invite/K5HhUzF38W
 """
 authors = ["fluxxy33"]
 owners = ["fluxxy33"]
@@ -37,6 +35,19 @@ icon = "icons/papillon_aircraft.png"
 key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
 categories = ["adventure", "transportation"]
 tags = ["plane", "aircraft", "biplane", "airship", "flight", "vehicle"]
+[[versions]]
+version = "1.1.6"
+published = "2026-12-30"
+game = "26.4.1"
+file = "papillon_aircraft-1.1.6.hmod"
+sha256 = "dad48d0d8fc13f62b0f9ba0bb297ea56d0a5eb95091dade0d7b44d0fd60dfedd"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIqdZ9W+DK/aLhfLpwp4gmStfrRV0mV3XXU7wWl4Gi9EB9/TnCxVonbFyWYaGo8RYygKp8RX5+Uztc7RiQZbC6wo=
+trusted comment: timestamp:1798617814	file:papillon_aircraft-1.1.6.hmod	hashed
+gcOZMKxWBOnWjxHn8sxhFREjBZh6FlVnBp2kuk3ol93yXNvhZP8PvMV9asEAnqRz2dt5ZDF/ykhYARPvjfaqBA=="""
+changelog = "The Discord link is gone from the settings and the page. Nothing else changes: your worlds and settings carry on."
+
 [[versions]]
 version = "1.1.1"
 published = "2026-12-27"
