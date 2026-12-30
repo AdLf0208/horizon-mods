@@ -1,0 +1,29 @@
+id = "afk_bot"
+kind = "native-mod"
+name = "AFK Bot"
+summary = "Leave a fake player at a farm to keep it active while you play elsewhere."
+description = """
+Place an AFK bot at your farm's usual AFK spot. The bot keeps nearby chunks ticking, participates in natural mob spawning, helps prevent nearby mobs from despawning, and activates nearby spawners. Normal spawn rules and mob caps still apply.
+
+Use `/bot quickadd` (default J) to place a bot, `/bot quickremove` (default K) to remove the nearest eligible bot, or `/bot list` (default U) to see your bots. The world must stay running. Keyboard shortcuts are active only for the host of an integrated world. Guests can use chat commands when the host has installed the mod and permits them.
+
+Multiplayer: the Horizon world host must install and enable the mod. Some servers disallow AFK bots or may flag their use. Check the server rules and get the host's permission before using one.
+
+Based on [simpleAFKBot 1.3.0](https://modrinth.com/mod/simpleafkbot/version/2h92bE9z) by 1078tin (tyskb on GitHub). The [upstream source and CC0 notice](https://github.com/tyskb/simpleAFKBot) are linked here, and the original notice is included in the package. The Horizon port is MIT licensed.
+"""
+authors = ["issa12sharabash-rgb"]
+owners = ["issa12sharabash-rgb"]
+owner_ids = [368700625]
+license = "MIT"
+source = "https://github.com/issa12sharabash-rgb/afk-bot-horizon/tree/v1.7.1"
+icon = "icons/afk_bot.png"
+categories = ["utility", "game-mechanics"]
+tags = ["afk", "bots", "farms", "port"]
+
+[[versions]]
+version = "1.7.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "afk_bot-1.7.1.hmod"
+sha256 = "6017d7b7cca4aafb1f5d961b471668dda0468ca8d68661c7f9c2508324d2265c"
+changelog = "Limits keyboard shortcuts to the integrated world host. Built for Nightly 2026-12-30 (66610a2)."
