@@ -3,12 +3,14 @@ kind = "mod"
 name = "Progression Book (FTB Quests + Teams)"
 summary = "FTB Quests-inspired dark node-graph quest book with custom chapter ordering, Prestige perks, and synchronized multiplayer Teams."
 description = """
+> **Early Release / Experimental:** This mod is newly built and actively evolving. Found a bug or have balance/feature ideas? Please [open an issue on GitHub](https://github.com/Simopich/horizon-progression-book/issues) — feedback is very welcome!
+
 A sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) providing a sleek **FTB Quests-style** Skyblock progression book with **Prestige Points** and **multiplayer Team synchronization**.
 
 ### Features
-- **FTB Quests UI (`420x228`)**: dark slate interface with vertical chapter sidebar, branching dependency node-graph canvas, task progress bars, hover details, and reward claiming.
-- **Customizable Layout**: chapter order, node positions `(x, y)`, and Prestige rewards configurable via `config/progression_book-quests.toml`.
-- **Prestige System**: `/prestige` commands, toggleable permanent perks (`Haste I`, `Swiftness I`, `Night Vision`), and repeatable resource bundles.
+- **FTB Quests UI (`436x242`)**: dark slate interface with vertical chapter sidebar, branching dependency node-graph canvas, task progress bars, hover details, and reward claiming.
+- **Dynamic Chapters & Quests**: up to 64 chapters and 512 quests loaded from `config/progression_book-quests.toml`, scrollable sidebar, pannable node-graph canvas, and `AnyItem`/`AllItems`/`CompletedQuests` goals.
+- **Prestige System**: `/prestige` commands, 12 Prestige perks across 2 pages (6 toggleable permanent buffs and 6 repeatable resource bundles).
 - **Multiplayer Teams**: `/qteam` (alias `/pbteam`) `create`, `invite`, `join`, `leave`, `info` with persistent `teams.toml` syncing quest completions, claims, and Prestige Points across teammates.
 
 Inspired by [FTB Quests](https://github.com/FTBTeam/FTB-Quests) by the FTB Team, and not affiliated with it. It includes no upstream code or textures.
@@ -22,6 +24,14 @@ icon = "icons/progression_book.png"
 categories = ["game-mechanics", "utility"]
 tags = ["skyblock", "quests", "teams", "prestige"]
 screenshots = ["screenshots/progression_book/1.png"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "progression_book.hmod"
+sha256 = "fa2ffd8878b0e0dc9adf8abac8ed8a0f25c9b44241832677626c16f79029f006"
+changelog = "Dynamic FTB Quests engine supporting up to 64 chapters and 512 quests from TOML, 512-bit NBT/team bitsets, scrollable chapter sidebar, pannable node-graph canvas with segment clipping, AnyItem/AllItems/CompletedQuests goals, and 12 Prestige perks across 2 pages."
 
 [[versions]]
 version = "0.1.0"
