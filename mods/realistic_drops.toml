@@ -1,0 +1,43 @@
+id = "realistic_drops"
+kind = "mod"
+name = "Realistic Item Drops"
+summary = "Dropped items tumble as they fall and lie on the ground in piles, instead of hovering and spinning."
+description = """
+**Items that behave like things.** What you drop tumbles through the air, lands, and lies there.
+
+- Swords, food and tools lie **flat on the ground**, each turned its own way.
+- Blocks sit on the ground as **small piles**: the bigger the stack, the bigger the pile.
+- Items **tumble while they fall** and settle when they land. In water they float flat.
+- **Settings:** how big items are, and the tumble.
+
+Only how they look changes: picking up, merging and despawning stay the game's.
+
+**Multiplayer:** it works on any server, and only changes your own screen: nothing is sent. Some servers disallow mods of any kind:
+check their rules first.
+
+An original mod: its code and art are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/realistic_drops"
+icon = "icons/realistic_drops.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["decoration"]
+tags = ["item-physics", "physics", "items", "drops", "immersive", "client"]
+screenshots = ["screenshots/realistic_drops/ground.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "realistic_drops-1.0.0.hmod"
+sha256 = "b0b1c96c223c2fab8854ccc486e485c11ca2549938e8b8ed7b0dbaefff9cbdd1"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIvuQVh2y03B/stdM0pKUOD+xQ11UXL0aMwNGjnXcMzMx5y4BDuq8a15vHofIWY67sBds3rO5WARx8V59UsLQ3Q8=
+trusted comment: timestamp:1798618392	file:realistic_drops-1.0.0.hmod	hashed
+JMmUdrCvEZnDm/qbFJoHEetm5RBhfAuBflcOIVj69RCoToErpVnjy3Z+oZa15D9mES7sPR2J7KdUayYBK9dDAg=="""
+changelog = "First version."
+
