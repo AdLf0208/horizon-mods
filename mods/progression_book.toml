@@ -26,6 +26,14 @@ tags = ["skyblock", "quests", "teams", "prestige"]
 screenshots = ["screenshots/progression_book/1.png"]
 
 [[versions]]
+version = "0.2.2"
+published = "2026-12-30"
+game = "26.4.1"
+file = "progression_book-0.2.2.hmod"
+sha256 = "869157c8f4fa21abd755d08345e7c2171c307f574e3d85089eec5d66c8e30967"
+changelog = "Adds fallback loading of quests.toml from horizon-mods/.horizon-mod-data/progression_book/ so .hpack modpacks can supply custom quest books without overrides/config/."
+
+[[versions]]
 version = "0.2.1"
 published = "2026-12-30"
 game = "26.4.1"
