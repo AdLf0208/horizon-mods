@@ -5,7 +5,7 @@ summary = "Six presets for Intel integrated graphics, from a simple sky tint to 
 description = """
 Start with Medium for copper sunsets, cool forest shade, amber torchlight and a glint of light on water. Choose General → Preset in the shader settings to change the look.
 
-Potato keeps the original terrain and water under a clear gradient sky. Low adds tinted water and warm lighting. High brings moving clouds, directional light, waves and a wet sheen in rain. Extra High adds mist, finer ripples and shifting bands of light underwater. Ultra adds high wisps, moving cloud shade and auroras on clear nights.
+Potato keeps the original terrain and water under a clear gradient sky. Low adds tinted water and warm lighting. High brings moving clouds, directional light, waves, swaying leaves and a wet sheen in rain. The Nether and End get their own colour grades. Extra High adds mist, finer ripples and shifting bands of light underwater. Ultra adds high wisps, moving cloud shade and auroras on clear nights.
 
 Sun and moon shadows are optional on every preset and start off. Extra High and Ultra soften their edges. Sky colours, Light and shade, and Water sheen can be tuned separately.
 
@@ -18,6 +18,14 @@ license = "MIT"
 source = "https://github.com/Thijs226/intelgrated-shaders"
 icon = "icons/intelgrated_shaders.png"
 categories = ["vanilla-like", "atmosphere", "low"]
+
+[[versions]]
+version = "1.5.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "intelgrated_shaders-1.5.0.hshader"
+sha256 = "59330310dc844648f5a91520a7f762e34785805ff2bccc122ad4f48528ba8fa9"
+changelog = "Optimised for Intel iGPUs: a baked noise texture replaces per-fragment noise (+19-37% FPS measured on UHD 730), water reflections are gated behind their own switch, foliage sways in the wind, the Nether and End get their own colour grades, noon highlight protection keeps sand and snow readable, and shadows are gentler."
 
 [[versions]]
 version = "1.1.0"
