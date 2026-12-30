@@ -1,0 +1,35 @@
+id = "skin_cubes"
+kind = "native-mod"
+name = "Skin Cubes"
+summary = "The outer layer of player skins as solid cubes, first person sleeves and worn player heads included."
+description = '''
+The outer layer of player skins (hat, jacket, sleeves, legs) as solid cubes, one per pixel, on players and on your own sleeves in first person. Worn player heads are cubed too. Past 32 blocks the layer stays flat.
+
+## Multiplayer
+
+**Servers may forbid some of this.** Read your server's rules first and turn off what they do not allow. Nothing is drawn through walls. Not affiliated with Hypixel or Mojang.
+
+## Network
+
+None.
+
+## Credits
+
+An original take on the effect of [3D Skin Layers](https://github.com/tr7zw/3d-Skin-Layers) by tr7zw, with none of its code. Developed with Claude: Sonnet 5.6.
+'''
+authors = ["Kriby45"]
+owners = ["Kriby45"]
+owner_ids = [357443224]
+license = "MIT"
+source = "https://github.com/Kriby45/skincubes-horizon"
+icon = "icons/skin_cubes.png"
+categories = ["utility"]
+tags = ["skin", "cosmetic"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "skin_cubes-1.0.0.hmod"
+sha256 = "5cf7690114b3dc0dcb3e3d93680d1490793bdb3e03977fb53acc3b38d9058da4"
+changelog = "First version."
