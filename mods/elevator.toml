@@ -1,0 +1,31 @@
+id = "elevator"
+kind = "mod"
+name = "Elevator Mod"
+summary = "Craft 16 colored wool elevators and jump or sneak to teleport smoothly between aligned floors."
+description = """
+A sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) adding 16 dyeable elevator blocks for fast vertical travel.
+
+### Features
+- **16 Wool Colors**: craft a white elevator with 8 wool + 1 ender pearl, then recolor with any dye.
+- **Jump / Sneak Travel**: jump to go up, sneak to go down; obstructed floors are skipped safely.
+- **Original Pixel Art**: soft tufted wool textures with embroidered chevrons and a `4x4` ender pearl side inlay.
+
+Independent rewrite of the idea of [ElevatorMod](https://github.com/VsnGamer/ElevatorMod) by VsnGamer (MIT). It includes no upstream code or textures.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-elevator"
+icon = "icons/elevator.png"
+categories = ["transportation", "utility"]
+tags = ["skyblock", "elevator", "building"]
+screenshots = ["screenshots/elevator/1.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "elevator.hmod"
+sha256 = "6f4b102f2ceece76d7d16f1f3c41f6c9ad82b6136288ae22b3774364c3f65a4e"
+changelog = "Initial release: 16 wool-textured elevators with Ender Pearl side inlays, jump/sneak floor teleportation, and safe headroom checks."
