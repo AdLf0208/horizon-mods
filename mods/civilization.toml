@@ -1,11 +1,11 @@
 id = "civilization"
 kind = "native-mod"
 name = "Civilization"
-summary = "Paleolithic survival in alpha. Knap stone tools, make cord and cook over a hearth. 旧石器时代生存测试版。打制石器、搓绳、生火做饭。"
+summary = "Paleolithic survival. Knap tools, hunt, fish and stay warm by the hearth. 旧石器时代生存测试版。打制石器、狩猎捕鱼、生火取暖。"
 description = '''
-**0.1.0 is a test release covering most of the Paleolithic era. Later eras are not yet playable.**
+**This alpha covers the Paleolithic era. Later eras are not yet playable.**
 
-**0.1.0 是测试版。目前只完成了旧石器时代的大部分内容，后续时代尚未开放。**
+**目前可体验旧石器时代，后续时代尚未开放。**
 
 ## Your first night
 
@@ -13,23 +13,27 @@ Find flint in a pile of loose stones. Look for a quartzite pebble by a river, or
 
 Collect cattail fluff for tinder. Strike flint against pyrite or use a bow drill, then tend the fire while you cook. A hearth has space for food under the ashes, on wooden spits and on a stone griddle. Watch for steam and take your food off before it burns.
 
-Press **J** in your survival inventory to open the **Field Journal**. It follows what you find and what you learn to do. Read a hint, reveal the full method or rotate a 3D demonstration. Each player keeps their own discoveries in that world.
+Throw a spear and butcher fallen game with a stone knife, or fish with a harpoon or baited rod. Watch the temperature gauge below the hunger bar. Before nightfall, find a rock shelter and lay a dry mat near the fire.
+
+Press **J** in your survival inventory to open the **Field Journal**. Browse discoveries, read clues or rotate a 3D demonstration. Pan and zoom the skill tree to see where each material comes from and what you can make with it.
 
 ## 第一天
 
 空手右击碎石堆，找一块燧石。去河岸捡石英岩卵石，或用玄武岩块当锤石。拿着燧石潜行右击硬地，空手右击石核选型，再用锤石试敲。用第一片石刃割草取纤维，搓绳装柄。
 
-在生存背包里按 **J** 翻开《文明手记》。先读「探索线索」，想看完整做法时再展开。试着用香蒲绒接住火星，或用火弓钻出火种。把食物埋进灰里、插上烤签或摆上石板，看到蒸汽时记得收取。
+蓄力投矛，用石刀分割猎物，或去河边叉鱼、挂饵垂钓。留意饱食度下方的冷热表。入夜前找一处岩厦，用火弓钻出火种，在火塘旁铺好干燥的睡垫。
+
+在生存背包里按 **J** 翻开《文明手记》。浏览「我的发现」，从「探索线索」展开做法和三维推演。拖动和缩放科技树，点开节点就能追溯材料来源和后续用途。
 
 ## Before you play · 试玩须知
 
 Choose English (US) or 简体中文 in Options → Language. 每位玩家都可以在「选项 → 语言」中独立选择简体中文或英语。
 
-Alpha for Minecraft 26.4.1 on Horizon `0342a42`. Use a fresh world or make a backup first. New resources generate in new chunks. Multiplayer requires the same version on the server and each client.
+Use the latest Horizon Nightly. This alpha targets Minecraft 26.4.1 on Horizon `fbf1ec3`. Use a fresh world or make a backup first. New resources generate in new chunks. Multiplayer requires the same version on the server and each client.
 
 Native Rust code runs with your account's permissions. The mod saves journal progress in the world and sends it to the player over the game connection. It does not contact external services.
 
-建议用新生存世界试玩，旧世界请先备份。联机时服务端和玩家要安装相同版本。原生代码会以你的用户权限运行，确认信任来源后再构建。
+请使用最新的 Horizon Nightly。建议用新生存世界试玩，旧世界请先备份。联机时服务端和玩家要安装相同版本。原生代码会以你的用户权限运行，确认信任来源后再构建。
 
 AI tools assisted with development and documentation. Playing the mod requires no AI service.
 
@@ -42,8 +46,16 @@ license = "AGPL-3.0-only"
 source = "https://github.com/lunaticabs/civilization"
 icon = "icons/civilization.png"
 categories = ["game-mechanics", "food", "worldgen"]
-tags = ["survival", "stone-age", "knapping", "foraging", "cooking", "journal"]
+tags = ["survival", "stone-age", "knapping", "foraging", "cooking", "journal", "hunting", "fishing"]
 screenshots = ["screenshots/civilization/after.png", "screenshots/civilization/known-hammer.png", "screenshots/civilization/fire-bow.png", "screenshots/civilization/tree-after.png"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "civilization-0.2.0.hmod"
+sha256 = "3a01d898b204c965b26c820081dc8bceadcece7180711616746bb1d7f23a8c2f"
+changelog = "Added hunting, fishing and a temperature system. The Field Journal now has a discovery grid and a zoomable skill tree. 新增狩猎、捕鱼和温度系统，优化《文明手记》的发现列表与科技树，支持拖动和缩放。"
 
 [[versions]]
 version = "0.1.0"
