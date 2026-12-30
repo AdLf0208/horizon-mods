@@ -1,0 +1,69 @@
+id = "seamlessglowingores"
+kind = "resourcepack"
+name = "Seamless Glowing Ores"
+summary = "Makes the game's ores glow in the dark, with an optional border that joins touching ores, also across different stones."
+description = """
+Seamless Glowing Ores is a resource pack that makes ores glow in the dark. A border joins touching ore of the same type into one shape, also when the blocks sit in different kinds of stone, and an optional glint moves across the ore every few seconds.
+
+This is the edition for Horizon. It needs no other mod.
+
+## Ores
+
+The 18 ore blocks of the game glow, and so does ancient debris, as a whole block and without a border. With Seamless Ores for Horizon installed, its 47 ores in granite, diorite, andesite, tuff, dripstone, cinnabar, basalt and blackstone glow too.
+
+The pack lights up the ore textures the game is using. What it brings itself is the border and the glint.
+
+## Multiplayer
+
+Only ores you can already see glow: nothing shows through stone. Some servers have rules about packs that make ores stand out, so check the server's rules before you use it there.
+
+## Options
+
+The three options are on the page of the pack in **Options > Resource Packs**.
+
+| Option | Choices |
+|---|---|
+| Border | On, or only the ore glows |
+| Strength | Regular, or Subtle at about half |
+| Glint | Off, or a glint that moves over the ores every few seconds |
+
+## Differences from the Java edition
+
+The ores of other mods are not part of this edition.
+
+## What was tested
+
+On Windows, in single player, on Minecraft 26.4.1, with and without Seamless Ores for Horizon: all eight looks on every ore, the border beside every ore block, the ores as items, and switching looks while playing. Linux, macOS, and use together with other resource packs or shaders have not been tested.
+
+## Credits
+
+An original pack, not a fork or a port of another project."""
+authors = ["ChillPavz"]
+owners = ["ChillPavz"]
+owner_ids = [33653985]
+license = "All Rights Reserved"
+source = "https://github.com/ChillPavz/SeamlessGlowingOres/tree/horizon"
+icon = "icons/seamlessglowingores.png"
+categories = [
+    "blocks",
+    "decoration",
+    "16x",
+]
+tags = [
+    "ores",
+    "glowing",
+    "emissive",
+    "connected-textures",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "seamlessglowingores-0.1.0.zip"
+sha256 = "7c882968be6dc6344a0ba4822ad99c6811096db80fbb9e758b9680d3dfde0bf8"
+changelog = """
+The first release for Horizon.
+
+- The 18 ore blocks of the game and ancient debris glow, and so do the 47 ores of Seamless Ores.
+- Three options for the border, the strength of the glow and the glint: eight looks in one file."""
