@@ -9,6 +9,8 @@ A lightweight server-side sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Ho
 - **Fast Decay**: schedules game leaf ticks rapidly on unsupported natural leaves.
 - **Safe**: preserves player-placed (`persistent=true`) leaves and still-supported foliage.
 - **Vanilla Drops**: uses the game's own leaf decay and loot rules.
+
+**Multiplayer:** it only works where the host has installed it. Some servers may disallow mods like this, or their anticheat may react to them, so check the server's rules first.
 """
 authors = ["Simopich"]
 owners = ["Simopich"]
