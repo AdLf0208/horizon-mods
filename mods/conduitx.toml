@@ -1,0 +1,55 @@
+id = "conduitx"
+kind = "mod"
+name = "ConduitX"
+summary = "Sleek brushed-steel conduits with luminous rings for high-speed item, fluid, energy, and gas logistics."
+description = """
+An original Rust/WASM logistics mod for Horizon (`api = "0.2"`, Minecraft 26.3) featuring chamfered brushed-steel 3D conduits, raised titanium clamping collars, luminous channel rings, and bolted extraction flanges.
+
+### Features
+- **5 original 3D conduit blocks**:
+  - `conduitx:item_pipe` — **Item Conduit** (Amber `#F59E0B`)
+  - `conduitx:fluid_pipe` — **Fluid Conduit** (Cyan `#06B6D4`)
+  - `conduitx:energy_pipe` — **Energy Conduit** (Violet `#8B5CF6`)
+  - `conduitx:universal_pipe` — **Universal Conduit** (Prism — Item + Fluid + Energy in one block)
+  - `conduitx:gas_pipe` — **Gas Conduit** (Emerald `#10B981`, registered with model and recipe; transport is a no-op until a gas capability exists)
+- **5 upgrade modules** (`basic`, `improved`, `advanced`, `ultimate`, `infinity`):
+  - Items: `4 / 8 / 16 / 32 / 64 / ∞` items every `20 / 15 / 10 / 5 / 1 / 1` ticks
+  - Fluids: `50 / 100 / 500 / 2,000 / 10,000 / ∞` mB/tick
+  - Energy: `256 / 1,024 / 8,192 / 32,768 / 131,072 / ∞` FE/tick
+  - Gas: `200 / 400 / 2,000 / 8,000 / 40,000 / ∞` mB/tick
+- **Native Horizon capabilities**: connects to vanilla and modded containers, cauldrons/tanks, and energy blocks via `ITEMS`, `FLUIDS`, and `ENERGY` inside atomic `host.transaction` blocks.
+- **Custom Extract GUI**: module swap, 4 Redstone modes (`Ignored`, `Off When Powered`, `On When Powered`, `Always Off`), 4 distribution modes (`Nearest First`, `Furthest First`, `Round Robin`, `Random`), Whitelist/Blacklist filter rules, and channel tabs for Universal Conduits.
+- **Tools**: **ConduitX Configurator** (`conduitx:wrench`) and **Route Marker** (`conduitx:filter_destination_tool`).
+- **Per-world persistence**: `horizon-mod-data/conduitx/pipes.json` with clean flush and reset on world close.
+- **Languages**: `en_us`, `pt_br`.
+
+### Controls
+- `Shift + Right-Click` with **ConduitX Configurator** on a conduit arm to toggle extracting / disconnected (or core face to reconnect).
+- `Shift + Right-Click` with an upgrade module on an extracting side to install or swap it.
+- `Right-Click` on an extracting side to open the Extract GUI.
+
+### Commands
+- `/conduitx` — Show summary and tracked conduit count
+- `/conduitx list` — List extracting conduits
+- `/conduitx info <pos>` — Inspect a conduit at coordinates
+- `/conduitx_client` — Show client UI state
+
+### License
+MIT — original code, 3D models, textures, and icon by `markinhozz1`. Inspired by the Pipez mod concept.
+"""
+authors = ["markinhozz1"]
+owners = ["markinhozz1"]
+owner_ids = [38191703]
+license = "MIT"
+source = "https://github.com/markinhozz1/conduitx-horizon"
+icon = "icons/conduitx.png"
+categories = ["technology", "utility"]
+tags = ["conduitx", "pipes", "conduits", "logistics", "automation", "items", "fluids", "energy"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.3"
+file = "conduitx.hmod"
+sha256 = "3a15b0d2f3509f45b57f9b260384eff441f61ca41759c729ad3282efe8e39c21"
+changelog = "Initial release: 5 original chamfered 3D conduits (Item, Fluid, Energy, Universal, Gas), 5 upgrade modules, native ITEMS/FLUIDS/ENERGY capability transfers, custom Extract GUI, Configurator wrench, Route Marker, per-world persistence, and en_us/pt_br translations."
