@@ -1,0 +1,32 @@
+id = "chance_cubes"
+kind = "mod"
+name = "Chance Cubes"
+summary = "Mystery reward blocks with 55 distinct outcomes across 5 categories (-100..+100), Giant Cube, Icosahedron, Dispenser, Pendants, and Scanner."
+description = """
+A sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) bringing classic mystery-block chaos and rewards with handcrafted `16x16` pixel art.
+
+### Features
+- **4 Blocks**: `chance_cube` (`-100..=+100` weighted rewards), `compact_giant_cube` (3-reward burst), `chance_icosahedron` (high-variance Chaos vs. Very Lucky), and `cube_dispenser`.
+- **5 Items**: `chance_pendant_tier1/2/3` (`+10` / `+25` / `+50` chance shift), `silk_pendant` (safe pickup), and `scanner` (inspects exact chance value).
+- **55 Distinct Rewards** across Very Lucky, Lucky, Neutral/Silly, Unlucky, and Chaos (including Dreaded Countdown, TNT rain, craters, meteor strike, boss mini-fight, diamond showers, and treasure shrines).
+- **Server Config & Commands**: `config/chance_cubes-server.toml` (`enable_griefing`, `enable_giant_cubes`, `max_entity_spawn`) and `/chancecubes info|list|roll`.
+
+Independent rewrite of the idea of [Chance Cubes](https://github.com/Turkey2349/ChanceCubes) by TurkeyDev. It includes no upstream code or textures.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-chance-cubes"
+icon = "icons/chance_cubes.png"
+categories = ["game-mechanics", "adventure"]
+tags = ["skyblock", "random", "rewards"]
+screenshots = ["screenshots/chance_cubes/1.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "chance_cubes.hmod"
+sha256 = "34e13e15cada417e5fc36467074281f25401e7fe2ffb744a0e0bb271ea9e7727"
+changelog = "Initial release: 55 rewards across 5 categories (-100..+100), 4 blocks, 3 Chance Pendants, Silk Pendant, Scanner, anti-griefing config, and /chancecubes commands."
