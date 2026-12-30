@@ -1,0 +1,59 @@
+id = "minekumusic"
+kind = "native-mod"
+name = "MineKUmusic-rs"
+summary = "MineKUmusic-rs: Horizon 26.3 native port of MineKUmusic — NetEase/QQ/Kugou player, EQ, lyrics, server sync, HUD & full animated UI."
+description = """Port of [MineKUmusic](https://github.com/kuxiaole/MineKUmusic) v1.9.6 (`e364a9c`) by **kuxiaole (小乐)** to [Horizon](https://github.com/horizon-rust/horizon) (Minecraft 26.3 native mod). Upstream lineage: Sorihiko's DangoMusic and Coloryr's AllMusic (server music bridge protocol). Upstream is **GPL-3.0-only** and this port remains **GPL-3.0-only** with source, `LICENSE`, `NOTICE`, `CREDITS.md` and `ported_from` metadata. Icon `icons/minekumusic.png` is original square 256x256 artwork created for this port (121,424 B, under 256 KiB limit), not copied from upstream.
+
+## What 0.2.1 ships (0.2.1 adds the QQ QR rustls `StreamOwned` write fix on top of 0.2.0; 0.2.0 record is also kept unchanged below)
+- Full animated `MusicScreen` (`M` key, persisted window drag/resize, 180ms open/close fade): home/recommend/charts/search (3 sources), playlist rail & tracks, Coverflow view, artist page, server music (join/leave, point song, queue/history, vote/withdraw/paid request confirm, shared accounts), all 85 config keys across 4 modules with search and live audio settings (10-band EQ presets, WSOLA speed/pitch with link, room reverb/env), Now Playing with rotating disc, fluid cover colour backdrop and karaoke + translation lyrics, bottom player bar, QR login dialogs, color picker, track context menus and modal outside-click protection.
+- Online APIs & accounts: NetEase Cloud Music (weapi/eapi, 3-stage search fallback, quality chain, LRC/YRC/cloud lyrics), QQ Music (search, whitelisted stream URLs, QRC lyrics, session renewal, daily 30, cloud, catalog, QR login over MQTT 5.0 on TLS WebSocket), Kugou (signatures, multi-chain URLs with Symphonia decode probe, KRC, personal playlists, concept VIP daily claim, cloud, normal/concept QR). RFC 6265 CookieJar and plaintext local credential persistence (matching upstream storage format).
+- Audio & DSP: background download + Symphonia decode (MP3/FLAC/Ogg Vorbis) into Horizon native `open_audio_stream` (`SoundSource::Ui`, `StreamPlacement::Flat`); 10-band RBJ EQ (11 exact presets, auto preamp, soft limit), WSOLA speed + Catmull-Rom pitch, underwater lowpass, Freeverb reverb and 48-ray room acoustics (Eyring decay), loudness meter, 32-band FFT and beat detector. All network/decode/disk work runs on background workers communicating over bounded non-blocking channels.
+- HUD & 3D lyrics: Dynamic Island (expand on song change, mini spectrum), SongCard, song info pill, cockpit side lyrics, 3D world `WorldText` lyrics (spread, scale, distance, lyric colours/rainbow, translation, wiggle, wordPop, approximated glow halo) and room acoustic debug rays.
+- Dance: exact upstream beat squash/stretch and yaw sway math, 16-tap regression BPM calibration and auto BPM fit (8s/30s lock levels), wired to `living_model_posed` on the `#main` model layer via `FrameModelPoseEdit`.
+- Protocol, commands & i18n: `dangomusic:channel` and `dangomusic:party` raw channels (`play_raw`) and DGMS framing, `ServerMusic` state machine, `/minekumusic` (`/music` alias) client commands, rebindable hotkeys, zh_cn/en_us strings + `set_translations`, and background GitHub update notifications.
+
+## Network and local data disclosure (complete)
+- Network hosts: `music.163.com`, `interface.music.163.com`, `interface3.music.163.com`, `api.music.163.com`, `music.126.net`, `m10.music.126.net` (NetEase API/lyrics/covers); `y.qq.com`, `u.y.qq.com`, `c.y.qq.com`, `c6.y.qq.com`, `y.gtimg.cn`, `isure.stream.qqmusic.qq.com`, `streamoc.music.tc.qq.com` and `mu.y.qq.com:443` (MQTT 5.0 over TLS WebSocket for QQ QR login, `src/sources/qq_channel.rs`) (QQ API/lyrics/covers/streams); `www.kugou.com`, `m.kugou.com`, `h5.kugou.com`, `complexsearch.kugou.com`, `msearchretry.kugou.com`, `gateway.kugou.com`, `wwwapi.kugou.com`, `lyrics.kugou.com`, `login-user.kugou.com`, `loginservice.kugou.com`, `mobileservice.kugou.com`, `mcloudservice.kugou.com`, `kugouvip.kugou.com` (Kugou API/lyrics/login); cover image URLs returned by those music APIs, **plus cover images fetched from `coverUrl` supplied by music servers or other players for synced server-music tracks, which can point to any host** (`src/network/protocol.rs` `coverUrl` passed directly to cover loader `texture_for`); the user-configured music server base URL and server-issued audio download URLs (HTTPS public-IP validated in `server_download.rs`); `api.github.com/repos/tianyasura8/MineKUmusic-Horizon/releases/latest` (optional `checkUpdates` notification-only version check, never auto-downloads). No telemetry or analytics.
+- Local files: reads/writes `<game instance>/config/dangomusic/config.json` (byte-compatible upstream Gson layout). Credential/device files under `<game instance>/music_data/` are stored **unencrypted on disk** (same as upstream): `music_data/netease_cookie.txt` (plain NetEase cookie text), `music_data/<provider>/cookie.txt` (plain migrated/per-provider cookies), `music_data/<source>_session.json` (`netease`/`qq`/`kugou` session/account tokens as plain JSON, written atomically with `.tmp` + rename and Unix `0600` file permissions) and `music_data/kugou_device.json` (Kugou device identifiers); on first run it may read and migrate legacy cookie/session files from OS user config dirs (`%APPDATA%/DangoMusic` / `~/.config/dangomusic` on Windows/Linux). Reads/writes `server-music.properties` (server music subscription/settings memory) in the **game instance root** (not inside `music_data/`), and reads/writes `sound_tuning.json` (global/per-song speed, pitch and EQ settings) in the **game instance root**. When the user is not logged into NetEase in the mod and cookie login yields no user ID, it may read `uid` from the local NetEase desktop client file `%LOCALAPPDATA%\\NetEase\\CloudMusic\\webdata\\file\\recentListen` (Windows local app-data directory) to obtain the local NetEase user ID; that user ID is then sent to NetEase (`https://music.163.com/api/user/playlist/?uid=<id>`) to fetch that user's playlists (`src/sources/netease.rs:476-502`). It does not import listening history and does not upload local files as files; however, the locally stored cookies/session tokens are sent as HTTP credentials to their respective music provider APIs (`music.163.com`, QQ/Kugou hosts) for authenticated requests, and the `recentListen` `uid` is sent to NetEase as described above. No `unsafe` code, no subprocess spawning, no Mojang data included.
+
+## Degradations / differences from upstream (0.2.0)
+1. **Not yet live-played in a running Horizon client**: verified by 180 pure-Rust unit tests, native cdylib build against the exact pin and official package checks; rows in `PORT.md` are honestly marked `coded` (16) or `adapted` (5), never `done`.
+2. **No custom GLSL glass blur / bloom shader**: translucent rounded cards, cover colour gradients and enlarged halo text copies approximate upstream shader effects; Coverflow is a 2D perspective approximation.
+3. **Audio output placement**: native mixer `Flat` output (no OpenAL HRTF per-source rotation); spatial EQ/reverb/lowpass run inside the mod DSP chain.
+4. **World lyrics font**: native `WorldText` uses game font (no custom `lyricFont`/`smoothFont` file injection).
+5. **Dance model edit**: applies local part scales/rotation via `FrameModelPoseEdit` on `#main` layer instead of mutating world matrices (armour layers skipped).
+6. **No OS-level SMTC bridge**: Horizon SDK has no cross-platform SMTC/MPRIS media session API; volume/skip work through in-game hotkeys and commands.
+7. **ListenParty**: upstream v1.9.6 `ListenParty.kt` hardcodes `ENABLED = false`, so standalone party room UI matches upstream (disabled); server-wide music uses `ServerMusic` over `dangomusic:channel`.
+
+## Package and exact-SDK build proof
+Latest package (0.2.1): `minekumusic-0.2.1.hmod`, 599925 B, SHA-256 `c91c2589176c7ccad6cd909c1a3ccbb7aa286ac75725dc60afca6383936fa686`, direct release asset: https://github.com/tianyasura8/MineKUmusic-Horizon/releases/download/v0.2.1/minekumusic-0.2.1.hmod (full build & check log: https://github.com/tianyasura8/MineKUmusic-Horizon/releases/download/v0.2.1/native-build.log)
+0.2.1 fixes the QQ QR channel writing WebSocket upgrade/frames to raw TCP `sock` instead of rustls `StreamOwned` (fix in `src/sources/qq_channel.rs`).
+0.2.0 record is unchanged: `minekumusic-0.2.0.hmod`, 599269 B, SHA-256 `a6f3f24a5b199ceb2baa101b7e2be32defe4e5fe06dbf2199b36a7bc9d46ba5e`, https://github.com/tianyasura8/MineKUmusic-Horizon/releases/download/v0.2.0/minekumusic-0.2.0.hmod
+
+Exact-SDK build proof: `cargo-horizon-mod` compiled from source at Horizon commit `c666da0ce8ba97d5542e9d321d40f9df10455e29` (Rust toolchain `1.99.1`, SDK manifest `horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"`, `mixins = "4b21053b491513f3991272cca1898e39889de06c"`, game `26.3`). `cargo horizon-mod build` exit 0 compiled native `target/horizon-mod/native/c666da0ce8ba/libmod_minekumusic.so` and packed the `.hmod` (Nightly compatibility reported `portable`). `cargo horizon-mod check target/horizon-mod/minekumusic.hmod` exit 0 (`minekumusic 0.2.1 (native-mod, format native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c, for 26.3)`). `cargo test --lib` 180 passed, 0 failed. `cargo horizon-mod check --uses` also tries `wasm32-unknown-unknown`, which is not applicable to this native-only mod (`getrandom` without `js` feature). `check_port.py` and its release checks pass (0 `todo` rows). Source: https://github.com/tianyasura8/MineKUmusic-Horizon (0.2.1 commit `836a236`; 0.2.0 commit `f0a15af`).
+
+Upstream licence: GPL-3.0-only (upstream author kuxiaole / 小乐 is credited and does not endorse this port). This submission was prepared with AI agent assistance."""
+authors = ["kuxiaole", "tianyasura8"]
+owners = ["tianyasura8"]
+owner_ids = [245569097]
+license = "GPL-3.0-only"
+source = "https://github.com/tianyasura8/MineKUmusic-Horizon"
+icon = "icons/minekumusic.png"
+categories = ["utility", "social"]
+tags = ["music", "lyrics", "port", "multimedia"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-30"
+game = "26.3"
+file = "minekumusic-0.2.0.hmod"
+sha256 = "a6f3f24a5b199ceb2baa101b7e2be32defe4e5fe06dbf2199b36a7bc9d46ba5e"
+changelog = "Full 0.2.0 release: complete 11-page MusicScreen with animations, multi-source NetEase/QQ/Kugou playback and QR login, EQ/DSP, karaoke lyrics, Dynamic Island / SongCard / 3D lyrics HUD, Dance, ServerMusic channel, commands, i18n and update check. 180 unit tests pass; native build/check pass for pin c666da0. Differences and network/data disclosure documented in description."
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-30"
+game = "26.3"
+file = "minekumusic-0.2.1.hmod"
+sha256 = "c91c2589176c7ccad6cd909c1a3ccbb7aa286ac75725dc60afca6383936fa686"
+changelog = "Fix QQ QR login TLS: write WebSocket upgrade and frames through rustls StreamOwned instead of raw TCP socket. Includes the same 0.2.0 full UI, audio/DSP, lyrics, HUD/3D lyrics, Dance, ServerMusic, commands and i18n feature set, with updated network/local-data disclosures. 180 unit tests and cargo horizon-mod build/check pass."
