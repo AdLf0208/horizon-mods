@@ -1,5 +1,6 @@
 //! Teams in the game (rules in smp_teams.rs): the commands, the clickable invitation, a team home's teleport
-//! through the places, the claims' team trust, the friendly-fire check of the attack hook and team chat. A chat
+//! through the places, the claims' team trust, the friendly-fire check of the attack hook, the team prefix before
+//! members' names in chat and the Tab list, and team chat. A chat
 //! line is queued by the command or the chat hook and delivered at the end of the tick, where the server's word list
 //! (`[chat_filter]`) is in reach: inside a player's hook it is not.
 
@@ -16,13 +17,104 @@ use crate::{
     text::{self, Text, TextExt},
 };
 use mod_api::text::{TextClick, TextHover};
-use std::collections::HashSet;
-use std::sync::Mutex;
+use std::collections::{HashMap, HashSet};
+use std::sync::{Mutex, RwLock};
 
 /// Chat lines waiting for the end of the tick: (the sender's team when they said it, sender, text).
 static CHAT: Mutex<Vec<(u64, u128, String)>> = Mutex::new(Vec::new());
 /// The most lines kept for one tick.
 const MAX: usize = 64;
+
+/// What the name format hooks read. They get no host, and may run while the SMP's own state is locked (a nickname
+/// or a Tab refresh asks for the name again), so the prefixes are kept here.
+#[derive(Default)]
+struct Tags {
+    /// Whether prefixes were on when `teams` was worked out.
+    on: bool,
+    /// The team name each member shows, members who are off included.
+    teams: HashMap<u128, String>,
+    /// The players on, by name in lowercase: the chat hook is told only a name.
+    players: HashMap<String, u128>,
+}
+
+static TAGS: RwLock<Option<Tags>> = RwLock::new(None);
+
+fn with_tags<R>(f: impl FnOnce(&mut Tags) -> R) -> R {
+    let mut tags = TAGS.write().unwrap_or_else(|e| e.into_inner());
+    f(tags.get_or_insert_with(Tags::default))
+}
+
+/// A player is joining: before their join line, which already shows the prefix.
+pub(crate) fn joining(uuid: u128, name: &str) {
+    with_tags(|t| t.players.insert(name.to_ascii_lowercase(), uuid));
+}
+
+/// A player left (their leave line is written by now).
+pub(crate) fn gone(uuid: u128) {
+    with_tags(|t| t.players.retain(|_, u| *u != uuid));
+}
+
+/// The world closed: the next one has its own teams.
+pub(super) fn closed() {
+    *TAGS.write().unwrap_or_else(|e| e.into_inner()) = None;
+}
+
+/// `shown` after the team prefix of the player with this UUID, or None when they show none.
+pub(crate) fn tagged(uuid: u128, shown: &Text) -> Option<Text> {
+    let tags = TAGS.read().unwrap_or_else(|e| e.into_inner());
+    let team = tags.as_ref()?.teams.get(&uuid)?;
+    // Side by side, so the name keeps its own colour, hover and click.
+    Some(
+        Text::literal("")
+            .append(Text::literal(format!("[{team}] ")).with_color(text::AQUA))
+            .append(shown.clone()),
+    )
+}
+
+/// [`tagged`] for the player on with this name.
+pub(crate) fn tagged_name(name: &str, shown: &Text) -> Option<Text> {
+    let uuid = {
+        let tags = TAGS.read().unwrap_or_else(|e| e.into_inner());
+        *tags.as_ref()?.players.get(&name.to_ascii_lowercase())?
+    };
+    tagged(uuid, shown)
+}
+
+/// Works the prefixes out again when the teams or the switches changed; the players whose prefix did.
+fn renew_tags(smp: &mut Smp) -> HashSet<u128> {
+    let on = smp.switches.on(Part::Teams);
+    let rules = &smp.name_rules;
+    let Ok(teams) = &mut smp.teams else {
+        return HashSet::new();
+    };
+    let on = on && teams.config.enabled && teams.config.prefixes;
+    if !teams.take_tags_changed() && on == with_tags(|t| t.on) {
+        return HashSet::new();
+    }
+    // A name founded before a word was blocked isn't put before everyone.
+    let now = if on {
+        teams.tags(|n| smp_nick::word_refused(rules, "team name", n).is_none())
+    } else {
+        HashMap::new()
+    };
+    with_tags(|t| {
+        t.on = on;
+        let old = std::mem::replace(&mut t.teams, now);
+        old.keys()
+            .chain(t.teams.keys())
+            .filter(|&u| old.get(u) != t.teams.get(u))
+            .copied()
+            .collect()
+    })
+}
+
+/// Once a second: the prefixes that changed, sent again in the Tab list. Chat asks for each line.
+pub(super) fn sync_tags(game: &mut Game<'_>, smp: &mut Smp, players: &[NativeServerPlayer]) {
+    let changed = renew_tags(smp);
+    for p in players.iter().filter(|p| changed.contains(&p.uuid)) {
+        game.native_refresh_tab_name(p.uuid);
+    }
+}
 
 /// The teams' command usages, for every player's command tree.
 pub(super) fn usages(commands: &mut Vec<Usage>) {
@@ -35,6 +127,8 @@ pub(super) fn usages(commands: &mut Vec<Usage>) {
         "team deny [team:word]",
         "team leave",
         "team kick <player:player_name>",
+        "team promote <player:player_name>",
+        "team demote <player:player_name>",
         "team transfer <player:player_name>",
         "team disband",
         "team disband confirm",
@@ -45,6 +139,8 @@ pub(super) fn usages(commands: &mut Vec<Usage>) {
         "team search <name:word> [page:integer]",
         "team pvp on",
         "team pvp off",
+        "team prefix on",
+        "team prefix off",
         "team chat <message:text>",
         "team home [name:word]",
         "team homes",
@@ -296,4 +392,44 @@ pub(super) fn tick(game: &mut Game<'_>, smp: &mut Smp, second: bool, now: i64) -
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn flat(t: &Text) -> String {
+        let mut out = match &t.content {
+            mod_api::text::TextContent::Literal(s) => s.clone(),
+            other => format!("{other:?}"),
+        };
+        out.extend(t.children.iter().map(flat));
+        out
+    }
+
+    #[test]
+    fn a_prefix_goes_before_the_name_and_leaves_its_style_alone() {
+        // The map is the process's, and the tests that close a world clear it.
+        let _serial = super::super::STATE_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let (alex, kim) = (0x7a65_0001_u128, 0x7a65_0002_u128);
+        with_tags(|t| t.teams.insert(alex, "Reds".into()));
+        joining(alex, "TagAlex");
+        joining(kim, "TagKim");
+        let nick = Text::literal("~Sunny").with_color(text::GOLD);
+        let shown = tagged_name("tagalex", &nick).expect("in a team");
+        assert_eq!(flat(&shown), "[Reds] ~Sunny");
+        assert_eq!(shown.children[1], nick);
+        assert!(
+            shown.style.color.is_none(),
+            "nothing for the name to inherit"
+        );
+        assert_eq!(tagged(alex, &nick), Some(shown));
+        assert_eq!(tagged_name("TagKim", &nick), None, "in no team");
+        assert_eq!(tagged_name("Nobody", &nick), None);
+        gone(alex);
+        assert_eq!(tagged_name("TagAlex", &nick), None);
+        with_tags(|t| t.teams.remove(&alex));
+    }
 }

@@ -149,6 +149,8 @@ mod tests {
         for line in [
             "team create Reds",
             "team home base",
+            "team promote Steve",
+            "team prefix off",
             "tc hello",
             "claim trust-team true",
         ] {

@@ -64,10 +64,12 @@ header and footer).
 | `/trust <player>`, `/untrust <player>` | lets a player (or no longer) build and use things on all your land |
 | `/claim trust-team true\|false` | whether everyone in your team may build and use things on all your land (off by default) |
 | `/team create <name>`, `/team rename <name>` | founds a team and makes you its owner (free; you are in no other); renames yours (owner) |
-| `/team invite <player>`, `/team accept [team]`, `/team deny [team]` | the owner asks a player on (60 s, a clickable chat line like `/tpa`); the invitee answers |
-| `/team leave`, `/team kick <player>`, `/team transfer <player>`, `/team disband` | leave (the owner can't until they transfer or disband); the owner removes a member (offline ones too), hands the team over, or removes it with its homes and claim trust (asks to confirm within 15 s) |
-| `/team info [team]`, `/team list [page]` | the owner and members of a team; every team, the biggest first, 10 a page |
-| `/team pvp on\|off` | owner: whether teammates' melee, arrow and trident hits hurt each other (off by default); applies at once, the team is told |
+| `/team invite <player>`, `/team accept [team]`, `/team deny [team]` | the owner or an admin asks a player on (60 s, a clickable chat line like `/tpa`); the invitee answers |
+| `/team leave`, `/team kick <player>`, `/team transfer <player>`, `/team disband` | leave (the owner can't until they transfer or disband); the owner or an admin removes a member (offline ones too; only the owner removes an admin); the owner hands the team over, or removes it with its homes and claim trust (asks to confirm within 15 s) |
+| `/team promote <player>`, `/team demote <player>` | owner: makes a member an admin of the team, or a plain member again (offline ones too); the team is told |
+| `/team prefix on\|off` | owner: whether the members' names show `[Team]` before them in chat and the Tab list (on by default); the team is told |
+| `/team info [team]`, `/team list [page]` | the owner, admins and members of a team; every team, the biggest first, 10 a page |
+| `/team pvp on\|off` | owner or an admin: whether teammates' melee, arrow and trident hits hurt each other (off by default); applies at once, the team is told |
 | `/team chat <message>`, `/tc`, `/tc <message>` | one message to your team; `/tc` switches your chat between your team and everyone |
 | `/team home [name]` (`/th [name]`), `/team homes`, `/team sethome <name>`, `/team delhome <name>` | the team's homes: go (warmup, cooldown and `/back` as `/home`), list (click one, "used of cap"), set one where you stand (any member), delete one (the owner any; a member those they set) |
 | `/teamspy` | `smp.teams.spy`: turns on or off reading every team's chat, shown `[TeamSpy] <team> name: message` (remembered) |
@@ -388,16 +390,29 @@ a wither's or an enderman's own block changes. The server's `spawn-protection` (
 the spawn.
 
 **Teams.** `/team create <name>` founds a team for free. A player is in at most one; a team has one owner, any number
-of members, a `pvp` flag and homes. A name is 3 to 16 letters, digits or `_`, unique among teams (any case), and passes
+of members, some of them admins, a `pvp` flag and homes. A name is 3 to 16 letters, digits or `_`, unique among teams (any case), and passes
 the nickname filter's word rules (`nicks.reserved`, `nicks.blocked_words`, look-alikes read as their letters). It
-shows in team commands and team chat only, never in public chat or the Tab list. The owner invites a player who is on
+shows in team commands, in team chat and as the members' prefix (below). The owner or an admin invites a player who is on
 (`/team invite`): a chat line with **[Accept]** and **[Deny]**, valid for `invite_seconds`. Leaving or being kicked ends
 the player's team claim trust and use of the team's homes at once; the homes they set stay with the team. The owner
 can't leave: `/team transfer <player>` first, or `/team disband`, which asks to be run again within 15 seconds.
 Team homes: the team holds `homes_per_member` times its members (2 by default); a home remembers who set it, and only
-that member or the owner moves or deletes it. When a member leaves and the team holds more homes than its cap, they
+that member, the owner or an admin moves or deletes it. When a member leaves and the team holds more homes than its cap, they
 stay, `/team sethome` is refused for a new name until it is back under, and `/team homes` shows "5 of 4". `/team home`
 needs `places` on, like `/home`.
+
+*Admins.* The owner makes members admins with `/team promote` and takes it back with `/team demote`. An admin invites,
+kicks plain members (not the owner or another admin), switches PvP, and moves or deletes any team home. Renaming, the prefix,
+promoting, transferring and disbanding stay the owner's. An admin who leaves, is kicked or becomes the owner is no
+admin any more, and invitations they sent that wait for an answer lapse when they lose the role.
+
+*Prefix.* A member's name reads `[Team] name` in public chat, `/me`, `/msg`, join, leave and death lines and the Tab
+list, with their nickname if they have one. A role prefix of the `permissions` mod goes before it
+(`[Admin] [Team] name`). `/team prefix off` hides it for the whole team, `teams.prefixes` for the server, and
+`/smp off teams` while teams are off. The Tab list follows within a second. A team whose name today's word rules
+refuse (`nicks.reserved`, `nicks.blocked_words`) shows none. The name over a player's head doesn't show it, and the
+world's scoreboard teams aren't used. A change sends the player's Tab entry again by clearing a list name set through
+`player_set_list_name`, as the permissions mod does.
 
 *Claim trust.* `/claim trust-team true` (the claim owner's choice, off by default) makes all of the owner's land open
 to every member of their team, as if they were each `/trust`ed: a second lookup beside `/trust`, rebuilt whenever
@@ -410,7 +425,7 @@ use it: the punishments mod refuses `/tc` and `/team chat` by default (add `tc` 
 a `punishments.toml` written before), and a chat line switched to the team goes through the punishments mod and
 chat-guard first. While Teams is off, a line switched to the team is not sent anywhere: the sender is told and their
 chat is public again. `/smp off teams` and
-`/smp on teams` suspend and restore it all (commands, team trust and the friendly-fire block). `config.json`'s `teams`:
+`/smp on teams` suspend and restore it all (commands, team trust, prefixes and the friendly-fire block). `config.json`'s `teams`:
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -418,8 +433,9 @@ chat is public again. `/smp off teams` and
 | `invite_seconds` | `60` | how long an invitation lasts |
 | `max_members` | `0` | most members a team has (0: no cap) |
 | `homes_per_member` | `2` | the team's home cap is this times its members |
+| `prefixes` | `true` | members show `[Team]` before their name in chat and the Tab list |
 
-Not part of teams: tags in chat or the Tab list, coloured name tags (vanilla scoreboard teams), a team bank,
+Not part of teams: coloured name tags (vanilla scoreboard teams), a team bank,
 team-owned land, and blocking friendly fire from arrows and potions.
 
 **Chat pings.** A chat line that names an online player (a whole word, any case: `alex`, `@Alex`) plays the
@@ -539,7 +555,7 @@ folder is untouched until the mod first runs on it; it changes no block and no p
 | `switches.json` | the parts operators turned off (`/smp off`): by whom, when and why |
 | `casino.json` | the day's ledger: each player's bets, wins and rounds today (the daily loss cap), the day's biggest wins, each game's totals, the pot's last sweep |
 | `pings.json` | the players who turned chat pings off (`/pingsound off`) |
-| `teams.json` | each team (owner, members, pvp, homes with who set them), the claim owners who trust their team, and the staff who spy on team chat |
+| `teams.json` | each team (owner, admins, members, pvp, whether it hides its prefix, homes with who set them), the claim owners who trust their team, and the staff who spy on team chat |
 | `claims.json` | each claimed chunk (`<dimension> <chunk x> <chunk z>`) with its owner, whom each owner trusts, and `settings`: for each owner (UUID) the toggles of `/claim settings` that differ from their default (`{"<uuid>": {"doors": true}}`); a file without `settings` reads as every default, which is how claims behaved before |
 | `audit.log` | one JSON line per change, written before the change: `time` (ms), `kind` (`open`, `pay`, `grant`, `ah_listing_fee`...), `amount`, `from`/`to` with their balance before, `by` for an operator, `to_pool`/`from_pool` with `pool_before` and `reason` for a pool's movement, `flow` (`minted` or `burned`) for money the server made or destroyed (a market sale or purchase, the daily reward, `/eco give` and `take`); a trade's line (`trade`: both players, their items and money) comes before its swap, `trade_failed` after one that didn't go through |
 
@@ -620,8 +636,8 @@ SMP_PROOF=casino python3 native/smp/proof.py --ctl /path/to/horizon-ctl --engine
 
 The main proof covers SMP alone. To include the staff integration checks for reports, last positions, inventory
 inspection and vanish (including SMP's hiding behavior), run the main proof again with `SMP_PROOF_STAFF=1` and
-an engine containing both SMP and staff-tools. The casino proof needs SMP only. `SMP_PROOF=rtp` and
-`SMP_PROOF=claims` select the other focused proofs. The clients run offscreen in fresh temporary worlds and
+an engine containing both SMP and staff-tools. The casino proof needs SMP only. `SMP_PROOF=rtp`,
+`SMP_PROOF=claims` and `SMP_PROOF=teams` select the other focused proofs. The clients run offscreen in fresh temporary worlds and
 logs and screenshots go in the requested output directory. These commands do not build either binary.
 
 ## The official server's engine
@@ -715,3 +731,12 @@ server is the owners' decision.
 
 - The `market.orders.min_order_coins` setting is gone: orders from 1 coin are taken. A config that
   still has it gets one warning at start.
+
+### 0.44.0
+
+- Teams: `/team promote` and `/team demote` make members admins, who invite, kick plain members, switch PvP and
+  manage every team home.
+- Teams: members' names show `[Team]` before them in chat and the Tab list. `/team prefix off` hides it for a team,
+  `teams.prefixes: false` for the server. **On by default, existing teams included.**
+- Going back to an older version keeps the teams but drops their admins and prefix switches at its next save. No mod
+  API change.

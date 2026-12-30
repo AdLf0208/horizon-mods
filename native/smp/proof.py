@@ -45,6 +45,8 @@ ticks: a performance report (`horizon-report`) over the search and landing again
 
 `SMP_PROOF=claims` runs the land claims against everything that may come in from outside, and the chat pings.
 
+`SMP_PROOF=teams` runs team admins and prefixes with three clients.
+
 The casino has its own proof (proof_casino.py): `SMP_PROOF=casino` runs it instead of this one.
 
 Everything runs in fresh temporary folders (the server's, each client's home, launcher and XDG folders), no audio.
@@ -1434,6 +1436,115 @@ def claims_alone(ctl, resources, out, engine=None):
         shutil.rmtree(root, ignore_errors=True)
 
 
+def teams_alone(ctl, resources, out, engine=None):
+    """Team admins and prefixes, from three clients: `[Reds]` before a member's name in chat, with a nickname, on the
+    join line and in the Tab list (team-tab-on.png, team-tab-off.png); `/team prefix off` and `/smp off teams` take
+    it away; an admin invites and kicks a member but neither the owner nor what is the owner's."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    root = Path(tempfile.mkdtemp(prefix="smp-proof-teams-"))
+    port = free_port()
+    server = Server(engine or Path(ctl).with_name("horizon-client"), resources, root / "server", port)
+    alex, steve, kim = (Client(ctl, resources, name, root) for name in ("Alex", "Steve", "Kim"))
+    r = {}
+
+    def heard(speaker, listener, text):
+        """What `listener` reads when `speaker` says `text` in chat."""
+        speaker.run("chat", text)
+        end = time.time() + 15
+        while time.time() < end:
+            line = next((l for l in reversed(listener.chat()) if text in l), None)
+            if line:
+                return line
+            time.sleep(0.25)
+        raise AssertionError(f"{listener.name} never read {text!r}: {listener.chat()[-5:]}")
+
+    def tab(name):
+        alex.run("key", "tab", "down")
+        time.sleep(1)
+        alex.run("screenshot", str(out.resolve() / name))
+        alex.run("key", "tab", "up")
+
+    def said(client, line, text):
+        r[f"{client.name}: {line}"] = got = client.say(line)
+        assert any(text in l for l in got), (line, got)
+
+    try:
+        server.start()
+        for c in (alex, steve, kim):
+            c.join(port)
+        server.console("op Alex")
+        time.sleep(2)
+        r["no team"] = heard(steve, alex, "before any team")
+        assert "[" not in r["no team"], r
+        said(alex, "/team create Reds", "founded")
+        said(alex, "/team invite Steve", "Invited Steve")
+        said(steve, "/team accept", "You joined Reds")
+        time.sleep(2)  # the prefixes follow at the next second
+        r["member"] = heard(steve, alex, "hello from a member")
+        assert "[Reds] Steve" in r["member"], r
+        r["outsider"] = heard(kim, alex, "hello from outside")
+        assert "[Reds]" not in r["outsider"], r
+        tab("team-tab-on.png")
+        # Admin: Steve can't invite before, can after, and can't touch the owner.
+        r["not yet an admin"] = steve.say("/team invite Kim")
+        assert any("Only the team's owner and admins" in l for l in r["not yet an admin"]), r
+        said(alex, "/team promote Steve", "Steve is an admin of Reds now")
+        said(steve, "/team invite Kim", "Invited Kim")
+        said(kim, "/team accept", "You joined Reds")
+        said(steve, "/team kick Alex", "nobody removes the owner")
+        said(steve, "/team prefix off", "Only the team's owner may")
+        said(alex, "/team info", "Admins: Steve")
+        said(steve, "/team kick Kim", "Kim is out of Reds")
+        # With a nickname.
+        said(alex, "/nick Steve Rocky", "")
+        time.sleep(3)
+        r["nickname"] = heard(steve, alex, "hello from rocky")
+        assert "[Reds] ~Rocky" in r["nickname"], r
+        said(alex, "/nick Steve off", "")
+        time.sleep(3)
+        # The owner's switch, then the server's.
+        said(alex, "/team prefix off", "The team prefix is off now")
+        time.sleep(2)
+        r["prefix off"] = heard(steve, alex, "hello without it")
+        assert "[Reds]" not in r["prefix off"], r
+        tab("team-tab-off.png")
+        said(alex, "/team prefix on", "The team prefix is on now")
+        time.sleep(2)
+        r["prefix on"] = heard(steve, alex, "hello with it again")
+        assert "[Reds] Steve" in r["prefix on"], r
+        alex.say("/smp off teams")
+        time.sleep(2)
+        r["teams off"] = heard(steve, alex, "hello with teams off")
+        assert "[Reds]" not in r["teams off"], r
+        alex.say("/smp on teams")
+        time.sleep(2)
+        # The leave and join lines, and the admin kept over a restart.
+        steve.quit()
+        time.sleep(5)
+        r["left"] = [l for l in alex.chat() if "left the game" in l][-1]
+        alex.quit()
+        kim.quit()
+        server.stop()
+        server.start()
+        alex.join(port)
+        steve.join(port)
+        time.sleep(2)
+        r["joined"] = [l for l in alex.chat() if "Steve joined the game" in l][-1]
+        assert "[Reds] Steve" in r["left"] and "[Reds] Steve" in r["joined"], r
+        said(alex, "/team info", "Admins: Steve")
+        r["result"] = "ok"
+        return r
+    finally:
+        (out / "teams.json").write_text(json.dumps(r, indent=1))
+        (out / "teams-server.log").write_text("\n".join(server.lines))
+        for c in (alex, steve, kim):
+            c.quit()
+        if server.__dict__.get("process") and server.process.poll() is None:
+            server.process.kill()
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def run(ctl, resources, out, engine=None):
     if os.environ.get("SMP_PROOF") == "casino":
         # The casino's own proof (proof_casino.py), apart: it plays its games for a few minutes.
@@ -1446,6 +1557,8 @@ def run(ctl, resources, out, engine=None):
         return rtp_alone(ctl, resources, out, engine)
     if os.environ.get("SMP_PROOF") == "claims":
         return claims_alone(ctl, resources, out, engine)
+    if os.environ.get("SMP_PROOF") == "teams":
+        return teams_alone(ctl, resources, out, engine)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     game = engine or Path(ctl).with_name("horizon-client")

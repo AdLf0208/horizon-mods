@@ -1,9 +1,11 @@
 // Teams: `/team create <name>` founds one (free), whose owner invites players (`/team invite`, 60 s to
-// `/team accept`), and a player is in at most one. A team has one owner, any number of members (`max_members`, 0:
+// `/team accept`), and a player is in at most one. A team has one owner, admins the owner picks (`/team promote`:
+// they invite, remove plain members, switch PvP and manage every team home), any number of members (`max_members`, 0:
 // no cap), a `pvp` flag (off by default: a player's melee hit on a teammate is cancelled) and named homes, each
 // remembering who set it; the team may hold `homes_per_member` times its members' number. Names are 3 to 16
 // letters, digits or `_`, unique among teams, and pass the nickname filter's word rules (`smp_nick::word_refused`).
-// They show in team commands and team chat only: never in public chat or the Tab list.
+// They show in team commands, in team chat and, as a `[Name]` prefix, before the members' names in chat and the Tab
+// list: `tags` says which, off for a team with `/team prefix off` and for all with the `prefixes` setting.
 //
 // Teams reach the rest of the SMP through three small answers, all single lookups: `trust_pairs` (the claims'
 // second trust set: the owners who switched `/claim trust-team true`, each with their team's members),
@@ -45,6 +47,8 @@ pub struct Config {
     pub max_members: usize,
     /// A team may hold this many homes for each of its members.
     pub homes_per_member: usize,
+    /// Members show their team's name before theirs in chat and the Tab list (unless their owner turned it off).
+    pub prefixes: bool,
 }
 
 impl Default for Config {
@@ -54,6 +58,7 @@ impl Default for Config {
             invite_seconds: 60,
             max_members: 0,
             homes_per_member: 2,
+            prefixes: true,
         }
     }
 }
@@ -65,18 +70,29 @@ struct Home {
     by: String,
 }
 
-/// A team. The owner is also among the members.
+/// A team. The owner and the admins are also among the members; the owner is never among the admins.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 struct Team {
     name: String,
     owner: String,
     members: BTreeSet<String>,
+    admins: BTreeSet<String>,
     pvp: bool,
+    /// `/team prefix off`: the members' names don't show the team's.
+    hide_prefix: bool,
     homes: BTreeMap<String, Home>,
     /// For this run only: kept through a rename, never given to another team.
     #[serde(skip)]
     serial: u64,
+}
+
+impl Team {
+    /// Whether a member runs the team day to day: its owner or an admin.
+    fn managed_by(&self, uuid: u128) -> bool {
+        let uuid = id(uuid);
+        self.owner == uuid || self.admins.contains(&uuid)
+    }
 }
 
 /// `teams.json`.
@@ -159,6 +175,8 @@ pub struct Teams {
     chatting: HashSet<u128>,
     /// The team trust may have changed: the claims take it again.
     trust_changed: bool,
+    /// The prefixes may have changed: the names take them again.
+    tags_changed: bool,
     /// The `serial` the next team founded gets.
     next_serial: u64,
 }
@@ -225,6 +243,7 @@ impl Teams {
             disbanding: HashMap::new(),
             chatting: HashSet::new(),
             trust_changed: true,
+            tags_changed: true,
             next_serial,
         })
     }
@@ -278,6 +297,28 @@ impl Teams {
     fn touch(&mut self) {
         self.changed = true;
         self.trust_changed = true;
+        self.tags_changed = true;
+    }
+
+    /// Whether the prefixes may have changed since the last call.
+    pub fn take_tags_changed(&mut self) -> bool {
+        std::mem::take(&mut self.tags_changed)
+    }
+
+    /// The team name each member shows before theirs: none for a team that hides it, or whose name `allowed`
+    /// refuses.
+    pub fn tags(&self, allowed: impl Fn(&str) -> bool) -> HashMap<u128, String> {
+        self.data
+            .teams
+            .values()
+            .filter(|t| !t.hide_prefix && allowed(&t.name))
+            .flat_map(|t| {
+                t.members
+                    .iter()
+                    .filter_map(|m| smp_store::parse_uuid(m))
+                    .map(|m| (m, t.name.clone()))
+            })
+            .collect()
     }
 
     /// Whether the team trust may have changed since the last call.
@@ -431,15 +472,20 @@ impl Teams {
     fn info(&self, team: &Team, ctx: &Ctx) -> Vec<Out> {
         let name = |m: &String| smp_store::parse_uuid(m).map(|u| (ctx.name_of)(u));
         let members: Vec<String> = team.members.iter().filter_map(name).collect();
-        vec![
+        let admins: Vec<String> = team.admins.iter().filter_map(name).collect();
+        let mut out = vec![
             Out::Reply(format!("Team {}", team.name)),
             Out::Reply(format!("Owner: {}", name(&team.owner).unwrap_or_default())),
-            Out::Reply(format!(
-                "Members ({}): {}",
-                members.len(),
-                members.join(", ")
-            )),
-        ]
+        ];
+        if !admins.is_empty() {
+            out.push(Out::Reply(format!("Admins: {}", admins.join(", "))));
+        }
+        out.push(Out::Reply(format!(
+            "Members ({}): {}",
+            members.len(),
+            members.join(", ")
+        )));
+        out
     }
 
     /// Takes a team away: its members' places in it, its invitations, chat modes, claim trust switches and a
@@ -460,11 +506,13 @@ impl Teams {
     }
 
     /// Takes a member out of a team (`leave`, `kick`): their chat mode ends, and their claim trust switch, so it
-    /// doesn't trust the next team they join. Their homes stay.
+    /// doesn't trust the next team they join, and the invitations they sent as an admin. Their homes stay.
     fn remove_member(&mut self, k: &str, uuid: u128) {
         if let Some(t) = self.data.teams.get_mut(k) {
             t.members.remove(&id(uuid));
+            t.admins.remove(&id(uuid));
         }
+        self.invites.retain(|i| i.from != uuid);
         self.of.remove(&uuid);
         self.chatting.remove(&uuid);
         if self.data.trust_team.remove(&id(uuid)) {
@@ -618,6 +666,7 @@ impl Teams {
                 let new_name = (ctx.name_of)(new);
                 if let Some(t) = self.data.teams.get_mut(&k) {
                     t.owner = id(new);
+                    t.admins.remove(&id(new));
                 }
                 self.disbanding.retain(|_, (t, _)| *t != k);
                 self.touch();
@@ -652,6 +701,11 @@ impl Teams {
             )]
         };
         let owner_only = || vec![Out::Error("Only the team's owner may do that.".into())];
+        let managers_only = || {
+            vec![Out::Error(
+                "Only the team's owner and admins may do that.".into(),
+            )]
+        };
         let (sub, args) = match rest.split_first() {
             Some((sub, args)) => (*sub, args),
             None => ("help", &[][..]),
@@ -660,6 +714,11 @@ impl Teams {
             mine.as_ref()
                 .and_then(|k| s.data.teams.get(k))
                 .is_some_and(|t| t.owner == id(me.uuid))
+        };
+        let manages = |s: &Self| {
+            mine.as_ref()
+                .and_then(|k| s.data.teams.get(k))
+                .is_some_and(|t| t.managed_by(me.uuid))
         };
         match (sub, args) {
             ("create", [name]) => {
@@ -720,8 +779,8 @@ impl Teams {
             }
             ("invite", [who]) => {
                 let Some(k) = mine.clone() else { return none() };
-                if !owns(self) {
-                    return owner_only();
+                if !manages(self) {
+                    return managers_only();
                 }
                 let Some(target) = ctx.bodies.iter().find(|b| b.name.eq_ignore_ascii_case(who))
                 else {
@@ -836,16 +895,24 @@ impl Teams {
             }
             ("kick", [who]) => {
                 let Some(k) = mine.clone() else { return none() };
-                if !owns(self) {
-                    return owner_only();
+                if !manages(self) {
+                    return managers_only();
                 }
                 let team = self.data.teams[&k].clone();
                 let Some(target) = self.member_named(&team, ctx, who) else {
                     return vec![Out::Error(format!("{who} is not in {}.", team.name))];
                 };
                 if target == me.uuid {
+                    return vec![Out::Error(if owns(self) {
+                        "That's you: /team transfer or /team disband.".into()
+                    } else {
+                        "That's you: /team leave.".into()
+                    })];
+                }
+                if team.managed_by(target) && !owns(self) {
                     return vec![Out::Error(
-                        "That's you: /team transfer or /team disband.".into(),
+                        "Only the team's owner removes an admin, and nobody removes the owner."
+                            .into(),
                     )];
                 }
                 let name = (ctx.name_of)(target);
@@ -859,6 +926,48 @@ impl Teams {
                     me.uuid,
                     &format!("{name} was removed from the team."),
                 ));
+                out
+            }
+            ("promote" | "demote", [who]) => {
+                let Some(k) = mine.clone() else { return none() };
+                if !owns(self) {
+                    return owner_only();
+                }
+                let team = self.data.teams[&k].clone();
+                let Some(target) = self.member_named(&team, ctx, who) else {
+                    return vec![Out::Error(format!("{who} is not in {}.", team.name))];
+                };
+                if target == me.uuid {
+                    return vec![Out::Error("That's you: you own the team.".into())];
+                }
+                let name = (ctx.name_of)(target);
+                let up = sub == "promote";
+                if team.admins.contains(&id(target)) == up {
+                    return vec![Out::Error(format!(
+                        "{name} is {} of {}.",
+                        if up { "an admin already" } else { "no admin" },
+                        team.name
+                    ))];
+                }
+                if let Some(t) = self.data.teams.get_mut(&k) {
+                    if up {
+                        t.admins.insert(id(target));
+                    } else {
+                        t.admins.remove(&id(target));
+                    }
+                }
+                if !up {
+                    // What they could offer as an admin goes with it.
+                    self.invites.retain(|i| i.from != target);
+                }
+                self.changed = true;
+                let line = if up {
+                    format!("{name} is an admin of {} now.", team.name)
+                } else {
+                    format!("{name} is no longer an admin of {}.", team.name)
+                };
+                let mut out = vec![Out::Reply(line.clone())];
+                out.extend(self.tell_team(&k, me.uuid, &line));
                 out
             }
             ("transfer", [who]) => {
@@ -876,6 +985,7 @@ impl Teams {
                 let name = (ctx.name_of)(target);
                 if let Some(t) = self.data.teams.get_mut(&k) {
                     t.owner = id(target);
+                    t.admins.remove(&id(target));
                 }
                 // A new owner: a disband asked for before needs asking again.
                 self.disbanding.retain(|_, (t, _)| *t != k);
@@ -1000,8 +1110,8 @@ impl Teams {
             }
             ("pvp", [setting @ ("on" | "off")]) => {
                 let Some(k) = mine.clone() else { return none() };
-                if !owns(self) {
-                    return owner_only();
+                if !manages(self) {
+                    return managers_only();
                 }
                 let on = *setting == "on";
                 let Some(team) = self.data.teams.get_mut(&k) else {
@@ -1019,6 +1129,32 @@ impl Teams {
                     &k,
                     me.uuid,
                     &format!("{} turned PvP between members {setting}.", me.name),
+                ));
+                out
+            }
+            ("prefix", [setting @ ("on" | "off")]) => {
+                let Some(k) = mine.clone() else { return none() };
+                if !owns(self) {
+                    return owner_only();
+                }
+                if !self.config.prefixes {
+                    return vec![Out::Error("Team prefixes are off on this server.".into())];
+                }
+                let hide = *setting == "off";
+                let Some(team) = self.data.teams.get_mut(&k) else {
+                    return none();
+                };
+                if team.hide_prefix == hide {
+                    return vec![Out::Error(format!("The team prefix is {setting} already."))];
+                }
+                team.hide_prefix = hide;
+                self.changed = true;
+                self.tags_changed = true;
+                let mut out = vec![Out::Reply(format!("The team prefix is {setting} now."))];
+                out.extend(self.tell_team(
+                    &k,
+                    me.uuid,
+                    &format!("{} turned the team prefix {setting}.", me.name),
                 ));
                 out
             }
@@ -1082,11 +1218,11 @@ impl Teams {
                 let team = &self.data.teams[&k];
                 let cap = self.home_cap(team);
                 match team.homes.get(&name) {
-                    Some(h) if h.by != id(me.uuid) && team.owner != id(me.uuid) => {
+                    Some(h) if h.by != id(me.uuid) && !team.managed_by(me.uuid) => {
                         let by = smp_store::parse_uuid(&h.by)
                             .map_or_else(String::new, |u| (ctx.name_of)(u));
                         return vec![Out::Error(format!(
-                            "\"{name}\" was set by {by}: only they or the team's owner move it."
+                            "\"{name}\" was set by {by}: only they or the team's owner or admins move it."
                         ))];
                     }
                     None if team.homes.len() >= cap => {
@@ -1112,13 +1248,14 @@ impl Teams {
             ("delhome", [name]) => {
                 let Some(k) = mine.clone() else { return none() };
                 let name = name.to_ascii_lowercase();
-                let is_owner = owns(self);
+                let may_any = manages(self);
                 let Some(h) = self.data.teams[&k].homes.get(&name) else {
                     return vec![Out::Error(format!("No team home \"{name}\"."))];
                 };
-                if !is_owner && h.by != id(me.uuid) {
+                if !may_any && h.by != id(me.uuid) {
                     return vec![Out::Error(
-                        "Only the team's owner, or whoever set a home, deletes it.".into(),
+                        "Only the team's owner and admins, or whoever set a home, delete it."
+                            .into(),
                     )];
                 }
                 if let Some(t) = self.data.teams.get_mut(&k) {
@@ -1160,7 +1297,7 @@ impl Teams {
                             "Remove a team home.",
                         ),
                     ]);
-                    if owns(self) {
+                    if manages(self) {
                         rows.extend([
                             HelpRow::suggest(
                                 "/team invite <player>",
@@ -1176,6 +1313,25 @@ impl Teams {
                                 "/team pvp on|off",
                                 "/team pvp ",
                                 "Set friendly fire.",
+                            ),
+                        ]);
+                    }
+                    if owns(self) {
+                        rows.extend([
+                            HelpRow::suggest(
+                                "/team promote <player>",
+                                "/team promote ",
+                                "Make a member an admin.",
+                            ),
+                            HelpRow::suggest(
+                                "/team demote <player>",
+                                "/team demote ",
+                                "Take admin away.",
+                            ),
+                            HelpRow::suggest(
+                                "/team prefix on|off",
+                                "/team prefix ",
+                                "Show the team by your names.",
                             ),
                             HelpRow::suggest(
                                 "/team rename <name>",
@@ -1389,6 +1545,162 @@ mod tests {
         assert!(say(&mut t, ALEX, 3, "team leave").contains("You left Reds"));
         assert_eq!(t.team_of(ALEX), None);
         assert!(say(&mut t, STEVE, 3, "team kick Alex").contains("not in Reds"));
+    }
+
+    /// `reds()` with Kim in it as well, and Steve an admin.
+    fn reds_with_an_admin() -> Teams {
+        let mut t = reds();
+        run(&mut t, ALEX, 2, "team invite Kim");
+        assert!(say(&mut t, KIM, 2, "team accept").contains("joined"));
+        let (out, _) = run(&mut t, ALEX, 2, "team promote steve");
+        assert!(told(&out, STEVE).contains("Steve is an admin of Reds now"));
+        t
+    }
+
+    #[test]
+    fn an_admin_invites_and_kicks_members_but_never_the_owner_or_an_admin() {
+        let mut t = reds_with_an_admin();
+        assert!(say(&mut t, KIM, 3, "team kick Steve").contains("owner and admins"));
+        assert!(say(&mut t, STEVE, 3, "team kick Alex").contains("nobody removes the owner"));
+        assert!(say(&mut t, STEVE, 3, "team kick Steve").contains("/team leave"));
+        say(&mut t, ALEX, 3, "team promote Kim");
+        assert!(say(&mut t, STEVE, 3, "team kick Kim").contains("Only the team's owner removes"));
+        say(&mut t, ALEX, 3, "team demote Kim");
+        assert!(say(&mut t, STEVE, 3, "team kick Kim").contains("Kim is out of Reds"));
+        assert!(say(&mut t, STEVE, 4, "team invite Kim").contains("Invited Kim"));
+        assert!(say(&mut t, KIM, 4, "team accept").contains("joined"));
+        // The owner may remove an admin.
+        assert!(say(&mut t, ALEX, 5, "team kick Steve").contains("Steve is out"));
+    }
+
+    #[test]
+    fn what_only_the_owner_does_stays_the_owners() {
+        let mut t = reds_with_an_admin();
+        for line in [
+            "team promote Kim",
+            "team demote Steve",
+            "team rename Blues",
+            "team transfer Steve",
+            "team disband",
+            "team prefix off",
+        ] {
+            assert!(
+                say(&mut t, STEVE, 3, line).contains("Only the team's owner may"),
+                "{line}"
+            );
+        }
+        let help = say(&mut t, STEVE, 3, "team help");
+        assert!(help.contains("/team invite") && help.contains("/team leave"));
+        assert!(
+            help.contains("/team pvp") && !say(&mut t, KIM, 3, "team help").contains("/team pvp")
+        );
+        assert!(!help.contains("/team promote") && !help.contains("/team disband"));
+        assert!(say(&mut t, ALEX, 3, "team promote Steve").contains("an admin already"));
+        assert!(say(&mut t, ALEX, 3, "team demote Kim").contains("no admin"));
+        assert!(say(&mut t, ALEX, 3, "team promote Alex").contains("you own the team"));
+        assert!(say(&mut t, ALEX, 3, "team promote Staff").contains("not in Reds"));
+    }
+
+    #[test]
+    fn an_admin_switches_pvp_and_a_plain_member_does_not() {
+        let mut t = reds_with_an_admin();
+        assert!(say(&mut t, KIM, 3, "team pvp on").contains("owner and admins"));
+        assert!(t.friendly_fire_blocked(ALEX, KIM));
+        let (out, _) = run(&mut t, STEVE, 3, "team pvp on");
+        assert!(told(&out, ALEX).contains("Steve turned PvP between members on"));
+        assert!(!t.friendly_fire_blocked(ALEX, KIM));
+        say(&mut t, ALEX, 4, "team demote Steve");
+        assert!(say(&mut t, STEVE, 4, "team pvp off").contains("owner and admins"));
+        assert!(!t.friendly_fire_blocked(ALEX, KIM));
+    }
+
+    #[test]
+    fn an_admin_manages_every_team_home() {
+        let mut t = reds_with_an_admin();
+        say(&mut t, ALEX, 3, "team sethome base");
+        assert!(say(&mut t, KIM, 3, "team delhome base").contains("Only the team's owner"));
+        assert!(say(&mut t, STEVE, 3, "team sethome base").contains("set here"));
+        say(&mut t, ALEX, 3, "team sethome base");
+        assert!(say(&mut t, STEVE, 3, "team delhome base").contains("deleted"));
+    }
+
+    #[test]
+    fn admin_ends_with_a_demotion_a_departure_or_the_ownership() {
+        let mut t = reds_with_an_admin();
+        say(&mut t, ALEX, 3, "team kick Kim");
+        // An invitation an admin sent lapses with their role.
+        run(&mut t, STEVE, 3, "team invite Kim");
+        say(&mut t, ALEX, 3, "team demote Steve");
+        assert!(say(&mut t, KIM, 4, "team accept").contains("No team invitation"));
+        assert!(say(&mut t, STEVE, 4, "team invite Kim").contains("owner and admins"));
+        // Leaving and coming back doesn't bring it back; nor does an invitation outlive the leaver.
+        say(&mut t, ALEX, 5, "team promote Steve");
+        run(&mut t, STEVE, 5, "team invite Kim");
+        say(&mut t, STEVE, 5, "team leave");
+        assert!(say(&mut t, KIM, 5, "team accept").contains("No team invitation"));
+        run(&mut t, ALEX, 6, "team invite Steve");
+        say(&mut t, STEVE, 6, "team accept");
+        assert!(say(&mut t, STEVE, 6, "team invite Kim").contains("owner and admins"));
+        // An admin who becomes the owner is no admin once they hand the team back.
+        for transfer in [
+            (ALEX, "team transfer Steve"),
+            (STAFF, "smpadmin team Reds transfer Steve"),
+        ] {
+            say(&mut t, ALEX, 7, "team promote Steve");
+            assert!(say(&mut t, transfer.0, 7, transfer.1).contains("Steve owns Reds"));
+            assert!(!say(&mut t, ALEX, 7, "team info").contains("Admins"));
+            say(&mut t, STEVE, 7, "team transfer Alex");
+            assert!(say(&mut t, STEVE, 7, "team invite Kim").contains("owner and admins"));
+        }
+    }
+
+    #[test]
+    fn prefixes_follow_membership_the_name_and_the_owners_switch() {
+        let mut t = reds();
+        let red = |t: &Teams| t.tags(|_| true);
+        let both = |n: &str| HashMap::from([(ALEX, n.to_owned()), (STEVE, n.to_owned())]);
+        assert!(t.take_tags_changed());
+        assert_eq!(red(&t), both("Reds"), "on by default");
+        assert!(t.tags(|n| n != "Reds").is_empty(), "a name refused today");
+        say(&mut t, ALEX, 2, "team rename Blues");
+        assert!(t.take_tags_changed());
+        assert_eq!(red(&t), both("Blues"));
+        let (out, _) = run(&mut t, ALEX, 3, "team prefix off");
+        assert!(told(&out, STEVE).contains("Alex turned the team prefix off"));
+        assert!(t.take_tags_changed() && red(&t).is_empty());
+        assert!(say(&mut t, ALEX, 3, "team prefix off").contains("off already"));
+        assert!(!t.take_tags_changed());
+        say(&mut t, ALEX, 3, "team prefix on");
+        say(&mut t, STEVE, 4, "team leave");
+        assert_eq!(red(&t), HashMap::from([(ALEX, "Blues".to_owned())]));
+        t.config.prefixes = false;
+        assert!(say(&mut t, ALEX, 5, "team prefix off").contains("off on this server"));
+    }
+
+    #[test]
+    fn admins_and_the_prefix_switch_survive_a_restart_and_older_files_open() {
+        let mut t = reds_with_an_admin();
+        say(&mut t, ALEX, 3, "team prefix off");
+        t.save_now().expect("saved");
+        let dir = t.path.parent().expect("a folder").to_owned();
+        let mut again = Teams::open(&dir, Config::default()).expect("read back");
+        assert!(again.tags(|_| true).is_empty());
+        assert_eq!(
+            say(&mut again, KIM, 4, "team info"),
+            "Team Reds\nOwner: Alex\nAdmins: Steve\nMembers (3): Alex, Steve, Kim"
+        );
+        // A team written before 0.44: no admins, its prefix on.
+        let old = format!(
+            r#"{{"teams":{{"reds":{{"name":"Reds","owner":"{0}","members":["{0}"],"pvp":false,"homes":{{}}}}}}}}"#,
+            id(ALEX)
+        );
+        std::fs::write(dir.join("teams.json"), old).unwrap();
+        let old = Teams::open(&dir, Config::default()).expect("an older file");
+        assert_eq!(
+            old.tags(|_| true),
+            HashMap::from([(ALEX, "Reds".to_owned())])
+        );
+        assert!(old.data.teams["reds"].admins.is_empty());
     }
 
     #[test]

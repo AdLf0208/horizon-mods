@@ -137,6 +137,14 @@ impl<'a> Game<'a> {
         p.set_nickname(self.h, nickname)
     }
 
+    /// Sends the player's Tab entry again, as the format hooks write it now. A list name another mod set for them
+    /// goes (the API has no refresh that keeps it; the permissions mod does the same).
+    pub fn native_refresh_tab_name(&mut self, uuid: u128) {
+        if let Some(p) = self.h.player(uuid) {
+            let _ = p.set_list_name(self.h, None);
+        }
+    }
+
     /// Whether a mod hides the player (`player_hide`, as a staff mod's
     /// vanish does).
     pub fn native_hidden(&self, uuid: u128) -> bool {

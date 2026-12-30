@@ -696,7 +696,41 @@ impl Hooks for Mod {
             *event.reason = Some(mod_api::Text::literal(reason));
             return Flow::Cancel;
         }
+        if !event.cancelled {
+            glue::teams::joining(event.player, event.name);
+        }
         Flow::Continue
+    }
+
+    /// A player's name in chat, join and leave lines: their team's prefix before it. Ahead of the permissions mod,
+    /// whose role prefix then goes before the team's.
+    #[listener(priority = 100)]
+    fn player_name_format(
+        &self,
+        _context: &dyn mod_api::LoopContext,
+        event: &mut mod_api::PlayerNameFormatEvent<'_>,
+    ) {
+        if let mod_api::text::TextContent::Literal(name) = &event.username.content
+            && let Some(shown) = glue::teams::tagged_name(name, event.displayname)
+        {
+            *event.displayname = shown;
+        }
+    }
+
+    /// The same in the Tab list.
+    #[listener(priority = 100)]
+    fn player_tab_list_name_format(
+        &self,
+        _context: &dyn mod_api::LoopContext,
+        event: &mut mod_api::PlayerTabListNameFormatEvent<'_>,
+    ) {
+        let shown = match event.display_name.as_ref() {
+            Some(name) => glue::teams::tagged(event.player, name),
+            None => glue::teams::tagged(event.player, &mod_api::Text::literal(event.name)),
+        };
+        if shown.is_some() {
+            *event.display_name = shown;
+        }
     }
 
     /// A player joined: a newcomer or a player with no spawn point starts at a random spot.
@@ -735,10 +769,14 @@ impl Hooks for Mod {
     /// A player left: an open `/sell` menu of theirs is settled.
     fn player_logged_out(
         &self,
-        _host: &mut dyn ServerHost,
+        host: &mut dyn ServerHost,
         event: &mut mod_api::PlayerLoggedOutEvent<'_>,
     ) {
         glue::player_left(event.player);
+        // A session a new login replaced can log out after it: the player is still on.
+        if host.player(event.player).is_none() {
+            glue::teams::gone(event.player);
+        }
     }
 
     /// A player died: `/back` goes where they died, even when they respawn before the SMP's next look.
