@@ -1,0 +1,31 @@
+id = "vision_full_bright"
+kind = "mod"
+name = "Vision Full Bright"
+summary = "See in the dark: caves and nights are lit without a torch."
+description = """
+Caves, nights and deep water look as bright as day. No torches and no potion needed. Nothing in the world changes: only your own screen gets lighter. It starts off: turn it on in its settings, or put it on a key.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of PolyFullBright by Polyfrost (GPL-3.0). The original: [PolyFullBright](https://github.com/Polyfrost/PolyFullBright). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_full_bright"
+icon = "icons/vision_full_bright.png"
+categories = ["utility"]
+tags = ["fullbright", "gamma", "light"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_full_bright-0.1.0.hmod"
+sha256 = "84a4c7c911f5bf1f5402040273e1e12b7c834871869ddc15868e5146780d793e"
+changelog = "First release."
