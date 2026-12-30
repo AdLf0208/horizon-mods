@@ -27,6 +27,14 @@ tags = ["skyblock", "pocket-dimension", "automation"]
 screenshots = ["screenshots/compact_machines/1.png", "screenshots/compact_machines/2.png"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "compact_machines-0.2.1.hmod"
+sha256 = "82e326c3a44e6f1d6f81ed5d86581b66e716f015cea0687061ed9d96cde02521"
+changelog = "Fixes an infinite Loading Terrain loop when entering a Compact Machine in singleplayer: pre-generates the room shell before teleporting, skips retries while a chunk is still loading, throttles shell retries to once per 20 ticks (max 10 attempts), and only teleports the player back if they drop below the room floor."
+
+[[versions]]
 version = "0.2.0"
 published = "2026-12-30"
 game = "26.4.1"
