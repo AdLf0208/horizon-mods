@@ -1,0 +1,46 @@
+id = "natural_disasters"
+kind = "mod"
+name = "Natural Disasters"
+summary = "Tornadoes, meteor showers, earthquakes, volcanoes, blood moons, superstorms and blizzards."
+description = """
+**The weather is out to get you.** Seven disasters, each announced before it strikes, so you have time to run, dig or stand and film.
+
+- **Tornado:** a turning funnel that tears up the ground and lifts animals, mobs and you.
+- **Meteor shower:** fireballs cross the sky and leave burning craters, with ore in them.
+- **Earthquake:** the ground shakes and splits open.
+- **Volcano:** a mountain grows, smokes and spits lava. It stays there when it is over.
+- **Blood moon:** a red night with far more monsters, stronger ones too.
+- **Superstorm** and **blizzard:** lightning, gusts that push you, snow that buries and freezes.
+
+**Your rules:** `natural_disasters:days_between_disasters` (3 on average, 0 for never) and `natural_disasters:disasters_change_blocks` to spare your builds. `/disaster start tornado` for one now, `/disaster stop` to end it. Camera shake and sounds are in the settings.
+
+In English and French.
+
+**Multiplayer:** only the world's host needs it. Friends without the mod can still join, and see vanilla effects instead of the funnel and the fireballs. On a server, the server must have it.
+
+An original mod: its code, art and sounds are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/natural_disasters"
+icon = "icons/natural_disasters.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "game-mechanics"]
+tags = ["tornado", "disaster", "weather", "volcano", "meteor", "survival"]
+screenshots = ["screenshots/natural_disasters/tornado.jpg", "screenshots/natural_disasters/volcano.jpg", "screenshots/natural_disasters/meteors.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "natural_disasters-1.0.0.hmod"
+sha256 = "c56481bbf54586b74f1cc392a296d860e96b7329bbb4245ed381af0cd9bfdae5"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIsuAXq4J0Gbxs4cAXnMRJ8afm71HhWo1FLccbv0KgP1htSmwd9pBZxGjvAQ2cNCJFNNAM6HH3LlNUSQCMm6Vfgk=
+trusted comment: timestamp:1798619048	file:natural_disasters-1.0.0.hmod	hashed
+hn0QzmUzxz/7ZX/PC95/DF9Lc5gBGkb0CXbJAUGIcAzNLNO/GIXyFQA41DlIbSNmvlQBlXDgjmfiMM9uuh1uDw=="""
+changelog = "First version."
+
