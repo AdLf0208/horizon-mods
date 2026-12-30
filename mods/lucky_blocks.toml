@@ -1,0 +1,44 @@
+id = "lucky_blocks"
+kind = "mod"
+name = "Lucky Blocks"
+summary = "Break one and see: 129 surprises, from diamond rain to a very angry Warden."
+description = """
+**Would you break it?** Diamond rain, a wishing well, a wolf pack of your own... or a ring of creepers. 129 surprises, good, bad and silly.
+
+- **Six blocks:** Lucky, Fortune (kinder), Cursed (crueller), Rainbow (the rarest surprises), Infernal and Void, each with its own.
+- **Find them** in the Overworld, the Nether and the End, or **craft one:** eight gold ingots around a dropper.
+- **Never twice in a row:** the last surprises wait before they come back.
+- **Lucky gear:** sword, pickaxe, bow, mace, trident, rod and boots.
+- **Your rules:** `lucky_blocks:bad_surprises_percent` from 0 (only nice ones) to 1000, and `lucky_blocks:surprises_change_blocks` to keep your builds safe.
+- Creators: `/luckyblock list` and `/luckyblock open <surprise>`.
+
+In English and French.
+
+**Multiplayer:** the host and everyone who joins need the mod, because it adds blocks.
+
+An original mod: its code, art and sounds are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/lucky_blocks"
+icon = "icons/lucky_blocks.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "minigame"]
+tags = ["lucky-block", "random", "challenge", "loot", "fun"]
+screenshots = ["screenshots/lucky_blocks/six.jpg", "screenshots/lucky_blocks/diamonds.jpg", "screenshots/lucky_blocks/tnt.jpg", "screenshots/lucky_blocks/wild.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "lucky_blocks-1.0.0.hmod"
+sha256 = "371be5d948ac886dfe6dbf4cdc25be33647df9dcba0df5839fe43b8ae1159892"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srInFW0/T++ZkLsoF6IGBATDnui8iQJVa+w5BF7bl00Aj3ENq81FUrH/Y2h8eQG+b1iZ0zyWnNc3e5sfieR94JDwc=
+trusted comment: timestamp:1798619042	file:lucky_blocks-1.0.0.hmod	hashed
+Tz3X1N8+WpAoXIxR8NeXHCdtxY1m8G1WElkLdwFCh9Vc6/kCgfRNt6Z9iVVCwz5BXZ5VapkDnLslfNN15yndAQ=="""
+changelog = "First version."
+
