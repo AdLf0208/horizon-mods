@@ -1,0 +1,31 @@
+id = "vision_chat_tweaks"
+kind = "mod"
+name = "Vision Chat Tweaks"
+summary = "Repeated messages become one, empty ones go, words you don't want to see are hidden, and the chat remembers more."
+description = """
+The same message ten times becomes one with a counter. Empty messages go away, words you pick are hidden, and the chat remembers 1,000 messages instead of 100.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of Chatting by Polyfrost (GPL-3.0). The original: [Chatting](https://github.com/Polyfrost/Chatting). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_chat_tweaks"
+icon = "icons/vision_chat_tweaks.png"
+categories = ["utility"]
+tags = ["chat"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_chat_tweaks-0.1.0.hmod"
+sha256 = "4e8de50a307d993cc78e7b9532b9b06b68211a5edd99dc7a147a327bde6bb682"
+changelog = "First release."

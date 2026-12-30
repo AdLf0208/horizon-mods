@@ -1,0 +1,31 @@
+id = "vision_chat_emoji"
+kind = "mod"
+name = "Vision Chat Emoji"
+summary = "Write :heart: or :skull: in the chat and send the sign. Everybody sees it, with or without the mod."
+description = """
+Type :heart:, :skull: or :fire: and the sign is sent instead. Everybody can see it, even without the mod.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+After the chat emoji of PolyPlus by Polyfrost (GPL-3.0). The original: [PolyPlus](https://github.com/Polyfrost/PolyPlus). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_chat_emoji"
+icon = "icons/vision_chat_emoji.png"
+categories = ["utility"]
+tags = ["chat", "emoji"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_chat_emoji-0.1.0.hmod"
+sha256 = "b0a602c02f578b3d7d19d8e9300b642d4ecb381a3eaeb4122481d0a752232f99"
+changelog = "First release."
