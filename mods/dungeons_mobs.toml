@@ -1,0 +1,33 @@
+id = "dungeons_mobs"
+kind = "mod"
+name = "Dungeons Mobs - Horizon (development)"
+summary = "Unofficial development port with Dungeons-inspired enemies, equipment and custom spawn eggs."
+description = """
+Independent development preview of [Dungeons Mobs 4.0.8-beta](https://github.com/Infamous-Misadventures/Dungeons-Mobs) by Infamous Misadventures and Patrigan.
+
+- 32 creature spawn eggs with individually created vanilla-inspired icons, and 99 items in a dedicated creative tab.
+- Equipment, armor, shields, tridents, artifact staffs, original enemy groups, and biome-specific spawning.
+- English and Brazilian Portuguese; sandboxed WebAssembly package.
+
+**Development preview: external JAR retrieval from the official CurseForge CDN and runtime launcher compatibility await validation.**
+
+Core behavior of all 57 original registered entity types has been exercised in isolated tests, but the port is not complete. Known issues include jittery or fast walking animations, incorrect held-weapon/shield transforms, absent vanilla damage flash for articulated models, and incomplete Riptide, raid, structure and cross-mod parity. Use a new test world.
+
+MIT code; original mod credits and license notices retained. The original resource JAR is separately acquired through Horizon's pinned external-resource mechanism. Original third-party JAR, audio and art are not bundled. Spawn egg sprites and icon are newly made for this port.
+"""
+authors = ["Gt La"]
+owners = ["gtlux34"]
+owner_ids = [123337524]
+license = "MIT"
+source = "https://github.com/gtlux34/dungeons-mobs-horizon"
+icon = "icons/dungeons_mobs.png"
+categories = ["mobs", "adventure", "equipment"]
+tags = ["dungeons", "bosses", "combat"]
+
+[[versions]]
+version = "0.1.0-dev.52.8"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dungeons_mobs-0.1.0-dev.52.8-reviewed.hmod"
+sha256 = "9a55cc1bc250646a9400730e29c5ff06f0850f94f321783cbfa96dcdc440a4d6"
+changelog = "Catalog remediation: explicit SHA-pinned CurseForge URL, correct WASM SHA-512 and root-level MIT notices; direct official CDN URL avoids cross-host redirect; all original code and licenses unchanged. WASM unchanged from dev.52.3; requires compatible Nightly; gameplay limitations unchanged."
