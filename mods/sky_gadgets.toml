@@ -1,0 +1,32 @@
+id = "sky_gadgets"
+kind = "mod"
+name = "Sky Gadgets"
+summary = "Classic Skyblock mobility gear in pure WASM: Slime Boots, Slime Sling, and Angel Ring with classic physics and crafting recipes."
+description = """
+An original MIT-licensed sandboxed **WebAssembly (`mod.wasm`)** mod for Horizon (Minecraft `26.4.1`) bringing three beloved Skyblock mobility items with original hand-drawn `16×16` pixel art textures.
+
+### Features
+- **Slime Boots**: negates fall damage and bounces on landing (crouch to stop bouncing), preserving horizontal momentum with slime squish sound and particles.
+- **Slime Sling**: launches the player opposite their look direction with a short cooldown (pairs seamlessly with Slime Boots).
+- **Angel Ring**: grants creative-style Survival flight (`may_fly`) while carried in the inventory and cleanly revokes it when removed (never touches Creative/Spectator players).
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-sky-gadgets"
+icon = "icons/sky_gadgets.png"
+categories = ["equipment", "utility"]
+tags = ["skyblock", "mobility", "flight", "slime", "wasm"]
+screenshots = [
+  "screenshots/sky_gadgets/1.png",
+  "screenshots/sky_gadgets/2.png",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "sky_gadgets.hmod"
+sha256 = "b3c7d78b49cbe4441e2c8e85f6ff086e1abb00702250d6386f13c9fbb6d2cb33"
+changelog = "Initial release: Slime Boots, Slime Sling, and Angel Ring with classic physics, recipes, and 3 hand-drawn 16x16 pixel art textures."
