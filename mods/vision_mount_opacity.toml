@@ -1,0 +1,31 @@
+id = "vision_mount_opacity"
+kind = "mod"
+name = "Vision Mount Opacity"
+summary = "Makes the animal you ride see-through, so that you see what is before you."
+description = """
+Makes the horse or pig you ride see-through, so you can see the ground in front of you.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of MountOpacity by Polyfrost (LGPL-3.0). The original: [MountOpacity](https://github.com/Polyfrost/MountOpacity). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_mount_opacity"
+icon = "icons/vision_mount_opacity.png"
+categories = ["utility"]
+tags = ["horse", "mount"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_mount_opacity-0.1.0.hmod"
+sha256 = "a56cea968acc6fe0fae5e05a90f94975ea3db60246de1f1bb40894514a220931"
+changelog = "First release."
