@@ -19,8 +19,6 @@ disallow combat mods of any kind or may flag them: check their rules first.
 
 An original mod: it shares its idea with Java's combat overhauls, and its code, animations, texts and art are its own.
 English and French. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
-
-**Discord:** https://discord.com/invite/K5HhUzF38W
 """
 authors = ["fluxxy33"]
 owners = ["fluxxy33"]
@@ -31,6 +29,19 @@ icon = "icons/papillon_combat.png"
 key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
 categories = ["equipment", "game-mechanics"]
 tags = ["combat", "melee", "combo", "sword", "animation"]
+
+[[versions]]
+version = "1.1.5"
+published = "2026-12-30"
+game = "26.4.1"
+file = "papillon_combat-1.1.5.hmod"
+sha256 = "5805aabfe6550ba9ae6f911b7697893f669c4c4e1a88edfe9073ebecdeff3d00"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIhsxfeNdNAuwetkVjY+MzdggFLVnQdhaTQU8pDb9LJSKHXjXErO6O8v8cVhSmVL3HX47zetMn4rQweOuQQlVCAQ=
+trusted comment: timestamp:1798617694	file:papillon_combat-1.1.5.hmod	hashed
+znqspLesiP3q5yCVJ41mzS8cpNPbD80DIvuYLLCMVNY6hoDdZ2/Mb+EfAQDGulUhYsLzsw5z84EhS/f5FVTJCA=="""
+changelog = "The Discord link is gone from the settings and the page. Nothing else changes: your worlds and settings carry on."
 
 [[versions]]
 version = "1.1.0"
