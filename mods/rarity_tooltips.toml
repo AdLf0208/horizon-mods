@@ -7,7 +7,8 @@ description = """
 
 - **Tooltips** get an ornate frame in the item's colour; common items keep the game's.
 - **Slots** get a coloured border, a soft glow or both, in every inventory, chest and in the hotbar.
-- An item a server names in colour, such as a legendary sword, takes that colour.
+- **Enchantments count:** the more levels an item has, the finer its colour, up to gold for the best.
+- **Always the same:** the same item with the same enchantments has the same colour, whatever it is called. A setting lets server names choose instead.
 - **Valuables too:** diamonds, netherite, emeralds and gold stand out though the game calls them common.
 - **Settings:** tooltips, slots (border, glow, both or off), the hotbar and valuables, each on its own.
 
@@ -25,7 +26,19 @@ icon = "icons/rarity_tooltips.png"
 key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
 categories = ["decoration", "utility"]
 tags = ["tooltips", "item-borders", "rarity", "inventory", "gui", "client"]
-screenshots = ["screenshots/rarity_tooltips/sword.jpg", "screenshots/rarity_tooltips/mace.jpg"]
+screenshots = ["screenshots/rarity_tooltips/sword.jpg", "screenshots/rarity_tooltips/pearl.jpg"]
+[[versions]]
+version = "1.0.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "rarity_tooltips-1.0.1.hmod"
+sha256 = "defad0fbeb934a3248b4e6d52a0d2209b16e6943deb8b44842ad131afb5ee5e8"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srImoa+wmg9g3MAdqPa5GYnZvhAYHrLxug8qN0pTQjUIBx4HM7z8LkvEYU9MtA27TJFSTPY0ACT4I8qWtui7z6Vgc=
+trusted comment: timestamp:1798639755	file:rarity_tooltips-1.0.1.hmod	hashed
+cbdj6n/7oOT9xmAiL2d4Xy95SP5GZMvJvbCcZDYjOsmoT+iVBtK4hBPmtQ+qJf3Cv9dFLkCiznX71g0C62yKBA=="""
+changelog = "The frame always fits its text, however long. An item keeps its colour whatever a server calls it, and enchantments raise it, up to gold. A new setting brings back the colours of server names."
 
 [[versions]]
 version = "1.0.0"
@@ -39,4 +52,3 @@ RUQnIFtA7/srIhKqeBUAf+KfjIxcmvnPwrKCKPxLzPJmHcSZ972LeLYC7VXUeBdidxRA10jPjx3Tp+9O
 trusted comment: timestamp:1798618410	file:rarity_tooltips-1.0.0.hmod	hashed
 q3iT1QtpGDEsA1thfsGhRab9dDv3vZoWJB5oM7awffNGXhmWh0My46fM/a4oMT+1n000X9muJCLhy3Uqnu2jBA=="""
 changelog = "First version."
-
