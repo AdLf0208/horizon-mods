@@ -25,6 +25,16 @@ categories = ["decoration"]
 tags = ["japanese", "building", "architecture", "furniture", "roofs", "tatami", "port", "dawn-of-time"]
 
 [[versions]]
+version = "0.4.7"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dawnoftime_jp-0.4.7.hmod"
+sha256 = "64151961cffa4edca84aceb4e10f64ae671384c9b27047fbb3df4d91af67d99a"
+changelog = """Updated SDK pin to nightly-2026-12-29-fbf1ec3 and fixed sliding paper door hitboxes:
+- Added exact 16-state multi-property shapes (["facing", "open", "hinge"]) for paper_door and spruce_paper_door (centered z=7..9 when closed, slid to 0..4 / 12..16 when open).
+- Includes all 0.4.6 mineable tool tags (data/minecraft/tags/block/mineable/{axe,pickaxe,shovel,hoe}.json for all 638 blocks)."""
+
+[[versions]]
 version = "0.4.5"
 published = "2026-12-30"
 game = "26.4.1"
