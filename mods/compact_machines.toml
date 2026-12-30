@@ -1,0 +1,33 @@
+id = "compact_machines"
+kind = "mod"
+name = "Compact Machines"
+summary = "Shrunk 3x3, 5x5, and 7x7 rooms inside a void dimension, with ceiling lantern, Shrinking Device, and cross-dimension tunnel forwarding."
+description = """
+A clean-room sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) bringing pocket rooms for compact Skyblock farms and bases.
+
+### Features
+- **3 Machine Tiers**: `machine_tiny` (`3x3x3`), `machine_small` (`5x5x5`), and `machine_normal` (`7x7x7`) with handcrafted brushed-steel `16x16` textures.
+- **Dedicated Void Dimension**: rooms generate lazily in `compact_machines:compact_world` with unbreakable reinforced walls, an embedded north `machine_tunnel`, and an automatic hanging ceiling lantern.
+- **Cross-Dimension Tunnel Forwarding (`0.2.0`)**: `machine_tunnel` transfers `ITEMS`, `FLUIDS`, and `ENERGY` between the interior room and exterior machine face using a chunk ticket controller (`compact_machines:tunnel_loader`). Right-click cycles face; sneak-right-click cycles mode (`All` / `Items` / `Fluids` / `Energy` / `Off`).
+- **Personal Shrinking Device**: right-click a machine to enter; right-click in air or use `/cm exit` (`/leave`) to return safely to your exact saved exterior position.
+- **Persistent Room Index**: saved in `rooms.dat` via `world_data_files()`.
+
+Independent rewrite of the idea of [Compact Machines](https://github.com/CompactMods/CompactMachines) by CompactMods (MIT). It includes no upstream code or textures.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-compact-machines"
+icon = "icons/compact_machines.png"
+categories = ["technology", "storage"]
+tags = ["skyblock", "pocket-dimension", "automation"]
+screenshots = ["screenshots/compact_machines/1.png", "screenshots/compact_machines/2.png"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "compact_machines.hmod"
+sha256 = "1540f4a5307cde88126d398727ee274bd511b05372134c1392f621a9db3966e1"
+changelog = "Adds cross-dimension ITEMS, FLUIDS, and ENERGY forwarding on machine_tunnel, chunk ticket controller with orphan pruning, and sneak-right-click transfer mode cycling (All/Items/Fluids/Energy/Off)."
