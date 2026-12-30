@@ -10,7 +10,7 @@ Development preview of the independent Horizon port of [Mutant Monsters 26.4.2](
 - English and Brazilian Portuguese item names.
 - Sandbox WebAssembly; no native build required.
 
-Test in a new world. Feature, visual, multiplayer, and performance parity are not complete; the damage flash, exact underwater arrow behavior, shoulder riding, controller tests and spawn statistics remain under development.
+Test in a new world. Feature, visual, multiplayer, and performance parity are not complete; native damage flash is verified on six representative mutants; exact underwater arrow behavior, shoulder riding, controller tests and spawn statistics remain under development.
 
 Code is AGPL-3.0-or-later. Original artworks, sounds and the original JAR are not included in this package. Horizon obtains the exact separately distributed original Mutant Monsters JAR through its external-resource mechanism. Credits and licensing information are in the source repository. The catalogue icon is newly created for this port.
 """
@@ -22,6 +22,14 @@ source = "https://github.com/gtlux34/mutant-monsters-horizon"
 icon = "icons/mutantmonsters.png"
 categories = ["mobs", "adventure", "equipment"]
 tags = ["mutants", "bosses", "combat"]
+
+[[versions]]
+version = "0.1.1-dev.5"
+published = "2026-12-30"
+game = "26.4.1"
+file = "mutantmonsters-0.1.1-dev.5.hmod"
+sha256 = "d7cca5793d357545c025c42bd8bd918e09aa8ed169c94f2afdd6c2a38c93b2ea"
+changelog = "Indexed retained models and caching, native hurt flash and tracker acknowledgement improvements. 74 native tests, six mutant flash checks and zombie revival smoke; 48-mob benchmark 41.3 to 91.3 FPS vs private dev4.1 baseline. Requires compatible Nightly 66610a2; parity incomplete."
 
 [[versions]]
 version = "0.1.1-dev.3"
