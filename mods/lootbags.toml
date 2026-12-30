@@ -1,0 +1,37 @@
+id = "lootbags"
+kind = "mod"
+name = "LootBags"
+summary = "Five-tier loot bags dropped by hostile mobs and bosses, with Bag Recycler, Bag Opener, and JSON-customizable modpack loot tables."
+description = """
+An original MIT-licensed sandboxed **WebAssembly (`mod.wasm`)** mod for Horizon (Minecraft `26.4.1`) inspired by classic tiered Skyblock loot bags.
+
+Built purely on `horizon-mod-api` with original hand-drawn `16×16` pixel art textures.
+
+### Features
+- **5 bag tiers**: Common, Uncommon, Rare, Epic, and Legendary (right-click to open, 4× shapeless upgrade recipes).
+- **Mob drops**: hostile mobs (8%), strong/Nether/End/Raid hostiles (16%), and bosses (100%).
+- **Bag Recycler**: converts unwanted bags into points to craft any tier, with GUI selector.
+- **Bag Opener**: automatically opens inserted bags into a 3×3 buffer and exports upward into chests/containers.
+- **Modpack customization**: override drop rates and per-tier loot tables via `config/lootbags-server.toml` or `config/lootbags-tables.json` (supports any modded item ID with soft lookup).
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-lootbags"
+icon = "icons/lootbags.png"
+categories = ["game-mechanics", "adventure"]
+tags = ["skyblock", "loot", "mobs", "automation", "wasm"]
+screenshots = [
+  "screenshots/lootbags/1.png",
+  "screenshots/lootbags/2.png",
+  "screenshots/lootbags/3.png",
+]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "lootbags.hmod"
+sha256 = "d32763e3427b59f2b8254a230aae0c76e9ab99143d4264f5ed13a2bb4cf091a2"
+changelog = "Initial registry release: 5 tiers, mob drops, Bag Recycler (widened selector box), Bag Opener, and JSON-customizable loot tables via config/lootbags-tables.json and config/lootbags-server.toml."
