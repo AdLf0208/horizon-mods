@@ -1,0 +1,73 @@
+id = "dynamicnutrition"
+kind = "native-mod"
+name = "Dynamic Nutrition"
+summary = "Tracks five nutrients from everything you eat, with values modeled on real food. A varied diet gives you effects, and a poor one takes them away."
+description = """
+Dynamic Nutrition gives every food amounts of five nutrients: carbs, protein, fat, vitamins and minerals. The values are modeled on real food, and what you eat decides which effects you get.
+
+This is the Horizon edition, written in Rust. It is a native mod for both the client and the server.
+
+## Nutrients and effects
+
+- Each nutrient has two effects, one above its green line and one below its red line. They show as two icons, Well Nourished and Malnourished. Milk does not clear them, food does.
+- What you do decides which nutrients you burn, and what you eat decides how long it fills you.
+- Eating the same food again and again is worth less each time.
+- A full day with few carbs and enough fat leads to ketosis.
+
+## Screens
+
+- **N**, or the small button on the inventory, opens the five bars.
+- The strip over the hunger bar shows all five nutrients, and what the food in your hand would add.
+- The food finder opens from the question mark on the bars, and the food browser from its crate.
+- Food tooltips say what a food is worth to you at that moment.
+
+## Settings
+
+The 32 settings are in **Options > Mods > Dynamic Nutrition > Config**. In multiplayer, the values of the server decide the rules.
+
+Attributes that an effect should also change go into `config/dynamicnutrition-attributes.txt`. Food values of your own go into a data pack, in `data/<name>/nutrition/<file>.json`, in the same format as in the Java edition.
+
+## Differences from the Java edition
+
+The support for other Java mods is not part of this edition, such as AppleSkin's preview, temperature mods and the stations of Expanded Foodsystem. The setting that hides the two icons beside the inventory is missing too.
+
+## What was tested
+
+On Windows, in single player, on Minecraft 26.4.1: the values of the 40 vanilla foods, eating, the effects, hunger, dying, ketosis, the screens, the settings page, and leaving and rejoining a world.
+
+Food of other mods was tested on Minecraft 26.3, in one game with Farmer's Delight, Expanded Delight, End's Delight, Nether's Delight, Ocean's Delight, Karak Tea, Roots Classic and Crate Delight. 247 of its 248 foods had values. Multiplayer servers, Linux and macOS have not been tested.
+
+## Credits
+
+The nutrient bars are recolored from artwork by xR4YM0ND (NutritionZ), used under the MIT License. An original mod, written from scratch, not a fork or a port of another project."""
+authors = ["ChillPavz"]
+owners = ["ChillPavz"]
+owner_ids = [33653985]
+license = "All Rights Reserved"
+source = "https://github.com/ChillPavz/DynamicNutrition/tree/horizon"
+icon = "icons/dynamicnutrition.png"
+categories = [
+    "food",
+    "game-mechanics",
+    "utility",
+]
+tags = [
+    "nutrition",
+    "diet",
+    "hunger",
+    "effects",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dynamicnutrition-0.1.0.hmod"
+sha256 = "22b463298e829914f6988fd73498d75c95e0ca4edacbc587e688677e86797d7f"
+changelog = """
+The first release for Horizon.
+
+- Five nutrients: carbs, protein, fat, vitamins and minerals.
+- Two effects for each nutrient, and ketosis.
+- The nutrition screen, the strip over the hunger bar, the food finder, the food browser and food tooltips.
+- 32 settings, and food values of your own through a data pack."""
