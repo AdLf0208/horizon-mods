@@ -1,0 +1,28 @@
+id = "skyblock_islands"
+kind = "mod"
+name = "Skyblock Island Generator"
+summary = "Server-side Skyblock starter islands with /island create, home, reset, info, spiral grid spacing, and stocked starter chests."
+description = """
+A lightweight server-side sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) that manages per-player Skyblock islands.
+
+### Features
+- **Commands**: `/island create`, `/island home`, `/island reset`, and `/island info`.
+- **Classic Starter Island**: L-shaped grass/dirt island, bedrock anchor, oak tree, and a starter chest stocked with 13 essentials (ice, lava bucket, saplings, bone meal, sugar cane, cactus, seeds, mushrooms, sand, bread).
+- **Multiplayer Ready**: spaced spiral grid allocator (`island_spacing = 512`) and persistent world-data storage (`islands.toml`).
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-skyblock-islands"
+icon = "icons/skyblock_islands.png"
+categories = ["worldgen", "utility"]
+tags = ["skyblock", "islands", "multiplayer"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "skyblock_islands.hmod"
+sha256 = "91dd8be660c0e20187a9e66873d2533e19fe51a4775833536c4ba5ec86fba34a"
+changelog = "Initial release: /island create|home|reset|info, classic starter island with 13-item chest, spiral grid spacing, and persistent world data."
