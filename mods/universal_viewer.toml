@@ -1,0 +1,40 @@
+id = "universal_viewer"
+kind = "mod"
+name = "Universal Viewer"
+summary = "See inside maps, shulker boxes and bundles without opening them. Client-side, works on any server."
+description = """
+Look inside things without opening them.
+
+- **Maps on their slot**: a loaded filled map shows its own picture as its inventory icon, edge to edge (inventory, chests, hotbar). The stack count stays on top. In the Creative screen, where the engine gives no slot positions, the mod places them from the vanilla layout: maps show along the hotbar row in every tab and across the whole inventory in the inventory tab; items in other tabs' grids keep their vanilla icon.
+- **Map tooltip**: hovering a map adds its picture, inside the game's own held-map frame, to the normal tooltip, with its scale (1:1 to 1:16) and lock state. The picture can be shown at 64, 96 or 128 px, or turned off (a setting; 128 by default). Every other tooltip line stays: vanilla's, a server's lore and prices, other mods'.
+- **Shulker boxes and bundles**: hold **Shift** while hovering to see the full contents as a slot grid drawn like a vanilla inventory, tinted in the box's or bundle's colour, or **Alt** to see them as a list: one row per kind of item with its total, largest first. Hold **Ctrl** to lock the preview in place and hover its items, also in list view (a setting switches to press-to-toggle). All three keys can be rebound on Options > Controls.
+- **Slot marks**: a shulker box shows a fill bar under its icon, and shulker boxes and bundles show a small icon of the item they hold the most of (a setting picks both, either or none).
+- **Ender chest memory**: the contents of an ender chest are remembered while it is open, per server or world, and shown when hovering an ender chest item, marked as last opened. Kept in memory only until the game closes (a setting turns it off).
+- **Item search**: a field above the inventory and container screens outlines every slot whose item matches the typed name, or whose shulker box, bundle or remembered ender chest holds a match (up to three levels deep, such as a bundle inside a shulker box), and dims the rest (a setting turns it off; not on the Creative screen, which has its own search).
+- **Placed shulker boxes**: opening one tints the inventory panel and slots in the box's colour.
+
+Every setting that is off stops its work, not only its drawing: with map pictures on slots off, no map is read for a slot; with the ender chest memory off, nothing is read or kept from an opened ender chest; with the search off, nothing is searched.
+
+**What it does and does not do.** A sandboxed WebAssembly mod, no mixins. All rendering runs on the client. Map pictures come from the client's own copy of the maps the server already sent (`map_data`, re-read only when `map_revision` changes), each kept as its own dynamic texture (`universal_viewer:map/<id>`, at most 256, all freed on leaving a server or world). Separately, the mod registers an optional payload pair (`universal_viewer:map_request` / `universal_viewer:map_data`): when the server also runs the mod (or in singleplayer), the client may ask it for the picture of a map the server never sent, so maps sitting in a chest show at once. The server answers only for a map the player can see (in their inventory or the menu they have open, including inside shulker boxes and bundles there), at most 10 replies per second per player; clients ask at most once every 2 ticks. The client keeps an answer only for a map it asked for and is still waiting on: at most 16 requests at once, each dropped after 100 ticks, and all cleared when the player leaves the server or world. A server without the mod never answers. No other network access, no files written (the ender chest memory lives in memory only), no data collected. It gives no advantage over what a player could see by holding the map or opening the box.
+
+The mod ships no Minecraft data: map colours come from the running game and the frame is the game's own `map_background` sprite.
+
+Built on Mod SDK 0ee5716 (Nightly 2026-12-28); also fits Nightly a397cae.
+"""
+authors = ["Aiken1609"]
+owners = ["Aiken1609"]
+owner_ids = [171152288]
+license = "MIT"
+source = "https://github.com/Aiken1609/uni-viewer"
+icon = "icons/universal_viewer.png"
+categories = ["utility", "storage", "management"]
+tags = ["map", "tooltip", "shulker", "bundle", "preview", "client-side", "qol"]
+screenshots = ["screenshots/universal_viewer/1.png", "screenshots/universal_viewer/2.png", "screenshots/universal_viewer/3.png", "screenshots/universal_viewer/4.png", "screenshots/universal_viewer/5.png", "screenshots/universal_viewer/6.png"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "universal_viewer-1.0.0.hmod"
+sha256 = "9ac32f82d7e44acce2418a832351b2d60f75a9df6adf9e8fd6aa790fcc7c5a16"
+changelog = "Now a sandboxed WebAssembly mod with no mixin, no longer pinned to one Nightly: built on Mod SDK 0ee5716 (Nightly 2026-12-28), also fits a397cae. Map pictures come from the game's own copy (map_data, re-read only when map_revision changes), each as its own dynamic texture instead of the shared mod image: up to 256 maps instead of 64, all freed on leaving a server or world. New settings: Off for the tooltip map size, and On/Off for map pictures on slots and the ender chest memory; the search field setting is now On/Off. A setting that is off stops its work, not only its drawing. Menus are read a few slots a tick and only when the server changes them, and the search runs on what was already read with a per-tick budget, so a large ender chest of shulker boxes full of bundles no longer stalls the game. Native 0.2.x stays for Nightly f1bb66f."
