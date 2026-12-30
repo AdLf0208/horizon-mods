@@ -56,6 +56,14 @@ tags = ["minimap", "map", "world-map", "waypoints", "navigation", "hud", "portal
 
 
 [[versions]]
+version = "0.9.2"
+published = "2026-12-30"
+game = "26.4.1"
+file = "minimap_worldmap_waypoints_reworked-0.9.2.hmod"
+sha256 = "3532bc541b2ada153c4cf9120f89055ac3235d9d83ef44bbe475e58184ac3139"
+changelog = "Adds an optional real 3D aerial isometric game camera when zoomed in close on the World Map (M), controlled by a new Isometric view setting (localized in 5 languages). Hides the first-person hand/held item (render_hand) and vanilla HUD layers including crosshair, hotbar, chat, and toasts (render_gui_pre) while keeping World Map overlays intact (player arrow, mob radar diamonds, waypoints, top tabs, rotated compass letters, and ISO footer badge). Also stabilizes the RAM-only overview eviction regression test under parallel execution."
+
+[[versions]]
 version = "0.9.1"
 published = "2026-12-30"
 game = "26.4.1"
