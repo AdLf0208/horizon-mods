@@ -1,0 +1,31 @@
+id = "torchmaster_wasm"
+kind = "mod"
+name = "Torchmaster (WASM Edition)"
+summary = "Craft a Mega Torch to prevent ordinary natural hostile mob spawning within a configurable radius."
+description = """
+A sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) adding the **Mega Torch** to keep your base and Skyblock island safe from natural monster spawns.
+
+### Features
+- **Mega Torch**: prevents ordinary natural hostile mob spawning in a configurable area while still allowing spawners, spawn eggs, and commands.
+- **Handcrafted 3D Model**: true `1:1` texel-scale multi-element model with gold base pedestal, oak log shaft, diamond inlay, gold brazier collar, and glowing flame top.
+- **Survival Ready**: full crafting recipe and verified survival block drops.
+
+Port of [TorchMaster](https://github.com/Xalcon/TorchMaster) by Xalcon (MIT), with original Rust code and textures.
+"""
+authors = ["Simopich", "Xalcon"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-torchmaster"
+icon = "icons/torchmaster_wasm.png"
+categories = ["game-mechanics", "utility"]
+tags = ["skyblock", "mobs", "spawn-control"]
+screenshots = ["screenshots/torchmaster_wasm/1.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "torchmaster_wasm.hmod"
+sha256 = "891c690110069dc846be2021b589409747e2df68b506c0443ada130055729711"
+changelog = "Initial release: Mega Torch WASM port blocking ordinary natural monster spawns with a 1:1 handcrafted 3D wood/gold/diamond torch model."
