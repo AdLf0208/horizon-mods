@@ -1,0 +1,32 @@
+id = "hostile_neural_networks"
+kind = "mod"
+name = "Hostile Neural Networks"
+summary = "Train 14 mob Data Models with a Deep Learner, simulate predictions with FE, and fabricate authentic mob/boss drops without spawning lag."
+description = """
+A clean-room sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) bringing FE-powered mob drop simulation to Skyblock packs.
+
+### Features
+- **14 Data Models & Predictions**: Zombie, Skeleton, Creeper, Spider, Slime, Witch, Enderman, Blaze, Ghast, Wither Skeleton, Guardian, Shulker, Wither, and Ender Dragon.
+- **Deep Learner & Attunement**: right-click matching mobs with a `blank_data_model` to attune; carry a `deep_learner` to double kill training data (`Faulty` -> `Basic` -> `Advanced` -> `Superior` -> `Self Aware`).
+- **Simulation Chamber**: `100,000` FE buffer, custom dark-tech beveled GUI with live energy & progress bars, producing generalized (`overworld`/`nether`/`end`) and mob-specific predictions.
+- **Loot Fabricator**: `100,000` FE buffer, custom dark-tech GUI with clickable item-icon output selectors (including Nether Stars, Wither Skulls, Ender Pearls, Blaze Rods, and Dragon's Breath) and automatic `ITEMS` export.
+
+Independent rewrite of the idea of [Hostile Neural Networks](https://github.com/Shadows-of-Fire/Hostile-Neural-Networks) by Shadows-of-Fire. It includes no upstream code or textures.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-hostile-neural-networks"
+icon = "icons/hostile_neural_networks.png"
+categories = ["technology", "game-mechanics"]
+tags = ["skyblock", "mobs", "automation", "energy"]
+screenshots = ["screenshots/hostile_neural_networks/1.png", "screenshots/hostile_neural_networks/2.png", "screenshots/hostile_neural_networks/3.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "hostile_neural_networks.hmod"
+sha256 = "8f33c2bd90044c40bf7f71da91b4c25d7d26e11565ffc6cabf32943a9ea51d2a"
+changelog = "Initial release: 14 Data Models & Predictions, Deep Learner, right-click mob attunement, FE-powered Simulation Chamber & Loot Fabricator with beveled dark-tech GUIs and live permille FE bars."
