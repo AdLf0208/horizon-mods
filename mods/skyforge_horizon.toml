@@ -1,0 +1,38 @@
+id = "skyforge_horizon"
+kind = "modpack"
+name = "SkyForge: Horizon"
+summary = "70-mod pure-WASM Skyblock pack with 256 quests, custom LootBags, Skyblock (Void) preset, and team-synced Prestige. Inspired by SkyFactory 4."
+description = """
+> **Early Alpha / Experimental:** *SkyForge: Horizon* (`0.1.0-alpha`) is an early alpha release. Quest balancing, LootBags rewards, and mod selection may change rapidly. Please report bugs or suggestions in [Issues](https://github.com/Simopich/horizon-skyforge/issues).
+
+A live-tested **70-mod sandboxed WebAssembly (`mod.wasm`)** Skyblock modpack for **Horizon (`26.4.1`)** — zero native compilation required!
+
+## Highlights
+
+- **20 first-party Skyblock core mods:** `skyblock_islands 0.2.0` (**`Skyblock (Void)`** world preset), `forgiving_void`, `twerking`, `fast_leaf_decay`, `sky_orchards`, `botanypots_wasm`, `exdeorum`, `cobblegen`, `snad`, `simple_drawers`, `trashcans`, `mob_grinding_utils 0.1.1` (3D wall-mounted XP Tap), `lootbags`, `torchmaster_wasm`, `elevator`, `sky_gadgets`, `progression_book 0.2.2` (16×16 required item icons & JEI tooltips), `compact_machines 0.2.1`, `chance_cubes`, `hostile_neural_networks`.
+- **Major tech, storage & RPG mods:** `ae2_horizon`, `energizedpower`, `extendedcrafting`, `metamachines`, `metabees`, `metaseeds`, `metamobs`, `apotheosis`, `metagear`, `iron_chests_next`, `villagers_in_a_box`, `jei_horizon`, `gearbox_veinminer`, `chunkmap`, `autopickup`, plus 21 Skyblock content/building mods and 10 client QoL mods.
+- **256 quests across 8 chapters (679 PP)** with custom synergistic **LootBags** tables and safe **Chance Cubes** defaults (`enable_griefing = false`).
+- **Getting started:** pick **World Type: `Skyblock (Void)`** when creating your world (dedicated server: `level-type=skyblock_islands:skyblock`), then run `/island create`.
+- **Recommended optional shaders (install separately into `shaderpacks/`):** `pixel_dusk`, `softlight`, `rphoton`.
+- **Built-in controller support:** Horizon `26.4.1` supports controllers natively via SDL.
+
+## Attribution
+
+An independent original modpack inspired by [SkyFactory 4](https://www.curseforge.com/minecraft/modpacks/skyfactory-4) by DarkPacks. Contains no upstream scripts, configs, code, or textures from SkyFactory 4, and is not affiliated with DarkPacks or Mojang/Microsoft.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-skyforge"
+icon = "icons/skyforge_horizon.png"
+categories = ["adventure", "multiplayer"]
+tags = ["skyblock", "quests", "tech", "progression", "wasm"]
+
+[[versions]]
+version = "0.1.0-alpha"
+published = "2026-12-30"
+game = "26.4.1"
+file = "skyforge_horizon-0.1.0-alpha.hpack"
+sha256 = "8cdcdd97beb18ac3f33ba6ba50401b6f47c6f7e598edc58611e05136b57e17cc"
+changelog = "First public alpha release: 70 pure-WASM mods (60 server/both + 10 client-only), 256 quests across 8 chapters, custom LootBags tables, Skyblock (Void) world preset, 3D wall-mounted XP Tap, and 16x16 quest task icons."
