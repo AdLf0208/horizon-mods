@@ -1,0 +1,50 @@
+id = "oxidized_pressure_plates"
+kind = "native-mod"
+name = "Oxidized Pressure Plates"
+summary = "Pressure plates that only players or only mobs can press, with silent and shrouded variants."
+description = """
+# Oxidized Pressure Plates
+
+Independent Rust mod for the Horizon engine adding player-only obsidian pressure plates and mob-only mossy cobblestone pressure plates, each available in standard, silent, shrouded, and shrouded-silent variants.
+
+## Features
+- **Obsidian Pressure Plates:** Trigger only for players.
+- **Mossy Pressure Plates:** Trigger only for non-bat mobs.
+- **Silent Variants:** Operate without click sounds.
+- **Shrouded Variants:** Generate translucent disguise sprites directly from the player's active resource packs (ships zero Minecraft textures).
+
+## Files & Multiplayer
+- Server + client mod (`side = "both"`); plate trigger logic runs where the host installs the mod.
+- No network access, no subprocesses, no file writes, and no `unsafe` code.
+"""
+authors = ["Taylor Gratzer (@Nickardson)", "Jonathan Stoff (@JonathanLStoff)", "Rekkit Contributors"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "MIT"
+source = "https://github.com/JonathanLStoff/oxidized_pressure_plates"
+icon = "icons/oxidized_pressure_plates.png"
+screenshots = ["screenshots/oxidized_pressure_plates/01_pressure_plates_showcase.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["technology"]
+tags = ["port", "horizon", "rekkit"]
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-29"
+game = "26.4.1"
+file = "oxidized_pressure_plates-0.1.10.hmod"
+sha256 = "1835307974598ed6c8da4a82e69c014d0cbcb1d0849007e48de2c8bd646ce5b9"
+changelog = """
+- chore(submodules): sync oxidized_pressure_plates to a20610834942 with contributor credits
+- feat(policy,release): no-comments hard rule, mod-only standalone repos & releases, clean-room oxidized_pressure_plates 0.1.10 + build proof
+- chore(submodules): sync oxidized_pressure_plates to bd06d020af76 with contributor credits
+- chore(submodules): bump oxidized_pressure_plates with showcase screenshot
+
+Pinned to Horizon `fbf1ec3bd1fa` / mixins `4b21053b` for Minecraft 26.4.1 (sha256 `1835307974598ed6c8da4a82e69c014d0cbcb1d0849007e48de2c8bd646ce5b9`).
+"""
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTYgNcmj4K/d8xCtTJc2m+UrFPYMlx616t4OcwZJ0aOTt6guPOn7bIh5O3hE129I+AvgyGUMhxzXPmLELWULtTQ8=
+trusted comment: oxidized_pressure_plates 0.1.10 oxidized_pressure_plates-0.1.10.hmod
+ECOc8D8T65ss8TIFXxNoBWHRHo8yZtwk3HjzmlTCAzSOhFw3NC+LromziR1RmmNoCriHpLk8wttpiRicp7shAw==
+"""
