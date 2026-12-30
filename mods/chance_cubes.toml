@@ -26,6 +26,14 @@ tags = ["skyblock", "random", "rewards"]
 screenshots = ["screenshots/chance_cubes/1.png"]
 
 [[versions]]
+version = "0.1.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "chance_cubes-0.1.1.hmod"
+sha256 = "c99c6b0c8a0caadf18ff537976dfd0182ed88b99130486ca27f5bdc8707769c8"
+changelog = "Adds fallback loading of server.toml from horizon-mods/.horizon-mod-data/chance_cubes/ so .hpack modpacks can supply safe defaults (enable_griefing = false) without overrides/config/."
+
+[[versions]]
 version = "0.1.0"
 published = "2026-12-30"
 game = "26.4.1"
