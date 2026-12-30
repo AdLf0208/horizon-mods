@@ -1,0 +1,31 @@
+id = "vision_menu_background"
+kind = "mod"
+name = "Vision Menu Background"
+summary = "How dark and how blurred the world is behind your inventory and other menus."
+description = """
+Decide what is behind your inventory and menus: any colour, any strength, and as much blur as you like.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+After the options of BetterScreens by Polyfrost (GPL-3.0). The original: [BetterScreens](https://github.com/Polyfrost/BetterScreens). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_menu_background"
+icon = "icons/vision_menu_background.png"
+categories = ["utility"]
+tags = ["gui", "blur"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_menu_background-0.1.0.hmod"
+sha256 = "2db65b0b5ae2b0a48fcfc8d1d9e1014bf04e269cd56b1cfcb10ed02a7add3f61"
+changelog = "First release."
