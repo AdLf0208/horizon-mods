@@ -1,0 +1,32 @@
+id = "progression_book"
+kind = "mod"
+name = "Progression Book (FTB Quests + Teams)"
+summary = "FTB Quests-inspired dark node-graph quest book with custom chapter ordering, Prestige perks, and synchronized multiplayer Teams."
+description = """
+A sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) providing a sleek **FTB Quests-style** Skyblock progression book with **Prestige Points** and **multiplayer Team synchronization**.
+
+### Features
+- **FTB Quests UI (`420x228`)**: dark slate interface with vertical chapter sidebar, branching dependency node-graph canvas, task progress bars, hover details, and reward claiming.
+- **Customizable Layout**: chapter order, node positions `(x, y)`, and Prestige rewards configurable via `config/progression_book-quests.toml`.
+- **Prestige System**: `/prestige` commands, toggleable permanent perks (`Haste I`, `Swiftness I`, `Night Vision`), and repeatable resource bundles.
+- **Multiplayer Teams**: `/qteam` (alias `/pbteam`) `create`, `invite`, `join`, `leave`, `info` with persistent `teams.toml` syncing quest completions, claims, and Prestige Points across teammates.
+
+Inspired by [FTB Quests](https://github.com/FTBTeam/FTB-Quests) by the FTB Team, and not affiliated with it. It includes no upstream code or textures.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-progression-book"
+icon = "icons/progression_book.png"
+categories = ["game-mechanics", "utility"]
+tags = ["skyblock", "quests", "teams", "prestige"]
+screenshots = ["screenshots/progression_book/1.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "progression_book.hmod"
+sha256 = "c90555b917e0005746feca81e41bce3ab50d4008707819346e74e604eb8e28af"
+changelog = "Initial release: FTB Quests-style node-graph UI, vertical chapter sidebar, customizable TOML ordering, Prestige perks, and persistent multiplayer Teams."
