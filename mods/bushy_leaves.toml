@@ -1,0 +1,40 @@
+id = "bushy_leaves"
+kind = "resourcepack"
+name = "Bushy Leaves"
+summary = "Round, fluffy trees with the textures you already have: leaves get volume, in any texture pack."
+description = """
+**Trees that look like trees.** Every leaf block grows tufts out of its sides, so crowns look round and full.
+
+- **All leaves:** oak, birch, spruce, jungle, acacia, dark oak, pale oak, mangrove, cherry, azalea and poplar.
+- **Any texture pack:** it holds no texture, only shapes, so leaves keep the look of the pack you use. Put it above that pack.
+- Leaves are turned at random, so a crown never repeats itself.
+- It works on every server and with every shader.
+
+Leaves have more faces to draw than the game's: on a slow computer, a dense jungle can cost some frames.
+
+Its shapes are its own work, made by a script in the source. It has no code, so game updates don't break it.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/bushy_leaves"
+icon = "icons/bushy_leaves.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["decoration", "blocks", "vanilla-like"]
+tags = ["leaves", "trees", "foliage", "better-leaves", "nature"]
+screenshots = ["screenshots/bushy_leaves/before_after.jpg", "screenshots/bushy_leaves/trees.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "bushy_leaves-1.0.0.zip"
+sha256 = "97f250882c3052a2918bfbb4bc178840b0b5bc338872a5ddd4cdd72a9edd4d10"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srItW2R/LBCJuj6SIQjtfQiWRojoflKdWStk1/3dWvhorMrdUu2qPZW+hokPo27iL815i1uKVBclC1KD1CJwKrdA8=
+trusted comment: timestamp:1798618425	file:bushy_leaves-1.0.0.zip	hashed
+q37fGXw3p9n9rb+DnSPhLHA0aqFz8FPwkaOPVAdxlLisyWntwp7vOwI/HMRxueBQ3D2UZxug5d8lQfBdZU8BAQ=="""
+changelog = "First version."
+
