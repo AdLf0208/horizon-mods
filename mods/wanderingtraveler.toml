@@ -1,0 +1,84 @@
+id = "wanderingtraveler"
+kind = "native-mod"
+name = "Wandering Traveler"
+summary = "Shows a title in hand made 3D art when you enter a new biome or dimension: 69 titles for vanilla, and 5 for dimensions of other Horizon mods."
+description = """
+Wandering Traveler shows the name of a biome or dimension on screen when you enter it. The titles are 3D artwork made from the blocks of the biome they name, and all of them are inside the mod.
+
+This is the Horizon edition, written in Rust. It is a native mod and runs on the client only.
+
+## Titles
+
+69 vanilla titles have their own artwork: the biomes of the Overworld, the Nether and the End in Minecraft 26.4.1, and the three dimensions themselves.
+
+Five more are for dimensions of other Horizon mods:
+
+| Mod | Title |
+|---|---|
+| The Undergarden | The Undergarden |
+| Eternal Starlight | Starlight |
+| The Bumblezone | The Bumblezone |
+| The Lost Cities | The Lost Cities |
+| The Twilight Forest | Twilight Forest |
+
+A biome or dimension without artwork is announced in plain text, with its name in the language of the game. When it has no translation, the name is made from its id.
+
+## Biome borders
+
+- A biome is announced once you are three blocks inside it, so walking along a border does not start a title.
+- After a portal, the dimension is announced first and the biome after it.
+- When you cross several borders quickly, you see the first title and then the one for the place you ended up in.
+- Underground, a biome that also exists at the surface is not announced until you climb out. Cave biomes are.
+
+## Multiplayer
+
+The mod runs on your client only. Some servers may not allow it, or their anticheat may flag it, so check the server's rules before you use it there.
+
+## Settings
+
+The 27 settings are in **Options > Mods > Wandering Traveler > Config**. They cover the size and position of titles, the colors of plain text, the timing, and when a title is shown or skipped. A change applies at once.
+
+Places that should never be announced go into `config/wanderingtraveler-never-show.txt`, one biome or dimension id per line.
+
+## Differences from the Java edition
+
+A resource pack cannot add titles to this edition yet, and the titles for biomes and dimensions of Java mods are not part of it.
+
+## What was tested
+
+On Windows, in single player, on Minecraft 26.4.1: the artwork of five vanilla titles, the rules for borders, portals and caves, the settings page, the list of places that are never announced, and the titles for other mods with stand-ins that use the same ids. All five titles for other mods were also tested with the mods themselves, adjusted to run on 26.4.1. Multiplayer servers, Linux and macOS have not been tested.
+
+## Credits
+
+An original mod, not a fork or a port of another project."""
+authors = ["chillpavz"]
+owners = ["ChillPavz"]
+owner_ids = [33653985]
+license = "All Rights Reserved"
+source = "https://github.com/ChillPavz/WanderingTraveler/tree/horizon"
+icon = "icons/wanderingtraveler.png"
+categories = [
+    "adventure",
+    "decoration",
+    "utility",
+]
+tags = [
+    "biomes",
+    "titles",
+    "dimensions",
+    "hud",
+    "client-side",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "wanderingtraveler-0.1.0.hmod"
+sha256 = "83a5bffcbd90f2149da84499f92eb63fbdce7b339aaadeaa3078d9cc8ffb1b5f"
+changelog = """
+The first release for Horizon.
+
+- 69 titles for vanilla: every biome of the Overworld, the Nether and the End, and the three dimensions themselves.
+- Five titles for dimensions of other Horizon mods.
+- 27 settings for the size, position, colors and timing of titles, and for when they are shown."""
