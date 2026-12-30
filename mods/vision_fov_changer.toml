@@ -1,0 +1,31 @@
+id = "vision_fov_changer"
+kind = "mod"
+name = "Vision FOV Changer"
+summary = "Choose how much sprinting, flying, bows and effects change your field of view."
+description = """
+Stops your view from stretching when you sprint, fly, draw a bow or get an effect. Each has its own slider: less, more, or none at all.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of FOVTweaks by Polyfrost (GPL-3.0). The original: [FOVTweaks](https://github.com/Polyfrost/FOVTweaks). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_fov_changer"
+icon = "icons/vision_fov_changer.png"
+categories = ["utility"]
+tags = ["fov", "camera"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_fov_changer-0.1.0.hmod"
+sha256 = "717c748f8a4843507236594c291e8655a9b4148ff5a4ae77f7abbff25999f584"
+changelog = "First release."

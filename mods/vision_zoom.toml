@@ -1,0 +1,31 @@
+id = "vision_zoom"
+kind = "mod"
+name = "Vision Zoom"
+summary = "Look closer at something far away, with your scroll wheel for how close."
+description = """
+Hold C to look closer, and turn your scroll wheel to go even closer. It moves smoothly, slows your mouse down while you aim, and has a second key for slow, film-like zooms.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of PolyZoom by Polyfrost (GPL-3.0), with Zoomify's easing by isXander. The original: [PolyZoom](https://github.com/Polyfrost/PolyZoom) and [Zoomify](https://github.com/isXander/Zoomify). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_zoom"
+icon = "icons/vision_zoom.png"
+categories = ["utility"]
+tags = ["zoom", "camera"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_zoom-0.1.0.hmod"
+sha256 = "b7069ad6df2b51ff8dc3a585ffca10e76b496fb9e188ba34ff25bc2274e301d3"
+changelog = "First release."
