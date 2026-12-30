@@ -18,8 +18,6 @@ game's. Some servers disallow mods of any kind: check their rules first.
 
 An original mod: its code, animations and art are its own. A WebAssembly mod: install it from the launcher's Mods page,
 with nothing to build.
-
-**Discord:** https://discord.com/invite/K5HhUzF38W
 """
 authors = ["fluxxy33"]
 owners = ["fluxxy33"]
@@ -30,6 +28,19 @@ icon = "icons/papillon_kill.png"
 key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
 categories = ["decoration", "utility"]
 tags = ["pvp", "kill", "animation", "death", "emote"]
+
+[[versions]]
+version = "1.1.8"
+published = "2026-12-30"
+game = "26.4.1"
+file = "papillon_kill-1.1.8.hmod"
+sha256 = "1b6254c50d587aa653549afb37beaf2884dd4513e8c6af4b6ef64ae133f8e8be"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIpOl+v6wBy5+EfolXAlqSw9pRPQfr0rZviJOE2VqpHaelB1zHz8cDRJE/XTgamtGdLSw0zc+WtlUi7USlcfMFA8=
+trusted comment: timestamp:1798617836	file:papillon_kill-1.1.8.hmod	hashed
+2LM0rVNWa94yH58Dkp+gmK6qcjQAeOmUY1xNsDN1o8PepdhuUQhF9YjwYWu98Gwk4bZrRWoHvvsdOWxLJ8p0AA=="""
+changelog = "The Discord link is gone from the settings and the page. Nothing else changes: your worlds and settings carry on."
 
 [[versions]]
 version = "1.1.3"
