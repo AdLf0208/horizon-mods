@@ -14,6 +14,20 @@ license = "MIT"
 source = "https://github.com/kkiras/dmyxs-mob-health-bars"
 categories = ["utility"]
 icon = "icons/dmyxs_mob_health_bars.png"
+screenshots = [
+  "screenshots/dmyxs_mob_health_bars/health-and-armor.png",
+  "screenshots/dmyxs_mob_health_bars/health.png",
+  "screenshots/dmyxs_mob_health_bars/recent-damage.png",
+  "screenshots/dmyxs_mob_health_bars/mob-name-enabled.png",
+]
+
+[[versions]]
+version = "0.7.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dmyxs_mob_health_bars-0.7.1.hmod"
+sha256 = "6ed3edafa41cdde913342e08ae94083b16583f401bd0463ba60c752a4453e83f"
+changelog = "Health bars now stay visible at 60% opacity under low ceilings and tree canopies when the mob is visible."
 
 [[versions]]
 version = "0.7.0"
