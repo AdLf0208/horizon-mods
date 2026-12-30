@@ -1,0 +1,31 @@
+id = "forgiving_void"
+kind = "mod"
+name = "Forgiving Void"
+summary = "Rescues players who fall into the void, cancels out-of-world damage, and returns them safely with Slow Falling."
+description = """
+An original MIT-licensed sandboxed **WebAssembly (`mod.wasm`)** server-side mod for Horizon (Minecraft `26.4.1`).
+
+Built purely on `horizon-mod-api` (no native code or FFI) so it works everywhere Horizon runs, including Android/WASM servers and Skyblock worlds.
+
+### Features
+- Dimension-aware void detection (`y < min_y - 16.0`).
+- Cancels `minecraft:out_of_world` damage on players.
+- Teleports safely above (`y = 128.0`, Nether `112.0`), resets velocity & fall distance, applies Slow Falling (`500` ticks), plays a sound, and shows an action-bar confirmation.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-forgiving-void"
+icon = "icons/forgiving_void.png"
+categories = ["game-mechanics", "utility"]
+tags = ["skyblock", "void", "safety", "wasm"]
+screenshots = ["screenshots/forgiving_void/1.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "forgiving_void.hmod"
+sha256 = "b4c382f0c1fd2c09a311e866b05361cc47e7127cfb0c26712ed97db60b7a7418"
+changelog = "Initial release: dimension-aware void rescue, out_of_world damage cancellation, Slow Falling, sound, and action-bar feedback."
