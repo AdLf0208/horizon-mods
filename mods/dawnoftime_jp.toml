@@ -25,6 +25,16 @@ categories = ["decoration"]
 tags = ["japanese", "building", "architecture", "furniture", "roofs", "tatami", "port", "dawn-of-time"]
 
 [[versions]]
+version = "0.4.9"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dawnoftime_jp-0.4.9.hmod"
+sha256 = "0353580cab9ecc40964d7167bb5246ceeef7f69553c091ec0cc3068773fd04f5"
+changelog = """Fixed double-block duplication and aligned paper door hitboxes:
+- Fixed loot tables for all 8 doors (drop only when half=lower) and light_gray_futon (drop only when part=head).
+- Aligned all 16 models and 64 blockstate variants of paper_door and spruce_paper_door to exact minecraft:spruce_door geometry ([0,0,0]..[3,16,16]) targeting Horizon 0ee5716."""
+
+[[versions]]
 version = "0.4.7"
 published = "2026-12-30"
 game = "26.4.1"
