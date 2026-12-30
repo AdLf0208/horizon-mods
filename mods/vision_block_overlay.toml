@@ -1,0 +1,31 @@
+id = "vision_block_overlay"
+kind = "mod"
+name = "Vision Block Overlay"
+summary = "Your own outline and overlay on the block you aim at."
+description = """
+Shows the block you aim at with your own outline and a see-through colour. You choose the colours and how thick the line is.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of PolyBlockOverlay by Polyfrost (GPL-3.0). The original: [BlockOverlay](https://github.com/Polyfrost/BlockOverlay). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_block_overlay"
+icon = "icons/vision_block_overlay.png"
+categories = ["utility"]
+tags = ["block", "outline"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_block_overlay-0.1.0.hmod"
+sha256 = "de6f42c4cb6f01d28ad3df7a7d146de6962a386f3d45fe5c62787f78b5713994"
+changelog = "First release."

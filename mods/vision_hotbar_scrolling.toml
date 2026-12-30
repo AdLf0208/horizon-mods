@@ -1,0 +1,31 @@
+id = "vision_hotbar_scrolling"
+kind = "mod"
+name = "Vision Hotbar Scrolling"
+summary = "Turns the hotbar's scrolling off or round, or stops it at the ends."
+description = """
+Can stop the scroll wheel at the first and last slot, so you never jump past the end by accident. It can also scroll the other way round, or not at all. Each starts off: turn on the one you want in its settings.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of ScrollTweaks by Polyfrost (LGPL-3.0). The original: [ScrollTweaks](https://github.com/Polyfrost/ScrollTweaks). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_hotbar_scrolling"
+icon = "icons/vision_hotbar_scrolling.png"
+categories = ["utility"]
+tags = ["hotbar", "scroll"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_hotbar_scrolling-0.1.0.hmod"
+sha256 = "d06fb79370c0e52d98fb6a25823f7595a3a78d656ee322d1b8fff396b6b92247"
+changelog = "First release."

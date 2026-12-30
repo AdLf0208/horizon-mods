@@ -1,0 +1,31 @@
+id = "vision_color_saturation"
+kind = "mod"
+name = "Vision Color Saturation"
+summary = "Make the world more colourful, or less: saturation, contrast, brightness and hue."
+description = """
+Makes the world more colourful, or calm and grey. Sliders for saturation, contrast, brightness and hue let you give the game your own look.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of ColorSaturation by Polyfrost (GPL-3.0). The original: [ColorSaturation](https://github.com/Polyfrost/ColorSaturation). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_color_saturation"
+icon = "icons/vision_color_saturation.png"
+categories = ["utility"]
+tags = ["colour", "saturation", "contrast"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_color_saturation-0.1.0.hmod"
+sha256 = "82673c4da6ffb6e3512ad46ffafda29a205f58fc789d53b758548c675b40c653"
+changelog = "First release."
