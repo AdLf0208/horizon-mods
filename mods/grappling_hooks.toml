@@ -1,0 +1,44 @@
+id = "grappling_hooks"
+kind = "mod"
+name = "Grappling Hooks"
+summary = "Swing from trees, climb cliffs and pull mobs to you: four hooks with real rope physics."
+description = """
+**Throw, bite, swing.** A rope with real physics: it keeps your speed, turns your fall into a swing and throws you out the other side.
+
+- **Right click** to throw and to let go. **Jump** reels in, **sneak** lets out, your movement keys pump the swing.
+- **Let go at the right moment** and you fly on with your speed. The first landing after a swing does not hurt.
+- **Pull mobs and items** to you by hooking them.
+- **Four hooks:** iron (28 blocks), golden (32, quick but soon worn), diamond (48) and netherite (72).
+- **The crosshair** shows what is in reach, and how far.
+- **Craft one:** a tripwire hook, a lead, two strings and three ingots or diamonds.
+
+Settings for the tug, the crosshair and the sounds. Game rule `grappling_hooks:falls_hurt_after_a_swing` for a harder life. In English and French.
+
+**Multiplayer:** only the world's host needs it. Friends without the mod can still join, but cannot swing. On a server, the server must have it.
+
+An original mod: its code, art and sounds are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/grappling_hooks"
+icon = "icons/grappling_hooks.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["equipment", "transportation"]
+tags = ["grappling-hook", "rope", "swing", "movement", "parkour"]
+screenshots = ["screenshots/grappling_hooks/swing.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "grappling_hooks-1.0.0.hmod"
+sha256 = "3c7513f77d4e5d42269134bf4ac35ebd2b3fcf77a4df3dfabef9a320700db4ef"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIji5oXfQaSFPyXWrmhpp62unvHmPKa5bFpi4RJupuMSR9ccQI1XfM5j28nXVb9ql4G6vzN0BzkioXh67osj4OgU=
+trusted comment: timestamp:1798619091	file:grappling_hooks-1.0.0.hmod	hashed
+BQ0O61LgkczUzFqjx22mKyjNtbwcFQdKKE23YCmUiaiMVTelxVex30Sf7wdqQWbZmvbaAL5kctzEZIbXGuTDCQ=="""
+changelog = "First version."
+
