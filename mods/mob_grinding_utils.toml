@@ -1,0 +1,33 @@
+id = "mob_grinding_utils"
+kind = "mod"
+name = "Mob Grinding Utils"
+summary = "Skyblock mob-farm essentials: seamless Tinted Glass, Mob Fan, Mob Masher, Absorption Hopper with 6-face output drawer, Dreadful Dirt, 3D XP Tank, and XP Tap."
+description = """
+A sandboxed **WebAssembly (`mod.wasm`)** Rust mod for Horizon (Minecraft `26.4.1`) bringing essential Skyblock mob-farming utilities with 100% original handcrafted `16x16` pixel art.
+
+### Features
+- **Tinted Glass**: seamless dark smoked glass that blocks light propagation (`minecraft:tinted_glass` template) while remaining see-through from outside.
+- **Mob Fan & Mob Masher**: 6-way directional fan pushing mobs (redstone-disabled) into a grinder block with normal loot drops (LootBags-compatible).
+- **Absorption Hopper**: `3x3` `ITEMS` collector vacuuming dropped items and XP orbs with a collapsible **6-face output drawer** (`D/U/N/S/W/E` cycling `None` / `Items` / `XP` / `Both`).
+- **Dreadful Dirt**: cursed soil spawning hostile mobs in low light with a lag-safe cap.
+- **3D XP Tank & XP Tap**: glass tank with horizontal 3D XP pool (stores up to `100,000` XP, supports deposit/withdraw/bottling) and toggleable tap spawning real XP orbs.
+
+Independent rewrite of the idea of [Mob Grinding Utils](https://github.com/vadis365/Mob-Grinding-Utils) by vadis365. It includes no upstream code or textures.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-mob-grinding-utils"
+icon = "icons/mob_grinding_utils.png"
+categories = ["technology", "game-mechanics"]
+tags = ["skyblock", "mobs", "automation"]
+screenshots = ["screenshots/mob_grinding_utils/1.png", "screenshots/mob_grinding_utils/2.png"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "mob_grinding_utils.hmod"
+sha256 = "e021bee0081097e881f870c16f218656210853658eef27f3272648da0f44b799"
+changelog = "Initial release: Tinted Glass, Mob Fan, Mob Masher, Absorption Hopper with 6-face output drawer, Dreadful Dirt, 3D XP Tank, and XP Tap."
