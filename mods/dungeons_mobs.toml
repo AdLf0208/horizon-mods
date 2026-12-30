@@ -9,9 +9,9 @@ Independent development preview of [Dungeons Mobs 4.0.8-beta](https://github.com
 - Equipment, armor, shields, tridents, artifact staffs, original enemy groups, and biome-specific spawning.
 - English and Brazilian Portuguese; sandboxed WebAssembly package.
 
-**Development preview: external JAR retrieval from the official CurseForge CDN and runtime launcher compatibility await validation.**
+**Development preview: tested in isolated game worlds on Horizon Nightly 66610a2. The external original JAR remains SHA-pinned; official catalog check is requested.**
 
-Core behavior of all 57 original registered entity types has been exercised in isolated tests, but the port is not complete. Known issues include jittery or fast walking animations, incorrect held-weapon/shield transforms, absent vanilla damage flash for articulated models, and incomplete Riptide, raid, structure and cross-mod parity. Use a new test world.
+Core behavior of all 57 original registered entity types has been exercised in isolated tests, but the port is not complete. Known issues include jittery or fast walking animations, incorrect held-weapon/shield transforms, incomplete Riptide, raid, structure and cross-mod parity; native damage flash is now validated on six representative mobs. Use a new test world.
 
 MIT code; original mod credits and license notices retained. The original resource JAR is separately acquired through Horizon's pinned external-resource mechanism. Original third-party JAR, audio and art are not bundled. Spawn egg sprites and icon are newly made for this port.
 """
@@ -23,6 +23,14 @@ source = "https://github.com/gtlux34/dungeons-mobs-horizon"
 icon = "icons/dungeons_mobs.png"
 categories = ["mobs", "adventure", "equipment"]
 tags = ["dungeons", "bosses", "combat"]
+
+[[versions]]
+version = "0.1.0-dev.76.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dungeons_mobs-0.1.0-dev.76.1.hmod"
+sha256 = "11c7c0066394f2f506b73211736b27491e3a6845de4546ebcef9582e4c7696e1"
+changelog = "Native hurt flash, indexed retained models, animation and held-equipment adjustments. 110 native tests; six mob flash checks, 23 items and combat smoke tests, stable FPS with lower resident memory in a controlled 48-mob scene. Direct approved CurseForge CDN URL. Requires compatible Nightly 66610a2; parity incomplete."
 
 [[versions]]
 version = "0.1.0-dev.52.8"
