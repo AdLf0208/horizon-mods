@@ -1,0 +1,31 @@
+id = "vision_overlays"
+kind = "mod"
+name = "Vision Overlays"
+summary = "Leaves out the fire, the water or the pumpkin that covers your screen, or makes them fainter."
+description = """
+Fire, water and pumpkins no longer cover your screen. Hide them, or only make them fainter, so you can see what you are doing.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of Easeify by Polyfrost (LGPL-3.0). The original: [Easeify](https://github.com/Polyfrost/Easeify). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_overlays"
+icon = "icons/vision_overlays.png"
+categories = ["utility"]
+tags = ["overlay", "fire", "pumpkin"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_overlays-0.1.0.hmod"
+sha256 = "3acf67c0477ef4ba3e3b1d099d4fff702ee89d546da31dfffe424784184c2fb5"
+changelog = "First release."
