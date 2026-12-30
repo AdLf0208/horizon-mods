@@ -1,16 +1,19 @@
 id = "dungeon"
 kind = "native-mod"
 name = "Dungeon Explorer"
-summary = "A companion for SkyBlock's Catacombs: map, secrets and score, puzzle and terminal solvers, leap menu, timers, and what chests are worth."
+summary = "Catacombs companion: map, score, secret routes room by room, puzzle and terminal solvers, floor 7 timers and chest profit."
 description = '''
-A companion for the Catacombs of Hypixel SkyBlock. `/de` or Right Shift opens its menu. **Everything but the practice terminals is off until you turn it on.**
+**Finish your runs faster.** See where you are, where the next secret is and what the chest is worth. `/de` or Right Shift opens the menu. **Everything but the practice terminals is off until you turn it on.**
 
-- The map of the dungeon, its rooms, secrets, score and party.
-- Secret routes: the way to the next secret of each room.
-- Solvers that show the answer of puzzles, devices and terminals. You make each click yourself.
-- Timers and titles for the fights of floors 6 and 7.
-- What the chests of a run and those at Croesus are worth.
-- A leap menu, a party HUD, and `/termsim` to practise the terminals.
+### What you get
+
+- **Secret routes.** The way to the next secret of each room. `/de route next`, `back` or `reset`.
+- **A full map.** Rooms, secrets, score and party.
+- **Solvers.** The answer of puzzles, devices and terminals. You make each click yourself.
+- **Floors 6 and 7.** Timers and titles for the fights.
+- **Chest profit.** What the chests of a run and those at Croesus are worth.
+- **Your party.** A leap menu, a party HUD, and the class of each player in `/p list` during a run.
+- **Practice.** `/termsim` to train the terminals.
 
 ## Multiplayer
 
@@ -36,7 +39,7 @@ license = "GPL-3.0-or-later"
 source = "https://github.com/Kriby45/dungeon-horizon"
 icon = "icons/dungeon.png"
 categories = ["utility"]
-tags = ["skyblock", "hypixel", "dungeons", "map"]
+tags = ["skyblock", "hypixel", "dungeons", "map", "catacombs", "secrets", "solver", "terminals"]
 
 [[versions]]
 version = "1.0.0"

@@ -1,9 +1,30 @@
 id = "skin_cubes"
 kind = "native-mod"
 name = "Skin Cubes"
-summary = "The outer layer of player skins as solid cubes, first person sleeves and worn player heads included."
+summary = "3D skins: hats, jackets, sleeves and worn player heads drawn as real cubes, in first person too."
 description = '''
-The outer layer of player skins (hat, jacket, sleeves, legs) as solid cubes, one per pixel, on players and on your own sleeves in first person. Worn player heads are cubed too. Past 32 blocks the layer stays flat.
+**Your skin, in 3D.** The outer layer (hat, jacket, sleeves, legs) is drawn as solid cubes, one per pixel, instead of a flat sheet.
+
+- On every player around you.
+- On your own sleeves in first person.
+- On worn player heads too.
+- Past 32 blocks the layer stays flat, to spare your frame rate.
+
+Install and play: nothing to set up.
+
+## Before and after
+
+Worn player heads, flat above and cubed below:
+
+![Player heads before and after](https://horizon-rust.github.io/horizon-mods/screenshots/skin_cubes/1.png)
+
+Whole skins:
+
+![Skins before and after](https://horizon-rust.github.io/horizon-mods/screenshots/skin_cubes/2.png)
+
+![One skin up close, front and back](https://horizon-rust.github.io/horizon-mods/screenshots/skin_cubes/3.png)
+
+These pictures are rendered with the mod's own cube code, not taken in game.
 
 ## Multiplayer
 
@@ -24,7 +45,8 @@ license = "MIT"
 source = "https://github.com/Kriby45/skincubes-horizon"
 icon = "icons/skin_cubes.png"
 categories = ["utility"]
-tags = ["skin", "cosmetic"]
+tags = ["skin", "cosmetic", "3d", "skin-layers", "player", "visual", "first-person"]
+screenshots = ["screenshots/skin_cubes/1.png", "screenshots/skin_cubes/2.png", "screenshots/skin_cubes/3.png"]
 
 [[versions]]
 version = "1.0.0"

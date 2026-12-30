@@ -1,15 +1,15 @@
 id = "hypixel_rust_pack"
 kind = "modpack"
 name = "Hypixel Rust Pack"
-summary = "Kriby45's mods for Hypixel SkyBlock in one install: HQL, Dungeon Explorer, HPA, Mod Menu and Skin Cubes."
+summary = "Ready for Hypixel SkyBlock in one install: all-in-one helper, dungeon routes and solvers, texture packs, mod menu and 3D skins."
 description = '''
-The five mods by Kriby45 in one install:
+**Everything for SkyBlock on Horizon, in one click.**
 
-- **Hypixel Quality Life - (HQL)** (`hql`): items and recipes, storage, prices, a HUD, events and help for each skill;
-- **Dungeon Explorer** (`dungeon`): map, secrets and score, solvers, timers and chest values for the Catacombs;
-- **HypixelPackAdaptable - (HPA)** (`hpa`): lets the resource packs made for Catharsis change how SkyBlock looks;
-- **Mod Menu - (Unofficial)** (`modmenu_unofficial`): a list of your mods and their settings;
-- **Skin Cubes** (`skin_cubes`): the outer layer of skins as solid cubes.
+- **Hypixel Quality Life - (HQL)** (`hql`): find your items, price them, follow your skills.
+- **Dungeon Explorer** (`dungeon`): map, secret routes, solvers and chest profit for the Catacombs.
+- **HypixelPackAdaptable - (HPA)** (`hpa`): the resource packs made for Catharsis, on Horizon.
+- **Mod Menu - (Unofficial)** (`modmenu_unofficial`): all your mods and their settings.
+- **Skin Cubes** (`skin_cubes`): skins in 3D.
 
 Each mod is its own registry project, with its own page, source, licence and credits. The pack only installs them, pinned by version and checksum. It holds **no resource pack** and changes no setting.
 
@@ -26,7 +26,7 @@ license = "MIT"
 source = "https://github.com/Kriby45/hypixel-rust-pack-horizon"
 icon = "icons/hypixel_rust_pack.png"
 categories = ["multiplayer"]
-tags = ["skyblock", "hypixel"]
+tags = ["skyblock", "hypixel", "dungeons", "qol", "hud", "resourcepack", "skin"]
 
 [[versions]]
 version = "1.1.0"
