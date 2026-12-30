@@ -1,27 +1,68 @@
 id = "voice_chat"
 kind = "native-mod"
 name = "Voice Chat"
-summary = "Simple Voice Chat client for Horizon: proximity voice, positional audio, groups, push-to-talk, and voice activation."
+summary = "Simple Voice Chat client for Horizon: proximity voice, private groups, push-to-talk and voice activation."
 description = """
-An unofficial native client for the [Simple Voice Chat](https://github.com/henkelmax/simple-voice-chat) protocol on Horizon. Join a compatible Minecraft server and talk with other players through proximity voice or private groups.
+Talk to nearby players on servers running [Simple Voice Chat](https://github.com/henkelmax/simple-voice-chat). You can speak with other Horizon players and with Java players using the original mod. This is an independent client for the Simple Voice Chat protocol, not the official mod.
 
-- Proximity voice with distance attenuation and stereo positioning.
-- Push-to-talk, threshold or speech-based voice activation, optional RNNoise noise suppression and automatic gain control.
-- Microphone loopback and speaker tests with the selected devices.
-- Server-permitted WAV recording with separate microphone and remote-source tracks.
-- Password-protected groups and a group member roster.
-- Per-player and per-source volume controls, including compatible modded audio sources.
-- Input and output device selection without rejoining the server.
-- Speaking indicators, player heads, and group icons in the HUD and name tags.
-- A localized in-game menu with vanilla-style controls and feedback sounds.
+## Getting started
 
-Simple Voice Chat 2.6.x and 2.7 are supported. The server must run Simple Voice Chat and expose its voice UDP port.
+1. Install Voice Chat and join a server running Simple Voice Chat.
+2. Press `V` and open **Settings**. Select your microphone and speakers.
+3. Click **Start** next to a device to test it. The microphone test includes your current gain and noise-processing settings.
+4. Choose push-to-talk or voice activation in the main menu. With the default push-to-talk setup, hold `Caps Lock` to speak.
 
-While voice chat is enabled, the microphone remains open for the live level meter. Push-to-talk sends audio only while PTT or Whisper is held, plus a short release tail. Disable Voice Chat closes the audio streams and clears queued microphone samples. Captured audio is written to disk only while a recording is active and the server permits recording; each recording is saved to `voice_chat/recordings/` as aligned WAV tracks for the microphone and remote sources.
+You do not need to install the original Simple Voice Chat client separately.
 
-Voice traffic uses client-server UDP only, with no peer-to-peer connections. The server selects the voice host and port, with a fallback to the game server's address. The local configuration contains audio/interface preferences, device names, per-player/source UUID volume overrides, and per-server protocol versions. It does not contain audio, group passwords, or voice encryption secrets.
+## Default keys
 
-This is a native source package: Horizon Launcher builds it against the pinned SDK. The package stays portable across Horizon Nightlies while the mod API items it uses stay unchanged. Native code is not sandboxed and runs with the player's permissions.
+| Action | Key | Behaviour |
+|---|---|---|
+| Open the voice menu | `V` | Opens connection, microphone and menu controls |
+| Push to talk | `Caps Lock` | Hold to transmit |
+| Mute microphone | `J` | Toggle your microphone |
+| Voice chat off / on | `K` | Toggle all voice chat and close or reopen the audio streams |
+| Whisper | Not bound | Hold to speak quietly; assign a key first |
+| Open settings | Not bound | Go directly to audio settings |
+| Open groups | Not bound | Go directly to the group list |
+| Open player volumes | Not bound | Go directly to individual volume controls |
+| Show / hide the HUD | Not bound | Toggle Voice Chat's on-screen indicators |
+
+Change keys in **Options > Controls > Voice Chat**. The current bindings are also listed in **Settings > Hotkeys**.
+
+## Where to find things
+
+| Menu | What it contains |
+|---|---|
+| Main menu | Connection status, microphone mute, voice chat on/off, activation mode and recording when the server allows it |
+| Settings | Device selection and tests, voice and microphone levels, noise suppression, automatic gain, activation settings and hotkeys |
+| Groups | Your current group, available groups, group creation and player invitations |
+| Player volumes | Volume sliders for individual players and compatible audio sources |
+| Advanced | Output buffering, packet reordering and normal, reduced or disabled spatial audio |
+
+Groups can have an optional password. Their type decides who hears the conversation:
+
+| Group type | Who hears whom |
+|---|---|
+| Normal | You hear nearby players, but they cannot hear the group |
+| Open | Nearby players and group members hear each other |
+| Isolated | Only group members hear each other |
+
+Speaking indicators, player heads and group icons appear in the HUD and next to player names. The menu is available in English, Russian, Ukrainian, German, Spanish, French, Brazilian Portuguese, Simplified Chinese, Polish and Italian.
+
+## Server requirements
+
+- The server must run Simple Voice Chat 2.6.x or 2.7.x.
+- Its voice UDP port must be reachable. A server without Simple Voice Chat cannot provide voice connectivity.
+- Voice Chat is client-only and connects to the voice server named by the game server. It does not use peer-to-peer connections.
+
+## Microphone, recordings and local data
+
+While voice chat is enabled, the microphone stays open for the live level meter, including in push-to-talk mode. In that mode, audio is sent only while PTT or Whisper is held, plus a short release tail. Voice activation sends audio when the selected threshold or speech detector accepts it. Turning Voice Chat off closes the audio streams and clears queued microphone samples.
+
+Audio is written to disk only when you start a recording and the server permits it. Recordings are saved as separate WAV tracks in `voice_chat/recordings/` in the game directory.
+
+The local configuration stores audio and interface preferences, device names, volume overrides and negotiated protocol versions. It does not store audio, group passwords or voice encryption secrets.
 
 Not affiliated with Max Henkel or the Simple Voice Chat project.
 """
@@ -41,6 +82,20 @@ screenshots = [
   "screenshots/voice_chat/4.png",
   "screenshots/voice_chat/5.png",
 ]
+
+[[versions]]
+version = "1.1.4"
+published = "2026-12-30"
+game = "26.3"
+file = "voice_chat.hmod"
+sha256 = "c62b7dcab6c7b1b8a4bd806d746c389498880e9af3125a2dbb8c815d363d1020"
+signature = """
+untrusted comment: Voice Chat 1.1.4 package
+RUTft2SHrHvrqYwi9THRa3Kr5GMtA9sQU0hZnwrjlYAgJnYyhkzdPTQmad+cxVEChWt9VlK7dRXG/b6vo9mqjVLZhQQz7rsOcQc=
+trusted comment: timestamp:1798637244	file:voice_chat.hmod	hashed
+Uy5sD3d8XcNxlRVxO9B0gLTTXjKG1Fpy8GIYtUkQSVqpXf1M+wkvfYF9gBRBAGwH0edYwjrWB554VvZ4tPbvAQ==
+"""
+changelog = "Fixes microphone stuttering on devices that deliver audio in smaller or irregular chunks. Voice Chat now waits for a complete 20 ms audio frame before transmitting it instead of briefly interrupting the voice stream."
 
 [[versions]]
 version = "1.1.3"
