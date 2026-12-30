@@ -1,0 +1,48 @@
+id = "horizon_qol"
+kind = "native-mod"
+name = "Horizon QoL"
+summary = "Server-side Quality-of-Life utilities for Horizon: tree felling with canopy detection and fast leaf decay."
+description = """
+A native Rust Quality-of-Life mod for Horizon built purely on `horizon-mod-api` (no mixins, no internals, no `unsafe` code).
+
+## Features
+
+- **Tree Felling**
+  - Breaks connected same-species logs and Nether stems upward from the chopped block (`dy >= 0`, so buried roots and wooden floors stay untouched).
+  - Supports all vanilla logs (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak) plus crimson and warped stems.
+  - Uses `PlayerRef::destroy_block`, preserving vanilla tool durability, enchantments, loot tables, statistics, exhaustion, and spawn protection.
+  - Optional axe requirement (stops cleanly if your axe breaks mid-tree) and optional natural canopy check (matching non-persistent leaves or Nether wart blocks) so log cabins are not accidentally felled.
+  - Optional drop and XP merging at the chopped base block.
+  - Configurable sneak mode: always fell (default), hold Sneak to single-chop, or hold Sneak to fell.
+- **Fast Leaf Decay**
+  - Queues broken log positions (from both tree felling and single-log chops).
+  - After a configurable delay, flood-fills unsupported non-persistent leaves (`persistent = false`, `distance = 7`) within a configurable radius and per-tick budget.
+  - Preserves player-placed leaves and re-checks each leaf before breaking it.
+- **In-Game Settings**
+  - Configure all options under **Options > Mods > Horizon QoL > Config** with English translations.
+
+## Compatibility & Multiplayer
+
+- **Side:** server-side only (`side = "server"`). Mechanics only run in worlds or servers where the host installs the mod (singleplayer, LAN host, or dedicated server).
+- **Multiplayer warning:** some gameplay-changing utility features may be disallowed by servers or trigger anticheat systems; check the server's rules before using this mod in multiplayer.
+- **Target:** Minecraft `26.4.1`, Horizon Nightly `2026-12-29` (`fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6`), Mod API `0.2` (marked **portable** across Nightlies while its 215 used API items remain unchanged).
+- **Safety:** Pure `horizon-mod-api`; zero `unsafe` code, no filesystem, network, process, or environment access, and no Minecraft/Mojang code or assets. Because this is a native Rust mod, Horizon compiles it locally with your account permissions—review the source and install only from authors you trust.
+
+MIT licensed. AI tools assisted with development and release preparation; the mod uses no AI service at runtime.
+"""
+authors = ["sssetheliss"]
+owners = ["sssetheliss"]
+owner_ids = [8288340]
+license = "MIT"
+source = "https://github.com/sssetheliss/horizon-qol"
+icon = "icons/horizon_qol.png"
+categories = ["game-mechanics", "utility"]
+tags = ["qol", "tree-felling", "fast-leaf-decay", "timber", "survival"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "horizon_qol-0.1.1.hmod"
+sha256 = "c4f2c6678e17d32ead00c2b9513fcfb4504ef62209599f6aea5bf21e3818aefe"
+changelog = "Initial Horizon Launcher catalog release for Horizon Nightly 2026-12-29 (fbf1ec3, Minecraft 26.4.1): tree felling (defaulting to always fell when conditions are met), fast leaf decay, and in-game settings."
