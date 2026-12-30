@@ -1,0 +1,31 @@
+id = "vision_hud"
+kind = "mod"
+name = "Vision HUD"
+summary = "Your frame rate, ping, coordinates, clicks, keystrokes, armour, effects and more, each in the corner you like."
+description = """
+Shows your frame rate, ping, coordinates, clicks, keys, armour and effects. Put each one in the corner you like, and choose the size and colours.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+After the widgets of EvergreenHUD by isXander and Polyfrost (GPL-3.0). The original: [EvergreenHUD](https://github.com/Polyfrost/EvergreenHUD). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_hud"
+icon = "icons/vision_hud.png"
+categories = ["utility"]
+tags = ["hud", "fps", "keystrokes", "armor", "coordinates"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_hud-0.1.0.hmod"
+sha256 = "3014f2f49b15b3660943f9c7622b03e352d71c0b9793328510e289a64391e992"
+changelog = "First release."

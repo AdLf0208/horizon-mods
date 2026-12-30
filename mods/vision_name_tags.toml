@@ -1,0 +1,31 @@
+id = "vision_name_tags"
+kind = "mod"
+name = "Vision Name Tags"
+summary = "Choose whose name tags show, how strong they are through walls, and see everyone's ping on theirs."
+description = """
+Choose whose name tags you see and how strong they are through walls. It can also show everyone's ping next to their name.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of PolyNametag by Polyfrost (GPL-3.0). The original: [PolyNametag](https://github.com/Polyfrost/PolyNametag). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_name_tags"
+icon = "icons/vision_name_tags.png"
+categories = ["utility"]
+tags = ["nametag", "ping"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_name_tags-0.1.0.hmod"
+sha256 = "57eeda267d30b7ef59aad65ae35a4b046fd8eb4c1d077fa868a16d8d45093507"
+changelog = "First release."
