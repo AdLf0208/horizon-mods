@@ -1,9 +1,9 @@
 id = "cortinas"
 kind = "mod"
 name = "Cortinas"
-summary = "Curtains for windows and doors in 16 colors. Open them by hand or with redstone, walk through them, and watch them sway in the wind."
+summary = "Curtains for windows and doors in 16 colors. Decorate them with banner designs, open them by hand or with redstone, and watch them sway in the wind."
 description = """
-Curtains for windows and doors in all 16 colors.
+Curtains for windows and doors in all 16 colors, decorated with your own banners.
 
 ![A red curtain opens, sunlight fills the room, and the curtain closes again](https://raw.githubusercontent.com/joelr-2002/mc-curtain-mod-rust/main/docs/abrir.gif)
 
@@ -11,9 +11,12 @@ Curtains for windows and doors in all 16 colors.
 
 - **They open and close.** Right-click any piece and the whole curtain slides open or closed, with sound. It also opens when it gets redstone power and closes when it loses it.
 - **They block the light.** A closed curtain lets no light through, with or without shaders.
-- **They make way for you.** Walk through a closed curtain and the cloth parts around you, then falls back into place.
+- **They take your banners' designs.** Right-click a curtain with a banner and the design spreads over the whole curtain, with all its patterns and colors. You keep the banner.
+- **They make way for whatever passes.** Walk through a closed curtain and the cloth parts around you, then falls back into place. It does the same for animals, monsters, and even arrows.
 - **They move with the wind.** Curtains sway outdoors and near openings to the outside. Rain and thunder make them sway harder.
 - **Any size.** Pieces of the same color that touch become a single curtain, up to 512 pieces.
+
+![Curtains decorated with banner designs: a creeper, a flower, a globe, a rhombus, and a skull](https://raw.githubusercontent.com/joelr-2002/mc-curtain-mod-rust/main/docs/disenos.jpg)
 
 ![A player walks out through a closed blue curtain and back in](https://raw.githubusercontent.com/joelr-2002/mc-curtain-mod-rust/main/docs/paso.gif)
 
@@ -23,14 +26,20 @@ Curtains for windows and doors in all 16 colors.
 - **In the middle of a doorway:** click inside the opening, on a side, the top or the floor.
 - **Longer:** click the front of a curtain with another one of the same color, up to 32 blocks down.
 - **Wider:** place another one of the same color beside it.
+- **Decorate it:** right-click it with a banner that has a design. A plain banner removes the design.
 - **Take it down:** break the top piece. Everything hanging from it drops, and you get every piece back.
 
 ## Crafting
 
 - 3 sticks in a row, with 3 wool of one color in the row below: 6 curtains of that color.
 - 8 curtains of any color around 1 dye: 8 curtains of the dye's color.
+- 1 curtain and 1 banner: the curtain with the banner's design. This uses up the banner.
 
 They also have their own tab in the creative inventory. Names and subtitles are in US English and Spanish.
+
+## How much they move
+
+It follows your video settings, and eases off if curtains slow the game down. To choose it yourself, go to **Mods** → **Cortinas** → **Config** and set **Curtain movement** to Full, Reduced, or Minimal.
 
 ## Multiplayer
 
@@ -45,13 +54,27 @@ license = "MIT"
 source = "https://github.com/joelr-2002/mc-curtain-mod-rust"
 icon = "icons/cortinas.png"
 categories = ["decoration"]
-tags = ["curtains", "furniture", "blocks", "building", "windows", "doors", "redstone", "animation", "wind", "colors"]
+tags = ["curtains", "furniture", "blocks", "building", "windows", "doors", "redstone", "animation", "wind", "banners"]
 screenshots = [
+  "screenshots/cortinas/5.jpg",
   "screenshots/cortinas/1.jpg",
   "screenshots/cortinas/2.jpg",
   "screenshots/cortinas/3.jpg",
   "screenshots/cortinas/4.png",
 ]
+
+[[versions]]
+version = "0.4.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "cortinas-0.4.1.hmod"
+sha256 = "3578b6ec8fec5028fc540ce71a704dd04bf4dee875ba9e7b8e581267c7d8b5b9"
+changelog = """
+- Banner designs: right-click a curtain with a banner and it takes the banner's design.
+- The cloth now parts for animals, monsters, and anything else that moves, not only for players.
+- Walking along a curtain now opens a single gap that moves with you. Before, it opened in several places at once.
+- How much curtains move follows your video settings. You can also choose it in the mod's settings.
+"""
 
 [[versions]]
 version = "0.3.1"
