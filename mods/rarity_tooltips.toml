@@ -1,0 +1,42 @@
+id = "rarity_tooltips"
+kind = "mod"
+name = "Rarity Tooltips & Item Borders"
+summary = "Framed tooltips and coloured slots: see at a glance how rare every item is. Client-side."
+description = """
+**Your inventory, sorted by a glance.** Every item's rarity colours its slot and draws a frame round its tooltip.
+
+- **Tooltips** get an ornate frame in the item's colour; common items keep the game's.
+- **Slots** get a coloured border, a soft glow or both, in every inventory, chest and in the hotbar.
+- An item a server names in colour, such as a legendary sword, takes that colour.
+- **Valuables too:** diamonds, netherite, emeralds and gold stand out though the game calls them common.
+- **Settings:** tooltips, slots (border, glow, both or off), the hotbar and valuables, each on its own.
+
+**Multiplayer:** it works on any server, and only changes your own screen: nothing is sent. Some servers disallow mods of any kind:
+check their rules first.
+
+An original mod: its code and art are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/rarity_tooltips"
+icon = "icons/rarity_tooltips.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["decoration", "utility"]
+tags = ["tooltips", "item-borders", "rarity", "inventory", "gui", "client"]
+screenshots = ["screenshots/rarity_tooltips/sword.jpg", "screenshots/rarity_tooltips/mace.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "rarity_tooltips-1.0.0.hmod"
+sha256 = "bac5b06284b730f3a242ef8c6677fcf2ea88f30c5b22f1a4104ede13b995dee9"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIhKqeBUAf+KfjIxcmvnPwrKCKPxLzPJmHcSZ972LeLYC7VXUeBdidxRA10jPjx3Tp+9OhUkH8AALaRjpPVnylA0=
+trusted comment: timestamp:1798618410	file:rarity_tooltips-1.0.0.hmod	hashed
+q3iT1QtpGDEsA1thfsGhRab9dDv3vZoWJB5oM7awffNGXhmWh0My46fM/a4oMT+1n000X9muJCLhy3Uqnu2jBA=="""
+changelog = "First version."
+
