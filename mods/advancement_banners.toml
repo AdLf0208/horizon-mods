@@ -1,0 +1,43 @@
+id = "advancement_banners"
+kind = "mod"
+name = "Advancement Banners"
+summary = "A big animated banner when you complete an advancement, instead of the small corner toast."
+description = """
+**Make every advancement a moment.** The small toast in the corner becomes a banner at the top of your screen.
+
+- The icon pops in, the banner opens, a glint crosses it, and it folds away.
+- A colour for each kind: gold for advancements, blue for goals, violet with rising sparks for **challenges**.
+- Several at once wait for each other, so you see them all.
+- **Settings:** how long they stay, how far from the top, and the sound.
+
+A server's own advancements show too, with the icon of their kind: the game does not tell mods theirs.
+
+**Multiplayer:** it works on any server, and only changes your own screen: nothing is sent. Some servers disallow mods of any kind:
+check their rules first.
+
+An original mod: its code and art are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/advancement_banners"
+icon = "icons/advancement_banners.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["decoration"]
+tags = ["advancements", "toast", "achievements", "hud", "client"]
+screenshots = ["screenshots/advancement_banners/banners.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "advancement_banners-1.0.0.hmod"
+sha256 = "b246146a18597c1571695dc6e6b73577f516dc3ad42a86309b900315e149a8d4"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIgSi6a5vwuzzypcPPEhb2KIAvzFVv2AvWsPIeTSmkNQFtCLBGF22Loe2ifQHdAyq30Io68FSTJ3pVt+Z5h3H/As=
+trusted comment: timestamp:1798619012	file:advancement_banners-1.0.0.hmod	hashed
+q918bdjJySsGDS64FS7PMqxWPCtiPLsvgy8tXU99CDgFp6pZAu15xWDNh108Q8aLJR7M3DzgEStnDLC1WjIaCg=="""
+changelog = "First version."
+
