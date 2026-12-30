@@ -1,0 +1,35 @@
+id = "sky_orchards"
+kind = "mod"
+name = "Sky Orchards"
+summary = "Ten tiers of Skyblock resource trees (dirt to diamond) with saplings, leaves, acorns, resins, amber, and Botany Pots support."
+description = """
+An original MIT-licensed sandboxed **WebAssembly (`mod.wasm`)** mod for Horizon (Minecraft `26.4.1`) bringing classic Skyblock resource trees.
+
+Built purely on `horizon-mod-api` with 50 original hand-drawn `16×16` pixel art textures.
+
+### Features
+- **10 progression tiers**: `dirt`, `petrified`, `clay`, `gravel`, `sand`, `coal`, `copper`, `iron`, `gold`, and `diamond`.
+- **20 blocks**: saplings (grow via random tick or bone meal into miniature trees) and resource leaves.
+- **30 items**: acorns, resins, and ambers crafted into vanilla resources via 30 crafting/smelting recipes.
+- **Botany Pots compatible**: supported out of the box by `botanypots_wasm` `0.2.9+`.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-sky-orchards"
+icon = "icons/sky_orchards.png"
+categories = ["game-mechanics", "technology"]
+tags = ["skyblock", "trees", "resources", "farming", "wasm"]
+screenshots = [
+  "screenshots/sky_orchards/1.png",
+  "screenshots/sky_orchards/2.png",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "sky_orchards.hmod"
+sha256 = "06a9bc2895451f9382b02288123f27ca91d9d634aa5a5cd8a9cc02d341f57cab"
+changelog = "Initial release: 10 resource tree tiers (dirt through diamond), 20 blocks, 30 items, 30 recipes, 20 loot tables, and 50 hand-drawn 16x16 pixel art textures."
