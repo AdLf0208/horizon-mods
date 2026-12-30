@@ -19,8 +19,6 @@ whether to allow it.
 
 An original mod: it shares its idea with Java's biome and structure compasses, and its code, texts and art are its own.
 English and French. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
-
-**Discord:** https://discord.com/invite/K5HhUzF38W
 """
 authors = ["fluxxy33"]
 owners = ["fluxxy33"]
@@ -31,6 +29,19 @@ icon = "icons/papillon_compass.png"
 key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
 categories = ["adventure", "utility"]
 tags = ["compass", "biome", "structure", "exploration", "locate"]
+
+[[versions]]
+version = "1.0.5"
+published = "2026-12-30"
+game = "26.4.1"
+file = "papillon_compass-1.0.5.hmod"
+sha256 = "17cdd9136d53f5b69a3c6f5bd2c5f2bdae3699c372c1edbdfe5da6c573425c9f"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIhWajRPHEhVE2rBjKwGKEXajY2gD1RYxGcjnqkf3TYEMabuD/OsrxYc7NyEMVU8VXBY2LaxN04aQuEh9/DOi+wI=
+trusted comment: timestamp:1798617697	file:papillon_compass-1.0.5.hmod	hashed
+DDLmt5iyyb4csgzzr5iX3MeFn/OZj9IuuRRnlaKTY+Pt4W/FpUhRwwlfN9HLEzlmkDgdb8S9fi8Tp1n3gvUTAA=="""
+changelog = "The Discord link is gone from the page. Nothing else changes."
 
 [[versions]]
 version = "1.0.0"
@@ -44,4 +55,3 @@ RUQnIFtA7/srIoOKnLavaHhXjyYNTGVohXGNM/SdEgVKRMDtTP0QLa60qDIG7Egpi8PyqYOL8tHL8b7T
 trusted comment: timestamp:1798239312	file:papillon_compass-1.0.0.hmod	hashed
 +URbQQeiH/vcWfrQc32zEHvR6eQ0tq/nWKrVNS1NdfyhquqekM2pA8gwuYyngJAZS2vUw58Hwi9HqnFc/8vhAA=="""
 changelog = "First release, for Horizon's 2026-12-25 (0342a42bd8279d6d5ba4b06ef6f3271b797f5667)."
-
