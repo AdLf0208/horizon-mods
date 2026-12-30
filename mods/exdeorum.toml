@@ -3,6 +3,8 @@ kind = "mod"
 name = "Ex Deorum"
 summary = "Full sandboxed WebAssembly port of Ex Deorum 5.1: sieves, barrels, crucibles, witch water, hammers, crooks, end cake, and FE mechanical machines."
 description = """
+> **Early Release / Experimental:** This mod is newly built and actively evolving. Found a bug or have balance/feature ideas? Please [open an issue on GitHub](https://github.com/Simopich/horizon-exdeorum/issues) — feedback is very welcome!
+
 An independent sandboxed **WebAssembly (`mod.wasm`)** Rust port of [Ex Deorum `5.1`](https://github.com/thedarkcolour/ExDeorum) by thedarkcolour (`GPL-3.0-only`) for Horizon (Minecraft `26.4.1`).
 
 Built purely on `horizon-mod-api` (no OS/FFI crates, no `[[native.mixin]]`) so the same package targets Desktop (Windows / Linux / macOS) as well as Android (ARM64 / Vulkan) and best-effort iOS (ARM64 / Metal).
