@@ -1,0 +1,31 @@
+id = "vision_hitboxes"
+kind = "mod"
+name = "Vision Hitboxes"
+summary = "Shows the hitboxes of players, mobs and dropped items in your own colours."
+description = """
+Draws a box round players, mobs and items, each in its own colour, and another colour on the one you aim at. Some servers don't allow this, so look at their rules.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of PolyHitbox by Polyfrost (GPL-3.0). The original: [PolyHitbox](https://github.com/Polyfrost/PolyHitbox). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_hitboxes"
+icon = "icons/vision_hitboxes.png"
+categories = ["utility"]
+tags = ["hitbox", "pvp"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_hitboxes-0.1.0.hmod"
+sha256 = "43b14a932c700bfecf4aeb8383421ca3bcbb4a8798ca4bb5c78230484664155d"
+changelog = "First release."

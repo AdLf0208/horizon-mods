@@ -1,0 +1,31 @@
+id = "vision_crosshair"
+kind = "mod"
+name = "Vision Crosshair"
+summary = "Your own crosshair: its shape, size, gap and colour, and another colour on enemies."
+description = """
+Build your own crosshair: cross, dot, circle and more, in any size and colour. It turns red when you aim at a mob or player.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+A port of PolyCrosshair by Polyfrost (GPL-3.0). The original: [PolyCrosshair](https://github.com/Polyfrost/PolyCrosshair). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_crosshair"
+icon = "icons/vision_crosshair.png"
+categories = ["utility"]
+tags = ["crosshair", "pvp"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_crosshair-0.1.0.hmod"
+sha256 = "4efcb8f95f0df8cdf6769cb98ae620f29007ce5b5db1c5c6fa105a4ff3dda385"
+changelog = "First release."
