@@ -1,0 +1,35 @@
+id = "simple_drawers"
+kind = "mod"
+name = "Simple Drawers"
+summary = "Bulk storage drawers with front-face in-world item and count rendering, hopper automation, lock/void/capacity upgrades, and a pad-friendly GUI."
+description = """
+An original MIT-licensed sandboxed **WebAssembly (`mod.wasm`)** bulk storage mod for Horizon (Minecraft `26.4.1`). Uses mod ID `simple_drawers` to avoid colliding with the existing native `storagedrawers` port.
+
+Built purely on `horizon-mod-api` with 15 original hand-drawn `16×16` pixel art textures.
+
+### Features
+- **4 drawer blocks**: Oak, Spruce, Birch (2,048 base capacity), and Iron (8,192 base capacity).
+- **In-world front-face renderer**: shows the stored item (dimmed when locked empty) and compact count (`64`, `2.0k`, `16k`) via `block_entity_submit` with GPU caching.
+- **Upgrades & utility**: `drawer_key` (Lock), `capacity_upgrade` (+2,048 up to 4×), `void_upgrade` (void overflow so hoppers never clog).
+- **Full automation**: `ITEMS` capability, comparator output (`0..=15`), and a pad-friendly GUI (`-1`, `-64`, `+All`, `Lock`, `Void`).
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [36771527]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-drawers"
+icon = "icons/simple_drawers.png"
+categories = ["storage", "utility"]
+tags = ["skyblock", "drawers", "automation", "wasm"]
+screenshots = [
+  "screenshots/simple_drawers/1.png",
+  "screenshots/simple_drawers/2.png",
+]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "simple_drawers.hmod"
+sha256 = "b386fa1454ce1c03b9bbea1b54e85d8a4a844e8e9c69bbec1a98987c0e0b86b2"
+changelog = "Initial registry release: 4 drawer tiers, front-face in-world item and count rendering, Lock/Void/Capacity upgrades, ITEMS capability, comparator output, and pad-friendly GUI."
