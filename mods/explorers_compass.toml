@@ -1,0 +1,45 @@
+id = "explorers_compass"
+kind = "mod"
+name = "Explorer's Compass"
+summary = "Locate any vanilla or modded structure in your current dimension with a live search GUI, directional needle, and HUD overlay."
+description = """
+A Rust/WASM remake of **Explorer's Compass** for Horizon (`api = "0.2"`, Minecraft 26.3).
+
+### Features
+- **Dynamic structure discovery**: Lists every registered structure (`minecraft:worldgen/structure`) in the world, including modded structures.
+- **Native structure search**: Searches placement cells via `LevelRef::find_nearest_structure` (`StructureSearch::MAX_RADIUS = 100`, matching `/locate structure`).
+- **Search GUI**: Translucent amber/brass interface with live text filtering, mouse-wheel scrolling, `A-Z` / `Mod` sorting, **Search**, **Reset**, and **Teleport** (Creative / Operator).
+- **Animated directional needle**: 32 custom needle frames synced via `minecraft:lodestone_tracker`.
+- **HUD overlay**: Top-left overlay showing structure name, status, X/Z coordinates, horizontal distance, cardinal direction, and relative directional arrow.
+- **Per-item state**: Each compass stores its target independently in `minecraft:custom_data`.
+- **Recipe & Creative Tab**: 4× `minecraft:cobweb` corners, 4× `minecraft:cracked_stone_bricks` edges, 1× `minecraft:compass` center, plus a dedicated creative tab.
+- **Languages**: `en_us`, `pt_br`.
+
+### Controls
+- `Right-Click` to open the structure search GUI.
+- `Shift + Right-Click` to reset the compass.
+
+### Commands
+- `/ec search <structure>`
+- `/ec reset`
+- `/ec status`
+
+### License
+MIT — original Horizon implementation and assets by `markinhozz1`. Inspired by [Explorer's Compass](https://github.com/MattCzyr/ExplorersCompass) by Chaosyr.
+"""
+authors = ["markinhozz1"]
+owners = ["markinhozz1"]
+owner_ids = [38191703]
+license = "MIT"
+source = "https://github.com/markinhozz1/compasses-horizon"
+icon = "icons/explorers_compass.png"
+categories = ["utility", "adventure"]
+tags = ["compass", "structure", "exploration", "navigation", "search", "utility"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.3"
+file = "explorers_compass.hmod"
+sha256 = "64b2a425659164e00528bcae418ea99ddb75512197c414167fbe7fd2853b5499"
+changelog = "Initial release: dynamic structure listing, native search up to 100 placement rings, amber search GUI, 32-frame directional needle, HUD overlay, crafting recipe, creative tab, and en_us/pt_br translations."
