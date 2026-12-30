@@ -1,7 +1,7 @@
 id = "horizon_qol"
 kind = "native-mod"
 name = "Horizon QoL"
-summary = "Server-side Quality-of-Life utilities for Horizon: tree felling with canopy detection and fast leaf decay."
+summary = "Server-side QoL utilities for Horizon: tree felling, fast leaf decay, Vein Mining enchantment, and realistic ore veins."
 description = """
 A native Rust Quality-of-Life mod for Horizon built purely on `horizon-mod-api` (no mixins, no internals, no `unsafe` code).
 
@@ -18,6 +18,16 @@ A native Rust Quality-of-Life mod for Horizon built purely on `horizon-mod-api` 
   - Queues broken log positions (from both tree felling and single-log chops).
   - After a configurable delay, flood-fills unsupported non-persistent leaves (`persistent = false`, `distance = 7`) within a configurable radius and per-tick budget.
   - Preserves player-placed leaves and re-checks each leaf before breaking it.
+- **Vein Mining Enchantment**
+  - Data-driven non-treasure enchantment (`horizon_qol:vein_mining`, Levels I–V) for pickaxes only (`#minecraft:pickaxes`), available from the enchanting table, villagers, and loot chests; compatible with Efficiency, Unbreaking, Mending, Fortune, and Silk Touch.
+  - Breaks connected same-family vanilla and modded ore blocks (`#c:ores`, `#forge:ores`, vanilla ore tags, `#horizon_qol:vein_mineable_ores`, optional `_ore` suffix fallback; excludes `#horizon_qol:vein_mining_blacklist`).
+  - Level caps (including origin block): **I: 8, II: 16, III: 32, IV: 48, V: 64**.
+  - Strictly enforces pickaxe mining level on both origin and candidate ores, preserves durability/enchantments/loot/XP/statistics/spawn protection via `PlayerRef::destroy_block`, and stops cleanly if the pickaxe breaks mid-vein.
+- **Realistic Ore Veins**
+  - Native worldgen feature (`horizon_qol:ore_veins`) running in `underground_decoration` (after `underground_ores`) across every biome.
+  - Dynamically discovers and reshapes vanilla and modded ore blobs into sinuous, pinch-and-swell, branching veins aligned to a deterministic 3D geological fracture field, braiding nearby distinct ore families while preserving original Y-levels, biomes, dimensions, and rarity.
+  - Thins redundant tiny blobs when 3+ clusters of the same ore share a Y-band (never dissolving rare 1–2 cluster ores), skips vanilla mega-veins, swaps stone/deepslate variants across Y=0, never overwrites caves/fluids/bedrock/structures, and keeps `minecraft:ancient_debris` strictly buried.
+  - Applies only to newly generated chunks; existing chunks remain untouched.
 - **In-Game Settings**
   - Configure all options under **Options > Mods > Horizon QoL > Config** with English translations.
 
@@ -25,7 +35,7 @@ A native Rust Quality-of-Life mod for Horizon built purely on `horizon-mod-api` 
 
 - **Side:** server-side only (`side = "server"`). Mechanics only run in worlds or servers where the host installs the mod (singleplayer, LAN host, or dedicated server).
 - **Multiplayer warning:** some gameplay-changing utility features may be disallowed by servers or trigger anticheat systems; check the server's rules before using this mod in multiplayer.
-- **Target:** Minecraft `26.4.1`, Horizon Nightly `2026-12-29` (`fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6`), Mod API `0.2` (marked **portable** across Nightlies while its 215 used API items remain unchanged).
+- **Target:** Minecraft `26.4.1`, Horizon Nightly `2026-12-29` (`fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6`), Mod API `0.2` (marked **portable** across Nightlies while its used API items remain unchanged).
 - **Safety:** Pure `horizon-mod-api`; zero `unsafe` code, no filesystem, network, process, or environment access, and no Minecraft/Mojang code or assets. Because this is a native Rust mod, Horizon compiles it locally with your account permissions—review the source and install only from authors you trust.
 
 MIT licensed. AI tools assisted with development and release preparation; the mod uses no AI service at runtime.
@@ -36,8 +46,16 @@ owner_ids = [8288340]
 license = "MIT"
 source = "https://github.com/sssetheliss/horizon-qol"
 icon = "icons/horizon_qol.png"
-categories = ["game-mechanics", "utility"]
-tags = ["qol", "tree-felling", "fast-leaf-decay", "timber", "survival"]
+categories = ["game-mechanics", "utility", "worldgen"]
+tags = ["qol", "tree-felling", "fast-leaf-decay", "vein-mining", "ore-veins", "worldgen", "enchantment", "survival"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "horizon_qol-0.2.0.hmod"
+sha256 = "0185d6f76628d71a18161cc9e5bdebfbf9a3493540387d4e75eed13236195494"
+changelog = "Add Vein Mining pickaxe enchantment (Levels I–V) and Realistic Ore Veins worldgen overhaul for vanilla and modded ores, with in-game settings and English translations."
 
 [[versions]]
 version = "0.1.1"
