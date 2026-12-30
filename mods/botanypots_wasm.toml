@@ -1,7 +1,7 @@
 id = "botanypots_wasm"
 kind = "mod"
 name = "Botany Pots (WASM Edition)"
-summary = "Full sandboxed WebAssembly port of Botany Pots 21.1.44: 183 pots, GUI, 3D renderer, hopper export, 51 soils, and 82 crops incl. all 9 saplings."
+summary = "Full sandboxed WebAssembly port of Botany Pots 21.1.44: 183 pots, GUI, 3D renderer, hopper export, 51 soils, 92 crops and configurable custom crops."
 description = """
 An independent sandboxed **WebAssembly (`mod.wasm`)** Rust port of [Botany Pots `21.1.44`](https://github.com/Darkhax-Minecraft/BotanyPots) by Darkhax (`LGPL-2.1-only`) for Horizon (Minecraft `26.4.1`).
 
@@ -33,6 +33,14 @@ screenshots = [
   "screenshots/botanypots_wasm/2.png",
   "screenshots/botanypots_wasm/3.png",
 ]
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-30"
+game = "26.4.1"
+file = "botanypots_wasm.hmod"
+sha256 = "0c686a4b0c8198d509c0145a64a393959ad9f3b28b3923e74f2415ae48398206"
+changelog = "Added built-in support for all 10 Sky Orchards resource saplings (dirt through diamond) with namespaced 3D block display and soft item lookup fallback, plus extensible [[custom_crops]] entries in config/botanypots_wasm-server.toml so modpacks can grow any modded sapling or crop."
 
 [[versions]]
 version = "0.2.8"
