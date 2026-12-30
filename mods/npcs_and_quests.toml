@@ -1,0 +1,43 @@
+id = "npcs_and_quests"
+kind = "mod"
+name = "NPCs, Quests & Shops"
+summary = "Villages with people who talk, trade and give quests, and an editor to make your own."
+description = """
+**Someone to talk to, at last.** Characters settle in villages on their own: a blacksmith short of coal, a hunter, a wizard, a cook with a very big pot.
+
+- **Ten ready characters** with their words, their shop and their quests.
+- **Quests** to bring, hunt, mine, travel or carry a word to someone, with rewards. `/quests` is your journal.
+- **Shops** in a chest screen: click to buy, shift-click for several.
+- **Make your own, in the game:** `/npc` opens the editor. Name, skin (any player's), pose, size, words, offers and quests, without a file to write. Sneak and right click one in creative mode to change it.
+- **For servers and adventure maps:** quests can come back each day, and characters cannot be hurt.
+
+Game rule `npcs_and_quests:villages_get_characters` turns off those who settle by themselves. In English and French.
+
+**Multiplayer:** only the world's host needs it. Friends without the mod can still join, talk, trade and do quests. On a server, the server must have it.
+
+An original mod: its code, art and sounds are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/npcs_and_quests"
+icon = "icons/npcs_and_quests.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "game-mechanics"]
+tags = ["npc", "quests", "shop", "rpg", "dialogue", "server"]
+screenshots = ["screenshots/npcs_and_quests/village.jpg", "screenshots/npcs_and_quests/talk.jpg", "screenshots/npcs_and_quests/quest.jpg", "screenshots/npcs_and_quests/shop.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "npcs_and_quests-1.0.0.hmod"
+sha256 = "935c764424ed9d2c276fbde65728ef22ef9d6a191af4bb659f2e646fec79b521"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIu47Z7qsi9JP/U8srKe5s2TFm8WxUrl8Oj/lNiIQPCj4nANQ3midG/AGsrnNQG/dPMw8rCGhfrYisT7MTNpBywA=
+trusted comment: timestamp:1798619572	file:npcs_and_quests-1.0.0.hmod	hashed
+whWz6uOKdMJ8jm752EXYjpjg7RhOUetPllWwG32iPUA2kkI/UGS5LPabtenae/Ee90uonccySjAlsffPRHT9Bg=="""
+changelog = "First version."
+
