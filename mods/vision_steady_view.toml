@@ -1,0 +1,31 @@
+id = "vision_steady_view"
+kind = "mod"
+name = "Vision Steady View"
+summary = "Keeps the view level when you are hurt."
+description = """
+Your screen no longer tilts when something hits you, so you can keep aiming.
+
+Its settings are in the game's Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+After the options of ShakeTweaks by Polyfrost (GPL-3.0). The original: [ShakeTweaks](https://github.com/Polyfrost/ShakeTweaks). Its authors do not make or endorse this version.
+
+One of the separate mods of [Vision](https://github.com/STL0o0/vision-launcher). It works without Vision. Made with the help of Claude. Not affiliated with Mojang or Microsoft.
+"""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods/mods/vision_steady_view"
+icon = "icons/vision_steady_view.png"
+categories = ["utility"]
+tags = ["camera", "shake"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_steady_view-0.1.0.hmod"
+sha256 = "ed26c853364a40b0dc6a6d8cd1d6d57c498624418bb637cd9d7dbe7dcfc029cf"
+changelog = "First release."
