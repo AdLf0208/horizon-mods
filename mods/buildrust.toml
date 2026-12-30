@@ -1,0 +1,53 @@
+id = "buildrust"
+kind = "native-mod"
+name = "BuildRust"
+summary = "Engines, pipes for items, liquids and power, quarries, pumps, refineries, lasers, gates and automatic builders."
+description = """
+# BuildRust
+
+Rust port for the Horizon engine derived from **[BuildCraft 3.2.0](https://github.com/BuildCraft/BuildCraft/tree/3.2.0)** (originally by SpaceToad and contributors), distributed under the **Minecraft Mod Public License (MMPL-1.0.1)** — full `LICENSE.txt` included in the package and repository.
+
+Modified BuildCraft 3.2.0 textures are retained under the MMPL-1.0.1 license; all Minecraft/Mojang textures (including block-breaking crack sprites) have been removed.
+
+## Features
+- **Engines & Power (MJ)**: Redstone, Steam, and Combustion engines with conductive pipes.
+- **Pipes & Logistics**: Transport pipes with visible moving items, waterproof fluid pipes, pipe wire, and programmable gates.
+- **Machines & Builders**: Quarry, Mining Well, Pump, Tank, Refinery, Lasers, Assembly Table, Filler, Builder, Architect Table, and Blueprint Library.
+
+## Files & Multiplayer
+- Server + client mod (`side = "both"`); gameplay mechanics run where the host installs the mod.
+- The Blueprint Library reads and writes player blueprint JSON files only inside the active world's `<world>/buildrust/` folder (`index.json` and `<n>.json`). No network access, no subprocesses, and no `unsafe` code.
+
+## Upstream License & Credits
+- Original mod: [BuildCraft 3.2.0](https://github.com/BuildCraft/BuildCraft/tree/3.2.0) by SpaceToad and BuildCraft contributors.
+- License: [Minecraft Mod Public License 1.0.1 (MMPL-1.0.1)](https://github.com/BuildCraft/BuildCraft/blob/3.2.0/buildcraft_resources/LICENSE.txt).
+"""
+authors = ["Rekkit Contributors", "SpaceToad (BuildCraft)"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "MMPL-1.0.1"
+source = "https://github.com/JonathanLStoff/buildrust"
+icon = "icons/buildrust.png"
+screenshots = ["screenshots/buildrust/01_quarry_pipes_and_engines.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["technology", "transportation", "utility"]
+tags = ["pipes", "engines", "quarry", "automation", "builders", "port", "horizon", "rekkit"]
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-30"
+game = "26.4.1"
+file = "buildrust-0.1.3.hmod"
+sha256 = "b6aabb94d10daec9eb65d843c251343b9f6992beadbbca7abcd7e6dbf95fe39f"
+changelog = """
+- chore(submodules): graduate buildrust to JonathanLStoff/buildrust submodule
+- fix(policy,buildrust): remove fast_replace_assets, adopt ProjectRed clean-room rules, unblock BuildRust under MMPL-1.0.1
+
+Pinned to Horizon `fbf1ec3bd1fa` / mixins `4b21053b` for Minecraft 26.4.1 (sha256 `b6aabb94d10daec9eb65d843c251343b9f6992beadbbca7abcd7e6dbf95fe39f`).
+"""
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTUbqB+xMMUip2ooo7/tkCfkgxM943ir7OVtHf7kbZGTbp8CZ6eaZVRyXRGleAgLnsDI+fMxSsxbzf4oxQ2AG1ww=
+trusted comment: buildrust 0.1.3 buildrust-0.1.3.hmod
+D4pb6DgzibLxhlIIEUa+FiFW322qF1zdjW+i1r+wCNMMMoOU6plYc3bfzt8HOZUwiocvUOfdG331HritcGe3Bw==
+"""
