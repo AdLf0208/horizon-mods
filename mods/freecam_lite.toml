@@ -1,0 +1,31 @@
+id = "freecam_lite"
+kind = "native-mod"
+name = "Freecam"
+summary = "A lightweight client-side Freecam with a built-in Gamma boost for Horizon."
+description = """
+A lightweight client-side **Freecam** native mod for Horizon with a built-in **Gamma** boost.
+
+- **Freecam (U)**: detach the camera and fly through blocks like spectator mode while your body stays anchored at the exact position where you enabled it. WASD moves horizontally relative to camera yaw, Space and Left Shift change altitude, the mouse wheel scales flight speed, and releasing movement keys glides smoothly to a stop. Mouse look turns only the camera, F5 cycling is blocked while active, and your previous camera mode returns on exit.
+- **Gamma (G)**: toggle a 1500% brightness boost (adjustable from 1.0 to 15.0 in mod settings). It brightens the lightmap without changing your Brightness setting or writing gamma to options.txt. Both Freecam and Gamma start off each launch and are independent of each other.
+
+**Multiplayer:** some servers disallow freecam-style camera movement or Gamma/Fullbright; check the server rules before using them in multiplayer. These features may be disallowed or trigger anticheats.
+
+**Source and credits:** Freecam movement logic is adapted from [Freecam+ for Horizon](https://playhorizon.dev/mods/freecam_plus) by _idom_ (MIT), following the Freecam lineage by the [MinecraftFreecam authors](https://github.com/MinecraftFreecam/Freecam) (MIT). Gamma behavior follows common Gamma/Fullbright mod conventions (Gamma Utils, Full Brightness Toggle, Better Gamma). Full notices and references are in CREDITS.md and LICENSE in the source repository.
+
+**Compatibility:** client-only native mod for Horizon Nightly 2026-12-29 (fbf1ec3), Minecraft 26.4.1, mod API 0.2. Contains one small native mixin for Gamma, so this version is exact-build-only for fbf1ec3. Native code runs with your account permissions; install only from authors you trust.
+"""
+authors = ["FloodedHong"]
+owners = ["floodedhong"]
+owner_ids = [42490877]
+license = "MIT"
+source = "https://github.com/floodedhong/freecam-lite"
+icon = "icons/freecam_lite.png"
+categories = ["utility"]
+tags = ["freecam", "gamma", "fullbright", "camera", "client"]
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "freecam_lite.hmod"
+sha256 = "2f1d19997a407aab8885e9cd6d11ac3e04f7b418eb477ed77551b670499b1a88"
