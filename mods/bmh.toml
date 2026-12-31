@@ -18,7 +18,7 @@ Play it on a normal world, not on a Hardcore one. Each world has its own "Balanc
 
 **Multiplayer:** install BMH on the server and on every client. A client without BMH cannot join a BMH server. The Eternal Pickaxe shows ores of the same kind through walls for some seconds after you break one: it is a server feature of the mod, and it works only where the host installed BMH.
 
-**Differences from the Java mod:** a hopper minecart can take a second Totem of Eternal Life. The activation animation shows the vanilla totem. The settings screen saves each change at once.
+**Differences from the Java mod:** a hopper minecart can take a second Totem of Eternal Life. The settings screen saves each change at once.
 
 **Native mod:** it is Rust source that the launcher compiles on your computer, and it runs with the same access as the game. BMH writes only its own settings in the game folder and in the world folder, and it reads the rules of the world from the world's files. It uses no network of its own.
 
@@ -32,6 +32,14 @@ source = "https://github.com/MrOrnithorynque/Balanced-Minecraft-Hardcore"
 icon = "icons/bmh.png"
 categories = ["adventure", "game-mechanics", "equipment"]
 tags = ["hardcore", "death", "respawn", "survival", "totem", "exploration"]
+
+[[versions]]
+version = "1.10.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "bmh-1.10.1-horizon-26.4.1.hmod"
+sha256 = "19ab61c0a8129b1c4033cdc2f31f32f369622c5b2a7cdad5a02df400bb85010e"
+changelog = "The totem animation now shows the Totem of Eternal Life when it saves you or wakes under the moon. Made for Nightly 2026-12-30 (66610a2)."
 
 [[versions]]
 version = "1.10.0"
