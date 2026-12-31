@@ -1,39 +1,44 @@
 id = "horizon_qol"
 kind = "native-mod"
 name = "Horizon QoL"
-summary = "Server-side QoL utilities for Horizon: tree felling, fast leaf decay, Vein Mining enchantment, and realistic ore veins."
+summary = "Server-side QoL suite for Horizon: tree felling, enchantments, farming, protection, station/XP QoL, sleep, refill, and click-through."
 description = """
 A native Rust Quality-of-Life mod for Horizon built purely on `horizon-mod-api` (no mixins, no internals, no `unsafe` code).
 
 ## Features
 
-- **Tree Felling**
-  - Breaks connected same-species logs and Nether stems upward from the chopped block (`dy >= 0`, so buried roots and wooden floors stay untouched).
-  - Supports all vanilla logs (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak) plus crimson and warped stems.
-  - Uses `PlayerRef::destroy_block`, preserving vanilla tool durability, enchantments, loot tables, statistics, exhaustion, and spawn protection.
-  - Optional axe requirement (stops cleanly if your axe breaks mid-tree) and optional natural canopy check (matching non-persistent leaves or Nether wart blocks) so log cabins are not accidentally felled.
-  - Optional drop and XP merging at the chopped base block.
-  - Configurable sneak mode: always fell (default), hold Sneak to single-chop, or hold Sneak to fell.
-- **Fast Leaf Decay**
-  - Queues broken log positions (from both tree felling and single-log chops).
-  - After a configurable delay, flood-fills unsupported non-persistent leaves (`persistent = false`, `distance = 7`) within a configurable radius and per-tick budget.
-  - Preserves player-placed leaves and re-checks each leaf before breaking it.
-- **Vein Mining Enchantment**
-  - Data-driven non-treasure enchantment (`horizon_qol:vein_mining`, Levels I–V) for pickaxes only (`#minecraft:pickaxes`), available from the enchanting table, villagers, and loot chests; compatible with Efficiency, Unbreaking, Mending, Fortune, and Silk Touch.
-  - Breaks connected same-family vanilla and modded ore blocks (`#c:ores`, `#forge:ores`, vanilla ore tags, `#horizon_qol:vein_mineable_ores`, optional `_ore` suffix fallback; excludes `#horizon_qol:vein_mining_blacklist`).
-  - Level caps (including origin block): **I: 8, II: 16, III: 32, IV: 48, V: 64**.
-  - Strictly enforces pickaxe mining level on both origin and candidate ores, preserves durability/enchantments/loot/XP/statistics/spawn protection via `PlayerRef::destroy_block`, and stops cleanly if the pickaxe breaks mid-vein.
-- **Realistic Ore Veins**
-  - Native worldgen feature (`horizon_qol:ore_veins`) running in `underground_decoration` (after `underground_ores`) across every biome.
-  - Dynamically discovers and reshapes vanilla and modded ore blobs into sinuous, pinch-and-swell, branching veins aligned to a deterministic 3D geological fracture field, braiding nearby distinct ore families while preserving original Y-levels, biomes, dimensions, and rarity.
-  - Thins redundant tiny blobs when 3+ clusters of the same ore share a Y-band (never dissolving rare 1–2 cluster ores), skips vanilla mega-veins, swaps stone/deepslate variants across Y=0, never overwrites caves/fluids/bedrock/structures, and keeps `minecraft:ancient_debris` strictly buried.
-  - Applies only to newly generated chunks; existing chunks remain untouched.
-- **In-Game Settings**
-  - Configure all options under **Options > Mods > Horizon QoL > Config** with English translations.
+- **Forestry & Worldgen**
+  - **Tree Felling:** breaks connected vanilla and (optionally) non-stripped modded `#minecraft:logs` upward from the chopped block (`dy >= 0`), with optional axe requirement, natural canopy check, sneak modes, and merged base drops/XP.
+  - **Sapling Auto-Replant:** replants 1x1 and 2x2 trunks on valid soil from felled drops/inventory and plants expiring saplings before despawn.
+  - **Fast Leaf Decay:** budgeted per-tick flood fill of unsupported non-persistent leaves (`persistent = false`, `distance = 7`).
+  - **Realistic Ore Veins:** native worldgen feature (`horizon_qol:ore_veins`) reshaping newly generated vanilla and modded ore blobs into sinuous, branching, intertwining veins while preserving original Y-levels, biomes, dimensions, and rarity.
+- **Enchantments** (enchanting table, villagers, and loot chests)
+  - **Vein Mining** (`horizon_qol:vein_mining`, I–V): pickaxe enchantment breaking connected same-family ores (caps **8 / 16 / 32 / 48 / 64**) with strict mining-level enforcement.
+  - **Auto-Smelt** (`horizon_qol:auto_smelt`, I): pickaxe/shovel/axe enchantment using live `minecraft:smelting` recipes at runtime (no hardcoded tables), fractional XP award, and optional Fortune synergy. Mutually exclusive with Silk Touch.
+  - **Soulbound** (`horizon_qol:soulbound`, I–III): keeps enchanted durable gear on death and restores it on respawn with configurable level decrement and durability penalty (never breaks items). Mutually exclusive with Curse of Vanishing.
+- **Stations & XP**
+  - **Grindstone Enchantment Extraction:** top enchanted item + bottom plain Book extracts enchantments onto an Enchanted Book (first or all, optional source consumption/curses, `0` XP).
+  - **Anvil QoL:** caps XP cost (`10`–`39`, default `39`), keeps pure renames at `1` level without escalating `minecraft:repair_cost`, and caps prior-work penalties (default `15`).
+  - **XP & Mending QoL:** XP orb clumping, Sneak + right-click Enchanting Table XP bottling with Glass Bottles (default `11` XP), and configurable Mending repair multiplier (`1.0x`–`3.0x`).
+- **Farming & Automation**
+  - **Farmland Trample Protection:** modes for Feather Falling boots (default), players, or everyone, plus independent mob protection.
+  - **Expanded Bonemeal:** Bedrock parity for Sugar Cane, Cactus (configurable max height), Nether Wart, `#minecraft:small_flowers`, and lily pads.
+  - **Right-Click Crop Harvest:** harvests mature vanilla and modded `age`-based crops (preserving Fortune), deducts 1 seed (optional), and replants at `age = 0`; optional 3×3 AoE with iron+ / higher-tier modded hoes.
+  - **Auto-Hotbar Refill:** server-side refill from main inventory (`9..36`) for depleted blocks/food and broken main-hand tools (suppressed while containers are open or right after tossing items).
+- **Protection, Interactions & Multiplayer**
+  - **Granular Mob Griefing Controls:** individual toggles for Creepers (default on), Endermen (default on), Ghasts, Withers, Silverfish, and Zombies; preserves player damage/knockback and leaves villagers, sheep, allays, piglins, and foxes unaffected.
+  - **Death Recovery Comfort:** whispers death coordinates/dimension, configurable drop lifetime (`5m`, `15m`, `30m`, or `Unlimited` default), and optional owner-only pickup.
+  - **Pet & Villager Protection:** cancels accidental attacks on owned/all tamed pets and villagers/wandering traders (Sneak bypass).
+  - **Silk Touch Extras & Single-Slab Breaking:** Silk Touch drops for Budding Amethyst (default on), Reinforced Deepslate (off), and Spawners (off, `0` XP); raycast single-slab breaking on double slabs when not sneaking.
+  - **Smart Multiplayer Sleep & Phantom Controls:** percentage (`1%`–`100%`, default `50%`) or single-player sleep threshold, plus vanilla/capped/disabled Phantom spawns.
+  - **Double Doors, Trapdoors, Fence Gates & Click-Through:** syncs paired doors (excluding iron), adjacent trapdoors (excluding iron), and paired/stacked fence gates (Sneak for single); opens containers through wall signs/banners (unless editing/waxing) and filled item frames.
+- **In-Game Settings & Wiki**
+  - All 86 settings across 21 groups are configurable under **Options > Mods > Horizon QoL > Config** with English translations. Full documentation: https://github.com/sssetheliss/horizon-qol/wiki
 
 ## Compatibility & Multiplayer
 
 - **Side:** server-side only (`side = "server"`). Mechanics only run in worlds or servers where the host installs the mod (singleplayer, LAN host, or dedicated server).
+- **Anvil QoL dedicated-server note:** Works seamlessly in singleplayer and LAN worlds. On a dedicated server with unmodified clients, the client GUI may still display vanilla's `"Too Expensive!"` indicator when vanilla would compute `>= 40` levels even though the server caps the cost (`<= 39`).
 - **Multiplayer warning:** some gameplay-changing utility features may be disallowed by servers or trigger anticheat systems; check the server's rules before using this mod in multiplayer.
 - **Target:** Minecraft `26.4.1`, Horizon Nightly `2026-12-29` (`fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6`), Mod API `0.2` (marked **portable** across Nightlies while its used API items remain unchanged).
 - **Safety:** Pure `horizon-mod-api`; zero `unsafe` code, no filesystem, network, process, or environment access, and no Minecraft/Mojang code or assets. Because this is a native Rust mod, Horizon compiles it locally with your account permissions—review the source and install only from authors you trust.
@@ -48,7 +53,21 @@ source = "https://github.com/sssetheliss/horizon-qol"
 key = "RWS0zvBSb4+E2gT2nuCEXA0HHNdRJu2AlJvFLaEMl/IMYApzRrDGD2WE"
 icon = "icons/horizon_qol.png"
 categories = ["game-mechanics", "utility", "worldgen"]
-tags = ["qol", "tree-felling", "fast-leaf-decay", "vein-mining", "ore-veins", "worldgen", "enchantment", "survival"]
+tags = ["qol", "tree-felling", "vein-mining", "ore-veins", "enchantment", "farming", "protection", "survival"]
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "horizon_qol-0.3.0.hmod"
+sha256 = "f256da7ce553a33de21bb333ea392ccbae46b05cea8e9b203c48ceec77f00db5"
+signature = """
+untrusted comment: Horizon QoL 0.3.0 package
+RUS0zvBSb4+E2kADL8LAbkmnpGpY/8PjB5aM9VjrrUAIUz6CASex9HMydWXjDXOJCKA2G+hg5m/EpQTHiSOZbRH88B20a+P/wwU=
+trusted comment: timestamp:1798725932	file:horizon_qol-0.3.0.hmod	hashed
+HV4A64Y2ZDqVBlcl4URdTIs6/NjL2EOiy7Ip8q0fBHicIaNbdCCRluOnPhhZx+5wEaOAOPuYpvEFPU71pTaTDQ==
+"""
+changelog = "Add 16 QoL features across 3 milestones: Auto-Smelt & Soulbound enchantments, modded trees + sapling auto-replant, granular mob griefing, death recovery comfort, grindstone extraction, pet/villager protection, farmland trample protection, expanded bonemeal, anvil QoL, silk touch extras + single-slab breaking, XP/Mending QoL, smart sleep & phantom controls, auto-hotbar refill, right-click crop harvest, double doors/trapdoors/fence gates sync, and container click-through (86 settings across 21 groups)."
 
 [[versions]]
 version = "0.2.0"
