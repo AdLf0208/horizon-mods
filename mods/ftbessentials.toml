@@ -1,0 +1,38 @@
+id = "ftbessentials"
+kind = "native-mod"
+name = "FTB Essentials"
+summary = "FTB Essentials — clean-room Horizon rewrite for ATM10 Aeronautics (92% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **FTB Essentials** (`ftbessentials`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [FTB Essentials](https://go.ftb.team/support-mod-issues)
+
+**Port parity:** ~**92%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of FTB Essentials (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Horizon 0342a42 PlayerRef::open_station requires inventory ItemKey keep-list for stillValid; players with an empty inventory have /crafting, /anvil, /smithing, /stonecutter (and /open variants) close on the next tick.
+- /invsee opens a read-only 45-slot chest menu snapshot rather than a live bidirectional OtherPlayerInventory (Horizon menu_clicked does not mutate cursor stacks).
+- Optional FTBRanks, LuckPerms, FTB Team Bases, and FTBLibrary sidebar button integrations are omitted; op level 2 is used for admin/permission checks.
+- /leaderboard aggregates online players' statistics rather than offline player stat files.
+- /tp_offline supports name lookup (<player:word> [pos:vec3]); upstream id <uuid> subcommand and tpo alias are omitted to avoid Brigadier literal/word ambiguity.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ftbessentials.png"
+categories = ["utility"]
+tags = ["atm10a", "port", "clean-room", "utility", "ftb"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ftbessentials-0.1.0-alpha.1.hmod"
+sha256 = "e0ffe862995e67da19bc9f576d7d71f4abd5dc7ed29aa062dbe987b24eccdb44"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
