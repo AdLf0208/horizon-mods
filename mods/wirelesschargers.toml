@@ -1,0 +1,38 @@
+id = "wirelesschargers"
+kind = "native-mod"
+name = "Wireless Chargers"
+summary = "Wireless Chargers — clean-room Horizon rewrite for ATM10 Aeronautics (86% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Wireless Chargers** (`wirelesschargers`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Wireless Chargers](https://www.curseforge.com/minecraft/mc-mods/wireless-chargers)
+
+**Port parity:** ~**86%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial clean-room Horizon port of Wireless Chargers (All rights reserved): basic & advanced wireless block and player chargers with native Horizon energy buffers, range scanning, redstone modes, and procedural clean-room assets.
+
+**Known alpha gaps:**
+- Curios accessory slot charging not available on Horizon 0342a42 (main 0..36, armor 100..=103, and offhand -106 are charged via ITEM_ENERGY)
+- Custom 3D rotating-ring block entity renderer (ChargerRenderer) and world-space wireframe highlight box overlay are not rendered (state machine and highlight flag are tracked and synced)
+- Custom client GUI screen (ChargerScreen / EnergyBarWidget / buttons) replaced by right-click status readout, sneak+right-click redstone mode cycling, and /wirelesschargers commands
+- Runtime TOML config reload (supermartijn642configlib) not wired; exact upstream default values and min/max clamping bounds are implemented in rules::ChargerConfig
+- Per Horizon 0342a42 SDK docs, BlockEntityPart::block_entity_collect_components runs on player break, explosion, and Ctrl+Pick Block, but not yet on /setblock destroy, piston, or /loot mine
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/wirelesschargers.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "clean-room", "game-mechanics"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "wirelesschargers-0.1.0-alpha.1.hmod"
+sha256 = "0b2139349de2ba86232337ba199ad60b67a3dd452b6306310f47294ed2337496"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
