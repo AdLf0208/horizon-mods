@@ -26,6 +26,14 @@ tags = ["skyblock", "mobs", "automation", "energy"]
 screenshots = ["screenshots/hostile_neural_networks/1.png", "screenshots/hostile_neural_networks/2.png", "screenshots/hostile_neural_networks/3.png"]
 
 [[versions]]
+version = "0.1.2"
+published = "2026-12-31"
+game = "26.4.1"
+file = "hostile_neural_networks.hmod"
+sha256 = "6f234c48897982634c649bd36058a5a461ada6df5099733d4845fa9e95974511"
+changelog = "Replaces weak-seed xorshift64 PRNG with full SplitMix64 mixing so small seeds produce well-distributed simulation accuracy rolls."
+
+[[versions]]
 version = "0.1.1"
 published = "2026-12-31"
 game = "26.4.1"
