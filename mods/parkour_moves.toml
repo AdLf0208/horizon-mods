@@ -1,0 +1,48 @@
+id = "parkour_moves"
+kind = "mod"
+name = "Parkour: Double Jump, Wall Run & Slide"
+summary = "Double jump, run along walls, climb ledges, slide, dash and roll out of falls. Smooth, fast and easy to pick up."
+description = """
+**The whole world is a parkour course.** New moves with the keys you already know:
+
+- **Double jump:** press jump again in the air.
+- **Wall run:** sprint and jump along a wall. Jump again to leap off it, or sneak to cling to it.
+- **Climb ledges:** hold jump and forward at a wall two blocks high or so.
+- **Slide:** sneak while sprinting.
+- **Dash:** press R (you can change it in Options > Controls).
+- **Roll:** sneak right before you land, and half of the fall is spared.
+
+The camera leans into your moves (you can turn that off), and the others see and hear you do them.
+
+**Your rules:** every move is a game rule, so a world can keep only the ones it wants, and choose how many jumps you get in the air.
+
+In English and French.
+
+**Multiplayer:** every player who joins needs the mod too. On a server without it nothing changes, so it gives no advantage there.
+
+Its code and art are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/parkour_moves"
+icon = "icons/parkour_moves.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "game-mechanics"]
+tags = ["parkour", "double-jump", "wall-run", "slide", "dash", "movement"]
+screenshots = ["screenshots/parkour_moves/wall_run.jpg", "screenshots/parkour_moves/wall_jump.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "parkour_moves-1.0.0.hmod"
+sha256 = "66441918e927e13cbdf2858669bf65ff30e6bf3e4feb17e7397bde39c55c0083"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIjsvWtmXb1kpXCcxg+EBG5WiHhFBe4RWwrTYjsE1y/afmph3QSAkBk06oPIez8xSe32TCZeX8MAaREgbXt3qbgY=
+trusted comment: timestamp:1798704788	file:parkour_moves-1.0.0.hmod	hashed
+gnlrenA05M6WDLERxn9QuUWHEPloqCW2a/ZIf9Yky/BTnIf7NGcqwfTlXAJr3B7G0DkOuWZsmaE/R/+yEmRlDA=="""
+changelog = "First version."
+
