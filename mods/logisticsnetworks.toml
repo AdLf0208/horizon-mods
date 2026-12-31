@@ -1,0 +1,38 @@
+id = "logisticsnetworks"
+kind = "native-mod"
+name = "LogisticsNetworks"
+summary = "LogisticsNetworks — clean-room Horizon rewrite for ATM10 Aeronautics (62% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **LogisticsNetworks** (`logisticsnetworks`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [LogisticsNetworks](https://www.curseforge.com/minecraft/mc-mods/logisticsnetworks)
+
+**Port parity:** ~**62%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of LogisticsNetworks (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Upstream jar (logisticsnetworks-1.21.1-1.17.2.jar) is ARR and CurseForge-only (not indexed on Modrinth by SHA-512), so cargo-horizon-mod check fails the online Modrinth lookup even though the exact SHA-512 jar is staged locally and referenc
+- Custom NeoForge container GUIs (ComputerScreen, NodeScreen, NodeGraphScreen, FilterScreen, ServerRackScreen, FlowMonitorPage, MassPlacementScreen, ClipboardScreen, WrenchModeScreen) and 95 network payload classes are replaced by /logisticsn
+- LogisticsNodeEntity custom world entity renderer/model is replaced by logical face-mounted nodes stored in LogisticsWorld.
+- Cross-mod integrations/mixins (AE2, Refined Storage, Mekanism chemicals, Ars Nouveau source, Create, Sable, Building Gadgets 2, Functional Storage, ComputerCraft, JEI, Jade, GuideME 122-page guide, Iris) are unavailable in vanilla Horizon 0
+- Custom recipe serializer logisticsnetworks:filter_copy_clear is not implemented.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/logisticsnetworks.png"
+categories = ["technology"]
+tags = ["atm10a", "port", "clean-room", "technology"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "logisticsnetworks-0.1.0-alpha.1.hmod"
+sha256 = "8fddb6890d979e81250bdc5a57ef6723094fc868958e1d4ce54001aa99963559"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
