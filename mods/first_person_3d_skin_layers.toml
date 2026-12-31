@@ -1,0 +1,26 @@
+id = "first_person_3d_skin_layers"
+kind = "native-mod"
+name = "First-Person 3D Skin Layers"
+summary = "Extrudes the outer skin layer into 3D pixel slabs for all players and your first-person arm, sized to stay inside worn armor."
+description = """
+An independent client mod that extrudes painted outer skin layer texels into 3D pixel slabs — for all player models in third person (other players, F5 view, and inventory preview) and for your arm in first person.
+
+Only painted texels (alpha > 8) emit slabs, so transparent gaps stay open. Slab walls anchor flush to the inner body surface and stay strictly inside helmets, chestplates, leggings, boots and worn heads across all depth settings, so the 3D layer never pokes through armor while uncovered areas keep their full 3D detail.
+
+Settings live in Options → Skin Customization and in the mod's config page: a master 3D Skin Layers toggle (on by default), a 3D First-Person toggle, and slab depth of 0.5, 1.0 (default), 1.5 or 2.0 texels. Works with downloaded skins, offline launcher skins, vanilla default skins and resource-pack skins.
+"""
+authors = ["Thijs226"]
+owners = ["Thijs226"]
+owner_ids = [178910307]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/Thijs226/first-person-3d-skin-layers"
+icon = "icons/first_person_3d_skin_layers.png"
+categories = ["decoration", "utility"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "first_person_3d_skin_layers.hmod"
+sha256 = "091afb83d1c4e582509cbbf47003d2486b17408d276d60446f397172bfab57b5"
+changelog = "Fixed 3D skin layers poking through worn armor: slab walls anchor flush to the inner body surface and extrusion stays inside armor and worn-head envelopes at every depth setting, with 3D detail preserved on uncovered areas and first-person arms."
