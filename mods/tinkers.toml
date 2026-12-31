@@ -1,0 +1,53 @@
+id = "tinkers"
+kind = "mod"
+name = "Tinkers' Construct"
+summary = "The whole of Tinkers' Construct 3.12.1: tools, bows and armour made of parts, modifiers, smeltery and foundry, slime islands and the books."
+description = '''
+A port of [Tinkers' Construct](https://github.com/SlimeKnights/TinkersConstruct) 3.12.1 by SlimeKnights (MIT). SlimeKnights did not make this port and do not support it.
+
+Make parts out of wood, stone or molten metal, put them together into a tool, and keep improving it. A tool that wears out is mended, not thrown away.
+
+**What's included**
+
+- Tools, weapons, bows, crossbows, thrown weapons, staffs, shields and armour, from more than 80 materials with their traits
+- The part builder, tinker station, tinker's anvil, crafting station, modifier worktable and chests
+- The melter, smeltery, alloyer and foundry, with casting, channels, faucets and tanks
+- The modifiers, with their slots, crystals and removal
+- Slime islands, geodes, slimes, cobalt ore, and the gadgets
+- The six books, the advancements, and recipes shown beside each station
+
+It needs no other mod. It is sandboxed WebAssembly, not native code.
+
+**Differences from the original**
+
+- Mob heads have the shape of a plain head, item frames turn in eight steps, and commands that write files are missing: Horizon doesn't allow them yet
+- Arrows don't stick in blocks
+- Where the original's documents and data give no number, such as melting pace or a cannon's strength, this port uses an estimate
+
+The [README](https://github.com/igoriv91/tinkers-horizon#differences-from-the-original) lists every known difference.
+
+**Good to know**
+
+Items and blocks keep the original's ids (`tconstruct:`), so don't install it together with another port of Tinkers' Construct. Pictures the original made from Minecraft's are coloured from your own copy of the game while it loads.
+
+**State**
+
+For Minecraft 26.4.1, made with AI help (Claude). It was played in single player and on a dedicated server with one player, not yet with two at the same time. The server and every player need the same version. Back up worlds you care about, and report problems on [GitHub](https://github.com/igoriv91/tinkers-horizon/issues), not to SlimeKnights.
+'''
+authors = ["SlimeKnights (original mod)", "Igor (port)"]
+owners = ["igoriv91"]
+owner_ids = [82478789]
+license = "MIT"
+source = "https://github.com/igoriv91/tinkers-horizon"
+icon = "icons/tinkers.png"
+categories = ["equipment", "technology", "game-mechanics"]
+tags = ["tools", "smeltery", "weapons", "armor", "modifiers", "port"]
+screenshots = ["screenshots/tinkers/1.jpg", "screenshots/tinkers/2.jpg", "screenshots/tinkers/3.jpg", "screenshots/tinkers/4.jpg", "screenshots/tinkers/5.jpg"]
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-30"
+game = "26.4.1"
+file = "tinkers-0.1.2.hmod"
+sha256 = "9f3c131efbe44ff91bb969f4c8d238dc46a1d2721978391bcc9ce705845a8908"
+changelog = "First release, for Minecraft 26.4.1 (Nightly 2026-12-28, a397cae)."
