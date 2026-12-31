@@ -1,0 +1,51 @@
+id = "lumenlance"
+kind = "native-mod"
+name = "Lumen Lance"
+summary = "FE-powered mining beam emitters with swappable tiers, Orbital Uplinks, Target Designators, custom WGSL beams, and control screens."
+description = """
+A native Horizon port of Dawnforger's **Lumen Lance** (`MIT`). Adds FE-powered beam emitters with modular capacitors, lenses, and filters, **Orbital Uplinks**, **Target Designators**, waypoint beacons, custom **WGSL 3D beam shaders**, and interactive control screens.
+
+## Features
+- **4 Core Blocks:**
+  - **Emitter** (`lumenlance:emitter`) — fires continuous **Channel**, burst **Pulse**, or **Projectile** beams powered by `horizon:energy` (FE) that carve tunnels through blocks.
+  - **Creative Power Cell** (`lumenlance:creative_power_cell`) — pushes unlimited FE to adjacent `horizon:energy` receivers.
+  - **Orbital Uplink** (`lumenlance:orbital_uplink`) — coordinates vertical sky strikes linked to Targeting Cards or Target Designators.
+  - **Target Designator** (`lumenlance:target_designator`) — projects a tracking or locked red laser skyward and marks waypoints.
+- **Modular Upgrades & Tools:** Swappable **Capacitors**, **Lenses**, and **Filters** (`basic_filter`, `advanced_filter`, `arcane_filter`), plus **Lumen Tuner** (copy/paste emitter settings) and **Targeting Card** (coordinate linking).
+- **Custom 3D WGSL Rendering:** Translucent beam pipeline (`assets/lumenlance/shaders/pipeline/beam.wgsl`) with glowing double-helix ribbons, strike visuals, waypoint beacons, and world labels.
+- **Interactive Control Screens:** Right-click emitters or uplinks to tune firing modes, capacitor/lens/filter tiers, beam radius/length, analog scaling, and face roles.
+
+## Commands
+- `/lumenlance status` — show registered counts and active emitters/uplinks/bolts/strikes.
+- `/lumenlance inspect <x> <y> <z>` — inspect emitter config, FE buffer, and firing state.
+- `/lumenlance equip <x> <y> <z> <cap> <lens> <filter>` — install capacitor, lens, and filter tiers.
+- `/lumenlance fire <x> <y> <z> <on|off>` — toggle emitter firing.
+
+## Known Horizon notes
+- Create Aeronautics / Sable sub-level airship mounting and recoil physics are absent on Horizon `0342a42`.
+- Emitter and Uplink use custom `mod_screen` UIs rather than physical chest-slot container menus.
+- Collected drops spawn above the emitter pending adjacent `horizon:item` capability insertion.
+- Ponder scenes, JEI info pages, and ATM10 conditional recipes are omitted for standalone compatibility.
+
+## Build requirement
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (`texture_review.py` exit `0`).
+
+Pinned to Minecraft `26.4.1`, Horizon SDK `0342a42bd8279d6d5ba4b06ef6f3271b797f5667` (Nightly 2026-12-25), and `horizon-mixins` `4b21053b491513f3991272cca1898e39889de06c`. Marked **portable**. Full source: [Dawnforger/atm10-aeronautics-horizon](https://github.com/Dawnforger/atm10-aeronautics-horizon/tree/main/ports/lumenlance).
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/lumenlance.png"
+categories = ["technology", "equipment"]
+tags = ["laser", "beam", "energy", "mining", "orbital", "dawnforger"]
+screenshots = ["screenshots/lumenlance/1.jpg", "screenshots/lumenlance/2.jpg", "screenshots/lumenlance/3.jpg"]
+
+[[versions]]
+version = "0.5.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "lumenlance-0.5.0.hmod"
+sha256 = "5716b6b0436284f7dc5c0b6ccd476b035298c444eed7819a63f29065d355de6b"
+changelog = "Initial Horizon Mod Registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053, portable). Includes custom WGSL 3D beam shader and 3 in-game screenshots."

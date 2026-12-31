@@ -1,0 +1,46 @@
+id = "effectgrid"
+kind = "native-mod"
+name = "Effect Grid"
+summary = "Compact, configurable status-effect icon grid HUD with radial cooldown sweeps, live drag-to-position editor, and settings UI."
+description = """
+A native Horizon port of Dawnforger's **[Effect Grid](https://github.com/Dawnforger/effect-grid)** (`MIT`). Replaces vanilla's side status-effect list with a compact, readable icon grid featuring radial cooldown sweeps, amplifier badges, a live drag-to-position screen, and an in-game settings UI.
+
+## Features
+- **Compact icon grid HUD** with radial cooldown sweeps and Roman-numeral amplifier badges (`II`, `III`, etc.).
+- **In-game settings screen** (`/effectgrid config`) with tabs for **General**, **Layout**, **Icons & Text**, and **Duration**.
+- **Live drag-to-position editor** (`/effectgrid position`) supporting corner/edge anchors, dragging, and arrow-key nudging (`Shift` = 10 px).
+- **Persistent JSON config** saved via Horizon's config files API.
+
+## Commands
+- `/effectgrid status` — show current settings and active effect count.
+- `/effectgrid toggle` — enable or disable the HUD grid.
+- `/effectgrid config` — open the settings screen.
+- `/effectgrid position` — open the drag-to-position screen.
+- `/effectgrid reset` — reset all settings to defaults.
+- `/effectgrid set <key> <value>` — update a setting directly.
+
+## Multiplayer
+Effect Grid is a client-side HUD utility (Tier 3 under Horizon's mod policy). It only displays active status effects already sent to your client and makes no gameplay or input changes. Some servers may disallow HUD mods — check the server's rules before using it there.
+
+## Build requirement
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (`texture_review.py` exit `0`).
+
+Pinned to Minecraft `26.4.1`, Horizon SDK `0342a42bd8279d6d5ba4b06ef6f3271b797f5667` (Nightly 2026-12-25), and `horizon-mixins` `4b21053b491513f3991272cca1898e39889de06c`. Marked **portable**. Full source: [Dawnforger/atm10-aeronautics-horizon](https://github.com/Dawnforger/atm10-aeronautics-horizon/tree/main/ports/effect_grid).
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/effectgrid.png"
+categories = ["utility"]
+tags = ["hud", "effects", "potions", "ui", "qol", "dawnforger"]
+screenshots = ["screenshots/effectgrid/1.jpg", "screenshots/effectgrid/2.jpg", "screenshots/effectgrid/3.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "effectgrid-1.0.0.hmod"
+sha256 = "8d6c777224fb554a8921860fb31a281a924d85acfb9a243b42f4647ff415c394"
+changelog = "Initial Horizon Mod Registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053, portable). Includes 3 in-game screenshots."

@@ -1,0 +1,52 @@
+id = "create_redline"
+kind = "native-mod"
+name = "Create: Redline"
+summary = "Allthemodium, Vibranium, and Unobtainium kinetic parts (up to 16,384 RPM) plus the 3x3 Steam Redliner multiblock turbine."
+description = """
+A standalone native Horizon port of Dawnforger's **[Create: Redline](https://github.com/Dawnforger/create-redline)** (`MIT`). Adds three high-speed kinetic tiers — **Allthemodium**, **Vibranium**, and **Unobtainium** — along with the **3×3 Steam Redliner** multiblock turbine.
+
+Built with **100% original procedural PNG textures** for shafts, cogwheels, gearboxes, and turbine housing — zero Create ARR assets included.
+
+## Features
+- **3 High-RPM Kinetic Tiers** (Shaft, Cogwheel, Large Cogwheel, Gearbox):
+  - **Allthemodium:** rated up to `1,024 RPM`
+  - **Vibranium:** rated up to `4,096 RPM` with state-driven glow lighting
+  - **Unobtainium:** rated up to `16,384 RPM` with high-intensity glow lighting
+- **3×3 Steam Redliner Multiblock Turbine:**
+  - Mount centered on any side or top face of an exact `3×3×3` `create:fluid_tank` boiler.
+  - Heated by **9 seething `create:blaze_burner`** blocks underneath (`blaze=seething`).
+  - Outputs `4×` baseline Create Steam Engine stress capacity (**`393,216 SU`**) at **`512 / 2,048 / 8,192 RPM`** depending on rotor tier.
+- **Horizon `KINETIC` capability** (`horizon:kinetic`) with client-side rotating rotor and shaft models clamped to `max_visual_rpm`.
+- **Full pickaxe drops** across all 14 blocks (`mineable/pickaxe` tag + Horizon loot tables).
+
+## Commands
+- `/redline status` — show registered block/item counts and active nodes.
+- `/redline give_turbine <tier>` — report/grant a Steam Redliner rated for the chosen tier (`base`, `allthemodium`, `vibranium`, `unobtainium`).
+- `/redline inspect <x> <y> <z>` — inspect a Steam Redliner's boiler status, RPM, and SU output.
+
+## Known Horizon notes
+- `create_rs 0.1.10` runs an internal 256 RPM kinetic solver and does not expose `horizon:kinetic`. Create: Redline runs standalone on `horizon:kinetic` while validating `create:fluid_tank` and `create:blaze_burner[blaze=seething]` directly from the world.
+- ATM10 conditional recipes referencing external `allthemodium` items are omitted so standalone installs boot cleanly.
+
+## Build requirement
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (`texture_review.py` exit `0`).
+
+Pinned to Minecraft `26.4.1`, Horizon SDK `0342a42bd8279d6d5ba4b06ef6f3271b797f5667` (Nightly 2026-12-25), and `horizon-mixins` `4b21053b491513f3991272cca1898e39889de06c`. Marked **portable**. Full source: [Dawnforger/atm10-aeronautics-horizon](https://github.com/Dawnforger/atm10-aeronautics-horizon/tree/main/ports/create_redline).
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/create_redline.png"
+categories = ["technology"]
+tags = ["create", "kinetics", "steam", "turbine", "rpm", "atm10a", "dawnforger"]
+screenshots = ["screenshots/create_redline/1.jpg", "screenshots/create_redline/2.jpg"]
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-31"
+game = "26.4.1"
+file = "create_redline-0.1.4.hmod"
+sha256 = "215defd9093de3244e35b38378c4cb16868e315dba375dbb9093902d3009e032"
+changelog = "Initial Horizon Mod Registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053, portable). Includes clean-room textures and 2 in-game screenshots."
