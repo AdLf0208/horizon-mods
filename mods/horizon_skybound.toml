@@ -1,16 +1,17 @@
 id = "horizon_skybound"
 kind = "modpack"
 name = "Horizon Skybound"
-summary = "300-mod skyship, tech, magic & exploration pack for Horizon 26.4.1 (173 standalone ports + 127 registry mods)."
+summary = "302-mod skyship, tech, magic & exploration pack for Horizon 26.4.1 (177 standalone ports + 125 registry mods)."
 description = """
-> **Early Alpha:** *Horizon Skybound* (`0.5.0-alpha.1`) is an independent **300-mod** kitchen-sink, tech, magic, and skyship-adventure modpack for **Horizon (`26.4.1`)**.
+> **Early Alpha:** *Horizon Skybound* (`0.5.0-alpha.2`) is an independent **302-mod** kitchen-sink, tech, magic, and skyship-adventure modpack for **Horizon (`26.4.1`)**.
 
 ## Highlights
 
-- **300 enabled mods:** **173** standalone Horizon ports (`168` native Rust mods + `5` content-only worldgen mods, zero `[[jar]]` downloads, zero Mojang texture matches) plus **127** live Horizon Mod Registry mods (including `occultism_horizon 0.14.1-alpha.1`, `create_rs 0.1.10`, `ae2_horizon`, `oritech`, `pneumaticcraft`, `securitycraft`, and `towns_and_towers_horizon`).
+- **302 enabled mods:** **177** Dawnforger standalone Horizon ports (173 ATM10A lineup ports plus `occultism_horizon`, `create_redline`, `effectgrid`, and `lumenlance`; zero `[[jar]]` downloads, zero Mojang texture matches) plus **125** live Horizon Mod Registry mods (including `create_rs 0.1.10`, `mekanism_horizon 0.7.0`, `ae2_horizon`, `oritech`, `pneumaticcraft 0.2.22`, `securitycraft`, and `towns_and_towers_horizon`).
 - **Compat resource pack included:** `overrides/resourcepacks/atm10a_26_4_1_registry_item_models.zip` (clean-room model/atlas compatibility pack enabled automatically via `overrides/options.txt`).
-- **Pinned build:** Minecraft `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), `horizon-mixins` `4b21053`.
-- **Standalone & legally clean:** Zero CurseForge/ARR `.jar` files bundled; clean-room ports carry MIT license + original procedural art, OSS ports preserve upstream `LICENSE`/`NOTICE` attributions. The only remaining `[[jar]]` entries are two third-party Modrinth-hosted registry mods (`create_rs` for Create 6.0.10 ARR assets and `towns_and_towers_horizon` for CC-BY-NC-ND-4.0 data), auto-fetched by Horizon Launcher `0.2.168+`.
+- **Tested build:** Minecraft `26.4.1`, **Horizon Nightly `2026-12-31 · b7fad5b`** (`274/274` native mods compiled in `150.5 s`, Vulkan world boot rendered `111` frames with `error: null`).
+- **Known upstream notes on `b7fad5b`:** `refined_storage_horizon` is temporarily omitted until a `26.4.1`-compatible release is published to the registry; `ae2_horizon 0.8.7-preview.14` installs cleanly but faults on `Load` (`Registrar::provide_item_capability` changed); `controlling`, `extremesoundmuffler`, and `nochatrestrictions` are skipped pre-build until their packages record API-uses metadata.
+- **Standalone & legally clean:** Zero CurseForge/ARR `.jar` files bundled; clean-room ports carry MIT license + original procedural art, OSS ports preserve upstream `LICENSE`/`NOTICE` attributions. The only remaining `[[jar]]` entries are third-party Modrinth-hosted registry mods (`create_rs` and `towns_and_towers_horizon`), auto-fetched by Horizon Launcher `0.2.168+`.
 
 ## Attribution & Disclaimer
 
@@ -26,6 +27,14 @@ source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
 icon = "icons/horizon_skybound.png"
 categories = ["kitchen-sink", "technology", "adventure"]
 tags = ["skybound", "aeronautics", "tech", "magic", "kitchen-sink", "exploration"]
+
+[[versions]]
+version = "0.5.0-alpha.2"
+published = "2026-12-31"
+game = "26.4.1"
+file = "horizon_skybound-0.5.0-alpha.2.hpack"
+sha256 = "63e9adce5b5ccd0811f6806ea820d125235aad0334d554feb3c01dfb35be41cc"
+changelog = "Fix compatibility for Horizon Nightly 2026-12-31 (b7fad5b): temporarily omit refined_storage_horizon (2.1.7/2.1.9 fail Registrar::block_container Wasm layout on all 26.4.1 builds), bump 18 third-party pins to latest registry versions (incl. botanypots_wasm 0.2.10, ae2_horizon 0.8.7-preview.14, ench_desc 1.0.9, mekanism_horizon 0.7.0, actuallyadditions 0.2.76), and include newly live Dawnforger mods (create_redline 0.1.4, effectgrid 1.0.0, lumenlance 0.5.0). Verified 6/6 WASM install, 274/274 native build, and 111-frame Vulkan smoke boot on b7fad5b."
 
 [[versions]]
 version = "0.5.0-alpha.1"
