@@ -1,0 +1,36 @@
+id = "struts"
+kind = "native-mod"
+name = "Strut Your Stuff"
+summary = "Strut Your Stuff — unofficial Horizon port (MIT) for ATM10 Aeronautics (68% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Strut Your Stuff](https://modrinth.com/mod/strut-your-stuff) by **Cake** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**68%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Strut Your Stuff (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior: girder strut validation, geometry, clipping math, cable sag, connection graph, structure block cleanup, and break_strut payload handling.
+
+**Known alpha gaps:**
+- No custom BlockEntityRenderer / procedural mesh quad-clipping or cap extrusion (StrutBlockEntityRenderer, StrutModelManipulator, StrutPlaneClipper, CapAccumulator, BakedQuadHelper, DiffuseHelper, IAntiClippedShadowLighter)
+- No client outline rendering or placement preview (Microliner, LevelStrutOutlineStore, DefaultStrutConnectionShape, CableStrutConnectionShape, StrutInteractionHandler, StrutPlacementEffects)
+- No Flywheel instanced rendering compat (com.cake.struts.compat.flywheel.*)
+- No Create contraption/wrench Java mixins (StrutTransformCompat, StrutWrenchCompat, StrutRenderSystemAccessor)
+- No sable-companion sublevel coordinate/transform integration (no Sable physics engine in Horizon 0342a42)
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Cake", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/struts.png"
+categories = ["decoration", "utility"]
+tags = ["atm10a", "port", "decoration", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "struts-0.1.0-alpha.1.hmod"
+sha256 = "1fb854c3ba355901e8cb21ff77a57b24d846e703d56ec620207a9d2437d7949b"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

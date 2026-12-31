@@ -1,0 +1,36 @@
+id = "simulatedcoasters"
+kind = "native-mod"
+name = "Create: Coasters Simulated"
+summary = "Create: Coasters Simulated — unofficial Horizon port (MIT) for ATM10 Aeronautics (36% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Create: Coasters Simulated](https://modrinth.com/mod/create-coasters-simulated) by **silvergold** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**36%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Create: Coasters Simulated (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Sable sub-level rigid-body physics absent in Horizon 0342a42 (physics_block_properties, floating_materials, balloon lift tether, cart track-guide/rail-stabilizer constraints, rivet free-offset sub-levels, universal drag compensation)
+- Create kinetic shaft network and create:sequenced_assembly / Create ingredients absent (replaced with vanilla fallback shaped recipes; data/create tags omitted to prevent foreign namespace collisions)
+- Flywheel instanced shaders (bent_rail.vert/.glsl) and neoforge:obj dynamic curved track/chain-lift/cart-bogie mesh rendering unsupported in Horizon 26.4.1 (neoforge:obj model JSONs skipped during extraction)
+- 52 upstream Mixin bytecode patches, 3 Ponder NBT scenes, client Bezier handle/tilt/lift gizmo HUD, and 20+ client/server edit payloads not ported
+- Runtime CoasterNetwork graph (anchor links, dyes, train couplings, rivet angles) is in-memory only and not yet persisted to world SavedData
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["silvergold", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/simulatedcoasters.png"
+categories = ["technology", "transportation"]
+tags = ["atm10a", "port", "technology", "transportation"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "simulatedcoasters-0.1.0-alpha.1.hmod"
+sha256 = "5f2fc6991a33fd004811cb29ecbf996e16888ee6a933555150390bb9d5bac848"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
