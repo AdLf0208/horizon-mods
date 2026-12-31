@@ -1,0 +1,36 @@
+id = "mysticalautomation"
+kind = "native-mod"
+name = "Mystical Automation"
+summary = "Mystical Automation — unofficial Horizon port (MIT) for ATM10 Aeronautics (78% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Mystical Automation](https://blakesmods.com/mystical-automation) by **BlakeBr0** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**78%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Mystical Automation (MIT) by BlakeBr0: all 7 automation machines (Infuser, Crafter, Farmer, Fertilizer, Enchanternator, Infusion Altarnator, Awakening Altarnator) with solid-fuel energy buffers, upgrade tiers, farmer recipes, and hopper automation.
+
+**Known alpha gaps:**
+- Soft dependencies mysticalagriculture and mysticalagradditions are not yet ported: 7 machine crafting recipes, inferium_seeds_tier_0..6 farmer recipes (all 14 gated cleanly in src/optional_data.rs via Hooks::data_pack_files), Infuser essenc
+- assets/mysticalagriculture/patchouli_books/ guide entries are excluded to avoid claiming mysticalagriculture's namespace; Patchouli is not present in Horizon.
+- Fake ghost recipe filter grids (SetFakeRecipeSlotPayload, ReloadIngredientCachePayload) and JEI/CraftTweaker integrations are not yet ported; Crafter/Altarnators/Enchanternator match directly from real input slots instead of separate ghost 
+- Horizon 0342a42 registers ModEnergyBuffer.capacity statically (80,000 FE) per block type rather than dynamically per block entity instance on upgrade tier change; internal EnergyBuffer tracks upgraded capacity in NBT ('Energy').
+- Infuser input slot limit uses vanilla stack max (64) rather than upstream's 512, and Infuser/Farmer default SelectedIndex=5 / SelectedLevel=1 on fresh NBT for standalone usability (upstream Java defaults int fields to 0 until clicked).
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["BlakeBr0", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/mysticalautomation.png"
+categories = ["magic", "technology"]
+tags = ["atm10a", "port", "magic", "technology", "mystical"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "mysticalautomation-0.1.0-alpha.1.hmod"
+sha256 = "e035832eae766e4fdc03be27269863de0a6bb338869f8ed8dd3d225f3816de86"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

@@ -1,0 +1,36 @@
+id = "mysticalcustomization"
+kind = "native-mod"
+name = "Mystical Customization"
+summary = "Mystical Customization — unofficial Horizon port (MIT) for ATM10 Aeronautics (80% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Mystical Customization](https://blakesmods.com/mystical-customization) by **BlakeBr0** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**80%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Mystical Customization (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No mysticalagriculture / cucumber Horizon port exists yet, so there is no cross-mod IMysticalAgriculturePlugin registry to mutate; engine seeds Mystical Agriculture 8.0.29 built-in 6 CropTiers and 2 CropTypes for validation and command pari
+- Horizon ConfigFiles is WorldOnly, so config/mysticalcustomization/ loads in server_started instead of pre-freeze register(); config-defined crops cannot dynamically register block/seed/essence registry entries at startup.
+- Horizon 0342a42 lacks Java Block instanceof FarmBlock inspection; HostProbe::is_farmland approximates it via registered non-air block check plus farmland / *_farmland path matching.
+- LazyIngredient item components are validated as JSON objects with valid ResourceId keys (allowing '!' negation prefix) rather than full Minecraft DataComponentMap.CODEC typed value validation.
+- CropTier textColor (ChatFormatting) is omitted because no Mystical Agriculture tooltip consumer exists yet.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["BlakeBr0", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/mysticalcustomization.png"
+categories = ["magic"]
+tags = ["atm10a", "port", "magic", "mystical"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "mysticalcustomization-0.1.0-alpha.1.hmod"
+sha256 = "7df2de069191d968f947cdf9c2507097d02582cef3056cd09a352c06799d3506"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
