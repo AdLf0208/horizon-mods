@@ -1,0 +1,38 @@
+id = "draconicevolution"
+kind = "native-mod"
+name = "Draconic Evolution"
+summary = "Draconic Evolution — clean-room Horizon rewrite for ATM10 Aeronautics (42% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Draconic Evolution** (`draconicevolution`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Draconic Evolution](https://www.curseforge.com/minecraft/mc-mods/draconicevolution)
+
+**Port parity:** ~**42%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Draconic Evolution. Clean-room Rust rewrite with 100% original standalone clean-room assets matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Custom GUIs/menus for machines, cores, reactor, chest, flow gates, dislocator, and modular item grid are not implemented (status/control via right-click chat and commands).
+- In-world multiblock scanning and formation (Energy Core sphere, Reactor stabilizer/injector ring, Fusion injector item consumption/output, Portal frame activation) are not yet wired to chunk blocks.
+- Custom GLSL shaders (50), animated 3D item/tile renderers (82 classes), and custom particle classes (34) are not ported; 46 upstream codechickenlib:class item models and 18 dummy BER blockstates are replaced with clean-room JSON models/over
+- Chaos Island / End Comet worldgen (Mixin-based EndIslandDensityFunctionMixin / TheEndBiomeSourceMixin) and full multi-phase DraconicGuardianEntity AI are not ported.
+- Live modular armor/tool effects (creative/elytra flight, shield interception, AOE mining, tree harvest, projectile modifiers, magnet, auto-feed) and Curios slots (no Curios API in Horizon 0342a42) are not ported.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/draconicevolution.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "clean-room", "game-mechanics"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "draconicevolution-0.1.0-alpha.1.hmod"
+sha256 = "41a5ad57d063678395c45cf8089845e35570435fc8f5f642da7d9dbd1162c001"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

@@ -1,0 +1,38 @@
+id = "craftingtweaks"
+kind = "native-mod"
+name = "Crafting Tweaks"
+summary = "Crafting Tweaks — clean-room Horizon rewrite for ATM10 Aeronautics (93% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Crafting Tweaks** (`craftingtweaks`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Crafting Tweaks](https://mods.twelveiterations.com/minecraft/craftingtweaks)
+
+**Port parity:** ~**93%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Crafting Tweaks (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Horizon 0342a42 screen_init_post_v2 only populates event.children on title and paused screens (not crafting/inventory screens) and does not allow mutating child bounds, so hide_vanilla_crafting_guide and vanilla_crafting_guide_offset_x/y ca
+- ARR_USE_JAR policy: upstream assets/craftingtweaks/gui.png and lang files are never copied into mod/assets/ or .hmod; buttons use clean-room Horizon native button art with glyph labels (R, =, X) and runtime en_us translations via ClientHost
+- ScreenWidget in Horizon 0342a42 does not expose a tooltip field yet, so tooltip.craftingtweaks.* clean-room keys are registered in translations but not rendered on hover.
+- Compressing outside an open crafting grid (compress_requires_crafting_grid=false) and multi-stack CompressAll across separate inventory slots are not supported without a server-side custom packet equivalent to Balm/NeoForge CompressMessage;
+- Compat grid definitions for extendedcrafting, storagenetwork, toms_storage, and disabled-by-default ae2 are registered (incl. extendedcrafting:advanced_auto_table buttonOffsetY=36), but depend on those mods exposing matching Horizon menu_ki
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/craftingtweaks.png"
+categories = ["decoration", "utility"]
+tags = ["atm10a", "port", "clean-room", "decoration", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "craftingtweaks-0.1.0-alpha.1.hmod"
+sha256 = "31bd2a4b8367bb8765289869bc298edf2a2155756f668b1e5476d66a039dfc07"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
