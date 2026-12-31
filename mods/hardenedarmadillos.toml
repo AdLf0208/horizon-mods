@@ -1,0 +1,38 @@
+id = "hardenedarmadillos"
+kind = "native-mod"
+name = "Hardened Armadillos"
+summary = "Hardened Armadillos — clean-room Horizon rewrite for ATM10 Aeronautics (97% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Hardened Armadillos** (`hardenedarmadillos`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Hardened Armadillos](https://www.curseforge.com/minecraft/mc-mods/jumpy-boats)
+
+**Port parity:** ~**97%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Hardened Armadillos (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior: disables periodic scute shedding and brushing on armadillos, adds 1-3 scutes on kill, and adds a clean-room scute tooltip.
+
+**Known alpha gaps:**
+- No JEI plugin API in Horizon 0342a42 (HardenedArmadillosJeiPlugin); replaced with a clean-room client item_tooltip on minecraft:armadillo_scute using TextStyle.color = "#FFC864" + u32::MAX.
+- ARR_USE_JAR: upstream assets/hardenedarmadillos/lang/en_us.json string is NOT copied into the .hmod; tooltip and /hardenedarmadillos text are original clean-room wording.
+- If a dispenser fires a brush on an armadillo in a dimension where host.living(entity) returns None or entity bounding-box queries miss an edge position, loot_table_load/loot_drops still guarantee 0 scute drops (though brush durability/sound
+- cargo-horizon-mod check <file.hmod> reports `not found by SHA-512` for the [[jar]] entry even though the exact verified jar exists in ~/.local/share/horizon/jars/; project-level `cargo-horizon-mod check` and `texture_audit.py` both pass wit
+- cargo-horizon-mod check staging quirk in Horizon 0342a42 strips horizon-mod-api from [dependencies] but leaves [dev-dependencies]; FakeHost tests live in sibling crate tests/host/ so mod/Cargo.toml stays clean for offline check and native-b
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/hardenedarmadillos.png"
+categories = ["equipment"]
+tags = ["atm10a", "port", "clean-room", "equipment"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "hardenedarmadillos-0.1.0-alpha.1.hmod"
+sha256 = "4bf13c878fce51756821eae74fb8789f1a211930a09cf5c5fd4ebc27bd023f9e"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
