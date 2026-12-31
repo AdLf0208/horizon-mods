@@ -32,10 +32,10 @@ Ported by sparticle.
 Upstream Capes is Copyright (C) CaelTheColher, LGPL-2.1-only. This port carries
 the upstream license and credit per the port policy.
 
-Pinned to Horizon f00125f and horizon-mixins e59da909; exact 1:1 Rust port
+Pinned to Horizon 66610a21 (26.4.1); exact 1:1 Rust port
 tested against those revisions. Source: https://github.com/Sparticle62ops/horizon-capes
 """
-authors = ["CaelTheColher", "sparticle"]
+authors = ["sparticle"]
 owners = ["Sparticle62ops"]
 owner_ids = [209812745]
 license = "LGPL-2.1-only"
@@ -43,6 +43,14 @@ source = "https://github.com/Sparticle62ops/horizon-capes"
 icon = "icons/capes.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "capes.hmod"
+sha256 = "e5ff44ffc2a66346d87671d29909fe9519c6d70c60f592b3a4cffe4636db7876"
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21)."
 
 [[versions]]
 version = "1.0.0"
