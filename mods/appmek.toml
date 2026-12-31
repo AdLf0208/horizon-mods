@@ -1,0 +1,38 @@
+id = "appmek"
+kind = "native-mod"
+name = "Applied Mekanistics"
+summary = "Applied Mekanistics — clean-room Horizon rewrite for ATM10 Aeronautics (66% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Applied Mekanistics** (`appmek`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Applied Mekanistics](https://github.com/AppliedEnergistics/Applied-Mekanistics#readme)
+
+**Port parity:** ~**66%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Applied Mekanistics (See GitHub repository for details). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Live AE2 ME network integration (MekanismKeyType, ChemicalHandlerFacade, GenericStackChemicalStorage, external/import/export strategies) awaits Horizon ports of ae2 and mekanism.
+- Live ChemicalP2PTunnelPart cable placement/transfer awaits ae2's part host system (exact split+spillover distribution math is ported and exposed via /appmek p2p).
+- Live QioSupport block capability hook on mekanism:qio_dashboard awaits mekanism and ae2 ports (security+capacity adapter model and QIO frequency label formatter are ported in rules.rs).
+- Portable Chemical Cell AE2 terminal GUI screen (AMMenus.PORTABLE_CHEMICAL_CELL_TYPE) and AMChemicalStackRenderer are replaced by ItemPart tooltips (including supported AE2 upgrade cards), fullness bar, right-click summary, and /appmek comma
+- 11 crafting recipes + 11 recipe-unlock advancements referencing ae2/mekanism are gated via Hooks::data_pack_files on host.mods() (0 injected standalone, 20 when ae2 is loaded, 22 when ae2+mekanism are loaded); 30 AE2 custom recipes (20 ae2:
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/appmek.png"
+categories = ["storage", "technology"]
+tags = ["atm10a", "port", "clean-room", "storage", "technology"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "appmek-0.1.0-alpha.1.hmod"
+sha256 = "e9aebb0aadb57b763c14f95c60a4a8c401ba4e00641dc63ac610638ac2f8d5b3"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

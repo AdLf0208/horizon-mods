@@ -1,0 +1,38 @@
+id = "xycraft_world"
+kind = "native-mod"
+name = "XyCraft World"
+summary = "XyCraft World — clean-room Horizon rewrite for ATM10 Aeronautics (80% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **XyCraft World** (`xycraft_world`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [XyCraft World](https://github.com/Soaryn/XyCraftTracker/issues)
+
+**Port parity:** ~**80%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of XyCraft World (All rights reserved). Clean-room Rust rewrite of all 332 blocks, 12 items, redstone RGB lamps, dyeable RGB glass, immortal blocks, Xychorium ore XP, geyser specs, and atmosphere volume cache.
+
+**Known alpha gaps:**
+- Connected-texture blocks render using single-tile clean-room overlays instead of dynamic 47-state neighbor-stitched CTM.
+- OBJ/composite lamp and geyser shapes are clean-room vanilla element approximations matching hitboxes and dye colors rather than raw OBJ meshes.
+- Custom Java structure types (xycraft_world:surface_geyser_type, xycraft_world:cave_geyser_type, harvestable_node_set) are not yet ported to Horizon StructureType generators.
+- Custom torch particles (aluminum_flame, copper_flame) and animateTick flame/smoke spawning are not yet wired.
+- Sided lamps (cube/flush/lantern/pillar/pole) lack placement mounting direction auto-detect, XL wrench toggle, and xycraft_core IColorable/IWrenchBlock capabilities.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/xycraft_world.png"
+categories = ["worldgen"]
+tags = ["atm10a", "port", "clean-room", "worldgen", "xycraft"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "xycraft_world-0.1.0-alpha.1.hmod"
+sha256 = "6a0f0619efd4d315102180b9b99becb8a59f34131c29418680a058fb543211ff"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

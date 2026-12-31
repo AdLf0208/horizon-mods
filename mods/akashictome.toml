@@ -1,0 +1,40 @@
+id = "akashictome"
+kind = "native-mod"
+name = "Akashic Tome"
+summary = "Akashic Tome — clean-room Horizon rewrite for ATM10 Aeronautics (90% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Akashic Tome** (`akashictome`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Akashic Tome](https://github.com/Vazkii/AkashicTome)
+
+**Port parity:** ~**90%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Akashic Tome (Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Java IModdedBook marker interface has no cross-mod Horizon Rust equivalent (covered via ConfigHandler default whitelisted_items and whitelisted_names).
+- TomeScreen 3D rotating BookModel animation replaced by a clean-room 2D centered book picker grid via mod_screen_open + DrawContext; hide_book_render setting is registered in Options > Mods but has no 3D book model to toggle.
+- Server ConfigHandler options (all_items, whitelisted_items, whitelisted_names, blacklisted_mods, blacklisted_items, mod_aliases) use exact upstream defaults in rules::Config; runtime TOML file override not yet wired.
+- Tooltip and picker mod headers use title-cased mod namespaces because ModList display names are not exposed via Host.
+- data/akashictome/recipe/tome.json uses minecraft:bookshelf directly because #c:bookshelves is undefined in standalone Horizon 26.4.1.
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/akashictome.png"
+categories = ["utility"]
+tags = ["atm10a", "port", "clean-room", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "akashictome-0.1.0-alpha.1.hmod"
+sha256 = "0ce5cff866e26f4ba30dc8c6ad4d79b1bc19d7a6a771286de3a463787f40a5cb"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
