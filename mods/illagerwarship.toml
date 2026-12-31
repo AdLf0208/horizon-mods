@@ -1,0 +1,32 @@
+id = "illagerwarship"
+kind = "native-mod"
+name = "Illager-Warship"
+summary = "Illager-Warship — unofficial Horizon port (AFL-3.0) for ATM10 Aeronautics (98% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Illager-Warship](https://www.curseforge.com/minecraft/mc-mods/illager-warship) by **Wario** (licensed `AFL-3.0`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**98%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Illager-Warship (Academic Free License v3.0). Adds the ocean Illager Warship jigsaw structure (25x48x48 warship with illager crew and loot).
+
+**Known alpha gaps:**
+- Horizon 0342a42's `place template` drops all `minecraft:decorated_pot` block entity fields (`sherds`, `item`, `components`) for the 8 decorated pots in `warshipfix.nbt` (and `illager-warship.nbt`), regardless of whether `sherds` is 1.20.1 l
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Wario", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "AFL-3.0"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/illagerwarship.png"
+categories = ["magic"]
+tags = ["atm10a", "port", "magic", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "illagerwarship-0.1.0-alpha.1.hmod"
+sha256 = "09024e5bd10e0a7b5a4afb8d7b96455e7f3191e2f1aecfc1bb1318bad461236b"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

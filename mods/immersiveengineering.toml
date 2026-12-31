@@ -1,0 +1,38 @@
+id = "immersiveengineering"
+kind = "native-mod"
+name = "Immersive Engineering"
+summary = "Immersive Engineering — clean-room Horizon rewrite for ATM10 Aeronautics (34% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Immersive Engineering** (`immersiveengineering`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Immersive Engineering](https://minecraft.curseforge.com/projects/immersive-engineering/)
+
+**Port parity:** ~**34%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial standalone Horizon port of Immersive Engineering. Clean-room Rust rewrite with 100% original synthesized pixel art assets.
+
+**Known alpha gaps:**
+- 118/390 upstream blockstates and 284/691 item models declared (decorative slabs/stairs/walls/signs/cloth/turrets/conveyor variants/shaders/manual items remaining)
+- 4/17 multiblock 3D formation patterns implemented (Coke Oven, Crude Blast Furnace, Improved Blast Furnace, Alloy Kiln); remaining 13 controllers are registered without full assembly validators
+- 4 legacy pre-1.21.1 item IDs (faraday_suit_head/chest/legs/feet) have no upstream lang entries or data recipes; kept with clean-room model redirects to real armor_faraday_* textures for compatibility with tests/logic
+- Client-side catenary wire rendering, custom OBJ/composite/split geometry fidelity, Engineer's Manual GUI, machine screens/menus, and custom entities/projectiles (Commando/Fusilier/Bulwark/revolver/railgun/chemthrower) not yet ported
+- Wire network/capacitor/machine/core-drill state is in-memory only; BlockEntity NBT save/load persistence across restarts not yet wired
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/immersiveengineering.png"
+categories = ["technology"]
+tags = ["atm10a", "port", "clean-room", "technology"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "immersiveengineering-0.1.0-alpha.1.hmod"
+sha256 = "d6c2ee74f9ca1e7b5e2f54f05e196a6b9ebd5ac1937e7351d413f387e7cc3b95"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

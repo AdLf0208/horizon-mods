@@ -1,0 +1,35 @@
+id = "integratedscripting"
+kind = "native-mod"
+name = "IntegratedScripting"
+summary = "IntegratedScripting — unofficial Horizon port (MIT) for ATM10 Aeronautics (66% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [IntegratedScripting](https://www.curseforge.com/minecraft/mc-mods/integrated-scripting) by **rubensworks (aka kroeser)** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**66%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of IntegratedScripting (MIT). Clean-room Rust rewrite with a sandboxed JavaScript-subset engine matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- GraalJS JVM runtime (29MB META-INF/packageddependencies/*.jar) replaced by clean-room pure-Rust ECMAScript-subset interpreter (mod/src/js.rs); lacks full ES2023 features (classes, try/catch, regex literals, async/await, closures mutating ou
+- IntegratedDynamics dependency integration deferred (integrateddynamics not ported in standalone Horizon): ScriptVariableFacade Variable Card binding, Display Panel rendering, data/integrateddynamics/tags/item/parts.json, all 5 upstream reci
+- ContainerScreenScriptingDrive and ContainerScreenTerminalScripting multiline IDE GUI screens are not ported; Scripting Drive uses direct right-click disk insert/extract/break recovery (with pop_resource drop fallback) and Scripting Terminal
+- OS file WatchService hot-reload for external edits under <world>/integratedscripting/disks/ is not wired; scripts and dirty .stdout/.stderr logs load on server_started and flush atomically on world_saved / WorldCloseFinal.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["rubensworks (aka kroeser)", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/integratedscripting.png"
+categories = ["technology"]
+tags = ["atm10a", "port", "technology"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "integratedscripting-0.1.0-alpha.1.hmod"
+sha256 = "e18cebc7855947d66587c95a211d821403f0a1ed2ad7f157b5cb8a2a2e1bac2f"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
