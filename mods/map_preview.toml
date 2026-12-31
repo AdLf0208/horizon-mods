@@ -30,6 +30,14 @@ tags = ["maps", "tooltip", "inventory", "preview", "client-side"]
 screenshots = ["screenshots/map_preview/1.jpg", "screenshots/map_preview/2.jpg"]
 
 [[versions]]
+version = "2.0.12"
+published = "2026-12-30"
+game = "26.4.1"
+file = "map_preview-2.0.12.hmod"
+sha256 = "6d8e37a8abcb59acae0a4cc014c72be4f2aea4459c4e2660170aba8844767942"
+changelog = "Faster and sharper in the default \"As map item\" style: its tilted maps are drawn as GPU textures too and use every pixel of the map at High resolution, and maps that haven't changed are no longer read again every tick (contributed by FitchWorks, selfmonoraque5/map-preview#5). With 29 maps in the inventory, about 35% less CPU time per frame. Built for Nightly 2026-12-30 66610a2 (Minecraft 26.4)."
+
+[[versions]]
 version = "2.0.11"
 published = "2026-12-26"
 game = "26.4.1"
