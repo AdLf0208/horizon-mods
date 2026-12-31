@@ -1,0 +1,45 @@
+id = "manhunt"
+kind = "mod"
+name = "Manhunt"
+summary = "One player runs, the others hunt them. Kill the dragon before they get you, alone or with friends."
+description = """
+**Kill the dragon before they kill you.** One player runs, the others hunt them with a compass that points at the runner.
+
+- **With friends:** click [Play with friends] in the chat. The runner gets a head start while the hunters wait in the dark, then the hunt is on.
+- **Or alone:** click [Play alone], and the game sends players of its own after you. They run, dig through your walls, climb up to you, and get better gear as the hunt goes on.
+- **A compass that tells you more:** how far the runner is, and where they left through a portal.
+- **Tension:** a timer at the top, and the runner hears their heart when a hunter is near.
+- **Caught runners join the hunters,** so nobody waits. Several can run at once.
+
+**Your rules:** head start, lives, how many hunters the game plays (up to 10, with friends too), whether they dig, and a time to survive instead of the dragon for a short game.
+
+`/manhunt runner <player>` and `/manhunt hunter <player>` choose the sides, `/manhunt stop` ends it. Alone you choose how many come: `/manhunt solo 5`. In English and French.
+
+**Multiplayer:** only the host needs the mod; everyone else can join without it.
+
+Its code and art are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/manhunt"
+icon = "icons/manhunt.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["minigame", "adventure"]
+tags = ["manhunt", "speedrun", "hunters", "challenge", "multiplayer", "server-side"]
+screenshots = ["screenshots/manhunt/hunters.jpg", "screenshots/manhunt/close.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "manhunt-1.0.0.hmod"
+sha256 = "cb6de4fcf9ff52d85366800f5b67dbeef3e82bf6a2e74302bba777bd61b210d4"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srImH8j1XFg0RNKyyyVCK0sAR7WgZTPJD29bI86oZ552BekCrrb7pRzMoFy2+1wS8N0V+6WgdRLy8Z23lUjagW/gE=
+trusted comment: timestamp:1798705063	file:manhunt-1.0.0.hmod	hashed
+EZy1PmX+AILxcCTkwdwoiXpmYdBvu5rkgVTx72HZIyCpYUjrHNj8W1Da8kmccxTtvvMZ6Aub2O75s7nh2SWaAw=="""
+changelog = "First version."
+
