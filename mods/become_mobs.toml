@@ -1,0 +1,48 @@
+id = "become_mobs"
+kind = "mod"
+name = "Morph: Become Any Mob"
+summary = "Kill a mob, become it: its body, size, health and powers. Fly as a parrot, climb as a spider, explode as a creeper."
+description = """
+**Kill a mob, and you can become it.** Press G, pick a form, and you are the mob: its body, its size, its health and what it can do.
+
+- **89 forms,** from the bat to the warden: every mob but the Ender Dragon.
+- **They play differently:** parrots and bees fly, spiders climb walls, fish breathe water, blazes don't burn, horses are fast, cats land softly.
+- **Powers, with H:** explode as a creeper, teleport as an enderman, throw fireballs as a ghast, summon fangs as an evoker, boom as a warden, lay an egg as a chicken…
+- **Players too:** kill another player and you can take their skin and their name tag. Who is who? (The chat keeps your own name.)
+- **Hide in plain sight:** the others see a real mob with no name above it, and monsters leave you alone until you hit one.
+- **Find them all:** your forms are kept with the world. In creative you have them all at once.
+
+**Your keys:** G and H can be changed in Options > Controls.
+
+**Your rules:** powers, flight, whether mobs ignore you, whether players are forms, and every form from the start.
+
+In English and French.
+
+**Multiplayer:** every player who joins needs the mod too. Perfect for hide and seek.
+
+Its code and art are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/become_mobs"
+icon = "icons/become_mobs.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "mobs", "game-mechanics"]
+tags = ["morph", "shapeshift", "transform", "mobs", "identity", "powers"]
+screenshots = ["screenshots/become_mobs/forms.jpg", "screenshots/become_mobs/menu.jpg", "screenshots/become_mobs/ravager.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "become_mobs-1.0.0.hmod"
+sha256 = "be5993cc0144c073386bbe8f3783bd5125777b3afcd37eb902ab77cdd9c17dc7"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIhaWafdR8zbVFwL3AO7G9qGhDUcszGlSla5GuRs+wspAyJTw5/O7w81ykJy4EyfNoYWRe7Jsgn5JgM8jpBJ6IwE=
+trusted comment: timestamp:1798704659	file:become_mobs-1.0.0.hmod	hashed
+EoojpB4Ojfw8TDUOGmlXxw992Arpl6v4tXsG26tULyO9WINho5JYCXeABvCkqeRPDVYKnGDVl9r/EwcV47GsDQ=="""
+changelog = "First version."
+
