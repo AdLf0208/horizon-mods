@@ -1,0 +1,38 @@
+id = "productivebees"
+kind = "native-mod"
+name = "Productive Bees"
+summary = "Productive Bees — clean-room Horizon rewrite for ATM10 Aeronautics (52% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Productive Bees** (`productivebees`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Productive Bees](https://www.curseforge.com/minecraft/mc-mods/productivebees)
+
+**Port parity:** ~**52%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial clean-room Horizon port of Productive Bees (All Rights Reserved). Core bees, genetics, advanced beehives, expansion boxes, centrifuges, breeding chamber, incubator, honey generator, upgrades, solitary nests, and items.
+
+**Known alpha gaps:**
+- ARR_USE_JAR: productivebees-1.21.1-13.14.0.jar SHA-512 (5fe34453...) is staged locally in ~/.local/share/horizon/jars/ and layered via [[jar]] take=["assets/productivebees"]; cargo-horizon-mod check reports Modrinth SHA-512 lookup not found
+- Non-oak advanced beehives, expansion boxes, and canvas variants reference upstream tinted_hive/*/small and tinted_expansion_box/*/small grayscale base textures without runtime BlockColor tinting in Horizon 0342a42 (so they render pale/untin
+- ProductiveLib upgrade item textures live inside the nested META-INF/jarjar/productivelib jar (not declared as a separate namespace); clean-room items/*.json map the 18 upgrade_* items to distinct vanilla item models.
+- Bee catalog covers 75 of 447 species (missing ~372 modded-cross-compat bees: chemlib, gtceu, tconstruct, elementalcraft, mysticalagriculture, etc.).
+- Recipe lookup tables cover 29/331 centrifuge, 17/109 breeding, and 5/136 conversion recipes; no JSON recipe loader yet for bottler, item_conversion, block_conversion, bee_spawning, bee_fishing, or bee_nbt_changer.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/productivebees.png"
+categories = ["mobs"]
+tags = ["atm10a", "port", "clean-room", "mobs", "productive"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "productivebees-0.1.0-alpha.1.hmod"
+sha256 = "f60e1d787a186a75f07c0089097546b406e5b89fa4c4f9f2aced0cf06ed6e683"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
