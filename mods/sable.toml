@@ -1,0 +1,38 @@
+id = "sable"
+kind = "native-mod"
+name = "Sable"
+summary = "Sable — clean-room Horizon rewrite for ATM10 Aeronautics (40% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Sable** (`sable`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Sable](https://github.com/ryanhcode/sable/issues)
+
+**Port parity:** ~**40%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Sable (PolyForm Shield License 1.0.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No bytecode Mixins in Horizon 0342a42: true isolated sub-level plot chunks, block interaction inside moving sub-levels, entity riding/sticking/walking on rotated sub-levels, and sign/container/enchanting redirects cannot be replicated.
+- Full Rapier 3D rigid-body voxel-to-voxel and sub-level-to-world mesh collision (bundled sable_rapier native library) is approximated with deterministic pure-Rust rigid-body integration, floor contact, and iterative fixed/rotary joint projec
+- Veil/Flywheel GLSL shaders and custom instanced sub-level rendering (bundled veil jar) are replaced with minecraft:block_display proxy entities (capped at 256 per sub-level, pose-deduplicated).
+- Custom contraption camera rotation/zoom types and UDP high-frequency snapshot interpolation networking are not available via Horizon 0342a42 hooks.
+- Upstream Create/ComputerCraft/etc. compatibility mixins (frogports, schematics, belts, deployers, mechanical arm, super glue, tracks) are out of scope for standalone sable.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/sable.png"
+categories = ["technology", "worldgen"]
+tags = ["atm10a", "port", "clean-room", "technology", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "sable-0.1.0-alpha.1.hmod"
+sha256 = "1a657557d2f842155302acc3081f8798c1bac0ab48da1283205aa54f1ab0edb7"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

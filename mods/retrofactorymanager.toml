@@ -1,0 +1,36 @@
+id = "retrofactorymanager"
+kind = "native-mod"
+name = "Retro Factory Manager"
+summary = "Retro Factory Manager — unofficial Horizon port (MIT) for ATM10 Aeronautics (72% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Retro Factory Manager](https://github.com/breakinblocks/RetroSFM) by **Saereth** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**72%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Retro Factory Manager (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Upstream depends on Super Factory Manager (`sfm`) client registry `SFMTextEditors.REGISTRY_ID`, `ISFMTextEditorRegistration`, and `SFMConfig.CLIENT_TEXT_EDITOR_CONFIG`, none of which exist in Horizon 0342a42.
+- Horizon 0342a42 only exposes `screen` / `menu_screen` hooks tied to a mod block or content menu, not arbitrary standalone client Screen classes (`RFMBlueprintEditorScreen`, `RFMEditorSwitcher.PickerScreen`).
+- Visual mouse drag-and-drop canvas rendering, item-index autocomplete popup, and SFM config screen button tweaks (`RFMEditorConfigScreenTweaks`) are therefore replaced with the full `/rfm` command workflow (23 subcommands) until `sfm` and st
+- `SfmlImporter` uses a clean-room Rust tokenizer/parser instead of `ca.teamdman.sfml.program_builder.ProgramBuilder`; complex nested parenthesized boolean expressions stay in `use_text` mode and complex WITH/WITHOUT tag trees are noted & dro
+- `horizon-mod check` stages `Cargo.toml` without stripping `[dev-dependencies]` SDK path deps (cargo-horizon-mod `dev.rs:800`), so FakeHost SDK tests live in `tests/fake_host/` rather than `mod/Cargo.toml`.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Saereth", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/retrofactorymanager.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "game-mechanics"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "retrofactorymanager-0.1.0-alpha.1.hmod"
+sha256 = "5ec6884272cd6a777f16f30744c8992d5c3da8791f94434baf220b43d0c4cc3d"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
