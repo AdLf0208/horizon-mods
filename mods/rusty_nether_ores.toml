@@ -1,0 +1,39 @@
+id = "rusty_nether_ores"
+kind = "native-mod"
+name = "Rusty Nether Ores"
+summary = "Ores in the Nether that explode when mined and anger nearby pigmen."
+description = """
+# Rusty Nether Ores
+
+Nether ore veins that can explode when mined and anger the piglins nearby.
+
+Based on [Nether Ores](https://github.com/skyboy/NetherOres) by PowerCrystals and skyboy. The original was read, decompiled, to learn how it behaves. The Rust code and the textures here are new; none of the original's code or art is included.
+"""
+authors = ["Jonathan Stoff (@JonathanLStoff)", "Taylor Gratzer (@Nickardson)", "Rekkit Contributors"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "MIT"
+source = "https://github.com/JonathanLStoff/rusty_nether_ores"
+icon = "icons/rusty_nether_ores.png"
+screenshots = ["screenshots/rusty_nether_ores/01_nether_ores_showcase.png", "screenshots/rusty_nether_ores/02_creative_inventory.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["technology"]
+tags = ["port", "horizon", "rekkit"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "rusty_nether_ores-0.1.1.hmod"
+sha256 = "a98a3b101cc251f434143a4a27901d1cf46dda984a3e4f069716f0e2f4c24982"
+changelog = """
+Initial Horizon registry release.
+
+Pinned to Horizon `66610a21ef0f` / mixins `4b21053b` for Minecraft 26.4.1 (sha256 `a98a3b101cc251f434143a4a27901d1cf46dda984a3e4f069716f0e2f4c24982`).
+"""
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTRsaOO0GuKpcv29ZIagedSuFbNBSe/4R9kRDa8q8ONlApir0IJvTcB9L8aJTKoQXHar0KayYlxyCqlF9ITP8Fgg=
+trusted comment: rusty_nether_ores 0.1.1 rusty_nether_ores-0.1.1.hmod
+sDvAP2x794nqYrUhQgeaYK8mnTCT8OJherrlmJ+H55SZ2w2kx4eZU4Xsb7Xp95p8ugfT54vGbJhIZ+8DIlDfAA==
+"""
