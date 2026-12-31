@@ -1,0 +1,38 @@
+id = "waystonessable"
+kind = "native-mod"
+name = "WaystonesSable"
+summary = "WaystonesSable — unofficial Horizon port (MIT) for ATM10 Aeronautics (66% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [WaystonesSable](https://www.curseforge.com/minecraft/mc-mods/waystones) by **Shinonome Shakusora** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**66%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of WaystonesSable (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Upstream Waystones (`waystones`) native mod API (`WaystonesAPI`, `WaystoneGroup` events, `WaystoneBlockBase`, `WaystoneBlockEntityBase`, `WaystoneSyncManager`) is not yet present in Horizon 0342a42; `/waystonessable activateall` counts 0 ac
+- Upstream Sable (`sable`) native mod API (`SubLevelContainer`, `SubLevelObserver`, `EntityMovementExtension`, `EntityStickExtension`, `PlayerFreezeExtension`, `ClientboundFreezePlayerPacket`) is not yet present in Horizon 0342a42; snapshot p
+- Create (`create`) `BlockMovementChecks.registerAttachedCheck` API is not present in Horizon 0342a42; `create_attached_check` is implemented in pure Rust ready to wire.
+- Java Mixin bytecode hooks (`SubLevelAssemblyHelperMixin`, `WaystoneBlockBaseMixin`, `WaystoneBlockEntityBaseMixin`, `ClientboundStartTrackingSubLevelPacketMixin`, `ClientboundStopTrackingSubLevelPacketMixin`, `ClientPacketListenerMixin`) ar
+- Group icon sprite `assets/waystones/textures/gui/sprites/groups/sable.png` (16x16 RGBA PNG, MIT) was relocated into `assets/waystonessable/textures/gui/sprites/groups/sable.png` to avoid declaring the foreign `waystones` namespace; 5 NeoFor
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Shinonome Shakusora", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/waystonessable.png"
+categories = ["technology", "transportation", "utility"]
+tags = ["atm10a", "port", "technology", "transportation", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "waystonessable-0.1.0-alpha.1.hmod"
+sha256 = "ab1c2e575547b0f2a3537bc9310d85906b0414e908bec3deeaeeec8080f2b518"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

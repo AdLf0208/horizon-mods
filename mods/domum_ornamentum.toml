@@ -1,0 +1,36 @@
+id = "domum_ornamentum"
+kind = "native-mod"
+name = "Domum Ornamentum"
+summary = "Domum Ornamentum — unofficial Horizon port (GPL-3.0-only) for ATM10 Aeronautics (76% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Domum Ornamentum](https://github.com/ldtteam/Domum-Ornamentum/issues/new/choose) by **LDTTeam, OrionDevelopment** (licensed `GPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**76%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Domum Ornamentum (GPL3). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No dynamic baked-model retexturing from MateriallyTexturedBlockEntity texture_data (Horizon 0342a42 lacks NeoForge ModelData/IBakedModel hooks); blocks render using extracted default/flattened models while texture_data/variant persist on cr
+- No custom Architect's Cutter GUI screen with 3D preview; replaced by right-click slot assignment on architectscutter and /do commands with server tab completion.
+- DynamicTimberFrameBlockEntity neighbor-based dynamic retexturing/offset sync not implemented without dynamic model hooks.
+- Loot table copy_components strips domum_ornamentum:texture_data (Horizon's vanilla loot loader rejects unknown mod data component types).
+- JEI integration (com.ldtteam.domumornamentum.jei) and CreativeSetArchitectCutterSlotMessage packet omitted; creative-mode /do cut bypasses material consumption directly.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["LDTTeam", "OrionDevelopment", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "GPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/domum_ornamentum.png"
+categories = ["decoration"]
+tags = ["atm10a", "port", "decoration"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "domum_ornamentum-0.1.0-alpha.1.hmod"
+sha256 = "113e60ab163c94da0ad4a66efebf4f31f042da1d901088ab19ca274d283a8e3b"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
