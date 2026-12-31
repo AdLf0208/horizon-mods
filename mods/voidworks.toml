@@ -1,0 +1,48 @@
+id = "voidworks"
+kind = "mod"
+name = "VoidWorks"
+summary = "Beta: Ender IO port for Horizon — µI energy, alloys, Soul Binder, Enchanter, BFS conduits & travel anchors."
+description = """
+> **Status: Beta** — This release (`v1.0.0`) is a **Beta** build for Horizon (`api = "0.2"`, Minecraft 26.3, `side = "both"`).
+
+**VoidWorks** is a Rust/WASM port of **[Ender IO](https://modrinth.com/mod/enderio)** by **Team EnderIO** ([GitHub](https://github.com/Team-EnderIO/EnderIO), licensed under **The Unlicense**).
+
+### Features
+- **142 blocks**: Alloy Smelter, SAG Mill, Slice'n'Splice, Soul Binder, Enchanter, Stirling Generator, Energetic/Pulsating/Vibrant Photovoltaic Modules, Basic/Advanced/Vibrant Capacitor Banks, Fluid Tanks, Pressurized Fluid Tank, Vat, Powered Spawner, Wired Charger, Vacuum Chest, XP Vacuum, XP Obelisk, Travel Anchor, 36 tinted Clear Glass & Fused Quartz variants, and **10 promoted Conduit blocks** (Energy, Fluid, Item & Redstone tiers).
+- **122 items**: Alloys, gears, grinding balls, capacitors, crystals, filters, synthesized fluid buckets, Soul Vial, Staff of Traveling, Yeta Wrench, Electromagnet, Experience Rod, and Conduit Probe.
+- **35 container menus** with `MenuPart::menu_slot_rules` protecting capacitor, tool, grinding ball, and soul vial slots from hopper spill.
+- **BFS Conduit Networks**: Automatic neighbor discovery and transfer for **Energy**, **Fluid**, **Item** (round-robin + color channels `0..=15`), and **Redstone** signal propagation (`0..=15`).
+- **Recipes**: 239 crafting/smelting/blasting recipes plus native Alloy (22), SAG Mill (69), Slice'n'Splice (5), Soul Binder (22), Enchanter (36), Vat (10), Tank (21), Fire Crafting (2), and Grinding Ball (9) tables.
+- **Textures**: Recolored in an obsidian-slate, electric-cyan (`#29E0D4`), and arc-violet (`#8B5CF6`) palette based on Ender IO's **Unlicense** assets. All 34 textures flagged across review (bows, pickaxes, axes, igniter, alloy nuggets, flowing fluids, `industrial_insulation`, `vacuum_portal`, `ender_still`, `nutritious_stick`, and the 3 GUI progress sprites) were redrawn from scratch, and the `256x256` icon is bespoke.
+
+### Commands
+- `/voidworks status` — Show loaded blocks, items, machines, conduits, networks, and anchors.
+- `/voidworks recipes` — Show recipe table counts.
+- `/voidworks anchors` — List Travel Anchors in the current dimension.
+- `/voidworks info <pos>` — Inspect a machine or conduit at `<pos>`.
+- `/voidworks energy <pos> <amount>` (op 2) — Inject µI energy for testing.
+
+### Beta Notes
+- `BlockPart::signal` is not exposed in the current Horizon `api = "0.2"` trait revision, so redstone conduits propagate and store channel levels internally in `redstone_signals`.
+- Verified with `cargo test --workspace` (18/18 passed) and `cargo-horizon-mod check --json` (`ok: true`, `wasm: true`, `5,273,992` bytes).
+
+### Attribution & License
+- **Based on:** [Ender IO](https://modrinth.com/mod/enderio) by **Team EnderIO** ([Team-EnderIO/EnderIO](https://github.com/Team-EnderIO/EnderIO)) — **The Unlicense**.
+- **Rust/WASM port:** `MIT` (`Copyright (c) 2026 VoidWorks`).
+"""
+authors = ["markinhozz1"]
+owners = ["markinhozz1"]
+owner_ids = [38191703]
+license = "MIT"
+source = "https://github.com/markinhozz1/voidworks-horizon"
+icon = "icons/voidworks.png"
+categories = ["technology", "utility"]
+tags = ["technology", "energy", "conduits", "automation", "machines", "teleport", "beta"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.3"
+file = "voidworks.hmod"
+sha256 = "b2567bfb4d625dd9c00a5c321e8fde7f430a46c1aeaaeb51e0a5c2209d0893b6"
+changelog = "Beta release (v1.0.0): Horizon port based on Ender IO (Team EnderIO, The Unlicense). 142 blocks (incl. 10 BFS conduits & 36 tinted glass/quartz variants), 122 items, 35 menus, 239 crafting/smelting/blasting recipes, full Alloy/SAG/Slice/Soul/Enchant/Vat/Tank/Fire/GrindingBall tables, 34 flagged textures redrawn from scratch, and /voidworks commands."
