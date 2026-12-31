@@ -1,0 +1,38 @@
+id = "aether"
+kind = "native-mod"
+name = "The Aether"
+summary = "The Aether — clean-room Horizon rewrite for ATM10 Aeronautics (58% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **The Aether** (`aether`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [The Aether](https://modrinth.com/mod/aether)
+
+**Port parity:** ~**58%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of The Aether (Assets: All Rights Reserved; Code: LGPL-3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior with 100% clean-room original assets.
+
+**Known alpha gaps:**
+- Custom entities & boss fights (Slider, Valkyrie Queen, Sun Spirit, Moa, Aerbunny, Aerwhale, Swet, Zephyr, Cockatrice, Aechor Plant, Mimic, Sentry, Sheepuff, Phyg, Flying Cow, Whirlwind, Fire Minion) use vanilla placeholders/spawn eggs until
+- Bronze, Silver, and Gold dungeon structure generation is not yet placed by SkylandsGenerator (dungeon rules/block sets/keys/traps are implemented).
+- Dedicated Accessories/Curios slot UI & active passive accessory effects (gloves/rings/pendants/capes/shield of repulsion/iron bubble/regeneration stone/golden feather) require an accessory-slot API not in Horizon 0342a42.
+- Altar, Freezer, and Incubator use right-click interaction & chat status rather than custom GUI screens/recipe books; Sun Altar uses chat feedback rather than SunAltarScreen; Book of Lore UI and Valkyrie Queen dialogue screen are not impleme
+- Gravitite tool right-click shifts eligible blocks upward by 1 block instead of spawning a FloatingBlockEntity.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/aether.png"
+categories = ["worldgen", "mobs", "food"]
+tags = ["atm10a", "port", "clean-room", "worldgen", "mobs", "food"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "aether-0.1.0-alpha.1.hmod"
+sha256 = "dc979cfeeae0cf1460e35ab7facc49052ece7ce20db9ff736f10cb7bee460216"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

@@ -1,0 +1,40 @@
+id = "apotheosis_horizon"
+kind = "native-mod"
+name = "Apotheosis"
+summary = "Apotheosis — clean-room Horizon rewrite for ATM10 Aeronautics (64% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Apotheosis** (`apotheosis`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Apotheosis](https://www.curseforge.com/minecraft/mc-mods/apotheosis)
+
+**Port parity:** ~**64%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Apotheosis. Clean-room Rust rewrite with 100% original standalone clean-room assets matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Custom GUI screens for Reforging/Salvaging/Gem Cutting/Augmenting Tables and Gem Cases are command-driven via /apoth rather than rendered container menus
+- Only 29 core affixes of 99 upstream affixes are currently mapped in rules.rs (all 23 gems, 5 rarities, 5 world tiers, 6 purities, and 17 spawner runes are modeled)
+- Worldgen rogue spawners, boss structures (5), and wanderer affix trades (36) are not yet wired
+- Upstream GLSL shaders (3), loot beam/shadow rendering mixins, and Potion Charm tick effect application require client render/mixin extensions
+- Cross-mod integrations (apothic_enchanting, apothic_spawners, curios, gateways, patchouli, jei) are intentionally excluded from namespaces and active recipes to avoid collisions with sibling ports
+
+**Package ID note:** Uses registry ID `apotheosis_horizon` while keeping namespace `apotheosis` for ATM10 Aeronautics recipe/world compatibility (mutually incompatible with `apotheosis`).
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/apotheosis_horizon.png"
+categories = ["magic", "mobs"]
+tags = ["atm10a", "port", "clean-room", "magic", "mobs"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "apotheosis_horizon-0.1.0-alpha.1.hmod"
+sha256 = "91edc761f4cae1b0b926d6df6a3a3e19c7c174a87196fc3e6627da3749ca92ad"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

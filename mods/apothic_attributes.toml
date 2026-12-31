@@ -1,0 +1,36 @@
+id = "apothic_attributes"
+kind = "native-mod"
+name = "Apothic Attributes"
+summary = "Apothic Attributes — unofficial Horizon port (MIT) for ATM10 Aeronautics (74% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Apothic Attributes](https://www.curseforge.com/minecraft/mc-mods/apothic-attributes) by **Shadows_of_Fire** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**74%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Apothic Attributes (MIT License). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- CombatRulesMixin: armor_shred, armor_pierce, prot_shred, prot_pierce, negative_armor_factor formulas are implemented & unit-tested in rules.rs, but Horizon 0342a42 has no armor/protection formula replacement hook without a mixin.
+- FlyingEffect / elytra_flight: effect + attribute registered, but upstream's NeoForge CREATIVE_FLIGHT +1 modifier has no Horizon equivalent (no creative-flight/elytra toggle API).
+- KnowledgeEffect: Horizon scales attribute_modifiers[].amount linearly by (amp+1); upstream is 4.0*(amp+1)-1.0 (amp0 exact 4x; amp1 6 vs 7, amp3 12 vs 15). Only mob/block XP hooks apply experience_gained (no orb-pickup hook).
+- BleedingEffect: upstream damage source names getLastAttacker as causing entity; ApplyEffectTickEvent::hurt cannot carry one (kill credit/aux hooks see no attacker).
+- AuxDmgTracker: current_hp_damage/fire_damage/cold_damage are dealt as separate hurts one server-tick end after the melee hit (hooks are read-only) instead of synchronously; upstream's attack-strength scaling (getLocalAtkStrength) is not exp
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Shadows_of_Fire", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/apothic_attributes.png"
+categories = ["magic", "utility"]
+tags = ["atm10a", "port", "magic", "utility", "apothic"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "apothic_attributes-0.1.0-alpha.1.hmod"
+sha256 = "dd2e24816b667969fa4e535cf3c6cfea2a371414802137124bf51f31ba0888b2"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
