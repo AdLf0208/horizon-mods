@@ -1,0 +1,38 @@
+id = "rechiseledcreate"
+kind = "native-mod"
+name = "Rechiseled: Create"
+summary = "Rechiseled: Create — clean-room Horizon rewrite for ATM10 Aeronautics (85% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Rechiseled: Create** (`rechiseledcreate`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Rechiseled: Create](https://www.curseforge.com/minecraft/mc-mods/rechiseled)
+
+**Port parity:** ~**85%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Rechiseled: Create (All rights reserved). Clean-room Rust rewrite with 100% original clean-room pixel-art assets.
+
+**Known alpha gaps:**
+- Fusion connected-texture dynamic neighbor stitching (.png.mcmeta, 115 files) is not rendered by Horizon 0342a42; all 512 clean-room block models override fusion:model and UV-crop 64x64 (simple 4x4 -> [0,0,4,4]) and 128x128 (full 8x8 -> [0,0
+- Create kinetic shaft network and Flywheel/Visual rotating renderers (MechanicalChiselRenderer, MechanicalChiselVisual, MechanicalChiselItemRenderer) are absent standalone; speed defaults to 32 RPM and can be set via /rechiseledcreate set_sp
+- Create DirectBeltInputBehaviour/funnel export and SawFilterSlot UI overlay are replaced by Horizon ITEMS capability (insert from all faces except DOWN, extract DOWN), adjacent-container/item-entity ejection, sneak-right-click filter assignm
+- MechanicalChiselBlock.updateEntityAfterFallOn (top-surface item entity pickup) and Create PlacementHelper chain placement are not yet wired (no fall-on entity hook in BlockPart 0342a42).
+- Upstream mechanical_chisel crafting recipe (create:andesite_casing + rechiseled:chisel) replaced with standalone vanilla recipe (minecraft:andesite + minecraft:iron_ingot + minecraft:stonecutter) because Create/Rechiseled are not loaded sta
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/rechiseledcreate.png"
+categories = ["technology", "decoration"]
+tags = ["atm10a", "port", "clean-room", "technology", "decoration", "create"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "rechiseledcreate-0.1.0-alpha.1.hmod"
+sha256 = "9944e223bda9dcf7e833a4f4c2257eccd0acfa8c037baf664f993a8f217e9962"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
