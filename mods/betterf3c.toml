@@ -1,0 +1,31 @@
+id = "betterf3c"
+kind = "native-mod"
+name = "Better F3 C"
+summary = "Replaces the F3+C debug copy with a configurable coordinate string (Basic, Advanced, /tp or Ultimate), following your keybinds."
+description = """
+The original author's port of [Better F3 C](https://modrinth.com/mod/better-f3-c) by zhenran (thegrateminecra) ([source](https://github.com/thegrateminecra-source-codes/better-f3-c), MIT) to Horizon, written in Rust. Report problems in this repository.
+
+Vanilla F3+C copies your location as a long `/execute in ... run tp @s ...` command. This mod lets you pick the format instead: Basic (`123 64 456`), Advanced (`123 64 456 -90.00 0.00`), TP command (`/tp @s 123 64 456`), or Ultimate (the full `/execute in ... run tp @s ...` form at two decimals).
+
+It follows the game's own bindings — Copy Location and Copy Data in Options → Controls → Debug, chorded with the Debug Modifier Key (default F3+C and F3+I) — and copies nothing under Reduced Debug Info. Each copy shows a `Copied: …` action-bar line. Pick the format in Options → Mods, or by hand-editing `config/betterf3c.json` (`copyMode`); a readable file decides over the setting.
+
+Exact build only: native mixins pin this release to Horizon Nightly 2026-12-30 (`66610a2`) on Minecraft 26.4.1; native source is built locally by the launcher against that SDK. Client-only; servers don't need it, and nothing is sent to them. Some servers may still disallow debug-screen tooling or flag it — check the server's rules first.
+
+Differences from the Java mod are listed in the repository README.
+"""
+authors = ["zhenran"]
+owners = ["Zhen-ran"]
+owner_ids = [173605242]
+license = "MIT"
+source = "https://github.com/Zhen-ran/horizon-betterf3c"
+icon = "icons/betterf3c.png"
+categories = ["utility"]
+tags = ["f3", "debug", "hud", "port"]
+
+[[versions]]
+version = "26.3.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "betterf3c.hmod"
+sha256 = "d295206a8622e560a386f23884ac3843b8ed41f032131fff7fe153091fcf2fe0"
+changelog = "First Horizon port: configurable F3+C copy formats following the live debug keybinds, with the vanilla [Debug] chat line and hold-crash suppressed by two small native mixins. Exact build: Nightly 2026-12-30 (66610a2), Minecraft 26.4.1."
