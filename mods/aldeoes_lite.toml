@@ -38,3 +38,11 @@ game = "26.4.1"
 file = "aldeoes_lite-0.1.0.hmod"
 sha256 = "8bd40df110a17e390456131c0f68843ae794b994ee7b9ea133c55a905c78243f"
 changelog = "Initial release v0.1.0 for Horizon Nightly 2026-12-27 (SDK 050b304, API 0.2, Minecraft 26.4.1). Adds villager capture (Shift+right-click or V) and 8 original 3D automation cabinets with world-scoped persistence and hopper protection."
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "aldeoes_lite-0.1.1.hmod"
+sha256 = "115120da81f79df851db8f7088c43148fc96a7fa1978f224e12c7add0f8b18d4"
+changelog = "Fix Cycle (C) overlay button and hotkey appearing on non-merchant screens by checking Ok(Some(_)) from MenuRef::merchant_offers instead of .is_ok(). Rebuilt for Horizon SDK 32847fd (API 0.2, Minecraft 26.4.1)."
