@@ -1,0 +1,38 @@
+id = "colorfulhearts"
+kind = "native-mod"
+name = "Colorful Hearts"
+summary = "Colorful Hearts — unofficial Horizon port (MIT) for ATM10 Aeronautics (88% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Colorful Hearts](https://github.com/Terrails/colorful-hearts) by **Terrails** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**88%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Colorful Hearts (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- PlayerTabOverlayMixin / TabHeartRenderer: Horizon 0342a42 has no hook to replace Tab-list scoreboard health hearts (tab_list_latency_draw only covers the latency column).
+- Custom non-default hex colors use multiplicative GuiDraw::Texture tinting over extracted base PNGs rather than runtime Photoshop Overlay + Screen atlas synthesis; all default palettes (health, absorption, poisoned, withered, frozen) are pre
+- Upstream ColorSelectionScreen GUI replaced by Horizon native Options -> Mods SettingSpec::toggle/color widgets and /colorfulhearts (plus client /ch) commands.
+- Upstream third-party compat mixins (AppleSkin, FarmersDelight, OverflowingBars, Undergarden) and NeoForge HeartRegistry/HeartRender Java addon events have no Horizon equivalent.
+- horizon-mod-vocab current_phase() defaults to ModPhase::Packages in external FakeHost unit tests (dispatch_scope is private), so config_files/play_local_sound/chat_line are guarded with access_allowed() (always true in runtime World/Setup/C
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Terrails", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/colorfulhearts.png"
+categories = ["technology", "worldgen", "utility"]
+tags = ["atm10a", "port", "technology", "worldgen", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "colorfulhearts-0.1.0-alpha.1.hmod"
+sha256 = "613a3942ff47a743145599abf6ea2fcf9457d3df80ee6881a3ce3cbde4bb0f4c"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
