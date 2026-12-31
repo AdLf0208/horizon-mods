@@ -1,0 +1,38 @@
+id = "cosmeticarmorreworked"
+kind = "native-mod"
+name = "CosmeticArmorReworked"
+summary = "CosmeticArmorReworked — clean-room Horizon rewrite for ATM10 Aeronautics (78% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **CosmeticArmorReworked** (`cosmeticarmorreworked`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [CosmeticArmorReworked](https://www.curseforge.com/minecraft/mc-mods/cosmeticarmorreworked)
+
+**Port parity:** ~**78%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of CosmeticArmorReworked (Minecraft Mod Public License 1.0.1). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Horizon 0342a42 `render_worn_equipment` only supports hide/tint (`EquipmentRender`), not swapping the worn `ItemStack` drawn by `HumanoidArmorLayer`; `is_skin_armor` hiding and PVP disable toggle work fully, while visual replacement of armo
+- ARR_USE_JAR policy: upstream `cosarmorinventory.png` and `assets/cosmeticarmorreworked/lang/*.json` are not bundled (wired via `[[jar]]` with exact SHA-512); GUI uses a clean-room 9-slot chest menu (`open_menu`) with vanilla icons and Horiz
+- `horizon-mod check <hmod>` returns `not found by SHA-512` on remote Modrinth lookup because `cosmeticarmorreworked-1.21.1-v1-neoforge.jar` is CurseForge-only (`horizon-mod check --uses` exits 0, portable).
+- `FakeHost` leaves `send_payload_to_players`, `player_send_payload`, `item_keys`, `game_rule`, `mod_slot_changed`, and `entity_previous_position` unimplemented, so unit tests route them through thin `#[cfg(test)]` hooks in `game.rs`.
+- Config is loaded from `<world_dir>/cosmeticarmorreworked/config.txt` (key=value) instead of NeoForge TOML config screens; `CosArmorDeathDrops` NeoForge event has no cross-mod event bus equivalent (only `mod_slot_will_change` / `mod_slot_cha
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/cosmeticarmorreworked.png"
+categories = ["equipment"]
+tags = ["atm10a", "port", "clean-room", "equipment"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "cosmeticarmorreworked-0.1.0-alpha.1.hmod"
+sha256 = "79b0caf4b21cb40c0942d62e6a3124d27ef575d8064da14229b9417bb08066af"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

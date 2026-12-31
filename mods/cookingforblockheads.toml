@@ -1,0 +1,38 @@
+id = "cookingforblockheads"
+kind = "native-mod"
+name = "Cooking for Blockheads"
+summary = "Cooking for Blockheads — clean-room Horizon rewrite for ATM10 Aeronautics (76% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Cooking for Blockheads** (`cookingforblockheads`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Cooking for Blockheads](https://mods.twelveiterations.com/minecraft/cookingforblockheads)
+
+**Port parity:** ~**76%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Cooking for Blockheads (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Custom client GUIs/menus (KitchenScreen, OvenScreen, FridgeScreen, CounterScreen, SpiceRackScreen, FruitBasketScreen) and custom block entity renderers (door animations, rendered items in toaster/oven/milk jar/tool rack/cutting board/fruit 
+- Recipe book currently matches a clean-room catalog of 18 core vanilla food recipes (plus oven/toaster rules) instead of dynamically enumerating all loaded RecipeManager recipes across third-party mods.
+- Upstream jar only defines cookingforblockheads:toaster recipes for Croptopia and Pam's HarvestCraft 2 toast items; in standalone Horizon the toaster falls back to returning minecraft:bread after 1200 ticks.
+- Third-party mod compat layers (JEI, Create brittle tag, Inspirations book tag, FarmersDelight stove/cutting board, ExCompressum compressed cow conversion, BuildersAddition counters) are omitted to avoid foreign namespace collisions and miss
+- Advancements (154 upstream recipe-unlock advancements) are not yet regenerated into data/cookingforblockheads/advancement/.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/cookingforblockheads.png"
+categories = ["food"]
+tags = ["atm10a", "port", "clean-room", "food"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "cookingforblockheads-0.1.0-alpha.1.hmod"
+sha256 = "4b102e62d173e695375fb2acb69feced3b51b5eeda5eb92004654f1538b90c40"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

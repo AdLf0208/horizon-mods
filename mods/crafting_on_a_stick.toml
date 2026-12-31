@@ -1,0 +1,38 @@
+id = "crafting_on_a_stick"
+kind = "native-mod"
+name = "Crafting On A Stick"
+summary = "Crafting On A Stick — unofficial Horizon port (GPL-3.0-only) for ATM10 Aeronautics (93% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Crafting On A Stick](https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick) by **OfekN** (licensed `GPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**93%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Crafting On A Stick (GNU GENERAL PUBLIC LICENSE). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Curios slot integration (`COASCurios`, `data/curios/`) omitted: Horizon 0342a42 has no Curios API and shared `curios` namespace is disallowed.
+- JEI recipe catalyst integration (`COASJei`) omitted: no JEI API in Horizon 0342a42.
+- Vanilla creative tab injection (`BuildCreativeModeTabContentsEvent` into `TOOLS_AND_UTILITIES`) unavailable in Horizon 0342a42; uses own creative tab `crafting_on_a_stick:crafting_on_a_stick`.
+- `Item.canFitInsideContainerItems()` query not exposed on `ServerHost`; `should_store_item_id` blocks self (`crafting_on_a_stick:crafting_table`), shulker boxes, and bundles explicitly.
+- Client wheel UI uses clean-room round/list geometry without upstream's `PolygonalWheelLayout` 6-tick open tween animation.
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["OfekN", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "GPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/crafting_on_a_stick.png"
+categories = ["transportation"]
+tags = ["atm10a", "port", "transportation"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "crafting_on_a_stick-0.1.0-alpha.1.hmod"
+sha256 = "cd94552adb7a57c925e956a0d072ef7166acca0d44165e9c8081f5f1e56fb4cb"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
