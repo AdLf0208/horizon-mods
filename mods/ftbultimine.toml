@@ -1,0 +1,38 @@
+id = "ftbultimine"
+kind = "native-mod"
+name = "FTB Ultimine"
+summary = "FTB Ultimine — clean-room Horizon rewrite for ATM10 Aeronautics (93% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **FTB Ultimine** (`ftbultimine`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [FTB Ultimine](https://go.ftb.team/support-mod-issues)
+
+**Port parity:** ~**93%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of FTB Ultimine (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- External mod integrations not ported: FTB Ranks overrides, FTB EZ Crystals right-click harvesting, Accelerated Decay leaf tracking, AgriCraft crops, Lost Trinkets plugin
+- FTBLibrary GUI config screen and ShapeScreen radial menu replaced by Options > Mods toggles, hot-reloadable ftbultimine-server.toml, and /ftbultimine commands
+- Custom entity attributes (max_blocks_modifier, cooldown_modifier, exhaustion_modifier, experience_modifier) not registered
+- merge_shape_edges emits unit-length outer silhouette edges instead of merging collinear runs (visually identical; capped by max_outline_blocks)
+- No upstream ARR textures/models/sounds/lang files bundled; all HUD/labels are clean-room text ([[jar]] passively layers assets/ftbultimine)
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ftbultimine.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "clean-room", "game-mechanics", "ftb"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ftbultimine-0.1.0-alpha.1.hmod"
+sha256 = "14ccf303366704383bc63bfa233066ef5e507884805a0e006ca5ff8c31c12977"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
