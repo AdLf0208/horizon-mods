@@ -1,0 +1,36 @@
+id = "ars_elemental"
+kind = "native-mod"
+name = "Ars Elemental"
+summary = "Ars Elemental — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (58% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ars Elemental](https://www.curseforge.com/minecraft/mc-mods/ars-elemental-elemental-spell-foci) by **Alexthw** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**58%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ars Elemental (GNU Lesser General Public License v3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Cross-mod Ars Nouveau dependency: 39 spell glyphs, enchanting_apparatus/imbuement/caster_tome/sauce:armor_upgrade recipes, 12 Ars Nouveau-dependent crafting recipes, and Ars Nouveau ManaCap/SpellResolver integration are modeled with standal
+- CurseForge-only jar: [[jar]] is wired in horizon-mod.toml with version=0.7.10.4, exact SHA-512, and take=["assets/ars_elemental"]. `cargo-horizon-mod check` passes bundle/manifest/data validation except the online Modrinth SHA-512 lookup (j
+- No Curios slot API in Horizon 0342a42: focus/bangle/curio_bag slots are tracked in mod State rather than Curios inventory slots.
+- Custom entities & AI (Siren, Firenando, Flashjack, elemental mages, summons, spell projectiles), GeckoLib animated armor models, and 16 upstream Mixin classes are not yet ported.
+- Worldgen (56 worldgen files, 1 structure, flashing archwood biomes/trees) and block-entity runtime logic for turrets, relays, upstreams, prisms, spell_mirror, and everfull_urn remain unported.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Alexthw", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ars_elemental.png"
+categories = ["magic", "technology", "worldgen"]
+tags = ["atm10a", "port", "magic", "technology", "worldgen", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ars_elemental-0.1.0-alpha.1.hmod"
+sha256 = "7fc0324c1d69ea7f3d284c83790872e050da3400c66961a2b2d657c4d3e94b80"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

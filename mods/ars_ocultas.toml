@@ -1,0 +1,36 @@
+id = "ars_ocultas"
+kind = "native-mod"
+name = "Ars Ocultas"
+summary = "Ars Ocultas — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (80% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ars Ocultas](https://github.com/dphaldes/Ars-Ocultas/issues) by **mystchonky** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**80%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ars Ocultas (GNU Lesser General Public License v3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Cross-mod Ars Nouveau API gap: MobJarTile, JarBehaviorRegistry, and SourceUtil are not exposed by Horizon 0342a42; SpiritJarBehaviour (40t item pickup, SpiritMenuWrapper/SpiritScreenWrapper, adjacent push on Crusher/Smelter/Crystallizer/Tra
+- Cross-mod Occultism API gap: GoldenSacrificialBowlBlockEntity.notifySacrifice/notifyItemUse and SpiritEntity.setFilterBlacklist are not exposed; the altar records last_action/last_slot/last_source_cost NBT markers and spirit filter mode is 
+- Custom recipe types (ars_nouveau:enchanting_apparatus, ars_nouveau:imbuement, occultism:ritual) are normalized to 26.4.1 recipe/ format under data/ars_ocultas/recipe/ (with forge:storage_blocks/iesnium normalized to c:storage_blocks/iesnium
+- DocumentationHandler (Patchouli/Modonomicon) and FamiliarDragon/FamiliarDragonHolder (dead code unused by upstream 2.6.2 IntegrationRegistrar) are not wired; IntegrationRegistrar.registerGlyphs and registerSounds are empty upstream.
+- Upstream BlockRegistrar uses BlockBehaviour.Properties.of() while data/minecraft/tags/block/ tags it mineable/pickaxe + needs_iron_tool; Horizon block JSON intentionally sets template minecraft:stone, hardness 3.0, explosion_resistance 6.0,
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["mystchonky", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ars_ocultas.png"
+categories = ["magic", "technology"]
+tags = ["atm10a", "port", "magic", "technology", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ars_ocultas-0.1.0-alpha.1.hmod"
+sha256 = "72b6ff33017c534aec96923951baece88f6837c8f9631bc1f5e526b4db0cf8e5"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

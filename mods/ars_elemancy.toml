@@ -1,0 +1,36 @@
+id = "ars_elemancy"
+kind = "native-mod"
+name = "Ars Elemancy"
+summary = "Ars Elemancy — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (68% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ars Elemancy](https://www.curseforge.com/minecraft/mc-mods/ars-elemancy) by **Lyrellion** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**68%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ars Elemancy (GNU Lesser General Public License v3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- 250 upstream recipes (7 ars_nouveau:imbuement, 27 ars_nouveau:enchanting_apparatus, 215 sauce:armor_upgrade, 1 ars_elemancy:armor_upgrade) depend on unported ars_nouveau/ars_elemental/sauce serializers and items.
+- Curios slots (curios:an_focus, curios:bracelet) do not exist in Horizon 0342a42; foci/bangles use mainhand/offhand fallback and data/curios/ is intentionally omitted to avoid namespace collisions.
+- Ars Nouveau spell casting integration (SchoolFocusMixin glyph amplify/discount, SPELL_DAMAGE_EFFECT, MANA_REGEN_EFFECT, SHOCKED_EFFECT) and Sauce summon_power attribute are absent; focus passive effects map to vanilla strength/regeneration/
+- GeckoLib 3D animated armor/focus renderers (16 geo models, 1 animation) and ars_nouveau Patchouli guide page are not ported; worn armor renders with diamond asset_id fallback.
+- Conditional bangle speed bonuses (Fire +0.035 when biome temp > 1.8, Water +0.035 when in water/rain) cannot query world state inside stateless Hooks::item_attribute_modifier (no host parameter); both are modeled in rules::bangle_modifiers_
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Lyrellion", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ars_elemancy.png"
+categories = ["magic", "equipment"]
+tags = ["atm10a", "port", "magic", "equipment", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ars_elemancy-0.1.0-alpha.1.hmod"
+sha256 = "511c1c8252c973be13847829d02159e6bd12ea0a13582bd1e33a26dbbf3bf708"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
