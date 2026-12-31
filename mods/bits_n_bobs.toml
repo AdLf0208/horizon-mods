@@ -1,0 +1,36 @@
+id = "bits_n_bobs"
+kind = "native-mod"
+name = "Create Bits 'n' Bobs"
+summary = "Create Bits 'n' Bobs — unofficial Horizon port (MIT) for ATM10 Aeronautics (64% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Create Bits 'n' Bobs](https://modrinth.com/mod/create-bits-n-bobs) by **Cake, Kipti, NormalGuy, Astral, Spydnel** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**64%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Create Bits 'n' Bobs (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Create kinetic network integration (rotation/stress propagation, flywheel bearing contraption assembly, cogwheel chain drive loops/rendering/riding, chain pulley movement, gigantic cogwheel multiblock) requires Create port
+- Flywheel custom instanced rendering shaders (assets/bits_n_bobs/flywheel) and Ponder scenes (assets/bits_n_bobs/ponder) are not executed by Horizon 0342a42
+- 3 NeoForge OBJ models (flanged_gear/encased_large_cogwheel, flanged_gear/large_cogwheel, gigantic_cogwheel/cogwheel) replaced with vanilla cube_all fallbacks because Horizon uses the vanilla model loader
+- 4 Create parent models and 25 create:block/* textures remapped to vanilla minecraft:block/* placeholders so the standalone .hmod has zero missing asset references
+- 13 encased/truss block loot tables referencing unregistered create:* items (shaft, cogwheel, large_cogwheel, piston_extension_pole, fluid_pipe) fall back to dropping their own bits_n_bobs block (or weathered_metal_girder) standalone; exact 
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Cake", "Kipti", "NormalGuy", "Astral", "Spydnel", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/bits_n_bobs.png"
+categories = ["technology", "decoration"]
+tags = ["atm10a", "port", "technology", "decoration"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "bits_n_bobs-0.1.0-alpha.1.hmod"
+sha256 = "a584da1f35dbe4745082127aea32a160a9657a1678511bf3c828575bfb33955d"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
