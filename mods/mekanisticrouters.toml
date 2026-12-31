@@ -1,0 +1,36 @@
+id = "mekanisticrouters"
+kind = "native-mod"
+name = "Mekanistic Routers"
+summary = "Mekanistic Routers — unofficial Horizon port (MIT) for ATM10 Aeronautics (74% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Mekanistic Routers](https://www.curseforge.com/minecraft/mc-mods/mekanistic-routers) by **Matyrobbrt** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**74%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Mekanistic Routers (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- modularrouters parent mod absent in Horizon 0342a42: no ModularRouterBlockEntity, ModuleMenu GUI screens (6 client classes), dimension blacklist config, or FilterAccess mixin; module/refill execution runs via pure-Rust rules API, ItemPart h
+- mekanism parent mod absent in Horizon 0342a42: no mekanism:chemical_handler block/item capability (ready for Horizon 0342a42 #[mod_api::extension] once mekanism lands) or chemical registry/tags; Mk2 target binding accepts any block without 
+- 2/5 upstream recipes (chemical_module_mk1, chemical_upgrade) and all 5 original upstream advancements referencing modularrouters:/c: are staged under optional_data/modularrouters/ to eliminate active invalid data file errors; 3/5 clean reci
+- jei plugin (MRJeiPlugin) and NeoForge ModConfigSpec UI have no Horizon 0342a42 counterpart
+- Intentional divergence from upstream 1.2.0 bug: ChemicalRefillModule$Compiled subtracted (sim - transferred) from budget and always returned false; this port deducts moved.amount and reports exact RefillOutcome counts
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Matyrobbrt", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/mekanisticrouters.png"
+categories = ["technology"]
+tags = ["atm10a", "port", "technology"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "mekanisticrouters-0.1.0-alpha.1.hmod"
+sha256 = "f11dc9dc49dc3a4d2eca9185a98a1d4af89479379fa510f34380278feb8c2e6a"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

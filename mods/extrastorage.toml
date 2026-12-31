@@ -1,0 +1,36 @@
+id = "extrastorage"
+kind = "native-mod"
+name = "ExtraStorage"
+summary = "ExtraStorage — unofficial Horizon port (AGPL-3.0-only) for ATM10 Aeronautics (72% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [ExtraStorage](https://github.com/Edivad99/ExtraStorage/issues) by **Edivad99** (licensed `AGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**72%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of ExtraStorage (GNU AGPLv3). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Refined Storage network runtime (NetworkNode/PatternProvider/Importer/Exporter/StorageBlock) not yet present in Horizon 0342a42; ExtraStorage runs standalone with persistent block-entity state machines, exact bytecode formulas, and loot pre
+- Custom container menu GUIs and rename/lock sync packets (AdvancedAutocrafter/Importer/Exporter/StorageBlock screens) are not yet wired; replaced by interactive right-click/sneak-click actions, blockstate active toggling, and chat telemetry.
+- 46 cross-mod tag additions (1 carryon, 1 mekanism, 44 refinedstorage) cannot be bundled in Horizon 0342a42 without claiming foreign namespace ownership in horizon-mod.toml (which collides with those mods); self-tags #refinedstorage:{parts,d
+- 52 of 56 recipes (36 crafting + 16 extrastorage:upgrade_recipe) and 36 of 40 advancements reference refinedstorage:* ingredients/items and are gated via Hooks::data_pack_files (mod/src/gated_data.rs) until refinedstorage is loaded.
+- Jade / The One Probe plugins (edivad.extrastorage.compat.jade / compat.top) are not ported; occupied space readout is provided via right-click using top.extrastorage.occupiedSpace wording.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Edivad99", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "AGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/extrastorage.png"
+categories = ["storage"]
+tags = ["atm10a", "port", "storage"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "extrastorage-0.1.0-alpha.1.hmod"
+sha256 = "ecb997fc4450008b0c02ecb2b8d927ddac369a582c2f00365f7365f165e15025"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
