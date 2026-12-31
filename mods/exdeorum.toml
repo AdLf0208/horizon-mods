@@ -34,6 +34,14 @@ screenshots = [
 ]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-31"
+game = "26.4.1"
+file = "exdeorum.hmod"
+sha256 = "b43059a519864903f97fcdc6c0f6fa41850b5f3a4db530a999002cda3b3cafc6"
+changelog = "Replaces weak-seed xorshift64 PRNG with full SplitMix64 mixing so small coordinate seeds produce well-distributed drops (silkworms, sieve, hammer). Rebalances infested_leaves string drops to scale with infestation progress (0 below 50%, 80% chance of 1 with crook, +25% bonus with bone crook, 50% without crook)."
+
+[[versions]]
 version = "0.2.4"
 published = "2026-12-31"
 game = "26.4.1"
