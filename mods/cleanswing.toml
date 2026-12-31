@@ -1,0 +1,40 @@
+id = "cleanswing"
+kind = "native-mod"
+name = "Clean Swing"
+summary = "Clean Swing — clean-room Horizon rewrite for ATM10 Aeronautics (95% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Clean Swing** (`cleanswing`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Clean Swing](https://www.curseforge.com/minecraft/mc-mods/cleanswing)
+
+**Port parity:** ~**95%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Clean Swing (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Horizon 0342a42 living_owner, entity_spectator, and entity_permanently_invulnerable are server-only: client_attack_target conservatively skips tamed entities (snapshot.tamed == Some(true)) so owned pets are never attacked client-side; autho
+- Horizon 0342a42 fires left_click_block inside as_guest where player_attack returns AttackRefused::Busy; attacks and main-hand swing are deferred to level_tick_post in the same tick (with player alive/spectator re-check, target re-check, and
+- Horizon 0342a42 does not expose NeoForge ItemAbilities.SWORD_SWEEP on ItemStack directly inside left_click_block; sweep capability uses the #minecraft:swords item tag (with vanilla sword ID fallback including minecraft:copper_sword when tag
+- Survival players skip permanently invulnerable entities (creative players can hit them); upstream Entity.isAttackable() is true regardless of Invulnerable.
+- Headless spec verifies the [[jar]] #cleanswing:ignore_block tag across short_grass, tall_grass, cobweb, fern, torch, and wall_torch; automated live left-click combat swing against entities inside grass is not yet scriptable via horizon-ctl.
+
+**Multiplayer notice:** Some servers may not allow this mod (it lets attacks pass through grass/plants when enabled on the server); check the server's rules first.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/cleanswing.png"
+categories = ["food"]
+tags = ["atm10a", "port", "clean-room", "food"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "cleanswing-0.1.0-alpha.1.hmod"
+sha256 = "ac4bf3c225dbd110c6b84c95155dd3ff73890a7f3873a8ba77083f6095af7683"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

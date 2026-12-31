@@ -1,0 +1,36 @@
+id = "cabletiers"
+kind = "native-mod"
+name = "Cable Tiers"
+summary = "Cable Tiers — unofficial Horizon port (MIT) for ATM10 Aeronautics (64% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Cable Tiers](https://www.curseforge.com/minecraft/mc-mods/cable-tiers) by **Ultramega** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**64%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Cable Tiers (MIT) by Ultramega. Adds Elite, Ultra, Mega, and Creative tiers of Importer, Exporter, Constructor, Destructor, Disk Interface, Autocrafter, and Interface (all 16 dye colors where colorable).
+
+**Known alpha gaps:**
+- Refined Storage network graph, disk storage I/O, and autocrafting job scheduler require the refinedstorage Horizon port; standalone transfers operate between adjacent Horizon ITEMS containers.
+- Upstream custom GUI screens (advanced filter, sided input, tiered autocrafter/interface/disk interface) and 18 NeoForge mixins into RS PatternGridScreen/AutocrafterBlockEntity/ExternalStorageBlockEntity are not available; replaced by /cable
+- In-world Constructor/Destructor block placement and breaking are not yet wired to server_tick world edits (rules, speed, energy, and filters are implemented).
+- 14 shaped recipes (all 7 elite_* and all 7 ultra_*) reference refinedstorage:* items (advanced_processor, importer, exporter, constructor, destructor, disk_interface, autocrafter, interface) and are gated in mod/src/optional_data.rs via Hoo
+- Optional refinedtypes chemical/fluid capability adapters are omitted.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Ultramega", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/cabletiers.png"
+categories = ["storage", "technology"]
+tags = ["atm10a", "port", "storage", "technology"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "cabletiers-0.1.0-alpha.1.hmod"
+sha256 = "470324e9348c3086d000d8889095020569defc17ee3f131d99860630da7a6b98"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
