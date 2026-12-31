@@ -70,6 +70,13 @@ categories = ["technology"]
 tags = ["multiblock", "technology", "infinity-nexus"]
 
 [[versions]]
+version = "1.0.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "infinity_nexus_multiblock.hmod"
+sha256 = "5892d2366cd9ef61af7fabf0818a95b3467f990845086aeef740d262e0cf0c08"
+changelog = "Fixed rendered world items rotation: world_items now follow the controller facing (Direction.toYRot convention) on both the Y rotation and the item owner yaw. Rebuilt for Horizon 26.4.1 (SDK b7fad5b, API 0.2) against Infinity Nexus Core 1.0.3."
+[[versions]]
 version = "1.0.0"
 published = "2026-12-31"
 game = "26.4.1"
