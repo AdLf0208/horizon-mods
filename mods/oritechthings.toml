@@ -1,0 +1,38 @@
+id = "oritechthings"
+kind = "native-mod"
+name = "Oritech Things"
+summary = "Oritech Things — clean-room Horizon rewrite for ATM10 Aeronautics (68% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Oritech Things** (`oritechthings`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Oritech Things](https://www.curseforge.com/minecraft/mc-mods/oritechthings)
+
+**Port parity:** ~**68%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Oritech Things (CC4.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- 7 upstream Mixin integrations targeting parent `oritech` classes (AcceleratorControllerBlockEntity, AcceleratorMotor, MachineAddonBlock, AcceleratorParticleLogic, DronePortEntity, AcceleratorMotorTooltip) require the parent `oritech` Horizo
+- 50 upstream machine recipes (`oritech:assembler`: 21, `oritech:atomic_forge`: 29) require parent `oritech` recipe serializers; the 8 vanilla crafting recipes referencing `oritech:*` are inlined in `src/optional_data.rs` and gated via `Hooks
+- `amethyst_fish` entity loot table omits the `oritech:fluxite` pool until parent `oritech` is present.
+- Custom client screens/menus (`AcceleratorSpeedSensorScreen`, `FramePlacerScreen`) and custom renderers (`AmethystFishModel`/`Renderer`, `AcceleratorSpeedSensorBlockEntityRender`) are not ported; commands and chat-based BlockPart/ItemPart in
+- `minecraft:amethyst_geode` configured_feature override is omitted to avoid colliding on the `minecraft` namespace.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/oritechthings.png"
+categories = ["technology"]
+tags = ["atm10a", "port", "clean-room", "technology", "oritech"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "oritechthings-0.1.0-alpha.1.hmod"
+sha256 = "fb3981b12e95f00ca62c026d5929e802e8287dcce45658ccf398fc51dfd0e495"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

@@ -1,0 +1,36 @@
+id = "refinedstorage_mekanism_integration"
+kind = "native-mod"
+name = "Refined Storage - Mekanism Integration"
+summary = "Refined Storage - Mekanism Integration — unofficial Horizon port (MIT) for ATM10 Aeronautics (70% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Refined Storage - Mekanism Integration](https://refinedmods.com/refined-storage/addons/mekanism.html) by **Refined Mods** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**70%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Refined Storage - Mekanism Integration (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Refined Storage runtime API (Chemical ResourceType registration, Disk Drive network nodes, Grid rendering/insertion/extraction, Autocrafting ChemicalPatternProviderExternalPatternSink, Importer/Exporter/ExternalStorage/StorageMonitor strate
+- Mekanism runtime capabilities (`IChemicalHandler`, QIO `IQIOFrequency` external storage provider) require the `mekanism` parent mod port.
+- Empty container disassembly guards against missing `refinedstorage:storage_housing` / `refinedstorage:machine_casing` instead of deleting the container when parent mod `refinedstorage` is absent.
+- 16 cross-mod recipes referencing `refinedstorage:*`, `mekanism:*`, or `#c:*` tags are gated dynamically via `Hooks::data_pack_files` on `ctx.mods()` (cached in `register()`) so standalone loads emit 0 errors/warnings; they activate automati
+- JEI/EMI chemical ingredient converters are omitted until a recipe-viewer mod API is present.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Refined Mods", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/refinedstorage_mekanism_integration.png"
+categories = ["storage", "technology", "library"]
+tags = ["atm10a", "port", "storage", "technology", "library", "mekanism"]
+
+[[versions]]
+version = "1.2.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "refinedstorage_mekanism_integration-1.2.0.hmod"
+sha256 = "8f73fe9de0469022ba3b20127085f6bcf01b81d8c272990efaf9818c5a87e9d0"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

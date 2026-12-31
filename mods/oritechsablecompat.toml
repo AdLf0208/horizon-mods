@@ -1,0 +1,36 @@
+id = "oritechsablecompat"
+kind = "native-mod"
+name = "Oritech-Sable Compat"
+summary = "Oritech-Sable Compat — unofficial Horizon port (MIT) for ATM10 Aeronautics (74% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Oritech-Sable Compat](https://www.curseforge.com/minecraft/mc-mods/oritech) by **mallowwww (Oritech-Sable Compat)** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**74%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Oritech-Sable Compat (MIT) by mallowwww. Clean-room Rust port of all 9 Oritech/Sable cross-mod compatibility algorithms (pose projection, sound attenuation/cooldown, laser raycast/energy, pipe interact direction, multiblock preview outlines, nuke/reactor blast projection, sublevel assembly fixup planning), runtime sublevel plot registry, sound/explosion compat hooks, and diagnostic commands.
+
+**Known alpha gaps:**
+- No Oritech or Sable Java classes/mixins in Horizon 0342a42: all 9 upstream mixins (EndericLaserBlockEntityMixin, GenericPipeBlockMixin, LaserArmRendererMixin, NukeBlockMixin, NuclearExplosionEntityMixin, DirectionExplosionWaveMixin, SubLeve
+- Client-side sound relocation gap: PlayLevelSoundAtPositionEvent::position is immutable and LevelRef::play_sound is server-only, so only HostSide::Server sounds are cancelled and replayed at projected world coordinates (client-side sounds ar
+- ExplosionPrimeEvent exposes only center and radius with no cancel or mutable center in Horizon 0342a42; explosion relocation executes in explosion_start via Flow::Cancel + LevelRef::explode instead.
+- Client-side custom rendering gaps: BlockOutlineRendererMixin multiblock placement outlines (LevelRenderer.renderShape) and LaserArmRendererMixin beam rendering (BeamRenderer.renderStraightBeam) have no equivalent Horizon 0342a42 renderer ho
+- Upstream 0.2.0-RELEASE bug: BlockOutlineRendererMixin.getFacingFromState literally returns null in bytecode; Rust accepts an explicit state_facing parameter instead of crashing.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["mallowwww (Oritech-Sable Compat)", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/oritechsablecompat.png"
+categories = ["technology", "library"]
+tags = ["atm10a", "port", "technology", "library", "oritech"]
+
+[[versions]]
+version = "0.2.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "oritechsablecompat-0.2.0-alpha.1.hmod"
+sha256 = "8f1a5d1db2af0c11b0a47539bb8cd9f3c0da15c678439f6fb676192d778ec524"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
