@@ -1,0 +1,38 @@
+id = "reliquified_artifacts"
+kind = "native-mod"
+name = "Reliquified Artifacts"
+summary = "Reliquified Artifacts — clean-room Horizon rewrite for ATM10 Aeronautics (52% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Reliquified Artifacts** (`reliquified_artifacts`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Reliquified Artifacts](https://www.curseforge.com/minecraft/mc-mods/reliquified_artifacts)
+
+**Port parity:** ~**52%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Reliquified Artifacts. Clean-room Rust rewrite with 100% original standalone clean-room assets matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Parent mod `artifacts` is not yet ported in this workspace: 48 `artifacts:*` items and `artifacts:mimic` entity are absent (Mimi-Dust falls back honestly to `minecraft:evoker` and reports rolled loot on defeat).
+- Curios wearable slot API and Relics leveling GUI/XP/stat-roll screens are unavailable in Horizon 0342a42.
+- Mixin-injected vanilla behaviors (AbstractFurnaceBlockEntityMixin, CampfireBlockEntityMixin, CreeperMixin, VillagerMixin, AbstractVillagerMixin, RollLootTableModifierMixin, ModItemsMixin, client render mixins) are not ported.
+- Custom entities (`SparkEntity`, `WhoopeeCloudEntity`) and client movement packets (double jump, bunny jump, flamingo swim, power jump, umbrella bounce, steadfast spikes) are not yet wired into live hooks.
+- Foreign-namespace data (`data/artifacts/*`, `data/curios/*`, `data/reliquified_artifacts/curios/*`) is intentionally omitted to avoid namespace collisions with parent/sibling ports.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/reliquified_artifacts.png"
+categories = ["magic", "utility"]
+tags = ["atm10a", "port", "clean-room", "magic", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "reliquified_artifacts-0.1.0-alpha.1.hmod"
+sha256 = "9012440f43bd7a9d22752e5e7e0d6703abe0215f7380eb908ad8a0c878a01213"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

@@ -1,0 +1,38 @@
+id = "reliquary"
+kind = "native-mod"
+name = "Reliquary Reincarnations"
+summary = "Reliquary Reincarnations — clean-room Horizon rewrite for ATM10 Aeronautics (66% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Reliquary Reincarnations** (`reliquary`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Reliquary Reincarnations](https://www.curseforge.com/minecraft/mc-mods/reliquary-reincarnations)
+
+**Port parity:** ~**66%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Reliquary Reincarnations (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- texture_audit.py reports 94% ok=True (missing_block_keys=6, missing_item_keys=62) because AssetVFS.all_lang_keys calls read_json() which prefers mod/assets/reliquary/lang/en_us.json over the jar layer instead of merging both; actual merged 
+- Custom projectile/entity classes (ShotBase bullets, HolyHandGrenade, AphroditePotion, FertilePotion, SpecialSnowball, LyssaHook, EnderStaffProjectile) and their visual renders/explosions are not yet spawned in-world; Handgun magazine/round/
+- Custom GUI screens & HUD overlays (AlkahestryTomeScreen, MobCharmBeltScreen, HandgunPane, CharmPane, HeroMedallionPane, ChargePane) are not ported; state is inspected and manipulated via /reliquary commands.
+- Curios/Accessories slot integration has no Horizon 0342a42 API equivalent; passive relic scanning in player_tick_post checks main/offhand because ItemPart::inventory_tick does not expose the owning entity ID.
+- Reliquary's dynamic multi-effect potion/splash_potion/lingering_potion/tipped_arrow items (color-tinted custom component NBT) are omitted.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/reliquary.png"
+categories = ["magic"]
+tags = ["atm10a", "port", "clean-room", "magic"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "reliquary-0.1.0-alpha.1.hmod"
+sha256 = "73c77c1c27ef0e42ff86889915ff46f76beaf9eef3a54cfd72855a104b3ef787"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
