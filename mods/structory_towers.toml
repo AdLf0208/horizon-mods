@@ -1,0 +1,38 @@
+id = "structory_towers"
+kind = "mod"
+name = "Structory: Towers"
+summary = "Structory: Towers — clean-room Horizon rewrite for ATM10 Aeronautics (56% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Structory: Towers** (`structory_towers`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Structory: Towers](https://www.stardustlabs.net/)
+
+**Port parity:** ~**56%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial clean-room Horizon port of Structory: Towers (Stardust Labs License). Standalone clean-room mod; zero upstream jar assets bundled.
+
+**Known alpha gaps:**
+- MAJOR (loot): Horizon 0342a42 loot codec skips 37/49 Structory: Towers loot tables from [[jar]] with 'No key type in minecraft:context_int_provider_type' / 'context_float_provider_type' due to 45 shorthand {"min": X, "max": Y} dicts without
+- MAJOR (potion loot functions): ALL 6/6 loading potion tables (potions, potions/{bad_omen,darkness,death,eternal_glowing,heroism}) drop bare [Uncraftable Potion] / [Splash Uncraftable Potion] in Horizon 0342a42. Confirmed NOT caused solely b
+- 4 working loot tables have suspicious upstream integer bonus_rolls (rolls=3-4, bonus_rolls=5-6): basic/{forager,nomad,small_firetower}_basic and top/sacred_temple_top (normal at luck=0, would over-roll with luck>0).
+- Horizon 0342a42 [[jar]] passive layer has no overlays support (6 ignored files): 1-21-5-overlay replaces minecraft:hide_additional_tooltip with minecraft:tooltip_display in 4 potion loot tables; 1-21-11-overlay updates top/ocean_pillar_top.
+- Horizon 0342a42 tag_exists() in commands/mod.rs does not check [[jar]] data layers, so '/locate structure #structory_towers:any_tower' reports tag not found (direct '/locate structure structory_towers:<id>' works for all 21 registered struc
+
+This is a **content-only mod** (no executable code or native build required) for Horizon `26.4.1`. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Full source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/structory_towers.png"
+categories = ["worldgen"]
+tags = ["atm10a", "port", "clean-room", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "structory_towers-0.1.0-alpha.1.hmod"
+sha256 = "19ba174da484b2042881fd5074d106d84628c8e5b133cff70c6defd6f1eeaadf"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

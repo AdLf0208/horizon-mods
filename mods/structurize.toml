@@ -1,0 +1,36 @@
+id = "structurize"
+kind = "native-mod"
+name = "Structurize"
+summary = "Structurize — unofficial Horizon port (GPL-3.0-only) for ATM10 Aeronautics (55% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Structurize](https://minecolonies.com/) by **LDT Team** (licensed `GPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**55%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Structurize (GPL 3.0). Placeholders, tag anchor block entity, caliper, scan/build/shape/tag tools, bundled big_well blueprint, shape math formulas, and ticked undo/redo operation queue.
+
+**Known alpha gaps:**
+- BlockUI client GUIs (14 XML windows depending on blockui mod) replaced by right-click tool actions and typed /structurize server commands
+- In-world holographic blueprint preview renderer and shaders/alpha.frag custom shader not yet ported
+- Disk-backed StructurePacks browser, runtime gzipped-NBT .blueprint file I/O, and 26 sync network packets not ported (bundled big_well.blueprint pre-decoded to .sbp; scans stored in bounded in-memory BlueprintStore)
+- 29 specialized NeoForge/domum_ornamentum placement handlers, block-state property rotation, and entity/chest NBT copy simplified to block-id placement + placeholder resolution + rotated anchor tag restoration; legacy clay_oak_shingle/clay_s
+- Custom overlaid block model loader (structurize:overlaid) stripped from blocktagsubstitution.json to render standard cutout overlay model
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["LDT Team", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "GPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/structurize.png"
+categories = ["technology", "worldgen"]
+tags = ["atm10a", "port", "technology", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "structurize-0.1.0-alpha.1.hmod"
+sha256 = "14bda2074720daac26c2f15fc00b5eef19071e64f59b9815b28b245025a24930"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
