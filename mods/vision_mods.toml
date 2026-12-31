@@ -1,0 +1,36 @@
+id = "vision_mods"
+kind = "modpack"
+name = "Vision Mods"
+summary = "All 33 separate mods of Vision at once: zoom, HUDs, crosshairs, better chat, full bright and more."
+description = """
+All 33 separate mods of [Vision](https://github.com/STL0o0/vision-launcher) in one pack. They work without the Vision launcher.
+
+- **See more:** Zoom, Full Bright, HUD, Crosshair, Block Overlay, Hitboxes, Name Tags, Camera Views.
+- **Your own look:** Time Changer, Weather Changer, Color Saturation, Trails, Hand View, Black Bar, Menu Background, Inventory Snow.
+- **Chat:** Chat Tweaks, Chat Emoji, Auto Text, Nick Hider.
+- **Less in your way:** Overlays, Render Tweaks, Entity Limits, Mount Opacity, Steady View, Minecraft HUD, Sound Volumes.
+- **And more:** Toggle Sprint, Hotbar Scrolling, FOV Changer, FPS Limiter, Numerical Enchantments, Watermark.
+
+Each mod's settings are in the game's Mods menu. The first start takes about a minute longer.
+
+**Off at first:** Time Changer, Weather Changer, Trails, Hitboxes, Nick Hider, Auto Text, Black Bar, Inventory Snow, Watermark, Color Saturation and Hand View. Turn them on in the launcher. Full Bright, Toggle Sprint and Hotbar Scrolling do nothing until you turn on their switches in the Mods menu.
+
+**Multiplayer:** some servers don't allow every client mod, and an anticheat may flag some features. Check the server's rules first.
+
+Many of the mods are ports of open source mods by Polyfrost and isXander. Each mod's page credits and links its original. Their authors do not make or endorse these versions. Made with the help of Claude. Not affiliated with Mojang or Microsoft."""
+authors = ["STL0o0"]
+owners = ["STL0o0"]
+owner_ids = [165874179]
+license = "GPL-3.0-only"
+source = "https://github.com/STL0o0/vision-launcher/tree/mods"
+icon = "icons/vision_mods.png"
+categories = ["lightweight"]
+tags = ["client", "hud", "zoom", "utility", "vision"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "vision_mods-0.1.0.hpack"
+sha256 = "31c677c7409049664c02d1ee1a60eb833f5f412ca1fa7eed7c683b7875469ada"
+changelog = "First release."
