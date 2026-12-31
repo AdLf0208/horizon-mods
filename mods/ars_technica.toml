@@ -1,0 +1,35 @@
+id = "ars_technica"
+kind = "native-mod"
+name = "Ars Technica"
+summary = "Ars Technica — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (58% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ars Technica](https://my.issue.tracker/) by **zeroregard** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**58%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ars Technica (LGPL-3.0). Standalone clean-room Rust rewrite matching ATM10 Aeronautics behavior with bundled LGPL-3.0 assets.
+
+**Known alpha gaps:**
+- Ars Nouveau is not ported: no live spell execution for the 11 glyphs, no Source Jar network for Source Motor / Transmutation Turret, no ManaCap/MANA_REGEN_EFFECT integration (full-set mana restore is tracked in mod state only), and no ars_n
+- Create is not ported: no rotational kinetic SU network for Source Motor, no create:mixing / create_enchantment_industry:grinding recipes, no Schematicannon speed boost mixin, and runic_spanner is a standalone item instead of a data componen
+- Curios slot API is not available on Horizon 0342a42 (spy_monocle zoom and transmutation_focus Fortune slot effects are pending).
+- GeckoLib animated models/renderers (processing entities, turret, relay), custom config GUIs (SourceMotorScreen, RelayTileScreen, RuneTileScreen, CooldownScreen), Ponder scenes, and upstream pocket_factory .ogg audio are not bundled (jukebox
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["zeroregard", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ars_technica.png"
+categories = ["magic", "technology"]
+tags = ["atm10a", "port", "magic", "technology", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ars_technica-0.1.0-alpha.1.hmod"
+sha256 = "f3e80ed84c6ad0a40bcbbd3027b04e9b61265e09ade04cb97f39c8ee9c8c7d55"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

@@ -1,0 +1,34 @@
+id = "ars_polymorphia"
+kind = "native-mod"
+name = "Ars Polymorphia"
+summary = "Ars Polymorphia — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (88% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ars Polymorphia](https://github.com/Vonr/Ars-Polymorphia) by **Qther** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**88%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ars Polymorphia (GNU LGPL 3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No Java Mixin access to Ars Nouveau's CraftingLecternTile / CraftingTerminalMenu / StorageLecternTile or Polymorph's Java PolymorphWidgets API; depends on parent mods adopting Horizon menu ids (ars_nouveau:crafting_terminal, storage_lectern
+- SyncPayload syncs recipe ids only (not serialized result ItemStacks); output button item icons render from the client-side crafting_recipe_choice event.results cache and fall back to numbered labels when no cached stack is available.
+- Source jar does not bundle a LICENSE file; GNU LGPL 3.0 (declared in META-INF/neoforge.mods.toml) is preserved in the NOTICE bundled inside the .hmod.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Qther", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ars_polymorphia.png"
+categories = ["storage", "magic", "utility"]
+tags = ["atm10a", "port", "storage", "magic", "utility", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ars_polymorphia-0.1.0-alpha.1.hmod"
+sha256 = "afebc614f0eb0aa17480561a967fc642e098c74450870b8d6ff69ea965e5eaf5"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

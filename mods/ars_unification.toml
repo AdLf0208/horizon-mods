@@ -1,0 +1,35 @@
+id = "ars_unification"
+kind = "native-mod"
+name = "Ars Unification"
+summary = "Ars Unification — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (78% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ars Unification](https://github.com/Vonr/Ars-Unification) by **Qther** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**78%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ars Unification (GNU LGPL 3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Java Mixin patches on ars_nouveau:glyph_cut (EffectCutMixin), not_enough_glyphs:glyph_flatten (EffectFlattenMixin), AbstractEffectMixin, AbstractSpellPartMixin, and AUArsTechnicaCompat cannot be ported without Ars Nouveau / Not Enough Glyph
+- data_pack_files runs before a reload's foreign mod recipes are parsed, so unified recipes produced via Host::recipes_of_type live in ModState + adaptive RecipeCache rather than being injected back into RecipeManager in the same reload pass.
+- MIProcessor / OritechProcessor fluid-input alternative matching flattens fluid_inputs into a single list (identical for single-fluid entries; minor edge difference only if a fluid input has multiple alternatives where one is ignored).
+- JEI (client.jei) and EMI (client.emi) recipe category plugins are omitted (no JEI/EMI mods in Horizon 0342a42).
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Qther", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ars_unification.png"
+categories = ["magic"]
+tags = ["atm10a", "port", "magic", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ars_unification-0.1.0-alpha.1.hmod"
+sha256 = "5085059e0aa6e1fd9fe542b6266f8833edecd0b96f8392ad364b2a9cb0ab7873"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
