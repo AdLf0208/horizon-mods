@@ -1,20 +1,19 @@
 id = "polytone_plus"
 kind = "native-mod"
 name = "Polytone Plus"
-summary = "Extends Horizon's Polytone support: inline & color_modifier colormaps, lightmaps, post shaders, global expressions, lens flare, emitters, sounds, map colors."
+summary = "Extends Horizon's Polytone support: inline & color_modifier colormaps, global expressions, lens flare, shader/fluid/particle compat, block sounds, map colors."
 description = """
 A clean-room, MIT-licensed native client mod that extends Horizon's built-in `horizon-polytone` resource-pack support so advanced Polytone resource packs (including Visual Effects+) work seamlessly.
 
 ## What it adds
 - **`color_modifier` & inline colormaps**: Synthesizes real RGBA8 PNG strips + `biome_id` definitions in pure Rust for `color_modifier.color` biome-index colormaps, extracts inline colormap objects from `colors.json`, `block_modifiers`, `fluid_modifiers`, `custom_particles`, and `particle_modifiers`, and rewrites `x_axis`/`y_axis` expressions on PNG colormaps.
 - **Expression-only colormaps & legacy dimension colormaps**: Resolves string-expression `polytone/colormaps/**.json` definitions (with no `.png` backing image, such as dynamic day/night/rain biome sky, fog, and cloud colors) directly into `biome_modifiers`, `dimension_modifiers`, and `fluid_modifiers`, expanding `o.biomeIndex(...)` via `biome_id_mappers` and forwarding legacy `fog_colormap` / `sky_colormap` fields.
-- **Polytone `lightmaps` & OptiFine `color.properties`**: Bridges `polytone/lightmaps/**.png` into Horizon's native `optifine/lightmap/world{0,-1,1}.png` slots, and mirrors `optifine/color.properties` into `polytone/color.properties` when absent.
-- **Custom particle `force_spawn`, weather emitters, GPU rain & wind sprites**: Honors Polytone's `force_spawn: true` flag, invisible emitters, and custom particles within 64 blocks via `ParticleEngine::add_with`, maps object-form `rotation_mode` cleanly, replaces procedural wind marker squares with drawn sprites, and adds CPU fallback physics/visibility for GPU rain.
-- **`polytone/post_shaders/**.json`**: Mirrors modern `post_shaders` definitions into Horizon's `post_chains` pipeline (e.g. biome screen effects such as desert and mud storms).
-- **`polytone/global_expressions/**.json` & `g.value(...)`**: Parses pack global expressions and expands `g.value('...')` references (including multi-statement globals) across post chains, `shader_modifiers/core/text.json`, colormaps, modifiers, and particles.
+- **OptiFine `color.properties` bridge**: Mirrors `optifine/color.properties` into `polytone/color.properties` when absent.
+- **Particle compatibility (`rotation_mode`, GPU rain & wind sprites)**: Maps object-form `rotation_mode` cleanly, replaces procedural wind marker squares with drawn sprites, and adds CPU fallback physics/visibility for GPU rain.
+- **`polytone/global_expressions/**.json` & `g.value(...)`**: Parses pack global expressions and expands `g.value('...')` references (including multi-statement globals) across `post_shaders`, `post_chains`, `shader_modifiers/core/text.json`, colormaps, modifiers, and particles.
 - **`post_effect/end_of_frame.json` + `polytone/shader_modifiers/post/**.json`**: Wires end-of-frame post chains (such as sun and moon lens flare) and their per-frame expression uniforms into Horizon's `PolytonePost` GPU pipeline, aliasing `core/screenquad.vsh` to 26.4's `core/screentriangle.vsh`.
 - **Core shader uniform compatibility**: Converts extra Polytone uniform blocks in `shaders/core/{sky,stars,block,entity,item,particle}.{vsh,fsh}` and their `#include`d pack headers into clean local GLSL fallbacks, neutralizing duplicate frozen celestials in sky shaders.
-- **Expression compatibility**: Adapts methods absent from Horizon's `FrameHost` (`p.canSeeSky()`, `c.skyLight()`, `c.fluid()`) and `ParticleHost` (`o.inWater()`, `o.flying()`, `c.pitch()`, `c.yaw()`, `hasBlockTag(...)`, `colormap(...)`) across `custom_particles`, `particle_modifiers`, `entity_modifiers`, `block_modifiers`, and `colors.json` `particle.*`.
+- **Expression compatibility**: Adapts methods absent from Horizon's `FrameHost` (`p.canSeeSky()`, `c.skyLight()`, `c.fluid()`) and `ParticleHost` (`o.inWater()`, `o.flying()`, `c.pitch()`, `c.yaw()`, `hasBlockTag(...)`, `lookingToward(...)`, `colormap(...)`) across `post_shaders`, `post_chains`, `custom_particles`, `particle_modifiers`, `entity_modifiers`, `block_modifiers`, and `colors.json` `particle.*`.
 - **`polytone/sound_events.csv` & `fluid_modifiers`**: Supplements missing `sounds.json` entries for packs declaring `sound_events.csv`, and forwards non-flat fluid fog colormaps and `fog_radius` expressions into Horizon-native environment attributes.
 - **Block `sound_type` & `map_color` modifiers**: Reads `sound_type` and `map_color` from `polytone/block_modifiers/**.json` and applies them through Horizon's native block-sound and map-color hooks (hex colors matched against the game's runtime `MAP_COLORS` palette).
 
@@ -22,7 +21,7 @@ A clean-room, MIT-licensed native client mod that extends Horizon's built-in `ho
 - Client-side only; changes only local resource-pack rendering, sounds, and map display.
 - `#![deny(unsafe_code)]`, zero external crates.io dependencies, zero network/process/filesystem I/O.
 - Written completely from scratch from public documentation with original code and original icon. No code, assets, text, or icons from Polytone or Minecraft are included. MIT licensed.
-- Native source mod pinned to Horizon Nightly 2026-12-29 (`fbf1ec3`, Minecraft `26.4.1`, `horizon-mixins` `4b21053`). Install on the launcher's Mods page, click Build, and confirm the native-code prompt."""
+- Native source mod pinned to Horizon Nightly 2026-12-31 (`b7fad5b`, Minecraft `26.4.1`, `horizon-mixins` `4b21053`). Install on the launcher's Mods page, click Build, and confirm the native-code prompt."""
 authors = ["NikitaRTN"]
 owners = ["NikitaRTN"]
 owner_ids = [94916071]
@@ -31,6 +30,14 @@ source = "https://github.com/NikitaRTN/polytone-plus"
 icon = "icons/polytone_plus.png"
 categories = ["decoration", "utility"]
 tags = ["resource-packs", "polytone", "visuals", "shaders", "particles", "client-side"]
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "polytone_plus-0.3.0.hmod"
+sha256 = "6436ed0b15c2368d46a319d5f78dd393c7f6e3f4a779abec057ad8b24d09a480"
+changelog = "Update pin to Horizon Nightly 2026-12-31 (b7fad5b, Minecraft 26.4.1, horizon-mixins 4b21053); update compose_root mixin for LeafCullingSupport and normalize map_color_at target path; remove workarounds now built natively into Horizon (ParticleEngine::add_with force_spawn mixin from #32039, polytone/lightmaps bridge from #31917, post_shaders mirroring from #31916, numeric RGB particle colormap conversion from #31567, and 512-token expression trimming from #31566)."
 
 [[versions]]
 version = "0.2.0"
