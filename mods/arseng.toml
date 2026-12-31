@@ -1,0 +1,36 @@
+id = "arseng"
+kind = "native-mod"
+name = "Ars Énergistique"
+summary = "Ars Énergistique — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (72% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ars Énergistique](https://github.com/62832/ArsEnergique) by **90, dkmk100** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**72%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ars Énergistique (LGPLv3.0). Digital source storage, source-to-AE conversion, Source & Spell P2P tunnel rules, and compatible assets/data.
+
+**Known alpha gaps:**
+- Cross-mod AE2 integration (live IGrid/MEStorage/SourceKey, IEnergyService injection, import/export/external storage strategies, AE2 Drive slot UI, cable part mounting, 10 ae2:storage_cell_disassembly handlers) awaits the Horizon ae2 port.
+- Cross-mod Ars Nouveau integration (ISourceCap capability, live EntityProjectileSpell redirection for Spell P2P, 3 ars_nouveau:enchanting_apparatus handlers) awaits the Horizon ars_nouveau port.
+- 3 data/ars_nouveau/tags/ files (golem budding/cluster/shard) are intentionally omitted from arseng.hmod because Horizon forbids two mods from owning the ars_nouveau namespace.
+- 3 Java mixins (EffectNameMixin, ScribesTileMixin, WixieCauldronTileMixin) have no Horizon equivalent without target AE2/Ars Nouveau internals.
+- 10 AE2-dependent crafting_shapeless recipes and 10 recipe advancements are gated in generated src/optional_data.rs via Hooks::data_pack_files (emitted only when `ae2` is registered in `Hooks::register`) so standalone Horizon logs zero `inva
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["90", "dkmk100", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/arseng.png"
+categories = ["storage", "magic", "transportation"]
+tags = ["atm10a", "port", "storage", "magic", "transportation", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "arseng-0.1.0-alpha.1.hmod"
+sha256 = "c17c8248a855082b2e72360e4172a8b5ed53d23923acd8525e54c41b35990cee"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

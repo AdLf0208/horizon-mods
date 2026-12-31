@@ -1,0 +1,35 @@
+id = "blueflame"
+kind = "native-mod"
+name = "Blue Flame Burning"
+summary = "Blue Flame Burning — clean-room Horizon rewrite for ATM10 Aeronautics (90% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Blue Flame Burning** (`blueflame`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Blue Flame Burning](https://www.curseforge.com/minecraft/mc-mods/blueflame)
+
+**Port parity:** ~**90%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Blue Flame Burning (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- MixinEntityRenderDispatcher: Horizon 0342a42 has no hook to suppress or swap EntityRenderDispatcher's burning-entity orange fire billboard sprites (block/fire_0, block/fire_1 -> block/soul_fire_0, block/soul_fire_1); render_living_pre keeps
+- Non-player attachment fallback: blueflame:blue_flame_handler persists via AttachmentType<bool> (NBT key isOnFire) on supported holders (players and entities), falling back to in-memory tracking only when Horizon returns UnsupportedHolder/Ho
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/blueflame.png"
+categories = ["food"]
+tags = ["atm10a", "port", "clean-room", "food"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "blueflame-0.1.0-alpha.1.hmod"
+sha256 = "78689a4491c83be9ca847282187459aea034d7be63f3430be0e8640c87347f16"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

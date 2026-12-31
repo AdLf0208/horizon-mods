@@ -1,0 +1,38 @@
+id = "betteradvancements"
+kind = "native-mod"
+name = "Better Advancements"
+summary = "Better Advancements — clean-room Horizon rewrite for ATM10 Aeronautics (78% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Better Advancements** (`betteradvancements`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Better Advancements](https://www.curseforge.com/minecraft/mc-mods/better-advancements)
+
+**Port parity:** ~**78%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial clean-room Horizon port of Better Advancements 0.4.3.21: configurable advancement display colors, criteria grid detail levels, line routing modes, zoom/scroll layout math, tab ordering, debug coordinates, inventory button, and live progress viewer.
+
+**Known alpha gaps:**
+- Horizon 0342a42 lacks AdvancementsClientHost::tree() and AdvancementsServerHost::list_advancements() to enumerate all loaded advancement definitions and DisplayInfo (title, description, icon, frame, parent, background, coordinates). Vanilla
+- Horizon 0342a42 lacks ClientHost::open_screen(ScreenTarget::Advancements) outside screen_opening; the optional inventory 'BA' button (now exact upstream 28x32 at guiLeft+xSize, guiTop) opens the clean-room Better Advancements Screen::Mod vi
+- Hooks::data_pack_files is write-only (mods push JSON overlays rather than reading other packs' advancement JSONs), so third-party better_display JSON overrides cannot be auto-scanned at reload time (parser is implemented in rules.rs).
+- Dedicated-server remote-client progress sync payload is not yet wired; singleplayer/integrated server shares in-process ModState.
+- Upstream NeoForge bytecode/API hooks (AdvancementDrawConnectionsEvent, AdvancementMovedEvent, IBetterDisplayInfo mixin, publicguiannouncement compat) have no direct Horizon equivalent.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/betteradvancements.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "clean-room", "game-mechanics"]
+
+[[versions]]
+version = "0.4.3-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "betteradvancements-0.4.3-alpha.1.hmod"
+sha256 = "b4281a9b5b4b0a9b639425b48d298242f85af888fefc36aba43b2135d14b0ea1"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
