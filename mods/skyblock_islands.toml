@@ -22,6 +22,14 @@ categories = ["worldgen", "utility"]
 tags = ["skyblock", "islands", "multiplayer"]
 
 [[versions]]
+version = "0.2.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "skyblock_islands-0.2.1.hmod"
+sha256 = "6844fd299f848677e3ef6861e5ca1bc78e3e54f592fd0d079372d0ab9acc56d8"
+changelog = "Adds spawn_starter_chest = true (default preserved for standalone use) plus fallback loading from horizon-mods/.horizon-mod-data/skyblock_islands/server.toml so modpacks can omit the classic starter chest."
+
+[[versions]]
 version = "0.2.0"
 published = "2026-12-30"
 game = "26.4.1"
