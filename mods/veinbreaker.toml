@@ -52,3 +52,11 @@ game = "26.3"
 file = "veinbreaker.hmod"
 sha256 = "d123e90b56beb070ef10af1b4d664e8d06c867e1461ca7dba91798a2fc5a17b3"
 changelog = "Initial release: 7 excavation shapes, live 3D block previews, HUD overlay, tool-safe durability, hunger exhaustion, grouped drops, right-click AoE tool actions, and en_us/pt_br translations."
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-31"
+game = "26.3"
+file = "veinbreaker.hmod"
+sha256 = "198d90cdc8f0c1c276e6ce53cc37e187be8dbc07171184634d0c2920c5518e81"
+changelog = "Fix /veinbreaker limit command registration by using <max:integer> instead of unknown kind <max:int> (fixes markinhozz1/veinbreaker-horizon#1)."
