@@ -1,0 +1,37 @@
+id = "polyeng"
+kind = "native-mod"
+name = "Polymorphic Energistics"
+summary = "Polymorphic Energistics — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (80% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Polymorphic Energistics](https://github.com/62832/PolymorphicEnergistics) by **90** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**80%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Polymorphic Energistics (LGPLv3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No Java Mixin injection into appeng.menu.me.items.CraftingTermMenu, PatternEncodingTermMenu, or MEStorageScreen (replaced with Horizon crafting_recipe_choice, player.crafting_changed, screen_init_post_v2, screen_render_foreground, screen_mo
+- No linked native AE2, AE2WTLib, or Polymorph API crates (PolymorphWidgets.registerWidget / AbstractRecipesWidgetAccessor / AEBaseMenuAccessor / WCTMenu instanceof unavailable); detected dynamically via ctx.mods() and coexists non-destructiv
+- horizon-mod-api 0342a42 does not expose item_key_id(&ItemKey) on LoopContext or ClientHost, so conflict grid signatures hash ItemKey directly via deterministic Fnv1aHasher, result_ids holds recipe IDs, and hover tooltips show recipe IDs (wi
+- Popup row renders at most 9 conflicting recipe buttons simultaneously; indices >= 9 remain accessible via /polyeng list and /polyeng pick <index>
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["90", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/polyeng.png"
+categories = ["storage", "utility"]
+tags = ["atm10a", "port", "storage", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "polyeng-0.1.0-alpha.1.hmod"
+sha256 = "17c40c4fe164d0241ff6c923fa348c153f77bc0394a066dae7de2fedee4ff9d5"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

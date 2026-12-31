@@ -1,0 +1,36 @@
+id = "ars_creo"
+kind = "native-mod"
+name = "Ars Creo"
+summary = "Ars Creo — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (70% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ars Creo](https://github.com/baileyholl/ars-creo/issues) by **Bailey** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**70%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ars Creo (LGPLv3). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Cross-mod recipe (`recipe/ars_creo:starbuncle_wheel` requiring `ars_nouveau:starbuncle_charm` and `create:water_wheel`) is gated via `Hooks::data_pack_files` + inline `mod/src/optional_data.rs` until both `ars_nouveau` and `create` are load
+- Horizon 0342a42 content namespace fence forbids writing data/create/tags/block/brittle.json without owning `create`, which collides with the `create` mod itself; omitted from .hmod and `create` omitted from horizon-mod.toml.
+- Live Create kinetic shaft attachment (BlockStressValues.CAPACITIES / GeneratingKineticBlockEntity network injection) awaits the `create` port exposing a cross-mod capability.
+- Live Ars Nouveau contraption behaviors (Basic/Timer/Enchanted Spell Turrets, SourceJarBehavior, PortalBehavior, RitualBehavior), DisplaySources (SourceJarDisplaySource, TurretDisplaySource), and PotionTank fluid capability on PotionJarTile 
+- SourceUtilMixin (bytecode mixin for infinite contraption source short-circuit) and GeoEntityRendererMixin (Create train hats on GeckoLib entities) have no Horizon 0342a42 mod-API equivalents.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Bailey", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ars_creo.png"
+categories = ["magic", "technology"]
+tags = ["atm10a", "port", "magic", "technology", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ars_creo-0.1.0-alpha.1.hmod"
+sha256 = "ef42b183d496fe7cd2dc181b71facdd37af9684a219c9176e1b987de71a8c8b5"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

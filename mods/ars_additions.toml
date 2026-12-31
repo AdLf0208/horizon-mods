@@ -1,0 +1,36 @@
+id = "ars_additions"
+kind = "native-mod"
+name = "Ars Additions"
+summary = "Ars Additions — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (58% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ars Additions](https://github.com/Jarva/Ars-Additions/issues) by **Jarva** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**58%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ars Additions (LGPLv3). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Curios accessory slots not available in Horizon 0342a42; all 12 charms activate from player inventory instead.
+- Ars Nouveau runtime dependency (Source network, SpellBook/Mark/Recall/Retaliate glyph execution, Imbuement Chamber, Enchanting Apparatus, Mob Jars, Storage Lectern, Wixie Cauldron mixins) is not yet present; 132 cross-mod recipes/advancemen
+- Worldgen structures/pools/processor_lists (arcane_library, nexus_tower, ruined_portal, ruined_portal_large) contain ars_nouveau blocks/mobs and Horizon data_pack_files does not support worldgen/ keys, so they are omitted standalone (structu
+- 2 upstream advancements using custom NeoForge triggers (ars_additions:find_ruined_portal, ars_additions:create_ruined_portal) are dropped.
+- No Mixin bytecode support for PiglinAiMixin, PiglinBruteAiMixin, EffectBlinkMixin, CasterTomeRegistryMixin, AlterationTableMixin, EnchantmentMixin, PerkRegistryMixin, or Wixie mixins (Piglin/Enderman pacification uses living_change_target h
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Jarva", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ars_additions.png"
+categories = ["magic", "utility"]
+tags = ["atm10a", "port", "magic", "utility", "ars"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ars_additions-0.1.0-alpha.1.hmod"
+sha256 = "b9f0ab2e90f3a2873aba4ef074d9bafb139513a4214ba6945d1b2aef66f25dea"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
