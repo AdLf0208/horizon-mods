@@ -1,0 +1,31 @@
+id = "f5_two_state"
+kind = "mod"
+name = "Disable Second Person (DSP)"
+summary = "Skips the second-person (front-facing) view: F5 switches only between first person and third person (back)."
+description = """
+Disable Second Person (DSP) removes the second-person view (the front-facing third-person camera) from Minecraft's F5 perspective cycle.
+
+Vanilla F5 cycles: first person -> third person behind -> third person in front -> first person. With DSP, pressing F5 only switches between first person and third person (behind); the front-facing view is skipped. It is a pure client-side camera change, so it works in singleplayer and on servers.
+
+- Tiny WebAssembly mod for Horizon: no native code, no recompilation, no configuration needed.
+- A Fabric (Minecraft 26.4.1) version is available from the same source repository.
+
+Source: https://github.com/dsra77/dsp
+"""
+
+authors = ["shengra77"]
+owners = ["dsra77"]
+owner_ids = [112135588]
+license = "MIT"
+source = "https://github.com/dsra77/dsp"
+icon = "icons/f5_two_state.png"
+categories = ["utility", "game-mechanics"]
+tags = ["f5", "perspective", "camera", "third-person", "client-side"]
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-31"
+game = "26.4.1"
+file = "dsp-1.0.2.hmod"
+sha256 = "68f747f49d471383924ce345c179460d4dea2dfd5e894bfa944469301c8a1829"
+changelog = "Initial Horizon release. F5 only switches between first person and third person (back); skips the front-facing view."
