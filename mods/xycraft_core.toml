@@ -1,0 +1,38 @@
+id = "xycraft_core"
+kind = "native-mod"
+name = "XyCraft Core"
+summary = "XyCraft Core — clean-room Horizon rewrite for ATM10 Aeronautics (58% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **XyCraft Core** (`xycraft_core`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [XyCraft Core](https://github.com/Soaryn/XyCraftTracker/issues)
+
+**Port parity:** ~**58%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of XyCraft Core (All rights reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Bytecode Mixins (FlowingFluidMixin, FarmHydrationMixin, ItemEntityTickMixin, LevelRainShieldMixin, DirtFeature, BlockBehaviourEventMixin, RainLevelRendererMixin, CreativeInventoryFocusMixin) have no 1:1 Hook equivalents in Horizon 0342a42; 
+- Custom GLSL core shaders (icosphere, laser, laser_node), CloudFX atlas sprite source, and BaseMenuUI 9-slice widget toolkit are not ported (would require Horizon RenderPipeline/UI rewrites).
+- ConnectedTextureModel/Handler runtime rendering hook (FaceSpritePicker) is not wired to blocks yet because xycraft_core ships no blocks of its own; exact Adjacency UV mapping math is ported in rules::Adjacency.
+- NeoForge AttachmentType persistence, ModConfigSpec disk files, and custom NetworkHandler sync packets (CBPlayerColorSyncPacket, CBStageSyncPacket, CBRainShieldBlockPacket, SB* menu/ghost-slot packets) are represented via in-process mod stat
+- Bundled jgrapht-core-1.4.0 / jgrapht-ext-1.4.0 Java libraries are replaced with a clean-room Rust PipeNetwork connected-component graph.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/xycraft_core.png"
+categories = ["worldgen", "library"]
+tags = ["atm10a", "port", "clean-room", "worldgen", "library", "xycraft"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "xycraft_core-0.1.0-alpha.1.hmod"
+sha256 = "c53def1ca904d9d737f197b93cf4f380fef43b8be3e8a3686b82a84387dcf03c"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
