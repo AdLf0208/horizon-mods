@@ -31,6 +31,14 @@ screenshots = [
 ]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-31"
+game = "26.4.1"
+file = "lootbags-0.1.3.hmod"
+sha256 = "0386cfd71767edef3ff650f5b76533e6bdf0be078c62c3e88396bae7757a9073"
+changelog = "Updates 2 block loot tables to the Horizon 26.4.1 format and fixes a WASM fault caused by calling data_files() inside Phase::Config by lazily loading mod data outside Config. Add explicit open_waila NBT plugin API support."
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-30"
 game = "26.4.1"
