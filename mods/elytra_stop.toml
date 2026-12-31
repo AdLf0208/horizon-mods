@@ -1,0 +1,25 @@
+id = "elytra_stop"
+kind = "native-mod"
+name = "Elytra Stop"
+summary = "Press Jump again while gliding to fold your elytra, like in Bedrock Edition."
+description = """
+Release Jump after takeoff, then press it again to stop gliding. The mod follows your Jump binding (Space by default). You can still take fall damage, so try it over water first.
+
+Off by default. Enable Stop Elytra with Space under Options → Mods → Elytra Stop. This client mod sends a stop-gliding command to the server. Some servers disallow this feature or may flag it as cheating. Get permission before enabling it on a server.
+"""
+authors = ["issa12sharabash-rgb"]
+owners = ["issa12sharabash-rgb"]
+owner_ids = [368700625]
+license = "MIT"
+source = "https://github.com/issa12sharabash-rgb/elytra-stop-horizon/tree/v1.0.1"
+icon = "icons/elytra_stop.png"
+categories = ["utility", "game-mechanics"]
+tags = ["elytra", "flight", "movement"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "elytra_stop-1.0.1.hmod"
+sha256 = "57852c94018f3f37b8809e9648b5337622ec984badd0a0726811cdc0599af4c7"
+changelog = "Initial release for Horizon Nightly 2026-12-30 (66610a2)."
