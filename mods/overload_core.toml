@@ -1,0 +1,34 @@
+id = "overload_core"
+kind = "native-mod"
+name = "OverloadCore"
+summary = "Modular native server core for Horizon 26.4.1: 20 modules, public SDK, SQLite storage, opt-in security."
+description = """
+OverloadCore is a modular native server core for Horizon Server 26.4.1 (Minecraft Java 26.4.1). It ships 20 modules: auth (Argon2id), permissions (groups/nodes/wildcards), economy (integer cents, BEGIN IMMEDIATE), essentials (homes/warps/tpa), protect (CoreProtect-like rollback), display (Tab/sidebar/chat), menus (native chest GUIs), shop & auction, 2D map with read-only web map, chat filter/translate, locale, updates, pregen, resourcepack, antibot/antigrief, admin (roles, break-glass, sudo step-up), and a local AI control plane with MCP bridge.
+
+Public SDK: `overload_core::sdk` (API_VERSION = "1.0") for addons. SQLite storage, audit log, config hot-reload. All security features are opt-in with `mode = "relaxed"` by default, so default behaviour stays compatible and requires no passwords.
+
+**Update check:** by default the server asks GitHub every 12 hours if there is a new OverloadCore release (`[updates] check_enabled = false` turns this off). `/overload update` downloads a new build from the project's GitHub releases.
+
+Native source mod: install on the launcher's Mods page, press Build, confirm the native-code warning. Runs with your account's permissions. MIT licensed.
+"""
+authors = ["NullSignal-Studios"]
+owners = ["NullSignal-Studios"]
+owner_ids = [302098152]
+license = "MIT"
+icon = "icons/overload_core.png"
+source = "https://github.com/NullSignal-Studios/OverloadCore"
+key = "RWQhgqTYnFeSIyZ7aNI7ghjmUUDCUiduNzPc1rtruqT0GITVG0SPirHn"
+categories = ["utility", "management"]
+tags = ["server-core", "economy", "permissions", "protection", "map", "ai", "mcp", "sqlite", "rust"]
+
+[[versions]]
+version = "1.4.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "overload_core-1.4.1.hmod"
+sha256 = "7ac69acf8eaa14252c1449080f129db08563f43553a2a3fa2ecaf4faacfc13c3"
+signature = """untrusted comment: signature from minisign secret key
+RUQhgqTYnFeSIy22YWiak7toXNkivw3hstq5nchRzA/DCgRewe9rH4c0SKrLb6fZAJyXgUVRIjUXEJ8FZaLXXQTWmmsl2ZUTEAM=
+trusted comment: timestamp:1798725785	file:overload_core.hmod	hashed
+jjDs1c0rwu3glm96p4XlcbN8LXQUWAXQ8MLAfRlzJZEtfLUVyubCh4NmUYvtIlv3LQQlLiaRXG24PV57yWhOCw=="""
+changelog = "v1.4.1: patch release — inlined web_index.html into the map web module (fixes package build), docs updates. 20 modules, 66 unit tests, 0 warnings."
