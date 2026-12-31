@@ -1,0 +1,50 @@
+id = "doggytalents"
+kind = "mod"
+name = "Doggy Talents"
+summary = "Train your wolf into a dog with levels, 21 talents, modes, clothes, toys, a bed and a second chance when it falls."
+description = '''
+A port of [Doggy Talents](https://github.com/percivalalb/DoggyTalents) (1.19.x) by ProPercivalalb, NovaViper and RaustBlackDragon (LGPL-3.0). They did not make this port and do not support it.
+
+Tame a wolf, give it a training treat, and it becomes a dog you can raise. A right click with a stick opens its window.
+
+**What's included**
+
+- Levels from treats, and 21 talents to spend them on: ride your dog, let it carry things, fish, herd, guard, light the dark and more
+- Seven modes, from docile to guard, patrol and wandering by its bowl
+- The whistle, for orders to all your dogs at once
+- 21 coats, collars, capes and suits, and toys to throw
+- A dog that falls can be helped up again, and its bed brings back one that died
+- The food bowl, bath, beds in every wood and wool, treat bag and radar
+
+It needs no other mod. It is sandboxed WebAssembly, not native code.
+
+**Differences from the original**
+
+- Where the original's documents give no number, such as the pace of hunger or the chance of a fish, this port uses an estimate
+- A creeper bitten by a dog with Creeper Sweeper goes on with its fuse
+- A dog on its owner's head follows a moment late, and sneaking puts it down
+- New: a fallen dog gets up by itself in time, one badly hurt keeps by its owner, and dogs growl at monsters near
+
+The [README](https://github.com/igoriv91/doggy-talents-horizon#differences-from-the-original) lists every known difference.
+
+**State**
+
+For Minecraft 26.4.1, made with AI help (Claude). It was played in single player and on a dedicated server with one player, not yet with several. The server and every player need the same version. Back up worlds you care about, and report problems on [GitHub](https://github.com/igoriv91/doggy-talents-horizon/issues), not to the original's authors.
+'''
+authors = ["ProPercivalalb, NovaViper, RaustBlackDragon (original mod)", "Igor (port)"]
+owners = ["igoriv91"]
+owner_ids = [82478789]
+license = "LGPL-3.0-only"
+source = "https://github.com/igoriv91/doggy-talents-horizon"
+icon = "icons/doggytalents.png"
+categories = ["mobs", "game-mechanics"]
+tags = ["dogs", "wolf", "pets", "port"]
+screenshots = ["screenshots/doggytalents/1.jpg", "screenshots/doggytalents/2.jpg", "screenshots/doggytalents/3.jpg"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "doggytalents-0.1.0.hmod"
+sha256 = "b1066e34612c376f066a27fbf292bdc39ef65589f69729bc75b7f42c9623f551"
+changelog = "First release, for Minecraft 26.4.1 (Nightly 2026-12-28, a397cae)."
