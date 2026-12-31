@@ -1,0 +1,38 @@
+id = "itemcollectors"
+kind = "native-mod"
+name = "Item Collectors"
+summary = "Item Collectors — clean-room Horizon rewrite for ATM10 Aeronautics (88% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Item Collectors** (`itemcollectors`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Item Collectors](https://www.curseforge.com/minecraft/mc-mods/item-collectors)
+
+**Port parity:** ~**88%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial clean-room Horizon port of Item Collectors (All rights reserved): basic and advanced collectors with configurable X/Y/Z range, 9-slot whitelist/blacklist filter, data matching, area visualization, and adjacent container insertion.
+
+**Known alpha gaps:**
+- ItemEntityRef does not expose NeoForge getPersistentData(), so PreventRemoteMovement / AllowMachineRemoteMovement NBT marker filtering exists only as pure helper rules::allows_remote_movement (unit-tested) and is not enforced on live item e
+- Advanced collector 9-slot filter uses real single-item ModContainer slots (max_stack = 1) rather than virtual ghost DummySlots; /itemcollectors filter also supports NBT-only filter entries.
+- ItemCollectorsConfig defaults (basic max=5 no-filter, advanced max=7 filter) are compiled in; per-instance TOML config file reload is not yet wired.
+- Recipes and basic advancement substitute vanilla minecraft:ender_pearl / minecraft:obsidian for upstream #c:ender_pearls / #c:obsidians tags so they remain craftable standalone in Horizon without an external c: tag pack.
+- tooltip color uses packed ARGB tuple field (0xFF55_FFFF aqua / 0xFFAA_AAAA gray) rather than per-span gold coloring on the range integer because TextStyle is not re-exported at the mod_api root.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/itemcollectors.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "clean-room", "game-mechanics"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "itemcollectors-0.1.0-alpha.1.hmod"
+sha256 = "97691e043e066a6b2b3836d8d14ad74818006db30871e22dbb5d18e2b19a622c"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

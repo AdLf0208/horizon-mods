@@ -1,0 +1,36 @@
+id = "integratedterminals"
+kind = "native-mod"
+name = "IntegratedTerminals"
+summary = "IntegratedTerminals — unofficial Horizon port (MIT) for ATM10 Aeronautics (63% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [IntegratedTerminals](https://www.curseforge.com/minecraft/mc-mods/integrated-terminals) by **rubensworks (aka kroeser)** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**63%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of IntegratedTerminals (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Missing parent mod integrateddynamics: 3 shaped recipes (part_terminal_storage, part_terminal_crafting_job, terminal_storage_portable), 4 drying basin recipes (chorus_glass, menril_glass x normal/mechanical), Omni-Directional Connector link
+- Missing optional mod integratedcrafting: no external ITerminalStorageTabIngredientCraftingHandler registered; Crafting Job Terminal tracks simulated jobs and displays an honest warning when none are active.
+- Missing library mod cyclopscore: InfoBook XML files (terminals_info.xml, terminals_tutorials.xml) and cyclopscore:item_crafted / cyclopscore:container_gui_open advancement triggers skipped; integratedterminals:terminal_storage_ender_upgrade
+- Graphical container screens (ContainerScreenTerminalStorage, crafting plan graph/flat views, JEI/REI/EMI transfer handlers, crafting job finished toast) are not yet implemented via Horizon screen_draw_v2/screen_click; terminal interactions 
+- World-save disk persistence for NetworkRegistry and placed terminal metadata is not yet wired (in-memory during session).
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["rubensworks (aka kroeser)", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/integratedterminals.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "game-mechanics"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "integratedterminals-0.1.0-alpha.1.hmod"
+sha256 = "f3c6eb4091747600caa8dcbd554fe2873bf29823c589c6140eb92be277e95442"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

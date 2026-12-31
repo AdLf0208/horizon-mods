@@ -1,0 +1,34 @@
+id = "interdimensionalwirelesstransmitter"
+kind = "native-mod"
+name = "Interdimensional Wireless Transmitter"
+summary = "Interdimensional Wireless Transmitter — unofficial Horizon port (MIT) for ATM10 Aeronautics (86% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Interdimensional Wireless Transmitter](https://www.curseforge.com/minecraft/mc-mods/interdimensional-wireless-transmitter) by **Ultramega** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**86%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Interdimensional Wireless Transmitter (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Refined Storage NetworkNode graph & live FE energy drain integration await the refinedstorage Horizon port; transmitters default to network_connected=true (gated by RedstoneMode) and account FE/t usage logically.
+- Original InterdimensionalWirelessTransmitterScreen GUI reuses refinedstorage textures/sprites (textures/gui/wireless_transmitter.png, transmitting/0..3) not present in this addon jar; replaced by right-click RedstoneMode toggle, sneak-right
+- Main shaped crafting recipe requires refinedstorage:wireless_transmitter, so it is staged in optional_data/refinedstorage/recipe/ and emitted dynamically via Hooks::data_pack_files only when refinedstorage is loaded (standalone runs stay at
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Ultramega", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/interdimensionalwirelesstransmitter.png"
+categories = ["storage", "worldgen"]
+tags = ["atm10a", "port", "storage", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "interdimensionalwirelesstransmitter-0.1.0-alpha.1.hmod"
+sha256 = "bd7d507f85232f0dc86eb5e97f455d5edf35ad787b7ff40372b9cb306d82466d"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
