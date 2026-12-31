@@ -1,0 +1,38 @@
+id = "polymorph"
+kind = "native-mod"
+name = "Polymorph"
+summary = "Polymorph — unofficial Horizon port (LGPL-3.0-or-later) for ATM10 Aeronautics (89% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Polymorph](https://github.com/illusivesoulworks/polymorph) by **Illusive Soulworks** (licensed `LGPL-3.0-or-later`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**89%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Polymorph (LGPL-3.0-or-later). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No Java Mixin integrations for third-party recipe viewers/benches (JEI/EMI/REI/FastBench) or Java PolymorphApi plugin registry; Horizon's crafting_recipe_choice hook automatically covers vanilla and Horizon mod crafting menus.
+- CraftingRecipeChoiceEvent provides crafter: Option<[i32; 3]> without a dimension id, and ClientHost::screen_pos() returns Option<[i32; 3]> without a dimension id, so persistent block keys from those two hooks default to minecraft:overworld.
+- Furnace/smoker/blast furnace live output preview before burn completion has no dedicated Horizon hook; persistent block choices apply on cook finish via prepare_block_craft.
+- SmithingTrim substitution is not performed on the server (no trim-application helper exposed in Horizon SDK 0342a42), so server_matching_smithing substitutes SmithingTransform only while leaving trimmed results intact; client trim preview s
+- /polymorph conflicts runs synchronously on the server command thread rather than CompletableFuture.runAsync because ServerHost is borrowed for the hook call.
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Illusive Soulworks", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/polymorph.png"
+categories = ["worldgen", "utility"]
+tags = ["atm10a", "port", "worldgen", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "polymorph-0.1.0-alpha.1.hmod"
+sha256 = "fddbc3622a7271257faf79d59f0415d0da864a1ec69d73c214735366cb2a6255"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

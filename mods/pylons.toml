@@ -1,0 +1,38 @@
+id = "pylons"
+kind = "native-mod"
+name = "Pylons"
+summary = "Pylons — clean-room Horizon rewrite for ATM10 Aeronautics (93% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Pylons** (`pylons`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Pylons](https://www.curseforge.com/minecraft/mc-mods/pylons)
+
+**Port parity:** ~**93%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Pylons (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Custom block-entity GUI screens (pylon.png / pylon_energy.png) replaced by right-click/sneak-right-click interaction and /pylons commands
+- External mod compat omitted: FTB Teams/Argonauts team auto-whitelisting, Create brittle tag (foreign namespace), and 16 optional harvesting recipes for ars_nouveau/cobblemon/vinery
+- Harvester RF energy capability pipe integration not wired (internal energy buffer supported; tool requirement disabled in power mode)
+- Dynamic block tint color rendering (BlockTintSource for dyed quartz caps) not yet wired; pylons render untinted white like default upstream state
+- Pylon non-cube voxel shape and Harvester waterloggable blockstate use minecraft:glass propertyless template (waterlogged crop scan y+1 logic is ready once template supports it)
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/pylons.png"
+categories = ["magic", "utility"]
+tags = ["atm10a", "port", "clean-room", "magic", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "pylons-0.1.0-alpha.1.hmod"
+sha256 = "4ad99ba1c91739957f758969a0fa98c9062c1a229811bfbd2a71ae4471544dc8"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
