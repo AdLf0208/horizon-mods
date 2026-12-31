@@ -1,0 +1,47 @@
+id = "craftengine"
+kind = "native-mod"
+name = "CraftEngine-rs"
+summary = "Horizon 26.3 native port of CraftEngine Client: custom blocks, visual state remapping, CraftEngine channels, creative tab and config."
+description = """
+Native Rust port of the CraftEngine client mod for Horizon (Minecraft 26.3, `native-mod`). Ported from [Xiao-MoMi/craft-engine-client-mod](https://github.com/Xiao-MoMi/craft-engine-client-mod) branch `fabric/26.3` (`0fbbcf8bf9`, `project_version=26.9`) by **jhqwqmc** / **Xiao-MoMi**. Upstream and this derivative are **GPL-3.0-only** with `LICENSE`, `NOTICE`, `PORT.md` and `ported_from` metadata in the source repository and inside the `.hmod` source package. Original author did not make or endorse this port; issues for this port go to https://github.com/tianyasura8/CraftEngine-Horizon/issues . Icon `icons/craftengine.png` is the upstream CraftEngine project icon (GPL-3.0-only, 320x320 RGBA square PNG, 3,844 B, under the 256 KiB limit), not a Mojang texture.
+
+## What this mod does
+- **Placeholder blocks and visual model mapping**: registers up to 20,000 single-state client placeholder blocks (`craftengine:ce_custom_00000`..`craftengine:ce_custom_19999`, default `server-side-blocks` = 10,000 matching upstream). Applies the server's `visual_block_states` batch mapping so a custom block's visual model resolves to the mapped vanilla block state from the merged blockstate JSON resource stack (so server resource pack overrides of vanilla blockstates apply), falling back to server-provided `craftengine:custom_<i>` blockstate JSON variants or `minecraft:block/stone`. Overrides `friction`, `sound_type`, `block_speed_factor` and `block_jump_factor` from the mapped vanilla block state.
+- **Custom channels over vanilla `minecraft:custom_payload`**: speaks CraftEngine's custom packet protocol (`craftengine:handshake`, `enable_client_custom_block`, `cancel_block_update_request` outbound; `visual_block_states`, `visual_block_state_batch_start`, `visual_block_state_batch_finished`, `creative_mode_tab_items`, `cancel_block_update_response` inbound) with upstream-compatible VarInt, BitSet and batch lifecycle codecs. Because Horizon `send_packet` requires Play phase (upstream sends on configuration START), handshake is sent on Play login with bounded retries (every 20 ticks, up to 20 attempts).
+- **Creative tab**: declares `craftengine:tab` (title `CraftEngine`, icon `minecraft:nether_star`) and applies `creative_mode_tab_items` ADD / CLEAR / SET packets with NBT item component decoding (custom name, item model, lore, rarity, glint override, custom model data, tooltip display, dyed color, integer damage/stack/size fields, enchantment/potion wire payloads; negative component removals use Horizon's empty-compound removal markers).
+- **Config, settings page and commands**: YAML config persisted at `<instance>/config/craftengine/config.yml` with the 5 upstream keys and upstream defaults (`enable-client-custom-block=false`, `enable-cancel-block-update=false`, `server-side-blocks=10000`, `disable-resourcepack-loading-screen=false`, `force-ghost-recipe-show-input-itemstack-count=false`); native settings page under Options -> Mods -> craftengine (replaces Cloth Config/Mod Menu); `/craftengine-client reload`, `/craftengine-client settings` and alias `/cec`; 18 `en_us`/`zh_cn` language keys registered via `set_translations`; optional cancellation of the resource-pack reload overlay (`disable-resourcepack-loading-screen`).
+
+## Network and local data disclosure (complete)
+- **Network**: this mod opens **no HTTP/HTTPS sockets**, no independent TCP connections, no WebSocket connections, no DNS queries of its own, and makes **zero third-party server requests** (no telemetry, no analytics, no GitHub update checker). The only network traffic is custom payload messages inside the normal Minecraft connection to the server the player is already playing on (`minecraft:custom_payload` wrapped `craftengine:*` channels listed above). Received packet bytes are decoded in memory only.
+- **Local files read/written**:
+  1. Reads and writes `<game instance>/config/craftengine/config.yml` (the 5 config keys above). Reload via `/craftengine-client reload` or settings page; settings changes write back to this YAML file.
+  2. **Read-only** access to the local Horizon installation's vanilla `facts.json` (candidate path `<horizon exe dir>/resources/facts.json` and sibling resource dirs) **only** to map vanilla global block state integer IDs to block identifiers and block-state property values (`axis=y` etc.) for model resolution. `facts.json` is **never modified, never copied into the package, and never sent over the network**. If `facts.json` is missing, the mod logs a warning and falls back to server blockstate JSON variants / `minecraft:block/stone`.
+  3. Built-in visual blockstate pack `craftengine:data/craftengine/packs/visuals` and tab/lang JSONs are packaged **inside** `craftengine-0.1.0.hmod` (`data/craftengine/...`). The 20,000 blockstate JSONs contain only `{"neoforge:definition_type":"craftengine:visual"}` (generated locally from a template, no Mojang data). During `cargo test` only, unit tests create/delete temporary files under `std::env::temp_dir()` named with the test process id; normal gameplay never writes outside `config/craftengine/config.yml`.
+- **Code properties**: zero `unsafe` code in mod `src/`, no `std::process::Command` subprocess spawning, no dynamic library loading, no file execution, no credential/token/environment-variable harvesting, no Mojang code or assets redistributed.
+
+## Multiplayer server rules warning
+CraftEngine is a server plugin ecosystem mod intended to pair with a CraftEngine server. Using client-side protocol extensions on multiplayer servers may be restricted by server rules or anti-cheat policies; use it only where the server permits or expects this client mod. Both network-affecting toggles (`enable-client-custom-block` and `enable-cancel-block-update`) default to `false`, matching upstream.
+
+## Known differences from the original (`PORT.md` and README)
+`PORT.md` has 15 tracked behaviours: **4 `coded`, 8 `adapted`, 2 `blocked`, 1 `dropped`, 0 `done`** (not yet live-played in a running Horizon client against a live server). Full list in README `Differences from the original`. Every non-`done` ID and its status:
+Exact per-ID status: B1=adapted; B2=adapted; B3=coded; B4=adapted; B5=adapted; B6=adapted; B7=adapted; B8=coded; B9=adapted; B10=blocked; B11=adapted; B12=coded; B13=blocked; B14=coded; B15=dropped.
+Key adaptations and SDK gaps:
+- `B1`: placeholder IDs zero-padded `ce_custom_<5 digits>` for numeric order under Horizon's lexicographic sort. `B2`: Play-phase handshake with bounded retries instead of configuration START. `B4`: single model per block state (`multipart` first match, weighted variants first entry), and late visual batches after model baking need a resource reload/rejoin to re-bake geometry (models are lazily resolved from cached vanilla blockstate JSONs at instantiation, but no public model re-bake trigger exists). `B5`: physics overrides limited to friction, sound, speed and jump factors (no full collision shape/light/tag copy). `B6`: no client hook equivalent to upstream's `ServerLevel` `tick`/`randomTick` mixin (cancel response still toggles config/runtime flags). `B7`: item component wire decoder subset — unsupported component kinds safely abort decoding that packet with an error log. `B9`: native settings page replaces Cloth Config/Mod Menu.
+- **Blocked by Horizon SDK** (config toggles and internal signals are implemented, UI hooks missing): `B10` (`force-ghost-recipe-show-input-itemstack-count`) — recipe-book ghost `ItemCall::Fake` rendering bypasses item decorations (`draw_item_model` directly); `B13` — no public `ClientHost` method to programmatically switch the selected creative tab back to default when the tab list becomes empty/CLEAR. `B15` (`dropped`): upstream Java Log4j `LoggerFilter` noise filter (Horizon has no Log4j and the port uses complete blockstate definitions).
+"""
+authors = ["jhqwqmc", "tianyasura8"]
+owners = ["tianyasura8"]
+owner_ids = [245569097]
+license = "GPL-3.0-only"
+source = "https://github.com/tianyasura8/CraftEngine-Horizon"
+icon = "icons/craftengine.png"
+categories = ["utility"]
+tags = ["blocks", "craftengine", "port", "protocol"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-31"
+game = "26.3"
+file = "craftengine-0.1.0.hmod"
+sha256 = "be6dca5ee4bb295dbf34f78a7511ff24013ca556adcea8499a81f2d0d2b36142"
+changelog = "Initial Horizon 26.3 native port of CraftEngine Client (fabric/26.3 0fbbcf8bf9). 10,000 placeholder blocks, visual_block_states batch protocol and vanilla model resolution, creative_mode_tab_items ADD/CLEAR/SET with NBT components, 5-key YAML config and native settings page, /craftengine-client (/cec) commands, zh_cn/en_us i18n. Fixed removal marker format and post-login visual model resolution before release. 54 unit tests, strict clippy, official horizon-mod build/check and check_port.py pass."
