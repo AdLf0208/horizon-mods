@@ -1,0 +1,38 @@
+id = "forbidden_arcanus"
+kind = "native-mod"
+name = "Forbidden Arcanus"
+summary = "Forbidden Arcanus — clean-room Horizon rewrite for ATM10 Aeronautics (72% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Forbidden Arcanus** (`forbidden_arcanus`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Forbidden Arcanus](https://www.curseforge.com/minecraft/mc-mods/forbidden-arcanus)
+
+**Port parity:** ~**72%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Forbidden Arcanus (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Custom GUIs/screens (HephaestusForgeScreen, ClibanoScreen, ResearchScreen/Forbiddenomicon constellation UI) not yet ported; interactions use right-click slot handling and chat status readouts.
+- Custom entities & projectiles (DarkTrader, LostSoul, AurealMissile, BoomArrow, DracoArcanusArrow, EnergyBall, CrimsonLightningBolt, custom boats) not yet implemented.
+- Custom block entity renderers (spinning pedestal items, Hephaestus Forge magic circle animation, Essence Utrem Jar liquid level, Black Hole shader vortex) and 6 custom shaders/12 particles require client renderer hooks.
+- Quantum Catcher live entity capture via EntityInteractEvent lacks clicking-player UUID in Horizon 0342a42 EntityInteractEvent; release from COMP_STORED_ENTITY is implemented on right_click_block.
+- Demolishing modifier (3x3 area mining) cannot run in BreakBlockEvent because Horizon 0342a42 BreakBlockEvent omits acting player UUID and hit face.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/forbidden_arcanus.png"
+categories = ["magic"]
+tags = ["atm10a", "port", "clean-room", "magic"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "forbidden_arcanus-0.1.0-alpha.1.hmod"
+sha256 = "2591b763ee2c9f60626aeba7c7027104cfd150d0ee1589af89702b56f666e404"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

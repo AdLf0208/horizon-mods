@@ -1,0 +1,37 @@
+id = "attributefix"
+kind = "native-mod"
+name = "AttributeFix"
+summary = "AttributeFix — unofficial Horizon port (LGPL-2.1-only) for ATM10 Aeronautics (95% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [AttributeFix](https://www.curseforge.com/minecraft/mc-mods/attributefix) by **Darkhax** (licensed `LGPL-2.1-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**95%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of AttributeFix (LGPL 2.1). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Horizon 0342a42 Registrar::widen_attribute_bounds takes the union of bounds and cannot narrow an attribute inside vanilla min/max (unlike Java Mixin AccessorRangedAttribute); narrowing requests are logged/flagged honestly.
+- Horizon freezes attribute catalog bounds once during Hooks::register (before Config phase); config_reloading detects edits and marks them pending restart rather than mutating bounds live.
+- RegistrationContext::instance_dir() is documented as data-only (not a capability token); native target reads config/attributefix/ read-only with symlink/traversal/4MiB guards, while wasm would rely solely on register_setting + register_conf
+- register_configs registers all 40 vanilla MC 26.4.1 attributes; mod-added custom attributes are supported if present in config/attributefix/ on disk and registered, though register_configs lacks a RegistrationContext to auto-generate files 
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Darkhax", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-2.1-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/attributefix.png"
+categories = ["utility"]
+tags = ["atm10a", "port", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "attributefix-0.1.0-alpha.1.hmod"
+sha256 = "5668fadc853da7d1dd9d9314f1a69fbaf0a7006c97e59a8af6bded0342a11ca0"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
