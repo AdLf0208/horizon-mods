@@ -1,0 +1,38 @@
+id = "mahoutsukai"
+kind = "native-mod"
+name = "Mahou Tsukai"
+summary = "Mahou Tsukai — clean-room Horizon rewrite for ATM10 Aeronautics (64% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Mahou Tsukai** (`mahoutsukai`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Mahou Tsukai](https://www.curseforge.com/minecraft/mc-mods/mahoutsukai)
+
+**Port parity:** ~**64%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Mahou Tsukai (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Custom shaders (18), custom entity/item renderers, Mahou HUD overlay, and custom GUI screens (Guidebook, Projector, Wheel, Mystic Code) are not ported; spells execute authoritative server-side effects with chat/action-bar feedback. Upstream
+- Reality Marble dimension/worldgen (1.18-era terrain_shaper/bottom_slide/top_slide JSON), 19 custom-trigger advancements, and murky_water custom fluid block (62nd jar blockstate) are omitted for MC 26.4.1 compatibility.
+- Custom recipe serializer `mahoutsukai:william_bookcloning` is not registered (32/33 crafting recipes ported).
+- Non-living projectile/beam entities (Gandr, Fallen Down beam, Gate chains/weapons, Gun, Replica shockwave, Excalibur smite) are approximated via server-side AOE/teleport/effect actions instead of custom rendered entities.
+- Horizon 0342a42 entity_type templates do not include minecraft:bat or minecraft:allay; `butterfly` uses `minecraft:parrot` and `fae_entity` uses `minecraft:vex`.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/mahoutsukai.png"
+categories = ["magic"]
+tags = ["atm10a", "port", "clean-room", "magic"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "mahoutsukai-0.1.0-alpha.1.hmod"
+sha256 = "1739c6099c30271fe72e7abf8cd1e202d9ca18bb0435085b90c3f9733a0c21d1"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

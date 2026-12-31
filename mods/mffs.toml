@@ -1,0 +1,38 @@
+id = "mffs"
+kind = "native-mod"
+name = "Modular Force Field System"
+summary = "Modular Force Field System — clean-room Horizon rewrite for ATM10 Aeronautics (68% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Modular Force Field System** (`mffs`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Modular Force Field System](https://github.com/BuiltBrokenModding/MFFS_Classic)
+
+**Port parity:** ~**68%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Modular Force Field System (Code: MIT, Assets: All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- cargo-horizon-mod check <file.hmod> queries Modrinth by SHA-512 for [[jar]] entries without a pinned url; the ATM10A CurseForge mffs-5.4.44.jar (a63689819b43d8a73a76ed6bf341cfbf4183841e3165969ba7c1cd6b7f83b5a0205f68075cf2edb48d826e75d1172f5
+- Upstream NeoForge GUI menus/screens (ProjectorScreen, CoercionDeriverScreen, FortronCapacitorScreen, BiometricIdentifierScreen, InterdictionMatrixScreen) are replaced with right-click/sneak-right-click interactions and /mffs commands.
+- External FE energy transport (NeoForge IEnergyStorage capability) has no shared Horizon cross-mod energy capability; Coercion Deriver supports internal FE buffers plus standalone catalyst-only derivation.
+- Custom shaders, hologram beam packets (DrawBeamPacket, DrawHologramPacket), force-field camouflage block rendering, Biometric Identifier placement facing rotation, and Patchouli guidebook recipe (patchouli:shapeless_book_recipe) are not por
+- Force field EntityInside shock uses InsideEffect::Extinguish + EntityWrite::Hurt (Horizon 0342a42 InsideEffects requires one of the 5 vanilla InsideEffect slots for run_after).
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/mffs.png"
+categories = ["technology"]
+tags = ["atm10a", "port", "clean-room", "technology"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "mffs-0.1.0-alpha.1.hmod"
+sha256 = "142977cf25e2431db030c50aa3848b1e7a598dce38e55f4c6974b44961f52541"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
