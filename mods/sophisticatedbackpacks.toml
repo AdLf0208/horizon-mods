@@ -1,0 +1,38 @@
+id = "sophisticatedbackpacks"
+kind = "native-mod"
+name = "Sophisticated Backpacks"
+summary = "Sophisticated Backpacks — clean-room Horizon rewrite for ATM10 Aeronautics (76% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Sophisticated Backpacks** (`sophisticatedbackpacks`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Sophisticated Backpacks](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks)
+
+**Port parity:** ~**76%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Sophisticated Backpacks (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- ARR_USE_JAR: no upstream textures/models/sounds/lang copied; clean-room 16x16 procedural pixel-art assets, models, 26.4.1 items/*.json, assets/minecraft/atlases/blocks.json, and en_us.json are generated instead (upstream 1.21.1 jar uses cus
+- No Curios/Accessories equipment slot API or 3D worn-backpack player renderer in Horizon 0342a42; backpacks operate from hotbar/inventory and placed in world.
+- No custom multi-panel backpack GUI screen with side upgrade tabs, search bar, or >64 slot count rendering; Horizon open_menu provides chest menus (generic_9x1..generic_9x6, max 54 slots/page), so Gold (81), Diamond (108), and Netherite (120
+- Horizon MenuSlotPlace has HeldItem/EntityItems/ModItem/Result (no BlockEntity slot place yet), so placed backpack right-click menus are read-only snapshots (hoppers/pipes and placed block_entity_tick Void/Compacting operate authoritatively 
+- Horizon minecraft:container enforces vanilla per-slot stack limits (<=99 / item max stack); Stack Upgrade multipliers (1.5x..2147483647x) and Tank/Battery capacities are modeled accurately in rules.rs and metadata/tooltips, not physically e
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/sophisticatedbackpacks.png"
+categories = ["storage", "equipment"]
+tags = ["atm10a", "port", "clean-room", "storage", "equipment"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "sophisticatedbackpacks-0.1.0-alpha.1.hmod"
+sha256 = "5200844314fab6c8a246ac0bae35801536826d246992eb34b9fb0512871f6af5"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
