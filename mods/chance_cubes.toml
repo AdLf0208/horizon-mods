@@ -26,6 +26,14 @@ tags = ["skyblock", "random", "rewards"]
 screenshots = ["screenshots/chance_cubes/1.png"]
 
 [[versions]]
+version = "0.1.3"
+published = "2026-12-31"
+game = "26.4.1"
+file = "chance_cubes-0.1.3.hmod"
+sha256 = "7e00e943b16b94904cff2b152dcb61130068d21fd88035702a018b26aa621ce1"
+changelog = "Replaces weak-seed xorshift64 PRNG with full SplitMix64 mixing so small seeds produce well-distributed reward rolls."
+
+[[versions]]
 version = "0.1.2"
 published = "2026-12-31"
 game = "26.4.1"
