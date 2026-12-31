@@ -1,0 +1,43 @@
+id = "kani_building_staffs"
+kind = "native-mod"
+name = "KANi Building Staffs"
+summary = "Building staffs from wood to netherite: extend surfaces with a preview and undo, and a creative leveling staff."
+description = """
+**Building staffs** from wood to netherite. Right-click a block face and the staff adds a layer in front of the
+connected surface of identical blocks, as exact copies (stairs, slabs and logs keep their direction).
+
+- Seven staffs: from 4 blocks per click (wooden) to 64 (netherite) and 128 (creative), with reach from 8 to 64.
+- A cyan preview of every block the staff would place, and `Ctrl+Z` (or `/kbs undo`) to undo the last placements.
+- In survival each block comes from your inventory and costs durability.
+- The creative leveling staff removes the exposed layer of a hill or a forest, up to 1,024 blocks per click.
+- Respects spawn, the world border, and zones and claims with KANi Permissions.
+- An in-game manual in English and Danish.
+
+**Vibe-coded.** The KANi mods are made by TheRealKANi together with Claude, an AI from Anthropic. TheRealKANi
+decides what gets built and tests it in the game, and Claude writes most of the code. The design and every decision
+are in [history/](https://github.com/TheRealKANi/kaniBuildingStaffs/tree/main/history).
+"""
+authors = ["TheRealKANi"]
+owners = ["TheRealKANi"]
+owner_ids = [1286819]
+license = "MIT"
+source = "https://github.com/TheRealKANi/kaniBuildingStaffs"
+icon = "icons/kani_building_staffs.png"
+categories = ["utility", "equipment"]
+tags = ["building", "wand", "staff", "tools", "undo", "terraforming", "qol"]
+screenshots = ["screenshots/kani_building_staffs/1.png", "screenshots/kani_building_staffs/2.jpg", "screenshots/kani_building_staffs/3.png"]
+key = "RWRf4bJOlj7gjqfkviHyTEcUekKGDWTWO/H13A9AbPg2FZw0yeAqt9a3"
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "kani_building_staffs-1.0.0-horizon_0ee5716f.hmod"
+sha256 = "a862a3c2be306dde5747373b61a7bf8974508c3c4509fc98bb9e5136b435b318"
+signature = """
+untrusted comment: signature from minisign secret key
+RURf4bJOlj7gjqEkorEXn5KXT2ZqrbzgJWUidhOWLsAhB+tEHlzW0aOUDBoD3YF0X0jUddXgFPcey5unI/M2io4UBinHshYN2gA=
+trusted comment: timestamp:1798709917	file:kani_building_staffs-1.0.0-horizon_0ee5716f.hmod	hashed
+tbjK1Gc7UPB4G6/XiT9H6seTC0gNff+mFdnj/Oma0YKYmqL0198WW0g/gG7DjKnwBosLfmEsYmlMjLMU9RcjDg==
+"""
+changelog = "First public release."
