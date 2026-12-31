@@ -1,0 +1,35 @@
+id = "allthecompressed"
+kind = "native-mod"
+name = "AllTheCompressed"
+summary = "AllTheCompressed — unofficial Horizon port (MIT) for ATM10 Aeronautics (94% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [AllTheCompressed](https://www.curseforge.com/minecraft/mc-mods/allthecompressed) by **Pdiddy973** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**94%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of AllTheCompressed (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- 16 powah:energizing recipes skipped (custom Powah recipe type not present in Horizon)
+- 104 modded-parent families (936 blocks) use original procedural 16x16 fallback base textures under allthecompressed:block/compat/ (108 PNGs, beneath upstream layer_1..9 overlays) so zero ARR textures are copied and zero missing-texture pink
+- OverlayPillarBlock axis property omitted because AllTheCompressed's own shipped blockstates only declare the default empty variant
+- Live native headless + visual verification pending @verifier wave_verify.py / visual_block_check.py run
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Pdiddy973", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/allthecompressed.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "game-mechanics"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "allthecompressed-0.1.0-alpha.1.hmod"
+sha256 = "434348e866e230d97f4be6ffbc681aacb523140bd4c6b0e767ae1aa67bd51388"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
