@@ -1,0 +1,34 @@
+id = "refinedstorage_curios_integration"
+kind = "native-mod"
+name = "Refined Storage - Curios Integration"
+summary = "Refined Storage - Curios Integration — unofficial Horizon port (MIT) for ATM10 Aeronautics (75% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Refined Storage - Curios Integration](https://refinedmods.com/refined-storage/addons/curios.html) by **Refined Mods** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**75%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Refined Storage - Curios Integration (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No upstream `curios` mod inventory GUI, `CuriosApi.getCuriosInventory(LivingEntity)`, or `curios:slots` / `curios:entities` datapack loader in Horizon 0342a42. Replaced with persistent player attachment `refinedstorage_curios_integration:sl
+- No upstream `refinedstorage` mod or `RefinedStorageApi` (`getSlotReferenceFactoryRegistry` / `addSlotReferenceProvider`) in Horizon 0342a42. `CuriosSlotReference`, `CuriosSlotReferenceFactory` stream codec, and `CuriosSlotReferenceProvider`
+- Target items (`refinedstorage:*_grid`, `refinedstorage_quartz_arsenal:*_crafting_grid`) are not yet registered in Horizon 0342a42. All 6 entries in `curios:refinedstorage_curios_integration` are emitted with `"required": false` via `Hooks::
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Refined Mods", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/refinedstorage_curios_integration.png"
+categories = ["storage", "equipment", "library"]
+tags = ["atm10a", "port", "storage", "equipment", "library"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "refinedstorage_curios_integration-0.1.0-alpha.1.hmod"
+sha256 = "809b11122480428de5d13f092e0c6f6df232623ee26475657ea2266fe26c11cb"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
