@@ -1,0 +1,38 @@
+id = "moogs_soaring_structures"
+kind = "mod"
+name = "Moog's Soaring Structures"
+summary = "Moog's Soaring Structures — clean-room Horizon rewrite for ATM10 Aeronautics (98% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Moog's Soaring Structures** (`moogs_soaring_structures`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Moog's Soaring Structures](https://www.curseforge.com/minecraft/mc-mods/moogs-soaring-structures)
+
+**Port parity:** ~**98%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Moog's Soaring Structures (mss 2.2.0). Converts moogs_structures worldgen definitions to Horizon 26.4.1 format.
+
+**Known alpha gaps:**
+- Horizon 0342a42 enforces vanilla minecraft:jigsaw Codec.intRange(0, 20) on `size`; mss:arena is clamped from size=30 to size=20 (verified arena jigsaw pool graph has max depth 4, so zero pieces are truncated).
+- Upstream jar declares LGPL-3.0 in META-INF/neoforge.mods.toml, META-INF/mods.toml, and fabric.mod.json, while port policy remains ARR_USE_JAR; upstream assets/mss (icon.png and 7 ModMenu-only lang keys) and data/mss/moogs_structures/replace
+- swampy_biomes.json override adds minecraft:swamp and minecraft:mangrove_swamp alongside upstream optional byg:* and #c:is_swamp entries because stock Horizon 26.4.1 has no #c:is_swamp tag (verified live: locate structure mss:muddy_water_hol
+- Requires the player's local MoogsSoaringStructures-universal-1.21-2.2.0.jar (SHA-512 1460cbb932e8...) staged in <game home>/jars/ for structure/*.nbt, 20 unmodified loot_table/*.json, 14 unmodified tags/worldgen/*.json, and trial_spawner/*.
+- 14 legacy NBTs under 1_21_0/, 1_21_4/, and 1_21_5/ still contain deprecated minecraft:chain, but all 8 active template pools with 1_21_9/ variants resolve to mss:1_21_9/* (using minecraft:iron_chain).
+
+This is a **content-only mod** (no executable code or native build required) for Horizon `26.4.1`. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Full source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/moogs_soaring_structures.png"
+categories = ["worldgen"]
+tags = ["atm10a", "port", "clean-room", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "moogs_soaring_structures-0.1.0-alpha.1.hmod"
+sha256 = "aadd13642f7a80ee79e7ba32ce9ffa2a8e9f3ce1d64b01c67c262602d52eac2e"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

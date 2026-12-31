@@ -1,0 +1,38 @@
+id = "moogs_voyager_structures"
+kind = "mod"
+name = "Moog's Voyager Structures"
+summary = "Moog's Voyager Structures — clean-room Horizon rewrite for ATM10 Aeronautics (96% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Moog's Voyager Structures** (`moogs_voyager_structures`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Moog's Voyager Structures](https://www.curseforge.com/minecraft/mc-mods/moogs-voyager-structures)
+
+**Port parity:** ~**96%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Moog's Voyager Structures (mvs 5.1.3). 130 structures with Horizon 26.4.1 worldgen descriptors and standalone clean-room biome tags.
+
+**Known alpha gaps:**
+- ARR_USE_JAR strictly enforced: assets/mvs/icon.png and assets/mvs/lang/en_us.json (7 ModMenu/link keys), 355 .nbt structure templates, and 4 original biome tags are NOT bundled in the .hmod; they are layered at runtime from the player's loc
+- No runtime config for Moog's Structure Lib spacing multiplier (baked to upstream default 1.65x matching Horizon horizon-port-pack/src/worldgen.rs:92) or data/mvs/moogs_structures/replace_vanilla.json metadata.
+- Clean-room #mvs:c/* biome tags cover vanilla Minecraft 26.4.1 biomes and #minecraft:* tags only; modded biomes from other mods will not automatically join them.
+- Upstream structure_set/dead_tree_dark_oak.json has salt 22201927364 (> i32::MAX), preserved verbatim (confirmed registered live via locate structure mvs:dead_tree_dark_oak with zero errors).
+- 24 enchant_with_levels modifiers retain upstream "treasure": true alongside "options": "#minecraft:on_random_loot" (tested live with zero errors on mvs:rare, mvs:ocean_tower/treasure, mvs:red_tower/treasure, mvs:swamps).
+
+This is a **content-only mod** (no executable code or native build required) for Horizon `26.4.1`. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Full source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/moogs_voyager_structures.png"
+categories = ["worldgen"]
+tags = ["atm10a", "port", "clean-room", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "moogs_voyager_structures-0.1.0-alpha.1.hmod"
+sha256 = "84812e9b4b5d82ad1bf736d663cf3616339f98ff50817158f550a5b8c623f102"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

@@ -1,0 +1,37 @@
+id = "moogs_end_structures"
+kind = "mod"
+name = "MoogsEndStructures"
+summary = "MoogsEndStructures — clean-room Horizon rewrite for ATM10 Aeronautics (98% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **MoogsEndStructures** (`moogs_end_structures`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [MoogsEndStructures](https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures)
+
+**Port parity:** ~**98%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Moog's End Structures (mes 2.1.1). Converts moogs_structures worldgen definitions to Horizon 26.4.1 format with standalone clean-room biome tags.
+
+**Known alpha gaps:**
+- data/mes/moogs_structures/replace_vanilla.json (moogs_structures Java config UI metadata) not used by Horizon
+- moogs_structures runtime config toggles (e.g. per-structure disable UI) are not ported in this content-only pack
+- Upstream jar declares LGPL-3.0-only in fabric.mod.json / neoforge.mods.toml, but port strictly enforces assigned ARR_USE_JAR policy via [[jar]] external layer (zero assets or .nbt copied into .hmod)
+- headless_test_runner.py uses --test-terrain (no End dimension locator), so headless_spec.json verifies /place template (7 across 1_21_0/1_21_5/1_21_9) + /loot give (all 9/9 tables); full End /locate (25/25) and /place structure (4/4) were v
+
+This is a **content-only mod** (no executable code or native build required) for Horizon `26.4.1`. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Full source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/moogs_end_structures.png"
+categories = ["worldgen"]
+tags = ["atm10a", "port", "clean-room", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "moogs_end_structures-0.1.0-alpha.1.hmod"
+sha256 = "9b7de305a7eb6d52968564ae22e0721ebdc8e8831c083251d7f4007e2ebc13b9"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
