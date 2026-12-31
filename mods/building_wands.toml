@@ -1,0 +1,34 @@
+id = "building_wands"
+kind = "mod"
+name = "Building Wands"
+summary = "MIT-licensed pure-WASM building wands (Wood to Netherite) with live 3D cyan wireframe preview, Shift+Scroll mode switching, and undo."
+description = """
+An original, MIT-licensed, pure-WebAssembly building wands mod for Horizon (`26.4.1`, `api = "0.2"`), inspired by classic Construction Sticks / Better Builder's Wands (no code or assets copied).
+
+### Features
+- **5 easy-to-craft wands** with handcrafted `16x16` pixel art:
+  - `wooden_wand` (`9` blocks, reach `8`, durability `64`)
+  - `stone_wand` (`27` blocks, reach `10`, durability `131`)
+  - `iron_wand` (`64` blocks, reach `12`, durability `250`)
+  - `diamond_wand` (`128` blocks, reach `16`, durability `1561`)
+  - `netherite_wand` (`256` blocks, reach `20`, durability `2031`)
+- **4 placement modes**: `Fill` (2D face BFS, default), `Horizontal`, `Vertical`, and `Extend` (outward normal ray for Skyblock bridging).
+- **Controls**: `Shift+Scroll` (or `V` key / `/bw mode <fill|horizontal|vertical|extend>`) to cycle modes; `Ctrl+Z` or `/bw undo` to undo the last placement (up to 3 entries).
+- **Live 3D cyan wireframe preview** + minimal HUD badge (`<Tier> · <Mode> · X / max`), inventory clamping, and durability protection (`>= 1` left in Survival).
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [100556119]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-building-wands"
+icon = "icons/building_wands.png"
+categories = ["utility", "equipment"]
+tags = ["building", "wand", "wands", "qol", "skyblock"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "building_wands.hmod"
+sha256 = "8c2390d1b828f5b14ca0f91b047ac71916c92b334516499b62d9566c98add2d1"
+changelog = "Initial release: 5 craftable wands (Wood to Netherite), 4 placement modes (Fill, Horizontal, Vertical, Extend) via Shift+Scroll / V / /bw mode, live 3D cyan wireframe preview, durability safety, and undo."
