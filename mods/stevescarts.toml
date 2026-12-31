@@ -1,0 +1,38 @@
+id = "stevescarts"
+kind = "native-mod"
+name = "StevesCarts2"
+summary = "StevesCarts2 — clean-room Horizon rewrite for ATM10 Aeronautics (42% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **StevesCarts2** (`stevescarts`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [StevesCarts2](https://www.curseforge.com/minecraft/mc-mods/stevescarts)
+
+**Port parity:** ~**42%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of StevesCarts2 (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Horizon 0342a42 rail_direction passes LevelSide (&dyn LevelHost) without entity velocity/position reads, so JunctionRailPart cannot dynamically switch straight-axis routing from cart velocity (pure-Rust rules::junction_axis is ready and uni
+- Horizon 0342a42 VehicleMovedEvent and VehicleDestroyEvent do not carry entity id/UUID, so tracked modular carts are matched by position proximity.
+- Custom 3D modular cart rendering (EntityMinecartModular composite module geometry) and custom block/cart GUIs (Cart Assembler, Cargo/Liquid Manager, Distributor, Module Toggler) are not yet implemented; carts currently deploy as minecraft:m
+- Autonomous in-world cart worker modules (drills, wood cutters, farmers, railers, bridge builder, shooters), Cargo/Liquid Manager transfer ticks, ModuleCommand, and Steves Arcade minigames are not yet ported.
+- cargo-horizon-mod check reports external Modrinth SHA-512 not found because stevescarts-1.21-1.2.18-neoforge.jar is CurseForge-only and has no pinned [[jar]] url (all local package/manifest/bundle/content checks pass).
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/stevescarts.png"
+categories = ["transportation"]
+tags = ["atm10a", "port", "clean-room", "transportation"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "stevescarts-0.1.0-alpha.1.hmod"
+sha256 = "87cee0a267a651c53bf84516c7cc99b54aba3d2f8c88757bd575cb4a24b299d3"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
