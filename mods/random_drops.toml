@@ -1,0 +1,45 @@
+id = "random_drops"
+kind = "mod"
+name = "Random Drops"
+summary = "Every block and every mob drops a random item. Dirt can drop diamonds. Can you beat the game like that?"
+description = """
+**Break dirt, get a netherite sword?** Every kind of block and every kind of mob drops another item of the game, picked at random. Can you beat the dragon like that?
+
+- **Made for a challenge:** a block always drops the same thing in your world, so what you find out is worth remembering. Every world is different.
+- **Your discoveries:** the first time, "Pumpkin drops Dark Oak Log" shows above your hotbar. `/randomdrops list` lists all you found.
+- **Total chaos if you want:** one game rule makes every drop change every time.
+- **Start over:** `/randomdrops shuffle` gives every block and mob another drop.
+- **Nothing is lost:** what was in your chests and shulker boxes comes out as it was.
+
+**Your rules:** blocks, mobs, how many items a drop gives at most, and chaos.
+
+In English and French.
+
+**Multiplayer:** only the host needs the mod; everyone else can join without it.
+
+Its code and art are its own. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/random_drops"
+icon = "icons/random_drops.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "minigame"]
+tags = ["random-drops", "randomizer", "challenge", "loot", "server-side"]
+screenshots = ["screenshots/random_drops/drops.jpg", "screenshots/random_drops/again.jpg"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "random_drops-1.0.0.hmod"
+sha256 = "8e356644a5c650210f8b3705ce44f81813723d065089f4224525eb083c5e5677"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIuXkfJ5JxrVEquvWKiJvJtirJNANczwtr6PT74BZvQRKGhSEc7V1Zj2Tb2NS+c9WyN8AhSXjqEkhU4yZsoLK7g4=
+trusted comment: timestamp:1798704546	file:random_drops-1.0.0.hmod	hashed
+3ZDtBrmtD4ib/WRVYYEUjPFk/uboSCi7pBlDJTw71RfvaSuyB7noIQ3htoLZAJrfTORzNQ87y3xQmGQQxTohDw=="""
+changelog = "First version."
+
