@@ -1,0 +1,51 @@
+id = "kani_computers"
+kind = "native-mod"
+name = "KANi Computers"
+summary = "Real computers in Minecraft: emulated RISC-V machines running OpenOS II or Alpine Linux, with networks, robots and drones."
+description = """
+**Real computers in Minecraft.** Build a case, put in a CPU, RAM and a hard disk, install an operating system from
+a floppy and start programming. Every computer is an emulated RISC-V machine, and the whole mod is written in Rust.
+
+- **Real operating systems:** OpenOS II (Lua, in the style of OpenComputers) on every tier, and Alpine Linux from
+  tier 3 with bash, `apk`, curl and networking.
+- **Hardware you assemble:** cases in four tiers, CPUs, RAM, hard disks, graphics cards, screens that join into big
+  walls, keyboards, disk drives and printers.
+- **Redstone:** redstone cards, the Redstone I/O block, bundled cables, player detectors, lamps and speakers.
+- **Networking:** cabled LAN with switches, real TCP/IP and SSH, LoRa radio, linked cards and an internet card
+  (outgoing only, filtered by the server).
+- **Things that move:** robots, drones, tablets and a computer you wear on your arm.
+- **Server friendly:** machines run on their own thread pool, never on the game tick, with limits, owner locks and
+  an admin card for automation.
+- **In-game manual** in English and Danish.
+
+Other mods can give their blocks a computer's parts with `c:kani_computers/acts_as/...` tags. Works together with
+KANi Permissions and KANi Economy (ATMs and the govBank bank).
+
+**Vibe-coded.** The KANi mods are made by TheRealKANi together with Claude, an AI from Anthropic. TheRealKANi
+decides what gets built and tests it in the game, and Claude writes most of the code. The design and every decision
+are in [history/](https://github.com/TheRealKANi/kaniComputers/tree/main/history).
+"""
+authors = ["TheRealKANi"]
+owners = ["TheRealKANi"]
+owner_ids = [1286819]
+license = "MIT AND GPL-2.0-only AND BSD-2-Clause AND MPL-2.0 AND OFL-1.1"
+source = "https://github.com/TheRealKANi/kaniComputers"
+icon = "icons/kani_computers.png"
+categories = ["technology"]
+tags = ["computers", "programming", "lua", "linux", "riscv", "robots", "networking", "redstone", "opencomputers"]
+screenshots = ["screenshots/kani_computers/1.png", "screenshots/kani_computers/2.png", "screenshots/kani_computers/3.png", "screenshots/kani_computers/4.png", "screenshots/kani_computers/5.png", "screenshots/kani_computers/6.png", "screenshots/kani_computers/7.png"]
+key = "RWRf4bJOlj7gjqfkviHyTEcUekKGDWTWO/H13A9AbPg2FZw0yeAqt9a3"
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "kani_computers-1.0.0-horizon_0ee5716f.hmod"
+sha256 = "7c42fa630aec0286db3df18fcdf72a3208be9c95b4927191548a8ec6290c5269"
+signature = """
+untrusted comment: signature from minisign secret key
+RURf4bJOlj7gjopsEiwGqA14eMjn5KLpYNYp39e6QB0b6VYD5BnfOsoq1KfnQntXpTv/6rpiEu40yA9q3xbUsuOuQje3q87wuAE=
+trusted comment: timestamp:1798708679	file:kani_computers-1.0.0-horizon_0ee5716f.hmod	hashed
+Fdti6k9Mi+8bLZm9kINEaFHx5uRDDBbYQvRS61VUuk5shwAIhaEN1JU1JVnaspL8JYBBPtlK7Kpi9cnL+hkABg==
+"""
+changelog = "First public release."
