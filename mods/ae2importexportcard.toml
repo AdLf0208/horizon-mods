@@ -1,0 +1,36 @@
+id = "ae2importexportcard"
+kind = "native-mod"
+name = "AE2 Import Export Card"
+summary = "AE2 Import Export Card — unofficial Horizon port (MIT) for ATM10 Aeronautics (64% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [AE2 Import Export Card](https://www.curseforge.com/minecraft/mc-mods/ae2-import-export-card) by **Ultramega** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**64%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of AE2 Import Export Card (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No JVM bytecode mixins in Horizon 0342a42: upstream MEStorageMenuMixin, MEStorageScreenMixin, WirelessTerminalItemMixin, AbstractContainerScreenAccessor, SlotAccessor, and MinecraftMixin cannot patch AE2/ae2wtlib classes; live transfers use
+- No AE2 AEBaseScreen style engine: UpgradeScreen, BlockPickerAmountScreen, and CuriosSlotPanel are replaced by /ae2iec commands and right-click ItemPart status summaries.
+- No AE2 crafting CPU grid: crafting_card upgrade state is tracked and validated, but automatic ICraftingPlan job dispatch is not wired.
+- Optional compat not present on Horizon 0342a42: curios (selected_curio_slots component, pruning, and rules are ported, no Curios slot host), appflux (FE energy export), mekanism (chemical handlers), and IFluidHandlerItem fluid container dra
+- All 3 shaped recipes and matching recipe-unlock advancements are converted to MC 26.4.1 flat-string format and gated via Hooks::data_pack_files on ctx.mods().get("ae2") (also staged in optional_data/ae2/) so standalone worlds log zero inval
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Ultramega", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ae2importexportcard.png"
+categories = ["storage", "equipment"]
+tags = ["atm10a", "port", "storage", "equipment", "ae2"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ae2importexportcard-0.1.0-alpha.1.hmod"
+sha256 = "877e1de3f4d84634045279392a6b72f8994030d20b2dadf9393d4f9676f6e025"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

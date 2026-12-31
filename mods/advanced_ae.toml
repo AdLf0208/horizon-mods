@@ -1,0 +1,38 @@
+id = "advanced_ae"
+kind = "native-mod"
+name = "Advanced AE"
+summary = "Advanced AE — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (54% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Advanced AE](https://github.com/pedroksl/AdvancedAE) by **Pedroksl** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**54%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Advanced AE (LGPL-3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No AE2 ME grid networking dependency yet: live ME channels, cable bus multipart parts, crafting CPU execution, and AE2 wireless terminal linking are not active.
+- Custom client GUIs (36 upstream screens for Reaction Chamber, Quantum Crafter, Quantum Armor Config/Tint/Filter, Adv Pattern Encoder/Provider) are not ported; interaction uses /aae commands and block right-click actions/status messages.
+- GeckoLib animated 3D Quantum Armor rendering and custom armor tint shaders are not ported; armor items use vanilla Netherite-tier equippable models and components.
+- AE2-parented cable part models fall back to standalone block/vanilla item models; quantum_infusion_block is a replaceable non-occluding block using minecraft:block/water_still particles pending custom fluid rendering.
+- No Curios slot API in Horizon 0342a42 for the adv_pattern_encoder curio slot.
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Pedroksl", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/advanced_ae.png"
+categories = ["storage", "utility"]
+tags = ["atm10a", "port", "storage", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "advanced_ae-0.1.0-alpha.1.hmod"
+sha256 = "8acad83f4896621d855082afcd3db3018995a9465db667067cef3a29e0eb8b20"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

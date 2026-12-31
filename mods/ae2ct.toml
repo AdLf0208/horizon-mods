@@ -1,0 +1,38 @@
+id = "ae2ct"
+kind = "native-mod"
+name = "AE2:Crafting Tree"
+summary = "AE2:Crafting Tree — clean-room Horizon rewrite for ATM10 Aeronautics (78% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **AE2:Crafting Tree** (`ae2ct`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [AE2:Crafting Tree](https://www.curseforge.com/minecraft/mc-mods/ae2ct)
+
+**Port parity:** ~**78%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial clean-room Horizon port of AE2:Crafting Tree (All Rights Reserved). Implements crafting tree builder, compact/loose layout, missing-only filtering, viewport pan/zoom/navigation, config & settings, tooltips, wire codec, and PNG diagram export.
+
+**Known alpha gaps:**
+- mixin/AE2CraftingPlanSummary: requires Applied Energistics 2 CraftingPlanSummary to be ported to Horizon 0342a42 (Java Mixin bytecode is unsupported); port provides pure-Rust CraftingPlan/RecipeHelper wire model and standalone sample plan i
+- mixin/Ae2CraftConfirmScreen: requires AE2 CraftConfirmScreen integration; port exposes /ae2ct server commands and /ae2ctgui open + /ae2ctgui settings client commands (non-colliding root literal)
+- api/xei (Base, EmiItem, JeiItem): clicking a node selects it and reports recipe/usage intent, but cannot open EMI/JEI screens because neither EMI nor JEI is present in Horizon 0342a42
+- Item/fluid node icons use live DrawContext::item / DrawContext::fluid with fallback to clean-room 2-char badges for unknown/unregistered items; PNG diagram export uses 2-char badges because it runs headlessly without GPU sprites
+- check.sh step 4 standalone `cargo-horizon-mod check <file>` does not locate ~/.local/share/horizon/jars/e3972c2eadbb...jar (exact SHA-512 confirmed present and read by texture_audit.py)
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ae2ct.png"
+categories = ["storage", "worldgen"]
+tags = ["atm10a", "port", "clean-room", "storage", "worldgen", "ae2"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ae2ct-0.1.0-alpha.1.hmod"
+sha256 = "3b7c6cef39bebfe1f4af9b239ba771b527c7146419665af5d198ca852af65acd"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
