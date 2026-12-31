@@ -1,0 +1,79 @@
+id = "wayfinder"
+kind = "native-mod"
+name = "Wayfinder"
+summary = "Fast native minimap, radar and fullscreen world map with waypoints, cave layers and PNG export."
+description = """
+Wayfinder gives you a fast, native minimap and a full-screen world map that fill themselves in as you explore — with waypoints, a live entity radar, cave layers and power-user tools, all in one Rust mod.
+
+## Minimap & radar
+- Classic minimap with several frame styles, a compass, coordinates, biome, light level, game time and facing angles.
+- Hold **Z** to enlarge it; zoom, rotate, lock north, change opacity and shape (square or circular).
+- Live radar for hostile mobs, friendly mobs, players, dropped items and other entities, with 2D pixel-art mob icons or dot styles, name labels, height fading and optional 3D mob models.
+- Configurable position, size, offsets, colours, lighting and anti-aliasing.
+
+## Full-screen world map
+- Press **M** to open the world map; drag to pan, wheel to zoom, **Q/E** to rotate, **C** to centre on you and **R** to reset rotation.
+- Chunk grid, slime-chunk overlay with seed editor, light-level overlay, vanilla or texture-accurate block colours, and cave mode with automatic ceiling detection.
+- Separate stored layers for the Overworld, Nether, End and custom dimensions, plus live far-terrain preview for unexplored areas.
+- Hover any block to see its position and biome; right-click for waypoint and teleport actions, or double-click to place a waypoint.
+
+## Waypoints & sharing
+- Create, edit, delete and colour waypoints with names, initials, Y coordinate, yaw, visibility, 16-colour swatch picker and per-waypoint settings.
+- Waypoint sets with live search, temporary waypoints, deathpoints with optional old-deathpoint history, and in-world markers with edge arrows.
+- Share waypoints in chat with the `wayfinder-wp:` format (with confirmation prompts on receipt), and teleport to them with custom command templates.
+- Slide-out **WP** and **PL** drawers let you search and jump straight to waypoints or tracked players.
+
+## Multiple maps & export
+- Keep several map instances per dimension with **Single**, **Manual** or **WorldSpawn** selection.
+- Rename, switch and delete maps, inspect the active dimension, and adjust the cave top Y without leaving the map screen.
+- Export the explored map area to a PNG under `screenshots/`, processed incrementally in the background so the game stays responsive.
+
+## Controls
+| Input | Action |
+|---|---|
+| **Z** | Enlarge minimap |
+| **M** | Open / close the world map |
+| **U** | Waypoint browser and editor |
+| **B** | New waypoint at your position |
+| **N** | Quick temporary waypoint |
+| **Y** | Mod settings |
+| **I / O** | Minimap / map zoom in / out |
+| **H** | Show map controls |
+| **C** | Centre map on player |
+| **R** | Reset map rotation |
+| **Q / E** | Rotate map |
+| Right click | Map context menu |
+
+## Compatibility, multiplayer & data
+- Client-side native source mod for **Horizon 26.4.1** (API 0.2), English and Polish interface.
+- **Multiplayer:** some features (such as the entity radar, cave layers and slime-chunk overlay) may be disallowed by certain multiplayer servers — please check server rules before enabling or using them online.
+- **Native source mod:** runs with your account permissions and is compiled locally by the launcher against the pinned Horizon SDK. Original Rust code and pixel art; no Minecraft or Mojang code or assets are included.
+"""
+authors = ["K1zzle"]
+owners = ["K1zzle"]
+owner_ids = [90334735]
+license = "MIT"
+source = "https://github.com/K1zzle/wayfinder"
+icon = "icons/wayfinder.png"
+categories = ["utility"]
+tags = ["minimap", "map", "waypoints", "radar", "hud"]
+key = "RWRiVhw7BB5PqOiwRrl491QpBFn+5Df0OMlo/DQwyIBktmiS/q1hcxbb"
+screenshots = [
+  "screenshots/wayfinder/1-minimap.jpg",
+  "screenshots/wayfinder/2-world-map.png",
+  "screenshots/wayfinder/3-map-drawer.png",
+  "screenshots/wayfinder/4-waypoint-editor.png",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "wayfinder-0.1.0.hmod"
+sha256 = "c31deaeeb9cb782c4c05dfd70909f5fb26d67f959c882aa3ff325b74c6677f38"
+signature = """
+untrusted comment: signature from rsign secret key
+RURiVhw7BB5PqCGWgAFxv9zHRdI6jmSp/dOkhNEWAgXAiZ3Eot5toALvZ7lHPzB87U305uskIcFod2XbZuGUVSgj2z/4dQO+fw4=
+trusted comment: wayfinder 0.1.0
+vwJNESgw6G6S20Ed0GixG3yAuG5aOMlgr7vNpzMK5ge5NdoqHu+T+0xmaH8dxPXthu0YNYXHO35lJq6RckfPAw=="""
+changelog = "Initial release: minimap, entity radar, full-screen world map, waypoints, cave layers, PNG export, and EN/PL interface. Pinned to Horizon a397cae (26.4.1) and portable across newer nightlies (verified with fits on 66610a2)."
