@@ -1,0 +1,35 @@
+id = "open_waila"
+kind = "mod"
+name = "Open WAILA"
+summary = "MIT-licensed top-center HUD tooltip showing block/entity info, ENERGY/FLUIDS/ITEMS capabilities, and a zero-coupling cross-mod NBT plugin API."
+description = """
+An original, MIT-licensed, pure-WebAssembly "What Am I Looking At" HUD tooltip mod for Horizon (`26.4.1`, `api = "0.2"`), inspired by the classic WAILA / Jade concept (no code or assets copied).
+
+### Why a New Mod?
+- **Permissive license (`MIT`):** Existing pure-WASM tooltip alternatives (`gearbox_waila`, `jade_horizon`) use `CC-BY-NC-SA-4.0`; Open WAILA is MIT-licensed so modpacks, servers, and contributors can freely bundle, fork, and extend it without non-commercial restrictions.
+- **Cross-mod integration:** Existing pure-WASM options do not yet expose a documented plugin contract for other mods to publish custom progress bars and state lines (e.g. barrel composting/witch water, leaf infestation, simulation progress). Open WAILA adds a zero-coupling server-side NBT contract (`PLUGIN_API.md`) alongside automatic `ENERGY` / `FLUIDS` / `ITEMS` capability inspection.
+
+### Features
+- **Top-center HUD card** (`K` toggle, configurable position, scale, opacity, and Shift-for-details in **Options > Mods > Open WAILA > Config**).
+- **Real 16x16 icons**, originating mod name, harvestability (`✓` / `✗` + required tool & tier), and live mining progress bar.
+- **Vanilla inspection**: crop growth, redstone power, repeater/comparator state, beehive honey/bees, composter/cauldron/farmland/cake, spawner mob, jukebox disc, note block, lectern page, container contents (Shift expands), furnace/brewing progress, and entity health/armor/effects/stats.
+- **Generic capability bars**: `ENERGY` (stored/capacity + inspected face), `FLUIDS` (fluid name + mB bar), and `ITEMS` slot summary.
+- **Cross-mod Plugin API (`PLUGIN_API.md`)**: any mod can publish custom titles, lines, Shift detail lines, and progress bars via an optional `"open_waila"` NBT compound in its block entity.
+- **Built-in read-only adapters**: out-of-the-box live info for `exdeorum`, `cobblegen`, `mob_grinding_utils`, `botanypots`, `hostile_neural_networks`, `drawers`, `trashcans`, `compact_machines`, `lootbags`, and `chance_cubes`.
+"""
+authors = ["Simopich"]
+owners = ["Simopich"]
+owner_ids = [100556119]
+license = "MIT"
+source = "https://github.com/Simopich/horizon-open-waila"
+icon = "icons/open_waila.png"
+categories = ["utility"]
+tags = ["hud", "tooltip", "waila", "jade", "qol", "api"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "open_waila.hmod"
+sha256 = "96f7f6a3345bebbb0befdb6a6bb684e0887673733ae76f554f24c970cd47c1d1"
+changelog = "Initial release: top-center HUD tooltip, vanilla & ENERGY/FLUIDS/ITEMS capability inspection, Shift details, cross-mod NBT plugin API (PLUGIN_API.md), and built-in adapters for 10 Skyblock mods."
