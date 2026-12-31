@@ -30,6 +30,14 @@ categories = ["adventure", "multiplayer"]
 tags = ["skyblock", "quests", "tech", "progression", "wasm"]
 
 [[versions]]
+version = "0.1.1-alpha"
+published = "2026-12-31"
+game = "26.4.1"
+file = "skyforge_horizon-0.1.1-alpha.hpack"
+sha256 = "20d0f5a753fe11dcc8b38b766fd997f508894845b7c131a46161b39dd6b7c22f"
+changelog = "71 pure-WASM mods (62 server/both + 9 client-only): replaced gearbox_waila with Open WAILA (MIT) + native open_waila NBT support on all 10 block-entity mods, added Building Wands (MIT, Shift+Scroll modes + 3D wireframe), replaced gearbox_veinminer with Veinbreaker 0.1.1 (fixed /veinbreaker limit <max:integer>), removed smooth_swapping, upgraded Progression Book to 0.2.4 with 259 rebalanced quests across 8 chapters (683 PP), fixed 152 legacy loot tables for 26.4.1, fixed SplitMix64 RNG in 4 mods, rebalanced Ex Deorum infested_leaves + porcelain_bucket world pickup (0.2.6), and fixed lootbags data_files Phase::Config trap."
+
+[[versions]]
 version = "0.1.0-alpha"
 published = "2026-12-30"
 game = "26.4.1"
