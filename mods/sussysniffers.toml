@@ -1,0 +1,38 @@
+id = "sussysniffers"
+kind = "native-mod"
+name = "Sussy Sniffers"
+summary = "Sussy Sniffers — clean-room Horizon rewrite for ATM10 Aeronautics (72% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Sussy Sniffers** (`sussysniffers`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Sussy Sniffers](https://www.curseforge.com/minecraft/mc-mods/sussysniffers)
+
+**Port parity:** ~**72%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Sussy Sniffers (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Horizon 0342a42 lacks a hook to swap vanilla SnifferRenderer's base texture (getTextureLocation) or draw a UV-mapped overlay onto the non-humanoid SnifferModel (PosedParts is humanoid-only), so the 9 variant skins and saddle.png overlay do 
+- ARR_USE_JAR: mod/horizon-mod.toml declares [[jar]] with exact SHA-512 a57445288a19...8763c (take = ["assets/sussysniffers"], zero upstream assets copied into mod/assets/ or .hmod), but sussysniffers-1.21.1-0.1.3.jar is CurseForge-only and a
+- Horizon 0342a42 does not expose Sniffer.DATA_DROP_SEED_AT_TICK or MemoryModuleType.SNIFFER_SNIFFING_TARGET on MobRef and does not make sniffer gift loot cancellable; excavation checks digging pose over head_block.below() (with brush_block f
+- Horizon 0342a42 does not expose server-side Player.xxa/zza steering input on PlayerRef; riding supports mounting, AI pause, and yaw/pitch sync, and ridden_input/ridden_speed math is unit-tested, but directional WASD steering while mounted r
+- Mods cannot fire NeoForge EventHooks.onAnimalTame for other mods when taming succeeds, and shears damage uses fixed vanilla durability 238 without Unbreaking/break-sound handling or ItemAbilities.SHEARS_REMOVE_ARMOR.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/sussysniffers.png"
+categories = ["mobs"]
+tags = ["atm10a", "port", "clean-room", "mobs"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "sussysniffers-0.1.0-alpha.1.hmod"
+sha256 = "c8b7d3d102d6e1d0a12dfee67dfca9cda4e3ee0946effc08a41a99012ffb75df"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

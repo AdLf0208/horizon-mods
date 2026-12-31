@@ -1,0 +1,36 @@
+id = "treetap"
+kind = "native-mod"
+name = "Tree Tap"
+summary = "Tree Tap — clean-room Horizon rewrite for ATM10 Aeronautics (95% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Tree Tap** (`treetap`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Tree Tap](https://www.curseforge.com/minecraft/mc-mods/treetap)
+
+**Port parity:** ~**95%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Tree Tap (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Optional external mod compat recipes and integrations (tfc seasonal life_cycle, integrateddynamics menril resin, pamhc2trees maple syrup, woodenbucket/ceramicbucket, JEI/Jade) are gated off when those mods are absent; treetap:tap_extract re
+- SapCollectorBlockEntity internal 1-slot inventoryHandler is not exposed as an ITEMS capability (matches upstream ModEventHandler.registerCapabilities, which only registers Capabilities.FluidHandler.BLOCK)
+- TapItem.appendHoverText is a no-op upstream when tfc is absent (item.treetap.tap.modifier key is retained in en_us.json)
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/treetap.png"
+categories = ["worldgen"]
+tags = ["atm10a", "port", "clean-room", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "treetap-0.1.0-alpha.1.hmod"
+sha256 = "f9365f9e50d452835f5dc5a866db33fffe4d67f00a675dee2ce90d0c625d2363"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
