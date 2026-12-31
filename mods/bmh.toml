@@ -1,0 +1,42 @@
+id = "bmh"
+kind = "native-mod"
+name = "Balanced Minecraft Hardcore"
+summary = "Death does not end your world: you wake far away from home, with only your Eternal Items, and find the way back."
+description = """
+Hardcore is too punishing: one death and your world is gone. Balanced Minecraft Hardcore (BMH) is the middle ground between normal Minecraft and Hardcore. When you die, you keep your world, but you wake up far away from home.
+
+You can go back to where you were. It takes a long time, and you can die again on the way. Or you can start a new adventure in the same world. The **Eternal Items** you carry stay with you.
+
+Play it on a normal world, not on a Hardcore one. Each world has its own "Balanced Hardcore" switch on the Create New World screen.
+
+- **Distant respawn**: a safe spot thousands of blocks away. A harder difficulty and more Eternal Items make it farther.
+- **Homecoming**: a title and a bell when you find your home again.
+- **Navigator's Amulet**: name your beds and lodestones, then read the stars at night to find the way to them.
+- **Totem of Eternal Life**: it saves you from any slot of your inventory. Then it sleeps until you wake it under the moon.
+- **Eternal Sword, Axe, Pickaxe and Bundle**: they never break, they stay with you after death, and each tool has an ability.
+- **Advancements**: a tab with 20 entries. English and nine other languages.
+
+**Multiplayer:** install BMH on the server and on every client. A client without BMH cannot join a BMH server. The Eternal Pickaxe shows ores of the same kind through walls for some seconds after you break one: it is a server feature of the mod, and it works only where the host installed BMH.
+
+**Differences from the Java mod:** a hopper minecart can take a second Totem of Eternal Life. The activation animation shows the vanilla totem. The settings screen saves each change at once.
+
+**Native mod:** it is Rust source that the launcher compiles on your computer, and it runs with the same access as the game. BMH writes only its own settings in the game folder and in the world folder, and it reads the rules of the world from the world's files. It uses no network of its own.
+
+This is the Horizon port of [Balanced Minecraft Hardcore](https://github.com/MrOrnithorynque/Balanced-Minecraft-Hardcore) for Forge, Fabric and NeoForge, by the same author. It is not an official Minecraft product and it is not associated with Mojang or Microsoft.
+"""
+authors = ["MrOrnithorynque"]
+owners = ["MrOrnithorynque"]
+owner_ids = [72021573]
+license = "Apache-2.0"
+source = "https://github.com/MrOrnithorynque/Balanced-Minecraft-Hardcore"
+icon = "icons/bmh.png"
+categories = ["adventure", "game-mechanics", "equipment"]
+tags = ["hardcore", "death", "respawn", "survival", "totem", "exploration"]
+
+[[versions]]
+version = "1.10.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "bmh-1.10.0-horizon-26.4.1.hmod"
+sha256 = "60d842aa1197fcdfbf95b497af64c3ee769f960a5e21fff43f34fc05db081cf9"
+changelog = "First version for Horizon. Made for Nightly 2026-12-30 (66610a2)."
