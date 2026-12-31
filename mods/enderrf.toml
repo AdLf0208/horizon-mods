@@ -1,0 +1,35 @@
+id = "enderrf"
+kind = "native-mod"
+name = "Ender Storage: Energy"
+summary = "Ender Storage: Energy — unofficial Horizon port (MIT) for ATM10 Aeronautics (85% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Ender Storage: Energy](https://www.curseforge.com/minecraft/mc-mods/ender-storage-energy) by **benbenlaw, rglKali** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**85%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Ender Storage: Energy (MIT) by benbenlaw & rglKali: Ender Battery (100,000 FE shared frequency storage, 4,000 FE/t auto-eject) and Ender Flask (64,000 mB shared chemical storage, 400 mB/t auto-eject).
+
+**Known alpha gaps:**
+- Custom CodeChickenLib/OBJ dynamic renderers (animated dial angle, live colored wool frequency buttons, energy/chemical level fill) replaced with static multi-element Horizon 26.4.1 tank models derived from real upstream MIT texture crops
+- Mekanism Capabilities.CHEMICAL / IChemicalHandler absent in Horizon 0342a42; Ender Flask exposes clean-room enderrf:chemical capability instead, and ender_flask.json recipe skipped due to missing c:ingots/osmium tag
+- Horizon 0342a42 lacks a world SavedData hook for global frequency buffers; EnderNetwork text codec exists in rules.rs for future save integration, while per-block state (rot, ir, output_mode, freq, owner) persists in block-entity NBT
+- Upstream enderstorage:create_recipe serializer normalized to minecraft:crafting_shaped with #minecraft:wool for ender_battery (defaults placed frequency to white/white/white)
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["benbenlaw", "rglKali", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/enderrf.png"
+categories = ["storage", "technology"]
+tags = ["atm10a", "port", "storage", "technology"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "enderrf-0.1.0-alpha.1.hmod"
+sha256 = "1373b0961b460f85b7578f33a987685bea5f6e03257431ce20f9d5e25225829a"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
