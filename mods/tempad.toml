@@ -1,0 +1,40 @@
+id = "tempad"
+kind = "native-mod"
+name = "Tempad"
+summary = "Tempad — clean-room Horizon rewrite for ATM10 Aeronautics (74% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Tempad** (`tempad`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Tempad](https://modrinth.com/mod/tempad)
+
+**Port parity:** ~**74%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Tempad (ARR). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Custom Timedoor entity (tempad:timedoor), shaders (assets/minecraft/shaders), and block-entity renderers replaced by server-side paired portal zones with minecraft:portal ring particles and sound cues
+- Custom GUI screens/menus (Tempad apps, Wallet, Metronome, Marker/Chronomark, Time Twister, Knowledge Projector) replaced by /tempad commands and right-click/sneak-click interactions
+- Curios slots (belt, bracelet, charm) not available on Horizon 0342a42; passive generators/chronometers run from standard player inventory
+- World-save NBT/attachment persistence not yet wired: locations, history, markers, projectors, metronomes, workstations, and item chronons live in session WorldState
+- create:mixing alternate Time Steel recipe (requires Create), neoforge:loot_modifiers global loot modifier, and he_who_remains advancement (absent item in upstream 3.0.4) omitted; 3 tempad:upgrade recipes are implemented in Rust on Workstati
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/tempad.png"
+categories = ["technology", "transportation"]
+tags = ["atm10a", "port", "clean-room", "technology", "transportation"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "tempad-0.1.0-alpha.1.hmod"
+sha256 = "9a0122234e3bc13d4db8eda7d9fc0ba499b12bfa07a47eef3575c53f6b1d53b6"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
