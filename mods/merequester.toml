@@ -1,0 +1,36 @@
+id = "merequester"
+kind = "native-mod"
+name = "ME Requester"
+summary = "ME Requester — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (68% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [ME Requester](https://github.com/AlmostReliable/merequester/issues) by **Almost Reliable** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**68%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of ME Requester (GNU Lesser General Public License v3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No Horizon ae2 or ae2wtlib native API exists yet; ME Requester runs against a clean-room standalone virtual StandaloneNetwork backend (stock, patterns, simulated crafting completion) instead of live AE2 grids, channels, crafting CPUs, and s
+- AE2-style interactive GUIs (RequesterScreen, RequesterTerminalScreen, ReqWirelessTerminalScreen) with drag-and-drop ghost slots and AE2 memory-card exported settings (ae2:exported_settings tag) are substituted with /merequester commands and
+- ae2wtlib:combine (3) and ae2wtlib:upgrade (1) custom recipe serializers are omitted; the 3 crafting recipes and 3 MC 26.4.1 recipe advancements are gated in Hooks::data_pack_files on host.mods().get("ae2") (and "ae2wtlib" for wireless).
+- ARR_USE_JAR: real block/requester, animated block/requester_active (+ .mcmeta), and item/wireless_requester_terminal textures layer from the verified local [[jar]]; clean-room orientable block models use vanilla iron_block housing (zero ae2
+- break_block drops only buffered export items (buffer_amount) and intentionally excludes pending_amount (already inserted into ME storage) to avoid upstream duplication.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Almost Reliable", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/merequester.png"
+categories = ["storage", "utility"]
+tags = ["atm10a", "port", "storage", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "merequester-0.1.0-alpha.1.hmod"
+sha256 = "26a5950ada05548937f5f05732d0d2f552acc735343f9ec2f486861d9513f746"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

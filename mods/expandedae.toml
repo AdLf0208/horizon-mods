@@ -1,0 +1,36 @@
+id = "expandedae"
+kind = "native-mod"
+name = "Expanded AE"
+summary = "Expanded AE — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (64% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Expanded AE](https://github.com/Kolja-Git/ExpandedAE) by **Kolja** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**64%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Expanded AE (GNU Lesser General Public License v3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- External dependencies not yet ported to Horizon 0342a42: ae2, extendedae, megacells, ae2wtlib_api/ae2wtlib, curios, appflux, advancedae, jei, emi. 21/41 upstream self-contained crafting recipes (+21 clean-room recipe advancements) are activ
+- 25 Java Mixin injections (mixins.expandedae.json) targeting AE2 PatternProviderLogic, CraftingCPUCluster, ControllerValidator, ProcessingEncodingPanel, CPUSelectionList, CraftConfirmScreen, and ModelBakery cannot inject into Java classes on
+- No live AE2 grid/ME network, storage cell I/O, or cable-bus part attachment API on Horizon 0342a42 yet; exp_pattern_provider, exp_io_port, and colorable_drive persist standalone block-entity state in NBT (eae_state) and expose interactive c
+- No Curios accessory slot API on Horizon 0342a42 for wireless_exp_encoding_terminal.
+- AE2 custom screen JSON layouts (assets/ae2/screens/*), ExpCraftingUnitModelProvider formed connected-texture models, and ExpHighlightHandler world overlay are deferred without AE2's client UI framework. Upstream expandedae-2.1.1.jar omits b
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Kolja", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/expandedae.png"
+categories = ["storage"]
+tags = ["atm10a", "port", "storage"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "expandedae-0.1.0-alpha.1.hmod"
+sha256 = "a8eac2e726bf7a0761da9448fe7de9e27b29e3a68ae5cc046ff9cea4bd17484a"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

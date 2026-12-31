@@ -1,0 +1,36 @@
+id = "megacells"
+kind = "native-mod"
+name = "MEGA Cells"
+summary = "MEGA Cells — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (68% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [MEGA Cells](https://github.com/62832/MEGACells) by **90** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**68%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of MEGA Cells (LGPLv3.0). All 15 blocks and 95 items, pure-Rust cell/bulk/compression/radioactive/energy/crafting-unit domain rules, Superdense Energy Cell FE capability, persistent Bulk & Item storage cells, MEGA Interface & Pattern Provider containers, and /megacells commands.
+
+**Known alpha gaps:**
+- No AE2 grid/cable network API on standalone Horizon: ME drives, cables, crafting CPU multiblock auto-forming, Cell Dock cable mounting, and Decompression Module pattern exposure cannot connect to an AE2 network yet.
+- 81 of 209 upstream recipes use custom mod recipe serializers (ae2:storage_cell_disassembly: 65, ae2:crafting_unit_transform: 7, ae2:inscriber: 4, ae2:transform: 3, ars_nouveau:enchanting_apparatus: 1, industrialforegoing:dissolution_chamber
+- AE2 dynamic baked models (crafting/*_formed.json, ItemColor cell LED tints, cable multipart part models) are not supported without AE2; blocks use static unformed models and items use clean megacells:item/* and megacells:part/* textures reg
+- Optional addon integrations (AppMek chemical storage & spent nuclear waste runtime, AppBot mana cells, ArsEng source cells, AppliedE MEGA Transmutation Interface EMC, AppSoul soul cells, Experience Obelisk experience cells) are registered a
+- No custom screen GUI yet for Portable Cell Workbench, Cell Dock, MEGA Interface, or MEGA Pattern Provider; Interface and Pattern Provider expose real 18-slot ModContainer hopper/pipe inventories, Pattern Provider cycles push direction on ri
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["90", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/megacells.png"
+categories = ["storage"]
+tags = ["atm10a", "port", "storage"]
+
+[[versions]]
+version = "0.2.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "megacells-0.2.0-alpha.1.hmod"
+sha256 = "2928bda0df86426dd9a96c7203662598df93c22d7be3618cc54ef42f0637144d"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
