@@ -14,6 +14,7 @@ inspect.sh does. Informational: the exit code is 0 unless the report could not b
 import collections
 import concurrent.futures
 import hashlib
+import importlib.util
 import json
 import os
 import pathlib
@@ -22,6 +23,11 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+
+# -I omits the trusted scripts directory. Never import from the package or working directory.
+spec = importlib.util.spec_from_file_location("api_lifecycle", pathlib.Path(__file__).with_name("api_lifecycle.py"))
+api_lifecycle = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(api_lifecycle)
 
 KINDS = ("native-mod", "mod")
 ID = re.compile(r"[a-z0-9_]{1,64}")
@@ -159,7 +165,7 @@ def recovery(results, build):
     return out
 
 
-def report(results, build):
+def report(results, build, lifecycle_available=None):
     """results: id -> {status, version, kind, items}. The Markdown summary."""
     count = collections.Counter(r["status"] for r in results.values())
     judged = count["fits"] + count["does-not-fit"]
@@ -189,6 +195,23 @@ def report(results, build):
             note = "; ".join(item_key(x) for x in r["items"][:3])
             out.append(f"- `{id_}` {r['version']}" + (f": {note}" if note else ""))
         out += ["", "</details>"]
+    if lifecycle_available is not None:
+        out += ["", "## API lifecycle (Horizon main)", ""]
+        if not lifecycle_available:
+            out.append(api_lifecycle.UNAVAILABLE)
+        else:
+            out.append("Potential uses from package records. These do not change the fit verdict.")
+            out.append("")
+            unknown, findings = [], []
+            for mod, row in sorted(results.items()):
+                result = row["lifecycle"]
+                if result["status"] == "unknown":
+                    unknown.append(mod)
+                else:
+                    findings.extend(f"    {mod}: {note}" for _, note in api_lifecycle.messages(result))
+            out.extend(findings or ["No lifecycle warnings in checked records."])
+            if unknown:
+                out += ["", f"Unknown API usage ({len(unknown)} without reliable data): " + ", ".join(unknown)]
     out += recovery(results, build)
     return "\n".join(out) + "\n"
 
@@ -219,10 +242,13 @@ def main(argv):
 
         with concurrent.futures.ThreadPoolExecutor(8) as pool:
             fetched = list(pool.map(fetch, entries))
+        groups = api_lifecycle.fetch()
         todo = []
         for (sha, id_, version, file, kind), package in fetched:
             results[id_] = {"version": version, "kind": kind, "owners": projects[id_].get("owners", []),
                             "status": "error", "items": ["package not downloaded"]}
+            if groups is not None:
+                results[id_]["lifecycle"] = api_lifecycle.inspect(package, groups) if package else {"status": "unknown"}
             if package:
                 todo.append((id_, package))
         # The first run fetches and caches the build's surface: alone, so parallel runs don't write it together.
@@ -240,8 +266,9 @@ def main(argv):
             with concurrent.futures.ThreadPoolExecutor(8) as pool:
                 for id_, (status, items) in pool.map(check, queue):
                     results[id_].update(status=status, items=items)
-    (out_dir / "fit-report.json").write_text(json.dumps({"build": build, "mods": results}, indent=1, sort_keys=True) + "\n")
-    (out_dir / "fit-report.md").write_text(report(results, build))
+    data = {"build": build, "mods": results, "lifecycle_available": groups is not None}
+    (out_dir / "fit-report.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
+    (out_dir / "fit-report.md").write_text(report(results, build, groups is not None))
     print((out_dir / "fit-report.md").read_text())
 
 

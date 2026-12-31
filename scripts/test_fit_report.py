@@ -1,6 +1,12 @@
+import contextlib
 import importlib.util
+import io
+import json
 import pathlib
+import tempfile
 import unittest
+import zipfile
+from unittest import mock
 
 # Loaded by path: `python3 -I` leaves this folder off sys.path.
 spec = importlib.util.spec_from_file_location("fit_report", pathlib.Path(__file__).with_name("fit_report.py"))
@@ -86,6 +92,30 @@ class Latest(unittest.TestCase):
 
 
 class Report(unittest.TestCase):
+    def test_lifecycle_findings_do_not_change_fit_or_trigger_rebuilds(self):
+        group = dict(name="Test group", level="experimental", design=123, items=["fn:test"], calls=[])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "mods").mkdir()
+            (root / "mods/test.toml").write_text('kind = "mod"\n')
+            package = root / "test.hmod"
+            with zipfile.ZipFile(package, "w") as archive:
+                archive.writestr("horizon-mod.toml", "[wasm]\n")
+                archive.writestr("uses.json", json.dumps(dict(
+                    schema=1, made_for=BUILD, entries=[dict(id="fn:test", hash="0" * 32)])))
+            with (mock.patch.object(fit_report.subprocess, "run", return_value=mock.Mock(stdout="sha test 1 test.hmod")),
+                  mock.patch.object(fit_report, "download", return_value=package),
+                  mock.patch.object(fit_report, "run_fits", return_value=(0, "Test: day  fits")),
+                  mock.patch.object(fit_report.api_lifecycle, "fetch", return_value=[group]),
+                  contextlib.redirect_stdout(io.StringIO())):
+                fit_report.main(["fit_report.py", tmp, "tool", BUILD, tmp])
+            row = json.loads((root / "fit-report.json").read_text())["mods"]["test"]
+            self.assertEqual(row["status"], "fits")
+            self.assertEqual(row["lifecycle"]["matches"][0]["record"], "fn:test")
+            text = (root / "fit-report.md").read_text()
+            self.assertIn("Test group (experimental", text)
+            self.assertNotIn("Wasm rebuilds", text)
+
     def test_owner_recovery_groups_only_definite_wasm_failures_and_pins_the_sdk(self):
         def row(kind="mod", status="does-not-fit", owners=("Alex",)):
             return {"kind": kind, "owners": owners, "status": status, "version": "1", "items": []}

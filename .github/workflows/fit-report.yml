@@ -31,6 +31,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - run: python3 -I scripts/test_api_lifecycle.py
       - run: python3 -I scripts/test_fit_report.py
       - run: python3 -I scripts/test_rebuild_official.py
       - name: The build

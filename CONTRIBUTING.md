@@ -46,6 +46,13 @@ cargo install --locked --git https://github.com/horizon-rust/horizon --rev "$(ca
 cargo horizon-mod check target/horizon-mod/my_mod.hmod
 ```
 
+For each new native or Wasm file, including owner updates, the check compares `uses.json` with
+[Horizon's API lifecycle data](https://github.com/horizon-rust/horizon/blob/main/tools/ci/api-lifecycle.json).
+A matching experimental record blocks the new file. Preview, deprecation and migration guidance are
+warnings. Records indicate possible use. The check never guesses from Wasm imports. Missing or
+unreliable records give an unknown result, and an unavailable catalogue gives a warning. Neither
+blocks submission. The fit report also shows these findings without changing compatibility verdicts.
+
 **Updates** come the same way: a pull request adds a version to your entry, and a reviewer reads it before it is
 published, except an owner's update of a pack (below) and, while the repository variable `NATIVE_AUTO_MERGE` is `on`,
 an owner's update of a native mod that passes the stricter automatic inspection (below). Only an entry's `owners` can

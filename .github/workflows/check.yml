@@ -121,6 +121,20 @@ jobs:
           cargo horizon-mod registry check base head --files files 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=1
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit $status
+      # Only new hashes, before an owner update can qualify for automatic merge.
+      - name: Check API lifecycle for new mod files
+        env:
+          GH_TOKEN: ""
+        run: |
+          set -o pipefail
+          # The pull request introducing this step has no trusted copy yet.
+          if [ ! -f base/scripts/api_lifecycle.py ]; then
+            echo "::warning::API lifecycle checker is not on the base branch yet."
+            exit 0
+          fi
+          echo "::stop-commands::$(openssl rand -hex 16)"
+          (ulimit -v 1048576; exec env -i PATH=/usr/bin:/bin timeout 120 \
+            python3 -I base/scripts/api_lifecycle.py base head files) | tee -a "$GITHUB_STEP_SUMMARY"
       # Advisory only. The privileged owner workflow repeats this on the
       # hash-verified native package and never trusts a PR job's output.
       - name: Compare new mod textures with Minecraft
