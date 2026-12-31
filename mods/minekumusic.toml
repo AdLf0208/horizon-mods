@@ -2,7 +2,7 @@ id = "minekumusic"
 kind = "native-mod"
 name = "MineKUmusic-rs"
 summary = "MineKUmusic-rs: Horizon 26.3 native port of MineKUmusic — NetEase/QQ/Kugou player, EQ, lyrics, server sync, HUD & full animated UI."
-description = """Port of [MineKUmusic](https://github.com/kuxiaole/MineKUmusic) v1.9.6 (`e364a9c`) by **kuxiaole (小乐)** to [Horizon](https://github.com/horizon-rust/horizon) (Minecraft 26.3 native mod). Upstream lineage: Sorihiko's DangoMusic and Coloryr's AllMusic (server music bridge protocol). Upstream is **GPL-3.0-only** and this port remains **GPL-3.0-only** with source, `LICENSE`, `NOTICE`, `CREDITS.md` and `ported_from` metadata. Icon `icons/minekumusic.png` is original square 256x256 artwork created for this port (121,424 B, under 256 KiB limit), not copied from upstream.
+description = """Horizon port by **tianyasura8** (https://github.com/tianyasura8) of [MineKUmusic](https://github.com/kuxiaole/MineKUmusic) v1.9.6 (`e364a9c`), original mod by **kuxiaole**; ported to [Horizon](https://github.com/horizon-rust/horizon) (Minecraft 26.3 native mod). Upstream lineage: Sorihiko's DangoMusic and Coloryr's AllMusic (server music bridge protocol). Upstream is **GPL-3.0-only** and this port remains **GPL-3.0-only** with source, `LICENSE`, `NOTICE`, `CREDITS.md` and `ported_from` metadata. Icon `icons/minekumusic.png` is original square 256x256 artwork created for this port (121,424 B, under 256 KiB limit), not copied from upstream.
 
 ## What 0.2.1 ships (0.2.1 adds the QQ QR rustls `StreamOwned` write fix on top of 0.2.0; 0.2.0 record is also kept unchanged below)
 - Full animated `MusicScreen` (`M` key, persisted window drag/resize, 180ms open/close fade): home/recommend/charts/search (3 sources), playlist rail & tracks, Coverflow view, artist page, server music (join/leave, point song, queue/history, vote/withdraw/paid request confirm, shared accounts), all 85 config keys across 4 modules with search and live audio settings (10-band EQ presets, WSOLA speed/pitch with link, room reverb/env), Now Playing with rotating disc, fluid cover colour backdrop and karaoke + translation lyrics, bottom player bar, QR login dialogs, color picker, track context menus and modal outside-click protection.
@@ -43,17 +43,17 @@ categories = ["utility", "social"]
 tags = ["music", "lyrics", "port", "multimedia"]
 
 [[versions]]
-version = "0.2.0"
-published = "2026-12-30"
-game = "26.3"
-file = "minekumusic-0.2.0.hmod"
-sha256 = "a6f3f24a5b199ceb2baa101b7e2be32defe4e5fe06dbf2199b36a7bc9d46ba5e"
-changelog = "Full 0.2.0 release: complete 11-page MusicScreen with animations, multi-source NetEase/QQ/Kugou playback and QR login, EQ/DSP, karaoke lyrics, Dynamic Island / SongCard / 3D lyrics HUD, Dance, ServerMusic channel, commands, i18n and update check. 180 unit tests pass; native build/check pass for pin c666da0. Differences and network/data disclosure documented in description."
-
-[[versions]]
 version = "0.2.1"
 published = "2026-12-30"
 game = "26.3"
 file = "minekumusic-0.2.1.hmod"
 sha256 = "c91c2589176c7ccad6cd909c1a3ccbb7aa286ac75725dc60afca6383936fa686"
 changelog = "Fix QQ QR login TLS: write WebSocket upgrade and frames through rustls StreamOwned instead of raw TCP socket. Includes the same 0.2.0 full UI, audio/DSP, lyrics, HUD/3D lyrics, Dance, ServerMusic, commands and i18n feature set, with updated network/local-data disclosures. 180 unit tests and cargo horizon-mod build/check pass."
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-30"
+game = "26.3"
+file = "minekumusic-0.2.0.hmod"
+sha256 = "a6f3f24a5b199ceb2baa101b7e2be32defe4e5fe06dbf2199b36a7bc9d46ba5e"
+changelog = "Full 0.2.0 release: complete 11-page MusicScreen with animations, multi-source NetEase/QQ/Kugou playback and QR login, EQ/DSP, karaoke lyrics, Dynamic Island / SongCard / 3D lyrics HUD, Dance, ServerMusic channel, commands, i18n and update check. 180 unit tests pass; native build/check pass for pin c666da0. Differences and network/data disclosure documented in description."
