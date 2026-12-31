@@ -1,7 +1,7 @@
 id = "cortinas"
 kind = "mod"
 name = "Cortinas"
-summary = "Curtains for windows and doors in 16 colors. Decorate them with banner designs, open them by hand or with redstone, and watch them sway in the wind."
+summary = "Curtains for windows and doors in 16 colors. They take banner designs, sway in the wind, work with redstone, and hide you from monsters when closed."
 description = """
 Curtains for windows and doors in all 16 colors, decorated with your own banners.
 
@@ -11,6 +11,7 @@ Curtains for windows and doors in all 16 colors, decorated with your own banners
 
 - **They open and close.** Right-click any piece and the whole curtain slides open or closed, with sound. It also opens when it gets redstone power and closes when it loses it.
 - **They block the light.** A closed curtain lets no light through, with or without shaders.
+- **They hide you from monsters.** Monsters can't see you through a closed curtain. If someone else is in plain sight, most of them go for that person instead. One that is already chasing you gives up after three seconds, unless it gets through and sees you again. Wardens are blind, so curtains don't fool them.
 - **They take your banners' designs.** Right-click a curtain with a banner and the design spreads over the whole curtain, with all its patterns and colors. You keep the banner.
 - **They make way for whatever passes.** Walk through a closed curtain and the cloth parts around you, then falls back into place. It does the same for animals, monsters, and even arrows.
 - **They move with the wind.** Curtains sway outdoors and near openings to the outside. Rain and thunder make them sway harder.
@@ -35,7 +36,7 @@ Curtains for windows and doors in all 16 colors, decorated with your own banners
 - 8 curtains of any color around 1 dye: 8 curtains of the dye's color.
 - 1 curtain and 1 banner: the curtain with the banner's design. This uses up the banner.
 
-They also have their own tab in the creative inventory. Names and subtitles are in US English and Spanish.
+They also have their own tab in the creative inventory. Names and subtitles are in English, Spanish, Portuguese, French, and German.
 
 ## How much they move
 
@@ -62,6 +63,20 @@ screenshots = [
   "screenshots/cortinas/3.jpg",
   "screenshots/cortinas/4.png",
 ]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "cortinas-1.0.1.hmod"
+sha256 = "68b5a9853edb7eed27ca0f280d83d52cf7e7ed775a1ad265bb7ce3b6f52c4e1d"
+changelog = """
+- Closed curtains hide you from monsters. If someone else is in plain sight, most go for that person instead, and one that is already chasing you gives up after three seconds.
+- Walking through the edge of a curtain now moves all of its cloth. Before, a strip stayed in place.
+- Very large curtains no longer show breaks in the cloth.
+- Curtains hung in a doorway no longer look too dark.
+- New languages: Portuguese, French, and German.
+"""
 
 [[versions]]
 version = "0.4.1"
