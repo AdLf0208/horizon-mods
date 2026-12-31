@@ -1,0 +1,38 @@
+id = "atmcompat"
+kind = "native-mod"
+name = "ATM: Compat"
+summary = "ATM: Compat — clean-room Horizon rewrite for ATM10 Aeronautics (78% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **ATM: Compat** (`atmcompat`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [ATM: Compat](https://www.curseforge.com/minecraft/mc-mods/atmcompat)
+
+**Port parity:** ~**78%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of ATM: Compat (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior for Allthemodium × Ars Nouveau and Allthemodium × EnderIO compat.
+
+**Known alpha gaps:**
+- Cross-mod recipes (9 shaped + 1 ars_nouveau:enchanting_apparatus) and 9 recipe advancements reference external mod items/tags/codecs (allthemodium, enderio, ars_nouveau) and cannot be loaded standalone without those mods.
+- EnderIO conduits (allthemodium_energy 1,000,000 FE/t, allthemodium_fluid 10,000 mB/t, allthemodium_item 64 items/1 tick) require EnderIO's conduit block/codec under the foreign allthemodium:/enderio: namespaces; exact specs are preserved in
+- EnderIO SAG Mill grinding ball data map (data/enderio/data_maps/item/grinding_ball.json) and CapacitorItem/EIODataComponents.CAPACITOR_DATA slot integration depend on the EnderIO port; exact multipliers and scaling math live in rules::GRIND
+- Ars Nouveau live ISourceCap capability network integration depends on the ars_nouveau port; Unobtainium Source Jar stores/persists Source (100,000 cap, fill 0..=11, comparator 0..=15) via Horizon block entity + component hooks and /atmcompa
+- Namespace fence: upstream declares objects under allthemodium: and enderio:. This port owns only atmcompat: (namespaces = []) to avoid namespace collisions with the allthemodium port; upstream legacy IDs map cleanly via rules::resolve_canon
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/atmcompat.png"
+categories = ["worldgen", "decoration", "library"]
+tags = ["atm10a", "port", "clean-room", "worldgen", "decoration", "library"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "atmcompat-0.1.0-alpha.1.hmod"
+sha256 = "2efe2cc42ba5d62bdc4ff6c0094be818731f2dbcdce6f8adde50b752da637964"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

@@ -1,0 +1,40 @@
+id = "almostunified"
+kind = "native-mod"
+name = "AlmostUnified"
+summary = "AlmostUnified — clean-room Horizon rewrite for ATM10 Aeronautics (72% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **AlmostUnified** (`almostunified`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [AlmostUnified](https://github.com/AlmostReliable/almostunified/issues)
+
+**Port parity:** ~**72%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial clean-room Horizon port of AlmostUnified (All Rights Reserved). Unifies tags, loot, crafting choice, duplicate recipe analysis, and world stripping.
+
+**Known alpha gaps:**
+- No Horizon 0342a42 hook to rewrite or remove another data pack's recipe JSON in-place (RecipeManagerMixin, RecipeTransformer, and 11 mod-specific compat recipe unifiers); outputs are unified dynamically via crafting_recipe_choice, prepare_i
+- No Horizon 0342a42 TagLoader mutation hook to strip non-target tag members or apply computed tag inheritance after tags bind (custom_tags are injected via data_pack_files; TagInheritancePolicy direction matches upstream and is unit-tested i
+- No Horizon 0342a42 hook to mutate ConfiguredFeature/PlacedFeature ore targets at load time (WorldGenUnifier, OreConfigurationAccessor, ServerLifecycleHooksMixin, data/almostunified/neoforge/biome_modifier/worldgen.json).
+- No recipe-viewer API (JEI/EMI/REI) in Horizon 0342a42 for recipe_viewer_hiding / emi_strict_hiding (F3+H advanced item_tooltip lines are wired instead).
+- No isValidRepairItem hook in Horizon 0342a42 for arbitrary vanilla/mod armor and tools (ArmorItemMixin / TieredItemMixin).
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/almostunified.png"
+categories = ["utility"]
+tags = ["atm10a", "port", "clean-room", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "almostunified-0.1.0-alpha.1.hmod"
+sha256 = "0444775f758ae0cf48dfdfbcd7a713dfebc83844a5b04d54aaadba7adf5566fd"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
