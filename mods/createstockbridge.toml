@@ -1,0 +1,36 @@
+id = "createstockbridge"
+kind = "native-mod"
+name = "Create Stock Bridge"
+summary = "Create Stock Bridge — unofficial Horizon port (MIT) for ATM10 Aeronautics (68% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Create Stock Bridge](https://www.curseforge.com/minecraft/mc-mods/create-stock-bridge) by **tom5454** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**68%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Create Stock Bridge (MIT License). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Cross-mod Create integration absent standalone: LogisticallyLinkedBehaviour, GlobalLogisticsManager, PackagerBlockEntity, and PackagerBlockEntityMixin (getLinkPos/attemptToSend) cannot target an unported Create mod; exact preparePackages ba
+- Cross-mod AE2 integration absent standalone: IManagedGridNode (4.0 AE/t), MEStorage, ICraftingProvider, ICraftingRequester, MultiCraftingTracker (8 slots), and AERemoteItemKey (appeng:keytypes) are modeled via an in-mod simulated local_stoc
+- AEStockBridgeMenu / AEStockBridgeScreen depend on AE2's AEBaseMenu and assets/ae2/screens/csb_bridge.json widget engine (foreign ae2/ assets removed from bundle to obey namespace fence); standalone Horizon exposes configuration and pattern 
+- Upstream assets/createstockbridge/models/block/ae_bridge*.json use neoforge:composite referencing create:/ae2: textures; replaced with standard vanilla JSON models, clean-room procedural 16x16 PNG textures under createstockbridge:textures/b
+- Upstream recipe/ae_bridge.json and advancement/recipes/misc/ae_bridge.json reference create:stock_link, create:stock_ticker, ae2:interface, ae2:engineering_processor, #c:plates/brass, and #c:plates/iron; gated dynamically via Hooks::data_pa
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["tom5454", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/createstockbridge.png"
+categories = ["storage", "technology", "decoration"]
+tags = ["atm10a", "port", "storage", "technology", "decoration", "create"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "createstockbridge-0.1.0-alpha.1.hmod"
+sha256 = "8417859d9d62339474824329b85814a01496d0940457525c0ec5c9c68975bc62"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

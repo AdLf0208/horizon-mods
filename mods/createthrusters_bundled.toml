@@ -1,0 +1,38 @@
+id = "createthrusters_bundled"
+kind = "native-mod"
+name = "Create Gadgets & Gizmos Bundled"
+summary = "Create Gadgets & Gizmos Bundled — clean-room Horizon rewrite for ATM10 Aeronautics (48% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Create Gadgets & Gizmos Bundled** (`createthrusters_bundled`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Create Gadgets & Gizmos Bundled](https://www.curseforge.com/minecraft/mc-mods/createthrusters-bundled)
+
+**Port parity:** ~**48%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial clean-room Horizon port of Create Gadgets & Gizmos Bundled (All Rights Reserved upstream; zero ARR assets bundled). Implements thruster propulsion, upgrades, fuel profiles, alternator/motor kinetics math, smart battery/tank scaling, bearings, gyroscope links, scissor pistons, and diagnostics.
+
+**Known alpha gaps:**
+- ARR_USE_JAR: outer jar gadgets-and-gizmos-bundled-2.0-pre-release-4.jar is a JarJar wrapper (createthrusters=All Rights Reserved, gadgetsngizmos=MIT) so [[jar]]/use-jar cannot expose nested META-INF/jarjar/createthrusters assets; all 51 blo
+- No Create/Sable/Simulated native ports in Horizon 0342a42: rotational SU torque networks, sub-level ship physics thrust forces, and gyroscope sub-level orientation feeds cannot bind directly
+- Custom GLSL thruster plume shaders, live CCTV camera feed textures, and Ponder 3D scenes are outside Horizon 0342a42 mod API
+- Interactive Advanced Contraption Controller V2 node-graph UI and Smart Tablet app ecosystem are not yet implemented (graph validation rules and node cap 512 are ported)
+- 264 upstream NeoForge Mixins (createthrusters: 165, gadgetsngizmos: 99), Curios/Accessories slots, and ComputerCraft Lua peripherals (53 files) are not supported by Horizon 0342a42 mod API
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/createthrusters_bundled.png"
+categories = ["magic", "technology", "utility"]
+tags = ["atm10a", "port", "clean-room", "magic", "technology", "utility", "create"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "createthrusters_bundled-0.1.0-alpha.1.hmod"
+sha256 = "2e750cacee38990dc865ca6ada896b70175c1295a8d39b199aa4f6aecb9bf69d"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

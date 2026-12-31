@@ -1,0 +1,35 @@
+id = "functionalstoragecreateaero"
+kind = "native-mod"
+name = "Functional Storage Create & Aero"
+summary = "Functional Storage Create & Aero — unofficial Horizon port (MIT) for ATM10 Aeronautics (74% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Functional Storage Create & Aero](https://www.curseforge.com/minecraft/mc-mods/functional-storage) by **Functional Storage Create, Aero contributors** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**74%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Functional Storage Create & Aero (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No Horizon 0342a42 Create MountedItemStorageType / MountedFluidStorageType runtime registry for cross-mod contraption mounting
+- No Horizon 0342a42 Sable SubLevel / SubLevelAssemblyHelper / BlockSubLevelAssemblyListener runtime APIs for sublevel link restoration or sublevel block-entity lookup
+- No Horizon 0342a42 Titanium BasicBlock / RenderHighlightEvent Mixin targets; block_highlight hook tracks targeted drawers without rendering custom per-slot sublevel wireframes
+- Upstream FunctionalStorage drawer blocks/block entities (Drawer, ItemControllableDrawerTile, FluidDrawerTile, StorageControllerTile) are external parent-mod types; pure-Rust rules mirror exact bytecode storage/hit/assembly semantics until p
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Functional Storage Create", "Aero contributors", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/functionalstoragecreateaero.png"
+categories = ["storage", "technology", "food"]
+tags = ["atm10a", "port", "storage", "technology", "food", "create"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "functionalstoragecreateaero-0.1.0-alpha.1.hmod"
+sha256 = "d5ad494a52c9d2276b7cfc8516e642b7f3ecfe19a38ecadf0708216ac74601bf"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
