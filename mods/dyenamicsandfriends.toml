@@ -1,0 +1,38 @@
+id = "dyenamicsandfriends"
+kind = "native-mod"
+name = "Dyenamics and Friends"
+summary = "Dyenamics and Friends — clean-room Horizon rewrite for ATM10 Aeronautics (85% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Dyenamics and Friends** (`dyenamicsandfriends`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Dyenamics and Friends](https://github.com/JDKDigital/dyenamicsandfriends/issues)
+
+**Port parity:** ~**85%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial standalone Horizon port of Dyenamics and Friends. Clean-room Rust rewrite matching ATM10 Aeronautics behavior with 100% clean-room original art.
+
+**Known alpha gaps:**
+- 100% CLEAN_ROOM_ORIGINAL standalone .hmod with zero [[jar]] dependencies and zero upstream jar assets; all 936 blocks and 18 standalone items ship clean-room 16x16 RGBA PNGs (via scaffold/cleanroom_art.py), blockstates, models, MC 26.4.1 it
+- Parent-mod block entity/contraption/CTM integrations (BotanyPots growth BE, CookingForBlockheads kitchen network BE, ProductiveMetalworks foundry multiblock BE, ConnectedGlass CTM textures, Comforts sleep/hammock renderer, Create sail contr
+- ~810 upstream cross-mod crafting recipes referencing foreign mods (dyenamics, cookingforblockheads, create, productivemetalworks, #c:dyes/*) are omitted so all 451 active recipes remain 100% self-contained with zero unresolved #c: tags or f
+- Foreign compat tag namespaces (botanypots, cookingforblockheads, luminax, productivemetalworks) omitted from horizon-mod.toml and data/ to prevent namespace ownership collisions across addons.
+- SophisticatedBackpacks dynamic BackpackDyeRecipe crafting serializer requires Sophisticated Backpacks item component schema; the exact ARGB color-blending formula is implemented and unit-tested in rules.rs and exposed via /dyenamicsandfrien
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/dyenamicsandfriends.png"
+categories = ["decoration", "utility"]
+tags = ["atm10a", "port", "clean-room", "decoration", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dyenamicsandfriends-0.1.0-alpha.1.hmod"
+sha256 = "1b354330ff4e99b3488e41a9f812b6ac8c6a04cabd60e66f47fc74a936f5c9b0"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

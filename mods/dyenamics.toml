@@ -1,0 +1,37 @@
+id = "dyenamics"
+kind = "native-mod"
+name = "Dyenamics"
+summary = "Dyenamics — clean-room Horizon rewrite for ATM10 Aeronautics (89% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Dyenamics** (`dyenamics`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Dyenamics](https://www.curseforge.com/minecraft/mc-mods/dyenamics)
+
+**Port parity:** ~**89%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial standalone Horizon port of Dyenamics. Clean-room Rust rewrite matching ATM10 Aeronautics behavior with 100% clean-room original art.
+
+**Known alpha gaps:**
+- DyenamicSheep custom entity (18 sheep wool loot tables, custom Color 16..33 breeding/shearing, DyenamicSheepRenderer/FurLayer) not ported; sheep/wolf/cat dyeing maps to closest vanilla analogue DyeColor (0..15).
+- Mixin-based collar/decor tinting (MixinWolf, MixinCat, MixinWolfCollarLayer, MixinCatCollarLayer, MixinLlamaDecorLayer) not supported via clean-room Horizon 0342a42 API.
+- Dynamic block-entity/item renderers (patterned banners, animated shulker lids, vanilla pillowed bed entity textures) use clean-room static MC 26.4.1 models textured from clean-room generated PNGs (`dyenamics:block/<color>_wool` / `dyenamics
+- Optional third-party compat omitted: 36 Mystical Agriculture cucumber:shaped_no_mirror recipes, 18 thermal:centrifuge recipes, thermal rockwool tags, and DyenamicsJeiPlugin.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/dyenamics.png"
+categories = ["technology", "decoration"]
+tags = ["atm10a", "port", "clean-room", "technology", "decoration"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dyenamics-0.1.0-alpha.1.hmod"
+sha256 = "c8a61895d0323fe8537368fc4b8e56228f083a6c75bcc2eb38f155c559a94af1"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
