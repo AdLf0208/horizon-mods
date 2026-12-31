@@ -1,0 +1,36 @@
+id = "createpropulsion"
+kind = "native-mod"
+name = "Create Propulsion: Simulated"
+summary = "Create Propulsion: Simulated — unofficial Horizon port (GPL-3.0-or-later AND CC-BY-NC-SA-4.0) for ATM10 Aeronautics (66% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Create Propulsion: Simulated](https://www.curseforge.com/minecraft/mc-mods/create-propulsion-simulated) by **Sergey Feduk, Tronco_78, Bunting_chj, SSnowly, KyivSec** (licensed `GPL-3.0-or-later AND CC-BY-NC-SA-4.0`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**66%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Create Propulsion: Simulated (GPL-3.0-or-later code, CC-BY-NC-SA-4.0 assets). Clean-room Rust rewrite matching ATM10 Aeronautics behavior: thrusters (liquid, solid, ion, vector, creative), fuels, coral generator, burners, stirling engine, redstone transmission/converter, tilt adapters, cables, platinum ores/tanks/vessels, wings, and contraption scan tools.
+
+**Known alpha gaps:**
+- Sable rigid-body physics force application and moving contraption assembly (Sable absent on Horizon 0342a42); assembler/contraption tools perform bounded 6-connected BFS scan
+- 29 of 47 mod recipes skipped (create:crushing/mixing/splashing/cutting/deploying/item_application/pressing or external create:/simulated: ingredients) plus 1 conditional create_connected compat recipe
+- Platinum ore worldgen features converted to 26.4.1 worldgen/feature/ (0 check warnings), but NeoForge biome_modifier files are unsupported so ores do not auto-generate in vanilla biomes
+- Custom flowing fluid blocks (turpentine, coral, oxidizer) not registered; buckets fill machines directly on right-click
+- In-memory machine state keyed by (dim, pos) is not yet persisted to block entity NBT across restarts
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Sergey Feduk", "Tronco_78", "Bunting_chj", "SSnowly", "KyivSec", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "GPL-3.0-or-later AND CC-BY-NC-SA-4.0"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/createpropulsion.png"
+categories = ["technology", "worldgen"]
+tags = ["atm10a", "port", "technology", "worldgen", "create"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "createpropulsion-0.1.0-alpha.1.hmod"
+sha256 = "18fb04acf23b00248448616510638384e236819ed34d7300cbbe2561b1fd1313"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

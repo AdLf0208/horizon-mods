@@ -1,0 +1,36 @@
+id = "create_dragons_plus"
+kind = "native-mod"
+name = "Create: Dragons Plus"
+summary = "Create: Dragons Plus — unofficial Horizon port (LGPL-3.0-or-later) for ATM10 Aeronautics (68% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Create: Dragons Plus](https://github.com/DragonsPlusMinecraft/CreateDragonsPlus) by **DragonsPlus** (licensed `LGPL-3.0-or-later`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**68%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Create: Dragons Plus (LGPL-3.0-or-later). Adds Dragon's Breath & Dye world fluids, Dragon's Breath Cauldron, Fluid Hatch, Fragile Fluid Tanks, Blaze Upgrade Smithing Template, Bulk Freezing/Ending/Coloring rules, and /cdp diagnostics.
+
+**Known alpha gaps:**
+- Create runtime mixins (Encased Fan AirCurrentMixin, OpenEndedPipeMixin, MechanicalMixerBlockEntityMixin, FluidFillingBehaviourMixin, PotionMixingRecipesMixin, ContraptionMixin) require Create ported and exposing extension hooks
+- 4 cross-namespace tag files (data/create/tags/*, data/sable/tags/*) omitted because listing create/sable in horizon-mod.toml namespaces collides with those mods under Horizon's namespace fence
+- Fragile Fluid Tank Dragon's Breath burst currently places Dragon's Breath world fluid on player break (water/lava placement and TNT-style explosive fluid blast with exact upstream lerp(fullness, 1.0, 4.0) power are live); entity AoE harm bu
+- Dragon's Breath fluid entity damage (Instant Damage II every 5 ticks) and dye-fluid contact coloring (10-tick cooldown) are implemented & tested in rules.rs; not yet wired to per-entity tick hook
+- Optional addon/compat integrations omitted standalone: Dye Depot (16 dyes), Dyenamics (18 dyes), Arts & Crafts (1 dye), Create: Garnished, Create: DnDesires, Aether, JEI categories, and Ponder scenes
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["DragonsPlus", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/create_dragons_plus.png"
+categories = ["technology", "utility"]
+tags = ["atm10a", "port", "technology", "utility", "create"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "create_dragons_plus-0.1.0-alpha.1.hmod"
+sha256 = "4d93d4b95ff9fb5ba5b488b3012f8a9f20db65fb1efc8033ce4bf82263304ff4"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
