@@ -1,0 +1,36 @@
+id = "not_enough_glyphs"
+kind = "native-mod"
+name = "Not Enough Glyphs"
+summary = "Not Enough Glyphs — unofficial Horizon port (LGPL-2.1-or-later) for ATM10 Aeronautics (72% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Not Enough Glyphs](https://github.com/Alexthw46/NotEnoughGlyphs/issues) by **Alexthw** (licensed `LGPL-2.1-or-later`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**72%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Not Enough Glyphs (LGPL v2.1+). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No Ars Nouveau parent spell runtime (SpellResolver/SpellContext), so glyphs cannot be chained inside an Ars Nouveau spell book directly; all 45 glyphs and 13 threads are represented as Horizon items with exact upstream rule formulas and /ne
+- Upstream recipe serializers (ars_nouveau:glyph, ars_nouveau:enchanting_apparatus, ars_nouveau:dye) are unregistered in Horizon; replaced with 58 vanilla-compatible crafting recipes under not_enough_glyphs: (all craftable items except disabl
+- GeckoLib animated 3D SpellBinderModel/BinderThreadsLayer and 25-slot SpellBinderScreen container GUI replaced with generated 2D spell_binder model, right-click slot cycling, and /neg binder commands.
+- Custom networking packets (OpenSpellBinderPacket, PacketSetBinderSlot) and parent-mod Mixins (ScribesBlockMixin, SummoningFocusMixin) target Ars Nouveau Java internals and are not applicable without that mod.
+- stuffed mob effect omits ars_nouveau:whirlisprig (+0.05) attribute because that attribute is owned by Ars Nouveau; minecraft:scale (+0.025) is applied accurately.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Alexthw", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-2.1-or-later"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/not_enough_glyphs.png"
+categories = ["magic", "worldgen"]
+tags = ["atm10a", "port", "magic", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "not_enough_glyphs-0.1.0-alpha.1.hmod"
+sha256 = "74a40754a4d0664363b887f449ead27e1f4b0dbb5ce61a8897b92c0c36d0a3a6"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

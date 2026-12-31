@@ -1,0 +1,36 @@
+id = "starbunclemania"
+kind = "native-mod"
+name = "Starbunclemania"
+summary = "Starbunclemania — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (58% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Starbunclemania](https://github.com/Alexthw46/StarbuncleMania/issues) by **Alexthw** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**58%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Starbunclemania (LGPL-3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- check.sh step 4b `horizon-mod check <hmod>` returns `jar starbunclemania 1.5.9 (271648189405): not found by SHA-512` because the unpinned [[jar]] entry is CurseForge-only and not indexed on Modrinth (jar is staged locally in ~/.local/share/
+- Parent mod ars_nouveau (and sauce) not ported to Horizon 0342a42: Dominion Wand linking, live Starbuncle/Wixie/Drygmy/Bookwyrm entity AI goals, spellbook glyph execution (glyph_pickup_fluid/glyph_place_fluid), enchanting apparatus & dye rec
+- Curios head slot API absent in Horizon 0342a42 for cosmetic accessories (sea_bunny, starby_ears, alak_hat, chef_hat, drygmy_horns, whirli_prop)
+- Optional compat mods absent in standalone Horizon: mekanism (source_gas/rotary), farmersdelight (cooking pot/cutting board recipes), eidolon_repraised (crucible recipes), create/pneumaticcraft fluids (default ratios kept in pure Rust rules)
+- Custom GeckoLib animated renderers and NeoForge Mixin bytecode (MobJarCapability, StarbyBrainFix, WixieCharmMixin) have no direct Horizon 0342a42 equivalent
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Alexthw", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/starbunclemania.png"
+categories = ["magic", "worldgen"]
+tags = ["atm10a", "port", "magic", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "starbunclemania-0.1.0-alpha.1.hmod"
+sha256 = "2b3252c5dea0e77ac956e76c8a58a4a4352f8996f839d7aa3f1e86fe456bba08"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
