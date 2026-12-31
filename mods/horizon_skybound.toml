@@ -1,0 +1,36 @@
+id = "horizon_skybound"
+kind = "modpack"
+name = "Horizon Skybound"
+summary = "300-mod skyship, tech, magic & exploration pack for Horizon 26.4.1 (173 standalone ports + 127 registry mods)."
+description = """
+> **Early Alpha:** *Horizon Skybound* (`0.5.0-alpha.1`) is an independent **300-mod** kitchen-sink, tech, magic, and skyship-adventure modpack for **Horizon (`26.4.1`)**.
+
+## Highlights
+
+- **300 enabled mods:** **173** standalone Horizon ports (`168` native Rust mods + `5` content-only worldgen mods, zero `[[jar]]` downloads, zero Mojang texture matches) plus **127** live Horizon Mod Registry mods (including `occultism_horizon 0.14.1-alpha.1`, `create_rs 0.1.10`, `ae2_horizon`, `oritech`, `pneumaticcraft`, `securitycraft`, and `towns_and_towers_horizon`).
+- **Compat resource pack included:** `overrides/resourcepacks/atm10a_26_4_1_registry_item_models.zip` (clean-room model/atlas compatibility pack enabled automatically via `overrides/options.txt`).
+- **Pinned build:** Minecraft `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), `horizon-mixins` `4b21053`.
+- **Standalone & legally clean:** Zero CurseForge/ARR `.jar` files bundled; clean-room ports carry MIT license + original procedural art, OSS ports preserve upstream `LICENSE`/`NOTICE` attributions. The only remaining `[[jar]]` entries are two third-party Modrinth-hosted registry mods (`create_rs` for Create 6.0.10 ARR assets and `towns_and_towers_horizon` for CC-BY-NC-ND-4.0 data), auto-fetched by Horizon Launcher `0.2.168+`.
+
+## Attribution & Disclaimer
+
+**Horizon Skybound** was **inspired by *All the Mods 10: Aeronautics***, originally curated and put together by the **All the Mods team** — full credit goes to them for assembling that original pack concept and inspiring this Horizon lineup.
+
+**Disclaimer:** Horizon Skybound is an **independent, unofficial** Horizon modpack. It is **not associated with, affiliated with, sponsored by, or endorsed by AllTheMods LLC / the All the Mods team** (nor Mojang/Microsoft). It contains **no** AllTheMods custom scripts, KubeJS files, FTB Quests, menu assets, or pack configurations. All bugs and questions for this pack should be reported to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues), not to the All the Mods team.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/horizon_skybound.png"
+categories = ["kitchen-sink", "technology", "adventure"]
+tags = ["skybound", "aeronautics", "tech", "magic", "kitchen-sink", "exploration"]
+
+[[versions]]
+version = "0.5.0-alpha.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "horizon_skybound-0.5.0-alpha.1.hpack"
+sha256 = "412f24738da356f2c5da62df00ac8c3f327425f5d447fea6ce9825877374b906"
+changelog = "Initial Horizon Skybound .hpack release (renamed from atm10_aeronautics before merge for clean branding; credits the All the Mods team for inspiring the lineup). Includes all 300 pinned mods and compat resource pack."
