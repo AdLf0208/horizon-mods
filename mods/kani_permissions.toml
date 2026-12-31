@@ -1,0 +1,45 @@
+id = "kani_permissions"
+kind = "native-mod"
+name = "KANi Permissions"
+summary = "Zones, permission nodes, groups, claims and titles for Horizon servers, with an in-game editor."
+description = """
+**Zones, permissions, groups and titles for Horizon servers.**
+
+- **Zones** with priorities and a tree of permission nodes (`allow`, `deny`, `inherit`) for breaking, placing,
+  interacting (per category: shops, ATMs, doors, buttons, containers), damage, hunger and more.
+- **Groups** with members and titles shown over players' heads, and rank badges for leaderboards.
+- **Claims** that players make with the permission stick, with member lists.
+- Machines from other mods act as their owner (`/kp may`), also while the owner is offline.
+- `/kp ui`, an editor screen, and an in-game manual in English and Danish.
+
+Install `kani_permissions` on the server. The optional client package `kani_permissions_client` draws selections,
+zones and titles; players can join without it.
+
+**Vibe-coded.** The KANi mods are made by TheRealKANi together with Claude, an AI from Anthropic. TheRealKANi
+decides what gets built and tests it in the game, and Claude writes most of the code. The design and every decision
+are in [history/](https://github.com/TheRealKANi/kaniPermissions/tree/main/history).
+"""
+authors = ["TheRealKANi"]
+owners = ["TheRealKANi"]
+owner_ids = [1286819]
+license = "MIT"
+source = "https://github.com/TheRealKANi/kaniPermissions"
+icon = "icons/kani_permissions.png"
+categories = ["management", "utility"]
+tags = ["permissions", "zones", "claims", "protection", "groups", "titles", "server", "admin"]
+screenshots = ["screenshots/kani_permissions/1.png", "screenshots/kani_permissions/2.png", "screenshots/kani_permissions/3.jpg"]
+key = "RWRf4bJOlj7gjqfkviHyTEcUekKGDWTWO/H13A9AbPg2FZw0yeAqt9a3"
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "kani_permissions-1.0.0-horizon_0ee5716f.hmod"
+sha256 = "e57574deb960c54c468be4e3ceefe05f0204f069f8a40087ab88cb79ab916bbc"
+signature = """
+untrusted comment: signature from minisign secret key
+RURf4bJOlj7gjngc8E8AX+v2T3iFKABAyhlDQ4ZVDrbak6BIJUvlhZwtvrphpxCKh6VqQmJAzrEz1xoEuunq5OkCwxTHg6gC5As=
+trusted comment: timestamp:1798709917	file:kani_permissions-1.0.0-horizon_0ee5716f.hmod	hashed
+rSJ8oAQ44XEcBUDGey/YqfvG9Nqc8FO81Q32M8XOQXLJCMZdpPRzm4dEwTjTE2wc0i2htc05zDUx5GkROTv+AQ==
+"""
+changelog = "First public release."

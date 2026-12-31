@@ -1,0 +1,38 @@
+id = "kani_permissions_client"
+kind = "native-mod"
+name = "KANi Permissions (client)"
+summary = "Optional client package for KANi Permissions: draws selections, zones and titles, and opens the /kp ui editor."
+description = """
+The optional client package for [KANi Permissions](https://github.com/TheRealKANi/kaniPermissions). Install it on players' games, next to `kani_permissions` on the server.
+
+- Draws the selection and the zones while you hold the permission stick.
+- Draws group titles and rank badges over players' heads.
+- Opens `/kp ui`, the editor screen for zones, nodes, groups and claims.
+
+Players can join without it: everything still works, and the zone and selection size show in the action bar. Update both packages together.
+
+**Vibe-coded.** The KANi mods are made by TheRealKANi together with Claude, an AI from Anthropic. TheRealKANi decides what gets built and tests it in the game, and Claude writes most of the code.
+"""
+authors = ["TheRealKANi"]
+owners = ["TheRealKANi"]
+owner_ids = [1286819]
+license = "MIT"
+source = "https://github.com/TheRealKANi/kaniPermissions/tree/main/client"
+icon = "icons/kani_permissions_client.png"
+categories = ["management"]
+tags = ["permissions", "zones", "claims", "hud", "client"]
+key = "RWRf4bJOlj7gjqfkviHyTEcUekKGDWTWO/H13A9AbPg2FZw0yeAqt9a3"
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "kani_permissions_client-1.0.0-horizon_0ee5716f.hmod"
+sha256 = "2ce2a3bdcb5fa269f8aea5b3033ab2895849cd112877e8968657bc075b868f21"
+signature = """
+untrusted comment: signature from minisign secret key
+RURf4bJOlj7gjo4aBQVsakcVnl/JyQCAi1aVzpWdlV5OR6TxQrfVEGRffE+FNzxNRLc7O7iYGBqsJgWswWf0qw4X6osLMHvpBw4=
+trusted comment: timestamp:1798709917	file:kani_permissions_client-1.0.0-horizon_0ee5716f.hmod	hashed
+xWMcBV7qgaJdkpTBCoP89mHBR+M4X62/YHJHk5W/jwlVws0TfQOvf/wcjRu60T+48k7qLNAQopdJUr1sNpelDw==
+"""
+changelog = "First public release."
