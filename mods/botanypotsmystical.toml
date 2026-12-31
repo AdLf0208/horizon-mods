@@ -1,0 +1,36 @@
+id = "botanypotsmystical"
+kind = "native-mod"
+name = "BotanyPots-Mystical"
+summary = "BotanyPots-Mystical — unofficial Horizon port (LGPL-2.1-only) for ATM10 Aeronautics (78% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [BotanyPots-Mystical](https://www.curseforge.com/minecraft/mc-mods/botan-pots-mystical-agriculture-compat) by **Darkhax** (licensed `LGPL-2.1-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**78%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of BotanyPots-Mystical (LGPL v2.1). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Horizon forbids two mods from owning the same namespace (`content::clash`); moved 154 mystical_crop recipes to `data/botanypotsmystical/recipe/` and contributed `botanypots:tags/item/soil/dirt` (entries marked `required: false` while `mysti
+- Bookshelf `bookshelf:load_conditions` (`block_exists`, `item_exists`) is not natively evaluated by Horizon 0342a42; stripped from normalized recipe JSONs and retained as metadata in generated `mod/src/data_catalog.rs`.
+- Live in-pot growing does not work yet: the `botanypots` Horizon port (v0.2.43) uses a hardcoded vanilla crop list and does not yet register `botanypots:block_derived_soil` or consume `botanypotsmystical:mystical_crop` recipes; `mysticalagri
+- No cross-mod Java SPI (`BotanyPotsPlugin`, `MysticalAgricultureAPI.getCropRegistry()`, `ModConfigs`, `MysticalSeedsItem`) in Horizon 0342a42; MysticalCrop resolution, crux pairing, secondary-chance math, MA config defaults, and MysticalCrop
+- Expanded 47-step `tests/headless_spec.json` (incl. `Couldn't load tag botanypots:soil/dirt` forbidden log pattern) awaits `@verifier` re-run via `wave_verify.py`.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Darkhax", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-2.1-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/botanypotsmystical.png"
+categories = ["magic"]
+tags = ["atm10a", "port", "magic", "mystical"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "botanypotsmystical-0.1.0-alpha.1.hmod"
+sha256 = "ed13e57bbcf8ec115226648ae3973d4d7e6100f17eee0cb347df5ceee6281b30"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

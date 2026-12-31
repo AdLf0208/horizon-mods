@@ -1,0 +1,38 @@
+id = "mcwwindows"
+kind = "native-mod"
+name = "Macaw's Windows"
+summary = "Macaw's Windows — clean-room Horizon rewrite for ATM10 Aeronautics (95% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Macaw's Windows** (`mcwwindows`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Macaw's Windows](https://www.curseforge.com/minecraft/mc-mods/macaws-windows)
+
+**Port parity:** ~**95%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Macaw's Windows (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Blinds dynamic light blocking (15 when closed vs 0 when open/raised) is static because Horizon 0.2 block properties/occlusion do not vary per state property
+- OneWayGlass / OneWayPane directional back-face culling is not expressible via symmetric Horizon 0.2 occludes/skip_same_block_faces flags
+- Parapet flower pot detection checks vanilla minecraft:flower_pot / minecraft:potted_* IDs because LevelHost lacks a &str -> BlockKey helper for block_in_tag in 0342a42
+- Interaction sound pitch uses fixed midpoint 0.85 (interaction_pitch(0.5)) because ServerHost does not expose a world RandomSource inside BlockPart::use_item_on
+- Single combined creative tab (mcwwindows:mcwwindows) lists all 315 items (upstream splits a secondary windows2 additions tab)
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/mcwwindows.png"
+categories = ["worldgen", "decoration"]
+tags = ["atm10a", "port", "clean-room", "worldgen", "decoration", "mcw"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "mcwwindows-0.1.0-alpha.1.hmod"
+sha256 = "eb7d5d0f992c234e37e4d1c81c8aca72fed879bec1f3992dd8e6bf81481406eb"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
