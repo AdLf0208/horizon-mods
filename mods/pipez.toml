@@ -1,0 +1,38 @@
+id = "pipez"
+kind = "native-mod"
+name = "Pipez"
+summary = "Pipez — clean-room Horizon rewrite for ATM10 Aeronautics (78% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Pipez** (`pipez`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Pipez](https://www.curseforge.com/minecraft/mc-mods/pipez)
+
+**Port parity:** ~**78%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Pipez (All rights reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Custom ExtractScreen and FilterScreen container GUIs are not ported; configuration uses wrench, upgrade right-click, filter destination tool, and /pipez commands.
+- PipeData stores a single upgrade tier per pipe block instead of per-side upgrade item stacks (upstream UpgradeTileEntity stores 6-slot upgradeInventory and drops upgrades when extracting is disabled).
+- pipez:gas_pipe has no live chemical transfer or crafting recipe because Horizon 0342a42 lacks a Mekanism chemical capability and mekanism:alloy_infused.
+- pipez:copy_components (5 recipes) and pipez:clear_components (1 recipe) custom crafting serializers are not yet implemented.
+- Dynamic PipeRenderer extracting-cap overlay and per-arm collision boxes are not yet implemented (5/16..11/16 core voxel shape + arm state properties are active).
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/pipez.png"
+categories = ["technology"]
+tags = ["atm10a", "port", "clean-room", "technology"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "pipez-0.1.0-alpha.1.hmod"
+sha256 = "a0f4429634a493719a81d6cefe51af21ca32cae82503b5e6d0d55fb08d11e87b"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

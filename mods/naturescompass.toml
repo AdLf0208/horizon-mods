@@ -1,0 +1,37 @@
+id = "naturescompass"
+kind = "native-mod"
+name = "Nature's Compass"
+summary = "Nature's Compass — unofficial Horizon port (CC-BY-NC-SA-4.0) for ATM10 Aeronautics (91% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Nature's Compass](https://github.com/MattCzyr/NaturesCompass) by **ChaosTheDude** (licensed `CC-BY-NC-SA-4.0`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**91%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Nature's Compass (CC BY-NC-SA 4.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Custom interactive biome selection GUI screen (NaturesCompassScreen, BiomeSearchList, search box, sort/teleport buttons) is not yet built; replaced by /naturescompass commands plus right-click info and sneak+right-click Search for Next.
+- Horizon 0342a42 LevelRef does not expose full biome registry enumeration, so /naturescompass list uses a built-in vanilla biome catalog (search and info still accept any loaded modded biome id).
+- Horizon 0342a42 ClientHost does not expose world shared spawn position, so when state is Inactive/NotFound the needle rests on frame 16 (and spins while Searching) rather than pointing at spawn.
+- Async background biome search worker (BiomeSearchWorker) is adapted to synchronous Horizon LevelRef::find_closest_biome bounded by BiomeSearch::MAX_SAMPLES (65,536).
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["ChaosTheDude", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "CC-BY-NC-SA-4.0"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/naturescompass.png"
+categories = ["worldgen", "equipment"]
+tags = ["atm10a", "port", "worldgen", "equipment"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "naturescompass-0.1.0-alpha.1.hmod"
+sha256 = "9ac8926711916afcd15675e837b3f75b38f22a3de7b445a48980f25044564721"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
