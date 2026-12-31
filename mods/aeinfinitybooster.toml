@@ -1,0 +1,37 @@
+id = "aeinfinitybooster"
+kind = "native-mod"
+name = "AEInfinityBooster"
+summary = "AEInfinityBooster — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (48% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [AEInfinityBooster](https://www.curseforge.com/minecraft/mc-mods/aeinfinitybooster) by **Hexeption** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**48%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of AEInfinityBooster (LGPL). Clean-room Rust rewrite with Infinity Range Booster and Dimension Card items, config, rules, and diagnostic commands; AE2 mixin integration pending ae2 port.
+
+**Known alpha gaps:**
+- Applied Energistics 2 (ae2) is not yet installed/linked in this Horizon 0342a42 wave, so the 5 upstream Java Mixins targeting appeng.* classes cannot attach at runtime: MixinRestrictedInputSlot, MixinWirelessBlockEntity, MixinWirelessMenu, 
+- Upstream infinity_card shaped recipe (ERE/RSR/NNN) requires ae2:wireless_booster; it and its unlock advancement are contributed dynamically via Hooks::data_pack_files only when ae2 is loaded (zero unresolved-item errors while ae2 is absent)
+- Upstream AEInfinityBoosterClient registers a NeoForge IConfigScreenFactory GUI; this port uses Horizon's native common TOML config (config/aeinfinitybooster-common.toml) with hot-reload every second via register_configs/config_loading/confi
+- Minor upstream quirk documented: MixinWirelessTerminalMenuHost.testWap iterates a Set with forEach and calls cir.setReturnValue without breaking, so a later Infinity Card on the grid can overwrite an earlier Dimension Card's (1024, 1024) si
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Hexeption", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/aeinfinitybooster.png"
+categories = ["storage", "worldgen"]
+tags = ["atm10a", "port", "storage", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "aeinfinitybooster-0.1.0-alpha.1.hmod"
+sha256 = "618d3fe41e5939d46fd4c2808c134eeaef8d07d03c4896bb63e6f5f61af36790"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

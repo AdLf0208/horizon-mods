@@ -1,0 +1,38 @@
+id = "ae2wtlib"
+kind = "native-mod"
+name = "AE2WTLib"
+summary = "AE2WTLib — unofficial Horizon port (MIT) for ATM10 Aeronautics (66% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [AE2WTLib](https://github.com/Mari023/AE2WirelessTerminalLibrary/issues) by **mari_023, Ridanisaurus** (licensed `MIT`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**66%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of AE2WTLib (MIT). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Requires upstream ae2 mod port for live MEStorage/IGrid insertion (PICKUP_ME), quantum network bridge lookup (Locatables.quantumNetworkBridges), ae2:wireless_crafting_terminal, and the 8 AE2-dependent recipes/7 advancements (now cleanly gat
+- Curios optional slot API is not present in Horizon 0342a42; terminals operate from player hotbar, offhand, and main inventory.
+- Mixin bytecode hooks (AEItemsMixin, ServerPlayerGameModeMixin, ServerPlayerMixin, GuiMixin, MinecraftMixin) are not available; pick-block-from-ME, restock packet sync, and radial WUT selector HUD are replaced by /ae2wtlib commands and sneak
+- AE2-backed menu screens (WCTScreen, WETScreen, WATScreen, MagnetScreen, TrashScreen, WirelessTerminalSettingsScreen) depend on AE2 menus/storage services and are not yet rendered.
+- Creative tab items are added to minecraft:tools_and_utilities via build_creative_mode_tab_contents rather than a custom tab.
+
+**Multiplayer notice:** Some utility, navigation, or quality-of-life features may be disallowed or trigger anticheats on certain servers. Check server rules before use.
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["mari_023", "Ridanisaurus", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/ae2wtlib.png"
+categories = ["storage"]
+tags = ["atm10a", "port", "storage", "ae2"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ae2wtlib-0.1.0-alpha.1.hmod"
+sha256 = "40e065415313b625c476c5b520a712625201216dc9a895deec06a74cd7af4619"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
