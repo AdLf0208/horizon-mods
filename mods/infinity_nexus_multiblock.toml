@@ -1,0 +1,78 @@
+id = "infinity_nexus_multiblock"
+kind = "mod"
+name = "Infinity Nexus Multiblock"
+summary = "Data-driven multiblock machines for Horizon with JSON structures, recipes, assembly, GUI, previews and commands."
+description = """
+Infinity Nexus Multiblock adds a data-driven multiblock framework to Horizon. Instead of hard-coding each machine, multiblocks are described in JSON: their structure pattern, item slots, fluids, energy, custom resources, capability ports, GUI layout, boosters and motions. A single **Multiblock Controller** block validates the structure, opens the configured GUI and runs the configured recipes.
+
+Version 1.0.0 targets Horizon 26.4.1 (API 0.2) and requires **Infinity Nexus Core 1.0.3** installed alongside. It is a WebAssembly mod with registry capabilities enabled. It is the Horizon port of the Java mod Infinity Nexus Multiblock by Reavik.
+
+## Controller
+
+- The `multiblock_controller` block has `facing`, `formed`, `processing` and `building` states, a block entity, a generated block item and a creative tab entry.
+- Its model switches between idle, active and building states and rotates with the controller's facing.
+- The controller item carries the `infinity_nexus_multiblock:multiblock_definition` data component, so a controller can be given for a specific definition. The server generates a crafting recipe for every loaded definition under `recipe/<namespace>:controller/<path>`.
+- Breaking a controller invalidates its members; formed controllers register their members in a saved per-dimension index so clicking any member can find and open the controller.
+
+## Definitions and recipes
+
+- Multiblock definitions live in `data/<namespace>/multiblock/<name>.json` (`schema_version: 2`). A definition describes the pattern layers and block matchers, controller anchor, item slots and their roles/positions, fluid tanks, energy storage, capability ports, custom resource capabilities, boosters/upgrades, GUI elements, textures/model, sounds, world items and motions.
+- Multiblock recipes live in `data/<namespace>/recipe/<name>.json` with type `infinity_nexus_multiblock:multiblock`. Recipes can consume items, fluids, custom resources, energy and entities, require a dimension or multiblock tier, have a processing time, and produce weighted item/fluid/resource/entity outputs with chances and components.
+- Definitions and recipes are loaded from the server data pack and support `/reload` (vanilla data pack reload and `/infinity_nexus_multiblock reload`). The client receives the resolved definitions from the server in chunks.
+
+## Structure, assembly and preview
+
+- The structure is validated against the rotated pattern; changes to nearby blocks, invalid states and capability changes are tracked. Blocked cells are reported to the player and highlighted in red in the world for a configurable time.
+- Assembly places the required structure blocks incrementally, taking matching blocks from the player's inventory (or adjacent inventories), with per-tick limits. Progress is saved in the controller and shown in the GUI and HUD.
+- While a controller is held or looked at, a ghost preview renders the multiblock cells in the world. The preview can be pinned in place, and its materials and rotation are resolved from the definition.
+- The exporter scans connected blocks around a controller (breadth-first, up to `export.pattern_scan_limit`) and builds a `schema_version: 2` definition JSON with layers, anchor and matchers. The output is shown in chat as a clickable copy-to-clipboard entry.
+
+## Processing, storage and capabilities
+
+- Formed multiblocks process recipes in ticks, with progress, active recipe, threads/tier multipliers, energy per tick or total, item/fluid/resource inputs and outputs, entity inputs from the surrounding area, and dimension requirements.
+- Energy storage, fluid tanks and custom resource storages are configured from the definition and exposed through the controller and member blocks. Capability ports control which faces/positions allow item, energy, fluid or resource access; formed members expose their respective capabilities to pipes and machines.
+- Input slots can be locked from the GUI to keep their current item or mark them empty. Fluid slots can cycle between tanks.
+- Boosters/upgrades placed in the structure modify output, speed, energy, input efficiency, threads or damage, and their positions can be highlighted from the GUI.
+- Optional world items render item stacks above the controller; moving parts are captured into `multiblock_motion` entities and animated/rendered on the client.
+
+## GUI and HUD
+
+- The controller GUI is generated from the definition layout: item slots, energy/fluid/resource bars and tanks, progress bar, machine status, booster list, lock pins and world-item toggle.
+- A native HUD layer reproduces the controller's Jade tooltip information (formed/unformed/building and assembly progress) using the block entity update tag. It is an approximation, not a real Jade plugin.
+
+## Commands and configuration
+
+- `/infinity_nexus_multiblock` (alias `/inmb`), level 2: `hand` encodes the held item for ingredient/output JSON, `look` prints the targeted block, state and matcher JSON, `list` lists loaded definitions with clickable controller give, `give <definition:id>` gives a controller for a definition, and `reload` reloads definitions and recipes.
+- Common config `config/infinity_nexus_multiblock-local.toml`: `enable_exemples` (default `false`), `export.pattern_scan_limit` (256, max 40960), `assembly.blocks_per_tick` (32), `assembly.max_failed_scans_per_tick` (10) and `assembly.blocked_highlight_seconds` (300).
+- Bundled example data contains 10 example definitions (including `astrolabo`, `fabrica_de_voxel_cube`, `fussion_reactor`, `hephaestus_altar`, `obsidian_furnace`, `steam_generator` and test definitions) and 7 example recipes. The bundled examples are disabled by default; enable `enable_exemples` in the config to load the `recipe_exemple`/`storage_exemple` definitions.
+
+## Notes and limitations
+
+- Horizon does not expose a JEI plugin API or a Jade plugin API; the HUD tooltip is a native approximation of the Java Jade integration. JEI recipe categories and recipe transfer are not active in this build (the source groundwork exists, but the native recipe-panel integration is currently disabled).
+- External mod resource kinds (Mana, Essentia and Mekanism-style chemicals) are provided as built-in local storage backends for definitions, not as live integrations with those mods' capabilities.
+- Some rendering and UI features use documented fallbacks where the Horizon SDK lacks NeoForge APIs (for example ghost-preview tessellation uses fill/outline fallbacks and world items are drawn without a cached render state).
+- A few example definitions reference blocks from other mods (such as `forbidden_arcanus:polished_darkstone` in `hephaestus_altar`); those definitions need the corresponding blocks to be registered in the world.
+
+## Links
+
+- Wiki page: [Infinity Nexus Multiblock wiki](https://infinitywiki.netlify.app/src/multiblock/multiblock.html)
+- Source code (Horizon port): [Reaviik/InfinityRustMods - infinity_nexus_multiblock](https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_multiblock)
+- Original Java source: [Reaviik/Infinity-Nexus-Multiblock-26.1.2](https://github.com/Reaviik/Infinity-Nexus-Multiblock-26.1.2)
+- Multiblock builder: [incmm.netlify.app](https://incmm.netlify.app/)
+"""
+authors = ["Reavik"]
+owners = ["Reaviik"]
+owner_ids = [122496671]
+license = "MIT"
+source = "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_multiblock"
+icon = "icons/infinity_nexus_multiblock.png"
+categories = ["technology"]
+tags = ["multiblock", "technology", "infinity-nexus"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "infinity_nexus_multiblock.hmod"
+sha256 = "9371ee03c290c4e1e993c8668ea75df749b1e8097755f88673bc676f0ae7fe88"
+changelog = "First release: data-driven multiblock controller with JSON definitions and recipes, incremental assembly, previews, slot locking, storage and block capabilities, world items, motion entities, commands and Jade-style HUD. Built for Horizon 26.4.1 (SDK b7fad5b, API 0.2) against Infinity Nexus Core 1.0.3."
