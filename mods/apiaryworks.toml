@@ -1,0 +1,48 @@
+id = "apiaryworks"
+kind = "mod"
+name = "ApiaryWorks"
+summary = "Beta: Clean-room beekeeping mod for Horizon with 88 blocks, 66 items, 48+23 original bees, custom recipes, and 182 scratch-drawn sprites."
+description = """
+> **Status: Beta** — This release is a **Beta** (`v0.1.0`) for Horizon (`api = "0.2"`, Minecraft 26.3). Core gameplay, machines, genetics, recipes, GUIs, and autonomous bee AI are functional; native-only `register_feature_type` worldgen registration is guarded with a no-op on WASM builds until the Horizon WASM API exposes it (all 27 worldgen nest JSON definitions are already bundled).
+
+**ApiaryWorks** is an independent clean-room Rust/WASM beekeeping and resource-automation mod (`apiaryworks-core` crate) with an **originally authored bee & recipe catalog** and **182 scratch-drawn procedural sprites (`aw_*.png`)** in a **Royal Teal & Copper-Amber** palette.
+
+### Features
+- **88 blocks**: Advanced hives, expansion boxes, dimensional nests, centrifuge, powered centrifuge, heated centrifuge, bottler, breeding chamber, incubator, 104-slot gene indexer, honey generator, cryo stasis, catcher, feeder, and more.
+- **66 items**: 17 upgrade cards, honeycombs, cages, wax, petrified honey, and the **ApiaryWorks Almanac**.
+- **Originally authored catalog**: **48 configurable bees** (20 vanilla resource bees + 28 original ApiaryWorks species) plus **23 fixed bees** — with **71 hive produce**, **49 centrifuge**, **32 breeding**, **24 conversion**, **10 block conversion**, **6 item conversion**, **5 bottler**, **26 nest spawning**, and **5 fishing** entries, all written from scratch with unique colors, sizes, and balanced config defaults.
+- **27 worldgen nest definitions** across Overworld, Nether, and End.
+- **Autonomous bee & `bee_bomb` AI** with per-world persistence (`apiaryworks_state.tsv`).
+- **160 recipes & 12 custom menus/GUIs**, dedicated creative tab, and `en_us` / `pt_br` translations.
+- **100% original scratch-drawn visuals**: 182 procedurally generated `aw_*.png` sprites (0 filename or SHA-256 overlaps with Productive Bees) plus a bespoke `256x256` badge icon.
+
+### Commands
+- `/aw` — ApiaryWorks primary command suite.
+
+### Beta Notes
+- `v0.1.0` is a clean-room Beta release verified with `cargo test --workspace` (6/6 passed) and `cargo-horizon-mod check --json` (`ok: true`, `wasm: true`, `4,757,494 bytes`).
+- Native `register_feature_type` worldgen hooks are guarded with a no-op under WASM (`api = "0.2"` limitation); 27 `configured_feature` and 25 `placed_feature` JSON definitions are included.
+
+### Inspiration & Credits
+- Gameplay concept inspired by **[Productive Bees](https://modrinth.com/mod/productivebees)** (by LobsterJonn / JDKDigital) and **[ProductiveLib](https://github.com/JDKDigital/productivelib)**.
+- ApiaryWorks is an independent clean-room Rust/WASM implementation with 100% scratch-drawn procedural textures, models, and originally authored bee/recipe tables (no copied/recolored assets, tables, or translated code from Productive Bees).
+
+### License
+MIT (`Copyright (c) 2026 ApiaryWorks`).
+"""
+authors = ["markinhozz1"]
+owners = ["markinhozz1"]
+owner_ids = [38191703]
+license = "MIT"
+source = "https://github.com/markinhozz1/apiaryworks-horizon"
+icon = "icons/apiaryworks.png"
+categories = ["technology", "adventure"]
+tags = ["bees", "apiary", "honey", "automation", "machines", "genetics", "worldgen", "beta"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-31"
+game = "26.3"
+file = "apiaryworks.hmod"
+sha256 = "dd08d5d1b81113bea504a37556a37b7f21f4d4628482e031525821f4e32bcbfd"
+changelog = "Clean-room Beta v0.1.0: rewritten original catalog (48 configurable bees — 20 vanilla resource + 28 original ApiaryWorks species — plus 23 fixed bees, 71 hive produce, 49 centrifuge, 32 breeding, 24 conversion, 10 block conversion, 6 item conversion, 5 bottler, 26 spawning, 5 fishing), balanced config defaults, apiaryworks-core crate, 182 original scratch-drawn aw_*.png sprites, 88 blocks, 66 items, 160 recipes, 12 GUIs, and en_us/pt_br translations."
