@@ -1,0 +1,38 @@
+id = "everythingcopper"
+kind = "native-mod"
+name = "Everything is Copper"
+summary = "Everything is Copper — clean-room Horizon rewrite for ATM10 Aeronautics (88% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Everything is Copper** (`everythingcopper`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Everything is Copper](https://www.curseforge.com/minecraft/mc-mods/everythingcopper)
+
+**Port parity:** ~**88%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Everything is Copper (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- everythingcopper-1.21.1-2.4.5.jar is CurseForge-only (not on Modrinth), so `cargo-horizon-mod check <file.hmod>` returns `not found by SHA-512` for its `[[jar]]` entry; check.sh verifies the locally staged jar at ~/.local/share/horizon/jars
+- Copper Golem uses a `minecraft:iron_golem` entity proxy with custom name and in-memory weathering/wax state (`GolemRecord`); custom entity model/renderer, NBT persistence across restarts, and per-state speed modifier (1.1/1.0/0.9/0.8) are n
+- Weathering Station uses direct right-click hand interactions (water bucket / copper item / empty hand) with NBT persistence instead of a custom client GUI screen/BER, and its clean-room `minecraft:cauldron` blockstate override shows the dry
+- Copper Hopper registers its own `everythingcopper:copper_hopper` block entity type with waxing/scraping/random-tick weathering, but does not reimplement full custom hopper item transfer logic inside `block_entity_tick`.
+- Custom `everythingcopper:scrape` and `everythingcopper:wax_on` crafting recipe serializers, NeoForge Global Loot Modifiers (village/dungeon/mineshaft chest injections), advancements, JEI integration, and ProductiveBees compat recipes are om
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/everythingcopper.png"
+categories = ["worldgen"]
+tags = ["atm10a", "port", "clean-room", "worldgen"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "everythingcopper-0.1.0-alpha.1.hmod"
+sha256 = "58dbce695ce0835925e6e94a08892eaa733901fe3aa1b74540ab4b0e7deb3152"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

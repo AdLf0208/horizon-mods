@@ -1,0 +1,38 @@
+id = "excessive_utilities"
+kind = "native-mod"
+name = "Excessive Utilities"
+summary = "Excessive Utilities — clean-room Horizon rewrite for ATM10 Aeronautics (55% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Excessive Utilities** (`excessive_utilities`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Excessive Utilities](https://www.curseforge.com/minecraft/mc-mods/excessive-utilities)
+
+**Port parity:** ~**55%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial standalone Horizon port of Excessive Utilities. Clean-room Rust rewrite with 100% original synthesized pixel art assets.
+
+**Known alpha gaps:**
+- No PlayerAbilities.mayfly setter in Horizon 0342a42 mod API: Angel Ring tracks 64.0 GP draw and Chicken Wing / Flying Squid rings clamp velocity, but true creative-style Angel Ring flight is not wired.
+- No Curios/Trinkets accessory slot API and InventoryTickEvent has no player ref: rings/unstable ingot tick against the first server player rather than a per-player Curios slot.
+- FE energy / fluid transfer networks (Transfer Nodes/Pipes, Drums fluid I/O, Generator fuel burning, Crusher/Resonator/QED/Enchanter recipe GUIs, Ender/Quantum Quarry mining, Filing Cabinets, Bag of Holding) are not yet wired to Horizon cont
+- Custom entities (MagicalBoomerangEntity, FlatTransferNodeEntity) and dimensions (The Depths, Last Millennium) are not yet ported.
+- Remaining ~340 colored/carved/decorative block variants, 719 recipes, and 738 advancements are not yet converted/emitted; all 125 declared blocks use clean-room self-drop loot tables (night-only moon_stone_ore, silk-touch cursed_earth, crop
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/excessive_utilities.png"
+categories = ["utility"]
+tags = ["atm10a", "port", "clean-room", "utility"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "excessive_utilities-0.1.0-alpha.1.hmod"
+sha256 = "a462c34041ed195f83c0a26b13db7e64c5aa266103b3907f6ee29d4a4975837d"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

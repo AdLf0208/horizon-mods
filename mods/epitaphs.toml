@@ -1,0 +1,36 @@
+id = "epitaphs"
+kind = "native-mod"
+name = "Epitaphs"
+summary = "Epitaphs — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (90% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Epitaphs](https://github.com/SathLabs/Epitaphs/issues) by **Satherov** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**90%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Epitaphs (LGPL3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- No Horizon 0342a42 Curios/Accessories/CosmeticArmor/ToolBelt extra-slot APIs (vanilla inventory, armor, offhand supported)
+- Offline player .dat recovery/reset (OfflineHandler) not wired; recover/reset target online players
+- World-space grave highlight beam/outline rendering replaced by action-bar distance tracking (clickable SUGGEST_COMMAND/COPY_TO_CLIPBOARD links now implemented)
+- find_safe_grave_spot scans bounded +/-3 XZ, +/-6 Y box instead of full ChunkAccess::findBlocks
+- WATERLOGGED block property omitted on declarative grave block JSON (uses minecraft:bedrock template with 0 fallback risk)
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Satherov", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/epitaphs.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "game-mechanics"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "epitaphs-0.1.0-alpha.1.hmod"
+sha256 = "6f394915e12f7c44dff3779ce1b968f63856447592525a2ad186aac981ffcd6b"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
