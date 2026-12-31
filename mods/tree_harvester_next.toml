@@ -1,0 +1,32 @@
+id = "tree_harvester_next"
+kind = "mod"
+source = "https://github.com/Reizyk/tree-harvester-next"
+name = "Tree Harvester Next"
+summary = "Fell whole trees with Shift modes, optional domino felling & base drop collection, fast leaf decay, vine clearing, and auto-replanting."
+description = """
+**Tree Harvester Next** lets you fell whole trees with an axe while keeping survival gameplay fair and configurable.
+
+### Features
+- **Whole-tree felling** for standard, giant, Nether fungus, and mangrove trees, with configurable Shift / crouch modes (`off`, `hold`, `invert`).
+- **Optional Domino Felling** (`domino_felling` + `domino_speed` 1–8) to chop trunks gradually from bottom to top.
+- **Optional Base Drop Collection** (`collect_drops_at_base`) to gather newly dropped logs and saplings neatly at the felled trunk's base.
+- **Fast leaf decay** with falling-leaf particles and automatic vine & pale moss clearing.
+- **Auto-replanting** of matching saplings (including 2×2 giant trees) and fair survival durability & hunger scaling.
+- **Clean-room implementation**: Inspired by Tree Harvester; an independent clean-room implementation for Horizon sharing no code or assets with it, and not affiliated with or endorsed by its author.
+**Multiplayer notice:** Check server rules before using this mod on multiplayer servers, as some servers disallow automated tree-felling utilities or anti-cheat systems may flag them.
+"""
+authors = ["Reizyk"]
+owners = ["Reizyk"]
+owner_ids = [152797135]
+license = "MIT"
+icon = "icons/tree_harvester_next.png"
+categories = ["utility"]
+tags = ["trees", "woodcutting", "survival", "qol", "automation"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "tree_harvester_next.hmod"
+sha256 = "0f5c05481cfe019bcc5d21bdad8f050fcd14ad80d6ed233b253090d97414d98f"
+changelog = "Initial v1.0.0 release for Horizon Nightly b7fad5b: whole-tree felling, configurable Shift modes, optional domino felling and base drop collection, fast leaf decay, vine & pale moss clearing, auto-replanting, survival durability/hunger scaling, and embedded mod icon."
