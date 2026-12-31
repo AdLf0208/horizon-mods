@@ -1,0 +1,47 @@
+id = "kani_economy"
+kind = "native-mod"
+name = "KANi Economy"
+summary = "Money you can hold, stack and bank: coins and notes, a gold standard with supply and demand, shops, vaults and the govBank bank."
+description = """
+**Money you can hold, stack and bank.** Coins (1, 5, 10) and banknotes (20, 50, 100) minted by admins and backed by
+gold bars, packed into coin rolls, coin sacks and note bundles, and stacked in the world on pallets and in piles.
+
+- A mint for admins, a changer, shops, pouches and a vault with a round door that swings open.
+- With KANi Computers: a two-block ATM and **govBank 2.0**, bank software for OpenOS II on a floppy found in chests,
+  with encrypted cards, PINs, daily limits, a gold price that falls with every bar sold and slowly recovers, and a
+  leaderboard that gives the richest players a badge over their heads (with KANi Permissions' client).
+- An in-game manual in English and Danish.
+
+KANi Computers is optional: without it everything but the ATM and govBank works.
+
+govBank 1.0 was written by TheRealKANi for OpenComputers in 2017; govBank 2.0 is its modern, vibe-coded
+rewrite for OpenOS II.
+
+**Vibe-coded.** The KANi mods are made by TheRealKANi together with Claude, an AI from Anthropic. TheRealKANi
+decides what gets built and tests it in the game, and Claude writes most of the code. The design and every decision
+are in [history/](https://github.com/TheRealKANi/kaniEconomy/tree/main/history).
+"""
+authors = ["TheRealKANi"]
+owners = ["TheRealKANi"]
+owner_ids = [1286819]
+license = "MIT"
+source = "https://github.com/TheRealKANi/kaniEconomy"
+icon = "icons/kani_economy.png"
+categories = ["economy"]
+tags = ["money", "coins", "bank", "atm", "shops", "gold", "currency", "server"]
+screenshots = ["screenshots/kani_economy/1.png"]
+key = "RWRf4bJOlj7gjqfkviHyTEcUekKGDWTWO/H13A9AbPg2FZw0yeAqt9a3"
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "kani_economy-1.0.0-horizon_0ee5716f.hmod"
+sha256 = "b3bfd22ab3e41b1ea68c14e33adae47a7d302facb9fbb07565c2e7db24fde995"
+signature = """
+untrusted comment: signature from minisign secret key
+RURf4bJOlj7gjkUKVNOGZzP/9o5/eXprVZJ9iYnWocNAqmXY7sFYdLz18n7q7VMu1mSacp3nFJhuRmSN2nUi79moPf1ny0+nDgs=
+trusted comment: timestamp:1798710905	file:kani_economy-1.0.0-horizon_0ee5716f.hmod	hashed
+akjZn/THnR95tI3cfKxc6E1X2RtS4RdPv52Xd+KJMMWzw4HZV8cMlKTIlmO9diWaN9cW4/eaaVyIy97lAMA3Aw==
+"""
+changelog = "First public release."
