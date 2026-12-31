@@ -1,0 +1,35 @@
+id = "shrink"
+kind = "native-mod"
+name = "Shrink"
+summary = "Shrink — unofficial Horizon port (LGPL-3.0-only) for ATM10 Aeronautics (94% parity, Minecraft 26.4.1)."
+description = """
+An unofficial, alpha Horizon port of [Shrink](https://github.com/gigabit101/Shrink/issues) by **Gigabit101** (licensed `LGPL-3.0-only`). Original copyright, `LICENSE`, and `NOTICE` attributions are preserved inside the package. This port is not affiliated with or supported by the original author(s); please report Horizon-specific bugs to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Port parity:** ~**94%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Shrink (LGPL-3.0). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- PolyLib shrink.json5 config file not loaded from disk (defaults match upstream: capacity=100000, cost=100, maxSize=10.0, minSize=-1.0)
+- PolyEnergyItem FE charging capability not exposed to external chargers yet; energy is stored in shrink:energy component and rechargeable via OP /shrink charge (creative mode ignores cost, matching upstream)
+- Horizon 0342a42 requires menu slots in 1..=256, so the blockless shrinking_device menu declares 1 locked placeholder slot (may_place=false, max_stack=0) and renders custom buttons (^, v, +1, -1, 0.0) + energy bar instead of PolyLib's Modula
+- Legacy 1.20.x NBT-to-component migration (shrink:entity -> minecraft:entity_data in verifyComponentsAfterLoad) omitted for clean 26.4.1 worlds
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Gigabit101", "Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "LGPL-3.0-only"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/shrink.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "game-mechanics"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "shrink-0.1.0-alpha.1.hmod"
+sha256 = "49d49de44ddfb4d318174da1ee0ad682af0a62724ae79f7656843c362db71c2f"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."

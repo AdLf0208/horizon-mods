@@ -1,0 +1,38 @@
+id = "shiny"
+kind = "native-mod"
+name = "Shiny!"
+summary = "Shiny! — clean-room Horizon rewrite for ATM10 Aeronautics (85% parity, Minecraft 26.4.1)."
+description = """
+An independent, alpha **clean-room rewrite** for Horizon inspired by **Shiny!** (`shiny`) for ATM10 Aeronautics compatibility. Built with original Rust code and 100% original standalone procedural artwork — no upstream code, textures, models, sounds, icons, or language text were copied. Please report issues to [this repository](https://github.com/Dawnforger/atm10-aeronautics-horizon/issues).
+
+**Reference mod:** [Shiny!](https://www.curseforge.com/minecraft/mc-mods/shiny)
+
+**Port parity:** ~**85%** (tracked in the ATM10 Aeronautics Horizon parity audit).
+
+Unofficial Horizon port of Shiny! (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior.
+
+**Known alpha gaps:**
+- Horizon 26.4.1 horizon/entity_type templates cover hostile mobs, villager, wandering_trader, wolf, cat, and parrot only (no passive/fish/horse/armor_stand templates); all 82 eligible mobs are instead tagged shiny:shiny with custom name 'Shi
+- Horizon 0342a42 EntityRef::set_custom_name doc states custom names are not retained on minecraft:ender_dragon (and UnspawnedMobEdits answers Unsupported for ender_dragon in finalize_spawn), so the dragon receives the shiny:shiny tag, glowin
+- ARR_USE_JAR policy: none of the upstream 236 entity textures, 73 Lucent emissive configs, 5 bucket models, or 3 lang files are copied; clean-room procedural 16x16 bucket textures and client render_living_tint shimmer are shipped instead.
+- Upstream 75 separate data/shiny/loot_tables/entities/shiny_*.json files are omitted because all 75 contain only vanilla minecraft: items/tags and shiny mobs keep their vanilla entity type, retaining vanilla loot tables automatically. All 25
+- Upstream TrophyCompat (optional trophymanager OP_BLOCKS creative tab entries) is omitted (trophymanager absent).
+
+This is a **native mod**: the Horizon Launcher compiles it after asking you to trust its source, and it runs with your account permissions. It contains no Minecraft/Mojang code, assets, or textures (verified with Horizon's `texture_review.py`). Pinned to game `26.4.1`, Horizon SDK `0342a42` (Nightly 2026-12-25), and `horizon-mixins` `4b21053`. Full corresponding source: https://github.com/Dawnforger/atm10-aeronautics-horizon.
+"""
+authors = ["Dawnforger"]
+owners = ["Dawnforger"]
+owner_ids = [73370299]
+license = "MIT"
+source = "https://github.com/Dawnforger/atm10-aeronautics-horizon"
+icon = "icons/shiny.png"
+categories = ["game-mechanics"]
+tags = ["atm10a", "port", "clean-room", "game-mechanics"]
+
+[[versions]]
+version = "0.1.0-alpha.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "shiny-0.1.0-alpha.1.hmod"
+sha256 = "6115806023df92cba80daab520d953a5edf66999dcbe2733f73ea5e6aad4d2df"
+changelog = "Initial Horizon registry release for Minecraft 26.4.1 (SDK 0342a42, mixins 4b21053). 100% standalone .hmod with zero [[jar]] downloads and zero Minecraft texture matches."
