@@ -1,0 +1,59 @@
+id = "oficina"
+kind = "native-mod"
+name = "Oficina"
+summary = "Build vehicles and a giant robot part by part, raise huge machines block by block, and link it all with power, belts and glass item tubes."
+description = """
+Build vehicles part by part, raise giant machines block by block, wire them up and let your factory run itself. The mod is called **Oficina**, Portuguese for "workshop". 94 recipes, all in the recipe book and in the Mechanic's Book, which also has step-by-step guides.
+
+**The workshop and its vehicles**
+
+- Make tubes, tires and engines at the lathe, tire shop and engine bench, then fit them on the lift one part at a time
+- Motorcycle, two-seat buggy, hot rod, two-seat biplane, helicopter and a tunnel-boring drill
+- A giant robot you ride: it jumps, punches through walls and carries 27 blocks at once
+- Paint them, swap engines up to a V8, add a turbo or big wheels, or fit wings to the buggy or hot rod and fly
+- Racing arches with a clock and a record
+
+**Big machines**
+
+- Place a machine heart, fill in the glowing outline and finish with the wrench: power plant, crusher, drilling tower, magma forge and linked portals
+- An excavator that digs a 7 by 6 tunnel, walks by itself and builds bridges
+- A printer that copies a house into a capsule you can place somewhere else
+
+**Factory**
+
+- Power by cable, a steam plant, windmills, batteries and a panel that switches machines on and off
+- Conveyor belts with splitters and filters, pipes for water and lava, and glass item tubes in three tiers where you see the items go by
+- Harvester, sentry, press, chargers, elevators and tanks
+
+**Tools and gadgets**
+
+- Two jetpacks, a glider and ziplines
+- Holomap: your surroundings in miniature, in three sizes
+- 3x3 drill, chainsaw, builder's tool, gravity gun, grappling hook, a clock that rewinds your last six seconds, and Bip, a small robot that follows you
+
+The book and all texts are in English and Portuguese.
+
+**Multiplayer:** the server or host and every player need the mod. Everything comes from items this mod adds, so nothing works on a server that has not installed it. If you run a server, note that the Sonar shows nearby ores through walls, the Holomap marks nearby creatures, and jetpacks let players fly in survival. Some servers do not allow features like these, and they can trigger anticheats, so check the server's rules before you use them. It has only been played in single player so far.
+
+`/teste oficina` (operators only) builds a showroom above you with every machine and vehicle running; `/teste limpa` removes it.
+
+The pictures are drawn outside the game from the mod's own models, with stand-in scenery.
+
+The models, textures and sounds are original, and no Minecraft code or assets are included."""
+authors = ["Victor Allbertho"]
+owners = ["VictorAllbertho"]
+owner_ids = [177015060]
+license = "MIT"
+source = "https://github.com/VictorAllbertho/oficina"
+icon = "icons/oficina.png"
+screenshots = ["screenshots/oficina/workshop.png", "screenshots/oficina/vehicles.png", "screenshots/oficina/robots.png", "screenshots/oficina/excavator.png", "screenshots/oficina/printer.png", "screenshots/oficina/tubes.png", "screenshots/oficina/holomap.png"]
+categories = ["technology", "transportation", "equipment"]
+tags = ["vehicles", "machines", "robot", "conveyor", "pipes", "jetpack", "power", "factory"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "oficina.hmod"
+sha256 = "907c54ca103a004caeb339f52ea85867d9a15bd7880759b913277bde0bf74602"
+changelog = "First release."
