@@ -60,3 +60,11 @@ game = "26.3"
 file = "veinbreaker.hmod"
 sha256 = "198d90cdc8f0c1c276e6ce53cc37e187be8dbc07171184634d0c2920c5518e81"
 changelog = "Fix /veinbreaker limit command registration by using <max:integer> instead of unknown kind <max:int> (fixes markinhozz1/veinbreaker-horizon#1)."
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-31"
+game = "26.3"
+file = "veinbreaker.hmod"
+sha256 = "8e92e4f9899df326506591b6d7c79bdb94136696e95427844da4f3f235475e69"
+changelog = "Treat host.max_damage(item) == Some(0) as non-damageable so slabs, blocks, and other non-damageable held items excavate normally when save_tool=true (fixes markinhozz1/veinbreaker-horizon#2)."
